@@ -15,12 +15,15 @@ type Records = ConstructorParameters<typeof BuiltArena>[0];
 const noRead = (): never => {
 	throw new Error('no read wrote into this arena');
 };
-const NO_READS: Pick<Records, 'read' | 'parse' | 'unitSpan' | 'query' | 'reads'> = {
+const NO_READS: Pick<Records, 'read' | 'parse' | 'unitSpan' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty'> = {
 	read: () => undefined,
 	parse: noRead,
 	unitSpan: noRead,
 	query: { descendants: noRead, planHolds: noRead },
-	reads: { snapshotLayouts: noRead, slotLayouts: noRead, slotSeparator: noRead, isEmpty: noRead }
+	snapshotLayouts: noRead,
+	slotLayouts: noRead,
+	slotSeparator: noRead,
+	isEmpty: noRead
 };
 type Views = ConstructorParameters<typeof BuiltArena>[3];
 type WriteLeafSites = ConstructorParameters<typeof BuiltArena>[4];

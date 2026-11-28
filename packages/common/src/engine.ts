@@ -835,12 +835,10 @@ function builtRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		parse: (source, options) => JSON.parse(parseRecords.call(engine, source, options)) as ParsedRecords,
 		query: queryOver(readDescendants.bind(engine), readPlanHolds.bind(engine)),
 		unitSpan: (node) => readUnitSpan.call(engine, node),
-		reads: {
-			snapshotLayouts: (node, holderByte) => readSnapshotLayouts.call(engine, node, holderByte),
-			slotLayouts: (node) => readSlotLayouts.call(engine, node),
-			slotSeparator: (node) => readSlotSeparator.call(engine, node) ?? undefined,
-			isEmpty: (node) => readIsEmpty.call(engine, node)
-		}
+		snapshotLayouts: (node, holderByte) => readSnapshotLayouts.call(engine, node, holderByte),
+		slotLayouts: (node) => readSlotLayouts.call(engine, node),
+		slotSeparator: (node) => readSlotSeparator.call(engine, node) ?? undefined,
+		isEmpty: (node) => readIsEmpty.call(engine, node)
 	};
 }
 
