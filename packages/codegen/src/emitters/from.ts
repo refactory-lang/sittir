@@ -156,6 +156,10 @@ function buildKindInterner(
 
 const RAW_IMPORT = `import * as RawBuilders from './raw.js';`;
 
+function emptyOptionalListTest(value: string): string {
+	return `Array.isArray(${value}) && ${value}.length === 0`;
+}
+
 function emitNamespaceImports(lines: string[]): void {
 	lines.push(RAW_IMPORT);
 	lines.push(`import type * as T from '../types-internal.js';`);
@@ -591,7 +595,7 @@ function emitBranchFrom(
 				if (isRequired(soleField)) {
 					body.push(`  const _child = ${inputExpr};`);
 				} else {
-					body.push(`  const _rawChild = ${inputExpr};`, `  const _child = Array.isArray(_rawChild) && _rawChild.length === 0 ? undefined : _rawChild;`);
+					body.push(`  const _rawChild = ${inputExpr};`, `  const _child = ${emptyOptionalListTest('_rawChild')} ? undefined : _rawChild;`);
 				}
 				if (!isRequired(soleField)) {
 					body.push(`  if (_child === undefined && options[0] !== undefined) throw new TypeError('${typeName}: options were given with no ${soleField.propertyName}; they belong to the node that ${soleField.propertyName} builds');`);
@@ -1837,7 +1841,7 @@ function emitResolverHelpers(
 		'function _resolveOneBranch<T>(v: _LooseFieldInput, kind: string, altKinds?: readonly (string | number)[], optionalSlot?: boolean): Admit<T> {'
 	);
 	lines.push('  if (v === undefined || v === null) return v as Admit<T>;');
-	lines.push('  if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;');
+	lines.push(`  if (optionalSlot === true && ${emptyOptionalListTest('v')}) return undefined as Admit<T>;`);
 	// A `kind:` config naming a DIFFERENT concrete kind than this branch is
 	// itself the value a wrap-children kind's sole slot admits (rule 5): build
 	// it eagerly and run it through the SAME UntypedNode wrap-or-passthrough
