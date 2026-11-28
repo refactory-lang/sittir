@@ -479,6 +479,7 @@ The generated grammar bindings use it: each derived kind rename (§2.4) is a `re
 
       Whether the regrouping adds conflicts is the conflict-resolution gate's question, not this one's.
     - **Known limit.** An edit that replaces an alias or field upstream already has fails the proof, since the upstream side keeps the old label. The failure is conservative: the rule counts.
+    - **Shape, not parse.** The proof compares shapes, not parses. A hidden helper adds a reduction, and a mint can move where a precedence is compared, so a body with upstream's shape can still parse differently. A passing proof is not a parse guarantee; parse neutrality comes from the corpus and the validation rows.
   - A `vocabulary` entry without `serves` is verified when every authored or upstream rule that reaches it is a witness-verified `reauthored` rule or a verified helper. The hand-written rule ratchet counts every other entry and every undeclared rule.
   - They are layer-1 only, since a generated layer has no `rules:`.
 - **`role(symbol, 'indent' | 'dedent' | 'newline')`,** in the `externals` callback, is unchanged. The pass calls that callback, so it records the roles in the layer record.
