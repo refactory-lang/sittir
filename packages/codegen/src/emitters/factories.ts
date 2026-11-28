@@ -1481,6 +1481,22 @@ interface NullaryFactorySurface extends FactorySurfaceFields {
 
 type FactorySurface = ParamFactorySurface | NullaryFactorySurface;
 
+function topLevelText(params: string): string {
+	let depth = 0;
+	let out = '';
+	for (let i = 0; i < params.length; i++) {
+		const ch = params[i]!;
+		if (ch === '>' && params[i - 1] === '=') {
+			out += ch;
+			continue;
+		}
+		if ('<{(['.includes(ch)) depth++;
+		else if ('>})]'.includes(ch)) depth--;
+		else if (depth === 0) out += ch;
+	}
+	return out;
+}
+
 export function declarationParams(params: string): string {
 	return params.replace(/(\w+)\??: (.+?) = [^,]+/, '$1?: $2');
 }
@@ -1886,7 +1902,7 @@ function forwardedConstruction(
 	const targetSurface = constructorSurface(target, nodeMap, kindEntries, { immediate: true });
 	const chainedSurface = constructorSurface(target, nodeMap, kindEntries);
 	const targetParams = targetSurface?.params;
-	const takesOptions = (params: string): boolean => /(^|[\s,([])options\??:/.test(params);
+	const takesOptions = (params: string): boolean => /(^|,\s*)options\??:/.test(topLevelText(params));
 	const trailingFor = (params: string): string | undefined =>
 		trailingOptions === undefined || takesOptions(params) || (forwardedOptions !== undefined && params.startsWith('value: '))
 			? undefined

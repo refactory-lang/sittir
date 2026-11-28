@@ -398,3 +398,30 @@ describe('an empty list given for an optional forwarded child is absent in the l
 		expect(() => coerceToOuter([], { innerComma: ',' })).toThrow('options were given with no inner');
 	});
 });
+
+const nodeNamedOptions = {
+	rules: [
+		'source: ($) => repeat($.outer)',
+		"outer: ($) => field('inner', $.inner)",
+		"inner: ($) => seq(field('base', $.base), optional(field('inner_comma', $.comma)))",
+		"base: ($) => seq(field('name', $.identifier), optional(field('options', $.identifier)))",
+		...tokens
+	],
+	options: "options: { inner: { 'inner_comma:': preference('blank') } }"
+};
+
+describe('a config field named options does not hide the options parameter of a forwarder', () => {
+	it('type-checks a config holding a node-valued options field with an options bag', async () => {
+		const { pkg } = await emitted(nodeNamedOptions);
+		const diagnostics = await typeProbe(
+			pkg,
+			[
+				"import { buildBase, buildComma, buildIdentifier, buildInner, buildOuter } from './factories.ts';",
+				'const config = { name: buildIdentifier("x"), options: buildIdentifier("y") };',
+				'const innerOpts = { innerComma: buildComma };',
+				'export const withOptions = buildOuter(config, innerOpts);'
+			].join('\n')
+		);
+		expect(diagnostics.map((d) => d.head)).toEqual([]);
+	}, 300_000);
+});
