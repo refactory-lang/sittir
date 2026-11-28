@@ -1541,11 +1541,21 @@ function refusingSlots(
 interface OverloadParams {
 	readonly params: string;
 	readonly optionsParam?: true;
+	readonly valueForm?: true;
 }
 
-function publicParams(surface: { readonly params: string; readonly generic?: RefusingParams; readonly optionsParam?: true }): RefusingParams {
+function publicParams(surface: {
+	readonly params: string;
+	readonly generic?: RefusingParams;
+	readonly optionsParam?: true;
+	readonly param?: FactoryParam;
+}): RefusingParams {
 	const declared = surface.generic ?? plainParams(surface.params);
-	return surface.optionsParam === true ? { ...declared, optionsParam: true } : declared;
+	return {
+		...declared,
+		...(surface.optionsParam === true ? { optionsParam: true as const } : {}),
+		...(surface.param?.label === 'value' ? { valueForm: true as const } : {})
+	};
 }
 
 function declarationOf(declared: RefusingParams): RefusingParams {
@@ -1895,7 +1905,7 @@ function forwardedConstruction(
 	const chainedSurface = constructorSurface(target, nodeMap, kindEntries);
 	const targetParams = targetSurface?.params;
 	const trailingFor = (entry: OverloadParams): string | undefined =>
-		trailingOptions === undefined || entry.optionsParam === true || (forwardedOptions !== undefined && entry.params.startsWith('value: '))
+		trailingOptions === undefined || entry.optionsParam === true || (forwardedOptions !== undefined && entry.valueForm === true)
 			? undefined
 			: trailingOptions;
 	const surfaceOverloads = (surfaceOf: typeof targetSurface, trailing?: (entry: OverloadParams) => string | undefined): readonly string[] | undefined =>
@@ -2041,7 +2051,8 @@ export function constructorSurface(
 						}),
 				looseParams: relax(surface.looseParams),
 				args: surface.args,
-				argOptional: optionalized
+				argOptional: optionalized,
+				...(surface.optionsParam === true ? { optionsParam: true as const } : {})
 			};
 		}
 		case 'keyword':

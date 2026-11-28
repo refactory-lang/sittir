@@ -1414,6 +1414,7 @@ export interface RefusingParams {
 	readonly typeParams: string;
 	readonly params: string;
 	readonly optionsParam?: true;
+	readonly valueForm?: true;
 	readonly seat?: { readonly generic: SeatGeneric; readonly declared: string; readonly signed: boolean; readonly numeric?: string; readonly branch?: string };
 }
 
@@ -1456,20 +1457,23 @@ export function withTrailingParam(refusing: RefusingParams, trailing: string): R
 	};
 }
 
-function optionsFlagOf(refusing: RefusingParams): { readonly optionsParam?: true } {
-	return refusing.optionsParam === true ? { optionsParam: true } : {};
+function carriedFlagsOf(refusing: RefusingParams): { readonly optionsParam?: true; readonly valueForm?: true } {
+	return {
+		...(refusing.optionsParam === true ? { optionsParam: true as const } : {}),
+		...(refusing.valueForm === true ? { valueForm: true as const } : {})
+	};
 }
 
 export function optionalRefusing(refusing: RefusingParams): RefusingParams {
 	const required = REQUIRED_REFUSING.exec(refusing.params);
 	if (required === null) {
 		const params = refusing.params.replace(/^(\w+): /, '$1?: ');
-		return params === refusing.params ? refusing : { typeParams: refusing.typeParams, params, ...optionsFlagOf(refusing) };
+		return params === refusing.params ? refusing : { typeParams: refusing.typeParams, params, ...carriedFlagsOf(refusing) };
 	}
 	const params = `...${required[1]}: [${required[1]}?: ${required[2]}${required[4]}] & ${required[3]}`;
 	return refusing.seat?.generic === 'ConfigSeat' && required[4] === ''
-		? { typeParams: refusing.typeParams, params, seat: { ...refusing.seat, generic: 'OptionalConfigSeat' }, ...optionsFlagOf(refusing) }
-		: { typeParams: refusing.typeParams, params, ...optionsFlagOf(refusing) };
+		? { typeParams: refusing.typeParams, params, seat: { ...refusing.seat, generic: 'OptionalConfigSeat' }, ...carriedFlagsOf(refusing) }
+		: { typeParams: refusing.typeParams, params, ...carriedFlagsOf(refusing) };
 }
 
 export function declaredOverload(head: string, refusing: RefusingParams, returnType: string): string {

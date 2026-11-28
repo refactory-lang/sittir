@@ -452,3 +452,25 @@ describe('an options-only overload on a zero-argument target leaves every emitte
 		expect(diagnostics.map((d) => d.head)).toEqual([]);
 	}, 300_000);
 });
+
+describe('a forwarder over a multi-field child keeps a single options parameter', () => {
+	it('rejects a third argument after the config and the options bag', async () => {
+		const { pkg } = await emitted(oneLevel);
+		const diagnostics = await typeProbe(
+			pkg,
+			[
+				"import { buildComma, buildIdentifier, buildOuter } from './factories.ts';",
+				'const config = { name: buildIdentifier("x") };',
+				'const innerOpts = { innerComma: buildComma };',
+				'export const withOptions = buildOuter(config, innerOpts);',
+				'// @ts-expect-error a third argument is not an options bag',
+				'export const extra = buildOuter(config, undefined, innerOpts);',
+				"import type * as T from './types-internal.ts';",
+				'const twoArgs: T.Outer.BuildArgs = [config, innerOpts];',
+				'// @ts-expect-error a built-args tuple takes no third argument',
+				'const threeArgs: T.Outer.BuildArgs = [config, undefined, innerOpts];'
+			].join('\n')
+		);
+		expect(diagnostics.map((d) => d.head)).toEqual([]);
+	}, 300_000);
+});
