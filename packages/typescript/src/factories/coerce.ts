@@ -4865,12 +4865,32 @@ export function coerceToClassStaticBlock(
 		throw new TypeError('ClassStaticBlock: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock))
 		return input as unknown as ReturnType<typeof F.buildClassStaticBlock>;
+	const _nestedChild = configFieldOr(input, 'body', () => input, TSKindId.ClassStaticBlock);
+	const _ownOptions = (options ?? {}) as Record<string, unknown>;
+	const _nestedOptions: Record<string, unknown> = {};
+	for (const _key of ['terminator']) {
+		const _nested =
+			_nestedChild !== undefined &&
+			_nestedChild !== null &&
+			typeof _nestedChild === 'object' &&
+			!isNodeValue(_nestedChild)
+				? (_nestedChild as Record<string, unknown>)[_key]
+				: undefined;
+		if (_nested === undefined) continue;
+		if (_ownOptions[_key] !== undefined)
+			throw new TypeError(`ClassStaticBlock: ${_key} given twice, in the options and in the nested body config`);
+		_nestedOptions[_key] = _nested;
+	}
+	const _forwardedOptions =
+		Object.keys(_nestedOptions).length === 0 && options === undefined
+			? undefined
+			: { ..._nestedOptions, ..._ownOptions };
 	return F.buildClassStaticBlock(
 		_resolveOneBranch<T.StatementBlock>(
 			configFieldOr(input, 'body', () => input, TSKindId.ClassStaticBlock),
 			'statement_block'
 		) ?? F.buildStatementBlock(),
-		options
+		_forwardedOptions
 	);
 }
 
@@ -10287,6 +10307,24 @@ export function coerceToFormalParametersSetAccessorSignature(
 	if (isNodeOfKind(input, TSKindId.FormalParametersSetAccessorSignature))
 		return input as unknown as ReturnType<typeof F.buildFormalParametersSetAccessorSignature>;
 	const _child = configFieldOr(input, 'elements', () => input, TSKindId.FormalParametersSetAccessorSignature);
+	const _ownOptions = (options[0] ?? {}) as Record<string, unknown>;
+	const _nestedOptions: Record<string, unknown> = {};
+	for (const _key of ['trailingComma']) {
+		const _nested =
+			_child !== undefined && _child !== null && typeof _child === 'object' && !isNodeValue(_child)
+				? (_child as Record<string, unknown>)[_key]
+				: undefined;
+		if (_nested === undefined) continue;
+		if (_ownOptions[_key] !== undefined)
+			throw new TypeError(
+				`FormalParametersSetAccessorSignature: ${_key} given twice, in the options and in the nested elements config`
+			);
+		_nestedOptions[_key] = _nested;
+	}
+	const _forwardedOptions =
+		Object.keys(_nestedOptions).length === 0 && options[0] === undefined
+			? undefined
+			: { ..._nestedOptions, ..._ownOptions };
 	if (
 		_child !== undefined &&
 		isNodeOfKind(_child, TSKindId.FormalParametersElementsSetAccessorSignature) &&
@@ -10298,7 +10336,7 @@ export function coerceToFormalParametersSetAccessorSignature(
 	return F.buildFormalParametersSetAccessorSignature(
 		coerceToFormalParametersElementsSetAccessorSignature(
 			_child as T.FormalParametersElementsSetAccessorSignature.Loose,
-			...options
+			_forwardedOptions as T.FormalParametersElementsSetAccessorSignature.Options | undefined
 		)
 	);
 }

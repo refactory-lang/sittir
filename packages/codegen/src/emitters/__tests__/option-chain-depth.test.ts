@@ -310,10 +310,11 @@ describe('a loose input that forwards options to an optional child', () => {
 			'F',
 			'coerceToInner',
 			'isNodeOfKind',
+			'isNodeValue',
 			'configFieldOr',
 			'TSKindId',
 			`${emittedFunction(from, 'coerceToOuter')}\nreturn coerceToOuter;`
-		)(F, coerceToInner, isNodeOfKind, configFieldOr, kinds) as (...a: unknown[]) => unknown;
+		)(F, coerceToInner, isNodeOfKind, isNodeValue, configFieldOr, kinds) as (...a: unknown[]) => unknown;
 		return { result: coerceToOuter(...args), forwarded };
 	}
 

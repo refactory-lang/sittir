@@ -1,4 +1,5 @@
 import { findOwnKindEntry } from '../dsl/symbol-table.ts';
+import { forwardedConstructorTarget } from './factories.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -155,6 +156,20 @@ function buildKindInterner(
 }
 
 const RAW_IMPORT = `import * as RawBuilders from './raw.js';`;
+
+function nestedOptionsMerge(typeName: string, field: string, keys: readonly string[], child: string, ownBag: string): string[] {
+	return [
+		`  const _ownOptions = (${ownBag} ?? {}) as Record<string, unknown>;`,
+		`  const _nestedOptions: Record<string, unknown> = {};`,
+		`  for (const _key of [${keys.join(', ')}]) {`,
+		`    const _nested = ${child} !== undefined && ${child} !== null && typeof ${child} === 'object' && !isNodeValue(${child}) ? (${child} as Record<string, unknown>)[_key] : undefined;`,
+		`    if (_nested === undefined) continue;`,
+		`    if (_ownOptions[_key] !== undefined) throw new TypeError(\`${typeName}: \${_key} given twice, in the options and in the nested ${field} config\`);`,
+		`    _nestedOptions[_key] = _nested;`,
+		`  }`,
+		`  const _forwardedOptions = Object.keys(_nestedOptions).length === 0 && ${ownBag} === undefined ? undefined : { ..._nestedOptions, ..._ownOptions };`
+	];
+}
 
 function emptyOptionalListTest(value: string): string {
 	return `Array.isArray(${value}) && ${value}.length === 0`;
@@ -600,9 +615,16 @@ function emitBranchFrom(
 				if (!isRequired(soleField)) {
 					body.push(`  if (_child === undefined && options[0] !== undefined) throw new TypeError('${typeName}: options were given with no ${soleField.propertyName}; they belong to the node that ${soleField.propertyName} builds');`);
 				}
+				const forwardedKeys = registeredSlots(forwardedTarget).map((slot) => JSON.stringify(slot.propertyName));
+				if (forwardedKeys.length > 0) body.push(...nestedOptionsMerge(typeName, soleField.propertyName, forwardedKeys, '_child', 'options[0]'));
 				body.push(`  if (_child !== undefined && isNodeOfKind(_child, ${kindDiscriminantCheck(forwardedTarget.kind, kindEntries, nodeMap)}) && options[0] !== undefined) throw new TypeError('${typeName}: a built node carries its own options; pass them when the node is built');`);
 			}
-			const forwardedChild = forwardedTarget === undefined ? '' : `coerceTo${forwardedTarget.typeName}((_child) as T.${forwardedTarget.typeName}.Loose, ...options)`;
+			const forwardedChild =
+				forwardedTarget === undefined
+					? ''
+					: registeredSlots(forwardedTarget).length === 0
+						? `coerceTo${forwardedTarget.typeName}((_child) as T.${forwardedTarget.typeName}.Loose, ...options)`
+						: `coerceTo${forwardedTarget.typeName}((_child) as T.${forwardedTarget.typeName}.Loose, _forwardedOptions as T.${forwardedTarget.typeName}.Options | undefined)`;
 			const resolved =
 				forwardedTarget === undefined
 					? resolveFieldCall(numeric ? '_value' : inputExpr, soleField, isMultiple(soleField), nodeMap, intern, true, undefined, kindEntries)
@@ -612,7 +634,12 @@ function emitBranchFrom(
 			const call = soleShape === undefined ? resolved : `(${numberInputTest(soleShape, '_value')} ? _value : ${resolved})`;
 			const directDefault = hoistedSlotDefault(soleField, nodeMap, kindEntries);
 			const guardedCall = directDefault ? `${call} ?? ${directDefault}` : call;
-			body.push(`  return ${factory}(${guardedCall}${callOptions})${spelledType === undefined ? '' : ` as ${spelledType}`};`);
+			const spelledChild = spellingType !== undefined && spelled.length === 0 ? forwardedConstructorTarget(node, nodeMap, kindEntries) : null;
+			const spelledChildNode = spelledChild === null ? undefined : nodeMap.nodes.get(spelledChild);
+			const spelledKeys = spelledChildNode === undefined ? [] : registeredSlots(spelledChildNode).map((slot) => JSON.stringify(slot.propertyName));
+			const returnOptions = spelledKeys.length === 0 ? callOptions : ', _forwardedOptions';
+			if (spelledKeys.length > 0) body.push(`  const _nestedChild = ${inputExpr};`, ...nestedOptionsMerge(typeName, soleField.propertyName, spelledKeys, '_nestedChild', 'options'));
+			body.push(`  return ${factory}(${guardedCall}${returnOptions})${spelledType === undefined ? '' : ` as ${spelledType}`};`);
 		} else {
 			const pinnedByDefault = new Set(refineDefaultOf(nodeMap, node.kind)?.pinnedProperties);
 			const entryOf = (f: AssembledNonterminal): string => {
