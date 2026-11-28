@@ -298,7 +298,7 @@ pub fn render_entry_at<G: RecordGrammar>(grammar: G, built: &super::BuiltChunks,
 ///
 /// `RenderError::Record` for an address naming no record, else what the
 /// record's render refuses.
-pub fn render_read_at<G: RecordGrammar>(grammar: G, built: &super::BuiltChunks, at: Address, store: &TriviaStore<G::Trivia>, ctx: &RenderContext<'_>, w: &mut dyn RenderSink) -> RenderResult {
+pub fn render_arena_at<G: RecordGrammar>(grammar: G, built: &super::BuiltChunks, at: Address, store: &TriviaStore<G::Trivia>, ctx: &RenderContext<'_>, w: &mut dyn RenderSink) -> RenderResult {
     G::render_entry(grammar, root_at::<G>(built, at, ChangedEdges::default())?, Some(built), built, store, ctx, w)
 }
 

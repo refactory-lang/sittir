@@ -655,7 +655,7 @@ impl BuiltChunks {
                 } else {
                     let (side, _) = SideRecord::read_facts(self, at)?;
                     if let Some(source) = side.source {
-                        if let Some(read) = super::source::Source::read_side_of(self, Address(source))? {
+                        if let Some(read) = super::source::Source::source_side_of(self, Address(source))? {
                             self.drop_count(Held::Side(read), walk)?;
                         }
                         self.drop_cell(Address(source), walk)?;

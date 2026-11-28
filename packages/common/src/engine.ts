@@ -215,21 +215,21 @@ export interface NativeEngineLike<TNode = unknown> {
 	/** Chunk `chunk` of the built arena, which a read wrote, over its native memory with no copy, with its meta: `data` for a chunk of its records, `bytes` for a chunk of its sources; null for a chunk no read wrote. Present when the addon carries the record codec. */
 	readWords?(chunk: number): { data: WritableWords; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | null;
 	/** `renderAt` for the node a read left in the built arena that the key `node` names, from the arena alone. Present when the addon carries the record codec. */
-	readRenderAt?(node: number, leading: boolean, trailing: boolean, options?: object, templates?: boolean): string;
+	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options?: object, templates?: boolean): string;
 	/** `descendants` for a node a read left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`. Present when the addon carries the record codec. */
-	readDescendants?: NativeEngineLike['descendants'];
+	arenaDescendants?: NativeEngineLike['descendants'];
 	/** `planHolds` for nodes a read left records of in the built arena, named as `{ $node, $site? }`. Present when the addon carries the record codec. */
-	readPlanHolds?: NativeEngineLike['planHolds'];
+	arenaPlanHolds?: NativeEngineLike['planHolds'];
 	/** `snapshotLayouts` for the node a read left in the built arena that the key `node` names, each pair's node by its key. Present when the addon carries the record codec. */
-	readSnapshotLayouts?(node: number, holderByte?: number): [number, object][];
+	arenaSnapshotLayouts?(node: number, holderByte?: number): [number, object][];
 	/** The bytes in its source of the unit the key `node` names, a site of a record a read left in the built arena. Present when the addon carries the record codec. */
 	readUnitSpan?(node: number): ByteSpan;
 	/** `slotLayouts` for the node a read left in the built arena that the key `node` names. Present when the addon carries the record codec. */
-	readSlotLayouts?(node: number): SlotLayoutWire[];
+	arenaSlotLayouts?(node: number): SlotLayoutWire[];
 	/** `slotSeparator` for the node a read left in the built arena that the key `node` names. Present when the addon carries the record codec. */
-	readSlotSeparator?(node: number): number | null;
+	arenaSlotSeparator?(node: number): number | null;
 	/** `isEmpty` for the node a read left in the built arena that the key `node` names. Present when the addon carries the record codec. */
-	readIsEmpty?(node: number): boolean;
+	arenaIsEmpty?(node: number): boolean;
 	/** The bytes the built arena's chunks take, and of them its counts'. Present when the addon carries the record codec. */
 	builtMemory?(): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
@@ -288,7 +288,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	 *
 	 * @throws when the engine is disposed, or no read's record holds `node`.
 	 */
-	readStoredLayout?(node: number): StoredLayout;
+	arenaStoredLayout?(node: number): StoredLayout;
 	descendants(
 		from: string,
 		kinds: number[] | undefined | null,
@@ -342,7 +342,7 @@ const TREE_FUNCTIONS = [
 
 const ENGINE_FUNCTIONS = [
 	'backerParity',
-	'readStoredLayout',
+	'arenaStoredLayout',
 	'render',
 	'renderAt',
 	'renderToFile',
@@ -355,14 +355,14 @@ const ENGINE_FUNCTIONS = [
 	'builtBump',
 	'parseRecords',
 	'readWords',
-	'readRenderAt',
-	'readDescendants',
-	'readPlanHolds',
-	'readSnapshotLayouts',
+	'arenaRenderAt',
+	'arenaDescendants',
+	'arenaPlanHolds',
+	'arenaSnapshotLayouts',
 	'readUnitSpan',
-	'readSlotLayouts',
-	'readSlotSeparator',
-	'readIsEmpty',
+	'arenaSlotLayouts',
+	'arenaSlotSeparator',
+	'arenaIsEmpty',
 	'builtMemory'
 ] as const satisfies readonly (keyof NativeEngineLike)[];
 
@@ -676,10 +676,10 @@ export function createNativeEngine<
 		const writeText: TextWriter = (path, text, create) => engine.writeText(path, text, create);
 
 		function readRendered(node: object, named: NodeCoordinate, options: object | undefined, templates: boolean): string {
-			const { readRenderAt } = engine;
-			if (readRenderAt === undefined) throw new Error(ARENA_FEATURE_REFUSED);
+			const { arenaRenderAt } = engine;
+			if (arenaRenderAt === undefined) throw new Error(ARENA_FEATURE_REFUSED);
 			const changed = rootEdges(node);
-			return readRenderAt.call(engine, coordinateIndex(named, treeOf(node)?.built?.format.nodeId), changed.leading, changed.trailing, options, templates);
+			return arenaRenderAt.call(engine, coordinateIndex(named, treeOf(node)?.built?.format.nodeId), changed.leading, changed.trailing, options, templates);
 		}
 
 		function renderTemplates(node: AnyUntypedNode): string {
@@ -804,7 +804,7 @@ export function nativeBuiltRecords(native: object): BuiltRecords | undefined {
 }
 
 function builtRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): BuiltRecords {
-	const { builtWords, builtBytes, holdSaturated, releaseBuilt, crossReleases, parseRecords, readWords, readDescendants, readPlanHolds, readSnapshotLayouts, readUnitSpan, readSlotLayouts, readSlotSeparator, readIsEmpty } = engine;
+	const { builtWords, builtBytes, holdSaturated, releaseBuilt, crossReleases, parseRecords, readWords, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
 	if (
 		holdSaturated === undefined ||
 		releaseBuilt === undefined ||
@@ -813,13 +813,13 @@ function builtRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		builtBytes === undefined ||
 		parseRecords === undefined ||
 		readWords === undefined ||
-		readDescendants === undefined ||
-		readPlanHolds === undefined ||
-		readSnapshotLayouts === undefined ||
+		arenaDescendants === undefined ||
+		arenaPlanHolds === undefined ||
+		arenaSnapshotLayouts === undefined ||
 		readUnitSpan === undefined ||
-		readSlotLayouts === undefined ||
-		readSlotSeparator === undefined ||
-		readIsEmpty === undefined
+		arenaSlotLayouts === undefined ||
+		arenaSlotSeparator === undefined ||
+		arenaIsEmpty === undefined
 	)
 		throw new Error(ARENA_FEATURE_REFUSED);
 	return {
@@ -833,12 +833,12 @@ function builtRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		cross: () => crossReleases.call(engine),
 		read: (chunk) => readWords.call(engine, chunk) ?? undefined,
 		parse: (source, options) => JSON.parse(parseRecords.call(engine, source, options)) as ParsedRecords,
-		query: queryOver(readDescendants.bind(engine), readPlanHolds.bind(engine)),
+		query: queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)),
 		unitSpan: (node) => readUnitSpan.call(engine, node),
-		snapshotLayouts: (node, holderByte) => readSnapshotLayouts.call(engine, node, holderByte),
-		slotLayouts: (node) => readSlotLayouts.call(engine, node),
-		slotSeparator: (node) => readSlotSeparator.call(engine, node) ?? undefined,
-		isEmpty: (node) => readIsEmpty.call(engine, node)
+		snapshotLayouts: (node, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte),
+		slotLayouts: (node) => arenaSlotLayouts.call(engine, node),
+		slotSeparator: (node) => arenaSlotSeparator.call(engine, node) ?? undefined,
+		isEmpty: (node) => arenaIsEmpty.call(engine, node)
 	};
 }
 

@@ -1091,7 +1091,7 @@ export class BuiltArena {
 		if (side === 'inner' && !this.tree.isEmpty!(node)) throw new Error(NOT_EMPTY);
 		const offset = this.#sideOffset(key, node, site, side);
 		const cells = this.#keptEntries(entries).map((entry) => entry.cell);
-		const read = this.#readSideOf(source);
+		const read = this.#sourceSide(source);
 		const start = wordOf(read, this.format);
 		const list = this.#chunk(read, 2)[start + 1]!;
 		const code = this.format.sideCodes[side];
@@ -1409,7 +1409,7 @@ export class BuiltArena {
 
 	/** The entries of the list of replaced ranges of the read whose source entry is `source`: each the record its node is kept in, its site packed (`keyName`), its side's code and its row's list cell. */
 	#replacedOf(source: number): ReplacedRange[] {
-		const read = this.#readSideOf(source);
+		const read = this.#sourceSide(source);
 		if (read === 0) return [];
 		const head = this.words(read, 2);
 		const start = wordOf(read, this.format);
@@ -1428,10 +1428,10 @@ export class BuiltArena {
 	}
 
 	/** The address of the side record of the read whose source entry is `source`, 0 for none. */
-	#readSideOf(source: number): number {
+	#sourceSide(source: number): number {
 		const bytes = this.#readBytes(chunkOf(source, this.format));
 		if (bytes === undefined || bytes.length === 0) throw new Error(releasedRecord(source));
-		return byteWord(bytes, wordOf(source, this.format) + this.format.sourceEntry.readSideByte);
+		return byteWord(bytes, wordOf(source, this.format) + this.format.sourceEntry.sideByte);
 	}
 
 	/** `entry` of a side of a node of the read whose source entry is `source`, as its parse placed it: a record that read left for a node that renders as its source, no entry of `replaced` replacing its inner side, as that node's coordinate, an `ERROR` as its kind and source text; any other entry as it is. */

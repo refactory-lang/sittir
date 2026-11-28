@@ -593,7 +593,7 @@ What a parsed node's `$query` runs: the query facet its engine makes for it. It 
 
 ### `packages/common/src/utils.ts::rebuilt`
 
-What every `$with` setter runs its rebuild through. It runs the rebuild inside the node's own engine (or plainly, when the node has none), stamps the node the rebuild returns as rebuilt (`markRebuilt`), and hands it what it keeps of the source node: that a read produced it (`carryRead`), its source identity (`carryPlace`), through which the sides it does not hold are its source's (`sideOf`; the render fills them from the table through `$_layout.sides`), and the sides a write gave the source itself (`writtenSides`), written on the rebuilt node where its sides are held (`writeTrivia`), and the unit sides it holds, realigned to the new slots (`carryUnitSides`). It resolves the source's built record (`builtRefOf`) and its source identity (`placeOf`) once each and hands them to the steps that take them; `sideRead` resolves the identity once more for the reads of the source's sides. It gives each fresh node the rebuild minted in a slot the source node held the same (`carryRebuiltSlots`). Inner comments can only travel to a node that is still empty: once the rebuild gives the node a child, a comment would sit beside it, so the call throws and names the kind. Inner layout alone (whitespace and depth members, which cross as bare kinds) spelled the inside of the empty node, so a node that gains a child takes an empty inner side in its place: `{\n}` takes its first statement as `{}` does. A rebuild inside an engine returns through the handle's `settle`, so a `'runtime'` engine checks the edited node's structure, read node or built.
+What every `$with` setter runs its rebuild through. It runs the rebuild inside the node's own engine (or plainly, when the node has none), stamps the node the rebuild returns as rebuilt (`markRebuilt`), and hands it what it keeps of the source node: that a read produced it (`carryRead`), its source identity (`carryPlace`), through which the sides it does not hold are its source's (`sideOf`; the render fills them from the table through `$_layout.sides`), and the sides a write gave the source itself (`writtenSides`), written on the rebuilt node where its sides are held (`writeTrivia`), and the unit sides it holds, realigned to the new slots (`carryUnitSides`). It resolves the source's built record (`builtRefOf`) and its source identity (`placeOf`) once each and hands them to the steps that take them; `sideEntries` resolves the identity once more for the reads of the source's sides. It gives each fresh node the rebuild minted in a slot the source node held the same (`carryRebuiltSlots`). Inner comments can only travel to a node that is still empty: once the rebuild gives the node a child, a comment would sit beside it, so the call throws and names the kind. Inner layout alone (whitespace and depth members, which cross as bare kinds) spelled the inside of the empty node, so a node that gains a child takes an empty inner side in its place: `{\n}` takes its first statement as `{}` does. A rebuild inside an engine returns through the handle's `settle`, so a `'runtime'` engine checks the edited node's structure, read node or built.
 
 ### `packages/common/src/utils.ts::triviaSide`
 
@@ -763,7 +763,7 @@ A trivia entry as a reader of trivia gets it: a coordinate entry read and wrappe
 
 ### `packages/common/src/utils.ts::hydratedEntries`
 
-A trivia side as its reader gets it, each entry through `hydrateTriviaEntry` on the tree whose table answered the side (`sideRead`). A written entry is stored as detached data, which the render reads; the reader gets it as its kind's node, the same surface a read entry has, so `toJSON` and every other reader meet one shape. A side a node holds as its own data, with no coordinate in it, is read back as the same array, its entries given the method `$text()` in place.
+A trivia side as its reader gets it, each entry through `hydrateTriviaEntry` on the tree whose table answered the side (`sideEntries`). A written entry is stored as detached data, which the render reads; the reader gets it as its kind's node, the same surface a read entry has, so `toJSON` and every other reader meet one shape. A side a node holds as its own data, with no coordinate in it, is read back as the same array, its entries given the method `$text()` in place.
 
 ### `packages/common/src/read.ts::INDEX_RANGE`
 
@@ -885,7 +885,7 @@ Whether a node stores nothing that owns sides in the slots `region` names, or in
 
 ### `packages/common/src/node-data.ts::sideOf`
 
-The entries of one side of a node, the one source of a node's sides for the `$trivia` surface, the crossing and the tools: the entries of `sideRead`, which decides per side where it lives. A parsed node's side is its live tree's trivia table's at its own index (`tableAt`): the entries a write gave it, else the ones the table assigns it. A built record's side is the one a write gave it in its arena's table (`tableAt`), an object node's the one it stores; either way, a node that holds none of that side has the side of the node it was rebuilt from (`placeOf`), while that tree lives. A table answers `undefined` for a side no write gave a built record, which is what lets it fall through. An alias envelope and its content are one parser node, and the envelope holds that node's sides: the content (`envelopeKindOf`) reads none from the table, so every reader meets a comment there once.
+The entries of one side of a node, the one source of a node's sides for the `$trivia` surface, the crossing and the tools: the entries of `sideEntries`, which decides per side where it lives. A parsed node's side is its live tree's trivia table's at its own index (`tableAt`): the entries a write gave it, else the ones the table assigns it. A built record's side is the one a write gave it in its arena's table (`tableAt`), an object node's the one it stores; either way, a node that holds none of that side has the side of the node it was rebuilt from (`placeOf`), while that tree lives. A table answers `undefined` for a side no write gave a built record, which is what lets it fall through. An alias envelope and its content are one parser node, and the envelope holds that node's sides: the content (`envelopeKindOf`) reads none from the table, so every reader meets a comment there once.
 
 ### `packages/common/src/node-data.ts::sidesOf`
 
@@ -933,9 +933,9 @@ The sides a write gave a node itself, which a rebuild of it carries (`rebuilt`):
 
 ### `packages/common/src/node-data.ts::envelopeKindOf`
 
-The display id of the alias envelope whose content a node is, read from the same parser node, else `undefined`. The reader stamps a coordinate with the grammar id, except at an alias envelope, where it stamps the display id; the envelope and its content are wrapped from that one coordinate, so the content is the node whose stamp (its own coordinate's, or the one an edit carried forward, `placeOf`) differs from its own kind. Over the corpora this matches "shares its holder's tree handle" exactly. The contract: an alias content's comments belong to its envelope. `sideRead` reads the content nothing from a table, whose entries for that parser node are the envelope's (a content an edit rebuilt still reads the sides it holds as its own data), and a `$trivia` write through the content lands on the one parser node, which the envelope reads once and every writer (JSON, render) writes once. `isAliasContent` asks this of a holder's child.
+The display id of the alias envelope whose content a node is, read from the same parser node, else `undefined`. The reader stamps a coordinate with the grammar id, except at an alias envelope, where it stamps the display id; the envelope and its content are wrapped from that one coordinate, so the content is the node whose stamp (its own coordinate's, or the one an edit carried forward, `placeOf`) differs from its own kind. Over the corpora this matches "shares its holder's tree handle" exactly. The contract: an alias content's comments belong to its envelope. `sideEntries` reads the content nothing from a table, whose entries for that parser node are the envelope's (a content an edit rebuilt still reads the sides it holds as its own data), and a `$trivia` write through the content lands on the one parser node, which the envelope reads once and every writer (JSON, render) writes once. `isAliasContent` asks this of a holder's child.
 
-### `packages/common/src/node-data.ts::sideRead`
+### `packages/common/src/node-data.ts::sideEntries`
 
 One side of a node and the tree whose trivia table holds it, decided per side, the one source `sideOf` and the `$trivia` reader share: its live table at its own index (a parsed node's, or a built record's once a write gave it that side), else the side the node holds as its own data (no tree), else the table of the node it was rebuilt from (`placeOf`) while that tree lives. So a rebuilt node that wrote one side and inherits the other reads each from where it lives, and the reader hydrates each through its own tree. An alias envelope's content (`envelopeKindOf`) reads nothing from either table, since that parser node's entries are its envelope's; a side it holds as its own data, after an edit rebuilt it, is still read.
 
@@ -1161,23 +1161,23 @@ Bound as `BuiltRecords.parse`, which `BuiltArena.parse` calls; the native hydrat
 
 Bound as `BuiltRecords.read`. Both views, the words (or, for a chunk of a read's sources, the bytes) and the meta, are over native memory, so the arena holds one pair per chunk and never copies a read's words, sources or counts. Why one view stays good for the chunk's life, later writes included, is stated on the addon's `read_words`. The addon holds the meta's buffer weakly, as it holds a builder's chunk's, so freeing the chunk detaches it.
 
-### `packages/common/src/engine.ts::NativeEngineLike::readRenderAt`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaRenderAt`
 
 Renders a read node with no tree and no built parent. Only the native hydration profile calls it; the engine renders read records through `renderBuilt`, which also renders them inside a built parent.
 
-### `packages/common/src/engine.ts::NativeEngineLike::readSnapshotLayouts`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaSnapshotLayouts`
 
 Bound as `BuiltRecords.snapshotLayouts`, so a snapshot of a read node finds its stored layouts with no tree.
 
-### `packages/common/src/engine.ts::NativeEngineLike::readSlotLayouts`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaSlotLayouts`
 
 Bound as `BuiltRecords.slotLayouts`: a read node's stored slot layouts, with no tree.
 
-### `packages/common/src/engine.ts::NativeEngineLike::readSlotSeparator`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaSlotSeparator`
 
 Bound as `BuiltRecords.slotSeparator`, null mapped to `undefined`: the separator a read list's source spelled.
 
-### `packages/common/src/engine.ts::NativeEngineLike::readIsEmpty`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaIsEmpty`
 
 Bound as `BuiltRecords.isEmpty`: whether a read node spans nothing but trivia.
 
@@ -1377,9 +1377,9 @@ Records how an engine stores its nodes, for the live engine and its identity ali
 
 What a built node names: its arena, its record's address, and a leaf's interned text; `undefined` for any other value, a copy of a built node included. The map lives in a module that imports nothing at run time, so the arena (`adoptBuilt`) and the node data that finds a built record's trivia table (`tableAt`) share it without importing each other.
 
-### `packages/common/src/node-data.ts::SideRead`
+### `packages/common/src/node-data.ts::SideEntries`
 
-One side of a node (its leading, trailing or inner comments) and the tree whose trivia table holds it. `tree` is `undefined` when the node holds the side as its own data. `sideRead` returns it, so each side is read from the place it lives rather than from one choice made per node: a rebuilt node that wrote one side and inherited the other reads each one from its own source.
+One side of a node (its leading, trailing or inner comments) and the tree whose trivia table holds it. `tree` is `undefined` when the node holds the side as its own data. `sideEntries` returns it, so each side is read from the place it lives rather than from one choice made per node: a rebuilt node that wrote one side and inherited the other reads each one from its own source.
 
 ### `packages/common/src/utils.ts::OwnerView`
 

@@ -108,6 +108,60 @@ export declare class SittirEngine {
 export declare const ARENA_CHUNK_SHIFT: number
 
 /**
+ * r" `descendants` for a node a read left records of in the built
+ * r" arena: `from` names it past the call (JSON, see
+ * r" `query::NamedAddress`), and the batch names each node it
+ * r" finds and its start the same way (`query::NamedBatch`), as
+ * r" JSON `{ items, resume, origin }`. Refuses an engine already
+ * r" disposed, a name no read's record holds, and a plan whose
+ * r" pattern the native matcher cannot compile.
+ */
+export declare function arenaDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null, depth?: number | undefined | null): string
+
+/** r" `isEmpty` for the node a read left that the key `node` names. */
+export declare function arenaIsEmpty(engine: object, node: number): boolean
+
+/**
+ * r" `planHolds` for nodes a read left records of in the built
+ * r" arena: `addresses` (a JSON array of `query::NamedAddress`,
+ * r" all of one source) names each past the call. Refuses an
+ * r" engine already disposed, a name no read's record holds, and
+ * r" a plan whose pattern the native matcher cannot compile.
+ */
+export declare function arenaPlanHolds(engine: object, addresses: string, plan: string): Array<boolean>
+
+/**
+ * r" `renderAt` for the node a read left in the built arena that
+ * r" the key `node` names: rendered as a render root whose
+ * r" `leading` and `trailing` edges have no neighbour, under
+ * r" `options` over the engine's, from the arena alone; `templates` as `renderAt`.
+ * r" Refuses an engine already disposed, a number that is no key,
+ * r" a name no read's record holds, and a node whose render
+ * r" refuses.
+ */
+export declare function arenaRenderAt(engine: object, node: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null): string
+
+/** r" `slotLayouts` for the node a read left that the key `node` names. */
+export declare function arenaSlotLayouts(engine: object, node: number): import('@sittir/types').SlotLayoutWire[]
+
+/** r" `slotSeparator` for the node a read left that the key `node` names. */
+export declare function arenaSlotSeparator(engine: object, node: number): import('../src/types.ts').TSKindId | null
+
+/**
+ * r" `snapshotLayouts` for the node a read left that the key
+ * r" `node` names, as `[key, layout]` pairs in preorder, each
+ * r" node a record or a slot names by its key (`NodeId::key`). Refuses as
+ * r" `with_read_node` and as `snapshotLayouts`.
+ */
+export declare function arenaSnapshotLayouts(engine: object, node: number, holderByte?: number | undefined | null): [number, object][]
+
+/**
+ * r" `storedLayout` for the records of the source of the node a read
+ * r" left that the key `node` names: `{ slots }`. A diagnostic.
+ */
+export declare function arenaStoredLayout(engine: object, node: number): { slots: number }
+
+/**
  * r" Whether the records a read of `source` leaves answer its nodes
  * r" as the tree a parse of it gives does (`Engine::backer_parity`):
  * r" `{ nodes, differing, first? }`, `first` an index in the tree. The read's records stay in the engine's arena. A
@@ -400,60 +454,6 @@ export declare function planHolds(addresses: string, plan: string): Array<boolea
 export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | undefined | null): import('@sittir/types').WireNode
 
 /**
- * r" `descendants` for a node a read left records of in the built
- * r" arena: `from` names it past the call (JSON, see
- * r" `query::NamedAddress`), and the batch names each node it
- * r" finds and its start the same way (`query::NamedBatch`), as
- * r" JSON `{ items, resume, origin }`. Refuses an engine already
- * r" disposed, a name no read's record holds, and a plan whose
- * r" pattern the native matcher cannot compile.
- */
-export declare function readDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null, depth?: number | undefined | null): string
-
-/** r" `isEmpty` for the node a read left that the key `node` names. */
-export declare function readIsEmpty(engine: object, node: number): boolean
-
-/**
- * r" `planHolds` for nodes a read left records of in the built
- * r" arena: `addresses` (a JSON array of `query::NamedAddress`,
- * r" all of one source) names each past the call. Refuses an
- * r" engine already disposed, a name no read's record holds, and
- * r" a plan whose pattern the native matcher cannot compile.
- */
-export declare function readPlanHolds(engine: object, addresses: string, plan: string): Array<boolean>
-
-/**
- * r" `renderAt` for the node a read left in the built arena that
- * r" the key `node` names: rendered as a render root whose
- * r" `leading` and `trailing` edges have no neighbour, under
- * r" `options` over the engine's, from the arena alone; `templates` as `renderAt`.
- * r" Refuses an engine already disposed, a number that is no key,
- * r" a name no read's record holds, and a node whose render
- * r" refuses.
- */
-export declare function readRenderAt(engine: object, node: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null): string
-
-/** r" `slotLayouts` for the node a read left that the key `node` names. */
-export declare function readSlotLayouts(engine: object, node: number): import('@sittir/types').SlotLayoutWire[]
-
-/** r" `slotSeparator` for the node a read left that the key `node` names. */
-export declare function readSlotSeparator(engine: object, node: number): import('../src/types.ts').TSKindId | null
-
-/**
- * r" `snapshotLayouts` for the node a read left that the key
- * r" `node` names, as `[key, layout]` pairs in preorder, each
- * r" node a record or a slot names by its key (`NodeId::key`). Refuses as
- * r" `with_read_node` and as `snapshotLayouts`.
- */
-export declare function readSnapshotLayouts(engine: object, node: number, holderByte?: number | undefined | null): [number, object][]
-
-/**
- * r" `storedLayout` for the records of the source of the node a read
- * r" left that the key `node` names: `{ slots }`. A diagnostic.
- */
-export declare function readStoredLayout(engine: object, node: number): { slots: number }
-
-/**
  * r" The bytes of the unit the key `node` names, a site of a
  * r" record a read left, in that read's source, as `{ start, end }`.
  * r" Refuses an engine already disposed, a number that is no key,
@@ -688,7 +688,7 @@ export declare function snapshotLayouts(treeId: TreeId, index: NodeIndex, holder
  */
 export declare const SOURCE_HEAD_BYTES: number
 
-export declare const SOURCE_READ_SIDE_BYTE: number
+export declare const SOURCE_SIDE_BYTE: number
 
 /**
  * How much of its layout the live tree `treeId` stores apart from

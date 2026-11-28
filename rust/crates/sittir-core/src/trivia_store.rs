@@ -515,7 +515,7 @@ impl<T> TriviaStore<T> {
     #[cfg(feature = "arena")]
     pub fn list_of_source(&self, source: Address, arena: &dyn ArenaRead) -> Result<crate::arena::CellWord, ArenaError> {
         self.list_reads.fetch_add(1, Ordering::Relaxed);
-        Ok(crate::arena::read_replaced_list(arena, source)?.map_or(crate::arena::CellWord(0), |(_, list)| list))
+        Ok(crate::arena::replaced_list_of_source(arena, source)?.map_or(crate::arena::CellWord(0), |(_, list)| list))
     }
 
     /// `list_of` the record the node at `place` is kept in; the empty list

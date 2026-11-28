@@ -5,7 +5,7 @@
 //! zeroed bytes hold none; `read` is the address of the read's own side
 //! record, holding its spans and entry starts (`SideRecord::spans`,
 //! `SideRecord::starts`), 0 for none, which its read names once it has
-//! placed every side (`name_read_side`).
+//! placed every side (`name_source_side`).
 //! An entry names no record: a source's nodes are found from a record that
 //! names the entry.
 //! Small sources share a chunk the arena keeps open for them; a source too
@@ -17,7 +17,7 @@ use super::{Address, ArenaError, ArenaRead, BuiltChunk, BuiltChunks, ChunkMem, S
 /// The bytes of an entry's head, `[len][found][read]`, before its text.
 pub const HEAD_BYTES: u32 = 12;
 /// Where an entry's `read` word starts, in bytes from the entry.
-pub const READ_SIDE_BYTE: u32 = 8;
+pub const SIDE_BYTE: u32 = 8;
 const BREAKS_LF: u32 = 1 << 31;
 const WRITTEN: u32 = 1 << 30;
 
@@ -78,7 +78,7 @@ impl<'a> Source<'a> {
     /// # Errors
     ///
     /// As `read`.
-    pub fn read_side_of(arena: &dyn ArenaRead, at: Address) -> Result<Option<Address>, ArenaError> {
+    pub fn source_side_of(arena: &dyn ArenaRead, at: Address) -> Result<Option<Address>, ArenaError> {
         let chunk = arena.string_chunk(at.chunk()).ok_or(malformed("source chunk", at))?;
         let mut words = Words { bytes: chunk.get(at.word() as usize..).ok_or(malformed("source entry", at))?, at };
         let (_, found, read) = (words.word()?, words.word()?, words.word()?);
@@ -135,15 +135,15 @@ impl BuiltChunks {
     }
 
     /// Names the side record at `read` as the own side record of the read
-    /// whose source's entry is at `source` (`Source::read_side_of`).
+    /// whose source's entry is at `source` (`Source::source_side_of`).
     ///
     /// # Errors
     ///
     /// `ArenaError::Malformed` for an address no source entry is at.
-    pub fn name_read_side(&mut self, source: Address, read: Address) -> Result<(), ArenaError> {
+    pub fn name_source_side(&mut self, source: Address, read: Address) -> Result<(), ArenaError> {
         Source::read(self, source)?;
         let mem = self.bytes_mem(source.chunk()).ok_or(malformed("source chunk", source))?;
-        let byte = source.word() as usize + READ_SIDE_BYTE as usize;
+        let byte = source.word() as usize + SIDE_BYTE as usize;
         // SAFETY: as `write_source`.
         let out = unsafe { &mut mem.slice_mut()[byte..byte + 4] };
         out.copy_from_slice(&read.0.to_le_bytes());

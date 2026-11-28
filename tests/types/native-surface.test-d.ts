@@ -38,7 +38,7 @@ type ReadonlyArg<T> = T extends unknown[] ? Readonly<T> : T;
 type Accepting<F> = F extends (...args: infer A) => unknown ? (...args: { [I in keyof A]: ReadonlyArg<A[I]> }) => unknown : F;
 type Admits<Generated, Declaration> = Accepting<Generated> extends Taking<Declaration> ? true : false;
 type ReturnsExactly<Generated, Declaration, Kind = never> = Same<KindIdAsNumber<Ret<Generated>, Kind>, Ret<Declaration>>;
-type KindIdReturns = 'slotSeparator' | 'readSlotSeparator';
+type KindIdReturns = 'slotSeparator' | 'arenaSlotSeparator';
 type Member<M> = keyof Declared & keyof M;
 type Arity<F> = F extends (...args: infer A) => unknown ? A['length'] : never;
 
@@ -64,7 +64,7 @@ type Shaped = Record<
 	| 'layoutWork'
 	| 'storedLayout'
 	| 'backerParity'
-	| 'readStoredLayout'
+	| 'arenaStoredLayout'
 	| 'treeMemory'
 	| 'engineStamp'
 	| 'builtWords'
@@ -77,7 +77,7 @@ type Shapes<M extends Shaped> = {
 	readonly layoutWork: Ret<M['layoutWork']>;
 	readonly storedLayout: Ret<M['storedLayout']>;
 	readonly backerParity: Ret<M['backerParity']>;
-	readonly readStoredLayout: Ret<M['readStoredLayout']>;
+	readonly arenaStoredLayout: Ret<M['arenaStoredLayout']>;
 	readonly treeMemory: Ret<M['treeMemory']>;
 	readonly engineStamp: Ret<M['engineStamp']>;
 	readonly builtWords: Ret<M['builtWords']>;
@@ -91,7 +91,7 @@ type DeclaredShapes = {
 	readonly layoutWork: LayoutWork;
 	readonly storedLayout: StoredLayout;
 	readonly backerParity: BackerParity;
-	readonly readStoredLayout: StoredLayout;
+	readonly arenaStoredLayout: StoredLayout;
 	readonly treeMemory: ReturnType<Declared['treeMemory']>;
 	readonly engineStamp: ReturnType<Declared['engineStamp']>;
 	readonly builtWords: ReturnType<NonNullable<NativeEngineLike['builtWords']>>;

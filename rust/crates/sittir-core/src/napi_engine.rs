@@ -934,7 +934,7 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const SOURCE_HEAD_BYTES: u32 = $crate::arena::source::HEAD_BYTES;
             #[::napi_derive::napi]
-            pub const SOURCE_READ_SIDE_BYTE: u32 = $crate::arena::source::READ_SIDE_BYTE;
+            pub const SOURCE_SIDE_BYTE: u32 = $crate::arena::source::SIDE_BYTE;
 
             /// Whether the records a read of `source` leaves answer its nodes
             /// as the tree a parse of it gives does (`Engine::backer_parity`):
@@ -1004,7 +1004,7 @@ macro_rules! napi_engine {
             /// a name no read's record holds, and a node whose render
             /// refuses.
             #[::napi_derive::napi(ts_args_type = "engine: object, node: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null", ts_return_type = "string")]
-            pub fn read_render_at(engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, leading: bool, trailing: bool, options: Option<$options>, templates: Option<bool>) -> ::napi::Result<$crate::boundary::RenderedText> {
+            pub fn arena_render_at(engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, leading: bool, trailing: bool, options: Option<$options>, templates: Option<bool>) -> ::napi::Result<$crate::boundary::RenderedText> {
                 let engine = engine_of(engine)?;
                 let name = $crate::napi_engine::named_key(node)?;
                 let built = engine.written().built();
@@ -1036,7 +1036,7 @@ macro_rules! napi_engine {
             /// node a record or a slot names by its key (`NodeId::key`). Refuses as
             /// `with_read_node` and as `snapshotLayouts`.
             #[::napi_derive::napi(ts_return_type = "[number, object][]")]
-            pub fn read_snapshot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, holder_byte: Option<f64>) -> ::napi::Result<Vec<(f64, Box<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>>)>> {
+            pub fn arena_snapshot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, holder_byte: Option<f64>) -> ::napi::Result<Vec<(f64, Box<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>>)>> {
                 let holder_byte = holder_byte.map(|byte| $crate::napi_engine::checked_whole::<u32>(byte, "holderByte")).transpose()?;
                 with_read_node(engine, node, |tree, index| {
                     Ok($crate::napi_engine::answered(tree, index, "snapshot panicked", || tree.snapshot_layouts(index, holder_byte))?
@@ -1059,26 +1059,26 @@ macro_rules! napi_engine {
 
             /// `slotLayouts` for the node a read left that the key `node` names.
             #[::napi_derive::napi(ts_return_type = "import('@sittir/types').SlotLayoutWire[]")]
-            pub fn read_slot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<Vec<$crate::layout::SlotLayout>> {
+            pub fn arena_slot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<Vec<$crate::layout::SlotLayout>> {
                 with_read_node(engine, node, |tree, index| Ok(tree.slot_layouts(index)))
             }
 
             /// `storedLayout` for the records of the source of the node a read
             /// left that the key `node` names: `{ slots }`. A diagnostic.
             #[::napi_derive::napi(ts_return_type = "{ slots: number }")]
-            pub fn read_stored_layout(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<$crate::layout::StoredLayout> {
+            pub fn arena_stored_layout(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<$crate::layout::StoredLayout> {
                 with_read_node(engine, node, |tree, _| Ok(tree.stored_layout()))
             }
 
             /// `slotSeparator` for the node a read left that the key `node` names.
             #[::napi_derive::napi(ts_return_type = "import('../src/types.ts').TSKindId | null")]
-            pub fn read_slot_separator(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<Option<$crate::types::KindId>> {
+            pub fn arena_slot_separator(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<Option<$crate::types::KindId>> {
                 with_read_node(engine, node, |tree, index| Ok(tree.slot_separator(index)))
             }
 
             /// `isEmpty` for the node a read left that the key `node` names.
             #[::napi_derive::napi]
-            pub fn read_is_empty(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<bool> {
+            pub fn arena_is_empty(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<bool> {
                 with_read_node(engine, node, |tree, index| Ok(tree.is_empty(index)))
             }
 
@@ -1091,7 +1091,7 @@ macro_rules! napi_engine {
             /// pattern the native matcher cannot compile.
             #[::napi_derive::napi]
             #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
-            pub fn read_descendants(
+            pub fn arena_descendants(
                 #[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>,
                 from: String,
                 #[napi(ts_arg_type = "Array<import('../src/types.ts').TSKindId> | undefined | null")] kinds: Option<Vec<$crate::types::KindId>>,
@@ -1117,7 +1117,7 @@ macro_rules! napi_engine {
             /// engine already disposed, a name no read's record holds, and
             /// a plan whose pattern the native matcher cannot compile.
             #[::napi_derive::napi]
-            pub fn read_plan_holds(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, addresses: String, plan: String) -> ::napi::Result<Vec<bool>> {
+            pub fn arena_plan_holds(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, addresses: String, plan: String) -> ::napi::Result<Vec<bool>> {
                 let engine = engine_of(engine)?;
                 let plan = $crate::napi_engine::compile_plan(&plan)?;
                 let addresses: Vec<$crate::query::NamedAddress> = ::serde_json::from_str(&addresses).map_err(|e| ::napi::Error::from_reason(e.to_string()))?;

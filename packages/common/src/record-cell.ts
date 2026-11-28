@@ -70,7 +70,7 @@ export interface RecordCodecConstants {
 	readonly SIDE_REPLACED_SLOT: number;
 	readonly SIDE_REPLACED_SITE_SHIFT: number;
 	readonly SOURCE_HEAD_BYTES: number;
-	readonly SOURCE_READ_SIDE_BYTE: number;
+	readonly SOURCE_SIDE_BYTE: number;
 	readonly NODE_ID_HOLDER_BITS: number;
 	readonly NODE_ID_ITEM_BITS: number;
 	readonly NODE_ID_WORD_BITS: number;
@@ -154,7 +154,7 @@ export interface CellFormat {
 	readonly sideSides: SideField;
 	readonly sideSource: SideField;
 	readonly sideReplaced: { readonly bit: number; readonly entryWords: number; readonly sideBits: number; readonly slot: number; readonly siteShift: number };
-	readonly sourceEntry: { readonly headBytes: number; readonly readSideByte: number };
+	readonly sourceEntry: { readonly headBytes: number; readonly sideByte: number };
 	readonly sideChanged: { readonly leading: number; readonly trailing: number };
 	/** The mask bit of a list's chosen separator, the one word after its delimiters setting. */
 	readonly sideSeparatorKind: number;
@@ -269,7 +269,7 @@ const CODEC_KEYS = [
 	'SIDE_REPLACED_SLOT',
 	'SIDE_REPLACED_SITE_SHIFT',
 	'SOURCE_HEAD_BYTES',
-	'SOURCE_READ_SIDE_BYTE',
+	'SOURCE_SIDE_BYTE',
 	'NODE_ID_HOLDER_BITS',
 	'NODE_ID_ITEM_BITS',
 	'NODE_ID_WORD_BITS'
@@ -323,7 +323,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 			slot: codec.SIDE_REPLACED_SLOT,
 			siteShift: codec.SIDE_REPLACED_SITE_SHIFT
 		},
-		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES, readSideByte: codec.SOURCE_READ_SIDE_BYTE },
+		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES, sideByte: codec.SOURCE_SIDE_BYTE },
 		sideChanged: { leading: codec.SIDE_FIELD_CHANGED_LEADING, trailing: codec.SIDE_FIELD_CHANGED_TRAILING },
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,
 		sideRows: { next: codec.SIDE_FIELD_NEXT, leading: codec.SIDE_FIELD_LEADING, trailing: codec.SIDE_FIELD_TRAILING, inner: codec.SIDE_FIELD_INNER, sites: codec.SIDE_FIELD_SITES, siteWords: codec.SIDE_WORDS_SITE, siteSideBits: codec.SIDE_SITE_SIDE_BITS },

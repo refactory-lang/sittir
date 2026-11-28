@@ -218,8 +218,8 @@ pub trait HydrateInto: RecordSpace {
     fn names_source(&mut self);
 
     /// The side record at `at` is the read's own: its spans and entry
-    /// starts, which its source names (`BuiltChunks::name_read_side`).
-    fn keeps_read_side(&mut self, at: Address);
+    /// starts, which its source names (`BuiltChunks::name_source_side`).
+    fn keeps_source_side(&mut self, at: Address);
 
     /// The record at `at`, which lay inside a unit, is named by no run.
     fn leaves_unwritten(&mut self, at: Address);
@@ -234,8 +234,8 @@ impl HydrateInto for super::ReadWriter<'_> {
         super::ReadWriter::names_source(self);
     }
 
-    fn keeps_read_side(&mut self, at: Address) {
-        super::ReadWriter::keeps_read_side(self, at);
+    fn keeps_source_side(&mut self, at: Address) {
+        super::ReadWriter::keeps_source_side(self, at);
     }
 
     fn leaves_unwritten(&mut self, at: Address) {
@@ -1054,7 +1054,7 @@ impl<'a> Hydration<'a> {
                 }
                 if parent.is_none() {
                     let read = SideRecord { spans: self.tree.spans(), starts: self.starts.take().map(sorted), replaced: Some(super::cell::CellWord(0)), ..SideRecord::default() }.write_in(&mut *self.tree)?;
-                    self.tree.keeps_read_side(read);
+                    self.tree.keeps_source_side(read);
                 }
                 for at in 0..run.entries.len() {
                     if let RunEntry::Record { at: record, .. } = run.entries[at] {

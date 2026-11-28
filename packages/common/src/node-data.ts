@@ -555,18 +555,18 @@ function alignedItems(before: readonly unknown[], after: readonly unknown[]): Re
  * was rebuilt from (`placeOf`).
  */
 export function sideOf(node: object, side: TriviaSideName, built?: BuiltRef): readonly TriviaEntry[] {
-	return sideRead(node, side, built).entries;
+	return sideEntries(node, side, built).entries;
 }
 
 /** One side of a node and the tree whose table holds it (`sideOf`'s source); `tree` is `undefined` for a side the node holds as its own data. */
-export interface SideRead {
+export interface SideEntries {
 	readonly entries: readonly TriviaEntry[];
 	readonly tree: TreeHandle | undefined;
 }
 
-const NO_SIDE: SideRead = { entries: [], tree: undefined };
+const NO_SIDE: SideEntries = { entries: [], tree: undefined };
 
-export function sideRead(node: object, side: TriviaSideName, built?: BuiltRef): SideRead {
+export function sideEntries(node: object, side: TriviaSideName, built?: BuiltRef): SideEntries {
 	const site = sitedLeaf(node);
 	if (site !== undefined) return { entries: (siteSide(site, side) ?? []) as TriviaEntry[], tree: undefined };
 	const at = tableAt(node, built ?? builtRefOf(node));

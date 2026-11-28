@@ -69,7 +69,7 @@ impl<'a> ReadWriter<'a> {
 
     /// The side record at `at` is the read's own: its spans and entry
     /// starts.
-    pub fn keeps_read_side(&mut self, at: Address) {
+    pub fn keeps_source_side(&mut self, at: Address) {
         self.read_side = Some(at);
     }
 
@@ -92,7 +92,7 @@ impl<'a> ReadWriter<'a> {
     pub fn finish(self, source: Address, root: Option<Address>) -> Result<(), ArenaError> {
         self.chunks.hold_texts(source, self.sourced)?;
         if let Some(read) = self.read_side {
-            self.chunks.name_read_side(source, read)?;
+            self.chunks.name_source_side(source, read)?;
             self.chunks.hold_more(read, self.sourced)?;
             self.chunks.release(super::count::Held::Side(read), false)?;
         }

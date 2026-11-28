@@ -3401,7 +3401,7 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
     fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         let records = self.holding(at).ok_or_else(|| at.unknown())?;
         let record = at.key().ok().and_then(crate::types::NodeId::as_record).ok_or_else(|| at.unknown())?;
-        crate::arena::render_read_at(self.engine.grammar(), self.built, crate::arena::Address(record), records.store(), &crate::prepare::RenderContext::new(options, table), w)
+        crate::arena::render_arena_at(self.engine.grammar(), self.built, crate::arena::Address(record), records.store(), &crate::prepare::RenderContext::new(options, table), w)
     }
 
     fn tree(&self, _: TreeId) -> Option<&Records<'a, G>> {

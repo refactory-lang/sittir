@@ -683,7 +683,7 @@ impl Replaced {
 /// read's side record refuses.
 pub fn replaced_list(arena: &dyn ArenaRead, holder: Address) -> Result<Option<(Address, CellWord)>, ArenaError> {
     let (side, _) = SideRecord::read_facts(arena, super::borrowed::side_of(arena, holder)?)?;
-    side.source.map_or(Ok(None), |source| read_replaced_list(arena, Address(source)))
+    side.source.map_or(Ok(None), |source| replaced_list_of_source(arena, Address(source)))
 }
 
 /// `replaced_list` of the read whose source's entry is at `source`.
@@ -691,8 +691,8 @@ pub fn replaced_list(arena: &dyn ArenaRead, holder: Address) -> Result<Option<(A
 /// # Errors
 ///
 /// What reading the source's entry and the read's side record refuses.
-pub fn read_replaced_list(arena: &dyn ArenaRead, source: Address) -> Result<Option<(Address, CellWord)>, ArenaError> {
-    let Some(read) = super::source::Source::read_side_of(arena, source)? else { return Ok(None) };
+pub fn replaced_list_of_source(arena: &dyn ArenaRead, source: Address) -> Result<Option<(Address, CellWord)>, ArenaError> {
+    let Some(read) = super::source::Source::source_side_of(arena, source)? else { return Ok(None) };
     if arena.word(read)? & mask::REPLACED == 0 {
         return Ok(None);
     }
@@ -1229,26 +1229,26 @@ impl StartsAt {
 }
 
 /// The entry starts of the read whose source's entry is at `source`: the
-/// read's own side record holds them (`Source::read_side_of`,
+/// read's own side record holds them (`Source::source_side_of`,
 /// `SideRecord::starts`); none for a read that kept none.
 ///
 /// # Errors
 ///
 /// What reading the source's entry and that side record refuses.
 pub fn read_entry_starts(arena: &dyn ArenaRead, source: Address) -> Result<Option<&[u32]>, ArenaError> {
-    super::source::Source::read_side_of(arena, source)?.map_or(Ok(None), |read| SideRecord::starts_at(arena, read))
+    super::source::Source::source_side_of(arena, source)?.map_or(Ok(None), |read| SideRecord::starts_at(arena, read))
 }
 
 /// The spans of the read whose source's entry is at `source`: the
 /// addresses the read's records lie in, which the read's own side record
-/// holds (`Source::read_side_of`, `SideRecord::spans`); none for a read
+/// holds (`Source::source_side_of`, `SideRecord::spans`); none for a read
 /// that names no side record.
 ///
 /// # Errors
 ///
 /// What reading the source's entry and that side record refuses.
 pub fn read_spans(arena: &dyn ArenaRead, source: Address) -> Result<Vec<std::ops::Range<Address>>, ArenaError> {
-    super::source::Source::read_side_of(arena, source)?.map_or(Ok(Vec::new()), |read| SideRecord::spans_at(arena, read))
+    super::source::Source::source_side_of(arena, source)?.map_or(Ok(Vec::new()), |read| SideRecord::spans_at(arena, read))
 }
 
 thread_local! {
