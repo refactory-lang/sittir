@@ -763,7 +763,7 @@ export function createNativeEngine<
 
 				diagnostics: {
 					buildProfile: engine.buildProfile,
-					builtMemory: () => (cellFormat === undefined ? undefined : engine.arenaMemory?.()),
+					arenaMemory: () => (cellFormat === undefined ? undefined : engine.arenaMemory?.()),
 					renderTemplates,
 					parseTree,
 					parseAndRead(source: string, parseOptions?: ParseOptions) {
@@ -856,7 +856,7 @@ export function nativeLanguageEngine<API extends LanguageAPI, IndentChar extends
 			return engine.diagnostics.parseAndRead(source, options);
 		},
 		buildProfile: engine.diagnostics.buildProfile,
-		builtMemory: engine.diagnostics.builtMemory,
+		arenaMemory: engine.diagnostics.arenaMemory,
 		renderTemplates(node) {
 			return engine.diagnostics.renderTemplates(node);
 		},

@@ -86,7 +86,7 @@ describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, 
 			});
 			expect(rebuilt).toBeGreaterThan(0);
 			expect(Object.fromEntries(failed)).toEqual({});
-			expect(engine.diagnostics.builtMemory?.()?.live).toBe(0);
+			expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);
@@ -95,7 +95,7 @@ describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, 
 		'holds no record once the ir lane releases its roots: a group its seat reads apart is never built',
 		async () => {
 			const engine = await loadNativeEngine(grammar);
-			const live = (): number | undefined => engine.diagnostics.builtMemory?.()?.live;
+			const live = (): number | undefined => engine.diagnostics.arenaMemory?.()?.live;
 			const before = live();
 			await validateFactoryStorage(grammar, 'native', { surface: 'ir' });
 			expect(live()).toBe(before);

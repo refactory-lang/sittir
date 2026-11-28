@@ -175,7 +175,7 @@ for v in VERSIONS:
     profiles.update(d['buildProfile'] for d in ds)
     memory[v] = {'medianDeltaHeapPlusExternalBytes': median(d['samples'][0]['delta']['heapUsed'] + d['samples'][0]['delta']['external'] for d in ds),
                  'medianDeltaBytes': {k: median(d['samples'][0]['delta'][k] for d in ds) for k in ['heapUsed', 'external', 'arrayBuffers', 'rss']},
-                 'builtMemory': [d.get('builtMemory') for d in ds]}
+                 'arenaMemory': [d.get('arenaMemory') for d in ds]}
 apartFromRoundZero = [(v, r, sorted(k for k in held.keys() | hashes[v][0].keys() if held.get(k) != hashes[v][0].get(k))) for v in VERSIONS for r, held in enumerate(hashes[v]) if r > 0]
 mismatches += apartLines([x for x in apartFromRoundZero if x[2]], lambda v: 'its round 0')
 identity, base = hashes[IDENTITY][0], hashes['base'][0]

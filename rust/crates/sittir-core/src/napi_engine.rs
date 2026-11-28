@@ -420,7 +420,7 @@ macro_rules! napi_engine {
             /// whoever still names them.
             #[::napi_derive::napi]
             pub fn dispose(&mut self, env: ::napi::Env) -> ::napi::Result<()> {
-                $crate::napi_engine::release_built(&env, engine_of(&self.engine)?.written())
+                $crate::napi_engine::arena_release(&env, engine_of(&self.engine)?.written())
             }
         }
 
@@ -973,8 +973,8 @@ macro_rules! napi_engine {
                 let built = chunks.readable().map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
                 let table = render_options(&engine, options)?;
                 let canonical = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| owner.render_at(built, at, changed, &table, false, $crate::napi_engine::admit_entry::<$grammar>)))
-                    .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "render_built panicked")))?
-                    .map_err(|e| ::napi::Error::from_reason(format!("render_built failed: {e}")))?;
+                    .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "arena_render panicked")))?
+                    .map_err(|e| ::napi::Error::from_reason(format!("arena_render failed: {e}")))?;
                 Ok($crate::boundary::RenderedText($crate::line_endings::spell(canonical, &table.newline)))
             }
 
@@ -1220,8 +1220,8 @@ macro_rules! napi_engine {
                     chunks.readable().map_err(|e| ::napi::Error::from_reason(e.to_string())).and_then(|built| {
                         let changed = $crate::slot::ChangedEdges { leading, trailing };
                         ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| owner.render_built_leaf(built, kind, $crate::arena::Address(entry), &root, changed, &table, $crate::napi_engine::admit_entry::<$grammar>)))
-                            .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "render_built panicked")))?
-                            .map_err(|e| ::napi::Error::from_reason(format!("render_built failed: {e}")))
+                            .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "render_built_leaf panicked")))?
+                            .map_err(|e| ::napi::Error::from_reason(format!("render_built_leaf failed: {e}")))
                     })
                 };
                 Ok($crate::boundary::RenderedText($crate::line_endings::spell(canonical?, &table.newline)))
@@ -1316,7 +1316,7 @@ macro_rules! napi_engine {
             #[::napi_derive::napi(ts_return_type = "{ chunks: number; counts: number; live: number }")]
             pub fn arena_memory(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
-                $crate::napi_engine::built_memory(&env, engine.written())
+                $crate::napi_engine::arena_memory(&env, engine.written())
             }
 
             /// Refuses, by name, a runtime that does not allow external
@@ -1885,7 +1885,7 @@ pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<
 ///
 /// What making the object refuses.
 #[cfg(feature = "arena")]
-pub fn built_memory<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<Made> {
+pub fn arena_memory<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<Made> {
     use napi::JsValue;
     let built = store.built();
     let mut object = napi::bindgen_prelude::Object::new(env)?;
@@ -1956,7 +1956,7 @@ pub fn dispose<G: crate::engine::EngineGrammar>(_env: &napi::Env, tree: crate::e
     Ok(())
 }
 
-/// The entries a release batch names (`release_built`): each pair of
+/// The entries a release batch names (`arena_release`): each pair of
 /// numbers an address and its form, with whether its caller already dropped
 /// its count to zero (`held::DROPPED`).
 ///
@@ -1989,7 +1989,7 @@ pub fn released_entries(batch: &[f64]) -> napi::Result<Vec<(crate::arena::count:
 ///
 /// A status napi refuses with.
 #[cfg(feature = "arena")]
-pub fn release_built<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
+pub fn arena_release<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
     store.buffers().detach(env)?;
     store.built_mut().release_all();
     Ok(())
@@ -2001,7 +2001,7 @@ pub fn release_built<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStor
 ///
 /// None.
 #[cfg(not(feature = "arena"))]
-pub fn release_built<T>(_env: &napi::Env, _store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
+pub fn arena_release<T>(_env: &napi::Env, _store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
     Ok(())
 }
 

@@ -5,7 +5,7 @@ import { leafSitesOf } from '../../common/src/built-ref.ts';
 async function engineWithMemory() {
 	const engine = await python.createEngine();
 	const memory = () => {
-		const built = engine.diagnostics.builtMemory?.();
+		const built = engine.diagnostics.arenaMemory?.();
 		if (built === undefined) throw new Error('the engine builds no arena');
 		return built;
 	};
@@ -45,7 +45,7 @@ it('a reused leaf writes its new sides only to holders that are still live', asy
 	leaf.$trivia.trailing(engine.build.comment('# c'));
 	engine.release(current);
 	engine.release(leaf);
-	expect(engine.diagnostics.builtMemory?.()?.live).toBe(0);
+	expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 });
 
 it('a new placement prunes a leaf site whose earlier chunk was freed', async () => {
@@ -57,14 +57,14 @@ it('a new placement prunes a leaf site whose earlier chunk was freed', async () 
 	const fillers = Array.from({ length: 3000 }, (_, n) => engine.build.expressionStatement(engine.build.identifier(`x${n}`)));
 	for (const node of fillers) engine.release(node);
 	engine.release(old);
-	engine.diagnostics.builtMemory?.();
+	engine.diagnostics.arenaMemory?.();
 	expect(words.length).toBe(0);
 	const current = engine.build.expressionStatement(leaf);
 	expect(leafSitesOf(leaf)).toHaveLength(3);
 	leaf.$trivia.trailing(engine.build.comment('# c'));
 	engine.release(current);
 	engine.release(leaf);
-	expect(engine.diagnostics.builtMemory?.()?.live).toBe(0);
+	expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 });
 
 it('a leaf with no live site parks its newly written comment until placed or released', async () => {
@@ -74,7 +74,7 @@ it('a leaf with no live site parks its newly written comment until placed or rel
 	engine.release(holder);
 	leaf.$trivia.trailing(engine.build.comment('# c'));
 	engine.release(leaf);
-	expect(engine.diagnostics.builtMemory?.()?.live).toBe(0);
+	expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 });
 
 it.each([
@@ -88,14 +88,14 @@ it.each([
 		leaf.$trivia[oldSide](old);
 		const holder = engine.build.expressionStatement(leaf);
 		engine.release(holder);
-		expect(engine.diagnostics.builtMemory?.()?.live).toBe(0);
+		expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 		const fresh = engine.build.comment('# fresh');
 		expect(() => leaf.$trivia[newSide](fresh)).toThrow('was released');
 		expect(engine.render(fresh).toString()).toContain('fresh');
 		engine.release(fresh);
 		engine.release(old);
 		engine.release(leaf);
-		expect(engine.diagnostics.builtMemory?.()?.live).toBe(0);
+		expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 	}
 });
 

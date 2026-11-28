@@ -6,13 +6,13 @@ import { TSKindId } from '../src/kinds.ts';
 const enginesOf = async () => {
 	const rs = await createEngine(rust, { nodeStorage: 'arena' });
 	const other = await createEngine(rust, { nodeStorage: 'arena' });
-	return { rs, other, live: (): number => rs.diagnostics.builtMemory!()!.live };
+	return { rs, other, live: (): number => rs.diagnostics.arenaMemory!()!.live };
 };
 
 describe('a build refused after its record is written, in arena storage', () => {
 	it('releases that record, so refused builds hold no built memory', async () => {
 		const rs = await createEngine(rust, { nodeStorage: 'arena' });
-		const live = (): number => rs.diagnostics.builtMemory!()!.live;
+		const live = (): number => rs.diagnostics.arenaMemory!()!.live;
 		const before = live();
 		for (let round = 0; round < 3; round++) expect(() => rs.build.blockComment(' a */ b ')).toThrow(/cannot sit between/);
 		expect(live()).toBe(before);

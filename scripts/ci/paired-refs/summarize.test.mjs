@@ -77,7 +77,7 @@ function measured(dir, held, sampleOf) {
 			json(`runs/memory-rust-${version}-${round}.json`, {
 				buildProfile: 'release',
 				samples: [{ delta: { heapUsed: 1, external: 1, arrayBuffers: 1, rss: 1 } }],
-				builtMemory: null
+				arenaMemory: null
 			});
 		}
 	}

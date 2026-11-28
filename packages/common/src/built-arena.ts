@@ -48,7 +48,7 @@ export interface BuiltDraft extends BuiltPlace {
 
 type Wrap = (data: object, tree: TreeHandle) => unknown;
 
-export interface BuiltChunks {
+export interface ArenaChunks {
 	readonly words: readonly WritableWords[];
 	readonly bytes: readonly Uint8Array[];
 }
@@ -1503,7 +1503,7 @@ export class Arena {
 		return this.#words.has(chunk) || this.#parsedWords(chunk) !== undefined;
 	}
 
-	chunks(): BuiltChunks {
+	chunks(): ArenaChunks {
 		const cut = <A extends WritableWords | Uint8Array>(table: Chunks<A>): A[] =>
 			table.chunks.map((chunk, n) => chunk.subarray(0, table.written(n)) as A);
 		return { words: cut(this.#words), bytes: cut(this.#bytes) };

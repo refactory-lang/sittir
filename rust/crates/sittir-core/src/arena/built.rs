@@ -154,7 +154,7 @@ impl<G: RecordGrammar> Engine<G> {
         crate::engine::Backing::plan_holds_over(&tree, addresses, |nodes, address| tree.address_index(nodes, address), plan)
     }
 
-    /// The built record at `at`, of the built arena `arena`, rendered as a
+    /// The built record at `at`, of the arena `arena`, rendered as a
     /// render root whose `changed` edges have no neighbour, under `ctx`, its
     /// line endings unspelled. The records it reaches are admitted first;
     /// each parsed tree a cell links is held from `trees` for the render,
@@ -166,7 +166,7 @@ impl<G: RecordGrammar> Engine<G> {
     /// `RenderError::Record` for an address naming no record and for words
     /// `admit` refuses, `RenderError::Coordinate` for a linked tree `trees`
     /// does not hold, else what the record's render refuses.
-    pub fn render_built(
+    pub fn render_arena(
         &self,
         arena: &dyn ArenaRead,
         at: Address,

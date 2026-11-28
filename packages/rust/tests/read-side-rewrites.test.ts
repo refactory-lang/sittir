@@ -18,7 +18,7 @@ describe.each(['object', 'arena'] as const)('a side a read node is written again
 			using comment = rs.build.lineComment(` w${n}`);
 			node.$trivia.leading(comment);
 		};
-		const memory = (): Memory => ({ built: rs.diagnostics.builtMemory?.()?.live, tree: addon.treeMemory().counted });
+		const memory = (): Memory => ({ built: rs.diagnostics.arenaMemory?.()?.live, tree: addon.treeMemory().counted });
 		for (let n = 1; n <= writes / 2; n++) write(n);
 		const half = memory();
 		for (let n = writes / 2 + 1; n <= writes; n++) write(n);
@@ -45,9 +45,9 @@ describe.each(['object', 'arena'] as const)('a side written again with as many e
 		const { root, node, rendered } = origins[origin](rs);
 		using comment = rs.build.lineComment(' w');
 		node.$trivia.leading(comment);
-		const first = rs.diagnostics.builtMemory?.()?.chunks;
+		const first = rs.diagnostics.arenaMemory?.()?.chunks;
 		for (let n = 1; n <= 5000; n++) node.$trivia.leading(comment);
-		expect(rs.diagnostics.builtMemory?.()?.chunks).toBe(first);
+		expect(rs.diagnostics.arenaMemory?.()?.chunks).toBe(first);
 		expect(String(root.$render())).toBe(rendered);
 	});
 });
