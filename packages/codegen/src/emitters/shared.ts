@@ -1413,6 +1413,7 @@ export type SeatGeneric = 'Seat' | 'ConfigSeat' | 'OptionalConfigSeat';
 export interface RefusingParams {
 	readonly typeParams: string;
 	readonly params: string;
+	readonly optionsParam?: true;
 	readonly seat?: { readonly generic: SeatGeneric; readonly declared: string; readonly signed: boolean; readonly numeric?: string; readonly branch?: string };
 }
 
@@ -1450,20 +1451,25 @@ export function withTrailingParam(refusing: RefusingParams, trailing: string): R
 	const optional = OPTIONAL_REFUSING.exec(refusing.params);
 	return {
 		typeParams: refusing.typeParams,
-		params: optional === null ? appendParam(refusing.params, trailing) : `...${optional[1]}: [${optional[2]}, ${trailing}] & ${optional[3]}`
+		params: optional === null ? appendParam(refusing.params, trailing) : `...${optional[1]}: [${optional[2]}, ${trailing}] & ${optional[3]}`,
+		optionsParam: true
 	};
+}
+
+function optionsFlagOf(refusing: RefusingParams): { readonly optionsParam?: true } {
+	return refusing.optionsParam === true ? { optionsParam: true } : {};
 }
 
 export function optionalRefusing(refusing: RefusingParams): RefusingParams {
 	const required = REQUIRED_REFUSING.exec(refusing.params);
 	if (required === null) {
 		const params = refusing.params.replace(/^(\w+): /, '$1?: ');
-		return params === refusing.params ? refusing : { typeParams: refusing.typeParams, params };
+		return params === refusing.params ? refusing : { typeParams: refusing.typeParams, params, ...optionsFlagOf(refusing) };
 	}
 	const params = `...${required[1]}: [${required[1]}?: ${required[2]}${required[4]}] & ${required[3]}`;
 	return refusing.seat?.generic === 'ConfigSeat' && required[4] === ''
-		? { typeParams: refusing.typeParams, params, seat: { ...refusing.seat, generic: 'OptionalConfigSeat' } }
-		: { typeParams: refusing.typeParams, params };
+		? { typeParams: refusing.typeParams, params, seat: { ...refusing.seat, generic: 'OptionalConfigSeat' }, ...optionsFlagOf(refusing) }
+		: { typeParams: refusing.typeParams, params, ...optionsFlagOf(refusing) };
 }
 
 export function declaredOverload(head: string, refusing: RefusingParams, returnType: string): string {

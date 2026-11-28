@@ -1465,6 +1465,7 @@ interface FactorySurfaceFields {
 	readonly opt: '' | '?';
 	readonly spellingType?: string;
 	readonly leadingOptions?: LeadingOptions;
+	readonly optionsParam?: true;
 }
 
 interface ParamFactorySurface extends FactorySurfaceFields {
@@ -1480,22 +1481,6 @@ interface NullaryFactorySurface extends FactorySurfaceFields {
 }
 
 type FactorySurface = ParamFactorySurface | NullaryFactorySurface;
-
-function topLevelText(params: string): string {
-	let depth = 0;
-	let out = '';
-	for (let i = 0; i < params.length; i++) {
-		const ch = params[i]!;
-		if (ch === '>' && params[i - 1] === '=') {
-			out += ch;
-			continue;
-		}
-		if ('<{('.includes(ch)) depth++;
-		else if ('>})'.includes(ch)) depth--;
-		else if (depth === 0) out += ch;
-	}
-	return out;
-}
 
 export function declarationParams(params: string): string {
 	return params.replace(/(\w+)\??: (.+?) = [^,]+/, '$1?: $2');
@@ -1553,8 +1538,14 @@ function refusingSlots(
 	};
 }
 
-function publicParams(surface: { readonly params: string; readonly generic?: RefusingParams }): RefusingParams {
-	return surface.generic ?? plainParams(surface.params);
+interface OverloadParams {
+	readonly params: string;
+	readonly optionsParam?: true;
+}
+
+function publicParams(surface: { readonly params: string; readonly generic?: RefusingParams; readonly optionsParam?: true }): RefusingParams {
+	const declared = surface.generic ?? plainParams(surface.params);
+	return surface.optionsParam === true ? { ...declared, optionsParam: true } : declared;
 }
 
 function declarationOf(declared: RefusingParams): RefusingParams {
@@ -1562,7 +1553,7 @@ function declarationOf(declared: RefusingParams): RefusingParams {
 }
 
 function ledByOptions(optionsType: string, declared: RefusingParams): RefusingParams {
-	return { ...declared, params: withLeadingOptions(optionsType, declared.params) };
+	return { ...declared, params: withLeadingOptions(optionsType, declared.params), optionsParam: true };
 }
 
 
@@ -1647,7 +1638,8 @@ function withTrailingOptions(surface: FactorySurface, optionsType: string): Fact
 		rowParams: appendParam(surface.rowParams, trailing),
 		rowLooseParams: appendParam(surface.rowLooseParams, trailing),
 		arity: surface.arity === undefined ? undefined : surface.arity + 1,
-		args: appendParam(surface.args, 'options')
+		args: appendParam(surface.args, 'options'),
+		optionsParam: true
 	};
 }
 
@@ -1902,15 +1894,14 @@ function forwardedConstruction(
 	const targetSurface = constructorSurface(target, nodeMap, kindEntries, { immediate: true });
 	const chainedSurface = constructorSurface(target, nodeMap, kindEntries);
 	const targetParams = targetSurface?.params;
-	const takesOptions = (params: string): boolean => /(^|[,[]\s*)options\??:/.test(topLevelText(params));
-	const trailingFor = (params: string): string | undefined =>
-		trailingOptions === undefined || takesOptions(params) || (forwardedOptions !== undefined && params.startsWith('value: '))
+	const trailingFor = (entry: OverloadParams): string | undefined =>
+		trailingOptions === undefined || entry.optionsParam === true || (forwardedOptions !== undefined && entry.params.startsWith('value: '))
 			? undefined
 			: trailingOptions;
-	const surfaceOverloads = (surfaceOf: typeof targetSurface, trailing?: (params: string) => string | undefined): readonly string[] | undefined =>
-		(surfaceOf?.paramsOverloads ?? (surfaceOf?.params === undefined ? [] : [surfaceOf.params])).map((params) => {
-			const extra = trailing?.(params);
-			return extra === undefined ? params : appendParam(params, extra);
+	const surfaceOverloads = (surfaceOf: typeof targetSurface, trailing?: (entry: OverloadParams) => string | undefined): readonly string[] | undefined =>
+		(surfaceOf?.paramsOverloads ?? (surfaceOf?.params === undefined ? [] : [{ params: surfaceOf.params, optionsParam: surfaceOf.optionsParam }])).map((entry) => {
+			const extra = trailing?.(entry);
+			return extra === undefined ? entry.params : appendParam(entry.params, extra);
 		});
 	const targetOverloads = withheld
 		? []
@@ -1918,14 +1909,14 @@ function forwardedConstruction(
 			? undefined
 			: [...new Set([...(surfaceOverloads(targetSurface) ?? []), ...(surfaceOverloads(chainedSurface, trailingFor) ?? [])])];
 	const chainedDeclarations = (chainedSurface?.declarations ?? []).map((entry) => {
-		const extra = trailingFor(entry.params);
+		const extra = trailingFor(entry);
 		return extra === undefined ? entry : withTrailingParam(entry, extra);
 	});
 	const publicTargetDeclarations = isAuthoredCompound(targetNode)
 		? forwardedConstruction(targetNode, resolveFactorySurface(targetNode, nodeMap, kindEntries), nodeMap, kindEntries)?.overloads
 		: undefined;
 	const forwardingTargetDeclarations = publicTargetDeclarations?.map((entry) => {
-		const extra = trailingFor(entry.params);
+		const extra = trailingFor(entry);
 		return extra === undefined ? entry : withTrailingParam(entry, extra);
 	});
 	const uniqueForwardingDeclarations = forwardingTargetDeclarations && [
@@ -2003,11 +1994,12 @@ export function constructorSurface(
 ):
 	| {
 			params: string;
-			paramsOverloads?: readonly string[];
+			paramsOverloads?: readonly OverloadParams[];
 			declarations: readonly RefusingParams[];
 			looseParams?: string;
 			args: string;
 			argOptional?: boolean;
+			optionsParam?: true;
 	  }
 	| undefined {
 	const target = nodeMap.nodes.get(options?.immediate ? kind : constructorTargetKind(kind, nodeMap, kindEntries));
@@ -2021,8 +2013,11 @@ export function constructorSurface(
 				? { params: `...elements: ${list.elementsType}`, declarations: [elements], args: '...elements' }
 				: {
 						params: `...elements: ${list.elementsType}`,
-						paramsOverloads: [withLeadingOptions(list.optionsType, `...elements: ${list.elementsType}`), `...elements: ${list.elementsType}`],
-						declarations: [{ ...elements, params: withLeadingOptions(list.optionsType, elements.params) }, elements],
+						paramsOverloads: [
+							{ params: withLeadingOptions(list.optionsType, `...elements: ${list.elementsType}`), optionsParam: true },
+							{ params: `...elements: ${list.elementsType}` }
+						],
+						declarations: [{ ...elements, params: withLeadingOptions(list.optionsType, elements.params), optionsParam: true }, elements],
 						args: '...args'
 					};
 		}
@@ -2041,7 +2036,7 @@ export function constructorSurface(
 				...(surface.leadingOptions === undefined
 					? { declarations: [optionalized ? optionalRefusing(declared) : declared] }
 					: {
-							paramsOverloads: [withLeadingOptions(surface.leadingOptions.type, surface.params), surface.params],
+							paramsOverloads: [{ params: withLeadingOptions(surface.leadingOptions.type, surface.params), optionsParam: true }, { params: surface.params }],
 							declarations: [ledByOptions(surface.leadingOptions.type, declared), declared]
 						}),
 				looseParams: relax(surface.looseParams),
