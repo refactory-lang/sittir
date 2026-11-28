@@ -113,7 +113,8 @@ const PIN_S2 = {
         }
       },
       "metadata": {
-        "fieldSource": "enriched"
+        "fieldSource": "enriched",
+        "label": "FIELD:elements"
       }
     },
     "owner_a": {
@@ -218,7 +219,8 @@ const PIN_S3 = {
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:stmts"
           }
         },
         {
@@ -266,7 +268,8 @@ const PIN_S3 = {
             "inline": false
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:word"
           }
         }
       ]
@@ -317,7 +320,8 @@ const PIN_S4 = {
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:stmts"
           }
         },
         {
@@ -365,7 +369,8 @@ const PIN_S4 = {
             "inline": false
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:word"
           }
         }
       ]
@@ -386,7 +391,8 @@ const PIN_S4 = {
             "inline": false
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:word"
           }
         }
       ]
@@ -531,7 +537,7 @@ describe('a copy path names its copies by the spelling of the path', () => {
 			type: 'SEQ',
 			members: [
 				{ type: 'STRING', value: '{' },
-				{ type: 'FIELD', name: 'elements', metadata: { fieldSource: 'enriched' }, content: { type: 'REPEAT', content: { type: 'CHOICE' } } },
+				{ type: 'FIELD', name: 'elements', metadata: { fieldSource: 'enriched', label: 'FIELD:elements' }, content: { type: 'REPEAT', content: { type: 'CHOICE' } } },
 				{ type: 'STRING', value: '}' }
 			]
 		});

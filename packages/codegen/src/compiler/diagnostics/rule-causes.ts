@@ -14,7 +14,7 @@ import {
 import type { Rule } from '../../types/rule.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { isEnrichedField, isHiddenKind, nodelessNamesOf, ruleListParts } from '../../dsl/rule-patterns.ts';
-import { editSiteOf } from '../../dsl/rule-metadata.ts';
+import { carriesPlacedLabel, editSiteOf } from '../../dsl/rule-metadata.ts';
 import {
 	ALIAS,
 	CHOICE,
@@ -116,7 +116,7 @@ export interface ServingVerdict {
 	readonly linked: boolean;
 }
 
-type ServingInput = Pick<RawGrammar, 'ruleCauses'> & Partial<Pick<RawGrammar, 'undeclaredRules' | 'references' | 'stages' | 'splitFrom'>>;
+type ServingInput = Pick<RawGrammar, 'ruleCauses'> & Partial<Pick<RawGrammar, 'undeclaredRules' | 'references' | 'stages'>>;
 
 export function servingVerdicts(raw: ServingInput): ReadonlyMap<string, ServingVerdict> {
 	const causes = raw.ruleCauses ?? {};
@@ -127,7 +127,6 @@ export function servingVerdicts(raw: ServingInput): ReadonlyMap<string, ServingV
 	const known = new Set([...authoredRuleNames({ ruleCauses: causes, undeclaredRules: raw.undeclaredRules }), ...Object.keys(raw.stages?.raw.grammar.rules ?? {})]);
 	const targets = new Map<string, string[]>();
 	for (const { from, to } of raw.references ?? []) targets.set(from, [...(targets.get(from) ?? []), to]);
-	const copyBase = copyBaseOf(raw.splitFrom);
 	const reachedFrom = (name: string): ReadonlySet<string> => {
 		const found = new Set<string>();
 		const seen = new Set([name]);
@@ -136,8 +135,7 @@ export function servingVerdicts(raw: ServingInput): ReadonlyMap<string, ServingV
 			for (const to of targets.get(next) ?? []) {
 				if (seen.has(to)) continue;
 				seen.add(to);
-				const base = copyBase(to);
-				if (known.has(base)) found.add(base);
+				if (known.has(to)) found.add(to);
 				else pending.push(to);
 			}
 		return found;
@@ -189,7 +187,7 @@ function wrapped(label: string, content: Shape): Shape {
 }
 
 function isDerivedLabel(node: Rule<'evaluate'>): boolean {
-	return editSiteOf(node) !== undefined || isEnrichedField(node);
+	return (editSiteOf(node) !== undefined || isEnrichedField(node)) && carriesPlacedLabel(node);
 }
 
 interface RegroupingSide {
@@ -270,7 +268,7 @@ export function regroupingVerdicts(raw: RegroupingInput): ReadonlyMap<string, bo
 	const upstreamBody = (name: string): Rule<'evaluate'> | undefined => (hidden(name) && Object.hasOwn(upstream, name) ? upstream[name] : undefined);
 	const authored: RegroupingSide = {
 		bodyOf: (symbol) => {
-			if (editSiteOf(symbol) !== undefined) return final[symbol.name];
+			if (isDerivedLabel(symbol)) return final[symbol.name];
 			if (!hidden(symbol.name)) return undefined;
 			return Object.hasOwn(upstream, symbol.name) ? upstream[symbol.name] : final[symbol.name];
 		},

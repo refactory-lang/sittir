@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { blockedRecords } from '../grammar-diagnostics.ts';
 import { diagnoseRuleCauses, isWitnessVerified, unverifiedRuleNames } from '../rule-causes.ts';
 import { reauthored, ruleCauseOf } from '../../../dsl/primitives/rule-cause.ts';
+import { labelOf } from '../../../dsl/rule-metadata.ts';
 import type { StageDiagnosis } from '../../stage.ts';
 import type { GrammarDiagnostic } from '../../../types/diagnostics.ts';
 import type { RuleCauseDeclaration } from '../../../dsl/primitives/rule-cause.ts';
@@ -826,13 +827,13 @@ describe('a helper that serves a witnessed reauthoring', () => {
 	const verified = { kind: 'reauthored' as const, causes: [{ cause: 'accepts-invalid-syntax' as const, witnesses: [] as never }] };
 	const loose = { kind: 'reauthored' as const, causes: [{ cause: 'alias-shape' as const }] };
 	const serving = (serves: string) => ({ kind: 'vocabulary' as const, serves });
-	const raw = (ruleCauses: Record<string, unknown>, references: { from: string; to: string }[], upstream: string[] = []) =>
+	const raw = (ruleCauses: Record<string, unknown>, references: { from: string; to: string }[], upstream: string[] = [], splitFrom: Record<string, string> = {}) =>
 		({
 			ruleCauses,
 			undeclaredRules: [],
 			references,
 			stages: { raw: { grammar: { rules: Object.fromEntries(upstream.map((name) => [name, {}])) } } },
-			splitFrom: {}
+			splitFrom
 		}) as never;
 	const judged = (input: never) =>
 		codesOf(diagnoseRuleCauses({ grammar: 'synth', raw: input, enriched: enriched({ ruleNames: new Set(['block']) }) })).filter((code) => code.startsWith('vocabulary-serves-'));
@@ -865,6 +866,21 @@ describe('a helper that serves a witnessed reauthoring', () => {
 		expect(judged(input)).toEqual(['vocabulary-serves-unrelated:labelled']);
 	});
 
+	it('is unrelated when it reaches only a copy of the served rule whose body does not reach the served rule', () => {
+		const input = raw({ block: verified, labelled: serving('block') }, [{ from: 'labelled', to: '_block_labelled' }], ['block'], { _block_labelled: 'block' });
+		expect(unverifiedRuleNames(input)).toEqual(['labelled']);
+		expect(judged(input)).toEqual(['vocabulary-serves-unrelated:labelled']);
+	});
+
+	it('is linked through a copy whose body references the served rule', () => {
+		const input = raw({ block: verified, labelled: serving('block') }, [
+			{ from: 'labelled', to: '_inner_labelled' },
+			{ from: '_inner_labelled', to: 'block' }
+		], ['block', 'inner'], { _inner_labelled: 'inner' });
+		expect(unverifiedRuleNames(input)).toEqual([]);
+		expect(judged(input)).toEqual([]);
+	});
+
 	it('is unwitnessed when the served rule is not witness-verified', () => {
 		const input = raw({ block: loose, labelled: serving('block') }, [{ from: 'labelled', to: 'block' }], ['block']);
 		expect(unverifiedRuleNames(input)).toEqual(['block', 'labelled']);
@@ -889,8 +905,8 @@ describe('an alias-shape reauthoring is justified and verified by the regrouping
 	const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
 	const alias = (content: unknown, value: string) => ({ type: 'ALIAS', content, named: true, value });
 	const prec = (value: number, content: unknown) => ({ type: 'PREC', value, content });
-	const edited = <R extends object>(rule: R, ownerKind: string, path: string) => ({ ...rule, metadata: { editSite: { ownerKind, path } } });
-	const enrichedField = (name: string, content: unknown) => ({ ...field(name, content), metadata: { fieldSource: 'enriched' } });
+	const edited = <R extends object>(rule: R, ownerKind: string, path: string) => ({ ...rule, metadata: { editSite: { ownerKind, path }, label: labelOf(rule) } });
+	const enrichedField = (name: string, content: unknown) => ({ ...field(name, content), metadata: { fieldSource: 'enriched', label: labelOf(field(name, content)) } });
 	const regrouping = { kind: 'reauthored' as const, causes: [{ cause: 'alias-shape' as const }] };
 	const upstream = {
 		pair: seq(str('('), field('inner', sym('_pattern')), str(')')),
@@ -947,6 +963,19 @@ describe('an alias-shape reauthoring is justified and verified by the regrouping
 	it('fails a field written by hand under the name of one an edit placed elsewhere in the rule', () => {
 		const rules = { pair: seq(edited(field('open', str('(')), 'pair', '0'), field('inner', sym('_pattern')), field('open', str(')'))) };
 		expect(verdict(raw(rules), ['ranked'])).toEqual({ unverified: ['pair'], raised: ['rule-reauthored-without-cause:pair'] });
+	});
+
+	it('fails a field an edit placed when a spread carries its stamp under another name', () => {
+		const rules = { pair: seq({ ...edited(field('open', str('(')), 'pair', '0'), name: 'hand_written' }, field('inner', sym('_pattern')), str(')')) };
+		expect(verdict(raw(rules), ['ranked'])).toEqual({ unverified: ['pair'], raised: ['rule-reauthored-without-cause:pair'] });
+	});
+
+	it('fails a field enrich derived when a spread carries its stamp under another name', () => {
+		const causes = { word: regrouping };
+		expect(verdict(raw({ word: seq(str('<'), { ...enrichedField('name', sym('name')), name: 'hand_written' }, str('>')) }, {}, causes))).toEqual({
+			unverified: ['word'],
+			raised: ['rule-reauthored-without-cause:word']
+		});
 	});
 
 	it('passes an alias edit that takes the place of the field enrich derived', () => {

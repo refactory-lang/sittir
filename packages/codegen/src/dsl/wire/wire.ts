@@ -510,9 +510,10 @@ export function wireCopy(request: WireCopyRequest, edit: (body: RuntimeRule) => 
 		refuseForeignCopy(owner, request.from);
 		return undefined;
 	}
-	if (context.entry?.edited.has(name)) return name;
 	const prior = context.copies.get(name);
-	const body = prior === undefined ? freshCopyBody(context, request, name, owner) : sameCopy(prior, request, owner) ? context.deposits.get(name) : undefined;
+	if (prior !== undefined && !sameCopy(prior, request, owner)) return undefined;
+	if (context.entry?.edited.has(name)) return name;
+	const body = prior === undefined ? freshCopyBody(context, request, name, owner) : context.deposits.get(name);
 	if (body === undefined) return undefined;
 	if (prior === undefined)
 		context.copies.set(name, {

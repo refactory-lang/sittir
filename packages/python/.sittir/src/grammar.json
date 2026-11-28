@@ -15,7 +15,8 @@
         }
       },
       "metadata": {
-        "fieldSource": "enriched"
+        "fieldSource": "enriched",
+        "label": "FIELD:statements"
       }
     },
     "_statement": {
@@ -65,7 +66,8 @@
             "editSite": {
               "ownerKind": "_simple_statements",
               "path": "0"
-            }
+            },
+            "label": "FIELD:statements"
           }
         },
         {
@@ -255,7 +257,8 @@
             "editSite": {
               "ownerKind": "relative_import",
               "path": "0"
-            }
+            },
+            "label": "FIELD:dots"
           }
         },
         {
@@ -276,7 +279,8 @@
                   "editSite": {
                     "ownerKind": "relative_import",
                     "path": "1/0/0"
-                  }
+                  },
+                  "label": "ALIAS:named:qualified_identifier"
                 }
               },
               "metadata": {
@@ -284,7 +288,8 @@
                 "editSite": {
                   "ownerKind": "relative_import",
                   "path": "1/0"
-                }
+                },
+                "label": "FIELD:name"
               }
             },
             {
@@ -344,7 +349,8 @@
                 "editSite": {
                   "ownerKind": "future_import_statement",
                   "path": "3/1"
-                }
+                },
+                "label": "ALIAS:named:parenthesized_import_list"
               }
             }
           ]
@@ -380,7 +386,8 @@
                   "editSite": {
                     "ownerKind": "import_from_statement",
                     "path": "1/0/1"
-                  }
+                  },
+                  "label": "ALIAS:named:qualified_identifier"
                 }
               }
             ]
@@ -433,7 +440,8 @@
                 "editSite": {
                   "ownerKind": "import_from_statement",
                   "path": "3/2"
-                }
+                },
+                "label": "ALIAS:named:parenthesized_import_list"
               }
             }
           ]
@@ -461,7 +469,8 @@
                   "editSite": {
                     "ownerKind": "_import_list",
                     "path": "0/0/0"
-                  }
+                  },
+                  "label": "ALIAS:named:qualified_identifier"
                 }
               },
               {
@@ -498,7 +507,8 @@
                         "editSite": {
                           "ownerKind": "_import_list",
                           "path": "1/0/1/0/0"
-                        }
+                        },
+                        "label": "ALIAS:named:qualified_identifier"
                       }
                     },
                     {
@@ -543,7 +553,8 @@
               "editSite": {
                 "ownerKind": "aliased_import",
                 "path": "0/0"
-              }
+              },
+              "label": "ALIAS:named:qualified_identifier"
             }
           }
         },
@@ -563,7 +574,8 @@
             "editSite": {
               "ownerKind": "aliased_import",
               "path": "2"
-            }
+            },
+            "label": "FIELD:rename"
           }
         }
       ]
@@ -620,7 +632,8 @@
             "name": "expression"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:expression"
           }
         }
       ]
@@ -643,7 +656,8 @@
                 "name": "expression"
               },
               "metadata": {
-                "fieldSource": "enriched"
+                "fieldSource": "enriched",
+                "label": "FIELD:expression"
               }
             },
             {
@@ -663,7 +677,8 @@
                       "name": "expression"
                     },
                     "metadata": {
-                      "fieldSource": "enriched"
+                      "fieldSource": "enriched",
+                      "label": "FIELD:expression"
                     }
                   }
                 ]
@@ -695,7 +710,8 @@
             "editSite": {
               "ownerKind": "expression_statement",
               "path": "1"
-            }
+            },
+            "label": "SYMBOL:expression_statement_tuple"
           }
         },
         {
@@ -739,7 +755,8 @@
             "editSite": {
               "ownerKind": "named_expression",
               "path": "0"
-            }
+            },
+            "label": "FIELD:left"
           }
         },
         {
@@ -758,7 +775,8 @@
             "editSite": {
               "ownerKind": "named_expression",
               "path": "2"
-            }
+            },
+            "label": "FIELD:right"
           }
         }
       ]
@@ -1104,7 +1122,8 @@
             "editSite": {
               "ownerKind": "match_statement",
               "path": "1"
-            }
+            },
+            "label": "FIELD:subject"
           }
         },
         {
@@ -1192,7 +1211,8 @@
                   "editSite": {
                     "ownerKind": "case_clause",
                     "path": "1/0/1"
-                  }
+                  },
+                  "label": "ALIAS:named:bare_tuple_pattern"
                 }
               }
             ]
@@ -1251,7 +1271,8 @@
                 "name": "_kw_async"
               },
               "metadata": {
-                "fieldSource": "enriched"
+                "fieldSource": "enriched",
+                "label": "FIELD:async"
               }
             },
             {
@@ -1392,7 +1413,8 @@
             "editSite": {
               "ownerKind": "try_statement",
               "path": "3"
-            }
+            },
+            "label": "FIELD:handlers"
           }
         },
         {
@@ -1410,7 +1432,8 @@
                 "editSite": {
                   "ownerKind": "try_statement",
                   "path": "4/0"
-                }
+                },
+                "label": "FIELD:alternative"
               }
             },
             {
@@ -1433,7 +1456,8 @@
                 "editSite": {
                   "ownerKind": "try_statement",
                   "path": "5/0"
-                }
+                },
+                "label": "FIELD:finalizer"
               }
             },
             {
@@ -1472,7 +1496,8 @@
                 "editSite": {
                   "ownerKind": "except_clause",
                   "path": "1/0"
-                }
+                },
+                "label": "FIELD:group"
               }
             },
             {
@@ -1494,7 +1519,8 @@
                   "editSite": {
                     "ownerKind": "except_clause",
                     "path": "2/0"
-                  }
+                  },
+                  "label": "SYMBOL:except_clause_exception"
                 },
                 "annotations": {
                   "variant": "exception",
@@ -1511,7 +1537,8 @@
             "editSite": {
               "ownerKind": "except_clause",
               "path": "2"
-            }
+            },
+            "label": "FIELD:exception"
           }
         },
         {
@@ -1530,7 +1557,8 @@
             "editSite": {
               "ownerKind": "except_clause",
               "path": "4"
-            }
+            },
+            "label": "FIELD:body"
           }
         }
       ]
@@ -1558,7 +1586,8 @@
             "editSite": {
               "ownerKind": "finally_clause",
               "path": "2"
-            }
+            },
+            "label": "FIELD:body"
           }
         }
       ]
@@ -1577,7 +1606,8 @@
                 "name": "_kw_async"
               },
               "metadata": {
-                "fieldSource": "enriched"
+                "fieldSource": "enriched",
+                "label": "FIELD:async"
               }
             },
             {
@@ -1597,7 +1627,8 @@
             "name": "with_clause"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:with_clause"
           }
         },
         {
@@ -1625,7 +1656,8 @@
             "editSite": {
               "ownerKind": "with_clause",
               "path": "0"
-            }
+            },
+            "label": "SYMBOL:with_clause_bare"
           },
           "annotations": {
             "variant": "bare",
@@ -1641,7 +1673,8 @@
             "editSite": {
               "ownerKind": "with_clause",
               "path": "1"
-            }
+            },
+            "label": "SYMBOL:with_clause_paren"
           },
           "annotations": {
             "variant": "paren",
@@ -1681,7 +1714,8 @@
                 "name": "_kw_async"
               },
               "metadata": {
-                "fieldSource": "enriched"
+                "fieldSource": "enriched",
+                "label": "FIELD:async"
               }
             },
             {
@@ -1721,7 +1755,8 @@
             "editSite": {
               "ownerKind": "function_definition",
               "path": "3"
-            }
+            },
+            "label": "FIELD:type_parameters"
           }
         },
         {
@@ -1787,7 +1822,8 @@
                   "editSite": {
                     "ownerKind": "parameters",
                     "path": "1/0"
-                  }
+                  },
+                  "label": "ALIAS:named:parameters_elements"
                 }
               },
               "metadata": {
@@ -1795,7 +1831,8 @@
                 "editSite": {
                   "ownerKind": "parameters",
                   "path": "1/0"
-                }
+                },
+                "label": "FIELD:elements"
               }
             },
             {
@@ -1821,7 +1858,8 @@
         "editSite": {
           "ownerKind": "lambda_parameters",
           "path": "."
-        }
+        },
+        "label": "ALIAS:named:parameters_elements"
       }
     },
     "list_splat": {
@@ -1839,7 +1877,8 @@
             "name": "expression"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:expression"
           }
         }
       ]
@@ -1859,7 +1898,8 @@
             "name": "expression"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:expression"
           }
         }
       ]
@@ -2112,7 +2152,8 @@
             "editSite": {
               "ownerKind": "class_definition",
               "path": "2"
-            }
+            },
+            "label": "FIELD:type_parameters"
           }
         },
         {
@@ -2135,7 +2176,8 @@
             "editSite": {
               "ownerKind": "class_definition",
               "path": "3"
-            }
+            },
+            "label": "FIELD:bases"
           }
         },
         {
@@ -2203,7 +2245,8 @@
               "editSite": {
                 "ownerKind": "parenthesized_list_splat",
                 "path": "1"
-              }
+              },
+              "label": "FIELD:expression"
             }
           },
           {
@@ -2243,7 +2286,8 @@
             "editSite": {
               "ownerKind": "argument_list",
               "path": "1"
-            }
+            },
+            "label": "FIELD:arguments"
           }
         },
         {
@@ -2296,7 +2340,8 @@
             "name": "expression"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:expression"
           }
         },
         {
@@ -2316,7 +2361,8 @@
             "editSite": {
               "ownerKind": "decorator",
               "path": "2"
-            }
+            },
+            "label": "FIELD:newline"
           }
         }
       ]
@@ -2337,7 +2383,8 @@
               "editSite": {
                 "ownerKind": "_suite",
                 "path": "0"
-              }
+              },
+              "label": "SYMBOL:suite_inline"
             }
           },
           "named": true,
@@ -2346,7 +2393,8 @@
             "editSite": {
               "ownerKind": "_suite",
               "path": "-3"
-            }
+            },
+            "label": "ALIAS:named:block_statement"
           }
         },
         {
@@ -2361,7 +2409,8 @@
             "editSite": {
               "ownerKind": "_suite",
               "path": "1"
-            }
+            },
+            "label": "SYMBOL:suite_block"
           }
         },
         {
@@ -2375,7 +2424,8 @@
             "editSite": {
               "ownerKind": "_suite",
               "path": "2"
-            }
+            },
+            "label": "SYMBOL:suite_empty"
           }
         }
       ]
@@ -2394,7 +2444,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:statements"
           }
         },
         {
@@ -2426,7 +2477,8 @@
               "editSite": {
                 "ownerKind": "expression_list",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:elements"
             }
           },
           {
@@ -2460,7 +2512,8 @@
                             "editSite": {
                               "ownerKind": "expression_list",
                               "path": "1/1/0/0/1"
-                            }
+                            },
+                            "label": "FIELD:elements"
                           }
                         }
                       ]
@@ -2512,7 +2565,8 @@
                         "editSite": {
                           "ownerKind": "dotted_name",
                           "path": "0/0/0/0"
-                        }
+                        },
+                        "label": "ALIAS:named:qualified_identifier"
                       }
                     },
                     {
@@ -2527,7 +2581,12 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "dotted_name",
+                "path": "0"
+              },
+              "label": "FIELD:qualifier"
             }
           },
           {
@@ -2538,7 +2597,12 @@
               "name": "identifier"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "dotted_name",
+                "path": "1"
+              },
+              "label": "FIELD:name"
             }
           }
         ]
@@ -2566,7 +2630,8 @@
               "editSite": {
                 "ownerKind": "case_pattern",
                 "path": "0"
-              }
+              },
+              "label": "ALIAS:named:case_as_pattern"
             }
           },
           {
@@ -2720,7 +2785,8 @@
                   "editSite": {
                     "ownerKind": "_simple_pattern",
                     "path": "11/2"
-                  }
+                  },
+                  "label": "SYMBOL:simple_pattern_negative"
                 }
               }
             ]
@@ -2749,7 +2815,8 @@
               "editSite": {
                 "ownerKind": "_simple_pattern",
                 "path": "-2"
-              }
+              },
+              "label": "ALIAS:named:qualified_identifier"
             }
           },
           {
@@ -2803,7 +2870,8 @@
               "editSite": {
                 "ownerKind": "union_pattern",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:left"
             }
           },
           {
@@ -2850,7 +2918,8 @@
                 }
               },
               "metadata": {
-                "fieldSource": "enriched"
+                "fieldSource": "enriched",
+                "label": "FIELD:elements"
               }
             },
             {
@@ -2904,7 +2973,8 @@
             "editSite": {
               "ownerKind": "keyword_pattern",
               "path": "0"
-            }
+            },
+            "label": "FIELD:name"
           }
         },
         {
@@ -2923,7 +2993,8 @@
             "editSite": {
               "ownerKind": "keyword_pattern",
               "path": "2"
-            }
+            },
+            "label": "FIELD:pattern"
           }
         }
       ]
@@ -2947,7 +3018,8 @@
             "editSite": {
               "ownerKind": "splat_pattern",
               "path": "-2"
-            }
+            },
+            "label": "ALIAS:named:rest_pattern"
           }
         },
         {
@@ -2966,7 +3038,8 @@
             "editSite": {
               "ownerKind": "splat_pattern",
               "path": "-1"
-            }
+            },
+            "label": "ALIAS:named:map_rest_pattern"
           }
         }
       ]
@@ -2989,7 +3062,8 @@
               "editSite": {
                 "ownerKind": "class_pattern",
                 "path": "0/0"
-              }
+              },
+              "label": "ALIAS:named:qualified_identifier"
             }
           },
           "metadata": {
@@ -2997,7 +3071,8 @@
             "editSite": {
               "ownerKind": "class_pattern",
               "path": "0"
-            }
+            },
+            "label": "FIELD:type"
           }
         },
         {
@@ -3027,7 +3102,8 @@
             "editSite": {
               "ownerKind": "class_pattern",
               "path": "2"
-            }
+            },
+            "label": "FIELD:fields"
           }
         },
         {
@@ -3062,7 +3138,8 @@
               "editSite": {
                 "ownerKind": "complex_pattern",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:sign"
             }
           },
           {
@@ -3086,7 +3163,8 @@
               "editSite": {
                 "ownerKind": "complex_pattern",
                 "path": "1"
-              }
+              },
+              "label": "FIELD:real"
             }
           },
           {
@@ -3110,7 +3188,8 @@
               "editSite": {
                 "ownerKind": "complex_pattern",
                 "path": "2"
-              }
+              },
+              "label": "FIELD:operator"
             }
           },
           {
@@ -3134,7 +3213,8 @@
               "editSite": {
                 "ownerKind": "complex_pattern",
                 "path": "3"
-              }
+              },
+              "label": "FIELD:imaginary"
             }
           }
         ]
@@ -3151,7 +3231,8 @@
             "name": "parameter"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:item"
           }
         },
         {
@@ -3171,7 +3252,8 @@
                   "name": "parameter"
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:item"
                 }
               }
             ]
@@ -3202,7 +3284,8 @@
             "name": "pattern"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:item"
           }
         },
         {
@@ -3222,7 +3305,8 @@
                   "name": "pattern"
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:item"
                 }
               }
             ]
@@ -3293,7 +3377,8 @@
             "editSite": {
               "ownerKind": "parameter",
               "path": "-5"
-            }
+            },
+            "label": "ALIAS:named:rest_pattern"
           }
         },
         {
@@ -3336,7 +3421,8 @@
             "editSite": {
               "ownerKind": "parameter",
               "path": "-1"
-            }
+            },
+            "label": "ALIAS:named:map_rest_pattern"
           }
         }
       ]
@@ -3392,7 +3478,8 @@
             "editSite": {
               "ownerKind": "pattern",
               "path": "-3"
-            }
+            },
+            "label": "ALIAS:named:rest_pattern"
           }
         },
         {
@@ -3445,7 +3532,8 @@
             "editSite": {
               "ownerKind": "tuple_pattern",
               "path": "1"
-            }
+            },
+            "label": "FIELD:elements"
           }
         },
         {
@@ -3484,7 +3572,8 @@
                 "editSite": {
                   "ownerKind": "list_pattern",
                   "path": "1/0"
-                }
+                },
+                "label": "FIELD:elements"
               }
             },
             {
@@ -3534,7 +3623,8 @@
             "editSite": {
               "ownerKind": "default_parameter",
               "path": "2"
-            }
+            },
+            "label": "FIELD:default"
           }
         }
       ]
@@ -3581,7 +3671,8 @@
               "editSite": {
                 "ownerKind": "typed_default_parameter",
                 "path": "4"
-              }
+              },
+              "label": "FIELD:default"
             }
           }
         ]
@@ -3623,7 +3714,8 @@
             "editSite": {
               "ownerKind": "list_splat_pattern",
               "path": "1"
-            }
+            },
+            "label": "FIELD:pattern"
           }
         }
       ]
@@ -3664,7 +3756,8 @@
             "editSite": {
               "ownerKind": "dictionary_splat_pattern",
               "path": "1"
-            }
+            },
+            "label": "FIELD:pattern"
           }
         }
       ]
@@ -3683,7 +3776,8 @@
               "name": "expression"
             },
             "metadata": {
-              "fieldSource": "enriched"
+              "fieldSource": "enriched",
+              "label": "FIELD:expression"
             }
           },
           {
@@ -3733,7 +3827,8 @@
             "editSite": {
               "ownerKind": "_expression_within_for_in_clause",
               "path": "-1"
-            }
+            },
+            "label": "ALIAS:named:lambda_expression"
           }
         }
       ]
@@ -3781,7 +3876,8 @@
             "editSite": {
               "ownerKind": "expression",
               "path": "-5"
-            }
+            },
+            "label": "ALIAS:named:lambda_expression"
           }
         },
         {
@@ -4040,7 +4136,8 @@
               "editSite": {
                 "ownerKind": "primary_expression",
                 "path": "-1"
-              }
+              },
+              "label": "ALIAS:named:rest_pattern"
             }
           }
         }
@@ -4699,7 +4796,8 @@
               "editSite": {
                 "ownerKind": "comparison_operator",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:left"
             }
           },
           {
@@ -4722,7 +4820,8 @@
               "editSite": {
                 "ownerKind": "comparison_operator",
                 "path": "1"
-              }
+              },
+              "label": "FIELD:comparators"
             }
           }
         ]
@@ -4891,7 +4990,8 @@
             "editSite": {
               "ownerKind": "_left_hand_side",
               "path": "-1"
-            }
+            },
+            "label": "ALIAS:named:bare_tuple_pattern"
           }
         }
       ]
@@ -4911,7 +5011,8 @@
             "editSite": {
               "ownerKind": "pattern_list",
               "path": "0"
-            }
+            },
+            "label": "FIELD:elements"
           }
         },
         {
@@ -4945,7 +5046,8 @@
                           "editSite": {
                             "ownerKind": "pattern_list",
                             "path": "1/1/0/0/1"
-                          }
+                          },
+                          "label": "FIELD:elements"
                         }
                       }
                     ]
@@ -5004,7 +5106,8 @@
             "editSite": {
               "ownerKind": "_right_hand_side",
               "path": "-2"
-            }
+            },
+            "label": "ALIAS:named:bare_tuple_pattern"
           }
         },
         {
@@ -5090,7 +5193,8 @@
               "editSite": {
                 "ownerKind": "attribute",
                 "path": "2"
-              }
+              },
+              "label": "FIELD:property"
             }
           }
         ]
@@ -5114,7 +5218,8 @@
               "editSite": {
                 "ownerKind": "subscript",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:object"
             }
           },
           {
@@ -5136,7 +5241,8 @@
               "editSite": {
                 "ownerKind": "subscript",
                 "path": "2"
-              }
+              },
+              "label": "FIELD:index"
             }
           },
           {
@@ -5226,7 +5332,8 @@
             "editSite": {
               "ownerKind": "slice",
               "path": "3"
-            }
+            },
+            "label": "FIELD:step"
           }
         }
       ]
@@ -5297,7 +5404,8 @@
                     "editSite": {
                       "ownerKind": "typed_parameter",
                       "path": "0/0/1"
-                    }
+                    },
+                    "label": "ALIAS:named:rest_pattern"
                   }
                 },
                 {
@@ -5312,7 +5420,8 @@
                     "editSite": {
                       "ownerKind": "typed_parameter",
                       "path": "0/0/2"
-                    }
+                    },
+                    "label": "ALIAS:named:map_rest_pattern"
                   }
                 }
               ]
@@ -5322,7 +5431,8 @@
               "editSite": {
                 "ownerKind": "typed_parameter",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:name"
             }
           },
           {
@@ -5403,7 +5513,8 @@
             "editSite": {
               "ownerKind": "type",
               "path": "-1"
-            }
+            },
+            "label": "ALIAS:named:qualified_identifier"
           }
         }
       ]
@@ -5473,7 +5584,8 @@
               "editSite": {
                 "ownerKind": "generic_type",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:name"
             }
           },
           {
@@ -5484,7 +5596,8 @@
               "name": "type_parameter"
             },
             "metadata": {
-              "fieldSource": "enriched"
+              "fieldSource": "enriched",
+              "label": "FIELD:type_parameter"
             }
           }
         ]
@@ -5508,7 +5621,8 @@
               "editSite": {
                 "ownerKind": "union_type",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:left"
             }
           },
           {
@@ -5527,7 +5641,8 @@
               "editSite": {
                 "ownerKind": "union_type",
                 "path": "2"
-              }
+              },
+              "label": "FIELD:right"
             }
           }
         ]
@@ -5551,7 +5666,8 @@
               "editSite": {
                 "ownerKind": "constrained_type",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:base_type"
             }
           },
           {
@@ -5570,7 +5686,8 @@
               "editSite": {
                 "ownerKind": "constrained_type",
                 "path": "2"
-              }
+              },
+              "label": "FIELD:constraint"
             }
           }
         ]
@@ -5591,7 +5708,8 @@
             "editSite": {
               "ownerKind": "member_type",
               "path": "0"
-            }
+            },
+            "label": "FIELD:qualifier"
           }
         },
         {
@@ -5610,7 +5728,8 @@
             "editSite": {
               "ownerKind": "member_type",
               "path": "2"
-            }
+            },
+            "label": "FIELD:name"
           }
         }
       ]
@@ -5679,7 +5798,8 @@
                 "editSite": {
                   "ownerKind": "list",
                   "path": "1/0"
-                }
+                },
+                "label": "FIELD:elements"
               }
             },
             {
@@ -5715,7 +5835,8 @@
               "editSite": {
                 "ownerKind": "set",
                 "path": "1"
-              }
+              },
+              "label": "ALIAS:named:collection_elements"
             }
           },
           "metadata": {
@@ -5723,7 +5844,8 @@
             "editSite": {
               "ownerKind": "set",
               "path": "1"
-            }
+            },
+            "label": "FIELD:elements"
           }
         },
         {
@@ -5799,7 +5921,8 @@
             "editSite": {
               "ownerKind": "dictionary",
               "path": "1"
-            }
+            },
+            "label": "FIELD:elements"
           }
         },
         {
@@ -5860,7 +5983,8 @@
             "editSite": {
               "ownerKind": "list_comprehension",
               "path": "2"
-            }
+            },
+            "label": "FIELD:clauses"
           }
         },
         {
@@ -5896,7 +6020,8 @@
             "editSite": {
               "ownerKind": "dictionary_comprehension",
               "path": "2"
-            }
+            },
+            "label": "FIELD:clauses"
           }
         },
         {
@@ -5932,7 +6057,8 @@
             "editSite": {
               "ownerKind": "set_comprehension",
               "path": "2"
-            }
+            },
+            "label": "FIELD:clauses"
           }
         },
         {
@@ -5968,7 +6094,8 @@
             "editSite": {
               "ownerKind": "generator_expression",
               "path": "2"
-            }
+            },
+            "label": "FIELD:clauses"
           }
         },
         {
@@ -6008,7 +6135,8 @@
               "editSite": {
                 "ownerKind": "parenthesized_expression",
                 "path": "1"
-              }
+              },
+              "label": "FIELD:expression"
             }
           },
           {
@@ -6046,7 +6174,8 @@
             ]
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:item"
           }
         },
         {
@@ -6083,7 +6212,8 @@
                   ]
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:item"
                 }
               }
             ]
@@ -6120,7 +6250,8 @@
                   "name": "_kw_async"
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:async"
                 }
               },
               {
@@ -6188,7 +6319,8 @@
                   "editSite": {
                     "ownerKind": "for_in_clause",
                     "path": "5/0"
-                  }
+                  },
+                  "label": "FIELD:trailing_comma"
                 }
               },
               {
@@ -6218,7 +6350,8 @@
             "editSite": {
               "ownerKind": "if_clause",
               "path": "1"
-            }
+            },
+            "label": "FIELD:condition"
           }
         }
       ]
@@ -6241,7 +6374,8 @@
               "editSite": {
                 "ownerKind": "conditional_expression",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:consequence"
             }
           },
           {
@@ -6260,7 +6394,8 @@
               "editSite": {
                 "ownerKind": "conditional_expression",
                 "path": "2"
-              }
+              },
+              "label": "FIELD:condition"
             }
           },
           {
@@ -6279,7 +6414,8 @@
               "editSite": {
                 "ownerKind": "conditional_expression",
                 "path": "4"
-              }
+              },
+              "label": "FIELD:alternative"
             }
           }
         ]
@@ -6312,7 +6448,8 @@
             "name": "string_start"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:string_start"
           }
         },
         {
@@ -6339,7 +6476,8 @@
             "editSite": {
               "ownerKind": "string",
               "path": "1"
-            }
+            },
+            "label": "FIELD:content"
           }
         },
         {
@@ -6350,7 +6488,8 @@
             "name": "string_end"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:string_end"
           }
         }
       ]
@@ -6430,7 +6569,8 @@
                 "editSite": {
                   "ownerKind": "interpolation",
                   "path": "2/0"
-                }
+                },
+                "label": "FIELD:debug"
               }
             },
             {
@@ -6491,7 +6631,8 @@
             "editSite": {
               "ownerKind": "escape_sequence",
               "path": "0"
-            }
+            },
+            "label": "SYMBOL:escape_sequence_unicode_fixed"
           },
           "annotations": {
             "variant": "unicode_fixed",
@@ -6506,7 +6647,8 @@
             "editSite": {
               "ownerKind": "escape_sequence",
               "path": "1"
-            }
+            },
+            "label": "SYMBOL:escape_sequence_unicode_wide"
           },
           "annotations": {
             "variant": "unicode_wide",
@@ -6521,7 +6663,8 @@
             "editSite": {
               "ownerKind": "escape_sequence",
               "path": "2"
-            }
+            },
+            "label": "SYMBOL:escape_sequence_hex"
           },
           "annotations": {
             "variant": "hex",
@@ -6536,7 +6679,8 @@
             "editSite": {
               "ownerKind": "escape_sequence",
               "path": "3"
-            }
+            },
+            "label": "SYMBOL:escape_sequence_octal"
           },
           "annotations": {
             "variant": "octal",
@@ -6551,7 +6695,8 @@
             "editSite": {
               "ownerKind": "escape_sequence",
               "path": "4"
-            }
+            },
+            "label": "SYMBOL:escape_sequence_line_break"
           },
           "annotations": {
             "variant": "line_break",
@@ -6566,7 +6711,8 @@
             "editSite": {
               "ownerKind": "escape_sequence",
               "path": "5"
-            }
+            },
+            "label": "SYMBOL:escape_sequence_simple"
           },
           "annotations": {
             "variant": "simple",
@@ -6582,7 +6728,8 @@
             "editSite": {
               "ownerKind": "escape_sequence",
               "path": "6"
-            }
+            },
+            "label": "SYMBOL:escape_sequence_named"
           },
           "annotations": {
             "variant": "named",
@@ -6636,7 +6783,8 @@
               "editSite": {
                 "ownerKind": "format_specifier",
                 "path": "1/0"
-              }
+              },
+              "label": "FIELD:elements"
             }
           }
         }
@@ -6657,7 +6805,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "0"
-            }
+            },
+            "label": "SYMBOL:integer_hex"
           },
           "annotations": {
             "variant": "hex",
@@ -6672,7 +6821,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "1"
-            }
+            },
+            "label": "SYMBOL:integer_octal"
           },
           "annotations": {
             "variant": "octal",
@@ -6687,7 +6837,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "2"
-            }
+            },
+            "label": "SYMBOL:integer_binary"
           },
           "annotations": {
             "variant": "binary",
@@ -6702,7 +6853,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "3"
-            }
+            },
+            "label": "SYMBOL:integer_legacy_octal"
           },
           "annotations": {
             "variant": "legacy_octal",
@@ -6717,7 +6869,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "4"
-            }
+            },
+            "label": "SYMBOL:integer_decimal"
           },
           "annotations": {
             "variant": "decimal",
@@ -6738,7 +6891,8 @@
             "editSite": {
               "ownerKind": "float",
               "path": "0"
-            }
+            },
+            "label": "SYMBOL:float_point"
           },
           "annotations": {
             "variant": "point",
@@ -6754,7 +6908,8 @@
             "editSite": {
               "ownerKind": "float",
               "path": "1"
-            }
+            },
+            "label": "SYMBOL:float_leading_point"
           },
           "annotations": {
             "variant": "leading_point",
@@ -6769,7 +6924,8 @@
             "editSite": {
               "ownerKind": "float",
               "path": "2"
-            }
+            },
+            "label": "SYMBOL:float_scientific"
           },
           "annotations": {
             "variant": "scientific",
@@ -6884,7 +7040,8 @@
               "editSite": {
                 "ownerKind": "await",
                 "path": "1"
-              }
+              },
+              "label": "FIELD:expression"
             }
           }
         ]
@@ -6917,7 +7074,8 @@
             "editSite": {
               "ownerKind": "line_continuation",
               "path": "0"
-            }
+            },
+            "label": "SYMBOL:line_continuation_newline"
           },
           "annotations": {
             "variant": "newline",
@@ -6933,7 +7091,8 @@
             "editSite": {
               "ownerKind": "line_continuation",
               "path": "1"
-            }
+            },
+            "label": "SYMBOL:line_continuation_nul"
           },
           "annotations": {
             "variant": "nul",
@@ -6965,7 +7124,8 @@
             "name": "_simple_statement"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:item"
           }
         },
         {
@@ -6985,7 +7145,8 @@
                   "name": "_simple_statement"
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:item"
                 }
               }
             ]
@@ -7043,7 +7204,8 @@
             "editSite": {
               "ownerKind": "match_statement",
               "path": "1/0"
-            }
+            },
+            "label": "FIELD:elements"
           }
         },
         {
@@ -7067,7 +7229,8 @@
                   "editSite": {
                     "ownerKind": "match_statement",
                     "path": "1/1/0/1"
-                  }
+                  },
+                  "label": "FIELD:elements"
                 }
               }
             ]
@@ -7101,7 +7264,8 @@
             "name": "with_item"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:item"
           }
         },
         {
@@ -7121,7 +7285,8 @@
                   "name": "with_item"
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:item"
                 }
               }
             ]
@@ -7226,7 +7391,8 @@
             "name": "type"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:item"
           }
         },
         {
@@ -7246,7 +7412,8 @@
                   "name": "type"
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:item"
                 }
               }
             ]
@@ -7301,7 +7468,8 @@
             ]
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:item"
           }
         },
         {
@@ -7342,7 +7510,8 @@
                   ]
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:item"
                 }
               }
             ]
@@ -7376,7 +7545,8 @@
             "name": "case_pattern"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:item"
           }
         },
         {
@@ -7396,7 +7566,8 @@
                   "name": "case_pattern"
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:item"
                 }
               }
             ]
@@ -7447,7 +7618,8 @@
             ]
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:item"
           }
         },
         {
@@ -7484,7 +7656,8 @@
                   ]
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:item"
                 }
               }
             ]
@@ -7534,7 +7707,8 @@
               "editSite": {
                 "ownerKind": "subscript",
                 "path": "2/0"
-              }
+              },
+              "label": "FIELD:elements"
             }
           },
           {
@@ -7567,7 +7741,8 @@
                     "editSite": {
                       "ownerKind": "subscript",
                       "path": "2/1/0/1"
-                    }
+                    },
+                    "label": "FIELD:elements"
                   }
                 }
               ]
@@ -7611,7 +7786,8 @@
             ]
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:item"
           }
         },
         {
@@ -7640,7 +7816,8 @@
                   ]
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "enriched",
+                  "label": "FIELD:item"
                 }
               }
             ]
@@ -7808,7 +7985,8 @@
             "editSite": {
               "ownerKind": "type_param",
               "path": "0"
-            }
+            },
+            "label": "SYMBOL:type_param_type_var"
           }
         },
         {
@@ -7822,7 +8000,8 @@
             "editSite": {
               "ownerKind": "type_param",
               "path": "1"
-            }
+            },
+            "label": "SYMBOL:type_param_type_var_tuple"
           }
         },
         {
@@ -7836,7 +8015,8 @@
             "editSite": {
               "ownerKind": "type_param",
               "path": "2"
-            }
+            },
+            "label": "SYMBOL:type_param_param_spec"
           }
         }
       ]
@@ -7860,7 +8040,8 @@
             "editSite": {
               "ownerKind": "_type_param_optional1",
               "path": "1"
-            }
+            },
+            "label": "FIELD:bounds"
           }
         }
       ]
@@ -8025,7 +8206,8 @@
                 "editSite": {
                   "ownerKind": "case_pattern_list",
                   "path": "0/0"
-                }
+                },
+                "label": "FIELD:elements"
               }
             },
             {
@@ -8051,7 +8233,8 @@
                   "editSite": {
                     "ownerKind": "case_pattern_list",
                     "path": "1/0/0"
-                  }
+                  },
+                  "label": "FIELD:elements"
                 }
               },
               {
@@ -8076,7 +8259,8 @@
                 "editSite": {
                   "ownerKind": "case_pattern_list",
                   "path": "2/0"
-                }
+                },
+                "label": "FIELD:elements"
               }
             },
             {
@@ -8445,7 +8629,8 @@
                 "editSite": {
                   "ownerKind": "print_statement_chevron",
                   "path": "2/0"
-                }
+                },
+                "label": "FIELD:arguments"
               }
             },
             {
@@ -8479,7 +8664,8 @@
             "editSite": {
               "ownerKind": "print_statement_plain",
               "path": "1"
-            }
+            },
+            "label": "FIELD:arguments"
           }
         }
       ]
@@ -8522,7 +8708,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "0/0"
-            }
+            },
+            "label": "SYMBOL:integer_hex_long"
           },
           "annotations": {
             "variant": "long",
@@ -8537,7 +8724,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "0/1"
-            }
+            },
+            "label": "SYMBOL:integer_hex_plain"
           },
           "annotations": {
             "variant": "plain",
@@ -8561,7 +8749,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "1/0"
-            }
+            },
+            "label": "SYMBOL:integer_octal_long"
           },
           "annotations": {
             "variant": "long",
@@ -8576,7 +8765,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "1/1"
-            }
+            },
+            "label": "SYMBOL:integer_octal_plain"
           },
           "annotations": {
             "variant": "plain",
@@ -8600,7 +8790,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "2/0"
-            }
+            },
+            "label": "SYMBOL:integer_binary_long"
           },
           "annotations": {
             "variant": "long",
@@ -8615,7 +8806,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "2/1"
-            }
+            },
+            "label": "SYMBOL:integer_binary_plain"
           },
           "annotations": {
             "variant": "plain",
@@ -8639,7 +8831,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "3/0"
-            }
+            },
+            "label": "SYMBOL:integer_legacy_octal_long"
           },
           "annotations": {
             "variant": "long",
@@ -8654,7 +8847,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "3/1"
-            }
+            },
+            "label": "SYMBOL:integer_legacy_octal_plain"
           },
           "annotations": {
             "variant": "plain",
@@ -8678,7 +8872,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "4/0"
-            }
+            },
+            "label": "SYMBOL:integer_decimal_long"
           },
           "annotations": {
             "variant": "long",
@@ -8693,7 +8888,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "4/1"
-            }
+            },
+            "label": "SYMBOL:integer_decimal_imaginary"
           },
           "annotations": {
             "variant": "imaginary",
@@ -8708,7 +8904,8 @@
             "editSite": {
               "ownerKind": "integer",
               "path": "4/2"
-            }
+            },
+            "label": "SYMBOL:integer_decimal_plain"
           },
           "annotations": {
             "variant": "plain",
@@ -8747,7 +8944,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "0/0/0/0"
-              }
+              },
+              "label": "FIELD:radix_prefix"
             }
           },
           {
@@ -8778,7 +8976,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "0/0/0/2"
-              }
+              },
+              "label": "FIELD:marker"
             }
           }
         ]
@@ -8814,7 +9013,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "0/1/0/0"
-              }
+              },
+              "label": "FIELD:radix_prefix"
             }
           },
           {
@@ -8857,7 +9057,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "1/0/0/0"
-              }
+              },
+              "label": "FIELD:radix_prefix"
             }
           },
           {
@@ -8888,7 +9089,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "1/0/0/2"
-              }
+              },
+              "label": "FIELD:marker"
             }
           }
         ]
@@ -8924,7 +9126,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "1/1/0/0"
-              }
+              },
+              "label": "FIELD:radix_prefix"
             }
           },
           {
@@ -8967,7 +9170,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "2/0/0/0"
-              }
+              },
+              "label": "FIELD:radix_prefix"
             }
           },
           {
@@ -8998,7 +9202,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "2/0/0/2"
-              }
+              },
+              "label": "FIELD:marker"
             }
           }
         ]
@@ -9034,7 +9239,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "2/1/0/0"
-              }
+              },
+              "label": "FIELD:radix_prefix"
             }
           },
           {
@@ -9085,7 +9291,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "3/0/0/2"
-              }
+              },
+              "label": "FIELD:marker"
             }
           }
         ]
@@ -9148,7 +9355,8 @@
               "editSite": {
                 "ownerKind": "integer",
                 "path": "4/0/0/1"
-              }
+              },
+              "label": "FIELD:marker"
             }
           }
         ]
@@ -9223,7 +9431,8 @@
                   "editSite": {
                     "ownerKind": "float",
                     "path": "0/0/0/0"
-                  }
+                  },
+                  "label": "FIELD:integer"
                 }
               },
               {
@@ -9253,7 +9462,8 @@
                   "editSite": {
                     "ownerKind": "float",
                     "path": "0/0/0/2"
-                  }
+                  },
+                  "label": "FIELD:fraction"
                 }
               },
               {
@@ -9330,7 +9540,8 @@
                           "editSite": {
                             "ownerKind": "float",
                             "path": "0/0/0/3/0/1"
-                          }
+                          },
+                          "label": "FIELD:exponent"
                         }
                       }
                     ]
@@ -9362,7 +9573,8 @@
               "editSite": {
                 "ownerKind": "float",
                 "path": "0/0/1"
-              }
+              },
+              "label": "FIELD:imaginary"
             }
           }
         ]
@@ -9403,7 +9615,8 @@
                   "editSite": {
                     "ownerKind": "float",
                     "path": "1/0/0/0"
-                  }
+                  },
+                  "label": "FIELD:integer"
                 }
               },
               {
@@ -9425,7 +9638,8 @@
                   "editSite": {
                     "ownerKind": "float",
                     "path": "1/0/0/2"
-                  }
+                  },
+                  "label": "FIELD:fraction"
                 }
               },
               {
@@ -9502,7 +9716,8 @@
                           "editSite": {
                             "ownerKind": "float",
                             "path": "1/0/0/3/0/1"
-                          }
+                          },
+                          "label": "FIELD:exponent"
                         }
                       }
                     ]
@@ -9534,7 +9749,8 @@
               "editSite": {
                 "ownerKind": "float",
                 "path": "1/0/1"
-              }
+              },
+              "label": "FIELD:imaginary"
             }
           }
         ]
@@ -9567,7 +9783,8 @@
                   "editSite": {
                     "ownerKind": "float",
                     "path": "2/0/0/0"
-                  }
+                  },
+                  "label": "FIELD:integer"
                 }
               },
               {
@@ -9641,7 +9858,8 @@
                       "editSite": {
                         "ownerKind": "float",
                         "path": "2/0/0/1/1"
-                      }
+                      },
+                      "label": "FIELD:exponent"
                     }
                   }
                 ]
@@ -9668,7 +9886,8 @@
               "editSite": {
                 "ownerKind": "float",
                 "path": "2/0/1"
-              }
+              },
+              "label": "FIELD:imaginary"
             }
           }
         ]
@@ -9993,7 +10212,8 @@
             "editSite": {
               "ownerKind": "except_clause",
               "path": "2/0/0"
-            }
+            },
+            "label": "SYMBOL:except_clause_exception_as"
           }
         },
         {
@@ -10007,7 +10227,8 @@
             "editSite": {
               "ownerKind": "except_clause",
               "path": "2/0/1"
-            }
+            },
+            "label": "SYMBOL:except_clause_exception_list"
           }
         }
       ],
@@ -10039,7 +10260,8 @@
             "editSite": {
               "ownerKind": "_parenthesized_import_list",
               "path": "1"
-            }
+            },
+            "label": "ALIAS:named:import_list"
           }
         },
         {
@@ -10089,7 +10311,8 @@
               "editSite": {
                 "ownerKind": "splat_pattern_list",
                 "path": "1"
-              }
+              },
+              "label": "FIELD:pattern"
             }
           }
         ],
@@ -10132,7 +10355,8 @@
               "editSite": {
                 "ownerKind": "splat_pattern_dictionary",
                 "path": "1"
-              }
+              },
+              "label": "FIELD:pattern"
             }
           }
         ],
@@ -10156,7 +10380,8 @@
             "editSite": {
               "ownerKind": "assignment_eq",
               "path": "0"
-            }
+            },
+            "label": "FIELD:name"
           }
         },
         {
@@ -10187,7 +10412,8 @@
                 "editSite": {
                   "ownerKind": "assignment_eq",
                   "path": "1/1"
-                }
+                },
+                "label": "FIELD:value"
               }
             }
           ],
@@ -10215,7 +10441,8 @@
             "editSite": {
               "ownerKind": "assignment_type",
               "path": "0"
-            }
+            },
+            "label": "FIELD:name"
           }
         },
         {
@@ -10258,7 +10485,8 @@
             "editSite": {
               "ownerKind": "assignment_typed",
               "path": "0"
-            }
+            },
+            "label": "FIELD:name"
           }
         },
         {
@@ -10292,7 +10520,8 @@
                 "editSite": {
                   "ownerKind": "assignment_typed",
                   "path": "1/3"
-                }
+                },
+                "label": "FIELD:value"
               }
             }
           ],
@@ -10320,7 +10549,8 @@
             "editSite": {
               "ownerKind": "expression_statement_tuple",
               "path": "0"
-            }
+            },
+            "label": "FIELD:elements"
           }
         },
         {
@@ -10344,7 +10574,8 @@
                   "editSite": {
                     "ownerKind": "expression_statement_tuple",
                     "path": "1/0/1"
-                  }
+                  },
+                  "label": "FIELD:elements"
                 }
               }
             ]
@@ -10382,7 +10613,8 @@
             "editSite": {
               "ownerKind": "with_clause_bare",
               "path": "0"
-            }
+            },
+            "label": "FIELD:items"
           }
         },
         {
@@ -10406,7 +10638,8 @@
                   "editSite": {
                     "ownerKind": "with_clause_bare",
                     "path": "1/0/1"
-                  }
+                  },
+                  "label": "FIELD:items"
                 }
               }
             ]
@@ -10451,7 +10684,8 @@
             "editSite": {
               "ownerKind": "with_clause_paren",
               "path": "1"
-            }
+            },
+            "label": "FIELD:items"
           }
         },
         {
@@ -10494,7 +10728,8 @@
             "editSite": {
               "ownerKind": "suite_block",
               "path": "1"
-            }
+            },
+            "label": "ALIAS:named:block_statement"
           }
         }
       ],
@@ -10758,7 +10993,8 @@
                 "name": "_kw_async"
               },
               "metadata": {
-                "fieldSource": "enriched"
+                "fieldSource": "enriched",
+                "label": "FIELD:async"
               }
             },
             {
@@ -10780,7 +11016,14 @@
               "value": "__init__"
             },
             "named": true,
-            "value": "identifier"
+            "value": "identifier",
+            "metadata": {
+              "editSite": {
+                "ownerKind": "class_definition",
+                "path": "name:"
+              },
+              "label": "ALIAS:named:identifier"
+            }
           }
         },
         {
@@ -10803,7 +11046,8 @@
             "editSite": {
               "ownerKind": "function_definition",
               "path": "3"
-            }
+            },
+            "label": "FIELD:type_parameters"
           }
         },
         {
@@ -10991,7 +11235,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:statements"
           }
         },
         {
@@ -11047,7 +11292,8 @@
               "editSite": {
                 "ownerKind": "_suite",
                 "path": "0"
-              }
+              },
+              "label": "SYMBOL:suite_inline"
             }
           },
           "named": true,
@@ -11056,7 +11302,8 @@
             "editSite": {
               "ownerKind": "_suite",
               "path": "-3"
-            }
+            },
+            "label": "ALIAS:named:block_statement"
           }
         },
         {
@@ -11084,7 +11331,8 @@
             "editSite": {
               "ownerKind": "_suite",
               "path": "2"
-            }
+            },
+            "label": "SYMBOL:suite_empty"
           }
         }
       ]

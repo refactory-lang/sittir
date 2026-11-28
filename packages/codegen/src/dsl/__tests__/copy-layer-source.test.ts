@@ -49,6 +49,14 @@ describe('copy.base reads the source as upstream gave it', () => {
 		expect(raw.layerDiagnostics ?? []).toContainEqual(expect.objectContaining({ code: 'edit-entry-invalid', ownerKind: 'cp', details: { kind: 'cp', source: 'helper' } }));
 	}, 60_000);
 
+	it.each([
+		['copy, then copy.base', "seq(copy('src'), copy.base('src'))"],
+		['copy.base, then copy', "seq(copy.base('src'), copy('src'))"]
+	])('is another copy than copy of the same source inside one replacing function too (%s)', async (_order, body) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: RULES }, '', { bindings: `edits: { owner: { '1': () => ${body} } }` });
+		expect(raw.layerDiagnostics ?? []).toContainEqual(expect.objectContaining({ code: 'rule-name-taken', ownerKind: 'owner' }));
+	}, 60_000);
+
 	it('is another copy than copy of the same source, so the two cannot share a context', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: RULES }, '', {
 			bindings: "rules: { cp: ($) => seq(copy('src'), copy.base('src')) }"

@@ -99,7 +99,7 @@ import {
 	isSymbolLike
 } from '../../types/runtime-shapes.ts';
 import type { RuntimeRule, FieldLike } from '../../types/runtime-shapes.ts';
-import { makeRuleMetadata, readRuleMetadata } from '../rule-metadata.ts';
+import { labelOf, makeRuleMetadata, readRuleMetadata } from '../rule-metadata.ts';
 import { flattenedListBody, isArmChoice, isBlank, isHiddenKind, lexesAsOneToken, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
@@ -1030,7 +1030,7 @@ function resolveAt(patch: PatchValue, member: RuntimeRule, key: string, enclosin
 	const since = wireBindingEffectCount();
 	const unstamped = resolvePatch(patch, member, key, enclosing);
 	const aliasEdit = aliasEditOf(member, unstamped);
-	const resolved = aliasEdit !== undefined || LABEL_FORMS.has(patchFormOf(patch).form) ? stampedEditSite(unstamped) : unstamped;
+	const resolved = aliasEdit !== undefined || LABEL_FORMS.has(patchFormOf(patch).form) || LABEL_TYPES.has(unstamped.type) ? stampedEditSite(unstamped) : unstamped;
 	if (aliasEdit !== undefined) {
 		refuseFlippedSite(aliasEdit, key);
 		recordSiteAlias(aliasEdit, since);
@@ -1040,10 +1040,13 @@ function resolveAt(patch: PatchValue, member: RuntimeRule, key: string, enclosin
 
 const LABEL_FORMS: ReadonlySet<PatchForm> = new Set(['field', 'alias', 'variant']);
 
+const LABEL_TYPES: ReadonlySet<string> = new Set(['FIELD', 'ALIAS']);
+
 function stampedEditSite(resolved: RuntimeRule): RuntimeRule {
 	const editSite = wireActiveEditSite();
 	if (editSite === undefined) return resolved;
-	const metadata = makeRuleMetadata({ ...readRuleMetadata((resolved as { readonly metadata?: unknown }).metadata), editSite });
+	const label = labelOf(resolved);
+	const metadata = makeRuleMetadata({ ...readRuleMetadata((resolved as { readonly metadata?: unknown }).metadata), editSite, ...(label === undefined ? {} : { label }) });
 	return { ...resolved, metadata } as RuntimeRule;
 }
 

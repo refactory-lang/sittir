@@ -886,11 +886,11 @@ The gate's judgment of one serving helper (`vocabulary({ serves }, body)`): the 
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::ServingInput`
 
-What `servingVerdicts` reads from the evaluated grammar: the rule causes, plus the references, the undeclared rules, the upstream rules (`stages.raw`) and `splitFrom` when the caller has them. `diagnoseRuleCauses` and `unverifiedRuleNames` both pass their own input through, so the two judge serving from one derivation.
+What `servingVerdicts` reads from the evaluated grammar: the rule causes, plus the references, the undeclared rules and the upstream rules (`stages.raw`) when the caller has them. `diagnoseRuleCauses` and `unverifiedRuleNames` both pass their own input through, so the two judge serving from one derivation.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::servingVerdicts`
 
-One `ServingVerdict` per `vocabulary` declaration that names the rule it serves. The link is followed from the helper only, down the grammar's references: a minted rule is walked through, and a copy reads as its source (`copyBaseOf`), until an authored or upstream rule is reached. A helper is linked when that set holds the served rule, or holds another helper already linked to the same rule (a fixed point, so a chain of serving helpers links in any order). A served rule that references the helper does not link it; the reverse edge would let any helper a witnessed rule mentions claim its witness. Empty when no helper serves.
+One `ServingVerdict` per `vocabulary` declaration that names the rule it serves. The link is followed from the helper only, down the grammar's references: a minted rule or a copy is walked through by its own references, until an authored or upstream rule is reached. A copy does not stand for its source, since its body may no longer reach what its source reaches. A helper is linked when that set holds the served rule, or holds another helper already linked to the same rule (a fixed point, so a chain of serving helpers links in any order). A served rule that references the helper does not link it; the reverse edge would let any helper a witnessed rule mentions claim its witness. Empty when no helper serves.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::Shape`
 
@@ -934,11 +934,11 @@ For each `alias-shape` reauthoring (`isRegroupingDeclaration`) with both a final
 
 - **Authored side.** The rule's final body, its edits applied. A symbol an edit stamped (a variant) is expanded by its final body. A hidden rule upstream has is expanded by its upstream body, since its own changes are its own declaration's to justify. Any other hidden rule (a helper, a copy, a mint) is expanded by its final body. An unexpanded copy reads as its source.
 - **Upstream side.** The enriched upstream body, upstream hidden rules expanded.
-- **Labels.** A label an edit placed carries the edit's site in its metadata (`dsl/rule-metadata.ts::editSiteOf`), stamped where the edit resolves; a field enrich derived is marked `enriched`. Both read as their content (`isDerivedLabel`). Every other alias or field must match upstream's, a label written by hand in a redefinition or a helper included: it names a kind or a slot, public surface no witness covers. A visible helper stays a symbol for the same reason.
+- **Labels.** A label an edit placed carries the edit's site in its metadata (`dsl/rule-metadata.ts::editSiteOf`), stamped where the edit resolves; a field enrich derived is marked `enriched`. Both stamps record the label they placed, and either reads as its content only while the node still carries that label (`isDerivedLabel`). The enriched upstream is taken before the first layer's token redefinitions, so a redefined token is compared with upstream's. Every other alias or field must match upstream's, a label written by hand in a redefinition or a helper included: it names a kind or a slot, public surface no witness covers. A visible helper stays a symbol for the same reason.
 - **Limit.** An edit that replaces an alias or field upstream already has fails, since the upstream side keeps the old label.
 
 A true verdict justifies an unprovoked `alias-shape` cause (`judgeReauthored` raises nothing) and verifies the rule for `unverifiedRuleNames`. A false one leaves a provoked rule counted, and an unprovoked one raising `rule-reauthored-without-cause`.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::isDerivedLabel`
 
-Whether a field or alias is a label the regrouping proof reads through: one an edit placed (it carries the edit's site, `dsl/rule-metadata.ts::editSiteOf`), or a field enrich derived (`dsl/rule-patterns.ts::isEnrichedField`). An edit's label is judged by the patch-site diagnostics, and enrich's follows from the shape the proof already compares; a label written by hand is neither.
+Whether a field, alias or symbol is a label the regrouping proof reads through: one an edit placed (it carries the edit's site, `dsl/rule-metadata.ts::editSiteOf`), or a field enrich derived (`dsl/rule-patterns.ts::isEnrichedField`), and in either case one that still carries the label it was placed with (`dsl/rule-metadata.ts::carriesPlacedLabel`). A node built by spreading a stamped one under another name keeps the stamp but not the label, so it reads as written by hand. An edit's label is judged by the patch-site diagnostics, and enrich's follows from the shape the proof already compares; a label written by hand is neither.

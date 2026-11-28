@@ -69,7 +69,8 @@
         ]
       },
       "metadata": {
-        "fieldSource": "enriched"
+        "fieldSource": "enriched",
+        "label": "FIELD:terms"
       }
     },
     "term": {
@@ -241,7 +242,8 @@
                 "editSite": {
                   "ownerKind": "character_class",
                   "path": "1/0"
-                }
+                },
+                "label": "ALIAS:named:negation"
               }
             },
             {
@@ -274,7 +276,8 @@
             "editSite": {
               "ownerKind": "character_class",
               "path": "2"
-            }
+            },
+            "label": "FIELD:leading"
           }
         },
         {
@@ -288,7 +291,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:class_atoms"
           }
         },
         {
@@ -316,7 +320,8 @@
             "editSite": {
               "ownerKind": "character_class",
               "path": "4"
-            }
+            },
+            "label": "FIELD:trailing"
           }
         },
         {
@@ -340,7 +345,8 @@
             "name": "posix_class_name"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:posix_class_name"
           }
         },
         {
@@ -393,7 +399,8 @@
               "editSite": {
                 "ownerKind": "class_range",
                 "path": "0"
-              }
+              },
+              "label": "FIELD:start"
             }
           },
           {
@@ -434,7 +441,8 @@
               "editSite": {
                 "ownerKind": "class_range",
                 "path": "2"
-              }
+              },
+              "label": "FIELD:end"
             }
           }
         ]
@@ -513,7 +521,8 @@
             "name": "pattern"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:pattern"
           }
         },
         {
@@ -552,7 +561,8 @@
             "name": "group_name"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:group_name"
           }
         },
         {
@@ -567,7 +577,8 @@
             "name": "pattern"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:pattern"
           }
         },
         {
@@ -591,7 +602,8 @@
             "name": "pattern"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:pattern"
           }
         },
         {
@@ -797,7 +809,8 @@
             "name": "group_name"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:group_name"
           }
         },
         {
@@ -821,7 +834,8 @@
             "name": "group_name"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:group_name"
           }
         },
         {
@@ -1012,7 +1026,8 @@
             "name": "pattern"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:pattern"
           }
         }
       ],
@@ -1209,7 +1224,8 @@
             "editSite": {
               "ownerKind": "term",
               "path": "0/1"
-            }
+            },
+            "label": "FIELD:quantifier"
           }
         }
       ],
@@ -1287,7 +1303,8 @@
             "name": "unicode_property_value_expression"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:unicode_property_value_expression"
           }
         },
         {
@@ -1408,7 +1425,8 @@
             "editSite": {
               "ownerKind": "inline_flags_group",
               "path": "1/0"
-            }
+            },
+            "label": "FIELD:enabled"
           }
         },
         {
@@ -1457,7 +1475,8 @@
                 "editSite": {
                   "ownerKind": "inline_flags_group",
                   "path": "1/1/0"
-                }
+                },
+                "label": "FIELD:enabled"
               }
             },
             {
@@ -1476,7 +1495,8 @@
                 "editSite": {
                   "ownerKind": "inline_flags_group",
                   "path": "1/1/2"
-                }
+                },
+                "label": "FIELD:disabled"
               }
             }
           ],
@@ -1534,7 +1554,8 @@
                 "editSite": {
                   "ownerKind": "inline_flags_group",
                   "path": "1/2/1"
-                }
+                },
+                "label": "FIELD:disabled"
               }
             }
           ],

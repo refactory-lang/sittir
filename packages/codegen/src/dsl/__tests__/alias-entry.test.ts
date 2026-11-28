@@ -17,7 +17,7 @@ const inPlace = (rules: Rules, index: number, name: string, path: string): unkno
 	const members = [...rules.k!.members];
 	const member = members[index] as { readonly type: string; readonly content?: unknown; readonly metadata?: { readonly fieldSource?: string } };
 	const symbol = member.type === 'FIELD' && member.metadata?.fieldSource === 'enriched' ? member.content : member;
-	members[index] = { type: 'ALIAS', content: symbol, named: true, value: name, metadata: { editSite: { ownerKind: 'k', path } } };
+	members[index] = { type: 'ALIAS', content: symbol, named: true, value: name, metadata: { editSite: { ownerKind: 'k', path }, label: `ALIAS:named:${name}` } };
 	return withoutIds({ ...rules, k: { ...rules.k, members } });
 };
 

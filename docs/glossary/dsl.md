@@ -119,14 +119,7 @@ The names a grammar lists under `supertypes`, `externals` or `inline`, whether t
 
 ### `packages/codegen/src/dsl/enrich.ts::makeField`
 
-```text
-/** Wrap `content` in a FIELD via the injected `field()` constructor. The
- *  runtime fn normalizes the content and stamps `fieldName` on inner symbol
- *  refs (subsuming the former hand-rolled `propagateFieldName`); we add
- *  enrich's `fieldSource` marker (opaque `metadata` bag — debt) so
- *  downstream passes recognize the promotion as enrich-originated rather
- *  than author-written. */
-```
+Wraps `content` in a FIELD through the injected `field()` constructor, which normalizes the content and stamps `fieldName` on the inner symbol references, and stamps enrich's marker (`fieldSource: 'enriched'`) with the label it placed (`rule-metadata.ts::labelOf`), so later passes, and the regrouping proof, tell the field from one an author wrote, as long as it keeps that name.
 
 ### `packages/codegen/src/dsl/enrich.ts::registerKwRule`
 
@@ -2382,10 +2375,12 @@ The runtime's `token`, with `immediate`, typed for authoring (`AuthoringToken`);
 
 The facts the opaque metadata bag carries, one key per fact because their
 value sets differ: `fieldSource`, `symbolSource` and `aliasSource` record how
-a FIELD, a SYMBOL reference or an ALIAS arose, and `editSite` where an edit
-placed a label (`EditSite`). Every key is read only in the DSL phase (enrich,
-transform) and by the evaluate-time rule-cause gate, whose regrouping proof
-reads `editSite` and `fieldSource` on the evaluated rules before link
+a FIELD, a SYMBOL reference or an ALIAS arose, `editSite` where an edit
+placed a label (`EditSite`), and `label` the label an edit or enrich placed
+(`labelOf`), so a copy of the bag under another name does not pass for it.
+Every key is read only in the DSL phase (enrich, transform) and by the
+evaluate-time rule-cause gate, whose regrouping proof reads `editSite`,
+`fieldSource` and `label` on the evaluated rules before link
 (`compiler/diagnostics/rule-causes.ts::isDerivedLabel`); no link or model phase
 branches on metadata.
 
@@ -9210,6 +9205,14 @@ Where an edit placed a label: the owning kind and the edit's path, as its patch 
 ### `packages/codegen/src/dsl/rule-metadata.ts::editSiteOf`
 
 The `EditSite` stamped on a rule, or undefined when no edit placed it. A label written by hand in a `rules:` body has none.
+
+### `packages/codegen/src/dsl/rule-metadata.ts::labelOf`
+
+The label a rule carries at its top, as one string: a field's or a symbol's type and name, or an alias's type, whether it is named and its value. Undefined for any other rule. `transform/transform.ts::stampedEditSite` and `enrich.ts::makeField` stamp it when they place a label (`RuleMetadataShape.label`), and `carriesPlacedLabel` compares it with the rule as it is now.
+
+### `packages/codegen/src/dsl/rule-metadata.ts::carriesPlacedLabel`
+
+Whether a rule still carries the label stamped on it when it was placed (`labelOf`): false when no label was stamped, and false for a rule whose metadata was spread onto a node of another type, name, value or namedness. The regrouping proof reads a stamped label as its content only while this holds (`compiler/diagnostics/rule-causes.ts::isDerivedLabel`).
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::fieldThrough`
 

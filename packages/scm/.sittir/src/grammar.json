@@ -14,7 +14,8 @@
         }
       },
       "metadata": {
-        "fieldSource": "enriched"
+        "fieldSource": "enriched",
+        "label": "FIELD:definitions"
       }
     },
     "definition": {
@@ -259,7 +260,8 @@
                 "name": "string_content"
               },
               "metadata": {
-                "fieldSource": "enriched"
+                "fieldSource": "enriched",
+                "label": "FIELD:string_content"
               }
             },
             {
@@ -354,7 +356,8 @@
         }
       },
       "metadata": {
-        "fieldSource": "enriched"
+        "fieldSource": "enriched",
+        "label": "FIELD:elements"
       }
     },
     "comment": {
@@ -395,7 +398,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:definitions"
           }
         },
         {
@@ -416,7 +420,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:elements"
           }
         }
       ]
@@ -456,7 +461,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:elements"
           }
         }
       ]
@@ -515,7 +521,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:elements"
           }
         }
       ]
@@ -554,7 +561,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:elements"
           }
         }
       ]
@@ -612,7 +620,8 @@
             "name": "definition"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:definition"
           }
         }
       ]
@@ -632,7 +641,8 @@
             "name": "identifier"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:identifier"
           }
         }
       ]
@@ -671,7 +681,8 @@
                   "editSite": {
                     "ownerKind": "predicate",
                     "path": "1/0/0"
-                  }
+                  },
+                  "label": "FIELD:prefix"
                 }
               },
               {
@@ -794,7 +805,8 @@
               "editSite": {
                 "ownerKind": "_group_expression",
                 "path": "1/0"
-              }
+              },
+              "label": "FIELD:left"
             }
           },
           {
@@ -813,7 +825,8 @@
               "editSite": {
                 "ownerKind": "_group_expression",
                 "path": "1/2"
-              }
+              },
+              "label": "FIELD:right"
             }
           }
         ]
@@ -840,7 +853,8 @@
               "editSite": {
                 "ownerKind": "_named_node_expression",
                 "path": "2/0"
-              }
+              },
+              "label": "FIELD:left"
             }
           },
           {
@@ -859,7 +873,8 @@
               "editSite": {
                 "ownerKind": "_named_node_expression",
                 "path": "2/2"
-              }
+              },
+              "label": "FIELD:right"
             }
           }
         ]
@@ -890,7 +905,8 @@
                 "editSite": {
                   "ownerKind": "grouping",
                   "path": "1/0/1/0"
-                }
+                },
+                "label": "ALIAS:named:anchor"
               }
             },
             {
@@ -1071,7 +1087,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:elements"
           }
         }
       ],
@@ -1173,7 +1190,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:elements"
           }
         }
       ],
@@ -1199,7 +1217,8 @@
                 "editSite": {
                   "ownerKind": "named_node_group",
                   "path": "0/0"
-                }
+                },
+                "label": "ALIAS:named:anchor"
               }
             },
             {
@@ -1218,7 +1237,8 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "enriched",
+            "label": "FIELD:named_node_expressions"
           },
           "annotations": {
             "variantOf": "named_node_group"
@@ -1247,7 +1267,8 @@
                 "editSite": {
                   "ownerKind": "named_node_group",
                   "path": "0/0"
-                }
+                },
+                "label": "ALIAS:named:anchor"
               }
             },
             {
@@ -1269,7 +1290,8 @@
                 }
               },
               "metadata": {
-                "fieldSource": "enriched"
+                "fieldSource": "enriched",
+                "label": "FIELD:named_node_expressions"
               }
             },
             {
@@ -1287,7 +1309,8 @@
                     "editSite": {
                       "ownerKind": "named_node_group",
                       "path": "1/1/1/0"
-                    }
+                    },
+                    "label": "FIELD:last"
                   }
                 },
                 {

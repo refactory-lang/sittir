@@ -56,7 +56,7 @@ describe('an alias() of the patched symbol', () => {
 			named: true,
 			value: 'extension_declaration',
 			content: member,
-			metadata: { editSite: { ownerKind: 'impl_item', path: '-2' } }
+			metadata: { editSite: { ownerKind: 'impl_item', path: '-2' }, label: 'ALIAS:named:extension_declaration' }
 		});
 	});
 });
