@@ -1333,7 +1333,7 @@ The copy is a tool-internal render input, never builder input. It keeps its node
 
 ### `packages/tools/src/validate/common.ts::materializeValue`
 
-One value of `materialize`. An array maps entry by entry, and anything without a numeric `$type` passes through. A node keeps its non-`_` data keys: `$text` as `nodeText` gives it, and `$_layout` with its trivia entries materialized too. It drops its methods and the `_` keys its kind's model slots name, keeping as data a stored member the model has no slot for, and its slot values come from `slotValuesOf` instead, each through `slotValue`: materialized whole by default, or as `materializeShallow` maps them. The copy keeps where the node sits (`carryPlace`), its source stamp (`carrySourceStamp`) and its read (`carryRead`).
+One value of `materialize`. An array maps entry by entry, and anything without a numeric `$type` passes through. A node keeps its non-`_` data keys: `$text` as `nodeText` gives it, and `$_layout` with its trivia entries materialized too. It drops its methods and the `_` keys its kind's model slots name, keeping as data a stored member the model has no slot for, and its slot values come from `slotValuesOf` instead, each through `slotValue`: materialized whole by default, or as `materializeShallow` maps them. The copy keeps where the node sits (`carryPlace`), its source stamp (`carrySourceStamp`) and its read (`carryParsed`).
 
 ### `packages/tools/src/validate/common.ts::wrappedNodesOfKind`
 

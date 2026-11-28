@@ -912,7 +912,7 @@ impl<T: Clone> TriviaStore<T> {
     /// for a non-empty inner side of a node with no inner site, and what
     /// reading the node's records or writing a record's header refuses.
     #[cfg(feature = "arena")]
-    pub fn write_read_sides(&self, writer: &mut crate::arena::ReadWriter<'_>, sides: Vec<(crate::arena::NodeSite, TriviaSide, Vec<CompactEntry>)>) -> Result<(), ArenaError> {
+    pub fn write_read_sides(&self, writer: &mut crate::arena::ParsedWriter<'_>, sides: Vec<(crate::arena::NodeSite, TriviaSide, Vec<CompactEntry>)>) -> Result<(), ArenaError> {
         let mut known = crate::arena::site::RowSites::default();
         let mut named = Vec::with_capacity(sides.len());
         for (site, side, kept) in sides {
@@ -981,7 +981,7 @@ impl<T: Clone> TriviaStore<T> {
     #[cfg(feature = "arena")]
     fn set_row(chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, row: Option<Vec<CompactEntry>>) -> Result<(), ArenaError> {
         let Place::Node(name) = place else { return Err(ArenaError::Unwritable("a written side of the leaf a render roots at, which has no record")) };
-        let mut writer = crate::arena::ReadWriter::new(chunks);
+        let mut writer = crate::arena::ParsedWriter::new(chunks);
         let holder = Address(name.address());
         let (_, at, old) = crate::arena::RowFields::of_record(&writer, holder)?;
         let was = match &old {
@@ -997,7 +997,7 @@ impl<T: Clone> TriviaStore<T> {
     /// `row` as a run of its entries' cells, written over the run `old` or
     /// placed anew (`RowFields::place_row_over`).
     #[cfg(feature = "arena")]
-    fn place_row_over(writer: &mut crate::arena::ReadWriter<'_>, old: Option<crate::arena::CellWord>, row: &[CompactEntry]) -> Result<crate::arena::CellWord, ArenaError> {
+    fn place_row_over(writer: &mut crate::arena::ParsedWriter<'_>, old: Option<crate::arena::CellWord>, row: &[CompactEntry]) -> Result<crate::arena::CellWord, ArenaError> {
         let cells = row.iter().map(|entry| entry.cell()).collect::<Result<Vec<_>, _>>()?;
         crate::arena::RowFields::place_row_over(writer, old, &cells)
     }
@@ -1523,7 +1523,7 @@ mod tests {
         let header = crate::arena::BuiltWriter::new(&mut chunks).header(KindId(2), 0).expect("a header");
         let layout = crate::arena::cell::HeaderLayout { trailing: crate::layout_kinds::LayoutKinds::BLANKLINE, ..crate::arena::cell::HeaderLayout::default() };
         let stamped = layout.onto(header, store.kind_bits).expect("a header");
-        let read = crate::arena::RecordSpace::push(&mut crate::arena::ReadWriter::new(&mut chunks), &[stamped, 0]).expect("a read's record");
+        let read = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), &[stamped, 0]).expect("a read's record");
         (built, read)
     }
 
@@ -1606,8 +1606,8 @@ mod tests {
             let at = built_record(&store);
             let own = case["own"].as_bool().expect("own").then(|| {
                 let mut chunks = store.built_mut();
-                let side = crate::arena::RecordSpace::push(&mut crate::arena::ReadWriter::new(&mut chunks), &[crate::arena::side::mask::SEPARATOR_KIND, 7]).expect("a side record");
-                crate::arena::set_side_of(&mut crate::arena::ReadWriter::new(&mut chunks), at, side).expect("its header");
+                let side = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), &[crate::arena::side::mask::SEPARATOR_KIND, 7]).expect("a side record");
+                crate::arena::set_side_of(&mut crate::arena::ParsedWriter::new(&mut chunks), at, side).expect("its header");
                 side
             });
             let writes = case["writes"].as_array().expect("writes");
@@ -1697,11 +1697,11 @@ mod tests {
     #[cfg(feature = "arena")]
     #[test]
     fn a_coordinate_naming_a_read_s_record_is_kept_as_that_record() {
-        use crate::arena::{ReadWriter, RecordSpace};
+        use crate::arena::{ParsedWriter, RecordSpace};
         use crate::trivia::{RecordRef, RecordEntry};
         use crate::types::{NodeId, Span, TreeId};
         let store = TriviaStore::<Probe>::new();
-        let read = ReadWriter::new(&mut store.built_mut()).push(&[u32::from(KindId(2).0), 0]).expect("a read's record");
+        let read = ParsedWriter::new(&mut store.built_mut()).push(&[u32::from(KindId(2).0), 0]).expect("a read's record");
         let mut coordinate = crate::slot::NodeCoordinate::new(TreeId(1), NodeIndex::new(2), NodeIndex::new(3), Span { start: 0, end: 4 }).named(Some(NodeId::record(read.0)));
         coordinate.kind = Some(KindId(2));
         let place = Place::record(built_record(&store));
@@ -1728,8 +1728,8 @@ mod tests {
         let at = built_record(&store);
         let own = {
             let mut chunks = store.built_mut();
-            let side = crate::arena::RecordSpace::push(&mut crate::arena::ReadWriter::new(&mut chunks), &[crate::arena::side::mask::SEPARATOR_KIND, 7]).expect("a side record");
-            crate::arena::set_side_of(&mut crate::arena::ReadWriter::new(&mut chunks), at, side).expect("its header");
+            let side = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), &[crate::arena::side::mask::SEPARATOR_KIND, 7]).expect("a side record");
+            crate::arena::set_side_of(&mut crate::arena::ParsedWriter::new(&mut chunks), at, side).expect("its header");
             side
         };
         write_held(&store, Place::record(at), TriviaSide::Leading, &[text("// a")]).expect("kept");
@@ -1788,7 +1788,7 @@ mod tests {
         {
             let mut chunks = store.built_mut();
             chunks.hold(shared).expect("a second holder");
-            crate::arena::set_side_of(&mut crate::arena::ReadWriter::new(&mut chunks), two, shared).expect("its header");
+            crate::arena::set_side_of(&mut crate::arena::ParsedWriter::new(&mut chunks), two, shared).expect("its header");
         }
         write_held(&store, Place::record(two), TriviaSide::Leading, &[text("// own")]).expect("kept");
         assert_eq!(read_side(&store, Place::record(one), TriviaSide::Leading), Some(vec![text("// shared")]), "the other record keeps its row");
@@ -1805,7 +1805,7 @@ mod tests {
         {
             let mut chunks = store.built_mut();
             chunks.hold(shared).expect("a second holder");
-            crate::arena::set_side_of(&mut crate::arena::ReadWriter::new(&mut chunks), two, shared).expect("its header");
+            crate::arena::set_side_of(&mut crate::arena::ParsedWriter::new(&mut chunks), two, shared).expect("its header");
         }
         write_held(&store, Place::record(two), TriviaSide::Trailing, &[text("// own")]).expect("kept");
         assert_eq!(crate::arena::side_of(&*store.built(), one).expect("its header"), shared, "the other record keeps the shared one");

@@ -234,7 +234,7 @@ impl RowFields {
     ///
     /// What reading or releasing the run refuses, and what `place_row`
     /// refuses.
-    pub fn place_row_over(writer: &mut super::ReadWriter<'_>, old: Option<CellWord>, cells: &[CellWord]) -> Result<CellWord, ArenaError> {
+    pub fn place_row_over(writer: &mut super::ParsedWriter<'_>, old: Option<CellWord>, cells: &[CellWord]) -> Result<CellWord, ArenaError> {
         let Some(run) = old.filter(|run| run.0 != 0 && !cells.is_empty()) else { return Self::place_row(writer, cells) };
         let at = run.address();
         let len = u32::try_from(cells.len()).map_err(|_| ArenaError::Full)?;
@@ -264,7 +264,7 @@ impl RowFields {
     ///
     /// What reading or releasing the entries refuses, and what `words`
     /// refuses.
-    pub fn write_over(writer: &mut super::ReadWriter<'_>, at: Address, side: Address, old: Option<&RowFields>, mut rows: RowFields) -> Result<(), ArenaError> {
+    pub fn write_over(writer: &mut super::ParsedWriter<'_>, at: Address, side: Address, old: Option<&RowFields>, mut rows: RowFields) -> Result<(), ArenaError> {
         use super::count::Held;
         rows.next = match old {
             Some(old) => old.next,
@@ -735,7 +735,7 @@ pub struct SideRecord {
     pub run: Vec<RunEntry>,
     /// A read's own side record: the addresses the read's records lie in, one range
     /// for each run of chunks its writer wrote in turn
-    /// (`ReadWriter::spans`). Only `SideRecord::spans_at` reads them back;
+    /// (`ParsedWriter::spans`). Only `SideRecord::spans_at` reads them back;
     /// every other read leaves them where they lie.
     pub spans: Vec<std::ops::Range<Address>>,
     /// A read's own side record: the byte offsets, sorted, at which its parse placed a

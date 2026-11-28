@@ -207,8 +207,8 @@ impl ArenaRead for CountedChunks<'_> {
         self.0.string_chunk(n)
     }
 
-    fn read_chunk(&self, n: u32) -> bool {
-        self.0.read_chunk(n)
+    fn parsed_chunk(&self, n: u32) -> bool {
+        self.0.parsed_chunk(n)
     }
 
     fn read_entry(&self, at: Address) -> bool {

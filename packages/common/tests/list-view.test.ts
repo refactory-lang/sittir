@@ -9,7 +9,7 @@ import {
 	listOption,
 	ownerElements,
 	ownerView,
-	refuseReadStub
+	refuseParsedStub
 } from '../src/utils.ts';
 
 const wrapperSpec = { kind: 5, content: 'content', decorations: ['attributes'] };
@@ -43,7 +43,7 @@ const wrappedOwner = (list: object | undefined, wrapper?: typeof wrapperSpec, tr
 
 const builtOwner = (list: object | undefined, storage = '_items') => {
 	const view = ownerView(list, '_element');
-	if (view.stored === undefined) refuseReadStub(storage);
+	if (view.stored === undefined) refuseParsedStub(storage);
 	const items = listItems(ownerElements(view.list, 'elements'), undefined);
 	const node: Record<PropertyKey, unknown> = { $type: 1, _items: list, length: items.length, ...sharedMembers(view) };
 	holdListItems(node, items);

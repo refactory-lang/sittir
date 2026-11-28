@@ -75,7 +75,7 @@ pub fn site_row(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Opt
 /// What reading the record refuses, and `ArenaError::Malformed` for a site
 /// no cell of the record is at.
 pub fn holds_unit(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<bool, ArenaError> {
-    if arena.read_chunk(holder.chunk()) {
+    if arena.parsed_chunk(holder.chunk()) {
         return Ok(matches!(parsed_cell(arena, holder, shape, bits, site)?, Some(Cell::Unit { .. })));
     }
     let (record, _) = shape_of(arena, holder, shape, bits)?;

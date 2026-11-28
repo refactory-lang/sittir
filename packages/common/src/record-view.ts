@@ -21,7 +21,7 @@ import {
 	type CellSite,
 	type RecordCell
 } from './record-cell.ts';
-import { asReadOutput, coordinateOf, holdReadTree, isStorageKey, type ReadOutput } from './node-data.ts';
+import { asReadOutput, coordinateOf, holdParsedTree, isStorageKey, type ReadOutput } from './node-data.ts';
 import { isRecordPosition, type RecordHandle, type RecordPosition } from './handle.ts';
 
 export function positionWords(position: RecordPosition): ChunkWords | undefined {
@@ -85,7 +85,7 @@ function sideOf(records: RecordWords, at: number): number {
 }
 
 /** The header kind of the record a read left at `at` of the built arena `tree`, with the span and the coordinate's kind its side record stamps. */
-function readRow(tree: TreeHandle, at: number): { readonly kind: number; readonly span: ByteSpan; readonly stamped: number } {
+function parsedRow(tree: TreeHandle, at: number): { readonly kind: number; readonly span: ByteSpan; readonly stamped: number } {
 	const records = recordsOf(tree);
 	const { words, start } = wordsAt(records, at, 2);
 	const kind = headerKind(words[start]!, records.format);
@@ -98,8 +98,8 @@ function readRow(tree: TreeHandle, at: number): { readonly kind: number; readonl
 }
 
 /** The record a read left at `at` of the built arena `tree` is, as a position: its kind, and its coordinate, which names it by its address. */
-export function readPosition(tree: TreeHandle, at: number): RecordPosition {
-	const { kind, span, stamped } = readRow(tree, at);
+export function parsedPosition(tree: TreeHandle, at: number): RecordPosition {
+	const { kind, span, stamped } = parsedRow(tree, at);
 	return positionAt(tree, at, kind, { $node: at, $span: span, $type: stamped } as unknown as NodeCoordinate);
 }
 
@@ -139,7 +139,7 @@ export function rowData(stub: RecordPosition): unknown {
 	const at = coordinateOf(stub);
 	if (at === undefined) throw new Error('a record view names no row');
 	if (stub.$tree.arena === undefined) throw new Error('a record view needs the handle a built arena reads through');
-	return readLeaf(stub.$tree.arena, stub.$at, stub.$type, at.$span, undefined);
+	return parsedLeaf(stub.$tree.arena, stub.$at, stub.$type, at.$span, undefined);
 }
 
 type Members = Readonly<Record<string, (...args: unknown[]) => unknown>>;
@@ -159,11 +159,11 @@ export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeH
 }
 
 /** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which the arena answers each time it is asked, and its coordinate, which names it by its holder and site. */
-export function readLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined): ReadOutput {
-	const at = site === undefined ? { $node: holder, $span: span, $type: readRow(arena.tree, holder).stamped } : { $node: holder, $site: site, $span: span, $type: kind };
+export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined): ReadOutput {
+	const at = site === undefined ? { $node: holder, $span: span, $type: parsedRow(arena.tree, holder).stamped } : { $node: holder, $site: site, $span: span, $type: kind };
 	let source: number | undefined;
 	const leaf = asReadOutput({ $type: kind, $text: () => arena.readText(holder, span, (source ??= arena.sourceOf(holder))), $_layout: { at: at as unknown as NodeCoordinate } });
-	holdReadTree(leaf, arena.token);
+	holdParsedTree(leaf, arena.token);
 	return leaf;
 }
 
@@ -174,7 +174,7 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 		case 'absent':
 			return undefined;
 		case 'parsedLeaf':
-			return readLeaf(arena, holder.$at, cell.kind, cell.span, cell.row === 1 ? undefined : [word, item]);
+			return parsedLeaf(arena, holder.$at, cell.kind, cell.span, cell.row === 1 ? undefined : [word, item]);
 		case 'parsedText':
 			return arena.readText(holder.$at, cell.span);
 		case 'child':
@@ -201,7 +201,7 @@ export function recordPresent(holder: RecordPosition, word: number, width: numbe
 
 function builtLayout(holder: RecordPosition): Arena | undefined {
 	const arena = holder.$tree.arena;
-	return arena === undefined || arena.reads(holder.$at) ? undefined : arena;
+	return arena === undefined || arena.parsed(holder.$at) ? undefined : arena;
 }
 
 function slotCell(holder: RecordPosition, word: number, width: number, forms: number, built: number): RecordCell {

@@ -109,13 +109,13 @@ impl ArenaChunks {
         let len = u32::try_from(source.text.len()).map_err(|_| ArenaError::Full)?;
         let size = HEAD_BYTES.checked_add(padded(len)).ok_or(ArenaError::Full)?;
         let (chunk, byte) = match self.sources {
-            _ if size > STRING_CHUNK_BYTES => (self.alloc_read_bytes(size)?, 0),
+            _ if size > STRING_CHUNK_BYTES => (self.alloc_parsed_bytes(size)?, 0),
             Some((chunk, used)) if used + size <= STRING_CHUNK_BYTES => {
                 self.sources = Some((chunk, used + size));
                 (chunk, used)
             }
             _ => {
-                let chunk = self.alloc_read_bytes(STRING_CHUNK_BYTES)?;
+                let chunk = self.alloc_parsed_bytes(STRING_CHUNK_BYTES)?;
                 self.sources = Some((chunk, size));
                 (chunk, 0)
             }
@@ -150,9 +150,9 @@ impl ArenaChunks {
         Ok(())
     }
 
-    fn alloc_read_bytes(&mut self, len: u32) -> Result<u32, ArenaError> {
+    fn alloc_parsed_bytes(&mut self, len: u32) -> Result<u32, ArenaError> {
         let chunk = self.number(len)?;
-        self.put(chunk, ArenaChunk::Bytes { mem: ChunkMem::zeroed(len as usize), cells: ChunkMem::zeroed(super::count::CELLS_META_BYTES), read: true });
+        self.put(chunk, ArenaChunk::Bytes { mem: ChunkMem::zeroed(len as usize), cells: ChunkMem::zeroed(super::count::CELLS_META_BYTES), parsed: true });
         Ok(chunk)
     }
 }

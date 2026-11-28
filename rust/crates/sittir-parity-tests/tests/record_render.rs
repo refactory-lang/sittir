@@ -461,7 +461,7 @@ fn an_error_node_has_a_record_and_renders_as_its_source() {
 fn read_chunks<G: RecordGrammar>(over: &OverRead<G>) -> Vec<(u32, Vec<u32>)> {
     use sittir_core::arena::ArenaRead;
     let built = over.engine.written().built();
-    (1..sittir_core::arena::MAX_CHUNKS).filter(|&n| built.read_chunk(n)).filter_map(|n| built.chunk(n).map(|words| (n, words.to_vec()))).collect()
+    (1..sittir_core::arena::MAX_CHUNKS).filter(|&n| built.parsed_chunk(n)).filter_map(|n| built.chunk(n).map(|words| (n, words.to_vec()))).collect()
 }
 
 #[test]

@@ -135,7 +135,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         }
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
-        for n in (1..MAX_CHUNKS).filter(|&n| arena.read_chunk(n)) {
+        for n in (1..MAX_CHUNKS).filter(|&n| arena.parsed_chunk(n)) {
             if let Some(chunk) = arena.chunk(n) {
                 tally.read_chunks += 1;
                 tally.chunk_words += chunk.iter().rposition(|&word| word != 0).map_or(0, |last| last + 1) as u64;

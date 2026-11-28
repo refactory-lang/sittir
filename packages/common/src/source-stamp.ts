@@ -2,7 +2,7 @@ import type { SourceMember } from '@sittir/types';
 import { Source } from './source.ts';
 import type { TreeHandle } from './read.ts';
 import { isHandle, isParsedPosition } from './handle.ts';
-import { isHeldRead } from './node-data.ts';
+import { isHeldParsed } from './node-data.ts';
 
 export const SOURCE = Symbol('sittir.source-stamp') as typeof SourceMember;
 
@@ -25,5 +25,5 @@ export function sourceOf(node: object): Source | undefined {
 		if (isParsedPosition(node)) return Source.Ts;
 		return tree.arena === undefined ? undefined : Source.Factory;
 	}
-	return isHeldRead(node) ? Source.Ts : undefined;
+	return isHeldParsed(node) ? Source.Ts : undefined;
 }

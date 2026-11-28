@@ -638,7 +638,7 @@ impl ArenaChunks {
                         let holder = self.word(at.offset(2).ok_or(malformed("link record", at.0))?)?;
                         self.drop_cell(Address(holder), walk)?;
                     }
-                    (kind, 0) if self.read_chunk(at.chunk()) => self.release_parsed(at, kind, walk)?,
+                    (kind, 0) if self.parsed_chunk(at.chunk()) => self.release_parsed(at, kind, walk)?,
                     (kind, 0) => self.release_record(at, kind, walk)?,
                     (_, flags) => return Err(malformed("record flags", flags)),
                 }
@@ -893,9 +893,9 @@ mod tests {
 
     #[test]
     fn releasing_a_root_drops_its_count_of_a_read_s_record_and_the_read_s_own_count_frees_it() {
-        use crate::arena::{ReadWriter, RecordSpace};
+        use crate::arena::{ParsedWriter, RecordSpace};
         let mut built = Builder::new();
-        let read = ReadWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
+        let read = ParsedWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         let root = built.pair(read, Address::NONE);
         built.release(root, true).expect("released");
         assert!(built.arena.released(root) && !built.arena.released(read), "the read still holds its record");
@@ -905,21 +905,21 @@ mod tests {
 
     #[test]
     fn a_later_read_writes_on_in_the_chunk_the_read_before_it_left_open() {
-        use crate::arena::{ReadWriter, RecordSpace, CHUNK_WORDS};
+        use crate::arena::{ParsedWriter, RecordSpace, CHUNK_WORDS};
         let mut arena = ArenaChunks::new(BITS, shape);
-        let first = ReadWriter::new(&mut arena).alloc(6).expect("a record");
-        let second = ReadWriter::new(&mut arena).alloc(6).expect("a record");
+        let first = ParsedWriter::new(&mut arena).alloc(6).expect("a record");
+        let second = ParsedWriter::new(&mut arena).alloc(6).expect("a record");
         assert_eq!((second.chunk(), second.word()), (first.chunk(), first.word() + 6), "the second read's record follows the first's");
-        let whole = ReadWriter::new(&mut arena).alloc(CHUNK_WORDS).expect("a record");
+        let whole = ParsedWriter::new(&mut arena).alloc(CHUNK_WORDS).expect("a record");
         assert_ne!(whole.chunk(), first.chunk(), "a record the open chunk has no room for takes the next");
-        assert!(arena.read_chunk(first.chunk()) && arena.read_chunk(whole.chunk()));
+        assert!(arena.parsed_chunk(first.chunk()) && arena.parsed_chunk(whole.chunk()));
     }
 
     #[test]
     fn a_released_read_s_record_releases_the_records_its_cells_name() {
-        use crate::arena::{ReadWriter, RecordSpace};
+        use crate::arena::{ParsedWriter, RecordSpace};
         let mut built = Builder::new();
-        let mut reads = ReadWriter::new(&mut built.arena);
+        let mut reads = ParsedWriter::new(&mut built.arena);
         let child = reads.push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         let parsed = reads.push(&[with_kind(PAIR, BITS).expect("a kind"), 0, with_kind(LEAF, BITS).expect("a kind"), child.0, 0, 0]).expect("a read's record");
         built.release(parsed, false).expect("released");
@@ -933,7 +933,7 @@ mod tests {
         let side = built.leaf();
         built.arena.adopt(side).expect("the side holds it");
         let text = crate::arena::BuiltWriter::new(&mut built.arena).entry(LEAF, "// a").expect("a leaf entry");
-        let read = crate::arena::RecordSpace::push(&mut crate::arena::ReadWriter::new(&mut built.arena), &[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
+        let read = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut built.arena), &[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         built.arena.adopt(read).expect("the side holds it");
         let row = built.place(&[3, side.0 << 2, text.0 << 2, read.0 << 2], 1);
         let rows = RowFields { leading: Some(ListCell::word(row).expect("a cell")), ..RowFields::default() };
@@ -1023,7 +1023,7 @@ mod tests {
     #[test]
     fn the_bytes_the_chunks_take_are_kept_as_reads_and_builds_take_seal_and_free_them() {
         use crate::arena::source::Source;
-        use crate::arena::{ReadWriter, RecordSpace, CHUNK_WORDS, STRING_CHUNK_BYTES};
+        use crate::arena::{ParsedWriter, RecordSpace, CHUNK_WORDS, STRING_CHUNK_BYTES};
         fn kept(arena: &ArenaChunks, after: &str) {
             assert_eq!(arena.allocated_bytes(), arena.chunks.iter().flatten().map(ArenaChunk::byte_len).sum::<usize>(), "after {after}");
         }
@@ -1031,9 +1031,9 @@ mod tests {
         let first = built.chunk;
         let leaf = built.leaf();
         kept(&built.arena, "a build's chunk");
-        ReadWriter::new(&mut built.arena).alloc(6).expect("a read's record");
+        ParsedWriter::new(&mut built.arena).alloc(6).expect("a read's record");
         kept(&built.arena, "a read's record");
-        ReadWriter::new(&mut built.arena).alloc(CHUNK_WORDS + 1).expect("a read's record wider than a chunk");
+        ParsedWriter::new(&mut built.arena).alloc(CHUNK_WORDS + 1).expect("a read's record wider than a chunk");
         kept(&built.arena, "a read's record wider than a chunk");
         built.arena.write_source(&Source { text: "fn f() {}\n", breaks_lf: true }).expect("a read's source");
         kept(&built.arena, "a read's source");
@@ -1055,9 +1055,9 @@ mod tests {
 
     #[test]
     fn a_released_link_record_drops_its_count_of_its_holder_s_record() {
-        use crate::arena::{ReadWriter, RecordSpace};
+        use crate::arena::{ParsedWriter, RecordSpace};
         let mut built = Builder::new();
-        let holder = ReadWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
+        let holder = ParsedWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         built.arena.adopt(holder).expect("the link holds it");
         let link = built.place(&[with_kind(LEAF, BITS).expect("a kind") | flag::LINK << BITS, 0, holder.0, 1, 2, 0, 0, 3], 1);
         built.release(link, false).expect("released");

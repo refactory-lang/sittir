@@ -2137,10 +2137,10 @@ pub fn read_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
     use napi::JsValue;
     let built = store.built();
     let mut buffers = store.buffers();
-    let (name, data, meta) = if let Some(read) = built.read_mem(chunk) {
+    let (name, data, meta) = if let Some(read) = built.parsed_mem(chunk) {
         let Some(data) = buffers.view::<u32>(env, false, chunk, || Some(read.mem))? else { return Ok(None) };
         ("data", data, read.meta)
-    } else if let Some(read) = built.read_string_mem(chunk) {
+    } else if let Some(read) = built.parsed_string_mem(chunk) {
         let Some(data) = buffers.view::<u8>(env, true, chunk, || Some(read.mem))? else { return Ok(None) };
         ("bytes", data, read.meta)
     } else {

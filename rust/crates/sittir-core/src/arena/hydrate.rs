@@ -225,21 +225,21 @@ pub trait HydrateInto: RecordSpace {
     fn leaves_unwritten(&mut self, at: Address);
 }
 
-impl HydrateInto for super::ReadWriter<'_> {
+impl HydrateInto for super::ParsedWriter<'_> {
     fn spans(&self) -> Vec<std::ops::Range<Address>> {
-        super::ReadWriter::spans(self)
+        super::ParsedWriter::spans(self)
     }
 
     fn names_source(&mut self) {
-        super::ReadWriter::names_source(self);
+        super::ParsedWriter::names_source(self);
     }
 
     fn keeps_source_side(&mut self, at: Address) {
-        super::ReadWriter::keeps_source_side(self, at);
+        super::ParsedWriter::keeps_source_side(self, at);
     }
 
     fn leaves_unwritten(&mut self, at: Address) {
-        super::ReadWriter::leaves_unwritten(self, at);
+        super::ParsedWriter::leaves_unwritten(self, at);
     }
 }
 

@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, EngineIdentity, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { carryRead, carryPlace, coordinateIndex, coordinateOf, heldUnitSides, indexOf, isRead, isStorageKey, PLAIN_KINDS, realignedUnits, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
+import { carryParsed, carryPlace, coordinateIndex, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { admitSlot, engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, treeArena, treeEngineHandle, type EngineHandle } from './engine-scope.ts';
@@ -147,7 +147,7 @@ export function rebuilt<R>(source: object, handle: EngineHandle | undefined, bui
 		const from = arenaRefOf(node);
 		const place = placeOf(node);
 		result = sourcedRecord(node, built, true, place);
-		carryRead(node, result);
+		carryParsed(node, result);
 		if (place !== undefined) carryPlace(node, result, place);
 		carryUnitSides(node, result, from);
 		const facts = handle?.current.trivia;
@@ -268,7 +268,7 @@ export function writeUnitSides(node: object, units: readonly UnitSidesWire[]): v
 }
 
 function isReadRecord(built: ArenaRef | undefined): boolean {
-	return built?.at !== undefined && built.arena.reads(built.at);
+	return built?.at !== undefined && built.arena.parsed(built.at);
 }
 
 function carryUnitSides(from: object, to: object, source: ArenaRef | undefined = arenaRefOf(from)): void {
@@ -332,7 +332,7 @@ function sourcedRecord<R extends object>(source: object, built: R, own: boolean,
 	const ref = arenaRefOf(built);
 	const tree = treeOfToken(from.token);
 	if (ref?.at === undefined) return built;
-	if (tree?.arena === ref.arena) return ref.arena.rebuiltFromRead(built, from.index, from.span, own) as R;
+	if (tree?.arena === ref.arena) return ref.arena.rebuiltFromParsed(built, from.index, from.span, own) as R;
 	if (tree?.id === undefined) return built;
 	throw new Error(`a built record is rebuilt only from a node its own engine parsed, not from a node of tree ${tree.id}`);
 }
@@ -352,7 +352,7 @@ function carryRebuiltSlots(read: Record<string, unknown>, result: Record<string,
 			carrySides(held as object, fresh);
 			continue;
 		}
-		carryRead(held as object, fresh);
+		carryParsed(held as object, fresh);
 		carryPlace(held as object, fresh, place);
 	}
 }
@@ -672,7 +672,7 @@ export function listSeparator(this: object): unknown {
 }
 
 /** The refusal of a list owner built over a read stub: a stub is a parsed list that cannot be counted without its tree, which a raw factory does not have, so the build names the stub as `engine.build` does. */
-export function refuseReadStub(storage: string): never {
+export function refuseParsedStub(storage: string): never {
 	throw new Error(`list view: ${storage} is a read stub, which a node built without its tree cannot hold; build it from its tree`);
 }
 
@@ -858,7 +858,7 @@ export function configFieldOr(input: unknown, key: string, orElse: () => unknown
 
 /** Whether a read produced `v`, or rebuilt it from a node a read produced. */
 export function isParsedNode(v: unknown): v is AnyUntypedNode {
-	return isNode(v) && isRead(v);
+	return isNode(v) && isParsed(v);
 }
 
 export function isFactoryNode(v: unknown): v is AnyUntypedNode {
@@ -1010,7 +1010,7 @@ export { admitChildren, admitSlot, engineArenaOf, currentHandle, dispatched, inE
 export { checkDelimited, type DelimitedSpec } from './delimited-check.ts';
 export { inTreeEngine } from './engine-scope.ts';
 export { metricsEnabled, recordFfi } from './metrics.ts';
-export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, writtenSides, carryPlace, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree, carryRead, carryReadTree, placeOf } from './node-data.ts';
+export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, writtenSides, carryPlace, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree, carryParsed, carryParsedTree, placeOf } from './node-data.ts';
 export { TREE, holdTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 export { SOURCE, sourceOf } from './source-stamp.ts';
 export { snapshotOf } from './snapshot.ts';

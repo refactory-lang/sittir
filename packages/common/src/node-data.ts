@@ -122,41 +122,41 @@ export function asReadOutput<T extends object>(value: T): T & ReadOutput {
 	return value as T & ReadOutput;
 }
 
-/** `holdTree` for what a read returned: each object also records that a read produced it (`isRead`). */
-export function holdReadTree(value: ReadOutput, token: TreeToken): void {
-	forEachReadObject(value, (node) => holdRead(node, token));
+/** `holdTree` for what a read returned: each object also records that a read produced it (`isParsed`). */
+export function holdParsedTree(value: ReadOutput, token: TreeToken): void {
+	forEachReadObject(value, (node) => holdParsed(node, token));
 }
 
-export function holdReadCoordinate(coordinate: NodeCoordinate, token: TreeToken): void {
-	if (typeof coordinate.$type === 'number') holdRead(coordinate, token);
+export function holdParsedCoordinate(coordinate: NodeCoordinate, token: TreeToken): void {
+	if (typeof coordinate.$type === 'number') holdParsed(coordinate, token);
 }
 
-function holdRead(node: object, token: TreeToken): void {
+function holdParsed(node: object, token: TreeToken): void {
 	holdTreeOn(node, token);
-	readObjects.add(node);
+	parsedObjects.add(node);
 }
 
-const readObjects = new WeakSet<object>();
+const parsedObjects = new WeakSet<object>();
 
-/** Whether a read produced `node`, or rebuilt it from one that did (`carryRead`). A copy made any other way is not. */
-export function isRead(node: object): boolean {
-	return readObjects.has(node) || isParsedPosition(node);
+/** Whether a read produced `node`, or rebuilt it from one that did (`carryParsed`). A copy made any other way is not. */
+export function isParsed(node: object): boolean {
+	return parsedObjects.has(node) || isParsedPosition(node);
 }
 
-export function isHeldRead(node: object): boolean {
-	return readObjects.has(node);
+export function isHeldParsed(node: object): boolean {
+	return parsedObjects.has(node);
 }
 
 /** Make `to` count as read when `from` does, and return `to`: for a read node a wrap or a materialization rebuilds. */
-export function carryRead<T>(from: object, to: T): T {
-	if (isRead(from) && to !== null && typeof to === 'object') readObjects.add(to);
+export function carryParsed<T>(from: object, to: T): T {
+	if (isParsed(from) && to !== null && typeof to === 'object') parsedObjects.add(to);
 	return to;
 }
 
-/** `holdReadTree` for one object a read of `from` produced: `to` holds `from`'s tree and read, and is returned. */
-export function carryReadTree<T extends object>(from: object, to: T): T {
+/** `holdParsedTree` for one object a read of `from` produced: `to` holds `from`'s tree and read, and is returned. */
+export function carryParsedTree<T extends object>(from: object, to: T): T {
 	carryTree(from, to);
-	return carryRead(from, to);
+	return carryParsed(from, to);
 }
 
 export function enterPath(path: Set<object>, value: object): void {

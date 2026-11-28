@@ -71,5 +71,5 @@ export function isLeafHandle(value: unknown): value is LeafHandle {
 }
 
 export function isParsedPosition(value: unknown): value is RecordPosition {
-	return isRecordPosition(value) && (value.$tree.arena === undefined || value.$tree.arena.reads(value.$at));
+	return isRecordPosition(value) && (value.$tree.arena === undefined || value.$tree.arena.parsed(value.$at));
 }

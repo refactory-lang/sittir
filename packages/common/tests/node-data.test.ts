@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { markEdited, detachCoordinates, carryPlace, holdReadTree, holdTree, PLAIN_KINDS, sideOf, toNodeData, treeHandleOf } from '../src/node-data.ts';
+import { markEdited, detachCoordinates, carryPlace, holdParsedTree, holdTree, PLAIN_KINDS, sideOf, toNodeData, treeHandleOf } from '../src/node-data.ts';
 import { mintTreeToken, registerTree, treeTokenOf } from '../src/tree-token.ts';
 
 // A coordinate crosses only while it holds its tree, so a copy of each
@@ -268,6 +268,6 @@ describe('holding a tree', () => {
 
 	it("walks unchecked only what a read returned", () => {
 		// @ts-expect-error a tree a caller built is not a read's output
-		holdReadTree({ $type: 1 }, mintTreeToken(1));
+		holdParsedTree({ $type: 1 }, mintTreeToken(1));
 	});
 });

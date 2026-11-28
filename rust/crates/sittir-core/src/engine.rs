@@ -3090,7 +3090,7 @@ impl<G: EngineGrammar> Engine<G> {
     /// the blank-line kind it set it apart with comes last. Each side is
     /// written through the read's `writer`, before the read finishes
     /// (`TriviaStore::write_read_sides`).
-    fn place_extras(&self, writer: &mut crate::arena::ReadWriter<'_>, placed: Vec<crate::arena::Placed>, apart: Vec<(crate::arena::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<(), crate::arena::ArenaError> {
+    fn place_extras(&self, writer: &mut crate::arena::ParsedWriter<'_>, placed: Vec<crate::arena::Placed>, apart: Vec<(crate::arena::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<(), crate::arena::ArenaError> {
         use crate::layout_kinds::LayoutKinds;
         use crate::trivia_store::CompactEntry;
         let gaps = self.grammar.whitespace().0;
@@ -3156,8 +3156,8 @@ impl<G: EngineGrammar> Engine<G> {
         let grammar = self.grammar;
         let mut built = self.written.built_mut();
         let entry = built.write_source(&crate::arena::source::Source { text: source, breaks_lf: !source.contains('\r') }).map_err(|refusal| refusal.to_string())?;
-        let mut writer = crate::arena::ReadWriter::new(&mut built);
-        let refused = |writer: crate::arena::ReadWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
+        let mut writer = crate::arena::ParsedWriter::new(&mut built);
+        let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
         let root = if root.is_error() {
             let root = match crate::arena::hydrate_error(&mut tree.walk(), source, Some(entry), grammar.surface_kinds(), &mut writer) {
                 Ok(root) => root,

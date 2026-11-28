@@ -17,7 +17,7 @@ import type {
 	WireNode
 } from '@sittir/types';
 import { decodeIndex, decodeTree, readObject, type TreeHandle, type TriviaSideName } from './read.ts';
-import { coordinateIndex, coordinateOf, holdReadTree, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
+import { coordinateIndex, coordinateOf, holdParsedTree, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
 import { mintTreeToken, registerTree, treeOf } from './tree-token.ts';
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
@@ -640,7 +640,7 @@ export function createNativeEngine<
 			});
 			const readObjectAt = (index: number, depth: number): WireNode<ReadOutput> => {
 				const node = engine.read(parsed.treeId, index, depth);
-				if (typeof node === 'object') holdReadTree(node, liveToken);
+				if (typeof node === 'object') holdParsedTree(node, liveToken);
 				return node;
 			};
 			const roots = new Map<number, unknown>();

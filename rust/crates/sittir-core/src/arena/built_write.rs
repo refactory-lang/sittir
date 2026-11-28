@@ -31,7 +31,7 @@ impl<T: ChunkUnit> Open<T> {
 /// place, a record the open chunk has no room for opening the next, and a
 /// record past a chunk's words taking a chunk of its own. The builders' own
 /// open chunk is left as it is.
-pub struct ReadWriter<'a> {
+pub struct ParsedWriter<'a> {
     chunks: &'a mut ArenaChunks,
     spans: Vec<std::ops::Range<Address>>,
     open: Option<usize>,
@@ -49,7 +49,7 @@ enum Taken {
     Own,
 }
 
-impl<'a> ReadWriter<'a> {
+impl<'a> ParsedWriter<'a> {
     /// A writer appending to the chunk `chunks` has open for reads.
     pub fn new(chunks: &'a mut ArenaChunks) -> Self {
         Self { chunks, spans: Vec::new(), open: None, sourced: 0, read_side: None, unwritten: Vec::new() }
@@ -119,7 +119,7 @@ impl<'a> ReadWriter<'a> {
     }
 
     /// The record at `at` is named by no run, and is released once the
-    /// read's counts are in (`ReadWriter::finish`).
+    /// read's counts are in (`ParsedWriter::finish`).
     pub(crate) fn leaves_unwritten(&mut self, at: Address) {
         self.unwritten.push(at);
     }
@@ -148,7 +148,7 @@ impl<'a> ReadWriter<'a> {
     }
 }
 
-impl super::ArenaRead for ReadWriter<'_> {
+impl super::ArenaRead for ParsedWriter<'_> {
     fn chunk(&self, n: u32) -> Option<&[u32]> {
         super::ArenaRead::chunk(&*self.chunks, n)
     }
@@ -158,20 +158,20 @@ impl super::ArenaRead for ReadWriter<'_> {
     }
 }
 
-impl super::RecordSpace for ReadWriter<'_> {
+impl super::RecordSpace for ParsedWriter<'_> {
     fn kind_bits(&self) -> u32 {
         self.chunks.kind_bits
     }
 
     fn alloc(&mut self, words: u32) -> Result<Address, ArenaError> {
         let (at, taken) = match self.chunks.reads {
-            _ if words > CHUNK_WORDS => (Address::new(self.chunks.alloc_read_words(words)?, 0), Taken::Own),
+            _ if words > CHUNK_WORDS => (Address::new(self.chunks.alloc_parsed_words(words)?, 0), Taken::Own),
             Some((chunk, used)) if used + words <= CHUNK_WORDS => {
                 self.chunks.reads = Some((chunk, used + words));
                 (Address::new(chunk, used), Taken::Open)
             }
             _ => {
-                let chunk = self.chunks.alloc_read_words(CHUNK_WORDS)?;
+                let chunk = self.chunks.alloc_parsed_words(CHUNK_WORDS)?;
                 self.chunks.reads = Some((chunk, words));
                 (Address::new(chunk, 0), Taken::Opened)
             }
@@ -214,8 +214,8 @@ impl super::ArenaRead for BuiltWriter<'_> {
         super::ArenaRead::released(&*self.chunks, at)
     }
 
-    fn read_chunk(&self, n: u32) -> bool {
-        super::ArenaRead::read_chunk(&*self.chunks, n)
+    fn parsed_chunk(&self, n: u32) -> bool {
+        super::ArenaRead::parsed_chunk(&*self.chunks, n)
     }
 
     fn read_entry(&self, at: Address) -> bool {
@@ -471,8 +471,8 @@ mod tests {
     fn a_read_s_records_in_its_chunk_and_the_next_number_are_one_span() {
         use crate::arena::RecordSpace;
         let mut chunks = store();
-        let earlier = ReadWriter::new(&mut chunks).alloc(4).expect("an earlier read's record");
-        let mut read = ReadWriter::new(&mut chunks);
+        let earlier = ParsedWriter::new(&mut chunks).alloc(4).expect("an earlier read's record");
+        let mut read = ParsedWriter::new(&mut chunks);
         let first = read.alloc(6).expect("a record");
         let filling = read.alloc(CHUNK_WORDS - 10).expect("a record filling the chunk");
         let next = read.alloc(6).expect("a record in the next number");
@@ -484,9 +484,9 @@ mod tests {
     fn a_chunk_numbered_between_two_of_a_read_s_chunks_parts_its_spans() {
         use crate::arena::RecordSpace;
         let mut chunks = store();
-        let earlier = ReadWriter::new(&mut chunks).alloc(4).expect("an earlier read's record");
+        let earlier = ParsedWriter::new(&mut chunks).alloc(4).expect("an earlier read's record");
         let built = chunks.alloc_words(16).expect("a builder's chunk").chunk;
-        let mut read = ReadWriter::new(&mut chunks);
+        let mut read = ParsedWriter::new(&mut chunks);
         let first = read.alloc(6).expect("a record in the open chunk");
         let second = read.alloc(CHUNK_WORDS).expect("a record taking a new chunk");
         assert_eq!((first.chunk(), second.chunk()), (earlier.chunk(), built + 1));
@@ -499,14 +499,14 @@ mod tests {
     fn a_record_wider_than_a_chunk_is_a_span_of_its_own_and_the_read_writes_on_where_it_was() {
         use crate::arena::RecordSpace;
         let mut chunks = store();
-        let mut read = ReadWriter::new(&mut chunks);
+        let mut read = ParsedWriter::new(&mut chunks);
         let first = read.alloc(6).expect("a record");
         let wide = read.alloc(CHUNK_WORDS + 1).expect("a record of its own chunk");
         let after = read.alloc(6).expect("a record after it");
         assert_eq!((wide.word(), after), (0, past(first, 6)));
         let spans = read.spans();
         assert_eq!(spans, vec![first..past(after, 6), wide..past(wide, CHUNK_WORDS)], "the wide record's span ends where its chunk's addresses do");
-        let next = ReadWriter::new(&mut chunks).alloc(6).expect("the next read's record");
+        let next = ParsedWriter::new(&mut chunks).alloc(6).expect("the next read's record");
         assert!(!spans.iter().any(|span| span.contains(&next)), "the next read writes on past the read's spans");
     }
 
@@ -515,7 +515,7 @@ mod tests {
         use crate::arena::RecordSpace;
         let mut chunks = store();
         let freed = chunks.alloc_words(16).expect("a builder's chunk").chunk;
-        let mut read = ReadWriter::new(&mut chunks);
+        let mut read = ParsedWriter::new(&mut chunks);
         let first = read.alloc(CHUNK_WORDS).expect("a full chunk");
         let lower = Address::new(freed, 0).expect("an address");
         read.note(lower, 6, Taken::Opened);

@@ -507,7 +507,7 @@ pub fn checked_record<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: Kin
     if ctx.node.is_none() && ctx.arena.released(at) {
         return Err(malformed("released record", at.0));
     }
-    if ctx.node.is_some() && !ctx.arena.read_chunk(at.chunk()) {
+    if ctx.node.is_some() && !ctx.arena.parsed_chunk(at.chunk()) {
         return Err(malformed("record address", at.0));
     }
     Ok((words, side))

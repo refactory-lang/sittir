@@ -199,7 +199,7 @@ describe('record construction', () => {
 	it("asks whether a read made a rebuild's source 12 times, finding where the source sits once in the rebuild and once where it reads the source's sides", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) }) as unknown as Built & { readonly $at: number };
-		const reads = vi.spyOn(Arena.prototype, 'reads');
+		const reads = vi.spyOn(Arena.prototype, 'parsed');
 		try {
 			const renamed = (fn.$with as { name(value: unknown): Built }).name(b.identifier('g'));
 			expect(reads.mock.calls.filter(([at]) => at === fn.$at)).toHaveLength(12);

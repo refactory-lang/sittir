@@ -142,7 +142,7 @@ describe('a built arena', () => {
 		const at = (arena.view(arena.draft(7, wide)) as { readonly $at: number }).$at;
 		expect(chunkOf(at, format!)).toBe(1);
 		arena.draft(8, wide);
-		expect(arena.reads(at)).toBe(true);
+		expect(arena.parsed(at)).toBe(true);
 		expect(arena.words(at, 4)).toBe(record);
 		expect(arena.holdsRecords(1)).toBe(true);
 	});
@@ -390,7 +390,7 @@ describe('a built arena', () => {
 		const node = arena.view(record);
 		const at = builtRecordOf(node, arena)!;
 		const { itemBits, wordBits } = format!.nodeId;
-		const copy = arena.rebuiltFromRead(node, -(holder.at * 2 ** (itemBits + wordBits) + 3 * 2 ** wordBits + 21), { start: 40, end: 52 }, false);
+		const copy = arena.rebuiltFromParsed(node, -(holder.at * 2 ** (itemBits + wordBits) + 3 * 2 ** wordBits + 21), { start: 40, end: 52 }, false);
 		const copiedAt = builtRecordOf(copy, arena)!;
 		expect(copiedAt).not.toBe(at);
 		const [kind, side, ...cells] = placed(arena, copy, 13);

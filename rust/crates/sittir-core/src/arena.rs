@@ -46,7 +46,7 @@ pub use admit::{admit, BodySlot, CellShape, EdgePart, RecordCells, RecordShape};
 pub use borrowed::{ArenaRead, BorrowedArena};
 pub(crate) use borrowed::{header_side_mask, header_word, record_words, rewrite_layout, set_side_of, side_of};
 pub use built::{render_entry_at, render_arena_at, render_record_entry};
-pub use built_write::{BuiltWriter, ReadWriter};
+pub use built_write::{BuiltWriter, ParsedWriter};
 pub use cell::{flag, header_of, kind_field, parsed_tag, with_kind, Cell, CellWord, ListCell, LINK_WORDS};
 pub use hydrate::{hydrate_error, hydrate_whole, hydrate_wrapped, parsed_side, row_of as hydrated_row, Draft, HydrateError, HydrateInto, HydrateNode, HydrateSlot, Hydrated, Hydration, Placed};
 pub use memory::{ChunkMem, ChunkUnit};
@@ -580,14 +580,14 @@ impl ArenaRead for Arena {
 /// name an entry in them.
 #[derive(Debug)]
 enum ArenaChunk {
-    /// `read` for a chunk a read took for its records.
-    Words { mem: Arc<ChunkMem<u32>>, counts: count::CountTable, read: bool },
-    /// `read` for a chunk a read took for its sources.
+    /// `parsed` for a chunk a read took for its records.
+    Words { mem: Arc<ChunkMem<u32>>, counts: count::CountTable, parsed: bool },
+    /// `parsed` for a chunk a read took for its sources.
     Bytes {
         mem: Arc<ChunkMem<u8>>,
         cells: Arc<ChunkMem<u8>>,
         #[cfg_attr(not(feature = "napi-bindings"), allow(dead_code, reason = "only the addon answers a read's sources chunk"))]
-        read: bool,
+        parsed: bool,
     },
 }
 
@@ -677,7 +677,7 @@ impl ArenaChunks {
         let mem = ChunkMem::zeroed(len as usize);
         let counts = count::CountTable::new(len);
         let meta = Arc::clone(counts.meta());
-        self.put(chunk, ArenaChunk::Words { mem: Arc::clone(&mem), counts, read: false });
+        self.put(chunk, ArenaChunk::Words { mem: Arc::clone(&mem), counts, parsed: false });
         let sealed = self.opened(0, chunk, len <= CHUNK_WORDS).and_then(|sealed| {
             let Some(Some(ArenaChunk::Words { counts, .. })) = self.chunks.get_mut(sealed as usize) else { return None };
             let unsealed = counts.byte_len();
@@ -694,9 +694,9 @@ impl ArenaChunks {
     /// # Errors
     ///
     /// As `alloc_words`.
-    pub fn alloc_read_words(&mut self, len: u32) -> Result<u32, ArenaError> {
+    pub fn alloc_parsed_words(&mut self, len: u32) -> Result<u32, ArenaError> {
         let chunk = self.number(len)?;
-        self.put(chunk, ArenaChunk::Words { mem: ChunkMem::zeroed(len as usize), counts: count::CountTable::new(len), read: true });
+        self.put(chunk, ArenaChunk::Words { mem: ChunkMem::zeroed(len as usize), counts: count::CountTable::new(len), parsed: true });
         Ok(chunk)
     }
 
@@ -743,26 +743,26 @@ impl ArenaChunks {
     /// counts included, shared with the buffers JavaScript reads and counts
     /// its records through; none for any other chunk.
     #[cfg(feature = "napi-bindings")]
-    pub(crate) fn read_mem(&self, chunk: u32) -> Option<NewChunk<u32>> {
+    pub(crate) fn parsed_mem(&self, chunk: u32) -> Option<NewChunk<u32>> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(ArenaChunk::Words { mem, counts, read: true })) => Some(NewChunk { chunk, mem: Arc::clone(mem), meta: Arc::clone(counts.meta()), sealed: None }),
+            Some(Some(ArenaChunk::Words { mem, counts, parsed: true })) => Some(NewChunk { chunk, mem: Arc::clone(mem), meta: Arc::clone(counts.meta()), sealed: None }),
             _ => None,
         }
     }
 
     /// The string chunk `chunk` a read wrote its sources into: its memory
-    /// and its meta, shared as `read_mem` shares a words chunk; none for any
+    /// and its meta, shared as `parsed_mem` shares a words chunk; none for any
     /// other chunk.
     #[cfg(feature = "napi-bindings")]
-    pub(crate) fn read_string_mem(&self, chunk: u32) -> Option<NewChunk<u8>> {
-        matches!(self.chunks.get(chunk as usize), Some(Some(ArenaChunk::Bytes { read: true, .. }))).then(|| self.strings_chunk(chunk)).flatten()
+    pub(crate) fn parsed_string_mem(&self, chunk: u32) -> Option<NewChunk<u8>> {
+        matches!(self.chunks.get(chunk as usize), Some(Some(ArenaChunk::Bytes { parsed: true, .. }))).then(|| self.strings_chunk(chunk)).flatten()
     }
 
     /// A new string chunk of `len` bytes, zeroed, as `strings_chunk` answers
     /// it.
     fn alloc_bytes(&mut self, len: u32) -> Result<NewChunk<u8>, ArenaError> {
         let chunk = self.number(len)?;
-        self.put(chunk, ArenaChunk::Bytes { mem: ChunkMem::zeroed(len as usize), cells: ChunkMem::zeroed(count::CELLS_META_BYTES), read: false });
+        self.put(chunk, ArenaChunk::Bytes { mem: ChunkMem::zeroed(len as usize), cells: ChunkMem::zeroed(count::CELLS_META_BYTES), parsed: false });
         self.opened(1, chunk, len <= STRING_CHUNK_BYTES);
         self.strings_chunk(chunk).ok_or(ArenaError::OutOfBounds { chunk, word: 0, len })
     }
@@ -882,8 +882,8 @@ impl ArenaChunks {
             .iter()
             .flatten()
             .map(|chunk| match chunk {
-                ArenaChunk::Words { counts, read: false, .. } => counts.live() as usize,
-                ArenaChunk::Words { read: true, .. } | ArenaChunk::Bytes { .. } => 0,
+                ArenaChunk::Words { counts, parsed: false, .. } => counts.live() as usize,
+                ArenaChunk::Words { parsed: true, .. } | ArenaChunk::Bytes { .. } => 0,
             })
             .sum()
     }
@@ -938,13 +938,13 @@ impl ArenaRead for ArenaChunks {
         }
     }
 
-    fn read_chunk(&self, n: u32) -> bool {
-        matches!(self.chunks.get(n as usize), Some(Some(ArenaChunk::Words { read: true, .. })))
+    fn parsed_chunk(&self, n: u32) -> bool {
+        matches!(self.chunks.get(n as usize), Some(Some(ArenaChunk::Words { parsed: true, .. })))
     }
 
     fn read_entry(&self, at: Address) -> bool {
         match self.chunks.get(at.chunk() as usize) {
-            Some(Some(ArenaChunk::Words { counts, read: true, .. })) => counts.peek(at.word()).is_ok_and(|byte| byte != 0),
+            Some(Some(ArenaChunk::Words { counts, parsed: true, .. })) => counts.peek(at.word()).is_ok_and(|byte| byte != 0),
             _ => false,
         }
     }

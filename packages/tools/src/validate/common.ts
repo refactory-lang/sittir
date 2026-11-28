@@ -24,7 +24,7 @@ import {
 } from '@sittir/common/utils';
 import { scopeBuilders } from '@sittir/common/engine';
 import {
-	carryRead,
+	carryParsed,
 	carryPlace,
 	detachCoordinate,
 	holdsSlots,
@@ -1058,7 +1058,7 @@ function materializeValue(
 	if (source !== undefined) (materialized as { [SOURCE]?: Source })[SOURCE] = source;
 	if (detached && holdsSlots(materialized)) detachCoordinate(materialized);
 	if (token !== undefined) holdTreeOn(materialized, token);
-	return carryRead(value, materialized);
+	return carryParsed(value, materialized);
 }
 
 export function slotValuesOf(

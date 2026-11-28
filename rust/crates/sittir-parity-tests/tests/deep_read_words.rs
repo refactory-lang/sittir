@@ -26,7 +26,7 @@ fn deep_read<G: EngineGrammar, N: HydrateNode + RecordCells>(grammar: G, options
     parsed.root.expect("a root record");
     let built = engine.written().built();
     let mut words = ArenaWords { chunks: 0, words: 0, hash: 0xcbf2_9ce4_8422_2325 };
-    for chunk in (1..MAX_CHUNKS).filter(|&n| built.read_chunk(n)).filter_map(|n| built.chunk(n)) {
+    for chunk in (1..MAX_CHUNKS).filter(|&n| built.parsed_chunk(n)).filter_map(|n| built.chunk(n)) {
         for byte in chunk.iter().flat_map(|word| word.to_le_bytes()) {
             words.hash = (words.hash ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3);
         }
