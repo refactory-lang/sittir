@@ -81,6 +81,6 @@ describe('a one-argument field in an edits entry over a STRING inside prec keeps
 		const wired = wire({ name: 'test', edits: { r: { '.': field('k') } } } as never, baseOf(base as never));
 		const out = evaluateWired(wired) as Record<string, unknown>;
 		expect(out._kw_k).toEqual({ type: 'STRING', value: 'async' });
-		expect(out.r).toEqual({ type: 'PREC', value: 2, content: { type: 'FIELD', name: 'k', content: { type: 'SYMBOL', name: '_kw_k' }, metadata: { fieldSource: 'override' } } });
+		expect(out.r).toEqual({ type: 'PREC', value: 2, content: { type: 'FIELD', name: 'k', content: { type: 'SYMBOL', name: '_kw_k' }, metadata: { fieldSource: 'override', editSite: { ownerKind: 'r', path: '.' } } } });
 	});
 });

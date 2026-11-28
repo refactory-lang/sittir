@@ -667,7 +667,11 @@
                   ]
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "predicate",
+                    "path": "1/0/0"
+                  }
                 }
               },
               {
@@ -786,7 +790,11 @@
               "name": "_group_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "_group_expression",
+                "path": "1/0"
+              }
             }
           },
           {
@@ -801,7 +809,11 @@
               "name": "_group_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "_group_expression",
+                "path": "1/2"
+              }
             }
           }
         ]
@@ -824,7 +836,11 @@
               "name": "_named_node_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "_named_node_expression",
+                "path": "2/0"
+              }
             }
           },
           {
@@ -839,7 +855,11 @@
               "name": "_named_node_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "_named_node_expression",
+                "path": "2/2"
+              }
             }
           }
         ]
@@ -865,7 +885,13 @@
                 "name": "_anchor"
               },
               "named": true,
-              "value": "anchor"
+              "value": "anchor",
+              "metadata": {
+                "editSite": {
+                  "ownerKind": "grouping",
+                  "path": "1/0/1/0"
+                }
+              }
             },
             {
               "type": "BLANK"
@@ -1168,7 +1194,13 @@
                 "name": "_anchor"
               },
               "named": true,
-              "value": "anchor"
+              "value": "anchor",
+              "metadata": {
+                "editSite": {
+                  "ownerKind": "named_node_group",
+                  "path": "0/0"
+                }
+              }
             },
             {
               "type": "BLANK"
@@ -1210,7 +1242,13 @@
                 "name": "_anchor"
               },
               "named": true,
-              "value": "anchor"
+              "value": "anchor",
+              "metadata": {
+                "editSite": {
+                  "ownerKind": "named_node_group",
+                  "path": "0/0"
+                }
+              }
             },
             {
               "type": "BLANK"
@@ -1245,7 +1283,11 @@
                     "name": "_named_node_expression"
                   },
                   "metadata": {
-                    "fieldSource": "override"
+                    "fieldSource": "override",
+                    "editSite": {
+                      "ownerKind": "named_node_group",
+                      "path": "1/1/1/0"
+                    }
                   }
                 },
                 {

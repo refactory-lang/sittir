@@ -13,11 +13,11 @@ const withoutIds = (value: unknown): unknown => {
 
 type Rules = Readonly<Record<string, { readonly members: readonly unknown[] }>>;
 
-const inPlace = (rules: Rules, index: number, name: string): unknown => {
+const inPlace = (rules: Rules, index: number, name: string, path: string): unknown => {
 	const members = [...rules.k!.members];
 	const member = members[index] as { readonly type: string; readonly content?: unknown; readonly metadata?: { readonly fieldSource?: string } };
 	const symbol = member.type === 'FIELD' && member.metadata?.fieldSource === 'enriched' ? member.content : member;
-	members[index] = { type: 'ALIAS', content: symbol, named: true, value: name };
+	members[index] = { type: 'ALIAS', content: symbol, named: true, value: name, metadata: { editSite: { ownerKind: 'k', path } } };
 	return withoutIds({ ...rules, k: { ...rules.k, members } });
 };
 
@@ -26,7 +26,7 @@ describe('alias(name) in an entry aliases a symbol member in place', () => {
 		const rules = "k: ($) => seq('x', $.y), y: () => /y/";
 		const base = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: '' });
 		const named = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: "edits: { k: { '1': alias('w') } }" });
-		expect(withoutIds(named.rules)).toEqual(inPlace(base.rules as unknown as Rules, 1, 'w'));
+		expect(withoutIds(named.rules)).toEqual(inPlace(base.rules as unknown as Rules, 1, 'w', '1'));
 		expect(named.bindingEffects).toEqual([{ kind: 'alias', from: 'y', to: 'w', scope: 'k' }]);
 	}, 60_000);
 
@@ -34,7 +34,7 @@ describe('alias(name) in an entry aliases a symbol member in place', () => {
 		const rules = "k: ($) => choice($.a, $.y), a: () => 'a', y: () => /y/";
 		const base = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: '' });
 		const named = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: "edits: { k: { '-1': alias('w') } }" });
-		expect(withoutIds(named.rules)).toEqual(inPlace(base.rules as unknown as Rules, 1, 'w'));
+		expect(withoutIds(named.rules)).toEqual(inPlace(base.rules as unknown as Rules, 1, 'w', '-1'));
 		expect(named.bindingEffects).toEqual([{ kind: 'alias', from: 'y', to: 'w', scope: 'k' }]);
 	}, 60_000);
 

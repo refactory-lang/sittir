@@ -938,7 +938,7 @@ Runs a patch application with the given sites as the active ones (`WireContext.a
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireCopyRequest`
 
-A copy to make or reuse: its source, the part copied (`.` for the whole rule), and whether a path or a `copy()` call asks for it. `from` names the copy a path reached, when the reference it entered already stands for one; the request then edits that copy.
+A copy to make or reuse: its source, the part copied (`.` for the whole rule), and whether a path or a `copy()` call asks for it. `from` names the copy a path reached, when the reference it entered already stands for one; the request then edits that copy. `base` asks for the source's base body (`copy.base`, `copySourceBody`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireCopy`
 
@@ -990,7 +990,7 @@ A source rule's body as the layer leaves it: a lift's body as an edit in place l
 
 ### `packages/codegen/src/dsl/wire/wire.ts::sameCopy`
 
-Whether a request reuses the copy a name already holds. A request for another source or part under the same name is refused (`refuseCopyName`).
+Whether a request reuses the copy a name already holds. A request for another source, part or body (a `copy.base` request against a layered copy, or the reverse) under the same name is refused (`refuseCopyName`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::refuseCopyName`
 
@@ -1002,7 +1002,7 @@ The `edit-entry-invalid` refusal of a path that reached a copy another kind made
 
 ### `packages/codegen/src/dsl/wire/wire.ts::freshCopyBody`
 
-The body a new copy starts from, or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`, and a source with no body is `edit-site-missing`.
+The body a new copy starts from (`copySourceBody`), or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`; a `copy.base` source with no upstream rule is `edit-entry-invalid`; any other source with no body is `edit-site-missing`.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::copyPartOf`
 
@@ -2268,3 +2268,11 @@ The refusal's extra details.
 ### `packages/codegen/src/dsl/wire/wire.ts::WireNotice::message`
 
 The message the refusal carries.
+
+### `packages/codegen/src/dsl/wire/wire.ts::copySourceBody`
+
+The body a copy request starts from: for `copy.base`, the source's base body as upstream gave it, enriched (`baseRuleBodies`), with none of the layer's edits and before any redefinition; otherwise the layered body (`sourceBodyOf`). Undefined when the source has none, which `freshCopyBody` refuses: `edit-entry-invalid` for a base copy, `edit-site-missing` for a layered one.
+
+### `packages/codegen/src/dsl/wire/wire.ts::wireActiveEditSite`
+
+The site of the edit being applied: the kind whose rule it edits (`currentRuleKind`) and its entry path (`activeEntryPath`, set by `wireWithPatchSites`), matching the `ownerKind` and `path` of the patch site it records. Undefined outside an edit. For a copy's edits the owner is the kind that made the copy, as in its patch sites.

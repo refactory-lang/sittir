@@ -13,7 +13,8 @@ import {
 } from '../../dsl/primitives/rule-cause.ts';
 import type { Rule } from '../../types/rule.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
-import { nodelessNamesOf, ruleListParts } from '../../dsl/rule-patterns.ts';
+import { isEnrichedField, isHiddenKind, nodelessNamesOf, ruleListParts } from '../../dsl/rule-patterns.ts';
+import { editSiteOf } from '../../dsl/rule-metadata.ts';
 import {
 	ALIAS,
 	CHOICE,
@@ -90,7 +91,8 @@ const RENDER_AS_ALIAS_MESSAGES: Readonly<Record<RenderAsAliasProblemKind, (name:
 
 export interface RuleCausesInput {
 	readonly grammar: string;
-	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'renamedFrom' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems'>;
+	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'renamedFrom' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems'> &
+		Partial<Pick<RawGrammar, 'references' | 'stages' | 'splitFrom' | 'rules' | 'inline'>>;
 	readonly enriched?: StageDiagnosis;
 	readonly upstream?: UpstreamGrammar;
 	readonly authoredRules?: GrammarRules;
@@ -108,8 +110,185 @@ export function authoredRuleNames(raw: Pick<RawGrammar, 'ruleCauses' | 'undeclar
 	return [...Object.keys(raw.ruleCauses ?? {}), ...(raw.undeclaredRules ?? [])];
 }
 
+export interface ServingVerdict {
+	readonly serves: string;
+	readonly witnessed: boolean;
+	readonly linked: boolean;
+}
+
+type ServingInput = Pick<RawGrammar, 'ruleCauses'> & Partial<Pick<RawGrammar, 'undeclaredRules' | 'references' | 'stages' | 'splitFrom'>>;
+
+export function servingVerdicts(raw: ServingInput): ReadonlyMap<string, ServingVerdict> {
+	const causes = raw.ruleCauses ?? {};
+	const serving = Object.entries(causes).flatMap(([name, declaration]) =>
+		declaration.kind === 'vocabulary' && declaration.serves !== undefined ? [[name, declaration.serves] as const] : []
+	);
+	if (serving.length === 0) return new Map();
+	const known = new Set([...authoredRuleNames({ ruleCauses: causes, undeclaredRules: raw.undeclaredRules }), ...Object.keys(raw.stages?.raw.grammar.rules ?? {})]);
+	const targets = new Map<string, string[]>();
+	for (const { from, to } of raw.references ?? []) targets.set(from, [...(targets.get(from) ?? []), to]);
+	const copyBase = copyBaseOf(raw.splitFrom);
+	const reachedFrom = (name: string): ReadonlySet<string> => {
+		const found = new Set<string>();
+		const seen = new Set([name]);
+		const pending = [name];
+		for (let next = pending.pop(); next !== undefined; next = pending.pop())
+			for (const to of targets.get(next) ?? []) {
+				if (seen.has(to)) continue;
+				seen.add(to);
+				const base = copyBase(to);
+				if (known.has(base)) found.add(base);
+				else pending.push(to);
+			}
+		return found;
+	};
+	const linked = new Set<string>();
+	for (let changed = true; changed; ) {
+		changed = false;
+		for (const [name, serves] of serving) {
+			if (linked.has(name)) continue;
+			const reached = reachedFrom(name);
+			if (reached.has(serves) || [...reached].some((other) => linked.has(other) && serving.some(([helper, served]) => helper === other && served === serves))) {
+				linked.add(name);
+				changed = true;
+			}
+		}
+	}
+	return new Map(
+		serving.map(([name, serves]) => {
+			const declaration = causes[serves];
+			return [name, { serves, witnessed: declaration !== undefined && isWitnessVerified(declaration), linked: linked.has(name) }] as const;
+		})
+	);
+}
+
+type Shape = { readonly choice: readonly Shape[] } | { readonly seq: readonly Shape[] } | { readonly key: string };
+
+const BLANK_SHAPE: Shape = { key: 'blank' };
+
+function shapeKey(shape: Shape): string {
+	if ('choice' in shape) return `choice(${shape.choice.map(shapeKey).join('|')})`;
+	if ('seq' in shape) return `seq(${shape.seq.map(shapeKey).join(',')})`;
+	return shape.key;
+}
+
+function choiceShape(arms: readonly Shape[]): Shape {
+	const flat = new Map<string, Shape>();
+	for (const arm of arms) for (const member of 'choice' in arm ? arm.choice : [arm]) flat.set(shapeKey(member), member);
+	const sorted = [...flat].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([, member]) => member);
+	return sorted.length === 1 ? sorted[0]! : { choice: sorted };
+}
+
+function seqShape(items: readonly Shape[]): Shape {
+	const flat = items.flatMap((item) => ('seq' in item ? item.seq : shapeKey(item) === 'blank' ? [] : [item]));
+	return flat.length === 1 ? flat[0]! : { seq: flat };
+}
+
+function wrapped(label: string, content: Shape): Shape {
+	return { key: `${label}(${shapeKey(content)})` };
+}
+
+function isDerivedLabel(node: Rule<'evaluate'>): boolean {
+	return editSiteOf(node) !== undefined || isEnrichedField(node);
+}
+
+interface RegroupingSide {
+	readonly bodyOf: (symbol: Extract<Rule<'evaluate'>, { type: typeof SYMBOL }>) => Rule<'evaluate'> | undefined;
+	readonly shownAs: (name: string) => string;
+}
+
+function regroupingShape(root: string, body: Rule<'evaluate'>, side: RegroupingSide): Shape {
+	const expanding = new Set([root]);
+	const shape = (node: Rule<'evaluate'>): Shape => {
+		switch (node.type) {
+			case STRING:
+				return { key: `string:${JSON.stringify(node.value)}` };
+			case PATTERN:
+				return { key: `pattern:${JSON.stringify([node.value, (node as { flags?: unknown }).flags ?? ''])}` };
+			case SYMBOL: {
+				const found = expanding.has(node.name) ? undefined : side.bodyOf(node);
+				if (found === undefined) return { key: `symbol:${side.shownAs(node.name)}` };
+				expanding.add(node.name);
+				try {
+					return shape(found);
+				} finally {
+					expanding.delete(node.name);
+				}
+			}
+			case SEQ:
+				return seqShape(node.members.map(shape));
+			case CHOICE:
+				return choiceShape(node.members.map(shape));
+			case OPTIONAL:
+				return choiceShape([shape(node.content), BLANK_SHAPE]);
+			case REPEAT:
+			case REPEAT1:
+				return wrapped(node.type, shape(node.content));
+			case FIELD:
+				return isDerivedLabel(node) ? shape(node.content) : wrapped(`field:${node.name}`, shape(node.content));
+			case ALIAS:
+				return isDerivedLabel(node) ? shape(node.content) : wrapped(`alias:${node.named ? 'named' : 'anonymous'}:${node.value}`, shape(node.content));
+			case TOKEN:
+				return wrapped(node.immediate === true ? IMMEDIATE_TOKEN : TOKEN, shape(node.content));
+			case IMMEDIATE_TOKEN:
+				return wrapped(IMMEDIATE_TOKEN, shape(node.content));
+			case 'PREC':
+			case 'PREC_LEFT':
+			case 'PREC_RIGHT':
+			case 'PREC_DYNAMIC':
+				return wrapped(`${node.type}:${JSON.stringify(node.value)}`, shape(node.content));
+			case 'RESERVED':
+				return wrapped(`RESERVED:${JSON.stringify((node as { context_name?: unknown }).context_name)}`, shape(node.content));
+			case 'BLANK':
+				return BLANK_SHAPE;
+			case EOF:
+			case INDENT:
+			case DEDENT:
+			case NEWLINE:
+				return { key: node.type };
+			case SUPERTYPE:
+				return { key: `${SUPERTYPE}:${node.name}` };
+			default:
+				return assertNever(node);
+		}
+	};
+	return shape(body);
+}
+
+type RegroupingInput = Pick<RawGrammar, 'ruleCauses'> & Partial<Pick<RawGrammar, 'rules' | 'stages' | 'splitFrom' | 'inline'>>;
+
+export function isRegroupingDeclaration(declaration: RuleCauseDeclaration): boolean {
+	return declaration.kind === 'reauthored' && declaration.causes.length > 0 && declaration.causes.every(({ cause }) => cause === 'alias-shape');
+}
+
+export function regroupingVerdicts(raw: RegroupingInput): ReadonlyMap<string, boolean> {
+	const regroupings = Object.entries(raw.ruleCauses ?? {}).flatMap(([name, declaration]) => (isRegroupingDeclaration(declaration) ? [name] : []));
+	const upstream = raw.stages?.enriched?.grammar.rules;
+	if (regroupings.length === 0 || upstream === undefined) return new Map();
+	const final = raw.rules ?? {};
+	const hidden = (name: string): boolean => isHiddenKind(name, raw.inline);
+	const upstreamBody = (name: string): Rule<'evaluate'> | undefined => (hidden(name) && Object.hasOwn(upstream, name) ? upstream[name] : undefined);
+	const authored: RegroupingSide = {
+		bodyOf: (symbol) => {
+			if (editSiteOf(symbol) !== undefined) return final[symbol.name];
+			if (!hidden(symbol.name)) return undefined;
+			return Object.hasOwn(upstream, symbol.name) ? upstream[symbol.name] : final[symbol.name];
+		},
+		shownAs: copyBaseOf(raw.splitFrom)
+	};
+	const upstreamSide: RegroupingSide = { bodyOf: ({ name }) => upstreamBody(name), shownAs: (name) => name };
+	return new Map(
+		regroupings.flatMap((name) => {
+			const authoredBody = final[name];
+			const base = upstream[name];
+			if (authoredBody === undefined || base === undefined) return [];
+			return [[name, shapeKey(regroupingShape(name, authoredBody, authored)) === shapeKey(regroupingShape(name, base, upstreamSide))] as const];
+		})
+	);
+}
+
 export function unverifiedRuleNames(
-	raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'references' | 'stages' | 'splitFrom'> & Partial<Pick<RawGrammar, 'rules' | 'extras' | 'externals' | 'word'>>
+	raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'references' | 'stages' | 'splitFrom'> & Partial<Pick<RawGrammar, 'rules' | 'extras' | 'externals' | 'word' | 'inline'>>
 ): string[] {
 	const causes = raw.ruleCauses ?? {};
 	const authored = new Set(authoredRuleNames(raw));
@@ -141,21 +320,28 @@ export function unverifiedRuleNames(
 	const reachedBy = new Map(
 		Object.entries(causes).flatMap(([name, declaration]) => (declaration.kind === 'vocabulary' ? [[name, reachers(name)] as const] : []))
 	);
-	const verifiedHelpers = new Set([...reachedBy].flatMap(([name, reached]) => (roots.has(name) || reached.length === 0 ? [] : [name])));
+	const servingVerified = new Set([...servingVerdicts(raw)].flatMap(([name, { witnessed, linked }]) => (witnessed && linked ? [name] : [])));
+	const verifiedHelpers = new Set([
+		...servingVerified,
+		...[...reachedBy].flatMap(([name, reached]) => (roots.has(name) || reached.length === 0 ? [] : [name]))
+	]);
+	const regrouped = regroupingVerdicts(raw);
+	const isVerifiedReauthoring = (name: string, declaration: RuleCauseDeclaration): boolean =>
+		declaration.kind === 'reauthored' && (isWitnessVerified(declaration) || regrouped.get(name) === true);
 	const isVerifiedReacher = (name: string): boolean => {
 		const declaration = causes[name];
-		return verifiedHelpers.has(name) || (declaration?.kind === 'reauthored' && isWitnessVerified(declaration));
+		return verifiedHelpers.has(name) || (declaration !== undefined && isVerifiedReauthoring(name, declaration));
 	};
 	for (let changed = true; changed; ) {
 		changed = false;
 		for (const name of verifiedHelpers)
-			if (!(reachedBy.get(name) ?? []).every(isVerifiedReacher)) {
+			if (!servingVerified.has(name) && !(reachedBy.get(name) ?? []).every(isVerifiedReacher)) {
 				verifiedHelpers.delete(name);
 				changed = true;
 			}
 	}
 	const isVerified = (name: string, declaration: RuleCauseDeclaration): boolean =>
-		declaration.kind === 'reauthored' ? isWitnessVerified(declaration) : verifiedHelpers.has(name);
+		declaration.kind === 'reauthored' ? isVerifiedReauthoring(name, declaration) : verifiedHelpers.has(name);
 	const unverified = Object.entries(causes).filter(([name, declaration]) => !isVerified(name, declaration));
 	return [...unverified.map(([name]) => name), ...(raw.undeclaredRules ?? [])].sort();
 }
@@ -183,6 +369,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 		)
 	];
 	if (enriched === undefined) return [...collisions, ...aliases];
+	const regrouped = regroupingVerdicts(raw);
 	const out: GrammarDiagnostic[] = [
 		...collisions,
 		...aliases,
@@ -220,8 +407,30 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 								`rules: '${name}' is declared reauthored with no cause. Declare at least one: reauthored(cause, body), or reauthored([[cause, witnesses], …], body)`
 							)
 						]
-					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored));
+					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored, regrouped.get(name)));
 		for (const diagnostic of diagnostics) if (diagnostic !== undefined) out.push(diagnostic);
+	}
+	for (const [name, { serves, witnessed, linked }] of servingVerdicts(raw)) {
+		if (!witnessed)
+			out.push(
+				blocking(
+					grammar,
+					'vocabulary-serves-unwitnessed',
+					name,
+					`rules: '${name}' serves '${serves}', which is not a reauthored rule every cause of which is witnessed. A helper is explained only by the witnessed reauthoring it serves`,
+					{ serves }
+				)
+			);
+		if (!linked)
+			out.push(
+				blocking(
+					grammar,
+					'vocabulary-serves-unrelated',
+					name,
+					`rules: '${name}' serves '${serves}', but its body references neither '${serves}' nor another helper that serves it`,
+					{ serves }
+				)
+			);
 	}
 	return out;
 }
@@ -455,7 +664,8 @@ function judgeReauthored(
 	name: string,
 	declared: DeclaredCause,
 	upstream: Derivation,
-	authored: Derivation
+	authored: Derivation,
+	regrouping: boolean | undefined
 ): GrammarDiagnostic | undefined {
 	const { cause, witnesses } = declared;
 	if (!Object.hasOwn(PROVOKING_CODES, cause)) {
@@ -490,12 +700,14 @@ function judgeReauthored(
 		...new Set(enriched.diagnostics.filter((d) => d.ownerKind === name && ANY_PROVOKING.has(d.code)).map((d) => d.code))
 	].sort();
 	if (provoking.length === 0) {
+		if (cause === 'alias-shape' && regrouping === true) return undefined;
+		const unproved = cause === 'alias-shape' && regrouping === false ? ', and the regrouping proof fails: expanded through its helpers, the rule differs from upstream beyond the labels edits placed' : '';
 		return blocking(
 			grammar,
 			'rule-reauthored-without-cause',
 			name,
-			`rules: '${name}' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause '${cause}'). Delete the entry so the upstream rule compiles as is`,
-			{ cause }
+			`rules: '${name}' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause '${cause}')${unproved}. Delete the entry so the upstream rule compiles as is`,
+			{ cause, ...(regrouping === undefined ? {} : { regrouping }) }
 		);
 	}
 	if (provoking.some((code) => PROVOKING_CODES[cause].includes(code))) return undefined;

@@ -2271,7 +2271,7 @@ The authoring view of `transform/transform.ts::replace`: `replace(previous, path
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::AuthoringCopy`
 
-`copy(source, path?)`'s authoring signature: a kind's name or `$.name`, and a part path.
+`copy(source, path?)`'s authoring signature: a kind's name or `$.name`, and a part path. `base` is `copy.base`'s.
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::copy`
 
@@ -2382,9 +2382,12 @@ The runtime's `token`, with `immediate`, typed for authoring (`AuthoringToken`);
 
 The facts the opaque metadata bag carries, one key per fact because their
 value sets differ: `fieldSource`, `symbolSource` and `aliasSource` record how
-a FIELD, a SYMBOL reference or an ALIAS arose. Every key is read only in the
-DSL phase (enrich, transform); no compiler or model phase branches on
-metadata.
+a FIELD, a SYMBOL reference or an ALIAS arose, and `editSite` where an edit
+placed a label (`EditSite`). Every key is read only in the DSL phase (enrich,
+transform) and by the evaluate-time rule-cause gate, whose regrouping proof
+reads `editSite` and `fieldSource` on the evaluated rules before link
+(`compiler/diagnostics/rule-causes.ts::isDerivedLabel`); no link or model phase
+branches on metadata.
 
 ### `packages/codegen/src/dsl/rule-metadata.ts::fieldSource`
 
@@ -8668,6 +8671,10 @@ The authoring type of the `token` verb, which is the native `token` function wit
 
 The authoring surface for `spellings`: it builds a spelling choice from members and their rules.
 
+### `packages/codegen/src/dsl/dsl-authoring.ts::AuthoringCopy::base`
+
+`copy.base(source, path?)`: a copy of the source's base body, the enriched upstream rule with none of the layer's edits and before any `rules:` redefinition. Named, referenced and shown as `copy` names, references and shows a copy. It lets a redefinition seed a copy from the body it replaces; an edit for an arm the copy holds is written on the copy, at the base body's paths. A source with no upstream rule has no base (`edit-entry-invalid`). A base copy and a layered copy of one source in one context would take one name, so the second is `rule-name-taken`.
+
 ### `packages/codegen/src/dsl/enrich-shapes.ts::EnrichShape`
 
 One shape that enrich rewrote: its code, from the `ENRICH_SHAPES` table, and the name of the rule that held it.
@@ -9187,6 +9194,14 @@ The storage a rule's alias envelope holds.
 ### `packages/codegen/src/dsl/rule-metadata.ts::RuleMetadataShape::aliasStorage`
 
 The alias storage a rule's metadata records.
+
+### `packages/codegen/src/dsl/rule-metadata.ts::EditSite`
+
+Where an edit placed a label: the owning kind and the edit's path, as its patch site records them. Stamped into the label's metadata (`editSite`) by `transform/transform.ts::stampedEditSite`; like the rest of the metadata bag it reaches the final rules and the parser's `grammar.json`, which tree-sitter ignores.
+
+### `packages/codegen/src/dsl/rule-metadata.ts::editSiteOf`
+
+The `EditSite` stamped on a rule, or undefined when no edit placed it. A label written by hand in a `rules:` body has none.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::fieldThrough`
 

@@ -76,6 +76,12 @@
           "annotations": {
             "variant": "with_semi",
             "variantOf": "expression_statement"
+          },
+          "metadata": {
+            "editSite": {
+              "ownerKind": "expression_statement",
+              "path": "0"
+            }
           }
         },
         {
@@ -89,7 +95,11 @@
               "variantOf": "expression_statement"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "expression_statement",
+                "path": "1"
+              }
             }
           }
         }
@@ -386,6 +396,12 @@
             "variant": "paren",
             "variantOf": "token_tree_pattern",
             "default": true
+          },
+          "metadata": {
+            "editSite": {
+              "ownerKind": "token_tree_pattern",
+              "path": "0"
+            }
           }
         },
         {
@@ -394,6 +410,12 @@
           "annotations": {
             "variant": "bracket",
             "variantOf": "token_tree_pattern"
+          },
+          "metadata": {
+            "editSite": {
+              "ownerKind": "token_tree_pattern",
+              "path": "1"
+            }
           }
         },
         {
@@ -402,6 +424,12 @@
           "annotations": {
             "variant": "brace",
             "variantOf": "token_tree_pattern"
+          },
+          "metadata": {
+            "editSite": {
+              "ownerKind": "token_tree_pattern",
+              "path": "2"
+            }
           }
         }
       ]
@@ -432,7 +460,11 @@
               "name": "fragment_specifier"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "token_binding_pattern",
+                "path": "2"
+              }
             }
           }
         ]
@@ -483,7 +515,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "token_repetition_pattern",
+              "path": "4"
+            }
           }
         },
         {
@@ -507,7 +543,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "token_repetition_pattern",
+              "path": "5"
+            }
           }
         }
       ]
@@ -677,6 +717,12 @@
             "variant": "paren",
             "variantOf": "token_tree",
             "default": true
+          },
+          "metadata": {
+            "editSite": {
+              "ownerKind": "token_tree",
+              "path": "0"
+            }
           }
         },
         {
@@ -685,6 +731,12 @@
           "annotations": {
             "variant": "bracket",
             "variantOf": "token_tree"
+          },
+          "metadata": {
+            "editSite": {
+              "ownerKind": "token_tree",
+              "path": "1"
+            }
           }
         },
         {
@@ -693,6 +745,12 @@
           "annotations": {
             "variant": "brace",
             "variantOf": "token_tree"
+          },
+          "metadata": {
+            "editSite": {
+              "ownerKind": "token_tree",
+              "path": "2"
+            }
           }
         }
       ]
@@ -742,7 +800,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "token_repetition",
+              "path": "4"
+            }
           }
         },
         {
@@ -766,7 +828,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "token_repetition",
+              "path": "5"
+            }
           }
         }
       ]
@@ -933,7 +999,11 @@
             "name": "_path"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "attribute",
+              "path": "0"
+            }
           }
         },
         {
@@ -946,7 +1016,11 @@
                 "type": "SYMBOL",
                 "name": "attribute_input",
                 "metadata": {
-                  "symbolSource": "group-lift"
+                  "symbolSource": "group-lift",
+                  "editSite": {
+                    "ownerKind": "attribute",
+                    "path": "1/0"
+                  }
                 },
                 "annotations": {
                   "variant": "input",
@@ -959,7 +1033,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "attribute",
+              "path": "1"
+            }
           }
         }
       ]
@@ -1024,7 +1102,11 @@
             }
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "declaration_list",
+              "path": "1"
+            }
           }
         },
         {
@@ -1607,7 +1689,11 @@
             "name": "_kw_static"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "static_item",
+              "path": "1"
+            }
           }
         },
         {
@@ -1621,7 +1707,11 @@
                 "name": "_kw_ref"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "static_item",
+                  "path": "2/0"
+                }
               }
             },
             {
@@ -1640,7 +1730,11 @@
                 "name": "mutable_specifier"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "static_item",
+                  "path": "3/0"
+                }
               }
             },
             {
@@ -1756,7 +1850,13 @@
             {
               "type": "BLANK"
             }
-          ]
+          ],
+          "metadata": {
+            "editSite": {
+              "ownerKind": "type_item",
+              "path": "4"
+            }
+          }
         },
         {
           "type": "STRING",
@@ -1770,7 +1870,11 @@
             "name": "_type"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "type_item",
+              "path": "6"
+            }
           }
         },
         {
@@ -1790,7 +1894,13 @@
             {
               "type": "BLANK"
             }
-          ]
+          ],
+          "metadata": {
+            "editSite": {
+              "ownerKind": "type_item",
+              "path": "7"
+            }
+          }
         },
         {
           "type": "STRING",
@@ -2086,7 +2196,11 @@
         }
       },
       "metadata": {
-        "fieldSource": "override"
+        "fieldSource": "override",
+        "editSite": {
+          "ownerKind": "function_modifiers",
+          "path": "_"
+        }
       }
     },
     "where_clause": {
@@ -2113,7 +2227,11 @@
                   }
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "where_clause",
+                    "path": "1/0"
+                  }
                 }
               },
               {
@@ -2148,7 +2266,13 @@
                   "name": "scoped_type_identifier"
                 },
                 "named": true,
-                "value": "qualified_identifier"
+                "value": "qualified_identifier",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "where_predicate",
+                    "path": "0/0/2"
+                  }
+                }
               },
               {
                 "type": "SYMBOL",
@@ -2478,7 +2602,13 @@
                 ]
               }
             }
-          ]
+          ],
+          "metadata": {
+            "editSite": {
+              "ownerKind": "trait_bounds",
+              "path": "1"
+            }
+          }
         }
       ]
     },
@@ -2701,7 +2831,11 @@
                 "name": "mutable_specifier"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "let_declaration",
+                  "path": "1/0"
+                }
               }
             },
             {
@@ -2717,7 +2851,11 @@
             "name": "_pattern"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "let_declaration",
+              "path": "2"
+            }
           }
         },
         {
@@ -2910,7 +3048,11 @@
                 }
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "use_list",
+                  "path": "1/0"
+                }
               }
             },
             {
@@ -2935,7 +3077,11 @@
             "name": "_path"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "use_as_clause",
+              "path": "0"
+            }
           }
         },
         {
@@ -2950,7 +3096,11 @@
             "name": "identifier"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "use_as_clause",
+              "path": "2"
+            }
           }
         }
       ]
@@ -2972,7 +3122,11 @@
                 }
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "use_wildcard",
+                  "path": "0/0"
+                }
               }
             },
             {
@@ -3054,7 +3208,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "self_parameter",
+              "path": "0"
+            }
           }
         },
         {
@@ -3087,7 +3245,11 @@
                 "name": "mutable_specifier"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "self_parameter",
+                  "path": "2/0"
+                }
               }
             },
             {
@@ -3122,7 +3284,11 @@
                 "name": "mutable_specifier"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "variadic_parameter",
+                  "path": "0/0"
+                }
               }
             },
             {
@@ -3165,7 +3331,11 @@
                 "name": "mutable_specifier"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "parameter",
+                  "path": "0/0"
+                }
               }
             },
             {
@@ -3181,7 +3351,11 @@
             "name": "_pattern"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "parameter",
+              "path": "1"
+            }
           }
         },
         {
@@ -3216,7 +3390,11 @@
                 "name": "string_literal"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "extern_modifier",
+                  "path": "1/0"
+                }
               }
             },
             {
@@ -3239,17 +3417,31 @@
               "variantOf": "visibility_modifier"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "visibility_modifier",
+                "path": "0"
+              }
             }
           },
           "named": true,
-          "value": "crate_visibility_modifier"
+          "value": "crate_visibility_modifier",
+          "metadata": {
+            "editSite": {
+              "ownerKind": "visibility_modifier",
+              "path": "0"
+            }
+          }
         },
         {
           "type": "SYMBOL",
           "name": "visibility_modifier_pub",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "visibility_modifier",
+              "path": "1"
+            }
           },
           "annotations": {
             "variant": "pub",
@@ -3312,7 +3504,13 @@
             }
           },
           "named": true,
-          "value": "qualified_identifier"
+          "value": "qualified_identifier",
+          "metadata": {
+            "editSite": {
+              "ownerKind": "_type",
+              "path": "-12"
+            }
+          }
         },
         {
           "type": "SYMBOL",
@@ -3433,7 +3631,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "bracketed_type",
+              "path": "1"
+            }
           }
         },
         {
@@ -3485,7 +3687,11 @@
               "name": "identifier"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "lifetime",
+                "path": "1"
+              }
             }
           }
         ]
@@ -3588,13 +3794,23 @@
                     "annotations": {
                       "variant": "trait_form",
                       "variantOf": "function_type"
+                    },
+                    "metadata": {
+                      "editSite": {
+                        "ownerKind": "function_type",
+                        "path": "1/0/0"
+                      }
                     }
                   },
                   {
                     "type": "SYMBOL",
                     "name": "function_type_fn_form",
                     "metadata": {
-                      "symbolSource": "group-lift"
+                      "symbolSource": "group-lift",
+                      "editSite": {
+                        "ownerKind": "function_type",
+                        "path": "1/0/1"
+                      }
                     },
                     "annotations": {
                       "variant": "fn_form",
@@ -3649,7 +3865,11 @@
             }
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "tuple_type",
+              "path": "1"
+            }
           }
         },
         {
@@ -3694,7 +3914,13 @@
                     "name": "scoped_identifier"
                   },
                   "named": true,
-                  "value": "qualified_identifier"
+                  "value": "qualified_identifier",
+                  "metadata": {
+                    "editSite": {
+                      "ownerKind": "generic_function",
+                      "path": "0/0/1"
+                    }
+                  }
                 },
                 {
                   "type": "SYMBOL",
@@ -3777,7 +4003,13 @@
                     "name": "scoped_type_identifier"
                   },
                   "named": true,
-                  "value": "qualified_identifier"
+                  "value": "qualified_identifier",
+                  "metadata": {
+                    "editSite": {
+                      "ownerKind": "generic_type",
+                      "path": "0/0/5"
+                    }
+                  }
                 }
               ]
             }
@@ -3813,7 +4045,13 @@
                   "name": "scoped_identifier"
                 },
                 "named": true,
-                "value": "qualified_identifier"
+                "value": "qualified_identifier",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "generic_type_with_turbofish",
+                    "path": "0/0/1"
+                  }
+                }
               }
             ]
           }
@@ -3859,7 +4097,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "bounded_type",
+                "path": "0"
+              }
             }
           },
           {
@@ -3887,7 +4129,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "bounded_type",
+                "path": "2"
+              }
             }
           }
         ]
@@ -3930,7 +4176,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "use_bounds",
+              "path": "2"
+            }
           }
         },
         {
@@ -4051,7 +4301,11 @@
                 "name": "mutable_specifier"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "reference_type",
+                  "path": "2/0"
+                }
               }
             },
             {
@@ -4136,7 +4390,13 @@
                     "name": "scoped_type_identifier"
                   },
                   "named": true,
-                  "value": "qualified_identifier"
+                  "value": "qualified_identifier",
+                  "metadata": {
+                    "editSite": {
+                      "ownerKind": "abstract_type",
+                      "path": "2/0/1"
+                    }
+                  }
                 },
                 {
                   "type": "SYMBOL",
@@ -4192,7 +4452,13 @@
                   "name": "scoped_type_identifier"
                 },
                 "named": true,
-                "value": "qualified_identifier"
+                "value": "qualified_identifier",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "dynamic_type",
+                    "path": "1/0/2"
+                  }
+                }
               },
               {
                 "type": "SYMBOL",
@@ -4535,7 +4801,13 @@
             }
           },
           "named": true,
-          "value": "qualified_identifier"
+          "value": "qualified_identifier",
+          "metadata": {
+            "editSite": {
+              "ownerKind": "_expression_except_range",
+              "path": "-16"
+            }
+          }
         },
         {
           "type": "SYMBOL",
@@ -4793,7 +5065,13 @@
                   "name": "scoped_identifier"
                 },
                 "named": true,
-                "value": "qualified_identifier"
+                "value": "qualified_identifier",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "macro_invocation",
+                    "path": "0/0/0"
+                  }
+                }
               },
               {
                 "type": "SYMBOL",
@@ -4838,7 +5116,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "macro_invocation",
+              "path": "0"
+            }
           }
         },
         {
@@ -4853,7 +5135,11 @@
             "name": "delim_token_tree"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "macro_invocation",
+              "path": "2"
+            }
           }
         }
       ]
@@ -4868,6 +5154,12 @@
             "variant": "paren",
             "variantOf": "delim_token_tree",
             "default": true
+          },
+          "metadata": {
+            "editSite": {
+              "ownerKind": "delim_token_tree",
+              "path": "0"
+            }
           }
         },
         {
@@ -4876,6 +5168,12 @@
           "annotations": {
             "variant": "bracket",
             "variantOf": "delim_token_tree"
+          },
+          "metadata": {
+            "editSite": {
+              "ownerKind": "delim_token_tree",
+              "path": "1"
+            }
           }
         },
         {
@@ -4884,6 +5182,12 @@
           "annotations": {
             "variant": "brace",
             "variantOf": "delim_token_tree"
+          },
+          "metadata": {
+            "editSite": {
+              "ownerKind": "delim_token_tree",
+              "path": "2"
+            }
           }
         }
       ]
@@ -4969,7 +5273,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "scoped_identifier",
+              "path": "0"
+            }
           }
         },
         {
@@ -5026,7 +5334,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "scoped_type_identifier_in_expression_position",
+                "path": "0"
+              }
             }
           },
           {
@@ -5080,7 +5392,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "scoped_type_identifier",
+              "path": "0"
+            }
           }
         },
         {
@@ -5109,6 +5425,12 @@
             "annotations": {
               "variant": "bounded",
               "variantOf": "range_expression"
+            },
+            "metadata": {
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "0"
+              }
             }
           },
           {
@@ -5117,6 +5439,12 @@
             "annotations": {
               "variant": "lower_bounded",
               "variantOf": "range_expression"
+            },
+            "metadata": {
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "1"
+              }
             }
           },
           {
@@ -5125,6 +5453,12 @@
             "annotations": {
               "variant": "upper_bounded",
               "variantOf": "range_expression"
+            },
+            "metadata": {
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "2"
+              }
             }
           },
           {
@@ -5133,6 +5467,12 @@
             "annotations": {
               "variant": "unbounded",
               "variantOf": "range_expression"
+            },
+            "metadata": {
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "3"
+              }
             }
           }
         ]
@@ -5165,7 +5505,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "unary_expression",
+                "path": "0"
+              }
             }
           },
           {
@@ -5176,7 +5520,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "unary_expression",
+                "path": "1"
+              }
             }
           }
         ]
@@ -5196,7 +5544,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "try_expression",
+                "path": "0"
+              }
             }
           },
           {
@@ -5745,7 +6097,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "type_cast_expression",
+                "path": "0"
+              }
             }
           },
           {
@@ -6017,7 +6373,13 @@
                   "name": "scoped_type_identifier_in_expression_position"
                 },
                 "named": true,
-                "value": "qualified_identifier"
+                "value": "qualified_identifier",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "struct_expression",
+                    "path": "0/0/1"
+                  }
+                }
               },
               {
                 "type": "SYMBOL",
@@ -6062,7 +6424,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "field_initializer_list",
+              "path": "1"
+            }
           }
         },
         {
@@ -6085,7 +6451,11 @@
             }
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "shorthand_field_initializer",
+              "path": "0"
+            }
           }
         },
         {
@@ -6096,7 +6466,11 @@
             "name": "identifier"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "shorthand_field_initializer",
+              "path": "1"
+            }
           }
         }
       ]
@@ -6115,7 +6489,11 @@
             }
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "field_initializer",
+              "path": "0"
+            }
           }
         },
         {
@@ -6135,7 +6513,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "field_initializer",
+              "path": "1"
+            }
           }
         },
         {
@@ -6167,7 +6549,11 @@
             "name": "_expression"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "base_field_initializer",
+              "path": "1"
+            }
           }
         }
       ]
@@ -6267,7 +6653,11 @@
                   "name": "_let_chain"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "_let_chain",
+                    "path": "0/0"
+                  }
                 }
               },
               {
@@ -6282,7 +6672,11 @@
                   "name": "let_condition"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "_let_chain",
+                    "path": "0/2"
+                  }
                 }
               }
             ],
@@ -6301,7 +6695,11 @@
                   "name": "_let_chain"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "_let_chain",
+                    "path": "1/0"
+                  }
                 }
               },
               {
@@ -6316,7 +6714,11 @@
                   "name": "_expression"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "_let_chain",
+                    "path": "1/2"
+                  }
                 }
               }
             ],
@@ -6335,7 +6737,11 @@
                   "name": "let_condition"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "_let_chain",
+                    "path": "2/0"
+                  }
                 }
               },
               {
@@ -6350,7 +6756,11 @@
                   "name": "_expression"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "_let_chain",
+                    "path": "2/2"
+                  }
                 }
               }
             ],
@@ -6369,7 +6779,11 @@
                   "name": "let_condition"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "_let_chain",
+                    "path": "3/0"
+                  }
                 }
               },
               {
@@ -6384,7 +6798,11 @@
                   "name": "let_condition"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "_let_chain",
+                    "path": "3/2"
+                  }
                 }
               }
             ],
@@ -6403,7 +6821,11 @@
                   "name": "_expression"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "_let_chain",
+                    "path": "4/0"
+                  }
                 }
               },
               {
@@ -6418,7 +6840,11 @@
                   "name": "let_condition"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "_let_chain",
+                    "path": "4/2"
+                  }
                 }
               }
             ],
@@ -6487,7 +6913,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "else_clause",
+              "path": "1"
+            }
           }
         }
       ]
@@ -6507,7 +6937,11 @@
             "name": "_expression"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "match_expression",
+              "path": "1"
+            }
           }
         },
         {
@@ -6592,7 +7026,11 @@
             }
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "last_match_arm",
+              "path": "0"
+            }
           }
         },
         {
@@ -6603,7 +7041,11 @@
             "name": "match_pattern"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "last_match_arm",
+              "path": "1"
+            }
           },
           "annotations": {
             "flattened": true
@@ -6621,7 +7063,11 @@
             "name": "_expression"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "last_match_arm",
+              "path": "3"
+            }
           }
         },
         {
@@ -6635,7 +7081,11 @@
                 "name": "_kw_trailing_comma"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "last_match_arm",
+                  "path": "4/0"
+                }
               }
             },
             {
@@ -6778,7 +7228,11 @@
             "name": "_pattern"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "for_expression",
+              "path": "2"
+            }
           }
         },
         {
@@ -6793,7 +7247,11 @@
             "name": "_expression"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "for_expression",
+              "path": "4"
+            }
           }
         },
         {
@@ -6865,7 +7323,13 @@
             {
               "type": "BLANK"
             }
-          ]
+          ],
+          "metadata": {
+            "editSite": {
+              "ownerKind": "closure_parameters",
+              "path": "1"
+            }
+          }
         },
         {
           "type": "STRING",
@@ -6888,7 +7352,11 @@
             "name": "identifier"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "label",
+              "path": "1"
+            }
           }
         }
       ]
@@ -6983,7 +7451,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "index_expression",
+                "path": "0"
+              }
             }
           },
           {
@@ -6998,7 +7470,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "index_expression",
+                "path": "2"
+              }
             }
           },
           {
@@ -7050,7 +7526,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "field_expression",
+                "path": "0"
+              }
             }
           },
           {
@@ -7074,7 +7554,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "field_expression",
+                "path": "2"
+              }
             }
           }
         ]
@@ -7095,7 +7579,11 @@
             "name": "block"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "unsafe_block",
+              "path": "1"
+            }
           }
         }
       ]
@@ -7134,7 +7622,11 @@
             "name": "block"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "async_block",
+              "path": "2"
+            }
           }
         }
       ]
@@ -7173,7 +7665,11 @@
             "name": "block"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "gen_block",
+              "path": "2"
+            }
           }
         }
       ]
@@ -7193,7 +7689,11 @@
             "name": "block"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "try_block",
+              "path": "1"
+            }
           }
         }
       ]
@@ -7250,7 +7750,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "block",
+              "path": "3"
+            }
           }
         },
         {
@@ -7442,7 +7946,13 @@
             }
           },
           "named": true,
-          "value": "qualified_identifier"
+          "value": "qualified_identifier",
+          "metadata": {
+            "editSite": {
+              "ownerKind": "_pattern",
+              "path": "-20"
+            }
+          }
         },
         {
           "type": "SYMBOL",
@@ -7603,7 +8113,13 @@
             }
           },
           "named": true,
-          "value": "wildcard_pattern"
+          "value": "wildcard_pattern",
+          "metadata": {
+            "editSite": {
+              "ownerKind": "_pattern",
+              "path": "-1"
+            }
+          }
         }
       ]
     },
@@ -7627,12 +8143,22 @@
                   "name": "scoped_identifier"
                 },
                 "named": true,
-                "value": "qualified_identifier"
+                "value": "qualified_identifier",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "generic_pattern",
+                    "path": "0/0/1"
+                  }
+                }
               }
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "generic_pattern",
+              "path": "0"
+            }
           }
         },
         {
@@ -7675,7 +8201,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "tuple_pattern",
+              "path": "1"
+            }
           }
         },
         {
@@ -7705,7 +8235,11 @@
                 }
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "slice_pattern",
+                  "path": "1/0"
+                }
               }
             },
             {
@@ -7739,7 +8273,13 @@
                   "name": "scoped_identifier"
                 },
                 "named": true,
-                "value": "qualified_identifier"
+                "value": "qualified_identifier",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "tuple_struct_pattern",
+                    "path": "0/0/1"
+                  }
+                }
               },
               {
                 "type": "SYMBOL",
@@ -7766,7 +8306,11 @@
                 }
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "tuple_struct_pattern",
+                  "path": "2/0"
+                }
               }
             },
             {
@@ -7800,7 +8344,13 @@
                   "name": "scoped_type_identifier"
                 },
                 "named": true,
-                "value": "qualified_identifier"
+                "value": "qualified_identifier",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "struct_pattern",
+                    "path": "0/0/1"
+                  }
+                }
               }
             ]
           }
@@ -7828,7 +8378,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "struct_pattern",
+              "path": "2"
+            }
           }
         },
         {
@@ -7916,7 +8470,11 @@
           "type": "SYMBOL",
           "name": "range_pattern_upper_bounded",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "range_pattern",
+              "path": "1"
+            }
           },
           "annotations": {
             "variant": "upper_bounded",
@@ -7956,7 +8514,11 @@
             "name": "identifier"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "captured_pattern",
+              "path": "0"
+            }
           }
         },
         {
@@ -7994,7 +8556,11 @@
                 "name": "mutable_specifier"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "reference_pattern",
+                  "path": "1/0"
+                }
               }
             },
             {
@@ -8025,7 +8591,11 @@
             "type": "SYMBOL",
             "name": "or_pattern_binary",
             "metadata": {
-              "symbolSource": "group-lift"
+              "symbolSource": "group-lift",
+              "editSite": {
+                "ownerKind": "or_pattern",
+                "path": "0"
+              }
             },
             "annotations": {
               "variant": "binary",
@@ -8038,6 +8608,12 @@
             "annotations": {
               "variant": "prefix",
               "variantOf": "or_pattern"
+            },
+            "metadata": {
+              "editSite": {
+                "ownerKind": "or_pattern",
+                "path": "1"
+              }
             }
           }
         ]
@@ -8181,7 +8757,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "negative_literal",
+              "path": "1"
+            }
           }
         }
       ]
@@ -8193,7 +8773,11 @@
           "type": "SYMBOL",
           "name": "integer_literal_decimal",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "integer_literal",
+              "path": "0"
+            }
           },
           "annotations": {
             "variant": "decimal",
@@ -8205,7 +8789,11 @@
           "type": "SYMBOL",
           "name": "integer_literal_hex",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "integer_literal",
+              "path": "1"
+            }
           },
           "annotations": {
             "variant": "hex",
@@ -8216,7 +8804,11 @@
           "type": "SYMBOL",
           "name": "integer_literal_binary",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "integer_literal",
+              "path": "2"
+            }
           },
           "annotations": {
             "variant": "binary",
@@ -8227,7 +8819,11 @@
           "type": "SYMBOL",
           "name": "integer_literal_octal",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "integer_literal",
+              "path": "3"
+            }
           },
           "annotations": {
             "variant": "octal",
@@ -8249,10 +8845,20 @@
               "name": "string_literal_text"
             },
             "named": true,
-            "value": "string_open"
+            "value": "string_open",
+            "metadata": {
+              "editSite": {
+                "ownerKind": "string_literal",
+                "path": "0"
+              }
+            }
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "string_literal",
+              "path": "0"
+            }
           }
         },
         {
@@ -8305,7 +8911,11 @@
             "value": "raw_string_literal_start"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "raw_string_literal",
+              "path": "0"
+            }
           }
         },
         {
@@ -8321,7 +8931,11 @@
             "value": "string_content"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "raw_string_literal",
+              "path": "1"
+            }
           }
         },
         {
@@ -8337,7 +8951,11 @@
             "value": "raw_string_literal_end"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "raw_string_literal",
+              "path": "2"
+            }
           }
         }
       ]
@@ -8349,7 +8967,11 @@
           "type": "SYMBOL",
           "name": "char_literal_escaped",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "char_literal",
+              "path": "0"
+            }
           },
           "annotations": {
             "variant": "escaped",
@@ -8360,7 +8982,11 @@
           "type": "SYMBOL",
           "name": "char_literal_plain",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "char_literal",
+              "path": "1"
+            }
           },
           "annotations": {
             "variant": "plain",
@@ -8372,7 +8998,11 @@
           "type": "SYMBOL",
           "name": "char_literal_empty",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "char_literal",
+              "path": "2"
+            }
           },
           "annotations": {
             "variant": "empty",
@@ -8388,7 +9018,11 @@
           "type": "SYMBOL",
           "name": "escape_sequence_simple",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "escape_sequence",
+              "path": "0"
+            }
           },
           "annotations": {
             "variant": "simple",
@@ -8400,7 +9034,11 @@
           "type": "SYMBOL",
           "name": "escape_sequence_unicode_fixed",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "escape_sequence",
+              "path": "1"
+            }
           },
           "annotations": {
             "variant": "unicode_fixed",
@@ -8411,7 +9049,11 @@
           "type": "SYMBOL",
           "name": "escape_sequence_unicode_braced",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "escape_sequence",
+              "path": "2"
+            }
           },
           "annotations": {
             "variant": "unicode_braced",
@@ -8422,7 +9064,11 @@
           "type": "SYMBOL",
           "name": "escape_sequence_hex",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "escape_sequence",
+              "path": "3"
+            }
           },
           "annotations": {
             "variant": "hex",
@@ -8486,7 +9132,11 @@
               "type": "SYMBOL",
               "name": "line_comment_extra_slashes",
               "metadata": {
-                "symbolSource": "group-lift"
+                "symbolSource": "group-lift",
+                "editSite": {
+                  "ownerKind": "line_comment",
+                  "path": "1/0"
+                }
               },
               "annotations": {
                 "variant": "extra_slashes",
@@ -8497,7 +9147,11 @@
               "type": "SYMBOL",
               "name": "line_comment_doc_outer",
               "metadata": {
-                "symbolSource": "group-lift"
+                "symbolSource": "group-lift",
+                "editSite": {
+                  "ownerKind": "line_comment",
+                  "path": "1/1"
+                }
               },
               "annotations": {
                 "variant": "doc_outer",
@@ -8508,7 +9162,11 @@
               "type": "SYMBOL",
               "name": "line_comment_doc_inner",
               "metadata": {
-                "symbolSource": "group-lift"
+                "symbolSource": "group-lift",
+                "editSite": {
+                  "ownerKind": "line_comment",
+                  "path": "1/2"
+                }
               },
               "annotations": {
                 "variant": "doc_inner",
@@ -8522,6 +9180,12 @@
                 "variant": "regular",
                 "variantOf": "line_comment",
                 "default": true
+              },
+              "metadata": {
+                "editSite": {
+                  "ownerKind": "line_comment",
+                  "path": "1/3"
+                }
               }
             }
           ]
@@ -8567,7 +9231,11 @@
                   "type": "SYMBOL",
                   "name": "block_comment_doc_outer",
                   "metadata": {
-                    "symbolSource": "group-lift"
+                    "symbolSource": "group-lift",
+                    "editSite": {
+                      "ownerKind": "block_comment",
+                      "path": "1/0/0"
+                    }
                   },
                   "annotations": {
                     "variant": "doc_outer",
@@ -8578,7 +9246,11 @@
                   "type": "SYMBOL",
                   "name": "block_comment_doc_inner",
                   "metadata": {
-                    "symbolSource": "group-lift"
+                    "symbolSource": "group-lift",
+                    "editSite": {
+                      "ownerKind": "block_comment",
+                      "path": "1/0/1"
+                    }
                   },
                   "annotations": {
                     "variant": "doc_inner",
@@ -8592,6 +9264,12 @@
                     "variant": "regular",
                     "variantOf": "block_comment",
                     "default": true
+                  },
+                  "metadata": {
+                    "editSite": {
+                      "ownerKind": "block_comment",
+                      "path": "1/0/2"
+                    }
                   }
                 }
               ]
@@ -8621,7 +9299,13 @@
             }
           },
           "named": true,
-          "value": "self_module"
+          "value": "self_module",
+          "metadata": {
+            "editSite": {
+              "ownerKind": "_path",
+              "path": "0"
+            }
+          }
         },
         {
           "type": "ALIAS",
@@ -8819,7 +9503,13 @@
             }
           },
           "named": true,
-          "value": "qualified_identifier"
+          "value": "qualified_identifier",
+          "metadata": {
+            "editSite": {
+              "ownerKind": "_path",
+              "path": "-5"
+            }
+          }
         },
         {
           "type": "ALIAS",
@@ -9509,7 +10199,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "const_parameter",
+              "path": "4/0/1"
+            }
           }
         }
       ],
@@ -9532,7 +10226,11 @@
             "name": "_type"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "type_parameter",
+              "path": "2/0/1"
+            }
           }
         }
       ],
@@ -10227,7 +10925,13 @@
                   "name": "_pattern"
                 },
                 "named": true,
-                "value": "closure_parameter"
+                "value": "closure_parameter",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "closure_parameters",
+                    "path": "(_pattern)"
+                  }
+                }
               },
               {
                 "type": "SYMBOL",
@@ -10261,7 +10965,13 @@
                         "name": "_pattern"
                       },
                       "named": true,
-                      "value": "closure_parameter"
+                      "value": "closure_parameter",
+                      "metadata": {
+                        "editSite": {
+                          "ownerKind": "closure_parameters",
+                          "path": "(_pattern)"
+                        }
+                      }
                     },
                     {
                       "type": "SYMBOL",
@@ -10498,7 +11208,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "use_wildcard",
+              "path": "0/0/0"
+            }
           }
         },
         {
@@ -11080,7 +11794,11 @@
             }
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "attributed_element",
+              "path": "0"
+            }
           }
         },
         {
@@ -11610,7 +12328,11 @@
           "type": "SYMBOL",
           "name": "char_literal_escaped_simple",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "char_literal",
+              "path": "0/0"
+            }
           },
           "annotations": {
             "variant": "simple",
@@ -11622,7 +12344,11 @@
           "type": "SYMBOL",
           "name": "char_literal_escaped_unicode_fixed",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "char_literal",
+              "path": "0/1"
+            }
           },
           "annotations": {
             "variant": "unicode_fixed",
@@ -11633,7 +12359,11 @@
           "type": "SYMBOL",
           "name": "char_literal_escaped_unicode_braced",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "char_literal",
+              "path": "0/2"
+            }
           },
           "annotations": {
             "variant": "unicode_braced",
@@ -11644,7 +12374,11 @@
           "type": "SYMBOL",
           "name": "char_literal_escaped_hex",
           "metadata": {
-            "symbolSource": "group-lift"
+            "symbolSource": "group-lift",
+            "editSite": {
+              "ownerKind": "char_literal",
+              "path": "0/3"
+            }
           },
           "annotations": {
             "variant": "hex",
@@ -11677,7 +12411,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "char_literal",
+                "path": "1/0/0"
+              }
             }
           },
           {
@@ -11752,7 +12490,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "char_literal",
+                "path": "0/0/0/0"
+              }
             }
           },
           {
@@ -11804,7 +12546,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "char_literal",
+                "path": "0/1/0/0"
+              }
             }
           },
           {
@@ -11856,7 +12602,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "char_literal",
+                "path": "0/2/0/0"
+              }
             }
           },
           {
@@ -11908,7 +12658,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "char_literal",
+                "path": "0/3/0/0"
+              }
             }
           },
           {
@@ -12296,7 +13050,11 @@
                   "name": "_kw_raw"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "reference_expression_raw_const",
+                    "path": "1/0"
+                  }
                 }
               },
               {
@@ -12313,7 +13071,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "reference_expression_raw_const",
+                "path": "2"
+              }
             }
           }
         ],
@@ -12343,7 +13105,11 @@
                   "name": "_kw_raw"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "reference_expression_raw_mut",
+                    "path": "1/0"
+                  }
                 }
               },
               {
@@ -12354,7 +13120,11 @@
                   "name": "mutable_specifier"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "reference_expression_raw_mut",
+                    "path": "1/1"
+                  }
                 }
               }
             ]
@@ -12367,7 +13137,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "reference_expression_raw_mut",
+                "path": "2"
+              }
             }
           }
         ],
@@ -12394,7 +13168,11 @@
               "name": "mutable_specifier"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "reference_expression_mut",
+                "path": "1"
+              }
             }
           },
           {
@@ -12405,7 +13183,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "reference_expression_mut",
+                "path": "2"
+              }
             }
           }
         ],
@@ -12432,7 +13214,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "reference_expression_bare",
+                "path": "1"
+              }
             }
           }
         ],
@@ -12461,7 +13247,13 @@
                   "name": "scoped_type_identifier"
                 },
                 "named": true,
-                "value": "qualified_identifier"
+                "value": "qualified_identifier",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "impl_item_positive_clause",
+                    "path": "0/0/1"
+                  }
+                }
               },
               {
                 "type": "SYMBOL",
@@ -12506,7 +13298,13 @@
                   "name": "scoped_type_identifier"
                 },
                 "named": true,
-                "value": "qualified_identifier"
+                "value": "qualified_identifier",
+                "metadata": {
+                  "editSite": {
+                    "ownerKind": "impl_item_negative_clause",
+                    "path": "1/0/1"
+                  }
+                }
               },
               {
                 "type": "SYMBOL",
@@ -12588,6 +13386,12 @@
                       "variant": "positive_clause",
                       "variantOf": "impl_item",
                       "default": true
+                    },
+                    "metadata": {
+                      "editSite": {
+                        "ownerKind": "impl_item",
+                        "path": "3/0/0/0"
+                      }
                     }
                   },
                   {
@@ -12596,6 +13400,12 @@
                     "annotations": {
                       "variant": "negative_clause",
                       "variantOf": "impl_item"
+                    },
+                    "metadata": {
+                      "editSite": {
+                        "ownerKind": "impl_item",
+                        "path": "3/0/0/1"
+                      }
                     }
                   }
                 ]
@@ -12721,6 +13531,12 @@
                       "variant": "positive_clause",
                       "variantOf": "impl_item",
                       "default": true
+                    },
+                    "metadata": {
+                      "editSite": {
+                        "ownerKind": "impl_item",
+                        "path": "3/0/0/0"
+                      }
                     }
                   },
                   {
@@ -12729,6 +13545,12 @@
                     "annotations": {
                       "variant": "negative_clause",
                       "variantOf": "impl_item"
+                    },
+                    "metadata": {
+                      "editSite": {
+                        "ownerKind": "impl_item",
+                        "path": "3/0/0/1"
+                      }
                     }
                   }
                 ]
@@ -12796,7 +13618,11 @@
             "name": "_kw_in"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "visibility_modifier",
+              "path": "1/1/0/1/3/0"
+            }
           }
         },
         {
@@ -12829,7 +13655,13 @@
                 }
               },
               "named": true,
-              "value": "self_module"
+              "value": "self_module",
+              "metadata": {
+                "editSite": {
+                  "ownerKind": "visibility_modifier",
+                  "path": "1/1/0/1/0"
+                }
+              }
             },
             {
               "type": "SYMBOL",
@@ -12853,6 +13685,12 @@
               "annotations": {
                 "variant": "in_path",
                 "variantOf": "visibility_modifier_pub_scope"
+              },
+              "metadata": {
+                "editSite": {
+                  "ownerKind": "visibility_modifier",
+                  "path": "1/1/0/1/3"
+                }
               }
             }
           ]
@@ -12880,7 +13718,11 @@
               "type": "SYMBOL",
               "name": "visibility_modifier_pub_scope",
               "metadata": {
-                "symbolSource": "group-lift"
+                "symbolSource": "group-lift",
+                "editSite": {
+                  "ownerKind": "visibility_modifier",
+                  "path": "1/1/0"
+                }
               },
               "annotations": {
                 "variant": "scope",
@@ -12917,7 +13759,13 @@
                 "name": "scoped_type_identifier"
               },
               "named": true,
-              "value": "qualified_identifier"
+              "value": "qualified_identifier",
+              "metadata": {
+                "editSite": {
+                  "ownerKind": "function_type_trait_form",
+                  "path": "0/1"
+                }
+              }
             }
           ]
         },
@@ -13065,7 +13913,11 @@
               "name": "_pattern"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "or_pattern",
+                "path": "0/0"
+              }
             }
           },
           {
@@ -13080,7 +13932,11 @@
               "name": "_pattern"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "or_pattern",
+                "path": "0/2"
+              }
             }
           }
         ]
@@ -13107,7 +13963,11 @@
               "name": "_pattern"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "or_pattern",
+                "path": "1/1"
+              }
             }
           }
         ],
@@ -13159,7 +14019,11 @@
             "name": "mutable_specifier"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "pointer_type_mut",
+              "path": "1"
+            }
           }
         },
         {
@@ -13189,7 +14053,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "0/0"
+              }
             }
           },
           {
@@ -13213,7 +14081,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "0/1"
+              }
             }
           },
           {
@@ -13224,7 +14096,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "0/2"
+              }
             }
           }
         ],
@@ -13248,7 +14124,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "1/0"
+              }
             }
           },
           {
@@ -13259,7 +14139,11 @@
               "name": "_kw_operator"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "1/1"
+              }
             }
           }
         ],
@@ -13283,7 +14167,11 @@
               "name": "_kw_operator"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "2/0"
+              }
             }
           },
           {
@@ -13294,7 +14182,11 @@
               "name": "_expression"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "range_expression",
+                "path": "2/1"
+              }
             }
           }
         ],
@@ -13458,7 +14350,11 @@
               }
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "match_arm",
+                "path": "0"
+              }
             }
           },
           {
@@ -13469,7 +14365,11 @@
               "name": "match_pattern"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "match_arm",
+                "path": "1"
+              }
             },
             "annotations": {
               "flattened": true
@@ -13490,7 +14390,11 @@
                   "name": "_expression"
                 },
                 "metadata": {
-                  "fieldSource": "override"
+                  "fieldSource": "override",
+                  "editSite": {
+                    "ownerKind": "match_arm_with_comma",
+                    "path": "3/0"
+                  }
                 }
               },
               {
@@ -13534,7 +14438,11 @@
               }
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "match_arm",
+                "path": "0"
+              }
             }
           },
           {
@@ -13545,7 +14453,11 @@
               "name": "match_pattern"
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "match_arm",
+                "path": "1"
+              }
             },
             "annotations": {
               "flattened": true
@@ -13567,7 +14479,11 @@
               }
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "match_arm_block_ending",
+                "path": "3"
+              }
             },
             "annotations": {
               "variantOf": "match_arm"
@@ -14049,7 +14965,11 @@
                 "name": "_kw_ref"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "field_pattern_shorthand",
+                  "path": "0/0"
+                }
               }
             },
             {
@@ -14068,7 +14988,11 @@
                 "name": "mutable_specifier"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "field_pattern",
+                  "path": "1/0"
+                }
               }
             },
             {
@@ -14111,7 +15035,11 @@
                 "name": "_kw_ref"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "field_pattern_named",
+                  "path": "0/0"
+                }
               }
             },
             {
@@ -14130,7 +15058,11 @@
                 "name": "mutable_specifier"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "field_pattern",
+                  "path": "1/0"
+                }
               }
             },
             {
@@ -14494,7 +15426,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "range_pattern",
+              "path": "1/1"
+            }
           }
         }
       ],
@@ -14522,7 +15458,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "range_pattern",
+              "path": "0/0"
+            }
           }
         },
         {
@@ -14568,7 +15508,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "range_pattern",
+              "path": "0/1/0/1"
+            }
           }
         }
       ],
@@ -14596,7 +15540,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "range_pattern",
+              "path": "0/0"
+            }
           }
         },
         {
@@ -14673,7 +15621,11 @@
                     "name": "where_clause"
                   },
                   "metadata": {
-                    "fieldSource": "override"
+                    "fieldSource": "override",
+                    "editSite": {
+                      "ownerKind": "struct_item_brace",
+                      "path": "4/0/0"
+                    }
                   }
                 },
                 {
@@ -14771,7 +15723,11 @@
                     "name": "where_clause"
                   },
                   "metadata": {
-                    "fieldSource": "override"
+                    "fieldSource": "override",
+                    "editSite": {
+                      "ownerKind": "struct_item_tuple",
+                      "path": "4/1/0"
+                    }
                   }
                 },
                 {
@@ -15443,7 +16399,13 @@
             }
           },
           "named": true,
-          "value": "method_declaration"
+          "value": "method_declaration",
+          "metadata": {
+            "editSite": {
+              "ownerKind": "trait_item",
+              "path": "body:/(declaration_list as trait_interface_declaration_body)/declarations:/(function_item)"
+            }
+          }
         },
         {
           "type": "ALIAS",
@@ -15456,7 +16418,13 @@
             }
           },
           "named": true,
-          "value": "signature_method_declaration"
+          "value": "signature_method_declaration",
+          "metadata": {
+            "editSite": {
+              "ownerKind": "trait_item",
+              "path": "body:/(declaration_list as trait_interface_declaration_body)/declarations:/(function_signature_item)"
+            }
+          }
         },
         {
           "type": "SYMBOL",
@@ -15534,7 +16502,11 @@
             }
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "declaration_list",
+              "path": "1"
+            }
           }
         },
         {
@@ -15653,7 +16625,13 @@
             }
           },
           "named": true,
-          "value": "method_declaration"
+          "value": "method_declaration",
+          "metadata": {
+            "editSite": {
+              "ownerKind": "impl_item_body",
+              "path": "body:/(declaration_list as extension_declaration_body)/declarations:/(function_item)"
+            }
+          }
         },
         {
           "type": "SYMBOL",
@@ -15739,7 +16717,11 @@
             }
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "declaration_list",
+              "path": "1"
+            }
           }
         },
         {
@@ -15762,7 +16744,11 @@
                 "name": "mutable_specifier"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "parameter",
+                  "path": "0/0"
+                }
               }
             },
             {
@@ -15778,7 +16764,11 @@
             "name": "self"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "parameter",
+              "path": "1"
+            }
           }
         },
         {

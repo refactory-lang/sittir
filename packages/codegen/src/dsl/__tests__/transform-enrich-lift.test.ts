@@ -82,7 +82,13 @@ describe('resolvePatch — ALIAS + enrich-lift', () => {
 			return transform(g.seq({ type: 'STRING', value: 'extends' }, inferred), { 1: alias('extends_clause_single') } as any) as any;
 		});
 
-		expect(patched.members[1]).toEqual({ type: 'ALIAS', named: true, value: 'extends_clause_single', content: { type: 'SYMBOL', name: '_extends_clause_single' } });
+		expect(patched.members[1]).toEqual({
+			type: 'ALIAS',
+			named: true,
+			value: 'extends_clause_single',
+			content: { type: 'SYMBOL', name: '_extends_clause_single' },
+			metadata: { editSite: { ownerKind: 'extends_clause', path: '1' } }
+		});
 		expect(ctx.deposits.has('_extends_clause_single')).toBe(false);
 		expect(ctx.deposits.size).toBe(0);
 	});
