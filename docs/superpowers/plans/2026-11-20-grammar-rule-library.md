@@ -177,3 +177,11 @@ For each library rule the maintainer approved in Task 4, one task and one commit
 - [ ] **Step 3:** Adopt it in each of typescript, rust and python that spell the construct this way: add it to `library.ts`, delete the reauthoring or edits it replaces.
 - [ ] **Step 4:** Verify: where the library rule equals the replaced reauthoring, every generated output is byte-identical. Otherwise, each validation row it moves is named with its reason, and a corpus case that now reads differently because upstream was wrong is replaced by a corrected local entry.
 - [ ] **Step 5:** Three-way verification; commit; tick the task here and update Status.
+
+### Later: a label diff for witnessed reauthorings
+
+Out of scope until this plan's library tasks need it. A witnessed cause proves the forms its witnesses cite, not that the body changes nothing else (the authoring DSL spec, §3.4, "Known limit of a witnessed cause"); today a reviewer checks the rest.
+
+- [ ] **Step 1: Failing test.** A rule reauthored with `accepts-invalid-syntax` whose body also renames a slot (or drops one, or adds a hand-written alias) gets a non-blocking record naming each label it adds, drops or renames. The same rule without that change gets none.
+- [ ] **Step 2:** Implement: walk the expanded authored body and the enriched upstream body with the regrouping proof's walk (`regroupingShape`'s expansion), collect the hand-written field and alias labels on each side, and record the difference on the rule.
+- [ ] **Step 3:** What it won't catch, stated in the record's glossary entry: a narrowing inside a slot it keeps, such as an arm dropped from a slot's content, is a content change with the same labels; the reviewer still checks that.
