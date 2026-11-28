@@ -855,7 +855,7 @@ export const coerceToNegatedField: ConfigSeat<T.NegatedField.Loose, ReturnType<t
 };
 
 export function resolvePredicate_prefix(value: T.Predicate.LooseConfig['prefix']): Admit<T.Predicate['_prefix']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Pound | TSKindId.Dot>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'#' | '.'>(value, _K0, _K0)),
 		[['#', TSKindId.Pound] as const, ['.', TSKindId.Dot] as const]
 	);
@@ -866,7 +866,7 @@ export function resolvePredicate_name(value: T.Predicate.LooseConfig['name']): A
 }
 
 export function resolvePredicate_type(value: T.Predicate.LooseConfig['type']): Admit<T.Predicate['_type']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Qmark | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOneLeaf<TSKindId.Qmark | TSKindId.Bang>(value, 'predicate_type')),
 		[['?', TSKindId.Qmark] as const, ['!', TSKindId.Bang] as const]
 	);
@@ -899,7 +899,7 @@ export const coerceToPredicate: ConfigSeat<T.Predicate.Loose, ReturnType<typeof 
 export function resolveListElementQuantifier_quantifier(
 	value: T.ListElementQuantifier.LooseConfig['quantifier']
 ): Admit<T.ListElementQuantifier['_quantifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(value, 'quantifier')
 		),
@@ -914,7 +914,7 @@ export const coerceToListElementQuantifier: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.ListElementQuantifier))
 		return input as unknown as ReturnType<typeof F.buildListElementQuantifier>;
 	return F.buildListElementQuantifier(
-		coerceKindEnumStorage(
+		coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 			_resolveKindEnumScalar(
 				configFieldOr(input, 'quantifier', () => input, TSKindId.ListElementQuantifier),
 				() =>

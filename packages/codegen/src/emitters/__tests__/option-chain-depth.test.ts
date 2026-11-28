@@ -161,6 +161,8 @@ async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDi
 				'kinds.ts': flatSpecifiers(pkg.kinds ?? ''),
 				'is.ts': flatSpecifiers(pkg.is),
 				'factories.ts': flatSpecifiers(pkg.factories),
+				'from.ts': flatSpecifiers(pkg.from),
+				'raw.ts': flatSpecifiers(pkg.factories),
 				'probe.ts': probe
 			}
 		},
@@ -439,6 +441,14 @@ describe('an optional forwarder declares its options once, and refuses a third a
 				'export const extra = buildOuter(undefined, undefined, innerOpts);'
 			].join('\n')
 		);
+		expect(diagnostics.map((d) => d.head)).toEqual([]);
+	}, 300_000);
+});
+
+describe('an options-only overload on a zero-argument target leaves every emitted module type-checking', () => {
+	it('type-checks the loose coercer and the factories with the options-only overload declared', async () => {
+		const { pkg } = await emitted(optionsOnlyOuter);
+		const diagnostics = await typeProbe(pkg, 'export {};');
 		expect(diagnostics.map((d) => d.head)).toEqual([]);
 	}, 300_000);
 });

@@ -3910,7 +3910,7 @@ export function resolveComplexPattern_real(
 export function resolveComplexPattern_operator(
 	value: T.ComplexPattern.LooseConfig['operator']
 ): Admit<T.ComplexPattern['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Plus | TSKindId.Dash>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'+' | '-'>(value, _K0, _K0)),
 		[['+', TSKindId.Plus] as const, ['-', TSKindId.Dash] as const]
 	);
@@ -4231,7 +4231,7 @@ export function resolveBooleanOperator_left(
 export function resolveBooleanOperator_operator(
 	value: T.BooleanOperator.LooseConfig['operator']
 ): Admit<T.BooleanOperator['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.AndKeyword | TSKindId.OrKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'and' | 'or'>(value, _K0, _K0)),
 		[['and', TSKindId.AndKeyword] as const, ['or', TSKindId.OrKeyword] as const]
 	);
@@ -4271,7 +4271,21 @@ export function resolveBinaryOperator_left(
 export function resolveBinaryOperator_operator(
 	value: T.BinaryOperator.LooseConfig['operator']
 ): Admit<T.BinaryOperator['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.Plus
+		| TSKindId.Dash
+		| TSKindId.Star
+		| TSKindId.At
+		| TSKindId.Slash
+		| TSKindId.Percent
+		| TSKindId.SlashSlash
+		| TSKindId.StarStar
+		| TSKindId.Pipe
+		| TSKindId.Amp
+		| TSKindId.Caret
+		| TSKindId.LtLt
+		| TSKindId.GtGt
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOne<'+' | '-' | '*' | '@' | '/' | '%' | '//' | '**' | '|' | '&' | '^' | '<<' | '>>'>(value, _K0, _K0)
 		),
@@ -4318,7 +4332,7 @@ export const coerceToBinaryOperator: ConfigSeat<T.BinaryOperator.Loose, ReturnTy
 export function resolveUnaryOperator_operator(
 	value: T.UnaryOperator.LooseConfig['operator']
 ): Admit<T.UnaryOperator['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Plus | TSKindId.Dash | TSKindId.Tilde>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'+' | '-' | '~'>(value, _K0, _K0)),
 		[['+', TSKindId.Plus] as const, ['-', TSKindId.Dash] as const, ['~', TSKindId.Tilde] as const]
 	);
@@ -4452,7 +4466,21 @@ export function resolveAugmentedAssignment_left(
 export function resolveAugmentedAssignment_operator(
 	value: T.AugmentedAssignment.LooseConfig['operator']
 ): Admit<T.AugmentedAssignment['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.PlusEq
+		| TSKindId.DashEq
+		| TSKindId.StarEq
+		| TSKindId.SlashEq
+		| TSKindId.AtEq
+		| TSKindId.SlashSlashEq
+		| TSKindId.PercentEq
+		| TSKindId.StarStarEq
+		| TSKindId.GtGtEq
+		| TSKindId.LtLtEq
+		| TSKindId.AmpEq
+		| TSKindId.CaretEq
+		| TSKindId.PipeEq
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOne<'+=' | '-=' | '*=' | '/=' | '@=' | '//=' | '%=' | '**=' | '>>=' | '<<=' | '&=' | '^=' | '|='>(
 				value,
@@ -8066,7 +8094,7 @@ export const coerceToSuiteBlock: Seat<T.Block.LooseArgs, ReturnType<typeof F.bui
 export function resolveSuiteEmpty_newline(
 	value: T.SuiteEmpty.LooseConfig['newline'] | undefined
 ): Admit<T.SuiteEmpty['_newline']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Newline>(
 		_resolveKindEnumScalar(value, () => _resolveOneLeaf<TSKindId.Newline>(value, '_newline')),
 		[['\n', TSKindId.Newline] as const]
 	);
@@ -8078,7 +8106,7 @@ export const coerceToSuiteEmpty: OptionalConfigSeat<T.SuiteEmpty.Loose, ReturnTy
 	if (input !== undefined && isNodeOfKind(input, TSKindId.SuiteEmpty))
 		return input as unknown as ReturnType<typeof F.buildSuiteEmpty>;
 	return F.buildSuiteEmpty(
-		coerceKindEnumStorage(
+		coerceKindEnumStorage<TSKindId.Newline>(
 			_resolveKindEnumScalar(
 				configFieldOr(input, 'newline', () => input, TSKindId.SuiteEmpty),
 				() =>
@@ -8095,7 +8123,19 @@ export const coerceToSuiteEmpty: OptionalConfigSeat<T.SuiteEmpty.Loose, ReturnTy
 export function resolveComparisonOperatorComparator_operators(
 	value: T.ComparisonOperatorComparator.LooseConfig['operators']
 ): Admit<T.ComparisonOperatorComparator['_operators']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.Lt
+		| TSKindId.LtEq
+		| TSKindId.EqEq
+		| TSKindId.BangEq
+		| TSKindId.GtEq
+		| TSKindId.Gt
+		| TSKindId.LtGt
+		| TSKindId.InKeyword
+		| TSKindId.NotIn
+		| TSKindId.IsKeyword
+		| TSKindId.IsNot
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOne<'<' | '<=' | '==' | '!=' | '>=' | '>' | '<>' | 'in' | 'not in' | 'is' | 'is not'>(value, _K0, _K0)
 		),

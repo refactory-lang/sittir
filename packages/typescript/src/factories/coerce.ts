@@ -2408,7 +2408,7 @@ export const coerceToExportClause: EmptyForm<
 export function resolveExportSpecifier_typeKeyword(
 	value: T.ExportSpecifier.LooseConfig['typeKeyword']
 ): Admit<T.ExportSpecifier['_type_keyword']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.TypeKeyword | TSKindId.TypeofKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'type' | 'typeof'>(value, _K2, _K2)),
 		[['type', TSKindId.TypeKeyword] as const, ['typeof', TSKindId.TypeofKeyword] as const]
 	);
@@ -2460,7 +2460,7 @@ export function coerceToImport(_input?: T.Import.Loose): typeof F.buildImport {
 export function resolveImportStatement_typeKeyword(
 	value: T.ImportStatement.LooseConfig['typeKeyword']
 ): Admit<T.ImportStatement['_type_keyword']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.TypeKeyword | TSKindId.TypeofKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'type' | 'typeof'>(value, _K2, _K2)),
 		[['type', TSKindId.TypeKeyword] as const, ['typeof', TSKindId.TypeofKeyword] as const]
 	);
@@ -2579,7 +2579,7 @@ export const coerceToNamedImports: EmptyForm<
 export function resolveImportAttribute_attributeKind(
 	value: T.ImportAttribute.LooseConfig['attributeKind']
 ): Admit<T.ImportAttribute['_attribute_kind']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.WithKeyword | TSKindId.AssertKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'with' | 'assert'>(value, _K2, _K2)),
 		[['with', TSKindId.WithKeyword] as const, ['assert', TSKindId.AssertKeyword] as const]
 	);
@@ -2678,7 +2678,7 @@ export const coerceToVariableDeclaration: Seat<
 export function resolveLexicalDeclaration_kind(
 	value: T.LexicalDeclaration.LooseConfig['kind']
 ): Admit<T.LexicalDeclaration['_kind']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.LetKeyword | TSKindId.ConstKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'let' | 'const'>(value, _K2, _K2)),
 		[['let', TSKindId.LetKeyword] as const, ['const', TSKindId.ConstKeyword] as const]
 	);
@@ -2715,7 +2715,7 @@ export function coerceToLexicalDeclaration(
 export function resolveUsingDeclaration_kind(
 	value: T.UsingDeclaration.LooseConfig['kind']
 ): Admit<T.UsingDeclaration['_kind']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.UsingKeyword | TSKindId.UsingDeclarationArm>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.UsingKeyword | TSKindId.UsingDeclarationArm>(value, 'using_declaration_arm')
 		),
@@ -4124,7 +4124,7 @@ export function resolveMemberExpression_object(
 export function resolveMemberExpression_operator(
 	value: T.MemberExpression.LooseConfig['operator']
 ): Admit<T.MemberExpression['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Dot | TSKindId.OptionalChain>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.Dot | TSKindId.OptionalChain>(value, 'optional_chain')
 		),
@@ -4286,7 +4286,23 @@ export function resolveAugmentedAssignmentExpression_left(
 export function resolveAugmentedAssignmentExpression_operator(
 	value: T.AugmentedAssignmentExpression.LooseConfig['operator']
 ): Admit<T.AugmentedAssignmentExpression['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.PlusEq
+		| TSKindId.DashEq
+		| TSKindId.StarEq
+		| TSKindId.SlashEq
+		| TSKindId.PercentEq
+		| TSKindId.CaretEq
+		| TSKindId.AmpEq
+		| TSKindId.PipeEq
+		| TSKindId.GtGtEq
+		| TSKindId.GtGtGtEq
+		| TSKindId.LtLtEq
+		| TSKindId.StarStarEq
+		| TSKindId.AmpAmpEq
+		| TSKindId.PipePipeEq
+		| TSKindId.QmarkQmarkEq
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOne<
 				'+=' | '-=' | '*=' | '/=' | '%=' | '^=' | '&=' | '|=' | '>>=' | '>>>=' | '<<=' | '**=' | '&&=' | '||=' | '??='
@@ -4409,7 +4425,15 @@ export const coerceToTernaryExpression: ConfigSeat<
 export function resolveUnaryExpression_operator(
 	value: T.UnaryExpression.LooseConfig['operator']
 ): Admit<T.UnaryExpression['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.Bang
+		| TSKindId.Tilde
+		| TSKindId.Dash
+		| TSKindId.Plus
+		| TSKindId.TypeofKeyword
+		| TSKindId.VoidKeyword
+		| TSKindId.DeleteKeyword
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOne<'!' | '~' | '-' | '+' | 'typeof' | 'void' | 'delete'>(value, _K2, _K2)
 		),
@@ -5756,7 +5780,7 @@ export function resolveRequiredParameter_decorators(
 export function resolveRequiredParameter_accessibilityModifier(
 	value: T.RequiredParameter.LooseConfig['accessibilityModifier']
 ): Admit<T.RequiredParameter['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -5836,7 +5860,7 @@ export function resolveOptionalParameter_decorators(
 export function resolveOptionalParameter_accessibilityModifier(
 	value: T.OptionalParameter.LooseConfig['accessibilityModifier']
 ): Admit<T.OptionalParameter['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -6607,7 +6631,7 @@ export function resolveTypeQueryMemberExpression_object(
 export function resolveTypeQueryMemberExpression_operator(
 	value: T.TypeQueryMemberExpression.LooseConfig['operator']
 ): Admit<T.TypeQueryMemberExpression['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Dot | TSKindId.QmarkDot>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'.' | '?.'>(value, _K2, _K2)),
 		[['.', TSKindId.Dot] as const, ['?.', TSKindId.QmarkDot] as const]
 	);
@@ -7114,7 +7138,7 @@ export const coerceToTypeArguments: Seat<T.Types.LooseArgs, ReturnType<typeof F.
 };
 
 export function resolveObjectType_opening(value: T.ObjectType.LooseConfig['opening']): Admit<T.ObjectType['_opening']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Lbrace | TSKindId.LbracePipe>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'{' | '{|'>(value, _K2, _K2)),
 		[['{', TSKindId.Lbrace] as const, ['{|', TSKindId.LbracePipe] as const]
 	);
@@ -7132,7 +7156,7 @@ export function resolveObjectType_members(value: T.ObjectType.LooseConfig['membe
 }
 
 export function resolveObjectType_closing(value: T.ObjectType.LooseConfig['closing']): Admit<T.ObjectType['_closing']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Rbrace | TSKindId.PipeRbrace>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'}' | '|}'>(value, _K2, _K2)),
 		[['}', TSKindId.Rbrace] as const, ['|}', TSKindId.PipeRbrace] as const]
 	);
@@ -7206,7 +7230,7 @@ export const coerceToCallSignature: OptionalConfigSeat<
 export function resolvePropertySignature_accessibilityModifier(
 	value: T.PropertySignature.LooseConfig['accessibilityModifier']
 ): Admit<T.PropertySignature['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -8778,7 +8802,32 @@ export function resolveBinaryExpressionDefault_left(
 export function resolveBinaryExpressionDefault_operator(
 	value: T.BinaryExpressionDefault.LooseConfig['operator']
 ): Admit<T.BinaryExpressionDefault['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.AmpAmp
+		| TSKindId.PipePipe
+		| TSKindId.GtGt
+		| TSKindId.GtGtGt
+		| TSKindId.LtLt
+		| TSKindId.Amp
+		| TSKindId.Caret
+		| TSKindId.Pipe
+		| TSKindId.Plus
+		| TSKindId.Dash
+		| TSKindId.Star
+		| TSKindId.Slash
+		| TSKindId.Percent
+		| TSKindId.StarStar
+		| TSKindId.Lt
+		| TSKindId.LtEq
+		| TSKindId.EqEq
+		| TSKindId.EqEqEq
+		| TSKindId.BangEq
+		| TSKindId.BangEqEq
+		| TSKindId.GtEq
+		| TSKindId.Gt
+		| TSKindId.QmarkQmark
+		| TSKindId.InstanceofKeyword
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOne<
 				| '&&'
@@ -8966,7 +9015,7 @@ export function coerceToClassBodyMemberDeclaration(
 export function resolveIndexSignatureColon_sign(
 	value: T.IndexSignatureColon.LooseConfig['sign']
 ): Admit<T.IndexSignatureColon['_sign']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Dash | TSKindId.Plus>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'-' | '+'>(value, _K2, _K2)),
 		[['-', TSKindId.Dash] as const, ['+', TSKindId.Plus] as const]
 	);
@@ -9022,7 +9071,7 @@ export const coerceToIndexSignatureColon: ConfigSeat<
 export function resolveIndexSignatureMappedTypeClause_sign(
 	value: T.IndexSignatureMappedTypeClause.LooseConfig['sign']
 ): Admit<T.IndexSignatureMappedTypeClause['_sign']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Dash | TSKindId.Plus>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'-' | '+'>(value, _K2, _K2)),
 		[['-', TSKindId.Dash] as const, ['+', TSKindId.Plus] as const]
 	);
@@ -9134,7 +9183,7 @@ export function coerceToOptionalChainMarker(_input?: T.OptionalChainMarker.Loose
 export function resolveImportSpecifierName_typeKeyword(
 	value: T.ImportSpecifierName.LooseConfig['typeKeyword']
 ): Admit<T.ImportSpecifierName['_type_keyword']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.TypeKeyword | TSKindId.TypeofKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'type' | 'typeof'>(value, _K2, _K2)),
 		[['type', TSKindId.TypeKeyword] as const, ['typeof', TSKindId.TypeofKeyword] as const]
 	);
@@ -9162,7 +9211,7 @@ export const coerceToImportSpecifierName: ConfigSeat<
 export function resolveImportSpecifierAs_typeKeyword(
 	value: T.ImportSpecifierAs.LooseConfig['typeKeyword']
 ): Admit<T.ImportSpecifierAs['_type_keyword']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.TypeKeyword | TSKindId.TypeofKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'type' | 'typeof'>(value, _K2, _K2)),
 		[['type', TSKindId.TypeKeyword] as const, ['typeof', TSKindId.TypeofKeyword] as const]
 	);
@@ -9504,7 +9553,7 @@ export function resolveUpdateExpressionPostfix_argument(
 export function resolveUpdateExpressionPostfix_operator(
 	value: T.UpdateExpressionPostfix.LooseConfig['operator']
 ): Admit<T.UpdateExpressionPostfix['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PlusPlus | TSKindId.DashDash>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'++' | '--'>(value, _K2, _K2)),
 		[['++', TSKindId.PlusPlus] as const, ['--', TSKindId.DashDash] as const]
 	);
@@ -9526,7 +9575,7 @@ export const coerceToUpdateExpressionPostfix: ConfigSeat<
 export function resolveUpdateExpressionPrefix_operator(
 	value: T.UpdateExpressionPrefix.LooseConfig['operator']
 ): Admit<T.UpdateExpressionPrefix['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PlusPlus | TSKindId.DashDash>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'++' | '--'>(value, _K2, _K2)),
 		[['++', TSKindId.PlusPlus] as const, ['--', TSKindId.DashDash] as const]
 	);
@@ -9937,7 +9986,7 @@ export function resolveForHeaderLhs_left(value: T.ForHeaderLhs.LooseConfig['left
 export function resolveForHeaderLhs_operator(
 	value: T.ForHeaderLhs.LooseConfig['operator']
 ): Admit<T.ForHeaderLhs['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.InKeyword | TSKindId.OfKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'in' | 'of'>(value, _K2, _K2)),
 		[['in', TSKindId.InKeyword] as const, ['of', TSKindId.OfKeyword] as const]
 	);
@@ -9981,7 +10030,7 @@ export function resolveForHeaderVarKind_value(
 export function resolveForHeaderVarKind_operator(
 	value: T.ForHeaderVarKind.LooseConfig['operator']
 ): Admit<T.ForHeaderVarKind['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.InKeyword | TSKindId.OfKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'in' | 'of'>(value, _K2, _K2)),
 		[['in', TSKindId.InKeyword] as const, ['of', TSKindId.OfKeyword] as const]
 	);
@@ -10014,7 +10063,7 @@ export const coerceToForHeaderVarKind: ConfigSeat<
 export function resolveForHeaderLetConstKind_kind(
 	value: T.ForHeaderLetConstKind.LooseConfig['kind']
 ): Admit<T.ForHeaderLetConstKind['_kind']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.LetKeyword | TSKindId.ConstKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'let' | 'const'>(value, _K2, _K2)),
 		[['let', TSKindId.LetKeyword] as const, ['const', TSKindId.ConstKeyword] as const]
 	);
@@ -10029,7 +10078,7 @@ export function resolveForHeaderLetConstKind_left(
 export function resolveForHeaderLetConstKind_operator(
 	value: T.ForHeaderLetConstKind.LooseConfig['operator']
 ): Admit<T.ForHeaderLetConstKind['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.InKeyword | TSKindId.OfKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'in' | 'of'>(value, _K2, _K2)),
 		[['in', TSKindId.InKeyword] as const, ['of', TSKindId.OfKeyword] as const]
 	);
@@ -10069,7 +10118,7 @@ export function coerceToForHeaderLetConstKind(
 export function resolveForHeaderUsingKind_kind(
 	value: T.ForHeaderUsingKind.LooseConfig['kind']
 ): Admit<T.ForHeaderUsingKind['_kind']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.UsingKeyword | TSKindId.UsingDeclarationArm>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.UsingKeyword | TSKindId.UsingDeclarationArm>(value, 'using_declaration_arm')
 		),
@@ -10086,7 +10135,7 @@ export function resolveForHeaderUsingKind_left(
 export function resolveForHeaderUsingKind_operator(
 	value: T.ForHeaderUsingKind.LooseConfig['operator']
 ): Admit<T.ForHeaderUsingKind['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.InKeyword | TSKindId.OfKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'in' | 'of'>(value, _K2, _K2)),
 		[['in', TSKindId.InKeyword] as const, ['of', TSKindId.OfKeyword] as const]
 	);
@@ -10125,7 +10174,7 @@ export function coerceToForHeaderUsingKind(
 export function resolveForInitializerLetConstKind_kind(
 	value: T.ForInitializerLetConstKind.LooseConfig['kind']
 ): Admit<T.ForInitializerLetConstKind['_kind']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.LetKeyword | TSKindId.ConstKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'let' | 'const'>(value, _K2, _K2)),
 		[['let', TSKindId.LetKeyword] as const, ['const', TSKindId.ConstKeyword] as const]
 	);
@@ -10177,7 +10226,7 @@ export const coerceToForInitializerVarKind: Seat<
 export function resolveForInitializerUsingKind_kind(
 	value: T.ForInitializerUsingKind.LooseConfig['kind']
 ): Admit<T.ForInitializerUsingKind['_kind']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.UsingKeyword | TSKindId.UsingDeclarationArm>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.UsingKeyword | TSKindId.UsingDeclarationArm>(value, 'using_declaration_arm')
 		),
@@ -10294,7 +10343,7 @@ export function resolveSetterParameter_decorators(
 export function resolveSetterParameter_accessibilityModifier(
 	value: T.SetterParameter.LooseConfig['accessibilityModifier']
 ): Admit<T.SetterParameter['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -10362,7 +10411,7 @@ export const coerceToSetterParameter: ConfigSeat<T.SetterParameter.Loose, Return
 export function resolveMethodDefinitionPlain_accessibilityModifier(
 	value: T.MethodDefinitionPlain.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodDefinitionPlain['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -10490,7 +10539,7 @@ export const coerceToMethodDefinitionPlain: ConfigSeat<
 export function resolveMethodDefinitionGetter_accessibilityModifier(
 	value: T.MethodDefinitionGetter.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodDefinitionGetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -10560,7 +10609,7 @@ export const coerceToMethodDefinitionGetter: ConfigSeat<
 export function resolveMethodDefinitionSetter_accessibilityModifier(
 	value: T.MethodDefinitionSetter.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodDefinitionSetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -10633,7 +10682,7 @@ export const coerceToMethodDefinitionSetter: ConfigSeat<
 export function resolveMethodSignaturePlain_accessibilityModifier(
 	value: T.MethodSignaturePlain.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodSignaturePlain['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -10754,7 +10803,7 @@ export const coerceToMethodSignaturePlain: ConfigSeat<
 export function resolveMethodSignatureGetter_accessibilityModifier(
 	value: T.MethodSignatureGetter.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodSignatureGetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -10817,7 +10866,7 @@ export const coerceToMethodSignatureGetter: ConfigSeat<
 export function resolveMethodSignatureSetter_accessibilityModifier(
 	value: T.MethodSignatureSetter.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodSignatureSetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -10883,7 +10932,7 @@ export const coerceToMethodSignatureSetter: ConfigSeat<
 export function resolveAbstractMethodSignaturePlain_accessibilityModifier(
 	value: T.AbstractMethodSignaturePlain.LooseConfig['accessibilityModifier']
 ): Admit<T.AbstractMethodSignaturePlain['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -10983,7 +11032,7 @@ export const coerceToAbstractMethodSignaturePlain: ConfigSeat<
 export function resolveAbstractMethodSignatureGetter_accessibilityModifier(
 	value: T.AbstractMethodSignatureGetter.LooseConfig['accessibilityModifier']
 ): Admit<T.AbstractMethodSignatureGetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -11039,7 +11088,7 @@ export const coerceToAbstractMethodSignatureGetter: ConfigSeat<
 export function resolveAbstractMethodSignatureSetter_accessibilityModifier(
 	value: T.AbstractMethodSignatureSetter.LooseConfig['accessibilityModifier']
 ): Admit<T.AbstractMethodSignatureSetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -11113,7 +11162,7 @@ export function resolvePublicFieldDefinitionPlain_declare(
 export function resolvePublicFieldDefinitionPlain_accessibilityModifier(
 	value: T.PublicFieldDefinitionPlain.LooseConfig['accessibilityModifier']
 ): Admit<T.PublicFieldDefinitionPlain['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -11166,7 +11215,7 @@ export function resolvePublicFieldDefinitionPlain_name(
 export function resolvePublicFieldDefinitionPlain_optionality(
 	value: T.PublicFieldDefinitionPlain.LooseConfig['optionality']
 ): Admit<T.PublicFieldDefinitionPlain['_optionality']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Qmark | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'?' | '!'>(value, _K2, _K2)),
 		[['?', TSKindId.Qmark] as const, ['!', TSKindId.Bang] as const]
 	);
@@ -11226,7 +11275,7 @@ export function resolvePublicFieldDefinitionAccessor_decorators(
 export function resolvePublicFieldDefinitionAccessor_accessibilityModifier(
 	value: T.PublicFieldDefinitionAccessor.LooseConfig['accessibilityModifier']
 ): Admit<T.PublicFieldDefinitionAccessor['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -11375,7 +11424,7 @@ export function coerceToDedent(_input?: T.Dedent.Loose): typeof F.buildDedent {
 export function resolveConstructorDeclaration_accessibilityModifier(
 	value: T.ConstructorDeclaration.LooseConfig['accessibilityModifier']
 ): Admit<T.ConstructorDeclaration['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -11435,7 +11484,7 @@ export function resolveReceiverParameterDeclaration_decorators(
 export function resolveReceiverParameterDeclaration_accessibilityModifier(
 	value: T.ReceiverParameterDeclaration.LooseConfig['accessibilityModifier']
 ): Admit<T.ReceiverParameterDeclaration['_accessibility_modifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
@@ -11674,7 +11723,7 @@ export const coerceToTypeIdentifier: ConfigSeat<T.TypeIdentifier.Loose, ReturnTy
 export function resolveInterfaceBody_opening(
 	value: T.InterfaceBody.LooseConfig['opening']
 ): Admit<T.InterfaceBody['_opening']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Lbrace | TSKindId.LbracePipe>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'{' | '{|'>(value, _K2, _K2)),
 		[['{', TSKindId.Lbrace] as const, ['{|', TSKindId.LbracePipe] as const]
 	);
@@ -11696,7 +11745,7 @@ export function resolveInterfaceBody_members(
 export function resolveInterfaceBody_closing(
 	value: T.InterfaceBody.LooseConfig['closing']
 ): Admit<T.InterfaceBody['_closing']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Rbrace | TSKindId.PipeRbrace>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'}' | '|}'>(value, _K2, _K2)),
 		[['}', TSKindId.Rbrace] as const, ['|}', TSKindId.PipeRbrace] as const]
 	);

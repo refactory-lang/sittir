@@ -1128,7 +1128,9 @@ function storedFieldCall(
 			: fieldMultiple
 				? `_resolveKindEnumItems(${prop}, ${stored}, (_v) => ${callFor('_v')})`
 				: `_resolveKindEnum(${prop}, ${stored}, () => ${baseCall})`;
-	return storageCallExpr(resolved, coercion, fieldMultiple, undefined, fieldMultiple && hasOptionalElements(field));
+	const storedKind =
+		storageInfo.kind === 'kindEnum' && !fieldMultiple ? kindEnumMemberDiscriminants(field as AssembledNonterminal, nodeMap, kindEntries).join(' | ') : undefined;
+	return storageCallExpr(resolved, coercion, fieldMultiple, storedKind, fieldMultiple && hasOptionalElements(field));
 }
 
 function keywordPresenceResolverCall(

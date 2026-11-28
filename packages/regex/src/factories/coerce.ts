@@ -714,7 +714,7 @@ export const coerceToLookaroundAssertion: ConfigSeat<
 export function resolveLookaheadAssertion_operator(
 	value: T.LookaheadAssertion.LooseConfig['operator']
 ): Admit<T.LookaheadAssertion['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Eq | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'=' | '!'>(value, _K0, _K0)),
 		[['=', TSKindId.Eq] as const, ['!', TSKindId.Bang] as const]
 	);
@@ -742,7 +742,7 @@ export const coerceToLookaheadAssertion: ConfigSeat<
 export function resolveLookbehindAssertion_operator(
 	value: T.LookbehindAssertion.LooseConfig['operator']
 ): Admit<T.LookbehindAssertion['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Eq | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'=' | '!'>(value, _K0, _K0)),
 		[['=', TSKindId.Eq] as const, ['!', TSKindId.Bang] as const]
 	);
@@ -913,7 +913,7 @@ export const coerceToAnonymousCapturingGroup: ConfigSeat<
 export function resolveNamedCapturingGroup_operator(
 	value: T.NamedCapturingGroup.LooseConfig['operator']
 ): Admit<T.NamedCapturingGroup['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.LparenQmarkLt | TSKindId.LparenQmarkPLt>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'(?<' | '(?P<'>(value, _K0, _K0)),
 		[['(?<', TSKindId.LparenQmarkLt] as const, ['(?P<', TSKindId.LparenQmarkPLt] as const]
 	);

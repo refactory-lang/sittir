@@ -2578,7 +2578,23 @@ export function resolveTokenBindingPattern_name(
 export function resolveTokenBindingPattern_fragment(
 	value: T.TokenBindingPattern.LooseConfig['fragment']
 ): Admit<T.TokenBindingPattern['_fragment']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.BlockKeyword
+		| TSKindId.ExprKeyword
+		| TSKindId.Expr2021Keyword
+		| TSKindId.IdentKeyword
+		| TSKindId.ItemKeyword
+		| TSKindId.LifetimeKeyword
+		| TSKindId.LiteralKeyword
+		| TSKindId.MetaKeyword
+		| TSKindId.PatKeyword
+		| TSKindId.PatParamKeyword
+		| TSKindId.PathKeyword
+		| TSKindId.StmtKeyword
+		| TSKindId.TtKeyword
+		| TSKindId.TyKeyword
+		| TSKindId.VisKeyword
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<
 				| TSKindId.BlockKeyword
@@ -2648,7 +2664,7 @@ export function resolveTokenRepetitionPattern_separator(
 export function resolveTokenRepetitionPattern_operator(
 	value: T.TokenRepetitionPattern.LooseConfig['operator']
 ): Admit<T.TokenRepetitionPattern['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Plus | TSKindId.Star | TSKindId.Qmark>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'+' | '*' | '?'>(value, _K2, _K2)),
 		[['+', TSKindId.Plus] as const, ['*', TSKindId.Star] as const, ['?', TSKindId.Qmark] as const]
 	);
@@ -2683,7 +2699,7 @@ export function resolveTokenRepetition_separator(
 export function resolveTokenRepetition_operator(
 	value: T.TokenRepetition.LooseConfig['operator']
 ): Admit<T.TokenRepetition['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Plus | TSKindId.Star | TSKindId.Qmark>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'+' | '*' | '?'>(value, _K2, _K2)),
 		[['+', TSKindId.Plus] as const, ['*', TSKindId.Star] as const, ['?', TSKindId.Qmark] as const]
 	);
@@ -5831,7 +5847,7 @@ export const coerceToScopedTypeIdentifier: ConfigSeat<
 export function resolveUnaryExpression_operator(
 	value: T.UnaryExpression.LooseConfig['operator']
 ): Admit<T.UnaryExpression['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Dash | TSKindId.Star | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'-' | '*' | '!'>(value, _K2, _K2)),
 		[['-', TSKindId.Dash] as const, ['*', TSKindId.Star] as const, ['!', TSKindId.Bang] as const]
 	);
@@ -5899,7 +5915,26 @@ export function resolveBinaryExpression_left(
 export function resolveBinaryExpression_operator(
 	value: T.BinaryExpression.LooseConfig['operator']
 ): Admit<T.BinaryExpression['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.AmpAmp
+		| TSKindId.PipePipe
+		| TSKindId.Amp
+		| TSKindId.Pipe
+		| TSKindId.Caret
+		| TSKindId.EqEq
+		| TSKindId.BangEq
+		| TSKindId.Lt
+		| TSKindId.LtEq
+		| TSKindId.Gt
+		| TSKindId.GtEq
+		| TSKindId.LtLt
+		| TSKindId.GtGt
+		| TSKindId.Plus
+		| TSKindId.Dash
+		| TSKindId.Star
+		| TSKindId.Slash
+		| TSKindId.Percent
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOne<
 				| '&&'
@@ -6011,7 +6046,18 @@ export function resolveCompoundAssignmentExpr_left(
 export function resolveCompoundAssignmentExpr_operator(
 	value: T.CompoundAssignmentExpr.LooseConfig['operator']
 ): Admit<T.CompoundAssignmentExpr['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.PlusEq
+		| TSKindId.DashEq
+		| TSKindId.StarEq
+		| TSKindId.SlashEq
+		| TSKindId.PercentEq
+		| TSKindId.AmpEq
+		| TSKindId.PipeEq
+		| TSKindId.CaretEq
+		| TSKindId.LtLtEq
+		| TSKindId.GtGtEq
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOne<'+=' | '-=' | '*=' | '/=' | '%=' | '&=' | '|=' | '^=' | '<<=' | '>>='>(value, _K2, _K2)
 		),
@@ -10032,7 +10078,7 @@ export function resolveRangeExpressionBounded_start(
 export function resolveRangeExpressionBounded_operator(
 	value: T.RangeExpressionBounded.LooseConfig['operator']
 ): Admit<T.RangeExpressionBounded['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.DotDot | TSKindId.DotDotDot | TSKindId.DotDotEq>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'..' | '...' | '..='>(value, _K2, _K2)),
 		[['..', TSKindId.DotDot] as const, ['...', TSKindId.DotDotDot] as const, ['..=', TSKindId.DotDotEq] as const]
 	);
@@ -10801,7 +10847,7 @@ export const coerceToMacroDefinitionBrace: ConfigSeat<
 export function resolveRangePatternUpperBounded_operator(
 	value: T.RangePatternUpperBounded.LooseConfig['operator']
 ): Admit<T.RangePatternUpperBounded['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.DotDotEq | TSKindId.DotDot>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'..=' | '..'>(value, _K2, _K2)),
 		[['..=', TSKindId.DotDotEq] as const, ['..', TSKindId.DotDot] as const]
 	);
@@ -10871,7 +10917,7 @@ export function resolveRangePatternBounded_start(
 export function resolveRangePatternBounded_operator(
 	value: T.RangePatternBounded.LooseConfig['operator']
 ): Admit<T.RangePatternBounded['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.DotDotDot | TSKindId.DotDotEq | TSKindId.DotDot>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'...' | '..=' | '..'>(value, _K2, _K2)),
 		[['...', TSKindId.DotDotDot] as const, ['..=', TSKindId.DotDotEq] as const, ['..', TSKindId.DotDot] as const]
 	);
