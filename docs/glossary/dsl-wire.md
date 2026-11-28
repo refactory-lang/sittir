@@ -1569,7 +1569,7 @@ The layer pass's handle (`WireLayer`), where wire's refusals and the lead entrie
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireLayer`
 
-What a layer pass hands wire: the layer's name and depth (1 for the authored layer, one more for each layer above it), the diagnostics list wire's refusals join, and the `narrow`, lead and rename entries wire queues for the whole-grammar phase, each in the order it evaluates them.
+What a layer pass hands wire: the layer's name and depth (1 for the authored layer, one more for each layer above it), the diagnostics list wire's refusals join, the `narrow`, lead and rename entries wire queues for the whole-grammar phase, each in the order it evaluates them, and the enriched upstream (`enrichedUpstream`) that `copy.base` reads.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::recordRefusal`
 
@@ -2271,8 +2271,16 @@ The message the refusal carries.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::copySourceBody`
 
-The body a copy request starts from: for `copy.base`, the source's base body as upstream gave it, enriched (`baseRuleBodies`), with none of the layer's edits and before any redefinition; otherwise the layered body (`sourceBodyOf`). Undefined when the source has none, which `freshCopyBody` refuses: `edit-entry-invalid` for a base copy, `edit-site-missing` for a layered one.
+The body a copy request starts from: for `copy.base`, the source's body in the enriched upstream (`upstreamRuleBodies`), with no layer's edits and before any redefinition; otherwise the layered body (`sourceBodyOf`). Undefined when the source has none, which `freshCopyBody` refuses: `edit-entry-invalid` for a base copy, `edit-site-missing` for a layered one.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireActiveEditSite`
 
 The site of the edit being applied: the kind whose rule it edits (`currentRuleKind`) and its entry path (`activeEntryPath`, set by `wireWithPatchSites`), matching the `ownerKind` and `path` of the patch site it records. Undefined outside an edit. For a copy's edits the owner is the kind that made the copy, as in its patch sites.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireLayer::enrichedUpstream`
+
+The upstream grammar enriched with no edits and before the first layer's token redefinitions apply (`layer.ts::enrichedUpstreamOf`). Wire reads its rules into `upstreamRuleBodies`; without it, those are the base's rules.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::upstreamRuleBodies`
+
+The rule bodies of the enriched upstream, read-only: what `copy.base` copies (`copySourceBody`). They differ from `baseRuleBodies` where the first layer redefines a token, which its base carries already, and in every layer above the first, whose base is the layer below.

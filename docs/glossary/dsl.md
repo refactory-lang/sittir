@@ -7299,7 +7299,7 @@ evaluated callbacks (`declared`), whose `groups:` bodies enrich reads.
 
 ### `packages/codegen/src/dsl/layer.ts::intake`
 
-Completes a layer's base. Over an upstream base, which carries no record, enrich runs with the config's enrich inputs: the `groups:` bodies the layer evaluated, the `extras:` callback, which enrich evaluates once against the base's list (`enrich.ts::authoredExtrasOf`), and the field sites `edits` names. Over a completed layer the config's enrich inputs reach no enrich: `resolutions` is refused, since it belongs to the first layer, and the base is the checked run of its record's `fixpoint` (`completeLayer`), so intake enriches nothing beyond that check, which a generated layer below runs here.
+Completes a layer's base. Over an upstream base, which carries no record, enrich runs over the upstream with the layer's token redefinitions applied (`withRefinedTokens`), with the config's enrich inputs (`enrichedIntake`): the `groups:` bodies the layer evaluated, the `extras:` callback, which enrich evaluates once against the base's list (`enrich.ts::authoredExtrasOf`), and the field sites `edits` names. Over a completed layer the config's enrich inputs reach no enrich: `resolutions` is refused, since it belongs to the first layer, and the base is the checked run of its record's `fixpoint` (`completeLayer`), so intake enriches nothing beyond that check, which a generated layer below runs here.
 
 ### `packages/codegen/src/dsl/layer.ts::wireConfigOf`
 
@@ -8870,6 +8870,14 @@ The group names the layer declared that matched no rule.
 ### `packages/codegen/src/dsl/layer.ts::PendingBase::grammar`
 
 The grammar of a pending base: its name, its externals, and the keys still pending.
+
+### `packages/codegen/src/dsl/layer.ts::enrichedIntake`
+
+Enriches an upstream grammar with the config's enrich inputs: the `groups:` bodies the layer evaluated, the `extras:` callback and the field and variant sites `edits` names. `intake` runs it over the upstream with the token redefinitions applied; `enrichedUpstreamOf` runs it over the upstream as given.
+
+### `packages/codegen/src/dsl/layer.ts::enrichedUpstreamOf`
+
+The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the regrouping proof reads as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`). A layer above the first reads the first layer's enriched stage, or the completed base when the first layer recorded none, which happens only when it reauthors no rule and gives no edits.
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 

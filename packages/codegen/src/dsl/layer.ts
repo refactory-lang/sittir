@@ -407,15 +407,23 @@ function enrichedTokenRules(refined: ReadonlyMap<string, RefinedToken>): Readonl
 	return Object.fromEntries([...refined].map(([name, { cause }]) => [name, withRuleCause((_$: unknown, previous?: unknown) => previous, cause)]));
 }
 
+function enrichedIntake(source: GrammarResult, { config, declared }: Pick<IntakeCtx, 'config' | 'declared'>): GrammarResult {
+	return enrich(source, {
+		groupBodies: declared.patterns.map((pattern) => pattern.body),
+		extras: config.extras,
+		fieldSites: authoredFieldSites(config.edits),
+		variantSites: authoredVariantSites(config.edits)
+	}) as unknown as GrammarResult;
+}
+
+function enrichedUpstreamOf(source: GrammarResult, completed: GrammarResult, ctx: IntakeCtx): GrammarResult {
+	if (ctx.inherited !== undefined) return ctx.inherited.stageBases?.enriched ?? completed;
+	return ctx.refined.size === 0 ? completed : enrichedIntake(source, ctx);
+}
+
 function intake(source: GrammarResult, ctx: IntakeCtx): GrammarResult {
 	const { config, inherited } = ctx;
-	if (inherited === undefined)
-		return enrich(withRefinedTokens(source, ctx.refined), {
-			groupBodies: ctx.declared.patterns.map((pattern) => pattern.body),
-			extras: config.extras,
-			fieldSites: authoredFieldSites(config.edits),
-			variantSites: authoredVariantSites(config.edits)
-		}) as unknown as GrammarResult;
+	if (inherited === undefined) return enrichedIntake(withRefinedTokens(source, ctx.refined), ctx);
 	if (config.resolutions !== undefined)
 		throw new Error(`wire(): '${ctx.name}' gives resolutions, which belong to the first layer; its layer applies its section of the first layer's file`);
 	return inherited.fixpoint().checked;
@@ -441,10 +449,12 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 	const diagnostics = [...(inherited?.diagnostics ?? []), ...unknownConfigKeys(name, config)];
 	const declared = evaluatedConfig(config);
 	const refined = inherited === undefined ? refinedTokens(source, config.rules) : new Map<string, RefinedToken>();
-	const completed = intake(source, { config, name, inherited, declared, refined });
+	const intakeCtx: IntakeCtx = { config, name, inherited, declared, refined };
+	const completed = intake(source, intakeCtx);
 	completePendingBase(base, completed);
+	const enrichedUpstream = enrichedUpstreamOf(source, completed, intakeCtx);
 	const depth = (inherited?.depth ?? 0) + 1;
-	const layer: WireLayer = { name, depth, diagnostics, narrows: [], leads: [], renames: [] };
+	const layer: WireLayer = { name, depth, diagnostics, narrows: [], leads: [], renames: [], enrichedUpstream };
 	const wired = wireImpl(wireConfigOf(config, { name, inherited, refined }), completed, source, layer, declared);
 	const wire = wired.__wireContext__!;
 	const anyName = layerSymbols();
@@ -470,7 +480,7 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 		wire,
 		protectedNames: protectedWireRuleNames(wire),
 		symbols,
-		stageBases: inherited?.stageBases ?? (departsFromBase(wire, config) ? { name, raw: source, enriched: completed, inherited } : undefined)
+		stageBases: inherited?.stageBases ?? (departsFromBase(wire, config) ? { name, raw: source, enriched: enrichedUpstream, inherited } : undefined)
 	};
 	for (const copy of wire.copies.values()) if (copy.part === '.') ctx.lists.enlist(copy.source, copy.copy);
 	applyNarrows(layer.narrows, ctx);

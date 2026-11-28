@@ -124,6 +124,7 @@ export interface WireContext {
 	readonly editedMints: Set<string>;
 	readonly automaticVariants: AutomaticVariants;
 	readonly baseRuleBodies: Readonly<Record<string, RuntimeRule>>;
+	readonly upstreamRuleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly textTokens: ReadonlyMap<string, readonly string[]>;
 	readonly symbols: () => SymbolSource | undefined;
 	readonly baseSupertypeNames: ReadonlySet<string>;
@@ -195,6 +196,7 @@ export const WIRE_ENTRY_ROLES = {
 	editedMints: 'outside',
 	automaticVariants: { keys: 'undone', supertypeOwners: 'outside' } satisfies WireEntryRoles<AutomaticVariants>,
 	baseRuleBodies: 'outside',
+	upstreamRuleBodies: 'outside',
 	textTokens: 'outside',
 	symbols: 'outside',
 	baseSupertypeNames: 'outside',
@@ -214,7 +216,7 @@ export const WIRE_ENTRY_ROLES = {
 	evaluatedBodies: 'outside',
 	layerBodies: 'undone',
 	pendingRules: 'undone',
-	layer: { name: 'outside', depth: 'outside', diagnostics: 'kept', narrows: 'undone', leads: 'undone', renames: 'undone' } satisfies WireEntryRoles<WireLayer>
+	layer: { name: 'outside', depth: 'outside', diagnostics: 'kept', narrows: 'undone', leads: 'undone', renames: 'undone', enrichedUpstream: 'outside' } satisfies WireEntryRoles<WireLayer>
 } as const satisfies { readonly [K in keyof WireContext]-?: WireEntryRole | Readonly<Record<string, WireEntryRole>> };
 
 export interface WireLayer {
@@ -224,6 +226,7 @@ export interface WireLayer {
 	readonly narrows: NarrowEntry[];
 	readonly leads: Lead[];
 	readonly renames: RenameEntry[];
+	readonly enrichedUpstream?: unknown;
 }
 
 export interface WireLists {
@@ -588,7 +591,7 @@ export function wireEditCopy(copy: string, edit: (body: RuntimeRule) => RuntimeR
 }
 
 function copySourceBody(context: WireContext, request: WireCopyRequest): RuntimeRule | undefined {
-	return request.base === true ? context.baseRuleBodies[request.source] : sourceBodyOf(context, request.source);
+	return request.base === true ? context.upstreamRuleBodies[request.source] : sourceBodyOf(context, request.source);
 }
 
 function sourceBodyOf(context: WireContext, source: string): RuntimeRule | undefined {
@@ -869,6 +872,7 @@ export function withWireContext<T>(
 		editedMints: new Set(),
 		automaticVariants: seedAutomaticVariants(base),
 		baseRuleBodies: baseRuleBodiesOf(base as BaseArg | undefined),
+		upstreamRuleBodies: baseRuleBodiesOf(base as BaseArg | undefined),
 		textTokens: getEnrichTextTokens(base),
 		symbols: baseSymbolSourceOf(base as BaseArg | undefined),
 		baseSupertypeNames: baseSupertypeNamesOf(base as BaseArg | undefined),
@@ -1120,6 +1124,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		editedMints: new Set(),
 		automaticVariants: seedAutomaticVariants(base),
 		baseRuleBodies: baseRuleBodiesOf(baseArg),
+		upstreamRuleBodies: baseRuleBodiesOf((layer?.enrichedUpstream ?? baseArg) as BaseArg | undefined),
 		textTokens: getEnrichTextTokens(base),
 		symbols: baseSymbolSourceOf(baseArg),
 		baseSupertypeNames: baseSupertypeNamesOf(baseArg),

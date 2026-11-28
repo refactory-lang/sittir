@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { regroupingVerdicts, unverifiedRuleNames } from '../../compiler/diagnostics/rule-causes.ts';
 
 const RULES = "src: ($) => seq('(', $.word, ')'), owner: ($) => seq('a', $.word), other: ($) => seq('b', $.word)";
 
@@ -53,5 +54,31 @@ describe('copy.base reads the source as upstream gave it', () => {
 			bindings: "rules: { cp: ($) => seq(copy('src'), copy.base('src')) }"
 		});
 		expect(raw.layerDiagnostics ?? []).toContainEqual(expect.objectContaining({ code: 'rule-name-taken', ownerKind: 'cp' }));
+	}, 60_000);
+});
+
+describe('the enriched upstream is taken before any redefinition and with no edits', () => {
+	const TOKEN_RULES = `${RULES}, tok: () => token(/[a-z]+/)`;
+	const letters = { type: 'TOKEN', content: { type: 'PATTERN', value: '[a-z]+' } };
+	const redefined = "rules: { tok: reauthored('alias-shape', ($) => token(/[0-9]+/)) }";
+
+	it('gives copy.base the upstream token, not its redefinition', async () => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: TOKEN_RULES }, redefined, { bindings: "rules: { cp: ($) => copy.base('tok') }" });
+		expect(raw.rules._tok_cp).toMatchObject(letters);
+	}, 60_000);
+
+	it('fails the regrouping proof for a redefinition that changes the language of a token, which stays counted', async () => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: TOKEN_RULES }, redefined);
+		expect(raw.stages?.enriched.grammar.rules.tok).toMatchObject(letters);
+		expect(regroupingVerdicts(raw).get('tok')).toBe(false);
+		expect(unverifiedRuleNames(raw)).toContain('tok');
+	}, 60_000);
+
+	it('gives copy.base in a later layer none of the edits an earlier layer made', async () => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: RULES }, "edits: { src: { '1': field('inner') } }", { bindings: "rules: { cp: ($) => copy.base('src') }" });
+		expect(raw.rules._src_cp).toMatchObject({
+			type: 'SEQ',
+			members: [{ type: 'STRING', value: '(' }, { type: 'FIELD', name: 'word', content: { type: 'SYMBOL', name: 'word' } }, { type: 'STRING', value: ')' }]
+		});
 	}, 60_000);
 });
