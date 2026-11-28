@@ -5,10 +5,11 @@
     "code": "rule-reauthored-without-cause",
     "severity": "error",
     "ownerKind": "_non_special_token",
-    "message": "rules: '_non_special_token' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
+    "message": "rules: '_non_special_token' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'), and the regrouping proof fails: expanded through its helpers, the rule differs from upstream beyond the labels edits placed. Delete the entry so the upstream rule compiles as is",
     "canProceed": false,
     "details": {
-      "cause": "alias-shape"
+      "cause": "alias-shape",
+      "regrouping": false
     }
   },
   {

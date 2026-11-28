@@ -37,7 +37,8 @@ describe('a rule entry replaces its member', () => {
 			named: true,
 			value: 'shown',
 			content: { type: 'SYMBOL', name: 'word', id: 'rule:k:content' },
-			id: 'rule:k:root'
+			id: 'rule:k:root',
+			metadata: { editSite: { ownerKind: 'k', path: '.' } }
 		});
 		expect(raw.patchSites).toEqual([{ ownerKind: 'k', path: '.', form: 'literal' }]);
 		expect(raw.bindingEffects).toEqual([]);
@@ -51,7 +52,8 @@ describe('a rule entry replaces its member', () => {
 			named: true,
 			value: 'shown',
 			content: { type: 'SYMBOL', name: 'word', id: 'rule:k:members.0/content' },
-			id: 'rule:k:members.0'
+			id: 'rule:k:members.0',
+			metadata: { editSite: { ownerKind: 'k', path: '0' } }
 		});
 		expect(membersOf(raw)[2]).toEqual(membersOf(base)[2]);
 		expect(raw.patchSites).toEqual([{ ownerKind: 'k', path: '0', form: 'literal' }]);

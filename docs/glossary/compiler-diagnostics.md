@@ -440,7 +440,7 @@ and feed the phantom-kind ratchet; they are not grammar diagnostics.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::UNEXPECTABLE_CODES`
 
-The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), an `expectDiagnostics` entry that matches no raised record (`expect-diagnostics-stale`), a kind with two slots of one storage name (`storagename-collision`, which a `field()` patch names apart; only an explicit `--allow-diagnostic` run keeps the last of them), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
+The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`, `vocabulary-serves-unwitnessed`, `vocabulary-serves-unrelated`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), an `expectDiagnostics` entry that matches no raised record (`expect-diagnostics-stale`), a kind with two slots of one storage name (`storagename-collision`, which a `field()` patch names apart; only an explicit `--allow-diagnostic` run keeps the last of them), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::unexpectableExpectEntries`
 
@@ -649,7 +649,13 @@ the declaration or deletion that resolves it:
   name upstream does not declare, or whose upstream provocations all belong to
   other causes.
 - `rule-reauthored-without-cause`: a `reauthored` entry no `PROVOKING_CODES`
-  code provokes. The one floorable code; the floor applies at the gate.
+  code provokes, unless it is an `alias-shape` regrouping the proof accepts
+  (`regroupingVerdicts`); when the proof fails, the message says so. The one
+  floorable code; the floor applies at the gate.
+- `vocabulary-serves-unwitnessed`: a helper serving a rule that is not a
+  `reauthored` rule every cause of which is witnessed (`servingVerdicts`).
+- `vocabulary-serves-unrelated`: a helper serving a rule its body does not
+  reach, directly or through another helper serving that rule.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeVocabulary`
 
@@ -664,7 +670,7 @@ The `whitespace-mint-collision` message for each collision site: a `visibleExter
 
 The judgement of one cause of a `reauthored` entry (`diagnoseRuleCauses` judges each on its own): the cause must be a `PROVOKING_CODES` key (grammar files are unchecked, so an unknown cause reaches here and is `rule-cause-mismatch` naming the valid causes), the name must be an upstream rule, some
 `PROVOKING_CODES` code must fire on it upstream, and one of those codes must
-belong to the declared cause. A witnessed cause is judged by its witnesses
+belong to the declared cause. An `alias-shape` cause no code provokes is justified instead when the regrouping proof holds (`regroupingVerdicts`); when it fails, the `rule-reauthored-without-cause` message says so. A witnessed cause is judged by its witnesses
 instead: `judgeOtherKindWitnesses`, `judgeRejectedWitnesses` or
 `judgeNarrowingWitnesses`.
 
@@ -678,7 +684,11 @@ The causes `judgeNarrowingWitnesses` judges: the keys of `NARROWING_JUSTIFICATIO
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::unverifiedRuleNames`
 
-The `rules:` entries the hand-written rule ratchet counts, sorted: every undeclared rule, every `reauthored` rule with a cause the gate does not verify (`isWitnessVerified`), and every `vocabulary` rule the rules reaching it do not verify. Those rules are found by walking up the evaluated references (`RawGrammar.references`) from the helper to its referrers. The walk passes through the rules sittir minted (any rule upstream does not declare and the grammar does not author: a variant, a copy, a lifted helper) and stops at the first authored or upstream rule on each path. The helper is verified when there is at least one such rule and every one is a declaration `isWitnessVerified` accepts. A helper an upstream rule or an unverified declaration reaches stays counted, and so does one no rule reaches.
+The `rules:` entries the hand-written rule ratchet counts, sorted: every undeclared rule, every `reauthored` rule the gate does not verify, and every `vocabulary` rule it does not verify.
+
+- **A reauthored rule** is verified when every cause is witnessed (`isWitnessVerified`), or when it is an `alias-shape` regrouping the proof accepts (`regroupingVerdicts`).
+- **A serving helper** (`vocabulary({ serves }, body)`) is verified when its `ServingVerdict` is witnessed and linked. It stays verified whatever else reaches it: it is explained by the reauthoring it serves.
+- **Any other helper** is verified by the rules reaching it. Those are found by walking up the evaluated references (`RawGrammar.references`) from the helper to its referrers. The walk passes through the rules sittir minted (any rule upstream does not declare and the grammar does not author: a variant, a copy, a lifted helper) and stops at the first authored or upstream rule on each path. The helper is verified when there is at least one such rule and every one is a verified reauthoring or a verified helper (a fixed point that only removes, serving helpers excepted). A helper an upstream rule or an unverified declaration reaches stays counted, and so does one no rule reaches.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::statesInWords`
 
@@ -862,4 +872,67 @@ The cause code for a rule with a gap in its semantics.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RuleCausesInput`
 
-The input the rule-causes diagnostics read.
+The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references, stages, `splitFrom`, final rules and inline list the serving and regrouping verdicts read (`servingVerdicts`, `regroupingVerdicts`), so the gate and the ratchet judge from one derivation.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::ServingVerdict`
+
+The gate's judgment of one serving helper (`vocabulary({ serves }, body)`): the rule it names (`serves`), whether that rule is a `reauthored` rule every cause of which is witnessed (`witnessed`, `isWitnessVerified`), and whether the helper's body reaches it (`linked`). A helper with both is verified and leaves the hand-written rule count; a missing one is `vocabulary-serves-unwitnessed` or `vocabulary-serves-unrelated`.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::ServingInput`
+
+What `servingVerdicts` reads from the evaluated grammar: the rule causes, plus the references, the undeclared rules, the upstream rules (`stages.raw`) and `splitFrom` when the caller has them. `diagnoseRuleCauses` and `unverifiedRuleNames` both pass their own input through, so the two judge serving from one derivation.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::servingVerdicts`
+
+One `ServingVerdict` per `vocabulary` declaration that names the rule it serves. The link is followed from the helper only, down the grammar's references: a minted rule is walked through, and a copy reads as its source (`copyBaseOf`), until an authored or upstream rule is reached. A helper is linked when that set holds the served rule, or holds another helper already linked to the same rule (a fixed point, so a chain of serving helpers links in any order). A served rule that references the helper does not link it; the reverse edge would let any helper a witnessed rule mentions claim its witness. Empty when no helper serves.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::Shape`
+
+The normalized form the regrouping proof compares: a choice (its arms), a seq (its items) or a leaf key standing for any other node, wrapper included. `choiceShape` and `seqShape` keep it flat, so two bodies that differ only in how arms and items are nested reach the same shape.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::shapeKey`
+
+A `Shape` as a string: equal keys mean equal shapes. The regrouping proof's verdict is one key comparison.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::choiceShape`
+
+A choice of the given arms as a set: a nested choice's arms are taken in, duplicates collapse, the order is the keys' order, and a choice left with one arm is that arm. So arms a narrowing split between copies, or a hidden helper holds, read as upstream's arms.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::seqShape`
+
+A seq of the given items in order: a nested seq's items are taken in, blanks drop, and a seq of one item is that item. So a hidden helper holding part of a sequence reads as the items it holds.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::wrapped`
+
+A leaf key for a wrapper and the shape it wraps. A wrapper is never flattened through: a precedence that moves from a choice onto its arms gives a different key.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RegroupingSide`
+
+How one side of the regrouping proof reads a body: the body a symbol expands to, if the side expands it (`bodyOf`), and the name an unexpanded symbol is shown under (`shownAs`). The upstream side expands only upstream hidden rules and shows names as they are.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::regroupingShape`
+
+The `Shape` of a rule body read through one `RegroupingSide`. A symbol the side expands is replaced by its body; a symbol already being expanded, or one the side does not expand, stays a symbol under its shown name, so recursion ends. An optional is a choice with a blank. A field or alias reads as its content when it is a derived label (`isDerivedLabel`), and stays a wrapper otherwise. Everything else keeps its value: strings, patterns with their flags, precedences with their values, tokens and immediate tokens, reserved word sets.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RegroupingInput`
+
+What `regroupingVerdicts` reads from the evaluated grammar: the rule causes, and when present the final rules, the enriched upstream rules (`stages.enriched`), `splitFrom` and the inline list.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::isRegroupingDeclaration`
+
+Whether a declaration is one the regrouping proof judges: `reauthored` with at least one cause, every cause `alias-shape`. A rule that also declares a witnessed cause changes its language, so no regrouping proof can hold for it.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::regroupingVerdicts`
+
+For each `alias-shape` reauthoring (`isRegroupingDeclaration`) with both a final and an enriched upstream body, whether the final body is a regrouping of upstream's: their `regroupingShape` keys are equal. Empty without the enriched stage.
+
+- **Authored side.** The rule's final body, its edits applied. A symbol an edit stamped (a variant) is expanded by its final body. A hidden rule upstream has is expanded by its upstream body, since its own changes are its own declaration's to justify. Any other hidden rule (a helper, a copy, a mint) is expanded by its final body. An unexpanded copy reads as its source.
+- **Upstream side.** The enriched upstream body, upstream hidden rules expanded.
+- **Labels.** A label an edit placed carries the edit's site in its metadata (`dsl/rule-metadata.ts::editSiteOf`), stamped where the edit resolves; a field enrich derived is marked `enriched`. Both read as their content (`isDerivedLabel`). Every other alias or field must match upstream's, a label written by hand in a redefinition or a helper included: it names a kind or a slot, public surface no witness covers. A visible helper stays a symbol for the same reason.
+- **Limit.** An edit that replaces an alias or field upstream already has fails, since the upstream side keeps the old label.
+
+A true verdict justifies an unprovoked `alias-shape` cause (`judgeReauthored` raises nothing) and verifies the rule for `unverifiedRuleNames`. A false one leaves a provoked rule counted, and an unprovoked one raising `rule-reauthored-without-cause`.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::isDerivedLabel`
+
+Whether a field or alias is a label the regrouping proof reads through: one an edit placed (it carries the edit's site, `dsl/rule-metadata.ts::editSiteOf`), or a field enrich derived (`dsl/rule-patterns.ts::isEnrichedField`). An edit's label is judged by the patch-site diagnostics, and enrich's follows from the shape the proof already compares; a label written by hand is neither.

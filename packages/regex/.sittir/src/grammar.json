@@ -236,7 +236,13 @@
                 "name": "_negation"
               },
               "named": true,
-              "value": "negation"
+              "value": "negation",
+              "metadata": {
+                "editSite": {
+                  "ownerKind": "character_class",
+                  "path": "1/0"
+                }
+              }
             },
             {
               "type": "BLANK"
@@ -264,7 +270,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "character_class",
+              "path": "2"
+            }
           }
         },
         {
@@ -302,7 +312,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "character_class",
+              "path": "4"
+            }
           }
         },
         {
@@ -375,7 +389,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "class_range",
+                "path": "0"
+              }
             }
           },
           {
@@ -412,7 +430,11 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "class_range",
+                "path": "2"
+              }
             }
           }
         ]
@@ -1207,7 +1229,11 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "term",
+              "path": "0/1"
+            }
           }
         }
       ],
@@ -1378,7 +1404,11 @@
             "name": "flags"
           },
           "metadata": {
-            "fieldSource": "override"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "inline_flags_group",
+              "path": "1/0"
+            }
           }
         },
         {
@@ -1423,7 +1453,11 @@
                 "name": "flags"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "inline_flags_group",
+                  "path": "1/1/0"
+                }
               }
             },
             {
@@ -1438,7 +1472,11 @@
                 "name": "flags"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "inline_flags_group",
+                  "path": "1/1/2"
+                }
               }
             }
           ],
@@ -1492,7 +1530,11 @@
                 "name": "flags"
               },
               "metadata": {
-                "fieldSource": "override"
+                "fieldSource": "override",
+                "editSite": {
+                  "ownerKind": "inline_flags_group",
+                  "path": "1/2/1"
+                }
               }
             }
           ],

@@ -1829,6 +1829,14 @@ A copy of a rule with every `variantOf` annotation naming `owner` removed. A lif
 
 `transform`, told which paths inline `variant()` labels already name. `withDirectVariants` strips those labels and applies them after the edit sets, so without their paths a hoist would take a labelled arm for one with no variant of its own (`entriesInUnnamedArms`).
 
+### `packages/codegen/src/dsl/transform/transform.ts::stampedEditSite`
+
+Stamps the active edit's site (`wire/wire.ts::wireActiveEditSite`) into the metadata of the rule an edit resolved to. `resolveAt` calls it when the edit places a label: a label form (`LABEL_FORMS`, as `patchFormOf` classifies it, the same classification the patch site records), or an alias of the edited member (`aliasEditOf`), so `alias(member, $.name)` in a function entry, or an ALIAS rule written as the entry, is stamped like the `alias(name)` placeholder, and the first two still resolve to equal rules. The stamp is made where the label is placed and survives enrich to the final rules; the regrouping proof reads it to tell a label an edit placed from one written by hand. Outside an edit the rule is returned unchanged.
+
+### `packages/codegen/src/dsl/transform/transform.ts::LABEL_FORMS`
+
+The patch forms that place a label (a slot or a kind name) on the member they edit: `field`, `alias` and `variant`. `resolveAt` stamps these with `stampedEditSite`, and an alias of the edited member whatever its form.
+
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 
 Rebuilds a precedence wrapper with its original precedence value and kind, then

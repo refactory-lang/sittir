@@ -53,6 +53,7 @@ import { extrasClosure } from '../extras.ts';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
 import type { GrammarJson, GrammarRule, SymbolRule, AuthoringRule } from '../../grammar-shapes/grammar-json.ts';
 import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
+import type { EditSite } from '../rule-metadata.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
 
@@ -359,6 +360,12 @@ export function wireRecordSiteAlias(since: number, alias: RecordedAlias): void {
 	if (kept.length < recorded.length) effects.splice(since, recorded.length, ...kept, alias);
 }
 
+export function wireActiveEditSite(): EditSite | undefined {
+	const ownerKind = currentContext?.currentRuleKind;
+	const path = currentContext?.activeEntryPath;
+	return ownerKind === null || ownerKind === undefined || path === null || path === undefined ? undefined : { ownerKind, path };
+}
+
 export function wireInPathEdit(): boolean {
 	return (currentContext?.activeEntryPath ?? null) !== null;
 }
@@ -488,6 +495,7 @@ export interface WireCopyRequest {
 	readonly via: 'path' | 'copy';
 	readonly from?: string;
 	readonly name?: string;
+	readonly base?: true;
 }
 
 function requestedCopyName(request: WireCopyRequest, owner: string): string {
@@ -514,6 +522,7 @@ export function wireCopy(request: WireCopyRequest, edit: (body: RuntimeRule) => 
 			copy: name,
 			source: request.source,
 			part: request.part,
+			...(request.base === true ? { base: true as const } : {}),
 			context: owner,
 			display: undefined,
 			admitted: undefined,
@@ -554,7 +563,7 @@ export function wireCopyBody(request: WireCopyRequest): RuntimeRule | undefined 
 	if (context === null || owner === null || owner === undefined) return undefined;
 	if (request.from !== undefined) return context.deposits.get(request.from);
 	const name = requestedCopyName(request, owner);
-	return context.copies.has(name) ? context.deposits.get(name) : request.part === '.' ? sourceBodyOf(context, request.source) : undefined;
+	return context.copies.has(name) ? context.deposits.get(name) : request.part === '.' ? copySourceBody(context, request) : undefined;
 }
 
 export function wireCopyOf(copy: string): CopyEffect | undefined {
@@ -581,6 +590,10 @@ export function wireEditCopy(copy: string, edit: (body: RuntimeRule) => RuntimeR
 	const context = currentContext;
 	const body = context?.deposits.get(copy);
 	if (context && body !== undefined) context.deposits.set(copy, insideCopy(context, copy, () => edit(body)));
+}
+
+function copySourceBody(context: WireContext, request: WireCopyRequest): RuntimeRule | undefined {
+	return request.base === true ? context.baseRuleBodies[request.source] : sourceBodyOf(context, request.source);
 }
 
 function sourceBodyOf(context: WireContext, source: string): RuntimeRule | undefined {
@@ -621,7 +634,7 @@ function evaluateLayerRule(context: WireContext, name: string, $: unknown, previ
 }
 
 function sameCopy(prior: CopyEffect, request: WireCopyRequest, owner: string): boolean {
-	if (prior.source === request.source && prior.part === request.part) return true;
+	if (prior.source === request.source && prior.part === request.part && prior.base === request.base) return true;
 	refuseCopyName(owner, request, prior.copy);
 	return false;
 }
@@ -649,7 +662,16 @@ function freshCopyBody(context: WireContext, request: WireCopyRequest, name: str
 		refuseCopyName(owner, request, name);
 		return undefined;
 	}
-	const source = sourceBodyOf(context, request.source);
+	const source = copySourceBody(context, request);
+	if (source === undefined && request.base === true) {
+		wireRefuse({
+			code: 'edit-entry-invalid',
+			ownerKind: owner,
+			message: `copy.base: '${request.source}' has no upstream rule, so it has no base body`,
+			details: { kind: owner, source: request.source }
+		});
+		return undefined;
+	}
 	if (source === undefined) {
 		wireRefuse({
 			code: 'edit-site-missing',

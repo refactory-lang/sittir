@@ -46,6 +46,7 @@ import {
 	wireSymbols,
 	wireRegisterSyntheticRule,
 	wireGetCurrentRuleKind,
+	wireActiveEditSite,
 	wireGetFieldOwner,
 	wireGetCurrentDollar,
 	wireIsExtraRule,
@@ -83,6 +84,7 @@ import {
 	wireAtomic,
 	wireEntry,
 	makeSimpleDollarProxy,
+	type PatchForm,
 	type PatchSite,
 	type SittirRuleFn
 } from '../wire/wire.ts';
@@ -99,7 +101,7 @@ import {
 	isSymbolLike
 } from '../../types/runtime-shapes.ts';
 import type { RuntimeRule, FieldLike } from '../../types/runtime-shapes.ts';
-import { makeRuleMetadata } from '../rule-metadata.ts';
+import { makeRuleMetadata, readRuleMetadata } from '../rule-metadata.ts';
 import { flattenedListBody, isArmChoice, isBlank, isHiddenKind, isParserHiddenName, lexesAsOneToken, mintAddsNodeLevel, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
@@ -1137,13 +1139,23 @@ function replacingDollar(key: string): unknown {
 function resolveAt(patch: PatchValue, member: RuntimeRule, key: string, enclosing?: readonly RuntimeRule[]): RuntimeRule {
 	refuseSameSite(member, key);
 	const since = wireBindingEffectCount();
-	const resolved = resolvePatch(patch, member, key, enclosing);
-	const aliasEdit = aliasEditOf(member, resolved);
+	const unstamped = resolvePatch(patch, member, key, enclosing);
+	const aliasEdit = aliasEditOf(member, unstamped);
+	const resolved = aliasEdit !== undefined || LABEL_FORMS.has(patchFormOf(patch).form) ? stampedEditSite(unstamped) : unstamped;
 	if (aliasEdit !== undefined) {
 		refuseFlippedSite(aliasEdit, key);
 		recordSiteAlias(aliasEdit, since);
 	}
 	return wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member, wireAutomaticVariants()) : resolved);
+}
+
+const LABEL_FORMS: ReadonlySet<PatchForm> = new Set(['field', 'alias', 'variant']);
+
+function stampedEditSite(resolved: RuntimeRule): RuntimeRule {
+	const editSite = wireActiveEditSite();
+	if (editSite === undefined) return resolved;
+	const metadata = makeRuleMetadata({ ...readRuleMetadata((resolved as { readonly metadata?: unknown }).metadata), editSite });
+	return { ...resolved, metadata } as RuntimeRule;
 }
 
 function replacesMember(patch: PatchValue): boolean {

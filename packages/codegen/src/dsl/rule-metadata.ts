@@ -4,8 +4,14 @@ import { ALIAS, CHOICE, SYMBOL } from '../types/rule-types.ts'; // @rule-type-co
 
 export const GLOBAL_WORDSET = 'global';
 
+export interface EditSite {
+	readonly ownerKind: string;
+	readonly path: string;
+}
+
 export interface RuleMetadataShape {
 	fieldSource?: 'grammar' | 'override' | 'enriched';
+	editSite?: EditSite;
 	symbolSource?: 'grammar' | 'link' | 'group-lift';
 	aliasSource?: 'visible-group';
 	reservedWordsets?: readonly string[];
@@ -18,6 +24,10 @@ export function makeRuleMetadata(shape: RuleMetadataShape): RuleMetadata {
 
 export function readRuleMetadata(meta: unknown): RuleMetadataShape | undefined {
 	return meta as RuleMetadataShape | undefined;
+}
+
+export function editSiteOf(rule: unknown): EditSite | undefined {
+	return readRuleMetadata((rule as { readonly metadata?: unknown } | null | undefined)?.metadata)?.editSite;
 }
 
 export function reservedWordsetsOf(meta: unknown): readonly string[] | undefined {

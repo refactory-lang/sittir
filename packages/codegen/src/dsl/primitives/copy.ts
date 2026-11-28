@@ -94,13 +94,21 @@ export interface CopyOptions {
 	readonly name?: string;
 }
 
-export function copy(source: unknown, options: string | CopyOptions = '.'): RuntimeRule {
+function copyOf(source: unknown, options: string | CopyOptions, base: boolean): RuntimeRule {
 	const { path = '.', name: named } = typeof options === 'string' ? { path: options } : options;
 	const name = nameOf(source);
-	const made = wireCopy({ source: name, part: path, via: 'copy', ...(named === undefined ? {} : { name: named }) }, (body) => body);
+	const made = wireCopy({ source: name, part: path, via: 'copy', ...(named === undefined ? {} : { name: named }), ...(base ? { base: true as const } : {}) }, (body) => body);
 	if (made === undefined) return symbol(name);
 	return path === '.' ? copyReference(made, name) : bareReference(made);
 }
+
+export function copy(source: unknown, options: string | CopyOptions = '.'): RuntimeRule {
+	return copyOf(source, options, false);
+}
+
+copy.base = function base(source: unknown, options: string | CopyOptions = '.'): RuntimeRule {
+	return copyOf(source, options, true);
+};
 
 export function namedCopy(reference: unknown, value: unknown): RuntimeRule | undefined {
 	const made = wireCopyReference(reference);

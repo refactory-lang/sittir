@@ -821,3 +821,174 @@ describe('a ruled-narrowing ruling is stated in words', () => {
 	});
 });
 
+
+describe('a helper that serves a witnessed reauthoring', () => {
+	const verified = { kind: 'reauthored' as const, causes: [{ cause: 'accepts-invalid-syntax' as const, witnesses: [] as never }] };
+	const loose = { kind: 'reauthored' as const, causes: [{ cause: 'alias-shape' as const }] };
+	const serving = (serves: string) => ({ kind: 'vocabulary' as const, serves });
+	const raw = (ruleCauses: Record<string, unknown>, references: { from: string; to: string }[], upstream: string[] = []) =>
+		({
+			ruleCauses,
+			undeclaredRules: [],
+			references,
+			stages: { raw: { grammar: { rules: Object.fromEntries(upstream.map((name) => [name, {}])) } } },
+			splitFrom: {}
+		}) as never;
+	const judged = (input: never) =>
+		codesOf(diagnoseRuleCauses({ grammar: 'synth', raw: input, enriched: enriched({ ruleNames: new Set(['block']) }) })).filter((code) => code.startsWith('vocabulary-serves-'));
+
+	it('leaves the count even when an upstream rule reaches it', () => {
+		const input = raw({ block: verified, labelled: serving('block') }, [
+			{ from: 'labelled', to: 'block' },
+			{ from: 'root', to: 'labelled' }
+		], ['root', 'block']);
+		expect(unverifiedRuleNames(input)).toEqual([]);
+		expect(judged(input)).toEqual([]);
+	});
+
+	it('is linked through another helper that serves the same rule', () => {
+		const input = raw({ block: verified, labelled: serving('block'), either: serving('block') }, [
+			{ from: 'either', to: 'labelled' },
+			{ from: 'labelled', to: 'block' },
+			{ from: 'root', to: 'either' }
+		], ['root', 'block']);
+		expect(unverifiedRuleNames(input)).toEqual([]);
+		expect(judged(input)).toEqual([]);
+	});
+
+	it('is unrelated when only the served rule references it: the link runs from the helper', () => {
+		const input = raw({ block: verified, labelled: serving('block') }, [
+			{ from: 'block', to: 'labelled' },
+			{ from: 'root', to: 'labelled' }
+		], ['root', 'block']);
+		expect(unverifiedRuleNames(input)).toEqual(['labelled']);
+		expect(judged(input)).toEqual(['vocabulary-serves-unrelated:labelled']);
+	});
+
+	it('is unwitnessed when the served rule is not witness-verified', () => {
+		const input = raw({ block: loose, labelled: serving('block') }, [{ from: 'labelled', to: 'block' }], ['block']);
+		expect(unverifiedRuleNames(input)).toEqual(['block', 'labelled']);
+		expect(judged(input)).toEqual(['vocabulary-serves-unwitnessed:labelled']);
+	});
+
+	it('does not explain a plain helper that an unverified rule also reaches', () => {
+		const input = raw({ block: verified, loose, labelled: serving('block'), plain: { kind: 'vocabulary' } }, [
+			{ from: 'labelled', to: 'block' },
+			{ from: 'labelled', to: 'plain' },
+			{ from: 'loose', to: 'plain' }
+		], ['block', 'loose']);
+		expect(unverifiedRuleNames(input)).toEqual(['loose', 'plain']);
+	});
+});
+
+describe('an alias-shape reauthoring is justified and verified by the regrouping proof', () => {
+	const str = (value: string) => ({ type: 'STRING', value });
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const choice = (...members: unknown[]) => ({ type: 'CHOICE', members });
+	const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
+	const alias = (content: unknown, value: string) => ({ type: 'ALIAS', content, named: true, value });
+	const prec = (value: number, content: unknown) => ({ type: 'PREC', value, content });
+	const edited = <R extends object>(rule: R, ownerKind: string, path: string) => ({ ...rule, metadata: { editSite: { ownerKind, path } } });
+	const enrichedField = (name: string, content: unknown) => ({ ...field(name, content), metadata: { fieldSource: 'enriched' } });
+	const regrouping = { kind: 'reauthored' as const, causes: [{ cause: 'alias-shape' as const }] };
+	const upstream = {
+		pair: seq(str('('), field('inner', sym('_pattern')), str(')')),
+		_pattern: choice(sym('x'), sym('y')),
+		ranked: prec(1, choice(sym('x'), sym('y'))),
+		word: seq(str('<'), enrichedField('name', sym('name')), str('>'))
+	};
+	const raw = (
+		rules: Record<string, unknown>,
+		splitFrom: Record<string, string> = {},
+		ruleCauses: Record<string, unknown> = { pair: regrouping, ranked: regrouping },
+		references: { from: string; to: string }[] = []
+	) =>
+		({
+			ruleCauses,
+			undeclaredRules: [],
+			references,
+			rules: { ...upstream, ...rules },
+			splitFrom,
+			stages: { raw: { grammar: { rules: upstream } }, enriched: { grammar: { rules: upstream } } }
+		}) as never;
+	const verdict = (input: never, provoked: readonly string[] = []) => ({
+		unverified: unverifiedRuleNames(input),
+		raised: codesOf(
+			diagnoseRuleCauses({
+				grammar: 'synth',
+				raw: input,
+				enriched: enriched({ ruleNames: new Set(Object.keys(upstream)), diagnostics: provoked.map((owner) => fired('alias-distributed', owner)) })
+			})
+		)
+	});
+	const split = { _pattern_a_pair: '_pattern', _pattern_b_pair: '_pattern' };
+	const splitPair = seq(str('('), field('inner', choice(sym('_pattern_a_pair'), sym('_pattern_b_pair'))), str(')'));
+
+	it('passes a narrowing split of a hidden rule into copies', () => {
+		expect(verdict(raw({ pair: splitPair, _pattern_a_pair: sym('x'), _pattern_b_pair: sym('y') }, split), ['ranked'])).toEqual({ unverified: [], raised: [] });
+	});
+
+	it('passes an alias an edit placed on a copy', () => {
+		const rules = { pair: splitPair, _pattern_a_pair: sym('x'), _pattern_b_pair: edited(alias(sym('y'), 'why'), 'pair', '-1') };
+		expect(verdict(raw(rules, split), ['ranked'])).toEqual({ unverified: [], raised: [] });
+	});
+
+	it('fails the same alias written by hand', () => {
+		const rules = { pair: splitPair, _pattern_a_pair: sym('x'), _pattern_b_pair: alias(sym('y'), 'why') };
+		expect(verdict(raw(rules, split), ['ranked'])).toEqual({ unverified: ['pair'], raised: ['rule-reauthored-without-cause:pair'] });
+	});
+
+	it('passes a field an edit placed', () => {
+		const rules = { pair: seq(edited(field('open', str('(')), 'pair', '0'), field('inner', sym('_pattern')), str(')')) };
+		expect(verdict(raw(rules), ['ranked'])).toEqual({ unverified: [], raised: [] });
+	});
+
+	it('fails a field written by hand under the name of one an edit placed elsewhere in the rule', () => {
+		const rules = { pair: seq(edited(field('open', str('(')), 'pair', '0'), field('inner', sym('_pattern')), field('open', str(')'))) };
+		expect(verdict(raw(rules), ['ranked'])).toEqual({ unverified: ['pair'], raised: ['rule-reauthored-without-cause:pair'] });
+	});
+
+	it('passes an alias edit that takes the place of the field enrich derived', () => {
+		const causes = { word: regrouping };
+		expect(verdict(raw({ word: seq(str('<'), edited(alias(sym('name'), 'shown'), 'word', '1'), str('>')) }, {}, causes))).toEqual({ unverified: [], raised: [] });
+	});
+
+	it('fails a dropped field that upstream carries', () => {
+		expect(verdict(raw({ pair: seq(str('('), sym('_pattern'), str(')')) }), ['ranked'])).toEqual({
+			unverified: ['pair'],
+			raised: ['rule-reauthored-without-cause:pair']
+		});
+	});
+
+	it('fails a helper that shows its arms as a kind of its own', () => {
+		const rules = { pair: seq(str('('), field('inner', sym('pattern_kind')), str(')')), pattern_kind: choice(sym('x'), sym('y')) };
+		expect(verdict(raw(rules, {}, { pair: regrouping, pattern_kind: { kind: 'vocabulary' } }))).toEqual({
+			unverified: ['pair', 'pattern_kind'],
+			raised: ['rule-reauthored-without-cause:pair']
+		});
+	});
+
+	it('fails a dropped prec', () => {
+		expect(verdict(raw({ ranked: choice(sym('x'), sym('y')) }), ['pair'])).toEqual({ unverified: ['ranked'], raised: ['rule-reauthored-without-cause:ranked'] });
+	});
+
+	it('fails a prec moved onto the arms', () => {
+		expect(verdict(raw({ ranked: choice(prec(1, sym('x')), prec(1, sym('y'))) }), ['pair'])).toEqual({
+			unverified: ['ranked'],
+			raised: ['rule-reauthored-without-cause:ranked']
+		});
+	});
+
+	it('passes arms regrouped into a hidden helper under the same prec', () => {
+		const rules = { ranked: prec(1, choice(sym('_either'), sym('y'))), _either: choice(sym('x')) };
+		const causes = { ranked: regrouping, _either: { kind: 'vocabulary' } };
+		expect(verdict(raw(rules, {}, causes, [{ from: 'ranked', to: '_either' }]))).toEqual({ unverified: [], raised: [] });
+	});
+
+	it('raises nothing for a provoked rule, whether the proof verifies it or it counts', () => {
+		const causes = { ranked: regrouping };
+		expect(verdict(raw({ ranked: choice(sym('x'), sym('y')) }, {}, causes), ['ranked'])).toEqual({ unverified: ['ranked'], raised: [] });
+		expect(verdict(raw({}, {}, causes), ['ranked'])).toEqual({ unverified: [], raised: [] });
+	});
+});

@@ -52,7 +52,11 @@ export interface DeclaredCause {
 
 export type RuleCauseDeclaration =
 	| { readonly kind: 'reauthored'; readonly causes: readonly DeclaredCause[] }
-	| { readonly kind: 'vocabulary' };
+	| { readonly kind: 'vocabulary'; readonly serves?: string };
+
+export interface VocabularyOptions {
+	readonly serves: string;
+}
 
 const RULE_CAUSE = Symbol.for('sittir.ruleCause');
 
@@ -77,8 +81,11 @@ export function reauthored<F extends (...args: never[]) => unknown>(
 	return tag(body, { kind: 'reauthored', causes: pairs.flatMap((pair) => [declaredCause(pair)]) });
 }
 
-export function vocabulary<F extends (...args: never[]) => unknown>(body: F): F {
-	return tag(body, { kind: 'vocabulary' });
+export function vocabulary<F extends (...args: never[]) => unknown>(body: F): F;
+export function vocabulary<F extends (...args: never[]) => unknown>(options: VocabularyOptions, body: F): F;
+export function vocabulary<F extends (...args: never[]) => unknown>(first: F | VocabularyOptions, body?: F): F {
+	if (body === undefined) return tag(first as F, { kind: 'vocabulary' });
+	return tag(body, { kind: 'vocabulary', serves: (first as VocabularyOptions).serves });
 }
 
 export function withRuleCause<F extends (...args: never[]) => unknown>(body: F, declaration: RuleCauseDeclaration): F {
