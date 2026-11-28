@@ -65,7 +65,7 @@ type ReadArena = {
 	readonly format: Parameters<typeof chunkOf>[1];
 };
 
-const arenaOf = (root: unknown): ReadArena => (root as { $tree: { built: ReadArena } }).$tree.built;
+const arenaOf = (root: unknown): ReadArena => (root as { $tree: { arena: ReadArena } }).$tree.arena;
 const nameOf = (root: any): { $text(): string } => root.statements()[0].name();
 
 describe("a read's text is read through one view of the string chunk its source is in", () => {

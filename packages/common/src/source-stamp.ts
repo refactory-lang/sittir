@@ -23,7 +23,7 @@ export function sourceOf(node: object): Source | undefined {
 	const tree = (node as { readonly $tree?: TreeHandle }).$tree;
 	if (tree !== undefined && isHandle(node)) {
 		if (isParsedPosition(node)) return Source.Ts;
-		return tree.built === undefined ? undefined : Source.Factory;
+		return tree.arena === undefined ? undefined : Source.Factory;
 	}
 	return isHeldRead(node) ? Source.Ts : undefined;
 }

@@ -3,7 +3,7 @@ import { isCoordinate, type TreeHandle } from './read.ts';
 import { coordinateIndex, coordinateOf, enterPath, envelopeKindOf, isDataKey, isStorageKey, mapSideEntries, mapUnitSides, nodeText, sidesOf, slotsOf, unitSidesOf } from './node-data.ts';
 import { treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { TriviaSides } from './trivia.ts';
-import { builtEntryNode, isBuiltEntry, readCoordinate } from './built-arena.ts';
+import { recordEntryNode, isRecordEntry, readCoordinate } from './built-arena.ts';
 import { storedSlotValues } from './record-view.ts';
 import { hydrateOn } from './engine-scope.ts';
 
@@ -83,7 +83,7 @@ function snapshotStep({ value, measure }: SnapshotTask, walk: SnapshotWalk): unk
 	const at = coordinateOf(value);
 	const tree = at === undefined ? undefined : (measure?.tree ?? snapshotTreeOf(value));
 	if (at === undefined || tree === undefined) return copyStep(value, walk, undefined);
-	const row = coordinateIndex(at, tree.built?.format.nodeId);
+	const row = coordinateIndex(at, tree.arena?.format.nodeId);
 	const measured = measure ?? measureOf(tree, row, value);
 	const layout = measured.rows.get(row);
 	if (layout === undefined) throw new Error(`snapshot: the measure of a parsed subtree holds no layout for its row ${row}`);
@@ -100,7 +100,7 @@ function measureOf(tree: SnapshotTree, row: number, value: object): Measure {
 
 function detachedLayout(layout: Record<string, unknown>, { tree, own }: Measure): Record<string, unknown> {
 	const visit = (entry: unknown): unknown => {
-		if (isBuiltEntry(entry)) return snapshotIn(builtEntryNode(entry, tree), undefined);
+		if (isRecordEntry(entry)) return snapshotIn(recordEntryNode(entry, tree), undefined);
 		if (isCoordinate(entry)) return snapshotIn('$node' in entry ? hydrateOn(tree, entry) : readCoordinate(tree, entry, own), undefined);
 		return entry;
 	};

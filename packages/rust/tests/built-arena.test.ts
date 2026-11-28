@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BuiltArena, builtCell, cellFormatOf, chunkOf, decodeBuiltCell, unitCell, wordOf } from '@sittir/common/engine';
+import { Arena, builtCell, cellFormatOf, chunkOf, decodeBuiltCell, unitCell, wordOf } from '@sittir/common/engine';
 import { builtRecordOf, childSlot, handleDispose, LEAF_SITES, positionWords, storeCell, storeList, storeListOptions, writeLeafSites } from '@sittir/common/utils';
 import type { BuiltText, LeafSite, TreeHandle } from '@sittir/common/utils';
 import { patchCell, sideEntryOf } from '../../common/src/built-arena.ts';
@@ -11,7 +11,7 @@ import { getActiveBackend } from '../src/backend.ts';
 
 const backend = getActiveBackend();
 const format = backend.name === 'native' ? cellFormatOf(backend.native) : undefined;
-type Records = ConstructorParameters<typeof BuiltArena>[0];
+type Records = ConstructorParameters<typeof Arena>[0];
 const noRead = (): never => {
 	throw new Error('no read wrote into this arena');
 };
@@ -25,8 +25,8 @@ const NO_READS: Pick<Records, 'read' | 'parse' | 'unitSpan' | 'query' | 'snapsho
 	slotSeparator: noRead,
 	isEmpty: noRead
 };
-type Views = ConstructorParameters<typeof BuiltArena>[3];
-type WriteLeafSites = ConstructorParameters<typeof BuiltArena>[4];
+type Views = ConstructorParameters<typeof Arena>[3];
+type WriteLeafSites = ConstructorParameters<typeof Arena>[4];
 const NO_VIEWS: Views = { withs: {}, words: {}, cells: {}, places: {}, leaves: {} };
 
 const metaBytes = (words: number): number => {
@@ -42,8 +42,8 @@ function chunksOf() {
 	};
 }
 
-const arenaOf = (views: Views = NO_VIEWS, leafSites: WriteLeafSites = () => undefined, chunks: Pick<Records, 'words' | 'bytes'> = chunksOf(), read: Records['read'] = NO_READS.read): BuiltArena =>
-	new BuiltArena(
+const arenaOf = (views: Views = NO_VIEWS, leafSites: WriteLeafSites = () => undefined, chunks: Pick<Records, 'words' | 'bytes'> = chunksOf(), read: Records['read'] = NO_READS.read): Arena =>
+	new Arena(
 		{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunks, bump: () => undefined, release: () => [], cross: () => undefined, ...NO_READS, read },
 		(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 		{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
@@ -68,7 +68,7 @@ const leafOf =
 	(kind: number) =>
 	(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object => ({ $type: kind, $tree: tree, $entry: entry, $site: site, [Symbol.dispose]: handleDispose });
 
-const placed = (arena: BuiltArena, node: object, words: number): number[] => {
+const placed = (arena: Arena, node: object, words: number): number[] => {
 	const at = builtRecordOf(node, arena)!;
 	return Array.from(arena.words(at, words).subarray(wordOf(at, format!), wordOf(at, format!) + words));
 };
@@ -131,7 +131,7 @@ describe('a built arena', () => {
 		const words = (length: number) => ({ chunk: ++made, data: new Uint32Array(length), meta: new Uint8Array(metaBytes(length)), freed: made === 2 ? [1] : [] });
 		const record = new Uint32Array(2 ** format!.chunkShift);
 		const read = { data: record, meta: new Uint8Array(metaBytes(record.length)) };
-		const arena = new BuiltArena(
+		const arena = new Arena(
 			{ format: format!, owner: {}, kinds: PLAIN_KINDS, words, bytes: chunksOf().bytes, bump: () => undefined, release: () => [], cross: () => undefined, ...NO_READS, read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined) },
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 			{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
@@ -151,7 +151,7 @@ describe('a built arena', () => {
 		const released: number[] = [];
 		let next = 0;
 		const words = (length: number) => ({ chunk: 1, data: new Uint32Array(length), meta: new Uint8Array(metaBytes(length)), freed: next++ === 0 ? [] : [1] });
-		const arena = new BuiltArena(
+		const arena = new Arena(
 			{ format: format!, owner: {}, kinds: PLAIN_KINDS, words, bytes: chunksOf().bytes, bump: () => undefined, release: (at: number) => (released.push(at), []), cross: () => undefined, ...NO_READS },
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 			{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,

@@ -67,9 +67,9 @@ type Shaped = Record<
 	| 'arenaStoredLayout'
 	| 'treeMemory'
 	| 'engineStamp'
-	| 'builtWords'
-	| 'builtBytes'
-	| 'builtMemory'
+	| 'arenaWords'
+	| 'arenaBytes'
+	| 'arenaMemory'
 	| 'text',
 	unknown
 >;
@@ -80,9 +80,9 @@ type Shapes<M extends Shaped> = {
 	readonly arenaStoredLayout: Ret<M['arenaStoredLayout']>;
 	readonly treeMemory: Ret<M['treeMemory']>;
 	readonly engineStamp: Ret<M['engineStamp']>;
-	readonly builtWords: Ret<M['builtWords']>;
-	readonly builtBytes: Ret<M['builtBytes']>;
-	readonly builtMemory: Ret<M['builtMemory']>;
+	readonly arenaWords: Ret<M['arenaWords']>;
+	readonly arenaBytes: Ret<M['arenaBytes']>;
+	readonly arenaMemory: Ret<M['arenaMemory']>;
 	readonly span: SpanOf<M['text']>;
 	readonly buildProfile: ProfileOf<M['SittirEngine']>;
 	readonly readsRender: Renders<Ret<M['read']>, M['render'], M['renderToFile']>;
@@ -94,9 +94,9 @@ type DeclaredShapes = {
 	readonly arenaStoredLayout: StoredLayout;
 	readonly treeMemory: ReturnType<Declared['treeMemory']>;
 	readonly engineStamp: ReturnType<Declared['engineStamp']>;
-	readonly builtWords: ReturnType<NonNullable<NativeEngineLike['builtWords']>>;
-	readonly builtBytes: ReturnType<NonNullable<NativeEngineLike['builtBytes']>>;
-	readonly builtMemory: ReturnType<NonNullable<NativeEngineLike['builtMemory']>>;
+	readonly arenaWords: ReturnType<NonNullable<NativeEngineLike['arenaWords']>>;
+	readonly arenaBytes: ReturnType<NonNullable<NativeEngineLike['arenaBytes']>>;
+	readonly arenaMemory: ReturnType<NonNullable<NativeEngineLike['arenaMemory']>>;
 	readonly span: ByteSpan;
 	readonly buildProfile: EngineDiagnostics['buildProfile'];
 	readonly readsRender: true;

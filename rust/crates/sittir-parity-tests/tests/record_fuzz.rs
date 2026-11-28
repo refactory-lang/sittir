@@ -6,7 +6,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
-use sittir_core::arena::{Address, ArenaError, ArenaRead, BuiltChunks, Cell, CellAt, CellWord, Linked, RecordCells, RecordGrammar, RecordSink, WriteCell};
+use sittir_core::arena::{Address, ArenaError, ArenaRead, ArenaChunks, Cell, CellAt, CellWord, Linked, RecordCells, RecordGrammar, RecordSink, WriteCell};
 use sittir_core::engine::{claim_tree_id, Engine, ParsedTree};
 use sittir_core::options::ResolvedOptions;
 use sittir_core::prepare::RenderContext;
@@ -42,7 +42,7 @@ struct Image {
 }
 
 impl Image {
-    fn of(arena: &BuiltChunks) -> Self {
+    fn of(arena: &ArenaChunks) -> Self {
         let (mut words, mut bytes) = (vec![None], vec![None]);
         for n in 1.. {
             let (chunk, string) = (arena.chunk(n), arena.string_chunk(n));
@@ -81,7 +81,7 @@ struct Built<T> {
 impl<T: Clone + sittir_core::heap::HeapBytes> Built<T> {
     fn of<G: RecordGrammar<Trivia = T>, N: ReadNode + WriteCell<T>>(tree: &ParsedTree<G>) -> Option<Self> {
         let node: N = sittir_parity_tests::plain_read(tree).ok()?;
-        let mut arena = BuiltChunks::new(G::KIND_BITS, G::shape);
+        let mut arena = ArenaChunks::new(G::KIND_BITS, G::shape);
         let store = TriviaStore::new();
         let mut link = |_: &sittir_core::slot::NodeCoordinate| -> Result<Linked, sittir_core::arena::ArenaError> { Err(sittir_core::arena::ArenaError::Unwritable("a coordinate in a snapshot")) };
         let word = node.write_cell(&mut RecordSink::built(&mut arena, &store, &mut link)).ok()?;

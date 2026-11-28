@@ -1,34 +1,34 @@
-import type { BuiltArena, BuiltText } from './built-arena.ts';
+import type { Arena, BuiltText } from './built-arena.ts';
 import { isHandle, type LeafSite } from './handle.ts';
 import type { TreeHandle } from './read.ts';
 
-export interface BuiltRecordRef {
-	readonly arena: BuiltArena;
+export interface ArenaRecordRef {
+	readonly arena: Arena;
 	readonly at: number;
 	readonly text?: undefined;
 }
 
 export interface BuiltLeafRef {
-	readonly arena: BuiltArena;
+	readonly arena: Arena;
 	readonly at?: undefined;
 	readonly text: BuiltText;
 }
 
-export type BuiltRef = BuiltRecordRef | BuiltLeafRef;
+export type ArenaRef = ArenaRecordRef | BuiltLeafRef;
 
 export const LEAF_SITES = Symbol.for('sittir.leafSites');
 
-export function handleArenaOf(value: unknown): BuiltArena | undefined {
+export function handleArenaOf(value: unknown): Arena | undefined {
 	if (typeof value !== 'object' || value === null) return undefined;
-	const arena = (value as { readonly $tree?: TreeHandle }).$tree?.built;
+	const arena = (value as { readonly $tree?: TreeHandle }).$tree?.arena;
 	return arena !== undefined && isHandle(value) ? arena : undefined;
 }
 
-export function liveRecordAt(value: object, arena: BuiltArena): number | undefined {
+export function liveRecordAt(value: object, arena: Arena): number | undefined {
 	const at = (value as { readonly $at?: unknown }).$at;
 	return typeof at === 'number' ? arena.liveAt(value, at) : undefined;
 }
-export function builtRefOf(value: unknown): BuiltRef | undefined {
+export function arenaRefOf(value: unknown): ArenaRef | undefined {
 	const arena = handleArenaOf(value);
 	if (arena === undefined) return undefined;
 	const at = liveRecordAt(value as object, arena);
@@ -38,7 +38,7 @@ export function builtRefOf(value: unknown): BuiltRef | undefined {
 }
 
 export function builtLeafOf(value: unknown): BuiltLeafRef | undefined {
-	const ref = builtRefOf(value);
+	const ref = arenaRefOf(value);
 	return ref?.text === undefined ? undefined : ref;
 }
 

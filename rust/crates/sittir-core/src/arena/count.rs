@@ -25,7 +25,7 @@ use std::sync::Arc;
 use super::cell::{built_cells, flag, header_of, parsed_cell_walk, Cell, CellWord, ListCell, Lists, ParsedCell};
 use super::memory::ChunkMem;
 use super::side::{RowFields, RunEntry, SideRecord};
-use super::{Address, ArenaError, ArenaRead, BuiltChunk, BuiltChunks, RecordShape, ARENA_RELEASED};
+use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, RecordShape, ARENA_RELEASED};
 use crate::types::KindId;
 
 /// The flag of a count the handle a builder returned holds.
@@ -83,7 +83,7 @@ pub(super) fn strings_written(cells: &ChunkMem<u8>) -> u32 {
 }
 
 #[cfg(test)]
-impl BuiltChunks {
+impl ArenaChunks {
     /// The cells naming an entry of the string chunk `chunk`; none for a
     /// chunk that holds no strings.
     pub(crate) fn text_count(&self, chunk: u32) -> Option<u32> {
@@ -234,7 +234,7 @@ pub mod held {
     pub const TEXT: u32 = 3;
     pub const REPLACED: u32 = 4;
     /// Set beside a tag in a batch release: its caller already dropped the
-    /// entry's count to zero (`BuiltChunks::release_batch`).
+    /// entry's count to zero (`ArenaChunks::release_batch`).
     pub const DROPPED: u32 = 1 << 8;
 }
 
@@ -288,10 +288,10 @@ impl Held {
     }
 }
 
-impl BuiltChunks {
+impl ArenaChunks {
     fn table(&mut self, chunk: u32) -> Result<&mut CountTable, ArenaError> {
         match self.chunks.get_mut(chunk as usize) {
-            Some(Some(BuiltChunk::Words { counts, .. })) => Ok(counts),
+            Some(Some(ArenaChunk::Words { counts, .. })) => Ok(counts),
             _ => Err(ArenaError::OutOfBounds { chunk, word: 0, len: 1 }),
         }
     }
@@ -322,7 +322,7 @@ impl BuiltChunks {
     ///
     /// As `hold_text`.
     pub(crate) fn hold_texts(&mut self, at: Address, more: u32) -> Result<(), ArenaError> {
-        let Some(Some(BuiltChunk::Bytes { cells, .. })) = self.chunks.get(at.chunk() as usize) else {
+        let Some(Some(ArenaChunk::Bytes { cells, .. })) = self.chunks.get(at.chunk() as usize) else {
             return Err(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 });
         };
         // SAFETY: the meta is reached through the arena's mutable borrow,
@@ -335,7 +335,7 @@ impl BuiltChunks {
     /// The memory and the meta of the string chunk `chunk`.
     pub(super) fn strings_of(&self, chunk: u32) -> Option<(&ChunkMem<u8>, &ChunkMem<u8>)> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(BuiltChunk::Bytes { mem, cells, .. })) => Some((&**mem, &**cells)),
+            Some(Some(ArenaChunk::Bytes { mem, cells, .. })) => Some((&**mem, &**cells)),
             _ => None,
         }
     }
@@ -582,8 +582,8 @@ impl BuiltChunks {
             return Ok(());
         }
         match self.chunks.get_mut(at.chunk() as usize) {
-            Some(Some(BuiltChunk::Words { .. })) => self.drop_count(Held::Record(at), walk),
-            Some(Some(BuiltChunk::Bytes { cells, .. })) => {
+            Some(Some(ArenaChunk::Words { .. })) => self.drop_count(Held::Record(at), walk),
+            Some(Some(ArenaChunk::Bytes { cells, .. })) => {
                 // SAFETY: as `CountTable::bytes`.
                 let bytes = unsafe { cells.slice_mut() };
                 let count = read_u32(bytes, 0);
@@ -760,8 +760,8 @@ impl BuiltChunks {
             return;
         }
         let dead = match self.chunks.get_mut(chunk as usize) {
-            Some(Some(BuiltChunk::Words { counts, .. })) => counts.live() == 0,
-            Some(Some(BuiltChunk::Bytes { cells, .. })) => {
+            Some(Some(ArenaChunk::Words { counts, .. })) => counts.live() == 0,
+            Some(Some(ArenaChunk::Bytes { cells, .. })) => {
                 // SAFETY: as `CountTable::bytes`.
                 read_u32(unsafe { cells.slice() }, 0) == 0
             }
@@ -808,7 +808,7 @@ mod tests {
     /// A built arena JavaScript's builders would write: entries placed in
     /// order in one open words chunk, each with its count.
     struct Builder {
-        arena: BuiltChunks,
+        arena: ArenaChunks,
         chunk: u32,
         mem: Arc<ChunkMem<u32>>,
         used: u32,
@@ -817,7 +817,7 @@ mod tests {
 
     impl Builder {
         fn new() -> Self {
-            let mut arena = BuiltChunks::new(BITS, shape);
+            let mut arena = ArenaChunks::new(BITS, shape);
             let made = arena.alloc_words(1024).expect("a chunk");
             Self { arena, chunk: made.chunk, mem: made.mem, used: 0, ranked: 0 }
         }
@@ -906,7 +906,7 @@ mod tests {
     #[test]
     fn a_later_read_writes_on_in_the_chunk_the_read_before_it_left_open() {
         use crate::arena::{ReadWriter, RecordSpace, CHUNK_WORDS};
-        let mut arena = BuiltChunks::new(BITS, shape);
+        let mut arena = ArenaChunks::new(BITS, shape);
         let first = ReadWriter::new(&mut arena).alloc(6).expect("a record");
         let second = ReadWriter::new(&mut arena).alloc(6).expect("a record");
         assert_eq!((second.chunk(), second.word()), (first.chunk(), first.word() + 6), "the second read's record follows the first's");
@@ -1024,8 +1024,8 @@ mod tests {
     fn the_bytes_the_chunks_take_are_kept_as_reads_and_builds_take_seal_and_free_them() {
         use crate::arena::source::Source;
         use crate::arena::{ReadWriter, RecordSpace, CHUNK_WORDS, STRING_CHUNK_BYTES};
-        fn kept(arena: &BuiltChunks, after: &str) {
-            assert_eq!(arena.allocated_bytes(), arena.chunks.iter().flatten().map(BuiltChunk::byte_len).sum::<usize>(), "after {after}");
+        fn kept(arena: &ArenaChunks, after: &str) {
+            assert_eq!(arena.allocated_bytes(), arena.chunks.iter().flatten().map(ArenaChunk::byte_len).sum::<usize>(), "after {after}");
         }
         let mut built = Builder::new();
         let first = built.chunk;
@@ -1039,9 +1039,9 @@ mod tests {
         kept(&built.arena, "a read's source");
         built.arena.write_source(&Source { text: &"x".repeat(STRING_CHUNK_BYTES as usize), breaks_lf: true }).expect("a source wider than a chunk");
         kept(&built.arena, "a source wider than a chunk");
-        let unsealed = built.arena.chunks[first as usize].as_ref().map(BuiltChunk::byte_len);
+        let unsealed = built.arena.chunks[first as usize].as_ref().map(ArenaChunk::byte_len);
         built.arena.alloc_words(1024).expect("a second chunk seals the first");
-        assert!(built.arena.chunks[first as usize].as_ref().map(BuiltChunk::byte_len) < unsealed, "the seal sizes the first chunk's meta for its one entry");
+        assert!(built.arena.chunks[first as usize].as_ref().map(ArenaChunk::byte_len) < unsealed, "the seal sizes the first chunk's meta for its one entry");
         kept(&built.arena, "a seal");
         built.release(leaf, true).expect("released");
         assert_eq!(built.arena.take_freed(), vec![first]);

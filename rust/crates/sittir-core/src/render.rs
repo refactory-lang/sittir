@@ -366,7 +366,7 @@ pub trait SourceTable {
     /// What the record's render refuses, and `RenderError::Record` when no
     /// arena is reachable from here.
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::BuiltEntry, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn RenderSink) -> RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn RenderSink) -> RenderResult {
         let _ = (record, held, options, w);
         Err(RenderError::Record(NO_ARENA))
     }
@@ -486,7 +486,7 @@ impl SourceTable for ThroughTemplates<'_> {
     }
 
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::BuiltEntry, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn RenderSink) -> RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn RenderSink) -> RenderResult {
         self.0.render_record_entry(record, held, options, w)
     }
 
@@ -768,7 +768,7 @@ pub trait RenderSink {
     /// `RenderError::Record` for a sink that cannot reach the record's
     /// arena, and what the table refuses.
     #[cfg(feature = "arena")]
-    fn render_record_entry(&mut self, record: crate::trivia::BuiltEntry, held: &dyn std::any::Any) -> RenderResult {
+    fn render_record_entry(&mut self, record: crate::trivia::RecordRef, held: &dyn std::any::Any) -> RenderResult {
         let _ = (record, held);
         Err(RenderError::Record(NO_ARENA))
     }

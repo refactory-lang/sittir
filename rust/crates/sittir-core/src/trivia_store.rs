@@ -337,7 +337,7 @@ pub struct TriviaStore<T> {
     /// The chunks of the arena the engine's builders write, which a record
     /// entry this store answers renders from.
     #[cfg(feature = "arena")]
-    built: Arc<RwLock<crate::arena::BuiltChunks>>,
+    built: Arc<RwLock<crate::arena::ArenaChunks>>,
     /// The bits the built arena's kind fields take, by which a text entry's
     /// leaf entry is read.
     #[cfg(feature = "arena")]
@@ -442,7 +442,7 @@ impl<T> TriviaStore<T> {
             #[cfg(feature = "arena")]
             list_reads: Arc::default(),
             #[cfg(feature = "arena")]
-            built: Arc::new(RwLock::new(crate::arena::BuiltChunks::new(kind_bits, no_shape))),
+            built: Arc::new(RwLock::new(crate::arena::ArenaChunks::new(kind_bits, no_shape))),
             #[cfg(feature = "arena")]
             kind_bits,
             #[cfg(feature = "arena")]
@@ -463,7 +463,7 @@ impl<T> TriviaStore<T> {
         Self {
             root: None,
             list_reads: Arc::default(),
-            built: Arc::new(RwLock::new(crate::arena::BuiltChunks::new(kind_bits, shape))),
+            built: Arc::new(RwLock::new(crate::arena::ArenaChunks::new(kind_bits, shape))),
             kind_bits,
             shape,
             whitespace: None,
@@ -540,12 +540,12 @@ impl<T> TriviaStore<T> {
 impl<T> TriviaStore<T> {
     /// The chunks of the engine's built arena this store holds.
     #[cfg(feature = "arena")]
-    pub fn built(&self) -> std::sync::RwLockReadGuard<'_, crate::arena::BuiltChunks> {
+    pub fn built(&self) -> std::sync::RwLockReadGuard<'_, crate::arena::ArenaChunks> {
         self.built.read().unwrap_or_else(PoisonError::into_inner)
     }
 
     /// Marks the engine's built arena as one whose builder chunks JavaScript
-    /// opens (`BuiltChunks::open_builder_chunks_in_javascript`), as the
+    /// opens (`ArenaChunks::open_builder_chunks_in_javascript`), as the
     /// addon does for each engine it constructs.
     pub fn open_builder_chunks_in_javascript(&self) {
         #[cfg(feature = "arena")]
@@ -555,7 +555,7 @@ impl<T> TriviaStore<T> {
     /// The chunks of the engine's built arena this store holds, to add to or
     /// release.
     #[cfg(feature = "arena")]
-    pub fn built_mut(&self) -> std::sync::RwLockWriteGuard<'_, crate::arena::BuiltChunks> {
+    pub fn built_mut(&self) -> std::sync::RwLockWriteGuard<'_, crate::arena::ArenaChunks> {
         self.built.write().unwrap_or_else(PoisonError::into_inner)
     }
 
@@ -611,11 +611,11 @@ impl<T: Clone> TriviaStore<T> {
         T: crate::trivia::FromTriviaText,
     {
         use crate::slot::SlotValue;
-        use crate::trivia::{BuiltEntry, RecordEntry, TriviaText};
+        use crate::trivia::{RecordRef, RecordEntry, TriviaText};
         kept.iter()
             .map(|&entry| {
                 Ok(match entry {
-                    CompactEntry::Record { kind, at } => TriviaEntry::Record(RecordEntry { record: BuiltEntry { kind, at }, store: Some(self.clone()), as_source: None }),
+                    CompactEntry::Record { kind, at } => TriviaEntry::Record(RecordEntry { record: RecordRef { kind, at }, store: Some(self.clone()), as_source: None }),
                     CompactEntry::Layout { kind } => {
                         let member = T::from_layout(TriviaText::of(kind, "")).ok_or(ArenaError::Malformed { what: "layout member kind", word: u32::from(kind.0) })?;
                         TriviaEntry::new(SlotValue::Node(member))
@@ -951,7 +951,7 @@ impl<T: Clone> TriviaStore<T> {
     /// `ArenaError::Unwritable` for a non-empty inner side of a node with no
     /// inside, and what reading or writing the node's records refuses.
     #[cfg(feature = "arena")]
-    pub fn write_kept_in(&self, chunks: &mut crate::arena::BuiltChunks, place: Place, side: TriviaSide, kept: Vec<CompactEntry>) -> Result<(), ArenaError> {
+    pub fn write_kept_in(&self, chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, kept: Vec<CompactEntry>) -> Result<(), ArenaError> {
         if !Self::keeps(place, side) {
             return if kept.is_empty() { Ok(()) } else { Err(ArenaError::Unwritable(NO_INSIDE)) };
         }
@@ -964,7 +964,7 @@ impl<T: Clone> TriviaStore<T> {
     /// `side` of the node at `place`, which this store keeps, holds `kept`:
     /// its header's codes and its row (`header_split`, `set_row`).
     #[cfg(feature = "arena")]
-    fn keep_kept(&self, chunks: &mut crate::arena::BuiltChunks, place: Place, side: TriviaSide, kept: Vec<CompactEntry>) -> Result<(), ArenaError> {
+    fn keep_kept(&self, chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, kept: Vec<CompactEntry>) -> Result<(), ArenaError> {
         let row = self.header_split(chunks, place, side, kept)?;
         Self::set_row(chunks, place, side, row)
     }
@@ -979,7 +979,7 @@ impl<T: Clone> TriviaStore<T> {
     /// `ArenaError::Unwritable` for the root leaf, which has no record, and
     /// what placing the row or writing the record's rows refuses.
     #[cfg(feature = "arena")]
-    fn set_row(chunks: &mut crate::arena::BuiltChunks, place: Place, side: TriviaSide, row: Option<Vec<CompactEntry>>) -> Result<(), ArenaError> {
+    fn set_row(chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, row: Option<Vec<CompactEntry>>) -> Result<(), ArenaError> {
         let Place::Node(name) = place else { return Err(ArenaError::Unwritable("a written side of the leaf a render roots at, which has no record")) };
         let mut writer = crate::arena::ReadWriter::new(chunks);
         let holder = Address(name.address());
@@ -1053,7 +1053,7 @@ impl<T: Clone> TriviaStore<T> {
     /// whole side. A store with no whitespace table and an address that
     /// holds no words keep the whole side as its row.
     #[cfg(feature = "arena")]
-    fn header_split(&self, chunks: &mut crate::arena::BuiltChunks, place: Place, side: TriviaSide, mut kept: Vec<CompactEntry>) -> Result<Option<Vec<CompactEntry>>, ArenaError> {
+    fn header_split(&self, chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, mut kept: Vec<CompactEntry>) -> Result<Option<Vec<CompactEntry>>, ArenaError> {
         let (Some(at), Some(table)) = (place.as_record(), self.whitespace) else { return Ok(Some(kept)) };
         let Ok(header) = chunks.words_mut(at, 1) else { return Ok(Some(kept)) };
         let gaps = crate::arena::rewrite_layout(header, self.kind_bits, |layout| {
@@ -1105,7 +1105,7 @@ impl<T: Clone> TriviaStore<T> {
         Ok(Some(gaps.chain(row.unwrap_or_default().into_iter().map(Ok)).collect::<Result<_, _>>()?))
     }
 
-    /// Adopts each built record `entries` name (`BuiltChunks::adopt`): the
+    /// Adopts each built record `entries` name (`ArenaChunks::adopt`): the
     /// side the entries are written to takes their handles.
     ///
     /// # Errors
@@ -1124,7 +1124,7 @@ impl<T: Clone> TriviaStore<T> {
     /// Takes one more count in `chunks` of each record and leaf entry
     /// `kept` names.
     #[cfg(feature = "arena")]
-    fn hold_kept_in(chunks: &mut crate::arena::BuiltChunks, kept: &[CompactEntry]) -> Result<(), ArenaError> {
+    fn hold_kept_in(chunks: &mut crate::arena::ArenaChunks, kept: &[CompactEntry]) -> Result<(), ArenaError> {
         kept.iter().try_for_each(|&entry| match entry {
             CompactEntry::Record { at, .. } => chunks.hold(at),
             CompactEntry::Text { at, .. } => chunks.hold_text(at),
@@ -1147,23 +1147,23 @@ impl<T: Clone> TriviaStore<T> {
         self.release_batch(records.into_iter().map(|at| (crate::arena::count::Held::Record(at), false)))
     }
 
-    /// Releases a count of `held` (`BuiltChunks::release`), and with each
+    /// Releases a count of `held` (`ArenaChunks::release`), and with each
     /// record it releases the sides its rows hold.
     ///
     /// # Errors
     ///
-    /// What `BuiltChunks::release` refuses.
+    /// What `ArenaChunks::release` refuses.
     #[cfg(feature = "arena")]
     pub fn release(&self, held: crate::arena::count::Held, owned: bool) -> Result<(), ArenaError> {
         self.built_mut().release(held, owned)
     }
 
-    /// Releases each entry of `batch` (`BuiltChunks::release_batch`) under
+    /// Releases each entry of `batch` (`ArenaChunks::release_batch`) under
     /// one lock of the built arena, as `release` does.
     ///
     /// # Errors
     ///
-    /// What `BuiltChunks::release_batch` refuses.
+    /// What `ArenaChunks::release_batch` refuses.
     #[cfg(feature = "arena")]
     pub fn release_batch(&self, batch: impl IntoIterator<Item = (crate::arena::count::Held, bool)>) -> Result<(), ArenaError> {
         self.built_mut().release_batch(batch)
@@ -1394,7 +1394,7 @@ mod tests {
 
     #[cfg(feature = "arena")]
     fn record(at: u32, store: Option<TriviaStore<TriviaText>>) -> TriviaEntry<TriviaText> {
-        TriviaEntry::Record(crate::trivia::RecordEntry { record: crate::trivia::BuiltEntry { kind: KindId(1), at: crate::arena::Address(at) }, store, as_source: None })
+        TriviaEntry::Record(crate::trivia::RecordEntry { record: crate::trivia::RecordRef { kind: KindId(1), at: crate::arena::Address(at) }, store, as_source: None })
     }
 
     #[cfg(feature = "arena")]
@@ -1667,10 +1667,10 @@ mod tests {
     #[cfg(feature = "arena")]
     #[test]
     fn a_record_a_layout_member_and_a_text_entry_read_back_as_they_were_written() {
-        use crate::trivia::{BuiltEntry, RecordEntry};
+        use crate::trivia::{RecordRef, RecordEntry};
         let store = TriviaStore::<Probe>::new();
         let (place, named) = (Place::record(built_record(&store)), built_record(&store));
-        let record = BuiltEntry { kind: KindId(2), at: named };
+        let record = RecordRef { kind: KindId(2), at: named };
         write(&store, place, TriviaSide::Leading, &[TriviaEntry::Record(RecordEntry { record, store: None, as_source: None }), member(), text("// x")]).expect("kept");
         let kept = kept_row(&store, place, TriviaSide::Leading).expect("written");
         assert!(
@@ -1698,7 +1698,7 @@ mod tests {
     #[test]
     fn a_coordinate_naming_a_read_s_record_is_kept_as_that_record() {
         use crate::arena::{ReadWriter, RecordSpace};
-        use crate::trivia::{BuiltEntry, RecordEntry};
+        use crate::trivia::{RecordRef, RecordEntry};
         use crate::types::{NodeId, Span, TreeId};
         let store = TriviaStore::<Probe>::new();
         let read = ReadWriter::new(&mut store.built_mut()).push(&[u32::from(KindId(2).0), 0]).expect("a read's record");
@@ -1706,7 +1706,7 @@ mod tests {
         coordinate.kind = Some(KindId(2));
         let place = Place::record(built_record(&store));
         write_held(&store, place, TriviaSide::Leading, &[TriviaEntry::new(SlotValue::Coord(coordinate))]).expect("kept");
-        assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![TriviaEntry::Record(RecordEntry { record: BuiltEntry { kind: KindId(2), at: read }, store: Some(store.clone()), as_source: None })]));
+        assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![TriviaEntry::Record(RecordEntry { record: RecordRef { kind: KindId(2), at: read }, store: Some(store.clone()), as_source: None })]));
     }
 
     #[cfg(feature = "arena")]

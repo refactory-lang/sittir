@@ -93,7 +93,7 @@ export declare class SittirEngine {
   parse(source: string, options?: NativeParseOptions | undefined | null): string
   /**
    * Release the engine: it frees its built arena's chunks and
-   * detaches every buffer over them (`builtWords`, `builtBytes`),
+   * detaches every buffer over them (`arenaWords`, `arenaBytes`),
    * so a record they hold no longer renders as a trivia entry. The
    * trees it parsed stay in the addon's table, since they belong to
    * whoever still names them.
@@ -106,6 +106,23 @@ export declare class SittirEngine {
  * r" chunk (`arena::CHUNK_SHIFT`).
  */
 export declare const ARENA_CHUNK_SHIFT: number
+
+/**
+ * r" Takes `more` counts more of the built entry at `address`,
+ * r" whose count saturated. Refuses an address no entry starts at
+ * r" and a count that has not saturated.
+ */
+export declare function arenaBump(engine: object, address: number, more: number): void
+
+/**
+ * r" The chunk of the built arena's strings that builders append
+ * r" text to, with at least `least` bytes past those written into
+ * r" it: the open one while it has the room, else a new one
+ * r" native sizes. Answered as `arenaWords` answers a chunk of
+ * r" words, its `data` a `Uint8Array`; its meta holds the cell
+ * r" count, then the bytes written, where the next entry goes.
+ */
+export declare function arenaBytes(engine: object, least: number): { chunk: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
 
 /**
  * r" `descendants` for a node a read left records of in the built
@@ -122,6 +139,12 @@ export declare function arenaDescendants(engine: object, from: string, kinds: Ar
 export declare function arenaIsEmpty(engine: object, node: number): boolean
 
 /**
+ * r" The bytes the built arena's chunks take, and of them the
+ * r" bytes their counts take: `{ chunks, counts }`. A diagnostic.
+ */
+export declare function arenaMemory(engine: object): { chunks: number; counts: number; live: number }
+
+/**
  * r" `planHolds` for nodes a read left records of in the built
  * r" arena: `addresses` (a JSON array of `query::NamedAddress`,
  * r" all of one source) names each past the call. Refuses an
@@ -129,6 +152,35 @@ export declare function arenaIsEmpty(engine: object, node: number): boolean
  * r" a plan whose pattern the native matcher cannot compile.
  */
 export declare function arenaPlanHolds(engine: object, addresses: string, plan: string): Array<boolean>
+
+/**
+ * r" Releases each entry `batch` names, as pairs of its address,
+ * r" a builder's or a read's, and its form: a record (`held` 0), a
+ * r" run (1), a side record (2) or a leaf entry (3), with
+ * r" `HELD_DROPPED` set beside it when the caller already dropped
+ * r" the entry's count to zero. Any other entry gives back one
+ * r" count. An entry whose count reaches zero releases what it
+ * r" holds, and a chunk left holding nothing live is freed and its
+ * r" buffers detached. Refuses a batch of an odd length and an
+ * r" unknown form before releasing any entry; otherwise releases
+ * r" every entry and refuses with the first of a count below zero,
+ * r" an address no entry starts at, and an engine already disposed.
+ */
+export declare function arenaRelease(engine: object, batch: Float64Array): void
+
+/**
+ * r" The record at `address` of the built arena `owner` holds, a
+ * r" built one or one a read left, rendered as a render root whose
+ * r" `leading` and `trailing` edges have no neighbour, from the
+ * r" arena alone (`Engine::render_at`), with the sides `owner`
+ * r" holds: the engine that built the arena, which its records'
+ * r" side writes went to. Its options are `options` over this
+ * r" engine's. Its line endings
+ * r" are spelled. Refuses an address naming no record its words
+ * r" admit, a `source` no read wrote, and a record whose render
+ * r" refuses.
+ */
+export declare function arenaRender(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options?: object | undefined | null): string
 
 /**
  * r" `renderAt` for the node a read left in the built arena that
@@ -140,6 +192,12 @@ export declare function arenaPlanHolds(engine: object, addresses: string, plan: 
  * r" refuses.
  */
 export declare function arenaRenderAt(engine: object, node: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null): string
+
+/**
+ * r" `arena_render`'s text written to `path` (`save_rendered`),
+ * r" answering whether it wrote.
+ */
+export declare function arenaRenderToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
 
 /** r" `slotLayouts` for the node a read left that the key `node` names. */
 export declare function arenaSlotLayouts(engine: object, node: number): import('@sittir/types').SlotLayoutWire[]
@@ -162,38 +220,6 @@ export declare function arenaSnapshotLayouts(engine: object, node: number, holde
 export declare function arenaStoredLayout(engine: object, node: number): { slots: number }
 
 /**
- * r" Whether the records a read of `source` leaves answer its nodes
- * r" as the tree a parse of it gives does (`Engine::backer_parity`):
- * r" `{ nodes, differing, first? }`, `first` an index in the tree. The read's records stay in the engine's arena. A
- * r" diagnostic. Refuses an engine in use or disposed, and a
- * r" read the model refuses.
- */
-export declare function backerParity(engine: object, source: string): BackerParityRead
-
-/**
- * r" Takes `more` counts more of the built entry at `address`,
- * r" whose count saturated. Refuses an address no entry starts at
- * r" and a count that has not saturated.
- */
-export declare function builtBump(engine: object, address: number, more: number): void
-
-/**
- * r" The chunk of the built arena's strings that builders append
- * r" text to, with at least `least` bytes past those written into
- * r" it: the open one while it has the room, else a new one
- * r" native sizes. Answered as `builtWords` answers a chunk of
- * r" words, its `data` a `Uint8Array`; its meta holds the cell
- * r" count, then the bytes written, where the next entry goes.
- */
-export declare function builtBytes(engine: object, least: number): { chunk: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
-
-/**
- * r" The bytes the built arena's chunks take, and of them the
- * r" bytes their counts take: `{ chunks, counts }`. A diagnostic.
- */
-export declare function builtMemory(engine: object): { chunks: number; counts: number; live: number }
-
-/**
  * r" A new chunk of `length` words of the built arena this
  * r" engine's builders write, zeroed: `{ chunk, data, meta,
  * r" freed, sealed }`, its number, a `Uint32Array` over its
@@ -206,7 +232,16 @@ export declare function builtMemory(engine: object): { chunks: number; counts: n
  * r" chunk, an engine already disposed, and a runtime that does
  * r" not allow external array buffers.
  */
-export declare function builtWords(engine: object, length: number): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
+export declare function arenaWords(engine: object, length: number): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
+
+/**
+ * r" Whether the records a read of `source` leaves answer its nodes
+ * r" as the tree a parse of it gives does (`Engine::backer_parity`):
+ * r" `{ nodes, differing, first? }`, `first` an index in the tree. The read's records stay in the engine's arena. A
+ * r" diagnostic. Refuses an engine in use or disposed, and a
+ * r" read the model refuses.
+ */
+export declare function backerParity(engine: object, source: string): BackerParityRead
 
 /**
  * r" The chunk-0 offset a built blank arm's cell names
@@ -310,12 +345,12 @@ export declare function framedSpan(treeId: TreeId, index: NodeIndex): { start: n
 
 /**
  * r" Set beside a tag in a release batch: the caller already
- * r" dropped the entry's count to zero (`releaseBuilt`).
+ * r" dropped the entry's count to zero (`arenaRelease`).
  */
 export declare const HELD_DROPPED: number
 
 /**
- * r" The tags `releaseBuilt` reads (`count::held`): a record, a
+ * r" The tags `arenaRelease` reads (`count::held`): a record, a
  * r" run, a side record, a leaf entry, a read's list of replaced
  * r" ranges.
  */
@@ -467,7 +502,7 @@ export declare function readUnitSpan(engine: object, node: number): import('@sit
  * r" no copy: for a chunk of its records, `data`, a `Uint32Array`
  * r" over every word of it; for a chunk of its sources, `bytes`, a
  * r" `Uint8Array` over every byte of it; and `meta`, a `Uint8Array`
- * r" over its meta, as `builtWords` answers a chunk. Null for a
+ * r" over its meta, as `arenaWords` answers a chunk. Null for a
  * r" chunk no read wrote. A chunk's memory never moves while the
  * r" chunk lives, so a view taken once stays good and shows every
  * r" later write: the entries a later read appends past an earlier
@@ -495,21 +530,6 @@ export declare const RECORD_FLAG_LINK: number
 export declare const RECORD_HEADER_WORDS: number
 
 /**
- * r" Releases each entry `batch` names, as pairs of its address,
- * r" a builder's or a read's, and its form: a record (`held` 0), a
- * r" run (1), a side record (2) or a leaf entry (3), with
- * r" `HELD_DROPPED` set beside it when the caller already dropped
- * r" the entry's count to zero. Any other entry gives back one
- * r" count. An entry whose count reaches zero releases what it
- * r" holds, and a chunk left holding nothing live is freed and its
- * r" buffers detached. Refuses a batch of an odd length and an
- * r" unknown form before releasing any entry; otherwise releases
- * r" every entry and refuses with the first of a count below zero,
- * r" an address no entry starts at, and an engine already disposed.
- */
-export declare function releaseBuilt(engine: object, batch: Float64Array): void
-
-/**
  * Render a typed node object (napi-native, numeric `$type`).
  *
  * The options a render takes are the call's own over the
@@ -528,20 +548,6 @@ export declare function render(engine: object, node: import('@sittir/types').Wir
  * whose read or render refuses.
  */
 export declare function renderAt(engine: object, treeId: number, index: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null): string
-
-/**
- * r" The record at `address` of the built arena `owner` holds, a
- * r" built one or one a read left, rendered as a render root whose
- * r" `leading` and `trailing` edges have no neighbour, from the
- * r" arena alone (`Engine::render_at`), with the sides `owner`
- * r" holds: the engine that built the arena, which its records'
- * r" side writes went to. Its options are `options` over this
- * r" engine's. Its line endings
- * r" are spelled. Refuses an address naming no record its words
- * r" admit, a `source` no read wrote, and a record whose render
- * r" refuses.
- */
-export declare function renderBuilt(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options?: object | undefined | null): string
 
 /**
  * r" The lone built leaf of `kind` whose leaf entry the built
@@ -563,12 +569,6 @@ export declare function renderBuiltLeaf(engine: object, owner: object, kind: num
  * r" (`save_rendered`), answering whether it wrote.
  */
 export declare function renderBuiltLeafToFile(engine: object, owner: object, kind: number, entry: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
-
-/**
- * r" `render_built`'s text written to `path` (`save_rendered`),
- * r" answering whether it wrote.
- */
-export declare function renderBuiltToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
 
 /**
  * `render`'s text written to `path` (`save_rendered`), answering

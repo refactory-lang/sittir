@@ -206,7 +206,7 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
 mod tests {
     use super::*;
     use crate::arena::built_image::{built_cell, BuiltImage};
-    use crate::arena::{BuiltChunks, BuiltWriter, StringRef, CHUNK_WORDS, MAX_BUILT_CHUNKS};
+    use crate::arena::{ArenaChunks, BuiltWriter, StringRef, CHUNK_WORDS, MAX_BUILT_CHUNKS};
     use crate::record::form;
     use crate::slot::ChangedEdges;
 
@@ -305,7 +305,7 @@ mod tests {
 
     #[test]
     fn a_holder_in_a_chunk_whose_number_came_back_is_admitted_over_a_child_in_a_later_numbered_chunk() {
-        let mut chunks = BuiltChunks::new(BITS, shape);
+        let mut chunks = ArenaChunks::new(BITS, shape);
         for _ in 1..MAX_BUILT_CHUNKS - 1 {
             chunks.alloc_words(1).expect("a fresh number");
         }

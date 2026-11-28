@@ -5,7 +5,7 @@ import rust from '../src/index.ts';
 
 type ReadArena = { readSide(key: number, side: 'leading' | 'trailing' | 'inner'): unknown[] };
 
-const arenaOf = (root: unknown): ReadArena => (root as { $tree: { built: ReadArena } }).$tree.built;
+const arenaOf = (root: unknown): ReadArena => (root as { $tree: { arena: ReadArena } }).$tree.arena;
 const first = (root: any, kind: number): any => root.$query().$descendants.ofType(kind).at(0);
 
 describe("a read node's sides, read from its records", () => {

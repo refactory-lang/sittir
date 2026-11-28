@@ -7,8 +7,8 @@ import rust from '../src/index.ts';
 const addon = createRequire(import.meta.url)('../native/index.cjs') as Record<string, unknown>;
 const opened = { words: 0, bytes: 0 };
 for (const [name, form] of [
-	['builtWords', 'words'],
-	['builtBytes', 'bytes']
+	['arenaWords', 'words'],
+	['arenaBytes', 'bytes']
 ] as const) {
 	const open = addon[name] as (...args: unknown[]) => unknown;
 	addon[name] = function (this: unknown, ...args: unknown[]) {

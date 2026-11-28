@@ -2,11 +2,11 @@ import type { ByteSpan, NodeCoordinate, QuerySlotEntry } from '@sittir/types';
 import { type ChunkWords, type RecordWords, type TreeHandle } from './read.ts';
 import { blankArmStored } from './blank-arm.ts';
 import { spelledMember } from './spelled.ts';
-import { builtRefOf } from './built-ref.ts';
+import { arenaRefOf } from './built-ref.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { treeOf } from './tree-token.ts';
-import { treeBuiltArena, treeNativeSlots, treeSlotTable, treeStructureTable } from './engine-scope.ts';
-import { decodeBuiltCell, type BuiltArena } from './built-arena.ts';
+import { treeArena, treeNativeSlots, treeSlotTable, treeStructureTable } from './engine-scope.ts';
+import { decodeBuiltCell, type Arena } from './built-arena.ts';
 import { builderInputs, type BuilderInputs } from './builder-inputs.ts';
 import {
 	decodeListCell,
@@ -36,8 +36,8 @@ export function recordOf(value: unknown): number | undefined {
 }
 
 function recordsOf(tree: TreeHandle): RecordWords {
-	if (tree.built === undefined) throw new Error('a record view needs the handle a built arena reads through');
-	return tree.built;
+	if (tree.arena === undefined) throw new Error('a record view needs the handle a built arena reads through');
+	return tree.arena;
 }
 
 /** The words of the record at `at`, `length` of them, and where the record starts in them. */
@@ -138,15 +138,15 @@ export function rowOf(node: RecordPosition, wrap: (data: object, tree: TreeHandl
 export function rowData(stub: RecordPosition): unknown {
 	const at = coordinateOf(stub);
 	if (at === undefined) throw new Error('a record view names no row');
-	if (stub.$tree.built === undefined) throw new Error('a record view needs the handle a built arena reads through');
-	return readLeaf(stub.$tree.built, stub.$at, stub.$type, at.$span, undefined);
+	if (stub.$tree.arena === undefined) throw new Error('a record view needs the handle a built arena reads through');
+	return readLeaf(stub.$tree.arena, stub.$at, stub.$type, at.$span, undefined);
 }
 
 type Members = Readonly<Record<string, (...args: unknown[]) => unknown>>;
 
 /** A handle's setter `name` called with `args`: its kind's record setter where its engine builds records, else its row's `$with`. */
 export function rowWith(node: RecordPosition, wrap: (data: object, tree: TreeHandle) => unknown, name: string, args: readonly unknown[]): unknown {
-	const arena = node.$tree.built ?? treeBuiltArena(node.$tree);
+	const arena = node.$tree.arena ?? treeArena(node.$tree);
 	if (arena === undefined) return (rowOf(node, wrap).$with as Members)[name]!(...args);
 	const set = arena.withOf(node.$type);
 	if (set === undefined) throw new Error(`no record builder writes kind ${node.$type}, so a node of that kind has no $with`);
@@ -159,7 +159,7 @@ export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeH
 }
 
 /** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which the arena answers each time it is asked, and its coordinate, which names it by its holder and site. */
-export function readLeaf(arena: BuiltArena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined): ReadOutput {
+export function readLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined): ReadOutput {
 	const at = site === undefined ? { $node: holder, $span: span, $type: readRow(arena.tree, holder).stamped } : { $node: holder, $site: site, $span: span, $type: kind };
 	let source: number | undefined;
 	const leaf = asReadOutput({ $type: kind, $text: () => arena.readText(holder, span, (source ??= arena.sourceOf(holder))), $_layout: { at: at as unknown as NodeCoordinate } });
@@ -168,7 +168,7 @@ export function readLeaf(arena: BuiltArena, holder: number, kind: number, span: 
 }
 
 function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: number): unknown {
-	const arena = holder.$tree.built;
+	const arena = holder.$tree.arena;
 	if (arena === undefined) throw new Error('a record view needs the handle a built arena reads through');
 	switch (cell.form) {
 		case 'absent':
@@ -199,8 +199,8 @@ export function recordPresent(holder: RecordPosition, word: number, width: numbe
 	return slotCell(holder, word, width, forms, built).form !== 'absent';
 }
 
-function builtLayout(holder: RecordPosition): BuiltArena | undefined {
-	const arena = holder.$tree.built;
+function builtLayout(holder: RecordPosition): Arena | undefined {
+	const arena = holder.$tree.arena;
 	return arena === undefined || arena.reads(holder.$at) ? undefined : arena;
 }
 
@@ -323,7 +323,7 @@ function listed(value: unknown): unknown {
 }
 
 function treeOfNode(node: object): TreeHandle | undefined {
-	return isRecordPosition(node) ? node.$tree : (builtRefOf(node)?.arena.tree ?? treeOf(node));
+	return isRecordPosition(node) ? node.$tree : (arenaRefOf(node)?.arena.tree ?? treeOf(node));
 }
 
 export function nativeSlotReader(node: object, accessor: string): ((this: object) => unknown) | undefined {

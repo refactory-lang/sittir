@@ -1,5 +1,5 @@
 import type { ByteSpan, CommitScope, EngineIdentity, NodeCoordinate, NodeTrivia, ParseOptions, UnitSidesWire, WireNode } from '@sittir/types';
-import { bindTree, engineOf, isLive, sameLanguage, treeBuiltArena, type TreeEngineHandle } from './engine-scope.ts';
+import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
 import { wrapRegistered } from './identity.ts';
 import { asReadOutput, coordinateIndex, coordinateOf, holdReadCoordinate, holdReadTree, isRead, type KindView, keyName, type ReadOutput, triviaOf, unpackedSite } from './node-data.ts';
 import { decodeTree, isCoordinate } from './read.ts';
@@ -10,7 +10,7 @@ import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
 import { addressOf, chunkOf, decodeListCell, decodeParsedCell, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { builtLeafOf, builtRefOf, handleArenaOf, leafSitesOf, liveRecordAt, moveLeafSite, packSite, placeLeaf, type BuiltRecordRef, type BuiltRef } from './built-ref.ts';
+import { builtLeafOf, arenaRefOf, handleArenaOf, leafSitesOf, liveRecordAt, moveLeafSite, packSite, placeLeaf, type ArenaRecordRef, type ArenaRef } from './built-ref.ts';
 import { cacheOf, freedRecord, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, readLeaf, readPosition } from './record-view.ts';
 import { isParsedPosition, isRecordPosition, type LeafMaker, type RecordHandle, type RecordPosition } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
@@ -53,7 +53,7 @@ export interface BuiltChunks {
 	readonly bytes: readonly Uint8Array[];
 }
 
-export interface BuiltChunk<A extends WritableWords | Uint8Array> {
+export interface ArenaChunk<A extends WritableWords | Uint8Array> {
 	readonly chunk: number;
 	readonly data: A;
 	readonly meta: Uint8Array;
@@ -61,12 +61,12 @@ export interface BuiltChunk<A extends WritableWords | Uint8Array> {
 	readonly sealed?: { readonly chunk: number; readonly meta: Uint8Array };
 }
 
-export interface BuiltRecords extends Required<Pick<TreeHandle, 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty'>> {
+export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty'>> {
 	readonly format: CellFormat;
 	readonly owner: object;
 	readonly kinds: KindView;
-	words(length: number): BuiltChunk<WritableWords>;
-	bytes(least: number): BuiltChunk<Uint8Array>;
+	words(length: number): ArenaChunk<WritableWords>;
+	bytes(least: number): ArenaChunk<Uint8Array>;
 	bump(at: number): void;
 	release(at: number, held: number): void;
 	cross(): void;
@@ -145,7 +145,7 @@ function ownMarks(): Marks {
 }
 
 class Chunks<A extends WritableWords | Uint8Array> {
-	readonly #make: (length: number) => BuiltChunk<A>;
+	readonly #make: (length: number) => ArenaChunk<A>;
 	readonly #opened: (chunk: number, data: A, meta: Uint8Array) => void;
 	readonly #freed: (chunks: readonly number[]) => void;
 	readonly #sealed: ((chunk: number, meta: Uint8Array) => void) | undefined;
@@ -157,7 +157,7 @@ class Chunks<A extends WritableWords | Uint8Array> {
 	#open = -1;
 
 	constructor(
-		make: (length: number) => BuiltChunk<A>,
+		make: (length: number) => ArenaChunk<A>,
 		opened: (chunk: number, data: A, meta: Uint8Array) => void,
 		freed: (chunks: readonly number[]) => void,
 		empty: A,
@@ -276,8 +276,8 @@ function popcount(word: number): number {
 
 const sideHolds = new WeakMap<object, Map<string, readonly TreeToken[]>>();
 const NO_ERRORS: readonly unknown[] = Object.freeze([]);
-const NO_RECORDS = 'a side names a built record, and its engine builds no records';
-const OTHER_ENGINE_RECORD = "cannot write another engine's record into a side: a side holds only records its holder's engine built";
+const NO_RECORDS = "a side names an arena's record, and its engine keeps no arena";
+const OTHER_ENGINE_RECORD = "cannot write another engine's record into a side: a side holds only its holder's engine's records";
 
 export type BuiltWith = (node: object, name: string, args: readonly unknown[]) => unknown;
 
@@ -294,7 +294,7 @@ export interface BuiltViews {
 	readonly leaves: Readonly<Record<number, LeafMaker>>;
 }
 
-export class BuiltArena {
+export class Arena {
 	readonly format: CellFormat;
 	readonly owner: object;
 	readonly kinds: KindView;
@@ -309,19 +309,19 @@ export class BuiltArena {
 	readonly #heads: (Uint32Array | undefined)[] = [];
 	readonly #tables: (CountTable | undefined)[] = [];
 	readonly #cells: (Uint32Array | undefined)[] = [];
-	readonly #bump: BuiltRecords['bump'];
-	readonly #release: BuiltRecords['release'];
-	readonly #cross: BuiltRecords['cross'];
+	readonly #bump: ArenaRecords['bump'];
+	readonly #release: ArenaRecords['release'];
+	readonly #cross: ArenaRecords['cross'];
 	#releasing = false;
-	readonly #read: BuiltRecords['read'];
-	readonly #parse: BuiltRecords['parse'];
+	readonly #read: ArenaRecords['read'];
+	readonly #parse: ArenaRecords['parse'];
 	readonly #reads: (WritableWords | Uint8Array | undefined)[] = [];
 	readonly #roots = new Map<number, number>();
 	readonly #errors = new Map<number, readonly unknown[]>();
 	readonly #entries: (Map<string, BuiltText> | undefined)[] = [];
 	readonly #entryAt: (Map<number, BuiltText> | undefined)[] = [];
 	readonly #sourceTexts: (Map<number, string | null> | undefined)[] = [];
-	readonly #unitSpan: BuiltRecords['unitSpan'];
+	readonly #unitSpan: ArenaRecords['unitSpan'];
 	readonly #writeLeafSites: WriteLeafSites;
 	readonly #parkedBy = new WeakMap<object, object>();
 	readonly #exemplars: object[] = [];
@@ -342,7 +342,7 @@ export class BuiltArena {
 	#pruneAt = DEFERRED_PRUNE;
 	#scopes = 0;
 
-	constructor({ format, owner, kinds, words, bytes, bump, release, cross, read, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty }: BuiltRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews, writeLeafSites: WriteLeafSites) {
+	constructor({ format, owner, kinds, words, bytes, bump, release, cross, read, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty }: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews, writeLeafSites: WriteLeafSites) {
 		this.format = format;
 		this.owner = owner;
 		this.kinds = kinds;
@@ -361,7 +361,7 @@ export class BuiltArena {
 		this.#writeLeafSites = writeLeafSites;
 		this.token = mintTreeToken(0);
 		this.tree = {
-			built: this,
+			arena: this,
 			token: this.token,
 			query,
 			snapshotLayouts,
@@ -1792,26 +1792,26 @@ export class BuiltArena {
 	}
 }
 
-export interface BuiltEntry {
+export interface RecordEntry {
 	readonly $type: number;
 	readonly $record: number;
 }
 
-export function isBuiltEntry(entry: unknown): entry is BuiltEntry {
-	return typeof entry === 'object' && entry !== null && typeof (entry as Partial<BuiltEntry>).$record === 'number';
+export function isRecordEntry(entry: unknown): entry is RecordEntry {
+	return typeof entry === 'object' && entry !== null && typeof (entry as Partial<RecordEntry>).$record === 'number';
 }
 
-type ReadName = Parameters<BuiltArena['named']>[0];
+type ReadName = Parameters<Arena['named']>[0];
 
 function isReadName(entry: unknown): entry is ReadName {
 	return typeof entry === 'object' && entry !== null && typeof (entry as { readonly $node?: unknown }).$node === 'number';
 }
 
-export function builtEntries(entries: readonly WireNode[], table: object): WireNode[] {
-	const built = (table as Partial<TreeHandle>).built;
+export function sideEntryNodes(entries: readonly WireNode[], table: object): WireNode[] {
+	const built = (table as Partial<TreeHandle>).arena;
 	const node = (entry: WireNode): object | undefined =>
-		isBuiltEntry(entry) ? builtEntryNode(entry, table) : built === undefined ? undefined : isTextData(entry) ? built.textNode(entry) : isReadName(entry) ? (built.named(entry) as object) : undefined;
-	if (!entries.some((entry) => isBuiltEntry(entry) || (built !== undefined && (isTextData(entry) || isReadName(entry))))) return entries as WireNode[];
+		isRecordEntry(entry) ? recordEntryNode(entry, table) : built === undefined ? undefined : isTextData(entry) ? built.textNode(entry) : isReadName(entry) ? (built.named(entry) as object) : undefined;
+	if (!entries.some((entry) => isRecordEntry(entry) || (built !== undefined && (isTextData(entry) || isReadName(entry))))) return entries as WireNode[];
 	return entries.map((entry) => node(entry) ?? entry);
 }
 
@@ -1823,15 +1823,15 @@ function isTextData(entry: unknown): entry is TextData {
 
 export function readEntries(table: object, entries: readonly WireNode[]): WireNode[] {
 	for (const entry of entries) if (isCoordinate(entry) && !isReadName(entry)) readCoordinate(table, entry);
-	return builtEntries(entries, table);
+	return sideEntryNodes(entries, table);
 }
 
 export function readOwnEntries(table: object, entries: readonly WireNode<ReadOutput>[], own: TreeToken): WireNode[] {
 	for (const entry of entries) {
 		if (isCoordinate(entry)) readCoordinate(table, entry, own);
-		else if (typeof entry === 'object' && !isBuiltEntry(entry)) holdReadTree(entry, own);
+		else if (typeof entry === 'object' && !isRecordEntry(entry)) holdReadTree(entry, own);
 	}
-	return builtEntries(entries, table);
+	return sideEntryNodes(entries, table);
 }
 
 export function readCoordinate(table: object, coordinate: NodeCoordinate, own?: TreeToken): NodeCoordinate {
@@ -1857,14 +1857,14 @@ function heldTree(table: object, treeId: number, own: TreeToken | undefined): Tr
 	return undefined;
 }
 
-export function builtEntryNode(entry: BuiltEntry, table: object): object {
-	const arena = treeBuiltArena(table);
+export function recordEntryNode(entry: RecordEntry, table: object): object {
+	const arena = treeArena(table);
 	if (arena === undefined) throw new Error(NO_RECORDS);
 	return arena.node(entry.$record);
 }
 
-function recordRefOf(entry: unknown): BuiltRecordRef | undefined {
-	const built = typeof entry === 'object' && entry !== null ? builtRefOf(entry) : undefined;
+function recordRefOf(entry: unknown): ArenaRecordRef | undefined {
+	const built = typeof entry === 'object' && entry !== null ? arenaRefOf(entry) : undefined;
 	return built?.at === undefined ? undefined : built;
 }
 
@@ -1882,8 +1882,8 @@ const NOT_EMPTY = 'a record writer does not write an inner side on a node that i
 const RECORD_ZERO = 'record address 0 is not one a record writer writes';
 const TRIVIA_SIDE_NAMES = ['leading', 'trailing', 'inner'] as const;
 
-/** How a side holds the wire `entry` (`BuiltArena.#keptEntries`). */
-function keptForm(entry: WireNode, arena: BuiltArena): KeptForm {
+/** How a side holds the wire `entry` (`Arena.#keptEntries`). */
+function keptForm(entry: WireNode, arena: Arena): KeptForm {
 	if (typeof entry === 'number') return { form: 'layout', kind: entry };
 	const value = entry as { readonly $type?: unknown; readonly $record?: unknown; readonly $node?: unknown; readonly $site?: unknown; readonly $text?: unknown };
 	if (typeof value.$record === 'number') return { form: 'record', at: value.$record, adopt: true };
@@ -1936,9 +1936,9 @@ function setRowAt(rows: EditableRows, slot: TriviaSideName | number, cell: numbe
 	else rows.sites.splice(at === -1 ? rows.sites.length : at, 0, [slot, cell]);
 }
 
-export function sideEntryOf(entry: object, arena: BuiltArena | undefined, holder: EngineIdentity | undefined): BuiltEntry | NodeCoordinate | undefined {
+export function sideEntryOf(entry: object, arena: Arena | undefined, holder: EngineIdentity | undefined): RecordEntry | NodeCoordinate | undefined {
 	refuseForeignEntry(entry, holder);
-	if (arena === undefined && isBuiltNode(entry)) throw new Error(NO_RECORDS);
+	if (arena === undefined && isArenaNode(entry)) throw new Error(NO_RECORDS);
 	const built = recordRefOf(entry);
 	if (built === undefined) return unreadRecordOf(entry, arena) ?? readCoordinateOf(entry);
 	if (built.arena !== arena) throw new Error(OTHER_ENGINE_RECORD);
@@ -1947,25 +1947,25 @@ export function sideEntryOf(entry: object, arena: BuiltArena | undefined, holder
 	return { $type: (entry as { readonly $type: number }).$type, $record: built.at };
 }
 
-function unreadRecordOf(entry: object, arena: BuiltArena | undefined): BuiltEntry | undefined {
+function unreadRecordOf(entry: object, arena: Arena | undefined): RecordEntry | undefined {
 	const at = coordinateOf(entry) as { readonly $node?: number; readonly $site?: CellSite } | undefined;
-	if (arena === undefined || at?.$node === undefined || at.$site !== undefined || treeOf(entry)?.built !== arena) return undefined;
+	if (arena === undefined || at?.$node === undefined || at.$site !== undefined || treeOf(entry)?.arena !== arena) return undefined;
 	return { $type: (entry as { readonly $type: number }).$type, $record: at.$node };
 }
 
 export function refuseForeignEntry(entry: object, holder: EngineIdentity | undefined): void {
 	const engine = handleArenaOf(entry)?.engine() ?? engineOf(entry);
 	if (engine === undefined || holder === undefined || sameLanguage(engine, holder)) return;
-	throw new Error(`cannot write a ${engine.language.name} ${isBuiltNode(entry) && !isRead(entry) ? 'record' : 'node'} into a side of a ${holder.language.name} node`);
+	throw new Error(`cannot write a ${engine.language.name} ${isArenaNode(entry) && !isRead(entry) ? 'record' : 'node'} into a side of a ${holder.language.name} node`);
 }
 
 function readCoordinateOf(entry: object): NodeCoordinate | undefined {
 	return isRead(entry) && sourceOf(entry) === Source.Ts ? coordinateOf(entry) : undefined;
 }
 
-export function refuseBuiltEntries(trivia: TriviaSides<unknown>): void {
+export function refuseArenaEntries(trivia: TriviaSides<unknown>): void {
 	forEachTriviaList(trivia, (entries) => {
-		if (entries.some((entry) => typeof entry === 'object' && entry !== null && isBuiltNode(entry))) throw new Error(NO_RECORDS);
+		if (entries.some((entry) => typeof entry === 'object' && entry !== null && isArenaNode(entry))) throw new Error(NO_RECORDS);
 	});
 }
 
@@ -1982,11 +1982,11 @@ export function holdSideEntries(table: object, place: string, entries: readonly 
 	else held.set(place, [...trees]);
 }
 
-export function isBuiltNode(value: object): boolean {
+export function isArenaNode(value: object): boolean {
 	return handleArenaOf(value) !== undefined;
 }
 
-export function builtRecordOf(value: object, arena: BuiltArena): number | undefined {
+export function builtRecordOf(value: object, arena: Arena): number | undefined {
 	const own = handleArenaOf(value);
 	if (own === undefined) return undefined;
 	const at = liveRecordAt(value, own);
@@ -2013,7 +2013,7 @@ export function unitCell(kind: number, format: CellFormat): number {
  *
  * @throws For words no builder writes.
  */
-export function decodeBuiltCell(arena: BuiltArena, word: number): RecordCell {
+export function decodeBuiltCell(arena: Arena, word: number): RecordCell {
 	if (word === 0) return { form: 'absent' };
 	const edges = word & 3;
 	const changed = { leading: (edges & 1) !== 0, trailing: (edges & 2) !== 0 };
@@ -2042,11 +2042,11 @@ export function decodeBuiltCell(arena: BuiltArena, word: number): RecordCell {
 }
 
 /** Writes the cell at `cell` of the drafted `record`, its slot `word`, holding `value`. */
-export function storeCell(arena: BuiltArena, record: BuiltDraft, cell: number, word: number, value: unknown): void {
+export function storeCell(arena: Arena, record: BuiltDraft, cell: number, word: number, value: unknown): void {
 	record.data[record.base + cell] = cellOf(arena, value, record, word, 0);
 }
 
-function cellOf(arena: BuiltArena, value: unknown, record: BuiltDraft, word: number, item: number): number {
+function cellOf(arena: Arena, value: unknown, record: BuiltDraft, word: number, item: number): number {
 	if (value === undefined || value === null) return 0;
 	if (typeof value === 'number') return unitCell(value, arena.format);
 	if (typeof value === 'string') {
@@ -2054,7 +2054,7 @@ function cellOf(arena: BuiltArena, value: unknown, record: BuiltDraft, word: num
 		arena.holdText(entry.at);
 		return builtCell(entry.at);
 	}
-	const ref = builtRefOf(value);
+	const ref = arenaRefOf(value);
 	if (ref === undefined && typeof value === 'object') return parsedCell(arena, value);
 	if (ref !== undefined && ref.arena !== arena && isRead(value as object)) throw new Error(otherEngineParsed((value as { readonly $type?: unknown }).$type));
 	if (ref === undefined || ref.arena !== arena) throw new Error(`a built record holds only nodes its own engine built, not ${foreignValue(value, ref)}`);
@@ -2079,11 +2079,11 @@ export function storeFlag(data: WritableWords, at: number, mask: number): void {
  *
  * @throws For a node no read produced, or one read through an engine that does not read trees as records.
  */
-function parsedCell(arena: BuiltArena, value: object): number {
+function parsedCell(arena: Arena, value: object): number {
 	const coordinate = isCoordinate(value) ? value : coordinateOf(value);
 	const named = coordinate as { readonly $node?: number; readonly $site?: CellSite; readonly $type?: number } | undefined;
 	if (coordinate !== undefined && named?.$node !== undefined) {
-		if (treeOf(value)?.built !== arena) throw new Error(otherEngineParsed((value as { readonly $type?: unknown }).$type ?? named.$type));
+		if (treeOf(value)?.arena !== arena) throw new Error(otherEngineParsed((value as { readonly $type?: unknown }).$type ?? named.$type));
 		const kind = (value as { readonly $type?: unknown }).$type;
 		if (named.$site === undefined && (typeof kind !== 'number' || kind === arena.kindAt(named.$node))) return builtCell(named.$node);
 		return builtCell(arena.linkRow(typeof kind === 'number' ? kind : named.$type!, named.$node, named.$site, coordinate.$span));
@@ -2095,7 +2095,7 @@ function otherEngineParsed(kind: unknown): string {
 	return `a built record holds only nodes its own engine built or parsed, not a node of kind ${String(kind)} another engine parsed`;
 }
 
-function foreignValue(value: unknown, ref: BuiltRef | undefined): string {
+function foreignValue(value: unknown, ref: ArenaRef | undefined): string {
 	if (ref !== undefined) return `a node of kind ${(value as { readonly $type?: unknown }).$type} another engine built`;
 	if (typeof value !== 'object' || value === null) return `a ${typeof value}`;
 	const kind = (value as { readonly $type?: unknown }).$type;
@@ -2105,7 +2105,7 @@ function foreignValue(value: unknown, ref: BuiltRef | undefined): string {
 }
 
 /** Writes the list cell at `cell` of the drafted `record`, its slot `word`: a run of `items.length` one-word cells after their number. */
-export function storeList(arena: BuiltArena, record: BuiltDraft, cell: number, word: number, items: readonly unknown[]): void {
+export function storeList(arena: Arena, record: BuiltDraft, cell: number, word: number, items: readonly unknown[]): void {
 	if (items.length === 0) return;
 	for (let item = 2 ** arena.format.nodeId.itemBits; item < items.length; item++) if (builtLeafOf(items[item]) !== undefined) throw new Error(leafItemPastNames(item, arena.format.nodeId));
 	const run = arena.run(items.length);
@@ -2113,7 +2113,7 @@ export function storeList(arena: BuiltArena, record: BuiltDraft, cell: number, w
 	for (let n = 0; n < items.length; n++) run.data[run.base + 1 + n] = cellOf(arena, items[n], record, word, n);
 }
 
-export function storeListOptions(arena: BuiltArena, record: BuiltDraft, delimiter: number | undefined, separator: number | undefined): void {
+export function storeListOptions(arena: Arena, record: BuiltDraft, delimiter: number | undefined, separator: number | undefined): void {
 	if (delimiter === undefined && separator === undefined) return;
 	const side = [0];
 	if (delimiter !== undefined) {
@@ -2132,19 +2132,19 @@ function keptAt(record: BuiltDraft, word: number, value: unknown): boolean {
 	return kept !== undefined && word in kept && kept[word] === value;
 }
 
-function patchedAt(arena: BuiltArena, record: BuiltDraft, cell: number, word: number, list: boolean): void {
+function patchedAt(arena: Arena, record: BuiltDraft, cell: number, word: number, list: boolean): void {
 	arena.dropCell(record.data[record.base + cell]!, list);
 	record.data[record.base + cell] = 0;
 	(record.patched ??= []).push(word);
 }
 
-export function patchCell(arena: BuiltArena, record: BuiltDraft, cell: number, word: number, value: unknown): void {
+export function patchCell(arena: Arena, record: BuiltDraft, cell: number, word: number, value: unknown): void {
 	if (keptAt(record, word, value)) return arena.keep(record, word);
 	patchedAt(arena, record, cell, word, false);
 	storeCell(arena, record, cell, word, value);
 }
 
-export function patchList(arena: BuiltArena, record: BuiltDraft, cell: number, word: number, items: readonly unknown[]): void {
+export function patchList(arena: Arena, record: BuiltDraft, cell: number, word: number, items: readonly unknown[]): void {
 	const kept = record.kept?.[word];
 	if (Array.isArray(kept) && kept.length === items.length && items.every((item, n) => item === kept[n])) {
 		if (record.copyOfParsed !== undefined) storeList(arena, record, cell, word, items);
@@ -2159,7 +2159,7 @@ export function patchFlag(record: BuiltDraft, word: number, mask: number, on: un
 	record.data[at] = on ? (record.data[at]! | mask) >>> 0 : (record.data[at]! & ~mask) >>> 0;
 }
 
-export function patchListOptions(arena: BuiltArena, record: BuiltDraft, delimiter: number | undefined, separator: number | undefined): void {
+export function patchListOptions(arena: Arena, record: BuiltDraft, delimiter: number | undefined, separator: number | undefined): void {
 	if (record.copyOf !== undefined) {
 		const source: RecordPosition = { $type: arena.kindAt(record.copyOf), $tree: arena.tree, $at: record.copyOf, $_layout: undefined };
 		if (delimiter === recordDelimiter(source) && separator === recordSeparator(source)) return;

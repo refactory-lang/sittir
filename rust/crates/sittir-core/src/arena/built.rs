@@ -8,7 +8,7 @@ use crate::engine::{Backing, Engine, ReadSources};
 use crate::prepare::RenderContext;
 use crate::render::{RenderError, RenderResult, RenderSink};
 use crate::slot::ChangedEdges;
-use crate::trivia::BuiltEntry;
+use crate::trivia::RecordRef;
 use crate::trivia_store::TriviaStore;
 use crate::types::{KindId, NodeIndex};
 
@@ -190,7 +190,7 @@ impl<G: RecordGrammar> Engine<G> {
     /// `RenderError::Record` for an address naming no record and for words
     /// `admit` refuses, a side's built record `entries` refuses, else what
     /// the record's render refuses.
-    pub fn render_at(&self, built: &super::BuiltChunks, at: Address, changed: ChangedEdges, options: &crate::options::ResolvedOptions, templates: bool, entries: crate::engine::AdmitEntry) -> Result<String, RenderError> {
+    pub fn render_at(&self, built: &super::ArenaChunks, at: Address, changed: ChangedEdges, options: &crate::options::ResolvedOptions, templates: bool, entries: crate::engine::AdmitEntry) -> Result<String, RenderError> {
         let root = root_at::<G>(built, at, changed)?;
         let trees = crate::engine::SourceRecords::new(self, built, entries);
         let read = ReadSources::over(&trees);
@@ -215,7 +215,7 @@ impl<G: RecordGrammar> Engine<G> {
     #[allow(clippy::too_many_arguments, reason = "the leaf, its sides and its edges, then what the render reads through")]
     pub fn render_built_leaf(
         &self,
-        built: &super::BuiltChunks,
+        built: &super::ArenaChunks,
         kind: KindId,
         entry: Address,
         store: &TriviaStore<G::Trivia>,
@@ -257,7 +257,7 @@ fn admitted_leaf<G: RecordGrammar>(arena: &dyn ArenaRead, kind: KindId, entry: A
 pub fn render_record_entry<G: RecordGrammar>(
     grammar: G,
     arena: &dyn ArenaRead,
-    record: BuiltEntry,
+    record: RecordRef,
     store: &TriviaStore<G::Trivia>,
     trees: &ReadSources<'_, G>,
     ctx: &RenderContext<'_>,
@@ -280,7 +280,7 @@ pub fn render_record_entry<G: RecordGrammar>(
 ///
 /// `RenderError::Record` for a record whose header names a kind other than
 /// its entry's and for words `admit` refuses, else what the render refuses.
-pub fn render_entry_at<G: RecordGrammar>(grammar: G, built: &super::BuiltChunks, record: BuiltEntry, store: &TriviaStore<G::Trivia>, ctx: &RenderContext<'_>, w: &mut dyn RenderSink) -> RenderResult {
+pub fn render_entry_at<G: RecordGrammar>(grammar: G, built: &super::ArenaChunks, record: RecordRef, store: &TriviaStore<G::Trivia>, ctx: &RenderContext<'_>, w: &mut dyn RenderSink) -> RenderResult {
     let root = root_at::<G>(built, record.at, ChangedEdges::default())?;
     if root.cell != (Cell::Child { kind: record.kind, at: record.at, changed: ChangedEdges::default() }) {
         return Err(RenderError::Record(ArenaError::Malformed { what: "trivia entry kind", word: u32::from(record.kind.0) }));
@@ -298,14 +298,14 @@ pub fn render_entry_at<G: RecordGrammar>(grammar: G, built: &super::BuiltChunks,
 ///
 /// `RenderError::Record` for an address naming no record, else what the
 /// record's render refuses.
-pub fn render_arena_at<G: RecordGrammar>(grammar: G, built: &super::BuiltChunks, at: Address, store: &TriviaStore<G::Trivia>, ctx: &RenderContext<'_>, w: &mut dyn RenderSink) -> RenderResult {
+pub fn render_arena_at<G: RecordGrammar>(grammar: G, built: &super::ArenaChunks, at: Address, store: &TriviaStore<G::Trivia>, ctx: &RenderContext<'_>, w: &mut dyn RenderSink) -> RenderResult {
     G::render_entry(grammar, root_at::<G>(built, at, ChangedEdges::default())?, Some(built), built, store, ctx, w)
 }
 
 /// The record at `at` of the engine's built arena `built` as a render root
 /// whose `changed` edges have no neighbour: a record a read left names its
 /// source, and a built one is admitted.
-fn root_at<G: RecordGrammar>(built: &super::BuiltChunks, at: Address, changed: ChangedEdges) -> Result<CellAt, RenderError> {
+fn root_at<G: RecordGrammar>(built: &super::ArenaChunks, at: Address, changed: ChangedEdges) -> Result<CellAt, RenderError> {
     let kind = built.header_kind(at, G::KIND_BITS).map_err(RenderError::Record)?;
     let node = if built.read_record(at) {
         Some(crate::types::NodeId::record(at.0))

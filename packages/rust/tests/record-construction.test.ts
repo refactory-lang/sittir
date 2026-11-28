@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
-import { BuiltArena, type NativeModuleLike } from '@sittir/common/engine';
+import { Arena, type NativeModuleLike } from '@sittir/common/engine';
 import { recordOf } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 import { expectGiven } from './constructions.mts';
@@ -44,7 +44,7 @@ function readBack(value: unknown, depth = 0): unknown {
 describe('record construction', () => {
 	it('allocates record cells only under the arena backend', async () => {
 		const native = createRequire(import.meta.url)('../native/index.cjs') as Required<NativeModuleLike>;
-		const allocate = vi.spyOn(native, 'builtWords');
+		const allocate = vi.spyOn(native, 'arenaWords');
 		const engines: (typeof objects)[] = [];
 		try {
 			const objectEngine = await rust.createEngine({ nodeStorage: 'object' });
@@ -67,11 +67,11 @@ describe('record construction', () => {
 
 	it('releases built roots in one native call at the next native call, refusing each at once', async () => {
 		const native = createRequire(import.meta.url)('../native/index.cjs') as Required<NativeModuleLike>;
-		const releaseBuilt = native.releaseBuilt;
+		const arenaRelease = native.arenaRelease;
 		const batches: number[][] = [];
-		const release = vi.spyOn(native, 'releaseBuilt').mockImplementation((handle, batch) => {
+		const release = vi.spyOn(native, 'arenaRelease').mockImplementation((handle, batch) => {
 			batches.push([...batch]);
-			releaseBuilt(handle, batch);
+			arenaRelease(handle, batch);
 		});
 		try {
 			using engine = await rust.createEngine({ nodeStorage: 'arena' });
@@ -97,9 +97,9 @@ describe('record construction', () => {
 		const native = createRequire(import.meta.url)('../native/index.cjs') as Required<NativeModuleLike>;
 		const engine = new native.SittirEngine();
 		try {
-			expect(() => native.releaseBuilt(engine.handle, new Float64Array([64]))).toThrow('a release batch holds pairs, not 1 numbers');
-			expect(() => native.releaseBuilt(engine.handle, new Float64Array([64.5, 0]))).toThrow('address must be a whole number (got 64.5)');
-			expect(() => native.releaseBuilt(engine.handle, new Float64Array([64, -1]))).toThrow('held must not be negative (got -1)');
+			expect(() => native.arenaRelease(engine.handle, new Float64Array([64]))).toThrow('a release batch holds pairs, not 1 numbers');
+			expect(() => native.arenaRelease(engine.handle, new Float64Array([64.5, 0]))).toThrow('address must be a whole number (got 64.5)');
+			expect(() => native.arenaRelease(engine.handle, new Float64Array([64, -1]))).toThrow('held must not be negative (got -1)');
 		} finally {
 			engine.dispose();
 		}
@@ -186,7 +186,7 @@ describe('record construction', () => {
 	it("resolves the record of a rebuild's source once in the rebuild, beside the two the setter's copy resolves", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) }) as unknown as Built;
-		const live = vi.spyOn(BuiltArena.prototype, 'liveAt');
+		const live = vi.spyOn(Arena.prototype, 'liveAt');
 		try {
 			const renamed = (fn.$with as { name(value: unknown): Built }).name(b.identifier('g'));
 			expect(live.mock.calls.filter(([node]) => node === fn)).toHaveLength(3);
@@ -199,7 +199,7 @@ describe('record construction', () => {
 	it("asks whether a read made a rebuild's source 12 times, finding where the source sits once in the rebuild and once where it reads the source's sides", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) }) as unknown as Built & { readonly $at: number };
-		const reads = vi.spyOn(BuiltArena.prototype, 'reads');
+		const reads = vi.spyOn(Arena.prototype, 'reads');
 		try {
 			const renamed = (fn.$with as { name(value: unknown): Built }).name(b.identifier('g'));
 			expect(reads.mock.calls.filter(([at]) => at === fn.$at)).toHaveLength(12);

@@ -8,10 +8,10 @@ import { Source } from './source.ts';
 import { isNodeValue } from './utils.ts';
 import { isCoordinate } from './read.ts';
 import { sourceOf } from './source-stamp.ts';
-import { isBuiltNode } from './built-arena.ts';
+import { isArenaNode } from './built-arena.ts';
 
 export function verifyStructure(value: unknown, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
-	if (typeof value === 'object' && value !== null && !seen.has(value) && !isBuiltNode(value)) verifyNode(value as Record<string, unknown>, table, membership, seen);
+	if (typeof value === 'object' && value !== null && !seen.has(value) && !isArenaNode(value)) verifyNode(value as Record<string, unknown>, table, membership, seen);
 }
 
 function verifyNode(node: Record<string, unknown>, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {

@@ -1,4 +1,4 @@
-import type { BuiltArena } from './built-arena.ts';
+import type { Arena } from './built-arena.ts';
 import type {
 	AnyUntypedNode,
 	EngineIdentity,
@@ -24,7 +24,7 @@ export interface LiveEngine extends EngineIdentity {
 export interface EngineHandle {
 	current: LiveEngine | EngineIdentity;
 	/** The arena an engine's record builders write into. */
-	builtArena?: BuiltArena;
+	arena?: Arena;
 	/** The record builder module the engine's builders dispatch to; without one they build objects. */
 	records?: object;
 	readonly settle: <T>(node: T) => T;
@@ -91,7 +91,7 @@ function admitChild(current: EngineIdentity, own: object | undefined, kind: stri
 export function admitSlot<T>(handle: EngineHandle | undefined, kind: string, slot: string, value: T): T {
 	if (handle === undefined) return value;
 	const current = handle.current;
-	const own = handle.builtArena?.tree;
+	const own = handle.arena?.tree;
 	if (!Array.isArray(value)) admitChild(current, own, kind, slot, value);
 	else for (const child of value) admitChild(current, own, kind, slot, child);
 	return value;
@@ -130,14 +130,14 @@ export function recordBuilders<T extends object>(): T | undefined {
  *
  * @throws When no engine with record construction is in scope.
  */
-export function builtArenaOf(handle: EngineHandle | undefined): BuiltArena {
-	const arena = handle?.builtArena;
+export function engineArenaOf(handle: EngineHandle | undefined): Arena {
+	const arena = handle?.arena;
 	if (arena === undefined) throw new Error('a record builder runs only in an engine that builds records');
 	return arena;
 }
 
-export function treeBuiltArena(tree: object): BuiltArena | undefined {
-	return treeHandles.get(tree)?.builtArena;
+export function treeArena(tree: object): Arena | undefined {
+	return treeHandles.get(tree)?.arena;
 }
 
 export function isLive(current: EngineHandle['current']): current is LiveEngine {

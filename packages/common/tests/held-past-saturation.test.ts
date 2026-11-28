@@ -15,8 +15,8 @@ function recording() {
 			parse = () => '';
 			dispose = () => {};
 		},
-		builtBump: call('builtBump'),
-		renderBuilt: call('renderBuilt')
+		arenaBump: call('arenaBump'),
+		arenaRender: call('arenaRender')
 	} as unknown as NativeModuleLike;
 	return { calls, engine: nativeEngineOf(native) };
 }
@@ -27,27 +27,27 @@ describe('holds past a saturated count', () => {
 		for (let held = 0; held < 500; held++) engine.holdSaturated!(64);
 		engine.holdSaturated!(96);
 		expect(calls).toEqual([]);
-		engine.renderBuilt!({}, 64, false, false);
+		engine.arenaRender!({}, 64, false, false);
 		expect(calls).toEqual([
-			['builtBump', 64, 500],
-			['builtBump', 96, 1],
-			['renderBuilt', {}, 64, false, false]
+			['arenaBump', 64, 500],
+			['arenaBump', 96, 1],
+			['arenaRender', {}, 64, false, false]
 		]);
 	});
 
 	it('are told once', () => {
 		const { calls, engine } = recording();
 		engine.holdSaturated!(64);
-		engine.renderBuilt!({}, 64, false, false);
-		engine.renderBuilt!({}, 64, false, false);
-		expect(calls.filter(([name]) => name === 'builtBump')).toEqual([['builtBump', 64, 1]]);
+		engine.arenaRender!({}, 64, false, false);
+		engine.arenaRender!({}, 64, false, false);
+		expect(calls.filter(([name]) => name === 'arenaBump')).toEqual([['arenaBump', 64, 1]]);
 	});
 
 	it('are told before a render reads them', () => {
 		const { calls, engine } = recording();
 		engine.holdSaturated!(64);
-		engine.renderBuilt!({}, 64, false, false);
-		expect(calls.map(([name]) => name)).toEqual(['builtBump', 'renderBuilt']);
+		engine.arenaRender!({}, 64, false, false);
+		expect(calls.map(([name]) => name)).toEqual(['arenaBump', 'arenaRender']);
 	});
 
 	it('go with a disposed engine', () => {

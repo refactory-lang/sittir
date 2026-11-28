@@ -2,7 +2,7 @@
 // on its object and at every site that holds it. Each case renders as it does
 // on object construction.
 import { describe, expect, it } from 'vitest';
-import { builtRefOf } from '../../common/src/built-ref.ts';
+import { arenaRefOf } from '../../common/src/built-ref.ts';
 import rust from '../src/index.ts';
 import { constructions, expectGiven, objects, records, type Engine } from './constructions.mts';
 
@@ -69,12 +69,12 @@ function writtenAfterWith(rs: Engine): string {
 describe('a built leaf holds no storage', () => {
 	it('is appended as no record, and its holder reads back the leaf its builder was given', () => {
 		const b = records.build;
-		const arena = builtRefOf(b.identifier('anchor'))!.arena;
+		const arena = arenaRefOf(b.identifier('anchor'))!.arena;
 		const written = () => arena.chunks().words.reduce((words, chunk) => words + chunk.length, 0);
 		const before = written();
 		const name = b.identifier('f');
 		expect(written()).toBe(before);
-		expect(builtRefOf(name)!.at).toBeUndefined();
+		expect(arenaRefOf(name)!.at).toBeUndefined();
 		const fn = b.functionItem({ name, parameters: b.parameters(), body: b.block() });
 		expectGiven(fn.name(), name);
 	});

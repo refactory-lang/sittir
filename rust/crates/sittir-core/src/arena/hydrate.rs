@@ -218,7 +218,7 @@ pub trait HydrateInto: RecordSpace {
     fn names_source(&mut self);
 
     /// The side record at `at` is the read's own: its spans and entry
-    /// starts, which its source names (`BuiltChunks::name_source_side`).
+    /// starts, which its source names (`ArenaChunks::name_source_side`).
     fn keeps_source_side(&mut self, at: Address);
 
     /// The record at `at`, which lay inside a unit, is named by no run.

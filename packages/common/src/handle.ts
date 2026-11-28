@@ -53,7 +53,7 @@ export interface Held {
 export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$entry', '$site']);
 
 export function handleDispose(this: { readonly $tree: TreeHandle; readonly $at?: number }): void {
-	this.$tree.built?.releaseHandle(this);
+	this.$tree.arena?.releaseHandle(this);
 }
 
 export function releaseNothing(): void {}
@@ -71,5 +71,5 @@ export function isLeafHandle(value: unknown): value is LeafHandle {
 }
 
 export function isParsedPosition(value: unknown): value is RecordPosition {
-	return isRecordPosition(value) && (value.$tree.built === undefined || value.$tree.built.reads(value.$at));
+	return isRecordPosition(value) && (value.$tree.arena === undefined || value.$tree.arena.reads(value.$at));
 }

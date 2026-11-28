@@ -42,8 +42,8 @@ export function register(tree: TreeHandle, index: number, role: Role, wrapper: o
 export function wrapRegistered<T>(value: object, tree: TreeHandle, wrap: (value: object, tree: TreeHandle) => T, role: Role = 'node'): T {
 	const at = coordinateOf(value);
 	const named = at !== undefined && '$node' in at;
-	if (at === undefined || (named ? tree.built === undefined : decodeTree(at.$treeHandle) !== tree.id)) return wrap(value, tree);
-	const index = coordinateIndex(at, tree.built?.format.nodeId);
+	if (at === undefined || (named ? tree.arena === undefined : decodeTree(at.$treeHandle) !== tree.id)) return wrap(value, tree);
+	const index = coordinateIndex(at, tree.arena?.format.nodeId);
 	const known = registered(tree, index, role);
 	if (known !== undefined) return known as T;
 	const wrapper = wrap(value, tree);

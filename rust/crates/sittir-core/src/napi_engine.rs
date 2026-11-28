@@ -414,7 +414,7 @@ macro_rules! napi_engine {
             }
 
             /// Release the engine: it frees its built arena's chunks and
-            /// detaches every buffer over them (`builtWords`, `builtBytes`),
+            /// detaches every buffer over them (`arenaWords`, `arenaBytes`),
             /// so a record they hold no longer renders as a trivia entry. The
             /// trees it parsed stay in the addon's table, since they belong to
             /// whoever still names them.
@@ -831,7 +831,7 @@ macro_rules! napi_engine {
             /// (`count::SATURATED`).
             #[::napi_derive::napi]
             pub const COUNT_SATURATED: u32 = $crate::arena::count::SATURATED as u32;
-            /// The tags `releaseBuilt` reads (`count::held`): a record, a
+            /// The tags `arenaRelease` reads (`count::held`): a record, a
             /// run, a side record, a leaf entry, a read's list of replaced
             /// ranges.
             #[::napi_derive::napi]
@@ -845,7 +845,7 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const HELD_REPLACED: u32 = $crate::arena::count::held::REPLACED;
             /// Set beside a tag in a release batch: the caller already
-            /// dropped the entry's count to zero (`releaseBuilt`).
+            /// dropped the entry's count to zero (`arenaRelease`).
             #[::napi_derive::napi]
             pub const HELD_DROPPED: u32 = $crate::arena::count::held::DROPPED;
             /// The bits of a packed record address or string offset below its
@@ -964,7 +964,7 @@ macro_rules! napi_engine {
             /// admit, a `source` no read wrote, and a record whose render
             /// refuses.
             #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options?: object | undefined | null", ts_return_type = "string")]
-            pub fn render_built(engine: &::napi::bindgen_prelude::External<EngineCell>, owner: &::napi::bindgen_prelude::External<EngineCell>, address: f64, leading: bool, trailing: bool, options: Option<$options>) -> ::napi::Result<$crate::boundary::RenderedText> {
+            pub fn arena_render(engine: &::napi::bindgen_prelude::External<EngineCell>, owner: &::napi::bindgen_prelude::External<EngineCell>, address: f64, leading: bool, trailing: bool, options: Option<$options>) -> ::napi::Result<$crate::boundary::RenderedText> {
                 let engine = engine_of(engine)?;
                 let owner = engine_of(owner)?;
                 let at = $crate::arena::Address($crate::napi_engine::checked_whole(address, "address")?);
@@ -1128,7 +1128,7 @@ macro_rules! napi_engine {
             /// no copy: for a chunk of its records, `data`, a `Uint32Array`
             /// over every word of it; for a chunk of its sources, `bytes`, a
             /// `Uint8Array` over every byte of it; and `meta`, a `Uint8Array`
-            /// over its meta, as `builtWords` answers a chunk. Null for a
+            /// over its meta, as `arenaWords` answers a chunk. Null for a
             /// chunk no read wrote. A chunk's memory never moves while the
             /// chunk lives, so a view taken once stays good and shows every
             /// later write: the entries a later read appends past an earlier
@@ -1177,12 +1177,12 @@ macro_rules! napi_engine {
                 .to_string())
             }
 
-            /// `render_built`'s text written to `path` (`save_rendered`),
+            /// `arena_render`'s text written to `path` (`save_rendered`),
             /// answering whether it wrote.
             #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null")]
             #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
-            pub fn render_built_to_file(engine: &::napi::bindgen_prelude::External<EngineCell>, owner: &::napi::bindgen_prelude::External<EngineCell>, address: f64, leading: bool, trailing: bool, path: String, create: bool, options: Option<$options>) -> ::napi::Result<bool> {
-                let rendered = render_built(engine, owner, address, leading, trailing, options)?;
+            pub fn arena_render_to_file(engine: &::napi::bindgen_prelude::External<EngineCell>, owner: &::napi::bindgen_prelude::External<EngineCell>, address: f64, leading: bool, trailing: bool, path: String, create: bool, options: Option<$options>) -> ::napi::Result<bool> {
+                let rendered = arena_render(engine, owner, address, leading, trailing, options)?;
                 $crate::napi_engine::save_rendered(&path, &rendered.0, create)
             }
 
@@ -1259,7 +1259,7 @@ macro_rules! napi_engine {
             /// chunk, an engine already disposed, and a runtime that does
             /// not allow external array buffers.
             #[::napi_derive::napi(ts_return_type = "{ chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }")]
-            pub fn built_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, length: f64) -> ::napi::Result<$crate::napi_engine::Made> {
+            pub fn arena_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, length: f64) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 let length: u32 = $crate::napi_engine::checked_whole(length, "length")?;
                 $crate::napi_engine::built_chunk(&env, engine.written(), false, length)
@@ -1268,11 +1268,11 @@ macro_rules! napi_engine {
             /// The chunk of the built arena's strings that builders append
             /// text to, with at least `least` bytes past those written into
             /// it: the open one while it has the room, else a new one
-            /// native sizes. Answered as `builtWords` answers a chunk of
+            /// native sizes. Answered as `arenaWords` answers a chunk of
             /// words, its `data` a `Uint8Array`; its meta holds the cell
             /// count, then the bytes written, where the next entry goes.
             #[::napi_derive::napi(ts_return_type = "{ chunk: number; data: Uint8Array; meta: Uint8Array; freed: number[] }")]
-            pub fn built_bytes(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, least: f64) -> ::napi::Result<$crate::napi_engine::Made> {
+            pub fn arena_bytes(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, least: f64) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 let least: u32 = $crate::napi_engine::checked_whole(least, "least")?;
                 $crate::napi_engine::built_chunk(&env, engine.written(), true, least)
@@ -1282,7 +1282,7 @@ macro_rules! napi_engine {
             /// whose count saturated. Refuses an address no entry starts at
             /// and a count that has not saturated.
             #[::napi_derive::napi]
-            pub fn built_bump(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, address: f64, more: f64) -> ::napi::Result<()> {
+            pub fn arena_bump(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, address: f64, more: f64) -> ::napi::Result<()> {
                 let engine = engine_of(engine)?;
                 let address = $crate::arena::Address($crate::napi_engine::checked_whole(address, "address")?);
                 let more = $crate::napi_engine::checked_whole(more, "count")?;
@@ -1302,7 +1302,7 @@ macro_rules! napi_engine {
             /// every entry and refuses with the first of a count below zero,
             /// an address no entry starts at, and an engine already disposed.
             #[::napi_derive::napi]
-            pub fn release_built(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, batch: ::napi::bindgen_prelude::Float64Array) -> ::napi::Result<()> {
+            pub fn arena_release(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, batch: ::napi::bindgen_prelude::Float64Array) -> ::napi::Result<()> {
                 let engine = engine_of(engine)?;
                 let entries = $crate::napi_engine::released_entries(&batch)?;
                 let released = engine.written().release_batch(entries).map_err(|e| ::napi::Error::from_reason(e.to_string()));
@@ -1314,7 +1314,7 @@ macro_rules! napi_engine {
             /// The bytes the built arena's chunks take, and of them the
             /// bytes their counts take: `{ chunks, counts }`. A diagnostic.
             #[::napi_derive::napi(ts_return_type = "{ chunks: number; counts: number; live: number }")]
-            pub fn built_memory(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env) -> ::napi::Result<$crate::napi_engine::Made> {
+            pub fn arena_memory(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 $crate::napi_engine::built_memory(&env, engine.written())
             }
@@ -1831,7 +1831,7 @@ impl napi::bindgen_prelude::TypeName for Made {
 
 /// A chunk of the built arena `store` holds: when `bytes`, the string chunk
 /// builders append text to with at least `length` bytes of room
-/// (`BuiltChunks::open_strings`), else a new chunk of `length` words.
+/// (`ArenaChunks::open_strings`), else a new chunk of `length` words.
 /// Answers `{ chunk, data, meta, freed, sealed }`: its number, the typed
 /// arrays over it and its meta, held weakly in the store's buffers and
 /// reported to V8, the chunks freed since JavaScript was last told, and the
@@ -1839,7 +1839,7 @@ impl napi::bindgen_prelude::TypeName for Made {
 ///
 /// # Errors
 ///
-/// What `BuiltChunks` refuses, and what `Buffers::view` does.
+/// What `ArenaChunks` refuses, and what `Buffers::view` does.
 #[cfg(feature = "arena")]
 pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, bytes: bool, length: u32) -> napi::Result<Made> {
     use napi::JsValue;
@@ -1983,7 +1983,7 @@ pub fn released_entries(batch: &[f64]) -> napi::Result<Vec<(crate::arena::count:
 }
 
 /// Detaches every buffer over the built arena `store` holds, then frees its
-/// chunks (`BuiltChunks::release_all`).
+/// chunks (`ArenaChunks::release_all`).
 ///
 /// # Errors
 ///
@@ -2007,7 +2007,7 @@ pub fn release_built<T>(_env: &napi::Env, _store: &crate::trivia_store::TriviaSt
 
 /// The table one call renders through: every lookup is the live `trees`',
 /// and a trivia entry's built record renders from the arena its store holds
-/// (`BuiltChunks`), with this table as its context's, so the entries inside
+/// (`ArenaChunks`), with this table as its context's, so the entries inside
 /// it render here too.
 #[cfg(feature = "arena")]
 struct ArenaSources<'a, 't, G: crate::engine::EngineGrammar> {
@@ -2108,7 +2108,7 @@ where
         self.trees.is_source_root(at)
     }
 
-    fn render_record_entry(&self, record: crate::trivia::BuiltEntry, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         use crate::render::RenderError;
         admit_entry::<G>(record.kind).map_err(RenderError::Record)?;
         let store = held

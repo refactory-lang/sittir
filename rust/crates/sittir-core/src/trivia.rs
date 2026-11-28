@@ -62,13 +62,13 @@ impl<T> TriviaEntry<T> {
 /// side write was given as an entry.
 #[cfg(feature = "arena")]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct BuiltEntry {
+pub struct RecordRef {
     pub kind: KindId,
     pub at: crate::arena::Address,
 }
 
 #[cfg(feature = "arena")]
-impl HeapBytes for BuiltEntry {
+impl HeapBytes for RecordRef {
     fn heap_bytes(&self) -> usize {
         let Self { kind: _, at: _ } = self;
         0
@@ -80,7 +80,7 @@ impl HeapBytes for BuiltEntry {
 #[cfg(feature = "arena")]
 #[derive(Debug, Clone, PartialEq)]
 pub struct RecordEntry<T> {
-    pub record: BuiltEntry,
+    pub record: RecordRef,
     pub store: Option<crate::trivia_store::TriviaStore<T>>,
     /// Set on a record a read left whose node renders as its source bytes.
     pub as_source: Option<SourceEntry>,
@@ -828,7 +828,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
             if let Some(at) = unsafe { crate::boundary::property_whole::<u32>(env, napi_val, c"$record", "TriviaEntry")? } {
                 // SAFETY: `napi_val` is a live object in `env`.
                 let kind = unsafe { crate::boundary::required(env, napi_val, c"$type", "TriviaEntry")? };
-                return Ok(Self::Record(RecordEntry { record: BuiltEntry { kind, at: crate::arena::Address(at) }, store: None, as_source: None }));
+                return Ok(Self::Record(RecordEntry { record: RecordRef { kind, at: crate::arena::Address(at) }, store: None, as_source: None }));
             }
         }
         // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
@@ -880,13 +880,13 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for TriviaE
             // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
             Self::Value(value) => unsafe { SlotValue::to_napi_value(env, value) },
             #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record: BuiltEntry { kind, at }, as_source: Some(source), .. }) => {
+            Self::Record(RecordEntry { record: RecordRef { kind, at }, as_source: Some(source), .. }) => {
                 use crate::boundary::{object_with_present, present};
                 // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
                 unsafe { object_with_present(env, &[present(env, c"$node", Some(at.0))?, present(env, c"$span", Some(source.span))?, present(env, c"$type", Some(u32::from(kind.0)))?]) }
             }
             #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record: BuiltEntry { kind, at }, .. }) => {
+            Self::Record(RecordEntry { record: RecordRef { kind, at }, .. }) => {
                 use crate::boundary::{object_with_present, present};
                 // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
                 unsafe { object_with_present(env, &[present(env, c"$type", Some(kind.0))?, present(env, c"$record", Some(at.0))?]) }

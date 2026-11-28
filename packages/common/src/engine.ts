@@ -21,9 +21,9 @@ import { coordinateIndex, coordinateOf, holdReadTree, rootEdges, toNodeData, typ
 import { mintTreeToken, registerTree, treeOf } from './tree-token.ts';
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
-import { readOwnEntries, readOwnUnits, type BuiltRecords, type ParsedRecords, type WritableWords } from './built-arena.ts';
+import { readOwnEntries, readOwnUnits, type ArenaRecords, type ParsedRecords, type WritableWords } from './built-arena.ts';
 import type { TriviaSides } from './trivia.ts';
-import { builtRefOf, handleArenaOf } from './built-ref.ts';
+import { arenaRefOf, handleArenaOf } from './built-ref.ts';
 import { nodeStorageOf } from './engine-scope.ts';
 import { leafWireSides, type NodeAddress } from './utils.ts';
 
@@ -199,15 +199,15 @@ export interface NativeEngineLike<TNode = unknown> {
 	 */
 	text(treeId: number, span: ByteSpan): string;
 	/** A new zeroed chunk of `length` words of the engine's built arena, over its native memory, its number, and its meta, where its entries' counts are kept, with the chunk it sealed and that chunk's meta, now sized for its entries. Present when the addon carries the record codec. */
-	builtWords?(length: number): { chunk: number; data: WritableWords; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } };
+	arenaWords?(length: number): { chunk: number; data: WritableWords; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } };
 	/** A new zeroed chunk of `length` bytes of the engine's built arena's strings, over its native memory, its number, and its meta, its cell count. Present when the addon carries the record codec. */
-	builtBytes?(least: number): { chunk: number; data: Uint8Array; meta: Uint8Array; freed: number[] };
+	arenaBytes?(least: number): { chunk: number; data: Uint8Array; meta: Uint8Array; freed: number[] };
 	/** `more` counts more of the built entry at `address`, whose count saturated. Present when the addon carries the record codec. */
-	builtBump?(address: number, more: number): void;
+	arenaBump?(address: number, more: number): void;
 	/** One more count of the built entry at `address`, whose count saturated, told to native before the next engine function runs. Present when the addon carries the record codec. */
 	holdSaturated?(address: number): void;
 	/** Releases a count of the entry at `address` of form `held`, a builder's or a read's, whose count the caller already dropped to zero when `held` carries the format's `dropped` tag. The releases cross to native in one call before the next engine function runs, at the end of the microtask, or when the engine is disposed, whichever comes first, and a refusal surfaces on that engine function or on dispose. Present when the addon carries the record codec. */
-	releaseBuilt?(address: number, held: number): void;
+	arenaRelease?(address: number, held: number): void;
 	/** Crosses the releases and the holds past a saturated count waiting in JavaScript to native now, as the next engine function would, throwing a refusal one of them met. Present when the addon carries the record codec. */
 	crossReleases?(): void;
 	/** Parses `source` and keeps no tree, adopting its style as the engine's options under `options.adoptStyle`: as JSON `{ root, source, errors }`, the address of the root's record in the built arena, null when its reader writes none, the address of the source's entry, and its error regions. Present when the addon carries the record codec. */
@@ -231,10 +231,10 @@ export interface NativeEngineLike<TNode = unknown> {
 	/** `isEmpty` for the node a read left in the built arena that the key `node` names. Present when the addon carries the record codec. */
 	arenaIsEmpty?(node: number): boolean;
 	/** The bytes the built arena's chunks take, and of them its counts'. Present when the addon carries the record codec. */
-	builtMemory?(): { chunks: number; counts: number; live: number };
+	arenaMemory?(): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
 	externalBuffers?(): void;
-	renderBuilt?(owner: object, address: number, leading: boolean, trailing: boolean, options?: object): string;
+	arenaRender?(owner: object, address: number, leading: boolean, trailing: boolean, options?: object): string;
 	renderBuiltLeaf?(
 		owner: object,
 		kind: number,
@@ -244,8 +244,8 @@ export interface NativeEngineLike<TNode = unknown> {
 		trailing: boolean,
 		options?: object
 	): string;
-	/** {@link renderBuilt}'s text written to `path`, answering whether it wrote. Present when the addon carries the record codec. */
-	renderBuiltToFile?(owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object): boolean;
+	/** {@link arenaRender}'s text written to `path`, answering whether it wrote. Present when the addon carries the record codec. */
+	arenaRenderToFile?(owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object): boolean;
 	/** {@link renderBuiltLeaf}'s text written to `path`, answering whether it wrote. Present when the addon carries the record codec. */
 	renderBuiltLeafToFile?(
 		owner: object,
@@ -346,13 +346,13 @@ const ENGINE_FUNCTIONS = [
 	'render',
 	'renderAt',
 	'renderToFile',
-	'renderBuilt',
-	'renderBuiltToFile',
+	'arenaRender',
+	'arenaRenderToFile',
 	'renderBuiltLeaf',
 	'renderBuiltLeafToFile',
-	'builtWords',
-	'builtBytes',
-	'builtBump',
+	'arenaWords',
+	'arenaBytes',
+	'arenaBump',
 	'parseRecords',
 	'readWords',
 	'arenaRenderAt',
@@ -363,7 +363,7 @@ const ENGINE_FUNCTIONS = [
 	'arenaSlotLayouts',
 	'arenaSlotSeparator',
 	'arenaIsEmpty',
-	'builtMemory'
+	'arenaMemory'
 ] as const satisfies readonly (keyof NativeEngineLike)[];
 
 type TreeFunction = (typeof TREE_FUNCTIONS)[number];
@@ -382,7 +382,7 @@ export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstan
 	engineStamp(): { readonly stamp: string; readonly path?: string };
 } & Pick<NativeEngineLike<TNode>, TreeFunction> & { readonly [F in EngineFunction]?: OnHandle<NonNullable<NativeEngineLike<TNode>[F]>> } & {
 	/** Releases each entry `batch` names, as pairs of its address and its form, the form carrying the format's `dropped` tag for an entry whose count the caller already dropped to zero. Every entry is released and the first refusal is thrown. Present when the addon carries the record codec. */
-	readonly releaseBuilt?: (handle: EngineHandle, batch: Float64Array) => void;
+	readonly arenaRelease?: (handle: EngineHandle, batch: Float64Array) => void;
 };
 
 /**
@@ -392,7 +392,7 @@ export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstan
 export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(native: NativeModuleLike<TNode, TEngine>, options?: { options?: object }): NativeEngineLike<TNode> {
 	const instance = new native.SittirEngine(options);
 	const { handle } = instance;
-	const { builtBump, releaseBuilt } = native;
+	const { arenaBump, arenaRelease } = native;
 	const heldPast = new Map<number, number>();
 	let releases = new Float64Array(256);
 	let released = 0;
@@ -401,12 +401,12 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 	const cross = (): void => {
 		for (const [address, more] of heldPast) {
 			heldPast.delete(address);
-			builtBump!(handle, address, more);
+			arenaBump!(handle, address, more);
 		}
 		if (released === 0) return;
 		const batch = releases.subarray(0, released);
 		released = 0;
-		releaseBuilt!(handle, batch);
+		arenaRelease!(handle, batch);
 	};
 	const crossAtTheEnd = (): void => {
 		crossing = false;
@@ -453,9 +453,9 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 				instance.dispose();
 			}
 		},
-		holdSaturated: builtBump && ((address: number) => void heldPast.set(address, (heldPast.get(address) ?? 0) + 1)),
-		releaseBuilt: releaseBuilt && release,
-		crossReleases: releaseBuilt && settled
+		holdSaturated: arenaBump && ((address: number) => void heldPast.set(address, (heldPast.get(address) ?? 0) + 1)),
+		arenaRelease: arenaRelease && release,
+		crossReleases: arenaRelease && settled
 	};
 	for (const name of TREE_FUNCTIONS) engine[name] = native[name];
 	for (const name of ENGINE_FUNCTIONS) {
@@ -557,7 +557,7 @@ export interface SittirEngine<
 	IndentChar extends string = never
 > extends RenderEngine<O, IndentChar> {
 	readonly diagnostics: NativeEngineDiagnostics<TRoot>;
-	readonly builtRecords?: BuiltRecords;
+	readonly builtRecords?: ArenaRecords;
 	writeText(path: string, text: string, create: boolean): boolean;
 }
 
@@ -679,7 +679,7 @@ export function createNativeEngine<
 			const { arenaRenderAt } = engine;
 			if (arenaRenderAt === undefined) throw new Error(ARENA_FEATURE_REFUSED);
 			const changed = rootEdges(node);
-			return arenaRenderAt.call(engine, coordinateIndex(named, treeOf(node)?.built?.format.nodeId), changed.leading, changed.trailing, options, templates);
+			return arenaRenderAt.call(engine, coordinateIndex(named, treeOf(node)?.arena?.format.nodeId), changed.leading, changed.trailing, options, templates);
 		}
 
 		function renderTemplates(node: AnyUntypedNode): string {
@@ -693,11 +693,11 @@ export function createNativeEngine<
 		function renderNativeNode(node: AnyUntypedNode | number, opts?: RenderOptions<O>): Rendered {
 			const perCall = opts?.options;
 			const holdsTrees = (): unknown => node;
-			const built = typeof node === 'number' ? undefined : builtRefOf(node);
+			const built = typeof node === 'number' ? undefined : arenaRefOf(node);
 			if (built !== undefined) {
 				const changed = rootEdges(node as object);
-				const { renderBuilt, renderBuiltLeaf, renderBuiltToFile, renderBuiltLeafToFile } = engine;
-				if (renderBuilt === undefined || renderBuiltLeaf === undefined || renderBuiltToFile === undefined || renderBuiltLeafToFile === undefined)
+				const { arenaRender, renderBuiltLeaf, arenaRenderToFile, renderBuiltLeafToFile } = engine;
+				if (arenaRender === undefined || renderBuiltLeaf === undefined || arenaRenderToFile === undefined || renderBuiltLeafToFile === undefined)
 					throw new Error(ARENA_FEATURE_REFUSED);
 				const at = built.at;
 				if (at !== undefined) {
@@ -706,10 +706,10 @@ export function createNativeEngine<
 						built.arena.settle();
 						return at;
 					};
-					const text = (): string => renderBuilt.call(engine, built.arena.owner, settled(), changed.leading, changed.trailing, perCall);
+					const text = (): string => arenaRender.call(engine, built.arena.owner, settled(), changed.leading, changed.trailing, perCall);
 					return createRenderHandle(
 						text,
-						(path, create) => renderBuiltToFile.call(engine, built.arena.owner, settled(), changed.leading, changed.trailing, path, create, perCall),
+						(path, create) => arenaRenderToFile.call(engine, built.arena.owner, settled(), changed.leading, changed.trailing, path, create, perCall),
 						writeText
 					);
 				}
@@ -742,7 +742,7 @@ export function createNativeEngine<
 
 		return {
 			engine: {
-				builtRecords: cellFormat === undefined ? undefined : builtRecordsOf(engine, cellFormat, kindView),
+				builtRecords: cellFormat === undefined ? undefined : arenaRecordsOf(engine, cellFormat, kindView),
 				render(node, opts) {
 					return renderNativeNode(node, opts);
 				},
@@ -750,7 +750,7 @@ export function createNativeEngine<
 				writeText,
 
 				release(node) {
-					const read = treeOf(node)?.built;
+					const read = treeOf(node)?.arena;
 					const arena = handleArenaOf(node) ?? (read?.holdsRootWithoutView(node) ? read : undefined);
 					if (arena === undefined) return;
 					if (arena.owner !== engine.handle) throw new Error('an engine releases only the nodes its own builders returned');
@@ -763,7 +763,7 @@ export function createNativeEngine<
 
 				diagnostics: {
 					buildProfile: engine.buildProfile,
-					builtMemory: () => (cellFormat === undefined ? undefined : engine.builtMemory?.()),
+					builtMemory: () => (cellFormat === undefined ? undefined : engine.arenaMemory?.()),
 					renderTemplates,
 					parseTree,
 					parseAndRead(source: string, parseOptions?: ParseOptions) {
@@ -797,20 +797,20 @@ function queryOver(descendants: NativeEngineLike['descendants'], planHolds: Nati
 	};
 }
 
-const nativeRecords = new WeakMap<object, BuiltRecords>();
+const nativeRecords = new WeakMap<object, ArenaRecords>();
 
-export function nativeBuiltRecords(native: object): BuiltRecords | undefined {
+export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 	return nativeRecords.get(native);
 }
 
-function builtRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): BuiltRecords {
-	const { builtWords, builtBytes, holdSaturated, releaseBuilt, crossReleases, parseRecords, readWords, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
+function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
+	const { arenaWords, arenaBytes, holdSaturated, arenaRelease, crossReleases, parseRecords, readWords, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
 	if (
 		holdSaturated === undefined ||
-		releaseBuilt === undefined ||
+		arenaRelease === undefined ||
 		crossReleases === undefined ||
-		builtWords === undefined ||
-		builtBytes === undefined ||
+		arenaWords === undefined ||
+		arenaBytes === undefined ||
 		parseRecords === undefined ||
 		readWords === undefined ||
 		arenaDescendants === undefined ||
@@ -826,10 +826,10 @@ function builtRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		format,
 		owner: engine.handle,
 		kinds,
-		words: (length) => builtWords.call(engine, length),
-		bytes: (least) => builtBytes.call(engine, least),
+		words: (length) => arenaWords.call(engine, length),
+		bytes: (least) => arenaBytes.call(engine, least),
 		bump: (at) => holdSaturated.call(engine, at),
-		release: (at, held) => releaseBuilt.call(engine, at, held),
+		release: (at, held) => arenaRelease.call(engine, at, held),
 		cross: () => crossReleases.call(engine),
 		read: (chunk) => readWords.call(engine, chunk) ?? undefined,
 		parse: (source, options) => JSON.parse(parseRecords.call(engine, source, options)) as ParsedRecords,

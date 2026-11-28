@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { decodeBuiltCell, wordOf } from '@sittir/common/engine';
-import { builtRefOf } from '../../common/src/built-ref.ts';
+import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { decodeListCell, decodeSideRows, headerGapKinds } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
 
@@ -26,7 +26,7 @@ describe("a built record's side written in JavaScript, as the shared fixture the
 	it.each(fixture.cases.map((entry) => [entry.name, entry] as const))('%s', async (_, entry) => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const record = rs.build.expressionStatement(rs.build.identifier('a'));
-		const { arena, at } = builtRefOf(record)! as { arena: any; at: number };
+		const { arena, at } = arenaRefOf(record)! as { arena: any; at: number };
 		const { format } = arena;
 		const newline = format.layout.gapKinds[NEWLINE_CODE];
 		const start = wordOf(at, format);

@@ -17,7 +17,7 @@ export {
 } from './native-binding.ts';
 export { addressOf, cellFormatOf, chunkOf, decodeListCell, decodeParsedCell, decodeSideDelimiter, decodeSideRow, decodeSideSource, isTagged, wordOf } from './record-cell.ts';
 export type { CellFormat, CellForms, RecordCell, RecordCodecConstants, RecordListCell, SideField, SideRow } from './record-cell.ts';
-export { BuiltArena, builtCell, decodeBuiltCell, unitCell } from './built-arena.ts';
+export { Arena, builtCell, decodeBuiltCell, unitCell } from './built-arena.ts';
 export type { HostPlatform, NativeBindingSpec } from './native-binding.ts';
 export type {
 	BackerParity,

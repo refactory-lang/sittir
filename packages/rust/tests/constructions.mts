@@ -2,7 +2,7 @@
 import { expect } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { coordinateOf, recordOf } from '@sittir/common/utils';
-import { builtRefOf } from '../../common/src/built-ref.ts';
+import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { carryTree } from '../../common/src/tree-token.ts';
 import rust from '../src/index.ts';
 
@@ -21,7 +21,7 @@ type Read = { readonly $type: number; $text?(): string };
 // handle of the given record, or for a leaf, which has no record, a leaf of
 // the given kind and text.
 export function expectGiven(read: unknown, given: object): void {
-	if (builtRefOf(given) === undefined) {
+	if (arenaRefOf(given) === undefined) {
 		expect(read).toBe(given);
 		return;
 	}

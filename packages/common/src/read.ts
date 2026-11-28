@@ -1,4 +1,4 @@
-import type { BuiltArena } from './built-arena.ts';
+import type { Arena } from './built-arena.ts';
 import type { CellFormat, CellSite } from './record-cell.ts';
 import type { ByteSpan, ErrorRegion, NodeCoordinate, SlotLayoutWire, UnitSidesWire, WireNode } from '@sittir/types';
 import type { TreeQuery } from './query.ts';
@@ -34,8 +34,8 @@ export interface TreeHandle {
 	slotSeparator?(index: number): number | undefined;
 	/** Whether the node at descendant `index` is empty: no child of it has width. */
 	isEmpty?(index: number): boolean;
-	/** The built arena whose records this handle's views read, for the handle a built arena reads through (`BuiltArena.tree`). */
-	built?: BuiltArena;
+	/** The built arena whose records this handle's views read, for the handle a built arena reads through (`Arena.tree`). */
+	arena?: Arena;
 	token?: TreeToken;
 }
 
@@ -82,7 +82,7 @@ export function isCoordinate(value: unknown): value is NodeCoordinate {
  */
 export function readNode(tree: TreeHandle, coordinate: NodeCoordinate, depth?: number): unknown {
 	const named = coordinate as unknown as { readonly $node?: number; readonly $site?: CellSite; readonly $span: NodeCoordinate['$span']; readonly $type: number };
-	if (named.$node !== undefined && tree.built !== undefined) return tree.built.named({ ...named, $node: named.$node });
+	if (named.$node !== undefined && tree.arena !== undefined) return tree.arena.named({ ...named, $node: named.$node });
 	if (tree.read === undefined) throw new Error('readNode: this tree has no native read');
 	const owner = decodeTree(coordinate.$treeHandle);
 	if (owner !== tree.id) throw new Error(`readNode: the coordinate names another tree (${owner}), not this one (${String(tree.id)})`);

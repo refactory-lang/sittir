@@ -7,7 +7,7 @@ use std::alloc::{GlobalAlloc, Layout, System};
 use std::fmt::Write;
 
 use sittir_core::arena::side::{run_entries_decoded, RunEntry, SideRecord};
-use sittir_core::arena::{coordinate_cell, prepare_root, Address, ArenaError, ArenaRead, BuiltChunks, BuiltWriter, Cell, CellAt, ListCell, RecordCells, RecordShape, RecordSink};
+use sittir_core::arena::{coordinate_cell, prepare_root, Address, ArenaError, ArenaRead, ArenaChunks, BuiltWriter, Cell, CellAt, ListCell, RecordCells, RecordShape, RecordSink};
 use sittir_core::engine::{Engine, EngineGrammar, ReadSources, SourceRecords};
 use sittir_core::prepare::RenderContext;
 use sittir_core::render::ThroughTemplates;
@@ -291,7 +291,7 @@ fn a_calls_records_read_the_engines_options_through_a_borrow() {
 type RustNode = sittir_rust::render::AnyNode;
 type RustStore = sittir_core::trivia_store::TriviaStore<<sittir_rust::RustGrammar as EngineGrammar>::Trivia>;
 
-fn shape_of(built: &BuiltChunks, at: Address) -> RecordShape {
+fn shape_of(built: &ArenaChunks, at: Address) -> RecordShape {
     <RustNode as RecordCells>::shape(built.header_kind(at, sittir_rust::RustGrammar::KIND_BITS).expect("a kind")).expect("a shape")
 }
 
@@ -303,7 +303,7 @@ fn coordinate(kind: KindId, span: Span, name: NodeId) -> NodeCoordinate {
 
 /// The parsed node `value`, item `item` of the cell `word` of the record at
 /// `holder`, as a built record links it.
-fn held(built: &BuiltChunks, holder: Address, word: u32, item: u32, value: Cell) -> NodeCoordinate {
+fn held(built: &ArenaChunks, holder: Address, word: u32, item: u32, value: Cell) -> NodeCoordinate {
     match value {
         Cell::ParsedLeaf { kind, span, .. } => coordinate(kind, span, NodeId::leaf(holder.0, word, item)),
         Cell::Child { kind, at, .. } => {
@@ -314,14 +314,14 @@ fn held(built: &BuiltChunks, holder: Address, word: u32, item: u32, value: Cell)
     }
 }
 
-fn linked(chunks: &mut BuiltChunks, store: &RustStore, coordinate: &NodeCoordinate) -> u32 {
+fn linked(chunks: &mut ArenaChunks, store: &RustStore, coordinate: &NodeCoordinate) -> u32 {
     let mut unlinked = |_: &NodeCoordinate| Err(ArenaError::Unwritable("a node no link names"));
     coordinate_cell(&mut RecordSink::built(chunks, store, &mut unlinked), coordinate).expect("a link").0
 }
 
 /// A built record of the kind of the parsed record at `at`, linking what
 /// each of its single cells holds, its list cells replaced by `list`.
-fn rebuilt_record(chunks: &mut BuiltChunks, store: &RustStore, at: Address, list: Option<&[u32]>) -> Address {
+fn rebuilt_record(chunks: &mut ArenaChunks, store: &RustStore, at: Address, list: Option<&[u32]>) -> Address {
     let shape = shape_of(chunks, at);
     let mut words = vec![0; shape.built_words as usize];
     let kind = chunks_kind(chunks, at);
@@ -342,13 +342,13 @@ fn rebuilt_record(chunks: &mut BuiltChunks, store: &RustStore, at: Address, list
     BuiltWriter::new(chunks).record(&words, true).expect("a built record")
 }
 
-fn chunks_kind(built: &BuiltChunks, at: Address) -> KindId {
+fn chunks_kind(built: &ArenaChunks, at: Address) -> KindId {
     built.header_kind(at, sittir_rust::RustGrammar::KIND_BITS).expect("a kind")
 }
 
 /// The parsed records under `root` whose list holds `items` items, in
 /// document order, each with those items.
-fn lists_of(built: &BuiltChunks, root: Address, items: usize) -> Vec<(Address, Vec<Cell>)> {
+fn lists_of(built: &ArenaChunks, root: Address, items: usize) -> Vec<(Address, Vec<Cell>)> {
     let (mut pending, mut lists) = (vec![root], Vec::new());
     while let Some(at) = pending.pop() {
         let side = SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
@@ -402,7 +402,7 @@ fn rebuilding(shape: Rebuilt, items: usize) -> (Engine<sittir_rust::RustGrammar>
         let lists = lists_of(&chunks, root, items);
         let (first, first_items) = lists.first().expect("a list").clone();
         let list_word = shape_of(&chunks, first).cells.iter().find(|cell| cell.run.is_some()).expect("a list cell").word;
-        let link = |chunks: &mut BuiltChunks, holder: Address, item: usize, value: Cell| {
+        let link = |chunks: &mut ArenaChunks, holder: Address, item: usize, value: Cell| {
             let coordinate = held(chunks, holder, list_word, u32::try_from(item).expect("an item"), value);
             linked(chunks, &store, &coordinate)
         };

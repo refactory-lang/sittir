@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { builtRefOf } from '../../common/src/built-ref.ts';
+import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { indexOf } from '../../common/src/node-data.ts';
 import { writeTrivia, writeUnitSides } from '../../common/src/utils.ts';
 import python from '../../python/src/index.ts';
@@ -71,10 +71,10 @@ describe('a side write on a parsed node, in arena storage', () => {
 		const comment = rs.build.lineComment(' new');
 		called.length = 0;
 		writeTrivia(node, { leading: [comment], trailing: [] });
-		expect(called.filter((name) => name !== 'readWords' && name !== 'releaseBuilt')).toEqual([]);
+		expect(called.filter((name) => name !== 'readWords' && name !== 'arenaRelease')).toEqual([]);
 		called.length = 0;
 		writeUnitSides(root, [{ slot: '_statements', item: 1, trailing: [comment] }]);
-		expect(called.filter((name) => name !== 'readWords' && name !== 'releaseBuilt')).toEqual(['readUnitSpan']);
+		expect(called.filter((name) => name !== 'readWords' && name !== 'arenaRelease')).toEqual(['readUnitSpan']);
 		expect(String(root.$render())).toBe('fn f() {\n    // new\n    a;\n}\n/* c */ ; // new\n');
 	});
 
@@ -83,7 +83,7 @@ describe('a side write on a parsed node, in arena storage', () => {
 		const root = ts.parse('x([/* A */ a, /* B */ b]);\n');
 		const array = root.$query().$descendants.ofType(typescript.kinds.Array).at(0);
 		expect(() => array.$trivia.inner(ts.build.comment('/* c */'))).toThrow('trivia: array is not empty; attach to a child with leading/trailing');
-		const { arena } = builtRefOf(root)!;
+		const { arena } = arenaRefOf(root)!;
 		expect(() => arena.writeSide(indexOf(array)!, 'inner', [])).toThrow(/an inner side on a node that is not empty/);
 		expect(String(root.$render())).toBe('x([/* A */ a, /* B */ b]);\n');
 	});

@@ -31,12 +31,12 @@ import { keepLayout } from './exemplars.ts';
 import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts';
 import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
 import { checkHoisted, checkInput, checkRow, verifyStructure, type NamedMembership } from './verify-structure.ts';
-import { BuiltArena, type BuiltViews } from './built-arena.ts';
+import { Arena, type BuiltViews } from './built-arena.ts';
 import type { TreeHandle } from './read.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { queryFacet, type QueryHooks } from './query.ts';
 import { refuseReviver } from './json-refusal.ts';
-import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeBuiltRecords, saverOf, type TextWriter } from './engine.ts';
+import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeArenaRecords, saverOf, type TextWriter } from './engine.ts';
 import { currentText, pendingFile, type FileVerb } from './pending.ts';
 import { portable, portableGuardsOf, registerPortableRows } from './portable/index.ts';
 import { isEmptyNode as isEmptyUntypedNode, isErrorNode, isFactoryNode, isNode, isParsedNode, wrapRegistered, writeLeafSites } from './utils.ts';
@@ -114,7 +114,7 @@ function refuseWrite(): never {
 }
 
 function attempting<T>(handle: EngineHandle, run: () => T): T {
-	return handle.builtArena === undefined ? run() : handle.builtArena.attempt(run);
+	return handle.arena === undefined ? run() : handle.arena.attempt(run);
 }
 
 function scopedBuild<B>(build: B, handle: EngineHandle): B {
@@ -141,7 +141,7 @@ function scopedBuild<B>(build: B, handle: EngineHandle): B {
 				inEngine(handle, () => {
 					if (typeof value !== 'function') throw new TypeError('builder is not callable');
 					const built = (): unknown => handle.settle(Reflect.apply(value, self, args));
-					return handle.builtArena === undefined ? built() : handle.builtArena.scope(built);
+					return handle.arena === undefined ? built() : handle.arena.scope(built);
 				}),
 			set: refuseWrite,
 			defineProperty: refuseWrite,
@@ -380,8 +380,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		}) as Engine<API, M>['isEmptyNode'],
 		parse(source, parseOptions) {
 			const run = (): API['root'] => {
-				if (handle.builtArena !== undefined) {
-					const parsed = handle.builtArena.parse(source, parseOptions) as API['root'];
+				if (handle.arena !== undefined) {
+					const parsed = handle.arena.parse(source, parseOptions) as API['root'];
 					if (parseOptions?.errors === 'throw' && parsed.$errors.length > 0) throw new ParseErrors(parsed.$errors);
 					return parsed;
 				}
@@ -420,7 +420,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		},
 		scope() {
 			if (handle.current !== engine) throw new Error('scope: engine disposed; open a scope on a live engine');
-			return handle.builtArena?.commit() ?? OBJECT_SCOPE;
+			return handle.arena?.commit() ?? OBJECT_SCOPE;
 		},
 		dispose() {
 			handle.current = identity;
@@ -439,11 +439,11 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	stampEngineStorage(frozen, storage);
 	builderScopes.set(frozen, (table) => scopedBuild(table, handle));
 	if (records !== undefined) {
-		const built = nativeBuiltRecords(native);
+		const built = nativeArenaRecords(native);
 		if (built === undefined) throw new Error(ARENA_FEATURE_REFUSED);
 		const views = (records as { readonly builtViews?: BuiltViews }).builtViews;
 		if (views === undefined) throw new Error(`the record builders of language "${language.name}" export no builtViews`);
-		handle.builtArena = new BuiltArena(built, hooks.wrap as (data: object, tree: TreeHandle) => unknown, handle, views, writeLeafSites);
+		handle.arena = new Arena(built, hooks.wrap as (data: object, tree: TreeHandle) => unknown, handle, views, writeLeafSites);
 		handle.records = records;
 	}
 	engineOpened();

@@ -9,7 +9,7 @@
 //! The derive writes each node type's `WriteCell` through these helpers.
 
 use crate::heap::HeapBytes;
-use super::{Address, ArenaError, BuiltChunks, BuiltWriter, Cell, CellWord, SideRecord, SideSlot, Sides};
+use super::{Address, ArenaError, ArenaChunks, BuiltWriter, Cell, CellWord, SideRecord, SideSlot, Sides};
 use crate::layout::{NodeLayout, UnitSides};
 use crate::record::HEADER_WORDS;
 use crate::slot::{ChangedEdges, NodeCoordinate, SlotValue};
@@ -55,7 +55,7 @@ pub struct RecordSink<'a, T> {
 
 impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
     /// A built write's sink into `chunks`, its trivia kept in `store`.
-    pub fn built(chunks: &'a mut BuiltChunks, store: &'a TriviaStore<T>, link: &'a mut Link<'a>) -> Self
+    pub fn built(chunks: &'a mut ArenaChunks, store: &'a TriviaStore<T>, link: &'a mut Link<'a>) -> Self
     where
         T: WriteCell<T>,
     {
@@ -470,11 +470,11 @@ mod tests {
 
     type Layout = Option<Box<NodeLayout<TriviaText>>>;
 
-    fn chunks() -> BuiltChunks {
-        BuiltChunks::new(BITS, |_| None)
+    fn chunks() -> ArenaChunks {
+        ArenaChunks::new(BITS, |_| None)
     }
 
-    fn decode(chunks: &BuiltChunks, cell: CellWord) -> Cell {
+    fn decode(chunks: &ArenaChunks, cell: CellWord) -> Cell {
         Cell::decode_built(cell, chunks, BITS).expect("a cell the writer writes")
     }
 
@@ -543,7 +543,7 @@ mod tests {
 
     /// A pair's record: its header's kind and side record, its presence word,
     /// its child cell and its list's item cells.
-    fn pair_record(chunks: &BuiltChunks, cell: CellWord) -> (KindId, SideRecord, u32, Cell, Vec<Cell>) {
+    fn pair_record(chunks: &ArenaChunks, cell: CellWord) -> (KindId, SideRecord, u32, Cell, Vec<Cell>) {
         let held = decode(chunks, cell);
         let Cell::Child { at, .. } = held else { panic!("a pair is a child cell, not {held:?}") };
         let words = chunks.words(at, 5).expect("its words").to_vec();

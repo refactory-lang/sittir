@@ -12,7 +12,7 @@
 //! long for one takes a chunk of its own. A record names its source by its
 //! entry's address.
 
-use super::{Address, ArenaError, ArenaRead, BuiltChunk, BuiltChunks, ChunkMem, STRING_CHUNK_BYTES};
+use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, ChunkMem, STRING_CHUNK_BYTES};
 
 /// The bytes of an entry's head, `[len][found][read]`, before its text.
 pub const HEAD_BYTES: u32 = 12;
@@ -89,10 +89,10 @@ impl<'a> Source<'a> {
     }
 }
 
-impl BuiltChunks {
+impl ArenaChunks {
     fn bytes_mem(&self, chunk: u32) -> Option<&ChunkMem<u8>> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(BuiltChunk::Bytes { mem, .. })) => Some(mem),
+            Some(Some(ArenaChunk::Bytes { mem, .. })) => Some(mem),
             _ => None,
         }
     }
@@ -152,7 +152,7 @@ impl BuiltChunks {
 
     fn alloc_read_bytes(&mut self, len: u32) -> Result<u32, ArenaError> {
         let chunk = self.number(len)?;
-        self.put(chunk, BuiltChunk::Bytes { mem: ChunkMem::zeroed(len as usize), cells: ChunkMem::zeroed(super::count::CELLS_META_BYTES), read: true });
+        self.put(chunk, ArenaChunk::Bytes { mem: ChunkMem::zeroed(len as usize), cells: ChunkMem::zeroed(super::count::CELLS_META_BYTES), read: true });
         Ok(chunk)
     }
 }
@@ -161,8 +161,8 @@ impl BuiltChunks {
 mod tests {
     use super::*;
 
-    fn chunks() -> BuiltChunks {
-        BuiltChunks::new(crate::record::PARSED_KIND_BITS, |_| None)
+    fn chunks() -> ArenaChunks {
+        ArenaChunks::new(crate::record::PARSED_KIND_BITS, |_| None)
     }
 
     #[test]

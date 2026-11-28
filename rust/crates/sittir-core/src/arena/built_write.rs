@@ -7,7 +7,7 @@ use std::sync::Arc;
 use super::cell::{flag, with_kind, CellWord, ListCell, LINK_WORDS};
 use super::count::OWNED;
 use super::memory::{ChunkMem, ChunkUnit};
-use super::{Address, ArenaError, BuiltChunks, CHUNK_WORDS};
+use super::{Address, ArenaError, ArenaChunks, CHUNK_WORDS};
 use crate::types::{KindId, Span};
 
 /// The bytes of a leaf entry's head, its kind and its text's length.
@@ -32,7 +32,7 @@ impl<T: ChunkUnit> Open<T> {
 /// record past a chunk's words taking a chunk of its own. The builders' own
 /// open chunk is left as it is.
 pub struct ReadWriter<'a> {
-    chunks: &'a mut BuiltChunks,
+    chunks: &'a mut ArenaChunks,
     spans: Vec<std::ops::Range<Address>>,
     open: Option<usize>,
     sourced: u32,
@@ -51,7 +51,7 @@ enum Taken {
 
 impl<'a> ReadWriter<'a> {
     /// A writer appending to the chunk `chunks` has open for reads.
-    pub fn new(chunks: &'a mut BuiltChunks) -> Self {
+    pub fn new(chunks: &'a mut ArenaChunks) -> Self {
         Self { chunks, spans: Vec::new(), open: None, sourced: 0, read_side: None, unwritten: Vec::new() }
     }
 
@@ -74,7 +74,7 @@ impl<'a> ReadWriter<'a> {
     }
 
     /// The chunks this writer writes into.
-    pub fn chunks_mut(&mut self) -> &mut BuiltChunks {
+    pub fn chunks_mut(&mut self) -> &mut ArenaChunks {
         self.chunks
     }
 
@@ -190,13 +190,13 @@ impl super::RecordSpace for ReadWriter<'_> {
 /// Writes entries into a built arena's chunks: records, runs, side records
 /// and link records into word chunks, leaf entries into string chunks.
 pub struct BuiltWriter<'a> {
-    chunks: &'a mut BuiltChunks,
+    chunks: &'a mut ArenaChunks,
     words: Option<Open<u32>>,
 }
 
 impl BuiltWriter<'_> {
     /// The chunks this writer writes into.
-    pub fn chunks_mut(&mut self) -> &mut BuiltChunks {
+    pub fn chunks_mut(&mut self) -> &mut ArenaChunks {
         self.chunks
     }
 }
@@ -230,7 +230,7 @@ impl super::ArenaRead for BuiltWriter<'_> {
 impl<'a> BuiltWriter<'a> {
     /// A writer appending records to fresh word chunks of `chunks`, and leaf
     /// entries to its open string chunk, past what any builder wrote there.
-    pub fn new(chunks: &'a mut BuiltChunks) -> Self {
+    pub fn new(chunks: &'a mut ArenaChunks) -> Self {
         Self { chunks, words: None }
     }
 
@@ -371,19 +371,19 @@ mod tests {
     const BITS: u32 = 9;
     const NAME: KindId = KindId(16);
 
-    fn store() -> BuiltChunks {
-        BuiltChunks::new(BITS, |_| None)
+    fn store() -> ArenaChunks {
+        ArenaChunks::new(BITS, |_| None)
     }
 
-    fn written(chunks: &BuiltChunks, chunk: u32) -> u32 {
+    fn written(chunks: &ArenaChunks, chunk: u32) -> u32 {
         strings_written(chunks.strings_of(chunk).expect("a string chunk").1)
     }
 
-    fn length(chunks: &BuiltChunks, chunk: u32) -> usize {
+    fn length(chunks: &ArenaChunks, chunk: u32) -> usize {
         chunks.strings_of(chunk).expect("a string chunk").0.len()
     }
 
-    fn write_as_javascript(chunks: &BuiltChunks, chunk: u32, kind: KindId, text: &str) -> Address {
+    fn write_as_javascript(chunks: &ArenaChunks, chunk: u32, kind: KindId, text: &str) -> Address {
         let byte = written(chunks, chunk);
         let len = u32::try_from(text.len()).expect("a short text");
         let size = (ENTRY_HEAD_BYTES + len).next_multiple_of(4);
@@ -397,7 +397,7 @@ mod tests {
         Address::new(chunk, byte).expect("an address")
     }
 
-    fn text_at(chunks: &BuiltChunks, at: Address) -> (KindId, String) {
+    fn text_at(chunks: &ArenaChunks, at: Address) -> (KindId, String) {
         let cell = CellWord::of(at, ChangedEdges::default()).expect("a cell word");
         match Cell::decode_built(cell, chunks, BITS).expect("a leaf entry") {
             Cell::BuiltLeaf { kind, text, .. } => (kind, chunks.text(text).expect("its text").to_owned()),

@@ -1483,7 +1483,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// What reading the record or its source's entry refuses,
     /// `ArenaError::Malformed` for a record that names no source and for a
     /// record an `ERROR` holds.
-    pub fn over(engine: &'a Engine<G>, built: &'a crate::arena::BuiltChunks, record: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
+    pub fn over(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, record: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
         let records = Self::of_source(engine, built, crate::arena::RunNodes::source_of(built, record)?)?;
         crate::arena::RunNodes::holding(built, records.text, record, &records.table, records.shape)?;
         Ok(records)
@@ -1495,7 +1495,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// # Errors
     ///
     /// What reading the source's entry refuses.
-    pub fn of_source(engine: &'a Engine<G>, built: &'a crate::arena::BuiltChunks, source: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
+    pub fn of_source(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, source: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
         let crate::arena::source::Source { text, breaks_lf } = crate::arena::source::Source::read(built, source)?;
         Ok(Self {
             grammar: engine.grammar,
@@ -3274,7 +3274,7 @@ pub trait Trees<G: EngineGrammar, B: Backing<G> = ParsedTree<G>> {
     /// What the record's render refuses, and `RenderError::Record` when no
     /// arena is reachable from here.
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::BuiltEntry, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         let _ = (record, held, options, table, w);
         Err(crate::render::RenderError::Record(crate::render::NO_ARENA))
     }
@@ -3359,7 +3359,7 @@ impl<T> Made<T> {
 #[cfg(feature = "arena")]
 pub struct SourceRecords<'a, G: EngineGrammar> {
     engine: &'a Engine<G>,
-    built: &'a crate::arena::BuiltChunks,
+    built: &'a crate::arena::ArenaChunks,
     admit: AdmitEntry,
     made: Made<Records<'a, G>>,
     at: std::cell::RefCell<HashMap<crate::arena::Address, usize, crate::heap::IndexState>>,
@@ -3373,14 +3373,14 @@ impl<'a, G: EngineGrammar> SourceRecords<'a, G> {
     /// The records in `built`, read through `engine`, whose renders hold in
     /// a side only the built records `admit` passes; none made yet.
     #[must_use]
-    pub fn new(engine: &'a Engine<G>, built: &'a crate::arena::BuiltChunks, admit: AdmitEntry) -> Self {
+    pub fn new(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, admit: AdmitEntry) -> Self {
         Self { engine, built, admit, made: Made::new(), at: std::cell::RefCell::default(), last: std::cell::Cell::new(None) }
     }
 }
 
 #[cfg(feature = "arena")]
 impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceRecords<'a, G> {
-    fn render_record_entry(&self, record: crate::trivia::BuiltEntry, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         use crate::arena::ArenaRead;
         if self.built.read_record(record.at) && G::shape(record.kind).is_none() {
             let unread = || -> Result<&str, crate::arena::ArenaError> {
@@ -3499,7 +3499,7 @@ impl<'t, G: EngineGrammar, B: Backing<G>> ReadSources<'t, G, B> {
 /// finds its source, which owns the text its spans index into.
 impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::BuiltEntry, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         self.trees.render_record_entry(record, held, options, self, w)
     }
 
@@ -4272,7 +4272,7 @@ mod tests {
         let mut engine = Engine::new(TestGrammar, ResolvedOptions::default()).expect("engine");
         let mut tree = engine.parse("fn f() {}\n", claim()).expect("parse");
         assert!(!tree.release_sides(), "a tree with no sides");
-        let record = crate::trivia::RecordEntry { record: crate::trivia::BuiltEntry { kind: KindId(1), at: crate::arena::Address(5) }, store: None, as_source: None };
+        let record = crate::trivia::RecordEntry { record: crate::trivia::RecordRef { kind: KindId(1), at: crate::arena::Address(5) }, store: None, as_source: None };
         tree.sides.insert(NodeIndex::ROOT, TriviaSide::Leading, vec![TriviaEntry::Record(record)]);
         assert!(tree.release_sides(), "its side held a built record");
         assert!(!tree.release_sides(), "once released, none is left");
@@ -4283,7 +4283,7 @@ mod tests {
     fn a_side_write_refused_after_its_row_changed_still_marks_its_tree_grown() {
         let mut engine = Engine::new(TestGrammar, ResolvedOptions::default()).expect("engine");
         let mut tree = engine.parse("fn f() {}\n", claim()).expect("parse");
-        let record = crate::trivia::RecordEntry { record: crate::trivia::BuiltEntry { kind: KindId(1), at: crate::arena::Address(5) }, store: None, as_source: None };
+        let record = crate::trivia::RecordEntry { record: crate::trivia::RecordRef { kind: KindId(1), at: crate::arena::Address(5) }, store: None, as_source: None };
         tree.sides.insert(NodeIndex::ROOT, TriviaSide::Leading, vec![TriviaEntry::Record(record)]);
         let _ = tree.take_grown();
         let note = TriviaEntry::Value(SlotValue::Node(TestTrivia::Text(TriviaText::of(KindId(3), "// a note"))));

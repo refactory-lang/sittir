@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { BuiltArena } from '@sittir/common/engine';
+import { Arena } from '@sittir/common/engine';
 import { sidesOf, unitSidesOf } from '../../common/src/node-data.ts';
 import typescript from '../src/index.ts';
 
@@ -37,9 +37,9 @@ function edited(engine: { parse(source: string): unknown }, source = SOURCE, pic
 
 const unitShape = (node: object) => (unitSidesOf(node) ?? []).map((unit) => ({ slot: unit.slot, item: unit.item, leading: unit.leading?.length ?? 0, trailing: unit.trailing?.length ?? 0 }));
 
-const writeSide = BuiltArena.prototype.writeSide;
+const writeSide = Arena.prototype.writeSide;
 let sideWrites = 0;
-BuiltArena.prototype.writeSide = function (this: BuiltArena, ...args: Parameters<BuiltArena['writeSide']>) {
+Arena.prototype.writeSide = function (this: Arena, ...args: Parameters<Arena['writeSide']>) {
 	sideWrites++;
 	return writeSide.apply(this, args);
 };
