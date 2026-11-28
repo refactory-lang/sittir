@@ -425,3 +425,20 @@ describe('a config field named options does not hide the options parameter of a 
 		expect(diagnostics.map((d) => d.head)).toEqual([]);
 	}, 300_000);
 });
+
+describe('an optional forwarder declares its options once, and refuses a third argument', () => {
+	it('type-checks the two-argument calls and rejects a bag in the third position', async () => {
+		const { pkg } = await emitted(emptyInner);
+		const diagnostics = await typeProbe(
+			pkg,
+			[
+				"import { buildComma, buildOuter } from './factories.ts';",
+				'const innerOpts = { innerComma: buildComma };',
+				'export const bare = buildOuter(undefined, innerOpts);',
+				'// @ts-expect-error a third argument is not an options bag',
+				'export const extra = buildOuter(undefined, undefined, innerOpts);'
+			].join('\n')
+		);
+		expect(diagnostics.map((d) => d.head)).toEqual([]);
+	}, 300_000);
+});

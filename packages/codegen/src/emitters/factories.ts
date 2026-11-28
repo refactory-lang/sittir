@@ -1490,8 +1490,8 @@ function topLevelText(params: string): string {
 			out += ch;
 			continue;
 		}
-		if ('<{(['.includes(ch)) depth++;
-		else if ('>})]'.includes(ch)) depth--;
+		if ('<{('.includes(ch)) depth++;
+		else if ('>})'.includes(ch)) depth--;
 		else if (depth === 0) out += ch;
 	}
 	return out;
@@ -1902,7 +1902,7 @@ function forwardedConstruction(
 	const targetSurface = constructorSurface(target, nodeMap, kindEntries, { immediate: true });
 	const chainedSurface = constructorSurface(target, nodeMap, kindEntries);
 	const targetParams = targetSurface?.params;
-	const takesOptions = (params: string): boolean => /(^|,\s*)options\??:/.test(topLevelText(params));
+	const takesOptions = (params: string): boolean => /(^|[,[]\s*)options\??:/.test(topLevelText(params));
 	const trailingFor = (params: string): string | undefined =>
 		trailingOptions === undefined || takesOptions(params) || (forwardedOptions !== undefined && params.startsWith('value: '))
 			? undefined
