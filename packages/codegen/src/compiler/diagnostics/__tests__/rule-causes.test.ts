@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { blockedRecords } from '../grammar-diagnostics.ts';
 import { diagnoseRuleCauses, isWitnessVerified, unverifiedRuleNames } from '../rule-causes.ts';
+import { regroupingVerdicts } from '../regrouping-proof.ts';
 import { reauthored, ruleCauseOf } from '../../../dsl/primitives/rule-cause.ts';
 import { labelOf } from '../../../dsl/rule-metadata.ts';
 import type { StageDiagnosis } from '../../stage.ts';
@@ -919,15 +920,17 @@ describe('an alias-shape reauthoring is justified and verified by the regrouping
 		splitFrom: Record<string, string> = {},
 		ruleCauses: Record<string, unknown> = { pair: regrouping, ranked: regrouping },
 		references: { from: string; to: string }[] = []
-	) =>
-		({
+	) => {
+		const evaluated = {
 			ruleCauses,
 			undeclaredRules: [],
 			references,
 			rules: { ...upstream, ...rules },
 			splitFrom,
 			stages: { raw: { grammar: { rules: upstream } }, enriched: { grammar: { rules: upstream } } }
-		}) as never;
+		} as never;
+		return { ...(evaluated as object), regroupings: Object.fromEntries(regroupingVerdicts(evaluated)) } as never;
+	};
 	const verdict = (input: never, provoked: readonly string[] = []) => ({
 		unverified: unverifiedRuleNames(input),
 		raised: codesOf(

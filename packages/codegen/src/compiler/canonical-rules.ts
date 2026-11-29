@@ -6,6 +6,7 @@ import { RuleWalker } from '../dsl/rule-walker.ts';
 import { optionalContentOf, withoutBlankMembers } from '../dsl/rule-patterns.ts';
 import { grammarRootNames, pruneOrphanedRules } from '../util/reachable-rules.ts';
 import { buildRuleCatalog, collectReferences } from './rule-catalog.ts';
+import { regroupingVerdicts } from './diagnostics/regrouping-proof.ts';
 import type { EvaluatedGrammar, EvaluationStages, RawGrammar, StageEvaluation } from './types.ts';
 import { predictedKindsOf, type PredictedKinds } from '../dsl/symbol-table.ts';
 
@@ -138,6 +139,11 @@ function canonicalStages(
 	return { raw: canonicalStage(stages.raw, fileTypes), enriched: canonicalStage(stages.enriched, fileTypes) };
 }
 
+function regroupingsField(evaluated: EvaluatedGrammar): Pick<RawGrammar, 'regroupings'> {
+	const verdicts = regroupingVerdicts(evaluated);
+	return verdicts.size === 0 ? {} : { regroupings: Object.fromEntries(verdicts) };
+}
+
 export function canonicalGrammar(evaluated: EvaluatedGrammar, fileTypes: readonly string[]): RawGrammar {
 	const { protectedRuleNames, stages, renderAs, ...rest } = evaluated;
 	const canonical = { rules: canonicalRuleBodies(evaluated.rules), inline: rest.inline, conflicts: rest.conflicts };
@@ -154,6 +160,7 @@ export function canonicalGrammar(evaluated: EvaluatedGrammar, fileTypes: readonl
 		renderAs: renderAs && canonicalRuleBodies(renderAs),
 		fileTypes,
 		stages: canonicalStages(stages, fileTypes),
+		...regroupingsField(evaluated),
 		predictedKinds: predictKinds(evaluated)
 	};
 }

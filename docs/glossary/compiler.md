@@ -5809,9 +5809,10 @@ Takes `evaluateDsl`'s grammar to the `RawGrammar` the compiler reads:
 canonicalizes every rule body, the `renderAs` and `visibleExternals` records,
 and the evaluated upstream; removes orphaned rules and their `inline` and `conflicts` entries; then builds the rule
 catalog and the reference list over the canonical rules. The predicted kind
-catalog (`predictKinds`) is taken from the evaluated rules before any of
-this, since canonicalization peels wrappers the parser's symbol table
-depends on.
+catalog (`predictKinds`) and the regrouping verdicts (`regroupingsField`) are
+taken from the evaluated rules before any of this, since canonicalization
+peels wrappers the parser's symbol table depends on, and precedence wrappers
+the regrouping proof compares.
 
 The orphan pass removes the rules wire pre-registered for a placeholder that
 never deposited, and any other rule nothing reaches (`util/reachable-rules.ts::pruneOrphanedRules`).
@@ -7796,6 +7797,10 @@ Canonicalizes a choice. A choice with a blank arm becomes `OPTIONAL` over its ot
 
 One node's canonical form at the compile boundary, applied bottom-up by `canonicalRuleTree`. A prec or `RESERVED` wrapper is peeled, its facts carried onto the content (`peelWrapper`; a reserved word set goes to the metadata). `OPTIONAL`, `REPEAT` and `REPEAT1` lose the wrappers that add nothing (an optional repeat is a repeat). A choice with a blank arm becomes `OPTIONAL` over its other arms and a choice of nothing but blanks is blank (`canonicalChoiceRule`), a choice of one member is that member, and a choice of fields all named alike becomes one field over a choice. A sequence drops its blank members (`dsl/rule-patterns.ts::withoutBlankMembers`) and a sequence of one member is that member, so `seq($.x, blank())` canonicalizes as `seq($.x)`, wrapper facts carried. A bare `BLANK` becomes the empty choice the compile phases read as blank. Tokens carry `immediate` explicitly. Everything else is unchanged.
 
+### `packages/codegen/src/compiler/canonical-rules.ts::regroupingsField`
+
+The `regroupings` field `canonicalGrammar` adds: the regrouping verdicts over the evaluated grammar it was given, before any rule is canonicalized. Omitted when no rule is judged.
+
 ### `packages/codegen/src/compiler/alias-envelopes.ts::aliasEnvelopeStorages`
 
 The storage each alias envelope holds, keyed by the envelope.
@@ -7945,6 +7950,10 @@ The fixed literals a simplified grammar's names take.
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::spellings`
 
 The spelling groups the raw grammar declares, by kind and field.
+
+### `packages/codegen/src/compiler/types.ts::RawGrammar::regroupings`
+
+The regrouping proof's verdict for each `alias-shape` reauthoring with both a final and an enriched upstream body (`diagnostics/regrouping-proof.ts::regroupingVerdicts`), taken from the evaluated grammar before canonicalization, so precedence and reserved-word wrappers are compared. Absent when no rule is judged.
 
 ### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::tableFiles`
 

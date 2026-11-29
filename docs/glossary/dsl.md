@@ -2381,7 +2381,7 @@ placed a label (`EditSite`), and `label` the label an edit or enrich placed
 Every key is read only in the DSL phase (enrich, transform) and by the
 evaluate-time rule-cause gate, whose regrouping proof reads `editSite`,
 `fieldSource` and `label` on the evaluated rules before link
-(`compiler/diagnostics/rule-causes.ts::isDerivedLabel`); no link or model phase
+(`compiler/diagnostics/regrouping-proof.ts::isDerivedLabel`); no link or model phase
 branches on metadata.
 
 ### `packages/codegen/src/dsl/rule-metadata.ts::fieldSource`
@@ -9220,7 +9220,7 @@ The label a rule carries at its top, as one string: a field's or a symbol's type
 
 ### `packages/codegen/src/dsl/rule-metadata.ts::carriesPlacedLabel`
 
-Whether a rule still carries the label stamped on it when it was placed (`labelOf`): false when no label was stamped, and false for a rule whose metadata was spread onto a node of another type, name, value or namedness. The regrouping proof reads a stamped label as its content only while this holds (`compiler/diagnostics/rule-causes.ts::isDerivedLabel`).
+Whether a rule still carries the label stamped on it when it was placed (`labelOf`): false when no label was stamped, and false for a rule whose metadata was spread onto a node of another type, name, value or namedness. The regrouping proof reads a stamped label as its content only while this holds (`compiler/diagnostics/regrouping-proof.ts::isDerivedLabel`).
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::fieldThrough`
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { regroupingVerdicts, unverifiedRuleNames } from '../../compiler/diagnostics/rule-causes.ts';
+import { unverifiedRuleNames } from '../../compiler/diagnostics/rule-causes.ts';
 
 const RULES = "src: ($) => seq('(', $.word, ')'), owner: ($) => seq('a', $.word), other: ($) => seq('b', $.word)";
 
@@ -86,7 +86,7 @@ describe('the enriched upstream is taken before any redefinition and with no edi
 	it('fails the regrouping proof for a redefinition that changes the language of a token, which stays counted', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: TOKEN_RULES }, redefined);
 		expect(raw.stages?.enriched.grammar.rules.tok).toMatchObject(letters);
-		expect(regroupingVerdicts(raw).get('tok')).toBe(false);
+		expect(raw.regroupings?.tok).toBe(false);
 		expect(unverifiedRuleNames(raw)).toContain('tok');
 	}, 60_000);
 
