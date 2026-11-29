@@ -264,29 +264,41 @@ describe('a mint a lower layer left dead', () => {
 		});
 	});
 
+	const orphaningBase = () =>
+		layer(
+			runtimeGrammar()({
+				name: 'demo',
+				extras: () => [],
+				rules: {
+					source: ($: Symbols) => repeat($.word!),
+					word: () => /[a-z]+/,
+					holder: ($: Symbols) => $.pair!,
+					pair: ($: Symbols) => choice(seq('a', $.word!), seq('b', $.word!, $.word!))
+				}
+			}),
+			{}
+		);
+	const live = (grammar: GrammarResult) => {
+		const evaluated = evaluatedGrammarOf(grammar);
+		return [(evaluated.orphanedSyntheticGroups ?? []).includes('pair_arm'), (evaluated.rules.pair_arm as { type?: string } | undefined)?.type];
+	};
+
 	it('is reached through the lists as the layer renamed them, an extra renamed included', async () => {
 		await withDslGlobals(async () => {
-			const first = layer(
-				runtimeGrammar()({
-					name: 'demo',
-					extras: () => [],
-					rules: {
-						source: ($: Symbols) => repeat($.word!),
-						word: () => /[a-z]+/,
-						holder: ($: Symbols) => $.pair!,
-						pair: ($: Symbols) => choice(seq('a', $.word!), seq('b', $.word!, $.word!))
-					}
-				}),
-				{}
-			);
-			const revived = layer(first, {
+			const revived = layer(orphaningBase(), {
 				extras: ($: Symbols) => [$.holder!],
 				rules: { holder: ($: Symbols) => $.pair_arm!, pair_arm: () => /[0-9]+/ },
 				edits: { holder: { '.': rename('extra') } }
 			});
-			const evaluated = evaluatedGrammarOf(revived);
-			expect(evaluated.orphanedSyntheticGroups ?? []).not.toContain('pair_arm');
-			expect((evaluated.rules.pair_arm as { type?: string } | undefined)?.type).toBe('PATTERN');
+			expect(live(revived)).toEqual([false, 'PATTERN']);
+		});
+	});
+
+	it('is reached through the word rule, whether the layer names it or inherits it', async () => {
+		await withDslGlobals(async () => {
+			const named = layer(orphaningBase(), { word: ($: Symbols) => $.pair_arm!, rules: { pair_arm: () => /[0-9]+/ } });
+			expect(live(named)).toEqual([false, 'PATTERN']);
+			expect(live(layer(named, {}))).toEqual([false, 'PATTERN']);
 		});
 	});
 });

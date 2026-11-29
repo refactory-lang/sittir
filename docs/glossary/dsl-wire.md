@@ -290,7 +290,7 @@ The rule-list entries of an `extras` value in either runtime's shape; an entry t
 
 ### `packages/codegen/src/dsl/wire/dead-mints.ts::reachableRuleNames`
 
-The rules a wired grammar reaches, walking SYMBOL references from its roots: `grammarRootNames` (the start rule and the rules the extras name), the supertypes, the externals, the `word` rule and the names wire protects, which the context carries (`protectedWireRuleNames`). It reads the grammar's final rules, so every wire rewrite, rename and pattern replacement is already in them.
+The rules a wired grammar reaches, walking SYMBOL references from its roots: `grammarRootNames` (the start rule and the rules the extras name), the supertypes, the externals, the `word` rule (named as a string or a `SYMBOL`, read through `symbolNamesOf` like the lists) and the names wire protects, which the context carries (`protectedWireRuleNames`). It reads the grammar's final rules, so every wire rewrite, rename and pattern replacement is already in them.
 
 ### `packages/codegen/src/dsl/wire/dead-mints.ts::ReachableGrammar`
 

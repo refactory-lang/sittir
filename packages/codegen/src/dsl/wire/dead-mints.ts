@@ -23,7 +23,7 @@ export function reachableRuleNames(grammar: ReachableGrammar, ctx: DeadMintCtx):
 		...grammarRootNames({ rules: grammar.rules, extras: ruleListEntries(grammar.extras) }),
 		...symbolNamesOf(grammar.supertypes),
 		...symbolNamesOf(grammar.externals),
-		...(typeof grammar.word === 'string' ? [grammar.word] : []),
+		...symbolNamesOf([grammar.word]),
 		...ctx.protectedNames
 	];
 	const reachable = new Set<string>();
