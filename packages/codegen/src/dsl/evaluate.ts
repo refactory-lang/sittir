@@ -3,6 +3,7 @@ import { sym } from '../types/rule.ts';
 import type { AliasRule, FieldRule, PatternRule, Rule, StringRule, SymbolRule, TokenRule } from '../types/rule.ts';
 import { structuralBuilder } from './builders.ts';
 import type { RawGrammar, EvaluatedGrammar, EvaluationStages, StageEvaluation } from '../compiler/types.ts';
+import { openEvaluationScope } from './evaluation-scope.ts';
 import { canonicalGrammar } from '../compiler/canonical-rules.ts';
 import { isRecord, optionalContentOf, ruleListEntryOf, type RuleListEntry } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
@@ -466,9 +467,11 @@ function evaluateMetadataCallbacks(opts: GrammarOptions, ctx: EvaluateCtx): void
 let evaluateMutex: Promise<void> = Promise.resolve();
 
 export async function evaluate(entryPath: string, fileTypes: readonly string[]): Promise<ProjectedGrammar<RawGrammar>> {
-	const evaluated = await evaluateDsl(entryPath);
-	const { leadFrom, bindingEffects } = evaluated;
-	return { ...canonicalGrammar(evaluated, fileTypes), ...(leadFrom === undefined ? {} : { leadFrom }), ...(bindingEffects === undefined ? {} : { bindingEffects }) };
+	return withDslGlobals(async () => {
+		const evaluated = await importAndExtractGrammar(entryPath);
+		const { leadFrom, bindingEffects } = evaluated;
+		return { ...canonicalGrammar(evaluated, fileTypes), ...(leadFrom === undefined ? {} : { leadFrom }), ...(bindingEffects === undefined ? {} : { bindingEffects }) };
+	});
 }
 
 export async function evaluateDsl(entryPath: string): Promise<ProjectedGrammar<EvaluatedGrammar>> {
@@ -492,9 +495,11 @@ export async function withDslGlobals<T>(run: () => Promise<T>): Promise<T> {
 	try {
 		const g = globalThis as Record<string, unknown>;
 		const savedGlobals = saveAndInjectDslGlobals(g);
+		const closeScope = openEvaluationScope();
 		try {
 			return await run();
 		} finally {
+			closeScope();
 			restoreSavedGlobals(g, savedGlobals);
 		}
 	} finally {

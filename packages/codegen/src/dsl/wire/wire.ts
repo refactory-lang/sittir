@@ -53,7 +53,6 @@ import { extrasClosure } from '../extras.ts';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
 import type { GrammarJson, GrammarRule, SymbolRule, AuthoringRule } from '../../grammar-shapes/grammar-json.ts';
 import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
-import type { EditSite } from '../rule-metadata.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
 
@@ -361,12 +360,6 @@ export function wireRecordSiteAlias(since: number, alias: RecordedAlias): void {
 	const recorded = effects.slice(since);
 	const kept = recorded.filter((effect) => effect.kind !== 'alias' || effect.to !== alias.to);
 	if (kept.length < recorded.length) effects.splice(since, recorded.length, ...kept, alias);
-}
-
-export function wireActiveEditSite(): EditSite | undefined {
-	const ownerKind = currentContext?.currentRuleKind;
-	const path = currentContext?.activeEntryPath;
-	return ownerKind === null || ownerKind === undefined || path === null || path === undefined ? undefined : { ownerKind, path };
 }
 
 export function wireInPathEdit(): boolean {

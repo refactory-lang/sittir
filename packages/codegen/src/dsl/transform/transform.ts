@@ -46,7 +46,6 @@ import {
 	wireSymbols,
 	wireRegisterSyntheticRule,
 	wireGetCurrentRuleKind,
-	wireActiveEditSite,
 	wireGetFieldOwner,
 	wireGetCurrentDollar,
 	wireIsExtraRule,
@@ -99,7 +98,8 @@ import {
 	isSymbolLike
 } from '../../types/runtime-shapes.ts';
 import type { RuntimeRule, FieldLike } from '../../types/runtime-shapes.ts';
-import { labelOf, makeRuleMetadata, readRuleMetadata } from '../rule-metadata.ts';
+import { makeRuleMetadata } from '../rule-metadata.ts';
+import { placeLabel, relabels } from '../evaluation-scope.ts';
 import { flattenedListBody, isArmChoice, isBlank, isHiddenKind, lexesAsOneToken, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
@@ -1028,27 +1028,20 @@ function replacingDollar(key: string): unknown {
 function resolveAt(patch: PatchValue, member: RuntimeRule, key: string, enclosing?: readonly RuntimeRule[]): RuntimeRule {
 	refuseSameSite(member, key);
 	const since = wireBindingEffectCount();
-	const unstamped = resolvePatch(patch, member, key, enclosing);
-	const aliasEdit = aliasEditOf(member, unstamped);
-	const resolved = aliasEdit !== undefined || LABEL_FORMS.has(patchFormOf(patch).form) || LABEL_TYPES.has(unstamped.type) ? stampedEditSite(unstamped) : unstamped;
+	const resolved = resolvePatch(patch, member, key, enclosing);
+	const aliasEdit = aliasEditOf(member, resolved);
 	if (aliasEdit !== undefined) {
 		refuseFlippedSite(aliasEdit, key);
 		recordSiteAlias(aliasEdit, since);
 	}
-	return wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member, wireAutomaticVariants()) : resolved);
+	const written = wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member, wireAutomaticVariants()) : resolved);
+	const placesLabel = aliasEdit !== undefined || LABEL_FORMS.has(patchFormOf(patch).form) || LABEL_TYPES.has(written.type);
+	return placesLabel && relabels(written, member) ? placeLabel(written) : written;
 }
 
 const LABEL_FORMS: ReadonlySet<PatchForm> = new Set(['field', 'alias', 'variant']);
 
 const LABEL_TYPES: ReadonlySet<string> = new Set(['FIELD', 'ALIAS']);
-
-function stampedEditSite(resolved: RuntimeRule): RuntimeRule {
-	const editSite = wireActiveEditSite();
-	if (editSite === undefined) return resolved;
-	const label = labelOf(resolved);
-	const metadata = makeRuleMetadata({ ...readRuleMetadata((resolved as { readonly metadata?: unknown }).metadata), editSite, ...(label === undefined ? {} : { label }) });
-	return { ...resolved, metadata } as RuntimeRule;
-}
 
 function replacesMember(patch: PatchValue): boolean {
 	return typeof patch === 'function' || (typeof (patch as { type?: unknown }).type === 'string' && !('__sittirPlaceholder' in patch));

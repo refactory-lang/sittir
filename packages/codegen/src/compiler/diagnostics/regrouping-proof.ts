@@ -2,8 +2,8 @@ import type { Rule } from '../../types/rule.ts';
 import { ALIAS, CHOICE, DEDENT, EOF, FIELD, IMMEDIATE_TOKEN, INDENT, NEWLINE, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SUPERTYPE, SYMBOL, TOKEN } from '../../types/rule-types.ts'; // @rule-type-consts
 import type { RuleCauseDeclaration } from '../../dsl/primitives/rule-cause.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
-import { isEnrichedField, isHiddenKind } from '../../dsl/rule-patterns.ts';
-import { carriesPlacedLabel, editSiteOf } from '../../dsl/rule-metadata.ts';
+import { isHiddenKind } from '../../dsl/rule-patterns.ts';
+import { isPlacedLabel } from '../../dsl/evaluation-scope.ts';
 import { assertNever } from '../../polymorph-variant.ts';
 import type { EvaluatedGrammar } from '../types.ts';
 
@@ -34,7 +34,7 @@ function wrapped(label: string, content: Shape): Shape {
 }
 
 function isDerivedLabel(node: Rule<'evaluate'>): boolean {
-	return (editSiteOf(node) !== undefined || isEnrichedField(node)) && carriesPlacedLabel(node);
+	return isPlacedLabel(node);
 }
 
 interface RegroupingSide {

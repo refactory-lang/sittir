@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import { blockedRecords } from '../grammar-diagnostics.ts';
 import { diagnoseRuleCauses, isWitnessVerified, unverifiedRuleNames } from '../rule-causes.ts';
 import { regroupingVerdicts } from '../regrouping-proof.ts';
 import { reauthored, ruleCauseOf } from '../../../dsl/primitives/rule-cause.ts';
-import { labelOf } from '../../../dsl/rule-metadata.ts';
+import { openEvaluationScope, placeLabel } from '../../../dsl/evaluation-scope.ts';
 import type { StageDiagnosis } from '../../stage.ts';
 import type { GrammarDiagnostic } from '../../../types/diagnostics.ts';
 import type { RuleCauseDeclaration } from '../../../dsl/primitives/rule-cause.ts';
@@ -906,8 +906,9 @@ describe('an alias-shape reauthoring is justified and verified by the regrouping
 	const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
 	const alias = (content: unknown, value: string) => ({ type: 'ALIAS', content, named: true, value });
 	const prec = (value: number, content: unknown) => ({ type: 'PREC', value, content });
-	const edited = <R extends object>(rule: R, ownerKind: string, path: string) => ({ ...rule, metadata: { editSite: { ownerKind, path }, label: labelOf(rule) } });
-	const enrichedField = (name: string, content: unknown) => ({ ...field(name, content), metadata: { fieldSource: 'enriched', label: labelOf(field(name, content)) } });
+	afterAll(openEvaluationScope());
+	const edited = <R extends object>(rule: R) => placeLabel({ ...rule });
+	const enrichedField = (name: string, content: unknown) => placeLabel({ ...field(name, content), metadata: { fieldSource: 'enriched' } });
 	const regrouping = { kind: 'reauthored' as const, causes: [{ cause: 'alias-shape' as const }] };
 	const upstream = {
 		pair: seq(str('('), field('inner', sym('_pattern')), str(')')),
@@ -949,7 +950,7 @@ describe('an alias-shape reauthoring is justified and verified by the regrouping
 	});
 
 	it('passes an alias an edit placed on a copy', () => {
-		const rules = { pair: splitPair, _pattern_a_pair: sym('x'), _pattern_b_pair: edited(alias(sym('y'), 'why'), 'pair', '-1') };
+		const rules = { pair: splitPair, _pattern_a_pair: sym('x'), _pattern_b_pair: edited(alias(sym('y'), 'why')) };
 		expect(verdict(raw(rules, split), ['ranked'])).toEqual({ unverified: [], raised: [] });
 	});
 
@@ -959,17 +960,17 @@ describe('an alias-shape reauthoring is justified and verified by the regrouping
 	});
 
 	it('passes a field an edit placed', () => {
-		const rules = { pair: seq(edited(field('open', str('(')), 'pair', '0'), field('inner', sym('_pattern')), str(')')) };
+		const rules = { pair: seq(edited(field('open', str('('))), field('inner', sym('_pattern')), str(')')) };
 		expect(verdict(raw(rules), ['ranked'])).toEqual({ unverified: [], raised: [] });
 	});
 
 	it('fails a field written by hand under the name of one an edit placed elsewhere in the rule', () => {
-		const rules = { pair: seq(edited(field('open', str('(')), 'pair', '0'), field('inner', sym('_pattern')), field('open', str(')'))) };
+		const rules = { pair: seq(edited(field('open', str('('))), field('inner', sym('_pattern')), field('open', str(')'))) };
 		expect(verdict(raw(rules), ['ranked'])).toEqual({ unverified: ['pair'], raised: ['rule-reauthored-without-cause:pair'] });
 	});
 
 	it('fails a field an edit placed when a spread carries its stamp under another name', () => {
-		const rules = { pair: seq({ ...edited(field('open', str('(')), 'pair', '0'), name: 'hand_written' }, field('inner', sym('_pattern')), str(')')) };
+		const rules = { pair: seq({ ...edited(field('open', str('('))), name: 'hand_written' }, field('inner', sym('_pattern')), str(')')) };
 		expect(verdict(raw(rules), ['ranked'])).toEqual({ unverified: ['pair'], raised: ['rule-reauthored-without-cause:pair'] });
 	});
 
@@ -983,7 +984,7 @@ describe('an alias-shape reauthoring is justified and verified by the regrouping
 
 	it('passes an alias edit that takes the place of the field enrich derived', () => {
 		const causes = { word: regrouping };
-		expect(verdict(raw({ word: seq(str('<'), edited(alias(sym('name'), 'shown'), 'word', '1'), str('>')) }, {}, causes))).toEqual({ unverified: [], raised: [] });
+		expect(verdict(raw({ word: seq(str('<'), edited(alias(sym('name'), 'shown')), str('>')) }, {}, causes))).toEqual({ unverified: [], raised: [] });
 	});
 
 	it('fails a dropped field that upstream carries', () => {

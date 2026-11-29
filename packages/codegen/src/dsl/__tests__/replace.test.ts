@@ -37,8 +37,7 @@ describe('a rule entry replaces its member', () => {
 			named: true,
 			value: 'shown',
 			content: { type: 'SYMBOL', name: 'word', id: 'rule:k:content' },
-			id: 'rule:k:root',
-			metadata: { editSite: { ownerKind: 'k', path: '.' }, label: 'ALIAS:named:shown' }
+			id: 'rule:k:root'
 		});
 		expect(raw.patchSites).toEqual([{ ownerKind: 'k', path: '.', form: 'literal' }]);
 		expect(raw.bindingEffects).toEqual([]);
@@ -52,8 +51,7 @@ describe('a rule entry replaces its member', () => {
 			named: true,
 			value: 'shown',
 			content: { type: 'SYMBOL', name: 'word', id: 'rule:k:members.0/content' },
-			id: 'rule:k:members.0',
-			metadata: { editSite: { ownerKind: 'k', path: '0' }, label: 'ALIAS:named:shown' }
+			id: 'rule:k:members.0'
 		});
 		expect(membersOf(raw)[2]).toEqual(membersOf(base)[2]);
 		expect(raw.patchSites).toEqual([{ ownerKind: 'k', path: '0', form: 'literal' }]);
@@ -113,14 +111,5 @@ describe('replace() inline records what the replacing entry records', () => {
 		expect(inline.rules.k).toEqual(keyed.rules.k);
 		expect(inline.patchSites).toEqual(keyed.patchSites);
 		expect(inline.bindingEffects).toEqual(keyed.bindingEffects);
-	}, 60_000);
-});
-
-describe('a label a replacing function returns is stamped as the edit that placed it', () => {
-	it('stamps a field a function entry returns as it stamps the field written directly', async () => {
-		const direct = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: "edits: { k: { '2': field('inner') } }" });
-		const returned = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: "edits: { k: { '2': () => field('inner') } }" });
-		expect(withoutIds(membersOf(direct)[2])).toMatchObject({ type: 'FIELD', name: 'inner', metadata: { editSite: { ownerKind: 'k', path: '2' }, label: 'FIELD:inner' } });
-		expect(withoutIds(membersOf(returned)[2])).toEqual(withoutIds(membersOf(direct)[2]));
 	}, 60_000);
 });

@@ -69,8 +69,7 @@
         ]
       },
       "metadata": {
-        "fieldSource": "enriched",
-        "label": "FIELD:terms"
+        "fieldSource": "enriched"
       }
     },
     "term": {
@@ -237,14 +236,7 @@
                 "name": "_negation"
               },
               "named": true,
-              "value": "negation",
-              "metadata": {
-                "editSite": {
-                  "ownerKind": "character_class",
-                  "path": "1/0"
-                },
-                "label": "ALIAS:named:negation"
-              }
+              "value": "negation"
             },
             {
               "type": "BLANK"
@@ -272,12 +264,7 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override",
-            "editSite": {
-              "ownerKind": "character_class",
-              "path": "2"
-            },
-            "label": "FIELD:leading"
+            "fieldSource": "override"
           }
         },
         {
@@ -291,8 +278,7 @@
             }
           },
           "metadata": {
-            "fieldSource": "enriched",
-            "label": "FIELD:class_atoms"
+            "fieldSource": "enriched"
           }
         },
         {
@@ -316,12 +302,7 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override",
-            "editSite": {
-              "ownerKind": "character_class",
-              "path": "4"
-            },
-            "label": "FIELD:trailing"
+            "fieldSource": "override"
           }
         },
         {
@@ -345,8 +326,7 @@
             "name": "posix_class_name"
           },
           "metadata": {
-            "fieldSource": "enriched",
-            "label": "FIELD:posix_class_name"
+            "fieldSource": "enriched"
           }
         },
         {
@@ -395,12 +375,7 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override",
-              "editSite": {
-                "ownerKind": "class_range",
-                "path": "0"
-              },
-              "label": "FIELD:start"
+              "fieldSource": "override"
             }
           },
           {
@@ -437,12 +412,7 @@
               ]
             },
             "metadata": {
-              "fieldSource": "override",
-              "editSite": {
-                "ownerKind": "class_range",
-                "path": "2"
-              },
-              "label": "FIELD:end"
+              "fieldSource": "override"
             }
           }
         ]
@@ -521,8 +491,7 @@
             "name": "pattern"
           },
           "metadata": {
-            "fieldSource": "enriched",
-            "label": "FIELD:pattern"
+            "fieldSource": "enriched"
           }
         },
         {
@@ -561,8 +530,7 @@
             "name": "group_name"
           },
           "metadata": {
-            "fieldSource": "enriched",
-            "label": "FIELD:group_name"
+            "fieldSource": "enriched"
           }
         },
         {
@@ -577,8 +545,7 @@
             "name": "pattern"
           },
           "metadata": {
-            "fieldSource": "enriched",
-            "label": "FIELD:pattern"
+            "fieldSource": "enriched"
           }
         },
         {
@@ -602,8 +569,7 @@
             "name": "pattern"
           },
           "metadata": {
-            "fieldSource": "enriched",
-            "label": "FIELD:pattern"
+            "fieldSource": "enriched"
           }
         },
         {
@@ -809,8 +775,7 @@
             "name": "group_name"
           },
           "metadata": {
-            "fieldSource": "enriched",
-            "label": "FIELD:group_name"
+            "fieldSource": "enriched"
           }
         },
         {
@@ -834,8 +799,7 @@
             "name": "group_name"
           },
           "metadata": {
-            "fieldSource": "enriched",
-            "label": "FIELD:group_name"
+            "fieldSource": "enriched"
           }
         },
         {
@@ -1026,8 +990,7 @@
             "name": "pattern"
           },
           "metadata": {
-            "fieldSource": "enriched",
-            "label": "FIELD:pattern"
+            "fieldSource": "enriched"
           }
         }
       ],
@@ -1220,12 +1183,7 @@
             ]
           },
           "metadata": {
-            "fieldSource": "override",
-            "editSite": {
-              "ownerKind": "term",
-              "path": "0/1"
-            },
-            "label": "FIELD:quantifier"
+            "fieldSource": "override"
           }
         }
       ],
@@ -1303,8 +1261,7 @@
             "name": "unicode_property_value_expression"
           },
           "metadata": {
-            "fieldSource": "enriched",
-            "label": "FIELD:unicode_property_value_expression"
+            "fieldSource": "enriched"
           }
         },
         {
@@ -1421,12 +1378,7 @@
             "name": "flags"
           },
           "metadata": {
-            "fieldSource": "override",
-            "editSite": {
-              "ownerKind": "inline_flags_group",
-              "path": "1/0"
-            },
-            "label": "FIELD:enabled"
+            "fieldSource": "override"
           }
         },
         {
@@ -1471,12 +1423,7 @@
                 "name": "flags"
               },
               "metadata": {
-                "fieldSource": "override",
-                "editSite": {
-                  "ownerKind": "inline_flags_group",
-                  "path": "1/1/0"
-                },
-                "label": "FIELD:enabled"
+                "fieldSource": "override"
               }
             },
             {
@@ -1491,12 +1438,7 @@
                 "name": "flags"
               },
               "metadata": {
-                "fieldSource": "override",
-                "editSite": {
-                  "ownerKind": "inline_flags_group",
-                  "path": "1/1/2"
-                },
-                "label": "FIELD:disabled"
+                "fieldSource": "override"
               }
             }
           ],
@@ -1550,12 +1492,7 @@
                 "name": "flags"
               },
               "metadata": {
-                "fieldSource": "override",
-                "editSite": {
-                  "ownerKind": "inline_flags_group",
-                  "path": "1/2/1"
-                },
-                "label": "FIELD:disabled"
+                "fieldSource": "override"
               }
             }
           ],

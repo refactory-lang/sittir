@@ -9,6 +9,7 @@ import { BINDINGS_MODULE, GRAMMAR_ENTRY, layerPath, type GrammarLayer } from '..
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 
 const DSL = JSON.stringify(resolve(__dirname, '../../dsl/index.ts'));
+const DSL_AUTHORING = JSON.stringify(resolve(__dirname, '../../dsl/dsl-authoring.ts'));
 
 export interface FixtureLayers {
 	readonly bindings?: string;
@@ -33,7 +34,7 @@ export function writeSittirGrammarPackage(
 	if (bindings !== undefined)
 		writeFileSync(
 			join(dir, BINDINGS_MODULE),
-			`import sittir from './${GRAMMAR_ENTRY}';\nimport { enrich, wire, edit, replace, copy, field, alias, variant, refine, lead, match, regex } from ${DSL};\nexport const renames = ${JSON.stringify(renames)};\nexport default grammar(enrich(sittir), wire({ ${bindings} }));\n`
+			`import sittir from './${GRAMMAR_ENTRY}';\nimport { enrich, wire, edit, replace, copy, field, alias, variant, refine, lead, match, regex } from ${DSL};\nimport { rename } from ${DSL_AUTHORING};\nexport const renames = ${JSON.stringify(renames)};\nexport default grammar(enrich(sittir), wire({ ${bindings} }));\n`
 		);
 }
 

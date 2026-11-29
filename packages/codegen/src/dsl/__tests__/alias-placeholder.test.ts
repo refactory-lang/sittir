@@ -51,12 +51,6 @@ describe('an alias() of the patched symbol', () => {
 	it('relabels the member in place, so the site keeps its annotations', () => {
 		const member = { ...sym('impl_item_body'), annotations: { variant: 'body', variantOf: 'impl_item' } };
 		const { result } = applyTransformForTest('impl_item', { type: 'SEQ', members: [member, S(';')] }, { '-2': alias('extension_declaration') });
-		expect((result as { members: unknown[] }).members[0]).toEqual({
-			type: 'ALIAS',
-			named: true,
-			value: 'extension_declaration',
-			content: member,
-			metadata: { editSite: { ownerKind: 'impl_item', path: '-2' }, label: 'ALIAS:named:extension_declaration' }
-		});
+		expect((result as { members: unknown[] }).members[0]).toEqual({ type: 'ALIAS', named: true, value: 'extension_declaration', content: member });
 	});
 });
