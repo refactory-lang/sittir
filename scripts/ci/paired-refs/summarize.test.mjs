@@ -72,6 +72,14 @@ function measured(dir, held, sampleOf) {
 				renderSha256: held(version, 'long list', 49153, 'edited', round)
 			}));
 			json(`runs/timing-rust-${version}-${round}.json`, { buildProfile: 'release', samples, longList });
+			const alone = Array.from({ length: 7 }, () => ({
+				items: 49153,
+				editMs: version.endsWith('-arena') ? 3 : 1,
+				renderMs: 1,
+				releaseMs: 0,
+				renderSha256: held(version, 'long list', 49153, 'edited in its own process', round)
+			}));
+			json(`runs/list-rust-${version}-${round}.json`, { buildProfile: 'release', longList: alone });
 		}
 		for (let round = 0; round < 3; round++) {
 			json(`runs/memory-rust-${version}-${round}.json`, {
@@ -247,6 +255,16 @@ test('the parsed long list reports arena over object for each tree, and the feat
 	assert.equal(summary.longList.pairs['feature-arena/master-arena'].renderMs.ratio, 1);
 });
 
+test('the parsed long list alone in its own process is reported beside the one after the construction batches', () => {
+	const { status, summary } = summarize(outputOf, 'feature');
+	assert.equal(status, 0);
+	assert.equal(summary.longListAlone.items, 49153);
+	for (const tree of TREES) {
+		assert.equal(summary.longListAlone.pairs[`${tree}-arena/${tree}`].editMs.ratio, 3, tree);
+		assert.equal(summary.longList.pairs[`${tree}-arena/${tree}`].editMs.ratio, 1, tree);
+	}
+});
+
 test("arena storage's null pair, master-arena over base-arena, is reported beside object storage's and, like it, is held to no bar", () => {
 	const slower = { ...SAMPLE, pipelineMs: 3 };
 	const { status, summary } = summarize(outputOf, 'feature', (version) =>
@@ -270,8 +288,8 @@ test('a version whose edited long list renders apart is named', () => {
 	const { status, summary } = summarize(held, 'feature');
 	assert.equal(status, 1);
 	assert.deepEqual(summary.mismatches, [
-		'master rounds 0, 1, 2, 3, 4: 1 apart from feature: long list, 49153 parsed items',
-		'master-arena rounds 0, 1, 2, 3, 4: 1 apart from feature: long list, 49153 parsed items'
+		'master rounds 0, 1, 2, 3, 4: 2 apart from feature: long list, 49153 parsed items, long list, 49153 parsed items, edited in its own process',
+		'master-arena rounds 0, 1, 2, 3, 4: 2 apart from feature: long list, 49153 parsed items, long list, 49153 parsed items, edited in its own process'
 	]);
 });
 

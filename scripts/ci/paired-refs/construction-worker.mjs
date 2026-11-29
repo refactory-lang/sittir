@@ -38,10 +38,10 @@ try {
   const warmupStart = performance.now();
   let warmupBatches = 0;
   do {
-    sink += warmup(warmupBatches);
+    sink += phase === 'list' ? parsedListEdit().items : warmup(warmupBatches);
     warmupBatches++;
     await new Promise(setImmediate);
-  } while (performance.now() - warmupStart < 2000);
+  } while (performance.now() - warmupStart < 2000 || (phase === 'list' && warmupBatches < 10));
   if (phase === 'timing') {
     gcObserver.observe({ entryTypes: ['gc'] });
     for (let round = 0; round < ROUNDS; round++) {
@@ -58,6 +58,8 @@ try {
     gcObserver.disconnect();
     gcBySample(samples, gcEntries, (kind) => GC_KINDS[kind] ?? 'other');
     for (const sample of samples) delete sample.windows;
+  } else if (phase === 'list') {
+    for (let round = 0; round < ROUNDS; round++) longList.push(parsedListEdit());
   } else if (phase === 'memory') {
     assert.equal(typeof global.gc, 'function');
     global.gc(); global.gc();
@@ -69,7 +71,7 @@ try {
     samples.push({ retainedBatches: retained.length, retainedFunctionRoots: 32000, baseline, after, delta: Object.fromEntries(Object.keys(after).map(key => [key, after[key] - baseline[key]])) });
   } else throw new Error('unknown phase');
   const arenaMemory = (engine.diagnostics.arenaMemory ?? engine.diagnostics.builtMemory)?.();
-  const result = { at: new Date().toISOString(), root, phase, buildProfile: engine.diagnostics.buildProfile, node: process.version, v8: process.versions.v8, cpu: cpuModel(), loadAverage: os.loadavg(), mode: { storage: nodeStorage, construction: nodeStorage === 'arena' ? 'record' : 'object' }, protocol: 'Public Rust function builders and name edits: every function named x (each its own name node, or one shared) and edited to g, or each named x<i> and edited to y<i>, a text no build made before, or each named x and led by the comment // c, which the edit keeps; built roots and edit results released after the timed edit (releaseMs); seven rotated batches after at least two seconds of warmup; no forced GC in timing mode. Separate retained-population process forces GC before and after retaining 32000 function roots. After the seven batches, seven samples of a parsed list of 49153 statements, longer than three arena chunks, edited through $with to hold them and one item of another parse, that edit rendered and released (longList). Hashes and edit/input identity asserted. Each timed sample carries the GCs that started in each of its steps (gc: step, kind, count, ms), observed throughout and read only after every timed step, so the timed loop never yields. Whole-worker memory, not native attribution.', warmupBatches, arenaMemory, samples, longList, sink };
+  const result = { at: new Date().toISOString(), root, phase, buildProfile: engine.diagnostics.buildProfile, node: process.version, v8: process.versions.v8, cpu: cpuModel(), loadAverage: os.loadavg(), mode: { storage: nodeStorage, construction: nodeStorage === 'arena' ? 'record' : 'object' }, protocol: 'Public Rust function builders and name edits: every function named x (each its own name node, or one shared) and edited to g, or each named x<i> and edited to y<i>, a text no build made before, or each named x and led by the comment // c, which the edit keeps; built roots and edit results released after the timed edit (releaseMs); seven rotated batches after at least two seconds of warmup; no forced GC in timing mode. Separate retained-population process forces GC before and after retaining 32000 function roots. After the seven batches, seven samples of a parsed list of 49153 statements, longer than three arena chunks, edited through $with to hold them and one item of another parse, that edit rendered and released (longList). The list phase is that list alone in its own process: at least two seconds and ten of the same list edit as warmup, then seven samples, with no construction batch before it. Hashes and edit/input identity asserted. Each timed sample carries the GCs that started in each of its steps (gc: step, kind, count, ms), observed throughout and read only after every timed step, so the timed loop never yields. Whole-worker memory, not native attribution.', warmupBatches, arenaMemory, samples, longList, sink };
   writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify({ phase, samples: samples.length, sink, arenaMemory }));
 } finally { retained = undefined; engine.dispose(); }
