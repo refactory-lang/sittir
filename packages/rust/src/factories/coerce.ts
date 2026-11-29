@@ -939,7 +939,7 @@ function _resolveOne<T>(
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		const strays =
-			typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v)
+			typeof v === 'object' && !Array.isArray(v) && !isNodeValue(v)
 				? _strayKeys(v, [...leafKinds, ...branchKinds])
 				: [];
 		throw new Error(

@@ -1608,7 +1608,7 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  }');
 	lines.push(`  if (${UNRESOLVED_VALUE}) {`);
 	lines.push(
-		'    const strays = typeof v === "object" && v !== null && !Array.isArray(v) && !isNodeValue(v) ? _strayKeys(v, [...leafKinds, ...branchKinds]) : [];',
+		'    const strays = typeof v === "object" && !Array.isArray(v) && !isNodeValue(v) ? _strayKeys(v, [...leafKinds, ...branchKinds]) : [];',
 		'    throw new Error(`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(", ")}]: ${describeValue(v)}${strays.length === 0 ? "" : ` (keys that are neither slots nor options of these kinds: ${strays.join(", ")})`}`);'
 	);
 	lines.push('  }');
