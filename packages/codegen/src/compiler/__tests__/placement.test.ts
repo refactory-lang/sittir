@@ -87,6 +87,22 @@ describe('placementRecords: a placed alias', () => {
 		]);
 	});
 
+	it('reads an occurrence under an alias through the wrappers between them as aliased, since tree-sitter carries the alias to the step', () => {
+		const wrapped = (value: string) => alias(field('f', sym('w')), value);
+		expect(refusals(counted({ o1: seq(str('@'), wrapped('B'), str(';')), o2: seq(str('#'), wrapped('B'), str(';')) }))).toHaveLength(1);
+	});
+
+	it('tells a named alias from an anonymous one of the same name', () => {
+		const anonymous = { ...alias(sym('w'), 'A'), named: false };
+		expect(refusals(counted({ o1: seq(str('@'), anonymous, str(';')), o2: seq(str('#'), anonymous, str(';')) }))).toEqual([
+			[
+				'narrow-invalid',
+				'owner',
+				"narrow 'owner' at 'x:': the placed alias of 'w' as 'A' can change the default alias tree-sitter gives 'w' (aliased also as anonymous 'A', never unaliased), through the supertype '_s'"
+			]
+		]);
+	});
+
 	it('counts only rules reachable from the start rule or the extras', () => {
 		expect(refusals(counted({ unused: seq(str('%'), sym('w')) }))).toHaveLength(1);
 	});

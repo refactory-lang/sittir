@@ -66,19 +66,23 @@ const sameTarget = (node: unknown, target: RuleNode): boolean =>
 	isNode(node) && node.type === target.type && (target.type === 'SYMBOL' ? node.name === target.name : node.value === target.value);
 const targetName = (target: RuleNode): string => String(target.type === 'SYMBOL' ? target.name : target.value);
 
+const aliasNameOf = (node: RuleNode): string => (node.named === false ? `anonymous '${String(node.value)}'` : `'${String(node.value)}'`);
+
 function aliasesOf(target: RuleNode, raw: Pick<RawGrammar, 'rules' | 'extras'>, reachable: ReadonlySet<string>): { readonly unaliased: boolean; readonly aliases: ReadonlySet<string> } {
 	let unaliased = raw.extras.some((extra) => sameTarget(extra, target));
 	const aliases = new Set<string>();
-	for (const name of reachable)
-		visitNodes(raw.rules[name], (node) => {
-			if (isToken(node)) return false;
-			if (node.type === 'ALIAS' && sameTarget(node.content, target)) {
-				aliases.add(String(node.value));
-				return false;
-			}
-			if (sameTarget(node, target)) unaliased = true;
-			return true;
-		});
+	const visit = (rule: unknown, under: string | undefined): void => {
+		if (Array.isArray(rule)) return rule.forEach((member) => visit(member, under));
+		if (!isNode(rule) || isToken(rule)) return;
+		if (sameTarget(rule, target)) {
+			if (under === undefined) unaliased = true;
+			else aliases.add(under);
+			return;
+		}
+		const inner = rule.type === 'ALIAS' ? aliasNameOf(rule) : under;
+		for (const child of childrenOf(rule)) visit(child, inner);
+	};
+	for (const name of reachable) visit(raw.rules[name], undefined);
 	return { unaliased, aliases };
 }
 
@@ -94,10 +98,10 @@ function aliasReason(node: RuleNode, raw: Pick<RawGrammar, 'rules' | 'extras' | 
 	const target = node.content;
 	if (target.type === 'SYMBOL' && raw.inline.includes(String(target.name))) return undefined;
 	const { unaliased, aliases } = aliasesOf(target, raw, reachable);
-	const others = [...aliases].filter((alias) => alias !== node.value);
+	const others = [...aliases].filter((alias) => alias !== aliasNameOf(node));
 	if (unaliased || others.length === 0) return undefined;
 	const name = targetName(target);
-	return `the placed alias of '${name}' as '${String(node.value)}' can change the default alias tree-sitter gives '${name}' (aliased also as ${others.map((alias) => `'${alias}'`).join(', ')}, never unaliased)`;
+	return `the placed alias of '${name}' as ${aliasNameOf(node)} can change the default alias tree-sitter gives '${name}' (aliased also as ${others.join(', ')}, never unaliased)`;
 }
 
 export function placementRecords(raw: Pick<RawGrammar, 'name' | 'rules' | 'extras' | 'inline'>): GrammarDiagnostic[] {
