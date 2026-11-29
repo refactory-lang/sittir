@@ -621,7 +621,7 @@ const argument_named$237_value = (value: argument_named$237_value$Item) => {
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('argument.named.value', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('argument.named.value', value);
@@ -636,16 +636,16 @@ const argument_named$237_value = (value: argument_named$237_value$Item) => {
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('argument.named.value', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('argument.named.value', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('argument.named.value', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('argument.named.value', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('argument.named.value', value);
@@ -654,7 +654,7 @@ const argument_named$237_value = (value: argument_named$237_value$Item) => {
 			return unbuilt('argument.named.value', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('argument.named.value', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('argument.named.value', value);
@@ -669,7 +669,7 @@ const argument_named$237_value = (value: argument_named$237_value$Item) => {
 			return unbuilt('argument.named.value', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('argument.named.value', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -1167,7 +1167,7 @@ const clause_case_match$161_guard = (value: clause_case_match$161_guard$Item) =>
 			return b.ifClause(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('clause.case.match.guard', value);
+			return b.ifClause(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('clause.case.match.guard', value);
@@ -1182,16 +1182,16 @@ const clause_case_match$161_guard = (value: clause_case_match$161_guard$Item) =>
 			return b.ifClause(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('clause.case.match.guard', value);
+			return b.ifClause(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('clause.case.match.guard', value);
+			return b.ifClause(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('clause.case.match.guard', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('clause.case.match.guard', value);
+			return b.ifClause(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('clause.case.match.guard', value);
@@ -1200,7 +1200,7 @@ const clause_case_match$161_guard = (value: clause_case_match$161_guard$Item) =>
 			return unbuilt('clause.case.match.guard', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('clause.case.match.guard', value);
+			return b.ifClause(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('clause.case.match.guard', value);
@@ -1215,7 +1215,7 @@ const clause_case_match$161_guard = (value: clause_case_match$161_guard$Item) =>
 			return unbuilt('clause.case.match.guard', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('clause.case.match.guard', value);
+			return b.ifClause(literal_string_unicode$253(value));
 		case 'rest':
 		case 'pattern.rest':
 			return b.ifClause(pattern_rest$206(value));
@@ -1474,7 +1474,7 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 			return b.casePattern(b.simplePattern(literal_string$253(value)));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('clause.case.match.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_bytes$253(value)));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('clause.case.match.pattern', value);
@@ -1489,16 +1489,16 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 			return b.casePattern(b.simplePattern(literal_string_concatenated$252(value)));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('clause.case.match.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated$253(value)));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('clause.case.match.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred$253(value)));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('clause.case.match.pattern', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('clause.case.match.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred_raw$253(value)));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('clause.case.match.pattern', value);
@@ -1507,7 +1507,7 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 			return unbuilt('clause.case.match.pattern', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('clause.case.match.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_raw$253(value)));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('clause.case.match.pattern', value);
@@ -1522,7 +1522,7 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 			return unbuilt('clause.case.match.pattern', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('clause.case.match.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_unicode$253(value)));
 		case 'as':
 		case 'pattern.as':
 			return b.casePattern(pattern_as$190(value));
@@ -2387,7 +2387,7 @@ const clause_case_match$161_statements$item = (value: clause_case_match$161_stat
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('clause.case.match.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('clause.case.match.statements', value);
@@ -2404,16 +2404,22 @@ const clause_case_match$161_statements$item = (value: clause_case_match$161_stat
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('clause.case.match.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('clause.case.match.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('clause.case.match.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('clause.case.match.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('clause.case.match.statements', value);
@@ -2422,7 +2428,9 @@ const clause_case_match$161_statements$item = (value: clause_case_match$161_stat
 			return unbuilt('clause.case.match.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('clause.case.match.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('clause.case.match.statements', value);
@@ -2437,7 +2445,7 @@ const clause_case_match$161_statements$item = (value: clause_case_match$161_stat
 			return unbuilt('clause.case.match.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('clause.case.match.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -3055,7 +3063,7 @@ const clause_comprehension_for$249_rights = (value: clause_comprehension_for$249
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('clause.comprehension.for.rights', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('clause.comprehension.for.rights', value);
@@ -3070,16 +3078,16 @@ const clause_comprehension_for$249_rights = (value: clause_comprehension_for$249
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('clause.comprehension.for.rights', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('clause.comprehension.for.rights', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('clause.comprehension.for.rights', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('clause.comprehension.for.rights', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('clause.comprehension.for.rights', value);
@@ -3088,7 +3096,7 @@ const clause_comprehension_for$249_rights = (value: clause_comprehension_for$249
 			return unbuilt('clause.comprehension.for.rights', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('clause.comprehension.for.rights', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('clause.comprehension.for.rights', value);
@@ -3103,7 +3111,7 @@ const clause_comprehension_for$249_rights = (value: clause_comprehension_for$249
 			return unbuilt('clause.comprehension.for.rights', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('clause.comprehension.for.rights', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -3601,7 +3609,7 @@ const clause_comprehension_if$250_condition = (value: clause_comprehension_if$25
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('clause.comprehension.if.condition', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('clause.comprehension.if.condition', value);
@@ -3616,16 +3624,16 @@ const clause_comprehension_if$250_condition = (value: clause_comprehension_if$25
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('clause.comprehension.if.condition', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('clause.comprehension.if.condition', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('clause.comprehension.if.condition', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('clause.comprehension.if.condition', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('clause.comprehension.if.condition', value);
@@ -3634,7 +3642,7 @@ const clause_comprehension_if$250_condition = (value: clause_comprehension_if$25
 			return unbuilt('clause.comprehension.if.condition', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('clause.comprehension.if.condition', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('clause.comprehension.if.condition', value);
@@ -3649,7 +3657,7 @@ const clause_comprehension_if$250_condition = (value: clause_comprehension_if$25
 			return unbuilt('clause.comprehension.if.condition', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('clause.comprehension.if.condition', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -4482,7 +4490,7 @@ const clause_else$158_statements$item = (value: clause_else$158_statements$item$
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('clause.else.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('clause.else.statements', value);
@@ -4499,16 +4507,22 @@ const clause_else$158_statements$item = (value: clause_else$158_statements$item$
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('clause.else.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('clause.else.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('clause.else.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('clause.else.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('clause.else.statements', value);
@@ -4517,7 +4531,9 @@ const clause_else$158_statements$item = (value: clause_else$158_statements$item$
 			return unbuilt('clause.else.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('clause.else.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('clause.else.statements', value);
@@ -4532,7 +4548,7 @@ const clause_else$158_statements$item = (value: clause_else$158_statements$item$
 			return unbuilt('clause.else.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('clause.else.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -5081,7 +5097,7 @@ const clause_else_if$157_condition = (value: clause_else_if$157_condition$Item) 
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('clause.else_if.condition', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('clause.else_if.condition', value);
@@ -5096,16 +5112,16 @@ const clause_else_if$157_condition = (value: clause_else_if$157_condition$Item) 
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('clause.else_if.condition', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('clause.else_if.condition', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('clause.else_if.condition', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('clause.else_if.condition', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('clause.else_if.condition', value);
@@ -5114,7 +5130,7 @@ const clause_else_if$157_condition = (value: clause_else_if$157_condition$Item) 
 			return unbuilt('clause.else_if.condition', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('clause.else_if.condition', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('clause.else_if.condition', value);
@@ -5129,7 +5145,7 @@ const clause_else_if$157_condition = (value: clause_else_if$157_condition$Item) 
 			return unbuilt('clause.else_if.condition', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('clause.else_if.condition', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -5962,7 +5978,7 @@ const clause_else_if$157_statements$item = (value: clause_else_if$157_statements
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('clause.else_if.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('clause.else_if.statements', value);
@@ -5979,16 +5995,22 @@ const clause_else_if$157_statements$item = (value: clause_else_if$157_statements
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('clause.else_if.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('clause.else_if.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('clause.else_if.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('clause.else_if.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('clause.else_if.statements', value);
@@ -5997,7 +6019,9 @@ const clause_else_if$157_statements$item = (value: clause_else_if$157_statements
 			return unbuilt('clause.else_if.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('clause.else_if.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('clause.else_if.statements', value);
@@ -6012,7 +6036,7 @@ const clause_else_if$157_statements$item = (value: clause_else_if$157_statements
 			return unbuilt('clause.else_if.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('clause.else_if.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -6896,7 +6920,7 @@ const clause_finally$166_statements$item = (value: clause_finally$166_statements
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('clause.finally.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('clause.finally.statements', value);
@@ -6913,16 +6937,22 @@ const clause_finally$166_statements$item = (value: clause_finally$166_statements
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('clause.finally.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('clause.finally.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('clause.finally.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('clause.finally.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('clause.finally.statements', value);
@@ -6931,7 +6961,9 @@ const clause_finally$166_statements$item = (value: clause_finally$166_statements
 			return unbuilt('clause.finally.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('clause.finally.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('clause.finally.statements', value);
@@ -6946,7 +6978,7 @@ const clause_finally$166_statements$item = (value: clause_finally$166_statements
 			return unbuilt('clause.finally.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('clause.finally.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -7594,7 +7626,7 @@ const declaration_function$170_decorators = (value: declaration_function$170_dec
 			return b.decorator(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.function.decorators', value);
+			return b.decorator(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.function.decorators', value);
@@ -7609,16 +7641,16 @@ const declaration_function$170_decorators = (value: declaration_function$170_dec
 			return b.decorator(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.function.decorators', value);
+			return b.decorator(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.function.decorators', value);
+			return b.decorator(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.function.decorators', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.function.decorators', value);
+			return b.decorator(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.function.decorators', value);
@@ -7627,7 +7659,7 @@ const declaration_function$170_decorators = (value: declaration_function$170_dec
 			return unbuilt('declaration.function.decorators', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.function.decorators', value);
+			return b.decorator(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.function.decorators', value);
@@ -7642,7 +7674,7 @@ const declaration_function$170_decorators = (value: declaration_function$170_dec
 			return unbuilt('declaration.function.decorators', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.function.decorators', value);
+			return b.decorator(literal_string_unicode$253(value));
 		case 'rest':
 		case 'pattern.rest':
 			return b.decorator(pattern_rest$206(value));
@@ -7810,7 +7842,9 @@ const declaration_function$170_doc = (value: declaration_function$170_doc$Item) 
 			);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.function.doc', value);
+			return b.suiteBlock(
+				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value)))))
+			);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.function.doc', value);
@@ -7822,16 +7856,32 @@ const declaration_function$170_doc = (value: declaration_function$170_doc$Item) 
 			return unbuilt('declaration.function.doc', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.function.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value))))
+				)
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.function.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+					)
+				)
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.function.doc', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.function.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+					)
+				)
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.function.doc', value);
@@ -7840,7 +7890,13 @@ const declaration_function$170_doc = (value: declaration_function$170_doc$Item) 
 			return unbuilt('declaration.function.doc', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.function.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+					)
+				)
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.function.doc', value);
@@ -7855,7 +7911,11 @@ const declaration_function$170_doc = (value: declaration_function$170_doc$Item) 
 			return unbuilt('declaration.function.doc', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.function.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))))
+				)
+			);
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
@@ -8559,7 +8619,7 @@ const declaration_function$170_returnType = (value: declaration_function$170_ret
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.function.returnType', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.function.returnType', value);
@@ -8574,16 +8634,16 @@ const declaration_function$170_returnType = (value: declaration_function$170_ret
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.function.returnType', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.function.returnType', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.function.returnType', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.function.returnType', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.function.returnType', value);
@@ -8592,7 +8652,7 @@ const declaration_function$170_returnType = (value: declaration_function$170_ret
 			return unbuilt('declaration.function.returnType', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.function.returnType', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.function.returnType', value);
@@ -8607,7 +8667,7 @@ const declaration_function$170_returnType = (value: declaration_function$170_ret
 			return unbuilt('declaration.function.returnType', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.function.returnType', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -9453,7 +9513,7 @@ const declaration_function$170_statements$item = (value: declaration_function$17
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.function.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.function.statements', value);
@@ -9470,16 +9530,22 @@ const declaration_function$170_statements$item = (value: declaration_function$17
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.function.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.function.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.function.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.function.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.function.statements', value);
@@ -9488,7 +9554,9 @@ const declaration_function$170_statements$item = (value: declaration_function$17
 			return unbuilt('declaration.function.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.function.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.function.statements', value);
@@ -9503,7 +9571,7 @@ const declaration_function$170_statements$item = (value: declaration_function$17
 			return unbuilt('declaration.function.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.function.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -10117,7 +10185,7 @@ const declaration_member_constructor$316_decorators = (value: declaration_member
 			return b.decorator(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.member.constructor.decorators', value);
+			return b.decorator(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.constructor.decorators', value);
@@ -10132,16 +10200,16 @@ const declaration_member_constructor$316_decorators = (value: declaration_member
 			return b.decorator(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.member.constructor.decorators', value);
+			return b.decorator(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.member.constructor.decorators', value);
+			return b.decorator(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.constructor.decorators', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.member.constructor.decorators', value);
+			return b.decorator(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.member.constructor.decorators', value);
@@ -10150,7 +10218,7 @@ const declaration_member_constructor$316_decorators = (value: declaration_member
 			return unbuilt('declaration.member.constructor.decorators', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.member.constructor.decorators', value);
+			return b.decorator(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.member.constructor.decorators', value);
@@ -10165,7 +10233,7 @@ const declaration_member_constructor$316_decorators = (value: declaration_member
 			return unbuilt('declaration.member.constructor.decorators', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.member.constructor.decorators', value);
+			return b.decorator(literal_string_unicode$253(value));
 		case 'rest':
 		case 'pattern.rest':
 			return b.decorator(pattern_rest$206(value));
@@ -10752,7 +10820,7 @@ const declaration_member_constructor$316_returnType = (value: declaration_member
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.member.constructor.returnType', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.constructor.returnType', value);
@@ -10767,16 +10835,16 @@ const declaration_member_constructor$316_returnType = (value: declaration_member
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.member.constructor.returnType', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.member.constructor.returnType', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.constructor.returnType', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.member.constructor.returnType', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.member.constructor.returnType', value);
@@ -10785,7 +10853,7 @@ const declaration_member_constructor$316_returnType = (value: declaration_member
 			return unbuilt('declaration.member.constructor.returnType', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.member.constructor.returnType', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.member.constructor.returnType', value);
@@ -10800,7 +10868,7 @@ const declaration_member_constructor$316_returnType = (value: declaration_member
 			return unbuilt('declaration.member.constructor.returnType', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.member.constructor.returnType', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -11648,7 +11716,7 @@ const declaration_member_constructor$316_statements$item = (
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.member.constructor.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.constructor.statements', value);
@@ -11665,16 +11733,22 @@ const declaration_member_constructor$316_statements$item = (
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.member.constructor.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.member.constructor.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.constructor.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.member.constructor.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.member.constructor.statements', value);
@@ -11683,7 +11757,9 @@ const declaration_member_constructor$316_statements$item = (
 			return unbuilt('declaration.member.constructor.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.member.constructor.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.member.constructor.statements', value);
@@ -11698,7 +11774,7 @@ const declaration_member_constructor$316_statements$item = (
 			return unbuilt('declaration.member.constructor.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.member.constructor.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -12096,7 +12172,9 @@ const declaration_member_property_getter$361_doc = (value: declaration_member_pr
 			);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.member.property.getter.doc', value);
+			return b.suiteBlock(
+				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value)))))
+			);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.property.getter.doc', value);
@@ -12108,16 +12186,32 @@ const declaration_member_property_getter$361_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.member.property.getter.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value))))
+				)
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.member.property.getter.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+					)
+				)
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.member.property.getter.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+					)
+				)
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.member.property.getter.doc', value);
@@ -12126,7 +12220,13 @@ const declaration_member_property_getter$361_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.member.property.getter.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+					)
+				)
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.member.property.getter.doc', value);
@@ -12141,7 +12241,11 @@ const declaration_member_property_getter$361_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.member.property.getter.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))))
+				)
+			);
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
@@ -13095,7 +13199,7 @@ const declaration_member_property_getter$361_statements$item = (
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.member.property.getter.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.property.getter.statements', value);
@@ -13112,16 +13216,22 @@ const declaration_member_property_getter$361_statements$item = (
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.member.property.getter.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.member.property.getter.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.property.getter.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.member.property.getter.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.member.property.getter.statements', value);
@@ -13130,7 +13240,9 @@ const declaration_member_property_getter$361_statements$item = (
 			return unbuilt('declaration.member.property.getter.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.member.property.getter.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.member.property.getter.statements', value);
@@ -13145,7 +13257,7 @@ const declaration_member_property_getter$361_statements$item = (
 			return unbuilt('declaration.member.property.getter.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.member.property.getter.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -13713,7 +13825,7 @@ const declaration_member_property_getter$361_type = (value: declaration_member_p
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.member.property.getter.type', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.property.getter.type', value);
@@ -13728,16 +13840,16 @@ const declaration_member_property_getter$361_type = (value: declaration_member_p
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.member.property.getter.type', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.member.property.getter.type', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.property.getter.type', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.member.property.getter.type', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.member.property.getter.type', value);
@@ -13746,7 +13858,7 @@ const declaration_member_property_getter$361_type = (value: declaration_member_p
 			return unbuilt('declaration.member.property.getter.type', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.member.property.getter.type', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.member.property.getter.type', value);
@@ -13761,7 +13873,7 @@ const declaration_member_property_getter$361_type = (value: declaration_member_p
 			return unbuilt('declaration.member.property.getter.type', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.member.property.getter.type', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -14084,7 +14196,9 @@ const declaration_member_property_setter$361_doc = (value: declaration_member_pr
 			);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.member.property.setter.doc', value);
+			return b.suiteBlock(
+				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value)))))
+			);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.property.setter.doc', value);
@@ -14096,16 +14210,32 @@ const declaration_member_property_setter$361_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.member.property.setter.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value))))
+				)
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.member.property.setter.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+					)
+				)
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.member.property.setter.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+					)
+				)
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.member.property.setter.doc', value);
@@ -14114,7 +14244,13 @@ const declaration_member_property_setter$361_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.member.property.setter.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+					)
+				)
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.member.property.setter.doc', value);
@@ -14129,7 +14265,11 @@ const declaration_member_property_setter$361_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.member.property.setter.doc', value);
+			return b.suiteBlock(
+				b.block(
+					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))))
+				)
+			);
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
@@ -14840,7 +14980,7 @@ const declaration_member_property_setter$361_returnType = (
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.member.property.setter.returnType', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.property.setter.returnType', value);
@@ -14855,16 +14995,16 @@ const declaration_member_property_setter$361_returnType = (
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.member.property.setter.returnType', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.member.property.setter.returnType', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.property.setter.returnType', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.member.property.setter.returnType', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.member.property.setter.returnType', value);
@@ -14873,7 +15013,7 @@ const declaration_member_property_setter$361_returnType = (
 			return unbuilt('declaration.member.property.setter.returnType', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.member.property.setter.returnType', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.member.property.setter.returnType', value);
@@ -14888,7 +15028,7 @@ const declaration_member_property_setter$361_returnType = (
 			return unbuilt('declaration.member.property.setter.returnType', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.member.property.setter.returnType', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -15736,7 +15876,7 @@ const declaration_member_property_setter$361_statements$item = (
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.member.property.setter.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.property.setter.statements', value);
@@ -15753,16 +15893,22 @@ const declaration_member_property_setter$361_statements$item = (
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.member.property.setter.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.member.property.setter.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.property.setter.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.member.property.setter.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.member.property.setter.statements', value);
@@ -15771,7 +15917,9 @@ const declaration_member_property_setter$361_statements$item = (
 			return unbuilt('declaration.member.property.setter.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.member.property.setter.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.member.property.setter.statements', value);
@@ -15786,7 +15934,7 @@ const declaration_member_property_setter$361_statements$item = (
 			return unbuilt('declaration.member.property.setter.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.member.property.setter.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -16372,7 +16520,7 @@ const declaration_parameter_defaulted$204_default = (value: declaration_paramete
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.parameter.defaulted.default', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.parameter.defaulted.default', value);
@@ -16387,16 +16535,16 @@ const declaration_parameter_defaulted$204_default = (value: declaration_paramete
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.parameter.defaulted.default', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.parameter.defaulted.default', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.parameter.defaulted.default', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.parameter.defaulted.default', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.parameter.defaulted.default', value);
@@ -16405,7 +16553,7 @@ const declaration_parameter_defaulted$204_default = (value: declaration_paramete
 			return unbuilt('declaration.parameter.defaulted.default', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.parameter.defaulted.default', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.parameter.defaulted.default', value);
@@ -16420,7 +16568,7 @@ const declaration_parameter_defaulted$204_default = (value: declaration_paramete
 			return unbuilt('declaration.parameter.defaulted.default', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.parameter.defaulted.default', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -17002,7 +17150,7 @@ const declaration_parameter_typed$230_type = (value: declaration_parameter_typed
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.parameter.typed.type', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.parameter.typed.type', value);
@@ -17017,16 +17165,16 @@ const declaration_parameter_typed$230_type = (value: declaration_parameter_typed
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.parameter.typed.type', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.parameter.typed.type', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.parameter.typed.type', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.parameter.typed.type', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.parameter.typed.type', value);
@@ -17035,7 +17183,7 @@ const declaration_parameter_typed$230_type = (value: declaration_parameter_typed
 			return unbuilt('declaration.parameter.typed.type', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.parameter.typed.type', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.parameter.typed.type', value);
@@ -17050,7 +17198,7 @@ const declaration_parameter_typed$230_type = (value: declaration_parameter_typed
 			return unbuilt('declaration.parameter.typed.type', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.parameter.typed.type', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -17563,7 +17711,7 @@ const declaration_parameter_typed_default$205_default = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.parameter.typed_default.default', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.parameter.typed_default.default', value);
@@ -17578,16 +17726,16 @@ const declaration_parameter_typed_default$205_default = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.parameter.typed_default.default', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.parameter.typed_default.default', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.parameter.typed_default.default', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.parameter.typed_default.default', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.parameter.typed_default.default', value);
@@ -17596,7 +17744,7 @@ const declaration_parameter_typed_default$205_default = (
 			return unbuilt('declaration.parameter.typed_default.default', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.parameter.typed_default.default', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.parameter.typed_default.default', value);
@@ -17611,7 +17759,7 @@ const declaration_parameter_typed_default$205_default = (
 			return unbuilt('declaration.parameter.typed_default.default', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.parameter.typed_default.default', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -18151,7 +18299,7 @@ const declaration_parameter_typed_default$205_type = (value: declaration_paramet
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.parameter.typed_default.type', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.parameter.typed_default.type', value);
@@ -18166,16 +18314,16 @@ const declaration_parameter_typed_default$205_type = (value: declaration_paramet
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.parameter.typed_default.type', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.parameter.typed_default.type', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.parameter.typed_default.type', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.parameter.typed_default.type', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.parameter.typed_default.type', value);
@@ -18184,7 +18332,7 @@ const declaration_parameter_typed_default$205_type = (value: declaration_paramet
 			return unbuilt('declaration.parameter.typed_default.type', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.parameter.typed_default.type', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.parameter.typed_default.type', value);
@@ -18199,7 +18347,7 @@ const declaration_parameter_typed_default$205_type = (value: declaration_paramet
 			return unbuilt('declaration.parameter.typed_default.type', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.parameter.typed_default.type', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -18732,7 +18880,7 @@ const declaration_type_class$179_bases$item = (value: declaration_type_class$179
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.type.class.bases', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.type.class.bases', value);
@@ -18747,16 +18895,16 @@ const declaration_type_class$179_bases$item = (value: declaration_type_class$179
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.type.class.bases', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.type.class.bases', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.type.class.bases', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.type.class.bases', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.type.class.bases', value);
@@ -18765,7 +18913,7 @@ const declaration_type_class$179_bases$item = (value: declaration_type_class$179
 			return unbuilt('declaration.type.class.bases', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.type.class.bases', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.type.class.bases', value);
@@ -18780,7 +18928,7 @@ const declaration_type_class$179_bases$item = (value: declaration_type_class$179
 			return unbuilt('declaration.type.class.bases', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.type.class.bases', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -19279,7 +19427,7 @@ const declaration_type_class$179_decorators = (value: declaration_type_class$179
 			return b.decorator(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.type.class.decorators', value);
+			return b.decorator(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.type.class.decorators', value);
@@ -19294,16 +19442,16 @@ const declaration_type_class$179_decorators = (value: declaration_type_class$179
 			return b.decorator(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.type.class.decorators', value);
+			return b.decorator(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.type.class.decorators', value);
+			return b.decorator(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.type.class.decorators', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.type.class.decorators', value);
+			return b.decorator(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.type.class.decorators', value);
@@ -19312,7 +19460,7 @@ const declaration_type_class$179_decorators = (value: declaration_type_class$179
 			return unbuilt('declaration.type.class.decorators', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.type.class.decorators', value);
+			return b.decorator(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.type.class.decorators', value);
@@ -19327,7 +19475,7 @@ const declaration_type_class$179_decorators = (value: declaration_type_class$179
 			return unbuilt('declaration.type.class.decorators', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.type.class.decorators', value);
+			return b.decorator(literal_string_unicode$253(value));
 		case 'rest':
 		case 'pattern.rest':
 			return b.decorator(pattern_rest$206(value));
@@ -19503,7 +19651,11 @@ const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$It
 			);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.type.class.doc', value);
+			return b.suiteBlockClassDeclaration(
+				b.blockClassDeclaration(
+					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))))
+				)
+			);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.type.class.doc', value);
@@ -19515,16 +19667,32 @@ const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$It
 			return unbuilt('declaration.type.class.doc', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.type.class.doc', value);
+			return b.suiteBlockClassDeclaration(
+				b.blockClassDeclaration(
+					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value))))
+				)
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.type.class.doc', value);
+			return b.suiteBlockClassDeclaration(
+				b.blockClassDeclaration(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+					)
+				)
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.type.class.doc', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.type.class.doc', value);
+			return b.suiteBlockClassDeclaration(
+				b.blockClassDeclaration(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+					)
+				)
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.type.class.doc', value);
@@ -19533,7 +19701,13 @@ const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$It
 			return unbuilt('declaration.type.class.doc', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.type.class.doc', value);
+			return b.suiteBlockClassDeclaration(
+				b.blockClassDeclaration(
+					b.simpleStatements(
+						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+					)
+				)
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.type.class.doc', value);
@@ -19548,7 +19722,11 @@ const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$It
 			return unbuilt('declaration.type.class.doc', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.type.class.doc', value);
+			return b.suiteBlockClassDeclaration(
+				b.blockClassDeclaration(
+					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))))
+				)
+			);
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
@@ -20491,7 +20669,7 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$1
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.type.class.members', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.type.class.members', value);
@@ -20508,16 +20686,22 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$1
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.type.class.members', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.type.class.members', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.type.class.members', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.type.class.members', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.type.class.members', value);
@@ -20526,7 +20710,9 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$1
 			return unbuilt('declaration.type.class.members', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.type.class.members', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.type.class.members', value);
@@ -20541,7 +20727,7 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$1
 			return unbuilt('declaration.type.class.members', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.type.class.members', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -21299,7 +21485,7 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.type.type_alias.value', value);
@@ -21314,16 +21500,16 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.type.type_alias.value', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.type.type_alias.value', value);
@@ -21332,7 +21518,7 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 			return unbuilt('declaration.type.type_alias.value', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.type.type_alias.value', value);
@@ -21347,7 +21533,7 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 			return unbuilt('declaration.type.type_alias.value', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -21953,7 +22139,7 @@ const declaration_variable$302_value = (value: declaration_variable$302_value$It
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.variable.value', value);
@@ -21968,16 +22154,16 @@ const declaration_variable$302_value = (value: declaration_variable$302_value$It
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.variable.value', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.variable.value', value);
@@ -21986,7 +22172,7 @@ const declaration_variable$302_value = (value: declaration_variable$302_value$It
 			return unbuilt('declaration.variable.value', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.variable.value', value);
@@ -22001,7 +22187,7 @@ const declaration_variable$302_value = (value: declaration_variable$302_value$It
 			return unbuilt('declaration.variable.value', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -22579,7 +22765,7 @@ const declaration_variable$303_type = (value: declaration_variable$303_type$Item
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.variable.type', value);
@@ -22594,16 +22780,16 @@ const declaration_variable$303_type = (value: declaration_variable$303_type$Item
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.variable.type', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.variable.type', value);
@@ -22612,7 +22798,7 @@ const declaration_variable$303_type = (value: declaration_variable$303_type$Item
 			return unbuilt('declaration.variable.type', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.variable.type', value);
@@ -22627,7 +22813,7 @@ const declaration_variable$303_type = (value: declaration_variable$303_type$Item
 			return unbuilt('declaration.variable.type', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -23216,7 +23402,7 @@ const declaration_variable$304_type = (value: declaration_variable$304_type$Item
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.variable.type', value);
@@ -23231,16 +23417,16 @@ const declaration_variable$304_type = (value: declaration_variable$304_type$Item
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.variable.type', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.variable.type', value);
@@ -23249,7 +23435,7 @@ const declaration_variable$304_type = (value: declaration_variable$304_type$Item
 			return unbuilt('declaration.variable.type', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.variable.type', value);
@@ -23264,7 +23450,7 @@ const declaration_variable$304_type = (value: declaration_variable$304_type$Item
 			return unbuilt('declaration.variable.type', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.variable.type', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -23807,7 +23993,7 @@ const declaration_variable$304_value = (value: declaration_variable$304_value$It
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.variable.value', value);
@@ -23822,16 +24008,16 @@ const declaration_variable$304_value = (value: declaration_variable$304_value$It
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.variable.value', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('declaration.variable.value', value);
@@ -23840,7 +24026,7 @@ const declaration_variable$304_value = (value: declaration_variable$304_value$It
 			return unbuilt('declaration.variable.value', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('declaration.variable.value', value);
@@ -23855,7 +24041,7 @@ const declaration_variable$304_value = (value: declaration_variable$304_value$It
 			return unbuilt('declaration.variable.value', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -24355,7 +24541,7 @@ const element_pair$242_key = (value: element_pair$242_key$Item) => {
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('element.pair.key', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('element.pair.key', value);
@@ -24370,16 +24556,16 @@ const element_pair$242_key = (value: element_pair$242_key$Item) => {
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('element.pair.key', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('element.pair.key', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('element.pair.key', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('element.pair.key', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('element.pair.key', value);
@@ -24388,7 +24574,7 @@ const element_pair$242_key = (value: element_pair$242_key$Item) => {
 			return unbuilt('element.pair.key', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('element.pair.key', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('element.pair.key', value);
@@ -24403,7 +24589,7 @@ const element_pair$242_key = (value: element_pair$242_key$Item) => {
 			return unbuilt('element.pair.key', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('element.pair.key', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -24901,7 +25087,7 @@ const element_pair$242_value = (value: element_pair$242_value$Item) => {
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('element.pair.value', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('element.pair.value', value);
@@ -24916,16 +25102,16 @@ const element_pair$242_value = (value: element_pair$242_value$Item) => {
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('element.pair.value', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('element.pair.value', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('element.pair.value', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('element.pair.value', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('element.pair.value', value);
@@ -24934,7 +25120,7 @@ const element_pair$242_value = (value: element_pair$242_value$Item) => {
 			return unbuilt('element.pair.value', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('element.pair.value', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('element.pair.value', value);
@@ -24949,7 +25135,7 @@ const element_pair$242_value = (value: element_pair$242_value$Item) => {
 			return unbuilt('element.pair.value', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('element.pair.value', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -25447,7 +25633,7 @@ const element_spread$173_expression = (value: element_spread$173_expression$Item
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('element.spread.expression', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('element.spread.expression', value);
@@ -25462,16 +25648,16 @@ const element_spread$173_expression = (value: element_spread$173_expression$Item
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('element.spread.expression', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('element.spread.expression', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('element.spread.expression', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('element.spread.expression', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('element.spread.expression', value);
@@ -25480,7 +25666,7 @@ const element_spread$173_expression = (value: element_spread$173_expression$Item
 			return unbuilt('element.spread.expression', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('element.spread.expression', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('element.spread.expression', value);
@@ -25495,7 +25681,7 @@ const element_spread$173_expression = (value: element_spread$173_expression$Item
 			return unbuilt('element.spread.expression', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('element.spread.expression', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -25993,7 +26179,7 @@ const element_spread_map$174_expression = (value: element_spread_map$174_express
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('element.spread.map.expression', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('element.spread.map.expression', value);
@@ -26008,16 +26194,16 @@ const element_spread_map$174_expression = (value: element_spread_map$174_express
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('element.spread.map.expression', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('element.spread.map.expression', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('element.spread.map.expression', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('element.spread.map.expression', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('element.spread.map.expression', value);
@@ -26026,7 +26212,7 @@ const element_spread_map$174_expression = (value: element_spread_map$174_express
 			return unbuilt('element.spread.map.expression', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('element.spread.map.expression', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('element.spread.map.expression', value);
@@ -26041,7 +26227,7 @@ const element_spread_map$174_expression = (value: element_spread_map$174_express
 			return unbuilt('element.spread.map.expression', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('element.spread.map.expression', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -26588,7 +26774,7 @@ const expression_assignment$148_right = (value: expression_assignment$148_right$
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.right', value);
@@ -26603,16 +26789,16 @@ const expression_assignment$148_right = (value: expression_assignment$148_right$
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.right', value);
@@ -26621,7 +26807,7 @@ const expression_assignment$148_right = (value: expression_assignment$148_right$
 			return unbuilt('expression.assignment.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.right', value);
@@ -26636,7 +26822,7 @@ const expression_assignment$148_right = (value: expression_assignment$148_right$
 			return unbuilt('expression.assignment.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -27213,7 +27399,7 @@ const expression_assignment_compound_add$222_right = (value: expression_assignme
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.add.right', value);
@@ -27228,16 +27414,16 @@ const expression_assignment_compound_add$222_right = (value: expression_assignme
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.add.right', value);
@@ -27246,7 +27432,7 @@ const expression_assignment_compound_add$222_right = (value: expression_assignme
 			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.add.right', value);
@@ -27261,7 +27447,7 @@ const expression_assignment_compound_add$222_right = (value: expression_assignme
 			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -27847,7 +28033,7 @@ const expression_assignment_compound_bitwise_and$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
@@ -27862,16 +28048,16 @@ const expression_assignment_compound_bitwise_and$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
@@ -27880,7 +28066,7 @@ const expression_assignment_compound_bitwise_and$222_right = (
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
@@ -27895,7 +28081,7 @@ const expression_assignment_compound_bitwise_and$222_right = (
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -28481,7 +28667,7 @@ const expression_assignment_compound_bitwise_or$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
@@ -28496,16 +28682,16 @@ const expression_assignment_compound_bitwise_or$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
@@ -28514,7 +28700,7 @@ const expression_assignment_compound_bitwise_or$222_right = (
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
@@ -28529,7 +28715,7 @@ const expression_assignment_compound_bitwise_or$222_right = (
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -29115,7 +29301,7 @@ const expression_assignment_compound_bitwise_xor$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
@@ -29130,16 +29316,16 @@ const expression_assignment_compound_bitwise_xor$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
@@ -29148,7 +29334,7 @@ const expression_assignment_compound_bitwise_xor$222_right = (
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
@@ -29163,7 +29349,7 @@ const expression_assignment_compound_bitwise_xor$222_right = (
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -29744,7 +29930,7 @@ const expression_assignment_compound_divide$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.divide.right', value);
@@ -29759,16 +29945,16 @@ const expression_assignment_compound_divide$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.divide.right', value);
@@ -29777,7 +29963,7 @@ const expression_assignment_compound_divide$222_right = (
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.divide.right', value);
@@ -29792,7 +29978,7 @@ const expression_assignment_compound_divide$222_right = (
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -30378,7 +30564,7 @@ const expression_assignment_compound_exponent$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.exponent.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.exponent.right', value);
@@ -30393,16 +30579,16 @@ const expression_assignment_compound_exponent$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.exponent.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.exponent.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.exponent.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.exponent.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.exponent.right', value);
@@ -30411,7 +30597,7 @@ const expression_assignment_compound_exponent$222_right = (
 			return unbuilt('expression.assignment.compound.exponent.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.exponent.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.exponent.right', value);
@@ -30426,7 +30612,7 @@ const expression_assignment_compound_exponent$222_right = (
 			return unbuilt('expression.assignment.compound.exponent.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.exponent.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -31012,7 +31198,7 @@ const expression_assignment_compound_floor_divide$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.floor_divide.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.floor_divide.right', value);
@@ -31027,16 +31213,16 @@ const expression_assignment_compound_floor_divide$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.floor_divide.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.floor_divide.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.floor_divide.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.floor_divide.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.floor_divide.right', value);
@@ -31045,7 +31231,7 @@ const expression_assignment_compound_floor_divide$222_right = (
 			return unbuilt('expression.assignment.compound.floor_divide.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.floor_divide.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.floor_divide.right', value);
@@ -31060,7 +31246,7 @@ const expression_assignment_compound_floor_divide$222_right = (
 			return unbuilt('expression.assignment.compound.floor_divide.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.floor_divide.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -31646,7 +31832,7 @@ const expression_assignment_compound_matrix_multiply$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
@@ -31661,16 +31847,16 @@ const expression_assignment_compound_matrix_multiply$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
@@ -31679,7 +31865,7 @@ const expression_assignment_compound_matrix_multiply$222_right = (
 			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
@@ -31694,7 +31880,7 @@ const expression_assignment_compound_matrix_multiply$222_right = (
 			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -32275,7 +32461,7 @@ const expression_assignment_compound_modulo$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
@@ -32290,16 +32476,16 @@ const expression_assignment_compound_modulo$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
@@ -32308,7 +32494,7 @@ const expression_assignment_compound_modulo$222_right = (
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
@@ -32323,7 +32509,7 @@ const expression_assignment_compound_modulo$222_right = (
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -32909,7 +33095,7 @@ const expression_assignment_compound_multiply$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
@@ -32924,16 +33110,16 @@ const expression_assignment_compound_multiply$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
@@ -32942,7 +33128,7 @@ const expression_assignment_compound_multiply$222_right = (
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
@@ -32957,7 +33143,7 @@ const expression_assignment_compound_multiply$222_right = (
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -33543,7 +33729,7 @@ const expression_assignment_compound_shift_left$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
@@ -33558,16 +33744,16 @@ const expression_assignment_compound_shift_left$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
@@ -33576,7 +33762,7 @@ const expression_assignment_compound_shift_left$222_right = (
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
@@ -33591,7 +33777,7 @@ const expression_assignment_compound_shift_left$222_right = (
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -34177,7 +34363,7 @@ const expression_assignment_compound_shift_right$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
@@ -34192,16 +34378,16 @@ const expression_assignment_compound_shift_right$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
@@ -34210,7 +34396,7 @@ const expression_assignment_compound_shift_right$222_right = (
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
@@ -34225,7 +34411,7 @@ const expression_assignment_compound_shift_right$222_right = (
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -34811,7 +34997,7 @@ const expression_assignment_compound_subtract$222_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
@@ -34826,16 +35012,16 @@ const expression_assignment_compound_subtract$222_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
@@ -34844,7 +35030,7 @@ const expression_assignment_compound_subtract$222_right = (
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
@@ -34859,7 +35045,7 @@ const expression_assignment_compound_subtract$222_right = (
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -35249,7 +35435,7 @@ const expression_await$262_expression = (value: expression_await$262_expression$
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.await.expression', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.await.expression', value);
@@ -35264,16 +35450,16 @@ const expression_await$262_expression = (value: expression_await$262_expression$
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.await.expression', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.await.expression', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.await.expression', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.await.expression', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.await.expression', value);
@@ -35282,7 +35468,7 @@ const expression_await$262_expression = (value: expression_await$262_expression$
 			return unbuilt('expression.await.expression', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.await.expression', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.await.expression', value);
@@ -35297,7 +35483,7 @@ const expression_await$262_expression = (value: expression_await$262_expression$
 			return unbuilt('expression.await.expression', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.await.expression', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -35685,7 +35871,7 @@ const expression_binary_arithmetic_add$214_left = (value: expression_binary_arit
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
@@ -35700,16 +35886,16 @@ const expression_binary_arithmetic_add$214_left = (value: expression_binary_arit
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
@@ -35718,7 +35904,7 @@ const expression_binary_arithmetic_add$214_left = (value: expression_binary_arit
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
@@ -35733,7 +35919,7 @@ const expression_binary_arithmetic_add$214_left = (value: expression_binary_arit
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -36121,7 +36307,7 @@ const expression_binary_arithmetic_add$214_right = (value: expression_binary_ari
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
@@ -36136,16 +36322,16 @@ const expression_binary_arithmetic_add$214_right = (value: expression_binary_ari
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
@@ -36154,7 +36340,7 @@ const expression_binary_arithmetic_add$214_right = (value: expression_binary_ari
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
@@ -36169,7 +36355,7 @@ const expression_binary_arithmetic_add$214_right = (value: expression_binary_ari
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -36557,7 +36743,7 @@ const expression_binary_arithmetic_divide$214_left = (value: expression_binary_a
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
@@ -36572,16 +36758,16 @@ const expression_binary_arithmetic_divide$214_left = (value: expression_binary_a
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
@@ -36590,7 +36776,7 @@ const expression_binary_arithmetic_divide$214_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
@@ -36605,7 +36791,7 @@ const expression_binary_arithmetic_divide$214_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -36993,7 +37179,7 @@ const expression_binary_arithmetic_divide$214_right = (value: expression_binary_
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
@@ -37008,16 +37194,16 @@ const expression_binary_arithmetic_divide$214_right = (value: expression_binary_
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
@@ -37026,7 +37212,7 @@ const expression_binary_arithmetic_divide$214_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
@@ -37041,7 +37227,7 @@ const expression_binary_arithmetic_divide$214_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -37429,7 +37615,7 @@ const expression_binary_arithmetic_exponent$214_left = (value: expression_binary
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.exponent.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
@@ -37444,16 +37630,16 @@ const expression_binary_arithmetic_exponent$214_left = (value: expression_binary
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.exponent.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.exponent.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.exponent.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
@@ -37462,7 +37648,7 @@ const expression_binary_arithmetic_exponent$214_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.exponent.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
@@ -37477,7 +37663,7 @@ const expression_binary_arithmetic_exponent$214_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.exponent.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -37867,7 +38053,7 @@ const expression_binary_arithmetic_exponent$214_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.exponent.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
@@ -37882,16 +38068,16 @@ const expression_binary_arithmetic_exponent$214_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.exponent.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.exponent.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.exponent.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
@@ -37900,7 +38086,7 @@ const expression_binary_arithmetic_exponent$214_right = (
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.exponent.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
@@ -37915,7 +38101,7 @@ const expression_binary_arithmetic_exponent$214_right = (
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.exponent.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -38305,7 +38491,7 @@ const expression_binary_arithmetic_floor_divide$214_left = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
@@ -38320,16 +38506,16 @@ const expression_binary_arithmetic_floor_divide$214_left = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
@@ -38338,7 +38524,7 @@ const expression_binary_arithmetic_floor_divide$214_left = (
 			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
@@ -38353,7 +38539,7 @@ const expression_binary_arithmetic_floor_divide$214_left = (
 			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -38743,7 +38929,7 @@ const expression_binary_arithmetic_floor_divide$214_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
@@ -38758,16 +38944,16 @@ const expression_binary_arithmetic_floor_divide$214_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
@@ -38776,7 +38962,7 @@ const expression_binary_arithmetic_floor_divide$214_right = (
 			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
@@ -38791,7 +38977,7 @@ const expression_binary_arithmetic_floor_divide$214_right = (
 			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -39179,7 +39365,7 @@ const expression_binary_arithmetic_modulo$214_left = (value: expression_binary_a
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
@@ -39194,16 +39380,16 @@ const expression_binary_arithmetic_modulo$214_left = (value: expression_binary_a
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
@@ -39212,7 +39398,7 @@ const expression_binary_arithmetic_modulo$214_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
@@ -39227,7 +39413,7 @@ const expression_binary_arithmetic_modulo$214_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -39615,7 +39801,7 @@ const expression_binary_arithmetic_modulo$214_right = (value: expression_binary_
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
@@ -39630,16 +39816,16 @@ const expression_binary_arithmetic_modulo$214_right = (value: expression_binary_
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
@@ -39648,7 +39834,7 @@ const expression_binary_arithmetic_modulo$214_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
@@ -39663,7 +39849,7 @@ const expression_binary_arithmetic_modulo$214_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -40051,7 +40237,7 @@ const expression_binary_arithmetic_multiply$214_left = (value: expression_binary
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
@@ -40066,16 +40252,16 @@ const expression_binary_arithmetic_multiply$214_left = (value: expression_binary
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
@@ -40084,7 +40270,7 @@ const expression_binary_arithmetic_multiply$214_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
@@ -40099,7 +40285,7 @@ const expression_binary_arithmetic_multiply$214_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -40489,7 +40675,7 @@ const expression_binary_arithmetic_multiply$214_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
@@ -40504,16 +40690,16 @@ const expression_binary_arithmetic_multiply$214_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
@@ -40522,7 +40708,7 @@ const expression_binary_arithmetic_multiply$214_right = (
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
@@ -40537,7 +40723,7 @@ const expression_binary_arithmetic_multiply$214_right = (
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -40925,7 +41111,7 @@ const expression_binary_arithmetic_subtract$214_left = (value: expression_binary
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
@@ -40940,16 +41126,16 @@ const expression_binary_arithmetic_subtract$214_left = (value: expression_binary
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
@@ -40958,7 +41144,7 @@ const expression_binary_arithmetic_subtract$214_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
@@ -40973,7 +41159,7 @@ const expression_binary_arithmetic_subtract$214_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -41363,7 +41549,7 @@ const expression_binary_arithmetic_subtract$214_right = (
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
@@ -41378,16 +41564,16 @@ const expression_binary_arithmetic_subtract$214_right = (
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
@@ -41396,7 +41582,7 @@ const expression_binary_arithmetic_subtract$214_right = (
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
@@ -41411,7 +41597,7 @@ const expression_binary_arithmetic_subtract$214_right = (
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -41799,7 +41985,7 @@ const expression_binary_bitwise_and$214_left = (value: expression_binary_bitwise
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.bitwise.and.left', value);
@@ -41814,16 +42000,16 @@ const expression_binary_bitwise_and$214_left = (value: expression_binary_bitwise
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.bitwise.and.left', value);
@@ -41832,7 +42018,7 @@ const expression_binary_bitwise_and$214_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.bitwise.and.left', value);
@@ -41847,7 +42033,7 @@ const expression_binary_bitwise_and$214_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -42235,7 +42421,7 @@ const expression_binary_bitwise_and$214_right = (value: expression_binary_bitwis
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.bitwise.and.right', value);
@@ -42250,16 +42436,16 @@ const expression_binary_bitwise_and$214_right = (value: expression_binary_bitwis
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.bitwise.and.right', value);
@@ -42268,7 +42454,7 @@ const expression_binary_bitwise_and$214_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.bitwise.and.right', value);
@@ -42283,7 +42469,7 @@ const expression_binary_bitwise_and$214_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -42671,7 +42857,7 @@ const expression_binary_bitwise_or$214_left = (value: expression_binary_bitwise_
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.bitwise.or.left', value);
@@ -42686,16 +42872,16 @@ const expression_binary_bitwise_or$214_left = (value: expression_binary_bitwise_
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.bitwise.or.left', value);
@@ -42704,7 +42890,7 @@ const expression_binary_bitwise_or$214_left = (value: expression_binary_bitwise_
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.bitwise.or.left', value);
@@ -42719,7 +42905,7 @@ const expression_binary_bitwise_or$214_left = (value: expression_binary_bitwise_
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -43107,7 +43293,7 @@ const expression_binary_bitwise_or$214_right = (value: expression_binary_bitwise
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.bitwise.or.right', value);
@@ -43122,16 +43308,16 @@ const expression_binary_bitwise_or$214_right = (value: expression_binary_bitwise
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.bitwise.or.right', value);
@@ -43140,7 +43326,7 @@ const expression_binary_bitwise_or$214_right = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.bitwise.or.right', value);
@@ -43155,7 +43341,7 @@ const expression_binary_bitwise_or$214_right = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -43543,7 +43729,7 @@ const expression_binary_bitwise_xor$214_left = (value: expression_binary_bitwise
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
@@ -43558,16 +43744,16 @@ const expression_binary_bitwise_xor$214_left = (value: expression_binary_bitwise
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
@@ -43576,7 +43762,7 @@ const expression_binary_bitwise_xor$214_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
@@ -43591,7 +43777,7 @@ const expression_binary_bitwise_xor$214_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -43979,7 +44165,7 @@ const expression_binary_bitwise_xor$214_right = (value: expression_binary_bitwis
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
@@ -43994,16 +44180,16 @@ const expression_binary_bitwise_xor$214_right = (value: expression_binary_bitwis
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
@@ -44012,7 +44198,7 @@ const expression_binary_bitwise_xor$214_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
@@ -44027,7 +44213,7 @@ const expression_binary_bitwise_xor$214_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -44500,7 +44686,7 @@ const expression_binary_comparison_chain$218_left = (value: expression_binary_co
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.comparison.chain.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.comparison.chain.left', value);
@@ -44515,16 +44701,16 @@ const expression_binary_comparison_chain$218_left = (value: expression_binary_co
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.comparison.chain.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.comparison.chain.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.comparison.chain.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.comparison.chain.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.comparison.chain.left', value);
@@ -44533,7 +44719,7 @@ const expression_binary_comparison_chain$218_left = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.chain.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.comparison.chain.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.comparison.chain.left', value);
@@ -44548,7 +44734,7 @@ const expression_binary_comparison_chain$218_left = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.chain.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.comparison.chain.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -45046,7 +45232,7 @@ const expression_binary_logical_and$213_left = (value: expression_binary_logical
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.logical.and.left', value);
@@ -45061,16 +45247,16 @@ const expression_binary_logical_and$213_left = (value: expression_binary_logical
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.logical.and.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.logical.and.left', value);
@@ -45079,7 +45265,7 @@ const expression_binary_logical_and$213_left = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.and.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.logical.and.left', value);
@@ -45094,7 +45280,7 @@ const expression_binary_logical_and$213_left = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.and.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -45592,7 +45778,7 @@ const expression_binary_logical_and$213_right = (value: expression_binary_logica
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.logical.and.right', value);
@@ -45607,16 +45793,16 @@ const expression_binary_logical_and$213_right = (value: expression_binary_logica
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.logical.and.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.logical.and.right', value);
@@ -45625,7 +45811,7 @@ const expression_binary_logical_and$213_right = (value: expression_binary_logica
 			return unbuilt('expression.binary.logical.and.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.logical.and.right', value);
@@ -45640,7 +45826,7 @@ const expression_binary_logical_and$213_right = (value: expression_binary_logica
 			return unbuilt('expression.binary.logical.and.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -46138,7 +46324,7 @@ const expression_binary_logical_or$213_left = (value: expression_binary_logical_
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.logical.or.left', value);
@@ -46153,16 +46339,16 @@ const expression_binary_logical_or$213_left = (value: expression_binary_logical_
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.logical.or.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.logical.or.left', value);
@@ -46171,7 +46357,7 @@ const expression_binary_logical_or$213_left = (value: expression_binary_logical_
 			return unbuilt('expression.binary.logical.or.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.logical.or.left', value);
@@ -46186,7 +46372,7 @@ const expression_binary_logical_or$213_left = (value: expression_binary_logical_
 			return unbuilt('expression.binary.logical.or.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -46684,7 +46870,7 @@ const expression_binary_logical_or$213_right = (value: expression_binary_logical
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.logical.or.right', value);
@@ -46699,16 +46885,16 @@ const expression_binary_logical_or$213_right = (value: expression_binary_logical
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.logical.or.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.logical.or.right', value);
@@ -46717,7 +46903,7 @@ const expression_binary_logical_or$213_right = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.or.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.logical.or.right', value);
@@ -46732,7 +46918,7 @@ const expression_binary_logical_or$213_right = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.or.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -47120,7 +47306,7 @@ const expression_binary_matrix_multiply$214_left = (value: expression_binary_mat
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.matrix_multiply.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.matrix_multiply.left', value);
@@ -47135,16 +47321,16 @@ const expression_binary_matrix_multiply$214_left = (value: expression_binary_mat
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.matrix_multiply.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.matrix_multiply.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.matrix_multiply.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.matrix_multiply.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.matrix_multiply.left', value);
@@ -47153,7 +47339,7 @@ const expression_binary_matrix_multiply$214_left = (value: expression_binary_mat
 			return unbuilt('expression.binary.matrix_multiply.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.matrix_multiply.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.matrix_multiply.left', value);
@@ -47168,7 +47354,7 @@ const expression_binary_matrix_multiply$214_left = (value: expression_binary_mat
 			return unbuilt('expression.binary.matrix_multiply.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.matrix_multiply.left', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -47556,7 +47742,7 @@ const expression_binary_matrix_multiply$214_right = (value: expression_binary_ma
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.matrix_multiply.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.matrix_multiply.right', value);
@@ -47571,16 +47757,16 @@ const expression_binary_matrix_multiply$214_right = (value: expression_binary_ma
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.matrix_multiply.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.matrix_multiply.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.matrix_multiply.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.matrix_multiply.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.matrix_multiply.right', value);
@@ -47589,7 +47775,7 @@ const expression_binary_matrix_multiply$214_right = (value: expression_binary_ma
 			return unbuilt('expression.binary.matrix_multiply.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.matrix_multiply.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.matrix_multiply.right', value);
@@ -47604,7 +47790,7 @@ const expression_binary_matrix_multiply$214_right = (value: expression_binary_ma
 			return unbuilt('expression.binary.matrix_multiply.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.matrix_multiply.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -47992,7 +48178,7 @@ const expression_binary_shift_left$214_count = (value: expression_binary_shift_l
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.shift.left.count', value);
@@ -48007,16 +48193,16 @@ const expression_binary_shift_left$214_count = (value: expression_binary_shift_l
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.shift.left.count', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.shift.left.count', value);
@@ -48025,7 +48211,7 @@ const expression_binary_shift_left$214_count = (value: expression_binary_shift_l
 			return unbuilt('expression.binary.shift.left.count', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.shift.left.count', value);
@@ -48040,7 +48226,7 @@ const expression_binary_shift_left$214_count = (value: expression_binary_shift_l
 			return unbuilt('expression.binary.shift.left.count', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -48428,7 +48614,7 @@ const expression_binary_shift_left$214_operand = (value: expression_binary_shift
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.shift.left.operand', value);
@@ -48443,16 +48629,16 @@ const expression_binary_shift_left$214_operand = (value: expression_binary_shift
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.shift.left.operand', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.shift.left.operand', value);
@@ -48461,7 +48647,7 @@ const expression_binary_shift_left$214_operand = (value: expression_binary_shift
 			return unbuilt('expression.binary.shift.left.operand', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.shift.left.operand', value);
@@ -48476,7 +48662,7 @@ const expression_binary_shift_left$214_operand = (value: expression_binary_shift
 			return unbuilt('expression.binary.shift.left.operand', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -48864,7 +49050,7 @@ const expression_binary_shift_right$214_count = (value: expression_binary_shift_
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.shift.right.count', value);
@@ -48879,16 +49065,16 @@ const expression_binary_shift_right$214_count = (value: expression_binary_shift_
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.shift.right.count', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.shift.right.count', value);
@@ -48897,7 +49083,7 @@ const expression_binary_shift_right$214_count = (value: expression_binary_shift_
 			return unbuilt('expression.binary.shift.right.count', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.shift.right.count', value);
@@ -48912,7 +49098,7 @@ const expression_binary_shift_right$214_count = (value: expression_binary_shift_
 			return unbuilt('expression.binary.shift.right.count', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -49300,7 +49486,7 @@ const expression_binary_shift_right$214_operand = (value: expression_binary_shif
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.binary.shift.right.operand', value);
@@ -49315,16 +49501,16 @@ const expression_binary_shift_right$214_operand = (value: expression_binary_shif
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.binary.shift.right.operand', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.binary.shift.right.operand', value);
@@ -49333,7 +49519,7 @@ const expression_binary_shift_right$214_operand = (value: expression_binary_shif
 			return unbuilt('expression.binary.shift.right.operand', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.binary.shift.right.operand', value);
@@ -49348,7 +49534,7 @@ const expression_binary_shift_right$214_operand = (value: expression_binary_shif
 			return unbuilt('expression.binary.shift.right.operand', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -49882,7 +50068,7 @@ const expression_call$229_arguments = (value: expression_call$229_arguments$Item
 			return b.argumentList(b.argumentListElements(literal_string$253(value)));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.call.arguments', value);
+			return b.argumentList(b.argumentListElements(literal_string_bytes$253(value)));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.call.arguments', value);
@@ -49897,16 +50083,16 @@ const expression_call$229_arguments = (value: expression_call$229_arguments$Item
 			return b.argumentList(b.argumentListElements(literal_string_concatenated$252(value)));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.call.arguments', value);
+			return b.argumentList(b.argumentListElements(literal_string_interpolated$253(value)));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.call.arguments', value);
+			return b.argumentList(b.argumentListElements(literal_string_interpolated_deferred$253(value)));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.call.arguments', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.call.arguments', value);
+			return b.argumentList(b.argumentListElements(literal_string_interpolated_deferred_raw$253(value)));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.call.arguments', value);
@@ -49915,7 +50101,7 @@ const expression_call$229_arguments = (value: expression_call$229_arguments$Item
 			return unbuilt('expression.call.arguments', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.call.arguments', value);
+			return b.argumentList(b.argumentListElements(literal_string_interpolated_raw$253(value)));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.call.arguments', value);
@@ -49930,7 +50116,7 @@ const expression_call$229_arguments = (value: expression_call$229_arguments$Item
 			return unbuilt('expression.call.arguments', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.call.arguments', value);
+			return b.argumentList(b.argumentListElements(literal_string_unicode$253(value)));
 		case 'rest':
 		case 'pattern.rest':
 			return b.argumentList(b.argumentListElements(pattern_rest$206(value)));
@@ -50450,7 +50636,7 @@ const expression_call$229_arguments$item = (value: expression_call$229_arguments
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.call.arguments', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.call.arguments', value);
@@ -50465,16 +50651,16 @@ const expression_call$229_arguments$item = (value: expression_call$229_arguments
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.call.arguments', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.call.arguments', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.call.arguments', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.call.arguments', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.call.arguments', value);
@@ -50483,7 +50669,7 @@ const expression_call$229_arguments$item = (value: expression_call$229_arguments
 			return unbuilt('expression.call.arguments', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.call.arguments', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.call.arguments', value);
@@ -50498,7 +50684,7 @@ const expression_call$229_arguments$item = (value: expression_call$229_arguments
 			return unbuilt('expression.call.arguments', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.call.arguments', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -50886,7 +51072,7 @@ const expression_call$229_function = (value: expression_call$229_function$Item) 
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.call.function', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.call.function', value);
@@ -50901,16 +51087,16 @@ const expression_call$229_function = (value: expression_call$229_function$Item) 
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.call.function', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.call.function', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.call.function', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.call.function', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.call.function', value);
@@ -50919,7 +51105,7 @@ const expression_call$229_function = (value: expression_call$229_function$Item) 
 			return unbuilt('expression.call.function', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.call.function', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.call.function', value);
@@ -50934,7 +51120,7 @@ const expression_call$229_function = (value: expression_call$229_function$Item) 
 			return unbuilt('expression.call.function', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.call.function', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -51454,7 +51640,7 @@ const expression_collection_list$238_elements$item = (value: expression_collecti
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.collection.list.elements', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.collection.list.elements', value);
@@ -51469,16 +51655,16 @@ const expression_collection_list$238_elements$item = (value: expression_collecti
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.collection.list.elements', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.collection.list.elements', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.collection.list.elements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.collection.list.elements', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.collection.list.elements', value);
@@ -51487,7 +51673,7 @@ const expression_collection_list$238_elements$item = (value: expression_collecti
 			return unbuilt('expression.collection.list.elements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.collection.list.elements', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.collection.list.elements', value);
@@ -51502,7 +51688,7 @@ const expression_collection_list$238_elements$item = (value: expression_collecti
 			return unbuilt('expression.collection.list.elements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.collection.list.elements', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -52048,7 +52234,7 @@ const expression_collection_set$239_elements$item = (value: expression_collectio
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.collection.set.elements', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.collection.set.elements', value);
@@ -52063,16 +52249,16 @@ const expression_collection_set$239_elements$item = (value: expression_collectio
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.collection.set.elements', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.collection.set.elements', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.collection.set.elements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.collection.set.elements', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.collection.set.elements', value);
@@ -52081,7 +52267,7 @@ const expression_collection_set$239_elements$item = (value: expression_collectio
 			return unbuilt('expression.collection.set.elements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.collection.set.elements', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.collection.set.elements', value);
@@ -52096,7 +52282,7 @@ const expression_collection_set$239_elements$item = (value: expression_collectio
 			return unbuilt('expression.collection.set.elements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.collection.set.elements', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -52616,7 +52802,7 @@ const expression_collection_tuple$240_elements$item = (value: expression_collect
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.collection.tuple.elements', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.collection.tuple.elements', value);
@@ -52631,16 +52817,16 @@ const expression_collection_tuple$240_elements$item = (value: expression_collect
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.collection.tuple.elements', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.collection.tuple.elements', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.collection.tuple.elements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.collection.tuple.elements', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.collection.tuple.elements', value);
@@ -52649,7 +52835,7 @@ const expression_collection_tuple$240_elements$item = (value: expression_collect
 			return unbuilt('expression.collection.tuple.elements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.collection.tuple.elements', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.collection.tuple.elements', value);
@@ -52664,7 +52850,7 @@ const expression_collection_tuple$240_elements$item = (value: expression_collect
 			return unbuilt('expression.collection.tuple.elements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.collection.tuple.elements', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -53168,7 +53354,7 @@ const expression_collection_tuple_bare$186_elements = (value: expression_collect
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.collection.tuple.bare.elements', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.collection.tuple.bare.elements', value);
@@ -53183,16 +53369,16 @@ const expression_collection_tuple_bare$186_elements = (value: expression_collect
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.collection.tuple.bare.elements', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.collection.tuple.bare.elements', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.collection.tuple.bare.elements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.collection.tuple.bare.elements', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.collection.tuple.bare.elements', value);
@@ -53201,7 +53387,7 @@ const expression_collection_tuple_bare$186_elements = (value: expression_collect
 			return unbuilt('expression.collection.tuple.bare.elements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.collection.tuple.bare.elements', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.collection.tuple.bare.elements', value);
@@ -53216,7 +53402,7 @@ const expression_collection_tuple_bare$186_elements = (value: expression_collect
 			return unbuilt('expression.collection.tuple.bare.elements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.collection.tuple.bare.elements', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -53714,7 +53900,7 @@ const expression_comprehension_generator$246_body = (value: expression_comprehen
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.comprehension.generator.body', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.comprehension.generator.body', value);
@@ -53729,16 +53915,16 @@ const expression_comprehension_generator$246_body = (value: expression_comprehen
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.comprehension.generator.body', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.comprehension.generator.body', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.comprehension.generator.body', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.comprehension.generator.body', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.comprehension.generator.body', value);
@@ -53747,7 +53933,7 @@ const expression_comprehension_generator$246_body = (value: expression_comprehen
 			return unbuilt('expression.comprehension.generator.body', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.comprehension.generator.body', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.comprehension.generator.body', value);
@@ -53762,7 +53948,7 @@ const expression_comprehension_generator$246_body = (value: expression_comprehen
 			return unbuilt('expression.comprehension.generator.body', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.comprehension.generator.body', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -54288,7 +54474,7 @@ const expression_comprehension_list$243_body = (value: expression_comprehension_
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.comprehension.list.body', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.comprehension.list.body', value);
@@ -54303,16 +54489,16 @@ const expression_comprehension_list$243_body = (value: expression_comprehension_
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.comprehension.list.body', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.comprehension.list.body', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.comprehension.list.body', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.comprehension.list.body', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.comprehension.list.body', value);
@@ -54321,7 +54507,7 @@ const expression_comprehension_list$243_body = (value: expression_comprehension_
 			return unbuilt('expression.comprehension.list.body', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.comprehension.list.body', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.comprehension.list.body', value);
@@ -54336,7 +54522,7 @@ const expression_comprehension_list$243_body = (value: expression_comprehension_
 			return unbuilt('expression.comprehension.list.body', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.comprehension.list.body', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -54899,7 +55085,7 @@ const expression_comprehension_set$245_body = (value: expression_comprehension_s
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.comprehension.set.body', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.comprehension.set.body', value);
@@ -54914,16 +55100,16 @@ const expression_comprehension_set$245_body = (value: expression_comprehension_s
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.comprehension.set.body', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.comprehension.set.body', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.comprehension.set.body', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.comprehension.set.body', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.comprehension.set.body', value);
@@ -54932,7 +55118,7 @@ const expression_comprehension_set$245_body = (value: expression_comprehension_s
 			return unbuilt('expression.comprehension.set.body', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.comprehension.set.body', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.comprehension.set.body', value);
@@ -54947,7 +55133,7 @@ const expression_comprehension_set$245_body = (value: expression_comprehension_s
 			return unbuilt('expression.comprehension.set.body', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.comprehension.set.body', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -55471,7 +55657,7 @@ const expression_conditional$251_alternative = (value: expression_conditional$25
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.conditional.alternative', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.conditional.alternative', value);
@@ -55486,16 +55672,16 @@ const expression_conditional$251_alternative = (value: expression_conditional$25
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.conditional.alternative', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.conditional.alternative', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.conditional.alternative', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.conditional.alternative', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.conditional.alternative', value);
@@ -55504,7 +55690,7 @@ const expression_conditional$251_alternative = (value: expression_conditional$25
 			return unbuilt('expression.conditional.alternative', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.conditional.alternative', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.conditional.alternative', value);
@@ -55519,7 +55705,7 @@ const expression_conditional$251_alternative = (value: expression_conditional$25
 			return unbuilt('expression.conditional.alternative', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.conditional.alternative', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -56017,7 +56203,7 @@ const expression_conditional$251_condition = (value: expression_conditional$251_
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.conditional.condition', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.conditional.condition', value);
@@ -56032,16 +56218,16 @@ const expression_conditional$251_condition = (value: expression_conditional$251_
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.conditional.condition', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.conditional.condition', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.conditional.condition', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.conditional.condition', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.conditional.condition', value);
@@ -56050,7 +56236,7 @@ const expression_conditional$251_condition = (value: expression_conditional$251_
 			return unbuilt('expression.conditional.condition', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.conditional.condition', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.conditional.condition', value);
@@ -56065,7 +56251,7 @@ const expression_conditional$251_condition = (value: expression_conditional$251_
 			return unbuilt('expression.conditional.condition', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.conditional.condition', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -56563,7 +56749,7 @@ const expression_conditional$251_consequence = (value: expression_conditional$25
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.conditional.consequence', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.conditional.consequence', value);
@@ -56578,16 +56764,16 @@ const expression_conditional$251_consequence = (value: expression_conditional$25
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.conditional.consequence', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.conditional.consequence', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.conditional.consequence', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.conditional.consequence', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.conditional.consequence', value);
@@ -56596,7 +56782,7 @@ const expression_conditional$251_consequence = (value: expression_conditional$25
 			return unbuilt('expression.conditional.consequence', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.conditional.consequence', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.conditional.consequence', value);
@@ -56611,12 +56797,616 @@ const expression_conditional$251_consequence = (value: expression_conditional$25
 			return unbuilt('expression.conditional.consequence', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.conditional.consequence', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		default:
 			return unbuilt('expression.conditional.consequence', value);
+	}
+};
+type expression_interpolation$255_expression$Item =
+	| Text<PythonMap, 'identifier'>
+	| Text<PythonMap, 'literal.number.integer'>
+	| Text<PythonMap, 'literal.number.integer.imaginary'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<PythonMap, 'expression.assignment'>
+	| TailInput<PythonMap, 'expression.assignment', 'assignment'>
+	| PythonMap['nodes']['expression.assignment']
+	| BuildInput<PythonMap, 'expression.await'>
+	| TailInput<PythonMap, 'expression.await', 'await'>
+	| PythonMap['nodes']['expression.await']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.add'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>
+	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>
+	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>
+	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>
+	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>
+	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>
+	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>
+	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<PythonMap, 'expression.binary.bitwise.and'>
+	| TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<PythonMap, 'expression.binary.bitwise.or'>
+	| TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<PythonMap, 'expression.binary.bitwise.xor'>
+	| TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>
+	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<PythonMap, 'expression.binary.comparison.chain'>
+	| TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>
+	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| BuildInput<PythonMap, 'expression.binary.comparison.equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>
+	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.greater'>
+	| TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>
+	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.less'>
+	| TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>
+	| PythonMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+	| TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>
+	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| BuildInput<PythonMap, 'expression.binary.identity.is'>
+	| TailInput<PythonMap, 'expression.binary.identity.is', 'is'>
+	| PythonMap['nodes']['expression.binary.identity.is']
+	| BuildInput<PythonMap, 'expression.binary.identity.is_not'>
+	| TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>
+	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| BuildInput<PythonMap, 'expression.binary.logical.and'>
+	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
+	| PythonMap['nodes']['expression.binary.logical.and']
+	| BuildInput<PythonMap, 'expression.binary.logical.or'>
+	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
+	| PythonMap['nodes']['expression.binary.logical.or']
+	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
+	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
+	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| BuildInput<PythonMap, 'expression.binary.membership.in'>
+	| TailInput<PythonMap, 'expression.binary.membership.in', 'in'>
+	| PythonMap['nodes']['expression.binary.membership.in']
+	| BuildInput<PythonMap, 'expression.binary.membership.not_in'>
+	| TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>
+	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| BuildInput<PythonMap, 'expression.binary.shift.left'>
+	| TailInput<PythonMap, 'expression.binary.shift.left', 'left'>
+	| PythonMap['nodes']['expression.binary.shift.left']
+	| BuildInput<PythonMap, 'expression.binary.shift.right'>
+	| TailInput<PythonMap, 'expression.binary.shift.right', 'right'>
+	| PythonMap['nodes']['expression.binary.shift.right']
+	| BuildInput<PythonMap, 'expression.call'>
+	| TailInput<PythonMap, 'expression.call', 'call'>
+	| PythonMap['nodes']['expression.call']
+	| BuildInput<PythonMap, 'expression.call.member'>
+	| TailInput<PythonMap, 'expression.call.member', 'call.member'>
+	| PythonMap['nodes']['expression.call.member']
+	| BuildInput<PythonMap, 'expression.collection.list'>
+	| TailInput<PythonMap, 'expression.collection.list', 'collection.list'>
+	| PythonMap['nodes']['expression.collection.list']
+	| BuildInput<PythonMap, 'expression.collection.map'>
+	| TailInput<PythonMap, 'expression.collection.map', 'collection.map'>
+	| PythonMap['nodes']['expression.collection.map']
+	| BuildInput<PythonMap, 'expression.collection.set'>
+	| TailInput<PythonMap, 'expression.collection.set', 'collection.set'>
+	| PythonMap['nodes']['expression.collection.set']
+	| BuildInput<PythonMap, 'expression.collection.tuple'>
+	| TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>
+	| PythonMap['nodes']['expression.collection.tuple']
+	| BuildInput<PythonMap, 'expression.collection.tuple.bare'>
+	| TailInput<PythonMap, 'expression.collection.tuple.bare', 'collection.tuple.bare'>
+	| PythonMap['nodes']['expression.collection.tuple.bare']
+	| BuildInput<PythonMap, 'expression.comprehension.generator'>
+	| TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>
+	| PythonMap['nodes']['expression.comprehension.generator']
+	| BuildInput<PythonMap, 'expression.comprehension.list'>
+	| TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>
+	| PythonMap['nodes']['expression.comprehension.list']
+	| BuildInput<PythonMap, 'expression.comprehension.map'>
+	| TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>
+	| PythonMap['nodes']['expression.comprehension.map']
+	| BuildInput<PythonMap, 'expression.comprehension.set'>
+	| TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>
+	| PythonMap['nodes']['expression.comprehension.set']
+	| BuildInput<PythonMap, 'expression.conditional'>
+	| TailInput<PythonMap, 'expression.conditional', 'conditional'>
+	| PythonMap['nodes']['expression.conditional']
+	| BuildInput<PythonMap, 'expression.lambda'>
+	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
+	| PythonMap['nodes']['expression.lambda']
+	| BuildInput<PythonMap, 'expression.member'>
+	| PythonMap['nodes']['expression.member']
+	| BuildInput<PythonMap, 'expression.parenthesized'>
+	| TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>
+	| PythonMap['nodes']['expression.parenthesized']
+	| BuildInput<PythonMap, 'expression.subscript'>
+	| TailInput<PythonMap, 'expression.subscript', 'subscript'>
+	| PythonMap['nodes']['expression.subscript']
+	| BuildInput<PythonMap, 'expression.unary.bitwise_not'>
+	| TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>
+	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| BuildInput<PythonMap, 'expression.unary.negation'>
+	| TailInput<PythonMap, 'expression.unary.negation', 'negation'>
+	| PythonMap['nodes']['expression.unary.negation']
+	| BuildInput<PythonMap, 'expression.unary.not'>
+	| TailInput<PythonMap, 'expression.unary.not', 'not'>
+	| PythonMap['nodes']['expression.unary.not']
+	| BuildInput<PythonMap, 'expression.unary.plus'>
+	| TailInput<PythonMap, 'expression.unary.plus', 'plus'>
+	| PythonMap['nodes']['expression.unary.plus']
+	| BuildInput<PythonMap, 'expression.yield'>
+	| TailInput<PythonMap, 'expression.yield', 'yield'>
+	| PythonMap['nodes']['expression.yield']
+	| BuildInput<PythonMap, 'expression.yield.delegate'>
+	| TailInput<PythonMap, 'expression.yield.delegate', 'delegate'>
+	| PythonMap['nodes']['expression.yield.delegate']
+	| BuildInput<PythonMap, 'identifier'>
+	| PythonMap['nodes']['identifier']
+	| BuildInput<PythonMap, 'literal.boolean.false'>
+	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
+	| PythonMap['nodes']['literal.boolean.false']
+	| BuildInput<PythonMap, 'literal.boolean.true'>
+	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
+	| PythonMap['nodes']['literal.boolean.true']
+	| BuildInput<PythonMap, 'literal.ellipsis'>
+	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
+	| PythonMap['nodes']['literal.ellipsis']
+	| BuildInput<PythonMap, 'literal.null'>
+	| TailInput<PythonMap, 'literal.null', 'null'>
+	| PythonMap['nodes']['literal.null']
+	| BuildInput<PythonMap, 'literal.number.float'>
+	| TailInput<PythonMap, 'literal.number.float', 'float'>
+	| PythonMap['nodes']['literal.number.float']
+	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
+	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
+	| PythonMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<PythonMap, 'literal.number.float.scientific'>
+	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
+	| PythonMap['nodes']['literal.number.float.scientific']
+	| BuildInput<PythonMap, 'literal.number.integer'>
+	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
+	| PythonMap['nodes']['literal.number.integer']
+	| BuildInput<PythonMap, 'literal.number.integer.big'>
+	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
+	| PythonMap['nodes']['literal.number.integer.big']
+	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<PythonMap, 'literal.number.integer.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
+	| PythonMap['nodes']['literal.number.integer.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
+	| PythonMap['nodes']['literal.number.integer.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
+	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
+	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| BuildInput<PythonMap, 'literal.number.integer.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
+	| PythonMap['nodes']['literal.number.integer.octal']
+	| BuildInput<PythonMap, 'literal.string'>
+	| TailInput<PythonMap, 'literal.string', 'string'>
+	| PythonMap['nodes']['literal.string']
+	| BuildInput<PythonMap, 'literal.string.bytes'>
+	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
+	| PythonMap['nodes']['literal.string.bytes']
+	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| PythonMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.concatenated'>
+	| TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
+	| PythonMap['nodes']['literal.string.concatenated']
+	| BuildInput<PythonMap, 'literal.string.interpolated'>
+	| TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
+	| PythonMap['nodes']['literal.string.interpolated']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| BuildInput<PythonMap, 'literal.string.interpolated.raw'>
+	| TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
+	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
+	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.multiline'>
+	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
+	| PythonMap['nodes']['literal.string.multiline']
+	| BuildInput<PythonMap, 'literal.string.raw'>
+	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
+	| PythonMap['nodes']['literal.string.raw']
+	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
+	| PythonMap['nodes']['literal.string.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.unicode'>
+	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
+	| PythonMap['nodes']['literal.string.unicode']
+	| BuildInput<PythonMap, 'pattern.rest'>
+	| TailInput<PythonMap, 'pattern.rest', 'rest'>
+	| PythonMap['nodes']['pattern.rest']
+	| BuildInput<PythonMap, 'pattern.tuple.bare'>
+	| PythonMap['nodes']['pattern.tuple.bare']
+	| Unmapped<'python:as_pattern'>;
+const expression_interpolation$255_expression = (value: expression_interpolation$255_expression$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'bigint') {
+		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$100({ $path: 'literal.number.integer', $value: value });
+		}
+		return literal_number_float$101({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208, 210, 211,
+					212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252,
+					253, 260, 261, 262, 291, 292, 293, 294, 295
+				]
+			)
+		)
+			return value;
+		return unseated('expression.interpolation.expression', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$148(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$262(value);
+		case 'add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$214(value);
+		case 'divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$214(value);
+		case 'exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return expression_binary_arithmetic_exponent$214(value);
+		case 'floor_divide':
+		case 'expression.binary.arithmetic.floor_divide':
+			return expression_binary_arithmetic_floor_divide$214(value);
+		case 'modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$214(value);
+		case 'multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$214(value);
+		case 'subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$214(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$214(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$214(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$214(value);
+		case 'chain':
+		case 'expression.binary.comparison.chain':
+			return expression_binary_comparison_chain$218(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'legacy':
+		case 'expression.binary.comparison.not_equal.legacy':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'is':
+		case 'expression.binary.identity.is':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'is_not':
+		case 'expression.binary.identity.is_not':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$213(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$213(value);
+		case 'matrix_multiply':
+		case 'expression.binary.matrix_multiply':
+			return expression_binary_matrix_multiply$214(value);
+		case 'in':
+		case 'expression.binary.membership.in':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'not_in':
+		case 'expression.binary.membership.not_in':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$214(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$214(value);
+		case 'call':
+		case 'expression.call':
+			return expression_call$229(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'collection.list':
+		case 'expression.collection.list':
+			return expression_collection_list$238(value);
+		case 'collection.map':
+		case 'expression.collection.map':
+			return expression_collection_map$241(value);
+		case 'collection.set':
+		case 'expression.collection.set':
+			return expression_collection_set$239(value);
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return expression_collection_tuple$240(value);
+		case 'collection.tuple.bare':
+		case 'expression.collection.tuple.bare':
+			return expression_collection_tuple_bare$186(value);
+		case 'generator':
+		case 'expression.comprehension.generator':
+			return expression_comprehension_generator$246(value);
+		case 'comprehension.list':
+		case 'expression.comprehension.list':
+			return expression_comprehension_list$243(value);
+		case 'comprehension.map':
+		case 'expression.comprehension.map':
+			return expression_comprehension_map$244(value);
+		case 'comprehension.set':
+		case 'expression.comprehension.set':
+			return expression_comprehension_set$245(value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$251(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return expression_lambda$219(value);
+		case 'expression.member':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$247(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$227(value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return expression_unary_bitwise_not$215(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$215(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$212(value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return expression_unary_plus$215(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$225(value);
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$70(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$69(value);
+		case 'ellipsis':
+		case 'literal.ellipsis':
+			return literal_ellipsis$63(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$71(value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$101(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$102(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$103(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$100(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$98(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$94(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$90(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$92(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$95(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$91(value);
+		case 'imaginary':
+		case 'literal.number.integer.imaginary':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$93(value);
+		case 'string':
+		case 'literal.string':
+			return literal_string$253(value);
+		case 'bytes':
+		case 'literal.string.bytes':
+			return literal_string_bytes$253(value);
+		case 'bytes.multiline':
+		case 'literal.string.bytes.multiline':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'bytes.raw.multiline':
+		case 'literal.string.bytes.raw.multiline':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'concatenated':
+		case 'literal.string.concatenated':
+			return literal_string_concatenated$252(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return literal_string_interpolated$253(value);
+		case 'deferred':
+		case 'literal.string.interpolated.deferred':
+			return literal_string_interpolated_deferred$253(value);
+		case 'deferred.multiline':
+		case 'literal.string.interpolated.deferred.multiline':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'deferred.raw':
+		case 'literal.string.interpolated.deferred.raw':
+			return literal_string_interpolated_deferred_raw$253(value);
+		case 'deferred.raw.multiline':
+		case 'literal.string.interpolated.deferred.raw.multiline':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'interpolated.multiline':
+		case 'literal.string.interpolated.multiline':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'interpolated.raw':
+		case 'literal.string.interpolated.raw':
+			return literal_string_interpolated_raw$253(value);
+		case 'interpolated.raw.multiline':
+		case 'literal.string.interpolated.raw.multiline':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'string.multiline':
+		case 'literal.string.multiline':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'string.raw.multiline':
+		case 'literal.string.raw.multiline':
+			return unbuilt('expression.interpolation.expression', value);
+		case 'unicode':
+		case 'literal.string.unicode':
+			return literal_string_unicode$253(value);
+		case 'rest':
+		case 'pattern.rest':
+			return pattern_rest$206(value);
+		case 'pattern.tuple.bare':
+			return pattern_tuple_bare$223(value);
+		default:
+			return unbuilt('expression.interpolation.expression', value);
+	}
+};
+type expression_interpolation$255_formatSpecifier$Item =
+	| PathInput<PythonMap, 'expression.interpolation.format'>
+	| PythonMap['nodes']['expression.interpolation.format'];
+const expression_interpolation$255_formatSpecifier = (value: expression_interpolation$255_formatSpecifier$Item) => {
+	if (typeof value === 'number') {
+		return unnumbered('expression.interpolation.formatSpecifier', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [259])) return value;
+		return unseated('expression.interpolation.formatSpecifier', value);
+	}
+	return expression_interpolation_format$259(value);
+};
+type expression_interpolation$255_typeConversion$Item =
+	| Text<PythonMap, 'expression.interpolation.conversion'>
+	| BuildInput<PythonMap, 'expression.interpolation.conversion'>
+	| PythonMap['nodes']['expression.interpolation.conversion'];
+const expression_interpolation$255_typeConversion = (value: expression_interpolation$255_typeConversion$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:![a-z]))$/u.test(value)) return b.typeConversion(value);
+		return b.typeConversion(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.interpolation.typeConversion', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [65])) return value;
+		return unseated('expression.interpolation.typeConversion', value);
+	}
+	switch (value.$path) {
+		case 'expression.interpolation.conversion':
+			return expression_interpolation_conversion$65(value);
+		default:
+			return unbuilt('expression.interpolation.typeConversion', value);
 	}
 };
 type expression_interpolation$360_expression$Item =
@@ -57129,7 +57919,7 @@ const expression_interpolation$360_expression = (value: expression_interpolation
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.interpolation.expression', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.interpolation.expression', value);
@@ -57144,16 +57934,16 @@ const expression_interpolation$360_expression = (value: expression_interpolation
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.interpolation.expression', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.interpolation.expression', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.interpolation.expression', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.interpolation.expression', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.interpolation.expression', value);
@@ -57162,7 +57952,7 @@ const expression_interpolation$360_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.interpolation.expression', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.interpolation.expression', value);
@@ -57177,7 +57967,7 @@ const expression_interpolation$360_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.interpolation.expression', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -57731,7 +58521,7 @@ const expression_lambda$219_body = (value: expression_lambda$219_body$Item) => {
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.lambda.body', value);
@@ -57746,16 +58536,16 @@ const expression_lambda$219_body = (value: expression_lambda$219_body$Item) => {
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.lambda.body', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.lambda.body', value);
@@ -57764,7 +58554,7 @@ const expression_lambda$219_body = (value: expression_lambda$219_body$Item) => {
 			return unbuilt('expression.lambda.body', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.lambda.body', value);
@@ -57779,7 +58569,7 @@ const expression_lambda$219_body = (value: expression_lambda$219_body$Item) => {
 			return unbuilt('expression.lambda.body', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -58958,7 +59748,7 @@ const expression_lambda$220_body = (value: expression_lambda$220_body$Item) => {
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.lambda.body', value);
@@ -58973,16 +59763,16 @@ const expression_lambda$220_body = (value: expression_lambda$220_body$Item) => {
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.lambda.body', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.lambda.body', value);
@@ -58991,7 +59781,7 @@ const expression_lambda$220_body = (value: expression_lambda$220_body$Item) => {
 			return unbuilt('expression.lambda.body', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.lambda.body', value);
@@ -59006,7 +59796,7 @@ const expression_lambda$220_body = (value: expression_lambda$220_body$Item) => {
 			return unbuilt('expression.lambda.body', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -59654,7 +60444,7 @@ const expression_parenthesized$247_expression = (value: expression_parenthesized
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.parenthesized.expression', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.parenthesized.expression', value);
@@ -59669,16 +60459,16 @@ const expression_parenthesized$247_expression = (value: expression_parenthesized
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.parenthesized.expression', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.parenthesized.expression', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.parenthesized.expression', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.parenthesized.expression', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.parenthesized.expression', value);
@@ -59687,7 +60477,7 @@ const expression_parenthesized$247_expression = (value: expression_parenthesized
 			return unbuilt('expression.parenthesized.expression', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.parenthesized.expression', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.parenthesized.expression', value);
@@ -59702,7 +60492,7 @@ const expression_parenthesized$247_expression = (value: expression_parenthesized
 			return unbuilt('expression.parenthesized.expression', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.parenthesized.expression', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -60214,7 +61004,7 @@ const expression_subscript$227_index = (value: expression_subscript$227_index$It
 			return b.subscripts(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.subscript.index', value);
+			return b.subscripts(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.subscript.index', value);
@@ -60229,16 +61019,16 @@ const expression_subscript$227_index = (value: expression_subscript$227_index$It
 			return b.subscripts(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.subscript.index', value);
+			return b.subscripts(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.subscript.index', value);
+			return b.subscripts(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.subscript.index', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.subscript.index', value);
+			return b.subscripts(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.subscript.index', value);
@@ -60247,7 +61037,7 @@ const expression_subscript$227_index = (value: expression_subscript$227_index$It
 			return unbuilt('expression.subscript.index', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.subscript.index', value);
+			return b.subscripts(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.subscript.index', value);
@@ -60262,7 +61052,7 @@ const expression_subscript$227_index = (value: expression_subscript$227_index$It
 			return unbuilt('expression.subscript.index', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.subscript.index', value);
+			return b.subscripts(literal_string_unicode$253(value));
 		case 'rest':
 		case 'pattern.rest':
 			return b.subscripts(pattern_rest$206(value));
@@ -60650,7 +61440,7 @@ const expression_subscript$227_object = (value: expression_subscript$227_object$
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.subscript.object', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.subscript.object', value);
@@ -60665,16 +61455,16 @@ const expression_subscript$227_object = (value: expression_subscript$227_object$
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.subscript.object', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.subscript.object', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.subscript.object', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.subscript.object', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.subscript.object', value);
@@ -60683,7 +61473,7 @@ const expression_subscript$227_object = (value: expression_subscript$227_object$
 			return unbuilt('expression.subscript.object', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.subscript.object', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.subscript.object', value);
@@ -60698,7 +61488,7 @@ const expression_subscript$227_object = (value: expression_subscript$227_object$
 			return unbuilt('expression.subscript.object', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.subscript.object', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -61086,7 +61876,7 @@ const expression_unary_bitwise_not$215_argument = (value: expression_unary_bitwi
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.unary.bitwise_not.argument', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.unary.bitwise_not.argument', value);
@@ -61101,16 +61891,16 @@ const expression_unary_bitwise_not$215_argument = (value: expression_unary_bitwi
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.unary.bitwise_not.argument', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.unary.bitwise_not.argument', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.unary.bitwise_not.argument', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.unary.bitwise_not.argument', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.unary.bitwise_not.argument', value);
@@ -61119,7 +61909,7 @@ const expression_unary_bitwise_not$215_argument = (value: expression_unary_bitwi
 			return unbuilt('expression.unary.bitwise_not.argument', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.unary.bitwise_not.argument', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.unary.bitwise_not.argument', value);
@@ -61134,7 +61924,7 @@ const expression_unary_bitwise_not$215_argument = (value: expression_unary_bitwi
 			return unbuilt('expression.unary.bitwise_not.argument', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.unary.bitwise_not.argument', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -61522,7 +62312,7 @@ const expression_unary_negation$215_argument = (value: expression_unary_negation
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.unary.negation.argument', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.unary.negation.argument', value);
@@ -61537,16 +62327,16 @@ const expression_unary_negation$215_argument = (value: expression_unary_negation
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.unary.negation.argument', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.unary.negation.argument', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.unary.negation.argument', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.unary.negation.argument', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.unary.negation.argument', value);
@@ -61555,7 +62345,7 @@ const expression_unary_negation$215_argument = (value: expression_unary_negation
 			return unbuilt('expression.unary.negation.argument', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.unary.negation.argument', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.unary.negation.argument', value);
@@ -61570,7 +62360,7 @@ const expression_unary_negation$215_argument = (value: expression_unary_negation
 			return unbuilt('expression.unary.negation.argument', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.unary.negation.argument', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -62068,7 +62858,7 @@ const expression_unary_not$212_argument = (value: expression_unary_not$212_argum
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.unary.not.argument', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.unary.not.argument', value);
@@ -62083,16 +62873,16 @@ const expression_unary_not$212_argument = (value: expression_unary_not$212_argum
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.unary.not.argument', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.unary.not.argument', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.unary.not.argument', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.unary.not.argument', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.unary.not.argument', value);
@@ -62101,7 +62891,7 @@ const expression_unary_not$212_argument = (value: expression_unary_not$212_argum
 			return unbuilt('expression.unary.not.argument', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.unary.not.argument', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.unary.not.argument', value);
@@ -62116,7 +62906,7 @@ const expression_unary_not$212_argument = (value: expression_unary_not$212_argum
 			return unbuilt('expression.unary.not.argument', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.unary.not.argument', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -62504,7 +63294,7 @@ const expression_unary_plus$215_argument = (value: expression_unary_plus$215_arg
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.unary.plus.argument', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.unary.plus.argument', value);
@@ -62519,16 +63309,16 @@ const expression_unary_plus$215_argument = (value: expression_unary_plus$215_arg
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.unary.plus.argument', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.unary.plus.argument', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.unary.plus.argument', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.unary.plus.argument', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.unary.plus.argument', value);
@@ -62537,7 +63327,7 @@ const expression_unary_plus$215_argument = (value: expression_unary_plus$215_arg
 			return unbuilt('expression.unary.plus.argument', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.unary.plus.argument', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.unary.plus.argument', value);
@@ -62552,7 +63342,7 @@ const expression_unary_plus$215_argument = (value: expression_unary_plus$215_arg
 			return unbuilt('expression.unary.plus.argument', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.unary.plus.argument', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -63056,7 +63846,7 @@ const expression_yield$225_expression = (value: expression_yield$225_expression$
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('expression.yield.expression', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('expression.yield.expression', value);
@@ -63071,16 +63861,16 @@ const expression_yield$225_expression = (value: expression_yield$225_expression$
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('expression.yield.expression', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('expression.yield.expression', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('expression.yield.expression', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('expression.yield.expression', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('expression.yield.expression', value);
@@ -63089,7 +63879,7 @@ const expression_yield$225_expression = (value: expression_yield$225_expression$
 			return unbuilt('expression.yield.expression', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('expression.yield.expression', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('expression.yield.expression', value);
@@ -63104,7 +63894,7 @@ const expression_yield$225_expression = (value: expression_yield$225_expression$
 			return unbuilt('expression.yield.expression', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('expression.yield.expression', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -63937,7 +64727,7 @@ const file$133_statements = (value: file$133_statements$Item) => {
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('file.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('file.statements', value);
@@ -63954,16 +64744,22 @@ const file$133_statements = (value: file$133_statements$Item) => {
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('file.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('file.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('file.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('file.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('file.statements', value);
@@ -63972,7 +64768,9 @@ const file$133_statements = (value: file$133_statements$Item) => {
 			return unbuilt('file.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('file.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('file.statements', value);
@@ -63987,7 +64785,7 @@ const file$133_statements = (value: file$133_statements$Item) => {
 			return unbuilt('file.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('file.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -65164,7 +65962,7 @@ const identifier_qualified$236_qualifier = (value: identifier_qualified$236_qual
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('identifier.qualified.qualifier', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('identifier.qualified.qualifier', value);
@@ -65179,16 +65977,16 @@ const identifier_qualified$236_qualifier = (value: identifier_qualified$236_qual
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('identifier.qualified.qualifier', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('identifier.qualified.qualifier', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('identifier.qualified.qualifier', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('identifier.qualified.qualifier', value);
@@ -65197,7 +65995,7 @@ const identifier_qualified$236_qualifier = (value: identifier_qualified$236_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('identifier.qualified.qualifier', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('identifier.qualified.qualifier', value);
@@ -65212,7 +66010,7 @@ const identifier_qualified$236_qualifier = (value: identifier_qualified$236_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('identifier.qualified.qualifier', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -65457,6 +66255,86 @@ const literal_string$253_elements = (value: literal_string$253_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
+type literal_string_bytes$253_elements$Item =
+	| '\\'
+	| Text<PythonMap, 'literal.string.escape'>
+	| Text<PythonMap, 'literal.string.text'>
+	| BuildInput<PythonMap, 'literal.string.escape'>
+	| TailInput<PythonMap, 'literal.string.escape', 'escape'>
+	| PythonMap['nodes']['literal.string.escape']
+	| BuildInput<PythonMap, 'literal.string.text'>
+	| TailInput<PythonMap, 'literal.string.text', 'text'>
+	| PythonMap['nodes']['literal.string.text'];
+const literal_string_bytes$253_elements = (value: literal_string_bytes$253_elements$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '\\':
+				return b.stringContent(258);
+			default:
+				return untexted('literal.string.bytes.elements', value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('literal.string.bytes.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [255])) return value;
+		if (seated(value, [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258])) return b.stringContent(value);
+		return unseated('literal.string.bytes.elements', value);
+	}
+	switch (value.$path) {
+		case 'escape':
+		case 'literal.string.escape':
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$109(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$106(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$108(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$110(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$107(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$104(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$105(value));
+			return b.stringContent(literal_string_escape$126(value));
+		case 'text':
+		case 'literal.string.text':
+			return b.stringContent(literal_string_text$125(value));
+		default:
+			return unbuilt('literal.string.bytes.elements', value);
+	}
+};
 type literal_string_concatenated$252_strings$Item =
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
@@ -65523,7 +66401,7 @@ const literal_string_concatenated$252_strings = (value: literal_string_concatena
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('literal.string.concatenated.strings', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('literal.string.concatenated.strings', value);
@@ -65535,16 +66413,16 @@ const literal_string_concatenated$252_strings = (value: literal_string_concatena
 			return unbuilt('literal.string.concatenated.strings', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('literal.string.concatenated.strings', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('literal.string.concatenated.strings', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('literal.string.concatenated.strings', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('literal.string.concatenated.strings', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('literal.string.concatenated.strings', value);
@@ -65553,7 +66431,7 @@ const literal_string_concatenated$252_strings = (value: literal_string_concatena
 			return unbuilt('literal.string.concatenated.strings', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('literal.string.concatenated.strings', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('literal.string.concatenated.strings', value);
@@ -65568,9 +66446,447 @@ const literal_string_concatenated$252_strings = (value: literal_string_concatena
 			return unbuilt('literal.string.concatenated.strings', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('literal.string.concatenated.strings', value);
+			return literal_string_unicode$253(value);
 		default:
 			return unbuilt('literal.string.concatenated.strings', value);
+	}
+};
+type literal_string_interpolated$253_elements$Item =
+	| '\\'
+	| Text<PythonMap, 'literal.string.escape'>
+	| Text<PythonMap, 'literal.string.text'>
+	| PathInput<PythonMap, 'expression.interpolation'>
+	| TailInput<PythonMap, 'expression.interpolation', 'interpolation'>
+	| PythonMap['nodes']['expression.interpolation']
+	| BuildInput<PythonMap, 'literal.string.escape'>
+	| TailInput<PythonMap, 'literal.string.escape', 'escape'>
+	| PythonMap['nodes']['literal.string.escape']
+	| BuildInput<PythonMap, 'literal.string.text'>
+	| TailInput<PythonMap, 'literal.string.text', 'text'>
+	| PythonMap['nodes']['literal.string.text'];
+const literal_string_interpolated$253_elements = (value: literal_string_interpolated$253_elements$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '\\':
+				return b.stringContent(258);
+			default:
+				return expression_interpolation$255({ expression: value });
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('literal.string.interpolated.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [255])) return value;
+		if (seated(value, [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258])) return b.stringContent(value);
+		return unseated('literal.string.interpolated.elements', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'interpolation':
+		case 'expression.interpolation':
+			return expression_interpolation$255(value);
+		case 'escape':
+		case 'literal.string.escape':
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$109(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$106(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$108(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$110(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$107(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$104(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$105(value));
+			return b.stringContent(literal_string_escape$126(value));
+		case 'text':
+		case 'literal.string.text':
+			return b.stringContent(literal_string_text$125(value));
+		default:
+			return unbuilt('literal.string.interpolated.elements', value);
+	}
+};
+type literal_string_interpolated_deferred$253_elements$Item =
+	| '\\'
+	| Text<PythonMap, 'literal.string.escape'>
+	| Text<PythonMap, 'literal.string.text'>
+	| PathInput<PythonMap, 'expression.interpolation'>
+	| TailInput<PythonMap, 'expression.interpolation', 'interpolation'>
+	| PythonMap['nodes']['expression.interpolation']
+	| BuildInput<PythonMap, 'literal.string.escape'>
+	| TailInput<PythonMap, 'literal.string.escape', 'escape'>
+	| PythonMap['nodes']['literal.string.escape']
+	| BuildInput<PythonMap, 'literal.string.text'>
+	| TailInput<PythonMap, 'literal.string.text', 'text'>
+	| PythonMap['nodes']['literal.string.text'];
+const literal_string_interpolated_deferred$253_elements = (
+	value: literal_string_interpolated_deferred$253_elements$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '\\':
+				return b.stringContent(258);
+			default:
+				return expression_interpolation$255({ expression: value });
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'literal.string.interpolated.deferred.elements',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [255])) return value;
+		if (seated(value, [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258])) return b.stringContent(value);
+		return unseated('literal.string.interpolated.deferred.elements', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'interpolation':
+		case 'expression.interpolation':
+			return expression_interpolation$255(value);
+		case 'escape':
+		case 'literal.string.escape':
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$109(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$106(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$108(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$110(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$107(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$104(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$105(value));
+			return b.stringContent(literal_string_escape$126(value));
+		case 'text':
+		case 'literal.string.text':
+			return b.stringContent(literal_string_text$125(value));
+		default:
+			return unbuilt('literal.string.interpolated.deferred.elements', value);
+	}
+};
+type literal_string_interpolated_deferred_raw$253_elements$Item =
+	| '\\'
+	| Text<PythonMap, 'literal.string.escape'>
+	| Text<PythonMap, 'literal.string.text'>
+	| PathInput<PythonMap, 'expression.interpolation'>
+	| TailInput<PythonMap, 'expression.interpolation', 'interpolation'>
+	| PythonMap['nodes']['expression.interpolation']
+	| BuildInput<PythonMap, 'literal.string.escape'>
+	| TailInput<PythonMap, 'literal.string.escape', 'escape'>
+	| PythonMap['nodes']['literal.string.escape']
+	| BuildInput<PythonMap, 'literal.string.text'>
+	| TailInput<PythonMap, 'literal.string.text', 'text'>
+	| PythonMap['nodes']['literal.string.text'];
+const literal_string_interpolated_deferred_raw$253_elements = (
+	value: literal_string_interpolated_deferred_raw$253_elements$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '\\':
+				return b.stringContent(258);
+			default:
+				return expression_interpolation$255({ expression: value });
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'literal.string.interpolated.deferred.raw.elements',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [255])) return value;
+		if (seated(value, [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258])) return b.stringContent(value);
+		return unseated('literal.string.interpolated.deferred.raw.elements', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'interpolation':
+		case 'expression.interpolation':
+			return expression_interpolation$255(value);
+		case 'escape':
+		case 'literal.string.escape':
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$109(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$106(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$108(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$110(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$107(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$104(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$105(value));
+			return b.stringContent(literal_string_escape$126(value));
+		case 'text':
+		case 'literal.string.text':
+			return b.stringContent(literal_string_text$125(value));
+		default:
+			return unbuilt('literal.string.interpolated.deferred.raw.elements', value);
+	}
+};
+type literal_string_interpolated_raw$253_elements$Item =
+	| '\\'
+	| Text<PythonMap, 'literal.string.escape'>
+	| Text<PythonMap, 'literal.string.text'>
+	| PathInput<PythonMap, 'expression.interpolation'>
+	| TailInput<PythonMap, 'expression.interpolation', 'interpolation'>
+	| PythonMap['nodes']['expression.interpolation']
+	| BuildInput<PythonMap, 'literal.string.escape'>
+	| TailInput<PythonMap, 'literal.string.escape', 'escape'>
+	| PythonMap['nodes']['literal.string.escape']
+	| BuildInput<PythonMap, 'literal.string.text'>
+	| TailInput<PythonMap, 'literal.string.text', 'text'>
+	| PythonMap['nodes']['literal.string.text'];
+const literal_string_interpolated_raw$253_elements = (value: literal_string_interpolated_raw$253_elements$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '\\':
+				return b.stringContent(258);
+			default:
+				return expression_interpolation$255({ expression: value });
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('literal.string.interpolated.raw.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [255])) return value;
+		if (seated(value, [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258])) return b.stringContent(value);
+		return unseated('literal.string.interpolated.raw.elements', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'interpolation':
+		case 'expression.interpolation':
+			return expression_interpolation$255(value);
+		case 'escape':
+		case 'literal.string.escape':
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$109(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$106(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$108(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$110(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$107(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$104(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$105(value));
+			return b.stringContent(literal_string_escape$126(value));
+		case 'text':
+		case 'literal.string.text':
+			return b.stringContent(literal_string_text$125(value));
+		default:
+			return unbuilt('literal.string.interpolated.raw.elements', value);
+	}
+};
+type literal_string_unicode$253_elements$Item =
+	| '\\'
+	| Text<PythonMap, 'literal.string.escape'>
+	| Text<PythonMap, 'literal.string.text'>
+	| BuildInput<PythonMap, 'literal.string.escape'>
+	| TailInput<PythonMap, 'literal.string.escape', 'escape'>
+	| PythonMap['nodes']['literal.string.escape']
+	| BuildInput<PythonMap, 'literal.string.text'>
+	| TailInput<PythonMap, 'literal.string.text', 'text'>
+	| PythonMap['nodes']['literal.string.text'];
+const literal_string_unicode$253_elements = (value: literal_string_unicode$253_elements$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '\\':
+				return b.stringContent(258);
+			default:
+				return untexted('literal.string.unicode.elements', value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('literal.string.unicode.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [255])) return value;
+		if (seated(value, [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258])) return b.stringContent(value);
+		return unseated('literal.string.unicode.elements', value);
+	}
+	switch (value.$path) {
+		case 'escape':
+		case 'literal.string.escape':
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$109(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$106(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$108(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$110(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$107(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$104(value));
+			if (
+				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
+					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
+				(typeof value === 'string' ? value : value.$value) !== undefined
+			)
+				return b.stringContent(literal_string_escape$105(value));
+			return b.stringContent(literal_string_escape$126(value));
+		case 'text':
+		case 'literal.string.text':
+			return b.stringContent(literal_string_text$125(value));
+		default:
+			return unbuilt('literal.string.unicode.elements', value);
 	}
 };
 type pattern_as$190_name$Item =
@@ -65843,7 +67159,7 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			return b.casePattern(b.simplePattern(literal_string$253(value)));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('pattern.as.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_bytes$253(value)));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('pattern.as.pattern', value);
@@ -65858,16 +67174,16 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			return b.casePattern(b.simplePattern(literal_string_concatenated$252(value)));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('pattern.as.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated$253(value)));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('pattern.as.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred$253(value)));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('pattern.as.pattern', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('pattern.as.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred_raw$253(value)));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('pattern.as.pattern', value);
@@ -65876,7 +67192,7 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			return unbuilt('pattern.as.pattern', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('pattern.as.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_raw$253(value)));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('pattern.as.pattern', value);
@@ -65891,7 +67207,7 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			return unbuilt('pattern.as.pattern', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('pattern.as.pattern', value);
+			return b.casePattern(b.simplePattern(literal_string_unicode$253(value)));
 		case 'as':
 		case 'pattern.as':
 			return b.casePattern(pattern_as$190(value));
@@ -66915,7 +68231,7 @@ const pattern_list$284_elements$item = (value: pattern_list$284_elements$item$It
 			return b.casePattern(b.simplePattern(literal_string$253(value)));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('pattern.list.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_bytes$253(value)));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('pattern.list.elements', value);
@@ -66930,16 +68246,16 @@ const pattern_list$284_elements$item = (value: pattern_list$284_elements$item$It
 			return b.casePattern(b.simplePattern(literal_string_concatenated$252(value)));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('pattern.list.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated$253(value)));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('pattern.list.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred$253(value)));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('pattern.list.elements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('pattern.list.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred_raw$253(value)));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('pattern.list.elements', value);
@@ -66948,7 +68264,7 @@ const pattern_list$284_elements$item = (value: pattern_list$284_elements$item$It
 			return unbuilt('pattern.list.elements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('pattern.list.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_raw$253(value)));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('pattern.list.elements', value);
@@ -66963,7 +68279,7 @@ const pattern_list$284_elements$item = (value: pattern_list$284_elements$item$It
 			return unbuilt('pattern.list.elements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('pattern.list.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_unicode$253(value)));
 		case 'as':
 		case 'pattern.as':
 			return b.casePattern(pattern_as$190(value));
@@ -67259,7 +68575,7 @@ const pattern_or$191_left = (value: pattern_or$191_left$Item) => {
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('pattern.or.left', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('pattern.or.left', value);
@@ -67274,16 +68590,16 @@ const pattern_or$191_left = (value: pattern_or$191_left$Item) => {
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('pattern.or.left', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('pattern.or.left', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('pattern.or.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('pattern.or.left', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('pattern.or.left', value);
@@ -67292,7 +68608,7 @@ const pattern_or$191_left = (value: pattern_or$191_left$Item) => {
 			return unbuilt('pattern.or.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('pattern.or.left', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('pattern.or.left', value);
@@ -67307,7 +68623,7 @@ const pattern_or$191_left = (value: pattern_or$191_left$Item) => {
 			return unbuilt('pattern.or.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('pattern.or.left', value);
+			return literal_string_unicode$253(value);
 		case 'add':
 		case 'pattern.complex.add':
 			return pattern_complex_add$197(value);
@@ -67570,7 +68886,7 @@ const pattern_or$191_right = (value: pattern_or$191_right$Item) => {
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('pattern.or.right', value);
@@ -67585,16 +68901,16 @@ const pattern_or$191_right = (value: pattern_or$191_right$Item) => {
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('pattern.or.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('pattern.or.right', value);
@@ -67603,7 +68919,7 @@ const pattern_or$191_right = (value: pattern_or$191_right$Item) => {
 			return unbuilt('pattern.or.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('pattern.or.right', value);
@@ -67618,7 +68934,7 @@ const pattern_or$191_right = (value: pattern_or$191_right$Item) => {
 			return unbuilt('pattern.or.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_unicode$253(value);
 		case 'add':
 		case 'pattern.complex.add':
 			return pattern_complex_add$197(value);
@@ -68050,7 +69366,7 @@ const pattern_struct$196_fields$item = (value: pattern_struct$196_fields$item$It
 			return b.casePattern(b.simplePattern(literal_string$253(value)));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('pattern.struct.fields', value);
+			return b.casePattern(b.simplePattern(literal_string_bytes$253(value)));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('pattern.struct.fields', value);
@@ -68065,16 +69381,16 @@ const pattern_struct$196_fields$item = (value: pattern_struct$196_fields$item$It
 			return b.casePattern(b.simplePattern(literal_string_concatenated$252(value)));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('pattern.struct.fields', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated$253(value)));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('pattern.struct.fields', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred$253(value)));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('pattern.struct.fields', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('pattern.struct.fields', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred_raw$253(value)));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('pattern.struct.fields', value);
@@ -68083,7 +69399,7 @@ const pattern_struct$196_fields$item = (value: pattern_struct$196_fields$item$It
 			return unbuilt('pattern.struct.fields', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('pattern.struct.fields', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_raw$253(value)));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('pattern.struct.fields', value);
@@ -68098,7 +69414,7 @@ const pattern_struct$196_fields$item = (value: pattern_struct$196_fields$item$It
 			return unbuilt('pattern.struct.fields', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('pattern.struct.fields', value);
+			return b.casePattern(b.simplePattern(literal_string_unicode$253(value)));
 		case 'as':
 		case 'pattern.as':
 			return b.casePattern(pattern_as$190(value));
@@ -68403,7 +69719,7 @@ const pattern_struct_field$194_pattern = (value: pattern_struct_field$194_patter
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('pattern.struct.field.pattern', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('pattern.struct.field.pattern', value);
@@ -68418,16 +69734,16 @@ const pattern_struct_field$194_pattern = (value: pattern_struct_field$194_patter
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('pattern.struct.field.pattern', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('pattern.struct.field.pattern', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('pattern.struct.field.pattern', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('pattern.struct.field.pattern', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('pattern.struct.field.pattern', value);
@@ -68436,7 +69752,7 @@ const pattern_struct_field$194_pattern = (value: pattern_struct_field$194_patter
 			return unbuilt('pattern.struct.field.pattern', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('pattern.struct.field.pattern', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('pattern.struct.field.pattern', value);
@@ -68451,7 +69767,7 @@ const pattern_struct_field$194_pattern = (value: pattern_struct_field$194_patter
 			return unbuilt('pattern.struct.field.pattern', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('pattern.struct.field.pattern', value);
+			return literal_string_unicode$253(value);
 		case 'add':
 		case 'pattern.complex.add':
 			return pattern_complex_add$197(value);
@@ -69069,7 +70385,7 @@ const pattern_tuple$283_elements$item = (value: pattern_tuple$283_elements$item$
 			return b.casePattern(b.simplePattern(literal_string$253(value)));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('pattern.tuple.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_bytes$253(value)));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('pattern.tuple.elements', value);
@@ -69084,16 +70400,16 @@ const pattern_tuple$283_elements$item = (value: pattern_tuple$283_elements$item$
 			return b.casePattern(b.simplePattern(literal_string_concatenated$252(value)));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('pattern.tuple.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated$253(value)));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('pattern.tuple.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred$253(value)));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('pattern.tuple.elements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('pattern.tuple.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred_raw$253(value)));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('pattern.tuple.elements', value);
@@ -69102,7 +70418,7 @@ const pattern_tuple$283_elements$item = (value: pattern_tuple$283_elements$item$
 			return unbuilt('pattern.tuple.elements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('pattern.tuple.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_raw$253(value)));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('pattern.tuple.elements', value);
@@ -69117,7 +70433,7 @@ const pattern_tuple$283_elements$item = (value: pattern_tuple$283_elements$item$
 			return unbuilt('pattern.tuple.elements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('pattern.tuple.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_unicode$253(value)));
 		case 'as':
 		case 'pattern.as':
 			return b.casePattern(pattern_as$190(value));
@@ -69741,7 +71057,7 @@ const pattern_tuple_bare$280_elements = (value: pattern_tuple_bare$280_elements$
 			return b.casePattern(b.simplePattern(literal_string$253(value)));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('pattern.tuple.bare.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_bytes$253(value)));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('pattern.tuple.bare.elements', value);
@@ -69756,16 +71072,16 @@ const pattern_tuple_bare$280_elements = (value: pattern_tuple_bare$280_elements$
 			return b.casePattern(b.simplePattern(literal_string_concatenated$252(value)));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('pattern.tuple.bare.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated$253(value)));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('pattern.tuple.bare.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred$253(value)));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('pattern.tuple.bare.elements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('pattern.tuple.bare.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred_raw$253(value)));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('pattern.tuple.bare.elements', value);
@@ -69774,7 +71090,7 @@ const pattern_tuple_bare$280_elements = (value: pattern_tuple_bare$280_elements$
 			return unbuilt('pattern.tuple.bare.elements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('pattern.tuple.bare.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_interpolated_raw$253(value)));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('pattern.tuple.bare.elements', value);
@@ -69789,7 +71105,7 @@ const pattern_tuple_bare$280_elements = (value: pattern_tuple_bare$280_elements$
 			return unbuilt('pattern.tuple.bare.elements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('pattern.tuple.bare.elements', value);
+			return b.casePattern(b.simplePattern(literal_string_unicode$253(value)));
 		case 'as':
 		case 'pattern.as':
 			return b.casePattern(pattern_as$190(value));
@@ -70316,7 +71632,7 @@ const statement_assert$146_expressions = (value: statement_assert$146_expression
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.assert.expressions', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.assert.expressions', value);
@@ -70331,16 +71647,16 @@ const statement_assert$146_expressions = (value: statement_assert$146_expression
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.assert.expressions', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.assert.expressions', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.assert.expressions', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.assert.expressions', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.assert.expressions', value);
@@ -70349,7 +71665,7 @@ const statement_assert$146_expressions = (value: statement_assert$146_expression
 			return unbuilt('statement.assert.expressions', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.assert.expressions', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.assert.expressions', value);
@@ -70364,7 +71680,7 @@ const statement_assert$146_expressions = (value: statement_assert$146_expression
 			return unbuilt('statement.assert.expressions', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.assert.expressions', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -70868,7 +72184,7 @@ const statement_delete$151_expressions = (value: statement_delete$151_expression
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.delete.expressions', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.delete.expressions', value);
@@ -70883,16 +72199,16 @@ const statement_delete$151_expressions = (value: statement_delete$151_expression
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.delete.expressions', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.delete.expressions', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.delete.expressions', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.delete.expressions', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.delete.expressions', value);
@@ -70901,7 +72217,7 @@ const statement_delete$151_expressions = (value: statement_delete$151_expression
 			return unbuilt('statement.delete.expressions', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.delete.expressions', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.delete.expressions', value);
@@ -70916,7 +72232,7 @@ const statement_delete$151_expressions = (value: statement_delete$151_expression
 			return unbuilt('statement.delete.expressions', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.delete.expressions', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -70999,7 +72315,7 @@ const statement_exec$177_code = (value: statement_exec$177_code$Item) => {
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.exec.code', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.exec.code', value);
@@ -71011,16 +72327,16 @@ const statement_exec$177_code = (value: statement_exec$177_code$Item) => {
 			return unbuilt('statement.exec.code', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.exec.code', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.exec.code', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.exec.code', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.exec.code', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.exec.code', value);
@@ -71029,7 +72345,7 @@ const statement_exec$177_code = (value: statement_exec$177_code$Item) => {
 			return unbuilt('statement.exec.code', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.exec.code', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.exec.code', value);
@@ -71044,7 +72360,7 @@ const statement_exec$177_code = (value: statement_exec$177_code$Item) => {
 			return unbuilt('statement.exec.code', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.exec.code', value);
+			return literal_string_unicode$253(value);
 		default:
 			return unbuilt('statement.exec.code', value);
 	}
@@ -71539,7 +72855,7 @@ const statement_exec$177_inClauses = (value: statement_exec$177_inClauses$Item) 
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.exec.inClauses', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.exec.inClauses', value);
@@ -71554,16 +72870,16 @@ const statement_exec$177_inClauses = (value: statement_exec$177_inClauses$Item) 
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.exec.inClauses', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.exec.inClauses', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.exec.inClauses', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.exec.inClauses', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.exec.inClauses', value);
@@ -71572,7 +72888,7 @@ const statement_exec$177_inClauses = (value: statement_exec$177_inClauses$Item) 
 			return unbuilt('statement.exec.inClauses', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.exec.inClauses', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.exec.inClauses', value);
@@ -71587,7 +72903,7 @@ const statement_exec$177_inClauses = (value: statement_exec$177_inClauses$Item) 
 			return unbuilt('statement.exec.inClauses', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.exec.inClauses', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -72134,7 +73450,7 @@ const statement_if$156_condition = (value: statement_if$156_condition$Item) => {
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.if.condition', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.if.condition', value);
@@ -72149,16 +73465,16 @@ const statement_if$156_condition = (value: statement_if$156_condition$Item) => {
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.if.condition', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.if.condition', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.if.condition', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.if.condition', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.if.condition', value);
@@ -72167,7 +73483,7 @@ const statement_if$156_condition = (value: statement_if$156_condition$Item) => {
 			return unbuilt('statement.if.condition', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.if.condition', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.if.condition', value);
@@ -72182,7 +73498,7 @@ const statement_if$156_condition = (value: statement_if$156_condition$Item) => {
 			return unbuilt('statement.if.condition', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.if.condition', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -73015,7 +74331,7 @@ const statement_if$156_statements$item = (value: statement_if$156_statements$ite
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.if.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.if.statements', value);
@@ -73032,16 +74348,22 @@ const statement_if$156_statements$item = (value: statement_if$156_statements$ite
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.if.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.if.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.if.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.if.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.if.statements', value);
@@ -73050,7 +74372,9 @@ const statement_if$156_statements$item = (value: statement_if$156_statements$ite
 			return unbuilt('statement.if.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.if.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.if.statements', value);
@@ -73065,7 +74389,7 @@ const statement_if$156_statements$item = (value: statement_if$156_statements$ite
 			return unbuilt('statement.if.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.if.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -73744,7 +75068,7 @@ const statement_loop_for_each$162_right = (value: statement_loop_for_each$162_ri
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.loop.for_each.right', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.loop.for_each.right', value);
@@ -73759,16 +75083,16 @@ const statement_loop_for_each$162_right = (value: statement_loop_for_each$162_ri
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.loop.for_each.right', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.loop.for_each.right', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.loop.for_each.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.loop.for_each.right', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.loop.for_each.right', value);
@@ -73777,7 +75101,7 @@ const statement_loop_for_each$162_right = (value: statement_loop_for_each$162_ri
 			return unbuilt('statement.loop.for_each.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.loop.for_each.right', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.loop.for_each.right', value);
@@ -73792,7 +75116,7 @@ const statement_loop_for_each$162_right = (value: statement_loop_for_each$162_ri
 			return unbuilt('statement.loop.for_each.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.loop.for_each.right', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -74625,7 +75949,7 @@ const statement_loop_for_each$162_statements$item = (value: statement_loop_for_e
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.loop.for_each.statements', value);
@@ -74642,16 +75966,22 @@ const statement_loop_for_each$162_statements$item = (value: statement_loop_for_e
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.loop.for_each.statements', value);
@@ -74660,7 +75990,9 @@ const statement_loop_for_each$162_statements$item = (value: statement_loop_for_e
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.loop.for_each.statements', value);
@@ -74675,7 +76007,7 @@ const statement_loop_for_each$162_statements$item = (value: statement_loop_for_e
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -75237,7 +76569,7 @@ const statement_loop_while$163_condition = (value: statement_loop_while$163_cond
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.loop.while.condition', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.loop.while.condition', value);
@@ -75252,16 +76584,16 @@ const statement_loop_while$163_condition = (value: statement_loop_while$163_cond
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.loop.while.condition', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.loop.while.condition', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.loop.while.condition', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.loop.while.condition', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.loop.while.condition', value);
@@ -75270,7 +76602,7 @@ const statement_loop_while$163_condition = (value: statement_loop_while$163_cond
 			return unbuilt('statement.loop.while.condition', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.loop.while.condition', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.loop.while.condition', value);
@@ -75285,7 +76617,7 @@ const statement_loop_while$163_condition = (value: statement_loop_while$163_cond
 			return unbuilt('statement.loop.while.condition', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.loop.while.condition', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -76118,7 +77450,7 @@ const statement_loop_while$163_statements$item = (value: statement_loop_while$16
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.loop.while.statements', value);
@@ -76135,16 +77467,22 @@ const statement_loop_while$163_statements$item = (value: statement_loop_while$16
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.loop.while.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.loop.while.statements', value);
@@ -76153,7 +77491,9 @@ const statement_loop_while$163_statements$item = (value: statement_loop_while$16
 			return unbuilt('statement.loop.while.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.loop.while.statements', value);
@@ -76168,7 +77508,7 @@ const statement_loop_while$163_statements$item = (value: statement_loop_while$16
 			return unbuilt('statement.loop.while.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -76737,7 +78077,7 @@ const statement_match$159_subject = (value: statement_match$159_subject$Item) =>
 			return b.subjects(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.match.subject', value);
+			return b.subjects(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.match.subject', value);
@@ -76752,16 +78092,16 @@ const statement_match$159_subject = (value: statement_match$159_subject$Item) =>
 			return b.subjects(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.match.subject', value);
+			return b.subjects(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.match.subject', value);
+			return b.subjects(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.match.subject', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.match.subject', value);
+			return b.subjects(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.match.subject', value);
@@ -76770,7 +78110,7 @@ const statement_match$159_subject = (value: statement_match$159_subject$Item) =>
 			return unbuilt('statement.match.subject', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.match.subject', value);
+			return b.subjects(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.match.subject', value);
@@ -76785,7 +78125,7 @@ const statement_match$159_subject = (value: statement_match$159_subject$Item) =>
 			return unbuilt('statement.match.subject', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.match.subject', value);
+			return b.subjects(literal_string_unicode$253(value));
 		case 'rest':
 		case 'pattern.rest':
 			return b.subjects(pattern_rest$206(value));
@@ -77641,7 +78981,7 @@ const statement_resource$167_statements$item = (value: statement_resource$167_st
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.resource.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.resource.statements', value);
@@ -77658,16 +78998,22 @@ const statement_resource$167_statements$item = (value: statement_resource$167_st
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.resource.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.resource.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.resource.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.resource.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.resource.statements', value);
@@ -77676,7 +79022,9 @@ const statement_resource$167_statements$item = (value: statement_resource$167_st
 			return unbuilt('statement.resource.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.resource.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.resource.statements', value);
@@ -77691,7 +79039,7 @@ const statement_resource$167_statements$item = (value: statement_resource$167_st
 			return unbuilt('statement.resource.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.resource.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -78261,7 +79609,7 @@ const statement_return$150_expression = (value: statement_return$150_expression$
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.return.expression', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.return.expression', value);
@@ -78276,16 +79624,16 @@ const statement_return$150_expression = (value: statement_return$150_expression$
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.return.expression', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.return.expression', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.return.expression', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.return.expression', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.return.expression', value);
@@ -78294,7 +79642,7 @@ const statement_return$150_expression = (value: statement_return$150_expression$
 			return unbuilt('statement.return.expression', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.return.expression', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.return.expression', value);
@@ -78309,7 +79657,7 @@ const statement_return$150_expression = (value: statement_return$150_expression$
 			return unbuilt('statement.return.expression', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.return.expression', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -78807,7 +80155,7 @@ const statement_throw$152_cause = (value: statement_throw$152_cause$Item) => {
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.throw.cause', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.throw.cause', value);
@@ -78822,16 +80170,16 @@ const statement_throw$152_cause = (value: statement_throw$152_cause$Item) => {
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.throw.cause', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.throw.cause', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.throw.cause', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.throw.cause', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.throw.cause', value);
@@ -78840,7 +80188,7 @@ const statement_throw$152_cause = (value: statement_throw$152_cause$Item) => {
 			return unbuilt('statement.throw.cause', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.throw.cause', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.throw.cause', value);
@@ -78855,7 +80203,7 @@ const statement_throw$152_cause = (value: statement_throw$152_cause$Item) => {
 			return unbuilt('statement.throw.cause', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.throw.cause', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -79359,7 +80707,7 @@ const statement_throw$152_expression = (value: statement_throw$152_expression$It
 			return literal_string$253(value);
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.throw.expression', value);
+			return literal_string_bytes$253(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.throw.expression', value);
@@ -79374,16 +80722,16 @@ const statement_throw$152_expression = (value: statement_throw$152_expression$It
 			return literal_string_concatenated$252(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.throw.expression', value);
+			return literal_string_interpolated$253(value);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.throw.expression', value);
+			return literal_string_interpolated_deferred$253(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.throw.expression', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.throw.expression', value);
+			return literal_string_interpolated_deferred_raw$253(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.throw.expression', value);
@@ -79392,7 +80740,7 @@ const statement_throw$152_expression = (value: statement_throw$152_expression$It
 			return unbuilt('statement.throw.expression', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.throw.expression', value);
+			return literal_string_interpolated_raw$253(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.throw.expression', value);
@@ -79407,7 +80755,7 @@ const statement_throw$152_expression = (value: statement_throw$152_expression$It
 			return unbuilt('statement.throw.expression', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.throw.expression', value);
+			return literal_string_unicode$253(value);
 		case 'rest':
 		case 'pattern.rest':
 			return pattern_rest$206(value);
@@ -80273,7 +81621,7 @@ const statement_try$164_statements$item = (value: statement_try$164_statements$i
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$253(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('statement.try.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$253(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('statement.try.statements', value);
@@ -80290,16 +81638,22 @@ const statement_try$164_statements$item = (value: statement_try$164_statements$i
 			);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('statement.try.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$253(value)))
+			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('statement.try.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$253(value)))
+			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('statement.try.statements', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('statement.try.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$253(value)))
+			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('statement.try.statements', value);
@@ -80308,7 +81662,9 @@ const statement_try$164_statements$item = (value: statement_try$164_statements$i
 			return unbuilt('statement.try.statements', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('statement.try.statements', value);
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$253(value)))
+			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('statement.try.statements', value);
@@ -80323,7 +81679,7 @@ const statement_try$164_statements$item = (value: statement_try$164_statements$i
 			return unbuilt('statement.try.statements', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('statement.try.statements', value);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$253(value))));
 		case 'rest':
 		case 'pattern.rest':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(pattern_rest$206(value))));
@@ -80891,7 +82247,7 @@ const type_constrained$235_baseType = (value: type_constrained$235_baseType$Item
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('type.constrained.baseType', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('type.constrained.baseType', value);
@@ -80906,16 +82262,16 @@ const type_constrained$235_baseType = (value: type_constrained$235_baseType$Item
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('type.constrained.baseType', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('type.constrained.baseType', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('type.constrained.baseType', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('type.constrained.baseType', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('type.constrained.baseType', value);
@@ -80924,7 +82280,7 @@ const type_constrained$235_baseType = (value: type_constrained$235_baseType$Item
 			return unbuilt('type.constrained.baseType', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('type.constrained.baseType', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('type.constrained.baseType', value);
@@ -80939,7 +82295,7 @@ const type_constrained$235_baseType = (value: type_constrained$235_baseType$Item
 			return unbuilt('type.constrained.baseType', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('type.constrained.baseType', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -81469,7 +82825,7 @@ const type_constrained$235_constraint = (value: type_constrained$235_constraint$
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('type.constrained.constraint', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('type.constrained.constraint', value);
@@ -81484,16 +82840,16 @@ const type_constrained$235_constraint = (value: type_constrained$235_constraint$
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('type.constrained.constraint', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('type.constrained.constraint', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('type.constrained.constraint', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('type.constrained.constraint', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('type.constrained.constraint', value);
@@ -81502,7 +82858,7 @@ const type_constrained$235_constraint = (value: type_constrained$235_constraint$
 			return unbuilt('type.constrained.constraint', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('type.constrained.constraint', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('type.constrained.constraint', value);
@@ -81517,7 +82873,7 @@ const type_constrained$235_constraint = (value: type_constrained$235_constraint$
 			return unbuilt('type.constrained.constraint', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('type.constrained.constraint', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -82070,7 +83426,7 @@ const type_generic$233_typeArguments$item = (value: type_generic$233_typeArgumen
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('type.generic.typeArguments', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('type.generic.typeArguments', value);
@@ -82085,16 +83441,16 @@ const type_generic$233_typeArguments$item = (value: type_generic$233_typeArgumen
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('type.generic.typeArguments', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('type.generic.typeArguments', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('type.generic.typeArguments', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('type.generic.typeArguments', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('type.generic.typeArguments', value);
@@ -82103,7 +83459,7 @@ const type_generic$233_typeArguments$item = (value: type_generic$233_typeArgumen
 			return unbuilt('type.generic.typeArguments', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('type.generic.typeArguments', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('type.generic.typeArguments', value);
@@ -82118,7 +83474,7 @@ const type_generic$233_typeArguments$item = (value: type_generic$233_typeArgumen
 			return unbuilt('type.generic.typeArguments', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('type.generic.typeArguments', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -82683,7 +84039,7 @@ const type_union$234_left = (value: type_union$234_left$Item) => {
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('type.union.left', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('type.union.left', value);
@@ -82698,16 +84054,16 @@ const type_union$234_left = (value: type_union$234_left$Item) => {
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('type.union.left', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('type.union.left', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('type.union.left', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('type.union.left', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('type.union.left', value);
@@ -82716,7 +84072,7 @@ const type_union$234_left = (value: type_union$234_left$Item) => {
 			return unbuilt('type.union.left', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('type.union.left', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('type.union.left', value);
@@ -82731,7 +84087,7 @@ const type_union$234_left = (value: type_union$234_left$Item) => {
 			return unbuilt('type.union.left', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('type.union.left', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -83261,7 +84617,7 @@ const type_union$234_right = (value: type_union$234_right$Item) => {
 			return b.type(literal_string$253(value));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return unbuilt('type.union.right', value);
+			return b.type(literal_string_bytes$253(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('type.union.right', value);
@@ -83276,16 +84632,16 @@ const type_union$234_right = (value: type_union$234_right$Item) => {
 			return b.type(literal_string_concatenated$252(value));
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return unbuilt('type.union.right', value);
+			return b.type(literal_string_interpolated$253(value));
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return unbuilt('type.union.right', value);
+			return b.type(literal_string_interpolated_deferred$253(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('type.union.right', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('type.union.right', value);
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
 			return unbuilt('type.union.right', value);
@@ -83294,7 +84650,7 @@ const type_union$234_right = (value: type_union$234_right$Item) => {
 			return unbuilt('type.union.right', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return unbuilt('type.union.right', value);
+			return b.type(literal_string_interpolated_raw$253(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
 			return unbuilt('type.union.right', value);
@@ -83309,7 +84665,7 @@ const type_union$234_right = (value: type_union$234_right$Item) => {
 			return unbuilt('type.union.right', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return unbuilt('type.union.right', value);
+			return b.type(literal_string_unicode$253(value));
 		case 'pattern.rest':
 			return b.type(pattern_rest$206(value));
 		case 'constrained':
@@ -84573,6 +85929,27 @@ const expression_conditional$251 = (
 		alternative: expression_conditional$251_alternative(input.alternative)
 	});
 };
+const expression_interpolation$255 = (
+	input: PathInput<PythonMap, 'expression.interpolation', 'interpolation'>
+): ReturnType<typeof b.interpolation> => {
+	const unroutedSlot = unroutedIn(input, ['expression', 'formatSpecifier', 'typeConversion']);
+	if (unroutedSlot !== undefined) return unrouted('expression.interpolation', unroutedSlot);
+	return b.interpolation({
+		expression:
+			input.expression === undefined
+				? missing('expression.interpolation.expression')
+				: expression_interpolation$255_expression(input.expression),
+		typeConversion:
+			input.typeConversion === undefined
+				? undefined
+				: expression_interpolation$255_typeConversion(input.typeConversion),
+		formatSpecifier:
+			input.formatSpecifier === undefined
+				? undefined
+				: expression_interpolation$255_formatSpecifier(input.formatSpecifier),
+		debug: (input.$flags ?? []).includes('debug')
+	});
+};
 const expression_interpolation$360 = (
 	input: PathInput<PythonMap, 'expression.interpolation', 'interpolation'>
 ): ReturnType<typeof b.formatExpression> => {
@@ -84904,6 +86281,13 @@ const literal_string$253 = (input: PathInput<PythonMap, 'literal.string', 'strin
 	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
 	return b.string({ contents: (input.elements ?? []).map(literal_string$253_elements) });
 };
+const literal_string_bytes$253 = (
+	input: PathInput<PythonMap, 'literal.string.bytes', 'bytes'>
+): ReturnType<typeof b.string> => {
+	const unroutedSlot = unroutedIn(input, ['elements']);
+	if (unroutedSlot !== undefined) return unrouted('literal.string.bytes', unroutedSlot);
+	return b.string({ contents: (input.elements ?? []).map(literal_string_bytes$253_elements), prefix: 'b' });
+};
 const literal_string_concatenated$252 = (
 	input: PathInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
 ): ReturnType<typeof b.concatenatedString> => {
@@ -84979,12 +86363,53 @@ const literal_string_escape$126 = (
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	return b.escapeInterpolation(typeof input === 'string' ? input : input.$value);
 };
+const literal_string_interpolated$253 = (
+	input: PathInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
+): ReturnType<typeof b.string> => {
+	const unroutedSlot = unroutedIn(input, ['elements']);
+	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated', unroutedSlot);
+	return b.string({ contents: (input.elements ?? []).map(literal_string_interpolated$253_elements), prefix: 'f' });
+};
+const literal_string_interpolated_deferred$253 = (
+	input: PathInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
+): ReturnType<typeof b.string> => {
+	const unroutedSlot = unroutedIn(input, ['elements']);
+	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated.deferred', unroutedSlot);
+	return b.string({
+		contents: (input.elements ?? []).map(literal_string_interpolated_deferred$253_elements),
+		prefix: 't'
+	});
+};
+const literal_string_interpolated_deferred_raw$253 = (
+	input: PathInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
+): ReturnType<typeof b.string> => {
+	const unroutedSlot = unroutedIn(input, ['elements']);
+	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated.deferred.raw', unroutedSlot);
+	return b.string({
+		contents: (input.elements ?? []).map(literal_string_interpolated_deferred_raw$253_elements),
+		prefix: 'rt'
+	});
+};
+const literal_string_interpolated_raw$253 = (
+	input: PathInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
+): ReturnType<typeof b.string> => {
+	const unroutedSlot = unroutedIn(input, ['elements']);
+	if (unroutedSlot !== undefined) return unrouted('literal.string.interpolated.raw', unroutedSlot);
+	return b.string({ contents: (input.elements ?? []).map(literal_string_interpolated_raw$253_elements), prefix: 'rf' });
+};
 const literal_string_text$125 = (
 	input: PathInput<PythonMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringFragment> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.stringFragment(typeof input === 'string' ? input : input.$value);
+};
+const literal_string_unicode$253 = (
+	input: PathInput<PythonMap, 'literal.string.unicode', 'unicode'>
+): ReturnType<typeof b.string> => {
+	const unroutedSlot = unroutedIn(input, ['elements']);
+	if (unroutedSlot !== undefined) return unrouted('literal.string.unicode', unroutedSlot);
+	return b.string({ contents: (input.elements ?? []).map(literal_string_unicode$253_elements), prefix: 'u' });
 };
 const pattern_as$190 = (input: PathInput<PythonMap, 'pattern.as', 'as'>): ReturnType<typeof b.caseAsPattern> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'pattern']);
@@ -85842,6 +87267,9 @@ const literal_number_integer_octal = (input: PathInput<PythonMap, 'literal.numbe
 const literal_string = (input: PathInput<PythonMap, 'literal.string'>) => {
 	return literal_string$253(input);
 };
+const literal_string_bytes = (input: PathInput<PythonMap, 'literal.string.bytes'>) => {
+	return literal_string_bytes$253(input);
+};
 const literal_string_concatenated = (input: PathInput<PythonMap, 'literal.string.concatenated'>) => {
 	return literal_string_concatenated$252(input);
 };
@@ -85890,8 +87318,25 @@ const literal_string_escape = (input: PathInput<PythonMap, 'literal.string.escap
 		return literal_string_escape$105(input);
 	return literal_string_escape$126(input);
 };
+const literal_string_interpolated = (input: PathInput<PythonMap, 'literal.string.interpolated'>) => {
+	return literal_string_interpolated$253(input);
+};
+const literal_string_interpolated_deferred = (input: PathInput<PythonMap, 'literal.string.interpolated.deferred'>) => {
+	return literal_string_interpolated_deferred$253(input);
+};
+const literal_string_interpolated_deferred_raw = (
+	input: PathInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
+) => {
+	return literal_string_interpolated_deferred_raw$253(input);
+};
+const literal_string_interpolated_raw = (input: PathInput<PythonMap, 'literal.string.interpolated.raw'>) => {
+	return literal_string_interpolated_raw$253(input);
+};
 const literal_string_text = (input: PathInput<PythonMap, 'literal.string.text'>) => {
 	return literal_string_text$125(input);
+};
+const literal_string_unicode = (input: PathInput<PythonMap, 'literal.string.unicode'>) => {
+	return literal_string_unicode$253(input);
 };
 const pattern_as = (input: PathInput<PythonMap, 'pattern.as'>) => {
 	return pattern_as$190(input);
@@ -86093,9 +87538,17 @@ export const portableBuild = {
 			})
 		},
 		string: Object.assign(literal_string, {
+			bytes: literal_string_bytes,
 			concatenated: literal_string_concatenated,
 			escape: literal_string_escape,
-			text: literal_string_text
+			interpolated: Object.assign(literal_string_interpolated, {
+				deferred: Object.assign(literal_string_interpolated_deferred, {
+					raw: literal_string_interpolated_deferred_raw
+				}),
+				raw: literal_string_interpolated_raw
+			}),
+			text: literal_string_text,
+			unicode: literal_string_unicode
 		})
 	},
 	pattern: {

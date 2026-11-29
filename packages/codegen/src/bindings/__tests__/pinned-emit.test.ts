@@ -151,6 +151,36 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain("b.lineContinuation({ text: '\\\\\\'' })");
 	}, 60_000);
 
+	it('sets a preset through a flattened step on the holder that takes the next key in its own input', async () => {
+		const { text, diagnostics } = await runPinned('portableBuild', {
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			table: {
+				builders: { string: 'config' },
+				paths: {
+					'literal.string.interpolated': {
+						root: true,
+						arms: [{ kind: 3, builder: 'string', when: [], slots: [], presets: [{ steps: [{ key: 'stringStart', flatten: true }, { key: 'prefix', optional: true }], text: 'f' }], flags: {} }]
+					}
+				}
+			},
+			slots: {},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+				decided: {}
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain("b.string({ prefix: 'f' })");
+	}, 60_000);
+
 	it.each([
 		[[], false],
 		[[[1, 'elements']], true]

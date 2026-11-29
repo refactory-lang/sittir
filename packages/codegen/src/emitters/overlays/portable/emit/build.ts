@@ -1223,15 +1223,16 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if ((preset.builder !== undefined && leaf === undefined) || preset.among !== undefined || (preset.kind === undefined && preset.text === undefined))
 				return fail(`a preset at ${where} that is not one keyword or text`);
 			const value = leaf !== undefined ? call(builderRef(leaf), str(preset.text!)) : preset.kind === undefined ? str(preset.text!) : preset.presence === true ? t.true : num(preset.kind);
-			if (preset.steps.length === 1) {
-				entries.push([preset.steps[0]!.key, value]);
+			const steps = preset.steps.filter((step) => step.flatten !== true);
+			if (steps.length === 1) {
+				entries.push([steps[0]!.key, value]);
 				continue;
 			}
-			if (leaf === undefined || preset.steps.slice(0, -1).some((step) => step.builder === undefined)) return fail(`a preset at ${where} below a holder with no builder`);
-			const within = preset.steps.slice(0, -1).map((step, i): PortableContainer => ({ builder: step.builder!, key: preset.steps[i + 1]!.key, ...(preset.steps[i + 1]!.optional === true ? { optional: true } : {}) }));
+			if (leaf === undefined || steps.slice(0, -1).some((step) => step.builder === undefined)) return fail(`a preset at ${where} below a holder with no builder`);
+			const within = steps.slice(0, -1).map((step, i): PortableContainer => ({ builder: step.builder!, key: steps[i + 1]!.key, ...(steps[i + 1]!.optional === true ? { optional: true } : {}) }));
 			const inner = within.at(-1)!;
 			const listed = shapeOf(inner.builder!) === 'spread' || shapeOf(inner.builder!) === 'elements';
-			entries.push([preset.steps[0]!.key, listed ? wrapOne(within.slice(0, -1), call(builderRef(inner.builder!), value)) : wrapOne(within, value)]);
+			entries.push([steps[0]!.key, listed ? wrapOne(within.slice(0, -1), call(builderRef(inner.builder!), value)) : wrapOne(within, value)]);
 		}
 		const delimiters: (readonly [flag: string, bits: number])[] = [];
 		for (const [flag, step] of Object.entries(arm.flags)) {
