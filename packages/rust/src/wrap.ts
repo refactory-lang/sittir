@@ -11065,7 +11065,7 @@ export function wrapCapturedPattern(data: T.CapturedPattern, tree: TreeHandle): 
 			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		pattern() {
-			return hydrateSlot<T.Pattern>(this, '_pattern', tree);
+			return hydrateSlot<T.PatternNoTopAlt>(this, '_pattern', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -11122,7 +11122,7 @@ export function wrapReferencePattern(data: T.ReferencePattern, tree: TreeHandle)
 			return this._exclusive;
 		},
 		pattern() {
-			return hydrateSlot<T.Pattern>(this, '_pattern', tree);
+			return hydrateSlot<T.PatternWithoutRange>(this, '_pattern', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -26975,7 +26975,7 @@ function viewCapturedPattern$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewCapturedPattern$pattern(this: RecordHandle) {
-	return viewSlot<T.Pattern>(this, 5, 4, 3, 3);
+	return viewSlot<T.PatternNoTopAlt>(this, 5, 4, 3, 3);
 }
 function viewCapturedPattern(data: RecordPosition, tree: TreeHandle): T.CapturedPattern.Parsed {
 	const node = {
@@ -27006,7 +27006,7 @@ function viewReferencePattern$exclusive(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewReferencePattern$pattern(this: RecordHandle) {
-	return viewSlot<T.Pattern>(this, 3, 4, 3, 3);
+	return viewSlot<T.PatternWithoutRange>(this, 3, 4, 3, 3);
 }
 function viewReferencePattern(data: RecordPosition, tree: TreeHandle): T.ReferencePattern.Parsed {
 	const node = {

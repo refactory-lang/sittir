@@ -1,17 +1,18 @@
 {
-	"grammarHash": "de7555ff3daa9fc4954a14abec71fc3e93a368f49e029a691ebced7fdebe9b02",
+	"grammarHash": "316ddd1dd71336e9833e4f8f2ef2872ce3fc2105f4d466fe5c7ad6f0a6ada1da",
 	"resolutions": [
-		{"resolution":{"kind":"AddConflict","symbols":["_pattern","_primitive_type"]},"step":"upstream-declared","sourceChains":[["_pattern"],["_primitive_type","_type"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","'u8'"],"lookahead":"')'","interpretations":["_pattern","_primitive_type"]}},
+		{"resolution":{"kind":"AddConflict","symbols":["_primitive_type","_pattern_without_range"]},"step":"upstream-declared","sourceChains":[["_primitive_type","_type"],["_pattern_without_range","_pattern_no_top_alt","_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","'u8'"],"lookahead":"')'","interpretations":["_primitive_type","_pattern_without_range"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_type","_attributed_type_parameter"]},"step":"default","sourceChains":[["_type"],["_attributed_type_parameter"]],"conflict":{"symbolSequence":["'impl'","'<'","metavariable"],"lookahead":"'>'","interpretations":["_type","_attributed_type_parameter"]}},
-		{"resolution":{"kind":"AddConflict","symbols":["_type","_pattern"]},"step":"upstream-declared","sourceChains":[["_type"],["_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","identifier"],"lookahead":"')'","interpretations":["_type","_pattern"]}},
+		{"resolution":{"kind":"AddConflict","symbols":["_type","_pattern_without_range"]},"step":"upstream-declared","sourceChains":[["_type"],["_pattern_without_range","_pattern_no_top_alt","_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","identifier"],"lookahead":"')'","interpretations":["_type","_pattern_without_range"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["function_modifiers","foreign_mod_item_semi","foreign_mod_item_body"]},"step":"upstream-declared","sourceChains":[["function_modifiers"],["foreign_mod_item_semi","foreign_mod_item"],["foreign_mod_item_body","foreign_mod_item"]],"conflict":{"symbolSequence":["'unsafe'"],"lookahead":"'extern'","interpretations":["foreign_mod_item_semi","foreign_mod_item_body","function_modifiers_repeat1"]}},
+		{"resolution":{"kind":"AddConflict","symbols":["reference_pattern","_pattern_no_top_alt"]},"step":"default","sourceChains":[["reference_pattern"],["_pattern_no_top_alt","_pattern"]],"conflict":{"symbolSequence":["'for'","'&'","mutable_specifier","_pattern_without_range"],"lookahead":"'|'","interpretations":["_pattern_no_top_alt","reference_pattern"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["scoped_identifier","scoped_type_identifier"]},"step":"upstream-declared","sourceChains":[["scoped_identifier"],["scoped_type_identifier"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'::'","identifier"],"lookahead":"'('","interpretations":["scoped_identifier","scoped_type_identifier"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["unit_type","tuple_pattern"]},"step":"upstream-declared","sourceChains":[["unit_type"],["tuple_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","'('","')'"],"lookahead":"')'","interpretations":["unit_type","tuple_pattern"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["visibility_modifier","scoped_identifier","scoped_type_identifier"]},"step":"upstream-declared","sourceChains":[["visibility_modifier"],["scoped_identifier"],["scoped_type_identifier"]],"conflict":{"symbolSequence":["'struct'","identifier","'('","crate"],"lookahead":"'::'","interpretations":["visibility_modifier","scoped_identifier","scoped_identifier","scoped_type_identifier"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["visibility_modifier_pub"]},"step":"upstream-declared","sourceChains":[["visibility_modifier_pub","visibility_modifier"]],"conflict":{"symbolSequence":["'struct'","identifier","'('","'pub'"],"lookahead":"'('","interpretations":["visibility_modifier_pub","visibility_modifier_pub"]}}
 	],
 	"bound": {
-		"grammarHash": "340d43018890e60b4f6f653360b0a3eae210832cf83a0843ef21730a0d053f4f",
+		"grammarHash": "298ea890fec95694eafa774f2964d88ffaa6ae561110851a92e40dc591df999c",
 		"resolutions": []
 	}
 }

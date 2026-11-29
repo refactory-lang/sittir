@@ -35267,7 +35267,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
-				| V.Read<RustMap, 'pattern.or'>
 				| V.Read<RustMap, 'pattern.range.exclusive'>
 				| V.Read<RustMap, 'pattern.range.inclusive'>
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
@@ -35295,8 +35294,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
-				| T.OrPatternBinary.Parsed
-				| T.OrPatternPrefix.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
@@ -35978,10 +35975,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
-				| V.Read<RustMap, 'pattern.or'>
-				| V.Read<RustMap, 'pattern.range.exclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
 				| V.Read<RustMap, 'pattern.struct'>
@@ -36006,11 +35999,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
-				| T.OrPatternBinary.Parsed
-				| T.OrPatternPrefix.Parsed
-				| T.RangePatternBounded.Parsed
-				| T.RangePatternLowerBounded.Parsed
-				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
@@ -64285,7 +64273,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
-				readonly 'pattern.or': 'or';
 				readonly 'pattern.range.exclusive': 'exclusive';
 				readonly 'pattern.range.inclusive': 'inclusive';
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
@@ -64660,10 +64647,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
-				readonly 'pattern.or': 'or';
-				readonly 'pattern.range.exclusive': 'exclusive';
-				readonly 'pattern.range.inclusive': 'inclusive';
-				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
 				readonly 'pattern.struct': 'struct';

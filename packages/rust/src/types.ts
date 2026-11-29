@@ -614,7 +614,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[287, 'if_expression'],
 	[288, 'let_condition'],
 	[289, '_let_chain'],
-	[478, '_let_chain'],
+	[480, '_let_chain'],
 	[290, '_condition'],
 	[291, 'else_clause'],
 	[292, 'match_expression'],
@@ -685,72 +685,72 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[357, 'patterns'],
 	[358, 'struct_pattern_elements'],
 	[359, 'use_wildcard_group'],
-	[360, 'token_tree_punctuation'],
-	[361, '_token_keywords'],
-	[362, '_range_expression_unbounded'],
-	[363, 'attributed_element'],
-	[364, 'array_expression_list_elements'],
-	[365, 'tuple_expression_elements'],
-	[366, '_impl_item_unsafe_marker'],
-	[367, 'char_literal_escaped'],
-	[368, 'attribute_input'],
-	[369, 'closure_expression_block'],
-	[370, 'closure_expression_expr'],
-	[371, 'reference_expression_raw_const'],
-	[372, 'reference_expression_raw_mut'],
-	[373, 'reference_expression_mut'],
-	[374, 'reference_expression_bare'],
-	[375, 'impl_item_positive_clause'],
-	[376, 'impl_item_negative_clause'],
-	[377, 'impl_item_body'],
-	[378, 'impl_item_semi'],
-	[379, 'visibility_modifier_pub_scope_in_path'],
-	[380, 'visibility_modifier_pub_scope'],
-	[381, 'visibility_modifier_pub'],
-	[382, 'function_type_trait_form'],
-	[383, 'function_type_fn_form'],
-	[384, 'mod_item_external'],
-	[385, 'mod_item_inline'],
-	[386, 'or_pattern_binary'],
-	[387, 'or_pattern_prefix'],
-	[388, 'pointer_type_const'],
-	[389, 'pointer_type_mut'],
-	[390, 'range_expression_bounded'],
-	[391, 'range_expression_lower_bounded'],
-	[392, 'range_expression_upper_bounded'],
-	[393, 'range_expression_unbounded'],
-	[394, 'expression_statement_with_semi'],
-	[395, 'foreign_mod_item_semi'],
-	[396, 'foreign_mod_item_body'],
-	[397, 'match_arm_with_comma'],
-	[398, 'match_arm_block_ending'],
-	[399, 'line_comment_extra_slashes'],
-	[400, 'line_comment_doc_outer'],
-	[401, 'line_comment_doc_inner'],
-	[402, 'block_comment_doc_outer'],
-	[403, 'block_comment_doc_inner'],
-	[404, 'block_comment_regular'],
-	[405, 'token_tree_pattern_paren'],
-	[406, 'token_tree_pattern_bracket'],
-	[407, 'token_tree_pattern_brace'],
-	[408, 'token_tree_paren'],
-	[409, 'token_tree_bracket'],
-	[410, 'token_tree_brace'],
-	[411, 'delim_token_tree_paren'],
-	[412, 'delim_token_tree_bracket'],
-	[413, 'delim_token_tree_brace'],
-	[414, 'field_pattern_shorthand'],
-	[415, 'field_pattern_named'],
-	[416, 'macro_definition_paren'],
-	[417, 'macro_definition_bracket'],
-	[418, 'macro_definition_brace'],
-	[419, 'range_pattern_upper_bounded'],
-	[420, 'range_pattern_bounded'],
-	[421, 'range_pattern_lower_bounded'],
-	[422, 'struct_item_brace'],
-	[423, 'struct_item_tuple'],
-	[424, 'struct_item_unit'],
-	[425, 'wildcard_pattern'],
+	[360, '_pattern_no_top_alt'],
+	[361, 'token_tree_punctuation'],
+	[362, '_token_keywords'],
+	[363, '_range_expression_unbounded'],
+	[364, 'attributed_element'],
+	[365, 'array_expression_list_elements'],
+	[366, 'tuple_expression_elements'],
+	[367, '_impl_item_unsafe_marker'],
+	[368, 'char_literal_escaped'],
+	[369, 'attribute_input'],
+	[370, 'closure_expression_block'],
+	[371, 'closure_expression_expr'],
+	[372, 'reference_expression_raw_const'],
+	[373, 'reference_expression_raw_mut'],
+	[374, 'reference_expression_mut'],
+	[375, 'reference_expression_bare'],
+	[376, 'impl_item_positive_clause'],
+	[377, 'impl_item_negative_clause'],
+	[378, 'impl_item_body'],
+	[379, 'impl_item_semi'],
+	[380, 'visibility_modifier_pub_scope_in_path'],
+	[381, 'visibility_modifier_pub_scope'],
+	[382, 'visibility_modifier_pub'],
+	[383, 'function_type_trait_form'],
+	[384, 'function_type_fn_form'],
+	[385, 'mod_item_external'],
+	[386, 'mod_item_inline'],
+	[387, 'or_pattern_binary'],
+	[388, 'or_pattern_prefix'],
+	[389, 'pointer_type_const'],
+	[390, 'pointer_type_mut'],
+	[391, 'range_expression_bounded'],
+	[392, 'range_expression_lower_bounded'],
+	[393, 'range_expression_upper_bounded'],
+	[394, 'range_expression_unbounded'],
+	[395, 'expression_statement_with_semi'],
+	[396, 'foreign_mod_item_semi'],
+	[397, 'foreign_mod_item_body'],
+	[398, 'match_arm_with_comma'],
+	[399, 'match_arm_block_ending'],
+	[400, 'line_comment_extra_slashes'],
+	[401, 'line_comment_doc_outer'],
+	[402, 'line_comment_doc_inner'],
+	[403, 'block_comment_doc_outer'],
+	[404, 'block_comment_doc_inner'],
+	[405, 'block_comment_regular'],
+	[406, 'token_tree_pattern_paren'],
+	[407, 'token_tree_pattern_bracket'],
+	[408, 'token_tree_pattern_brace'],
+	[409, 'token_tree_paren'],
+	[410, 'token_tree_bracket'],
+	[411, 'token_tree_brace'],
+	[412, 'delim_token_tree_paren'],
+	[413, 'delim_token_tree_bracket'],
+	[414, 'delim_token_tree_brace'],
+	[415, 'field_pattern_shorthand'],
+	[416, 'field_pattern_named'],
+	[417, 'macro_definition_paren'],
+	[418, 'macro_definition_bracket'],
+	[419, 'macro_definition_brace'],
+	[420, 'range_pattern_upper_bounded'],
+	[421, 'range_pattern_bounded'],
+	[422, 'range_pattern_lower_bounded'],
+	[423, 'struct_item_brace'],
+	[424, 'struct_item_tuple'],
+	[425, 'struct_item_unit'],
 	[426, 'attributed_field_declaration'],
 	[427, 'attributed_enum_variant'],
 	[428, 'attributed_parameter'],
@@ -759,55 +759,57 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[431, 'attributed_ordered_field'],
 	[432, 'type_argument'],
 	[433, 'match_block_arms'],
-	[434, 'array_expression_semi'],
-	[435, 'array_expression_list'],
-	[436, 'trait_interface_declaration_body'],
-	[437, 'extension_declaration_body'],
-	[438, 'receiver_parameter_declaration'],
-	[439, 'attributed_parameter_receiver'],
-	[440, 'parameters_elements_receiver'],
-	[441, 'parameters_elements_receiver_group'],
-	[442, 'source_file_repeat1'],
-	[443, 'token_repetition_pattern_repeat1'],
-	[444, 'token_repetition_repeat1'],
-	[445, 'declaration_list_repeat1'],
-	[446, 'function_modifiers_repeat1'],
-	[447, 'trait_bounds_repeat1'],
-	[448, 'shorthand_field_initializer_repeat1'],
-	[449, 'last_match_arm_repeat1'],
-	[450, 'string_literal_repeat1'],
-	[451, 'macro_rules_repeat1'],
-	[452, 'enum_variant_list_elements_repeat1'],
-	[453, 'field_declaration_list_elements_repeat1'],
-	[454, 'ordered_field_declaration_list_elements_repeat1'],
-	[455, 'where_predicates_repeat1'],
-	[456, 'type_parameters_elements_repeat1'],
-	[457, 'use_clauses_repeat1'],
-	[458, 'parameters_elements_repeat1'],
-	[459, 'lifetimes_repeat1'],
-	[460, 'types_repeat1'],
-	[461, 'use_bounds_elements_repeat1'],
-	[462, 'type_arguments_elements_repeat1'],
-	[463, 'arguments_elements_repeat1'],
-	[464, 'field_initializer_list_elements_repeat1'],
-	[465, '_closure_parameters_optional1_repeat1'],
-	[466, 'tuple_pattern_elements_repeat1'],
-	[467, 'patterns_repeat1'],
-	[468, 'struct_pattern_elements_repeat1'],
-	[469, '_array_expression_list_elements_repeat1'],
-	[470, '_tuple_expression_elements_repeat1'],
-	[471, 'delim_token_tree_paren_repeat1'],
-	[472, '_match_block_arms_repeat1'],
-	[473, '_declaration_list_trait_item_repeat1'],
-	[474, '_declaration_list_impl_item_body_repeat1'],
-	[475, 'closure_parameter'],
-	[476, 'crate_visibility_modifier'],
-	[477, 'field_identifier'],
-	[479, 'method_declaration'],
-	[480, 'self_module'],
-	[481, 'shorthand_field_identifier'],
-	[482, 'signature_method_declaration'],
-	[483, 'type_identifier'],
+	[434, '_pattern_without_range'],
+	[435, 'wildcard_pattern'],
+	[436, 'array_expression_semi'],
+	[437, 'array_expression_list'],
+	[438, 'trait_interface_declaration_body'],
+	[439, 'extension_declaration_body'],
+	[440, 'receiver_parameter_declaration'],
+	[441, 'attributed_parameter_receiver'],
+	[442, 'parameters_elements_receiver'],
+	[443, 'parameters_elements_receiver_group'],
+	[444, 'source_file_repeat1'],
+	[445, 'token_repetition_pattern_repeat1'],
+	[446, 'token_repetition_repeat1'],
+	[447, 'declaration_list_repeat1'],
+	[448, 'function_modifiers_repeat1'],
+	[449, 'trait_bounds_repeat1'],
+	[450, 'shorthand_field_initializer_repeat1'],
+	[451, 'last_match_arm_repeat1'],
+	[452, 'string_literal_repeat1'],
+	[453, 'macro_rules_repeat1'],
+	[454, 'enum_variant_list_elements_repeat1'],
+	[455, 'field_declaration_list_elements_repeat1'],
+	[456, 'ordered_field_declaration_list_elements_repeat1'],
+	[457, 'where_predicates_repeat1'],
+	[458, 'type_parameters_elements_repeat1'],
+	[459, 'use_clauses_repeat1'],
+	[460, 'parameters_elements_repeat1'],
+	[461, 'lifetimes_repeat1'],
+	[462, 'types_repeat1'],
+	[463, 'use_bounds_elements_repeat1'],
+	[464, 'type_arguments_elements_repeat1'],
+	[465, 'arguments_elements_repeat1'],
+	[466, 'field_initializer_list_elements_repeat1'],
+	[467, '_closure_parameters_optional1_repeat1'],
+	[468, 'tuple_pattern_elements_repeat1'],
+	[469, 'patterns_repeat1'],
+	[470, 'struct_pattern_elements_repeat1'],
+	[471, '_array_expression_list_elements_repeat1'],
+	[472, '_tuple_expression_elements_repeat1'],
+	[473, 'delim_token_tree_paren_repeat1'],
+	[474, '_match_block_arms_repeat1'],
+	[475, '_declaration_list_trait_item_repeat1'],
+	[476, '_declaration_list_impl_item_body_repeat1'],
+	[477, 'closure_parameter'],
+	[478, 'crate_visibility_modifier'],
+	[479, 'field_identifier'],
+	[481, 'method_declaration'],
+	[482, 'self_module'],
+	[483, 'shorthand_field_identifier'],
+	[484, 'signature_method_declaration'],
+	[485, 'type_identifier'],
 	[65535, 'ERROR']
 ]);
 
@@ -1102,7 +1104,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[287, 'if_expression'],
 	[288, 'let_condition'],
 	[289, '_let_chain'],
-	[478, 'let_chain'],
+	[480, 'let_chain'],
 	[290, '_condition'],
 	[291, 'else_clause'],
 	[292, 'match_expression'],
@@ -1173,72 +1175,72 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[357, 'patterns'],
 	[358, 'struct_pattern_elements'],
 	[359, 'use_wildcard_group'],
-	[360, 'token_tree_punctuation'],
-	[361, '_token_keywords'],
-	[362, '_range_expression_unbounded'],
-	[363, 'attributed_element'],
-	[364, 'array_expression_list_elements'],
-	[365, 'tuple_expression_elements'],
-	[366, '_impl_item_unsafe_marker'],
-	[367, 'char_literal_escaped'],
-	[368, 'attribute_input'],
-	[369, 'closure_expression_block'],
-	[370, 'closure_expression_expr'],
-	[371, 'reference_expression_raw_const'],
-	[372, 'reference_expression_raw_mut'],
-	[373, 'reference_expression_mut'],
-	[374, 'reference_expression_bare'],
-	[375, 'impl_item_positive_clause'],
-	[376, 'impl_item_negative_clause'],
-	[377, 'impl_item_body'],
-	[378, 'impl_item_semi'],
-	[379, 'visibility_modifier_pub_scope_in_path'],
-	[380, 'visibility_modifier_pub_scope'],
-	[381, 'visibility_modifier_pub'],
-	[382, 'function_type_trait_form'],
-	[383, 'function_type_fn_form'],
-	[384, 'mod_item_external'],
-	[385, 'mod_item_inline'],
-	[386, 'or_pattern_binary'],
-	[387, 'or_pattern_prefix'],
-	[388, 'pointer_type_const'],
-	[389, 'pointer_type_mut'],
-	[390, 'range_expression_bounded'],
-	[391, 'range_expression_lower_bounded'],
-	[392, 'range_expression_upper_bounded'],
-	[393, 'range_expression_unbounded'],
-	[394, 'expression_statement_with_semi'],
-	[395, 'foreign_mod_item_semi'],
-	[396, 'foreign_mod_item_body'],
-	[397, 'match_arm_with_comma'],
-	[398, 'match_arm_block_ending'],
-	[399, 'line_comment_extra_slashes'],
-	[400, 'line_comment_doc_outer'],
-	[401, 'line_comment_doc_inner'],
-	[402, 'block_comment_doc_outer'],
-	[403, 'block_comment_doc_inner'],
-	[404, 'block_comment_regular'],
-	[405, 'token_tree_pattern_paren'],
-	[406, 'token_tree_pattern_bracket'],
-	[407, 'token_tree_pattern_brace'],
-	[408, 'token_tree_paren'],
-	[409, 'token_tree_bracket'],
-	[410, 'token_tree_brace'],
-	[411, 'delim_token_tree_paren'],
-	[412, 'delim_token_tree_bracket'],
-	[413, 'delim_token_tree_brace'],
-	[414, 'field_pattern_shorthand'],
-	[415, 'field_pattern_named'],
-	[416, 'macro_definition_paren'],
-	[417, 'macro_definition_bracket'],
-	[418, 'macro_definition_brace'],
-	[419, 'range_pattern_upper_bounded'],
-	[420, 'range_pattern_bounded'],
-	[421, 'range_pattern_lower_bounded'],
-	[422, 'struct_item_brace'],
-	[423, 'struct_item_tuple'],
-	[424, 'struct_item_unit'],
-	[425, 'wildcard_pattern'],
+	[360, '_pattern_no_top_alt'],
+	[361, 'token_tree_punctuation'],
+	[362, '_token_keywords'],
+	[363, '_range_expression_unbounded'],
+	[364, 'attributed_element'],
+	[365, 'array_expression_list_elements'],
+	[366, 'tuple_expression_elements'],
+	[367, '_impl_item_unsafe_marker'],
+	[368, 'char_literal_escaped'],
+	[369, 'attribute_input'],
+	[370, 'closure_expression_block'],
+	[371, 'closure_expression_expr'],
+	[372, 'reference_expression_raw_const'],
+	[373, 'reference_expression_raw_mut'],
+	[374, 'reference_expression_mut'],
+	[375, 'reference_expression_bare'],
+	[376, 'impl_item_positive_clause'],
+	[377, 'impl_item_negative_clause'],
+	[378, 'impl_item_body'],
+	[379, 'impl_item_semi'],
+	[380, 'visibility_modifier_pub_scope_in_path'],
+	[381, 'visibility_modifier_pub_scope'],
+	[382, 'visibility_modifier_pub'],
+	[383, 'function_type_trait_form'],
+	[384, 'function_type_fn_form'],
+	[385, 'mod_item_external'],
+	[386, 'mod_item_inline'],
+	[387, 'or_pattern_binary'],
+	[388, 'or_pattern_prefix'],
+	[389, 'pointer_type_const'],
+	[390, 'pointer_type_mut'],
+	[391, 'range_expression_bounded'],
+	[392, 'range_expression_lower_bounded'],
+	[393, 'range_expression_upper_bounded'],
+	[394, 'range_expression_unbounded'],
+	[395, 'expression_statement_with_semi'],
+	[396, 'foreign_mod_item_semi'],
+	[397, 'foreign_mod_item_body'],
+	[398, 'match_arm_with_comma'],
+	[399, 'match_arm_block_ending'],
+	[400, 'line_comment_extra_slashes'],
+	[401, 'line_comment_doc_outer'],
+	[402, 'line_comment_doc_inner'],
+	[403, 'block_comment_doc_outer'],
+	[404, 'block_comment_doc_inner'],
+	[405, 'block_comment_regular'],
+	[406, 'token_tree_pattern_paren'],
+	[407, 'token_tree_pattern_bracket'],
+	[408, 'token_tree_pattern_brace'],
+	[409, 'token_tree_paren'],
+	[410, 'token_tree_bracket'],
+	[411, 'token_tree_brace'],
+	[412, 'delim_token_tree_paren'],
+	[413, 'delim_token_tree_bracket'],
+	[414, 'delim_token_tree_brace'],
+	[415, 'field_pattern_shorthand'],
+	[416, 'field_pattern_named'],
+	[417, 'macro_definition_paren'],
+	[418, 'macro_definition_bracket'],
+	[419, 'macro_definition_brace'],
+	[420, 'range_pattern_upper_bounded'],
+	[421, 'range_pattern_bounded'],
+	[422, 'range_pattern_lower_bounded'],
+	[423, 'struct_item_brace'],
+	[424, 'struct_item_tuple'],
+	[425, 'struct_item_unit'],
 	[426, 'attributed_field_declaration'],
 	[427, 'attributed_enum_variant'],
 	[428, 'attributed_parameter'],
@@ -1247,55 +1249,57 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[431, 'attributed_ordered_field'],
 	[432, 'type_argument'],
 	[433, 'match_block_arms'],
-	[434, 'array_expression_semi'],
-	[435, 'array_expression_list'],
-	[436, 'trait_interface_declaration_body'],
-	[437, 'extension_declaration_body'],
-	[438, 'receiver_parameter_declaration'],
-	[439, 'attributed_parameter_receiver'],
-	[440, 'parameters_elements_receiver'],
-	[441, 'parameters_elements_receiver_group'],
-	[442, 'source_file_repeat1'],
-	[443, 'token_repetition_pattern_repeat1'],
-	[444, 'token_repetition_repeat1'],
-	[445, 'declaration_list_repeat1'],
-	[446, 'function_modifiers_repeat1'],
-	[447, 'trait_bounds_repeat1'],
-	[448, 'shorthand_field_initializer_repeat1'],
-	[449, 'last_match_arm_repeat1'],
-	[450, 'string_literal_repeat1'],
-	[451, 'macro_rules_repeat1'],
-	[452, 'enum_variant_list_elements_repeat1'],
-	[453, 'field_declaration_list_elements_repeat1'],
-	[454, 'ordered_field_declaration_list_elements_repeat1'],
-	[455, 'where_predicates_repeat1'],
-	[456, 'type_parameters_elements_repeat1'],
-	[457, 'use_clauses_repeat1'],
-	[458, 'parameters_elements_repeat1'],
-	[459, 'lifetimes_repeat1'],
-	[460, 'types_repeat1'],
-	[461, 'use_bounds_elements_repeat1'],
-	[462, 'type_arguments_elements_repeat1'],
-	[463, 'arguments_elements_repeat1'],
-	[464, 'field_initializer_list_elements_repeat1'],
-	[465, '_closure_parameters_optional1_repeat1'],
-	[466, 'tuple_pattern_elements_repeat1'],
-	[467, 'patterns_repeat1'],
-	[468, 'struct_pattern_elements_repeat1'],
-	[469, '_array_expression_list_elements_repeat1'],
-	[470, '_tuple_expression_elements_repeat1'],
-	[471, 'delim_token_tree_paren_repeat1'],
-	[472, '_match_block_arms_repeat1'],
-	[473, '_declaration_list_trait_item_repeat1'],
-	[474, '_declaration_list_impl_item_body_repeat1'],
-	[475, 'closure_parameter'],
-	[476, 'crate_visibility_modifier'],
-	[477, 'field_identifier'],
-	[479, 'method_declaration'],
-	[480, 'self_module'],
-	[481, 'shorthand_field_identifier'],
-	[482, 'signature_method_declaration'],
-	[483, 'type_identifier'],
+	[434, '_pattern_without_range'],
+	[435, 'wildcard_pattern'],
+	[436, 'array_expression_semi'],
+	[437, 'array_expression_list'],
+	[438, 'trait_interface_declaration_body'],
+	[439, 'extension_declaration_body'],
+	[440, 'receiver_parameter_declaration'],
+	[441, 'attributed_parameter_receiver'],
+	[442, 'parameters_elements_receiver'],
+	[443, 'parameters_elements_receiver_group'],
+	[444, 'source_file_repeat1'],
+	[445, 'token_repetition_pattern_repeat1'],
+	[446, 'token_repetition_repeat1'],
+	[447, 'declaration_list_repeat1'],
+	[448, 'function_modifiers_repeat1'],
+	[449, 'trait_bounds_repeat1'],
+	[450, 'shorthand_field_initializer_repeat1'],
+	[451, 'last_match_arm_repeat1'],
+	[452, 'string_literal_repeat1'],
+	[453, 'macro_rules_repeat1'],
+	[454, 'enum_variant_list_elements_repeat1'],
+	[455, 'field_declaration_list_elements_repeat1'],
+	[456, 'ordered_field_declaration_list_elements_repeat1'],
+	[457, 'where_predicates_repeat1'],
+	[458, 'type_parameters_elements_repeat1'],
+	[459, 'use_clauses_repeat1'],
+	[460, 'parameters_elements_repeat1'],
+	[461, 'lifetimes_repeat1'],
+	[462, 'types_repeat1'],
+	[463, 'use_bounds_elements_repeat1'],
+	[464, 'type_arguments_elements_repeat1'],
+	[465, 'arguments_elements_repeat1'],
+	[466, 'field_initializer_list_elements_repeat1'],
+	[467, '_closure_parameters_optional1_repeat1'],
+	[468, 'tuple_pattern_elements_repeat1'],
+	[469, 'patterns_repeat1'],
+	[470, 'struct_pattern_elements_repeat1'],
+	[471, '_array_expression_list_elements_repeat1'],
+	[472, '_tuple_expression_elements_repeat1'],
+	[473, 'delim_token_tree_paren_repeat1'],
+	[474, '_match_block_arms_repeat1'],
+	[475, '_declaration_list_trait_item_repeat1'],
+	[476, '_declaration_list_impl_item_body_repeat1'],
+	[477, 'closure_parameter'],
+	[478, 'crate_visibility_modifier'],
+	[479, 'field_identifier'],
+	[481, 'method_declaration'],
+	[482, 'self_module'],
+	[483, 'shorthand_field_identifier'],
+	[484, 'signature_method_declaration'],
+	[485, 'type_identifier'],
 	[65535, 'ERROR']
 ]);
 
@@ -2022,6 +2026,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.StructPatternElements;
 		case 'use_wildcard_group':
 			return TSKindId.UseWildcardGroup;
+		case '_pattern_no_top_alt':
+			return TSKindId.PatternNoTopAlt;
 		case 'token_tree_punctuation':
 			return TSKindId.TokenTreePunctuation;
 		case '_token_keywords':
@@ -2152,8 +2158,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.StructItemTuple;
 		case 'struct_item_unit':
 			return TSKindId.StructItemUnit;
-		case 'wildcard_pattern':
-			return TSKindId.WildcardPattern;
 		case 'attributed_field_declaration':
 			return TSKindId.AttributedFieldDeclaration;
 		case 'attributed_enum_variant':
@@ -2170,6 +2174,10 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TypeArgument;
 		case 'match_block_arms':
 			return TSKindId.MatchBlockArms;
+		case '_pattern_without_range':
+			return TSKindId.PatternWithoutRange;
+		case 'wildcard_pattern':
+			return TSKindId.WildcardPattern;
 		case 'array_expression_semi':
 			return TSKindId.ArrayExpressionSemi;
 		case 'array_expression_list':
@@ -2822,24 +2830,8 @@ export enum ClosureExpressionKind {
 }
 
 export enum PatternKind {
-	LiteralPattern = '_literal_pattern',
-	Identifier = 'identifier',
-	ScopedIdentifier = 'scoped_identifier',
-	GenericPattern = 'generic_pattern',
-	TuplePattern = 'tuple_pattern',
-	TupleStructPattern = 'tuple_struct_pattern',
-	StructPattern = 'struct_pattern',
-	RefPattern = 'ref_pattern',
-	SlicePattern = 'slice_pattern',
-	CapturedPattern = 'captured_pattern',
-	ReferencePattern = 'reference_pattern',
-	RemainingFieldPattern = 'remaining_field_pattern',
-	MutPattern = 'mut_pattern',
-	RangePattern = 'range_pattern',
-	OrPattern = 'or_pattern',
-	ConstBlock = 'const_block',
-	MacroInvocation = 'macro_invocation',
-	WildcardPattern = 'wildcard_pattern'
+	PatternNoTopAlt = '_pattern_no_top_alt',
+	OrPattern = 'or_pattern'
 }
 
 export enum FieldPatternKind {
@@ -2902,11 +2894,35 @@ export enum CommentKind {
 	BlockComment = 'block_comment'
 }
 
+export enum PatternNoTopAltKind {
+	PatternWithoutRange = '_pattern_without_range',
+	RangePattern = 'range_pattern'
+}
+
 export enum CharLiteralEscapedKind {
 	CharLiteralEscapedSimple = 'char_literal_escaped_simple',
 	CharLiteralEscapedUnicodeFixed = 'char_literal_escaped_unicode_fixed',
 	CharLiteralEscapedUnicodeBraced = 'char_literal_escaped_unicode_braced',
 	CharLiteralEscapedHex = 'char_literal_escaped_hex'
+}
+
+export enum PatternWithoutRangeKind {
+	LiteralPattern = '_literal_pattern',
+	Identifier = 'identifier',
+	ScopedIdentifier = 'scoped_identifier',
+	GenericPattern = 'generic_pattern',
+	TuplePattern = 'tuple_pattern',
+	TupleStructPattern = 'tuple_struct_pattern',
+	StructPattern = 'struct_pattern',
+	RefPattern = 'ref_pattern',
+	SlicePattern = 'slice_pattern',
+	CapturedPattern = 'captured_pattern',
+	ReferencePattern = 'reference_pattern',
+	RemainingFieldPattern = 'remaining_field_pattern',
+	MutPattern = 'mut_pattern',
+	ConstBlock = 'const_block',
+	MacroInvocation = 'macro_invocation',
+	WildcardPattern = 'wildcard_pattern'
 }
 
 export enum LayoutKind {
@@ -8206,7 +8222,7 @@ export interface RefPattern {
 export interface CapturedPattern {
 	readonly $type: TSKindId.CapturedPattern;
 	readonly _name: Identifier;
-	readonly _pattern: Pattern;
+	readonly _pattern: PatternNoTopAlt;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _pattern: 'pattern';
@@ -8217,20 +8233,20 @@ export interface CapturedPattern {
 					'true' | 'false' | '..' | '_',
 					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
 			  >
-			| Pattern;
+			| PatternNoTopAlt;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly pattern: SlotHint<NonNullable<T.CapturedPattern.Config>['pattern']>;
 	};
 	readonly name: () => Identifier;
-	readonly pattern: () => Pattern;
+	readonly pattern: () => PatternNoTopAlt;
 }
 
 export interface ReferencePattern {
 	readonly $type: TSKindId.ReferencePattern;
 	readonly _exclusive: boolean;
-	readonly _pattern: Pattern;
+	readonly _pattern: PatternWithoutRange;
 	readonly __slotNames__?: {
 		readonly _exclusive: 'exclusive';
 		readonly _pattern: 'pattern';
@@ -8242,7 +8258,7 @@ export interface ReferencePattern {
 					'true' | 'false' | '..' | '_',
 					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
 			  >
-			| Pattern;
+			| PatternWithoutRange;
 	};
 	readonly __looseHints__?: {
 		readonly exclusive?: 'mut' | 'mut';
@@ -8252,7 +8268,7 @@ export interface ReferencePattern {
 		readonly pattern: SlotHint<NonNullable<T.ReferencePattern.Config>['pattern']>;
 	};
 	readonly exclusive: () => boolean;
-	readonly pattern: () => Pattern;
+	readonly pattern: () => PatternWithoutRange;
 }
 
 export interface NegativeLiteral {
@@ -12083,25 +12099,7 @@ export type MatchArm = MatchArmWithComma | MatchArmBlockEnding;
 
 export type ClosureExpression = ClosureExpressionBlock | ClosureExpressionExpr;
 
-export type Pattern =
-	| LiteralPattern
-	| Identifier
-	| ScopedIdentifier
-	| GenericPattern
-	| TuplePattern
-	| TupleStructPattern
-	| StructPattern
-	| RefPattern
-	| SlicePattern
-	| CapturedPattern
-	| ReferencePattern
-	| RemainingFieldPattern
-	| MutPattern
-	| RangePattern
-	| OrPattern
-	| ConstBlock
-	| MacroInvocation
-	| WildcardPattern;
+export type Pattern = PatternNoTopAlt | OrPattern;
 
 export type FieldPattern = FieldPatternShorthand | FieldPatternNamed;
 
@@ -12132,11 +12130,31 @@ export type EscapeSequence =
 
 export type Comment = LineComment | BlockComment;
 
+export type PatternNoTopAlt = PatternWithoutRange | RangePattern;
+
 export type CharLiteralEscaped =
 	| CharLiteralEscapedSimple
 	| CharLiteralEscapedUnicodeFixed
 	| CharLiteralEscapedUnicodeBraced
 	| CharLiteralEscapedHex;
+
+export type PatternWithoutRange =
+	| LiteralPattern
+	| Identifier
+	| ScopedIdentifier
+	| GenericPattern
+	| TuplePattern
+	| TupleStructPattern
+	| StructPattern
+	| RefPattern
+	| SlicePattern
+	| CapturedPattern
+	| ReferencePattern
+	| RemainingFieldPattern
+	| MutPattern
+	| ConstBlock
+	| MacroInvocation
+	| WildcardPattern;
 
 export type Layout = Tight | Space | Tab | Newline | Blankline | DoubleBlankline | Indent | Dedent;
 
@@ -12354,10 +12372,22 @@ export namespace Comment {
 	export type Parsed = SupertypeSurface<Comment, ParsedByKindId>;
 }
 
+export namespace PatternNoTopAlt {
+	export type Kind = '_pattern_no_top_alt';
+	export type Bound = SupertypeSurface<PatternNoTopAlt, BoundByKindId>;
+	export type Parsed = SupertypeSurface<PatternNoTopAlt, ParsedByKindId>;
+}
+
 export namespace CharLiteralEscaped {
 	export type Kind = 'char_literal_escaped';
 	export type Bound = SupertypeSurface<CharLiteralEscaped, BoundByKindId>;
 	export type Parsed = SupertypeSurface<CharLiteralEscaped, ParsedByKindId>;
+}
+
+export namespace PatternWithoutRange {
+	export type Kind = '_pattern_without_range';
+	export type Bound = SupertypeSurface<PatternWithoutRange, BoundByKindId>;
+	export type Parsed = SupertypeSurface<PatternWithoutRange, ParsedByKindId>;
 }
 
 export namespace Layout {

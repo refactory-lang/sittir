@@ -22,6 +22,11 @@ import {
 	spellings,
 	preference,
 	reauthored,
+	replace,
+	edit,
+	copy,
+	narrow,
+	match,
 	vocabulary,
 	enrich,
 	wire
@@ -53,10 +58,32 @@ const TUPLE_ATTRIBUTE_WITNESSES = [
 	}
 ] as const;
 
+const IDENTIFIER_PATTERN_PRODUCTION =
+	'Rust reference IdentifierPattern: `ref`? `mut`? IDENTIFIER ( `@` PatternNoTopAlt )?. The pattern after `@` has no top-level or-pattern; rustc reads `|` there as no binding pattern';
+
+const CAPTURED_TOP_ALT_WITNESSES = [
+	{
+		text: 'fn f(x: i32) { match x { y @ | a => 0 } }\n',
+		form: [{ symbol: 'identifier' }, '@', { symbol: 'or_pattern' }],
+		kind: 'captured_pattern',
+		production: IDENTIFIER_PATTERN_PRODUCTION
+	}
+] as const;
+
+const REFERENCE_PATTERN_PRODUCTION =
+	'Rust reference ReferencePattern: ( `&` | `&&` ) `mut`? PatternWithoutRange. The pattern after `&` is neither an or-pattern nor a range pattern; rustc rejects `&1..=2` as a range pattern of ambiguous interpretation';
+
+const REFERENCE_OPERAND_WITNESSES = [
+	{ text: 'fn f(x: &i32) { match x { & | a => 0 } }\n', form: ['&', { symbol: 'or_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION },
+	{ text: 'fn f(x: &i32) { match x { &1..=2 => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION },
+	{ text: 'fn f(x: &i32) { match x { &a..b => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION },
+	{ text: 'fn f(x: &i32) { match x { &..=2 => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'rust',
-	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement],
+	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement, $._pattern_no_top_alt],
 
 	groups: {
 		attributed_field_declaration: ($) => seq(repeat($.attribute_item), $.field_declaration),
@@ -580,16 +607,6 @@ export default grammar(enrich(base), wire({
 
 		struct_item: { '4/0': variant('brace'), '4/1': variant('tuple'), '4/2': variant('unit') },
 
-		// The wildcard `_` is a bare literal alternative of the `_pattern`
-		// supertype choice. At multi-valued list positions (`sepBy(',',
-		// $._pattern)` in tuple_struct_pattern, tuple_pattern, slice_pattern,
-		// closure parameters) tree-sitter surfaces `_` as an anonymous child
-		// that the read's named-only capture drops. Aliasing it to the named
-		// `wildcard_pattern` kind (alias() mints the `_wildcard_pattern` leaf)
-		// gives it a real node, so every `_pattern` list position round-trips
-		// without render-side heuristics.
-		_pattern: { '-1': alias('wildcard_pattern') },
-
 		// `self` at a path's root names the current module; everywhere else
 		// it is the receiver. The alias gives the module reading its own kind.
 		_path: { '0': alias('self_module') }
@@ -598,11 +615,35 @@ export default grammar(enrich(base), wire({
 		'unclassifiable-shape': ['_let_chain'],
 		'rule-reauthored-without-cause': [
 			'_non_special_token',
+			'_pattern',
 			'impl_item',
 			'reference_expression'
 		]
 	},
 	rules: {
+		_pattern: reauthored('alias-shape', ($) => choice($._pattern_no_top_alt, $.or_pattern)),
+
+		_pattern_no_top_alt: vocabulary(($) => choice($._pattern_without_range, $.range_pattern)),
+
+		// The wildcard `_` is a bare literal alternative of the `_pattern`
+		// supertype choice, so it is one of PatternWithoutRange's arms. At multi-valued list positions (`sepBy(',',
+		// $._pattern)` in tuple_struct_pattern, tuple_pattern, slice_pattern,
+		// closure parameters) tree-sitter surfaces `_` as an anonymous child
+		// that the read's named-only capture drops. Aliasing it to the named
+		// `wildcard_pattern` kind (alias() mints the `_wildcard_pattern` leaf)
+		// gives it a real node, so every `_pattern` list position round-trips
+		// without render-side heuristics.
+		_pattern_without_range: vocabulary(() =>
+			edit(copy.base('_pattern', { name: '_pattern_without_range' }), {
+				'.': narrow.except(match('or_pattern'), match('range_pattern')),
+				'-1': alias('wildcard_pattern')
+			})
+		),
+
+		captured_pattern: reauthored('accepts-invalid-syntax', CAPTURED_TOP_ALT_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_no_top_alt))),
+
+		reference_pattern: reauthored('accepts-invalid-syntax', REFERENCE_OPERAND_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_without_range))),
+
 		_token_tree_punctuation: vocabulary(($) =>
 			choice(
 				'+',
