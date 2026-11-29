@@ -104,7 +104,7 @@ describe('narrow through a supertype', () => {
 				owner: field('x', sym('_super')),
 				_super: SUPER,
 				_inner: choice(sym('c'), sym('d')),
-				_hidden: choice(prec(1, sym('e')), alias(str('_'), 'wildcard')),
+				_hidden: choice(sym('e'), alias(str('_'), 'wildcard')),
 				a: str('a'),
 				b: str('b'),
 				c: str('c'),
@@ -118,7 +118,7 @@ describe('narrow through a supertype', () => {
 	const untouched = (ctx: VerbCtx) => {
 		expect(ctx.rules._super).toEqual(SUPER);
 		expect(ctx.rules._inner).toEqual(choice(sym('c'), sym('d')));
-		expect(ctx.rules._hidden).toEqual(choice(prec(1, sym('e')), alias(str('_'), 'wildcard')));
+		expect(ctx.rules._hidden).toEqual(choice(sym('e'), alias(str('_'), 'wildcard')));
 		expect(ctx.created).toEqual([]);
 		expect(ctx.effects).toEqual([]);
 	};
@@ -147,13 +147,14 @@ describe('narrow through a supertype', () => {
 		const ctx = supertyped();
 		expect(narrowAt(ctx, sym('_super'), [match('e'), match('wildcard')], 'keep')).toEqual(sym('_hidden'));
 		expect(narrowAt(ctx, sym('_super'), [match('a'), match('wildcard')], 'keep')).toEqual(choice(sym('a'), alias(str('_'), 'wildcard')));
-		expect(narrowAt(ctx, sym('_super'), [match('wildcard')], 'except')).toEqual(choice(sym('a'), sym('b'), sym('_inner'), prec(1, sym('e'))));
+		expect(narrowAt(ctx, sym('_super'), [match('wildcard')], 'except')).toEqual(choice(sym('a'), sym('b'), sym('_inner'), sym('e')));
 		untouched(ctx);
 	});
 
-	it('keeps the result inside the precedence around the reference, and the precedence of the body', () => {
-		const ctx = supertyped({ _super: prec(3, SUPER) });
-		expect(narrowAt(ctx, prec(2, sym('_super')), [match('a'), match('b')], 'keep')).toEqual(prec(2, prec(3, choice(sym('a'), sym('b')))));
+	it('keeps the result inside the precedence around the reference', () => {
+		const ctx = supertyped();
+		expect(narrowAt(ctx, prec(2, sym('_super')), [match('a'), match('b')], 'keep')).toEqual(prec(2, choice(sym('a'), sym('b'))));
+		untouched(ctx);
 	});
 
 	it('takes the same branch for narrow.except', () => {
@@ -174,10 +175,32 @@ describe('narrow through a supertype', () => {
 		expect(refusal(ctx, () => narrowAt(ctx, sym('_super'), [match('a'), match('a')], 'keep'))).toEqual(['narrow-invalid', "it admits 'a' twice, through the supertype '_super'"]);
 	});
 
-	it('keeps the precedence of a body or a member narrowed to one arm', () => {
-		const ctx = supertyped({ _super: prec(3, choice(sym('a'), sym('b'), sym('_inner'))), _inner: prec(4, choice(sym('c'), sym('d'))) });
-		expect(narrowAt(ctx, sym('_super'), [match('a')], 'keep')).toEqual(prec(3, sym('a')));
-		expect(narrowAt(ctx, sym('_super'), [match('a'), match('c')], 'keep')).toEqual(prec(3, choice(sym('a'), prec(4, sym('c')))));
+	it('keeps the precedence of a choice narrowed to one arm', () => {
+		const ctx = supertyped();
+		expect(narrowAt(ctx, prec(3, choice(sym('a'), sym('b'))), [match('a')], 'keep')).toEqual(prec(3, sym('a')));
+	});
+
+	it('refuses to place a body that carries a precedence, naming the wrapper, and keeps one it does not place', () => {
+		const wrapped = (type: string, value: number | string, content: unknown) => ({ type, value, content });
+		const body = supertyped({ _super: prec(3, SUPER) });
+		expect(refusal(body, () => narrowAt(body, sym('_super'), [match('a'), match('b')], 'keep'))).toEqual([
+			'narrow-invalid',
+			"'_super' carries prec(3), which placing it at the site would move into the site's production, through the supertype '_super'"
+		]);
+		const member = supertyped({ _inner: wrapped('PREC_LEFT', 1, choice(sym('c'), sym('d'))), _hidden: choice(wrapped('PREC_RIGHT', 'call', sym('e')), alias(str('_'), 'wildcard')) });
+		expect(refusal(member, () => narrowAt(member, sym('_super'), [match('a'), match('c')], 'keep'))).toEqual([
+			'narrow-invalid',
+			"'_inner' carries prec.left(1), which placing it at the site would move into the site's production, through the supertype '_super'"
+		]);
+		expect(refusal(member, () => narrowAt(member, sym('_super'), [match('wildcard')], 'except'))).toEqual([
+			'narrow-invalid',
+			"'_hidden' carries prec.right('call'), which placing it at the site would move into the site's production, through the supertype '_super'"
+		]);
+		expect(narrowAt(member, sym('_super'), [match('c'), match('d'), match('e'), match('wildcard')], 'except')).toEqual(choice(sym('a'), sym('b')));
+		expect(narrowAt(member, sym('_super'), [match('a'), match('c'), match('d')], 'keep')).toEqual(choice(sym('a'), sym('_inner')));
+		const lexical = { type: 'TOKEN', content: prec(2, str('d')) };
+		const token = supertyped({ _inner: choice(sym('c'), lexical) });
+		expect(narrowAt(token, sym('_super'), [match('c')], 'except')).toEqual(choice(sym('a'), sym('b'), lexical, sym('_hidden')));
 	});
 
 	it('places a supertype whose name reads visible, unless the admits name it', () => {
@@ -189,18 +212,18 @@ describe('narrow through a supertype', () => {
 		expect(declared.rules.expr).toEqual(choice(sym('a'), sym('b')));
 	});
 
-	it('refuses to place a body that carries a dynamic precedence, which would merge with the site', () => {
+	it('refuses to place a body that carries a dynamic precedence', () => {
 		const dynamic = (value: number, content: unknown) => ({ type: 'PREC_DYNAMIC', value, content });
 		const ctx = supertyped({ _super: choice(sym('a'), sym('b'), sym('_inner')), _inner: dynamic(2, choice(sym('c'), sym('d'))) });
 		expect(refusal(ctx, () => narrowAt(ctx, sym('_super'), [match('a'), match('c')], 'keep'))).toEqual([
 			'narrow-invalid',
-			"'_inner' carries a dynamic precedence, which placing it at the site would merge with the site's, through the supertype '_super'"
+			"'_inner' carries prec.dynamic(2), which placing it at the site would move into the site's production, through the supertype '_super'"
 		]);
 		expect(narrowAt(ctx, sym('_super'), [match('a'), match('c'), match('d')], 'keep')).toEqual(choice(sym('a'), sym('_inner')));
 		const outer = supertyped({ _super: choice(sym('a'), dynamic(1, sym('b'))) });
 		expect(refusal(outer, () => narrowAt(outer, sym('_super'), [match('b')], 'keep'))).toEqual([
 			'narrow-invalid',
-			"'_super' carries a dynamic precedence, which placing it at the site would merge with the site's, through the supertype '_super'"
+			"'_super' carries prec.dynamic(1), which placing it at the site would move into the site's production, through the supertype '_super'"
 		]);
 	});
 });

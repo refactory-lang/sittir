@@ -191,7 +191,8 @@ function placedAtSite(n: Narrowing, ref: unknown, name: string, admits: readonly
 	const body = n.ctx.rules[name];
 	const narrowed = narrowRef({ ...n, throughSupertype: { ...through, placed: [...through.placed, name] } }, body, admits, false);
 	if (narrowed === undefined || narrowed === body) return narrowed === undefined ? undefined : ref;
-	if (holdsDynamicPrecedence(narrowed)) throw new VerbRefusal('narrow-invalid', `'${name}' carries a dynamic precedence, which placing it at the site would merge with the site's`);
+	const precedence = heldPrecedence(narrowed);
+	if (precedence !== undefined) throw new VerbRefusal('narrow-invalid', `'${name}' carries ${precedence}, which placing it at the site would move into the site's production`);
 	return throughPrec(ref, () => flatChoice(narrowed));
 }
 
@@ -200,10 +201,13 @@ function refersTo(ref: unknown, name: string): boolean {
 	return isRecord(node) && node.type === 'SYMBOL' && node.name === name;
 }
 
-function holdsDynamicPrecedence(rule: unknown): boolean {
-	if (Array.isArray(rule)) return rule.some(holdsDynamicPrecedence);
-	if (!isRecord(rule)) return false;
-	return rule.type === 'PREC_DYNAMIC' || holdsDynamicPrecedence(rule.members) || holdsDynamicPrecedence(rule.content);
+const PRECEDENCE_BUILDERS: Readonly<Record<string, string>> = { PREC: 'prec', PREC_LEFT: 'prec.left', PREC_RIGHT: 'prec.right', PREC_DYNAMIC: 'prec.dynamic' };
+function heldPrecedence(rule: unknown): string | undefined {
+	if (Array.isArray(rule)) return rule.map(heldPrecedence).find((held) => held !== undefined);
+	if (!isRecord(rule) || rule.type === 'TOKEN' || rule.type === 'IMMEDIATE_TOKEN') return undefined;
+	const builder = typeof rule.type === 'string' ? PRECEDENCE_BUILDERS[rule.type] : undefined;
+	if (builder !== undefined) return `${builder}(${typeof rule.value === 'string' ? `'${rule.value}'` : String(rule.value)})`;
+	return heldPrecedence(rule.members) ?? heldPrecedence(rule.content);
 }
 
 function flatChoice(rule: unknown): unknown {
