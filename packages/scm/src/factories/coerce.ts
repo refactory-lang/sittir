@@ -111,30 +111,92 @@ function _isFromKind(k: string): k is keyof _FromMap {
 	return k in _fromMap;
 }
 
-function _fromOfTag(tag: unknown, candidates: readonly string[]): keyof _FromMap {
+function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 	const name = typeof tag === 'number' ? KIND_NAMES.get(tag) : undefined;
 	if (
 		name !== undefined &&
-		_isFromKind(name) &&
+		(_isFromKind(name) || name in _fromOptioned) &&
 		candidates.some((c) => c === name || _BARE_ACCEPTS[c]?.has(tag as number))
 	)
 		return name;
 	throw new Error(`the $type tag ${JSON.stringify(tag)} is not a kind id of [${candidates.join(', ')}]`);
 }
 
-function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
-	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	const { $type, ...rest } = v as Record<string, unknown>;
-	return { tag: $type, rest };
+function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
+	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
+	const split = _splitOptions(kind, rest, options);
+	return _buildWithOptions(kind, split.slots, split.given ?? {});
 }
 
-function _resolveByKind<K extends keyof _FromMap>(kind: K, rest: _LooseFieldInput): ReturnType<_FromMap[K]> {
-	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
-		return fn(rest);
-	const text = (rest as { text?: unknown }).text;
+function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
+	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
+	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+}
+
+function _defined(options: object): Record<string, unknown> {
+	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
+}
+
+function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
+	const found = _defined(options);
+	for (const k of keys) {
+		const v = (options as Record<string, unknown>)[k];
+		if (v !== undefined) found[k] = v;
+	}
+	return found;
+}
+
+function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
+	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
+	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
+		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
+		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
+		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
+		getOwnPropertyDescriptor: (_target, key) => {
+			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
+			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
+		}
+	}) as _LooseFieldInput;
+}
+
+function _splitOptions(
+	kind: string,
+	rest: _LooseFieldInput,
+	options?: object
+): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
+	const keys = _optionKeys[kind];
+	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
+	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
+	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
+		return { slots: rest, given: explicit };
+	const own: Record<string, unknown> = {};
+	for (const k of keys) {
+		const v = (rest as Record<string, unknown>)[k];
+		if (v !== undefined) own[k] = v;
+	}
+	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
+	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+}
+
+function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+	const optioned = _fromOptioned[kind];
+	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
+	return optioned(slots, given);
+}
+
+function _resolveByKind<K extends keyof _FromMap>(
+	kind: K,
+	rest: _LooseFieldInput,
+	options?: object
+): ReturnType<_FromMap[K]> {
+	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
+	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in rest)
+	const split = _splitOptions(kind, rest, options);
+	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
+	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
+	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
 	return fn(rest);
 }
@@ -241,7 +303,7 @@ function _resolveOne<T>(
 	}
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const built = _resolveByKind(
+		const built = _resolveByName(
 			_fromOfTag(tagged.tag, [...leafKinds, ...branchKinds]),
 			tagged.rest
 		) as _LooseFieldInput;
@@ -302,7 +364,7 @@ function _listElements(
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
-		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
+		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
 		if (bagKinds === undefined || bagKinds.length === 0) return e;
 		if (bagKinds.length > 1)
 			throw new Error(
@@ -326,7 +388,7 @@ function _resolveOneLeaf<T>(v: _LooseFieldInput, kind: string): Admit<T> {
 	if (isNodeValue(v)) return v as Admit<T>;
 	if (typeof v === 'string' && _leafRegistry[kind] !== undefined) return _buildGuardedText(v, kind) as Admit<T>;
 	const tagged = _splitTag(v);
-	if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
+	if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneLeaf: cannot resolve value to leaf kind '${kind}': ${describeValue(v)}`);
 	}
@@ -389,7 +451,8 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean
+	optionalSlot?: boolean,
+	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
@@ -397,7 +460,7 @@ function _resolveOneBranch<T>(
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind]);
 		if (kn !== kind && kind in _wrapKindIds)
-			return _resolveOneBranch<T>(_resolveByKind(kn, tagged.rest), kind, altKinds);
+			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
 	if (isNodeValue(v)) {
 		const wrapId = _wrapKindIds[kind];
@@ -411,12 +474,15 @@ function _resolveOneBranch<T>(
 		return _wrapArray(kind, v) as Admit<T>;
 	}
 	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _isFromKind(kind)) {
-		return _resolveByKind(kind, v) as Admit<T>;
+		return _resolveByKind(kind, v, options) as Admit<T>;
 	}
 	if (typeof v === 'object' && !Array.isArray(v)) {
 		const tagged = _splitTag(v);
-		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
-		if (_isFromKind(kind)) return _resolveByKind(kind, v) as Admit<T>;
+		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
+		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
+		const split = _splitOptions(kind, v, options);
+		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
+			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -433,11 +499,12 @@ function _resolveManyLeaf<T>(v: _LooseFieldInput, kind: string): readonly Admit<
 function _resolveManyBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	altKinds?: readonly (string | number)[]
+	altKinds?: readonly (string | number)[],
+	options?: object
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneBranch<T>(e, kind, altKinds));
+	return arr.map((e) => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));
 }
 
 function _resolveBooleanKeyword<T>(v: _LooseFieldInput): T {
@@ -855,7 +922,7 @@ export const coerceToNegatedField: ConfigSeat<T.NegatedField.Loose, ReturnType<t
 };
 
 export function resolvePredicate_prefix(value: T.Predicate.LooseConfig['prefix']): Admit<T.Predicate['_prefix']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Pound | TSKindId.Dot>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'#' | '.'>(value, _K0, _K0)),
 		[['#', TSKindId.Pound] as const, ['.', TSKindId.Dot] as const]
 	);
@@ -866,7 +933,7 @@ export function resolvePredicate_name(value: T.Predicate.LooseConfig['name']): A
 }
 
 export function resolvePredicate_type(value: T.Predicate.LooseConfig['type']): Admit<T.Predicate['_type']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Qmark | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOneLeaf<TSKindId.Qmark | TSKindId.Bang>(value, 'predicate_type')),
 		[['?', TSKindId.Qmark] as const, ['!', TSKindId.Bang] as const]
 	);
@@ -899,7 +966,7 @@ export const coerceToPredicate: ConfigSeat<T.Predicate.Loose, ReturnType<typeof 
 export function resolveListElementQuantifier_quantifier(
 	value: T.ListElementQuantifier.LooseConfig['quantifier']
 ): Admit<T.ListElementQuantifier['_quantifier']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(value, 'quantifier')
 		),
@@ -914,7 +981,7 @@ export const coerceToListElementQuantifier: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.ListElementQuantifier))
 		return input as unknown as ReturnType<typeof F.buildListElementQuantifier>;
 	return F.buildListElementQuantifier(
-		coerceKindEnumStorage(
+		coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 			_resolveKindEnumScalar(
 				configFieldOr(input, 'quantifier', () => input, TSKindId.ListElementQuantifier),
 				() =>
@@ -1256,3 +1323,8 @@ export const _fromMap: _FromMap = {
 	_indent: coerceToIndent,
 	_dedent: coerceToDedent
 };
+
+const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
+export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
+	Object.assign(Object.create(null), _fromOptionedRows);
+const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {});

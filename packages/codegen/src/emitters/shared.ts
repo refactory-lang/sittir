@@ -822,6 +822,14 @@ export function forwardsTargetArguments(node: AssembledNode, nodeMap: NodeMap): 
 	return forwardedTargetKind(node, nodeMap) !== null && registeredSlots(node).length === 0;
 }
 
+export function forwardedOptionsTarget(node: AssembledNode, nodeMap: NodeMap): AssembledNode | undefined {
+	if (!forwardsTargetArguments(node, nodeMap)) return undefined;
+	const target = nodeMap.nodes.get(forwardedTargetKind(node, nodeMap)!)!;
+	if (registeredSlots(target).length === 0) return undefined;
+	const shape = classifyFactoryShape(target, nodeMap);
+	return shape === 'spread' || shape === 'elements' ? undefined : target;
+}
+
 export function resolveFactoryFieldNames(node: AssembledNode): readonly string[] | undefined {
 	if (node instanceof AbstractAssembledCompound) {
 		if (node.slots.length === 0) return undefined;
@@ -1405,6 +1413,8 @@ export type SeatGeneric = 'Seat' | 'ConfigSeat' | 'OptionalConfigSeat';
 export interface RefusingParams {
 	readonly typeParams: string;
 	readonly params: string;
+	readonly optionsParam?: true;
+	readonly valueForm?: true;
 	readonly seat?: { readonly generic: SeatGeneric; readonly declared: string; readonly signed: boolean; readonly numeric?: string; readonly branch?: string };
 }
 
@@ -1434,11 +1444,23 @@ export function refusingParam(
 const OPTIONAL_REFUSING = /^\.\.\.(\w+): \[(.*)\] & (RefuseUndeclared<\w+(?:, .+)?>)$/;
 const REQUIRED_REFUSING = /^(\w+): (\w+) & (RefuseUndeclared<\w+(?:, [^,]+(?:, true)?)?>)((?:, .*)?)$/;
 
+export function appendParam(params: string, param: string): string {
+	return params === '' ? param : `${params}, ${param}`;
+}
+
 export function withTrailingParam(refusing: RefusingParams, trailing: string): RefusingParams {
 	const optional = OPTIONAL_REFUSING.exec(refusing.params);
 	return {
 		typeParams: refusing.typeParams,
-		params: optional === null ? `${refusing.params}, ${trailing}` : `...${optional[1]}: [${optional[2]}, ${trailing}] & ${optional[3]}`
+		params: optional === null ? appendParam(refusing.params, trailing) : `...${optional[1]}: [${optional[2]}, ${trailing}] & ${optional[3]}`,
+		optionsParam: true
+	};
+}
+
+function carriedFlagsOf(refusing: RefusingParams): { readonly optionsParam?: true; readonly valueForm?: true } {
+	return {
+		...(refusing.optionsParam === true ? { optionsParam: true as const } : {}),
+		...(refusing.valueForm === true ? { valueForm: true as const } : {})
 	};
 }
 
@@ -1446,12 +1468,12 @@ export function optionalRefusing(refusing: RefusingParams): RefusingParams {
 	const required = REQUIRED_REFUSING.exec(refusing.params);
 	if (required === null) {
 		const params = refusing.params.replace(/^(\w+): /, '$1?: ');
-		return params === refusing.params ? refusing : { typeParams: refusing.typeParams, params };
+		return params === refusing.params ? refusing : { typeParams: refusing.typeParams, params, ...carriedFlagsOf(refusing) };
 	}
 	const params = `...${required[1]}: [${required[1]}?: ${required[2]}${required[4]}] & ${required[3]}`;
 	return refusing.seat?.generic === 'ConfigSeat' && required[4] === ''
-		? { typeParams: refusing.typeParams, params, seat: { ...refusing.seat, generic: 'OptionalConfigSeat' } }
-		: { typeParams: refusing.typeParams, params };
+		? { typeParams: refusing.typeParams, params, seat: { ...refusing.seat, generic: 'OptionalConfigSeat' }, ...carriedFlagsOf(refusing) }
+		: { typeParams: refusing.typeParams, params, ...carriedFlagsOf(refusing) };
 }
 
 export function declaredOverload(head: string, refusing: RefusingParams, returnType: string): string {

@@ -6,7 +6,7 @@ describe('a `$type` tag is a kind id', () => {
 	const emitted = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeMinimalNodeMap(kindEntries))});
 
 	it('emits one resolver that reads a numeric tag and throws on anything else, naming the candidates', () => {
-		expect(emitted).toContain('function _fromOfTag(tag: unknown, candidates: readonly string[]): keyof _FromMap {');
+		expect(emitted).toContain('function _fromOfTag(tag: unknown, candidates: readonly string[]): string {');
 		expect(emitted).toContain('const name = typeof tag === "number" ? KIND_NAMES.get(tag) : undefined;');
 		expect(emitted).toContain('is not a kind id of [');
 		expect(emitted).toContain('_BARE_ACCEPTS[c]?.has(tag as number)');
