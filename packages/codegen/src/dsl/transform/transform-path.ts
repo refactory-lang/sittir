@@ -468,7 +468,7 @@ interface ReachedRule {
 function reachedRule(name: string): ReachedRule {
 	const copy = wireCopyOf(name);
 	if (copy === undefined) return { kind: name, request: { source: name, part: '.', via: 'path' } };
-	return { kind: copy.part === '.' ? copy.source : name, request: { source: copy.source, part: copy.part, via: 'path', from: name } };
+	return { kind: copy.part === '.' ? copy.source : name, request: { source: copy.source, part: copy.part, via: 'path', from: name, ...(copy.base === true ? { base: true as const } : {}) } };
 }
 
 function enteredCopy(reference: RuntimeRule, request: WireCopyRequest, edit: (body: RuntimeRule) => RuntimeRule, shown?: string): RuntimeRule {

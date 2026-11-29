@@ -821,3 +821,93 @@ describe('a ruled-narrowing ruling is stated in words', () => {
 	});
 });
 
+
+describe('a helper that serves a witnessed reauthoring', () => {
+	const verified = { kind: 'reauthored' as const, causes: [{ cause: 'accepts-invalid-syntax' as const, witnesses: [] as never }] };
+	const loose = { kind: 'reauthored' as const, causes: [{ cause: 'alias-shape' as const }] };
+	const serving = (serves: string) => ({ kind: 'vocabulary' as const, serves });
+	const raw = (ruleCauses: Record<string, unknown>, references: { from: string; to: string }[], upstream: string[] = [], splitFrom: Record<string, string> = {}) =>
+		({
+			ruleCauses,
+			undeclaredRules: [],
+			references,
+			stages: { raw: { grammar: { rules: Object.fromEntries(upstream.map((name) => [name, {}])) } } },
+			splitFrom
+		}) as never;
+	const judged = (input: never) =>
+		codesOf(diagnoseRuleCauses({ grammar: 'synth', raw: input, enriched: enriched({ ruleNames: new Set(['block']) }) })).filter((code) => code.startsWith('vocabulary-serves-'));
+
+	it('leaves the count even when an upstream rule reaches it', () => {
+		const input = raw({ block: verified, labelled: serving('block') }, [
+			{ from: 'labelled', to: 'block' },
+			{ from: 'root', to: 'labelled' }
+		], ['root', 'block']);
+		expect(unverifiedRuleNames(input)).toEqual([]);
+		expect(judged(input)).toEqual([]);
+	});
+
+	it('is linked through another helper that serves the same rule', () => {
+		const input = raw({ block: verified, labelled: serving('block'), either: serving('block') }, [
+			{ from: 'either', to: 'labelled' },
+			{ from: 'labelled', to: 'block' },
+			{ from: 'root', to: 'either' }
+		], ['root', 'block']);
+		expect(unverifiedRuleNames(input)).toEqual([]);
+		expect(judged(input)).toEqual([]);
+	});
+
+	it('is unrelated when only the served rule references it: the link runs from the helper', () => {
+		const input = raw({ block: verified, labelled: serving('block') }, [
+			{ from: 'block', to: 'labelled' },
+			{ from: 'root', to: 'labelled' }
+		], ['root', 'block']);
+		expect(unverifiedRuleNames(input)).toEqual(['labelled']);
+		expect(judged(input)).toEqual(['vocabulary-serves-unrelated:labelled']);
+	});
+
+	it('is unrelated when it reaches only a copy of the served rule whose body does not reach the served rule', () => {
+		const input = raw({ block: verified, labelled: serving('block') }, [{ from: 'labelled', to: '_block_labelled' }], ['block'], { _block_labelled: 'block' });
+		expect(unverifiedRuleNames(input)).toEqual(['labelled']);
+		expect(judged(input)).toEqual(['vocabulary-serves-unrelated:labelled']);
+	});
+
+	it('is linked through a copy whose body references the served rule', () => {
+		const input = raw({ block: verified, labelled: serving('block') }, [
+			{ from: 'labelled', to: '_inner_labelled' },
+			{ from: '_inner_labelled', to: 'block' }
+		], ['block', 'inner'], { _inner_labelled: 'inner' });
+		expect(unverifiedRuleNames(input)).toEqual([]);
+		expect(judged(input)).toEqual([]);
+	});
+
+	it('is unwitnessed when the served rule is not witness-verified', () => {
+		const input = raw({ block: loose, labelled: serving('block') }, [{ from: 'labelled', to: 'block' }], ['block']);
+		expect(unverifiedRuleNames(input)).toEqual(['block', 'labelled']);
+		expect(judged(input)).toEqual(['vocabulary-serves-unwitnessed:labelled']);
+	});
+
+	it('does not explain a plain helper that an unverified rule also reaches', () => {
+		const input = raw({ block: verified, loose, labelled: serving('block'), plain: { kind: 'vocabulary' } }, [
+			{ from: 'labelled', to: 'block' },
+			{ from: 'labelled', to: 'plain' },
+			{ from: 'loose', to: 'plain' }
+		], ['block', 'loose']);
+		expect(unverifiedRuleNames(input)).toEqual(['loose', 'plain']);
+	});
+
+	it('stays counted when its serving fails, though a verified rule reaches it, and so does a plain helper it reaches', () => {
+		const input = raw({ ok: verified, block: loose, labelled: serving('block'), plain: { kind: 'vocabulary' } }, [
+			{ from: 'ok', to: 'labelled' },
+			{ from: 'labelled', to: 'block' },
+			{ from: 'labelled', to: 'plain' }
+		], ['ok', 'block']);
+		expect(unverifiedRuleNames(input)).toEqual(['block', 'labelled', 'plain']);
+		expect(judged(input)).toEqual(['vocabulary-serves-unwitnessed:labelled']);
+	});
+
+	it('stays counted when it is unrelated to what it serves, though a verified rule reaches it', () => {
+		const input = raw({ ok: verified, block: verified, labelled: serving('block') }, [{ from: 'ok', to: 'labelled' }], ['ok', 'block']);
+		expect(unverifiedRuleNames(input)).toEqual(['labelled']);
+		expect(judged(input)).toEqual(['vocabulary-serves-unrelated:labelled']);
+	});
+});
