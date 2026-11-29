@@ -166,6 +166,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 	};
 	const unbuilt = (owner: string, value: Expression) => ret(call(id(uses('unbuilt')), str(owner), value));
+	const untexted = (owner: string, value: Expression) => ret(call(id(uses('untexted')), str(owner), value));
 	const unbuiltHelper = constant(
 		'unbuilt',
 		arrow('owner', 'string', block(raise(binary(binary(binary(id('owner'), '+', str(': ')), '+', paren(binary(dot(id('value'), '$path'), '??', id('owner')))), '+', str(' is not generated')))), 'never', [['value', shaped('$path', 'string', true)]])
@@ -635,11 +636,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 							value: paren(value),
 							body: t.switchBody(
 								...spelledTexts.map((text, i) => t.switchCase({ value: str(text), bodies: i === spelledTexts.length - 1 ? [ret(place(textSeat))] : [] })),
-								t.switchDefault({ bodies: [ret(call(id(uses('untexted')), str(`${owner}.${slot.name}`), value))] })
+								t.switchDefault({ bodies: [untexted(`${owner}.${slot.name}`, value)] })
 							)
 						})
 			);
-		if (placed.length === 0 && (texted || tokens.length > 0)) placed.push(ret(call(id(uses('untexted')), str(`${owner}.${slot.name}`), value)));
+		if (placed.length === 0 && (texted || tokens.length > 0)) placed.push(untexted(`${owner}.${slot.name}`, value));
 		if (tokens.length === 0) return placed;
 		return [
 			t.switchStatement({
@@ -869,7 +870,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const statements: Statement[] = [];
 		if (takesHoles(slot) && (slot.multiple || skip > 0)) statements.push(when(binary(value, '===', 'null'), ret('null')));
 		const text = stringBranch(owner, arm, at.exact, slot, skip, value, every, at.texted);
-		statements.push(when(typeIs(value, 'string'), block(...(text ?? [ret(call(id(uses('untexted')), str(`${owner}.${slot.name}`), value))]))));
+		statements.push(when(typeIs(value, 'string'), block(...(text ?? [untexted(`${owner}.${slot.name}`, value)]))));
 		statements.push(...scalarBranches(owner, slot, skip, value, at.exact.scalars));
 		statements.push(when(call(id(uses('isNode')), value), block(...placedByKind(owner, slot, skip, value))));
 		const refused = () => unbuilt(`${owner}.${slot.name}`, value);
