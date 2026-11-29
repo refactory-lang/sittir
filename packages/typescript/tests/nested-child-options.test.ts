@@ -1,0 +1,58 @@
+import { afterAll, describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import typescript from '../src/index.ts';
+
+describe.each(['object', 'arena'] as const)('a nested config option reaches the child it belongs to, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it('gives a try finalizer body its terminator', async () => {
+		const ts = await engine;
+		const stmt = ts.build.expressionStatement(ts.build.identifier('a'));
+		const tried = ts.build.tryStatement({
+			body: ts.build.statementBlock(),
+			finalizer: { body: { statements: [stmt], terminator: ts.kinds.AutomaticSemicolon } }
+		} as never) as unknown as { finalizer(): { terminator(): unknown } };
+		expect(tried.finalizer().terminator()).toBe(ts.kinds.AutomaticSemicolon);
+	});
+
+	it('gives a type parameter constraint its operator', async () => {
+		const ts = await engine;
+		const parameter = ts.build.typeParameter({
+			name: ts.kinds.TypeIdentifier,
+			constraint: { operator: ts.kinds.Colon, type: ts.kinds.TypeIdentifier }
+		} as never) as unknown as { constraint(): { operator(): unknown } };
+		expect(parameter.constraint().operator()).toBe(ts.kinds.Colon);
+	});
+
+	it.each([
+		['method_definition_setter', 'methodDefinitionSetter', { name: 'PropertyIdentifier' }],
+		['method_signature_setter', 'methodSignatureSetter', { name: 'PropertyIdentifier' }],
+		['abstract_method_signature_setter', 'abstractMethodSignatureSetter', { name: 'PropertyIdentifier' }]
+	] as const)('renders the trailing comma a %s takes through its nested parameters config', async (_kind, builder, required) => {
+		const ts = await engine;
+		const config: Record<string, unknown> = {
+			name: ts.kinds[required.name as keyof typeof ts.kinds],
+			parameters: { elements: { item: { pattern: ts.kinds.This }, trailingComma: ts.kinds.Comma } }
+		};
+		if (builder === 'methodDefinitionSetter') config['body'] = ts.build.statementBlock();
+		const built = (ts.build as unknown as Record<string, (config: unknown) => { $render(): string }>)[builder]!(config);
+		expect(built.$render()).toContain('(this,)');
+	});
+});
+
+describe.each(['object', 'arena'] as const)('the option split of a nested config, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it('builds an empty nested body config as an empty block', async () => {
+		const ts = await engine;
+		const empty = ts.build.classStaticBlock({ body: {} } as never) as unknown as { $render(): string };
+		const bare = ts.build.classStaticBlock({ body: { statements: [] } } as never) as unknown as { $render(): string };
+		expect(empty.$render()).toBe(bare.$render());
+	});
+});

@@ -306,16 +306,36 @@ function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFi
 	return { tag: $type, rest };
 }
 
+function _splitOptions(
+	kind: string,
+	rest: _LooseFieldInput,
+	options?: object
+): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
+	const keys = _optionKeys[kind];
+	const explicit = options !== undefined && Object.keys(options).length > 0 ? options : undefined;
+	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
+		return { slots: rest, given: explicit };
+	const own: Record<string, unknown> = {};
+	const others: Record<string, unknown> = {};
+	for (const [k, v] of Object.entries(rest)) (keys.includes(k) ? own : others)[k] = v;
+	return Object.keys(own).length === 0
+		? { slots: rest, given: explicit }
+		: { slots: others, given: { ...own, ...explicit } };
+}
+
+function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+	const optioned = _fromOptioned[kind];
+	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
+	return optioned(slots, given);
+}
+
 function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object
 ): ReturnType<_FromMap[K]> {
-	if (options !== undefined && Object.keys(options).length > 0) {
-		const optioned = _fromOptioned[kind];
-		if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(options).join(', ')}`);
-		return optioned(rest, options) as ReturnType<_FromMap[K]>;
-	}
+	const split = _splitOptions(kind, rest, options);
+	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
 	if (!(kind in _leafRegistry) || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
 		return fn(rest);
@@ -1524,6 +1544,8 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
+		const split = _splitOptions(kind, v, options);
+		if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -12615,5 +12637,16 @@ export const _fromMap: _FromMap = {
 };
 
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = {
-	last_match_arm: (rest, options) => coerceToLastMatchArm(rest as never, options as never)
+	last_match_arm: (rest, options) => coerceToLastMatchArm(rest as never, options as never),
+	raw_string_literal_start: (rest, options) =>
+		F.buildRawStringLiteralStart(
+			(typeof rest === 'object' && rest !== null ? (rest as Record<string, unknown>)['prefix'] : rest) as never,
+			options as never
+		),
+	raw_string_literal_end: (_rest, options) => F.buildRawStringLiteralEnd(undefined as never, options as never)
+};
+const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = {
+	last_match_arm: ['trailingComma'],
+	raw_string_literal_start: ['hashes'],
+	raw_string_literal_end: ['hashes']
 };

@@ -321,16 +321,36 @@ function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFi
 	return { tag: $type, rest };
 }
 
+function _splitOptions(
+	kind: string,
+	rest: _LooseFieldInput,
+	options?: object
+): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
+	const keys = _optionKeys[kind];
+	const explicit = options !== undefined && Object.keys(options).length > 0 ? options : undefined;
+	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
+		return { slots: rest, given: explicit };
+	const own: Record<string, unknown> = {};
+	const others: Record<string, unknown> = {};
+	for (const [k, v] of Object.entries(rest)) (keys.includes(k) ? own : others)[k] = v;
+	return Object.keys(own).length === 0
+		? { slots: rest, given: explicit }
+		: { slots: others, given: { ...own, ...explicit } };
+}
+
+function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+	const optioned = _fromOptioned[kind];
+	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
+	return optioned(slots, given);
+}
+
 function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object
 ): ReturnType<_FromMap[K]> {
-	if (options !== undefined && Object.keys(options).length > 0) {
-		const optioned = _fromOptioned[kind];
-		if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(options).join(', ')}`);
-		return optioned(rest, options) as ReturnType<_FromMap[K]>;
-	}
+	const split = _splitOptions(kind, rest, options);
+	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
 	if (!(kind in _leafRegistry) || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
 		return fn(rest);
@@ -1363,6 +1383,8 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
+		const split = _splitOptions(kind, v, options);
+		if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -4876,32 +4898,12 @@ export function coerceToClassStaticBlock(
 		throw new TypeError('ClassStaticBlock: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock))
 		return input as unknown as ReturnType<typeof F.buildClassStaticBlock>;
-	const _nestedChild = configFieldOr(input, 'body', () => input, TSKindId.ClassStaticBlock);
-	const _ownOptions = (options ?? {}) as Record<string, unknown>;
-	const _nestedOptions: Record<string, unknown> = {};
-	for (const _key of ['terminator']) {
-		const _nested =
-			_nestedChild !== undefined &&
-			_nestedChild !== null &&
-			typeof _nestedChild === 'object' &&
-			!isNodeValue(_nestedChild)
-				? (_nestedChild as Record<string, unknown>)[_key]
-				: undefined;
-		if (_nested === undefined) continue;
-		if (_ownOptions[_key] !== undefined)
-			throw new TypeError(`ClassStaticBlock: ${_key} given twice, in the options and in the nested body config`);
-		_nestedOptions[_key] = _nested;
-	}
-	const _forwardedOptions =
-		Object.keys(_nestedOptions).length === 0 && options === undefined
-			? undefined
-			: { ..._nestedOptions, ..._ownOptions };
 	return F.buildClassStaticBlock(
 		_resolveOneBranch<T.StatementBlock>(
 			configFieldOr(input, 'body', () => input, TSKindId.ClassStaticBlock),
 			'statement_block'
 		) ?? F.buildStatementBlock(),
-		_forwardedOptions
+		options
 	);
 }
 
@@ -10345,10 +10347,7 @@ export function coerceToFormalParametersSetAccessorSignature(
 			'FormalParametersSetAccessorSignature: a built node carries its own options; pass them when the node is built'
 		);
 	return F.buildFormalParametersSetAccessorSignature(
-		coerceToFormalParametersElementsSetAccessorSignature(
-			_child as T.FormalParametersElementsSetAccessorSignature.Loose,
-			_forwardedOptions as T.FormalParametersElementsSetAccessorSignature.Options | undefined
-		)
+		_resolveByKind('_formal_parameters_elements_set_accessor_signature', _child as _LooseFieldInput, _forwardedOptions)
 	);
 }
 
@@ -12386,10 +12385,15 @@ export const _fromMap: _FromMap = {
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = {
 	import_statement: (rest, options) => coerceToImportStatement(rest as never, options as never),
 	expression_statement: (rest, options) => coerceToExpressionStatement(rest as never, options as never),
-	variable_declaration: (rest, options) => coerceToVariableDeclaration(options as never, rest as never),
+	variable_declaration: (rest, options) =>
+		coerceToVariableDeclaration(
+			options as never,
+			...((Object.keys(rest as object).length === 0 ? [] : [rest]) as never[])
+		),
 	lexical_declaration: (rest, options) => coerceToLexicalDeclaration(rest as never, options as never),
 	using_declaration: (rest, options) => coerceToUsingDeclaration(rest as never, options as never),
-	statement_block: (rest, options) => coerceToStatementBlock(options as never, rest as never),
+	statement_block: (rest, options) =>
+		coerceToStatementBlock(options as never, ...((Object.keys(rest as object).length === 0 ? [] : [rest]) as never[])),
 	do_statement: (rest, options) => coerceToDoStatement(rest as never, options as never),
 	break_statement: (rest, options) => coerceToBreakStatement(rest as never, options as never),
 	continue_statement: (rest, options) => coerceToContinueStatement(rest as never, options as never),
@@ -12428,4 +12432,44 @@ export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options:
 		coerceToFormalParametersSetAccessorSignature(rest as never, options as never),
 	_formal_parameters_elements_set_accessor_signature: (rest, options) =>
 		coerceToFormalParametersElementsSetAccessorSignature(rest as never, options as never)
+};
+const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = {
+	import_statement: ['terminator'],
+	expression_statement: ['terminator'],
+	variable_declaration: ['terminator'],
+	lexical_declaration: ['terminator'],
+	using_declaration: ['automaticSemicolon'],
+	statement_block: ['terminator'],
+	do_statement: ['terminator'],
+	break_statement: ['terminator'],
+	continue_statement: ['terminator'],
+	debugger_statement: ['terminator'],
+	return_statement: ['terminator'],
+	throw_statement: ['terminator'],
+	class_declaration: ['terminator'],
+	function_declaration: ['terminator'],
+	generator_function_declaration: ['terminator'],
+	class_static_block: ['terminator'],
+	function_signature: ['terminator'],
+	import_alias: ['terminator'],
+	type_alias_declaration: ['terminator'],
+	constraint: ['operator'],
+	ambient_declaration_module: ['terminator'],
+	number_hex: ['radixPrefix'],
+	number_float_point: ['marker'],
+	number_float_leading_point: ['marker'],
+	number_float_scientific: ['marker'],
+	number_binary: ['radixPrefix'],
+	number_octal: ['radixPrefix'],
+	class_body_member_method: ['terminator'],
+	class_body_member_method_sig: ['terminator'],
+	class_body_member_declaration: ['terminator'],
+	export_statement_equals_export: ['terminator'],
+	export_statement_namespace_export: ['terminator'],
+	export_statement_default_from: ['terminator'],
+	export_statement_default_declaration_default_kw_value: ['automaticSemicolon'],
+	for_header_let_const_kind: ['terminator'],
+	for_header_using_kind: ['terminator'],
+	_formal_parameters_set_accessor_signature: [],
+	_formal_parameters_elements_set_accessor_signature: ['trailingComma']
 };

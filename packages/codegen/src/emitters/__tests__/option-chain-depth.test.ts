@@ -300,6 +300,7 @@ describe('a loose input that forwards options to an optional child', () => {
 			forwarded.push(callArgs);
 			return { $type: 'Inner', args: callArgs };
 		};
+		const _resolveByKind = (_kind: string, child: unknown, options: unknown) => coerceToInner(child, options);
 		const isNodeOfKind = (value: unknown, kind: unknown) => (value as { $type?: unknown } | undefined)?.$type === kind;
 		const configFieldOr = (input: unknown, name: string, fallback: () => unknown) =>
 			input !== null && typeof input === 'object' && (input as { $type?: unknown }).$type === undefined
@@ -309,12 +310,13 @@ describe('a loose input that forwards options to an optional child', () => {
 		const coerceToOuter = new Function(
 			'F',
 			'coerceToInner',
+			'_resolveByKind',
 			'isNodeOfKind',
 			'isNodeValue',
 			'configFieldOr',
 			'TSKindId',
 			`${emittedFunction(from, 'coerceToOuter')}\nreturn coerceToOuter;`
-		)(F, coerceToInner, isNodeOfKind, isNodeValue, configFieldOr, kinds) as (...a: unknown[]) => unknown;
+		)(F, coerceToInner, _resolveByKind, isNodeOfKind, isNodeValue, configFieldOr, kinds) as (...a: unknown[]) => unknown;
 		return { result: coerceToOuter(...args), forwarded };
 	}
 

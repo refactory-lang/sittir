@@ -319,16 +319,36 @@ function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFi
 	return { tag: $type, rest };
 }
 
+function _splitOptions(
+	kind: string,
+	rest: _LooseFieldInput,
+	options?: object
+): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
+	const keys = _optionKeys[kind];
+	const explicit = options !== undefined && Object.keys(options).length > 0 ? options : undefined;
+	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
+		return { slots: rest, given: explicit };
+	const own: Record<string, unknown> = {};
+	const others: Record<string, unknown> = {};
+	for (const [k, v] of Object.entries(rest)) (keys.includes(k) ? own : others)[k] = v;
+	return Object.keys(own).length === 0
+		? { slots: rest, given: explicit }
+		: { slots: others, given: { ...own, ...explicit } };
+}
+
+function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+	const optioned = _fromOptioned[kind];
+	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
+	return optioned(slots, given);
+}
+
 function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object
 ): ReturnType<_FromMap[K]> {
-	if (options !== undefined && Object.keys(options).length > 0) {
-		const optioned = _fromOptioned[kind];
-		if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(options).join(', ')}`);
-		return optioned(rest, options) as ReturnType<_FromMap[K]>;
-	}
+	const split = _splitOptions(kind, rest, options);
+	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
 	if (!(kind in _leafRegistry) || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
 		return fn(rest);
@@ -1326,6 +1346,8 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
+		const split = _splitOptions(kind, v, options);
+		if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -9085,5 +9107,28 @@ export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options:
 	integer_decimal_long: (rest, options) => coerceToIntegerDecimalLong(rest as never, options as never),
 	float_point: (rest, options) => coerceToFloatPoint(rest as never, options as never),
 	float_leading_point: (rest, options) => coerceToFloatLeadingPoint(rest as never, options as never),
-	float_scientific: (rest, options) => coerceToFloatScientific(rest as never, options as never)
+	float_scientific: (rest, options) => coerceToFloatScientific(rest as never, options as never),
+	string_start: (rest, options) =>
+		F.buildStringStart(
+			(typeof rest === 'object' && rest !== null ? (rest as Record<string, unknown>)['prefix'] : rest) as never,
+			options as never
+		),
+	string_end: (_rest, options) => F.buildStringEnd(undefined as never, options as never)
+};
+const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = {
+	for_in_clause: ['trailingComma'],
+	string: [],
+	integer_hex_long: ['radixPrefix', 'marker'],
+	integer_hex_plain: ['radixPrefix'],
+	integer_octal_long: ['radixPrefix', 'marker'],
+	integer_octal_plain: ['radixPrefix'],
+	integer_binary_long: ['radixPrefix', 'marker'],
+	integer_binary_plain: ['radixPrefix'],
+	integer_legacy_octal_long: ['marker'],
+	integer_decimal_long: ['marker'],
+	float_point: ['marker'],
+	float_leading_point: ['marker'],
+	float_scientific: ['marker'],
+	string_start: ['quote'],
+	string_end: ['content', 'quote']
 };

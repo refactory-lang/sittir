@@ -27,27 +27,30 @@ describe.each(['object', 'arena'] as const)('a forwarded child takes its registe
 		).toThrow('given twice');
 	});
 
-	it('a class static block takes its terminator from the nested body config, the same as the bag form', async () => {
+	it('a class static block leaves its own terminator alone when the nested body config carries one', async () => {
 		const ts = await engine;
 		const stmt = () => ts.build.expressionStatement(ts.build.identifier('a'));
+		const plain = ts.build.classStaticBlock({ body: { statements: [stmt()] } } as never) as unknown as { terminator(): unknown };
 		const nested = ts.build.classStaticBlock({
 			body: { statements: [stmt()], terminator: ts.kinds.AutomaticSemicolon }
-		} as never) as unknown as { terminator(): unknown; $render(): string };
-		expect(nested.terminator()).toBe(ts.kinds.AutomaticSemicolon);
-		const bag = ts.build.classStaticBlock(ts.build.statementBlock({ statements: [stmt()] }), {
-			terminator: ts.kinds.AutomaticSemicolon
-		} as never);
-		expect(nested.$render()).toBe(bag.$render());
+		} as never) as unknown as { terminator(): unknown; body(): { terminator(): unknown } };
+		expect(nested.body().terminator()).toBe(ts.kinds.AutomaticSemicolon);
+		expect(nested.terminator()).toBe(plain.terminator());
 	});
 
-	it('refuses a class static block terminator given in both the bag and the nested body config', async () => {
+	it('a class static block takes its own terminator from its bag and the body its own from the nested config, independently', async () => {
 		const ts = await engine;
 		const stmt = () => ts.build.expressionStatement(ts.build.identifier('a'));
-		expect(() =>
-			ts.build.classStaticBlock(
-				{ body: { statements: [stmt()], terminator: ts.kinds.AutomaticSemicolon } } as never,
-				{ terminator: ts.kinds.AutomaticSemicolon } as never
-			)
-		).toThrow('given twice');
+		const both = ts.build.classStaticBlock(
+			{ body: { statements: [stmt()], terminator: ts.kinds.AutomaticSemicolon } } as never,
+			{ terminator: ts.kinds.AutomaticSemicolon } as never
+		) as unknown as { terminator(): unknown; body(): { terminator(): unknown } };
+		const ownOnly = ts.build.classStaticBlock({ body: { statements: [stmt()] } } as never, {
+			terminator: ts.kinds.AutomaticSemicolon
+		} as never) as unknown as { terminator(): unknown; body(): { terminator(): unknown } };
+		expect(both.terminator()).toBe(ts.kinds.AutomaticSemicolon);
+		expect(both.body().terminator()).toBe(ts.kinds.AutomaticSemicolon);
+		expect(ownOnly.terminator()).toBe(ts.kinds.AutomaticSemicolon);
+		expect(ownOnly.body().terminator()).not.toBe(ts.kinds.AutomaticSemicolon);
 	});
 });
