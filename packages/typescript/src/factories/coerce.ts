@@ -2393,7 +2393,8 @@ export const coerceToHashBangLine: ConfigSeat<T.HashBangLine.Loose, ReturnType<t
 	input: T.HashBangLine.Loose
 ): ReturnType<typeof F.buildHashBangLine> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildHashBangLine>;
-	if (isWrapperConfig(input, 'content', TSKindId.HashBangLine)) currentHandle()?.admit(TSKindId.HashBangLine, [input]);
+	if (isWrapperConfig(input, 'content', TSKindId.HashBangLine))
+		currentHandle()?.admit(TSKindId.HashBangLine, [input], undefined, true);
 	return F.buildHashBangLine(
 		_resolveOne<string>(
 			configFieldOr(
@@ -2428,7 +2429,7 @@ export const coerceToNamespaceExport: ConfigSeat<T.NamespaceExport.Loose, Return
 	if (isNodeOfKind(input, TSKindId.NamespaceExport))
 		return input as unknown as ReturnType<typeof F.buildNamespaceExport>;
 	if (isWrapperConfig(input, 'moduleExportName', TSKindId.NamespaceExport))
-		currentHandle()?.admit(TSKindId.NamespaceExport, [input]);
+		currentHandle()?.admit(TSKindId.NamespaceExport, [input], undefined, true);
 	return F.buildNamespaceExport(
 		_keywordOr(
 			configFieldOr(input, 'moduleExportName', () => input, TSKindId.NamespaceExport),
@@ -2476,7 +2477,7 @@ export const coerceToExportClause: EmptyForm<
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ExportClause))
 		return input as unknown as ReturnType<typeof F.buildExportClause>;
 	if (isWrapperConfig(input, 'exportSpecifiers', TSKindId.ExportClause))
-		currentHandle()?.admit(TSKindId.ExportClause, [input]);
+		currentHandle()?.admit(TSKindId.ExportClause, [input], undefined, true);
 	return F.buildExportClause(
 		_resolveOneBranch<T.ExportSpecifiers>(
 			configFieldOr(input, 'exportSpecifiers', () => input, TSKindId.ExportClause),
@@ -2596,7 +2597,8 @@ export const coerceToImportClause: ConfigSeat<T.ImportClause.Loose, ReturnType<t
 	input: T.ImportClause.Loose
 ): ReturnType<typeof F.buildImportClause> => {
 	if (isNodeOfKind(input, TSKindId.ImportClause)) return input as unknown as ReturnType<typeof F.buildImportClause>;
-	if (isWrapperConfig(input, 'content', TSKindId.ImportClause)) currentHandle()?.admit(TSKindId.ImportClause, [input]);
+	if (isWrapperConfig(input, 'content', TSKindId.ImportClause))
+		currentHandle()?.admit(TSKindId.ImportClause, [input], undefined, true);
 	return F.buildImportClause(
 		_resolveOne<T.NamespaceImport | T.NamedImports | T.ImportClauseDefaultImport>(
 			configFieldOr(input, 'content', () => input, TSKindId.ImportClause),
@@ -2619,7 +2621,7 @@ export const coerceToNamespaceImport: ConfigSeat<T.NamespaceImport.Loose, Return
 	if (isNodeOfKind(input, TSKindId.NamespaceImport))
 		return input as unknown as ReturnType<typeof F.buildNamespaceImport>;
 	if (isWrapperConfig(input, 'name', TSKindId.NamespaceImport))
-		currentHandle()?.admit(TSKindId.NamespaceImport, [input]);
+		currentHandle()?.admit(TSKindId.NamespaceImport, [input], undefined, true);
 	return F.buildNamespaceImport(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'name', () => input, TSKindId.NamespaceImport),
@@ -2652,7 +2654,7 @@ export const coerceToNamedImports: EmptyForm<
 	if (input !== undefined && isNodeOfKind(input, TSKindId.NamedImports))
 		return input as unknown as ReturnType<typeof F.buildNamedImports>;
 	if (isWrapperConfig(input, 'importSpecifiers', TSKindId.NamedImports))
-		currentHandle()?.admit(TSKindId.NamedImports, [input]);
+		currentHandle()?.admit(TSKindId.NamedImports, [input], undefined, true);
 	return F.buildNamedImports(
 		_resolveOneBranch<T.ImportSpecifiers>(
 			configFieldOr(input, 'importSpecifiers', () => input, TSKindId.NamedImports),
@@ -2712,7 +2714,7 @@ export function coerceToExpressionStatement(
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement))
 		return input as unknown as ReturnType<typeof F.buildExpressionStatement>;
 	if (isWrapperConfig(input, 'expression', TSKindId.ExpressionStatement))
-		currentHandle()?.admit(TSKindId.ExpressionStatement, [input]);
+		currentHandle()?.admit(TSKindId.ExpressionStatement, [input], undefined, true);
 	return F.buildExpressionStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -2908,7 +2910,8 @@ export const coerceToElseClause: ConfigSeat<T.ElseClause.Loose, ReturnType<typeo
 	input: T.ElseClause.Loose
 ): ReturnType<typeof F.buildElseClause> => {
 	if (isNodeOfKind(input, TSKindId.ElseClause)) return input as unknown as ReturnType<typeof F.buildElseClause>;
-	if (isWrapperConfig(input, 'body', TSKindId.ElseClause)) currentHandle()?.admit(TSKindId.ElseClause, [input]);
+	if (isWrapperConfig(input, 'body', TSKindId.ElseClause))
+		currentHandle()?.admit(TSKindId.ElseClause, [input], undefined, true);
 	return F.buildElseClause(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3214,7 +3217,7 @@ export function coerceToBreakStatement(
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BreakStatement))
 		return input as unknown as ReturnType<typeof F.buildBreakStatement>;
 	if (isWrapperConfig(input, 'label', TSKindId.BreakStatement))
-		currentHandle()?.admit(TSKindId.BreakStatement, [input]);
+		currentHandle()?.admit(TSKindId.BreakStatement, [input], undefined, true);
 	return F.buildBreakStatement(
 		_resolveOneBranch<T.StatementIdentifier>(
 			configFieldOr(input, 'label', () => input, TSKindId.BreakStatement),
@@ -3244,7 +3247,7 @@ export function coerceToContinueStatement(
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ContinueStatement))
 		return input as unknown as ReturnType<typeof F.buildContinueStatement>;
 	if (isWrapperConfig(input, 'label', TSKindId.ContinueStatement))
-		currentHandle()?.admit(TSKindId.ContinueStatement, [input]);
+		currentHandle()?.admit(TSKindId.ContinueStatement, [input], undefined, true);
 	return F.buildContinueStatement(
 		_resolveOneBranch<T.StatementIdentifier>(
 			configFieldOr(input, 'label', () => input, TSKindId.ContinueStatement),
@@ -3289,7 +3292,7 @@ export function coerceToReturnStatement(
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement))
 		return input as unknown as ReturnType<typeof F.buildReturnStatement>;
 	if (isWrapperConfig(input, 'expression', TSKindId.ReturnStatement))
-		currentHandle()?.admit(TSKindId.ReturnStatement, [input]);
+		currentHandle()?.admit(TSKindId.ReturnStatement, [input], undefined, true);
 	return F.buildReturnStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3329,7 +3332,7 @@ export function coerceToThrowStatement(
 		throw new TypeError('ThrowStatement: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.ThrowStatement)) return input as unknown as ReturnType<typeof F.buildThrowStatement>;
 	if (isWrapperConfig(input, 'expression', TSKindId.ThrowStatement))
-		currentHandle()?.admit(TSKindId.ThrowStatement, [input]);
+		currentHandle()?.admit(TSKindId.ThrowStatement, [input], undefined, true);
 	return F.buildThrowStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3490,7 +3493,8 @@ export const coerceToFinallyClause: Seat<T.StatementBlock.LooseArgs, ReturnType<
 	const input = args[0] as T.FinallyClause.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.FinallyClause))
 		return input as unknown as ReturnType<typeof F.buildFinallyClause>;
-	if (isWrapperConfig(input, 'body', TSKindId.FinallyClause)) currentHandle()?.admit(TSKindId.FinallyClause, [input]);
+	if (isWrapperConfig(input, 'body', TSKindId.FinallyClause))
+		currentHandle()?.admit(TSKindId.FinallyClause, [input], undefined, true);
 	return F.buildFinallyClause(
 		_resolveOneBranch<T.StatementBlock>(
 			configFieldOr(input, 'body', () => input, TSKindId.FinallyClause),
@@ -3513,7 +3517,7 @@ export const coerceToYieldExpression: OptionalConfigSeat<
 	ReturnType<typeof F.buildYieldExpression>
 > = (input?: T.YieldExpression.Loose): ReturnType<typeof F.buildYieldExpression> => {
 	if (isWrapperConfig(input, 'expression', TSKindId.YieldExpression))
-		currentHandle()?.admit(TSKindId.YieldExpression, [input]);
+		currentHandle()?.admit(TSKindId.YieldExpression, [input], undefined, true);
 	return F.buildYieldExpression(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3833,7 +3837,7 @@ export const coerceToClassHeritage: ConfigSeat<T.ClassHeritage.Loose, ReturnType
 ): ReturnType<typeof F.buildClassHeritage> => {
 	if (isNodeOfKind(input, TSKindId.ClassHeritage)) return input as unknown as ReturnType<typeof F.buildClassHeritage>;
 	if (isWrapperConfig(input, 'content', TSKindId.ClassHeritage))
-		currentHandle()?.admit(TSKindId.ClassHeritage, [input]);
+		currentHandle()?.admit(TSKindId.ClassHeritage, [input], undefined, true);
 	return F.buildClassHeritage(
 		_resolveOne<T.ClassHeritageExtendsClause | T.ImplementsClause>(
 			configFieldOr(input, 'content', () => input, TSKindId.ClassHeritage),
@@ -4223,7 +4227,7 @@ export const coerceToAwaitExpression: ConfigSeat<T.AwaitExpression.Loose, Return
 	input: T.AwaitExpression.Loose
 ): ReturnType<typeof F.buildAwaitExpression> => {
 	if (isWrapperConfig(input, 'expression', TSKindId.AwaitExpression))
-		currentHandle()?.admit(TSKindId.AwaitExpression, [input]);
+		currentHandle()?.admit(TSKindId.AwaitExpression, [input], undefined, true);
 	return F.buildAwaitExpression(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -4351,7 +4355,7 @@ export const coerceToLhsExpression: ConfigSeat<T.LhsExpression.Loose, ReturnType
 ): ReturnType<typeof F.buildLhsExpression> => {
 	if (isNodeOfKind(input, TSKindId.LhsExpression)) return input as unknown as ReturnType<typeof F.buildLhsExpression>;
 	if (isWrapperConfig(input, 'content', TSKindId.LhsExpression))
-		currentHandle()?.admit(TSKindId.LhsExpression, [input]);
+		currentHandle()?.admit(TSKindId.LhsExpression, [input], undefined, true);
 	return F.buildLhsExpression(
 		_keywordOr(
 			configFieldOr(input, 'content', () => input, TSKindId.LhsExpression),
@@ -4500,7 +4504,7 @@ export const coerceToSpreadElement: ConfigSeat<T.SpreadElement.Loose, ReturnType
 ): ReturnType<typeof F.buildSpreadElement> => {
 	if (isNodeOfKind(input, TSKindId.SpreadElement)) return input as unknown as ReturnType<typeof F.buildSpreadElement>;
 	if (isWrapperConfig(input, 'expression', TSKindId.SpreadElement))
-		currentHandle()?.admit(TSKindId.SpreadElement, [input]);
+		currentHandle()?.admit(TSKindId.SpreadElement, [input], undefined, true);
 	return F.buildSpreadElement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -4660,7 +4664,7 @@ export function coerceToEscapeSequence<const I extends T.EscapeSequence.Loose>(
 export function coerceToEscapeSequence(input: T.EscapeSequence.Loose): ReturnType<typeof F.buildEscapeSequence> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequence>;
 	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequence))
-		currentHandle()?.admit(TSKindId.EscapeSequence, [input]);
+		currentHandle()?.admit(TSKindId.EscapeSequence, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4711,7 +4715,7 @@ export const coerceToTemplateSubstitution: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.TemplateSubstitution))
 		return input as unknown as ReturnType<typeof F.buildTemplateSubstitution>;
 	if (isWrapperConfig(input, 'expression', TSKindId.TemplateSubstitution))
-		currentHandle()?.admit(TSKindId.TemplateSubstitution, [input]);
+		currentHandle()?.admit(TSKindId.TemplateSubstitution, [input], undefined, true);
 	return F.buildTemplateSubstitution(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -4781,7 +4785,7 @@ export const coerceToPrivatePropertyIdentifier: ConfigSeat<
 > = (input: T.PrivatePropertyIdentifier.Loose): ReturnType<typeof F.buildPrivatePropertyIdentifier> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildPrivatePropertyIdentifier>;
 	if (isWrapperConfig(input, 'content', TSKindId.PrivatePropertyIdentifier))
-		currentHandle()?.admit(TSKindId.PrivatePropertyIdentifier, [input]);
+		currentHandle()?.admit(TSKindId.PrivatePropertyIdentifier, [input], undefined, true);
 	return F.buildPrivatePropertyIdentifier(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4859,7 +4863,8 @@ export const coerceToDecorator: ConfigSeat<T.Decorator.Loose, ReturnType<typeof 
 	input: T.Decorator.Loose
 ): ReturnType<typeof F.buildDecorator> => {
 	if (isNodeOfKind(input, TSKindId.Decorator)) return input as unknown as ReturnType<typeof F.buildDecorator>;
-	if (isWrapperConfig(input, 'expression', TSKindId.Decorator)) currentHandle()?.admit(TSKindId.Decorator, [input]);
+	if (isWrapperConfig(input, 'expression', TSKindId.Decorator))
+		currentHandle()?.admit(TSKindId.Decorator, [input], undefined, true);
 	return F.buildDecorator(
 		_resolveOne<
 			T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
@@ -4983,7 +4988,7 @@ export const coerceToFormalParameters: EmptyForm<
 	if (input !== undefined && isNodeOfKind(input, TSKindId.FormalParameters))
 		return input as unknown as ReturnType<typeof F.buildFormalParameters>;
 	if (isWrapperConfig(input, 'elements', TSKindId.FormalParameters))
-		currentHandle()?.admit(TSKindId.FormalParameters, [input]);
+		currentHandle()?.admit(TSKindId.FormalParameters, [input], undefined, true);
 	return F.buildFormalParameters(
 		_resolveOne<T.FormalParametersElements | T.FormalParametersElementsReceiver>(
 			configFieldOr(input, 'elements', () => input, TSKindId.FormalParameters),
@@ -5012,7 +5017,7 @@ export function coerceToClassStaticBlock(
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock))
 		return input as unknown as ReturnType<typeof F.buildClassStaticBlock>;
 	if (isWrapperConfig(input, 'body', TSKindId.ClassStaticBlock))
-		currentHandle()?.admit(TSKindId.ClassStaticBlock, [input]);
+		currentHandle()?.admit(TSKindId.ClassStaticBlock, [input], undefined, true);
 	return F.buildClassStaticBlock(
 		_resolveOneBranch<T.StatementBlock>(
 			configFieldOr(input, 'body', () => input, TSKindId.ClassStaticBlock),
@@ -5048,7 +5053,7 @@ export const coerceToRestPattern: ConfigSeat<T.RestPattern.Loose, ReturnType<typ
 ): ReturnType<typeof F.buildRestPattern> => {
 	if (isNodeOfKind(input, TSKindId.RestPattern)) return input as unknown as ReturnType<typeof F.buildRestPattern>;
 	if (isWrapperConfig(input, 'lhsExpression', TSKindId.RestPattern))
-		currentHandle()?.admit(TSKindId.RestPattern, [input]);
+		currentHandle()?.admit(TSKindId.RestPattern, [input], undefined, true);
 	return F.buildRestPattern(
 		_keywordOr(
 			configFieldOr(input, 'lhsExpression', () => input, TSKindId.RestPattern),
@@ -5147,7 +5152,7 @@ export const coerceToComputedPropertyName: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.ComputedPropertyName))
 		return input as unknown as ReturnType<typeof F.buildComputedPropertyName>;
 	if (isWrapperConfig(input, 'expression', TSKindId.ComputedPropertyName))
-		currentHandle()?.admit(TSKindId.ComputedPropertyName, [input]);
+		currentHandle()?.admit(TSKindId.ComputedPropertyName, [input], undefined, true);
 	return F.buildComputedPropertyName(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -5179,7 +5184,7 @@ export const coerceToNonNullExpression: ConfigSeat<
 	ReturnType<typeof F.buildNonNullExpression>
 > = (input: T.NonNullExpression.Loose): ReturnType<typeof F.buildNonNullExpression> => {
 	if (isWrapperConfig(input, 'expression', TSKindId.NonNullExpression))
-		currentHandle()?.admit(TSKindId.NonNullExpression, [input]);
+		currentHandle()?.admit(TSKindId.NonNullExpression, [input], undefined, true);
 	return F.buildNonNullExpression(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -5279,7 +5284,7 @@ export const coerceToDecoratorParenthesizedExpression: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.DecoratorParenthesizedExpression))
 		return input as unknown as ReturnType<typeof F.buildDecoratorParenthesizedExpression>;
 	if (isWrapperConfig(input, 'expression', TSKindId.DecoratorParenthesizedExpression))
-		currentHandle()?.admit(TSKindId.DecoratorParenthesizedExpression, [input]);
+		currentHandle()?.admit(TSKindId.DecoratorParenthesizedExpression, [input], undefined, true);
 	return F.buildDecoratorParenthesizedExpression(
 		_resolveOne<T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression>(
 			configFieldOr(input, 'expression', () => input, TSKindId.DecoratorParenthesizedExpression),
@@ -5532,7 +5537,7 @@ export const coerceToAmbientDeclaration: ConfigSeat<
 	ReturnType<typeof F.buildAmbientDeclaration>
 > = (input: T.AmbientDeclaration.Loose): ReturnType<typeof F.buildAmbientDeclaration> => {
 	if (isWrapperConfig(input, 'content', TSKindId.AmbientDeclaration))
-		currentHandle()?.admit(TSKindId.AmbientDeclaration, [input]);
+		currentHandle()?.admit(TSKindId.AmbientDeclaration, [input], undefined, true);
 	return F.buildAmbientDeclaration(
 		_resolveOne<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>(
 			configFieldOr(input, 'content', () => input, TSKindId.AmbientDeclaration),
@@ -5832,7 +5837,8 @@ export const coerceToEnumBody: EmptyForm<
 	const input = args[0] as T.EnumBody.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.EnumBody))
 		return input as unknown as ReturnType<typeof F.buildEnumBody>;
-	if (isWrapperConfig(input, 'elements', TSKindId.EnumBody)) currentHandle()?.admit(TSKindId.EnumBody, [input]);
+	if (isWrapperConfig(input, 'elements', TSKindId.EnumBody))
+		currentHandle()?.admit(TSKindId.EnumBody, [input], undefined, true);
 	return F.buildEnumBody(
 		_resolveOneBranch<T.EnumBodyElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.EnumBody),
@@ -6113,7 +6119,7 @@ export const coerceToOmittingTypeAnnotation: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.OmittingTypeAnnotation))
 		return input as unknown as ReturnType<typeof F.buildOmittingTypeAnnotation>;
 	if (isWrapperConfig(input, 'type', TSKindId.OmittingTypeAnnotation))
-		currentHandle()?.admit(TSKindId.OmittingTypeAnnotation, [input]);
+		currentHandle()?.admit(TSKindId.OmittingTypeAnnotation, [input], undefined, true);
 	return F.buildOmittingTypeAnnotation(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -6147,7 +6153,7 @@ export const coerceToAddingTypeAnnotation: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.AddingTypeAnnotation))
 		return input as unknown as ReturnType<typeof F.buildAddingTypeAnnotation>;
 	if (isWrapperConfig(input, 'type', TSKindId.AddingTypeAnnotation))
-		currentHandle()?.admit(TSKindId.AddingTypeAnnotation, [input]);
+		currentHandle()?.admit(TSKindId.AddingTypeAnnotation, [input], undefined, true);
 	return F.buildAddingTypeAnnotation(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -6181,7 +6187,7 @@ export const coerceToOptingTypeAnnotation: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.OptingTypeAnnotation))
 		return input as unknown as ReturnType<typeof F.buildOptingTypeAnnotation>;
 	if (isWrapperConfig(input, 'type', TSKindId.OptingTypeAnnotation))
-		currentHandle()?.admit(TSKindId.OptingTypeAnnotation, [input]);
+		currentHandle()?.admit(TSKindId.OptingTypeAnnotation, [input], undefined, true);
 	return F.buildOptingTypeAnnotation(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -6212,7 +6218,8 @@ export const coerceToTypeAnnotation: ConfigSeat<T.TypeAnnotation.Loose, ReturnTy
 	input: T.TypeAnnotation.Loose
 ): ReturnType<typeof F.buildTypeAnnotation> => {
 	if (isNodeOfKind(input, TSKindId.TypeAnnotation)) return input as unknown as ReturnType<typeof F.buildTypeAnnotation>;
-	if (isWrapperConfig(input, 'type', TSKindId.TypeAnnotation)) currentHandle()?.admit(TSKindId.TypeAnnotation, [input]);
+	if (isWrapperConfig(input, 'type', TSKindId.TypeAnnotation))
+		currentHandle()?.admit(TSKindId.TypeAnnotation, [input], undefined, true);
 	return F.buildTypeAnnotation(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -6318,7 +6325,8 @@ export const coerceToAsserts: ConfigSeat<T.Asserts.Loose, ReturnType<typeof F.bu
 	input: T.Asserts.Loose
 ): ReturnType<typeof F.buildAsserts> => {
 	if (isNodeOfKind(input, TSKindId.Asserts)) return input as unknown as ReturnType<typeof F.buildAsserts>;
-	if (isWrapperConfig(input, 'value', TSKindId.Asserts)) currentHandle()?.admit(TSKindId.Asserts, [input]);
+	if (isWrapperConfig(input, 'value', TSKindId.Asserts))
+		currentHandle()?.admit(TSKindId.Asserts, [input], undefined, true);
 	return F.buildAsserts(
 		_keywordOr(
 			configFieldOr(input, 'value', () => input, TSKindId.Asserts),
@@ -6354,7 +6362,7 @@ export const coerceToAssertsAnnotation: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.AssertsAnnotation))
 		return input as unknown as ReturnType<typeof F.buildAssertsAnnotation>;
 	if (isWrapperConfig(input, 'asserts', TSKindId.AssertsAnnotation))
-		currentHandle()?.admit(TSKindId.AssertsAnnotation, [input]);
+		currentHandle()?.admit(TSKindId.AssertsAnnotation, [input], undefined, true);
 	return F.buildAssertsAnnotation(
 		_resolveOneBranch<T.Asserts>(
 			configFieldOr(input, 'asserts', () => input, TSKindId.AssertsAnnotation),
@@ -6426,7 +6434,8 @@ export const coerceToOptionalType: ConfigSeat<T.OptionalType.Loose, ReturnType<t
 	input: T.OptionalType.Loose
 ): ReturnType<typeof F.buildOptionalType> => {
 	if (isNodeOfKind(input, TSKindId.OptionalType)) return input as unknown as ReturnType<typeof F.buildOptionalType>;
-	if (isWrapperConfig(input, 'type', TSKindId.OptionalType)) currentHandle()?.admit(TSKindId.OptionalType, [input]);
+	if (isWrapperConfig(input, 'type', TSKindId.OptionalType))
+		currentHandle()?.admit(TSKindId.OptionalType, [input], undefined, true);
 	return F.buildOptionalType(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -6455,7 +6464,8 @@ export const coerceToRestType: ConfigSeat<T.RestType.Loose, ReturnType<typeof F.
 	input: T.RestType.Loose
 ): ReturnType<typeof F.buildRestType> => {
 	if (isNodeOfKind(input, TSKindId.RestType)) return input as unknown as ReturnType<typeof F.buildRestType>;
-	if (isWrapperConfig(input, 'type', TSKindId.RestType)) currentHandle()?.admit(TSKindId.RestType, [input]);
+	if (isWrapperConfig(input, 'type', TSKindId.RestType))
+		currentHandle()?.admit(TSKindId.RestType, [input], undefined, true);
 	return F.buildRestType(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -6541,7 +6551,8 @@ export const coerceToTemplateType: ConfigSeat<T.TemplateType.Loose, ReturnType<t
 	input: T.TemplateType.Loose
 ): ReturnType<typeof F.buildTemplateType> => {
 	if (isNodeOfKind(input, TSKindId.TemplateType)) return input as unknown as ReturnType<typeof F.buildTemplateType>;
-	if (isWrapperConfig(input, 'type', TSKindId.TemplateType)) currentHandle()?.admit(TSKindId.TemplateType, [input]);
+	if (isWrapperConfig(input, 'type', TSKindId.TemplateType))
+		currentHandle()?.admit(TSKindId.TemplateType, [input], undefined, true);
 	return F.buildTemplateType(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -6774,7 +6785,7 @@ export const coerceToTypePredicateAnnotation: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.TypePredicateAnnotation))
 		return input as unknown as ReturnType<typeof F.buildTypePredicateAnnotation>;
 	if (isWrapperConfig(input, 'typePredicate', TSKindId.TypePredicateAnnotation))
-		currentHandle()?.admit(TSKindId.TypePredicateAnnotation, [input]);
+		currentHandle()?.admit(TSKindId.TypePredicateAnnotation, [input], undefined, true);
 	return F.buildTypePredicateAnnotation(
 		_resolveOneBranch<T.TypePredicate>(
 			configFieldOr(input, 'typePredicate', () => input, TSKindId.TypePredicateAnnotation),
@@ -6953,7 +6964,7 @@ export const coerceToTypeQueryCallExpression: Seat<
 	if (input !== undefined && isNodeOfKind(input, TSKindId.TypeQueryCallExpression))
 		return input as unknown as ReturnType<typeof F.buildTypeQueryCallExpression>;
 	if (isWrapperConfig(input, 'arguments', TSKindId.TypeQueryCallExpression))
-		currentHandle()?.admit(TSKindId.TypeQueryCallExpression, [input]);
+		currentHandle()?.admit(TSKindId.TypeQueryCallExpression, [input], undefined, true);
 	return F.buildTypeQueryCallExpression(
 		_resolveOneBranch<T.Arguments>(
 			configFieldOr(input, 'arguments', () => input, TSKindId.TypeQueryCallExpression),
@@ -7027,7 +7038,8 @@ export const coerceToTypeQuery: ConfigSeat<T.TypeQuery.Loose, ReturnType<typeof 
 	input: T.TypeQuery.Loose
 ): ReturnType<typeof F.buildTypeQuery> => {
 	if (isNodeOfKind(input, TSKindId.TypeQuery)) return input as unknown as ReturnType<typeof F.buildTypeQuery>;
-	if (isWrapperConfig(input, 'expression', TSKindId.TypeQuery)) currentHandle()?.admit(TSKindId.TypeQuery, [input]);
+	if (isWrapperConfig(input, 'expression', TSKindId.TypeQuery))
+		currentHandle()?.admit(TSKindId.TypeQuery, [input], undefined, true);
 	return F.buildTypeQuery(
 		_keywordOr(
 			configFieldOr(input, 'expression', () => input, TSKindId.TypeQuery),
@@ -7069,7 +7081,8 @@ export function resolveIndexTypeQuery_type(
 export const coerceToIndexTypeQuery: ConfigSeat<T.IndexTypeQuery.Loose, ReturnType<typeof F.buildIndexTypeQuery>> = (
 	input: T.IndexTypeQuery.Loose
 ): ReturnType<typeof F.buildIndexTypeQuery> => {
-	if (isWrapperConfig(input, 'type', TSKindId.IndexTypeQuery)) currentHandle()?.admit(TSKindId.IndexTypeQuery, [input]);
+	if (isWrapperConfig(input, 'type', TSKindId.IndexTypeQuery))
+		currentHandle()?.admit(TSKindId.IndexTypeQuery, [input], undefined, true);
 	return F.buildIndexTypeQuery(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -7190,7 +7203,8 @@ export const coerceToLiteralType: ConfigSeat<T.LiteralType.Loose, ReturnType<typ
 	input: T.LiteralType.Loose
 ): ReturnType<typeof F.buildLiteralType> => {
 	if (isNodeOfKind(input, TSKindId.LiteralType)) return input as unknown as ReturnType<typeof F.buildLiteralType>;
-	if (isWrapperConfig(input, 'content', TSKindId.LiteralType)) currentHandle()?.admit(TSKindId.LiteralType, [input]);
+	if (isWrapperConfig(input, 'content', TSKindId.LiteralType))
+		currentHandle()?.admit(TSKindId.LiteralType, [input], undefined, true);
 	return F.buildLiteralType(
 		_keywordOr(
 			configFieldOr(input, 'content', () => input, TSKindId.LiteralType),
@@ -7246,7 +7260,8 @@ export function resolveFlowMaybeType_type(value: T.FlowMaybeType.LooseConfig['ty
 export const coerceToFlowMaybeType: ConfigSeat<T.FlowMaybeType.Loose, ReturnType<typeof F.buildFlowMaybeType>> = (
 	input: T.FlowMaybeType.Loose
 ): ReturnType<typeof F.buildFlowMaybeType> => {
-	if (isWrapperConfig(input, 'type', TSKindId.FlowMaybeType)) currentHandle()?.admit(TSKindId.FlowMaybeType, [input]);
+	if (isWrapperConfig(input, 'type', TSKindId.FlowMaybeType))
+		currentHandle()?.admit(TSKindId.FlowMaybeType, [input], undefined, true);
 	return F.buildFlowMaybeType(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -7278,7 +7293,7 @@ export const coerceToParenthesizedType: ConfigSeat<
 	ReturnType<typeof F.buildParenthesizedType>
 > = (input: T.ParenthesizedType.Loose): ReturnType<typeof F.buildParenthesizedType> => {
 	if (isWrapperConfig(input, 'type', TSKindId.ParenthesizedType))
-		currentHandle()?.admit(TSKindId.ParenthesizedType, [input]);
+		currentHandle()?.admit(TSKindId.ParenthesizedType, [input], undefined, true);
 	return F.buildParenthesizedType(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -7311,7 +7326,8 @@ export const coerceToTypeArguments: Seat<T.Types.LooseArgs, ReturnType<typeof F.
 	if (args.length > 1) return F.buildTypeArguments(coerceToTypes(...(args as Parameters<typeof coerceToTypes>)));
 	const input = args[0] as T.TypeArguments.Loose;
 	if (isNodeOfKind(input, TSKindId.TypeArguments)) return input as unknown as ReturnType<typeof F.buildTypeArguments>;
-	if (isWrapperConfig(input, 'types', TSKindId.TypeArguments)) currentHandle()?.admit(TSKindId.TypeArguments, [input]);
+	if (isWrapperConfig(input, 'types', TSKindId.TypeArguments))
+		currentHandle()?.admit(TSKindId.TypeArguments, [input], undefined, true);
 	return F.buildTypeArguments(
 		_resolveOneBranch<T.Types>(
 			configFieldOr(input, 'types', () => input, TSKindId.TypeArguments),
@@ -7517,7 +7533,7 @@ export const coerceToTypeParameters: Seat<
 	const input = args[0] as T.TypeParameters.Loose;
 	if (isNodeOfKind(input, TSKindId.TypeParameters)) return input as unknown as ReturnType<typeof F.buildTypeParameters>;
 	if (isWrapperConfig(input, 'elements', TSKindId.TypeParameters))
-		currentHandle()?.admit(TSKindId.TypeParameters, [input]);
+		currentHandle()?.admit(TSKindId.TypeParameters, [input], undefined, true);
 	return F.buildTypeParameters(
 		_resolveOneBranch<T.TypeParametersElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.TypeParameters),
@@ -7578,7 +7594,8 @@ export const coerceToDefaultType: ConfigSeat<T.DefaultType.Loose, ReturnType<typ
 	input: T.DefaultType.Loose
 ): ReturnType<typeof F.buildDefaultType> => {
 	if (isNodeOfKind(input, TSKindId.DefaultType)) return input as unknown as ReturnType<typeof F.buildDefaultType>;
-	if (isWrapperConfig(input, 'type', TSKindId.DefaultType)) currentHandle()?.admit(TSKindId.DefaultType, [input]);
+	if (isWrapperConfig(input, 'type', TSKindId.DefaultType))
+		currentHandle()?.admit(TSKindId.DefaultType, [input], undefined, true);
 	return F.buildDefaultType(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -7614,7 +7631,8 @@ export function coerceToConstraint(
 	if (isNodeOfKind(input, TSKindId.Constraint) && options !== undefined)
 		throw new TypeError('Constraint: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.Constraint)) return input as unknown as ReturnType<typeof F.buildConstraint>;
-	if (isWrapperConfig(input, 'type', TSKindId.Constraint)) currentHandle()?.admit(TSKindId.Constraint, [input]);
+	if (isWrapperConfig(input, 'type', TSKindId.Constraint))
+		currentHandle()?.admit(TSKindId.Constraint, [input], undefined, true);
 	return F.buildConstraint(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -7703,7 +7721,8 @@ export function resolveArrayType_type(value: T.ArrayType.LooseConfig['type']): A
 export const coerceToArrayType: ConfigSeat<T.ArrayType.Loose, ReturnType<typeof F.buildArrayType>> = (
 	input: T.ArrayType.Loose
 ): ReturnType<typeof F.buildArrayType> => {
-	if (isWrapperConfig(input, 'type', TSKindId.ArrayType)) currentHandle()?.admit(TSKindId.ArrayType, [input]);
+	if (isWrapperConfig(input, 'type', TSKindId.ArrayType))
+		currentHandle()?.admit(TSKindId.ArrayType, [input], undefined, true);
 	return F.buildArrayType(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -7743,7 +7762,7 @@ export const coerceToTupleType: EmptyForm<
 		return F.buildTupleType(coerceToTupleTypeMembers(...(args as Parameters<typeof coerceToTupleTypeMembers>)));
 	const input = args[0] as T.TupleType.Loose | undefined;
 	if (isWrapperConfig(input, 'tupleTypeMembers', TSKindId.TupleType))
-		currentHandle()?.admit(TSKindId.TupleType, [input]);
+		currentHandle()?.admit(TSKindId.TupleType, [input], undefined, true);
 	return F.buildTupleType(
 		_resolveOneBranch<T.TupleTypeMembers>(
 			configFieldOr(input, 'tupleTypeMembers', () => input, TSKindId.TupleType),
@@ -7764,7 +7783,8 @@ export function resolveReadonlyType_type(value: T.ReadonlyType.LooseConfig['type
 export const coerceToReadonlyType: ConfigSeat<T.ReadonlyType.Loose, ReturnType<typeof F.buildReadonlyType>> = (
 	input: T.ReadonlyType.Loose
 ): ReturnType<typeof F.buildReadonlyType> => {
-	if (isWrapperConfig(input, 'type', TSKindId.ReadonlyType)) currentHandle()?.admit(TSKindId.ReadonlyType, [input]);
+	if (isWrapperConfig(input, 'type', TSKindId.ReadonlyType))
+		currentHandle()?.admit(TSKindId.ReadonlyType, [input], undefined, true);
 	return F.buildReadonlyType(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -7985,7 +8005,7 @@ export const coerceToEnumBodyElementName: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.EnumBodyElementName))
 		return input as unknown as ReturnType<typeof F.buildEnumBodyElementName>;
 	if (isWrapperConfig(input, 'name', TSKindId.EnumBodyElementName))
-		currentHandle()?.admit(TSKindId.EnumBodyElementName, [input]);
+		currentHandle()?.admit(TSKindId.EnumBodyElementName, [input], undefined, true);
 	return F.buildEnumBodyElementName(
 		_resolveOne<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 			configFieldOr(input, 'name', () => input, TSKindId.EnumBodyElementName),
@@ -8186,7 +8206,7 @@ export const coerceToImportClauseGroup: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.ImportClauseGroup))
 		return input as unknown as ReturnType<typeof F.buildImportClauseGroup>;
 	if (isWrapperConfig(input, 'content', TSKindId.ImportClauseGroup))
-		currentHandle()?.admit(TSKindId.ImportClauseGroup, [input]);
+		currentHandle()?.admit(TSKindId.ImportClauseGroup, [input], undefined, true);
 	return F.buildImportClauseGroup(
 		_resolveOne<T.NamespaceImport | T.NamedImports>(
 			configFieldOr(input, 'content', () => input, TSKindId.ImportClauseGroup),
@@ -8252,7 +8272,7 @@ export const coerceToAmbientDeclarationGlobal: Seat<
 	if (input !== undefined && isNodeOfKind(input, TSKindId.AmbientDeclarationGlobal))
 		return input as unknown as ReturnType<typeof F.buildAmbientDeclarationGlobal>;
 	if (isWrapperConfig(input, 'body', TSKindId.AmbientDeclarationGlobal))
-		currentHandle()?.admit(TSKindId.AmbientDeclarationGlobal, [input]);
+		currentHandle()?.admit(TSKindId.AmbientDeclarationGlobal, [input], undefined, true);
 	return F.buildAmbientDeclarationGlobal(
 		_resolveOneBranch<T.StatementBlock>(
 			configFieldOr(input, 'body', () => input, TSKindId.AmbientDeclarationGlobal),
@@ -8365,7 +8385,8 @@ export const coerceToCommentLine: ConfigSeat<T.CommentLine.Loose, ReturnType<typ
 	input: T.CommentLine.Loose
 ): ReturnType<typeof F.buildCommentLine> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildCommentLine>;
-	if (isWrapperConfig(input, 'content', TSKindId.CommentLine)) currentHandle()?.admit(TSKindId.CommentLine, [input]);
+	if (isWrapperConfig(input, 'content', TSKindId.CommentLine))
+		currentHandle()?.admit(TSKindId.CommentLine, [input], undefined, true);
 	return F.buildCommentLine(
 		_resolveOne<string>(
 			configFieldOr(
@@ -8391,7 +8412,8 @@ export const coerceToCommentBlock: ConfigSeat<T.CommentBlock.Loose, ReturnType<t
 	input: T.CommentBlock.Loose
 ): ReturnType<typeof F.buildCommentBlock> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildCommentBlock>;
-	if (isWrapperConfig(input, 'content', TSKindId.CommentBlock)) currentHandle()?.admit(TSKindId.CommentBlock, [input]);
+	if (isWrapperConfig(input, 'content', TSKindId.CommentBlock))
+		currentHandle()?.admit(TSKindId.CommentBlock, [input], undefined, true);
 	return F.buildCommentBlock(
 		_resolveOne<string>(
 			configFieldOr(
@@ -8420,7 +8442,7 @@ export const coerceToLiteralTypeNegativeNumber: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.LiteralTypeNegativeNumber))
 		return input as unknown as ReturnType<typeof F.buildLiteralTypeNegativeNumber>;
 	if (isWrapperConfig(input, 'value', TSKindId.LiteralTypeNegativeNumber))
-		currentHandle()?.admit(TSKindId.LiteralTypeNegativeNumber, [input]);
+		currentHandle()?.admit(TSKindId.LiteralTypeNegativeNumber, [input], undefined, true);
 	return F.buildLiteralTypeNegativeNumber(
 		_resolveOne<T.Number>(
 			configFieldOr(input, 'value', () => input, TSKindId.LiteralTypeNegativeNumber),
@@ -8487,7 +8509,8 @@ export function coerceToNumberHex<
 			CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, [''] as const) : undefined;
-	if (isWrapperConfig(input, 'content', TSKindId.NumberHex)) currentHandle()?.admit(TSKindId.NumberHex, [input]);
+	if (isWrapperConfig(input, 'content', TSKindId.NumberHex))
+		currentHandle()?.admit(TSKindId.NumberHex, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -8687,7 +8710,7 @@ export function coerceToNumberLegacyOctal(
 ): ReturnType<typeof F.buildNumberLegacyOctal> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildNumberLegacyOctal>;
 	if (isWrapperConfig(input, 'content', TSKindId.NumberLegacyOctal))
-		currentHandle()?.admit(TSKindId.NumberLegacyOctal, [input]);
+		currentHandle()?.admit(TSKindId.NumberLegacyOctal, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -8767,7 +8790,8 @@ export function coerceToNumberBinary<
 			CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, [''] as const) : undefined;
-	if (isWrapperConfig(input, 'content', TSKindId.NumberBinary)) currentHandle()?.admit(TSKindId.NumberBinary, [input]);
+	if (isWrapperConfig(input, 'content', TSKindId.NumberBinary))
+		currentHandle()?.admit(TSKindId.NumberBinary, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -8843,7 +8867,8 @@ export function coerceToNumberOctal<
 			CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, [''] as const) : undefined;
-	if (isWrapperConfig(input, 'content', TSKindId.NumberOctal)) currentHandle()?.admit(TSKindId.NumberOctal, [input]);
+	if (isWrapperConfig(input, 'content', TSKindId.NumberOctal))
+		currentHandle()?.admit(TSKindId.NumberOctal, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -8874,7 +8899,7 @@ export function coerceToNumberBigintHex<const I extends T.NumberBigintHex.Loose>
 export function coerceToNumberBigintHex(input: T.NumberBigintHex.Loose): ReturnType<typeof F.buildNumberBigintHex> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildNumberBigintHex>;
 	if (isWrapperConfig(input, 'content', TSKindId.NumberBigintHex))
-		currentHandle()?.admit(TSKindId.NumberBigintHex, [input]);
+		currentHandle()?.admit(TSKindId.NumberBigintHex, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -8902,7 +8927,7 @@ export function coerceToNumberBigintBinary(
 ): ReturnType<typeof F.buildNumberBigintBinary> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildNumberBigintBinary>;
 	if (isWrapperConfig(input, 'content', TSKindId.NumberBigintBinary))
-		currentHandle()?.admit(TSKindId.NumberBigintBinary, [input]);
+		currentHandle()?.admit(TSKindId.NumberBigintBinary, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -8931,7 +8956,7 @@ export function coerceToNumberBigintOctal(
 ): ReturnType<typeof F.buildNumberBigintOctal> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildNumberBigintOctal>;
 	if (isWrapperConfig(input, 'content', TSKindId.NumberBigintOctal))
-		currentHandle()?.admit(TSKindId.NumberBigintOctal, [input]);
+		currentHandle()?.admit(TSKindId.NumberBigintOctal, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -8960,7 +8985,7 @@ export function coerceToNumberBigintDecimal(
 ): ReturnType<typeof F.buildNumberBigintDecimal> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildNumberBigintDecimal>;
 	if (isWrapperConfig(input, 'content', TSKindId.NumberBigintDecimal))
-		currentHandle()?.admit(TSKindId.NumberBigintDecimal, [input]);
+		currentHandle()?.admit(TSKindId.NumberBigintDecimal, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -9183,7 +9208,7 @@ export function coerceToClassBodyMemberMethodSig(
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberMethodSig))
 		return input as unknown as ReturnType<typeof F.buildClassBodyMemberMethodSig>;
 	if (isWrapperConfig(input, 'methodSignature', TSKindId.ClassBodyMemberMethodSig))
-		currentHandle()?.admit(TSKindId.ClassBodyMemberMethodSig, [input]);
+		currentHandle()?.admit(TSKindId.ClassBodyMemberMethodSig, [input], undefined, true);
 	return F.buildClassBodyMemberMethodSig(
 		_resolveOne<T.MethodSignature>(
 			configFieldOr(input, 'methodSignature', () => input, TSKindId.ClassBodyMemberMethodSig),
@@ -9219,7 +9244,7 @@ export function coerceToClassBodyMemberDeclaration(
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberDeclaration))
 		return input as unknown as ReturnType<typeof F.buildClassBodyMemberDeclaration>;
 	if (isWrapperConfig(input, 'member', TSKindId.ClassBodyMemberDeclaration))
-		currentHandle()?.admit(TSKindId.ClassBodyMemberDeclaration, [input]);
+		currentHandle()?.admit(TSKindId.ClassBodyMemberDeclaration, [input], undefined, true);
 	return F.buildClassBodyMemberDeclaration(
 		_resolveOne<T.AbstractMethodSignature | T.IndexSignature | T.MethodSignature | T.PublicFieldDefinition>(
 			configFieldOr(input, 'member', () => input, TSKindId.ClassBodyMemberDeclaration),
@@ -9378,7 +9403,7 @@ export const coerceToYieldExpressionDelegate: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.YieldExpressionDelegate))
 		return input as unknown as ReturnType<typeof F.buildYieldExpressionDelegate>;
 	if (isWrapperConfig(input, 'expression', TSKindId.YieldExpressionDelegate))
-		currentHandle()?.admit(TSKindId.YieldExpressionDelegate, [input]);
+		currentHandle()?.admit(TSKindId.YieldExpressionDelegate, [input], undefined, true);
 	return F.buildYieldExpressionDelegate(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -9525,7 +9550,7 @@ export const coerceToParenthesizedExpressionSequence: Seat<
 		);
 	const input = args[0] as T.ParenthesizedExpressionSequence.Loose;
 	if (isWrapperConfig(input, 'sequenceExpression', TSKindId.ParenthesizedExpressionSequence))
-		currentHandle()?.admit(TSKindId.ParenthesizedExpressionSequence, [input]);
+		currentHandle()?.admit(TSKindId.ParenthesizedExpressionSequence, [input], undefined, true);
 	return F.buildParenthesizedExpressionSequence(
 		_resolveOneBranch<T.SequenceExpression>(
 			configFieldOr(input, 'sequenceExpression', () => input, TSKindId.ParenthesizedExpressionSequence),
@@ -9558,7 +9583,7 @@ export function coerceToExportStatementEqualsExport(
 	if (isNodeOfKind(input, TSKindId.ExportStatementEqualsExport))
 		return input as unknown as ReturnType<typeof F.buildExportStatementEqualsExport>;
 	if (isWrapperConfig(input, 'value', TSKindId.ExportStatementEqualsExport))
-		currentHandle()?.admit(TSKindId.ExportStatementEqualsExport, [input]);
+		currentHandle()?.admit(TSKindId.ExportStatementEqualsExport, [input], undefined, true);
 	return F.buildExportStatementEqualsExport(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -9598,7 +9623,7 @@ export function coerceToExportStatementNamespaceExport(
 	if (isNodeOfKind(input, TSKindId.ExportStatementNamespaceExport))
 		return input as unknown as ReturnType<typeof F.buildExportStatementNamespaceExport>;
 	if (isWrapperConfig(input, 'name', TSKindId.ExportStatementNamespaceExport))
-		currentHandle()?.admit(TSKindId.ExportStatementNamespaceExport, [input]);
+		currentHandle()?.admit(TSKindId.ExportStatementNamespaceExport, [input], undefined, true);
 	return F.buildExportStatementNamespaceExport(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'name', () => input, TSKindId.ExportStatementNamespaceExport),
@@ -9842,7 +9867,7 @@ export const coerceToArrowFunctionParameter: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.ArrowFunctionParameter))
 		return input as unknown as ReturnType<typeof F.buildArrowFunctionParameter>;
 	if (isWrapperConfig(input, 'parameter', TSKindId.ArrowFunctionParameter))
-		currentHandle()?.admit(TSKindId.ArrowFunctionParameter, [input]);
+		currentHandle()?.admit(TSKindId.ArrowFunctionParameter, [input], undefined, true);
 	return F.buildArrowFunctionParameter(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'parameter', () => input, TSKindId.ArrowFunctionParameter),
@@ -9993,7 +10018,7 @@ export const coerceToExportStatementDefaultFromStarFrom: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultFromStarFrom))
 		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultFromStarFrom>;
 	if (isWrapperConfig(input, 'source', TSKindId.ExportStatementDefaultFromStarFrom))
-		currentHandle()?.admit(TSKindId.ExportStatementDefaultFromStarFrom, [input]);
+		currentHandle()?.admit(TSKindId.ExportStatementDefaultFromStarFrom, [input], undefined, true);
 	return F.buildExportStatementDefaultFromStarFrom(
 		_resolveOne<T.String>(
 			configFieldOr(input, 'source', () => input, TSKindId.ExportStatementDefaultFromStarFrom),
@@ -10078,7 +10103,7 @@ export const coerceToExportStatementDefaultDeclarationDefaultKw: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultDeclarationDefaultKw))
 		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>;
 	if (isWrapperConfig(input, 'content', TSKindId.ExportStatementDefaultDeclarationDefaultKw))
-		currentHandle()?.admit(TSKindId.ExportStatementDefaultDeclarationDefaultKw, [input]);
+		currentHandle()?.admit(TSKindId.ExportStatementDefaultDeclarationDefaultKw, [input], undefined, true);
 	return F.buildExportStatementDefaultDeclarationDefaultKw(
 		_resolveOne<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>(
 			configFieldOr(input, 'content', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultKw),
@@ -10114,7 +10139,7 @@ export function coerceToExportStatementDefaultDeclarationDefaultKwValue(
 	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue))
 		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKwValue>;
 	if (isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultKwValue))
-		currentHandle()?.admit(TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, [input]);
+		currentHandle()?.admit(TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, [input], undefined, true);
 	return F.buildExportStatementDefaultDeclarationDefaultKwValue(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -10521,7 +10546,7 @@ export function coerceToFormalParametersSetAccessorSignature(
 	if (isNodeOfKind(input, TSKindId.FormalParametersSetAccessorSignature))
 		return input as unknown as ReturnType<typeof F.buildFormalParametersSetAccessorSignature>;
 	if (isWrapperConfig(input, 'elements', TSKindId.FormalParametersSetAccessorSignature))
-		currentHandle()?.admit(TSKindId.FormalParametersSetAccessorSignature, [input]);
+		currentHandle()?.admit(TSKindId.FormalParametersSetAccessorSignature, [input], undefined, true);
 	const _child = configFieldOr(input, 'elements', () => input, TSKindId.FormalParametersSetAccessorSignature);
 	const _ownOptions = _optionsOf((options[0] ?? {}) as object, ['trailingComma']);
 	const _nestedOptions: Record<string, unknown> = {};
@@ -10577,7 +10602,7 @@ export function coerceToFormalParametersElementsSetAccessorSignature(
 	if (isNodeOfKind(input, TSKindId.FormalParametersElementsSetAccessorSignature))
 		return input as unknown as ReturnType<typeof F.buildFormalParametersElementsSetAccessorSignature>;
 	if (isWrapperConfig(input, 'item', TSKindId.FormalParametersElementsSetAccessorSignature))
-		currentHandle()?.admit(TSKindId.FormalParametersElementsSetAccessorSignature, [input]);
+		currentHandle()?.admit(TSKindId.FormalParametersElementsSetAccessorSignature, [input], undefined, true);
 	return F.buildFormalParametersElementsSetAccessorSignature(
 		_resolveOneBranch<T.SetterParameter>(
 			configFieldOr(input, 'item', () => input, TSKindId.FormalParametersElementsSetAccessorSignature),
@@ -11864,7 +11889,7 @@ export const coerceToFormalParametersElementsReceiverGroup: Seat<
 	if (input !== undefined && isNodeOfKind(input, TSKindId.FormalParametersElementsReceiverGroup))
 		return input as unknown as ReturnType<typeof F.buildFormalParametersElementsReceiverGroup>;
 	if (isWrapperConfig(input, 'elements', TSKindId.FormalParametersElementsReceiverGroup))
-		currentHandle()?.admit(TSKindId.FormalParametersElementsReceiverGroup, [input]);
+		currentHandle()?.admit(TSKindId.FormalParametersElementsReceiverGroup, [input], undefined, true);
 	return F.buildFormalParametersElementsReceiverGroup(
 		_resolveOneBranch<T.FormalParametersElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.FormalParametersElementsReceiverGroup),
@@ -11888,7 +11913,7 @@ export const coerceToStatementIdentifier: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.StatementIdentifier))
 		return input as unknown as ReturnType<typeof F.buildStatementIdentifier>;
 	if (isWrapperConfig(input, 'content', TSKindId.StatementIdentifier))
-		currentHandle()?.admit(TSKindId.StatementIdentifier, [input]);
+		currentHandle()?.admit(TSKindId.StatementIdentifier, [input], undefined, true);
 	return F.buildStatementIdentifier(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'content', () => input, TSKindId.StatementIdentifier),
@@ -11910,7 +11935,7 @@ export const coerceToShorthandPropertyIdentifier: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.ShorthandPropertyIdentifier))
 		return input as unknown as ReturnType<typeof F.buildShorthandPropertyIdentifier>;
 	if (isWrapperConfig(input, 'content', TSKindId.ShorthandPropertyIdentifier))
-		currentHandle()?.admit(TSKindId.ShorthandPropertyIdentifier, [input]);
+		currentHandle()?.admit(TSKindId.ShorthandPropertyIdentifier, [input], undefined, true);
 	return F.buildShorthandPropertyIdentifier(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'content', () => input, TSKindId.ShorthandPropertyIdentifier),
@@ -11934,7 +11959,7 @@ export const coerceToShorthandPropertyIdentifierPattern: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.ShorthandPropertyIdentifierPattern))
 		return input as unknown as ReturnType<typeof F.buildShorthandPropertyIdentifierPattern>;
 	if (isWrapperConfig(input, 'content', TSKindId.ShorthandPropertyIdentifierPattern))
-		currentHandle()?.admit(TSKindId.ShorthandPropertyIdentifierPattern, [input]);
+		currentHandle()?.admit(TSKindId.ShorthandPropertyIdentifierPattern, [input], undefined, true);
 	return F.buildShorthandPropertyIdentifierPattern(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'content', () => input, TSKindId.ShorthandPropertyIdentifierPattern),
@@ -11956,7 +11981,7 @@ export const coerceToPropertyIdentifier: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.PropertyIdentifier))
 		return input as unknown as ReturnType<typeof F.buildPropertyIdentifier>;
 	if (isWrapperConfig(input, 'content', TSKindId.PropertyIdentifier))
-		currentHandle()?.admit(TSKindId.PropertyIdentifier, [input]);
+		currentHandle()?.admit(TSKindId.PropertyIdentifier, [input], undefined, true);
 	return F.buildPropertyIdentifier(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'content', () => input, TSKindId.PropertyIdentifier),
@@ -11976,7 +12001,7 @@ export const coerceToTypeIdentifier: ConfigSeat<T.TypeIdentifier.Loose, ReturnTy
 ): ReturnType<typeof F.buildTypeIdentifier> => {
 	if (isNodeOfKind(input, TSKindId.TypeIdentifier)) return input as unknown as ReturnType<typeof F.buildTypeIdentifier>;
 	if (isWrapperConfig(input, 'content', TSKindId.TypeIdentifier))
-		currentHandle()?.admit(TSKindId.TypeIdentifier, [input]);
+		currentHandle()?.admit(TSKindId.TypeIdentifier, [input], undefined, true);
 	return F.buildTypeIdentifier(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'content', () => input, TSKindId.TypeIdentifier),

@@ -618,7 +618,7 @@ export const coerceToEscapeSequence: ConfigSeat<T.EscapeSequence.Loose, ReturnTy
 ): ReturnType<typeof F.buildEscapeSequence> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequence>;
 	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequence))
-		currentHandle()?.admit(TSKindId.EscapeSequence, [input]);
+		currentHandle()?.admit(TSKindId.EscapeSequence, [input], undefined, true);
 	return F.buildEscapeSequence(
 		_resolveOne<string>(
 			configFieldOr(
@@ -657,7 +657,8 @@ export const coerceToCapture: ConfigSeat<T.Capture.Loose, ReturnType<typeof F.bu
 	input: T.Capture.Loose
 ): ReturnType<typeof F.buildCapture> => {
 	if (isNodeOfKind(input, TSKindId.Capture)) return input as unknown as ReturnType<typeof F.buildCapture>;
-	if (isWrapperConfig(input, 'name', TSKindId.Capture)) currentHandle()?.admit(TSKindId.Capture, [input]);
+	if (isWrapperConfig(input, 'name', TSKindId.Capture))
+		currentHandle()?.admit(TSKindId.Capture, [input], undefined, true);
 	return F.buildCapture(
 		_resolveOneLeaf<T.ImmediateIdentifier>(
 			configFieldOr(
@@ -691,7 +692,8 @@ export const coerceToString: Seat<T.StringContent.LooseArgs, ReturnType<typeof F
 	const input = args[0] as T.String.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.String))
 		return input as unknown as ReturnType<typeof F.buildString>;
-	if (isWrapperConfig(input, 'stringContent', TSKindId.String)) currentHandle()?.admit(TSKindId.String, [input]);
+	if (isWrapperConfig(input, 'stringContent', TSKindId.String))
+		currentHandle()?.admit(TSKindId.String, [input], undefined, true);
 	return F.buildString(
 		_resolveOneBranch<T.StringContent>(
 			configFieldOr(input, 'stringContent', () => input, TSKindId.String),
@@ -723,7 +725,7 @@ export const coerceToImmediateString: Seat<T.StringContent.LooseArgs, ReturnType
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ImmediateString))
 		return input as unknown as ReturnType<typeof F.buildImmediateString>;
 	if (isWrapperConfig(input, 'stringContent', TSKindId.ImmediateString))
-		currentHandle()?.admit(TSKindId.ImmediateString, [input]);
+		currentHandle()?.admit(TSKindId.ImmediateString, [input], undefined, true);
 	return F.buildImmediateString(
 		_resolveOneBranch<T.StringContent>(
 			configFieldOr(input, 'stringContent', () => input, TSKindId.ImmediateString),
@@ -784,7 +786,8 @@ export const coerceToComment: ConfigSeat<T.Comment.Loose, ReturnType<typeof F.bu
 	input: T.Comment.Loose
 ): ReturnType<typeof F.buildComment> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildComment>;
-	if (isWrapperConfig(input, 'content', TSKindId.Comment)) currentHandle()?.admit(TSKindId.Comment, [input]);
+	if (isWrapperConfig(input, 'content', TSKindId.Comment))
+		currentHandle()?.admit(TSKindId.Comment, [input], undefined, true);
 	return F.buildComment(
 		_resolveOne<string>(
 			configFieldOr(
@@ -926,7 +929,7 @@ export const coerceToNegatedField: ConfigSeat<T.NegatedField.Loose, ReturnType<t
 ): ReturnType<typeof F.buildNegatedField> => {
 	if (isNodeOfKind(input, TSKindId.NegatedField)) return input as unknown as ReturnType<typeof F.buildNegatedField>;
 	if (isWrapperConfig(input, 'identifier', TSKindId.NegatedField))
-		currentHandle()?.admit(TSKindId.NegatedField, [input]);
+		currentHandle()?.admit(TSKindId.NegatedField, [input], undefined, true);
 	return F.buildNegatedField(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(
@@ -1000,7 +1003,7 @@ export const coerceToListElementQuantifier: ConfigSeat<
 	if (isNodeOfKind(input, TSKindId.ListElementQuantifier))
 		return input as unknown as ReturnType<typeof F.buildListElementQuantifier>;
 	if (isWrapperConfig(input, 'quantifier', TSKindId.ListElementQuantifier))
-		currentHandle()?.admit(TSKindId.ListElementQuantifier, [input]);
+		currentHandle()?.admit(TSKindId.ListElementQuantifier, [input], undefined, true);
 	return F.buildListElementQuantifier(
 		coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 			_resolveKindEnumScalar(

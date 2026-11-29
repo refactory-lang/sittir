@@ -2189,7 +2189,7 @@ export function admitStatement(
 	if (kindEntries === undefined || (row?.config === undefined && row?.lists === undefined)) return [];
 	const node = nodeMap.nodes.get(kind);
 	if (!wrapperConfig && node !== undefined && isWrapperShape(classifyFactoryShape(node, nodeMap))) return [];
-	const keys = declared === undefined ? '' : `, ${JSON.stringify(declared)}`;
+	const keys = wrapperConfig ? ', undefined, true' : declared === undefined ? '' : `, ${JSON.stringify(declared)}`;
 	return [`  currentHandle()?.admit(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${keys});`];
 }
 

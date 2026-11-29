@@ -103,6 +103,13 @@ describe.each(['object', 'arena'] as const)('runtime structure check refuses unk
 		).toThrow("finally_clause: undeclared config key 'bogus'");
 	});
 
+	it('builds a keyed wrapper config like the bare form, leaving membership to the coercion', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		const type = ts.build.identifier('T');
+		expect(build['typeArguments']!({ types: [type] }).$render()).toBe(build['typeArguments']!(type).$render());
+	});
+
 	it('admits a valid options bag, a keyed config and its options together', async () => {
 		const ts = await engine;
 		const build = ts.build as unknown as Build;
