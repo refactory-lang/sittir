@@ -4,6 +4,7 @@ import {
 	countSymbols,
 	isParserHiddenName,
 	isRecord,
+	listedNames,
 	OPAQUE_RULES,
 	optionalContentOf,
 	refKind,
@@ -191,7 +192,7 @@ function placedAtSite(n: Narrowing, ref: unknown, name: string, admits: readonly
 	const body = n.ctx.rules[name];
 	const narrowed = narrowRef({ ...n, throughSupertype: { ...through, placed: [...through.placed, name] } }, body, admits, false);
 	if (narrowed === undefined || narrowed === body) return narrowed === undefined ? undefined : ref;
-	const precedence = heldPrecedence(narrowed);
+	const precedence = heldPrecedence(n, narrowed);
 	if (precedence !== undefined) throw new VerbRefusal('narrow-invalid', `'${name}' carries ${precedence}, which placing it at the site would move into the site's production`);
 	return throughPrec(ref, () => flatChoice(narrowed));
 }
@@ -202,12 +203,17 @@ function refersTo(ref: unknown, name: string): boolean {
 }
 
 const PRECEDENCE_BUILDERS: Readonly<Record<string, string>> = { PREC: 'prec', PREC_LEFT: 'prec.left', PREC_RIGHT: 'prec.right', PREC_DYNAMIC: 'prec.dynamic' };
-function heldPrecedence(rule: unknown): string | undefined {
-	if (Array.isArray(rule)) return rule.map(heldPrecedence).find((held) => held !== undefined);
+function heldPrecedence(n: Narrowing, rule: unknown, inlined: readonly string[] = []): string | undefined {
+	if (Array.isArray(rule)) return rule.map((member) => heldPrecedence(n, member, inlined)).find((held) => held !== undefined);
 	if (!isRecord(rule) || rule.type === 'TOKEN' || rule.type === 'IMMEDIATE_TOKEN') return undefined;
 	const builder = typeof rule.type === 'string' ? PRECEDENCE_BUILDERS[rule.type] : undefined;
-	if (builder !== undefined) return `${builder}(${typeof rule.value === 'string' ? `'${rule.value}'` : String(rule.value)})`;
-	return heldPrecedence(rule.members) ?? heldPrecedence(rule.content);
+	if (builder !== undefined) {
+		const held = `${builder}(${typeof rule.value === 'string' ? `'${rule.value}'` : String(rule.value)})`;
+		return inlined.length === 0 ? held : `${held} in '${[...inlined].reverse().join("' in '")}'`;
+	}
+	const name = rule.type === 'SYMBOL' && typeof rule.name === 'string' ? rule.name : undefined;
+	if (name !== undefined && listedNames(n.ctx.grammar.inline).has(name) && !inlined.includes(name)) return heldPrecedence(n, n.ctx.rules[name], [...inlined, name]);
+	return heldPrecedence(n, rule.members, inlined) ?? heldPrecedence(n, rule.content, inlined);
 }
 
 function flatChoice(rule: unknown): unknown {

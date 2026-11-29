@@ -203,6 +203,16 @@ describe('narrow through a supertype', () => {
 		expect(narrowAt(token, sym('_super'), [match('c')], 'except')).toEqual(choice(sym('a'), sym('b'), lexical, sym('_hidden')));
 	});
 
+	it('refuses to place a body that reaches a precedence through an inline rule, which tree-sitter copies into the production', () => {
+		const inlined = verbCtxOf({ name: 'g', rules: { ...supertyped().rules, _super: choice(sym('a'), sym('b'), sym('_inl')), _inl: prec(2, sym('e')) }, supertypes: ['_super'], inline: ['_inl'] });
+		expect(refusal(inlined, () => narrowAt(inlined, sym('_super'), [match('b')], 'except'))).toEqual([
+			'narrow-invalid',
+			"'_super' carries prec(2) in '_inl', which placing it at the site would move into the site's production, through the supertype '_super'"
+		]);
+		const hidden = verbCtxOf({ name: 'g', rules: { ...inlined.rules }, supertypes: ['_super'], inline: [] });
+		expect(narrowAt(hidden, sym('_super'), [match('b')], 'except')).toEqual(choice(sym('a'), sym('_inl')));
+	});
+
 	it('places a supertype whose name reads visible, unless the admits name it', () => {
 		const ctx = supertyped({ owner: field('x', sym('expr')), expr: choice(sym('a'), sym('b')) });
 		const declared = verbCtxOf({ name: 'g', rules: { ...ctx.rules }, supertypes: ['_super', '_inner', 'expr'], inline: [] });

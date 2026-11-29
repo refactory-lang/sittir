@@ -839,7 +839,11 @@ Whether a name is one of the grammar's supertypes and has a rule, so that `narro
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::heldPrecedence`
 
-The first precedence (`prec`, `prec.left`, `prec.right` or `prec.dynamic`) a rule holds in its own body, written as its builder with its value (`prec(3)`, `prec.right('call')`), or `undefined`. The walk stops at symbols, since a referenced rule keeps its own production, and at tokens, since a precedence inside a token ranks lexing and comes with the token. `placedAtSite` refuses to place a body that holds one, and names it.
+The first precedence (`prec`, `prec.left`, `prec.right` or `prec.dynamic`) a rule would bring into the site's production, written as its builder with its value (`prec(3)`, `prec.right('call')`), or `undefined`.
+- It follows a symbol that names one of the grammar's `inline` rules, since tree-sitter copies that rule's body into the production, and names the rules it went through (`prec(2) in '_inl'`).
+- It stops at any other symbol, since a referenced rule keeps its own production, and at tokens, since a precedence inside a token ranks lexing and comes with the token.
+
+`placedAtSite` refuses to place a body that holds one, and names it.
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::refersTo`
 
