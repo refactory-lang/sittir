@@ -1103,7 +1103,7 @@ A parameter list with the options parameter put first, typed `ListOptions<option
 
 ### `packages/codegen/src/emitters/factories.ts::leadingOptionsSplit`
 
-The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list.
+The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list. The coercer also passes `keyed` (`KeyedConfigSplit`: the kind and its list key): when the sole argument is a keyed config, the kind's option keys are lifted out of it with `_splitOptions` and become the options, as a nested config's are, so a keyed config passed directly honours its option keys.
 
 ### `packages/codegen/src/emitters/shared.ts::pruneUnusedImports`
 

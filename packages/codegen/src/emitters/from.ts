@@ -769,7 +769,7 @@ function emitRestParamFromResolver(
 ): string {
 	const typeCheck = kindDiscriminantCheck(kind, kindEntries, nodeMap);
 	const source = leadingOptions === undefined ? 'input' : '_rest';
-	const split = leadingOptions === undefined ? [] : leadingOptionsSplit(leadingOptions, source, 'readonly unknown[]', 'input');
+	const split = leadingOptions === undefined ? [] : leadingOptionsSplit(leadingOptions, source, 'readonly unknown[]', 'input', unwrapConfigKey === undefined ? undefined : { kind, listKey: unwrapConfigKey });
 	const hasNumericDiscriminant = findOwnKindEntry(kindEntries, kind) !== undefined;
 	const unwrap =
 		unwrapConfigKey === undefined

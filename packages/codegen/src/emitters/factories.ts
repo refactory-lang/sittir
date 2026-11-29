@@ -3465,12 +3465,28 @@ export function withLeadingOptions(optionsType: string, params: string): string 
 	return `options: ${listOptionsParam(optionsType)}, ${params}`;
 }
 
-export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args'): string[] {
+export interface KeyedConfigSplit {
+	readonly kind: string;
+	readonly listKey: string;
+}
+
+export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args', keyed?: KeyedConfigSplit): string[] {
+	const head = `${source}[0]`;
+	const optsFirst =
+		`  const _optsFirst = typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !('$type' in (${head} as object)) && ` +
+		`Object.keys(${head} as object).every((k) => ${JSON.stringify(options.keys)}.includes(k));`;
+	if (keyed === undefined) {
+		return [
+			optsFirst,
+			`  const options = (_optsFirst ? (${head} as unknown) : {}) as ${options.type};`,
+			`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
+		];
+	}
 	return [
-		`  const _optsFirst = typeof ${source}[0] === 'object' && ${source}[0] !== null && !Array.isArray(${source}[0]) && !('$type' in (${source}[0] as object)) && ` +
-			`Object.keys(${source}[0] as object).every((k) => ${JSON.stringify(options.keys)}.includes(k));`,
-		`  const options = (_optsFirst ? (${source}[0] as unknown) : {}) as ${options.type};`,
-		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
+		optsFirst,
+		`  const _keyed = !_optsFirst && ${source}.length === 1 && typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !isNodeValue(${head}) && ${JSON.stringify(keyed.listKey)} in (${head} as object) ? _splitOptions(${JSON.stringify(keyed.kind)}, ${head} as _LooseFieldInput) : undefined;`,
+		`  const options = (_optsFirst ? (${head} as unknown) : _keyed?.given ?? {}) as ${options.type};`,
+		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : _keyed === undefined ? ${source} : [_keyed.slots]) as unknown as ${restType};`
 	];
 }
 

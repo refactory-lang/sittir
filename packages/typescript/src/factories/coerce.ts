@@ -2729,8 +2729,22 @@ export const coerceToVariableDeclaration: Seat<
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['terminator'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as T.VariableDeclaration.Options;
-	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
+	const _keyed =
+		!_optsFirst &&
+		input.length === 1 &&
+		typeof input[0] === 'object' &&
+		input[0] !== null &&
+		!Array.isArray(input[0]) &&
+		!isNodeValue(input[0]) &&
+		'declarators' in (input[0] as object)
+			? _splitOptions('variable_declaration', input[0] as _LooseFieldInput)
+			: undefined;
+	const options = (_optsFirst ? (input[0] as unknown) : (_keyed?.given ?? {})) as T.VariableDeclaration.Options;
+	const _rest = (_optsFirst
+		? input.slice(1)
+		: _keyed === undefined
+			? input
+			: [_keyed.slots]) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.VariableDeclaration))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildVariableDeclaration>;
 	const _elems: readonly unknown[] = (() => {
@@ -2837,8 +2851,22 @@ export const coerceToStatementBlock: EmptyForm<
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['terminator'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as T.StatementBlock.Options;
-	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
+	const _keyed =
+		!_optsFirst &&
+		input.length === 1 &&
+		typeof input[0] === 'object' &&
+		input[0] !== null &&
+		!Array.isArray(input[0]) &&
+		!isNodeValue(input[0]) &&
+		'statements' in (input[0] as object)
+			? _splitOptions('statement_block', input[0] as _LooseFieldInput)
+			: undefined;
+	const options = (_optsFirst ? (input[0] as unknown) : (_keyed?.given ?? {})) as T.StatementBlock.Options;
+	const _rest = (_optsFirst
+		? input.slice(1)
+		: _keyed === undefined
+			? input
+			: [_keyed.slots]) as unknown as readonly unknown[];
 	const _elems: readonly unknown[] = (() => {
 		if (_rest.length !== 1) return _rest;
 		const head: unknown = _rest[0];

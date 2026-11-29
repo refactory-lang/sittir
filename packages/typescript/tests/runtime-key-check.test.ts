@@ -63,6 +63,13 @@ describe.each(['object', 'arena'] as const)('runtime structure check refuses unk
 		);
 	});
 
+	it('refuses an unknown key of a tagged keyed config', async () => {
+		const ts = await engine;
+		expect(() =>
+			(ts.build as unknown as Build)['statementBlock']!({ $type: ts.kinds.StatementBlock, statements: [statement(ts)], bogus: 1 })
+		).toThrow("statement_block: undeclared config key 'bogus'");
+	});
+
 	it('admits a valid options bag, a keyed config and its options together', async () => {
 		const ts = await engine;
 		const build = ts.build as unknown as Build;
@@ -104,5 +111,26 @@ describe.each(['object', 'arena'] as const)('the default mode leaves key checkin
 		const ts = await engine;
 		const stmt = ts.build.expressionStatement(ts.build.identifier('a'));
 		expect(() => (ts.build as unknown as Build)['statementBlock']!({ bogus: 1 }, [stmt])).toThrow(/neither slots nor options of these kinds: bogus/);
+	});
+});
+
+describe.each([undefined, 'runtime'] as const)('a keyed config passed directly honours its option keys, %s mode', (verifyStructure) => {
+	describe.each(['object', 'arena'] as const)('%s storage', (nodeStorage) => {
+		const engine = createEngine(typescript, { nodeStorage, ...(verifyStructure === undefined ? {} : { verifyStructure }) });
+		afterAll(async () => {
+			(await engine).dispose();
+		});
+
+		it('renders the option as the separate bag does', async () => {
+			const ts = await engine;
+			const build = ts.build as unknown as Build;
+			const declarator = (ts.build as unknown as Record<string, Record<string, (...args: unknown[]) => unknown>>)['variableDeclarator']!['plain']!({
+				name: ts.build.identifier('x')
+			});
+			const keyed = build['variableDeclaration']!({ declarators: [declarator], terminator: ts.kinds.AutomaticSemicolon });
+			const bag = build['variableDeclaration']!({ terminator: ts.kinds.AutomaticSemicolon }, [declarator]);
+			expect(keyed.$render()).toBe(bag.$render());
+			expect(keyed.$render()).not.toBe(build['variableDeclaration']!({ declarators: [declarator] }).$render());
+		});
 	});
 });

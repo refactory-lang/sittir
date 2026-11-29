@@ -78,7 +78,7 @@ function checkSpreadKeys(row: StructureRow, args: readonly unknown[]): void {
 	const rest = optionsFirst ? args.slice(1) : args;
 	const [only] = rest;
 	const slots = (row.lists ?? []).map(([name]) => name);
-	if (rest.length === 1 && plainObjectInput(only) && slots.some((slot) => slot in only)) refuseUndeclared(row, only, [...slots, ...options], 'config key');
+	if (rest.length === 1 && isConfigInput(only) && slots.some((slot) => slot in only)) refuseUndeclared(row, only, [...slots, ...options], 'config key');
 }
 
 function isConfigInput(value: unknown): value is Record<string, unknown> {
