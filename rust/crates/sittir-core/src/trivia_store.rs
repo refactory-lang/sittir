@@ -678,7 +678,9 @@ impl<T: Clone> TriviaStore<T> {
         let Place::Node(name) = place else { return Ok((None, None)) };
         let holder = Address(name.address());
         let (header, _, rows) = crate::arena::RowFields::of_record(arena, holder)?;
-        Self::read_overlay(holder, self.header_of(place, header)?, rows, list, arena)
+        let mut header = self.header_of(place, header)?;
+        let overlaid = Self::read_overlay(holder, &mut header, rows.as_ref(), list, arena)?;
+        Ok((header, overlaid.or(rows)))
     }
 
     /// The entries of `list`, a read's list of replaced ranges, that name a
@@ -693,25 +695,26 @@ impl<T: Clone> TriviaStore<T> {
         Ok(entries)
     }
 
-    /// The header and rows of the record at `holder` as its sides read,
-    /// `list` its read's list of replaced ranges (`list_of`): for a read's
-    /// record, each side the list holds an entry for (`replaced_of`) is
-    /// that entry's row in place of the row its parse placed, with no
-    /// layout codes from the header; any other record's as they are.
+    /// The rows of the record at `holder` as its sides read, `list` its
+    /// read's list of replaced ranges (`list_of`), when the list holds an
+    /// entry for one of its sides (`replaced_of`): `rows` with each such
+    /// entry's row in place of the row its parse placed, and `header` left
+    /// with no layout codes for those sides of its own node; `None`, with
+    /// `header` untouched, when it holds none, so `rows` read as they are.
     #[cfg(feature = "arena")]
-    fn read_overlay(holder: Address, mut header: Option<Header>, rows: Option<crate::arena::RowFields>, list: crate::arena::CellWord, arena: &dyn ArenaRead) -> Result<(Option<Header>, Option<crate::arena::RowFields>), ArenaError> {
+    fn read_overlay(holder: Address, header: &mut Option<Header>, rows: Option<&crate::arena::RowFields>, list: crate::arena::CellWord, arena: &dyn ArenaRead) -> Result<Option<crate::arena::RowFields>, ArenaError> {
         let entries = Self::replaced_of(holder, list, arena)?;
         if entries.is_empty() {
-            return Ok((header, rows));
+            return Ok(None);
         }
-        let mut rows = rows.unwrap_or_default();
+        let mut rows = rows.cloned().unwrap_or_default();
         for entry in entries {
             Self::set_row_of(&mut rows, entry.node, entry.side, Some(entry.row));
             if let (None, Some((layout, _))) = (entry.node.site(), header.as_mut()) {
                 layout.side_mut(entry.side).fill(crate::layout_kinds::LayoutKinds::NONE);
             }
         }
-        Ok((header, Some(rows)))
+        Ok(Some(rows))
     }
 
     /// Whether a write gave `side` of the read's node at `place` in place of
@@ -781,10 +784,10 @@ impl<T: Clone> TriviaStore<T> {
     where
         T: crate::trivia::FromTriviaText,
     {
-        let header = self.header_of(place, header)?;
+        let mut header = self.header_of(place, header)?;
         let Place::Node(name) = place else { return self.sides_with(place, header, Some(rows), arena) };
-        let (header, rows) = Self::read_overlay(Address(name.address()), header, Some(rows.clone()), list, arena)?;
-        self.sides_with(place, header, rows.as_ref(), arena)
+        let overlaid = Self::read_overlay(Address(name.address()), &mut header, Some(rows), list, arena)?;
+        self.sides_with(place, header, Some(overlaid.as_ref().unwrap_or(rows)), arena)
     }
 
     /// `sides`, `header` the record's header (`header_of`) and `rows` the
@@ -862,7 +865,7 @@ impl<T: Clone> TriviaStore<T> {
         T: crate::trivia::FromTriviaText,
     {
         let mut units: Vec<(u32, crate::types::ItemIndex, crate::trivia::NodeTrivia<T>)> = Vec::new();
-        let (_, overlaid) = Self::read_overlay(holder, None, Some(rows.clone()), list, arena)?;
+        let overlaid = Self::read_overlay(holder, &mut None, Some(rows), list, arena)?;
         let rows = overlaid.as_ref().unwrap_or(rows);
         for (key, cell) in self.unit_sites(rows, holder, arena)? {
             let (word, item, side) = crate::arena::RowFields::site_of(key);
