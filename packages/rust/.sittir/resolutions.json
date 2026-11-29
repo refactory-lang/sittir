@@ -1,5 +1,5 @@
 {
-	"grammarHash": "77589cc6a6c56f09718b2df013d5272d5d8bea66b5ec752b796ca793b65bc7eb",
+	"grammarHash": "bcd1160e7f1c01deff60a679b726f866b6f824ed054b8d23671eeca111052b10",
 	"resolutions": [
 		{"resolution":{"kind":"AddConflict","symbols":["_pattern","_primitive_type"]},"step":"upstream-declared","sourceChains":[["_pattern"],["_primitive_type","_type"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","'u8'"],"lookahead":"')'","interpretations":["_pattern","_primitive_type"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_type","_attributed_type_parameter"]},"step":"default","sourceChains":[["_type"],["_attributed_type_parameter"]],"conflict":{"symbolSequence":["'impl'","'<'","metavariable"],"lookahead":"'>'","interpretations":["_type","_attributed_type_parameter"]}},
@@ -13,7 +13,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["visibility_modifier_pub"]},"step":"upstream-declared","sourceChains":[["visibility_modifier_pub","visibility_modifier"]],"conflict":{"symbolSequence":["'struct'","identifier","'('","'pub'"],"lookahead":"'('","interpretations":["visibility_modifier_pub","visibility_modifier_pub"]}}
 	],
 	"bound": {
-		"grammarHash": "8b7f565223c986da133ba64fc2e90f3e9b2fab5a5a0c6c4caea772f960e2f75d",
+		"grammarHash": "9d1e53a00e538c2938898cb4454e8a80caecc90b00744caa0d86f058112ee174",
 		"resolutions": []
 	}
 }
