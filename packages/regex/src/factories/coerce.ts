@@ -191,6 +191,11 @@ function _optionsOf(options: object, keys: readonly string[]): Record<string, un
 	return found;
 }
 
+function _strayKeys(value: object, kinds: readonly string[]): string[] {
+	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
+}
+
 function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
 	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
 	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
@@ -404,8 +409,12 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
+		const strays =
+			typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v)
+				? _strayKeys(v, [...leafKinds, ...branchKinds])
+				: [];
 		throw new Error(
-			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}`
+			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}${strays.length === 0 ? '' : ` (keys that are neither slots nor options of these kinds: ${strays.join(', ')})`}`
 		);
 	}
 	if (typeof v === 'string') {
@@ -1722,4 +1731,38 @@ export const _fromMap: _FromMap = {
 const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {});
+export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+	Object.create(null),
+	{}
+);
+const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
+	pattern: ['content'],
+	alternation: ['terms'],
+	term: ['termGroups'],
+	lookaround_assertion: ['content'],
+	lookahead_assertion: ['operator', 'pattern'],
+	lookbehind_assertion: ['operator', 'pattern'],
+	character_class: ['negation', 'leading', 'classAtoms', 'trailing'],
+	posix_character_class: ['posixClassName'],
+	class_range: ['start', 'end'],
+	anonymous_capturing_group: ['pattern'],
+	named_capturing_group: ['operator', 'groupName', 'pattern'],
+	non_capturing_group: ['pattern'],
+	zero_or_more: ['lazy'],
+	one_or_more: ['lazy'],
+	optional: ['lazy'],
+	count_quantifier: ['content', 'lazy'],
+	backreference_escape: ['groupName'],
+	named_group_backreference: ['groupName'],
+	character_class_escape: ['content'],
+	unicode_property_value_expression: ['unicodePropertyValueExpressionGroup', 'unicodePropertyValue'],
+	identity_escape: ['content'],
+	term_group: ['content', 'quantifier'],
+	count_quantifier_group: ['decimalDigits'],
+	count_quantifier_arm: ['decimalDigits', 'countQuantifierGroup'],
+	character_class_escape_arm: ['characterClassEscapeText2', 'unicodePropertyValueExpression'],
+	unicode_property_value_expression_group: ['unicodePropertyName'],
+	inline_flags_group_enable: ['enabled', 'pattern'],
+	inline_flags_group_toggle: ['enabled', 'disabled', 'pattern'],
+	inline_flags_group_disable: ['disabled', 'pattern']
+});

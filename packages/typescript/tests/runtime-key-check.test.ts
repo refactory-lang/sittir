@@ -1,0 +1,99 @@
+import { afterAll, describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import typescript from '../src/index.ts';
+
+type Build = Record<string, (...args: unknown[]) => { $render(): string }>;
+
+describe.each(['object', 'arena'] as const)('runtime structure check refuses unknown keys, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage, verifyStructure: 'runtime' });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+	const statement = (ts: Awaited<typeof engine>) => ts.build.expressionStatement(ts.build.identifier('a'));
+
+	it('refuses an unknown key of a config-first kind', async () => {
+		const ts = await engine;
+		expect(() => (ts.build as unknown as Build)['tryStatement']!({ body: ts.build.statementBlock(), bogus: 1 })).toThrow(
+			"try_statement: undeclared config key 'bogus'"
+		);
+	});
+
+	it('refuses an unknown key of a nested config-first child', async () => {
+		const ts = await engine;
+		expect(() =>
+			(ts.build as unknown as Build)['tryStatement']!({ body: ts.build.statementBlock(), handlers: { body: ts.build.statementBlock(), bogus: 1 } })
+		).toThrow("catch_clause: undeclared config key 'bogus'");
+	});
+
+	it('refuses an unknown key of a nested spread child config', async () => {
+		const ts = await engine;
+		expect(() =>
+			(ts.build as unknown as Build)['tryStatement']!({
+				body: ts.build.statementBlock(),
+				finalizer: { body: { statements: [statement(ts)], bogus: 1 } }
+			})
+		).toThrow("statement_block: undeclared config key 'bogus'");
+		expect(() =>
+			(ts.build as unknown as Build)['classStaticBlock']!({ body: { statements: [statement(ts)], bogus: 1 } })
+		).toThrow("statement_block: undeclared config key 'bogus'");
+	});
+
+	it('refuses an unknown key beside a nested spread child config option', async () => {
+		const ts = await engine;
+		expect(() =>
+			(ts.build as unknown as Build)['classStaticBlock']!({
+				body: { statements: [statement(ts)], terminator: ts.kinds.AutomaticSemicolon, bogus: 1 }
+			})
+		).toThrow("statement_block: undeclared config key 'bogus'");
+	});
+
+	it('refuses an unknown key in an options bag', async () => {
+		const ts = await engine;
+		expect(() =>
+			(ts.build as unknown as Build)['statementBlock']!({ terminator: ts.kinds.AutomaticSemicolon, bogus: 1 }, [statement(ts)])
+		).toThrow("statement_block: undeclared option 'bogus'");
+	});
+
+	it('admits a valid options bag, a keyed config and its options together', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		expect(build['statementBlock']!({ terminator: ts.kinds.AutomaticSemicolon }, [statement(ts)]).$render()).toBe('{\n  a;\n}\n');
+		expect(
+			build['classStaticBlock']!({ body: { statements: [statement(ts)], terminator: ts.kinds.AutomaticSemicolon } }).$render()
+		).toContain('a;');
+	});
+
+	it('names the unknown key when a lone bag fails to resolve', async () => {
+		const ts = await engine;
+		expect(() => (ts.build as unknown as Build)['statementBlock']!({ bogus: 1 }, [statement(ts)])).toThrow(/bogus.*neither slots nor options|neither slots nor options.*bogus/);
+	});
+
+	it('reads a lone object whose keys are not all options as a loose child, and names its stray key', async () => {
+		const ts = await engine;
+		expect(() => (ts.build as unknown as Build)['statementBlock']!({ terminatr: ts.kinds.AutomaticSemicolon })).toThrow(
+			/neither slots nor options of these kinds: terminatr/
+		);
+	});
+});
+
+describe.each(['object', 'arena'] as const)('the default mode leaves key checking to the types, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it('builds with an unknown key and ignores it', async () => {
+		const ts = await engine;
+		const stmt = ts.build.expressionStatement(ts.build.identifier('a'));
+		const built = (ts.build as unknown as Build)['tryStatement']!({ body: ts.build.statementBlock(), bogus: 1 });
+		expect(built.$render()).toBe('try {}');
+		const nested = (ts.build as unknown as Build)['classStaticBlock']!({ body: { statements: [stmt], bogus: 1 } });
+		expect(nested.$render()).toContain('a;');
+	});
+
+	it('names the unknown key when a lone bag fails to resolve', async () => {
+		const ts = await engine;
+		const stmt = ts.build.expressionStatement(ts.build.identifier('a'));
+		expect(() => (ts.build as unknown as Build)['statementBlock']!({ bogus: 1 }, [stmt])).toThrow(/neither slots nor options of these kinds: bogus/);
+	});
+});

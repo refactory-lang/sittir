@@ -98,6 +98,7 @@ import {
 	enumMemberDiscriminant,
 	expandAndDedupeContentTypes,
 	registeredSlots,
+	optionKeysOf,
 	withEmptyOverload,
 	listOptionsParam,
 	listRestParamType,
@@ -1610,7 +1611,7 @@ function presencePeersOf(node: FieldCarryingNode, slot: AssembledNonterminal): A
 }
 
 export function omitRegistered(type: string, node: { readonly slots: readonly AssembledNonterminal[] }, omitter: 'OmitEach' | 'OmitRegistered' = 'OmitEach'): string {
-	const keys = registeredSlots(node).map((slot) => JSON.stringify(slot.propertyName));
+	const keys = optionKeysOf(node).map((key) => JSON.stringify(key));
 	return keys.length === 0 ? type : `${omitter}<${type}, ${keys.join(' | ')}>`;
 }
 
@@ -2098,7 +2099,7 @@ export function compoundStructureRow(
 	const configFirst = classifyFactoryShape(node, nodeMap) === 'config';
 	const arrival = configFirst ? 'key' : leadingOptions === undefined ? 0 : 1;
 	const lists = stored.filter(isMultiple).map((f) => [f.propertyName, hasOptionalElements(f), arrival] as const);
-	const options = [...registered].map((f) => f.propertyName);
+	const options = optionKeysOf(node);
 	const final = stored.flatMap((f) => {
 		const seat = finalSeatOf(f);
 		if (seat === undefined) return [];

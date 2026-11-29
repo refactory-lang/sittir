@@ -4613,6 +4613,10 @@ slot, the escaped suffix; `"{}"` when the slot has no flanks.
 
 The slots of a node that take their value from the options argument instead of the config: the node's slots minus its `configSlots`. The options argument trails a direct value or a config and leads spread children (`leadingOptionsOf`). It inherits the model's inert-registration rule, so a compound whose every slot is registered keeps them all as config slots and has no registered slots here. Every consumer that asks whether a slot is registered (the factory surface, `from()`, the test emitter, `leadingOptionsOf` and the exported `FactorySlotMeta.registered`) reads it from this one function, never from the raw `registeredOption` stamp. A node with no `configSlots` falls back to the stamp.
 
+### `packages/codegen/src/emitters/shared.ts::optionKeysOf`
+
+The property names of a node's registered slots: the keys its options argument takes. It is the one derivation of that fact. The structure row's `options` (`compoundStructureRow`), the coercer's stamped `_optionKeys` table and the `OmitEach` omission of the config type (`omitRegistered`) all read it. The row and the table are two placements of one fact, because a loose coercer runs without an engine handle and cannot read the engine's structure table, and a lexed kind with options has no structure row. A guard test pins every row's `options` equal to its coercer's `_optionKeys` entry in all five grammars.
+
 ### `packages/codegen/src/emitters/shared.ts::classifyFactoryShape`
 
 ```text

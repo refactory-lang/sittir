@@ -146,6 +146,11 @@ function _optionsOf(options: object, keys: readonly string[]): Record<string, un
 	return found;
 }
 
+function _strayKeys(value: object, kinds: readonly string[]): string[] {
+	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
+}
+
 function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
 	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
 	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
@@ -332,8 +337,12 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
+		const strays =
+			typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v)
+				? _strayKeys(v, [...leafKinds, ...branchKinds])
+				: [];
 		throw new Error(
-			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}`
+			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}${strays.length === 0 ? '' : ` (keys that are neither slots nor options of these kinds: ${strays.join(', ')})`}`
 		);
 	}
 	if (typeof v === 'string') {
@@ -1327,4 +1336,32 @@ export const _fromMap: _FromMap = {
 const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {});
+export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+	Object.create(null),
+	{}
+);
+const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
+	program: ['definitions'],
+	escape_sequence: ['content'],
+	capture: ['name'],
+	string: ['stringContent'],
+	immediate_string: ['stringContent'],
+	string_content: ['contents'],
+	parameters: ['elements'],
+	comment: ['content'],
+	list: ['definitions', 'elements'],
+	grouping: ['groupingGroups', 'elements'],
+	missing_node: ['name', 'elements'],
+	anonymous_node: ['name', 'elements'],
+	field_definition: ['name', 'definition'],
+	negated_field: ['identifier'],
+	predicate: ['prefix', 'name', 'type', 'parameters'],
+	list_element_quantifier: ['quantifier'],
+	group_expression_arm: ['left', 'right'],
+	named_node_expression_arm: ['left', 'right'],
+	grouping_group: ['groupExpression', 'anchor'],
+	named_node_plain: ['name', 'namedNodeGroup', 'elements'],
+	named_node_supertyped: ['supertype', 'name', 'namedNodeGroup', 'elements'],
+	named_node_group_children: ['anchor', 'namedNodeExpressions'],
+	named_node_group_anchored_last: ['anchor', 'namedNodeExpressions', 'last']
+});
