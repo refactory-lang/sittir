@@ -869,6 +869,7 @@ Layer code that branches on the shape can therefore decide differently in the tw
 1. Precedences keep their tag (engine-api), built from master starting from `rule-patterns.ts::precedenceEntryName`, which narrow through a supertype extracts from evaluate's sink. Red-first: typescript's `precedenceRankedNames` equal in both runtimes and excluding `declaration` and `object`. The equality test then compares tags.
 2. Mint fix part 2 (engine-api), which the tag unblocks: on typescript, sittir's run mints 45→46 levels against tree-sitter's 45→84, because sittir's entries are bare strings.
 3. The builders return tree-sitter's shapes (design): `optional`, `token.immediate`, and the evaluate-phase rule types. Independent of 1 and 2. The equality test is its gate, and every other layer site then sees one representation.
+   - It also writes a blank as `BLANK` in the canonical IR. Today the canonical fold writes a blank as an empty `CHOICE`, which tree-sitter reads as matching nothing, so evaluate refuses an empty choice before the fold (`empty-choice`). Once a blank is `BLANK`, an empty `CHOICE` in the IR means only what tree-sitter means, and `isBlank` stops reading it as blank.
 
 Each PR's merge box lists the exported types whose shape changes (the evaluate-phase rule types, `EvaluatedGrammar` and `RawGrammar.precedences`) as API rows.
 
