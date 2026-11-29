@@ -46,6 +46,7 @@ interface Narrowing {
 	readonly ctx: VerbCtx;
 	readonly site: NarrowSite;
 	readonly keep: boolean;
+	readonly throughSupertype?: { readonly name: string; readonly placed: readonly string[] };
 }
 
 export function applyNarrows(entries: readonly NarrowEntry[], ctx: VerbCtx): void {
@@ -122,6 +123,7 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 			return keep ? undefined : ref;
 		}
 		if (admitted.within === undefined) return keep ? (admitted.as === undefined ? ref : renamedKind(ref, admitted.as)) : undefined;
+		if (n.throughSupertype !== undefined) throw new VerbRefusal('narrow-invalid', `'${kind}' narrows within an admit, which would copy it`);
 		const name = refRule(ref);
 		if (name === undefined) throw new VerbRefusal('narrow-invalid', `'${kind}' has no rule to narrow`);
 		const inPlace = !keep && (!isParserHiddenName(name) || exclusiveTo(n, name, exclusive));
@@ -152,6 +154,8 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 		return arms.length === 1 ? arms[0] : throughPrec(ref, () => ({ ...node, members: arms }));
 	}
 	const name = refRule(ref);
+	if (isRecord(node) && node.type === 'SYMBOL' && name !== undefined && (isSupertype(n, name) || (n.throughSupertype !== undefined && isDescended(n, name))))
+		return placedAtSite(n, ref, name, admits);
 	if (isRecord(node) && node.type === 'SYMBOL' && name !== undefined && isDescended(n, name)) {
 		const inPlace = !keep && exclusiveTo(n, name, exclusive);
 		site.reach.add(name);
@@ -167,6 +171,32 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 	const inside = admittedInside(n, ref, new Set(admits.map((m) => m.kind)));
 	if (inside !== undefined) throw new VerbRefusal('narrow-invalid', `'${inside}' sits where the split cannot divide it`);
 	return keep ? undefined : ref;
+}
+
+const isSupertype = (n: Narrowing, name: string): boolean => n.ctx.supertypes.has(name) && name in n.ctx.rules;
+
+function placedAtSite(n: Narrowing, ref: unknown, name: string, admits: readonly LeadMatch[]): unknown {
+	const through = n.throughSupertype;
+	if (through === undefined) {
+		try {
+			return placedAtSite({ ...n, throughSupertype: { name, placed: [] } }, ref, name, admits);
+		} catch (error) {
+			if (!(error instanceof VerbRefusal)) throw error;
+			throw new VerbRefusal(error.code, `${error.reason}, through the supertype '${name}'`, error.details);
+		}
+	}
+	if (through.placed.includes(name)) throw new VerbRefusal('narrow-invalid', `'${name}' holds itself`);
+	n.site.reach.add(name);
+	const body = n.ctx.rules[name];
+	const narrowed = narrowRef({ ...n, throughSupertype: { ...through, placed: [...through.placed, name] } }, body, admits, false);
+	if (narrowed === undefined || narrowed === body) return narrowed === undefined ? undefined : ref;
+	return throughPrec(ref, () => flatChoice(narrowed));
+}
+
+function flatChoice(rule: unknown): unknown {
+	const isChoice = (node: unknown): node is GrammarRecord & { readonly members: readonly unknown[] } => isRecord(node) && node.type === 'CHOICE' && Array.isArray(node.members);
+	if (!isChoice(rule) || !rule.members.some(isChoice)) return rule;
+	return { ...rule, members: rule.members.flatMap((member) => (isChoice(member) ? member.members : [member])) };
 }
 
 function admittedInside(n: Narrowing, rule: unknown, admitted: ReadonlySet<string>, path: readonly string[] = []): string | undefined {

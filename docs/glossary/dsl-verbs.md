@@ -365,8 +365,9 @@ Narrows one reference, or returns `undefined` when nothing of it is left.
 - A kind admitted with a restriction must have a rule to narrow; an alias of a literal is `narrow-invalid`.
 - A kind admitted with a restriction is narrowed by `narrowWithin`. `keep` always copies it, `_<rule>_<context>`, shown as `as` or else as `<kind>_<context>`, so a form never takes its kind's own name. `except` narrows a visible kind in place, losing its admitted forms wherever else the grammar uses it, but only when the site holds it at no other position (`SitePositions`): a second position would lose forms on both sides, so that is `narrow-invalid`. Every in-place narrowing goes through `narrowInPlace`. A hidden rule is narrowed in place only when `exclusiveTo` allows, and copied in the site's context otherwise.
 - A choice narrows each arm and keeps the arms left in their order; one arm left stands alone.
+- A supertype is placed at the site narrowed (`placedAtSite`): nothing is copied or narrowed in place, and inside it a hidden rule is placed the same way. Under a supertype, a kind admitted with a restriction is `narrow-invalid`, because narrowing it would copy it.
 - A hidden rule (`isDescended`) narrows its body. A body that narrows to one reference is that reference; any other narrowed body is narrowed in place or copied, as above.
-- Anything else stays under `except` and goes under `keep`, unless it holds an admitted kind (`admittedInside`): a sequence, a supertype or a field the walk cannot divide would put that kind on both sides, so it is `narrow-invalid`.
+- Anything else stays under `except` and goes under `keep`, unless it holds an admitted kind (`admittedInside`): a sequence or a field the walk cannot divide would put that kind on both sides, so it is `narrow-invalid`.
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::admittedInside`
 
@@ -817,6 +818,22 @@ The number of positions per site. The empty `NO_POSITIONS` value has no sites, s
 ### `packages/codegen/src/dsl/verbs/narrow.ts::SitePositions::holders`
 
 The rules holding each site's positions. The empty `NO_POSITIONS` value has no sites, so it is empty.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::placedAtSite`
+
+Narrows a supertype a site references, and puts the narrowed body at the site in place of the reference, inside any precedence around it. The supertype rule is left as it is and no rule is minted, as tree-sitter's `inline` would do at this one site. Since a supertype shows no node of its own, the tree is unchanged for every admitted text.
+
+- **What stays a reference.** A supertype kept whole stays a reference. One that is fully excluded goes.
+- **What is placed.** Inside it, a nested supertype, or a hidden rule only partly admitted, is placed the same way. Its arms join the one choice (`flatChoice`), and the wrappers in its body (precedence, field, alias) come with them.
+- **Refusals.** A rule already being placed on this walk is refused (`'<rule>' holds itself`). So is a kind admitted with a restriction, since that would copy it. Any refusal raised inside the supertype gains `through the supertype '<name>'`, which names the outermost supertype.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::flatChoice`
+
+A choice with each member that is itself a choice replaced by its members, one level deep. Placed supertypes nest as choices; flattening them gives the site one choice. A member wrapped in a precedence stays as it is. Anything other than a choice is returned unchanged.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::isSupertype`
+
+Whether a name is one of the grammar's supertypes and has a rule, so that `narrowRef` places it at the site (`placedAtSite`) rather than descending into it.
 
 ### `packages/codegen/src/dsl/verbs/rename.ts::RenameEntry::from`
 
