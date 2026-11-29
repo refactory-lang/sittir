@@ -524,14 +524,16 @@ describe("a lead entry's refusals carry the verb's code and today's reason, and 
 		expect(refused(prefixed, NAMED)).toEqual([['narrow-invalid', "lead 'params.receiver': 'self' sits where the split cannot divide it"]]);
 	});
 
-	it('refuses an admitted kind inside a supertype or inline rule of any name, which the narrowing does not walk', () => {
+	it('places an admitted kind inside a supertype of any name, and refuses one inside an inline rule, which the narrowing does not walk', () => {
 		const wrapped = (lists: Record<string, unknown>) => ({
 			...withRules(named(field('name', sym('_name'))), { _name: choice(sym('wrapper'), sym('other')), wrapper: choice(sym('self'), sym('identifier')) }),
 			...lists
 		});
-		const refusal = [['narrow-invalid', "lead 'params.receiver': 'self' sits where the split cannot divide it"]];
-		expect(refused(wrapped({ supertypes: ['wrapper'] }), NAMED)).toEqual(refusal);
-		expect(refused(wrapped({ inline: ['wrapper'] }), NAMED)).toEqual(refusal);
+		const placed = viaEdits(wrapped({ supertypes: ['wrapper'] }), NAMED);
+		expect(placed.diagnostics).toEqual([]);
+		expect(placed.rules.wrapper).toEqual(choice(sym('self'), sym('identifier')));
+		expect(JSON.stringify(placed.rules)).toContain(JSON.stringify(field('name', sym('self'))));
+		expect(refused(wrapped({ inline: ['wrapper'] }), NAMED)).toEqual([['narrow-invalid', "lead 'params.receiver': 'self' sits where the split cannot divide it"]]);
 	});
 
 	it.each(['PREC', 'PREC_LEFT', 'PREC_RIGHT', 'PREC_DYNAMIC'])('refuses an admitted kind inside a transparent rule under %s', (type) => {

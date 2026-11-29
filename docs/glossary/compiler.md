@@ -1646,7 +1646,8 @@ The one gate over a grammar's final diagnostics, shared by `compileGrammar` and 
 the tool reports exactly what generation rejects. It gates
 twice, each time with the floors its records are named against. Before link it checks the evaluate-time records
 (`evaluateRecords`, the conflict records `diagnostics/conflicts.ts::conflictRecords` and
-`diagnostics/dynamic-precedence.ts::dynamicPrecedenceRecords`, and when the grammar departs
+`diagnostics/dynamic-precedence.ts::dynamicPrecedenceRecords`, the placements a narrow made through a supertype
+(`diagnostics/placement.ts::placementRecords`), and when the grammar departs
 from its base, `diagnoseRuleCauses` over the enriched stage),
 with the evaluated grammar's `expectDiagnostics`; a grammar tree-sitter rejects therefore never reaches link, and
 the diagnosis stops there. Otherwise it collects the front half (`collectGrammarDiagnosticsForGrammar`), folds the
@@ -5827,7 +5828,9 @@ and the evaluated upstream; removes orphaned rules and their `inline` and `confl
 catalog and the reference list over the canonical rules. The predicted kind
 catalog (`predictKinds`) is taken from the evaluated rules before any of
 this, since canonicalization peels wrappers the parser's symbol table
-depends on.
+depends on. So are the empty choices (`emptyChoicesOf`, stamped as
+`emptyChoices`), since the fold writes a blank in the same shape. Every
+stage goes through here too, so each carries its own stamp.
 
 The orphan pass removes the rules wire pre-registered for a placeholder that
 never deposited, and any other rule nothing reaches (`util/reachable-rules.ts::pruneOrphanedRules`).
@@ -7961,6 +7964,10 @@ The fixed literals a simplified grammar's names take.
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::spellings`
 
 The spelling groups the raw grammar declares, by kind and field.
+
+### `packages/codegen/src/compiler/types.ts::EmptyChoice`
+
+One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) and its path from that rule's root, as `members.<index>` and `content` steps joined by `/`, the root being the empty path. `canonicalGrammar` stamps them as `RawGrammar.emptyChoices` before its fold, which writes a blank as the empty choice; `emptyChoiceRecords` refuses each.
 
 ### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::tableFiles`
 
