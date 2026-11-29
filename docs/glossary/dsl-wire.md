@@ -1002,7 +1002,7 @@ The `edit-entry-invalid` refusal of a path that reached a copy another kind made
 
 ### `packages/codegen/src/dsl/wire/wire.ts::freshCopyBody`
 
-The body a new copy starts from (`copySourceBody`), or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`; a `copy.base` source with no upstream rule is `edit-entry-invalid`; any other source with no body is `edit-site-missing`.
+The body a new copy starts from (`copySourceBody`), or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`; a `copy.base` source with no upstream rule is `edit-entry-invalid`, and so is a `copy.base` whose copied body reaches a rule enrich minted upstream (`WireContext::upstreamMints`) that the grammar no longer has, or has with another body (`rule-patterns.ts::rulesEqual`), the mint named in `details.mint`: the copy would reference a rule that is not the one upstream's body reached. The mints are followed through their upstream bodies, and the walk stops at any rule upstream declares, which the copy shares as the grammar has it. Any other source with no body is `edit-site-missing`.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::copyPartOf`
 
@@ -2275,8 +2275,16 @@ The body a copy request starts from: for `copy.base`, the source's body in the e
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireLayer::enrichedUpstream`
 
-The upstream grammar enriched with no edits and before the first layer's token redefinitions apply (`layer.ts::enrichedUpstreamOf`). Wire reads its rules into `upstreamRuleBodies`; without it, those are the base's rules.
+The enriched upstream (`layer.ts::enrichedUpstreamOf`) as wire reads it (`EnrichedUpstream`), under the names the inherited layers' renames gave: a renamed rule is keyed, and referenced, by its new name, so a copy of its body reaches the rule as it is now named. Wire reads it into `upstreamRuleBodies` and `upstreamMints`; without it, those are the base's.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::upstreamRuleBodies`
 
 The rule bodies of the enriched upstream, read-only: what `copy.base` copies (`copySourceBody`). They differ from `baseRuleBodies` where the first layer redefines a token, which its base carries already, and in every layer above the first, whose base is the layer below.
+
+### `packages/codegen/src/dsl/wire/wire.ts::EnrichedUpstream`
+
+The two facts of the enriched upstream that `copy.base` reads: its rule bodies (`ruleBodies`) and the names enrich minted in it (`mints`, `enrich.ts::getEnrichMints`), both under the names the inherited layers' renames gave. A layer pass builds it from its snapshot (`layer.ts::enrichedUpstreamOf`); the record keeps the snapshot itself in upstream's names.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::upstreamMints`
+
+The names enrich minted in the enriched upstream (`EnrichedUpstream::mints`), read-only. A `copy.base` body that reaches one is copied only while the grammar still has that mint with its upstream body (`freshCopyBody`).

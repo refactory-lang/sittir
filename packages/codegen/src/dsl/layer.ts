@@ -19,14 +19,14 @@ import type { ExternalRole } from '../types/ir.ts';
 import { layerRecordOf, mergedRecords, synthesizedOf, withLayerRecord, type LayerFixpoint, type LayerRecord, type LayerRecords, type StageBases } from './layer-record.ts';
 import { withRoleScope } from './primitives/role.ts';
 import { ruleCauseOf, withRuleCause, type RuleCauseDeclaration } from './primitives/rule-cause.ts';
-import { isTokenWrapperType } from '../types/runtime-shapes.ts';
+import { isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
 import { isRecord, type GrammarRecord } from './rule-patterns.ts';
 import { spellingFieldsOf } from './primitives/spellings.ts';
 import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { verbCtxOf, type VerbCtx } from './verbs/copy.ts';
-import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect } from './verbs/effects.ts';
+import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, renameRefs, rewriteInherited, scopedAlias, type Effect } from './verbs/effects.ts';
 import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
 import { applyRenames, renamedLists, vacatedNames, type ListRename } from './verbs/rename.ts';
@@ -48,6 +48,7 @@ import {
 	unmatchedGroupPatterns,
 	wireImpl,
 	type EditsCheck,
+	type EnrichedUpstream,
 	type EvaluatedConfig,
 	type IsShaped,
 	type OptionsCheck,
@@ -422,6 +423,15 @@ function enrichedUpstreamOf(source: GrammarResult, completed: GrammarResult, ctx
 	return ctx.refined.size === 0 ? completed : enrichedIntake(source, ctx);
 }
 
+function renamedUpstream(snapshot: GrammarResult, inherited: LayerRecord | undefined): EnrichedUpstream {
+	const renames = renameMapOf(inherited?.effects ?? []);
+	const rename = (name: string): string => renames.get(name) ?? name;
+	return {
+		ruleBodies: Object.fromEntries(Object.entries(baseRulesOf<RuntimeRule>(snapshot) ?? {}).map(([name, body]) => [rename(name), renameRefs(body, rename) as RuntimeRule])),
+		mints: new Set([...getEnrichMints(snapshot)].map(rename))
+	};
+}
+
 function intake(source: GrammarResult, ctx: IntakeCtx): GrammarResult {
 	const { config, inherited } = ctx;
 	if (inherited === undefined) return enrichedIntake(withRefinedTokens(source, ctx.refined), ctx);
@@ -455,7 +465,7 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 	completePendingBase(base, completed);
 	const enrichedUpstream = enrichedUpstreamOf(source, completed, intakeCtx);
 	const depth = (inherited?.depth ?? 0) + 1;
-	const layer: WireLayer = { name, depth, diagnostics, narrows: [], leads: [], renames: [], enrichedUpstream };
+	const layer: WireLayer = { name, depth, diagnostics, narrows: [], leads: [], renames: [], enrichedUpstream: renamedUpstream(enrichedUpstream, inherited) };
 	const wired = wireImpl(wireConfigOf(config, { name, inherited, refined }), completed, source, layer, declared);
 	const wire = wired.__wireContext__!;
 	const anyName = layerSymbols();

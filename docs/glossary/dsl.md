@@ -8670,7 +8670,7 @@ The authoring surface for `spellings`: it builds a spelling choice from members 
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::AuthoringCopy::base`
 
-`copy.base(source, path?)`: a copy of the source's base body, the enriched upstream rule with none of the layer's edits and before any `rules:` redefinition. Named, referenced and shown as `copy` names, references and shows a copy. It lets a redefinition seed a copy from the body it replaces; an edit for an arm the copy holds is written on the copy, at the base body's paths. A source with no upstream rule has no base (`edit-entry-invalid`). A base copy and a layered copy of one source in one context would take one name, so the second is `rule-name-taken`.
+`copy.base(source, path?)`: a copy of the source's base body, the enriched upstream rule with none of the layer's edits and before any `rules:` redefinition. Named, referenced and shown as `copy` names, references and shows a copy. It lets a redefinition seed a copy from the body it replaces; an edit for an arm the copy holds is written on the copy, at the base body's paths. A source with no upstream rule has no base (`edit-entry-invalid`). The copy references the grammar's rules, so a base body reaching a rule enrich minted upstream that the grammar dropped or changed is refused too (`edit-entry-invalid`, naming the mint; `wire/wire.ts::freshCopyBody`). A base copy and a layered copy of one source in one context would take one name, so the second is `rule-name-taken`.
 
 ### `packages/codegen/src/dsl/enrich-shapes.ts::EnrichShape`
 
@@ -8874,11 +8874,15 @@ Enriches an upstream grammar with the config's enrich inputs: the `groups:` bodi
 
 ### `packages/codegen/src/dsl/layer.ts::enrichedUpstreamOf`
 
-The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the rule-cause diagnostics read as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`). A layer above the first reads the snapshot its inherited record carries (`LayerRecord::enrichedUpstream`), which every first layer records, one that only declares `groups:` included, so no later layer reads a layered body as upstream's.
+The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the rule-cause diagnostics read as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`). A layer above the first reads the snapshot its inherited record carries (`LayerRecord::enrichedUpstream`), which every first layer records, one that only declares `groups:` included, so no later layer reads a layered body as upstream's. The record keeps it in upstream's names; wire is handed it under the names the inherited layers' renames gave (`WireLayer::enrichedUpstream`).
 
 ### `packages/codegen/src/dsl/layer.ts::LayerCtx::enrichedUpstream`
 
 The layer's enriched upstream (`enrichedUpstreamOf`), which the layer's record carries on (`LayerRecord::enrichedUpstream`).
+
+### `packages/codegen/src/dsl/layer.ts::renamedUpstream`
+
+The `wire/wire.ts::EnrichedUpstream` a layer hands wire: the snapshot's rule bodies and enrich mints, keyed and referenced under the renames every inherited layer made (`verbs/effects.ts::renameMapOf` over the inherited effects, so a rename of a rename lands on the last name; `renameRefs` rewrites only kind references, not field names). A first layer inherits no renames, so its names are upstream's. The snapshot the record and `stages.enriched` keep is not rewritten.
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 

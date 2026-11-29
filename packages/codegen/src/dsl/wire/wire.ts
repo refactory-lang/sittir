@@ -124,6 +124,7 @@ export interface WireContext {
 	readonly automaticVariants: AutomaticVariants;
 	readonly baseRuleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly upstreamRuleBodies: Readonly<Record<string, RuntimeRule>>;
+	readonly upstreamMints: ReadonlySet<string>;
 	readonly textTokens: ReadonlyMap<string, readonly string[]>;
 	readonly symbols: () => SymbolSource | undefined;
 	readonly baseSupertypeNames: ReadonlySet<string>;
@@ -196,6 +197,7 @@ export const WIRE_ENTRY_ROLES = {
 	automaticVariants: { keys: 'undone', supertypeOwners: 'outside' } satisfies WireEntryRoles<AutomaticVariants>,
 	baseRuleBodies: 'outside',
 	upstreamRuleBodies: 'outside',
+	upstreamMints: 'outside',
 	textTokens: 'outside',
 	symbols: 'outside',
 	baseSupertypeNames: 'outside',
@@ -225,7 +227,12 @@ export interface WireLayer {
 	readonly narrows: NarrowEntry[];
 	readonly leads: Lead[];
 	readonly renames: RenameEntry[];
-	readonly enrichedUpstream?: unknown;
+	readonly enrichedUpstream?: EnrichedUpstream;
+}
+
+export interface EnrichedUpstream {
+	readonly ruleBodies: Readonly<Record<string, RuntimeRule>>;
+	readonly mints: ReadonlySet<string>;
 }
 
 export interface WireLists {
@@ -673,7 +680,30 @@ function freshCopyBody(context: WireContext, request: WireCopyRequest, name: str
 		});
 		return undefined;
 	}
-	return request.part === '.' ? source : copyPartOf(source, request, owner);
+	const body = request.part === '.' ? source : copyPartOf(source, request, owner);
+	const mint = request.base === true && body !== undefined ? changedUpstreamMint(context, body) : undefined;
+	if (mint === undefined) return body;
+	wireRefuse({
+		code: 'edit-entry-invalid',
+		ownerKind: owner,
+		message: `copy.base: '${request.source}' reaches '${mint}', which enrich minted upstream, and the grammar no longer has it as upstream has it`,
+		details: { kind: owner, source: request.source, mint }
+	});
+	return undefined;
+}
+
+function changedUpstreamMint(context: WireContext, body: RuntimeRule): string | undefined {
+	const seen = new Set<string>();
+	const pending = [...symbolNames(body)];
+	for (let name = pending.pop(); name !== undefined; name = pending.pop()) {
+		if (seen.has(name) || !context.upstreamMints.has(name)) continue;
+		seen.add(name);
+		const upstream = context.upstreamRuleBodies[name];
+		const live = sourceBodyOf(context, name);
+		if (upstream === undefined || live === undefined || !rulesEqual(live, upstream)) return name;
+		pending.push(...symbolNames(upstream));
+	}
+	return undefined;
 }
 
 function copyPartOf(body: RuntimeRule, request: WireCopyRequest, owner: string): RuntimeRule | undefined {
@@ -867,6 +897,7 @@ export function withWireContext<T>(
 		automaticVariants: seedAutomaticVariants(base),
 		baseRuleBodies: baseRuleBodiesOf(base as BaseArg | undefined),
 		upstreamRuleBodies: baseRuleBodiesOf(base as BaseArg | undefined),
+		upstreamMints: getEnrichMints(base),
 		textTokens: getEnrichTextTokens(base),
 		symbols: baseSymbolSourceOf(base as BaseArg | undefined),
 		baseSupertypeNames: baseSupertypeNamesOf(base as BaseArg | undefined),
@@ -1118,7 +1149,8 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		editedMints: new Set(),
 		automaticVariants: seedAutomaticVariants(base),
 		baseRuleBodies: baseRuleBodiesOf(baseArg),
-		upstreamRuleBodies: baseRuleBodiesOf((layer?.enrichedUpstream ?? baseArg) as BaseArg | undefined),
+		upstreamRuleBodies: layer?.enrichedUpstream?.ruleBodies ?? baseRuleBodiesOf(baseArg),
+		upstreamMints: layer?.enrichedUpstream?.mints ?? getEnrichMints(base),
 		textTokens: getEnrichTextTokens(base),
 		symbols: baseSymbolSourceOf(baseArg),
 		baseSupertypeNames: baseSupertypeNamesOf(baseArg),

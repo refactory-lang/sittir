@@ -1,6 +1,14 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
 import { unverifiedRuleNames } from '../../compiler/diagnostics/rule-causes.ts';
+import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
+import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
+import { evaluate } from '../evaluate.ts';
+import { GRAMMAR_ENTRY } from '../../grammars.ts';
 
 const RULES = "src: ($) => seq('(', $.word, ')'), owner: ($) => seq('a', $.word), other: ($) => seq('b', $.word)";
 
@@ -83,6 +91,24 @@ describe('the enriched upstream is taken before any redefinition and with no edi
 		expect(raw.rules._tok_cp).toMatchObject(letters);
 	}, 60_000);
 
+	it('refuses copy.base whose body reaches a rule enrich minted upstream that the redefinition dropped', async () => {
+		const rules = `${RULES}, tok: () => token(choice('a', /[0-9]+/))`;
+		const raw = await evaluateTempGrammar({ extras: '', rules }, "rules: { tok: reauthored('alias-shape', () => token('a')) }", { bindings: "rules: { cp: ($) => copy.base('tok') }" });
+		expect(raw.layerDiagnostics ?? []).toContainEqual(
+			expect.objectContaining({ code: 'edit-entry-invalid', ownerKind: 'cp', details: expect.objectContaining({ kind: 'cp', source: 'tok', mint: expect.stringMatching(/^tok_arm[12]$/) }) })
+		);
+		expect(raw.rules._tok_cp).toBeUndefined();
+	}, 60_000);
+
+	it('copies a body reaching rules enrich minted upstream when the grammar keeps them as upstream has them', async () => {
+		const rules = `${RULES}, tok: () => token(choice('a', /[0-9]+/))`;
+		const raw = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: "rules: { cp: ($) => copy.base('tok') }" });
+		expect((raw.layerDiagnostics ?? []).filter((d) => d.code === 'edit-entry-invalid')).toEqual([]);
+		expect(raw.rules._tok_cp).toMatchObject({ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'tok_arm1' }, { type: 'SYMBOL', name: 'tok_arm2' }] });
+		expect(raw.rules.tok_arm1).toBeDefined();
+		expect(raw.rules.tok_arm2).toBeDefined();
+	}, 60_000);
+
 	it('records the upstream token as the enriched stage, not its redefinition, which stays counted', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: TOKEN_RULES }, redefined);
 		expect(raw.stages?.enriched.grammar.rules.tok).toMatchObject(letters);
@@ -92,6 +118,31 @@ describe('the enriched upstream is taken before any redefinition and with no edi
 	it('gives copy.base in a later layer the upstream body when the first layer only declares groups', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: "src: ($) => seq('a', 'b')" }, "groups: { pair: ($) => seq('a', 'b') }", { bindings: "rules: { cp: ($) => copy.base('src') }" });
 		expect(raw.rules._src_cp).toMatchObject({ type: 'SEQ', members: [{ type: 'STRING', value: 'a' }, { type: 'STRING', value: 'b' }] });
+	}, 60_000);
+
+	it('gives copy.base in a later layer the references an earlier layer renamed, under their new names', async () => {
+		const dir = mkdtempSync(join(tmpdir(), 'sittir-copy-base-rename-'));
+		const dsl = (file: string) => JSON.stringify(resolve(__dirname, '..', file));
+		try {
+			const base = join(dir, 'base.js');
+			writeFileSync(base, `module.exports = grammar({ name: 'demo', extras: () => [], rules: { source: ($) => repeat($.src), ${RULES}, word: ($) => seq('w', /[a-z]+/) } });\n`);
+			writeSittirGrammarPackage(dir, base, 'demo', '', EMPTY_CONFLICT_RESOLUTIONS);
+			writeFileSync(
+				join(dir, 'renamed.ts'),
+				`import first from './${GRAMMAR_ENTRY}';\nimport { enrich, wire } from ${dsl('index.ts')};\nimport { rename } from ${dsl('dsl-authoring.ts')};\nexport default grammar(enrich(first), wire({ edits: { word: { '.': rename('identifier') } } }));\n`
+			);
+			writeFileSync(
+				join(dir, 'copied.ts'),
+				`import renamed from './renamed.ts';\nimport { enrich, wire, copy } from ${dsl('index.ts')};\nexport default grammar(enrich(renamed), wire({ rules: { cp: ($) => copy.base('src') } }));\n`
+			);
+			const raw = await evaluate(join(dir, 'copied.ts'), NO_FILE_TYPES);
+			expect(raw.rules._src_cp).toMatchObject({
+				type: 'SEQ',
+				members: [{ type: 'STRING', value: '(' }, { type: 'FIELD', name: 'word', content: { type: 'SYMBOL', name: 'identifier' } }, { type: 'STRING', value: ')' }]
+			});
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
 	}, 60_000);
 
 	it('gives copy.base in a later layer none of the edits an earlier layer made', async () => {
