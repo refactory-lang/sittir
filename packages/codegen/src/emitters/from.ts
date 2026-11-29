@@ -1314,8 +1314,7 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('');
 	lines.push('function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {');
 	lines.push('  if (typeof v !== "object" || v === null || Array.isArray(v) || isNodeValue(v) || !("$type" in v)) return undefined;');
-	lines.push('  const { $type, ...rest } = v as Record<string, unknown>;');
-	lines.push('  return { tag: $type, rest };');
+	lines.push('  return { tag: (v as Record<string, unknown>)["$type"], rest: _withoutKeys(v, ["$type"]) };');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _defined(options: object): Record<string, unknown> {');
@@ -1331,7 +1330,7 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  return found;');
 	lines.push('}');
 	lines.push('');
-	lines.push('function _withoutOptions(rest: object, keys: readonly string[]): _LooseFieldInput {');
+	lines.push('function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {');
 	lines.push('  const hidden = (key: string | symbol): boolean => typeof key === "string" && keys.includes(key);');
 	lines.push('  return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {');
 	lines.push('    get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),');
@@ -1355,7 +1354,7 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('    if (v !== undefined) own[k] = v;');
 	lines.push('  }');
 	lines.push('  if (Object.keys(own).length === 0) return { slots: rest, given: explicit };');
-	lines.push('  return { slots: _withoutOptions(rest, keys), given: { ...own, ...explicit } };');
+	lines.push('  return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {');

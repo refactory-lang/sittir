@@ -321,8 +321,7 @@ function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object):
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	const { $type, ...rest } = v as Record<string, unknown>;
-	return { tag: $type, rest };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
 }
 
 function _defined(options: object): Record<string, unknown> {
@@ -338,7 +337,7 @@ function _optionsOf(options: object, keys: readonly string[]): Record<string, un
 	return found;
 }
 
-function _withoutOptions(rest: object, keys: readonly string[]): _LooseFieldInput {
+function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
 	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
 	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
 		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
@@ -367,7 +366,7 @@ function _splitOptions(
 		if (v !== undefined) own[k] = v;
 	}
 	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	return { slots: _withoutOptions(rest, keys), given: { ...own, ...explicit } };
+	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
 }
 
 function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {

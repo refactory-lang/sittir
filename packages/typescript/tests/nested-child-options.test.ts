@@ -113,6 +113,19 @@ describe.each(['object', 'arena'] as const)('an option split keeps the slots the
 		expect(parameter.constraint().type()).toBeDefined();
 	});
 
+	it('builds a tagged constraint whose type is inherited and whose operator is its own', async () => {
+		const ts = await engine;
+		const constraint = Object.assign(Object.create({ type: ts.kinds.TypeIdentifier }), {
+			$type: ts.kinds.Constraint,
+			operator: ts.kinds.Colon
+		});
+		const parameter = ts.build.typeParameter({ name: ts.kinds.TypeIdentifier, constraint } as never) as unknown as {
+			constraint(): { operator(): unknown; type(): unknown };
+		};
+		expect(parameter.constraint().operator()).toBe(ts.kinds.Colon);
+		expect(parameter.constraint().type()).toBeDefined();
+	});
+
 	it('reads a getter slot against the config it was written on', async () => {
 		const ts = await engine;
 		const colon = ts.kinds.Colon;
