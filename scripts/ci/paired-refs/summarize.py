@@ -5,7 +5,8 @@
 # The versions are base, master, feature and each candidate in object storage
 # and, when they ran, <tree>-arena (that tree in arena storage). A candidate
 # is compared with base and with feature in the same storage, and the headline
-# pairs compare arena with arena; a cross-storage pair is labelled. Every
+# pairs compare arena with arena; a cross-storage pair is labelled. master/base
+# and master-arena/base-arena are each storage's null pair, held to no bar. Every
 # ratio is the median of the per-round ratios of process medians, with a
 # seeded bootstrap 95% range of that median, beside the earlier summary's
 # feature/master. Pipeline ratios against base above <bar> (default 1.10) are
@@ -48,10 +49,11 @@ TREES = ['base', 'master', 'feature'] + CANDIDATES
 VERSIONS = [v for t in TREES for v in [t, t + '-arena'] if any(r['version'] == v for r in receipts)]
 treeOf = lambda v: v.removesuffix('-arena')
 storageOf = lambda v: 'arena' if v.endswith('-arena') else 'object'
-LIKE_FOR_LIKE = [('feature', 'base'), ('feature-arena', 'base-arena'), ('master', 'base'), ('feature', 'master')] + [p for c in CANDIDATES for p in [(c, 'base'), (c + '-arena', 'base-arena'), (c, 'feature'), (c + '-arena', 'feature-arena')]]
+NULL_PAIRS = [('master', 'base'), ('master-arena', 'base-arena')]
+LIKE_FOR_LIKE = [('feature', 'base'), ('feature-arena', 'base-arena')] + NULL_PAIRS + [('feature', 'master')] + [p for c in CANDIDATES for p in [(c, 'base'), (c + '-arena', 'base-arena'), (c, 'feature'), (c + '-arena', 'feature-arena')]]
 CROSS_STORAGE = [('feature-arena', 'base'), ('feature-arena', 'master')] + [(c + '-arena', 'base') for c in CANDIDATES]
 PAIRS = [(a, b) for a, b in LIKE_FOR_LIKE + CROSS_STORAGE if a in VERSIONS and b in VERSIONS]
-AGAINST_BASE = [(a, b) for a, b in PAIRS if b in ('base', 'base-arena') and a != 'master' and storageOf(a) == storageOf(b)]
+AGAINST_BASE = [(a, b) for a, b in PAIRS if b in ('base', 'base-arena') and (a, b) not in NULL_PAIRS and storageOf(a) == storageOf(b)]
 GRAMMARS = ['python', 'rust', 'typescript', 'regex', 'scm']
 ROUNDS = 5
 assert IDENTITY in TREES, f"identity {IDENTITY} is none of {', '.join(TREES)}"
@@ -99,7 +101,7 @@ def entryHashes(g, x):
 def entryOf(key):
     g, at, name, what = key
     if g == 'long list':
-        return f'{at} parsed items'
+        return f'{at} parsed items' + ('' if name == 'edited' else f', {name}')
     return f'{at} function roots, {name}' if g == 'construction' else f'#{at} {name}'
 
 
@@ -156,24 +158,30 @@ for n in [2000, 8000]:
                 hashes[v][r][('construction', n, name, '')] = held
         med = {v: {ph: [median(phase(s, ph) for s in x) for x in data[v]] for ph in CONSTRUCTION_PHASES} for v in VERSIONS}
         construction.append({'functionRoots': n, 'reusedName': reuse, 'manyNames': many, 'commented': commented, 'ms': {v: {ph: median(xs) for ph, xs in med[v].items()} for v in VERSIONS}, 'pairs': pairs(med)})
-listRounds = {v: [read(f'timing-rust-{v}-{r}.json')['longList'] for r in range(ROUNDS)] for v in VERSIONS}
-listItems = listRounds[VERSIONS[0]][0][0]['items']
-for v, xs in listRounds.items():
-    for r, x in enumerate(xs):
-        held = sorted({s['renderSha256'] for s in x})
-        if len(held) != 1:
-            mismatches.append(f'long list {listItems} {v} round {r}: its samples render apart')
-        hashes[v][r][('long list', listItems, 'edited', '')] = held
-listMed = {v: {ph: [median(phase(s, ph) for s in x) for x in listRounds[v]] for ph in LONG_LIST_PHASES} for v in VERSIONS}
-longList = {'items': listItems, 'ms': {v: {ph: median(xs) for ph, xs in listMed[v].items()} for v in VERSIONS},
-            'pairs': {f'{a}/{b}': {ph: ratio(listMed[a][ph], listMed[b][ph]) for ph in LONG_LIST_PHASES if ph != 'releaseMs'} for a, b in LONG_LIST_PAIRS}}
+def listOf(worker, edited):
+    rounds = {v: [read(f'{worker}-rust-{v}-{r}.json')['longList'] for r in range(ROUNDS)] for v in VERSIONS}
+    items = rounds[VERSIONS[0]][0][0]['items']
+    for v, xs in rounds.items():
+        for r, x in enumerate(xs):
+            held = sorted({s['renderSha256'] for s in x})
+            if len(held) != 1:
+                mismatches.append(f"long list {items} {'' if edited == 'edited' else edited + ' '}{v} round {r}: its samples render apart")
+            hashes[v][r][('long list', items, edited, '')] = held
+    med = {v: {ph: [median(phase(s, ph) for s in x) for x in rounds[v]] for ph in LONG_LIST_PHASES} for v in VERSIONS}
+    return {'items': items, 'ms': {v: {ph: median(xs) for ph, xs in med[v].items()} for v in VERSIONS},
+            'pairs': {f'{a}/{b}': {ph: ratio(med[a][ph], med[b][ph]) for ph in LONG_LIST_PHASES if ph != 'releaseMs'} for a, b in LONG_LIST_PAIRS}}
+
+
+longList = listOf('timing', 'edited')
+longListAlone = listOf('list', 'edited in its own process')
+listItems = longList['items']
 memory = {}
 for v in VERSIONS:
     ds = [read(f'memory-rust-{v}-{r}.json') for r in range(3)]
     profiles.update(d['buildProfile'] for d in ds)
     memory[v] = {'medianDeltaHeapPlusExternalBytes': median(d['samples'][0]['delta']['heapUsed'] + d['samples'][0]['delta']['external'] for d in ds),
                  'medianDeltaBytes': {k: median(d['samples'][0]['delta'][k] for d in ds) for k in ['heapUsed', 'external', 'arrayBuffers', 'rss']},
-                 'builtMemory': [d.get('builtMemory') for d in ds]}
+                 'arenaMemory': [d.get('arenaMemory') for d in ds]}
 apartFromRoundZero = [(v, r, sorted(k for k in held.keys() | hashes[v][0].keys() if held.get(k) != hashes[v][0].get(k))) for v in VERSIONS for r, held in enumerate(hashes[v]) if r > 0]
 mismatches += apartLines([x for x in apartFromRoundZero if x[2]], lambda v: 'its round 0')
 identity, base = hashes[IDENTITY][0], hashes['base'][0]
@@ -197,7 +205,7 @@ result = {'refs': refs, 'versions': {v: {'tree': treeOf(v), 'nodeStorage': stora
           'buildProfiles': sorted(profiles), 'processes': len(receipts), 'meanLoad1': statistics.mean(load), 'maxLoad1': max(load), 'machine': machine, 'runner': runner,
           'trees': {t: {'commit': x['commit'], 'workingTreeDiffSha256': x['workingTreeDiffSha256'], 'sections': {k: {'files': s['files'], 'sha256': s['sha256']} for k, s in x['sections'].items()}} for t, x in trees.items()},
           'buildPath': {'path': refs.get('buildPath'), 'trees': {t: json.loads((out / f'build-path-{t}.json').read_text()) for t in TREES}},
-          'corpus': corpus, 'construction': construction, 'longList': longList, 'memory': memory}
+          'corpus': corpus, 'construction': construction, 'longList': longList, 'longListAlone': longListAlone, 'memory': memory}
 (out / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
 
 old = {r['grammar']: r['timings'] for r in earlier['corpus']}
@@ -240,13 +248,14 @@ for row in construction:
     for ph in CONSTRUCTION_PHASES:
         lines.append(f"| {row['functionRoots']} | {NAMING[row['reusedName'], row['manyNames'], row['commented']]} | {NAMES.get(ph, ph[:-2])} | {earlierCell(o, ph)} | {ratios(ph, row)} | {ms(ph, row)} |")
 listHeads = ' | '.join(f'{a}/{b}' + (' (cross-storage)' if storageOf(a) != storageOf(b) else '') for a, b in LONG_LIST_PAIRS)
-lines += ['', f'### Rust parsed long list ({listItems} items, edited to hold them and one more, then rendered)', '',
-          f'| phase | {listHeads} | {msHeads} |',
-          '|' + '---|' * (1 + len(LONG_LIST_PAIRS) + len(VERSIONS))]
-for ph in LONG_LIST_PHASES:
-    listCells = ' | '.join(cell(f'{a}/{b}', ph, longList) for a, b in LONG_LIST_PAIRS)
-    listMs = ' | '.join(f"{longList['ms'][v][ph]:.3f}" for v in VERSIONS)
-    lines.append(f"| {NAMES.get(ph, ph[:-2])} | {listCells} | {listMs} |")
+for title, rows in [('after the construction batches, in their process', longList), ('alone in its own process', longListAlone)]:
+    lines += ['', f'### Rust parsed long list ({listItems} items, edited to hold them and one more, then rendered), {title}', '',
+              f'| phase | {listHeads} | {msHeads} |',
+              '|' + '---|' * (1 + len(LONG_LIST_PAIRS) + len(VERSIONS))]
+    for ph in LONG_LIST_PHASES:
+        listCells = ' | '.join(cell(f'{a}/{b}', ph, rows) for a, b in LONG_LIST_PAIRS)
+        listMs = ' | '.join(f"{rows['ms'][v][ph]:.3f}" for v in VERSIONS)
+        lines.append(f"| {NAMES.get(ph, ph[:-2])} | {listCells} | {listMs} |")
 lines += ['', '### Retained memory (32,000 function roots, forced GC)', '','| version | heap + external MiB | rss MiB | 10-29 heap + external MiB |', '|---|---|---|---|']
 for v in VERSIONS:
     before = earlier['memory'].get(v)

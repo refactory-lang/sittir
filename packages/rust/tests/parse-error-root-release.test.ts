@@ -8,7 +8,7 @@ interface ArenaEngine extends Disposable {
 	render(node: object): { toString(): string };
 	release(node: object): void;
 	isErrorNode(value: unknown): boolean;
-	readonly diagnostics: { builtMemory(): { chunks: number; counts: number; live: number } };
+	readonly diagnostics: { arenaMemory(): { chunks: number; counts: number; live: number } };
 }
 
 const grammars = { rust, regex };
@@ -23,9 +23,9 @@ describe.each([
 		using engine = await opened(grammar);
 		const root = engine.parse(source);
 		expect(engine.isErrorNode(root)).toBe(true);
-		expect(engine.diagnostics.builtMemory()?.chunks).toBeGreaterThan(0);
+		expect(engine.diagnostics.arenaMemory()?.chunks).toBeGreaterThan(0);
 		engine.release(root);
-		expect(engine.diagnostics.builtMemory()).toEqual(released);
+		expect(engine.diagnostics.arenaMemory()).toEqual(released);
 	});
 
 	it('through its dispose', async () => {
@@ -34,7 +34,7 @@ describe.each([
 			using root = engine.parse(source) as unknown as Disposable;
 			expect(root).toBeDefined();
 		}
-		expect(engine.diagnostics.builtMemory()).toEqual(released);
+		expect(engine.diagnostics.arenaMemory()).toEqual(released);
 	});
 
 	it('once, however often it is released', async () => {
@@ -43,7 +43,7 @@ describe.each([
 		engine.release(root);
 		engine.release(root);
 		(root as Disposable)[Symbol.dispose]();
-		expect(engine.diagnostics.builtMemory()).toEqual(released);
+		expect(engine.diagnostics.arenaMemory()).toEqual(released);
 	});
 
 	it('leaving a later parse live when an earlier root is released again', async () => {
@@ -54,7 +54,7 @@ describe.each([
 		engine.release(first);
 		expect(String(engine.render(second))).toBe(source);
 		engine.release(second);
-		expect(engine.diagnostics.builtMemory()).toEqual(released);
+		expect(engine.diagnostics.arenaMemory()).toEqual(released);
 	});
 
 	it('and renders its source until then', async () => {
@@ -62,6 +62,6 @@ describe.each([
 		const root = engine.parse(source);
 		expect(String(engine.render(root))).toBe(source);
 		engine.release(root);
-		expect(engine.diagnostics.builtMemory()).toEqual(released);
+		expect(engine.diagnostics.arenaMemory()).toEqual(released);
 	});
 });

@@ -8,7 +8,7 @@ const text = '{\n    x();\n}';
 
 type Block = { statements(): readonly unknown[]; readonly $with: { statements(...items: unknown[]): Block } };
 
-const live = (engine: Engine): number => engine.diagnostics.builtMemory?.()?.live ?? 0;
+const live = (engine: Engine): number => engine.diagnostics.arenaMemory?.()?.live ?? 0;
 const blockOf = (engine: Engine): Block => (engine.parse(source).statements()[0] as unknown as { body(): Block }).body();
 const rebuilt = (block: Block): Block => block.$with.statements(...block.statements());
 const rendered = (engine: Engine, node: unknown): string => engine.render(node as never).toString();
@@ -201,7 +201,7 @@ describe('a commit scope under record construction', () => {
 	it('closes over a node released inside it whose chunk then freed', async () => {
 		using engine = (await createEngine(rust)) as never as Engine;
 		const { build } = engine;
-		const chunks = (): number => engine.diagnostics.builtMemory!()!.chunks;
+		const chunks = (): number => engine.diagnostics.arenaMemory!()!.chunks;
 		const operand = () => build.binaryExpression({ left: build.identifier('a'), operator: '+', right: build.identifier('b') });
 		const before = live(engine);
 		{

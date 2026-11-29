@@ -31,7 +31,7 @@ import {
 	heldItems,
 	ownerView,
 	listOption,
-	refuseReadStub,
+	refuseParsedStub,
 	hydrateStored,
 	holdBuiltItems,
 	storedElements,
@@ -254,7 +254,7 @@ export function buildSimpleStatements(...args: unknown[]) {
 function _buildSimpleStatements(value: Admit<T.SimpleStatementsElements>): T.SimpleStatements.Bound {
 	const _statements = hydrateStored(value);
 	const listView = ownerView(_statements, '_item');
-	if (listView.length === undefined) refuseReadStub('_statements');
+	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_simple_statements', { statements: _statements });
 	const node = {
@@ -369,7 +369,7 @@ export function buildImportStatement(...args: unknown[]) {
 function _buildImportStatement(value: Admit<T.Names>): T.ImportStatement.Bound {
 	const _names = hydrateStored(value);
 	const listView = ownerView(_names, '_name');
-	if (listView.length === undefined) refuseReadStub('_names');
+	if (listView.length === undefined) refuseParsedStub('_names');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_statement', { names: _names });
 	const node = {
@@ -2483,7 +2483,7 @@ export function buildParameters(...args: unknown[]) {
 function _buildParameters(value?: Admit<T.ParametersElements>): T.Parameters.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters', { elements: _elements });
 	const node = {
@@ -2619,7 +2619,7 @@ export function buildLambdaParameters(...args: unknown[]) {
 function _buildLambdaParameters(value: Admit<T.ParametersElements>): T.LambdaParameters.Bound {
 	const _parameters_elements = hydrateStored(value);
 	const listView = ownerView(_parameters_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_parameters_elements');
+	if (listView.length === undefined) refuseParsedStub('_parameters_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lambda_parameters', { parametersElements: _parameters_elements });
 	const node = {
@@ -3239,7 +3239,7 @@ export function buildTypeParameter(...args: unknown[]) {
 function _buildTypeParameter(value: Admit<T.Types>): T.TypeParameter.Bound {
 	const _types = hydrateStored(value);
 	const listView = ownerView(_types, '_item');
-	if (listView.length === undefined) refuseReadStub('_types');
+	if (listView.length === undefined) refuseParsedStub('_types');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameter', { types: _types });
 	const node = {
@@ -3422,7 +3422,7 @@ export function buildArgumentList(...args: unknown[]) {
 function _buildArgumentList(value?: Admit<T.ArgumentListElements>): T.ArgumentList.Bound {
 	const _arguments = hydrateStored(value);
 	const listView = ownerView(_arguments, '_item');
-	if (listView.length === undefined) refuseReadStub('_arguments');
+	if (listView.length === undefined) refuseParsedStub('_arguments');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list', { arguments: _arguments });
 	const node = {
@@ -4200,7 +4200,7 @@ export function buildDictPattern(...args: unknown[]) {
 function _buildDictPattern(value?: Admit<T.DictPatternElements>): T.DictPattern.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dict_pattern', { elements: _elements });
 	const node = {
@@ -4878,7 +4878,7 @@ export function buildTuplePattern(...args: unknown[]) {
 function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePattern.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern', { elements: _elements });
 	const node = {
@@ -5013,7 +5013,7 @@ export function buildListPattern(...args: unknown[]) {
 function _buildListPattern(value?: Admit<T.Patterns>): T.ListPattern.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern', { elements: _elements });
 	const node = {
@@ -7022,7 +7022,7 @@ export function buildList(...args: unknown[]) {
 function _buildList(value?: Admit<T.CollectionElements>): T.List.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list', { elements: _elements });
 	const node = {
@@ -7156,7 +7156,7 @@ export function buildSet(...args: unknown[]) {
 function _buildSet(value: Admit<T.CollectionElements>): T.Set.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'set', { elements: _elements });
 	const node = {
@@ -7289,7 +7289,7 @@ export function buildTuple(...args: unknown[]) {
 function _buildTuple(value?: Admit<T.TupleElements>): T.Tuple.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple', { elements: _elements });
 	const node = {
@@ -7424,7 +7424,7 @@ export function buildDictionary(...args: unknown[]) {
 function _buildDictionary(value?: Admit<T.DictionaryElements>): T.Dictionary.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary', { elements: _elements });
 	const node = {
@@ -9946,7 +9946,7 @@ export function buildTypeParams(...args: unknown[]) {
 function _buildTypeParams(value: Admit<T.TypeParamsItems>): T.TypeParams.Bound {
 	const _items = hydrateStored(value);
 	const listView = ownerView(_items, '_item');
-	if (listView.length === undefined) refuseReadStub('_items');
+	if (listView.length === undefined) refuseParsedStub('_items');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_params', { items: _items });
 	const node = {
@@ -10647,7 +10647,7 @@ export function buildCaseTuplePattern(...args: unknown[]) {
 function _buildCaseTuplePattern(value?: Admit<T.ListPatternCasePatterns>): T.CaseTuplePattern.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'case_tuple_pattern', { elements: _elements });
 	const node = {
@@ -10785,7 +10785,7 @@ export function buildCaseListPattern(...args: unknown[]) {
 function _buildCaseListPattern(value?: Admit<T.ListPatternCasePatterns>): T.CaseListPattern.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'case_list_pattern', { elements: _elements });
 	const node = {
@@ -11260,7 +11260,7 @@ export function buildPrintStatementPlain(...args: unknown[]) {
 function _buildPrintStatementPlain(value: Admit<T.PrintArguments>): T.PrintStatementPlain.Bound {
 	const _arguments = hydrateStored(value);
 	const listView = ownerView(_arguments, '_item');
-	if (listView.length === undefined) refuseReadStub('_arguments');
+	if (listView.length === undefined) refuseParsedStub('_arguments');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_statement_plain', { arguments: _arguments });
 	const node = {
@@ -13175,7 +13175,7 @@ export function buildParenthesizedImportList(...args: unknown[]) {
 function _buildParenthesizedImportList(value: Admit<T.ImportList>): T.ParenthesizedImportList.Bound {
 	const _import_list = hydrateStored(value);
 	const listView = ownerView(_import_list, '_name');
-	if (listView.length === undefined) refuseReadStub('_import_list');
+	if (listView.length === undefined) refuseParsedStub('_import_list');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parenthesized_import_list', { importList: _import_list });
 	const node = {
@@ -13857,7 +13857,7 @@ export function buildWithClauseParen(...args: unknown[]) {
 function _buildWithClauseParen(value: Admit<T.WithClauseWithItems>): T.WithClauseParen.Bound {
 	const _items = hydrateStored(value);
 	const listView = ownerView(_items, '_item');
-	if (listView.length === undefined) refuseReadStub('_items');
+	if (listView.length === undefined) refuseParsedStub('_items');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_paren', { items: _items });
 	const node = {
@@ -13999,7 +13999,7 @@ function _buildSuiteInline(value: Admit<T.SimpleStatementsElements | Admit<T.Sim
 		)
 	);
 	const listView = ownerView(_statements, '_item');
-	if (listView.length === undefined) refuseReadStub('_statements');
+	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'suite_inline', { statements: _statements });
 	const node = {

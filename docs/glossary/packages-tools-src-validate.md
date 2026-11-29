@@ -1333,7 +1333,7 @@ The copy is a tool-internal render input, never builder input. It keeps its node
 
 ### `packages/tools/src/validate/common.ts::materializeValue`
 
-One value of `materialize`. An array maps entry by entry, and anything without a numeric `$type` passes through. A node keeps its non-`_` data keys: `$text` as `nodeText` gives it, and `$_layout` with its trivia entries materialized too. It drops its methods and the `_` keys its kind's model slots name, keeping as data a stored member the model has no slot for, and its slot values come from `slotValuesOf` instead, each through `slotValue`: materialized whole by default, or as `materializeShallow` maps them. The copy keeps where the node sits (`carryPlace`), its source stamp (`carrySourceStamp`) and its read (`carryRead`).
+One value of `materialize`. An array maps entry by entry, and anything without a numeric `$type` passes through. A node keeps its non-`_` data keys: `$text` as `nodeText` gives it, and `$_layout` with its trivia entries materialized too. It drops its methods and the `_` keys its kind's model slots name, keeping as data a stored member the model has no slot for, and its slot values come from `slotValuesOf` instead, each through `slotValue`: materialized whole by default, or as `materializeShallow` maps them. The copy keeps where the node sits (`carryPlace`), its source stamp (`carrySourceStamp`) and its read (`carryParsed`).
 
 ### `packages/tools/src/validate/common.ts::wrappedNodesOfKind`
 
@@ -1413,7 +1413,7 @@ Reads, for a parsed node, the work its tree's layout reads have done so far: the
 
 ### `packages/tools/src/validate/stored-layout.ts::storedLayoutOf`
 
-How much of its layout the source stores apart from its read-time options, in the storage named (the validation lane's by default): an object tree answers through `storedLayout`, an arena read from its records through `readStoredLayout`. The count is the list slots that store a layout.
+How much of its layout the source stores apart from its read-time options, in the storage named (the validation lane's by default): an object tree answers through `storedLayout`, an arena read from its records through `arenaStoredLayout`. The count is the list slots that store a layout.
 
 ### `packages/tools/src/validate/stored-layout.ts::runStoredLayout`
 
@@ -1433,7 +1433,7 @@ What `runStoredLayout` returns for a grammar's corpus: `stored`, the layout ever
 
 ### `packages/tools/src/validate/stored-layout.ts::withFreshEngine`
 
-Runs one diagnostic call on a new native engine of a grammar's addon and disposes the engine after, whatever the call does. A read that leaves records in the engine's arena (`backerParity`, `readStoredLayout`) goes through it, so the records of one source never outlive its call.
+Runs one diagnostic call on a new native engine of a grammar's addon and disposes the engine after, whatever the call does. A read that leaves records in the engine's arena (`backerParity`, `arenaStoredLayout`) goes through it, so the records of one source never outlive its call.
 
 ### `packages/tools/src/validate/grammar-diagnostics-file.ts::readGrammarDiagnostics`
 

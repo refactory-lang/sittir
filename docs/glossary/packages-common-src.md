@@ -409,7 +409,7 @@ Creates a grammar's native engine with object or arena reads. Its diagnostic par
 
 
 
-Renders through the calling engine's native instance, so that engine supplies render defaults for object nodes and record views alike. A view of a built record (`builtArenaOf`) renders from its arena's chunks, which the render handle borrows for one native call each time it renders (`renderBuilt`); the arena holds every parsed tree its records link. A view read from a parsed tree supplies its tree and record address; its tree reader owns storage access and carries no render callback. Either renders as a render root whose edges have no neighbour (`rootEdges`). Deferred render handles retain the input node, keeping every source tree it names alive until the render finishes.
+Renders through the calling engine's native instance, so that engine supplies render defaults for object nodes and record views alike. A view of a built record (`handleArenaOf`) renders from its arena's chunks, which the render handle borrows for one native call each time it renders (`arenaRender`); the arena holds every parsed tree its records link. A view read from a parsed tree supplies its tree and record address; its tree reader owns storage access and carries no render callback. Either renders as a render root whose edges have no neighbour (`rootEdges`). Deferred render handles retain the input node, keeping every source tree it names alive until the render finishes.
 
 
 
@@ -423,7 +423,7 @@ The bitflag encoding of a separated list's optional flanks: the wire's `_delimit
 
 ### `packages/common/src/source.ts::Source`
 
-Where a node came from, the value of its source stamp as `sourceOf` reports it: `Ts` for a node read from a tree-sitter parse, `Sg` for the ast-grep read path, `Factory` for a node a builder made. It is stamped once, where the node is created: by the reader (`holdReadTree`), by the builders (`stampBuilt`), and onto a validator's copy made by string keys (`carrySourceStamp`). An edit keeps it (`$with` and `detachCoordinate` drop only coordinates), and so does a spread copy, so it records the node's origin, not whether it still holds a live tree handle. A node carries no `$source` member; `sourceOf` is the one read path. Rust's `enum Source` in sittir-core mirrors the values. The object `satisfies` a record of `HoldsSource`'s member type, so the type-level `0 | 1 | 2` union there stays the one declaration of the values.
+Where a node came from, the value of its source stamp as `sourceOf` reports it: `Ts` for a node read from a tree-sitter parse, `Sg` for the ast-grep read path, `Factory` for a node a builder made. It is stamped once, where the node is created: by the reader (`holdParsedTree`), by the builders (`stampBuilt`), and onto a validator's copy made by string keys (`carrySourceStamp`). An edit keeps it (`$with` and `detachCoordinate` drop only coordinates), and so does a spread copy, so it records the node's origin, not whether it still holds a live tree handle. A node carries no `$source` member; `sourceOf` is the one read path. Rust's `enum Source` in sittir-core mirrors the values. The object `satisfies` a record of `HoldsSource`'s member type, so the type-level `0 | 1 | 2` union there stays the one declaration of the values.
 
 ### `packages/common/src/utils.ts::isNode`
 
@@ -431,7 +431,7 @@ Whether a value is a sittir node, built or read: an object with a numeric `$type
 
 ### `packages/common/src/utils.ts::isParsedNode`
 
-A node a read produced (`isRead`). It holds before the read root is wrapped and after the node is edited, since both carry the read; its provenance (`sourceOf`) is `Source.Ts` or `Source.Sg`.
+A node a read produced (`isParsed`). It holds before the read root is wrapped and after the node is edited, since both carry the read; its provenance (`sourceOf`) is `Source.Ts` or `Source.Sg`.
 
 ### `packages/common/src/utils.ts::isFactoryNode`
 
@@ -465,7 +465,7 @@ The kind membership table a `'runtime'` engine's structure verifier reads, with 
 
 ### `packages/common/src/verify-structure.ts::verifyStructure`
 
-`verifyStructure(value, table, seen)` checks a built node against the facts its generated types prove: each kind's row in the language's structure table (`StructureRow`). Each node's row is checked by `checkRow`: a required slot holds a value (`Missing required slot '<slot>' on <kind>`), a non-empty list holds an item (`<label>: requires at least one element`, an absent list included), a `final` list ends with a node of its last kind (`checkFinal`), and a node-only slot holds no bare text, through `rejectBareText` so the message is the builder's, no non-node value (`rejectNonNode`), and no node of a kind the slot does not admit (`rejectForeignKind`). A `runtime` engine therefore refuses a node of a kind the slot does not admit, with the strict factory's message. Booleans, kind ids and texts go through `requireScalar`. It walks depth-first through every slot value that is an object or an array, so a node is checked wherever it sits. It checks the node it is given whatever wrote it, and below it only the nodes a builder wrote: those whose source stamp is `Source.Factory` (`sourceOf`), and those a `$with` rebuild returned (`isRebuilt`), since a rebuild of a read node writes its slots but keeps its read provenance, from whichever engine ran it. A coordinate or an untouched read node it holds is the reader's shape, checked when it was read. A built record's node is skipped too (`isBuiltNode`): its builder checked its values as it wrote them. A node joins `seen` after it and everything under it pass, so one engine's per-engine set walks each built node once, and a refused node is refused again on the next walk. An engine in `verifyStructure: 'runtime'` mode runs it on the result of each top-level build and rebuild; in the default mode nothing calls it, and the native decode refuses a malformed node at render.
+`verifyStructure(value, table, seen)` checks a built node against the facts its generated types prove: each kind's row in the language's structure table (`StructureRow`). Each node's row is checked by `checkRow`: a required slot holds a value (`Missing required slot '<slot>' on <kind>`), a non-empty list holds an item (`<label>: requires at least one element`, an absent list included), a `final` list ends with a node of its last kind (`checkFinal`), and a node-only slot holds no bare text, through `rejectBareText` so the message is the builder's, no non-node value (`rejectNonNode`), and no node of a kind the slot does not admit (`rejectForeignKind`). A `runtime` engine therefore refuses a node of a kind the slot does not admit, with the strict factory's message. Booleans, kind ids and texts go through `requireScalar`. It walks depth-first through every slot value that is an object or an array, so a node is checked wherever it sits. It checks the node it is given whatever wrote it, and below it only the nodes a builder wrote: those whose source stamp is `Source.Factory` (`sourceOf`), and those a `$with` rebuild returned (`isRebuilt`), since a rebuild of a read node writes its slots but keeps its read provenance, from whichever engine ran it. A coordinate or an untouched read node it holds is the reader's shape, checked when it was read. A node of an arena, built or parsed, is skipped too (`isArenaNode`): a built record's builder checked its values as it wrote them. A node joins `seen` after it and everything under it pass, so one engine's per-engine set walks each built node once, and a refused node is refused again on the next walk. An engine in `verifyStructure: 'runtime'` mode runs it on the result of each top-level build and rebuild; in the default mode nothing calls it, and the native decode refuses a malformed node at render.
 
 ### `packages/common/src/verify-structure.ts::checkInput`
 
@@ -597,19 +597,19 @@ What a parsed node's `$query` runs: the query facet its engine makes for it. It 
 
 ### `packages/common/src/utils.ts::rebuilt`
 
-What every `$with` setter runs its rebuild through. It runs the rebuild inside the node's own engine (or plainly, when the node has none), stamps the node the rebuild returns as rebuilt (`markRebuilt`), and hands it what it keeps of the source node: that a read produced it (`carryRead`), its source identity (`carryPlace`), through which the sides it does not hold are its source's (`sideOf`; the render fills them from the table through `$_layout.sides`), and the sides a write gave the source itself (`writtenSides`), written on the rebuilt node where its sides are held (`writeTrivia`), and the unit sides it holds, realigned to the new slots (`carryUnitSides`). It gives each fresh node the rebuild minted in a slot the source node held the same (`carryRebuiltSlots`). Inner comments can only travel to a node that is still empty: once the rebuild gives the node a child, a comment would sit beside it, so the call throws and names the kind. Inner layout alone (whitespace and depth members, which cross as bare kinds) spelled the inside of the empty node, so a node that gains a child takes an empty inner side in its place: `{\n}` takes its first statement as `{}` does. A rebuild inside an engine returns through the handle's `settle`, so a `'runtime'` engine checks the edited node's structure, read node or built.
+What every `$with` setter runs its rebuild through. It runs the rebuild inside the node's own engine (or plainly, when the node has none), stamps the node the rebuild returns as rebuilt (`markRebuilt`), and hands it what it keeps of the source node: that a read produced it (`carryParsed`), its source identity (`carryPlace`), through which the sides it does not hold are its source's (`sideOf`; the render fills them from the table through `$_layout.sides`), and the sides a write gave the source itself (`writtenSides`), written on the rebuilt node where its sides are held (`writeTrivia`), and the unit sides it holds, realigned to the new slots (`carryUnitSides`). It resolves the source's built record (`arenaRefOf`) and its source identity (`placeOf`) once each and hands them to the steps that take them; `sideEntries` resolves the identity once more for the reads of the source's sides. It gives each fresh node the rebuild minted in a slot the source node held the same (`carryRebuiltSlots`). Inner comments can only travel to a node that is still empty: once the rebuild gives the node a child, a comment would sit beside it, so the call throws and names the kind. Inner layout alone (whitespace and depth members, which cross as bare kinds) spelled the inside of the empty node, so a node that gains a child takes an empty inner side in its place: `{\n}` takes its first statement as `{}` does. A rebuild inside an engine returns through the handle's `settle`, so a `'runtime'` engine checks the edited node's structure, read node or built.
 
 ### `packages/common/src/utils.ts::triviaSide`
 
 `node.$trivia.leading(...)` and `.trailing(...)`: with items it replaces that side and returns the node; with none it returns the entries the side holds (`sideOf`). An item is a trivia node, a whitespace kind id, or text, which is a whitespace kind when spelled exactly so and a comment otherwise. It needs the node's engine for the grammar's trivia facts. A parsed node's side is its tree's trivia table's, so a read returns the comments and the stored line layout the table assigns it, and a write lands in the table (`triviaWriter`), where any route to the node reads it back and the render frames the node with it. A writer that keeps a side's entries reads them and writes them back with its addition.
 
-### `packages/common/src/node-data.ts::holdReadTree`
+### `packages/common/src/node-data.ts::holdParsedTree`
 
-`holdTree` for the objects a read returned, which is where read provenance starts (`carryReadTree` passes it from a record view to the child objects its cells hold): every object it visits also counts as read (`isRead`), and is stamped `Source.Ts` (`stampSource`), so it stays a node after an edit drops its tree token. The engine's read sites call it; a caller that re-holds a copy calls `holdTree`, so the copy holds the tree without counting as read. Provenance lives in a weak set rather than a member, because a spread copies members: a copy built with different trivia must not inherit a fact about the object it was copied from.
+`holdTree` for the objects a read returned, which is where read provenance starts (`carryParsedTree` passes it from a record view to the child objects its cells hold): every object it visits also counts as read (`isParsed`), and is stamped `Source.Ts` (`stampSource`), so it stays a node after an edit drops its tree token. The engine's read sites call it; a caller that re-holds a copy calls `holdTree`, so the copy holds the tree without counting as read. Provenance lives in a weak set rather than a member, because a spread copies members: a copy built with different trivia must not inherit a fact about the object it was copied from.
 
-### `packages/common/src/node-data.ts::carryRead`
+### `packages/common/src/node-data.ts::carryParsed`
 
-Carries read provenance from a read object to an object made from it that is the same node in another shape but holds no tree: a `$with` rebuild (`rebuilt`, `carryRebuiltSlots`), since an edit drops the tree token, and the validator's `materialize` copy, which is detached data and must not cross as a coordinate. An object that is itself read, and so holds the tree too, takes `carryReadTree` instead. Every other copy is not read.
+Carries read provenance from a read object to an object made from it that is the same node in another shape but holds no tree: a `$with` rebuild (`rebuilt`, `carryRebuiltSlots`), since an edit drops the tree token, and the validator's `materialize` copy, which is detached data and must not cross as a coordinate. An object that is itself read, and so holds the tree too, takes `carryParsedTree` instead. Every other copy is not read.
 
 ### `packages/common/src/node-data.ts::toDetachedNodeData`
 
@@ -638,7 +638,7 @@ Where a node sits in its source: a read node's own tree token, tree handle, end,
 
 ### `packages/common/src/utils.ts::carryRebuiltSlots`
 
-For each storage slot of a rebuilt node whose value the rebuild minted afresh, where the slot held a read node of the same kind before: the fresh node takes that the read produced the old one (`carryRead`) and its source identity (`carryPlace`). Only the kinds a rebuild constructs around existing nodes count (`TriviaFacts.rebuildWrappers`), and the list kinds (`TriviaFacts.listKinds`), which a list slot's `$with` rebuilds from its items: the fresh list stands for the list it replaces, so it takes that list's sides and its slots' stored layout (`$_layout.sides`). Where the old wrapper was built (a revived node's, with no source identity), the fresh one takes what it held instead: its stored trivia, and its unit sides realigned to the fresh slots (`carryUnitSides`), so a setter that rebuilds a revived list in place keeps the list's comments and its units'. A node the caller built and passed in, of another kind or already carrying source, is left as it is.
+For each storage slot of a rebuilt node whose value the rebuild minted afresh, where the slot held a read node of the same kind before: the fresh node takes that the read produced the old one (`carryParsed`) and its source identity (`carryPlace`). Only the kinds a rebuild constructs around existing nodes count (`TriviaFacts.rebuildWrappers`), and the list kinds (`TriviaFacts.listKinds`), which a list slot's `$with` rebuilds from its items: the fresh list stands for the list it replaces, so it takes that list's sides and its slots' stored layout (`$_layout.sides`). Where the old wrapper was built (a revived node's, with no source identity), the fresh one takes what it held instead: its stored trivia, and its unit sides realigned to the fresh slots (`carryUnitSides`), so a setter that rebuilds a revived list in place keeps the list's comments and its units'. A node the caller built and passed in, of another kind or already carrying source, is left as it is.
 
 ### `packages/common/src/utils.ts::NodeAddress`
 
@@ -712,7 +712,7 @@ A list option an owner reads from its list's stored `_<option>`, or the option's
 
 The separator a list writes between its items, as a grammar id: its live tree's for a parsed list (its slot's stored separator where its source's gaps differ from what the read-time options render, else the one those options render, which also answers a list with no gap to measure), else that of the list it was rebuilt from. Rebuilding a list with this separator reproduces its source's separators, since the stored separator is the majority of its gaps.
 
-### `packages/common/src/utils.ts::refuseReadStub`
+### `packages/common/src/utils.ts::refuseParsedStub`
 
 The refusal of a raw factory given a list owner's storage that is a read stub, a parsed list that cannot be counted without its tree. A factory has no tree, and `engine.build` already refuses a bare stub, so the build throws naming the stub rather than carrying a node whose `length` or items cannot be read. A built owner's `length` is always plain data, so it keeps its fast shape.
 
@@ -767,7 +767,7 @@ A trivia entry as a reader of trivia gets it: a coordinate entry read and wrappe
 
 ### `packages/common/src/utils.ts::hydratedEntries`
 
-A trivia side as its reader gets it, each entry through `hydrateTriviaEntry` on the tree whose table answered the side (`sideRead`). A written entry is stored as detached data, which the render reads; the reader gets it as its kind's node, the same surface a read entry has, so `toJSON` and every other reader meet one shape. A side a node holds as its own data, with no coordinate in it, is read back as the same array, its entries given the method `$text()` in place.
+A trivia side as its reader gets it, each entry through `hydrateTriviaEntry` on the tree whose table answered the side (`sideEntries`). A written entry is stored as detached data, which the render reads; the reader gets it as its kind's node, the same surface a read entry has, so `toJSON` and every other reader meet one shape. A side a node holds as its own data, with no coordinate in it, is read back as the same array, its entries given the method `$text()` in place.
 
 ### `packages/common/src/read.ts::INDEX_RANGE`
 
@@ -889,7 +889,7 @@ Whether a node stores nothing that owns sides in the slots `region` names, or in
 
 ### `packages/common/src/node-data.ts::sideOf`
 
-The entries of one side of a node, the one source of a node's sides for the `$trivia` surface, the crossing and the tools: the entries of `sideRead`, which decides per side where it lives. A parsed node's side is its live tree's trivia table's at its own index (`tableAt`): the entries a write gave it, else the ones the table assigns it. A built record's side is the one a write gave it in its arena's table (`tableAt`), an object node's the one it stores; either way, a node that holds none of that side has the side of the node it was rebuilt from (`placeOf`), while that tree lives. A table answers `undefined` for a side no write gave a built record, which is what lets it fall through. An alias envelope and its content are one parser node, and the envelope holds that node's sides: the content (`envelopeKindOf`) reads none from the table, so every reader meets a comment there once.
+The entries of one side of a node, the one source of a node's sides for the `$trivia` surface, the crossing and the tools: the entries of `sideEntries`, which decides per side where it lives. A parsed node's side is its live tree's trivia table's at its own index (`tableAt`): the entries a write gave it, else the ones the table assigns it. A built record's side is the one a write gave it in its arena's table (`tableAt`), an object node's the one it stores; either way, a node that holds none of that side has the side of the node it was rebuilt from (`placeOf`), while that tree lives. A table answers `undefined` for a side no write gave a built record, which is what lets it fall through. An alias envelope and its content are one parser node, and the envelope holds that node's sides: the content (`envelopeKindOf`) reads none from the table, so every reader meets a comment there once.
 
 ### `packages/common/src/node-data.ts::sidesOf`
 
@@ -897,7 +897,7 @@ Every non-empty side of a node (`sideOf`), as a `NodeTrivia`; `undefined` when i
 
 ### `packages/common/src/node-data.ts::tableAt`
 
-The trivia table that answers for a node: a parsed node's live tree's, at its own index, and a built record's arena's (`BuiltRecords`), at its record's address; `undefined` for an object node, a copy of a built node, and a node whose tree is gone. `tableOf` is the check a parsed node and a built node's source lookup share: a tree that reads and writes sides, and an index. A built record is found through the leaf module that names built nodes (`builtRefOf`), so this module never imports the arena.
+The trivia table that answers for a node: a parsed node's live tree's, at its own index, and a built record's arena's (`ArenaRecords`), at its record's address; `undefined` for an object node, a copy of a built node, and a node whose tree is gone. `tableOf` is the check a parsed node and a built node's source lookup share: a tree that reads and writes sides, and an index. A built record is found through the leaf module that names built nodes (`arenaRefOf`), so this module never imports the arena.
 
 ### `packages/common/src/node-data.ts::rootEdges`
 
@@ -927,9 +927,9 @@ The text a leaf holds, from either form a value takes: a node's `$text()` method
 
 Whether a value has a text member in either form, a node's `$text()` method or native data's `$text` string, decided by the member's type alone. It never calls the method: a node's text is made strictly on access, and a method backed by the tree's native `text(span)` would otherwise cost a native call and a string on every check. `isNode`, which every coercer runs, tests text presence here; code that needs the text itself reads it through `nodeText`.
 
-### `packages/common/src/node-data.ts::carryReadTree`
+### `packages/common/src/node-data.ts::carryParsedTree`
 
-`holdReadTree` for one object that a read of `from` produced. `to` gets `from`'s tree token (`carryTree`), its source stamp (`carrySourceStamp`) and its read provenance (`carryRead`), and is returned. A record view reads each child leaf and child record stub out of its holder's cells (`cellData`) instead of through the engine's read sites. This gives those objects the same three facts a read object holds, so a view of a child is a `Source.Ts` node on the arena wire just as a read node is on the object wire.
+`holdParsedTree` for one object that a read of `from` produced. `to` gets `from`'s tree token (`carryTree`), its source stamp (`carrySourceStamp`) and its read provenance (`carryParsed`), and is returned. A record view reads each child leaf and child record stub out of its holder's cells (`cellData`) instead of through the engine's read sites. This gives those objects the same three facts a read object holds, so a view of a child is a `Source.Ts` node on the arena wire just as a read node is on the object wire.
 
 ### `packages/common/src/node-data.ts::writtenSides`
 
@@ -937,9 +937,9 @@ The sides a write gave a node itself, which a rebuild of it carries (`rebuilt`):
 
 ### `packages/common/src/node-data.ts::envelopeKindOf`
 
-The display id of the alias envelope whose content a node is, read from the same parser node, else `undefined`. The reader stamps a coordinate with the grammar id, except at an alias envelope, where it stamps the display id; the envelope and its content are wrapped from that one coordinate, so the content is the node whose stamp (its own coordinate's, or the one an edit carried forward, `placeOf`) differs from its own kind. Over the corpora this matches "shares its holder's tree handle" exactly. The contract: an alias content's comments belong to its envelope. `sideRead` reads the content nothing from a table, whose entries for that parser node are the envelope's (a content an edit rebuilt still reads the sides it holds as its own data), and a `$trivia` write through the content lands on the one parser node, which the envelope reads once and every writer (JSON, render) writes once. `isAliasContent` asks this of a holder's child.
+The display id of the alias envelope whose content a node is, read from the same parser node, else `undefined`. The reader stamps a coordinate with the grammar id, except at an alias envelope, where it stamps the display id; the envelope and its content are wrapped from that one coordinate, so the content is the node whose stamp (its own coordinate's, or the one an edit carried forward, `placeOf`) differs from its own kind. Over the corpora this matches "shares its holder's tree handle" exactly. The contract: an alias content's comments belong to its envelope. `sideEntries` reads the content nothing from a table, whose entries for that parser node are the envelope's (a content an edit rebuilt still reads the sides it holds as its own data), and a `$trivia` write through the content lands on the one parser node, which the envelope reads once and every writer (JSON, render) writes once. `isAliasContent` asks this of a holder's child.
 
-### `packages/common/src/node-data.ts::sideRead`
+### `packages/common/src/node-data.ts::sideEntries`
 
 One side of a node and the tree whose trivia table holds it, decided per side, the one source `sideOf` and the `$trivia` reader share: its live table at its own index (a parsed node's, or a built record's once a write gave it that side), else the side the node holds as its own data (no tree), else the table of the node it was rebuilt from (`placeOf`) while that tree lives. So a rebuilt node that wrote one side and inherits the other reads each from where it lives, and the reader hydrates each through its own tree. An alias envelope's content (`envelopeKindOf`) reads nothing from either table, since that parser node's entries are its envelope's; a side it holds as its own data, after an edit rebuilt it, is still read.
 
@@ -1001,7 +1001,7 @@ The required numeric codec exports supplied by each native addon. JavaScript val
 
 ### `packages/common/src/record-cell.ts::CellFormat`
 
-The checked JavaScript decoder format derived from native codec exports. It carries cell tags, the inline-record header size, packed chunk addressing and ordered side fields. Slot capacities remain literal arguments from generated accessors rather than runtime format lookups.
+The checked JavaScript decoder format derived from native codec exports. It carries cell tags, the inline-record header size, packed chunk addressing, ordered side fields, the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), a read record's `source` field (`sideSource`), the layout of a read's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a source entry (`sourceEntry`: its bytes, and where the address of the read's own side record starts), and the header's layout codes (`layout`, `HeaderLayoutFormat`). Slot capacities remain literal arguments from generated accessors rather than runtime format lookups.
 
 ### `packages/common/src/record-cell.ts::RecordCell`
 
@@ -1027,6 +1027,55 @@ Splits a record header word into its kind and its flags. `headerKind` refuses fl
 
 The one refusal for a leaf at an item a node's name cannot hold, shared by the arena's list write and `packedSite`, so both refuse it alike and name object storage as the storage that holds such a list.
 
+### `packages/common/src/record-cell.ts::SideRowFields`
+
+The mask bits of a side record of rows' fields (NEXT, LEADING, TRAILING, INNER and SITES), the words one site takes in its table, and the bits a site's key gives its side (`siteSideBits`, the addon's `SIDE_SITE_SIDE_BITS`). They are read from the addon's `SIDE_FIELD_*` and `SIDE_WORDS_SITE` exports, napi consts over `arena::side::field`, so the native side is their one source. A side record of rows sits over a record's own side record. Word 1 of a record whose sides were written names it, and its NEXT names the side record under it. JavaScript reads these bits for two jobs: to step past the rows (`sideUnderRows`), and to copy them when it rebuilds a record in place. It never writes rows into a read record's side record.
+
+### `packages/common/src/record-cell.ts::sideUnderRows`
+
+The side record under `side`'s rows. It answers:
+- `side` itself, when its mask sets no row field (`SideRowFields`);
+- the record named by NEXT, when `side` is a side record of rows;
+- 0, for a side record of rows with no NEXT (a record whose own side record is empty), and for 0.
+
+Two groups read a record's word 1 through it, so the rows a native side write leaves stay invisible to them:
+- the readers that want a record's spans, edges, sides or delimiter (`sideOf`, `parsedRow`);
+- a copy that shares only the record's own side record.
+
+It reads through `decodeSideRows`: one read of the mask, plus the row fields when rows are there.
+
+### `packages/common/src/record-cell.ts::HeaderLayoutFormat`
+
+The layout codes a record header holds above its flags, as the addon's `LAYOUT_*` exports give them: the bits each code takes, how many codes the leading side and the trailing side hold, and each code's gap kind id. `gapKinds` is indexed by code. Code 0 is no gap, and codes 1 to 6 name the gaps narrowest first (tight, space, tab, newline, blank line, double blank line), as native's `LayoutKinds::code` numbers them. A gap the grammar has no member for holds `none`, the addon's `LAYOUT_GAP_NONE`. Each grammar's addon exports its own kind ids, from its `EngineGrammar::WHITESPACE`, so the codes have one source.
+
+### `packages/common/src/record-cell.ts::headerGapKinds`
+
+The gap kind ids a record header keeps at the head of a side, read from its layout codes (`HeaderLayoutFormat`) up to the first empty one. The leading side holds up to three codes and the trailing side one; an inner side holds none. A code that names no gap of the grammar is refused, as native's `HeaderLayout::of` refuses it. A side's entries are these gap kinds, then its row's entries, as native's `TriviaStore::kept_side` reads them.
+
+### `packages/common/src/record-cell.ts::SideRows`
+
+What a side record of rows holds, each row as its list cell: the side record it was written over (`next`, 0 for none), the record's own leading, trailing and inner rows (`undefined` for a side no write gave), and its sites' rows as `[key, cell]` pairs in key order. An empty written side is the cell 0, the empty list, which is not `undefined`.
+
+### `packages/common/src/record-cell.ts::decodeSideRows`
+
+The rows of the side record at an address (`SideRows`), `undefined` for address 0 and for a side record that holds no rows. It reads the fields in the order native writes them (`RowFields::read_after`): NEXT, LEADING, TRAILING, INNER, then SITES' count and its pairs. `sideUnderRows` reads NEXT through it, so the layout of a side record of rows is read in one place.
+
+### `packages/common/src/record-cell.ts::SideCodes`
+
+The code a key word holds each side as, from the addon's `SIDE_LEADING`, `SIDE_TRAILING` and `SIDE_INNER` (native's `TriviaSide::code`): 0, 1 and 2. A site's key (`siteKey`) and a read's replaced range both hold a side by these codes. A site has no inner side.
+
+### `packages/common/src/record-cell.ts::siteKey`
+
+The key of one side of a unit or leaf site in its holder's side record of rows (`SideRows.sites`): `((word << itemBits) | item) << siteSideBits | side`, the slot's stamped word, the item and the side's code (`SideCodes`), as native's `RowFields::site_key` makes it. An inner side has no key, so it answers `undefined`: a site's inner side holds nothing, as native's `TriviaStore::keeps` has it.
+
+### `packages/common/src/record-cell.ts::siteOfKey`
+
+`siteKey` read back: the slot's stamped word, the item and the side a site's key holds, as native's `RowFields::site_of` reads it. Sites sort by key, so a holder's sites come grouped by word, then item, then side.
+
+### `packages/common/src/record-cell.ts::decodeSideSource`
+
+Reads the address of a read record's source entry from its side record: the string chunk entry that holds the read's text, and names the read's own side record. Native writes `source` right after `sides`, so its offset is the mask-selected sum of the fixed-width fields before it (`at`, `edges`, `span`, `sides`), with no walk past the slots or the node facts, whose widths vary. It returns undefined when the field is absent, as in every built record, and rejects a truncated record.
+
 ### `packages/common/src/source-stamp.ts::sourceOf`
 
 The one read of a node's provenance, public through `@sittir/common`: the stamp the node holds, or `undefined` for anything that is no node. It answers for every node sittir hands out, read, built or rebuilt, and for a spread copy of one, because it reads the stamp member itself rather than a member set per object. `isNode`, `verifyStructure` and `carrySourceStamp` read the stamp through it. It is distinct from `placeOf`, which says where in its source text a node sits.
@@ -1047,28 +1096,28 @@ Reads the item count using emitted numeric cell arguments without hydrating item
 
 Reads the emitted presence word and bit directly after checking the word slice. Kind-specific placement is resolved at generation rather than looked up through a runtime table.
 
-### `packages/common/src/record-view.ts::readLeaf`
+### `packages/common/src/record-view.ts::parsedLeaf`
 
-A node a read left with no record of its own, as read data. Its text comes from the arena each time it is asked (`BuiltArena.readText`), and its coordinate names it by holder and site, so a write to it finds it again. The content that shares its record's own row has no site and takes the record's stamped kind.
+A node a read left with no record of its own, as read data. Its text comes from the arena each time it is asked (`Arena.readText`), with the holder's source entry found on the first ask and kept by its text reader after, as no write repoints a read record's source; each ask still refuses once the holder's chunk is freed. Its coordinate names it by holder and site, so a write to it finds it again. The content that shares its record's own row has no site and takes the record's stamped kind.
 
-### `packages/common/src/record-view.ts::readPosition`
+### `packages/common/src/record-view.ts::parsedPosition`
 
 The position a view of a read record starts from: its coordinate names it by its address alone, with the span and stamped kind its row keeps. The built arena's views of read records are made from it.
 
-### `packages/common/src/built-arena.ts::BuiltArena`
+### `packages/common/src/built-arena.ts::Arena`
 
-The records one engine's builders write, in chunks of words and of UTF-8 bytes that native memory owns and lends to JavaScript as views (`builtWords`, `builtBytes`). Each chunk is freed by native once the counts its records hold reach zero: `release`, `drop` and `dropCell` drop a record's count, and the native side reports each chunk it frees back, which the arena then forgets. `chunks()` gives each chunk cut to what is written, for one synchronous call. The arena only appends: a record is written once, by its builder, and never changes, so a `$with` writes a new record that names the unchanged children by their addresses.
+The records one engine holds, those its builders write and those a parse writes, in chunks of words and of UTF-8 bytes that native memory owns and lends to JavaScript as views (`arenaWords`, `arenaBytes`, and `readWords` for a parse's chunks). Its native counterpart is `ArenaChunks`, with the engine's arena state; the Rust `Arena` is another thing, an owned arena native tests write. Each chunk is freed by native once the counts its records hold reach zero: `release`, `drop` and `dropCell` drop a record's count, and the native side reports each chunk it frees back, which the arena then forgets. `chunks()` gives each chunk cut to what is written, for one synchronous call. The arena only appends: a record is written once, by its builder, and never changes, so a `$with` writes a new record that names the unchanged children by their addresses.
 
 Allocation follows the native arena's chunk policy. The first shared chunk is small and each later one doubles, up to the words a packed address can name within a chunk (`2 ** chunkShift`); an allocation larger than that gets a chunk of its own, and the arena refuses once it holds as many chunks as an address can name. Word 0 of the first chunk is never allocated, so address 0 means no record, as it does natively.
 
 Text is interned: equal strings share one reference, and the string a builder was given is kept beside its bytes, so reading a built leaf's text back returns that string without decoding. Empty text takes no bytes; its reference is offset 0 with length 0, it is never entered in the by-offset table, and reading any length-0 reference returns `''`, so it cannot collide with the first string written at byte 0.
 
-The arena also owns the nodes that view its records. A compound record's node is a view from the language's view table, the same accessors a parsed record's view has, over the handle `tree`, whose `built` is this arena and whose trivia table is the engine's store of built records' sides, by address (`BuiltRecords`); the handle is bound to the engine, so a view made outside a builder call still finds its engine. Each node is held weakly by its record's address: a read of a child cell returns the node its builder returned while anything holds it, else a fresh view of the record. A parent's row holds the inputs of its rebuilds, which hold its children's nodes, so a reachable parent keeps its children's nodes.
+The arena also owns the nodes that view its records. A compound record's node is a view from the language's view table, the same accessors a parsed record's view has, over the handle `tree`, whose `arena` is this arena and whose trivia table is the engine's store of built records' sides, by address (`ArenaRecords`); the handle is bound to the engine, so a view made outside a builder call still finds its engine. Each node is held weakly by its record's address: a read of a child cell returns the node its builder returned while anything holds it, else a fresh view of the record. A parent's row holds the inputs of its rebuilds, which hold its children's nodes, so a reachable parent keeps its children's nodes.
 
 
 Closes the commits opened above a build's mark, then the mark itself, keeping every record of the mark when keepAll is set.
 
-### `packages/common/src/built-arena.ts::BuiltArena::view`
+### `packages/common/src/built-arena.ts::Arena::view`
 
 The node of the compound record its builder just wrote: a view of the record, which also records the record's length, a fact the builder knows as it allocates and `storeInline` needs to copy the record into a parent.
 
@@ -1084,9 +1133,9 @@ Writes a list slot's cell: a run of the items' cells, each `stride` words, and t
 
 Gives a built list record a side record when its builder chose a delimiters setting or a separator, in the side record's field order, and names it from the record's header. A list with neither keeps no side record.
 
-### `packages/common/src/built-arena.ts::isBuiltNode`
+### `packages/common/src/built-arena.ts::isArenaNode`
 
-Whether a value is a built record's node. Its builder checked its stored values as it wrote them (`EngineHandle.verifyStored`), so the storage-key verifier leaves it alone.
+Whether a value is a node whose tree reads through an arena, parsed or built (`handleArenaOf`). The storage-key verifier leaves such a node alone, since a handle is not walked by its keys; a refusal of a record in an object node's side, and a list's owner view, ask it too.
 
 ### `packages/common/src/built-arena.ts::builtRecordOf`
 
@@ -1096,13 +1145,13 @@ The address of the record a node is the node of, in one arena.
 
 What every record view reads its words through, a parsed tree's records and a built arena alike: the cell format and the words of a chunk.
 
-### `packages/common/src/engine.ts::nativeBuiltRecords`
+### `packages/common/src/engine.ts::nativeArenaRecords`
 
-What the built arena of a language engine that reads trees as records is made with (`BuiltRecords`), kept beside the engine rather than on its public interface, which a types-only package declares. `createEngine` reads it when it gives the engine its record builders (`useRecordConstruction`).
+What the built arena of a language engine that reads trees as records is made with (`ArenaRecords`), kept beside the engine rather than on its public interface, which a types-only package declares. `createEngine` reads it when it gives the engine its record builders (`useRecordConstruction`).
 
-### `packages/common/src/engine.ts::builtRecordsOf`
+### `packages/common/src/engine.ts::arenaRecordsOf`
 
-The `BuiltRecords` of a native engine that reads trees as records: its cell format, and its trivia table of built records, which reads and writes the engine's store of written sides by record address (`builtTriviaSide`, `writeBuiltTriviaSide`). A read of a side no write gave answers `undefined`, as the table contract has it (`TreeHandle.triviaSide`), so the side falls back to the one of the node the record was rebuilt from. An addon without the record codec has no such table, and is refused.
+The `ArenaRecords` of a native engine that reads trees as records: its cell format, its chunks and counts, the reads of a read's nodes that stay native, and the bytes a unit of a parsed node spans (`readUnitSpan`), which its cell does not keep. Every side, a built record's or a parsed node's, is read and written by the arena itself, in its chunks (`Arena.writeSide`). An addon without the record codec has none of these, and is refused.
 
 ### `packages/common/src/engine.ts::saverOf`
 
@@ -1110,81 +1159,61 @@ The save function a render an engine returned carries, which `save` and a cached
 
 ### `packages/common/src/engine.ts::NativeEngineLike::parseRecords`
 
-Bound as `BuiltRecords.parse`, which `BuiltArena.parse` calls; the native hydration profile times it directly. It answers JSON because the error regions travel with the two addresses.
+Bound as `ArenaRecords.parse`, which `Arena.parse` calls; the native hydration profile times it directly. It answers JSON because the error regions travel with the two addresses.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readWords`
 
-Bound as `BuiltRecords.read`. Both views, the words and the meta, are over native memory, so the arena holds one pair per chunk and never copies a read's words or counts. The addon holds the meta's buffer weakly, as it holds a builder's chunk's, so freeing the chunk detaches it.
+Bound as `ArenaRecords.read`. Both views, the words (or, for a chunk of a read's sources, the bytes) and the meta, are over native memory, so the arena holds one pair per chunk and never copies a read's words, sources or counts. Why one view stays good for the chunk's life, later writes included, is stated on the addon's `read_words`. The addon holds the meta's buffer weakly, as it holds a builder's chunk's, so freeing the chunk detaches it.
 
-### `packages/common/src/engine.ts::NativeEngineLike::readRenderAt`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaRenderAt`
 
-Renders a read node with no tree and no built parent. Only the native hydration profile calls it; the engine renders read records through `renderBuilt` and `renderBuiltSides`, which also render them inside a built parent.
+Renders a read node with no tree and no built parent. Only the native hydration profile calls it; the engine renders read records through `arenaRender`, which also renders them inside a built parent.
 
-### `packages/common/src/engine.ts::NativeEngineLike::readText`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaSnapshotLayouts`
 
-Bound as `BuiltRecords.text`, which `BuiltArena.readText` answers. Only the span's text crosses, never the source.
+Bound as `ArenaRecords.snapshotLayouts`, so a snapshot of a read node finds its stored layouts with no tree.
 
-### `packages/common/src/engine.ts::NativeEngineLike::readSnapshotLayouts`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaSlotLayouts`
 
-Bound as `ReadNodes.snapshotLayouts`, so a snapshot of a read node finds its stored layouts with no tree.
+Bound as `ArenaRecords.slotLayouts`: a read node's stored slot layouts, with no tree.
 
-### `packages/common/src/engine.ts::NativeEngineLike::readTriviaSide`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaSlotSeparator`
 
-One side of a read node. The engine reads all three at once (`readSides`); this per-side read is what tests call to compare one side.
+Bound as `ArenaRecords.slotSeparator`, null mapped to `undefined`: the separator a read list's source spelled.
 
-### `packages/common/src/engine.ts::NativeEngineLike::writeReadTriviaSide`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaIsEmpty`
 
-Bound as `ReadNodes.writeTriviaSide`: a `$trivia` write to a read node keeps the side in the engine's side store under the node's name, with no tree.
+Bound as `ArenaRecords.isEmpty`: whether a read node spans nothing but trivia.
 
-### `packages/common/src/engine.ts::NativeEngineLike::readUnitSides`
-
-Bound as `ReadNodes.unitSides`: the sides of the units a read node holds, which the arena keeps per node.
-
-### `packages/common/src/engine.ts::NativeEngineLike::readSides`
-
-Bound as `ReadNodes.sides`. One call places the node's source's records once and answers all three sides, which the arena keeps per node.
-
-### `packages/common/src/engine.ts::NativeEngineLike::readSlotLayouts`
-
-Bound as `ReadNodes.slotLayouts`: a read node's stored slot layouts, with no tree.
-
-### `packages/common/src/engine.ts::NativeEngineLike::readSlotSeparator`
-
-Bound as `ReadNodes.slotSeparator`, null mapped to `undefined`: the separator a read list's source spelled.
-
-### `packages/common/src/engine.ts::NativeEngineLike::readEditedWithin`
-
-Bound as `ReadNodes.editedWithin`: whether a write has changed anything under a read node, its own sides counted when asked.
-
-### `packages/common/src/engine.ts::NativeEngineLike::readIsEmpty`
-
-Bound as `ReadNodes.isEmpty`: whether a read node spans nothing but trivia.
-
-### `packages/common/src/engine.ts::NativeEngineLike::readSources`
-
-Bound as `ReadNodes.sources`: the entry of the source each node was read from, which `errorsOf` keys a parse's ERROR and MISSING regions by.
-
-### `packages/common/src/engine.ts::NativeEngineLike::renderBuiltSides`
-
-What the engine calls instead of `renderBuilt` for a read record whose sides the arena does not keep yet (`BuiltArena.wantsSides`). One call renders the text and answers the sides, which the engine hands to `BuiltArena.keepSides`, so a side read after the render does not place the source's records again.
-
-### `packages/common/src/engine.ts::NativeEngineLike::builtBump`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaBump`
 
 Adds `more` counts to the native overflow of the built entry at `address`, whose count byte has saturated. Native refuses an address no entry starts at and a count that has not saturated. JavaScript does not call it once per hold: `holdSaturated` gathers the holds of each address and one call tells native their sum.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::holdSaturated`
 
-Notes one more hold of the built entry at `address`, whose count byte has saturated, without crossing to native. The holds wait in JavaScript, summed by address, and every engine function tells native all of them through `builtBump` before it runs, so native never reads a count that is short. Disposing the engine drops holds not yet told. Present only when the addon carries `builtBump`.
+Notes one more hold of the built entry at `address`, whose count byte has saturated, without crossing to native. The holds wait in JavaScript, summed by address, and every engine function tells native all of them through `arenaBump` before it runs, so native never reads a count that is short. Disposing the engine drops holds not yet told. Present only when the addon carries `arenaBump`.
 
-### `packages/common/src/built-arena.ts::BuiltArena::node`
+### `packages/common/src/engine.ts::NativeEngineLike::arenaRelease`
+
+Queues one release of the built entry at `address` in form `held`, without crossing to native. `held` carries the format's `dropped` tag when the arena already dropped the entry's count to zero in its count view: native then releases what the entry holds without dropping its count again. Any other entry gives back one count natively. The queued releases cross in one addon call, a `Float64Array` of address and form pairs, after the holds `holdSaturated` gathered. They cross before the next engine function runs, at the end of the microtask, or when `crossReleases` asks, whichever comes first. A refusal the native release meets is thrown by the engine function that crossed it; one met at the end of the microtask is kept and thrown by the next engine function. Disposing the engine crosses the releases still waiting before it disposes, and throws a refusal that crossing met or that one at the end of the microtask kept; holds told by `holdSaturated` with no release behind them go with the engine. Present only when the addon carries `arenaRelease`.
+
+### `packages/common/src/engine.ts::NativeEngineLike::crossReleases`
+
+Crosses the holds and releases waiting in JavaScript to native now, as the next engine function would, and throws a refusal one of them met, or one kept from a crossing at the end of the microtask. The built arena calls it through `ArenaRecords.cross` before it raises or checks a count while a release it handed over may still wait, so a record that release leaves unheld is refused at once, as it was when every release crossed by itself.
+
+### `packages/common/src/engine.ts::NativeEngineLike::readUnitSpan`
+
+Bound as `ArenaRecords.unitSpan`. A unit a parse kept as its kind alone has no row, so its cell names no bytes. Native parses the source again for the call, finds the unit's holder, and answers the bytes the child at the unit's site spans (`unit_span`, the one place that span is computed). `Arena.writeSide` asks for it only when it writes a side of a unit, to place the side's range in the parsed node's list of replaced ranges.
+
+### `packages/common/src/built-arena.ts::Arena::node`
 
 The node a child cell names by its record's address: the one its builder returned while anything holds it, else a fresh view of the record, which the arena then holds weakly in its place.
 
-### `packages/common/src/built-arena.ts::BuiltArena::hold`
+### `packages/common/src/built-arena.ts::Arena::hold`
 
-Takes one more count of the entry at `at` for a holder that only names it, a builder's entry or a read's alike: a link record naming its holder's record, a side record naming the node an edit was rebuilt from, a rebuild's copy of a cell. A count the handle naming the entry holds (`OWNED`) stays with that handle, so the caller's tree or built node keeps answering after the holder is released. A holder that takes the handle uses `adopt` instead. A read's records are counted in the read chunk's meta (`ReadChunk`), as a builder's are in theirs, so a parsed record a built one still names outlives its root's release. No view holds a count: a view is a borrow, and a parsed node named only by views stops answering when its root is released.
+Takes one more count of the entry at `at` for a holder that only names it, a builder's entry or a read's alike: a link record naming its holder's record, a side record naming the node an edit was rebuilt from, a rebuild's copy of a cell. A count the handle naming the entry holds (`OWNED`) stays with that handle, so the caller's tree or built node keeps answering after the holder is released. A holder that takes the handle uses `adopt` instead. A read's records are counted in the read chunk's meta (`ParsedChunk`), as a builder's are in theirs, so a parsed record a built one still names outlives its root's release. No view holds a count: a view is a borrow, and a parsed node named only by views stops answering when its root is released.
 
-### `packages/common/src/built-arena.ts::BuiltArena::leaf`
+### `packages/common/src/built-arena.ts::Arena::leaf`
 
 The node of the built leaf whose cell names the record at `at`. A built leaf's node is the object node its builder made, or the parsed leaf a built record holds, so no view can be made afresh: the record has no words to view. A leaf released while a record still names it is refused.
 
@@ -1192,101 +1221,133 @@ The node of the built leaf whose cell names the record at `at`. A built leaf's n
 
 Sets presence bits in a fresh record's flag word, so a builder's literal offset and mask are its only facts and the generated code needs no indexed read-modify-write.
 
-### `packages/common/src/built-arena.ts::builtArenaOf`
+### `packages/common/src/built-arena.ts::ArenaRecords`
 
-The arena whose record a node is the node of: the one its builder wrote it into, as `builtRecordOf` reads it. A view of a built record holds no tree token, so this, not `treeOf`, is how a render finds the chunks it borrows. `undefined` for a parsed node, an object node, and a copy of a built node: a copy carries the record's stamp but is no node of the arena.
+What a built arena is made with, from the engine that owns it: the cell format its records are written in, and the trivia table its records' sides live in, keyed by record address. The arena puts the table on its tree handle (`Arena.tree`), so a built record's sides are read and written where a parsed node's are (`tableAt`), and the native render of a built record finds them in the same store (`arenaRender`).
 
-### `packages/common/src/built-arena.ts::BuiltRecords`
-
-What a built arena is made with, from the engine that owns it: the cell format its records are written in, and the trivia table its records' sides live in, keyed by record address. The arena puts the table on its tree handle (`BuiltArena.tree`), so a built record's sides are read and written where a parsed node's are (`tableAt`), and the native render of a built record finds them in the same store (`renderBuilt`).
-
-### `packages/common/src/built-arena.ts::BuiltArena::attempt`
+### `packages/common/src/built-arena.ts::Arena::attempt`
 
 Runs a build callback as one commit. A callback that throws settles its commit as not kept, giving back what it minted and parked, and rethrows; one that returns keeps its records. A build started inside another build's callback is refused.
 
-### `packages/common/src/built-arena.ts::BuiltArena::errorsOf`
+### `packages/common/src/built-arena.ts::Arena::errorsOf`
 
-Answers a read node's `$errors` from the arena, since a parse in arena storage keeps no tree to hold them. `parse` keeps each source's regions under its source entry when it has any, and a node finds its source entry natively (`ReadNodes.sources`), so every node of one parse answers the same frozen list. `parseErrorsOf` is its caller.
+Answers a read node's `$errors` from the arena, since a parse in arena storage keeps no tree to hold them. `parse` keeps each source's regions under its source entry when it has any, and a node finds its source entry from its own record (`sourceOf`), so every node of one parse answers the same frozen list. `parseErrorsOf` is its caller.
 
-### `packages/common/src/built-arena.ts::BuiltArena::isRoot`
+### `packages/common/src/built-arena.ts::Arena::isRoot`
 
 Whether a record is the root `parse` recorded for its source. `rootEdges` asks it of a render root in arena storage, as it asks a tree for index 0: only a source's own root renders with the document's edges.
 
-### `packages/common/src/built-arena.ts::BuiltArena::keepSides`
-
-Keeps the sides a render of a read record answered with its text (`NativeEngineLike.renderBuiltSides`), so a side read that follows the render answers from the arena instead of placing the source's records again. The first answer for a node stays; a write to a read node's sides forgets it (`#forgetReadSides`).
-
-### `packages/common/src/built-arena.ts::BuiltArena::linkRow`
+### `packages/common/src/built-arena.ts::Arena::linkRow`
 
 Writes the link record that lets a built record hold, untouched, a node a read left with no record of its own. The link names the node by its holder record and cell site, as the node's read coordinate does, and carries its kind and span for the render. `builtCell` writes one when a build takes such a node as a slot value.
 
-### `packages/common/src/built-arena.ts::BuiltArena::named`
+### `packages/common/src/built-arena.ts::Arena::named`
 
-Turns a node's name back into the node: with no site, a record's view (`node`); with a site, the node a cell of the record names, made as read data (`readLeaf`). Names come back this way from a coordinate (`readNode`) and from a side entry that names a read node (`builtEntries`).
+Turns a node's name back into the node: with no site, a record's view (`node`); with a site, the node a cell of the record names, made as read data (`parsedLeaf`). Names come back this way from a coordinate (`readNode`) and from a side entry that names a read node (`sideEntryNodes`).
 
-### `packages/common/src/built-arena.ts::BuiltArena::parse`
+### `packages/common/src/built-arena.ts::Arena::parse`
 
-Arena storage's parse. The native side writes the source's records into the built arena and keeps no tree (`BuiltRecords.parse`); the arena records the root for `isRoot` and keeps the error regions by source entry for `errorsOf`. The view it answers names the root by its record address, and no call after it reads a tree.
+Arena storage's parse. The native side writes the source's records into the built arena and keeps no tree (`ArenaRecords.parse`); the arena records the root for `isRoot` and keeps the error regions by source entry for `errorsOf`. The view it answers names the root by its record address, and no call after it reads a tree.
 
-### `packages/common/src/built-arena.ts::BuiltArena::readText`
+### `packages/common/src/built-arena.ts::Arena::readText`
 
-A read node's text, from the source the native side keeps whole in the string pool. A node with no record of its own (`readLeaf`) and a text cell read their text through it each time they are asked, so no copy of the text is held in JavaScript.
+A read node's text, from its source's entry (`sourceOf`, or the entry its caller passes as `known`, with the record's chunk still checked live) through the view of the string chunk the read put the source in (`ArenaRecords.read`), with no native call. A node with no record of its own (`parsedLeaf`) and a text cell read their text through it each time they are asked. The first read of a source decodes it whole and keeps it beside its chunk's view, by source entry, until `#sweep` drops the chunk; when the decoded text is as long as its bytes the source is ASCII, every byte offset is a character offset, and a span is a slice of that text. Any other source decodes each span from its bytes. A span past the source's end, reversed, or splitting a character is refused, and so is a read whose chunk is freed.
 
-### `packages/common/src/built-arena.ts::BuiltArena::reads`
+### `packages/common/src/built-arena.ts::Arena::parsed`
 
-Whether a record lives in a chunk a read wrote, which the arena reads through `BuiltRecords.read` with no copy, rather than in one its builders wrote. Side reads, renders and releases each take the read path or the built path by it.
+Whether a record lives in a chunk a read wrote, which the arena reads through `ArenaRecords.read` with no copy, rather than in one its builders wrote. Side reads, renders and releases each take the read path or the built path by it.
 
-### `packages/common/src/built-arena.ts::BuiltArena::rebuiltFromRead`
+### `packages/common/src/built-arena.ts::Arena::rebuiltFromParsed`
 
 A built record that replaces a read node takes the read node's name in its side record, so the sides the node had and its place among its holder's neighbours carry over to the rebuild. Held by its handle alone and owned, the record is renamed in place; otherwise a copy is. The key is the read node's `coordinateIndex`, which `keyName` splits into holder and site.
 
-### `packages/common/src/built-arena.ts::BuiltArena::wantsSides`
+### `packages/common/src/built-arena.ts::ArenaRecords::parse`
 
-Lets a render of a read record ask the native side for its sides in the same call as its text (`NativeEngineLike.renderBuiltSides`), once a node. A built record, and a read record whose sides the arena already keeps, render their text alone.
+The native parse that leaves a source's records in the built arena and keeps no tree (`NativeEngineLike.parseRecords`), its JSON answer decoded as `ParsedRecords`. `Arena.parse` is its caller.
 
-### `packages/common/src/built-arena.ts::BuiltRecords::parse`
+### `packages/common/src/built-arena.ts::ArenaRecords::read`
 
-The native parse that leaves a source's records in the built arena and keeps no tree (`NativeEngineLike.parseRecords`), its JSON answer decoded as `ParsedRecords`. `BuiltArena.parse` is its caller.
-
-### `packages/common/src/built-arena.ts::BuiltRecords::read`
-
-A chunk a read wrote, its words and its count table (`ReadChunk`), as views over native memory (`NativeEngineLike.readWords`). `undefined` for a chunk no read wrote, which tells the arena the chunk is its builders' (`BuiltArena.reads`), and for a read's chunk since freed, whose views the arena keeps, detached, so its records answer as released.
-
-### `packages/common/src/built-arena.ts::BuiltRecords::text`
-
-The text a read record's span covers in its source (`NativeEngineLike.readText`), which `BuiltArena.readText` answers.
+A chunk a read wrote, its words (or a sources chunk's bytes) and its count table (`ParsedChunk`), as views over native memory (`NativeEngineLike.readWords`). `undefined` for a chunk no read wrote, which tells the arena the chunk is its builders' (`Arena.parsed`), and for a read's chunk since freed, whose views the arena keeps, detached, so its records answer as released.
 
 ### `packages/common/src/built-arena.ts::ParsedRecords`
 
-What a records parse answers: the address of the root's record, null when the root's reader writes none (which `BuiltArena.parse` refuses), the address of the source's entry, and the source's error regions, which the arena keeps by that entry.
+What a records parse answers: the address of the root's record, null when the root's reader writes none (which `Arena.parse` refuses), the address of the source's entry, and the source's error regions, which the arena keeps by that entry.
 
-### `packages/common/src/built-arena.ts::ReadNodes`
+### `packages/common/src/built-arena.ts::ParsedChunk`
 
-The tree reads arena storage answers natively for a node a read left, each keyed by the node's key (`coordinateIndex`) and shaped as `TreeHandle` names them, so the built arena's tree handle answers a read node as a tree answers a parsed one. `builtRecordsOf` binds them to the `NativeEngineLike` read calls.
+A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or `bytes`, the bytes of a chunk of its sources, and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk. The arena counts a read's records through `meta` as it counts a builder's: a built cell that takes a parsed node adopts it (`Arena.adopt`), a link record or side record that names a parsed record takes one more count of it (`Arena.hold`), and each drops its count when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
 
-### `packages/common/src/built-arena.ts::ReadNodes::sides`
+### `packages/common/src/built-arena.ts::Arena::adopt`
 
-The three sides of a read node from one native call (`NativeEngineLike.readSides`), which places the node's source's records once for all three. The arena keeps the answer per node.
+Holds the entry at `at` once more for a holder that takes the handle naming it: a value placed into a built record's cell, or an entry written to a built leaf's trivia. A record whose count its handle holds (`OWNED`), a builder's or a parse's root's, gives that count to the holder instead of taking one more, unless a commit scope keeps the handle's; any other entry takes one more, as `hold` does. Native's `ArenaChunks::adopt` is the same operation, and its `ArenaChunks::hold` the other.
 
-### `packages/common/src/built-arena.ts::ReadSides`
-
-A read node's leading, trailing and inner sides as wire entries: what `ReadNodes.sides` answers and what the arena keeps per node (`BuiltArena.keepSides`).
-
-### `packages/common/src/built-arena.ts::ReadChunk`
-
-A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the chunk's words, and `meta`, its count table, both views over native memory with no copy, as `builtWords` answers a builder's chunk. The arena counts a read's records through `meta` as it counts a builder's: a built cell that takes a parsed node adopts it (`BuiltArena.adopt`), a link record or side record that names a parsed record takes one more count of it (`BuiltArena.hold`), and each drops its count when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
-
-### `packages/common/src/built-arena.ts::BuiltArena::adopt`
-
-Holds the entry at `at` once more for a holder that takes the handle naming it: a value placed into a built record's cell, or an entry written to a built leaf's trivia. A record whose count its handle holds (`OWNED`), a builder's or a parse's root's, gives that count to the holder instead of taking one more, unless a commit scope keeps the handle's; any other entry takes one more, as `hold` does. Native's `BuiltChunks::adopt` is the same operation, and its `BuiltChunks::hold` the other.
-
-### `packages/common/src/built-arena.ts::BuiltArena::holdsRootWithoutView`
+### `packages/common/src/built-arena.ts::Arena::holdsRootWithoutView`
 
 Whether `node` is the wrapper of a parse's root whose kind has no view, and whose count it still holds. Such a root, an `ERROR`, wraps as a read row with no `$at`, so it is no handle: the arena keeps its address beside the wrapper, and `release` and the wrapper's dispose give the count back through `releaseHandle`. Releasing it drops the entry, so a second release is a no-op even once the address has been reused by a later parse.
 
+### `packages/common/src/built-arena.ts::ArenaRecords::release`
+
+Hands the engine one release of the entry at `at` in form `held` (`NativeEngineLike.arenaRelease`), which waits to cross with the others. The arena hands over only what its count view cannot settle: a count it dropped to zero itself, tagged `dropped`, whose holdings native releases; a count at zero or saturated, which native drops; and a string chunk's last count. A count above one drops in the view and crosses nothing. Because the arena drops a record's last count in its view at once, a released handle is refused at once, before its release crosses.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::cross`
+
+Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`). The arena calls it before it holds, adopts or checks a count, and before it reuses a leaf text entry (`entry`, `placeEntry`), while a release it handed over may still wait, and only then. So a record that release leaves unheld, a child of a released root among them, is refused at once, and a text is not reused from a string chunk that release empties: the chunk is freed when the release crosses, so a leaf built after it writes its text anew.
+
+### `packages/common/src/built-arena.ts::Arena::sourceOf`
+
+The address of the entry a read's record names as its source, read from the record's side record (`source`). Every record a read writes names it, so `errorsOf` and `readText` find a node's source from the node alone; a builder's record names none and is refused.
+
+### `packages/common/src/built-arena.ts::Arena::readSide`
+
+One side of the node a key names, as wire entries, read from the arena's views with no native call: what `TreeHandle.triviaSide` answers for the key, whichever of a read or a builder wrote the record. The record decides which. For a node a read left: where the read's list of replaced ranges holds an entry for the node and side, its row is the side, as written; otherwise the side is what the record holds, as the parse placed it. A record that same read left for a node that still renders as its source (no entry of the list replaces its inner side) is named by that node, `{ $node, $span, $type }`, or for an `ERROR` by its kind and source text; any other entry keeps its written form. For a built record: what it holds, with entries in their written form, and `undefined` when it holds neither gap kinds nor a row. What a record holds is the gap kinds its header keeps for a side of its own, then the row its side record of rows holds. A site has no inner side.
+
+### `packages/common/src/built-arena.ts::Arena::readUnitSides`
+
+The sides of the units a record holds, by slot and item, as wire entries, read from the arena's views: what `TreeHandle.unitSides` answers for the key, whichever of a read or a builder wrote the record. Its sites are the record's site rows, and for a read's record, each of its read's replaced ranges for a site of the record in their place. A site is kept where the record's cell at it is a unit's, decoded as the record's origin writes its cells, in key order. The entries keep their written form. A key that names a site, rather than a record, holds no units.
+
+### `packages/common/src/built-arena.ts::ReplacedRange`
+
+One entry of a read's list of replaced ranges, as `Arena.readSide` decodes it from the read's side record: the record its node is kept in, its site packed as `keyName` packs a key's site (0 for the record's own node), the side's code (`CellFormat.sideCodes`) and the list cell of its row. The offset each entry also holds is a render's, which reading a side has no use for.
+
+### `packages/common/src/built-arena.ts::byteWord`
+
+The little-endian `u32` at a byte offset of a string chunk's view: a source entry's length and the address of its read's side record, which native writes as words into a bytes chunk.
+
+### `packages/common/src/built-arena.ts::Arena::writeSide`
+
+Replaces one side of a node, named by its key, with the entries a `$trivia` write gives, written into the arena's chunks. The tree's `writeTriviaSide` calls it for every node, built or parsed. Which of the two a node is comes from the record's own chunk (`parsed`), not from the caller.
+
+A parsed node's side is a range of its source that the side's entries replace. The arena writes an entry into the parse's list of replaced ranges: the node, its side, the byte the side starts at, and a row holding the entries whole, with no header codes. A trailing side starts where the node ends. A leading or inner side starts where the first record the parse placed there starts, else where the node starts. A leaf's span comes from its cell, and a unit's, which no cell keeps, from native (`ArenaRecords.unitSpan`), the only native call such a write makes. A list one count holds that already has an entry for the side is written over, its row too where it can be. Any other list is written anew in a builder's chunk, holding each row it keeps once more, and the old list is given back (`held.replaced`). The parse's records keep the rows it placed. An inner side of a unit or a leaf takes no entries, and neither does the inner side of a node that is not empty.
+
+An entry is kept as a cell, the same way a cell slot keeps a value: a layout member as its unit, a record (built or a read's) as itself, and a kind with text as a leaf entry. A record takes the count its handle holds, else one more (`adopt`). A text entry holds its string chunk once more. A node a read left, named by its own record, is kept as that record with no count. Any other entry, or a node named by a site, is refused before anything is written.
+
+The gap members at the head of a leading or trailing side, up to the number of codes the header keeps for it, go into the header's layout codes. The rest is the side's row, and there is no row when the codes hold the whole side. An inner side keeps no codes. The row is written over the old one when one count holds the old run and the new one is no longer; otherwise it is placed anew and the old one released. The record's side record of rows is written in place when only this record holds it and its fields stay the same. Otherwise it is written anew over the side record it names, and the old one is given back.
+
+The native kept core applies the same rules to the records it writes itself and to the sides a parse places. The shared fixture `rust/crates/sittir-core/src/arena/side-writes.json` pins both implementations to the same words.
+
+### `packages/common/src/built-arena.ts::Arena::writeLeafSide`
+
+Replaces a side of a built leaf at every site it sits in. Sites arrive as `[holder, word, item]` triples. Each site gets its own row in its holder's side record of rows, keyed by the site, and the entries are kept as `writeSide` keeps them, once per site. A site keeps no header codes. A leaf has no inside, so an inner side with entries is refused and an empty one is ignored. A list that isn't triples, or a holder of address 0, is refused before any site is written, with the wording the native writer used. A holder a read left is refused: the read's list of replaced ranges holds such a side.
+
+### `packages/common/src/built-arena.ts::Arena::writeUnitSides`
+
+Gives the units a record holds the sides that `units` lists, each found by its slot's storage key (the kind's place row gives the stamped word) and its item. A slot the kind has no cell for is refused.
+
+For a built record, the write replaces every unit side the record had. A unit site it doesn't list loses its row, and the record's own sides and its leaf sites stay. A unit has no inside, so a unit given an inner side with entries is refused before any side is written. Each new row is written over the old row at the same site when one count holds the record's side record, and the side record of rows is written over as `writeSide` writes it.
+
+For a record a read left, each side `units` lists is written as a parsed node's side under the unit's key (`coordinateIndex`, `writeSide`), and every other side of its units stays.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::unitSpan`
+
+The bytes in its source of the unit a key names (`NativeEngineLike.readUnitSpan`): the one fact about a parsed node that a side write needs and the arena's words do not hold.
+
+### `packages/common/src/built-arena.ts::Arena::withKeptSides`
+
+The sides of a lone built leaf rendered as a root, which has no holder and so no site to keep them at, kept for the one render that reads them. Each entry is kept as `writeSide` keeps it (`#keptEntries`): a layout member as its unit, a text entry as a leaf entry holding its string chunk, and a record as itself. Unlike a side write, a record a handle names is held once more instead of taking the handle's count, because the sides last only for the render. Every count the cells hold is given back once the callback returns, even when it throws. The engine passes the cells to `renderBuiltLeaf`, so native reads the entries in chunks JavaScript opened and never writes one itself.
+
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
-The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's. Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isBuiltNode`).
+The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's. Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isArenaNode`).
 
 ### `packages/common/src/create-engine.ts::attempting`
 
@@ -1308,7 +1369,7 @@ A builder that calls, on each call, the builder `pick` returns, with the same `t
 
 The record builder module of the engine in scope (`EngineHandle.records`), `undefined` outside an engine or in one that builds objects. The cast to the caller's module type is the one place a backend's type is asserted: both backends are generated from the same signatures.
 
-### `packages/common/src/engine-scope.ts::builtArenaOf`
+### `packages/common/src/engine-scope.ts::engineArenaOf`
 
 The arena a record builder writes into: the built arena of the engine in scope. A record builder called outside such an engine is refused, since its records would have no arena to live in.
 
@@ -1316,13 +1377,13 @@ The arena a record builder writes into: the built arena of the engine in scope. 
 
 Records how an engine stores its nodes, for the live engine and its identity alike, since a node names its engine through either (`engineOf`) and a disposed engine's handle holds its identity. `createEngine` stamps every engine it makes; admission compares the stamps.
 
-### `packages/common/src/built-ref.ts::builtRefOf`
+### `packages/common/src/built-ref.ts::arenaRefOf`
 
 What a built node names: its arena, its record's address, and a leaf's interned text; `undefined` for any other value, a copy of a built node included. The map lives in a module that imports nothing at run time, so the arena (`adoptBuilt`) and the node data that finds a built record's trivia table (`tableAt`) share it without importing each other.
 
-### `packages/common/src/node-data.ts::SideRead`
+### `packages/common/src/node-data.ts::SideEntries`
 
-One side of a node (its leading, trailing or inner comments) and the tree whose trivia table holds it. `tree` is `undefined` when the node holds the side as its own data. `sideRead` returns it, so each side is read from the place it lives rather than from one choice made per node: a rebuilt node that wrote one side and inherited the other reads each one from its own source.
+One side of a node (its leading, trailing or inner comments) and the tree whose trivia table holds it. `tree` is `undefined` when the node holds the side as its own data. `sideEntries` returns it, so each side is read from the place it lives rather than from one choice made per node: a rebuilt node that wrote one side and inherited the other reads each one from its own source.
 
 ### `packages/common/src/utils.ts::OwnerView`
 
@@ -1354,7 +1415,7 @@ The one number a node's coordinate gives the native side: a parsed tree's descen
 
 ### `packages/common/src/node-data.ts::keyName`
 
-Splits a key `coordinateIndex` made back into its holder's address and packed site, site 0 for a record's own address. `BuiltArena.rebuiltFromRead` writes the two into a rebuilt record's name.
+Splits a key `coordinateIndex` made back into its holder's address and packed site, site 0 for a record's own address. `Arena.rebuiltFromParsed` writes the two into a rebuilt record's name.
 
 ### `packages/common/src/node-data.ts::packedSite`
 
@@ -1362,7 +1423,11 @@ A cell site packed as the native side packs it, the item above the word in `Node
 
 ### `packages/common/src/node-data.ts::parseErrorsOf`
 
-The portable reader's `$errors` for a node: its tree's regions, or, when its parse kept no tree, the arena's for that parse (`BuiltArena.errorsOf`).
+The portable reader's `$errors` for a node: its tree's regions, or, when its parse kept no tree, the arena's for that parse (`Arena.errorsOf`).
+
+### `packages/common/src/node-data.ts::unpackedSite`
+
+The slot word and item a packed site holds: the inverse of `packedSite`, for a site `keyName` splits off a key or a read's list of replaced ranges names.
 
 ### `packages/common/src/runtime.ts::SplicedEnvelope`
 

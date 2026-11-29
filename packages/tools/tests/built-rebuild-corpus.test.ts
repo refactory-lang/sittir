@@ -8,7 +8,7 @@
 // and so is never built on its own.
 import { afterAll, describe, expect, it } from 'vitest';
 import { isNode, snapshotOf, storedSlotValues } from '@sittir/common/utils';
-import { builtRefOf } from '../../common/src/built-ref.ts';
+import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../codegen/src/__tests__/helpers/timeouts.ts';
 import {
 	buildFactoryNodeFromReference,
@@ -47,7 +47,7 @@ function items(value: unknown): readonly unknown[] | undefined {
 }
 
 function builtViews(node: object, out: Set<object>): Set<object> {
-	if (builtRefOf(node) === undefined || out.has(node)) return out;
+	if (arenaRefOf(node) === undefined || out.has(node)) return out;
 	out.add(node);
 	for (const [, value] of storedSlotValues(node)) {
 		for (const child of items(value) ?? [value]) if (isNode(child)) builtViews(child, out);
@@ -86,7 +86,7 @@ describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, 
 			});
 			expect(rebuilt).toBeGreaterThan(0);
 			expect(Object.fromEntries(failed)).toEqual({});
-			expect(engine.diagnostics.builtMemory?.()?.live).toBe(0);
+			expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);
@@ -95,7 +95,7 @@ describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, 
 		'holds no record once the ir lane releases its roots: a group its seat reads apart is never built',
 		async () => {
 			const engine = await loadNativeEngine(grammar);
-			const live = (): number | undefined => engine.diagnostics.builtMemory?.()?.live;
+			const live = (): number | undefined => engine.diagnostics.arenaMemory?.()?.live;
 			const before = live();
 			await validateFactoryStorage(grammar, 'native', { surface: 'ir' });
 			expect(live()).toBe(before);

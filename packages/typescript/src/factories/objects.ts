@@ -35,7 +35,7 @@ import {
 	heldItems,
 	ownerView,
 	listOption,
-	refuseReadStub,
+	refuseParsedStub,
 	hydrateStored,
 	seatWith,
 	groupField,
@@ -373,7 +373,7 @@ export function buildExportClause(...args: unknown[]) {
 function _buildExportClause(value?: Admit<T.ExportSpecifiers>): T.ExportClause.Bound {
 	const _export_specifiers = hydrateStored(value);
 	const listView = ownerView(_export_specifiers, '_item');
-	if (listView.length === undefined) refuseReadStub('_export_specifiers');
+	if (listView.length === undefined) refuseParsedStub('_export_specifiers');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'export_clause', { exportSpecifiers: _export_specifiers });
 	const node = {
@@ -792,7 +792,7 @@ export function buildNamedImports(...args: unknown[]) {
 function _buildNamedImports(value?: Admit<T.ImportSpecifiers>): T.NamedImports.Bound {
 	const _import_specifiers = hydrateStored(value);
 	const listView = ownerView(_import_specifiers, '_item');
-	if (listView.length === undefined) refuseReadStub('_import_specifiers');
+	if (listView.length === undefined) refuseParsedStub('_import_specifiers');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'named_imports', { importSpecifiers: _import_specifiers });
 	const node = {
@@ -9007,7 +9007,7 @@ export function buildEnumBody(...args: unknown[]) {
 function _buildEnumBody(value?: Admit<T.EnumBodyElements>): T.EnumBody.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_body', { elements: _elements });
 	const node = {
@@ -12083,7 +12083,7 @@ export function buildTypeArguments(...args: unknown[]) {
 function _buildTypeArguments(value: Admit<T.Types>): T.TypeArguments.Bound {
 	const _types = hydrateStored(value);
 	const listView = ownerView(_types, '_item');
-	if (listView.length === undefined) refuseReadStub('_types');
+	if (listView.length === undefined) refuseParsedStub('_types');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_arguments', { types: _types });
 	const node = {
@@ -12788,7 +12788,7 @@ export function buildTypeParameters(...args: unknown[]) {
 function _buildTypeParameters(value: Admit<T.TypeParametersElements>): T.TypeParameters.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameters', { elements: _elements });
 	const node = {
@@ -13389,7 +13389,7 @@ export function buildTupleType(...args: unknown[]) {
 function _buildTupleType(value?: Admit<T.TupleTypeMembers>): T.TupleType.Bound {
 	const _tuple_type_members = hydrateStored(value);
 	const listView = ownerView(_tuple_type_members, '_item');
-	if (listView.length === undefined) refuseReadStub('_tuple_type_members');
+	if (listView.length === undefined) refuseParsedStub('_tuple_type_members');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type', { tupleTypeMembers: _tuple_type_members });
 	const node = {
@@ -23163,7 +23163,7 @@ function _buildFormalParametersElementsReceiverGroup(
 ): T.FormalParametersElementsReceiverGroup.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'formal_parameters_elements_receiver_group', { elements: _elements });
 	const node = {

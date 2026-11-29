@@ -3347,7 +3347,7 @@ export function seatedSetterImports(nodeMap: NodeMap, kindEntries: readonly Kind
 			const names_ =
 				plan.viewPlan.owner === undefined
 					? ['LIST_METHODS', 'listIterator', 'holdBuiltItems', 'storedElements']
-					: ['LIST_METHODS', 'listIterator', 'holdListItems', 'heldItems', 'ownerView', 'listOption', 'refuseReadStub', 'hydrateStored'];
+					: ['LIST_METHODS', 'listIterator', 'holdListItems', 'heldItems', 'ownerView', 'listOption', 'refuseParsedStub', 'hydrateStored'];
 			for (const name of names_) names.add(name);
 		}
 	}

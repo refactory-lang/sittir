@@ -304,7 +304,7 @@ export function ownerViewParts(plan: ListViewPlan, storage: string, accessor: st
 			environment === 'factory'
 				? [
 						`  const listView = ownerView(${storage}, ${JSON.stringify(plan.count)});`,
-						`  if (listView.length === undefined) refuseReadStub(${JSON.stringify(storage)});`
+						`  if (listView.length === undefined) refuseParsedStub(${JSON.stringify(storage)});`
 					]
 				: [`  const listView = ownerView(${storage}, ${JSON.stringify(plan.count)}, (list) => (isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)));`],
 		members: ['    length: listView.length,', ...LIST_SURFACE_LINES, ...options],

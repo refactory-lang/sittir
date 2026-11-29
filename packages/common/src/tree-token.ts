@@ -25,7 +25,7 @@ export function treeTokenOf(node: object): TreeToken | undefined {
 	const tree = (node as { readonly $tree?: TreeHandle }).$tree;
 	if (tree === undefined || !isHandle(node)) return undefined;
 	const at = (node as { readonly $at?: unknown }).$at;
-	return tree.built === undefined || (typeof at === 'number' && tree.built.reads(at)) ? tree.token : undefined;
+	return tree.arena === undefined || (typeof at === 'number' && tree.arena.parsed(at)) ? tree.token : undefined;
 }
 
 /**

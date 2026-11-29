@@ -444,12 +444,304 @@ Any new `pub` item among these is a row for the maintainer before code.
 
 ### Task 6f: A built root's edit is no slower in arena storage than in object storage
 
-**Status:** open, the next PR from master after #1227. Arena storage is the performance path, so an arena row above object storage's is a defect, and a row still above 1 when a PR lands continues in the next PR as work. On paired run 45494908923 (Neoverse-N2, `1ba01101f` against master `4fec21810`), built-root edit plus release, arena over object: 1.70–2.30, and 3.28 and 3.57 with a comment on each root. Master's arena read 1.73–2.38 and 3.48–3.71 in the same run, so the gap predates #1227. Render, arena over object, is 0.49–0.56.
+**Status:** Step 2a: the maintainer chose placement (B), side rows in the arena's chunks, and approved its format, written below. Built so far: the side record of rows (`c43739090`); then a written side lives in its record's side record of rows, with the store's map, `carry_sides`, the inside site and the release's side callback gone, and JavaScript reading a record's own side record past its rows through `NEXT` (`5d27fbb38`); then a read writes the sides it placed before it finishes, through its own writer, each record's in one side record of rows. Both storages' validation rows match the last gate; a read's words grow by about 5 for each kept leading comment. What remains of (B): JavaScript writing built records' rows, the replaced-range list, and removing the 12 side addon functions and `readEditedWithin`. Step 2 in progress on `perf/arena-built-edit` (from master `f793d21c4`, master merged at `5b3b1f619`). Built red then green, each test counting what it removes: a release skips the side rows while the store holds none (`bcf373d2d`); a handle is told from another object by one load, its own key asked only when the load matches (`e4b2f195f`); a rebuild resolves its source's built record and its source identity once each (`536138d72`, `373335a2a`); a release walks with one set of buffers (`f7e1dea54`); and a built release is refused at once and crosses to native in one call per batch, as the maintainer ruled, with a reused leaf text crossing the waiting releases first (`e6fa5a5e6`), and an engine's dispose crossing what waits and throwing its refusal (`50298cf21`). On paired run 45891775946 (Neoverse-N2, `e6fa5a5e6` against master `f793d21c4`), edit plus release, arena over object: 1.24–1.28 plain, 1.64–1.71 many names, 3.26–3.29 commented; against master's arena 0.66–0.88. Four rows were above master with their whole range, three of them object storage; paired run 45900422392 at `8c1dc6469` repeats them. Addon and engine rows so far: `releaseBuilt(engine, batch: Float64Array)` in place of `releaseBuilt(engine, address, held, owned)`; the new `HELD_DROPPED`; `NativeEngineLike.releaseBuilt(address, held)` and `crossReleases()`; `BuiltRecords.release(at, held)` and `cross()`. Step 2a lists (B)'s rows. Per root, local macOS arm, edit plus release, arena over object: plain 2.2 to 1.44, many names 2.5 to 1.68, commented 4.9 to 4.17; arena release 0.77 to 0.22 µs, its crossing included. On paired run 45878576050 (Neoverse-N2, `6e75d89be` against master `f793d21c4`), before the buffers and the batch: 1.49–1.66 plain, 2.07–2.19 many names, 3.30–3.63 with a comment on each root, and no row worse than master; paired run 45891775946 measures `e6fa5a5e6`. Two rows stay open: the 2000-distinct build and pipeline, arena against master's arena, at 1.05–1.07 build and 1.07–1.17 pipeline. On the build row, the object null pair (master over base) spreads as wide. On the pipeline row it stays at or below 1.001. So the paired run gains an arena null column, master-arena over base-arena. It is built as its own commit (`4e2f2e98f`) and goes up with the next code push; a run with it settles both rows. What remains: (B) once approved; interning each new name in `BuiltArena.entry`; then, only if a paired run still shows edit above object, folding the generated setter's two `liveAt` calls. Arena storage is the performance path, so an arena row above object storage's is a defect, and a row still above 1 when a PR lands continues in the next PR as work. Render, arena over object, is 0.49–0.56. Step C, JavaScript reading and writing the side lists, is under way in parts: a built record's own sides (`52ef851a8`); its unit and leaf sites (`829d0af21`); a read record's `source` moved right after its sides (`f13faf207`); a read's text and source entry read through a view of its sources chunk (`a416bf7d6`), which removes `readText` and `readSources` as well; and a read node's sides and unit sides read in JavaScript from its record, its side record of rows and its read's list of replaced ranges (`BuiltArena.readSide`, `readUnitSides`), which removes `readTriviaSide`, `readSides`, `readUnitSides` and `renderBuiltSides`, the arena's per-node side caches and `Engine::built_trivia_side`. Then a built record's side writes: its own sides, its leaf and unit sites and a rebuild's copy of its sites are written in JavaScript into the arena's chunks (`BuiltArena.writeSide`, `writeLeafSide`, `writeUnitSides`), with no native call, which removes `writeBuiltTriviaSide`, `writeBuiltUnitSides`, `writeBuiltLeafSide` and `copyBuiltSites`. The write rules native still runs, for the sides a parse places and the records it writes itself, are pinned with JavaScript's to one fixture both suites read (`arena/side-writes.json`). Then a read node's side writes: a side of a parsed node is written in JavaScript as a range of its read's list of replaced ranges, the list and its rows in builder chunks JavaScript opens and the list's cell written into the source side record, with a unit's span the one native answer it asks for (`readUnitSpan`) (`6d7a30c36`), which removes `writeReadTriviaSide`; and a lone built leaf's sides are kept by JavaScript for its render, while the native writer refuses to open a builder chunk on an arena whose builder chunks JavaScript opens, as the addon's engine's are (`198339731`). So every chunk a side is written in is one JavaScript opened, and a side written with text before any build opened a string chunk reads back. Before the native reads went, the JavaScript ones answered what they answered for every read node of all five corpora, before and after 7,253 side writes (111,554 sides and unit sides compared, none differing), and three sides of a node read in JavaScript in 298 to 354 ns against 953 to 969 ns for the one crossing. The probe that proved the `source` move only reorders words, an unordered hash of each chunk's words in `deep_read_words`, is a candidate to promote into that test. Writing a side again: a read's node held every earlier write's entries (1,000 writes of a comment to one `let`'s leading side left 1,000 live entries), fixed in `6197283de`. Both storages now hold only the last write. A side written again then still placed its row, and a read's list of replaced ranges, anew: a read writes into its read's chunks, which live as long as the read, so one `let`'s leading side written one comment 5,000 times grew from 98,496 chunk bytes to 174,792. Now one rule covers every rewritten span (the side record of rows, its row runs, a read's list and its row, the unit sides `write_units` rewrites): when one count holds the span, its holder is the only one to name it, and the new words are no more than its stored length, they are written over it, so the same side written again holds the bytes its first write took. The cost left is a side written shorter then longer: the shorter write stores its shorter length, and the longer one places one new span of its own length (one word plus a word an entry for a row, one word plus four an entry for a read's list) and releases the old, whose words are not reused until their chunk frees; a read's chunks free with the read. A span something else holds still copies on write. The JavaScript heap does not grow without bound: one comment of distinct text written to one side, rust, arena storage, rises 317 to 350 KB from 1,000 to 5,000 writes and 170 to 225 KB more to 20,000, then holds within 24 KB to 50,000, the chunk bytes holding with it, while object storage stays within 35 KB. The intern maps keep each text of a strings chunk not yet freed, the granularity native's bytes already have, so their retention is bounded by about one 16 KB chunk of texts; a count per text entry, which would let a release report a dead text, is dropped: on paired run 46073808758 (Neoverse-N2, `48fe072f8` against master `fe53eca2b`) arena storage is below object storage on every memory row, retained 0.17 (13.56 against 80.54 MiB for 32,000 roots) and each grammar's peak RSS 0.55 to 0.67. That run's built-root edit plus release is still 1.36 to 3.77 times object storage; the commented rows, 3.75 and 3.77, are the built writes' part of Step C, which moves `writeBuiltTriviaSide`, `writeBuiltUnitSides`, `writeBuiltLeafSide` and `copyBuiltSites` to JavaScript and so takes the commented edit's two crossings to none (the crossings table below); a read node's writes, `writeReadTriviaSide`, are the part after it. The same run shows small arena rows above master's arena outside their null comparison (master's arena against the base's, the same runtime): typescript render about 1.04 net, the long list's render 1.038, scm parse 1.025, and scm and regex whole-tree reads 1.025 and 1.020; they are unplanned, so each gets a named cause before the branch lands, from a paired run with the branch's read, render and parse commits as candidates. A read leaf's text in arena storage reads each source decoded once, kept beside its chunk's view and dropped with it, and slices it when the source is ASCII; a read chunk's view is found before the built chunk tables are asked. Locally, macOS arm, five alternating fresh-process rounds, a leaf's `$text` read again: rust 241 to 141 ns, typescript 241 to 195, python 225 to 134, regex 288 to 210, scm 317 to 277, object storage 11 to 33 ns; a non-ASCII source keeps the decode of its span, 170 to 171 ns over a synthetic one (the corpora hold two non-ASCII sources). A read leaf's text reader then keeps its holder's source entry after its first read, still refusing once the holder's chunk is freed, since no edit or side write repoints a read record's source: a leaf's `$text` read again goes, arena ns, rust 143 to 78, typescript 187 to 95, python 127 to 78, regex 176 to 85, scm 218 to 87, against object storage's 11 to 32; reading each leaf once is unchanged, its first read finding the entry. A difference by origin, with no change: python's built node rendered on its own ends with the line break its block's last line leaves (`if e:\n    f\n`), where a parsed one ends at its span (`if e:\n    f`); it is whitespace only and its reparse is the same. The census of origin in names is applied: a name that holds or serves both origins says "arena" (`Arena`, `ArenaRecords`, `isArenaNode`, `RecordEntry`), a reader answers both origins and decides from the record (`readSide`, `readUnitSides`), and a name serving one origin alone keeps it as "built" or "parsed" (`ParsedChunk`, `ParsedWriter`, `holdParsedTree`). A storage difference, not probed: `verifyStructure` skips a parsed node in arena storage (`isArenaNode` holds for it) and walks it in object storage. The engine's arena memory read is `arenaMemory` too, in the engine's diagnostics and the addon alike; the paired-refs workers ask a ref for `arenaMemory` and fall back to `builtMemory`, its name on a ref built before the rename, and the fallback comes out once the merge base of the paired runs includes the rename. The parsed long list's edit, feature against master on paired run 46275776854 (Neoverse-N2, `29e5f1e32` against master `fc35dceea`), is an accepted trade (the user, 2026-11-29). After the construction batches it is ×1.05 on per-process floors (7.68 against 7.29 ms) and ×1.22 as the paired median, whose range, 0.76 to 1.56, is wide. Alone in its own process it is ×0.85 on floors (7.34 against 8.60 ms) and ×0.90 as the paired median. The arena memory before its parse (92,688 chunk bytes after the batches and 4,776 alone, none live), the heap and the GCs during the edit are the same on both sides. Master's edit gets 15% faster after the batches, and from `94265d4a0` on the edit does not get that gain. That the batches warm up code the list edit shares is a hypothesis, not tested. The built-root render is above master on that run (×1.04 to ×1.075 on the uncommented rows), and it executes more instructions, counted where machine load does not change the count (macOS arm, release addons built in this worktree, `node --single-threaded`, instructions retired by 8000 roots built forty times with and without their render, five processes each): master 47,195 per root (47,035 to 47,354), the branch before the fix 47,760 (47,438 to 48,190). The rise is spread over the commits that put side rows and replaced ranges in the render path, not one step. A side read now borrows its record's rows and overlays them only when its read's list names one (`176a4671e`), 47,572 (47,406 to 47,671); its commit message's "about 700 instructions per root off 48,280" compared against a count of ten renders per process and is wrong, the like-for-like saving is about 190. What the profile named of the rest: `admit`, which runs on every render of a built root, read and dropped a whole side record for every record under it. It now keeps one side record for its walk and reads each record's into it, the same walk with the same refusals and none of the allocation (`eafca106e`): 47,101 per root (46,713 to 47,536), inside master's range. Left as a note: the addon's engine handle, a napi `External`, is checked through a SipHash table on every call, about 150 instructions per render. That gate's suite exited 1 with no test failing: 11 files went unreported, with no message from the runner, and all 11 pass alone (78 tests). Master merged in at `a928b090b`: the typescript deep-read golden moves from master's 29202 words (hash 4_861_319_303_437_670_113) to 29203 (5_826_294_172_566_188_407), checked word for word against master's stored words. Each parsed record's `source` word sits right after its sides: 1,096 records move it two words earlier (over parent and node), 348 three (over parent, node and the alias word), and the root, which has no parent, one. The source side record holds its list of replaced ranges, its mask gaining `REPLACED` and one word, the empty list. One word naming an address past that word reads one higher. The merge's message gives the first two counts as 1,095 and 349; 1,096 and 348 are right.
 
-- [ ] **Step 1:** find the cause, with numbers from both storages on the construction workload.
+- [x] **Step 1:** find the cause, with numbers from both storages on the construction workload.
+- [ ] **Step 2a:** count every place JavaScript touches side layout or side bookkeeping and propose the boundary the spec bullet "JS holds no side layout or side bookkeeping" draws (below). The maintainer chose placement (B) and approves its format before code; the commented case's bar and interning wait on it.
 - [ ] **Step 2:** fix it red then green, each test counting the work it removes.
 - [ ] **Step 3:** a paired run on the arm runner: every built-root edit row, arena over object, at most 1, and no other row worse than master.
-- [ ] **Step 4:** once a parsed node edited in place renders as its source runs around the edits in both storages, the replaced-range render with object storage's step done, an `ERROR` before a flag's keyword or a fixed token takes its holder's inner side, as one beside no sibling does, wherever the holder writes no inner side. Then `& @ mut x`, `let @ mut x = 1` and `static @ mut X: i32 = 1` build back exactly in a portable round trip. Until then a flag or a fixed token passes such an `ERROR` to the slot after it, which every render writes, and the rebuild writes it after the keyword. In `packages/tools/tests/portable/read-keeps-error.test.ts` the three rows move from the moved table to the exact one, in both storages, their in-place edit cases keep the `ERROR` where the source has it, and their todos go. The same render keeps an `ERROR` beside no holder inside a holder whose template writes no inner side when that holder is edited in place: a comment written on the zero-width block inside python's `def f():\n    x = 1 @\n` or `if x:\n    y $\n` drops the `ERROR` in both storages, as it does on master, and those two todos become tests.
+- [x] **Step 4, side writes:** a side written inside a parsed node renders the node's source around the side, in both storages, so an `ERROR` stays where the source has it. In `packages/tools/tests/portable/read-keeps-error.test.ts` the three rows' in-place edit cases keep it there (`let y = & @ mut x /* r */;`, `let @ mut x /* r */ = 1;`, `static @ mut X /* r */: i32 = 1;`), and a comment written on the zero-width block inside python's `def f():\n    x = 1 @\n` or `if x:\n    y $\n` keeps it; those two todos are tests. A tight source gap after a written trailing side stays tight, leaf and unit alike, and a line comment still breaks the line.
+- [ ] **Step 4, rebuilds:** once a rebuilt node renders its source runs in both storages, an `ERROR` before a flag's keyword or a fixed token takes its holder's inner side, as one beside no sibling does, wherever the holder writes no inner side. Then `& @ mut x`, `let @ mut x = 1` and `static @ mut X: i32 = 1` build back exactly in a portable round trip. Until then a flag or a fixed token passes such an `ERROR` to the slot after it, which every render writes, and a rebuild, the portable round trip's or a `$with`, writes it after the keyword. In `packages/tools/tests/portable/read-keeps-error.test.ts` the three rows then move from the moved table to the exact one, in both storages, and their round-trip todos go.
+
+#### Step 2a: the side boundary, counted and proposed
+
+The count is read from the code at `f061da032`, every row at the file and lines named. Scope is arena records, built and read. Object storage's nodes hold their trivia as their own data, and its tree functions by tree id (`triviaSide`, `writeTriviaSide`, `unitSides`, `editedWithin`, `engine.ts:150–187`, wired at `697–699`) are left as they are: the bullet names records, which object storage has none of (an assumption the maintainer confirms).
+
+**Count.**
+
+| # | where | what JavaScript does | crosses |
+|---|---|---|---|
+| 1 | `built-arena.ts:281–282` `SIDE_BITS`, `sideHolds` | a bit per side name; the read trees each side place holds | no |
+| 2 | `built-arena.ts:332–334` `#sided`, `#unitSided`, `#leafSited`; cleared at `469–471` | per chunk, which built records a write gave trivia sides, unit sides, leaf sides | no |
+| 3 | `built-arena.ts:326–327`, `376–387`, `476`, `1104–1111`, `1204–1209` `#readSides`, `#readUnits`, `sidesOf`, `unitsOf`, `wantsSides`, `keepSides`, `#forgetReadSides` | caches a read record's three sides and its unit sides, filled by a render | `readSides`, `readUnitSides` on a miss; `renderBuiltSides` fills it |
+| 4 | `built-arena.ts:397–424` the trivia table's closures | answers a built record's side from `#sided` before asking; sets the bits on a write | `builtTriviaSide`, `writeBuiltTriviaSide`, `builtUnitSides`, `writeBuiltUnitSides`, `writeReadTriviaSide` |
+| 5 | `built-arena.ts:479–532` `defer`, `settle`, `#undefer`, `#prune`; `#siteAlive` at `339` | work deferred per holder, the unit-side carry of a read source among it, run at the holder's next read or render | the deferred work's calls |
+| 6 | `built-arena.ts:651–657`, `679–700`, `855`, `868–899` `#parkOwn`, commit marks' `#parked`, `repark`, `#park`, `#parkedOf`, `#unpark`, `#eachParked` | an unplaced leaf's own sides, held on the leaf with a count of each record they name | no |
+| 7 | `built-arena.ts:912–926` `#copyCells(…, side)` from `copy` at `948` | copies the side word, word 1, and holds the side record | no |
+| 8 | `built-arena.ts:1166`, `1229–1238` `view` → `#copySites` | copies the source's unit and leaf sides, gated by `#unitSided` and `#leafSited` | `copyBuiltSites` |
+| 9 | `built-arena.ts:1196–1227` `#site`, `leafSites`, `writeLeafSide`, `leafSide`; `built-ref.ts:84–122`, `946` `placeLeaf`, `moveLeafSite`, `leafSitesOf`, `LEAF_SITES` | where a leaf sits, so a write on the leaf reaches each site; a leaf side read gated by `#leafSited` | `writeBuiltLeafSide`, `builtLeafSide` |
+| 10 | `built-arena.ts:1299–1358` `rebuiltFromRead`, `#rebuilt`, `#sidesNaming` | stamps the side record's `sides` field with the read node a record was rebuilt from, reading and copying the side record's field mask | no |
+| 11 | `built-arena.ts:1396–1452`, `1476–1487` `readEntries`, `readUnits`, `readOwnUnits`, `heldTree`, `sideEntryOf`, `holdSideEntries` | wraps side entries as views; keeps the read trees a side's coordinates name | no |
+| 12 | `utils.ts:140–170` `rebuilt` | the inner rule (`sideOf(…, 'inner')`); a built source's `writtenSides` read and `writeTrivia` back; `carryUnitSides` | `builtTriviaSide` and `writeBuiltTriviaSide` per written side; `readSides` for a read source |
+| 13 | `utils.ts:198–256` `writeTrivia`, `writeLeafSites`, `leafWireSides`, `wireSides`, `writeSites` | a `$trivia` write: picks leaf sites, the record, or parking; wires the entries; records their holds | `writeBuiltLeafSide`, `writeBuiltTriviaSide`, `writeReadTriviaSide` |
+| 14 | `utils.ts:258–291` `writeUnitSides`, `carryUnitSides`, `carryUnitSidesNow` | unit sides written and carried, realigned to the new items, deferred for a read source | `readUnitSides` and `writeBuiltUnitSides` in the deferred work |
+| 15 | `utils.ts:111–135`, `293–318`, `445–470` the `$trivia` accessors, `triviaWriter`, `triviaSide`, `triviaInner`, `handleTrivia` | `$trivia` reads and writes, and the inner rule on a write (`isEmptyNode`) | as rows 13 and 16 |
+| 16 | `node-data.ts:359–376` `tableAt`; `553–615` `sideOf`, `sideRead`, `sitedLeaf`, `siteSide`, `sidesOf`, `writtenSides` | where a node's side is answered: a leaf's site, the record's own, held trivia, else its source's (`placeOf`) | the reads of rows 3, 4 and 9 |
+| 17 | `node-data.ts:388–460` `unitSidesOf`, `heldUnitSides`, `setUnitSides`, `carriedUnitSides`, `realignedUnits` | a node's unit sides and their realignment between item lists | the unit-side reads |
+| 18 | `engine.ts:227–280` the 13 side members of `NativeEngineLike`; `745–747` a render asks `renderBuiltSides` while `wantsSides`; `892–908` `builtRecordsOf`'s side wiring | the addon rows | — |
+| 19 | `record-view.ts:71–84` `sideWordsAt`, `sideOf` | reads the side record's list settings, its delimiter and separator kind | no |
+
+Validators in `packages/tools` read sides through rows 16 and 17 (`writtenSides`, `sideOf`, `tableSides`) and keep reading through whatever those become: not checked one by one.
+
+**The side record.** It holds three things: the `sides` field (the node a rebuilt record names as its source, which the render reads for the sides and the layout the record doesn't hold), the list's delimiter, and its separator kind. The spec bullet names trivia sides, unit sides and leaf sites, not the side record. The code splits it: the delimiter and separator kind are list settings (`storeListOptions`, `sideWordsAt`). The `sides` field is the record's source identity, which `slotsOf` and `slotSeparatorOf` also follow (through `placeOf`), so it is not about sides alone. Neither the spec nor the code settles whether writing the `sides` field is side bookkeeping. Recommendation: the side record stays outside the boundary, and rows 7, 10 and 19 stay. That is the maintainer's call.
+
+**Placement (B): the format.** The maintainer chose (B) on 2026-11-26; its spec bullet is "Side rows live in the arena's chunks". This section's history at `1139c9c35` holds proposal (A), native's map, and the comparison behind the choice.
+
+Each claim below is marked:
+- **read**: read from the code at `5b3b1f619`;
+- **probed**: measured;
+- **built**: in code;
+- **not checked**: none of those.
+
+Field and constant names are placeholders until the maintainer names them. They follow the `SIDE_FIELD_*` pattern.
+
+**A record's word 1** names its side record, as today (read). Under (B), a side record holds one of two sets of fields:
+- **Today's fields, unchanged except two changes** (read: `SideRecord::fields`):
+  - Built and read records hold `at`, `edges`, `span`, `sides` and the list settings.
+  - Read records also hold `flanks`, `slots`, `parent`, `node`, `source`, `depth`, `run`, `spans` and `starts`.
+  - The two changes: `parent` moves ahead of the list settings, and a flag, `EDITED`, is added. Both are explained under "Written sides of a read".
+- **Row fields**, in a side record that holds nothing else:
+  - `NEXT`: the side record it was written over, if any;
+  - `LEADING`, `TRAILING` and `INNER`: each the list cell of a row's run;
+  - `SITES`: the table for unit and leaf sites;
+  - three flags: `WRITTEN_LEADING`, `WRITTEN_TRAILING` and `WRITTEN_INNER`.
+
+**Why row fields get a side record of their own.** Fields are packed in mask order, so a side record can't gain a field in place; adding one means copying it (read). A read record's side record holds `run`, `slots` and `node`, all of varying length, and names a counted `source` (read). To copy one, JavaScript would need that whole layout and those counts. A side record with row fields names the one it was written over whole, through `NEXT`. A side write therefore copies only the row fields: at most `1 + 1 + 3 + 1 + 2n` words.
+
+**Mask bits.** Today's fields use bits 0–18, which leaves 19–31 free (read: `mask::ALL`).
+
+| bit | field | words |
+|---|---|---|
+| 19 | `LEADING` | 1 |
+| 20 | `TRAILING` | 1 |
+| 21 | `INNER` | 1 |
+| 22 | `SITES` | 1 + 2n |
+| 23 | `NEXT` | 1 |
+| 24–26 | `WRITTEN_LEADING`, `WRITTEN_TRAILING`, `WRITTEN_INNER` | 0 |
+| 27 | `EDITED`, on a side record without row fields | 0 |
+
+Row fields go in the order `NEXT`, `LEADING`, `TRAILING`, `INNER`, `SITES`. So `NEXT`, when it is present, is always the word after the mask.
+
+**A row** is a counted run, written as a list is: its length, then its cells (read: `BuiltArena.run`, `BuiltWriter::run`). A field holds the run's list cell, `run << 2`, which `decodeListCell` already reads (read). Each cell is one of:
+- a record cell, for a comment record or an `ERROR`;
+- a leaf entry's cell, for a leaf comment, with its kind in the entry's head;
+- a unit cell, for a layout member.
+
+A coordinate entry, a read node of object storage, is refused as today (read: `compact`).
+
+**The header's gap codes stay.** The header word keeps three codes for the leading side and one for the trailing side (read: `HeaderLayout`).
+- A reader takes a record's side as its codes, then its row, as today (read: `kept_side`).
+- Hydrate splits a placed side's leading gaps into the codes, as today (read: `header_split`).
+- A JavaScript write clears that side's codes and writes the whole side as its row, so JavaScript needs no rule for which gaps fit a code (not built).
+- A JavaScript read decodes the codes through each code's gap kind, a new export (see "Exported constants").
+
+**The table for unit and leaf sites** (`SITES`) is a count word, then two words per site, sorted by key:
+- **Key:** `word << (ITEM_BITS + 3) | item << 3 | written << 2 | side`, where side 0 is leading and 1 is trailing. That is 5 + 18 + 3 = 26 bits (read: `NodeId::WORD_BITS`, `ITEM_BITS`).
+- **Row:** the row's list cell.
+
+Every site is a `(word, item)` in its holder, as `Place::site` keys it today (read). Sites include a unit, a built leaf, and a read row, which is a leaf a holder's cell names. A site has no inner side (read: `NO_INSIDE`). The inside site, which keys a record's inner side today, goes: `INNER` is a row field of the record itself.
+
+```mermaid
+flowchart LR
+  R["record: header (kind, flags, 3 leading codes, 1 trailing code), word 1, cells"]
+  H["side record with row fields: mask, NEXT, LEADING, TRAILING, INNER, SITES (n, then key and row n times)"]
+  B["the side record it was written over: mask, at, edges, span, sides, parent, delimiter, separator kind, flanks, slots, node, source, depth, run, spans, starts"]
+  RL["run: length, cells"]
+  RS["run of a site: length, cells"]
+  C["comment record or ERROR"]
+  E["leaf entry in a string chunk"]
+  U["unit cell: a layout member's kind"]
+  R -- "word 1" --> H
+  H -- "NEXT" --> B
+  H -- "LEADING, TRAILING, INNER" --> RL
+  H -- "a site's row" --> RS
+  RL --> C
+  RL --> E
+  RL --> U
+```
+
+**Counts.**
+- A side record with row fields holds one count of each run it names, and one of its `NEXT`.
+- A run holds one count of each record and leaf entry its cells name, as a list's run does. Releasing a run drops each item cell and skips a unit cell, which names chunk 0 (read: the `Held::Run` release).
+- Releasing a side record (`Held::Side`) also drops its runs and its `NEXT` (not built). Today it drops only `source` and `sides` (read).
+- Every native reader of a side record follows `NEXT` to the fields under it. One of them is `release_parsed`, which reads `run` to drop the children no cell names (read).
+
+**A write, by either side.** To write side `s` of record `R`, or of a site in `R`:
+1. Write the new row as a run, holding each entry it names: `adopt` and `holdText` in JavaScript, `hold` natively (read).
+2. If `R`'s word 1 names a side record with row fields that is held once and already has the field, replace the field's cell in place and drop the old run.
+3. Otherwise write a new side record with row fields. It holds the old one's other row fields, each run held once more, and the new field. Its `NEXT` is the old one's `NEXT`, held once more. If word 1 named a side record without row fields, `NEXT` is that side record instead. Point word 1 at the new side record and drop one count of what word 1 named before.
+
+Step 3 is also **copy-on-write of a shared side.**
+- A rebuild shares its source's side record, because `copy` copies word 1 and holds it (read: `#copyCells`).
+- A write to either record then writes a side record of its own, and the other record keeps the shared one.
+- `#sidesNaming` already copies a built side record this way for the `sides` field (read). How it meets row fields is not built. It would write a new side record under them and a new one with row fields over it.
+
+A write to a read record's side also sets its `WRITTEN_*` flag, or its site key's written bit, and `EDITED` (see "Written sides of a read"). JavaScript writes a read record's word 1 through its read chunk's view, which is writable (read: `#readChunk`). Whether anything else forbids that is not checked.
+
+**A rebuild.**
+- **Its own sides** are shared through word 1, with no work (read: `copy`).
+- **Header codes:** today `draft` writes a fresh header (read), and the store's carry restores the codes. Under (B) the copy also takes the code bits of the source's header, in one masked OR (not built).
+- **The inner rule** stays in JavaScript, where it is (read: `utils.ts` `rebuilt`). When the rebuild holds a child and the shared side record has an `INNER` row:
+  - a comment among its cells is refused, as today;
+  - a row of layout alone is dropped through step 3, by a side record with no `INNER`.
+- **Sites at patched words:** the shared `SITES` still names sites at the words the edit replaced. When the edit patches a word that has a site entry, the rebuild writes a side record without those entries, as the skip in `copy_sites` does today (read).
+- **A list's unit sides** stay realigned in JavaScript (read: `realignedUnits`). JavaScript reads the source's `SITES` and writes the rebuild's side record with the realigned table. The deferral for a read source (read: `carryUnitSides`) goes, since nothing crosses.
+
+**What hydrate writes.** Today `place_extras` runs after `ReadWriter::finish`, through the built chunks, into the store's map (read: `read_records`). The proposal runs it before `finish`, through the read writer:
+1. Sort the placements (`Placed` and `apart`) by holder, then site, then side.
+2. For each holder, write each row's run.
+3. Write one side record with row fields that names the holder's old side record as `NEXT`, and point word 1 at it.
+
+This fits the place-and-claim order. The writer places each entry with a count of one, claimed by the one entry that names it (read: `ReadWriter::alloc`):
+- a run is claimed by the side record with row fields;
+- that side record is claimed by word 1;
+- the old side record is claimed by `NEXT`, which takes over word 1's claim with no count changed.
+
+A refused read gives these entries back with the rest of its spans (read: `abandon`). Today a failed `place_extras` releases the root after `finish` (read). None of this is built or timed.
+
+An alternative writes the rows as fields of each record's own side record, with no side record over it. Each record's side record would then be written at its parent's finish, when the parent's walk has placed its sides. That saves 2 words per record with placed sides. It changes the walk's order, though, and keeps each child's side record in memory until its parent closes (not checked).
+
+**The cost to parse.** Parse plus whole-tree read must stay at or below 1, arena over object.
+
+What hydrate writes for each record with placed sides:
+- **A run for each placed side:** `1 + entries` words, so 2 for one comment.
+- **One side record with row fields:** a mask word, `NEXT`, one word per own side, and `1 + 2n` for sites.
+- **Totals:** one leading comment on a record is 5 words (20 bytes); one comment on a unit or leaf site is 7.
+
+Today, for each placed side, `place_extras` inserts a `Vec<CompactEntry>` (8 bytes per entry, on the heap) into a `BTreeMap` under the store's write lock (read). `row_bytes` counts the key, the value and the heap; the map's node overhead is extra. Neither is measured per row here.
+
+| | today | (B) |
+|---|---|---|
+| per placed side | a heap allocation and an ordered insert | a run written at the chunk's end |
+| per record with placed sides | — | one side record written at the chunk's end, and word 1 patched |
+| allocation | one `Vec` per side, plus map nodes | none, past the chunk's growth |
+
+The (B) column is not checked. Every native read of those records' side records, in render and in deep read, also takes one more step through `NEXT` (not checked).
+
+The read's words in chunks rise by these words, since today the map holds them outside the chunks. The deep-read word pins (`deep_read_words`) move by that amount, a planned trade that is reported with numbers when built.
+
+The paired-run rows that judge it are in the corpus table, for each of the five grammars: `parse`, `whole-tree read` and `pipeline`.
+- `feature-arena/base` (cross-storage) carries the arena-over-object bar of 1.
+- `feature-arena/base-arena` is read against the arena null pair, `master-arena/base-arena`.
+
+**Every read record with placed sides gets a side record.**
+- Today a record finished with an open run always gets one, since its side record names its node and source (read: `finish` in `hydrate.rs`).
+- A record finished without an open run gets one only when its side record isn't empty (read).
+- Under the proposal, every record with placed sides gets a side record with row fields. One with no `NEXT` stands alone (not built).
+
+**Written sides of a read, and `edited_within`.** Today the store marks each side a write gave a read node (read):
+- `written(spans)` ranges over the marks for `edited_within`;
+- `seated` reads a marked side as written.
+
+With no map, `seated` reads the `WRITTEN_*` flags and the site key's written bit. `edited_within` asks whether a write lies under a node. Three ways were weighed:
+
+1. **`EDITED` on each ancestor, with `parent` moved.** Recommended.
+   - `parent` moves ahead of the list settings in the read record's side record. It then follows `at`, `edges`, `span` and `sides`, the fields JavaScript already finds through exported constants (read: `sideBeforeDelimiter`). Built records hold no `parent`, so their side records keep their words.
+   - A write sets `EDITED` on the side record of the record it writes under, then on each ancestor in turn through `parent`. A write to `R`'s leading or trailing side starts at `R`'s parent; a write to `R`'s inner side or to a site in it starts at `R`.
+   - The walk stops at the first record already marked, since every ancestor above it is marked too. Marks are never cleared, as today's are not (read: `mark`).
+   - **Cost:** O(depth) for the first write under a path, and about 4 loads per level. Later writes stop early. A call costs one bit for a record.
+   - **For a read row**, a node with no record in its holder's run, native reads the holder's written site keys and the `EDITED` bits of the records in the row's range of the run. It does so only when the holder has `EDITED`, at a cost of O(entries of the row).
+   - **Constants JavaScript needs:** `SIDE_FIELD_PARENT` alone.
+   - **Format change:** the read side record's fields are reordered in `SideRecord::fields` and `read_into`. The number of words is unchanged (read), so the deep-read word pins hold (not checked).
+2. **`EDITED` on each ancestor, with `parent` where it is.** Dropped. Finding `parent` needs `flanks` and `slots`, which vary in length, so this brings the side record's layout back into JavaScript through four constants.
+3. **The written record marked alone, and a walk per call.** A write sets only its own record's marks. `edited_within(node)` reads the marks of the records under the node.
+   - **"One range of the read's records" does not hold.** In the writer's order the node's records are one segment: a record is drafted as the walk enters it (`open_record`) and its side record is written at its `finish` (read). In addresses, though, they are not one range:
+     - The writer opens a new chunk at any free number, a lower or an in-between one included (read: tests `a_read_on_a_reused_lower_number_starts_a_span_there`, `a_chunk_numbered_between_two_of_a_read_s_chunks_parts_its_spans`).
+     - An entry wider than a chunk takes a chunk of its own while the open chunk stays open, and the open span is extended past it. So the spans don't keep the writer's order (read: `ReadWriter::note`). Long lists are such entries.
+     - Even within one range, the words don't say which entries are records. A range holds records, side records, runs and link records, and the count table marks only where each entry starts (read: `CountTable::place`, a bit per word).
+   - **What remains is a walk** of the node's subtree through its cells and runs: O(records under the node) per call. Done once per render, it covers the rendered root's subtree.
+   - **Cost:** a write costs O(1), and JavaScript needs no constant beyond the row fields. A render of an edited read pays O(records in the read), where today it pays O(written sides × log n) and renders each untouched child as a slice. The time is not checked; at 100,000 records it is one load of word 1 and one of the mask per record.
+
+**Dead rows.** A replaced run or side record is dropped, and its words wait until their chunk holds nothing live (read: the arena bump-allocates and frees a chunk at zero live).
+- They pin no chunk: a chunk holding only dead words is freed.
+- They take room in chunks that other live entries hold.
+- Each rewrite leaves the old run (1 + entries words) dead and, when a new side record is written, the old one too.
+
+How much that adds on a long-lived record is not checked. Once (B) is built, a probe measures it: 1,000 `$trivia` writes to one record's leading side, with `builtMemory()` read before and after, in both storages.
+
+**The unplaced leaf, option (a).** A leaf's own sides stay on the leaf until it is placed. They hold a count of each record and leaf entry they name, through the count tables (read: `#park`, `#unpark`). When the leaf is placed, JavaScript writes them as rows in the holder's `SITES` and moves the counts to the runs (not built).
+
+**After, per count row.**
+
+| # | after |
+|---|---|
+| 1–4, 11 | gone: no side bits, caches or held trees; a side is read from the record's side record |
+| 5 | the deferral of the unit-side carry goes; whether other work still uses `defer` is not checked |
+| 6 | option (a) |
+| 7 | stays: `copy` shares word 1, so the side record and its rows come along |
+| 8 | `#copySites` and `copyBuiltSites` go; a rebuild writes a side record without the sites at patched words |
+| 9 | the placement list stays as addresses; a leaf's side read and write go through each holder's `SITES` |
+| 10, 19 | stay; `#sidesNaming`, `sideWordsAt` and `sideOf` follow `NEXT` |
+| 12 | the inner rule stays; reading `writtenSides` and writing them back go, since the side record is shared |
+| 13, 15 | a `$trivia` write writes runs and a side record with row fields, as above |
+| 14 | realignment stays in JavaScript; the realigned table is written in the rebuild's side record |
+| 16, 17 | a read decodes the codes and rows; a rebuilt record with no row reads its source's, as today |
+| 18 | the addon rows below |
+
+**Addon rows.** These are arena storage's; object storage's stay as they are.
+
+| change | rows |
+|---|---|
+| removed (12) | `builtTriviaSide`, `writeBuiltTriviaSide`, `builtUnitSides`, `writeBuiltUnitSides`, `builtLeafSide`, `writeBuiltLeafSide`, `copyBuiltSites`, `readTriviaSide`, `writeReadTriviaSide`, `readUnitSides`, `readSides`, `renderBuiltSides` |
+| added | none |
+| unchanged | `renderBuilt`, `releaseBuilt`, `readEditedWithin` (it reads the marks natively) |
+| removed beyond the 12 | `readText` (`BuiltArena.readText` reads the source entry's bytes through the view of its sources chunk) and `readSources` (`BuiltArena.sourceOf` reads the record's side record) |
+| changed | `readWords` also answers a chunk a read took for its sources, as `{ bytes, meta }` |
+
+**The reads left, sorted.** A native reader moves to JavaScript when JavaScript already reads the same fact, or when it costs a crossing on a timed product path. That JavaScript could read the fact from the views is not reason enough.
+- **Move, in this step's parts:** `readTriviaSide`, `readSides`, `readUnitSides`, and `renderBuiltSides`, whose sides JavaScript then reads (a read node's sides); `writeBuiltTriviaSide`, `writeBuiltUnitSides`, `writeBuiltLeafSide` and `copyBuiltSites` (the built writes); `writeReadTriviaSide` (a read node's writes).
+- **Stay native:** `readSlotLayouts`, `readSlotSeparator` and `readStoredLayout`: the tools alone call them, JavaScript has no reader of the fact, and no product path crosses for it. Their fallback is the resolved options' separator, and a resolver of the options in JavaScript would be a second derivation of the engine's one. `readSnapshotLayouts`, `readDescendants` and `readPlanHolds` stay too: each is the one algorithm both storages run, and it moves only if it moves for both.
+- **Only with numbers:** `readIsEmpty`, if a read node's write path calls it and that path's profile shows it.
+- **Not reads of a view:** `readRenderAt`, `builtMemory`, `parseRecords`, the view and count functions, `backerParity`, and object storage's tree functions.
+
+**Exported constants**, added with the first choice for `edited_within`:
+- **row fields:** `SIDE_FIELD_LEADING`, `SIDE_FIELD_TRAILING`, `SIDE_FIELD_INNER`, `SIDE_FIELD_SITES`, `SIDE_WORDS_SITE`, `SIDE_FIELD_NEXT`;
+- **marks:** `SIDE_FIELD_WRITTEN_LEADING`, `SIDE_FIELD_WRITTEN_TRAILING`, `SIDE_FIELD_WRITTEN_INNER`, `SIDE_FIELD_EDITED`, `SITE_SIDE_BITS`, `SITE_WRITTEN`;
+- **the walk to the ancestors:** `SIDE_FIELD_PARENT`;
+- **header codes:** `LAYOUT_CODE_BITS`, `LAYOUT_LEADING_CODES`, `LAYOUT_TRAILING_CODES`;
+- **each layout code's gap kind:** seven per grammar, as constants or read once when the engine is made. Which of the two the addon allows is not checked.
+
+**What goes natively.**
+- `TriviaStore`'s map of built places, and every method over it:
+  - the reads: `side`, `sides` and `units`;
+  - the writes: `write_units`, `copy_sites`, `write_side`, `write_kept`, `write_held_side`, and the map write in `write_placed`;
+  - the marks and release: `written`, `edited`, and the release's `drop_record`.
+- A parsed tree's own rows, object storage's, stay (read: `ParsedTree::sides`).
+- `TriviaStore::carry_sides` (`b3b129cf1`) goes too. A rebuild shares its source's side record through word 1, so there is nothing to carry, and nothing builds on it. Its uncommitted JavaScript test is dropped, not committed.
+- `Place::RootLeaf` is not counted here. It holds a lone built leaf's sides for that leaf's render, which goes through its own addon row with the sides as wire (read). Whether it changes is not checked.
+
+**Crossings per edit, then per render of the edit.** The "today" column was probed at `8c1dc6469` by counting every addon call. The (B) column is the design, not checked.
+
+| edit | today | (B) |
+|---|---|---|
+| built, plain | 0, then 1 | 0, then 1 |
+| built, many names | 0, then 1 | 0, then 1 |
+| built, commented | 2, then 1 | **0**, then 1 |
+| read root `fn x() {}` | 1, then 2 | **0**, then **1** |
+| the same, rendered first | 0, then 2 | 0, then **1** |
+| read root with a unit side | 1, then 2 | **0**, then **1** |
+| a `$trivia` write or read | 1 | **0** |
+
+**For the maintainer.**
+1. **Where row fields live.**
+   - Recommended: in a side record of their own over the record's side record, so a write never copies the record's side record.
+   - Or: as fields of the record's own side record. A write then copies it, and for a read record JavaScript would need its whole layout and its counts.
+2. **What hydrate writes.**
+   - Recommended: side records with row fields, written before `finish` through the read writer.
+   - Or: each record's side record written a level later, holding its rows, with no side record over it.
+3. **How a read knows a write lies under a node.**
+   - Recommended: `EDITED` on each ancestor, with `parent` moved ahead of the list settings.
+   - Or: the written record marked alone, and a walk of the node's subtree per render.
+4. **A written side's header codes.**
+   - Recommended: the write clears them and holds the whole side as its row.
+   - Or: JavaScript splits gaps into codes, which repeats native's rule.
+5. **Out of scope, as the spec recommends:** object storage's tree functions, and the `sides` field.
+
+**Release.** Measured locally at `8c1dc6469`, per root, which is the root and its edit (two handles):
+- plain: 0.08 µs in JavaScript (count drop, queue, handle checks) and 0.16 µs in the native flush;
+- commented: 0.13 µs and 0.54 µs.
+
+On the arm runner the totals are 0.38 µs plain and 0.97 µs commented per root. Their split there is not measured; at the local ratio it would be about 0.13 and 0.25 plain. The boundary changes neither part: release reads no side map in JavaScript (`#sweep` clears them per freed chunk, not per root), and the flush's side work, dropping a record's rows, is already native.
 
 ### Task 7: The measurements
 
@@ -570,6 +862,8 @@ Two kinds of counting are involved, and this task touches only the second.
 **Files:**
 - Modify: `engine.rs`, `arena.rs`, `arena/*.rs` and `napi_engine.rs`.
   - Arena storage's records, slots, items and gaps, its arena, lines and depth members: no `Mutex`, `OnceLock` or atomic. Lazily built values are `Option` fields.
+  - The hot spot, measured: since a render keeps no table of the nodes it visits, each answer of a render begins with `Records::forget_met`, which locks and empties both `ReadCaches` maps (`slots`, `items`), and every `node_slots` and `routed` read locks one again. On the long list (49,153 items, edited, rendered; macOS, release addon) the lock and unlock samples are about 3% of the arena render, and the answers' starts (`begin_answer`, both tables) about 21%.
+  - The trivia store's built chunks (`TriviaStore.built`, an `Arc<RwLock<ArenaChunks>>`): a release writes them through the write guard and a render reads them through the read guard. Once they are plain data reached through the engine's `&mut`, a render can stamp a built record admitted, and admitting a root stops reading each record's side record on every render. The stamp is a second header flag bit (`flag::BITS` 1 to 2: a grammar's kind bits, at most 9, two flags and twelve bits of layout codes take 23 of the header word's 32). `admit` sets it on each record whose own checks pass and, finding it set, skips that record's side record while still decoding its children, which are shared and whose sides can be written after their parent is stamped. JavaScript clears it in `Arena.#writeOver`, the one writer every built record's side storage goes through (`writeSide`, `writeLeafSide`, `writeUnitSides`, `#copySites`), and a rebuilt copy starts with a fresh header. Until then `admit` checks each side record without building it.
   - Task 5's rows `Arc`: the rows are node data the engine owns, and `RecordNodes` borrows them.
   - The source: since Task 6d an arena source is an entry in the string pool, counted once per parsed side record that names it and freed with its string chunk. It is read as `&str` from that entry, and `SourceTable::source_of` returns `Option<&str>`. Object storage's source stays its tree's.
   - Cached `Arc` values (`Record`, `NodeSlots`, `SlotItems`) become owned values that lookups borrow.

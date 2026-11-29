@@ -8,7 +8,7 @@
 
 use std::collections::HashMap;
 
-use super::side::{NodeFacts, RunEntries, RunEntry};
+use super::side::{NodeFacts, RunEntries, RunEntry, SideFacts};
 use super::{Address, ArenaError, ArenaRead, BodySlot, Cell, CellShape, CellWord, EdgePart, ListCell, RecordShape, SideRecord};
 use crate::nodes::{Kid, Kids, Nodes};
 use crate::options::Side;
@@ -42,19 +42,12 @@ struct Met {
     kids: Option<Kids>,
 }
 
-/// A record's side record as a navigation has read it: its facts and where
-/// its run lies.
-struct Read {
-    side: SideRecord,
-    run: Option<super::side::RunAt>,
-}
-
 #[derive(Default)]
 struct Table {
     met: Vec<Met>,
     ids: HashMap<NodeSite, NodeIndex, crate::heap::IndexState>,
     sides: HashMap<Address, usize, crate::heap::IndexState>,
-    read: Vec<Read>,
+    read: Vec<SideFacts>,
     refused: Option<ArenaError>,
     spans: Option<Vec<std::ops::Range<Address>>>,
     bound: Option<Bound>,
@@ -293,7 +286,7 @@ impl<'t> RunNodes<'t> {
     /// What reading the record refuses, and `ArenaError::Malformed` for a
     /// record that names no source.
     pub fn source_of(arena: &dyn ArenaRead, at: Address) -> Result<Address, ArenaError> {
-        SideRecord::read_facts(arena, super::side_of(arena, at)?)?.0.source.map(Address).ok_or(malformed("parsed record source", at))
+        SideFacts::source_at(arena, super::side_of(arena, at)?)?.map(Address).ok_or(malformed("parsed record source", at))
     }
 
 }
@@ -307,7 +300,7 @@ impl<'t> RunNodes<'t> {
 /// What reading a side record refuses.
 pub fn node_record(arena: &dyn ArenaRead, mut at: Address) -> Result<Address, ArenaError> {
     loop {
-        let (side, _) = SideRecord::read_facts(arena, super::side_of(arena, at)?)?;
+        let side = SideFacts::read(arena, super::side_of(arena, at)?)?;
         let Some(parent) = side.parent.filter(|_| side.content) else { return Ok(at) };
         at = parent;
     }
@@ -432,26 +425,17 @@ impl<'a> Walk<'a> {
         if let Some(&read) = self.table.sides.get(&at) {
             return Ok(read);
         }
-        let from = super::side_of(self.arena, at)?;
+        let facts = SideFacts::read(self.arena, super::side_of(self.arena, at)?)?;
         let read = self.table.read.len();
-        self.table.read.push(Read { side: SideRecord::default(), run: None });
-        let held = &mut self.table.read[read];
-        match held.side.read_facts_into(self.arena, from) {
-            Ok(run) => held.run = run,
-            Err(refused) => {
-                self.table.read.pop();
-                return Err(refused);
-            }
-        }
+        self.table.read.push(facts);
         self.table.sides.insert(at, read);
         Ok(read)
     }
 
-    /// The facts of the side record of the record at `at`: every field but
-    /// its slots and its run.
-    fn side(&mut self, at: Address) -> Result<&SideRecord, ArenaError> {
+    /// The facts of the side record of the record at `at`.
+    fn side(&mut self, at: Address) -> Result<&SideFacts, ArenaError> {
         let read = self.read(at)?;
-        Ok(&self.table.read[read].side)
+        Ok(&self.table.read[read])
     }
 
     /// The entries of the run of the record at `at`, read in place; none
@@ -708,7 +692,7 @@ impl<'a> Walk<'a> {
         match one {
             Listed::Entry(_, _, RunEntry::Record { at: record, .. }) => {
                 let record = node_record(arena, record)?;
-                Ok(SideRecord::read_facts(arena, super::side_of(arena, record)?)?.0.at.ok_or(malformed("parsed record row", record))?.span.end)
+                Ok(SideFacts::row_at(arena, super::side_of(arena, record)?)?.ok_or(malformed("parsed record row", record))?.span.end)
             }
             Listed::Entry(_, _, RunEntry::Row { span, .. }) => Ok(span.end),
             Listed::Unit { .. } => Ok(at),
@@ -962,7 +946,8 @@ impl<'a> Walk<'a> {
                     frames.push((run, u32::MAX));
                 }
                 RunEntry::Record { at, shared: false } => {
-                    let (side, run) = SideRecord::read_facts(arena, super::side_of(arena, at)?)?;
+                    let side = SideFacts::read(arena, super::side_of(arena, at)?)?;
+                    let run = side.run;
                     let facts = side.node.ok_or(malformed("parsed record facts", at))?;
                     let span = side.at.ok_or(malformed("parsed record row", at))?.span;
                     if facts.abuts_next && span.end < end {

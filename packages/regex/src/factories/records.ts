@@ -21,7 +21,7 @@ import {
 	numberText,
 	strictBooleanStorage,
 	unaffixed,
-	builtArenaOf,
+	engineArenaOf,
 	builtInputs,
 	patchesByCopy,
 	setSlot,
@@ -67,7 +67,7 @@ export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bo
 	const _content = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pattern', { content: _content });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Pattern as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Pattern as const);
@@ -81,7 +81,7 @@ function buildPattern$patch(source: object, value: Admit<T.Alternation | T.Term>
 	const _content = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pattern', { content: _content });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Pattern as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Pattern as const);
@@ -109,7 +109,7 @@ export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null
 	const _terms = admitHoles(children, 'Alternation.terms');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Alternation as const, { _terms });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Alternation as const);
@@ -124,7 +124,7 @@ function buildAlternation$patch(source: object, ...children: NonEmptyArray<Admit
 	const _terms = admitHoles(children, 'Alternation.terms');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Alternation as const, { _terms });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Alternation as const);
@@ -152,7 +152,7 @@ export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Ter
 	const _term_group = children;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Term as const, { _term_group });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Term as const);
@@ -167,7 +167,7 @@ function buildTerm$patch(source: object, ...children: NonEmptyArray<Admit<T.Term
 	const _term_group = children;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Term as const, { _term_group });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Term as const);
@@ -212,7 +212,7 @@ export function buildLookaroundAssertion(
 	const _content = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookaround_assertion', { content: _content });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.LookaroundAssertion as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LookaroundAssertion as const);
@@ -229,7 +229,7 @@ function buildLookaroundAssertion$patch(
 	const _content = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookaround_assertion', { content: _content });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.LookaroundAssertion as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookaroundAssertion as const);
@@ -258,7 +258,7 @@ export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookahead_assertion', { operator: _operator, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.LookaheadAssertion as const, { _operator, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LookaheadAssertion as const);
@@ -278,7 +278,7 @@ function buildLookaheadAssertion$patch(
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookahead_assertion', { operator: _operator, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.LookaheadAssertion as const, { _operator, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookaheadAssertion as const);
@@ -367,7 +367,7 @@ export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): 
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookbehind_assertion', { operator: _operator, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.LookbehindAssertion as const, { _operator, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LookbehindAssertion as const);
@@ -387,7 +387,7 @@ function buildLookbehindAssertion$patch(
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookbehind_assertion', { operator: _operator, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.LookbehindAssertion as const, { _operator, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookbehindAssertion as const);
@@ -473,7 +473,7 @@ export function buildPatternCharacter(text: string): T.PatternCharacter.Bound {
 	if (!_leafRe_buildPatternCharacter.test(text))
 		throw new Error(`pattern_character: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafPatternCharacter, text) as unknown as T.PatternCharacter.Bound;
+	return engineArenaOf(handle).leaf(leafPatternCharacter, text) as unknown as T.PatternCharacter.Bound;
 }
 
 function leafPatternCharacter(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -514,7 +514,7 @@ export function buildCharacterClass(config: Partial<T.CharacterClass.Config> = {
 			classAtoms: _class_atoms,
 			trailing: _trailing
 		});
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CharacterClass as const, { _negation, _leading, _class_atoms, _trailing });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharacterClass as const);
@@ -544,7 +544,7 @@ function buildCharacterClass$patch(
 			classAtoms: _class_atoms,
 			trailing: _trailing
 		});
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CharacterClass as const, { _negation, _leading, _class_atoms, _trailing });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CharacterClass as const);
@@ -671,7 +671,7 @@ export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.Posi
 	const _posix_class_name = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'posix_character_class', { posixClassName: _posix_class_name });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.PosixCharacterClass as const, { _posix_class_name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PosixCharacterClass as const);
@@ -685,7 +685,7 @@ function buildPosixCharacterClass$patch(source: object, value: Admit<T.PosixClas
 	const _posix_class_name = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'posix_character_class', { posixClassName: _posix_class_name });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.PosixCharacterClass as const, { _posix_class_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PosixCharacterClass as const);
@@ -711,7 +711,7 @@ export function buildPosixClassName(text: string): T.PosixClassName.Bound {
 	if (!_leafRe_buildPosixClassName.test(text))
 		throw new Error(`posix_class_name: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafPosixClassName, text) as unknown as T.PosixClassName.Bound;
+	return engineArenaOf(handle).leaf(leafPosixClassName, text) as unknown as T.PosixClassName.Bound;
 }
 
 function leafPosixClassName(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -744,7 +744,7 @@ export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound
 	const _end = kindIdStorage<NonNullable<T.ClassRange['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_range', { start: _start, end: _end });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ClassRange as const, { _start, _end });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClassRange as const);
@@ -761,7 +761,7 @@ function buildClassRange$patch(source: object, config: T.ClassRange.Config): T.C
 	const _end = kindIdStorage<NonNullable<T.ClassRange['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_range', { start: _start, end: _end });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ClassRange as const, { _start, _end });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassRange as const);
@@ -831,7 +831,7 @@ export function buildClassCharacter(text: string): T.ClassCharacter.Bound {
 	if (!_leafRe_buildClassCharacter.test(text))
 		throw new Error(`class_character: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafClassCharacter, text) as unknown as T.ClassCharacter.Bound;
+	return engineArenaOf(handle).leaf(leafClassCharacter, text) as unknown as T.ClassCharacter.Bound;
 }
 
 function leafClassCharacter(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -892,7 +892,7 @@ function _buildAnonymousCapturingGroup(value: Admit<T.Pattern>): T.AnonymousCapt
 	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'anonymous_capturing_group', { pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.AnonymousCapturingGroup as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AnonymousCapturingGroup as const);
@@ -906,7 +906,7 @@ function _buildAnonymousCapturingGroup$patch(source: object, value: Admit<T.Patt
 	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'anonymous_capturing_group', { pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.AnonymousCapturingGroup as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AnonymousCapturingGroup as const);
@@ -954,7 +954,7 @@ export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): 
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'named_capturing_group', { operator: _operator, groupName: _group_name, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.NamedCapturingGroup as const, { _operator, _group_name, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NamedCapturingGroup as const);
@@ -977,7 +977,7 @@ function buildNamedCapturingGroup$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'named_capturing_group', { operator: _operator, groupName: _group_name, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.NamedCapturingGroup as const, { _operator, _group_name, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamedCapturingGroup as const);
@@ -1112,7 +1112,7 @@ function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.B
 	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'non_capturing_group', { pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.NonCapturingGroup as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NonCapturingGroup as const);
@@ -1126,7 +1126,7 @@ function _buildNonCapturingGroup$patch(source: object, value: Admit<T.Pattern>):
 	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'non_capturing_group', { pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.NonCapturingGroup as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NonCapturingGroup as const);
@@ -1165,7 +1165,7 @@ export function buildFlags(text: string): T.Flags.Bound {
 	if (text.length === 0) throw new Error(`flags: text must be non-empty`);
 	if (!_leafRe_buildFlags.test(text)) throw new Error(`flags: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafFlags, text) as unknown as T.Flags.Bound;
+	return engineArenaOf(handle).leaf(leafFlags, text) as unknown as T.Flags.Bound;
 }
 
 function leafFlags(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1193,7 +1193,7 @@ export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.Ze
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'zero_or_more', { lazy: _lazy });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ZeroOrMore as const, { _lazy });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ZeroOrMore as const);
@@ -1208,7 +1208,7 @@ function buildZeroOrMore$patch(source: object, config: Partial<T.ZeroOrMore.Conf
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'zero_or_more', { lazy: _lazy });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ZeroOrMore as const, { _lazy });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ZeroOrMore as const);
@@ -1259,7 +1259,7 @@ export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneO
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'one_or_more', { lazy: _lazy });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.OneOrMore as const, { _lazy });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OneOrMore as const);
@@ -1274,7 +1274,7 @@ function buildOneOrMore$patch(source: object, config: Partial<T.OneOrMore.Config
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'one_or_more', { lazy: _lazy });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.OneOrMore as const, { _lazy });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.OneOrMore as const);
@@ -1325,7 +1325,7 @@ export function buildOptional(config: Partial<T.Optional.Config> = {}): T.Option
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'optional', { lazy: _lazy });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Optional as const, { _lazy });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Optional as const);
@@ -1340,7 +1340,7 @@ function buildOptional$patch(source: object, config: Partial<T.Optional.Config> 
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'optional', { lazy: _lazy });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Optional as const, { _lazy });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Optional as const);
@@ -1385,7 +1385,7 @@ export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQ
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'count_quantifier', { content: _content, lazy: _lazy });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CountQuantifier as const, { _content, _lazy });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CountQuantifier as const);
@@ -1402,7 +1402,7 @@ function buildCountQuantifier$patch(source: object, config: T.CountQuantifier.Co
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'count_quantifier', { content: _content, lazy: _lazy });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CountQuantifier as const, { _content, _lazy });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CountQuantifier as const);
@@ -1473,7 +1473,7 @@ export function buildBackreferenceEscape(value: Admit<T.GroupName>): T.Backrefer
 	const _group_name = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'backreference_escape', { groupName: _group_name });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.BackreferenceEscape as const, { _group_name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BackreferenceEscape as const);
@@ -1487,7 +1487,7 @@ function buildBackreferenceEscape$patch(source: object, value: Admit<T.GroupName
 	const _group_name = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'backreference_escape', { groupName: _group_name });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.BackreferenceEscape as const, { _group_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BackreferenceEscape as const);
@@ -1514,7 +1514,7 @@ export function buildNamedGroupBackreference(value: Admit<T.GroupName>): T.Named
 	const _group_name = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'named_group_backreference', { groupName: _group_name });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.NamedGroupBackreference as const, { _group_name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NamedGroupBackreference as const);
@@ -1531,7 +1531,7 @@ function buildNamedGroupBackreference$patch(
 	const _group_name = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'named_group_backreference', { groupName: _group_name });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.NamedGroupBackreference as const, { _group_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamedGroupBackreference as const);
@@ -1557,7 +1557,7 @@ export function buildDecimalEscape(text: string): T.DecimalEscape.Bound {
 	if (!_leafRe_buildDecimalEscape.test(text))
 		throw new Error(`decimal_escape: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafDecimalEscape, text) as unknown as T.DecimalEscape.Bound;
+	return engineArenaOf(handle).leaf(leafDecimalEscape, text) as unknown as T.DecimalEscape.Bound;
 }
 
 function leafDecimalEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1589,7 +1589,7 @@ export function buildCharacterClassEscape(
 	const _content = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'character_class_escape', { content: _content });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CharacterClassEscape as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharacterClassEscape as const);
@@ -1606,7 +1606,7 @@ function buildCharacterClassEscape$patch(
 	const _content = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'character_class_escape', { content: _content });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CharacterClassEscape as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CharacterClassEscape as const);
@@ -1635,7 +1635,7 @@ export function buildUnicodeCharacterEscape(text: string): T.UnicodeCharacterEsc
 	if (!_leafRe_buildUnicodeCharacterEscape.test(text))
 		throw new Error(`unicode_character_escape: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafUnicodeCharacterEscape, text) as unknown as T.UnicodeCharacterEscape.Bound;
+	return engineArenaOf(handle).leaf(leafUnicodeCharacterEscape, text) as unknown as T.UnicodeCharacterEscape.Bound;
 }
 
 function leafUnicodeCharacterEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1683,7 +1683,7 @@ export function buildUnicodePropertyValueExpression(
 			unicodePropertyValueExpressionGroup: _unicode_property_value_expression_group,
 			unicodePropertyValue: _unicode_property_value
 		});
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.UnicodePropertyValueExpression as const, {
 		_unicode_property_value_expression_group,
 		_unicode_property_value
@@ -1710,7 +1710,7 @@ function buildUnicodePropertyValueExpression$patch(
 			unicodePropertyValueExpressionGroup: _unicode_property_value_expression_group,
 			unicodePropertyValue: _unicode_property_value
 		});
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.UnicodePropertyValueExpression as const, {
 		_unicode_property_value_expression_group,
 		_unicode_property_value
@@ -1801,7 +1801,7 @@ export function buildUnicodePropertyValue(text: string): T.UnicodePropertyValue.
 	if (!_leafRe_buildUnicodePropertyValue.test(text))
 		throw new Error(`unicode_property_value: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafUnicodePropertyValue, text) as unknown as T.UnicodePropertyValue.Bound;
+	return engineArenaOf(handle).leaf(leafUnicodePropertyValue, text) as unknown as T.UnicodePropertyValue.Bound;
 }
 
 function leafUnicodePropertyValue(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1830,7 +1830,7 @@ export function buildControlEscape(text: string): T.ControlEscape.Bound {
 	if (!_leafRe_buildControlEscape.test(text))
 		throw new Error(`control_escape: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafControlEscape, text) as unknown as T.ControlEscape.Bound;
+	return engineArenaOf(handle).leaf(leafControlEscape, text) as unknown as T.ControlEscape.Bound;
 }
 
 function leafControlEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1859,7 +1859,7 @@ export function buildControlLetterEscape(text: string): T.ControlLetterEscape.Bo
 	if (!_leafRe_buildControlLetterEscape.test(text))
 		throw new Error(`control_letter_escape: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafControlLetterEscape, text) as unknown as T.ControlLetterEscape.Bound;
+	return engineArenaOf(handle).leaf(leafControlLetterEscape, text) as unknown as T.ControlLetterEscape.Bound;
 }
 
 function leafControlLetterEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1898,7 +1898,7 @@ export function buildIdentityEscape(input: string, affix: boolean = true): T.Ide
 		throw new Error(`identity_escape.content: text does not match pattern: ${describeValue(_content)}`);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'identity_escape', { content: _content });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.IdentityEscape as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IdentityEscape as const);
@@ -1922,7 +1922,7 @@ function buildIdentityEscape$patch(source: object, input: string, affix: boolean
 		throw new Error(`identity_escape.content: text does not match pattern: ${describeValue(_content)}`);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'identity_escape', { content: _content });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.IdentityEscape as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IdentityEscape as const);
@@ -1948,7 +1948,7 @@ export function buildGroupName(text: string): T.GroupName.Bound {
 	if (!_leafRe_buildGroupName.test(text))
 		throw new Error(`group_name: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafGroupName, text) as unknown as T.GroupName.Bound;
+	return engineArenaOf(handle).leaf(leafGroupName, text) as unknown as T.GroupName.Bound;
 }
 
 function leafGroupName(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1981,7 +1981,7 @@ export function buildDecimalDigits(text: string | number | bigint): T.DecimalDig
 	if (!_leafRe_buildDecimalDigits.test(text))
 		throw new Error(`decimal_digits: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafDecimalDigits, text) as unknown as T.DecimalDigits.Bound;
+	return engineArenaOf(handle).leaf(leafDecimalDigits, text) as unknown as T.DecimalDigits.Bound;
 }
 
 function leafDecimalDigits(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -2016,7 +2016,7 @@ export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
 	const _quantifier = config.quantifier;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term_group', { content: _content, quantifier: _quantifier });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.TermGroup as const, { _content, _quantifier });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TermGroup as const);
@@ -2033,7 +2033,7 @@ function buildTermGroup$patch(source: object, config: T.TermGroup.Config): T.Ter
 	const _quantifier = config.quantifier;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term_group', { content: _content, quantifier: _quantifier });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.TermGroup as const, { _content, _quantifier });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TermGroup as const);
@@ -2104,7 +2104,7 @@ export function buildCountQuantifierGroup(value?: Admit<T.DecimalDigits>): T.Cou
 	const _decimal_digits = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'count_quantifier_group', { decimalDigits: _decimal_digits });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CountQuantifierGroup as const, { _decimal_digits });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CountQuantifierGroup as const);
@@ -2118,7 +2118,7 @@ function buildCountQuantifierGroup$patch(source: object, value?: Admit<T.Decimal
 	const _decimal_digits = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'count_quantifier_group', { decimalDigits: _decimal_digits });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CountQuantifierGroup as const, { _decimal_digits });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CountQuantifierGroup as const);
@@ -2157,7 +2157,7 @@ export function buildCountQuantifierArm(config: T.CountQuantifierArm.Config): T.
 			decimalDigits: _decimal_digits,
 			countQuantifierGroup: _count_quantifier_group
 		});
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CountQuantifierArm as const, { _decimal_digits, _count_quantifier_group });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CountQuantifierArm as const);
@@ -2181,7 +2181,7 @@ function buildCountQuantifierArm$patch(
 			decimalDigits: _decimal_digits,
 			countQuantifierGroup: _count_quantifier_group
 		});
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CountQuantifierArm as const, { _decimal_digits, _count_quantifier_group });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CountQuantifierArm as const);
@@ -2273,7 +2273,7 @@ export function buildCharacterClassEscapeArm(
 			characterClassEscapeText2: _character_class_escape_text2,
 			unicodePropertyValueExpression: _unicode_property_value_expression
 		});
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CharacterClassEscapeArm as const, {
 		_character_class_escape_text2,
 		_unicode_property_value_expression
@@ -2300,7 +2300,7 @@ function buildCharacterClassEscapeArm$patch(
 			characterClassEscapeText2: _character_class_escape_text2,
 			unicodePropertyValueExpression: _unicode_property_value_expression
 		});
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.CharacterClassEscapeArm as const, {
 		_character_class_escape_text2,
 		_unicode_property_value_expression
@@ -2394,7 +2394,7 @@ export function buildUnicodePropertyValueExpressionGroup(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'unicode_property_value_expression_group', { unicodePropertyName: _unicode_property_name });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.UnicodePropertyValueExpressionGroup as const, { _unicode_property_name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnicodePropertyValueExpressionGroup as const);
@@ -2412,7 +2412,7 @@ function buildUnicodePropertyValueExpressionGroup$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'unicode_property_value_expression_group', { unicodePropertyName: _unicode_property_name });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.UnicodePropertyValueExpressionGroup as const, { _unicode_property_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnicodePropertyValueExpressionGroup as const);
@@ -2439,7 +2439,10 @@ export function buildCharacterClassEscapeText1(text: string): T.CharacterClassEs
 	if (!_leafRe_buildCharacterClassEscapeText1.test(text))
 		throw new Error(`character_class_escape_text1: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafCharacterClassEscapeText1, text) as unknown as T.CharacterClassEscapeText1.Bound;
+	return engineArenaOf(handle).leaf(
+		leafCharacterClassEscapeText1,
+		text
+	) as unknown as T.CharacterClassEscapeText1.Bound;
 }
 
 function leafCharacterClassEscapeText1(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -2469,7 +2472,10 @@ export function buildCharacterClassEscapeText2(text: string): T.CharacterClassEs
 	if (!_leafRe_buildCharacterClassEscapeText2.test(text))
 		throw new Error(`character_class_escape_text2: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafCharacterClassEscapeText2, text) as unknown as T.CharacterClassEscapeText2.Bound;
+	return engineArenaOf(handle).leaf(
+		leafCharacterClassEscapeText2,
+		text
+	) as unknown as T.CharacterClassEscapeText2.Bound;
 }
 
 function leafCharacterClassEscapeText2(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -2507,7 +2513,7 @@ export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Con
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_enable', { enabled: _enabled, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupEnable as const, { _enabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InlineFlagsGroupEnable as const);
@@ -2528,7 +2534,7 @@ function buildInlineFlagsGroupEnable$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_enable', { enabled: _enabled, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupEnable as const, { _enabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupEnable as const);
@@ -2629,7 +2635,7 @@ export function buildInlineFlagsGroupToggle(config: T.InlineFlagsGroupToggle.Con
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_toggle', { enabled: _enabled, disabled: _disabled, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupToggle as const, { _enabled, _disabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InlineFlagsGroupToggle as const);
@@ -2652,7 +2658,7 @@ function buildInlineFlagsGroupToggle$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_toggle', { enabled: _enabled, disabled: _disabled, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupToggle as const, { _enabled, _disabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupToggle as const);
@@ -2769,7 +2775,7 @@ export function buildInlineFlagsGroupDisable(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_disable', { disabled: _disabled, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupDisable as const, { _disabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InlineFlagsGroupDisable as const);
@@ -2790,7 +2796,7 @@ function buildInlineFlagsGroupDisable$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_disable', { disabled: _disabled, pattern: _pattern });
-	const arena = builtArenaOf(handle);
+	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupDisable as const, { _disabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupDisable as const);
@@ -2887,7 +2893,7 @@ export function buildUnicodePropertyName(text: string): T.UnicodePropertyName.Bo
 	if (!_leafRe_buildUnicodePropertyName.test(text))
 		throw new Error(`unicode_property_name: text does not match pattern: ${describeValue(text)}`);
 	const handle = currentHandle();
-	return builtArenaOf(handle).leaf(leafUnicodePropertyName, text) as unknown as T.UnicodePropertyName.Bound;
+	return engineArenaOf(handle).leaf(leafUnicodePropertyName, text) as unknown as T.UnicodePropertyName.Bound;
 }
 
 function leafUnicodePropertyName(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -3120,77 +3126,77 @@ export const builtViews: BuiltViews = Object.freeze({
 		86: 2
 	}),
 	places: Object.freeze({
-		37: [[2, 2, 2, 4, 0]],
-		51: [[2, 2, 3, 1, 0]],
-		52: [[2, 2, 1, 1, 3]],
-		53: [[2, 2, 1, 1, 3]],
-		55: [[2, 2, 3, 1, 0]],
+		37: [[2, 2, 2, 4, 0, '_content']],
+		51: [[2, 2, 3, 1, 0, '_content']],
+		52: [[2, 2, 1, 1, 3, '_terms']],
+		53: [[2, 2, 1, 1, 3, '_term_group']],
+		55: [[2, 2, 3, 1, 0, '_content']],
 		56: [
-			[2, 2, 1, 2, 0],
-			[3, 3, 3, 1, 0]
+			[2, 2, 1, 2, 0, '_operator'],
+			[3, 3, 3, 1, 0, '_pattern']
 		],
 		57: [
-			[2, 2, 1, 2, 0],
-			[3, 3, 3, 1, 0]
+			[2, 2, 1, 2, 0, '_operator'],
+			[3, 3, 3, 1, 0, '_pattern']
 		],
 		58: [
 			[2, 0],
 			[2, 1],
-			[3, 3, 1, 1, 3],
+			[3, 3, 1, 1, 3, '_class_atoms'],
 			[2, 2]
 		],
-		59: [[2, 2, 3, 1, 0]],
+		59: [[2, 2, 3, 1, 0, '_posix_class_name']],
 		61: [
-			[2, 2, 4, 3, 0],
-			[6, 3, 4, 3, 0]
+			[2, 2, 4, 3, 0, '_start'],
+			[6, 3, 4, 3, 0, '_end']
 		],
-		62: [[2, 2, 3, 1, 0]],
+		62: [[2, 2, 3, 1, 0, '_pattern']],
 		63: [
-			[2, 2, 1, 2, 0],
-			[3, 3, 3, 1, 0],
-			[6, 4, 3, 1, 0]
+			[2, 2, 1, 2, 0, '_operator'],
+			[3, 3, 3, 1, 0, '_group_name'],
+			[6, 4, 3, 1, 0, '_pattern']
 		],
-		64: [[2, 2, 3, 1, 0]],
+		64: [[2, 2, 3, 1, 0, '_pattern']],
 		67: [[2, 0]],
 		68: [[2, 0]],
 		69: [[2, 0]],
 		70: [
-			[3, 3, 3, 1, 0],
+			[3, 3, 3, 1, 0, '_content'],
 			[2, 0]
 		],
-		71: [[2, 2, 3, 1, 0]],
-		72: [[2, 2, 3, 1, 0]],
-		73: [[2, 2, 3, 1, 0]],
+		71: [[2, 2, 3, 1, 0, '_group_name']],
+		72: [[2, 2, 3, 1, 0, '_group_name']],
+		73: [[2, 2, 3, 1, 0, '_content']],
 		75: [
-			[2, 2, 3, 1, 0],
-			[5, 3, 3, 1, 0]
+			[2, 2, 3, 1, 0, '_unicode_property_value_expression_group'],
+			[5, 3, 3, 1, 0, '_unicode_property_value']
 		],
 		78: [
-			[2, 2, 4, 3, 0],
-			[6, 3, 3, 1, 0]
+			[2, 2, 4, 3, 0, '_content'],
+			[6, 3, 3, 1, 0, '_quantifier']
 		],
-		79: [[2, 2, 3, 1, 0]],
+		79: [[2, 2, 3, 1, 0, '_decimal_digits']],
 		80: [
-			[2, 2, 3, 1, 0],
-			[5, 3, 3, 1, 0]
+			[2, 2, 3, 1, 0, '_decimal_digits'],
+			[5, 3, 3, 1, 0, '_count_quantifier_group']
 		],
 		81: [
-			[2, 2, 3, 1, 0],
-			[5, 3, 3, 1, 0]
+			[2, 2, 3, 1, 0, '_character_class_escape_text2'],
+			[5, 3, 3, 1, 0, '_unicode_property_value_expression']
 		],
-		82: [[2, 2, 3, 1, 0]],
+		82: [[2, 2, 3, 1, 0, '_unicode_property_name']],
 		84: [
-			[2, 2, 3, 1, 0],
-			[5, 3, 3, 1, 0]
+			[2, 2, 3, 1, 0, '_enabled'],
+			[5, 3, 3, 1, 0, '_pattern']
 		],
 		85: [
-			[2, 2, 3, 1, 0],
-			[5, 3, 3, 1, 0],
-			[8, 4, 3, 1, 0]
+			[2, 2, 3, 1, 0, '_enabled'],
+			[5, 3, 3, 1, 0, '_disabled'],
+			[8, 4, 3, 1, 0, '_pattern']
 		],
 		86: [
-			[2, 2, 3, 1, 0],
-			[5, 3, 3, 1, 0]
+			[2, 2, 3, 1, 0, '_disabled'],
+			[5, 3, 3, 1, 0, '_pattern']
 		]
 	} as const),
 	leaves: Object.freeze({

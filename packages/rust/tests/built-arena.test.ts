@@ -1,39 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { BuiltArena, builtCell, cellFormatOf, chunkOf, decodeBuiltCell, unitCell, wordOf } from '@sittir/common/engine';
+import { Arena, builtCell, cellFormatOf, chunkOf, decodeBuiltCell, unitCell, wordOf } from '@sittir/common/engine';
 import { builtRecordOf, childSlot, handleDispose, LEAF_SITES, positionWords, storeCell, storeList, storeListOptions, writeLeafSites } from '@sittir/common/utils';
 import type { BuiltText, LeafSite, TreeHandle } from '@sittir/common/utils';
 import { patchCell, sideEntryOf } from '../../common/src/built-arena.ts';
-import type { UnitSidesWire, WireNode } from '@sittir/types';
 import type { RecordHandle } from '../../common/src/handle.ts';
 import { leafSitesOf, placeLeaf } from '../../common/src/built-ref.ts';
 import { PLAIN_KINDS, setTriviaOf } from '../../common/src/node-data.ts';
+import { sideUnderRows } from '../../common/src/record-cell.ts';
 import { getActiveBackend } from '../src/backend.ts';
 
 const backend = getActiveBackend();
 const format = backend.name === 'native' ? cellFormatOf(backend.native) : undefined;
-type Records = ConstructorParameters<typeof BuiltArena>[0];
-type SideStore = Records['trivia'];
-const NO_SIDES: SideStore = {
-	triviaSide: () => undefined,
-	writeTriviaSide: () => undefined,
-	unitSides: () => [],
-	writeUnitSides: () => undefined,
-	writeLeafSide: () => undefined,
-	leafSide: () => undefined,
-	copySites: () => undefined
-};
+type Records = ConstructorParameters<typeof Arena>[0];
 const noRead = (): never => {
 	throw new Error('no read wrote into this arena');
 };
-const NO_READS: Pick<Records, 'read' | 'parse' | 'text' | 'query' | 'reads'> = {
+const NO_READS: Pick<Records, 'read' | 'parse' | 'unitSpan' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty'> = {
 	read: () => undefined,
 	parse: noRead,
-	text: noRead,
+	unitSpan: noRead,
 	query: { descendants: noRead, planHolds: noRead },
-	reads: { snapshotLayouts: noRead, sides: noRead, unitSides: noRead, writeTriviaSide: noRead, slotLayouts: noRead, slotSeparator: noRead, editedWithin: noRead, isEmpty: noRead, sources: noRead }
+	snapshotLayouts: noRead,
+	slotLayouts: noRead,
+	slotSeparator: noRead,
+	isEmpty: noRead
 };
-type Views = ConstructorParameters<typeof BuiltArena>[3];
-type WriteLeafSites = ConstructorParameters<typeof BuiltArena>[4];
+type Views = ConstructorParameters<typeof Arena>[3];
+type WriteLeafSites = ConstructorParameters<typeof Arena>[4];
 const NO_VIEWS: Views = { withs: {}, words: {}, cells: {}, places: {}, leaves: {} };
 
 const metaBytes = (words: number): number => {
@@ -49,9 +42,9 @@ function chunksOf() {
 	};
 }
 
-const arenaOf = (trivia: SideStore = NO_SIDES, views: Views = NO_VIEWS, leafSites: WriteLeafSites = () => undefined, chunks: Pick<Records, 'words' | 'bytes'> = chunksOf(), read: Records['read'] = NO_READS.read): BuiltArena =>
-	new BuiltArena(
-		{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunks, bump: () => undefined, release: () => [], ...NO_READS, read, trivia },
+const arenaOf = (views: Views = NO_VIEWS, leafSites: WriteLeafSites = () => undefined, chunks: Pick<Records, 'words' | 'bytes'> = chunksOf(), read: Records['read'] = NO_READS.read): Arena =>
+	new Arena(
+		{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunks, bump: () => undefined, release: () => [], cross: () => undefined, ...NO_READS, read },
 		(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 		{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
 		views,
@@ -75,7 +68,7 @@ const leafOf =
 	(kind: number) =>
 	(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object => ({ $type: kind, $tree: tree, $entry: entry, $site: site, [Symbol.dispose]: handleDispose });
 
-const placed = (arena: BuiltArena, node: object, words: number): number[] => {
+const placed = (arena: Arena, node: object, words: number): number[] => {
 	const at = builtRecordOf(node, arena)!;
 	return Array.from(arena.words(at, words).subarray(wordOf(at, format!), wordOf(at, format!) + words));
 };
@@ -123,47 +116,6 @@ describe('a built arena', () => {
 		expect(placed(arena, arena.view(wide), 5000).slice(0, 4)).toEqual([6, 0, 0, 0]);
 	});
 
-	it('asks its native side store only about places a write gave sides', () => {
-		const asked: string[] = [];
-		const stored = new Map<string, readonly WireNode[]>();
-		const storedUnits = new Map<number, readonly UnitSidesWire[]>();
-		const arena = arenaOf({
-			...NO_SIDES,
-			triviaSide: (at, side) => (asked.push(`${side} of ${at}`), stored.get(`${at} ${side}`) as WireNode[] | undefined),
-			writeTriviaSide: (at, side, entries) => void stored.set(`${at} ${side}`, entries),
-			unitSides: (at) => (asked.push(`units of ${at}`), [...(storedUnits.get(at) ?? [])]),
-			writeUnitSides: (at, units) => void storedUnits.set(at, units)
-		});
-		const a = builtRecordOf(arena.view(arena.draft(7, 2)), arena)!;
-		const b = builtRecordOf(arena.view(arena.draft(7, 2)), arena)!;
-		expect([arena.tree.triviaSide(a, 'leading'), arena.tree.triviaSide(b, 'inner'), arena.tree.unitSides(a)]).toEqual([undefined, undefined, []]);
-		expect(asked).toEqual([]);
-		arena.tree.writeTriviaSide(a, 'trailing', [3]);
-		arena.tree.writeTriviaSide(b, 'leading', []);
-		arena.tree.writeUnitSides(b, [{ slot: '_items', item: 0, leading: [4] }]);
-		expect(arena.tree.triviaSide(a, 'trailing')).toEqual([3]);
-		expect(arena.tree.triviaSide(a, 'leading')).toBeUndefined();
-		expect(arena.tree.triviaSide(b, 'leading')).toEqual([]);
-		expect(arena.tree.unitSides(a)).toEqual([]);
-		expect(arena.tree.unitSides(b)).toEqual([{ slot: '_items', item: 0, leading: [4] }]);
-		expect(asked).toEqual([`trailing of ${a}`, `leading of ${b}`, `units of ${b}`]);
-	});
-
-	it('copies the sites of a record after the work waiting on it, so the copy holds the unit sides that work writes', () => {
-		const stored = new Map<number, readonly UnitSidesWire[]>();
-		const arena = arenaOf({
-			...NO_SIDES,
-			unitSides: (at) => [...(stored.get(at) ?? [])],
-			writeUnitSides: (at, units) => void stored.set(at, units),
-			copySites: (from, to) => void stored.set(to, stored.get(from) ?? [])
-		});
-		const source = builtRecordOf(arena.view(arena.draft(7, 2)), arena)!;
-		const units = [{ slot: '_items', item: 0, leading: [4] }];
-		arena.defer(source, () => arena.tree.writeUnitSides(source, units));
-		const copy = builtRecordOf(arena.view(arena.draft(7, 2, source)), arena)!;
-		expect(arena.tree.unitSides(copy)).toEqual(units);
-	});
-
 	it('runs the work waiting in its arena before it names one of its records as a side entry', () => {
 		const arena = arenaOf();
 		const node = arena.view(arena.draft(7, 2));
@@ -174,87 +126,13 @@ describe('a built arena', () => {
 		expect(ran).toEqual([at]);
 	});
 
-	it("asks the engine for a read node's sides once and for its unit sides once, apart, and again after one of them is written", () => {
-		const asked: number[] = [];
-		const askedUnits: number[] = [];
-		const written: [number, string][] = [];
-		const sides = (node: number) => {
-			asked.push(node);
-			return { leading: [{ text: `leading ${asked.length}` }], trailing: [], inner: [] };
-		};
-		const unitSides = (node: number) => {
-			askedUnits.push(node);
-			return [{ slot: 'body', item: 0, leading: [{ text: 'unit' }] }];
-		};
-		const record = new Uint32Array(2 ** format!.chunkShift);
-		const read = { data: record, meta: new Uint8Array(metaBytes(record.length)) };
-		const reads = { ...NO_READS.reads, sides, unitSides, writeTriviaSide: (node: number, side: string) => void written.push([node, side]) };
-		const arena = new BuiltArena(
-			{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), bump: () => undefined, release: () => [], ...NO_READS, read: (chunk: number) => (chunk === 9 ? read : undefined), reads, trivia: NO_SIDES },
-			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
-			{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
-			NO_VIEWS,
-			() => undefined
-		);
-		const at = 9 * 2 ** format!.chunkShift + 4;
-		for (const key of [at, -77]) {
-			asked.length = 0;
-			askedUnits.length = 0;
-			const first = arena.tree.triviaSide(key, 'leading')!;
-			expect(first).toEqual([{ text: 'leading 1' }]);
-			first.push({ text: "a caller's own" } as never);
-			expect(arena.tree.triviaSide(key, 'leading')).toEqual([{ text: 'leading 1' }]);
-			expect(arena.tree.triviaSide(key, 'trailing')).toEqual([]);
-			expect(arena.tree.triviaSide(key, 'inner')).toEqual([]);
-			expect(askedUnits).toEqual([]);
-			expect(arena.tree.unitSides(key)).toEqual([{ slot: 'body', item: 0, leading: [{ text: 'unit' }] }]);
-			expect(arena.tree.unitSides(key)).toEqual([{ slot: 'body', item: 0, leading: [{ text: 'unit' }] }]);
-			expect(asked).toEqual([key]);
-			expect(askedUnits).toEqual([key]);
-		}
-		arena.tree.writeTriviaSide(-77, 'leading', []);
-		expect(written).toEqual([[-77, 'leading']]);
-		asked.length = 0;
-		askedUnits.length = 0;
-		arena.tree.triviaSide(-77, 'trailing');
-		arena.tree.triviaSide(at, 'trailing');
-		arena.tree.unitSides(-77);
-		arena.tree.unitSides(at);
-		expect(asked).toEqual([-77, at]);
-		expect(askedUnits).toEqual([-77, at]);
-	});
-
-	it('keeps the sides a render handed it for a read node, and asks the engine for none', () => {
-		const asked: number[] = [];
-		const record = new Uint32Array(2 ** format!.chunkShift);
-		const read = { data: record, meta: new Uint8Array(metaBytes(record.length)) };
-		const reads = { ...NO_READS.reads, sides: (node: number) => (asked.push(node), { leading: [], trailing: [], inner: [] }) };
-		const arena = new BuiltArena(
-			{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), bump: () => undefined, release: () => [], ...NO_READS, read: (chunk: number) => (chunk === 9 ? read : undefined), reads, trivia: NO_SIDES },
-			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
-			{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
-			NO_VIEWS,
-			() => undefined
-		);
-		const at = 9 * 2 ** format!.chunkShift + 4;
-		const built = (arena.view(arena.draft(7, 4)) as { readonly $at: number }).$at;
-		expect(arena.wantsSides(at)).toBe(true);
-		expect(arena.wantsSides(built)).toBe(false);
-		arena.keepSides(at, { leading: [{ text: 'handed' } as never], trailing: [], inner: [] });
-		expect(arena.wantsSides(at)).toBe(false);
-		expect(arena.tree.triviaSide(at, 'leading')).toEqual([{ text: 'handed' }]);
-		expect(asked).toEqual([]);
-		arena.tree.writeTriviaSide(at, 'leading', []);
-		expect(arena.wantsSides(at)).toBe(true);
-	});
-
 	it("reads a read's records in a chunk number a freed builder chunk had", () => {
 		let made = 0;
 		const words = (length: number) => ({ chunk: ++made, data: new Uint32Array(length), meta: new Uint8Array(metaBytes(length)), freed: made === 2 ? [1] : [] });
 		const record = new Uint32Array(2 ** format!.chunkShift);
 		const read = { data: record, meta: new Uint8Array(metaBytes(record.length)) };
-		const arena = new BuiltArena(
-			{ format: format!, owner: {}, kinds: PLAIN_KINDS, words, bytes: chunksOf().bytes, bump: () => undefined, release: () => [], ...NO_READS, read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined), trivia: NO_SIDES },
+		const arena = new Arena(
+			{ format: format!, owner: {}, kinds: PLAIN_KINDS, words, bytes: chunksOf().bytes, bump: () => undefined, release: () => [], cross: () => undefined, ...NO_READS, read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined) },
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 			{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
 			NO_VIEWS,
@@ -264,7 +142,7 @@ describe('a built arena', () => {
 		const at = (arena.view(arena.draft(7, wide)) as { readonly $at: number }).$at;
 		expect(chunkOf(at, format!)).toBe(1);
 		arena.draft(8, wide);
-		expect(arena.reads(at)).toBe(true);
+		expect(arena.parsed(at)).toBe(true);
 		expect(arena.words(at, 4)).toBe(record);
 		expect(arena.holdsRecords(1)).toBe(true);
 	});
@@ -273,8 +151,8 @@ describe('a built arena', () => {
 		const released: number[] = [];
 		let next = 0;
 		const words = (length: number) => ({ chunk: 1, data: new Uint32Array(length), meta: new Uint8Array(metaBytes(length)), freed: next++ === 0 ? [] : [1] });
-		const arena = new BuiltArena(
-			{ format: format!, owner: {}, kinds: PLAIN_KINDS, words, bytes: chunksOf().bytes, bump: () => undefined, release: (at: number) => (released.push(at), []), ...NO_READS, trivia: NO_SIDES },
+		const arena = new Arena(
+			{ format: format!, owner: {}, kinds: PLAIN_KINDS, words, bytes: chunksOf().bytes, bump: () => undefined, release: (at: number) => (released.push(at), []), cross: () => undefined, ...NO_READS },
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 			{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
 			NO_VIEWS,
@@ -343,7 +221,7 @@ describe('a built arena', () => {
 	it('answers a text interned before its chunk filled with its one entry, from a later chunk too', () => {
 		let made = 40;
 		const bytes = (least: number) => ({ chunk: ++made, data: new Uint8Array(Math.max(least, 32)), meta: new Uint8Array(8), freed: [] });
-		const arena = arenaOf(NO_SIDES, NO_VIEWS, () => undefined, { ...chunksOf(), bytes });
+		const arena = arenaOf(NO_VIEWS, () => undefined, { ...chunksOf(), bytes });
 		const first = arena.entry(4, 'name');
 		const later = ['aaaaaaaa', 'bbbbbbbb', 'cccccccc', 'dddddddd'].map((text) => arena.entry(4, text));
 		expect(new Set(later.map((entry) => chunkOf(entry.at, format!))).size).toBeGreaterThan(1);
@@ -356,7 +234,7 @@ describe('a built arena', () => {
 		const meta = new Uint8Array(8);
 		const marks = new Uint32Array(meta.buffer);
 		marks[1] = 8;
-		const arena = arenaOf(NO_SIDES, NO_VIEWS, () => undefined, { ...chunksOf(), bytes: () => ({ chunk: 9, data, meta, freed: [] }) });
+		const arena = arenaOf(NO_VIEWS, () => undefined, { ...chunksOf(), bytes: () => ({ chunk: 9, data, meta, freed: [] }) });
 		const entry = arena.entry(4, 'name');
 		expect([chunkOf(entry.at, format!), wordOf(entry.at, format!)]).toEqual([9, 8]);
 		expect(Array.from(data.subarray(0, 8))).toEqual(Array.from({ length: 8 }, () => 0xaa));
@@ -368,7 +246,7 @@ describe('a built arena', () => {
 		const limit = 2 ** format!.chunkShift;
 		let made = 30;
 		const bytes = (least: number) => ({ chunk: ++made, data: new Uint8Array(Math.max(least, 2 * limit + 64)), meta: new Uint8Array(8), freed: [] });
-		const arena = arenaOf(NO_SIDES, NO_VIEWS, () => undefined, { ...chunksOf(), bytes });
+		const arena = arenaOf(NO_VIEWS, () => undefined, { ...chunksOf(), bytes });
 		arena.entry(4, 'a');
 		const wide = 'x'.repeat(limit + 8);
 		const entry = arena.entry(4, wide);
@@ -380,7 +258,7 @@ describe('a built arena', () => {
 		let made = 20;
 		const asked: number[] = [];
 		const bytes = (least: number) => (asked.push(least), { chunk: ++made, data: new Uint8Array(32), meta: new Uint8Array(8), freed: [] });
-		const arena = arenaOf(NO_SIDES, NO_VIEWS, () => undefined, { ...chunksOf(), bytes });
+		const arena = arenaOf(NO_VIEWS, () => undefined, { ...chunksOf(), bytes });
 		const placed = ['aaaa', 'bbbbbbbb', 'c'.repeat(16)].map((text) => arena.entry(4, text).at);
 		expect(asked).toEqual([8, 20]);
 		expect(placed.map((at) => [chunkOf(at, format!), wordOf(at, format!)])).toEqual([
@@ -464,8 +342,7 @@ describe('a built arena', () => {
 	});
 
 	it('writes the sides of a leaf it places only when the leaf holds some', () => {
-		const written: [readonly number[], string, readonly unknown[]][] = [];
-		const arena = arenaOf({ ...NO_SIDES, writeLeafSide: (sites, side, entries) => void written.push([[...sites], side, entries]) }, NO_VIEWS, writeLeafSites);
+		const arena = arenaOf(NO_VIEWS, writeLeafSites);
 		const bare = arena.leaf(leafOf(4), 'a');
 		const sided = arena.leaf(leafOf(4), 'b');
 		setTriviaOf(sided, { leading: [3] });
@@ -477,7 +354,7 @@ describe('a built arena', () => {
 			[at, 2, 0],
 			[at, 11, 0]
 		]);
-		expect(written).toEqual([[[at, 11, 0], 'leading', [3]]]);
+		expect([arena.leafSide(at, 11, 0, 'leading'), arena.leafSide(at, 2, 0, 'leading')]).toEqual([[3], undefined]);
 	});
 
 	it('refuses a list holding a built leaf past the leaf items a list slot holds in arena storage, and takes text there', () => {
@@ -492,17 +369,14 @@ describe('a built arena', () => {
 	});
 
 	it('drafts a record of its kind at the width its builders write, and refuses a kind no builder writes', () => {
-		const arena = arenaOf(NO_SIDES, { ...NO_VIEWS, words: { 9: 13 } });
+		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 13 } });
 		expect(arena.record(9).words).toBe(13);
 		expect(() => arena.record(8)).toThrow(/no width/);
 	});
 
-	it('copies a record rebuilt from a node a read left, naming it by its holder, which it holds, and packed site beside its list settings, and copies its sites natively', () => {
-		const copied: [number, number, readonly number[]][] = [];
-		const leafSided: number[][] = [];
+	it('copies a record rebuilt from a node a read left, naming it by its holder, which it holds, and packed site beside its list settings', () => {
 		const holder = readRecordIn(50);
 		const arena = arenaOf(
-			{ ...NO_SIDES, copySites: (from, to, skip) => void copied.push([from, to, [...skip]]), writeLeafSide: (sites) => void leafSided.push([...sites]) },
 			{ ...NO_VIEWS, words: { 9: 13 } },
 			writeLeafSites,
 			chunksOf(),
@@ -516,20 +390,21 @@ describe('a built arena', () => {
 		const node = arena.view(record);
 		const at = builtRecordOf(node, arena)!;
 		const { itemBits, wordBits } = format!.nodeId;
-		const copy = arena.rebuiltFromRead(node, -(holder.at * 2 ** (itemBits + wordBits) + 3 * 2 ** wordBits + 21), { start: 40, end: 52 }, false);
+		const copy = arena.rebuiltFromParsed(node, -(holder.at * 2 ** (itemBits + wordBits) + 3 * 2 ** wordBits + 21), { start: 40, end: 52 }, false);
 		const copiedAt = builtRecordOf(copy, arena)!;
 		expect(copiedAt).not.toBe(at);
 		const [kind, side, ...cells] = placed(arena, copy, 13);
 		expect([kind, ...cells]).toEqual([9, ...placed(arena, node, 13).slice(2)]);
-		expect(Array.from(arena.words(side!, 8).subarray(wordOf(side!, format!), wordOf(side!, format!) + 8))).toEqual([
+		const under = sideUnderRows(arena, side!);
+		expect(under).not.toBe(side);
+		expect(Array.from(arena.words(under, 8).subarray(wordOf(under, format!), wordOf(under, format!) + 8))).toEqual([
 			format!.sideSides.bit | format!.sideDelimiter | format!.sideSeparatorKind,
 			holder.at, 3 * 2 ** wordBits + 21, 0, 40, 52,
 			3, 6
 		]);
 		expect(holder.counts[0]).toBe(2);
 		expect(leafSitesOf(leaf)).toEqual([at, 11, 0]);
-		expect(leafSided).toEqual([[at, 11, 0]]);
-		expect(copied).toEqual([[at, copiedAt, []]]);
+		expect([arena.leafSide(at, 11, 0, 'leading'), arena.leafSide(copiedAt, 11, 0, 'leading')]).toEqual([[3], [3]]);
 	});
 
 	it('answers the handle of a record by its address', () => {
@@ -548,7 +423,7 @@ describe('a built arena', () => {
 	});
 
 	it('keeps the cell a copy of a built node sets to the text the node reads, when nothing read the node before the copy', () => {
-		const arena = arenaOf(NO_SIDES, { ...NO_VIEWS, words: { 9: 3 } });
+		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 3 } });
 		const record = arena.draft(9, 3);
 		storeCell(arena, record, 2, 2, 'x');
 		const source = arena.view(record) as RecordHandle;
@@ -560,7 +435,7 @@ describe('a built arena', () => {
 	});
 
 	it('compares a copy of a parsed node against the read cache the node fills, when nothing read the node before the copy', () => {
-		const arena = arenaOf(NO_SIDES, { ...NO_VIEWS, words: { 9: 3 } });
+		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 3 } });
 		const source = { $type: 9, $tree: {} as TreeHandle, $at: 4, $_layout: undefined, $words: undefined, $cache: undefined } as RecordHandle;
 		const copy = arena.copy(source, 9);
 		expect(source.$cache).toBeDefined();

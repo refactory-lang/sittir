@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
-import type { NativeModuleLike } from '@sittir/common/engine';
+import { Arena, type NativeModuleLike } from '@sittir/common/engine';
 import { recordOf } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 import { expectGiven } from './constructions.mts';
@@ -44,7 +44,7 @@ function readBack(value: unknown, depth = 0): unknown {
 describe('record construction', () => {
 	it('allocates record cells only under the arena backend', async () => {
 		const native = createRequire(import.meta.url)('../native/index.cjs') as Required<NativeModuleLike>;
-		const allocate = vi.spyOn(native, 'builtWords');
+		const allocate = vi.spyOn(native, 'arenaWords');
 		const engines: (typeof objects)[] = [];
 		try {
 			const objectEngine = await rust.createEngine({ nodeStorage: 'object' });
@@ -63,6 +63,68 @@ describe('record construction', () => {
 			for (const engine of engines) engine.dispose();
 			allocate.mockRestore();
 		}
+	});
+
+	it('releases built roots in one native call at the next native call, refusing each at once', async () => {
+		const native = createRequire(import.meta.url)('../native/index.cjs') as Required<NativeModuleLike>;
+		const arenaRelease = native.arenaRelease;
+		const batches: number[][] = [];
+		const release = vi.spyOn(native, 'arenaRelease').mockImplementation((handle, batch) => {
+			batches.push([...batch]);
+			arenaRelease(handle, batch);
+		});
+		try {
+			using engine = await rust.createEngine({ nodeStorage: 'arena' });
+			const b = engine.build;
+			const before = engine.diagnostics.arenaMemory!()!.live;
+			const roots = Array.from({ length: 50 }, (_, n) => b.functionItem({ name: b.identifier(`f${n}`), parameters: b.parameters(), body: b.block({ statements: [] }) }));
+			expect(engine.diagnostics.arenaMemory!()!.live).toBeGreaterThan(before);
+			release.mockClear();
+			batches.length = 0;
+			for (const root of roots) engine.release(root);
+			expect(release).not.toHaveBeenCalled();
+			expect(() => b.expressionStatement(roots[0] as never)).toThrow('was released');
+			expect(release).toHaveBeenCalledTimes(1);
+			const released = new Set(batches[0]!.filter((_, n) => n % 2 === 0));
+			expect(roots.filter((root) => !released.has((root as unknown as { readonly $at: number }).$at))).toEqual([]);
+			expect(engine.diagnostics.arenaMemory!()!.live).toBe(before);
+		} finally {
+			release.mockRestore();
+		}
+	});
+
+	it('refuses a release batch that is not pairs of whole numbers, naming why', () => {
+		const native = createRequire(import.meta.url)('../native/index.cjs') as Required<NativeModuleLike>;
+		const engine = new native.SittirEngine();
+		try {
+			expect(() => native.arenaRelease(engine.handle, new Float64Array([64]))).toThrow('a release batch holds pairs, not 1 numbers');
+			expect(() => native.arenaRelease(engine.handle, new Float64Array([64.5, 0]))).toThrow('address must be a whole number (got 64.5)');
+			expect(() => native.arenaRelease(engine.handle, new Float64Array([64, -1]))).toThrow('held must not be negative (got -1)');
+		} finally {
+			engine.dispose();
+		}
+	});
+
+	it('writes a leaf text anew whose string chunk the releases waiting to cross leave unheld', async () => {
+		using engine = await rust.createEngine({ nodeStorage: 'arena' });
+		const b = engine.build;
+		const before = engine.diagnostics.arenaMemory!()!.live;
+		const chunkOf = (leaf: object): Uint8Array => (leaf as unknown as { readonly $entry: { readonly data: Uint8Array } }).$entry.data;
+		const statement = (name: string) => {
+			const leaf = b.identifier(name);
+			return { root: b.expressionStatement(leaf), chunk: chunkOf(leaf) };
+		};
+		const first = statement('only');
+		const sealed = [first];
+		while (sealed.at(-1)!.chunk === first.chunk) sealed.push(statement(`filler_${sealed.length}_${'x'.repeat(96)}`));
+		const open = sealed.pop()!;
+		for (const { root } of sealed) engine.release(root);
+		const again = statement('only');
+		expect(String(again.root)).toBe('only;');
+		expect(again.chunk === first.chunk).toBe(false);
+		engine.release(again.root);
+		engine.release(open.root);
+		expect(engine.diagnostics.arenaMemory!()!.live).toBe(before);
 	});
 
 	it('takes how it stores built nodes from its storage alone, ignoring a construction key as it ignores any key it does not know', async () => {
@@ -119,6 +181,32 @@ describe('record construction', () => {
 		expect(((renamed.name as () => Built)().$text as () => string)()).toBe('g');
 		expectGiven((renamed.body as () => unknown)(), body);
 		expect(((fn.name as () => Built)().$text as () => string)()).toBe('f');
+	});
+
+	it("resolves the record of a rebuild's source once in the rebuild, beside the two the setter's copy resolves", () => {
+		const b = records.build;
+		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) }) as unknown as Built;
+		const live = vi.spyOn(Arena.prototype, 'liveAt');
+		try {
+			const renamed = (fn.$with as { name(value: unknown): Built }).name(b.identifier('g'));
+			expect(live.mock.calls.filter(([node]) => node === fn)).toHaveLength(3);
+			expect(String(renamed)).toBe('fn g() {}');
+		} finally {
+			live.mockRestore();
+		}
+	});
+
+	it("asks whether a read made a rebuild's source 12 times, finding where the source sits once in the rebuild and once where it reads the source's sides", () => {
+		const b = records.build;
+		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) }) as unknown as Built & { readonly $at: number };
+		const reads = vi.spyOn(Arena.prototype, 'parsed');
+		try {
+			const renamed = (fn.$with as { name(value: unknown): Built }).name(b.identifier('g'));
+			expect(reads.mock.calls.filter(([at]) => at === fn.$at)).toHaveLength(12);
+			expect(String(renamed)).toBe('fn g() {}');
+		} finally {
+			reads.mockRestore();
+		}
 	});
 
 	it("builds a kind that seats a group: a key reads the group's field while the group is there, and $with seats it", () => {

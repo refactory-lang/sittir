@@ -24,7 +24,7 @@ import {
 	sidesOf,
 	spanOf,
 	recordOf,
-	isBuiltNode,
+	isArenaNode,
 	writeTrivia,
 	toDetachedNodeData,
 	type KindView,
@@ -796,7 +796,7 @@ export function wrapRendered(
 
 export function candidateData(data: AnyUntypedNode, triviaOf: (node: object) => NodeTrivia | undefined): AnyUntypedNode {
 	const record = recordOf(data) !== undefined;
-	if (record && !isBuiltNode(data)) return data;
+	if (record && !isArenaNode(data)) return data;
 	const trivia = triviaOf(data);
 	if (trivia?.leading === undefined && trivia?.trailing === undefined) return data;
 	if (record) {

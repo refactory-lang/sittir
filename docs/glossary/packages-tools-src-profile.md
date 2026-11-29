@@ -66,7 +66,7 @@ The backend each measurement makes its native engine from (`withRecordEngine`), 
 
 ### `packages/tools/src/profile/native-hydration.ts::withRecordEngine`
 
-Makes a native engine from the backend and hands the callback its records parse (`parseRecords`) and its render of a read record (`readRenderAt`). It refuses an addon without them, and disposes the engine in a finally block, including on a parse or callback failure. Disposal is outside all recorded timers.
+Makes a native engine from the backend and hands the callback its records parse (`parseRecords`) and its render of a read record (`arenaRenderAt`). It refuses an addon without them, and disposes the engine in a finally block, including on a parse or callback failure. Disposal is outside all recorded timers.
 
 ### `packages/tools/src/profile/native-hydration.ts::nativePopulation`
 

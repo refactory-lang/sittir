@@ -38,7 +38,7 @@ type ReadonlyArg<T> = T extends unknown[] ? Readonly<T> : T;
 type Accepting<F> = F extends (...args: infer A) => unknown ? (...args: { [I in keyof A]: ReadonlyArg<A[I]> }) => unknown : F;
 type Admits<Generated, Declaration> = Accepting<Generated> extends Taking<Declaration> ? true : false;
 type ReturnsExactly<Generated, Declaration, Kind = never> = Same<KindIdAsNumber<Ret<Generated>, Kind>, Ret<Declaration>>;
-type KindIdReturns = 'slotSeparator' | 'readSlotSeparator';
+type KindIdReturns = 'slotSeparator' | 'arenaSlotSeparator';
 type Member<M> = keyof Declared & keyof M;
 type Arity<F> = F extends (...args: infer A) => unknown ? A['length'] : never;
 
@@ -64,12 +64,12 @@ type Shaped = Record<
 	| 'layoutWork'
 	| 'storedLayout'
 	| 'backerParity'
-	| 'readStoredLayout'
+	| 'arenaStoredLayout'
 	| 'treeMemory'
 	| 'engineStamp'
-	| 'builtWords'
-	| 'builtBytes'
-	| 'builtMemory'
+	| 'arenaWords'
+	| 'arenaBytes'
+	| 'arenaMemory'
 	| 'text',
 	unknown
 >;
@@ -77,12 +77,12 @@ type Shapes<M extends Shaped> = {
 	readonly layoutWork: Ret<M['layoutWork']>;
 	readonly storedLayout: Ret<M['storedLayout']>;
 	readonly backerParity: Ret<M['backerParity']>;
-	readonly readStoredLayout: Ret<M['readStoredLayout']>;
+	readonly arenaStoredLayout: Ret<M['arenaStoredLayout']>;
 	readonly treeMemory: Ret<M['treeMemory']>;
 	readonly engineStamp: Ret<M['engineStamp']>;
-	readonly builtWords: Ret<M['builtWords']>;
-	readonly builtBytes: Ret<M['builtBytes']>;
-	readonly builtMemory: Ret<M['builtMemory']>;
+	readonly arenaWords: Ret<M['arenaWords']>;
+	readonly arenaBytes: Ret<M['arenaBytes']>;
+	readonly arenaMemory: Ret<M['arenaMemory']>;
 	readonly span: SpanOf<M['text']>;
 	readonly buildProfile: ProfileOf<M['SittirEngine']>;
 	readonly readsRender: Renders<Ret<M['read']>, M['render'], M['renderToFile']>;
@@ -91,12 +91,12 @@ type DeclaredShapes = {
 	readonly layoutWork: LayoutWork;
 	readonly storedLayout: StoredLayout;
 	readonly backerParity: BackerParity;
-	readonly readStoredLayout: StoredLayout;
+	readonly arenaStoredLayout: StoredLayout;
 	readonly treeMemory: ReturnType<Declared['treeMemory']>;
 	readonly engineStamp: ReturnType<Declared['engineStamp']>;
-	readonly builtWords: ReturnType<NonNullable<NativeEngineLike['builtWords']>>;
-	readonly builtBytes: ReturnType<NonNullable<NativeEngineLike['builtBytes']>>;
-	readonly builtMemory: ReturnType<NonNullable<NativeEngineLike['builtMemory']>>;
+	readonly arenaWords: ReturnType<NonNullable<NativeEngineLike['arenaWords']>>;
+	readonly arenaBytes: ReturnType<NonNullable<NativeEngineLike['arenaBytes']>>;
+	readonly arenaMemory: ReturnType<NonNullable<NativeEngineLike['arenaMemory']>>;
 	readonly span: ByteSpan;
 	readonly buildProfile: EngineDiagnostics['buildProfile'];
 	readonly readsRender: true;
@@ -107,9 +107,6 @@ type WireTypes = {
 	readonly triviaSide: WireNode[];
 	readonly unitSides: UnitSidesWire[];
 	readonly slotLayouts: SlotLayoutWire[];
-	readonly builtTriviaSide: WireNode[] | null;
-	readonly builtLeafSide: WireNode[] | null;
-	readonly builtUnitSides: UnitSidesWire[];
 };
 type Misdeclared = { [K in keyof WireTypes]-?: Same<Ret<Declared[K]>, WireTypes[K]> extends true ? never : K }[keyof WireTypes];
 type ObjectOnlyUnit<Node extends object> = Omit<UnitSidesWire<Node>, keyof NodeTrivia> & TriviaSides<Node>;

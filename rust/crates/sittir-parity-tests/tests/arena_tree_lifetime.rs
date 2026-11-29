@@ -188,48 +188,6 @@ fn a_node_s_sides_read_from_its_records_as_from_its_tree() {
     assert!(apart.is_empty(), "{} sources:\n{}", apart.len(), apart.iter().take(8).cloned().collect::<Vec<_>>().join("\n"));
 }
 
-/// The node `path` leads to from the root of `nodes`, each step a child's
-/// position among its parent's.
-fn at_path(nodes: &mut dyn Nodes<'_>, path: &[usize]) -> NodeIndex {
-    path.iter().fold(NodeIndex::ROOT, |at, &position| nodes.kids(at)[position].index)
-}
-
-#[test]
-fn a_side_written_to_a_read_s_node_is_read_by_every_later_call() {
-    use sittir_core::trivia_table::TriviaSide;
-    let source = "fn f() {\n    // why\n    a\n}\n\nfn g() {}\n";
-    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
-    let (path, side, place) = {
-        let built = engine.written().built();
-        let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
-        let mut nodes = records.nodes();
-        let mut pending = vec![Vec::new()];
-        let mut found = None;
-        while let Some(path) = pending.pop() {
-            let at = at_path(&mut nodes, &path);
-            if let Some(side) = [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner].into_iter().find(|&side| records.side_entries(at, side, false).iter().any(|entry| matches!(entry, sittir_core::read::SideEntry::Source { .. }))) {
-                found = Some((path, side, records.place(at).expect("a place in the store")));
-                break;
-            }
-            pending.extend((0..nodes.kids(at).len()).map(|position| [path.as_slice(), &[position]].concat()));
-        }
-        found.expect("a side that holds the comment")
-    };
-    assert_eq!(path.first(), Some(&0), "the comment lies in the first function");
-    engine.written().write_held_side(place, side, &[]).expect("a write");
-    let built = engine.written().built();
-    let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
-    let mut nodes = records.nodes();
-    let (at, first, second) = (at_path(&mut nodes, &path), at_path(&mut nodes, &[0]), at_path(&mut nodes, &[1]));
-    assert!(records.side_entries(at, side, false).is_empty(), "the written side is the one read");
-    assert!(records.edited_within(NodeIndex::ROOT, false));
-    assert!(records.edited_within(first, false) || first == at);
-    assert!(records.edited_within(at, true));
-    assert_eq!(records.edited_within(at, false), side == TriviaSide::Inner, "a node's own leading and trailing are not within it");
-    assert!(!records.edited_within(second, true), "the second function holds no write");
-}
-
 /// The sources of `name`'s fixtures whose records store another layout
 /// than their tree does, and how many of the sources store any.
 fn layouts_apart<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> (Vec<String>, usize) {
@@ -405,6 +363,7 @@ fn a_read_s_record_answers_its_sides_by_its_address_as_a_built_record_does() {
     let source = "fn f() {\n    // why\n    a;\n}\n";
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
+    let side_of = |at: Address, side: TriviaSide| engine.read_node(at, |tree, index| tree.trivia_side(index, side)).expect("a read").expect("the record's node");
     let (at, side, assigned): (Address, TriviaSide, Vec<Option<(Address, sittir_core::types::Span)>>) = {
         let built = engine.written().built();
         let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
@@ -427,10 +386,7 @@ fn a_read_s_record_answers_its_sides_by_its_address_as_a_built_record_does() {
             .expect("a record whose side holds the comment")
     };
     assert!(assigned.iter().all(Option::is_some), "the side holds the comment by its record, as its source: {assigned:?}");
-    let read = engine.built_trivia_side(at, side).expect("a side").expect("the side its source assigns");
-    assert_eq!(entry_sources(&read), assigned);
-    engine.write_built_trivia_side(at, side, &[]).expect("a write");
-    assert_eq!(engine.built_trivia_side(at, side).expect("a side").map(|entries| entries.len()), Some(0), "the written side is the one read");
+    assert_eq!(entry_sources(&side_of(at, side)), assigned);
 }
 
 #[test]

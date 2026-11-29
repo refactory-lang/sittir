@@ -47,9 +47,9 @@ export function withFreshEngine<T>(native: NativeModuleLike, use: (engine: Nativ
 
 function storedInRecords(native: NativeModuleLike, source: string): StoredLayout {
 	return withFreshEngine(native, (engine) => {
-		if (!engine.parseRecords || !engine.readStoredLayout) throw new Error('an arena stored layout needs an addon built with arena storage');
+		if (!engine.parseRecords || !engine.arenaStoredLayout) throw new Error('an arena stored layout needs an addon built with arena storage');
 		const { root } = JSON.parse(engine.parseRecords(source)) as { root: number | null };
-		return root === null ? { slots: 0 } : engine.readStoredLayout(root);
+		return root === null ? { slots: 0 } : engine.arenaStoredLayout(root);
 	});
 }
 
