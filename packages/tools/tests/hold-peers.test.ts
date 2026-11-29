@@ -55,11 +55,12 @@ interface FakeSession {
 	readonly read: (label: string, count?: number) => Promise<number[]>;
 }
 
-async function fakeSession(dir: string, work = ['sleep 60', 'sleep 60']): Promise<FakeSession> {
+async function fakeSession(dir: string, work = ['sleep 60', 'sleep 60'], forkWindowSeconds = 0): Promise<FakeSession> {
 	const shell = join(dir, 'claude');
 	copyFileSync('/bin/bash', shell);
 	execFileSync('codesign', ['-s', '-', '-f', shell], { stdio: 'ignore' });
-	const session = spawn(shell, ['-c', `${work.map((command) => `${command} & echo "work $!";`).join(' ')} wait`], {
+	const started = (command: string) => (forkWindowSeconds === 0 ? command : `( sleep ${forkWindowSeconds}; exec ${command} )`);
+	const session = spawn(shell, ['-c', `${work.map((command) => `${started(command)} & echo "work $!";`).join(' ')} wait`], {
 		stdio: ['ignore', 'pipe', 'ignore'],
 		detached: true
 	});
@@ -70,7 +71,12 @@ async function fakeSession(dir: string, work = ['sleep 60', 'sleep 60']): Promis
 		session.kill('SIGKILL');
 	});
 	const read = pidLines(session.stdout!);
-	return { root: session.pid!, work: await read('work', work.length), session, read };
+	const pids = await read('work', work.length);
+	await eventually(() => {
+		const taken = new Set(peerWork(processTable(), undefined).map((row) => row.pid));
+		return pids.every((pid) => taken.has(pid));
+	});
+	return { root: session.pid!, work: pids, session, read };
 }
 
 function holderProcess(root: number, state: string, env: NodeJS.ProcessEnv = process.env): Promise<ChildProcess> {
@@ -356,6 +362,14 @@ it.runIf(darwin)('gives back what a held process started and left behind before 
 	expect(processTable().find((row) => row.pid === left)).toMatchObject({ ppid: 1, group: root, background: true });
 	hold.release();
 	expect(throttled(left!)).toBe(false);
+});
+
+it.runIf(darwin)('holds a work process that has left the session name by the time the session is handed over', async () => {
+	const dir = scratch();
+	const { root, work } = await fakeSession(dir, ['sleep 60'], 1);
+	const hold = await holdPeers({ within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
+	expect(work.map(throttled)).toEqual([true]);
+	hold.release();
 });
 
 it.runIf(darwin)('holds after a holder that died while it wrote its state', async () => {
