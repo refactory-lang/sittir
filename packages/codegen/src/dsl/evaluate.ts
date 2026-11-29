@@ -4,6 +4,7 @@ import type { AliasRule, FieldRule, PatternRule, Rule, StringRule, SymbolRule, T
 import { structuralBuilder } from './builders.ts';
 import type { RawGrammar, EvaluatedGrammar, EvaluationStages, StageEvaluation } from '../compiler/types.ts';
 import { canonicalGrammar } from '../compiler/canonical-rules.ts';
+import { emptyChoicesOf } from '../compiler/diagnostics/empty-choice.ts';
 import { isRecord, optionalContentOf, precedenceEntryName, ruleListEntryOf, type RuleListEntry } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
 import { wireWithoutConfig, type WiredOpts } from './wire/wire.ts';
@@ -460,7 +461,13 @@ let evaluateMutex: Promise<void> = Promise.resolve();
 export async function evaluate(entryPath: string, fileTypes: readonly string[]): Promise<ProjectedGrammar<RawGrammar>> {
 	const evaluated = await evaluateDsl(entryPath);
 	const { leadFrom, bindingEffects } = evaluated;
-	return { ...canonicalGrammar(evaluated, fileTypes), ...(leadFrom === undefined ? {} : { leadFrom }), ...(bindingEffects === undefined ? {} : { bindingEffects }) };
+	const emptyChoices = emptyChoicesOf(evaluated.rules);
+	return {
+		...canonicalGrammar(evaluated, fileTypes),
+		...(emptyChoices.length === 0 ? {} : { emptyChoices }),
+		...(leadFrom === undefined ? {} : { leadFrom }),
+		...(bindingEffects === undefined ? {} : { bindingEffects })
+	};
 }
 
 export async function evaluateDsl(entryPath: string): Promise<ProjectedGrammar<EvaluatedGrammar>> {

@@ -7947,6 +7947,10 @@ The fixed literals a simplified grammar's names take.
 
 The spelling groups the raw grammar declares, by kind and field.
 
+### `packages/codegen/src/compiler/types.ts::EmptyChoice`
+
+One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) and its path from that rule's root, as `members.<index>` and `content` steps joined by `/`, the root being the empty path. `evaluate` stamps them on the grammar as `RawGrammar.emptyChoices`, read before `canonicalGrammar`, which writes a blank as the empty choice; `emptyChoiceRecords` refuses each.
+
 ### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::tableFiles`
 
 The generated builder table files, by path, for the grammar.

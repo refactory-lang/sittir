@@ -515,6 +515,7 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'literal-split-not-keyword',
 	'eof-not-last',
 	'eof-in-token',
+	'empty-choice',
 	'compile-phase-failed',
 	...Object.keys(ENRICH_SHAPES)
 ]);

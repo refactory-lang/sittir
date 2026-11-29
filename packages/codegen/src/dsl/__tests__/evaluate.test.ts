@@ -17,6 +17,8 @@ import { transform } from '../transform/transform.ts';
 import { expectCompleteCatalog, serializeCatalog, walkRule } from '../../__tests__/helpers/rule-catalog.ts';
 import { readRuleMetadata } from '../rule-metadata.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
+import { emptyChoiceRecords } from '../../compiler/diagnostics/empty-choice.ts';
+import { unexpectableExpectEntries } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 
 beforeAll(() => installFakeDsl());
 afterAll(() => restoreFakeDsl());
@@ -271,6 +273,41 @@ describe('Evaluate — edge cases', () => {
 			const raw = await evaluate(fixture('hidden-only-grammar.js'), NO_FILE_TYPES);
 			expect(raw.name).toBe('hidden_only');
 			expect(Object.keys(raw.rules)).toContain('_expr');
+		});
+	});
+
+	describe('an empty choice', () => {
+		it('is refused with its rule and path, read before canonicalization folds it as blank, since tree-sitter reads it as matching nothing', async () => {
+			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const entry = resolve(dir, 'grammar.js');
+			writeFileSync(
+				entry,
+				`module.exports = grammar({
+  name: "empty_choice",
+  rules: {
+    source_file: ($) => repeat(choice($.repeated, $.plain, $.kept)),
+    repeated: ($) => seq('@', alias(repeat1(choice(seq(choice(), $.w), $.b)), 'C'), ';'),
+    plain: ($) => seq('#', choice(), $.w),
+    kept: ($) => seq('%', choice($.w, blank())),
+    w: ($) => /x/,
+    b: ($) => 'b',
+  },
+});\n`,
+				'utf8'
+			);
+			try {
+				const raw = await evaluate(entry, NO_FILE_TYPES);
+				expect(emptyChoiceRecords(raw).map((record) => [record.code, record.ownerKind, record.details])).toEqual([
+					['empty-choice', 'repeated', { path: 'members.1/content/content/members.0/members.0' }],
+					['empty-choice', 'plain', { path: 'members.1' }]
+				]);
+			} finally {
+				rmSync(dir, { recursive: true, force: true });
+			}
+		});
+
+		it('cannot be expected away, since blank() writes what it means', () => {
+			expect(unexpectableExpectEntries('g', { 'empty-choice': ['plain'] })).toHaveLength(1);
 		});
 	});
 
