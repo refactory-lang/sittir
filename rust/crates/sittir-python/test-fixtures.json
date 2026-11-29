@@ -211125,6 +211125,1084 @@
     "wrappedText": "_ = (f\"{b:.2f}\")"
   },
   {
+    "expectedOutput": "\na = f\"{ {1}}\"\nb = f\"{ {'k': 1}['k']}\"\n",
+    "grammar": "python",
+    "input": {
+      "$errors": [],
+      "$type": 133,
+      "_statements": [
+        {
+          "$type": 135,
+          "_statements": {
+            "$type": 265,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 147,
+                "_content": {
+                  "$type": 302,
+                  "_name": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$type": 253,
+                    "_content": [
+                      {
+                        "$type": 255,
+                        "_debug": false,
+                        "_expression": {
+                          "$type": 239,
+                          "_elements": {
+                            "$type": 248,
+                            "_delimiter": 0,
+                            "_item": [
+                              {
+                                "$text": "1",
+                                "$type": 100
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "_string_end": {
+                      "$type": 127,
+                      "_content": "",
+                      "_quote": "\""
+                    },
+                    "_string_start": {
+                      "$type": 124,
+                      "_prefix": "f",
+                      "_quote": "\""
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": 135,
+          "_statements": {
+            "$type": 265,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 147,
+                "_content": {
+                  "$type": 302,
+                  "_name": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$type": 253,
+                    "_content": [
+                      {
+                        "$type": 255,
+                        "_debug": false,
+                        "_expression": {
+                          "$type": 227,
+                          "_index": {
+                            "$type": 272,
+                            "_delimiter": 0,
+                            "_elements": [
+                              {
+                                "$type": 253,
+                                "_content": [
+                                  {
+                                    "$type": 254,
+                                    "_elements": [
+                                      {
+                                        "$text": "k",
+                                        "$type": 125
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "_string_end": {
+                                  "$type": 127,
+                                  "_content": "",
+                                  "_quote": "'"
+                                },
+                                "_string_start": {
+                                  "$type": 124,
+                                  "_quote": "'"
+                                }
+                              }
+                            ]
+                          },
+                          "_object": {
+                            "$type": 241,
+                            "_elements": {
+                              "$type": 273,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$type": 242,
+                                  "_key": {
+                                    "$type": 253,
+                                    "_content": [
+                                      {
+                                        "$type": 254,
+                                        "_elements": [
+                                          {
+                                            "$text": "k",
+                                            "$type": 125
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "_string_end": {
+                                      "$type": 127,
+                                      "_content": "",
+                                      "_quote": "'"
+                                    },
+                                    "_string_start": {
+                                      "$type": 124,
+                                      "_quote": "'"
+                                    }
+                                  },
+                                  "_value": {
+                                    "$text": "1",
+                                    "$type": 100
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "_string_end": {
+                      "$type": 127,
+                      "_content": "",
+                      "_quote": "\""
+                    },
+                    "_string_start": {
+                      "$type": 124,
+                      "_prefix": "f",
+                      "_quote": "\""
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "module",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (set elements: (collection_elements item: (integer_decimal_plain)))) string_end: (string_end))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (subscript object: (dictionary elements: (dictionary_elements item: (pair key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (integer_decimal_plain)))) index: (subscripts elements: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))) string_end: (string_end))))) (newline)))",
+    "expectedSourceOut": "\na = f\"{ {1}}\"\nb = f\"{ {'k': 1}['k']}\"\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "module",
+    "sourceIn": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\na = f\"{ {1}}\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "expectedOutput": "a = f\"{ {1}}\"\n",
+    "grammar": "python",
+    "input": {
+      "$type": 135,
+      "_statements": {
+        "$type": 265,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 147,
+            "_content": {
+              "$type": 302,
+              "_name": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 253,
+                "_content": [
+                  {
+                    "$type": 255,
+                    "_debug": false,
+                    "_expression": {
+                      "$type": 239,
+                      "_elements": {
+                        "$type": 248,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$text": "1",
+                            "$type": 100
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "_string_end": {
+                  "$type": 127,
+                  "_content": "",
+                  "_quote": "\""
+                },
+                "_string_start": {
+                  "$type": 124,
+                  "_prefix": "f",
+                  "_quote": "\""
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (set elements: (collection_elements item: (integer_decimal_plain)))) string_end: (string_end))))) (newline))",
+    "expectedSourceOut": "a = f\"{ {1}}\"\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "a = f\"{ {1} }\"",
+    "wrappedOffset": 0,
+    "wrappedText": "a = f\"{ {1}}\"\n\n"
+  },
+  {
+    "expectedOutput": "b = f\"{ {'k': 1}['k']}\"\n",
+    "grammar": "python",
+    "input": {
+      "$type": 135,
+      "_statements": {
+        "$type": 265,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 147,
+            "_content": {
+              "$type": 302,
+              "_name": {
+                "$text": "b",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 253,
+                "_content": [
+                  {
+                    "$type": 255,
+                    "_debug": false,
+                    "_expression": {
+                      "$type": 227,
+                      "_index": {
+                        "$type": 272,
+                        "_delimiter": 0,
+                        "_elements": [
+                          {
+                            "$type": 253,
+                            "_content": [
+                              {
+                                "$type": 254,
+                                "_elements": [
+                                  {
+                                    "$text": "k",
+                                    "$type": 125
+                                  }
+                                ]
+                              }
+                            ],
+                            "_string_end": {
+                              "$type": 127,
+                              "_content": "",
+                              "_quote": "'"
+                            },
+                            "_string_start": {
+                              "$type": 124,
+                              "_quote": "'"
+                            }
+                          }
+                        ]
+                      },
+                      "_object": {
+                        "$type": 241,
+                        "_elements": {
+                          "$type": 273,
+                          "_delimiter": 0,
+                          "_item": [
+                            {
+                              "$type": 242,
+                              "_key": {
+                                "$type": 253,
+                                "_content": [
+                                  {
+                                    "$type": 254,
+                                    "_elements": [
+                                      {
+                                        "$text": "k",
+                                        "$type": 125
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "_string_end": {
+                                  "$type": 127,
+                                  "_content": "",
+                                  "_quote": "'"
+                                },
+                                "_string_start": {
+                                  "$type": 124,
+                                  "_quote": "'"
+                                }
+                              },
+                              "_value": {
+                                "$text": "1",
+                                "$type": 100
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ],
+                "_string_end": {
+                  "$type": 127,
+                  "_content": "",
+                  "_quote": "\""
+                },
+                "_string_start": {
+                  "$type": 124,
+                  "_prefix": "f",
+                  "_quote": "\""
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (subscript object: (dictionary elements: (dictionary_elements item: (pair key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (integer_decimal_plain)))) index: (subscripts elements: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))) string_end: (string_end))))) (newline))",
+    "expectedSourceOut": "b = f\"{ {'k': 1}['k']}\"\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "b = f\"{ {'k': 1}['k']}\"",
+    "wrappedOffset": 0,
+    "wrappedText": "b = f\"{ {'k': 1}['k']}\"\n\n"
+  },
+  {
+    "expectedOutput": "a = f\"{ {1}}\"",
+    "grammar": "python",
+    "input": {
+      "$type": 265,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 147,
+          "_content": {
+            "$type": 302,
+            "_name": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_value": {
+              "$type": 253,
+              "_content": [
+                {
+                  "$type": 255,
+                  "_debug": false,
+                  "_expression": {
+                    "$type": 239,
+                    "_elements": {
+                      "$type": 248,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$text": "1",
+                          "$type": 100
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "_string_end": {
+                "$type": 127,
+                "_content": "",
+                "_quote": "\""
+              },
+              "_string_start": {
+                "$type": 124,
+                "_prefix": "f",
+                "_quote": "\""
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (set elements: (collection_elements item: (integer_decimal_plain)))) string_end: (string_end)))))",
+    "expectedSourceOut": "a = f\"{ {1}}\"",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "a = f\"{ {1} }\"",
+    "wrappedOffset": 0,
+    "wrappedText": "a = f\"{ {1}}\"\n"
+  },
+  {
+    "expectedOutput": "b = f\"{ {'k': 1}['k']}\"",
+    "grammar": "python",
+    "input": {
+      "$type": 265,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 147,
+          "_content": {
+            "$type": 302,
+            "_name": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_value": {
+              "$type": 253,
+              "_content": [
+                {
+                  "$type": 255,
+                  "_debug": false,
+                  "_expression": {
+                    "$type": 227,
+                    "_index": {
+                      "$type": 272,
+                      "_delimiter": 0,
+                      "_elements": [
+                        {
+                          "$type": 253,
+                          "_content": [
+                            {
+                              "$type": 254,
+                              "_elements": [
+                                {
+                                  "$text": "k",
+                                  "$type": 125
+                                }
+                              ]
+                            }
+                          ],
+                          "_string_end": {
+                            "$type": 127,
+                            "_content": "",
+                            "_quote": "'"
+                          },
+                          "_string_start": {
+                            "$type": 124,
+                            "_quote": "'"
+                          }
+                        }
+                      ]
+                    },
+                    "_object": {
+                      "$type": 241,
+                      "_elements": {
+                        "$type": 273,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$type": 242,
+                            "_key": {
+                              "$type": 253,
+                              "_content": [
+                                {
+                                  "$type": 254,
+                                  "_elements": [
+                                    {
+                                      "$text": "k",
+                                      "$type": 125
+                                    }
+                                  ]
+                                }
+                              ],
+                              "_string_end": {
+                                "$type": 127,
+                                "_content": "",
+                                "_quote": "'"
+                              },
+                              "_string_start": {
+                                "$type": 124,
+                                "_quote": "'"
+                              }
+                            },
+                            "_value": {
+                              "$text": "1",
+                              "$type": 100
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ],
+              "_string_end": {
+                "$type": 127,
+                "_content": "",
+                "_quote": "\""
+              },
+              "_string_start": {
+                "$type": 124,
+                "_prefix": "f",
+                "_quote": "\""
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (subscript object: (dictionary elements: (dictionary_elements item: (pair key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (integer_decimal_plain)))) index: (subscripts elements: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))) string_end: (string_end)))))",
+    "expectedSourceOut": "b = f\"{ {'k': 1}['k']}\"",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "b = f\"{ {'k': 1}['k']}\"",
+    "wrappedOffset": 0,
+    "wrappedText": "b = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "expectedOutput": "a = f\"{ {1}}\"",
+    "grammar": "python",
+    "input": {
+      "$type": 147,
+      "_content": {
+        "$type": 302,
+        "_name": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_value": {
+          "$type": 253,
+          "_content": [
+            {
+              "$type": 255,
+              "_debug": false,
+              "_expression": {
+                "$type": 239,
+                "_elements": {
+                  "$type": 248,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$text": "1",
+                      "$type": 100
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "_string_end": {
+            "$type": 127,
+            "_content": "",
+            "_quote": "\""
+          },
+          "_string_start": {
+            "$type": 124,
+            "_prefix": "f",
+            "_quote": "\""
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (set elements: (collection_elements item: (integer_decimal_plain)))) string_end: (string_end))))",
+    "expectedSourceOut": "a = f\"{ {1}}\"",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a = f\"{ {1} }\"",
+    "wrappedOffset": 0,
+    "wrappedText": "a = f\"{ {1}}\""
+  },
+  {
+    "expectedOutput": "b = f\"{ {'k': 1}['k']}\"",
+    "grammar": "python",
+    "input": {
+      "$type": 147,
+      "_content": {
+        "$type": 302,
+        "_name": {
+          "$text": "b",
+          "$type": 1
+        },
+        "_value": {
+          "$type": 253,
+          "_content": [
+            {
+              "$type": 255,
+              "_debug": false,
+              "_expression": {
+                "$type": 227,
+                "_index": {
+                  "$type": 272,
+                  "_delimiter": 0,
+                  "_elements": [
+                    {
+                      "$type": 253,
+                      "_content": [
+                        {
+                          "$type": 254,
+                          "_elements": [
+                            {
+                              "$text": "k",
+                              "$type": 125
+                            }
+                          ]
+                        }
+                      ],
+                      "_string_end": {
+                        "$type": 127,
+                        "_content": "",
+                        "_quote": "'"
+                      },
+                      "_string_start": {
+                        "$type": 124,
+                        "_quote": "'"
+                      }
+                    }
+                  ]
+                },
+                "_object": {
+                  "$type": 241,
+                  "_elements": {
+                    "$type": 273,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$type": 242,
+                        "_key": {
+                          "$type": 253,
+                          "_content": [
+                            {
+                              "$type": 254,
+                              "_elements": [
+                                {
+                                  "$text": "k",
+                                  "$type": 125
+                                }
+                              ]
+                            }
+                          ],
+                          "_string_end": {
+                            "$type": 127,
+                            "_content": "",
+                            "_quote": "'"
+                          },
+                          "_string_start": {
+                            "$type": 124,
+                            "_quote": "'"
+                          }
+                        },
+                        "_value": {
+                          "$text": "1",
+                          "$type": 100
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "_string_end": {
+            "$type": 127,
+            "_content": "",
+            "_quote": "\""
+          },
+          "_string_start": {
+            "$type": 124,
+            "_prefix": "f",
+            "_quote": "\""
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (subscript object: (dictionary elements: (dictionary_elements item: (pair key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (integer_decimal_plain)))) index: (subscripts elements: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))) string_end: (string_end))))",
+    "expectedSourceOut": "b = f\"{ {'k': 1}['k']}\"",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "b = f\"{ {'k': 1}['k']}\"",
+    "wrappedOffset": 0,
+    "wrappedText": "b = f\"{ {'k': 1}['k']}\""
+  },
+  {
+    "expectedOutput": "a = f\"{ {1}}\"",
+    "grammar": "python",
+    "input": {
+      "$type": 302,
+      "_name": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_value": {
+        "$type": 253,
+        "_content": [
+          {
+            "$type": 255,
+            "_debug": false,
+            "_expression": {
+              "$type": 239,
+              "_elements": {
+                "$type": 248,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$text": "1",
+                    "$type": 100
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "_string_end": {
+          "$type": 127,
+          "_content": "",
+          "_quote": "\""
+        },
+        "_string_start": {
+          "$type": 124,
+          "_prefix": "f",
+          "_quote": "\""
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_eq",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (set elements: (collection_elements item: (integer_decimal_plain)))) string_end: (string_end)))",
+    "expectedSourceOut": "a = f\"{ {1}}\"",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "assignment_eq",
+    "sourceIn": "a = f\"{ {1} }\"",
+    "wrappedOffset": 0,
+    "wrappedText": "a = f\"{ {1}}\""
+  },
+  {
+    "expectedOutput": "b = f\"{ {'k': 1}['k']}\"",
+    "grammar": "python",
+    "input": {
+      "$type": 302,
+      "_name": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_value": {
+        "$type": 253,
+        "_content": [
+          {
+            "$type": 255,
+            "_debug": false,
+            "_expression": {
+              "$type": 227,
+              "_index": {
+                "$type": 272,
+                "_delimiter": 0,
+                "_elements": [
+                  {
+                    "$type": 253,
+                    "_content": [
+                      {
+                        "$type": 254,
+                        "_elements": [
+                          {
+                            "$text": "k",
+                            "$type": 125
+                          }
+                        ]
+                      }
+                    ],
+                    "_string_end": {
+                      "$type": 127,
+                      "_content": "",
+                      "_quote": "'"
+                    },
+                    "_string_start": {
+                      "$type": 124,
+                      "_quote": "'"
+                    }
+                  }
+                ]
+              },
+              "_object": {
+                "$type": 241,
+                "_elements": {
+                  "$type": 273,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 242,
+                      "_key": {
+                        "$type": 253,
+                        "_content": [
+                          {
+                            "$type": 254,
+                            "_elements": [
+                              {
+                                "$text": "k",
+                                "$type": 125
+                              }
+                            ]
+                          }
+                        ],
+                        "_string_end": {
+                          "$type": 127,
+                          "_content": "",
+                          "_quote": "'"
+                        },
+                        "_string_start": {
+                          "$type": 124,
+                          "_quote": "'"
+                        }
+                      },
+                      "_value": {
+                        "$text": "1",
+                        "$type": 100
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "_string_end": {
+          "$type": 127,
+          "_content": "",
+          "_quote": "\""
+        },
+        "_string_start": {
+          "$type": 124,
+          "_prefix": "f",
+          "_quote": "\""
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_eq",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_eq name: (identifier) value: (string string_start: (string_start) content: (interpolation expression: (subscript object: (dictionary elements: (dictionary_elements item: (pair key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (integer_decimal_plain)))) index: (subscripts elements: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))) string_end: (string_end)))",
+    "expectedSourceOut": "b = f\"{ {'k': 1}['k']}\"",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "assignment_eq",
+    "sourceIn": "b = f\"{ {'k': 1}['k']}\"",
+    "wrappedOffset": 0,
+    "wrappedText": "b = f\"{ {'k': 1}['k']}\""
+  },
+  {
+    "expectedOutput": "f\"{ {1}}\"",
+    "grammar": "python",
+    "input": {
+      "$type": 253,
+      "_content": [
+        {
+          "$type": 255,
+          "_debug": false,
+          "_expression": {
+            "$type": 239,
+            "_elements": {
+              "$type": 248,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$text": "1",
+                  "$type": 100
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "_string_end": {
+        "$type": 127,
+        "_content": "",
+        "_quote": "\""
+      },
+      "_string_start": {
+        "$type": 124,
+        "_prefix": "f",
+        "_quote": "\""
+      }
+    },
+    "kind": "render",
+    "pattern": "string",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (set elements: (collection_elements item: (integer_decimal_plain)))) string_end: (string_end))",
+    "expectedSourceOut": "f\"{ {1}}\"",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "string",
+    "sourceIn": "f\"{ {1} }\"",
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (f\"{ {1}}\")"
+  },
+  {
+    "expectedOutput": "f\"{ {'k': 1}['k']}\"",
+    "grammar": "python",
+    "input": {
+      "$type": 253,
+      "_content": [
+        {
+          "$type": 255,
+          "_debug": false,
+          "_expression": {
+            "$type": 227,
+            "_index": {
+              "$type": 272,
+              "_delimiter": 0,
+              "_elements": [
+                {
+                  "$type": 253,
+                  "_content": [
+                    {
+                      "$type": 254,
+                      "_elements": [
+                        {
+                          "$text": "k",
+                          "$type": 125
+                        }
+                      ]
+                    }
+                  ],
+                  "_string_end": {
+                    "$type": 127,
+                    "_content": "",
+                    "_quote": "'"
+                  },
+                  "_string_start": {
+                    "$type": 124,
+                    "_quote": "'"
+                  }
+                }
+              ]
+            },
+            "_object": {
+              "$type": 241,
+              "_elements": {
+                "$type": 273,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 242,
+                    "_key": {
+                      "$type": 253,
+                      "_content": [
+                        {
+                          "$type": 254,
+                          "_elements": [
+                            {
+                              "$text": "k",
+                              "$type": 125
+                            }
+                          ]
+                        }
+                      ],
+                      "_string_end": {
+                        "$type": 127,
+                        "_content": "",
+                        "_quote": "'"
+                      },
+                      "_string_start": {
+                        "$type": 124,
+                        "_quote": "'"
+                      }
+                    },
+                    "_value": {
+                      "$text": "1",
+                      "$type": 100
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "_string_end": {
+        "$type": 127,
+        "_content": "",
+        "_quote": "\""
+      },
+      "_string_start": {
+        "$type": 124,
+        "_prefix": "f",
+        "_quote": "\""
+      }
+    },
+    "kind": "render",
+    "pattern": "string",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string string_start: (string_start) content: (interpolation expression: (subscript object: (dictionary elements: (dictionary_elements item: (pair key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (integer_decimal_plain)))) index: (subscripts elements: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))) string_end: (string_end))",
+    "expectedSourceOut": "f\"{ {'k': 1}['k']}\"",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "string",
+    "sourceIn": "f\"{ {'k': 1}['k']}\"",
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (f\"{ {'k': 1}['k']}\")"
+  },
+  {
     "expectedOutput": "'k'",
     "grammar": "python",
     "input": {
@@ -211205,6 +212283,134 @@
     "sourceIn": "'k'",
     "wrappedOffset": 5,
     "wrappedText": "_ = ('k')"
+  },
+  {
+    "expectedOutput": "{ {1}}",
+    "grammar": "python",
+    "input": {
+      "$type": 255,
+      "_debug": false,
+      "_expression": {
+        "$type": 239,
+        "_elements": {
+          "$type": 248,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "1",
+              "$type": 100
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation expression: (set elements: (collection_elements item: (integer_decimal_plain))))",
+    "expectedSourceOut": "{ {1}}",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "interpolation",
+    "sourceIn": "{ {1} }",
+    "wrappedOffset": 7,
+    "wrappedText": "_ = (f\"{ {1}}\")"
+  },
+  {
+    "expectedOutput": "{ {'k': 1}['k']}",
+    "grammar": "python",
+    "input": {
+      "$type": 255,
+      "_debug": false,
+      "_expression": {
+        "$type": 227,
+        "_index": {
+          "$type": 272,
+          "_delimiter": 0,
+          "_elements": [
+            {
+              "$type": 253,
+              "_content": [
+                {
+                  "$type": 254,
+                  "_elements": [
+                    {
+                      "$text": "k",
+                      "$type": 125
+                    }
+                  ]
+                }
+              ],
+              "_string_end": {
+                "$type": 127,
+                "_content": "",
+                "_quote": "'"
+              },
+              "_string_start": {
+                "$type": 124,
+                "_quote": "'"
+              }
+            }
+          ]
+        },
+        "_object": {
+          "$type": 241,
+          "_elements": {
+            "$type": 273,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 242,
+                "_key": {
+                  "$type": 253,
+                  "_content": [
+                    {
+                      "$type": 254,
+                      "_elements": [
+                        {
+                          "$text": "k",
+                          "$type": 125
+                        }
+                      ]
+                    }
+                  ],
+                  "_string_end": {
+                    "$type": 127,
+                    "_content": "",
+                    "_quote": "'"
+                  },
+                  "_string_start": {
+                    "$type": 124,
+                    "_quote": "'"
+                  }
+                },
+                "_value": {
+                  "$text": "1",
+                  "$type": 100
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation",
+    "source": "\na = f\"{ {1} }\"\nb = f\"{ {'k': 1}['k']}\"\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation expression: (subscript object: (dictionary elements: (dictionary_elements item: (pair key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (integer_decimal_plain)))) index: (subscripts elements: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))",
+    "expectedSourceOut": "{ {'k': 1}['k']}",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "interpolation",
+    "sourceIn": "{ {'k': 1}['k']}",
+    "wrappedOffset": 7,
+    "wrappedText": "_ = (f\"{ {'k': 1}['k']}\")"
   },
   {
     "expectedOutput": "{1}",

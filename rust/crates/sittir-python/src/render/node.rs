@@ -34785,6 +34785,7 @@ fn render_lambda_parameters<N: LambdaParametersFields + ?Sized>(node: &N, w: &mu
 fn render_list_splat<N: ListSplatFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let expression = node.expression();
     w.edge(::sittir_core::types::KindId(173), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     w.text("*")?;
     w.site_at(options::SITE_LIST_SPLAT_STAR_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
@@ -35862,6 +35863,7 @@ fn render_interpolation<N: InterpolationFields + ?Sized>(node: &N, w: &mut dyn :
     let expression = node.expression();
     let format_specifier = View::new(node.format_specifier(), "{}");
     let type_conversion = View::new(node.type_conversion(), "{}");
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     w.text("{")?;
     w.site_at(options::SITE_INTERPOLATION_LBRACE_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);

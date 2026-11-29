@@ -860,7 +860,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "left",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -898,7 +902,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "left",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -5020,7 +5028,11 @@
 	"interface_body": [
 		{
 			"kind": "slot",
-			"name": "opening"
+			"name": "opening",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -6928,7 +6940,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "opening"
+			"name": "opening",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -9030,7 +9046,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "?"
+			"text": "?",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -9322,7 +9342,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "<"
+			"text": "<",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -9762,7 +9786,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator"
+			"name": "operator",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "if",

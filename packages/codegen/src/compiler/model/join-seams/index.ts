@@ -521,8 +521,8 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 	const pairOf = (check: JoinCheck): string => `${check.previous.at(-1)}${check.next[0]}`;
 	const joinChecks: JoinCheck[] = [
 		...checks.filter((check) => check.whitespace !== true),
-		...corpus.merged.flatMap(({ seam, state, symbol, previous, next, verdict }): JoinCheck[] =>
-			verdict === 'differs' ? [{ seam, state, symbol, previous, next, verdict }] : []
+		...corpus.merged.flatMap(({ seam, state, symbol, previous, next, verdict, after }): JoinCheck[] =>
+			verdict === 'differs' ? [{ seam, state, symbol, previous, next, verdict, ...(after === undefined ? {} : { after }) }] : []
 		)
 	];
 	const tightSeams = new Set(tight.flatMap((record) => (record.after === undefined ? [record.seam] : [])));
@@ -548,7 +548,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		return out;
 	};
 	const armsOf = (list: readonly JoinCheck[]): SeamArms => ({
-		joinsNext: joinsNextOf(pairKeys(list)),
+		joinsNext: new Set([...joinsNextOf(pairKeys(list)), ...list.flatMap((check) => (check.after === undefined ? [] : [check.after]))]),
 		joinsPrevious: new Set(list.map((check) => check.seam)),
 		pairs: new Set(list.map(pairOf))
 	});

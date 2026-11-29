@@ -5696,12 +5696,26 @@
                   "value": "%="
                 },
                 {
-                  "type": "STRING",
-                  "value": "&="
+                  "type": "TOKEN",
+                  "content": {
+                    "type": "PREC",
+                    "value": 1,
+                    "content": {
+                      "type": "STRING",
+                      "value": "&="
+                    }
+                  }
                 },
                 {
-                  "type": "STRING",
-                  "value": "|="
+                  "type": "TOKEN",
+                  "content": {
+                    "type": "PREC",
+                    "value": 1,
+                    "content": {
+                      "type": "STRING",
+                      "value": "|="
+                    }
+                  }
                 },
                 {
                   "type": "STRING",
@@ -6847,8 +6861,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "|"
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": "|"
+            }
+          }
         },
         {
           "type": "CHOICE",
@@ -10366,15 +10387,29 @@
           }
         },
         {
-          "type": "STRING",
-          "value": "&=",
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": "&="
+            }
+          },
           "annotations": {
             "variantOf": "_token_tree_punctuation"
           }
         },
         {
-          "type": "STRING",
-          "value": "|=",
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": "|="
+            }
+          },
           "annotations": {
             "variantOf": "_token_tree_punctuation"
           }
@@ -11970,8 +12005,15 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "STRING",
-            "value": "&"
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": 1,
+              "content": {
+                "type": "STRING",
+                "value": "&"
+              }
+            }
           },
           {
             "type": "SEQ",
@@ -12017,8 +12059,15 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "STRING",
-            "value": "&"
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": 1,
+              "content": {
+                "type": "STRING",
+                "value": "&"
+              }
+            }
           },
           {
             "type": "SEQ",
@@ -12071,8 +12120,15 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "STRING",
-            "value": "&"
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": 1,
+              "content": {
+                "type": "STRING",
+                "value": "&"
+              }
+            }
           },
           {
             "type": "FIELD",
@@ -12109,8 +12165,15 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "STRING",
-            "value": "&"
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": 1,
+              "content": {
+                "type": "STRING",
+                "value": "&"
+              }
+            }
           },
           {
             "type": "FIELD",

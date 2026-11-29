@@ -49844,6 +49844,7 @@ fn render_assignment_pattern<N: AssignmentPatternFields + ?Sized>(node: &N, w: &
     let left = node.left();
     let right = node.right();
     w.edge(::sittir_core::types::KindId(239), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::sittir_core::types::ItemIndex(0), w, |w| left.render(w))?;
     w.site_at(options::SITE_ASSIGNMENT_PATTERN_EQ_BEFORE);
     w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
@@ -50207,6 +50208,7 @@ fn render_assignment_expression<N: AssignmentExpressionFields + ?Sized>(node: &N
     let left = node.left();
     let right = node.right();
     w.edge(::sittir_core::types::KindId(261), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::sittir_core::types::ItemIndex(0), w, |w| left.render(w))?;
     w.site_at(options::SITE_ASSIGNMENT_EXPRESSION_EQ_BEFORE);
     w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
@@ -50251,6 +50253,7 @@ fn render_ternary_expression<N: TernaryExpressionFields + ?Sized>(node: &N, w: &
     w.edge(::sittir_core::types::KindId(267), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     w.site_at(options::SITE_TERNARY_EXPRESSION_QMARK_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     w.text("?")?;
     w.site_at(options::SITE_TERNARY_EXPRESSION_QMARK_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::BOTH);
@@ -50268,6 +50271,7 @@ fn render_unary_expression<N: UnaryExpressionFields + ?Sized>(node: &N, w: &mut 
     let argument = node.argument();
     let operator = node.operator();
     w.edge(::sittir_core::types::KindId(269), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(95)]) { w.site_at(options::SITE_UNARY_EXPRESSION_BANG_BEFORE); }
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(96)]) { w.site_at(options::SITE_UNARY_EXPRESSION_TILDE_BEFORE); }
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(97)]) { w.site_at(options::SITE_UNARY_EXPRESSION_DASH_BEFORE); }
@@ -51471,6 +51475,7 @@ fn render_predefined_type(t: &PredefinedTypeEnum, w: &mut dyn ::sittir_core::ren
 fn render_type_arguments<N: TypeArgumentsFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let types = node.types();
     w.edge(::sittir_core::types::KindId(367), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     w.text("<")?;
     w.site_at(options::SITE_TYPE_ARGUMENTS_LT_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::BOTH);
@@ -51487,6 +51492,7 @@ fn render_object_type<N: ObjectTypeFields + ?Sized>(node: &N, w: &mut dyn ::sitt
     let members = View::new(node.members(), "{}");
     let opening = node.opening();
     w.edge(::sittir_core::types::KindId(368), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     if opening.kind_in(&*w, &[::sittir_core::types::KindId(5)]) { w.site_at(options::SITE_OBJECT_TYPE_LBRACE_BEFORE); }
     if opening.kind_in(&*w, &[::sittir_core::types::KindId(129)]) { w.site_at(options::SITE_OBJECT_TYPE_LBRACE_PIPE_BEFORE); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_opening", ::sittir_core::types::ItemIndex(0), w, |w| opening.render(w))?;
