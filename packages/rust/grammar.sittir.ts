@@ -80,6 +80,26 @@ const REFERENCE_OPERAND_WITNESSES = [
 	{ text: 'fn f(x: &i32) { match x { &..=2 => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION }
 ] as const;
 
+const beforeLogicalOperator = (text: string) => token(prec(1, text));
+
+const CLOSURE_OPERAND_MISREAD = [
+	{ text: 'fn f() { return || 1; }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: 'fn f() { yield || 1; }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: 'fn f() { loop { break || 1; } }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: "fn f() { 'a: loop { break 'a || 1; } }\n", form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: 'fn f() { let r = .. || 1; }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: 'fn f() { let r = 0.. || 1; }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: 'fn f() { if a {} || 1; }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' }
+] as const;
+
+const BORROW_OPERAND_MISREAD = [
+	{ text: 'fn f() { return &&x; }\n', form: ['&&', { symbol: '_expression' }], kind: 'reference_expression', read: 'binary_expression' },
+	{ text: 'fn f() { yield &&x; }\n', form: ['&&', { symbol: '_expression' }], kind: 'reference_expression', read: 'binary_expression' },
+	{ text: 'fn f() { loop { break &&x; } }\n', form: ['&&', { symbol: '_expression' }], kind: 'reference_expression', read: 'binary_expression' },
+	{ text: 'fn f() { let r = .. &&x; }\n', form: ['&&', { symbol: '_expression' }], kind: 'reference_expression', read: 'binary_expression' },
+	{ text: 'fn f() { if a {} &&x; }\n', form: ['&&', { symbol: '_expression' }], kind: 'reference_expression', read: 'binary_expression' }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'rust',
@@ -397,6 +417,7 @@ export default grammar(enrich(base), wire({
 		enum_variant: { '2/0/0/0': arm.default },
 
 		reference_expression: { '1/0/0': variant('raw_const'), '1/0/1': variant('raw_mut'), '1/0/2': variant('mut') },
+		compound_assignment_expr: { 'operator:/"&="': () => beforeLogicalOperator('&='), 'operator:/"|="': () => beforeLogicalOperator('|=') },
 
 		// Both trait-clause arms wrap the same `field('trait', <type>)`,
 		// the negative one behind a leading `!`, so a bare type name fits
@@ -665,8 +686,8 @@ export default grammar(enrich(base), wire({
 				'/=',
 				'%=',
 				'^=',
-				'&=',
-				'|=',
+				beforeLogicalOperator('&='),
+				beforeLogicalOperator('|='),
 				'<<=',
 				'>>=',
 				'=',
@@ -766,11 +787,13 @@ export default grammar(enrich(base), wire({
 			seq('(', field('elements', alias($._tuple_expression_elements, $.tuple_expression_elements)), ')')
 		),
 
-		reference_expression: reauthored('ambiguity', ($) =>
+		closure_parameters: reauthored('misreads-valid-syntax', CLOSURE_OPERAND_MISREAD, ($, original) => replace(original, '0', beforeLogicalOperator('|'))),
+
+		reference_expression: reauthored([['ambiguity'], ['misreads-valid-syntax', BORROW_OPERAND_MISREAD]], ($) =>
 			prec(
 				12,
 				seq(
-					'&',
+					beforeLogicalOperator('&'),
 					optional(choice(seq('raw', 'const'), seq('raw', $.mutable_specifier), $.mutable_specifier)),
 					field('value', $._expression)
 				)

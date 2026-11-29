@@ -9849,8 +9849,8 @@ export function buildClosureParameters(
 	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(children, [
 		[
 			[
-				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 300, 259, 435, 421, 422, 420, 387, 388
+				334, 335, 148, 149, 150, 151, 146, 147, 119, 120, 142, 143, 144, 145, 164, 332, 1, 265, 317, 318, 320, 321, 326,
+				319, 327, 328, 323, 324, 302, 261, 437, 423, 424, 422, 389, 390
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
