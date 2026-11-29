@@ -17,7 +17,7 @@ import { loadBindingsHash } from '../../bindings/module.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 import { canonical } from '../../transpile/evaluate-for-derivation.ts';
 import { runTreeSitterCliCapturing, treeSitterCliVersion } from '../../transpile/tree-sitter-cli.ts';
-import { alias, field, match, narrow, preference } from '../dsl-authoring.ts';
+import { alias, field, match, narrow, preference, rename } from '../dsl-authoring.ts';
 import type { GrammarResult } from '../enrich.ts';
 import type { SymbolRule } from '../../grammar-shapes/grammar-json.ts';
 import { layerOptions, pendingBase } from '../layer.ts';
@@ -261,6 +261,32 @@ describe('a mint a lower layer left dead', () => {
 					.map((record) => record.code)
 					.sort()
 			).toEqual(['empty-choice', 'eof-not-last']);
+		});
+	});
+
+	it('is reached through the lists as the layer renamed them, an extra renamed included', async () => {
+		await withDslGlobals(async () => {
+			const first = layer(
+				runtimeGrammar()({
+					name: 'demo',
+					extras: () => [],
+					rules: {
+						source: ($: Symbols) => repeat($.word!),
+						word: () => /[a-z]+/,
+						holder: ($: Symbols) => $.pair!,
+						pair: ($: Symbols) => choice(seq('a', $.word!), seq('b', $.word!, $.word!))
+					}
+				}),
+				{}
+			);
+			const revived = layer(first, {
+				extras: ($: Symbols) => [$.holder!],
+				rules: { holder: ($: Symbols) => $.pair_arm!, pair_arm: () => /[0-9]+/ },
+				edits: { holder: { '.': rename('extra') } }
+			});
+			const evaluated = evaluatedGrammarOf(revived);
+			expect(evaluated.orphanedSyntheticGroups ?? []).not.toContain('pair_arm');
+			expect((evaluated.rules.pair_arm as { type?: string } | undefined)?.type).toBe('PATTERN');
 		});
 	});
 });

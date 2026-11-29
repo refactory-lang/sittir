@@ -31,7 +31,7 @@ import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
 import { applyRenames, renamedLists, vacatedNames, type ListRename } from './verbs/rename.ts';
 import { applyNarrows } from './verbs/narrow.ts';
-import { deadEnrichMints, reachableRuleNames, withoutDeadNames } from './wire/dead-mints.ts';
+import { deadEnrichMints, reachableRuleNames, withoutDeadNames, type ReachableGrammar } from './wire/dead-mints.ts';
 import { derivationRecordsOf } from './wire/derivation-records.ts';
 import type { LiftName } from './wire/lift-names.ts';
 import type { OptionsConfig } from './wire/options-block.ts';
@@ -585,7 +585,11 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	const view = { grammar: { ...ctx.grammar, rules, supertypes: renamed.supertypes, inline: renamed.inline } };
 	const unaliased = dropFlattenedParentAliases(view.grammar, { __wireContext__: wire });
 	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf((projections ?? provenanceHere).splitFrom));
-	const reachable = reachableRuleNames(view.grammar, { protectedNames: ctx.protectedNames });
+	const given: ReachableGrammar = view.grammar;
+	const reachable = reachableRuleNames(
+		{ ...given, extras: renamed.extras ?? given.extras, externals: renamed.externals ?? given.externals, word: renamed.word ?? given.word },
+		{ protectedNames: ctx.protectedNames }
+	);
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
 	const blank = nativeRuleFn<() => Rule>('blank');
 	for (const name of dead) rules[name] = blank();
