@@ -60,7 +60,7 @@ function nodesOf(grammar: string): ModelNode[] {
 	const text = readFileSync(join(PACKAGES_DIR, grammar, '.sittir', 'node-model.json5'), 'utf8');
 	return text
 		.split('\n')
-		.filter((line) => /^\t\t\{"kind"/.test(line))
+		.filter((line) => line.startsWith('\t\t{"kind"'))
 		.map((line) => JSON.parse(line.trim().replace(/,$/, '')) as ModelNode);
 }
 
