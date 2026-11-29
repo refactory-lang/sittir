@@ -364,8 +364,8 @@ Narrows one reference, or returns `undefined` when nothing of it is left.
 - A kind admitted with no restriction is kept whole, renamed to `as` when the match gives one (`renamedKind`), and goes under `except`.
 - A kind admitted with a restriction must have a rule to narrow; an alias of a literal is `narrow-invalid`.
 - A kind admitted with a restriction is narrowed by `narrowWithin`. `keep` always copies it, `_<rule>_<context>`, shown as `as` or else as `<kind>_<context>`, so a form never takes its kind's own name. `except` narrows a visible kind in place, losing its admitted forms wherever else the grammar uses it, but only when the site holds it at no other position (`SitePositions`): a second position would lose forms on both sides, so that is `narrow-invalid`. Every in-place narrowing goes through `narrowInPlace`. A hidden rule is narrowed in place only when `exclusiveTo` allows, and copied in the site's context otherwise.
-- A choice narrows each arm and keeps the arms left in their order; one arm left stands alone.
-- A supertype is placed at the site narrowed (`placedAtSite`): nothing is copied or narrowed in place, and inside it a hidden rule is placed the same way. Under a supertype, a kind admitted with a restriction is `narrow-invalid`, because narrowing it would copy it.
+- A choice narrows each arm and keeps the arms left in their order; one arm left stands alone, inside the precedence that wrapped the choice.
+- A supertype is placed at the site narrowed (`placedAtSite`): nothing is copied or narrowed in place, and inside it a hidden rule is placed the same way. This holds whatever the supertype's name, since tree-sitter hides every supertype, unless the admits name the supertype itself. Under a supertype, a kind admitted with a restriction is `narrow-invalid`, because narrowing it would copy it.
 - A hidden rule (`isDescended`) narrows its body. A body that narrows to one reference is that reference; any other narrowed body is narrowed in place or copied, as above.
 - Anything else stays under `except` and goes under `keep`, unless it holds an admitted kind (`admittedInside`): a sequence or a field the walk cannot divide would put that kind on both sides, so it is `narrow-invalid`.
 
@@ -825,7 +825,7 @@ Narrows a supertype a site references, and puts the narrowed body at the site in
 
 - **What stays a reference.** A supertype kept whole stays a reference. One that is fully excluded goes.
 - **What is placed.** Inside it, a nested supertype, or a hidden rule only partly admitted, is placed the same way. Its arms join the one choice (`flatChoice`), and the wrappers in its body (precedence, field, alias) come with them.
-- **Refusals.** A rule already being placed on this walk is refused (`'<rule>' holds itself`). So is a kind admitted with a restriction, since that would copy it. Any refusal raised inside the supertype gains `through the supertype '<name>'`, which names the outermost supertype.
+- **Refusals.** A rule already being placed on this walk is refused (`'<rule>' holds itself`). So is a kind admitted with a restriction, since that would copy it. So is a body that still holds a dynamic precedence once narrowed (`holdsDynamicPrecedence`). Tree-sitter adds up the dynamic precedences of separate reductions but keeps only the largest within one production, so placing that body would merge its dynamic precedence with the site's and could change which parse wins. Any refusal raised inside the supertype gains `through the supertype '<name>'`, which names the outermost supertype.
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::flatChoice`
 
@@ -834,6 +834,14 @@ A choice with each member that is itself a choice replaced by its members, one l
 ### `packages/codegen/src/dsl/verbs/narrow.ts::isSupertype`
 
 Whether a name is one of the grammar's supertypes and has a rule, so that `narrowRef` places it at the site (`placedAtSite`) rather than descending into it.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::holdsDynamicPrecedence`
+
+Whether a rule holds a dynamic precedence (PREC_DYNAMIC) anywhere in its own body. The walk stops at symbols, since a referenced rule keeps its own reduction. `placedAtSite` refuses to place a body that holds one.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::refersTo`
+
+Whether a reference is a plain symbol naming the rule, under any precedence. An alias of the rule is not, since it shows a node of its own.
 
 ### `packages/codegen/src/dsl/verbs/rename.ts::RenameEntry::from`
 

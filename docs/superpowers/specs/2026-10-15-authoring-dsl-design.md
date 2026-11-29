@@ -600,6 +600,7 @@ The two forms differ in what they may change:
 Copies are named as `copy` names them (§4.1). Their effects give as origin the narrow, or the helper entry that applied it.
 
 **Through a supertype.** Both forms narrow a supertype the site references by placing its narrowed body at the site, inside any precedence around the reference, as tree-sitter's `inline` would at that one site. The supertype is not changed and nothing is copied: a supertype shows no node, so every admitted text parses to the same tree, while narrowing it in place would change its subtypes at every site, and copying it would mint a supertype per context.
+- This holds for every supertype, whatever its name, since tree-sitter hides them all, unless an admit names the supertype itself.
 - A supertype kept whole stays a reference; one excluded whole goes.
 - Inside it, a nested supertype, or a hidden rule partly admitted, is placed the same way, its arms joining the one choice, with the precedences, fields and aliases inside its body.
 
@@ -610,7 +611,7 @@ Copies are named as `copy` names them (§4.1). Their effects give as origin the 
 - an admitted kind sits where the narrowing cannot divide it;
 - a kind admitted `within` has no rule;
 - a visible kind narrowed in place sits at several positions of the site;
-- through a supertype, a kind admitted `within`, since that would copy it; or a rule that holds itself.
+- through a supertype: a kind admitted `within`, since that would copy it; a rule that holds itself; or a body that would be placed still holding a dynamic precedence, which would merge with the site's, though tree-sitter sums the dynamic precedences of separate reductions.
 
 A refusal raised through a supertype names the supertype.
 

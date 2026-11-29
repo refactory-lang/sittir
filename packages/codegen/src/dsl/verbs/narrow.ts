@@ -118,6 +118,7 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 		const [admitted] = matches;
 		if (admitted === undefined) {
 			const rule = refRule(ref);
+			if (rule !== undefined && refersTo(ref, rule) && isSupertype(n, rule)) return placedAtSite(n, ref, rule, admits);
 			const inside = rule !== undefined && ctx.transparent(rule) ? admittedInside(n, ctx.rules[rule], new Set(admits.map((m) => m.kind)), [rule]) : undefined;
 			if (inside !== undefined) throw new VerbRefusal('narrow-invalid', `'${inside}' sits where the split cannot divide it`);
 			return keep ? undefined : ref;
@@ -151,7 +152,7 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 		const arms = members.map((arm) => narrowRef(n, arm, admits, exclusive)).filter((arm) => arm !== undefined);
 		if (arms.length === 0) return undefined;
 		if (arms.length === members.length && arms.every((arm, i) => arm === members[i])) return ref;
-		return arms.length === 1 ? arms[0] : throughPrec(ref, () => ({ ...node, members: arms }));
+		return throughPrec(ref, () => (arms.length === 1 ? arms[0] : { ...node, members: arms }));
 	}
 	const name = refRule(ref);
 	if (isRecord(node) && node.type === 'SYMBOL' && name !== undefined && (isSupertype(n, name) || (n.throughSupertype !== undefined && isDescended(n, name))))
@@ -190,7 +191,19 @@ function placedAtSite(n: Narrowing, ref: unknown, name: string, admits: readonly
 	const body = n.ctx.rules[name];
 	const narrowed = narrowRef({ ...n, throughSupertype: { ...through, placed: [...through.placed, name] } }, body, admits, false);
 	if (narrowed === undefined || narrowed === body) return narrowed === undefined ? undefined : ref;
+	if (holdsDynamicPrecedence(narrowed)) throw new VerbRefusal('narrow-invalid', `'${name}' carries a dynamic precedence, which placing it at the site would merge with the site's`);
 	return throughPrec(ref, () => flatChoice(narrowed));
+}
+
+function refersTo(ref: unknown, name: string): boolean {
+	const node = unwrapPrec(ref);
+	return isRecord(node) && node.type === 'SYMBOL' && node.name === name;
+}
+
+function holdsDynamicPrecedence(rule: unknown): boolean {
+	if (Array.isArray(rule)) return rule.some(holdsDynamicPrecedence);
+	if (!isRecord(rule)) return false;
+	return rule.type === 'PREC_DYNAMIC' || holdsDynamicPrecedence(rule.members) || holdsDynamicPrecedence(rule.content);
 }
 
 function flatChoice(rule: unknown): unknown {
