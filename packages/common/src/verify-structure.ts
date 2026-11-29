@@ -42,7 +42,7 @@ export function checkHoisted(row: StructureRow, property: string, values: readon
 
 export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: KindMembership): void {
 	const head = args[0];
-	if (declared !== undefined && isConfigInput(head)) refuseUndeclared(row, head, [...declared, ...(row.options ?? [])], 'config key');
+	if (declared !== undefined && isConfigInput(head)) refuseUndeclared(row, head, declared, 'config key');
 	else if (row.lists !== undefined) checkSpreadKeys(row, args);
 	if (membership !== undefined) {
 		for (const [property] of row.hoisted ?? []) {

@@ -54,6 +54,15 @@ describe.each(['object', 'arena'] as const)('runtime structure check refuses unk
 		).toThrow("statement_block: undeclared option 'bogus'");
 	});
 
+	it('keeps a refined builder to its own declared keys', async () => {
+		const ts = await engine;
+		const declarator = (ts.build as unknown as Record<string, Record<string, (...args: unknown[]) => unknown>>)['variableDeclarator']!['plain']!({ name: ts.build.identifier('a') });
+		const plain = (ts.build as unknown as Record<string, Record<string, (...args: unknown[]) => unknown>>)['usingDeclaration']!['plain']!;
+		expect(() => plain({ variableDeclarators: [declarator], automaticSemicolon: ts.kinds.AutomaticSemicolon })).toThrow(
+			"undeclared config key 'automaticSemicolon'"
+		);
+	});
+
 	it('admits a valid options bag, a keyed config and its options together', async () => {
 		const ts = await engine;
 		const build = ts.build as unknown as Build;
