@@ -192,8 +192,8 @@ function placedAtSite(n: Narrowing, ref: unknown, name: string, admits: readonly
 	const body = n.ctx.rules[name];
 	const narrowed = narrowRef({ ...n, throughSupertype: { ...through, placed: [...through.placed, name] } }, body, admits, false);
 	if (narrowed === undefined || narrowed === body) return narrowed === undefined ? undefined : ref;
-	const precedence = heldPrecedence(n, narrowed);
-	if (precedence !== undefined) throw new VerbRefusal('narrow-invalid', `'${name}' carries ${precedence}, which placing it at the site would move into the site's production`);
+	const held = unplaceable(n, narrowed);
+	if (held !== undefined) throw new VerbRefusal('narrow-invalid', `'${name}' holds ${held}, and a placed body holds only choices, strings, symbols and aliases of them`);
 	return throughPrec(ref, () => flatChoice(narrowed));
 }
 
@@ -202,18 +202,37 @@ function refersTo(ref: unknown, name: string): boolean {
 	return isRecord(node) && node.type === 'SYMBOL' && node.name === name;
 }
 
-const PRECEDENCE_BUILDERS: Readonly<Record<string, string>> = { PREC: 'prec', PREC_LEFT: 'prec.left', PREC_RIGHT: 'prec.right', PREC_DYNAMIC: 'prec.dynamic' };
-function heldPrecedence(n: Narrowing, rule: unknown, inlined: readonly string[] = []): string | undefined {
-	if (Array.isArray(rule)) return rule.map((member) => heldPrecedence(n, member, inlined)).find((held) => held !== undefined);
-	if (!isRecord(rule) || rule.type === 'TOKEN' || rule.type === 'IMMEDIATE_TOKEN') return undefined;
-	const builder = typeof rule.type === 'string' ? PRECEDENCE_BUILDERS[rule.type] : undefined;
-	if (builder !== undefined) {
-		const held = `${builder}(${typeof rule.value === 'string' ? `'${rule.value}'` : String(rule.value)})`;
-		return inlined.length === 0 ? held : `${held} in '${[...inlined].reverse().join("' in '")}'`;
-	}
-	const name = rule.type === 'SYMBOL' && typeof rule.name === 'string' ? rule.name : undefined;
-	if (name !== undefined && listedNames(n.ctx.grammar.inline).has(name) && !inlined.includes(name)) return heldPrecedence(n, n.ctx.rules[name], [...inlined, name]);
-	return heldPrecedence(n, rule.members, inlined) ?? heldPrecedence(n, rule.content, inlined);
+const BUILDERS: Readonly<Record<string, string>> = {
+	PREC: 'prec',
+	PREC_LEFT: 'prec.left',
+	PREC_RIGHT: 'prec.right',
+	PREC_DYNAMIC: 'prec.dynamic',
+	FIELD: 'field',
+	RESERVED: 'reserved',
+	TOKEN: 'token',
+	IMMEDIATE_TOKEN: 'token.immediate',
+	SEQ: 'seq',
+	REPEAT: 'repeat',
+	REPEAT1: 'repeat1'
+};
+function unplaceable(n: Narrowing, rule: unknown): string | undefined {
+	if (Array.isArray(rule)) return rule.map((member) => unplaceable(n, member)).find((held) => held !== undefined);
+	if (!isRecord(rule)) return undefined;
+	if (rule.type === 'CHOICE') return unplaceable(n, rule.members);
+	if (rule.type === 'BLANK' || rule.type === 'STRING') return undefined;
+	if (rule.type === 'SYMBOL') return typeof rule.name === 'string' && listedNames(n.ctx.lists.inline).has(rule.name) ? `the inline rule '${rule.name}'` : undefined;
+	if (rule.type === 'ALIAS' && isRecord(rule.content) && (rule.content.type === 'STRING' || rule.content.type === 'SYMBOL')) return unplaceable(n, rule.content);
+	return heldNode(rule);
+}
+function heldNode(rule: GrammarRecord): string {
+	const quoted = (value: unknown): string => (typeof value === 'string' ? `'${value}'` : String(value));
+	if (rule.type === 'PATTERN') return `/${String(rule.value)}/`;
+	if (rule.type === 'ALIAS') return `alias(${isRecord(rule.content) ? heldNode(rule.content) : '…'}, ${quoted(rule.value)})`;
+	const builder = typeof rule.type === 'string' ? (BUILDERS[rule.type] ?? rule.type) : 'a rule';
+	if (rule.type === 'FIELD') return `${builder}(${quoted(rule.name)})`;
+	if (rule.type === 'RESERVED') return `${builder}(${quoted(rule.context_name)})`;
+	if (typeof rule.type === 'string' && rule.type.startsWith('PREC')) return `${builder}(${quoted(rule.value)})`;
+	return `${builder}(…)`;
 }
 
 function flatChoice(rule: unknown): unknown {

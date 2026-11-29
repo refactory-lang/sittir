@@ -180,37 +180,60 @@ describe('narrow through a supertype', () => {
 		expect(narrowAt(ctx, prec(3, choice(sym('a'), sym('b'))), [match('a')], 'keep')).toEqual(prec(3, sym('a')));
 	});
 
-	it('refuses to place a body that carries a precedence, naming the wrapper, and keeps one it does not place', () => {
-		const wrapped = (type: string, value: number | string, content: unknown) => ({ type, value, content });
-		const body = supertyped({ _super: prec(3, SUPER) });
-		expect(refusal(body, () => narrowAt(body, sym('_super'), [match('a'), match('b')], 'keep'))).toEqual([
+	const PLACED_ONLY = 'and a placed body holds only choices, strings, symbols and aliases of them';
+	const refusedArm = (ctx: VerbCtx, held: string, rule = '_super', admits: readonly LeadMatch[] = [match('b')]) => {
+		expect(refusal(ctx, () => narrowAt(ctx, sym('_super'), admits, 'except'))).toEqual([
 			'narrow-invalid',
-			"'_super' carries prec(3), which placing it at the site would move into the site's production, through the supertype '_super'"
+			`'${rule}' holds ${held}, ${PLACED_ONLY}, through the supertype '_super'`
 		]);
-		const member = supertyped({ _inner: wrapped('PREC_LEFT', 1, choice(sym('c'), sym('d'))), _hidden: choice(wrapped('PREC_RIGHT', 'call', sym('e')), alias(str('_'), 'wildcard')) });
-		expect(refusal(member, () => narrowAt(member, sym('_super'), [match('a'), match('c')], 'keep'))).toEqual([
-			'narrow-invalid',
-			"'_inner' carries prec.left(1), which placing it at the site would move into the site's production, through the supertype '_super'"
-		]);
-		expect(refusal(member, () => narrowAt(member, sym('_super'), [match('wildcard')], 'except'))).toEqual([
-			'narrow-invalid',
-			"'_hidden' carries prec.right('call'), which placing it at the site would move into the site's production, through the supertype '_super'"
-		]);
-		expect(narrowAt(member, sym('_super'), [match('c'), match('d'), match('e'), match('wildcard')], 'except')).toEqual(choice(sym('a'), sym('b')));
-		expect(narrowAt(member, sym('_super'), [match('a'), match('c'), match('d')], 'keep')).toEqual(choice(sym('a'), sym('_inner')));
-		const lexical = { type: 'TOKEN', content: prec(2, str('d')) };
-		const token = supertyped({ _inner: choice(sym('c'), lexical) });
-		expect(narrowAt(token, sym('_super'), [match('c')], 'except')).toEqual(choice(sym('a'), sym('b'), lexical, sym('_hidden')));
+		expect(ctx.created).toEqual([]);
+		expect(ctx.effects).toEqual([]);
+	};
+
+	it('places a body of choices, blanks, strings, symbols and aliases of a string or a symbol', () => {
+		const ctx = supertyped({ _super: choice(sym('a'), sym('b'), str('k'), { type: 'BLANK' }, alias(sym('c'), 'x'), alias(str('_'), 'wildcard')) });
+		expect(narrowAt(ctx, sym('_super'), [match('b')], 'except')).toEqual(choice(sym('a'), str('k'), { type: 'BLANK' }, alias(sym('c'), 'x'), alias(str('_'), 'wildcard')));
 	});
 
-	it('refuses to place a body that reaches a precedence through an inline rule, which tree-sitter copies into the production', () => {
-		const inlined = verbCtxOf({ name: 'g', rules: { ...supertyped().rules, _super: choice(sym('a'), sym('b'), sym('_inl')), _inl: prec(2, sym('e')) }, supertypes: ['_super'], inline: ['_inl'] });
-		expect(refusal(inlined, () => narrowAt(inlined, sym('_super'), [match('b')], 'except'))).toEqual([
-			'narrow-invalid',
-			"'_super' carries prec(2) in '_inl', which placing it at the site would move into the site's production, through the supertype '_super'"
-		]);
-		const hidden = verbCtxOf({ name: 'g', rules: { ...inlined.rules }, supertypes: ['_super'], inline: [] });
-		expect(narrowAt(hidden, sym('_super'), [match('b')], 'except')).toEqual(choice(sym('a'), sym('_inl')));
+	it('refuses to place a body holding anything else, naming it', () => {
+		const wrapped = (type: string, value: number | string, content: unknown) => ({ type, value, content });
+		const cases: [unknown, string][] = [
+			[field('f', sym('c')), "field('f')"],
+			[{ type: 'PATTERN', value: '[a-z]+' }, '/[a-z]+/'],
+			[{ type: 'TOKEN', content: str('c') }, 'token(…)'],
+			[{ type: 'IMMEDIATE_TOKEN', content: str('c') }, 'token.immediate(…)'],
+			[prec(1, sym('c')), 'prec(1)'],
+			[wrapped('PREC_LEFT', 'call', sym('c')), "prec.left('call')"],
+			[wrapped('PREC_RIGHT', 2, sym('c')), 'prec.right(2)'],
+			[wrapped('PREC_DYNAMIC', -1, sym('c')), 'prec.dynamic(-1)'],
+			[seq(sym('c'), str(';')), 'seq(…)'],
+			[repeat(sym('c')), 'repeat(…)'],
+			[{ type: 'REPEAT1', content: sym('c') }, 'repeat1(…)'],
+			[alias(seq(sym('c'), str(';')), 'x'), "alias(seq(…), 'x')"]
+		];
+		for (const [arm, held] of cases) refusedArm(supertyped({ _super: choice(sym('a'), sym('b'), arm) }), held);
+		refusedArm(supertyped({ _super: prec(3, choice(sym('a'), sym('b'))) }), 'prec(3)');
+		refusedArm(supertyped({ _super: choice(sym('a'), sym('b'), sym('_inner')), _inner: choice(sym('c'), field('f', sym('d'))) }), "field('f')", '_inner', [match('b'), match('c')]);
+	});
+
+	it('refuses to place a symbol of an inline rule, including one a copy enlisted before the narrowing', () => {
+		const inlined = (rules: Record<string, unknown>) => verbCtxOf({ name: 'g', rules: { ...supertyped().rules, _i: prec(2, sym('e')), ...rules }, supertypes: ['_super'], inline: ['_i'] });
+		refusedArm(inlined({ _super: choice(sym('a'), sym('b'), sym('_i')) }), "the inline rule '_i'");
+		refusedArm(inlined({ _super: choice(sym('a'), sym('b'), alias(sym('_i'), 'x')) }), "the inline rule '_i'");
+		const copied = inlined({ _super: choice(sym('a'), sym('b'), sym('_i_owner')), _i_owner: prec(2, sym('e')) });
+		copied.lists.enlist('_i', '_i_owner');
+		refusedArm(copied, "the inline rule '_i_owner'");
+	});
+
+	it('refuses a placement that would drop the field around the site', () => {
+		const ctx = supertyped({ owner: field('outer', sym('_super')), _super: choice(field('inner', sym('a')), sym('b')) });
+		applyNarrows([entry('owner', 'outer:', 'except', match('b'))], ctx);
+		expect(diagnosticsOf(ctx)).toEqual([['narrow-invalid', expect.stringContaining(`'_super' holds field('inner'), ${PLACED_ONLY}, through the supertype '_super'`)]]);
+		expect(ctx.rules.owner).toEqual(field('outer', sym('_super')));
+	});
+
+	it('refuses a placement that would move a pattern ahead of another site in token order', () => {
+		refusedArm(supertyped({ _super: choice(alias({ type: 'PATTERN', value: '[a-z]+' }, 'a'), sym('b')) }), "alias(/[a-z]+/, 'a')");
 	});
 
 	it('places a supertype whose name reads visible, unless the admits name it', () => {
@@ -222,20 +245,6 @@ describe('narrow through a supertype', () => {
 		expect(declared.rules.expr).toEqual(choice(sym('a'), sym('b')));
 	});
 
-	it('refuses to place a body that carries a dynamic precedence', () => {
-		const dynamic = (value: number, content: unknown) => ({ type: 'PREC_DYNAMIC', value, content });
-		const ctx = supertyped({ _super: choice(sym('a'), sym('b'), sym('_inner')), _inner: dynamic(2, choice(sym('c'), sym('d'))) });
-		expect(refusal(ctx, () => narrowAt(ctx, sym('_super'), [match('a'), match('c')], 'keep'))).toEqual([
-			'narrow-invalid',
-			"'_inner' carries prec.dynamic(2), which placing it at the site would move into the site's production, through the supertype '_super'"
-		]);
-		expect(narrowAt(ctx, sym('_super'), [match('a'), match('c'), match('d')], 'keep')).toEqual(choice(sym('a'), sym('_inner')));
-		const outer = supertyped({ _super: choice(sym('a'), dynamic(1, sym('b'))) });
-		expect(refusal(outer, () => narrowAt(outer, sym('_super'), [match('b')], 'keep'))).toEqual([
-			'narrow-invalid',
-			"'_super' carries prec.dynamic(1), which placing it at the site would move into the site's production, through the supertype '_super'"
-		]);
-	});
 });
 
 describe("narrow's refusals", () => {
