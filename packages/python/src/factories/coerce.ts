@@ -302,15 +302,21 @@ function _isFromKind(k: string): k is keyof _FromMap {
 	return k in _fromMap;
 }
 
-function _fromOfTag(tag: unknown, candidates: readonly string[]): keyof _FromMap {
+function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 	const name = typeof tag === 'number' ? KIND_NAMES.get(tag) : undefined;
 	if (
 		name !== undefined &&
-		_isFromKind(name) &&
+		(_isFromKind(name) || name in _fromOptioned) &&
 		candidates.some((c) => c === name || _BARE_ACCEPTS[c]?.has(tag as number))
 	)
 		return name;
 	throw new Error(`the $type tag ${JSON.stringify(tag)} is not a kind id of [${candidates.join(', ')}]`);
+}
+
+function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
+	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
+	const split = _splitOptions(kind, rest, options);
+	return _buildWithOptions(kind, split.slots, split.given ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
@@ -780,7 +786,7 @@ function _resolveOne<T>(
 	}
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const built = _resolveByKind(
+		const built = _resolveByName(
 			_fromOfTag(tagged.tag, [...leafKinds, ...branchKinds]),
 			tagged.rest
 		) as _LooseFieldInput;
@@ -841,7 +847,7 @@ function _listElements(
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
-		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
+		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
 		if (bagKinds === undefined || bagKinds.length === 0) return e;
 		if (bagKinds.length > 1)
 			throw new Error(
@@ -869,7 +875,7 @@ function _resolveOneLeaf<T>(v: _LooseFieldInput, kind: string): Admit<T> {
 	}
 	if (typeof v === 'string' && _leafRegistry[kind] !== undefined) return _buildGuardedText(v, kind) as Admit<T>;
 	const tagged = _splitTag(v);
-	if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
+	if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneLeaf: cannot resolve value to leaf kind '${kind}': ${describeValue(v)}`);
 	}
@@ -1326,7 +1332,7 @@ function _resolveOneBranch<T>(
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind]);
 		if (kn !== kind && kind in _wrapKindIds)
-			return _resolveOneBranch<T>(_resolveByKind(kn, tagged.rest, options), kind, altKinds);
+			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
 	if (isNodeValue(v)) {
 		const wrapId = _wrapKindIds[kind];
@@ -1344,7 +1350,7 @@ function _resolveOneBranch<T>(
 	}
 	if (typeof v === 'object' && !Array.isArray(v)) {
 		const tagged = _splitTag(v);
-		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
+		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
 		const split = _splitOptions(kind, v, options);
 		if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as Admit<T>;

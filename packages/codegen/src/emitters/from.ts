@@ -1300,10 +1300,16 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  return k in _fromMap;');
 	lines.push('}');
 	lines.push('');
-	lines.push('function _fromOfTag(tag: unknown, candidates: readonly string[]): keyof _FromMap {');
+	lines.push('function _fromOfTag(tag: unknown, candidates: readonly string[]): string {');
 	lines.push('  const name = typeof tag === "number" ? KIND_NAMES.get(tag) : undefined;');
-	lines.push('  if (name !== undefined && _isFromKind(name) && candidates.some((c) => c === name || _BARE_ACCEPTS[c]?.has(tag as number))) return name;');
+	lines.push('  if (name !== undefined && (_isFromKind(name) || name in _fromOptioned) && candidates.some((c) => c === name || _BARE_ACCEPTS[c]?.has(tag as number))) return name;');
 	lines.push('  throw new Error(`the $type tag ${JSON.stringify(tag)} is not a kind id of [${candidates.join(", ")}]`);');
+	lines.push('}');
+	lines.push('');
+	lines.push('function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {');
+	lines.push('  if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);');
+	lines.push('  const split = _splitOptions(kind, rest, options);');
+	lines.push('  return _buildWithOptions(kind, split.slots, split.given ?? {});');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {');
@@ -1530,7 +1536,7 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  }');
 	lines.push('  const tagged = _splitTag(v);');
 	lines.push('  if (tagged !== undefined) {');
-	lines.push('    const built = _resolveByKind(_fromOfTag(tagged.tag, [...leafKinds, ...branchKinds]), tagged.rest) as _LooseFieldInput;');
+	lines.push('    const built = _resolveByName(_fromOfTag(tagged.tag, [...leafKinds, ...branchKinds]), tagged.rest) as _LooseFieldInput;');
 	lines.push(
 		'    return (isNodeValue(built) ? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm) : built) as Admit<T>;'
 	);
@@ -1907,7 +1913,7 @@ function emitResolverHelpers(
 	lines.push('  const elements = input.map((e) => {');
 	lines.push('    if (typeof e !== "object" || e === null || Array.isArray(e) || isNodeValue(e)) return e;');
 	lines.push('    const tagged = _splitTag(e);');
-	lines.push('    if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, tagKinds), tagged.rest);');
+	lines.push('    if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);');
 	lines.push('    if (bagKinds === undefined || bagKinds.length === 0) return e;');
 	lines.push('    if (bagKinds.length > 1) throw new Error(`a bag in this list needs a $type tag naming one of [${bagKinds.join(", ")}]: ${describeValue(e)}`);');
 	lines.push('    return _isFromKind(bagKinds[0]!) ? _resolveByKind(bagKinds[0]!, e) : e;');
@@ -1925,7 +1931,7 @@ function emitResolverHelpers(
 	if (scalar.resolves) emitScalarFallthrough(lines);
 	lines.push('  if (typeof v === "string" && _leafRegistry[kind] !== undefined) return _buildGuardedText(v, kind) as Admit<T>;');
 	lines.push('  const tagged = _splitTag(v);');
-	lines.push('  if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;');
+	lines.push('  if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;');
 	lines.push(`  if (${UNRESOLVED_VALUE}) {`);
 	lines.push(
 		"    throw new Error(`_resolveOneLeaf: cannot resolve value to leaf kind '${kind}': ${describeValue(v)}`);"
@@ -1951,7 +1957,7 @@ function emitResolverHelpers(
 	lines.push('  const tagged = _splitTag(v);');
 	lines.push('  if (tagged !== undefined) {');
 	lines.push('    const kn = _fromOfTag(tagged.tag, [kind]);');
-	lines.push('    if (kn !== kind && kind in _wrapKindIds) return _resolveOneBranch<T>(_resolveByKind(kn, tagged.rest, options), kind, altKinds);');
+	lines.push('    if (kn !== kind && kind in _wrapKindIds) return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);');
 	lines.push('  }');
 	lines.push('  if (isNodeValue(v)) {');
 	lines.push('    const wrapId = _wrapKindIds[kind];');
@@ -1971,7 +1977,7 @@ function emitResolverHelpers(
 	lines.push('  }');
 	lines.push('  if (typeof v === "object" && !Array.isArray(v)) {');
 	lines.push('    const tagged = _splitTag(v);');
-	lines.push('    if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;');
+	lines.push('    if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;');
 	lines.push('    if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;');
 	lines.push('    const split = _splitOptions(kind, v, options);');
 	lines.push('    if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as Admit<T>;');

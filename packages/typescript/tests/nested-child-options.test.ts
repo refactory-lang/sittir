@@ -56,3 +56,23 @@ describe.each(['object', 'arena'] as const)('the option split of a nested config
 		expect(empty.$render()).toBe(bare.$render());
 	});
 });
+
+describe.each(['object', 'arena'] as const)('a nested config tagged with its kind id takes its options, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it('gives a tagged ambient module its terminator', async () => {
+		const ts = await engine;
+		const ambient = ts.build.ambientDeclaration({
+			content: {
+				$type: ts.kinds.AmbientDeclarationModule,
+				name: ts.kinds.PropertyIdentifier,
+				type: ts.kinds.Type,
+				terminator: ts.kinds.AutomaticSemicolon
+			}
+		} as never) as unknown as { content(): { terminator(): unknown } };
+		expect(ambient.content().terminator()).toBe(ts.kinds.AutomaticSemicolon);
+	});
+});
