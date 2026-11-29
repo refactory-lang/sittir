@@ -24,7 +24,7 @@ use std::sync::Arc;
 
 use super::cell::{built_cells, flag, header_of, parsed_cell_walk, Cell, CellWord, ListCell, Lists, ParsedCell};
 use super::memory::ChunkMem;
-use super::side::{RowFields, RunEntry, SideRecord};
+use super::side::{RowFields, RunEntry, SideFacts, SideRecord};
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, RecordShape, ARENA_RELEASED};
 use crate::types::KindId;
 
@@ -732,7 +732,7 @@ impl ArenaChunks {
         }
         named.sort_unstable();
         let side = super::borrowed::side_of(self, at)?;
-        let run = if side == Address::NONE { None } else { SideRecord::read_facts(self, side)?.1 };
+        let run = SideFacts::read(self, side)?.run;
         let unnamed: Vec<Address> = match run {
             Some(run) => run.in_place(self)?.filter_map(|entry| match entry {
                 Ok(RunEntry::Record { at, .. }) if named.binary_search(&at).is_ok() => None,
