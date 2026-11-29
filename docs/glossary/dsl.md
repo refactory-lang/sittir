@@ -8872,7 +8872,11 @@ Enriches an upstream grammar with the config's enrich inputs: the `groups:` bodi
 
 ### `packages/codegen/src/dsl/layer.ts::enrichedUpstreamOf`
 
-The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the regrouping proof reads as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`). A layer above the first reads the first layer's enriched stage, or the completed base when the first layer recorded none, which happens only when it reauthors no rule and gives no edits.
+The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the regrouping proof reads as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`). A layer above the first reads the snapshot its inherited record carries (`LayerRecord::enrichedUpstream`), which every first layer records, one that only declares `groups:` included, so no later layer reads a layered body as upstream's.
+
+### `packages/codegen/src/dsl/layer.ts::LayerCtx::enrichedUpstream`
+
+The layer's enriched upstream (`enrichedUpstreamOf`), which the layer's record carries on (`LayerRecord::enrichedUpstream`).
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 
@@ -8969,6 +8973,10 @@ The index of the rule the synthesized names follow.
 ### `packages/codegen/src/dsl/layer-record.ts::SynthesizedRules::names`
 
 The synthesized rule names.
+
+### `packages/codegen/src/dsl/layer-record.ts::LayerRecord::enrichedUpstream`
+
+The enriched upstream the first layer took (`layer.ts::enrichedUpstreamOf`), carried unchanged by every layer above it. Unlike `stageBases`, which a layer records only when it reauthors a rule or gives edits, it is always present, so a later layer's `copy.base` reads upstream's body whatever the first layer declared. When `stageBases` is recorded, its enriched stage is this same snapshot.
 
 ### `packages/codegen/src/dsl/enrich-shapes.ts::ENRICH_SHAPES_KEY`
 

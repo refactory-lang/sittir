@@ -57,6 +57,14 @@ describe('copy.base reads the source as upstream gave it', () => {
 		expect(raw.layerDiagnostics ?? []).toContainEqual(expect.objectContaining({ code: 'rule-name-taken', ownerKind: 'owner' }));
 	}, 60_000);
 
+	it.each([['copy'], ['copy.base']])('is the same copy when a path reaches a %s again, so the path edits it without a collision', async (made) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: RULES }, '', {
+			bindings: `rules: { owner: ($) => { const c = ${made}('src'); return edit(seq(c, c), { '(src)/0': ($, member) => member }); } }`
+		});
+		expect((raw.layerDiagnostics ?? []).filter((d) => d.code === 'rule-name-taken')).toEqual([]);
+		expect(raw.rules._src_owner).toBeDefined();
+	}, 60_000);
+
 	it('is another copy than copy of the same source, so the two cannot share a context', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: RULES }, '', {
 			bindings: "rules: { cp: ($) => seq(copy('src'), copy.base('src')) }"
@@ -80,6 +88,11 @@ describe('the enriched upstream is taken before any redefinition and with no edi
 		expect(raw.stages?.enriched.grammar.rules.tok).toMatchObject(letters);
 		expect(regroupingVerdicts(raw).get('tok')).toBe(false);
 		expect(unverifiedRuleNames(raw)).toContain('tok');
+	}, 60_000);
+
+	it('gives copy.base in a later layer the upstream body when the first layer only declares groups', async () => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: "src: ($) => seq('a', 'b')" }, "groups: { pair: ($) => seq('a', 'b') }", { bindings: "rules: { cp: ($) => copy.base('src') }" });
+		expect(raw.rules._src_cp).toMatchObject({ type: 'SEQ', members: [{ type: 'STRING', value: 'a' }, { type: 'STRING', value: 'b' }] });
 	}, 60_000);
 
 	it('gives copy.base in a later layer none of the edits an earlier layer made', async () => {

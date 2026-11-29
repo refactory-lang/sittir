@@ -164,6 +164,7 @@ export interface LayerCtx extends VerbCtx {
 	readonly rules: Record<string, Rule>;
 	readonly symbols: Record<string, unknown>;
 	readonly stageBases: StageBases | undefined;
+	readonly enrichedUpstream: GrammarResult;
 }
 
 interface LayerHandle {
@@ -417,7 +418,7 @@ function enrichedIntake(source: GrammarResult, { config, declared }: Pick<Intake
 }
 
 function enrichedUpstreamOf(source: GrammarResult, completed: GrammarResult, ctx: IntakeCtx): GrammarResult {
-	if (ctx.inherited !== undefined) return ctx.inherited.stageBases?.enriched ?? completed;
+	if (ctx.inherited !== undefined) return ctx.inherited.enrichedUpstream;
 	return ctx.refined.size === 0 ? completed : enrichedIntake(source, ctx);
 }
 
@@ -480,7 +481,8 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 		wire,
 		protectedNames: protectedWireRuleNames(wire),
 		symbols,
-		stageBases: inherited?.stageBases ?? (departsFromBase(wire, config) ? { name, raw: source, enriched: enrichedUpstream, inherited } : undefined)
+		stageBases: inherited?.stageBases ?? (departsFromBase(wire, config) ? { name, raw: source, enriched: enrichedUpstream, inherited } : undefined),
+		enrichedUpstream
 	};
 	for (const copy of wire.copies.values()) if (copy.part === '.') ctx.lists.enlist(copy.source, copy.copy);
 	applyNarrows(layer.narrows, ctx);
@@ -610,6 +612,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		synthesized: [...(ctx.inherited?.synthesized ?? []), ...synthesizedOf(new Set([...Object.keys(baseRules), ...bodies.keys()]).size, own)],
 		automaticVariants: wire.automaticVariants,
 		stageBases: ctx.stageBases,
+		enrichedUpstream: ctx.enrichedUpstream,
 		projections,
 		derivationRecords: derivationRecordsOf(rules, {
 			upstream: ctx.upstream,
