@@ -90,7 +90,8 @@ const RENDER_AS_ALIAS_MESSAGES: Readonly<Record<RenderAsAliasProblemKind, (name:
 
 export interface RuleCausesInput {
 	readonly grammar: string;
-	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'renamedFrom' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems'>;
+	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'renamedFrom' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems'> &
+		Partial<Pick<RawGrammar, 'references' | 'stages'>>;
 	readonly enriched?: StageDiagnosis;
 	readonly upstream?: UpstreamGrammar;
 	readonly authoredRules?: GrammarRules;
@@ -106,6 +107,56 @@ export function isWitnessVerified(declaration: RuleCauseDeclaration): boolean {
 
 export function authoredRuleNames(raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules'>): string[] {
 	return [...Object.keys(raw.ruleCauses ?? {}), ...(raw.undeclaredRules ?? [])];
+}
+
+export interface ServingVerdict {
+	readonly serves: string;
+	readonly witnessed: boolean;
+	readonly linked: boolean;
+}
+
+type ServingInput = Pick<RawGrammar, 'ruleCauses'> & Partial<Pick<RawGrammar, 'undeclaredRules' | 'references' | 'stages'>>;
+
+export function servingVerdicts(raw: ServingInput): ReadonlyMap<string, ServingVerdict> {
+	const causes = raw.ruleCauses ?? {};
+	const serving = Object.entries(causes).flatMap(([name, declaration]) =>
+		declaration.kind === 'vocabulary' && declaration.serves !== undefined ? [[name, declaration.serves] as const] : []
+	);
+	if (serving.length === 0) return new Map();
+	const known = new Set([...authoredRuleNames({ ruleCauses: causes, undeclaredRules: raw.undeclaredRules }), ...Object.keys(raw.stages?.raw.grammar.rules ?? {})]);
+	const targets = new Map<string, string[]>();
+	for (const { from, to } of raw.references ?? []) targets.set(from, [...(targets.get(from) ?? []), to]);
+	const reachedFrom = (name: string): ReadonlySet<string> => {
+		const found = new Set<string>();
+		const seen = new Set([name]);
+		const pending = [name];
+		for (let next = pending.pop(); next !== undefined; next = pending.pop())
+			for (const to of targets.get(next) ?? []) {
+				if (seen.has(to)) continue;
+				seen.add(to);
+				if (known.has(to)) found.add(to);
+				else pending.push(to);
+			}
+		return found;
+	};
+	const linked = new Set<string>();
+	for (let changed = true; changed; ) {
+		changed = false;
+		for (const [name, serves] of serving) {
+			if (linked.has(name)) continue;
+			const reached = reachedFrom(name);
+			if (reached.has(serves) || [...reached].some((other) => linked.has(other) && serving.some(([helper, served]) => helper === other && served === serves))) {
+				linked.add(name);
+				changed = true;
+			}
+		}
+	}
+	return new Map(
+		serving.map(([name, serves]) => {
+			const declaration = causes[serves];
+			return [name, { serves, witnessed: declaration !== undefined && isWitnessVerified(declaration), linked: linked.has(name) }] as const;
+		})
+	);
 }
 
 export function unverifiedRuleNames(
@@ -141,7 +192,11 @@ export function unverifiedRuleNames(
 	const reachedBy = new Map(
 		Object.entries(causes).flatMap(([name, declaration]) => (declaration.kind === 'vocabulary' ? [[name, reachers(name)] as const] : []))
 	);
-	const verifiedHelpers = new Set([...reachedBy].flatMap(([name, reached]) => (roots.has(name) || reached.length === 0 ? [] : [name])));
+	const servingVerified = new Set([...servingVerdicts(raw)].flatMap(([name, { witnessed, linked }]) => (witnessed && linked ? [name] : [])));
+	const verifiedHelpers = new Set([
+		...servingVerified,
+		...[...reachedBy].flatMap(([name, reached]) => (roots.has(name) || reached.length === 0 ? [] : [name]))
+	]);
 	const isVerifiedReacher = (name: string): boolean => {
 		const declaration = causes[name];
 		return verifiedHelpers.has(name) || (declaration?.kind === 'reauthored' && isWitnessVerified(declaration));
@@ -149,7 +204,7 @@ export function unverifiedRuleNames(
 	for (let changed = true; changed; ) {
 		changed = false;
 		for (const name of verifiedHelpers)
-			if (!(reachedBy.get(name) ?? []).every(isVerifiedReacher)) {
+			if (!servingVerified.has(name) && !(reachedBy.get(name) ?? []).every(isVerifiedReacher)) {
 				verifiedHelpers.delete(name);
 				changed = true;
 			}
@@ -222,6 +277,28 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 						]
 					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored));
 		for (const diagnostic of diagnostics) if (diagnostic !== undefined) out.push(diagnostic);
+	}
+	for (const [name, { serves, witnessed, linked }] of servingVerdicts(raw)) {
+		if (!witnessed)
+			out.push(
+				blocking(
+					grammar,
+					'vocabulary-serves-unwitnessed',
+					name,
+					`rules: '${name}' serves '${serves}', which is not a reauthored rule every cause of which is witnessed. A helper is explained only by the witnessed reauthoring it serves`,
+					{ serves }
+				)
+			);
+		if (!linked)
+			out.push(
+				blocking(
+					grammar,
+					'vocabulary-serves-unrelated',
+					name,
+					`rules: '${name}' serves '${serves}', but its body references neither '${serves}' nor another helper that serves it`,
+					{ serves }
+				)
+			);
 	}
 	return out;
 }
