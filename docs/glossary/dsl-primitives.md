@@ -371,7 +371,7 @@ Refuses to show a copy's reference as `shown` when the reference already has a d
 
 ### `packages/codegen/src/dsl/primitives/copy.ts::copy`
 
-`copy(source, path?)`: the context's copy of `source`, or of the part `path` selects, made or reused (`wire/wire.ts::wireCopy`), and its reference. A whole copy takes `copyReference`; a part, which is not the source's kind, is the bare copy (`bareReference`). It runs only during the layer pass: in a `rules:` callback, a replacing function or a helper. Called anywhere else it throws `edit-entry-invalid`. A refused copy leaves the source's own reference.
+`copy(source, path?)`: the context's copy of `source`, or of the part `path` selects, made or reused (`wire/wire.ts::wireCopy`), and its reference. A whole copy takes `copyReference`; a part, which is not the source's kind, is the bare copy (`bareReference`). It runs only during the layer pass: in a `rules:` callback, a replacing function or a helper. Called anywhere else it throws `edit-entry-invalid`. A refused copy leaves the source's own reference. `copy.base(source, path?)` is the same with the source's base body (`dsl-authoring.ts::AuthoringCopy::base`).
 
 ### `packages/codegen/src/dsl/primitives/copy.ts::namedCopy`
 

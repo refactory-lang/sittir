@@ -123,6 +123,7 @@ export interface WireContext {
 	readonly editedMints: Set<string>;
 	readonly automaticVariants: AutomaticVariants;
 	readonly baseRuleBodies: Readonly<Record<string, RuntimeRule>>;
+	readonly upstreamRuleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly textTokens: ReadonlyMap<string, readonly string[]>;
 	readonly symbols: () => SymbolSource | undefined;
 	readonly baseSupertypeNames: ReadonlySet<string>;
@@ -194,6 +195,7 @@ export const WIRE_ENTRY_ROLES = {
 	editedMints: 'outside',
 	automaticVariants: { keys: 'undone', supertypeOwners: 'outside' } satisfies WireEntryRoles<AutomaticVariants>,
 	baseRuleBodies: 'outside',
+	upstreamRuleBodies: 'outside',
 	textTokens: 'outside',
 	symbols: 'outside',
 	baseSupertypeNames: 'outside',
@@ -213,7 +215,7 @@ export const WIRE_ENTRY_ROLES = {
 	evaluatedBodies: 'outside',
 	layerBodies: 'undone',
 	pendingRules: 'undone',
-	layer: { name: 'outside', depth: 'outside', diagnostics: 'kept', narrows: 'undone', leads: 'undone', renames: 'undone' } satisfies WireEntryRoles<WireLayer>
+	layer: { name: 'outside', depth: 'outside', diagnostics: 'kept', narrows: 'undone', leads: 'undone', renames: 'undone', enrichedUpstream: 'outside' } satisfies WireEntryRoles<WireLayer>
 } as const satisfies { readonly [K in keyof WireContext]-?: WireEntryRole | Readonly<Record<string, WireEntryRole>> };
 
 export interface WireLayer {
@@ -223,6 +225,7 @@ export interface WireLayer {
 	readonly narrows: NarrowEntry[];
 	readonly leads: Lead[];
 	readonly renames: RenameEntry[];
+	readonly enrichedUpstream?: unknown;
 }
 
 export interface WireLists {
@@ -487,6 +490,7 @@ export interface WireCopyRequest {
 	readonly part: string;
 	readonly via: 'path' | 'copy';
 	readonly from?: string;
+	readonly base?: true;
 }
 
 export function wireCopy(request: WireCopyRequest, edit: (body: RuntimeRule) => RuntimeRule): string | undefined {
@@ -499,9 +503,10 @@ export function wireCopy(request: WireCopyRequest, edit: (body: RuntimeRule) => 
 		refuseForeignCopy(owner, request.from);
 		return undefined;
 	}
-	if (context.entry?.edited.has(name)) return name;
 	const prior = context.copies.get(name);
-	const body = prior === undefined ? freshCopyBody(context, request, name, owner) : sameCopy(prior, request, owner) ? context.deposits.get(name) : undefined;
+	if (prior !== undefined && !sameCopy(prior, request, owner)) return undefined;
+	if (context.entry?.edited.has(name)) return name;
+	const body = prior === undefined ? freshCopyBody(context, request, name, owner) : context.deposits.get(name);
 	if (body === undefined) return undefined;
 	if (prior === undefined)
 		context.copies.set(name, {
@@ -509,6 +514,7 @@ export function wireCopy(request: WireCopyRequest, edit: (body: RuntimeRule) => 
 			copy: name,
 			source: request.source,
 			part: request.part,
+			...(request.base === true ? { base: true as const } : {}),
 			context: owner,
 			display: undefined,
 			admitted: undefined,
@@ -549,7 +555,7 @@ export function wireCopyBody(request: WireCopyRequest): RuntimeRule | undefined 
 	if (context === null || owner === null || owner === undefined) return undefined;
 	if (request.from !== undefined) return context.deposits.get(request.from);
 	const name = copyNameOf(request.source, request.part, owner);
-	return context.copies.has(name) ? context.deposits.get(name) : request.part === '.' ? sourceBodyOf(context, request.source) : undefined;
+	return context.copies.has(name) ? context.deposits.get(name) : request.part === '.' ? copySourceBody(context, request) : undefined;
 }
 
 export function wireCopyOf(copy: string): CopyEffect | undefined {
@@ -576,6 +582,10 @@ export function wireEditCopy(copy: string, edit: (body: RuntimeRule) => RuntimeR
 	const context = currentContext;
 	const body = context?.deposits.get(copy);
 	if (context && body !== undefined) context.deposits.set(copy, insideCopy(context, copy, () => edit(body)));
+}
+
+function copySourceBody(context: WireContext, request: WireCopyRequest): RuntimeRule | undefined {
+	return request.base === true ? context.upstreamRuleBodies[request.source] : sourceBodyOf(context, request.source);
 }
 
 function sourceBodyOf(context: WireContext, source: string): RuntimeRule | undefined {
@@ -616,7 +626,7 @@ function evaluateLayerRule(context: WireContext, name: string, $: unknown, previ
 }
 
 function sameCopy(prior: CopyEffect, request: WireCopyRequest, owner: string): boolean {
-	if (prior.source === request.source && prior.part === request.part) return true;
+	if (prior.source === request.source && prior.part === request.part && prior.base === request.base) return true;
 	refuseCopyName(owner, request, prior.copy);
 	return false;
 }
@@ -644,7 +654,16 @@ function freshCopyBody(context: WireContext, request: WireCopyRequest, name: str
 		refuseCopyName(owner, request, name);
 		return undefined;
 	}
-	const source = sourceBodyOf(context, request.source);
+	const source = copySourceBody(context, request);
+	if (source === undefined && request.base === true) {
+		wireRefuse({
+			code: 'edit-entry-invalid',
+			ownerKind: owner,
+			message: `copy.base: '${request.source}' has no upstream rule, so it has no base body`,
+			details: { kind: owner, source: request.source }
+		});
+		return undefined;
+	}
 	if (source === undefined) {
 		wireRefuse({
 			code: 'edit-site-missing',
@@ -847,6 +866,7 @@ export function withWireContext<T>(
 		editedMints: new Set(),
 		automaticVariants: seedAutomaticVariants(base),
 		baseRuleBodies: baseRuleBodiesOf(base as BaseArg | undefined),
+		upstreamRuleBodies: baseRuleBodiesOf(base as BaseArg | undefined),
 		textTokens: getEnrichTextTokens(base),
 		symbols: baseSymbolSourceOf(base as BaseArg | undefined),
 		baseSupertypeNames: baseSupertypeNamesOf(base as BaseArg | undefined),
@@ -1098,6 +1118,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		editedMints: new Set(),
 		automaticVariants: seedAutomaticVariants(base),
 		baseRuleBodies: baseRuleBodiesOf(baseArg),
+		upstreamRuleBodies: baseRuleBodiesOf((layer?.enrichedUpstream ?? baseArg) as BaseArg | undefined),
 		textTokens: getEnrichTextTokens(base),
 		symbols: baseSymbolSourceOf(baseArg),
 		baseSupertypeNames: baseSupertypeNamesOf(baseArg),

@@ -2271,7 +2271,7 @@ The authoring view of `transform/transform.ts::replace`: `replace(previous, path
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::AuthoringCopy`
 
-`copy(source, path?)`'s authoring signature: a kind's name or `$.name`, and a part path.
+`copy(source, path?)`'s authoring signature: a kind's name or `$.name`, and a part path. `base` is `copy.base`'s.
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::copy`
 
@@ -7296,7 +7296,7 @@ evaluated callbacks (`declared`), whose `groups:` bodies enrich reads.
 
 ### `packages/codegen/src/dsl/layer.ts::intake`
 
-Completes a layer's base. Over an upstream base, which carries no record, enrich runs with the config's enrich inputs: the `groups:` bodies the layer evaluated, the `extras:` callback, which enrich evaluates once against the base's list (`enrich.ts::authoredExtrasOf`), and the field sites `edits` names. Over a completed layer the config's enrich inputs reach no enrich: `resolutions` is refused, since it belongs to the first layer, and the base is the checked run of its record's `fixpoint` (`completeLayer`), so intake enriches nothing beyond that check, which a generated layer below runs here.
+Completes a layer's base. Over an upstream base, which carries no record, enrich runs over the upstream with the layer's token redefinitions applied (`withRefinedTokens`), with the config's enrich inputs (`enrichedIntake`): the `groups:` bodies the layer evaluated, the `extras:` callback, which enrich evaluates once against the base's list (`enrich.ts::authoredExtrasOf`), and the field sites `edits` names. Over a completed layer the config's enrich inputs reach no enrich: `resolutions` is refused, since it belongs to the first layer, and the base is the checked run of its record's `fixpoint` (`completeLayer`), so intake enriches nothing beyond that check, which a generated layer below runs here.
 
 ### `packages/codegen/src/dsl/layer.ts::wireConfigOf`
 
@@ -8668,6 +8668,10 @@ The authoring type of the `token` verb, which is the native `token` function wit
 
 The authoring surface for `spellings`: it builds a spelling choice from members and their rules.
 
+### `packages/codegen/src/dsl/dsl-authoring.ts::AuthoringCopy::base`
+
+`copy.base(source, path?)`: a copy of the source's base body, the enriched upstream rule with none of the layer's edits and before any `rules:` redefinition. Named, referenced and shown as `copy` names, references and shows a copy. It lets a redefinition seed a copy from the body it replaces; an edit for an arm the copy holds is written on the copy, at the base body's paths. A source with no upstream rule has no base (`edit-entry-invalid`). A base copy and a layered copy of one source in one context would take one name, so the second is `rule-name-taken`.
+
 ### `packages/codegen/src/dsl/enrich-shapes.ts::EnrichShape`
 
 One shape that enrich rewrote: its code, from the `ENRICH_SHAPES` table, and the name of the rule that held it.
@@ -8864,6 +8868,18 @@ The group names the layer declared that matched no rule.
 
 The grammar of a pending base: its name, its externals, and the keys still pending.
 
+### `packages/codegen/src/dsl/layer.ts::enrichedIntake`
+
+Enriches an upstream grammar with the config's enrich inputs: the `groups:` bodies the layer evaluated, the `extras:` callback and the field and variant sites `edits` names. `intake` runs it over the upstream with the token redefinitions applied; `enrichedUpstreamOf` runs it over the upstream as given.
+
+### `packages/codegen/src/dsl/layer.ts::enrichedUpstreamOf`
+
+The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the rule-cause diagnostics read as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`). A layer above the first reads the snapshot its inherited record carries (`LayerRecord::enrichedUpstream`), which every first layer records, one that only declares `groups:` included, so no later layer reads a layered body as upstream's.
+
+### `packages/codegen/src/dsl/layer.ts::LayerCtx::enrichedUpstream`
+
+The layer's enriched upstream (`enrichedUpstreamOf`), which the layer's record carries on (`LayerRecord::enrichedUpstream`).
+
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 
 The grammar after the fixpoint, checked against enrich.
@@ -8959,6 +8975,10 @@ The index of the rule the synthesized names follow.
 ### `packages/codegen/src/dsl/layer-record.ts::SynthesizedRules::names`
 
 The synthesized rule names.
+
+### `packages/codegen/src/dsl/layer-record.ts::LayerRecord::enrichedUpstream`
+
+The enriched upstream the first layer took (`layer.ts::enrichedUpstreamOf`), carried unchanged by every layer above it. Unlike `stageBases`, which a layer records only when it reauthors a rule or gives edits, it is always present, so a later layer's `copy.base` reads upstream's body whatever the first layer declared. When `stageBases` is recorded, its enriched stage is this same snapshot.
 
 ### `packages/codegen/src/dsl/enrich-shapes.ts::ENRICH_SHAPES_KEY`
 

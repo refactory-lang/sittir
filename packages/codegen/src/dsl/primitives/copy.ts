@@ -89,12 +89,20 @@ function refuseRedisplay(copy: string, source: string, display: string | undefin
 	throw new VerbRefusal('edit-site-conflict', `the copy '${copy}' is shown as '${display}', and a path shows it as '${shown}'`, { copy, displays: [display, shown] });
 }
 
-export function copy(source: unknown, path = '.'): RuntimeRule {
+function copyOf(source: unknown, path: string, base: boolean): RuntimeRule {
 	const name = nameOf(source);
-	const made = wireCopy({ source: name, part: path, via: 'copy' }, (body) => body);
+	const made = wireCopy({ source: name, part: path, via: 'copy', ...(base ? { base: true as const } : {}) }, (body) => body);
 	if (made === undefined) return symbol(name);
 	return path === '.' ? copyReference(made, name) : bareReference(made);
 }
+
+export function copy(source: unknown, path = '.'): RuntimeRule {
+	return copyOf(source, path, false);
+}
+
+copy.base = function base(source: unknown, path = '.'): RuntimeRule {
+	return copyOf(source, path, true);
+};
 
 export function namedCopy(reference: unknown, value: unknown): RuntimeRule | undefined {
 	const made = wireCopyReference(reference);

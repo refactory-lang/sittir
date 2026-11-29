@@ -46,7 +46,7 @@ A kind rename's effect: the kind `from` is now `to` wherever a kind is named. On
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::CopyEffect`
 
-A copy a verb made: the rule `copy`, made from `source` (`part` is `.` for the whole rule) for the context `context`. `display` is the name the copy shows under when it is visible: a narrowing records it, and a copy's reference stamps it (`wire/wire.ts::wireNoteCopyDisplay`). `admitted` is the admitted kind a narrowing made the copy as the form of: the kind the copy is shown in place of. `origin` says which edit made it. The copy effect is the copy's form-of fact; the projections read `splitFrom`, `leadFrom` and the lead entries from it.
+A copy a verb made: the rule `copy`, made from `source` (`part` is `.` for the whole rule) for the context `context`; `base` marks a copy of the source's base body (`copy.base`). `display` is the name the copy shows under when it is visible: a narrowing records it, and a copy's reference stamps it (`wire/wire.ts::wireNoteCopyDisplay`). `admitted` is the admitted kind a narrowing made the copy as the form of: the kind the copy is shown in place of. `origin` says which edit made it. The copy effect is the copy's form-of fact; the projections read `splitFrom`, `leadFrom` and the lead entries from it.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::Effect`
 
