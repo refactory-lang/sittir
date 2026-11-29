@@ -89,6 +89,7 @@ import {
 	emptyDefaultOf,
 	assertOmittedSlotsFilled,
 	kindEnumTextEntries,
+	kindEnumSpelledEntries,
 	type KindEnumTextEntry,
 	canonicalSeparatedListField,
 	escForSource,
@@ -776,7 +777,7 @@ export function kindEnumTextMapExpr(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): string {
-	return textMapExpr(kindEnumTextEntries(f, nodeMap, kindEntries));
+	return textMapExpr(kindEnumSpelledEntries(f, nodeMap, kindEntries));
 }
 
 export function kindEnumMemberDiscriminants(
@@ -800,7 +801,7 @@ function keywordArmTextEntries(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): KindEnumTextEntry[] {
-	return kindEnumTextEntries(f, nodeMap, kindEntries).filter((entry) => entry.keyword);
+	return kindEnumSpelledEntries(f, nodeMap, kindEntries).filter((entry) => entry.keyword);
 }
 
 function textMapExpr(entries: readonly KindEnumTextEntry[]): string {
@@ -1005,7 +1006,7 @@ function narrowedStorageExpr(
 	const kind = resolveFieldStorageInfo(f, nodeMap).kind;
 	if (kind === 'boolean') return 'true as const';
 	if (kind === 'kindEnum' || kind === 'mixedEnum') {
-		const entry = kindEnumTextEntries(f, nodeMap, kindEntries).find((candidate) => candidate.text === literal);
+		const entry = kindEnumSpelledEntries(f, nodeMap, kindEntries).find((candidate) => candidate.text === literal);
 		if (entry === undefined)
 			throw emitShapeFailure({
 				code: 'refine-literal-unknown',

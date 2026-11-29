@@ -33,4 +33,17 @@ describe.each(Object.entries(layoutKinds))('the layout kinds of %s', (grammar, n
 			expect(registry, kind).not.toContain(`\t${kind}:`);
 		}
 	});
+
+	it('leaves layout texts out of every slot input hint', () => {
+		const layout = new Set(names.map((name) => `TSKindId.${name}`));
+		const spelled = [...types.matchAll(/KindEnum<([^,>]+), ([^>]+)>/g)].filter(([, texts, ids]) =>
+			texts !== 'never' && ids!.split(' | ').some((id) => layout.has(id))
+		);
+		expect(spelled.map(([hint]) => hint)).toEqual([]);
+	});
+
+	it('leaves layout texts out of every slot text table', () => {
+		const spelled = names.flatMap((name) => [...coerce.matchAll(new RegExp(`\\[[^\\[\\]]+, TSKindId\\.${name}\\]`, 'g'))].map(([row]) => row));
+		expect(spelled).toEqual([]);
+	});
 });

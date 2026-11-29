@@ -9766,7 +9766,11 @@ The kind discriminant of each literal member of a kind-enum or mixed-enum slot: 
 
 ### `packages/codegen/src/emitters/shared.ts::kindEnumTextEntries`
 
-The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keyword` when its text is a keyword: a fixed-text leaf whose model type is `keyword`, an enum member whose kind (or literal's catalog kind) is a keyword kind, or a terminal whose literal's catalog kind is one. Fixed-text values resolve through `fixedTextEntryOf`, the same derivation `emptyDefaultOf` uses for a default.
+The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keyword` when its text is a keyword: a fixed-text leaf whose model type is `keyword`, an enum member whose kind (or literal's catalog kind) is a keyword kind, or a terminal whose literal's catalog kind is one. Fixed-text values resolve through `fixedTextEntryOf`, the same derivation `emptyDefaultOf` uses for a default. A row whose kind is a layout kind (`layoutTokenKindsOf`) is flagged `layout`: the member list keeps it, because the slot still stores that kind's id.
+
+### `packages/codegen/src/emitters/shared.ts::kindEnumSpelledEntries`
+
+`kindEnumTextEntries` without the layout rows: the rows that carry a text a caller may spell. The loose text table, the keyword table and the literal lookup read it, so no layout text survives in a slot's own enum; the slot's empty default still names the layout kind's id.
 
 ### `packages/codegen/src/emitters/shared.ts::fixedTextEntryOf`
 
@@ -14619,7 +14623,7 @@ A slot of a kind's native node struct: the model slot, the node that owns it (th
 
 ### `packages/codegen/src/emitters/shared.ts::EnumArm`
 
-One arm of an enum: its kind and its name.
+One arm of an enum: its kind and its name. The name is absent for a layout kind, which has no text of its own.
 
 ### `packages/codegen/src/emitters/shared.ts::EnumArms`
 

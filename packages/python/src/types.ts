@@ -6039,7 +6039,7 @@ export interface SuiteEmpty {
 		readonly _newline: 'newline';
 	};
 	readonly __inputHints__?: {
-		readonly newline: KindEnum<'\n', TSKindId.Newline>;
+		readonly newline: KindEnum<never, TSKindId.Newline>;
 	};
 	readonly __slotHints__?: {
 		readonly newline: SlotHint<NonNullable<TSKindId.Newline>>;

@@ -27,6 +27,7 @@ import type {
 	NodeValueStorage,
 	TextValueStorage
 } from '../compiler/model/node-map.ts';
+import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
 import {
 	isAuthoredCompound,
 	AssembledKeyword,
@@ -426,7 +427,7 @@ export function classifyPrimitiveField(
 export interface EnumArm {
 	readonly kind: string;
 	readonly id: number | undefined;
-	readonly text: string;
+	readonly text: string | undefined;
 }
 
 export interface EnumArms {
@@ -435,6 +436,10 @@ export interface EnumArms {
 	readonly sawNodeArm: boolean;
 	readonly verbatim: boolean;
 	readonly ownSymbolIds: readonly number[];
+}
+
+function isLayoutArm(layout: ReadonlySet<string>, nodeMap: NodeMap, kind: string, id: number | undefined): boolean {
+	return layout.has(kind) || (id !== undefined && layout.has(nodeMap.nodeByKindId.get(id)?.kind ?? ''));
 }
 
 export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumArms {
@@ -446,12 +451,14 @@ export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumA
 	const ownSymbolIds: number[] = [];
 	let sawNodeArm = false;
 	let verbatim = false;
+	const layout = layoutTokenKindsOf(nodeMap);
 	const push = (kind: string, id: number | undefined, text: string): void => {
+		const spelled = isLayoutArm(layout, nodeMap, kind, id) ? undefined : text;
 		if (!seenKinds.has(kind)) {
 			seenKinds.add(kind);
-			arms.push({ kind, id, text });
+			arms.push({ kind, id, text: spelled });
 		}
-		if (!seenTexts.has(text)) {
+		if (spelled !== undefined && !seenTexts.has(text)) {
 			seenTexts.add(text);
 			texts.push(text);
 		}
@@ -644,7 +651,7 @@ export function kindEnumTextIdPairs(
 	const seen = new Set<string>();
 	for (const arm of enumArmsOf(field, nodeMap).arms) {
 		const id = arm.id ?? (kindEntries !== undefined ? findOwnKindEntry(kindEntries, arm.kind)?.id : undefined);
-		if (id === undefined || seen.has(arm.text)) continue;
+		if (id === undefined || arm.text === undefined || seen.has(arm.text)) continue;
 		seen.add(arm.text);
 		out.push([arm.text, id]);
 	}
@@ -972,6 +979,7 @@ export interface KindEnumTextEntry {
 	readonly text: string;
 	readonly discriminant: string;
 	readonly keyword: boolean;
+	readonly layout: boolean;
 }
 
 function isKeywordKindIn(nodeMap: NodeMap, kind: string | undefined): boolean {
@@ -1016,10 +1024,12 @@ export function kindEnumTextEntries(
 	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 	if (storageInfo.kind !== 'kindEnum' && storageInfo.kind !== 'mixedEnum') return [];
 	const byText: KindEnumTextEntry[] = [];
+	const layout = layoutTokenKindsOf(nodeMap);
 	for (const value of f.values) {
 		const fixed = fixedTextEntryOf(value, nodeMap, kindEntries);
 		if (fixed !== undefined) {
-			byText.push(fixed);
+			const own = isNodeRef(value) ? { kind: storageKindOfRef(value.node), id: value.storageKindId } : isTerminalValue(value) ? { kind: value.resolvedKind, id: value.resolvedKindId } : undefined;
+			byText.push({ ...fixed, layout: own?.kind !== undefined && isLayoutArm(layout, nodeMap, own.kind, own.id) });
 			continue;
 		}
 		if (!isNodeRef(value)) continue;
@@ -1036,10 +1046,18 @@ export function kindEnumTextEntries(
 							? kindDiscriminantExpr(resolved.kind, nodeMap, kindEntries)
 							: `kindIdFromName(${JSON.stringify(resolved.kind)})`;
 			const keywordKind = rec !== undefined ? rec.kind : findKindEntryForLiteral(kindEntries, text)?.kind;
-			byText.push({ text, discriminant, keyword: isKeywordKindIn(nodeMap, keywordKind) });
+			byText.push({ text, discriminant, keyword: isKeywordKindIn(nodeMap, keywordKind), layout: false });
 		}
 	}
 	return byText;
+}
+
+export function kindEnumSpelledEntries(
+	f: AssembledNonterminal,
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[]
+): KindEnumTextEntry[] {
+	return kindEnumTextEntries(f, nodeMap, kindEntries).filter((entry) => !entry.layout);
 }
 
 export function emptyDefaultOf(

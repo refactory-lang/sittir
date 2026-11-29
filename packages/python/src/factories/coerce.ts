@@ -8283,7 +8283,7 @@ export function resolveSuiteEmpty_newline(
 ): Admit<T.SuiteEmpty['_newline']> {
 	return coerceKindEnumStorage<TSKindId.Newline>(
 		_resolveKindEnumScalar(value, () => _resolveOneLeaf<TSKindId.Newline>(value, '_newline')),
-		[['\n', TSKindId.Newline] as const]
+		[]
 	);
 }
 
@@ -8304,7 +8304,7 @@ export const coerceToSuiteEmpty: OptionalConfigSeat<T.SuiteEmpty.Loose, ReturnTy
 						'_newline'
 					)
 			),
-			[['\n', TSKindId.Newline] as const]
+			[]
 		) ?? (TSKindId.Newline as const)
 	);
 };
