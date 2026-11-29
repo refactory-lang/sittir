@@ -4,7 +4,7 @@ import type { AliasRule, FieldRule, PatternRule, Rule, StringRule, SymbolRule, T
 import { structuralBuilder } from './builders.ts';
 import type { RawGrammar, EvaluatedGrammar, EvaluationStages, StageEvaluation } from '../compiler/types.ts';
 import { canonicalGrammar } from '../compiler/canonical-rules.ts';
-import { isRecord, optionalContentOf, ruleListEntryOf, type RuleListEntry } from './rule-patterns.ts';
+import { isRecord, optionalContentOf, precedenceEntryName, ruleListEntryOf, type RuleListEntry } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
 import { wireWithoutConfig, type WiredOpts } from './wire/wire.ts';
 import { ownRecordsOf } from './layer.ts';
@@ -442,15 +442,7 @@ function evaluateMetadataCallbacks(opts: GrammarOptions, ctx: EvaluateCtx): void
 		if (Array.isArray(result)) {
 			for (const group of result) {
 				if (!Array.isArray(group)) continue;
-				sinks.precedences.push(
-					group
-						.map((entry) => {
-							if (typeof entry === 'string') return entry;
-							const n = coerceToRule(entry);
-							return n.type === SYMBOL ? n.name : '';
-						})
-						.filter(Boolean)
-				);
+				sinks.precedences.push(group.flatMap((entry) => precedenceEntryName(coerceToRule(entry)) ?? []));
 			}
 		}
 	}

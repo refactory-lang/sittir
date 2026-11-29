@@ -8219,10 +8219,11 @@ Each `reserved` wordset callback runs like the list callbacks, with a fresh `$` 
 /**
  * Run all the metadata callbacks (extras, externals, supertypes,
  * inline, conflicts, precedences, word) and write their results into the
- * supplied accumulators. A precedences group keeps each entry's name: a
- * named precedence as its string, a rule reference as the rule's name, so
- * wire's precedence-ranked check reads the same table on this side as the
- * tree-sitter CLI hands it.
+ * supplied accumulators. A precedences group keeps each entry's name
+ * (`precedenceEntryName`): a named level, bare or a STRING, as its value,
+ * a rule reference as the rule's name. The name drops whether the entry
+ * was a level or a rule, so wire's precedence-ranked check reads a level
+ * that shares a rule's name as that rule.
  *
  * tree-sitter's pattern: each callback receives `($, baseValue)`
  * where `$` is a fresh proxy and `baseValue` is the base grammar's
@@ -9242,6 +9243,10 @@ Whether a rule, under its PREC wrappers, is a PATTERN, a STRING or a token: a ru
 ### `packages/codegen/src/dsl/rule-patterns.ts::unwrapPrecAndOptional`
 
 Strips `PREC*` and optional wrappers down to the node that decides an arm's slot topology.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::precedenceEntryName`
+
+The name a `precedences` entry stands for, read through `ruleListEntryOf` so every form a runtime hands it reads alike: a bare string (sittir's run) and a `STRING` (tree-sitter's) name a level by their value, and a `SYMBOL` names a rule. Any other entry names nothing. `evaluateMetadataCallbacks` stores precedences through it, and a reader of a grammar.json's precedences maps them through it to compare with the evaluated IR. It drops whether the name is a level or a rule, so a level that shares a rule's name reads as that rule.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

@@ -845,6 +845,13 @@ export function ruleListEntryOf(value: unknown): RuleListEntry | undefined {
 	return undefined;
 }
 
+export function precedenceEntryName(entry: unknown): string | undefined {
+	const listed = ruleListEntryOf(entry);
+	if (listed?.type === SYMBOL) return listed.name;
+	if (listed?.type === STRING) return listed.value;
+	return undefined;
+}
+
 export interface RuleListParts {
 	readonly names: string[];
 	readonly literals: string[];
