@@ -158,7 +158,7 @@ const RAW_IMPORT = `import * as RawBuilders from './raw.js';`;
 
 function nestedOptionsMerge(typeName: string, field: string, keys: readonly string[], child: string, ownBag: string): string[] {
 	return [
-		`  const _ownOptions = _defined((${ownBag} ?? {}) as object);`,
+		`  const _ownOptions = _optionsOf((${ownBag} ?? {}) as object, [${keys.join(', ')}]);`,
 		`  const _nestedOptions: Record<string, unknown> = {};`,
 		`  for (const _key of [${keys.join(', ')}]) {`,
 		`    const _nested = ${child} !== undefined && ${child} !== null && typeof ${child} === 'object' && !isNodeValue(${child}) ? (${child} as Record<string, unknown>)[_key] : undefined;`,
@@ -1322,9 +1322,31 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));');
 	lines.push('}');
 	lines.push('');
+	lines.push('function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {');
+	lines.push('  const found = _defined(options);');
+	lines.push('  for (const k of keys) {');
+	lines.push('    const v = (options as Record<string, unknown>)[k];');
+	lines.push('    if (v !== undefined) found[k] = v;');
+	lines.push('  }');
+	lines.push('  return found;');
+	lines.push('}');
+	lines.push('');
+	lines.push('function _withoutOptions(rest: object, keys: readonly string[]): _LooseFieldInput {');
+	lines.push('  const hidden = (key: string | symbol): boolean => typeof key === "string" && keys.includes(key);');
+	lines.push('  return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {');
+	lines.push('    get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),');
+	lines.push('    has: (_target, key) => !hidden(key) && Reflect.has(rest, key),');
+	lines.push('    ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),');
+	lines.push('    getOwnPropertyDescriptor: (_target, key) => {');
+	lines.push('      const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);');
+	lines.push('      return descriptor === undefined ? undefined : { ...descriptor, configurable: true };');
+	lines.push('    }');
+	lines.push('  }) as _LooseFieldInput;');
+	lines.push('}');
+	lines.push('');
 	lines.push('function _splitOptions(kind: string, rest: _LooseFieldInput, options?: object): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {');
 	lines.push('  const keys = _optionKeys[kind];');
-	lines.push('  const supplied = options === undefined ? undefined : _defined(options);');
+	lines.push('  const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);');
 	lines.push('  const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;');
 	lines.push('  if (keys === undefined || typeof rest !== "object" || rest === null || Array.isArray(rest) || isNodeValue(rest)) return { slots: rest, given: explicit };');
 	lines.push('  const own: Record<string, unknown> = {};');
@@ -1333,9 +1355,7 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('    if (v !== undefined) own[k] = v;');
 	lines.push('  }');
 	lines.push('  if (Object.keys(own).length === 0) return { slots: rest, given: explicit };');
-	lines.push('  const descriptors = Object.getOwnPropertyDescriptors(rest);');
-	lines.push('  for (const k of keys) delete descriptors[k];');
-	lines.push('  return { slots: Object.create(Object.getPrototypeOf(rest), descriptors) as _LooseFieldInput, given: { ...own, ...explicit } };');
+	lines.push('  return { slots: _withoutOptions(rest, keys), given: { ...own, ...explicit } };');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {');

@@ -112,4 +112,35 @@ describe.each(['object', 'arena'] as const)('an option split keeps the slots the
 		expect(parameter.constraint().operator()).toBe(ts.kinds.Colon);
 		expect(parameter.constraint().type()).toBeDefined();
 	});
+
+	it('reads a getter slot against the config it was written on', async () => {
+		const ts = await engine;
+		const colon = ts.kinds.Colon;
+		const identifier = ts.kinds.TypeIdentifier;
+		const constraint = {
+			operator: colon,
+			get type() {
+				return this.operator === colon ? identifier : undefined;
+			}
+		};
+		const parameter = ts.build.typeParameter({ name: identifier, constraint } as never) as unknown as {
+			constraint(): { operator(): unknown; type(): unknown };
+		};
+		expect(parameter.constraint().operator()).toBe(colon);
+		expect(parameter.constraint().type()).toBeDefined();
+	});
+
+	it.each([
+		['a class getter', (comma: unknown) =>
+			new (class {
+				get trailingComma() {
+					return comma;
+				}
+			})()],
+		['an inherited value', (comma: unknown) => Object.create({ trailingComma: comma }) as object]
+	] as const)('reads a bag option held as %s', async (_label, makeBag) => {
+		const ts = await engine;
+		const built = ts.build.formalParametersSetAccessorSignature({ pattern: ts.kinds.This } as never, makeBag(ts.kinds.Comma) as never);
+		expect(built.$render()).toBe('(this,)');
+	});
 });

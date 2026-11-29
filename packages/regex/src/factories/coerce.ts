@@ -183,13 +183,35 @@ function _defined(options: object): Record<string, unknown> {
 	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
 }
 
+function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
+	const found = _defined(options);
+	for (const k of keys) {
+		const v = (options as Record<string, unknown>)[k];
+		if (v !== undefined) found[k] = v;
+	}
+	return found;
+}
+
+function _withoutOptions(rest: object, keys: readonly string[]): _LooseFieldInput {
+	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
+	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
+		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
+		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
+		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
+		getOwnPropertyDescriptor: (_target, key) => {
+			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
+			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
+		}
+	}) as _LooseFieldInput;
+}
+
 function _splitOptions(
 	kind: string,
 	rest: _LooseFieldInput,
 	options?: object
 ): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
 	const keys = _optionKeys[kind];
-	const supplied = options === undefined ? undefined : _defined(options);
+	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
 	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
 	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
 		return { slots: rest, given: explicit };
@@ -199,12 +221,7 @@ function _splitOptions(
 		if (v !== undefined) own[k] = v;
 	}
 	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	const descriptors = Object.getOwnPropertyDescriptors(rest);
-	for (const k of keys) delete descriptors[k];
-	return {
-		slots: Object.create(Object.getPrototypeOf(rest), descriptors) as _LooseFieldInput,
-		given: { ...own, ...explicit }
-	};
+	return { slots: _withoutOptions(rest, keys), given: { ...own, ...explicit } };
 }
 
 function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
