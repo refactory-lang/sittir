@@ -1176,66 +1176,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('function_type', () => {
-		it('factory produces correct type', () => {
-			const node = ir.functionType({
-				content: {
-					$type: TSKindId.FunctionTypeTraitForm,
-					trait: { $type: TSKindId.TypeIdentifier, text: 'test' } as never
-				} as never,
-				parameters: ir.parametersElements({
-					$type: TSKindId.AttributedParameter,
-					content: TSKindId.UnitType as never
-				} as never) as never
-			});
-			expect(node.$type).toBe(TSKindId.FunctionType);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.functionType({
-				content: {
-					$type: TSKindId.FunctionTypeTraitForm,
-					trait: { $type: TSKindId.TypeIdentifier, text: 'test' } as never
-				} as never,
-				parameters: ir.parametersElements({
-					$type: TSKindId.AttributedParameter,
-					content: TSKindId.UnitType as never
-				} as never) as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('function_type sub-factories', () => {
-		it('traitForm builds the parent', () => {
-			const node = ir.functionType.traitForm({
-				parameters: ir.parametersElements({
-					$type: TSKindId.AttributedParameter,
-					content: TSKindId.UnitType as never
-				} as never) as never,
-				content: { $type: TSKindId.TypeIdentifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.FunctionType);
-			expect((node as any).content()?.$type).toBe(TSKindId.FunctionTypeTraitForm);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('fnForm builds the parent', () => {
-			const node = ir.functionType.fnForm({
-				parameters: ir.parametersElements({
-					$type: TSKindId.AttributedParameter,
-					content: TSKindId.UnitType as never
-				} as never) as never,
-				content: [
-					{ $type: TSKindId.FunctionModifiers, modifiers: [{ $type: TSKindId.ExternModifier } as never] } as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.FunctionType);
-			expect((node as any).content()?.$type).toBe(TSKindId.FunctionTypeFnForm);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('tuple_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.tupleType(ir.types(TSKindId.UnitType as never) as never);
@@ -3307,6 +3247,54 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$type).toBe(TSKindId.ImplItemSemi);
 			expect((node as any).traitClause()?.$type).toBe(TSKindId.ImplItemNegativeClause);
 			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('function_type_trait_form', () => {
+		it('factory produces correct type', () => {
+			const node = ir.functionTypeTraitForm({
+				trait: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
+				parameters: ir.parametersElements({
+					$type: TSKindId.AttributedParameter,
+					content: TSKindId.UnitType as never
+				} as never) as never
+			});
+			expect(node.$type).toBe(TSKindId.FunctionTypeTraitForm);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.functionTypeTraitForm({
+				trait: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
+				parameters: ir.parametersElements({
+					$type: TSKindId.AttributedParameter,
+					content: TSKindId.UnitType as never
+				} as never) as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('function_type_fn_form', () => {
+		it('factory produces correct type', () => {
+			const node = ir.functionTypeFnForm({
+				parameters: ir.parametersElements({
+					$type: TSKindId.AttributedParameter,
+					content: TSKindId.UnitType as never
+				} as never) as never
+			});
+			expect(node.$type).toBe(TSKindId.FunctionTypeFnForm);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.functionTypeFnForm({
+				parameters: ir.parametersElements({
+					$type: TSKindId.AttributedParameter,
+					content: TSKindId.UnitType as never
+				} as never) as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 

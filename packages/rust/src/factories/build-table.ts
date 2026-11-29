@@ -330,38 +330,6 @@ export interface Routes<Table extends AnyTable> {
 			};
 		};
 	};
-	readonly functionType$traitForm: <
-		const V extends OmitEach<ArgsOf<Table['buildFunctionType']>[0], 'content'> & {
-			content: ArgsOf<Table['buildFunctionTypeTraitForm']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildFunctionType']>[0], 'content'> & {
-					content: ArgsOf<Table['buildFunctionTypeTraitForm']>[0];
-				}
-			>,
-		options?: OptionsArg<Table['buildFunctionType']>
-	) => ReturnType<Table['buildFunctionType']>;
-	readonly functionType$fnForm: <
-		const V extends OmitEach<ArgsOf<Table['buildFunctionType']>[0], 'content'> & {
-			content: ArgsOf<Table['buildFunctionTypeFnForm']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildFunctionType']>[0], 'content'> & {
-					content: ArgsOf<Table['buildFunctionTypeFnForm']>;
-				}
-			>,
-		options?: OptionsArg<Table['buildFunctionType']>
-	) => ReturnType<Table['buildFunctionType']>;
-	readonly functionType: Table['buildFunctionType'] & {
-		readonly traitForm: Routes<Table>['functionType$traitForm'];
-		readonly fnForm: Routes<Table>['functionType$fnForm'];
-	};
 	readonly typeArgumentsElements: Table['typeArgumentsElements$seated'];
 	readonly typeArguments: Table['typeArguments$seated'];
 	readonly argumentsElements: Table['argumentsElements$seated'];
@@ -535,6 +503,10 @@ export interface Routes<Table extends AnyTable> {
 		readonly unit: Table['buildStructItemUnit'];
 	};
 	readonly implItem: { readonly body: Routes<Table>['implItemBody']; readonly semi: Routes<Table>['implItemSemi'] };
+	readonly functionType: {
+		readonly traitForm: Table['buildFunctionTypeTraitForm'];
+		readonly fnForm: Table['buildFunctionTypeFnForm'];
+	};
 	readonly pointerType: { readonly const: Table['buildPointerTypeConst']; readonly mut: Table['buildPointerTypeMut'] };
 	readonly delimTokenTree: Table['buildDelimTokenTreeParen'] & {
 		readonly paren: Table['buildDelimTokenTreeParen'];
@@ -760,7 +732,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly lifetime: Table['buildLifetime'];
 	readonly arrayType: Table['buildArrayType'];
 	readonly forLifetimes: Table['buildForLifetimes'];
-	readonly functionType: Routes<Table>['functionType'];
 	readonly tupleType: Table['buildTupleType'];
 	readonly genericFunction: Table['buildGenericFunction'];
 	readonly genericType: Table['buildGenericType'];
@@ -868,6 +839,8 @@ export interface Ir<Table extends AnyTable> {
 	readonly referenceExpressionBare: Table['buildReferenceExpressionBare'];
 	readonly implItemBody: Routes<Table>['implItemBody'];
 	readonly implItemSemi: Routes<Table>['implItemSemi'];
+	readonly functionTypeTraitForm: Table['buildFunctionTypeTraitForm'];
+	readonly functionTypeFnForm: Table['buildFunctionTypeFnForm'];
 	readonly modItemExternal: Table['buildModItemExternal'];
 	readonly modItemInline: Table['buildModItemInline'];
 	readonly orPatternBinary: Table['buildOrPatternBinary'];
@@ -917,6 +890,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly foreignModItem: Routes<Table>['foreignModItem'];
 	readonly structItem: Routes<Table>['structItem'];
 	readonly implItem: Routes<Table>['implItem'];
+	readonly functionType: Routes<Table>['functionType'];
 	readonly pointerType: Routes<Table>['pointerType'];
 	readonly delimTokenTree: Routes<Table>['delimTokenTree'];
 	readonly rangeExpression: Routes<Table>['rangeExpression'];
@@ -1360,20 +1334,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const functionType$traitForm: Routes<Table>['functionType$traitForm'] = K.functionType$traitForm(
-		$at('buildFunctionType'),
-		$at('buildFunctionTypeTraitForm')
-	);
-	const functionType$fnForm: Routes<Table>['functionType$fnForm'] = K.functionType$fnForm(
-		$at('buildFunctionType'),
-		$at('buildFunctionTypeFnForm')
-	);
-	const functionType: Routes<Table>['functionType'] = Object.freeze(
-		Object.assign(delegate($at('buildFunctionType')), {
-			traitForm: functionType$traitForm,
-			fnForm: functionType$fnForm
-		} as const)
-	);
 	const typeArgumentsElements: Routes<Table>['typeArgumentsElements'] = $at('typeArgumentsElements$seated');
 	const typeArguments: Routes<Table>['typeArguments'] = $at('typeArguments$seated');
 	const argumentsElements: Routes<Table>['argumentsElements'] = $at('argumentsElements$seated');
@@ -1525,6 +1485,10 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		unit: $at('buildStructItemUnit')
 	} as const);
 	const implItem: Routes<Table>['implItem'] = Object.freeze({ body: implItemBody, semi: implItemSemi } as const);
+	const functionType: Routes<Table>['functionType'] = Object.freeze({
+		traitForm: $at('buildFunctionTypeTraitForm'),
+		fnForm: $at('buildFunctionTypeFnForm')
+	} as const);
 	const pointerType: Routes<Table>['pointerType'] = Object.freeze({
 		const: $at('buildPointerTypeConst'),
 		mut: $at('buildPointerTypeMut')
@@ -1777,7 +1741,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		lifetime: $at('buildLifetime'),
 		arrayType: $at('buildArrayType'),
 		forLifetimes: $at('buildForLifetimes'),
-		functionType: functionType,
 		tupleType: $at('buildTupleType'),
 		genericFunction: $at('buildGenericFunction'),
 		genericType: $at('buildGenericType'),
@@ -1885,6 +1848,8 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		referenceExpressionBare: $at('buildReferenceExpressionBare'),
 		implItemBody: implItemBody,
 		implItemSemi: implItemSemi,
+		functionTypeTraitForm: $at('buildFunctionTypeTraitForm'),
+		functionTypeFnForm: $at('buildFunctionTypeFnForm'),
 		modItemExternal: $at('buildModItemExternal'),
 		modItemInline: $at('buildModItemInline'),
 		orPatternBinary: $at('buildOrPatternBinary'),
@@ -1934,6 +1899,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		foreignModItem: foreignModItem,
 		structItem: structItem,
 		implItem: implItem,
+		functionType: functionType,
 		pointerType: pointerType,
 		delimTokenTree: delimTokenTree,
 		rangeExpression: rangeExpression,

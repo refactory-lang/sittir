@@ -61,7 +61,6 @@ export const buildQualifiedType = dispatched(() => backend().buildQualifiedType)
 export const buildLifetime = dispatched(() => backend().buildLifetime);
 export const buildArrayType = dispatched(() => backend().buildArrayType);
 export const buildForLifetimes = dispatched(() => backend().buildForLifetimes);
-export const buildFunctionType = dispatched(() => backend().buildFunctionType);
 export const buildTupleType = dispatched(() => backend().buildTupleType);
 export const buildUnitType = O.buildUnitType;
 export const buildGenericFunction = dispatched(() => backend().buildGenericFunction);
@@ -343,7 +342,6 @@ export const _factoryMap = {
 	lifetime: buildLifetime,
 	array_type: buildArrayType,
 	for_lifetimes: buildForLifetimes,
-	function_type: buildFunctionType,
 	tuple_type: buildTupleType,
 	unit_type: buildUnitType,
 	generic_function: buildGenericFunction,

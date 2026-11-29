@@ -184,6 +184,7 @@ export default grammar(enrich(base), wire({
 		trait_bounds: { before: preference('tight') },
 		pointer_type_const: { '"*"/after': preference('tight') },
 		pointer_type_mut: { '"*"/after': preference('tight') },
+		function_type_fn_form: { '"fn"/after': preference('tight') },
 		delim_token_tree_paren: { before: preference('tight') },
 		token_tree_paren: { before: preference('tight') },
 		token_binding_pattern: { '":"/after': preference('tight'), 'fragment:/before': preference('tight') },
