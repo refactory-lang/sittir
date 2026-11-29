@@ -232,14 +232,8 @@ function emitFromMapDeclaration(
 		const registered = new Set(registeredSlots(node));
 		if (registered.size === 0) return [];
 		const valueSlots = node.slots.filter((slot) => !registered.has(slot));
-		if (valueSlots.length > 1) {
-			throw emitShapeFailure({
-				code: 'options-form-missing',
-				ownerKind: kind,
-				message: `'${kind}' has registered options and no coercer, and more than one value slot to build them with`
-			});
-		}
-		return [[JSON.stringify(kind), `F.${factory}`, valueSlots[0]?.propertyName] as const];
+		const takesConfig = valueSlots.length > 1 || classifyFactoryShape(node, nodeMap) === 'config';
+		return [[JSON.stringify(kind), `F.${factory}`, takesConfig ? ('config' as const) : valueSlots[0]?.propertyName] as const];
 	});
 	lines.push(
 		'export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = {',
@@ -249,9 +243,11 @@ function emitFromMapDeclaration(
 				: `  ${key}: (rest, options) => ${fn}(rest as never, options as never),`
 		),
 		...builtOptioned.map(([key, factory, valueKey]) =>
-			valueKey === undefined
-				? `  ${key}: (_rest, options) => ${factory}(undefined as never, options as never),`
-				: `  ${key}: (rest, options) => ${factory}((typeof rest === 'object' && rest !== null ? (rest as Record<string, unknown>)[${JSON.stringify(valueKey)}] : rest) as never, options as never),`
+			valueKey === 'config'
+				? `  ${key}: (rest, options) => ${factory}((typeof rest === 'object' && rest !== null ? rest : {}) as never, options as never),`
+				: valueKey === undefined
+					? `  ${key}: (_rest, options) => ${factory}(undefined as never, options as never),`
+					: `  ${key}: (rest, options) => ${factory}((typeof rest === 'object' && rest !== null ? (rest as Record<string, unknown>)[${JSON.stringify(valueKey)}] : rest) as never, options as never),`
 		),
 		'};'
 	);

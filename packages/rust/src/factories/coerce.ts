@@ -12676,7 +12676,8 @@ export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options:
 			(typeof rest === 'object' && rest !== null ? (rest as Record<string, unknown>)['prefix'] : rest) as never,
 			options as never
 		),
-	raw_string_literal_end: (_rest, options) => F.buildRawStringLiteralEnd(undefined as never, options as never)
+	raw_string_literal_end: (rest, options) =>
+		F.buildRawStringLiteralEnd((typeof rest === 'object' && rest !== null ? rest : {}) as never, options as never)
 };
 const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = {
 	last_match_arm: ['trailingComma'],

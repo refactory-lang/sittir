@@ -9146,7 +9146,8 @@ export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options:
 			(typeof rest === 'object' && rest !== null ? (rest as Record<string, unknown>)['prefix'] : rest) as never,
 			options as never
 		),
-	string_end: (_rest, options) => F.buildStringEnd(undefined as never, options as never)
+	string_end: (rest, options) =>
+		F.buildStringEnd((typeof rest === 'object' && rest !== null ? rest : {}) as never, options as never)
 };
 const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = {
 	for_in_clause: ['trailingComma'],
