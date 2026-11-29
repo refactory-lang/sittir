@@ -698,7 +698,7 @@ export const coerceToPattern: ConfigSeat<T.Pattern.Loose, ReturnType<typeof F.bu
 	input: T.Pattern.Loose
 ): ReturnType<typeof F.buildPattern> => {
 	if (isNodeOfKind(input, TSKindId.Pattern)) return input as unknown as ReturnType<typeof F.buildPattern>;
-	if (isWrapperConfig(input, 'content', TSKindId.Pattern))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.Pattern))
 		currentHandle()?.admit?.(TSKindId.Pattern, [input], undefined, true);
 	return F.buildPattern(
 		_resolveOne<T.Alternation | T.Term>(
@@ -781,7 +781,7 @@ export const coerceToLookaroundAssertion: ConfigSeat<
 > = (input: T.LookaroundAssertion.Loose): ReturnType<typeof F.buildLookaroundAssertion> => {
 	if (isNodeOfKind(input, TSKindId.LookaroundAssertion))
 		return input as unknown as ReturnType<typeof F.buildLookaroundAssertion>;
-	if (isWrapperConfig(input, 'content', TSKindId.LookaroundAssertion))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.LookaroundAssertion))
 		currentHandle()?.admit?.(TSKindId.LookaroundAssertion, [input], undefined, true);
 	return F.buildLookaroundAssertion(
 		_resolveOne<T.LookaheadAssertion | T.LookbehindAssertion>(
@@ -915,7 +915,7 @@ export const coerceToPosixCharacterClass: ConfigSeat<
 > = (input: T.PosixCharacterClass.Loose): ReturnType<typeof F.buildPosixCharacterClass> => {
 	if (isNodeOfKind(input, TSKindId.PosixCharacterClass))
 		return input as unknown as ReturnType<typeof F.buildPosixCharacterClass>;
-	if (isWrapperConfig(input, 'posixClassName', TSKindId.PosixCharacterClass))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'posixClassName', TSKindId.PosixCharacterClass))
 		currentHandle()?.admit?.(TSKindId.PosixCharacterClass, [input], undefined, true);
 	return F.buildPosixCharacterClass(
 		_resolveOneLeaf<T.PosixClassName>(
@@ -985,7 +985,7 @@ export const coerceToAnonymousCapturingGroup: ConfigSeat<
 > = (input: T.AnonymousCapturingGroup.Loose): ReturnType<typeof F.buildAnonymousCapturingGroup> => {
 	if (isNodeOfKind(input, TSKindId.AnonymousCapturingGroup))
 		return input as unknown as ReturnType<typeof F.buildAnonymousCapturingGroup>;
-	if (isWrapperConfig(input, 'pattern', TSKindId.AnonymousCapturingGroup))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.AnonymousCapturingGroup))
 		currentHandle()?.admit?.(TSKindId.AnonymousCapturingGroup, [input], undefined, true);
 	return F.buildAnonymousCapturingGroup(
 		_resolveOneBranch<T.Pattern>(
@@ -1042,7 +1042,7 @@ export const coerceToNonCapturingGroup: ConfigSeat<
 > = (input: T.NonCapturingGroup.Loose): ReturnType<typeof F.buildNonCapturingGroup> => {
 	if (isNodeOfKind(input, TSKindId.NonCapturingGroup))
 		return input as unknown as ReturnType<typeof F.buildNonCapturingGroup>;
-	if (isWrapperConfig(input, 'pattern', TSKindId.NonCapturingGroup))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.NonCapturingGroup))
 		currentHandle()?.admit?.(TSKindId.NonCapturingGroup, [input], undefined, true);
 	return F.buildNonCapturingGroup(
 		_resolveOneBranch<T.Pattern>(
@@ -1140,7 +1140,7 @@ export const coerceToBackreferenceEscape: ConfigSeat<
 > = (input: T.BackreferenceEscape.Loose): ReturnType<typeof F.buildBackreferenceEscape> => {
 	if (isNodeOfKind(input, TSKindId.BackreferenceEscape))
 		return input as unknown as ReturnType<typeof F.buildBackreferenceEscape>;
-	if (isWrapperConfig(input, 'groupName', TSKindId.BackreferenceEscape))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'groupName', TSKindId.BackreferenceEscape))
 		currentHandle()?.admit?.(TSKindId.BackreferenceEscape, [input], undefined, true);
 	return F.buildBackreferenceEscape(
 		_resolveOneLeaf<T.GroupName>(
@@ -1167,7 +1167,7 @@ export const coerceToNamedGroupBackreference: ConfigSeat<
 > = (input: T.NamedGroupBackreference.Loose): ReturnType<typeof F.buildNamedGroupBackreference> => {
 	if (isNodeOfKind(input, TSKindId.NamedGroupBackreference))
 		return input as unknown as ReturnType<typeof F.buildNamedGroupBackreference>;
-	if (isWrapperConfig(input, 'groupName', TSKindId.NamedGroupBackreference))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'groupName', TSKindId.NamedGroupBackreference))
 		currentHandle()?.admit?.(TSKindId.NamedGroupBackreference, [input], undefined, true);
 	return F.buildNamedGroupBackreference(
 		_resolveOneLeaf<T.GroupName>(
@@ -1205,7 +1205,7 @@ export const coerceToCharacterClassEscape: ConfigSeat<
 > = (input: T.CharacterClassEscape.Loose): ReturnType<typeof F.buildCharacterClassEscape> => {
 	if (isNodeOfKind(input, TSKindId.CharacterClassEscape))
 		return input as unknown as ReturnType<typeof F.buildCharacterClassEscape>;
-	if (isWrapperConfig(input, 'content', TSKindId.CharacterClassEscape))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CharacterClassEscape))
 		currentHandle()?.admit?.(TSKindId.CharacterClassEscape, [input], undefined, true);
 	return F.buildCharacterClassEscape(
 		_resolveOne<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>(
@@ -1289,7 +1289,7 @@ export const coerceToIdentityEscape: ConfigSeat<T.IdentityEscape.Loose, ReturnTy
 	input: T.IdentityEscape.Loose
 ): ReturnType<typeof F.buildIdentityEscape> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildIdentityEscape>;
-	if (isWrapperConfig(input, 'content', TSKindId.IdentityEscape))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IdentityEscape))
 		currentHandle()?.admit?.(TSKindId.IdentityEscape, [input], undefined, true);
 	return F.buildIdentityEscape(
 		_resolveOne<string>(
@@ -1399,7 +1399,7 @@ export const coerceToCountQuantifierGroup: OptionalConfigSeat<
 > = (input?: T.CountQuantifierGroup.Loose): ReturnType<typeof F.buildCountQuantifierGroup> => {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.CountQuantifierGroup))
 		return input as unknown as ReturnType<typeof F.buildCountQuantifierGroup>;
-	if (isWrapperConfig(input, 'decimalDigits', TSKindId.CountQuantifierGroup))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'decimalDigits', TSKindId.CountQuantifierGroup))
 		currentHandle()?.admit?.(TSKindId.CountQuantifierGroup, [input], undefined, true);
 	return F.buildCountQuantifierGroup(
 		_resolveOneLeaf<T.DecimalDigits>(
@@ -1482,7 +1482,10 @@ export const coerceToUnicodePropertyValueExpressionGroup: ConfigSeat<
 ): ReturnType<typeof F.buildUnicodePropertyValueExpressionGroup> => {
 	if (isNodeOfKind(input, TSKindId.UnicodePropertyValueExpressionGroup))
 		return input as unknown as ReturnType<typeof F.buildUnicodePropertyValueExpressionGroup>;
-	if (isWrapperConfig(input, 'unicodePropertyName', TSKindId.UnicodePropertyValueExpressionGroup))
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'unicodePropertyName', TSKindId.UnicodePropertyValueExpressionGroup)
+	)
 		currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpressionGroup, [input], undefined, true);
 	return F.buildUnicodePropertyValueExpressionGroup(
 		_resolveOneLeaf<T.UnicodePropertyName>(
