@@ -125,6 +125,8 @@ export interface WireContext {
 	readonly baseRuleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly upstreamRuleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly upstreamMints: ReadonlySet<string>;
+	readonly upstreamDisplaced: ReadonlySet<string>;
+	readonly baseCopyMints: Map<string, BaseCopyMints>;
 	readonly textTokens: ReadonlyMap<string, readonly string[]>;
 	readonly symbols: () => SymbolSource | undefined;
 	readonly baseSupertypeNames: ReadonlySet<string>;
@@ -198,6 +200,8 @@ export const WIRE_ENTRY_ROLES = {
 	baseRuleBodies: 'outside',
 	upstreamRuleBodies: 'outside',
 	upstreamMints: 'outside',
+	upstreamDisplaced: 'outside',
+	baseCopyMints: 'undone',
 	textTokens: 'outside',
 	symbols: 'outside',
 	baseSupertypeNames: 'outside',
@@ -233,6 +237,13 @@ export interface WireLayer {
 export interface EnrichedUpstream {
 	readonly ruleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly mints: ReadonlySet<string>;
+	readonly displaced: ReadonlySet<string>;
+}
+
+export interface BaseCopyMints {
+	readonly owner: string;
+	readonly source: string;
+	readonly mints: readonly string[];
 }
 
 export interface WireLists {
@@ -681,29 +692,49 @@ function freshCopyBody(context: WireContext, request: WireCopyRequest, name: str
 		return undefined;
 	}
 	const body = request.part === '.' ? source : copyPartOf(source, request, owner);
-	const mint = request.base === true && body !== undefined ? changedUpstreamMint(context, body) : undefined;
-	if (mint === undefined) return body;
-	wireRefuse({
-		code: 'edit-entry-invalid',
-		ownerKind: owner,
-		message: `copy.base: '${request.source}' reaches '${mint}', which enrich minted upstream, and the grammar no longer has it as upstream has it`,
-		details: { kind: owner, source: request.source, mint }
-	});
-	return undefined;
+	if (request.base !== true || body === undefined) return body;
+	const reached = reachedUpstreamMints(context, body);
+	if ('displaced' in reached) {
+		wireRefuse({
+			code: 'edit-entry-invalid',
+			ownerKind: owner,
+			message: `copy.base: '${request.source}' reaches '${reached.displaced}', a name a layer renamed another rule onto, so it no longer says which rule upstream's body meant`,
+			details: { kind: owner, source: request.source, name: reached.displaced }
+		});
+		return undefined;
+	}
+	if (reached.mints.length > 0) context.baseCopyMints.set(name, { owner, source: request.source, mints: reached.mints });
+	return body;
 }
 
-function changedUpstreamMint(context: WireContext, body: RuntimeRule): string | undefined {
+function reachedUpstreamMints(context: WireContext, body: RuntimeRule): { readonly mints: readonly string[] } | { readonly displaced: string } {
+	const mints: string[] = [];
 	const seen = new Set<string>();
 	const pending = [...symbolNames(body)];
 	for (let name = pending.pop(); name !== undefined; name = pending.pop()) {
+		if (context.upstreamDisplaced.has(name)) return { displaced: name };
 		if (seen.has(name) || !context.upstreamMints.has(name)) continue;
 		seen.add(name);
-		const upstream = context.upstreamRuleBodies[name];
-		const live = sourceBodyOf(context, name);
-		if (upstream === undefined || live === undefined || !rulesEqual(live, upstream)) return name;
-		pending.push(...symbolNames(upstream));
+		mints.push(name);
+		pending.push(...symbolNames(context.upstreamRuleBodies[name]));
 	}
-	return undefined;
+	return { mints };
+}
+
+export function refuseChangedBaseCopyMints(context: WireContext, rules: Readonly<Record<string, unknown>>): void {
+	for (const { owner, source, mints } of context.baseCopyMints.values()) {
+		const mint = mints.find((name) => {
+			const live = rules[name] as RuntimeRule | undefined;
+			return live === undefined || !rulesEqual(live, context.upstreamRuleBodies[name]!);
+		});
+		if (mint === undefined) continue;
+		recordRefusal(context, context.layer?.name ?? '', {
+			code: 'edit-entry-invalid',
+			ownerKind: owner,
+			message: `copy.base: '${source}' reaches '${mint}', which enrich minted upstream, and the grammar no longer has it as upstream has it`,
+			details: { kind: owner, source, mint }
+		});
+	}
 }
 
 function copyPartOf(body: RuntimeRule, request: WireCopyRequest, owner: string): RuntimeRule | undefined {
@@ -898,6 +929,8 @@ export function withWireContext<T>(
 		baseRuleBodies: baseRuleBodiesOf(base as BaseArg | undefined),
 		upstreamRuleBodies: baseRuleBodiesOf(base as BaseArg | undefined),
 		upstreamMints: getEnrichMints(base),
+		upstreamDisplaced: new Set(),
+		baseCopyMints: new Map(),
 		textTokens: getEnrichTextTokens(base),
 		symbols: baseSymbolSourceOf(base as BaseArg | undefined),
 		baseSupertypeNames: baseSupertypeNamesOf(base as BaseArg | undefined),
@@ -1151,6 +1184,8 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		baseRuleBodies: baseRuleBodiesOf(baseArg),
 		upstreamRuleBodies: layer?.enrichedUpstream?.ruleBodies ?? baseRuleBodiesOf(baseArg),
 		upstreamMints: layer?.enrichedUpstream?.mints ?? getEnrichMints(base),
+		upstreamDisplaced: layer?.enrichedUpstream?.displaced ?? new Set(),
+		baseCopyMints: new Map(),
 		textTokens: getEnrichTextTokens(base),
 		symbols: baseSymbolSourceOf(baseArg),
 		baseSupertypeNames: baseSupertypeNamesOf(baseArg),

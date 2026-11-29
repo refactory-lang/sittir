@@ -44,6 +44,7 @@ import {
 	layerSymbols,
 	namedSymbols,
 	protectedWireRuleNames,
+	refuseChangedBaseCopyMints,
 	symbolNamesOf,
 	unmatchedGroupPatterns,
 	wireImpl,
@@ -426,9 +427,14 @@ function enrichedUpstreamOf(source: GrammarResult, completed: GrammarResult, ctx
 function renamedUpstream(snapshot: GrammarResult, inherited: LayerRecord | undefined): EnrichedUpstream {
 	const renames = renameMapOf(inherited?.effects ?? []);
 	const rename = (name: string): string => renames.get(name) ?? name;
+	const bodies = baseRulesOf<RuntimeRule>(snapshot) ?? {};
+	const targets = new Set(renames.values());
+	const displaced = new Set(Object.keys(bodies).filter((name) => !renames.has(name) && targets.has(name)));
+	const kept = Object.entries(bodies).filter(([name]) => !displaced.has(name));
 	return {
-		ruleBodies: Object.fromEntries(Object.entries(baseRulesOf<RuntimeRule>(snapshot) ?? {}).map(([name, body]) => [rename(name), renameRefs(body, rename) as RuntimeRule])),
-		mints: new Set([...getEnrichMints(snapshot)].map(rename))
+		ruleBodies: Object.fromEntries(kept.map(([name, body]) => [rename(name), renameRefs(body, rename) as RuntimeRule])),
+		mints: new Set([...getEnrichMints(snapshot)].filter((name) => !displaced.has(name)).map(rename)),
+		displaced
 	};
 }
 
@@ -497,6 +503,7 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 	for (const copy of wire.copies.values()) if (copy.part === '.') ctx.lists.enlist(copy.source, copy.copy);
 	applyNarrows(layer.narrows, ctx);
 	applyLeads(layer.leads, ctx);
+	refuseChangedBaseCopyMints(wire, ctx.rules);
 	if (layer.renames.length > 0) applyRenames(layer.renames, ctx, { depth, factoryInline: factoryInlineNames(source, config) });
 	return { evaluated, ctx };
 }

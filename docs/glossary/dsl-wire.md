@@ -1002,7 +1002,7 @@ The `edit-entry-invalid` refusal of a path that reached a copy another kind made
 
 ### `packages/codegen/src/dsl/wire/wire.ts::freshCopyBody`
 
-The body a new copy starts from (`copySourceBody`), or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`; a `copy.base` source with no upstream rule is `edit-entry-invalid`, and so is a `copy.base` whose copied body reaches a rule enrich minted upstream (`WireContext::upstreamMints`) that the grammar no longer has, or has with another body (`rule-patterns.ts::rulesEqual`), the mint named in `details.mint`: the copy would reference a rule that is not the one upstream's body reached. The mints are followed through their upstream bodies, and the walk stops at any rule upstream declares, which the copy shares as the grammar has it. Any other source with no body is `edit-site-missing`.
+The body a new copy starts from (`copySourceBody`), or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`; a `copy.base` source with no upstream rule is `edit-entry-invalid`, and so is a `copy.base` whose copied body reaches a displaced name (`WireContext::upstreamDisplaced`, the name in `details.name`). The walk reads only the upstream bodies, never the layer's rules, so judging a copy evaluates nothing: it follows the rules enrich minted upstream (`WireContext::upstreamMints`) through their upstream bodies and stops at any rule upstream declares, which the copy shares as the grammar has it. The mints a base copy reaches are recorded (`WireContext::baseCopyMints`) and judged once the layer's rules settle (`refuseChangedBaseCopyMints`). Any other source with no body is `edit-site-missing`.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::copyPartOf`
 
@@ -2283,8 +2283,28 @@ The rule bodies of the enriched upstream, read-only: what `copy.base` copies (`c
 
 ### `packages/codegen/src/dsl/wire/wire.ts::EnrichedUpstream`
 
-The two facts of the enriched upstream that `copy.base` reads: its rule bodies (`ruleBodies`) and the names enrich minted in it (`mints`, `enrich.ts::getEnrichMints`), both under the names the inherited layers' renames gave. A layer pass builds it from its snapshot (`layer.ts::enrichedUpstreamOf`); the record keeps the snapshot itself in upstream's names.
+The facts of the enriched upstream that `copy.base` reads, under the names the inherited layers' renames gave: its rule bodies (`ruleBodies`), the names enrich minted in it (`mints`, `enrich.ts::getEnrichMints`), and its displaced names (`displaced`). A name is displaced when an inherited layer renamed another rule onto it while the snapshot still holds a rule of that name, most often a mint a redefinition dropped. The renamed rule takes the name in `ruleBodies`, and the displaced rule is neither a body nor a mint, since references to the name in upstream bodies no longer say which of the two they meant. A layer pass builds it from its snapshot (`layer.ts::renamedUpstream`); the record keeps the snapshot itself in upstream's names.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::upstreamMints`
 
-The names enrich minted in the enriched upstream (`EnrichedUpstream::mints`), read-only. A `copy.base` body that reaches one is copied only while the grammar still has that mint with its upstream body (`freshCopyBody`).
+The names enrich minted in the enriched upstream (`EnrichedUpstream::mints`), read-only. A `copy.base` body's walk follows them and records the ones it reaches (`freshCopyBody`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::upstreamDisplaced`
+
+The displaced names of the enriched upstream (`EnrichedUpstream::displaced`), read-only. A reference to one in an upstream body no longer says which rule it means, so a `copy.base` body reaching one is refused (`freshCopyBody`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::baseCopyMints`
+
+The upstream mints each base copy made in this layer reaches (`BaseCopyMints`), keyed by the copy's name. `freshCopyBody` fills it; `refuseChangedBaseCopyMints` reads it once the layer's rules settle. It is undone with `copies` when an entry is refused, so a withdrawn copy leaves no record.
+
+### `packages/codegen/src/dsl/wire/wire.ts::BaseCopyMints`
+
+What a base copy's mint check needs once the layer settles: the kind that made the copy (`owner`, the refusal's `ownerKind`), the copied rule (`source`), and the upstream mints its body reaches (`mints`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::refuseChangedBaseCopyMints`
+
+Judges each base copy's recorded mints (`WireContext::baseCopyMints`) against the layer's settled rules. A mint the rules no longer hold, or hold with another body than upstream's (`rule-patterns.ts::rulesEqual`, which ignores ids and metadata), is `edit-entry-invalid` on the kind that made the copy, the mint in `details.mint`: the copy would reference a rule that is not the one upstream's body reached. The layer pass calls it after every rule, deposit, narrow and lead has settled and before the layer's own renames (`layer.ts::evaluatedLayer`), so an edit to a mint lands whatever order the rules evaluate in, and judging a copy never evaluates a rule early.
+
+### `packages/codegen/src/dsl/wire/wire.ts::reachedUpstreamMints`
+
+The upstream mints a copied body reaches, or the first displaced name it reaches (`WireContext::upstreamDisplaced`). It follows references through the mints' upstream bodies only (`WireContext::upstreamRuleBodies`) and stops at any other name, so it reads no layer rule and evaluates nothing.

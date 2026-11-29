@@ -8670,7 +8670,7 @@ The authoring surface for `spellings`: it builds a spelling choice from members 
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::AuthoringCopy::base`
 
-`copy.base(source, path?)`: a copy of the source's base body, the enriched upstream rule with none of the layer's edits and before any `rules:` redefinition. Named, referenced and shown as `copy` names, references and shows a copy. It lets a redefinition seed a copy from the body it replaces; an edit for an arm the copy holds is written on the copy, at the base body's paths. A source with no upstream rule has no base (`edit-entry-invalid`). The copy references the grammar's rules, so a base body reaching a rule enrich minted upstream that the grammar dropped or changed is refused too (`edit-entry-invalid`, naming the mint; `wire/wire.ts::freshCopyBody`). A base copy and a layered copy of one source in one context would take one name, so the second is `rule-name-taken`.
+`copy.base(source, path?)`: a copy of the source's base body, the enriched upstream rule with none of the layer's edits and before any `rules:` redefinition. Named, referenced and shown as `copy` names, references and shows a copy. It lets a redefinition seed a copy from the body it replaces; an edit for an arm the copy holds is written on the copy, at the base body's paths. A source with no upstream rule has no base (`edit-entry-invalid`). The copy references the grammar's rules, so a base body reaching a rule enrich minted upstream that the grammar dropped or changed is refused too, once the layer settles (`edit-entry-invalid`, naming the mint; `wire/wire.ts::refuseChangedBaseCopyMints`), and so is one reaching a name an inherited rename made ambiguous (`wire/wire.ts::freshCopyBody`). A base copy and a layered copy of one source in one context would take one name, so the second is `rule-name-taken`.
 
 ### `packages/codegen/src/dsl/enrich-shapes.ts::EnrichShape`
 
@@ -8882,7 +8882,7 @@ The layer's enriched upstream (`enrichedUpstreamOf`), which the layer's record c
 
 ### `packages/codegen/src/dsl/layer.ts::renamedUpstream`
 
-The `wire/wire.ts::EnrichedUpstream` a layer hands wire: the snapshot's rule bodies and enrich mints, keyed and referenced under the renames every inherited layer made (`verbs/effects.ts::renameMapOf` over the inherited effects, so a rename of a rename lands on the last name; `renameRefs` rewrites only kind references, not field names). A first layer inherits no renames, so its names are upstream's. The snapshot the record and `stages.enriched` keep is not rewritten.
+The `wire/wire.ts::EnrichedUpstream` a layer hands wire: the snapshot's rule bodies and enrich mints, keyed and referenced under the renames every inherited layer made (`verbs/effects.ts::renameMapOf` over the inherited effects, so a rename of a rename lands on the last name; `renameRefs` rewrites only kind references, not field names). A rename onto a name the snapshot already holds makes that name displaced (`EnrichedUpstream::displaced`): the renamed rule's body wins the key, never overwritten by the snapshot's own rule of that name. A first layer inherits no renames, so its names are upstream's. The snapshot the record and `stages.enriched` keep is not rewritten.
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 

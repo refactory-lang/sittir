@@ -14,6 +14,28 @@ const RULES = "src: ($) => seq('(', $.word, ')'), owner: ($) => seq('a', $.word)
 
 const inner = { type: 'FIELD', name: 'inner', content: { type: 'SYMBOL', name: 'word' } };
 
+async function evaluateLayers(upstreamRules: string, first: string, ...later: readonly string[]): Promise<Awaited<ReturnType<typeof evaluate>>> {
+	const dir = mkdtempSync(join(tmpdir(), 'sittir-layers-'));
+	const dsl = (file: string) => JSON.stringify(resolve(__dirname, '..', file));
+	try {
+		const base = join(dir, 'base.js');
+		writeFileSync(base, `module.exports = grammar({ name: 'demo', extras: () => [], rules: { source: ($) => repeat($.src), ${upstreamRules} } });\n`);
+		writeSittirGrammarPackage(dir, base, 'demo', first, EMPTY_CONFLICT_RESOLUTIONS);
+		let below = GRAMMAR_ENTRY;
+		for (const [index, config] of later.entries()) {
+			const file = `layer${index + 2}.ts`;
+			writeFileSync(
+				join(dir, file),
+				`import below from './${below}';\nimport { enrich, wire, copy, regex } from ${dsl('index.ts')};\nimport { rename } from ${dsl('dsl-authoring.ts')};\nexport default grammar(enrich(below), wire({ ${config} }));\n`
+			);
+			below = file;
+		}
+		return await evaluate(join(dir, below), NO_FILE_TYPES);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
 describe('a copy reads its source as the layer leaves it', () => {
 	it('gives a copy the body an edit in the same layer adds to its source', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: RULES }, '', {
@@ -97,7 +119,6 @@ describe('the enriched upstream is taken before any redefinition and with no edi
 		expect(raw.layerDiagnostics ?? []).toContainEqual(
 			expect.objectContaining({ code: 'edit-entry-invalid', ownerKind: 'cp', details: expect.objectContaining({ kind: 'cp', source: 'tok', mint: expect.stringMatching(/^tok_arm[12]$/) }) })
 		);
-		expect(raw.rules._tok_cp).toBeUndefined();
 	}, 60_000);
 
 	it('copies a body reaching rules enrich minted upstream when the grammar keeps them as upstream has them', async () => {
@@ -107,6 +128,12 @@ describe('the enriched upstream is taken before any redefinition and with no edi
 		expect(raw.rules._tok_cp).toMatchObject({ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'tok_arm1' }, { type: 'SYMBOL', name: 'tok_arm2' }] });
 		expect(raw.rules.tok_arm1).toBeDefined();
 		expect(raw.rules.tok_arm2).toBeDefined();
+	}, 60_000);
+
+	it('refuses copy.base whose body reaches a mint the same layer edits after the copy, and keeps the edit', async () => {
+		const raw = await evaluateLayers("src: ($) => seq('w', /[a-z]+/)", '', "rules: { cp: ($) => copy.base('src') }, edits: { src: { '1': regex(/[A-Z]+/) } }");
+		expect(Object.values(raw.rules).some((body) => JSON.stringify(body).includes('[A-Z]+'))).toBe(true);
+		expect(raw.layerDiagnostics ?? []).toContainEqual(expect.objectContaining({ code: 'edit-entry-invalid', ownerKind: 'cp', details: expect.objectContaining({ kind: 'cp', source: 'src' }) }));
 	}, 60_000);
 
 	it('records the upstream token as the enriched stage, not its redefinition, which stays counted', async () => {
@@ -121,29 +148,30 @@ describe('the enriched upstream is taken before any redefinition and with no edi
 	}, 60_000);
 
 	it('gives copy.base in a later layer the references an earlier layer renamed, under their new names', async () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-copy-base-rename-'));
-		const dsl = (file: string) => JSON.stringify(resolve(__dirname, '..', file));
-		try {
-			const base = join(dir, 'base.js');
-			writeFileSync(base, `module.exports = grammar({ name: 'demo', extras: () => [], rules: { source: ($) => repeat($.src), ${RULES}, word: ($) => seq('w', /[a-z]+/) } });\n`);
-			writeSittirGrammarPackage(dir, base, 'demo', '', EMPTY_CONFLICT_RESOLUTIONS);
-			writeFileSync(
-				join(dir, 'renamed.ts'),
-				`import first from './${GRAMMAR_ENTRY}';\nimport { enrich, wire } from ${dsl('index.ts')};\nimport { rename } from ${dsl('dsl-authoring.ts')};\nexport default grammar(enrich(first), wire({ edits: { word: { '.': rename('identifier') } } }));\n`
-			);
-			writeFileSync(
-				join(dir, 'copied.ts'),
-				`import renamed from './renamed.ts';\nimport { enrich, wire, copy } from ${dsl('index.ts')};\nexport default grammar(enrich(renamed), wire({ rules: { cp: ($) => copy.base('src') } }));\n`
-			);
-			const raw = await evaluate(join(dir, 'copied.ts'), NO_FILE_TYPES);
-			expect(raw.rules._src_cp).toMatchObject({
-				type: 'SEQ',
-				members: [{ type: 'STRING', value: '(' }, { type: 'FIELD', name: 'word', content: { type: 'SYMBOL', name: 'identifier' } }, { type: 'STRING', value: ')' }]
-			});
-		} finally {
-			rmSync(dir, { recursive: true, force: true });
-		}
+		const raw = await evaluateLayers(`${RULES}, word: ($) => seq('w', /[a-z]+/)`, '', "edits: { word: { '.': rename('identifier') } }", "rules: { cp: ($) => copy.base('src') }");
+		expect(raw.rules._src_cp).toMatchObject({
+			type: 'SEQ',
+			members: [{ type: 'STRING', value: '(' }, { type: 'FIELD', name: 'word', content: { type: 'SYMBOL', name: 'identifier' } }, { type: 'STRING', value: ')' }]
+		});
 	}, 60_000);
+
+	describe('when a later layer renames a rule onto the name of a mint the redefinition dropped', () => {
+		const rules = `${RULES}, word: ($) => seq('w', /[a-z]+/), tok: () => token(choice('a', /[0-9]+/))`;
+		const first = "rules: { tok: reauthored('alias-shape', () => token('a')) }";
+		const renamed = "edits: { word: { '.': rename('tok_arm1') } }";
+
+		it('gives copy.base of that name the renamed rule', async () => {
+			const raw = await evaluateLayers(rules, first, renamed, "rules: { cp: ($) => copy.base('tok_arm1') }");
+			expect((raw.layerDiagnostics ?? []).filter((d) => d.code === 'edit-entry-invalid')).toEqual([]);
+			expect(raw.rules._tok_arm1_cp).toMatchObject({ type: 'SEQ', members: [{ type: 'STRING', value: 'w' }, {}] });
+		}, 60_000);
+
+		it('refuses copy.base whose body reaches the name, which no longer says which rule it means', async () => {
+			const raw = await evaluateLayers(rules, first, renamed, "rules: { cp: ($) => copy.base('tok') }");
+			expect(raw.layerDiagnostics ?? []).toContainEqual(expect.objectContaining({ code: 'edit-entry-invalid', ownerKind: 'cp', details: expect.objectContaining({ kind: 'cp', source: 'tok' }) }));
+			expect(raw.rules._tok_cp).toBeUndefined();
+		}, 60_000);
+	});
 
 	it('gives copy.base in a later layer none of the edits an earlier layer made', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: RULES }, "edits: { src: { '1': field('inner') } }", { bindings: "rules: { cp: ($) => copy.base('src') }" });
