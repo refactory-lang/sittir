@@ -649,10 +649,10 @@ function planSiblingVariantHoist(
 		if (lift === null) return bail(`arm ${altIdx} has no variant() and no enrich lift to carry it`);
 		lifted.push({ altIdx, lift });
 	}
-	const pathPrecs = precsAlong(core, at);
+	const pathParams = precParamsAlong(core, at);
 	const placed = (arm: RuntimeRule): readonly RuntimeRule[] => {
 		if (isBlank(arm)) return [];
-		const member = place(withoutPrecsOf(arm, pathPrecs));
+		const member = place(withoutRedundantPrecs(arm, pathParams));
 		return spliceSequences && isSeqType(member.type) ? membersOf(member) : [member];
 	};
 	const body = (arm: RuntimeRule): RuntimeRule => replaceAt(core, at, placed(arm));
@@ -695,21 +695,43 @@ function memberAt(seq: RuntimeRule, at: readonly number[]): RuntimeRule | undefi
 	}, seq);
 }
 
-function precsAlong(seq: RuntimeRule, at: readonly number[]): readonly RuntimeRule[] {
-	const precs: RuntimeRule[] = [];
+interface PrecParams {
+	readonly precedence?: unknown;
+	readonly associativity?: 'left' | 'right';
+	readonly dynamic?: unknown;
+}
+
+function precParamsOf(chain: readonly RuntimeRule[]): PrecParams {
+	return chain.reduceRight<PrecParams>((params, wrapper) => {
+		const value = (wrapper as { value?: unknown }).value;
+		if (wrapper.type === 'RESERVED') return params;
+		if (wrapper.type === 'PREC_DYNAMIC') return { ...params, dynamic: value };
+		const associativity = wrapper.type === 'PREC_LEFT' ? 'left' : wrapper.type === 'PREC_RIGHT' ? 'right' : undefined;
+		return { ...params, precedence: value, ...(associativity === undefined ? {} : { associativity }) };
+	}, {});
+}
+
+function precParamsAlong(seq: RuntimeRule, at: readonly number[]): PrecParams {
+	let params: PrecParams = {};
 	at.reduce<RuntimeRule | undefined>((node, i) => {
 		if (node === undefined) return undefined;
 		const peeled = peelPrecs(node);
-		precs.push(...peeled.precs);
+		params = { ...params, ...precParamsOf(peeled.precs) };
 		return isSeqType(peeled.core.type) ? membersOf(peeled.core)[i] : undefined;
 	}, seq);
-	return precs;
+	return params;
 }
 
-function withoutPrecsOf(rule: RuntimeRule, precs: readonly RuntimeRule[]): RuntimeRule {
-	const same = (wrapper: RuntimeRule): boolean =>
-		wrapper.type !== 'RESERVED' && precs.some((prec) => prec.type === wrapper.type && (prec as { value?: unknown }).value === (wrapper as { value?: unknown }).value);
-	return isPrecWrapper(rule) && same(rule) ? withoutPrecsOf(contentOf(rule), precs) : rule;
+function withoutRedundantPrecs(rule: RuntimeRule, along: PrecParams): RuntimeRule {
+	const chain: RuntimeRule[] = [];
+	let core = rule;
+	while (isPrecWrapper(core) && core.type !== 'RESERVED') {
+		chain.push(core);
+		core = contentOf(core);
+	}
+	const own = precParamsOf(chain);
+	const redundant = (Object.keys(own) as (keyof PrecParams)[]).every((key) => along[key] === own[key]);
+	return chain.length > 0 && redundant ? core : rule;
 }
 
 function replaceAt(seq: RuntimeRule, at: readonly number[], replacement: readonly RuntimeRule[]): RuntimeRule {

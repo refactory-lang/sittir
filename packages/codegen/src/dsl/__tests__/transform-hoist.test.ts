@@ -363,5 +363,34 @@ describe('tryHoistSiblingVariants (via transform)', () => {
 			});
 			expect(shape(kept.deposits.get('fn_type_fn_form'))).toEqual(['SEQ', ['OPTIONAL', 'L'], ['PREC', 15, ['SEQ', ['PREC', 3, ['SEQ', ['OPTIONAL', 'M'], 'fn']], ['FIELD', 'parameters', 'P']]], ['OPTIONAL', 'R']]);
 		});
+
+		const nested = (g: any, outer: (r: any) => any, inner: (r: any) => any, fnArm: any): any =>
+			g.seq(g.optional(sym('L')), outer(g.seq(sym('A'), inner(g.seq(g.choice(g.field('trait', sym('T')), fnArm), g.field('parameters', sym('P')))))));
+		const fnFormOf = (outer: (g: any) => (r: any) => any, inner: (g: any) => (r: any) => any, arm: (g: any) => (r: any) => any): unknown => {
+			const { ctx } = withWireContext('fn_type', () => {
+				const g = globalThis as any;
+				return transform(nested(g, outer(g), inner(g), arm(g)(g.seq(g.optional(sym('M')), str('fn')))), { '1/1/0/0': variant('trait_form'), '1/1/0/1': variant('fn_form') }) as any;
+			});
+			const form = ctx.deposits.get('fn_type_fn_form') as any;
+			return shape(form.members[1].content.members[1].content.members[0]);
+		};
+		const armBody = ['SEQ', ['OPTIONAL', 'M'], 'fn'];
+
+		it("keeps an arm's prec that a nearer enclosing prec overrides, even when a farther one matches it", () => {
+			expect(fnFormOf((g) => (r) => g.prec(5, r), (g) => (r) => g.prec(1, r), (g) => (r) => g.prec(5, r))).toEqual(['PREC', 5, armBody]);
+			expect(fnFormOf((g) => (r) => g.prec(1, r), (g) => (r) => g.prec(5, r), (g) => (r) => g.prec(5, r))).toEqual(armBody);
+		});
+
+		it("keeps an arm's associativity that a nearer enclosing one overrides", () => {
+			expect(
+				fnFormOf((g) => (r) => g.prec.left(2, r), (g) => (r) => g.prec.right(2, r), (g) => (r) => g.prec.left(2, r))
+			).toEqual(['PREC_LEFT', 2, armBody]);
+			expect(fnFormOf((g) => (r) => g.prec.right(2, r), (g) => (r) => g.prec.left(2, r), (g) => (r) => g.prec.left(2, r))).toEqual(armBody);
+		});
+
+		it("keeps an arm's plain prec whose value a nearer enclosing associativity wrapper overrides", () => {
+			expect(fnFormOf((g) => (r) => g.prec(5, r), (g) => (r) => g.prec.left(1, r), (g) => (r) => g.prec(5, r))).toEqual(['PREC', 5, armBody]);
+			expect(fnFormOf((g) => (r) => g.prec(1, r), (g) => (r) => g.prec.left(5, r), (g) => (r) => g.prec(5, r))).toEqual(armBody);
+		});
 	});
 });
