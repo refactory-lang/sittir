@@ -298,11 +298,11 @@ The parts of a grammar reachability reads: the rules, extras, supertypes, extern
 
 ### `packages/codegen/src/dsl/wire/dead-mints.ts::DeadMintCtx`
 
-What the dead-mint check reads beside the grammar: the rules enrich minted and the rule names wire protects.
+What reachability reads beside the grammar: the rule names wire protects, which count as roots.
 
 ### `packages/codegen/src/dsl/wire/dead-mints.ts::deadEnrichMints`
 
-The rules enrich minted that a grammar has and does not reach (`reachableRuleNames`). It changes nothing: the layer pass blanks what it names (`layer.ts::completeLayer`).
+The rules enrich minted that a grammar has and does not reach, given the reachable set (`reachableRuleNames`) the caller computed once, so the same reachability also decides which inherited dead mints stay dead. It changes nothing: the layer pass blanks what it names (`layer.ts::completeLayer`).
 
 ### `packages/codegen/src/dsl/wire/dead-mints.ts::withoutDeadNames`
 

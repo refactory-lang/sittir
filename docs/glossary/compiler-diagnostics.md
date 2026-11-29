@@ -493,7 +493,7 @@ throw; the hydrate-time unresolved reference in `assemble.ts::hydrateValues` is 
 
 The records answerable from the evaluated grammar alone, before link: the prediction records, `eof-in-token` and `eof-not-last`, the
 `expect-diagnostics-invalid` entries, evaluate's own events (`body-pattern-zero-match`,
-`desugar-divergence-*`), `empty-choice` (`emptyChoiceRecords`), and the diagnostics recorded while the grammar was evaluated (`RawGrammar.layerDiagnostics`).
+`desugar-divergence-*`), `empty-choice` (`emptyChoiceRecords`), and the diagnostics recorded while the grammar was evaluated (`RawGrammar.layerDiagnostics`), each dropped when it names an orphaned synthetic group (`RawGrammar.orphanedSyntheticGroups`).
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::diagnoseStage`
 

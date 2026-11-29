@@ -15,11 +15,10 @@ export interface ReachableGrammar {
 }
 
 export interface DeadMintCtx {
-	readonly mints: ReadonlySet<string>;
 	readonly protectedNames: readonly string[];
 }
 
-export function reachableRuleNames(grammar: ReachableGrammar, ctx: Pick<DeadMintCtx, 'protectedNames'>): ReadonlySet<string> {
+export function reachableRuleNames(grammar: ReachableGrammar, ctx: DeadMintCtx): ReadonlySet<string> {
 	const roots = [
 		...grammarRootNames({ rules: grammar.rules, extras: ruleListEntries(grammar.extras) }),
 		...symbolNamesOf(grammar.supertypes),
@@ -40,9 +39,8 @@ export function reachableRuleNames(grammar: ReachableGrammar, ctx: Pick<DeadMint
 	return reachable;
 }
 
-export function deadEnrichMints(grammar: ReachableGrammar, ctx: DeadMintCtx): ReadonlySet<string> {
-	const reachable = reachableRuleNames(grammar, ctx);
-	return new Set([...ctx.mints].filter((name) => name in grammar.rules && !reachable.has(name)));
+export function deadEnrichMints(grammar: ReachableGrammar, mints: Iterable<string>, reachable: ReadonlySet<string>): ReadonlySet<string> {
+	return new Set([...mints].filter((name) => name in grammar.rules && !reachable.has(name)));
 }
 
 export function withoutDeadNames(list: unknown, dead: ReadonlySet<string>): unknown {
