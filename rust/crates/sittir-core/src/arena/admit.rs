@@ -155,6 +155,7 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
     let mut walked = SmallMap::<Address, Walked>::new();
     let mut pending = SmallStack::new();
     let mut linked = Vec::new();
+    let mut side = SideRecord::default();
     pending.push(Step::Enter(root, arena.header_kind(root, bits)?));
     while let Some(step) = pending.pop() {
         let (at, named) = match step {
@@ -179,7 +180,7 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
         *walk = Walked::Entered;
         pending.push(Step::Leave(at, kind));
         arena.words(at, record.built_words.max(HEADER_WORDS))?;
-        SideRecord::read(arena, super::borrowed::side_of(arena, at)?)?;
+        side.read_over(arena, super::borrowed::side_of(arena, at)?)?;
         super::cell::built_cells(arena, at, record, super::cell::Lists::Items, |_, _, word| {
             match Cell::decode_built(word, arena, bits)? {
                 Cell::Child { at: child, .. } if arena.read_record(child) => linked.push(NodeId::record(child.0)),
@@ -273,6 +274,21 @@ mod tests {
             let record = image.record(LEAF, HEADER_WORDS, &[(1, side.0)]);
             assert_eq!(admit(&image, record, shape, BITS), Err(ArenaError::Malformed { what: "run record entry", word: refusal }));
         }
+    }
+
+    #[test]
+    fn each_record_s_side_record_is_read_alone_whatever_the_record_before_it_held() {
+        use crate::arena::side::mask;
+        let mut image = BuiltImage::new(BITS);
+        let under = BuiltImage::words(&mut image, &[mask::SEPARATOR_KIND, 7]);
+        let rows = BuiltImage::words(&mut image, &[mask::NEXT | mask::LEADING, under.0, 0]);
+        let alone = BuiltImage::words(&mut image, &[mask::TRAILING, 0]);
+        let over_rows = BuiltImage::words(&mut image, &[mask::NEXT, rows.0]);
+        let [first, second, refused] = [rows, alone, over_rows].map(|side| image.record(LEAF, HEADER_WORDS, &[(1, side.0)]));
+        let admitted = image.record(FORK, 4, &[(2, cell(first)), (3, cell(second))]);
+        assert_eq!(admit(&image, admitted, shape, BITS), Ok(Vec::new()));
+        let after = image.record(FORK, 4, &[(2, cell(first)), (3, cell(refused))]);
+        assert_eq!(admit(&image, after, shape, BITS), Err(ArenaError::Malformed { what: "side record of rows over another", word: mask::NEXT }));
     }
 
     #[test]
