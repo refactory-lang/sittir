@@ -4,6 +4,7 @@ import type { AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
 import { hasOptionalElements, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
+import { configKeysOf } from '../compiler/model/sub-factories.ts';
 import { bareInteriorText, bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts, numericLeafShape, numericSlotShape, type NumberShape } from './interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import {
@@ -62,6 +63,7 @@ import {
 	transparentContentKindNames,
 	transparentWrapperContentSlot,
 	registeredSlots,
+	optionKeysOf,
 	pruneUnusedImports,
 	classifyKindsForResolver,
 	resolvesLooseInput,
@@ -181,7 +183,7 @@ function emitNamespaceImports(lines: string[]): void {
 	lines.push(`import { KIND_NAMES } from '../types.js';`);
 	lines.push(DELIMITER_IMPORT);
 	lines.push(`import type { ${[TYPES_IMPORT_ALWAYS, ...TYPES_IMPORT_OPTIONAL].join(', ')} } from '@sittir/types';`);
-	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, listStorage, numberRefusal, withEmptyForm, withOptions } from '@sittir/common/utils';");
+	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, numberRefusal, withEmptyForm, withOptions } from '@sittir/common/utils';");
 	lines.push('');
 	lines.push('const F = RawBuilders as PlainBuilders<typeof RawBuilders>;');
 	lines.push('');
@@ -255,10 +257,18 @@ function emitFromMapDeclaration(
 		'export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = Object.assign(Object.create(null), _fromOptionedRows);'
 	);
 	lines.push(
-		'const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {',
+		'export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {',
 		...[...optioned.map(([key]) => key), ...builtOptioned.map(([key]) => key)].map((key) => {
 			const node = nodeMap.nodes.get(JSON.parse(key) as string)!;
-			return `  ${key}: ${JSON.stringify(registeredSlots(node as never).map((slot) => slot.propertyName))},`;
+			return `  ${key}: ${JSON.stringify(optionKeysOf(node as never))},`;
+		}),
+		'});'
+	);
+	lines.push(
+		'const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {',
+		...rows.flatMap(([key]) => {
+			const keys = configKeysOf(nodeMap.nodes.get(JSON.parse(key) as string)!);
+			return keys.length === 0 ? [] : [`  ${key}: ${JSON.stringify(keys)},`];
 		}),
 		'});'
 	);
@@ -658,6 +668,8 @@ function emitBranchFrom(
 				spelled.length === 0
 					? optionsArg
 					: `, _spelled === undefined ? options : { ...options, ${spelled.map(([side, slot]) => `${slot.propertyName}: options?.${slot.propertyName} ?? _spelled.${side}`).join(', ')} }`;
+			const wrapperGuard = `isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`;
+			body.push(...admitStatement(node.kind, nodeMap, kindEntries, '[input]', undefined, true).map((line) => `  if (${wrapperGuard}) ${line.trimStart()}`));
 			const inputExpr = `configFieldOr(input, ${JSON.stringify(soleField.propertyName)}, () => ${bare}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`;
 			const soleShape = numericSlotShape(soleField);
 			const numeric = soleShape !== undefined;
@@ -759,7 +771,7 @@ function emitRestParamFromResolver(
 ): string {
 	const typeCheck = kindDiscriminantCheck(kind, kindEntries, nodeMap);
 	const source = leadingOptions === undefined ? 'input' : '_rest';
-	const split = leadingOptions === undefined ? [] : leadingOptionsSplit(leadingOptions, source, 'readonly unknown[]', 'input');
+	const split = leadingOptions === undefined ? [] : leadingOptionsSplit(leadingOptions, source, 'readonly unknown[]', 'input', unwrapConfigKey === undefined ? undefined : { kind, listKey: unwrapConfigKey });
 	const hasNumericDiscriminant = findOwnKindEntry(kindEntries, kind) !== undefined;
 	const unwrap =
 		unwrapConfigKey === undefined
@@ -1329,6 +1341,11 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  return found;');
 	lines.push('}');
 	lines.push('');
+	lines.push('function _strayKeys(value: object, kinds: readonly string[]): string[] {');
+	lines.push('  const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));');
+	lines.push('  return Object.keys(value).filter((key) => !key.startsWith("$") && !known.has(key));');
+	lines.push('}');
+	lines.push('');
 	lines.push('function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {');
 	lines.push('  const hidden = (key: string | symbol): boolean => typeof key === "string" && keys.includes(key);');
 	lines.push('  return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {');
@@ -1593,7 +1610,8 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  }');
 	lines.push(`  if (${UNRESOLVED_VALUE}) {`);
 	lines.push(
-		'    throw new Error(`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(", ")}]: ${describeValue(v)}`);'
+		'    const strays = typeof v === "object" && !Array.isArray(v) && !isNodeValue(v) ? _strayKeys(v, [...leafKinds, ...branchKinds]) : [];',
+		'    throw new Error(`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(", ")}]: ${describeValue(v)}${strays.length === 0 ? "" : ` (keys that are neither slots nor options of these kinds: ${strays.join(", ")})`}`);'
 	);
 	lines.push('  }');
 	lines.push('  if (typeof v === "string") {');

@@ -215,9 +215,9 @@ function keepingBuilt(settle: EngineHandle['settle'], keeps: boolean): EngineHan
 
 function admitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, membership: NamedMembership): EngineHandle['admit'] {
 	if (mode !== 'runtime') return () => undefined;
-	return (kindId, args, declared) => {
+	return (kindId, args, declared, keysOnly) => {
 		const row = typeof kindId === 'number' ? table[kindId] : undefined;
-		if (row !== undefined) checkInput(row, args, declared, membership);
+		if (row !== undefined) checkInput(row, args, declared, keysOnly === true ? undefined : membership);
 	};
 }
 

@@ -29,6 +29,7 @@ import {
 	describeValue,
 	isNodeOfKind,
 	isNodeValue,
+	isWrapperConfig,
 	listStorage,
 	numberRefusal,
 	withEmptyForm,
@@ -335,6 +336,11 @@ function _optionsOf(options: object, keys: readonly string[]): Record<string, un
 		if (v !== undefined) found[k] = v;
 	}
 	return found;
+}
+
+function _strayKeys(value: object, kinds: readonly string[]): string[] {
+	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
 function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
@@ -842,8 +848,12 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
+		const strays =
+			typeof v === 'object' && !Array.isArray(v) && !isNodeValue(v)
+				? _strayKeys(v, [...leafKinds, ...branchKinds])
+				: [];
 		throw new Error(
-			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}`
+			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}${strays.length === 0 ? '' : ` (keys that are neither slots nor options of these kinds: ${strays.join(', ')})`}`
 		);
 	}
 	if (typeof v === 'string') {
@@ -2169,6 +2179,8 @@ export const coerceToSimpleStatements: Seat<
 	const input = args[0] as T.SimpleStatements.Loose;
 	if (isNodeOfKind(input, TSKindId.SimpleStatements))
 		return input as unknown as ReturnType<typeof F.buildSimpleStatements>;
+	if (isWrapperConfig(input, 'statements', TSKindId.SimpleStatements))
+		currentHandle()?.admit(TSKindId.SimpleStatements, [input], undefined, true);
 	return F.buildSimpleStatements(
 		_resolveOneBranch<T.SimpleStatementsElements>(
 			configFieldOr(input, 'statements', () => input, TSKindId.SimpleStatements),
@@ -2193,6 +2205,8 @@ export const coerceToImportStatement: Seat<T.Names.LooseArgs, ReturnType<typeof 
 	const input = args[0] as T.ImportStatement.Loose;
 	if (isNodeOfKind(input, TSKindId.ImportStatement))
 		return input as unknown as ReturnType<typeof F.buildImportStatement>;
+	if (isWrapperConfig(input, 'names', TSKindId.ImportStatement))
+		currentHandle()?.admit(TSKindId.ImportStatement, [input], undefined, true);
 	return F.buildImportStatement(
 		_resolveOneBranch<T.Names>(
 			configFieldOr(input, 'names', () => input, TSKindId.ImportStatement),
@@ -2244,6 +2258,8 @@ export const coerceToFutureImportStatement: ConfigSeat<
 > = (input: T.FutureImportStatement.Loose): ReturnType<typeof F.buildFutureImportStatement> => {
 	if (isNodeOfKind(input, TSKindId.FutureImportStatement))
 		return input as unknown as ReturnType<typeof F.buildFutureImportStatement>;
+	if (isWrapperConfig(input, 'content', TSKindId.FutureImportStatement))
+		currentHandle()?.admit(TSKindId.FutureImportStatement, [input], undefined, true);
 	return F.buildFutureImportStatement(
 		_resolveOne<T.ImportList | T.ParenthesizedImportList>(
 			configFieldOr(input, 'content', () => input, TSKindId.FutureImportStatement),
@@ -2342,6 +2358,8 @@ export const coerceToPrintStatement: ConfigSeat<T.PrintStatement.Loose, ReturnTy
 	input: T.PrintStatement.Loose
 ): ReturnType<typeof F.buildPrintStatement> => {
 	if (isNodeOfKind(input, TSKindId.PrintStatement)) return input as unknown as ReturnType<typeof F.buildPrintStatement>;
+	if (isWrapperConfig(input, 'content', TSKindId.PrintStatement))
+		currentHandle()?.admit(TSKindId.PrintStatement, [input], undefined, true);
 	return F.buildPrintStatement(
 		_resolveOne<T.PrintStatementChevron | T.PrintStatementPlain>(
 			configFieldOr(input, 'content', () => input, TSKindId.PrintStatement),
@@ -2362,6 +2380,8 @@ export const coerceToChevron: ConfigSeat<T.Chevron.Loose, ReturnType<typeof F.bu
 	input: T.Chevron.Loose
 ): ReturnType<typeof F.buildChevron> => {
 	if (isNodeOfKind(input, TSKindId.Chevron)) return input as unknown as ReturnType<typeof F.buildChevron>;
+	if (isWrapperConfig(input, 'expression', TSKindId.Chevron))
+		currentHandle()?.admit(TSKindId.Chevron, [input], undefined, true);
 	return F.buildChevron(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -2422,6 +2442,8 @@ export const coerceToExpressionStatement: ConfigSeat<
 > = (input: T.ExpressionStatement.Loose): ReturnType<typeof F.buildExpressionStatement> => {
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement))
 		return input as unknown as ReturnType<typeof F.buildExpressionStatement>;
+	if (isWrapperConfig(input, 'content', TSKindId.ExpressionStatement))
+		currentHandle()?.admit(TSKindId.ExpressionStatement, [input], undefined, true);
 	return F.buildExpressionStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -2481,6 +2503,8 @@ export const coerceToReturnStatement: OptionalConfigSeat<
 > = (input?: T.ReturnStatement.Loose): ReturnType<typeof F.buildReturnStatement> => {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement))
 		return input as unknown as ReturnType<typeof F.buildReturnStatement>;
+	if (isWrapperConfig(input, 'expressions', TSKindId.ReturnStatement))
+		currentHandle()?.admit(TSKindId.ReturnStatement, [input], undefined, true);
 	return F.buildReturnStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -2512,6 +2536,8 @@ export const coerceToDeleteStatement: ConfigSeat<T.DeleteStatement.Loose, Return
 ): ReturnType<typeof F.buildDeleteStatement> => {
 	if (isNodeOfKind(input, TSKindId.DeleteStatement))
 		return input as unknown as ReturnType<typeof F.buildDeleteStatement>;
+	if (isWrapperConfig(input, 'expressions', TSKindId.DeleteStatement))
+		currentHandle()?.admit(TSKindId.DeleteStatement, [input], undefined, true);
 	return F.buildDeleteStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -2640,6 +2666,8 @@ export const coerceToElseClause: ConfigSeat<T.ElseClause.Loose, ReturnType<typeo
 	input: T.ElseClause.Loose
 ): ReturnType<typeof F.buildElseClause> => {
 	if (isNodeOfKind(input, TSKindId.ElseClause)) return input as unknown as ReturnType<typeof F.buildElseClause>;
+	if (isWrapperConfig(input, 'body', TSKindId.ElseClause))
+		currentHandle()?.admit(TSKindId.ElseClause, [input], undefined, true);
 	return F.buildElseClause(
 		_resolveOne<T.Suite>(
 			configFieldOr(input, 'body', () => input, TSKindId.ElseClause),
@@ -2889,6 +2917,8 @@ export const coerceToFinallyClause: ConfigSeat<T.FinallyClause.Loose, ReturnType
 	input: T.FinallyClause.Loose
 ): ReturnType<typeof F.buildFinallyClause> => {
 	if (isNodeOfKind(input, TSKindId.FinallyClause)) return input as unknown as ReturnType<typeof F.buildFinallyClause>;
+	if (isWrapperConfig(input, 'body', TSKindId.FinallyClause))
+		currentHandle()?.admit(TSKindId.FinallyClause, [input], undefined, true);
 	return F.buildFinallyClause(
 		_resolveOne<T.Suite>(
 			configFieldOr(input, 'body', () => input, TSKindId.FinallyClause),
@@ -2938,6 +2968,8 @@ export const coerceToWithItem: ConfigSeat<T.WithItem.Loose, ReturnType<typeof F.
 	input: T.WithItem.Loose
 ): ReturnType<typeof F.buildWithItem> => {
 	if (isNodeOfKind(input, TSKindId.WithItem)) return input as unknown as ReturnType<typeof F.buildWithItem>;
+	if (isWrapperConfig(input, 'value', TSKindId.WithItem))
+		currentHandle()?.admit(TSKindId.WithItem, [input], undefined, true);
 	return F.buildWithItem(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3047,6 +3079,8 @@ export const coerceToParameters: EmptyForm<
 	const input = args[0] as T.Parameters.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.Parameters))
 		return input as unknown as ReturnType<typeof F.buildParameters>;
+	if (isWrapperConfig(input, 'elements', TSKindId.Parameters))
+		currentHandle()?.admit(TSKindId.Parameters, [input], undefined, true);
 	return F.buildParameters(
 		_resolveOneBranch<T.ParametersElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.Parameters),
@@ -3082,6 +3116,8 @@ export const coerceToLambdaParameters: Seat<
 	const input = args[0] as T.LambdaParameters.Loose;
 	if (isNodeOfKind(input, TSKindId.LambdaParameters))
 		return input as unknown as ReturnType<typeof F.buildLambdaParameters>;
+	if (isWrapperConfig(input, 'parametersElements', TSKindId.LambdaParameters))
+		currentHandle()?.admit(TSKindId.LambdaParameters, [input], undefined, true);
 	return F.buildLambdaParameters(
 		_resolveOneBranch<T.ParametersElements>(
 			configFieldOr(input, 'parametersElements', () => input, TSKindId.LambdaParameters),
@@ -3103,6 +3139,8 @@ export const coerceToListSplat: ConfigSeat<T.ListSplat.Loose, ReturnType<typeof 
 	input: T.ListSplat.Loose
 ): ReturnType<typeof F.buildListSplat> => {
 	if (isNodeOfKind(input, TSKindId.ListSplat)) return input as unknown as ReturnType<typeof F.buildListSplat>;
+	if (isWrapperConfig(input, 'expression', TSKindId.ListSplat))
+		currentHandle()?.admit(TSKindId.ListSplat, [input], undefined, true);
 	return F.buildListSplat(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3134,6 +3172,8 @@ export const coerceToDictionarySplat: ConfigSeat<T.DictionarySplat.Loose, Return
 ): ReturnType<typeof F.buildDictionarySplat> => {
 	if (isNodeOfKind(input, TSKindId.DictionarySplat))
 		return input as unknown as ReturnType<typeof F.buildDictionarySplat>;
+	if (isWrapperConfig(input, 'expression', TSKindId.DictionarySplat))
+		currentHandle()?.admit(TSKindId.DictionarySplat, [input], undefined, true);
 	return F.buildDictionarySplat(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3312,6 +3352,8 @@ export const coerceToTypeParameter: Seat<T.Types.LooseArgs, ReturnType<typeof F.
 	if (args.length > 1) return F.buildTypeParameter(coerceToTypes(...(args as Parameters<typeof coerceToTypes>)));
 	const input = args[0] as T.TypeParameter.Loose;
 	if (isNodeOfKind(input, TSKindId.TypeParameter)) return input as unknown as ReturnType<typeof F.buildTypeParameter>;
+	if (isWrapperConfig(input, 'types', TSKindId.TypeParameter))
+		currentHandle()?.admit(TSKindId.TypeParameter, [input], undefined, true);
 	return F.buildTypeParameter(
 		_resolveOneBranch<T.Types>(
 			configFieldOr(input, 'types', () => input, TSKindId.TypeParameter),
@@ -3330,6 +3372,8 @@ export const coerceToParenthesizedListSplat: ConfigSeat<
 	T.ParenthesizedListSplat.Loose,
 	ReturnType<typeof F.buildParenthesizedListSplat>
 > = (input: T.ParenthesizedListSplat.Loose): ReturnType<typeof F.buildParenthesizedListSplat> => {
+	if (isWrapperConfig(input, 'expression', TSKindId.ParenthesizedListSplat))
+		currentHandle()?.admit(TSKindId.ParenthesizedListSplat, [input], undefined, true);
 	return F.buildParenthesizedListSplat(
 		_resolveOne<T.ParenthesizedListSplat | T.ListSplat>(
 			configFieldOr(input, 'expression', () => input, TSKindId.ParenthesizedListSplat),
@@ -3364,6 +3408,8 @@ export const coerceToArgumentList: EmptyForm<
 	const input = args[0] as T.ArgumentList.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ArgumentList))
 		return input as unknown as ReturnType<typeof F.buildArgumentList>;
+	if (isWrapperConfig(input, 'arguments', TSKindId.ArgumentList))
+		currentHandle()?.admit(TSKindId.ArgumentList, [input], undefined, true);
 	return F.buildArgumentList(
 		_resolveOneBranch<T.ArgumentListElements>(
 			configFieldOr(input, 'arguments', () => input, TSKindId.ArgumentList),
@@ -3412,6 +3458,8 @@ export const coerceToDecorator: ConfigSeat<T.Decorator.Loose, ReturnType<typeof 
 	input: T.Decorator.Loose
 ): ReturnType<typeof F.buildDecorator> => {
 	if (isNodeOfKind(input, TSKindId.Decorator)) return input as unknown as ReturnType<typeof F.buildDecorator>;
+	if (isWrapperConfig(input, 'expression', TSKindId.Decorator))
+		currentHandle()?.admit(TSKindId.Decorator, [input], undefined, true);
 	return F.buildDecorator(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3551,6 +3599,8 @@ export const coerceToCasePattern: ConfigSeat<T.CasePattern.Loose, ReturnType<typ
 	input: T.CasePattern.Loose
 ): ReturnType<typeof F.buildCasePattern> => {
 	if (isNodeOfKind(input, TSKindId.CasePattern)) return input as unknown as ReturnType<typeof F.buildCasePattern>;
+	if (isWrapperConfig(input, 'content', TSKindId.CasePattern))
+		currentHandle()?.admit(TSKindId.CasePattern, [input], undefined, true);
 	return F.buildCasePattern(
 		_resolveOne<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>(
 			configFieldOr(input, 'content', () => input, TSKindId.CasePattern),
@@ -3608,6 +3658,8 @@ export const coerceToSimplePattern: ConfigSeat<T.SimplePattern.Loose, ReturnType
 	input: T.SimplePattern.Loose
 ): ReturnType<typeof F.buildSimplePattern> => {
 	if (isNodeOfKind(input, TSKindId.SimplePattern)) return input as unknown as ReturnType<typeof F.buildSimplePattern>;
+	if (isWrapperConfig(input, 'content', TSKindId.SimplePattern))
+		currentHandle()?.admit(TSKindId.SimplePattern, [input], undefined, true);
 	return F.buildSimplePattern(
 		_keywordOr(
 			configFieldOr(input, 'content', () => input, TSKindId.SimplePattern),
@@ -3801,6 +3853,8 @@ export const coerceToDictPattern: EmptyForm<
 	const input = args[0] as T.DictPattern.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.DictPattern))
 		return input as unknown as ReturnType<typeof F.buildDictPattern>;
+	if (isWrapperConfig(input, 'elements', TSKindId.DictPattern))
+		currentHandle()?.admit(TSKindId.DictPattern, [input], undefined, true);
 	return F.buildDictPattern(
 		_resolveOneBranch<T.DictPatternElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.DictPattern),
@@ -4093,6 +4147,8 @@ export const coerceToTuplePattern: EmptyForm<
 			coerceToTuplePatternElements(...(args as Parameters<typeof coerceToTuplePatternElements>))
 		);
 	const input = args[0] as T.TuplePattern.Loose | undefined;
+	if (isWrapperConfig(input, 'elements', TSKindId.TuplePattern))
+		currentHandle()?.admit(TSKindId.TuplePattern, [input], undefined, true);
 	return F.buildTuplePattern(
 		_resolveOneBranch<T.TuplePatternElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.TuplePattern),
@@ -4118,6 +4174,8 @@ export const coerceToListPattern: EmptyForm<
 > = withEmptyForm((...args: unknown[]): ReturnType<typeof F.buildListPattern> => {
 	if (args.length > 1) return F.buildListPattern(coerceToPatterns(...(args as Parameters<typeof coerceToPatterns>)));
 	const input = args[0] as T.ListPattern.Loose | undefined;
+	if (isWrapperConfig(input, 'elements', TSKindId.ListPattern))
+		currentHandle()?.admit(TSKindId.ListPattern, [input], undefined, true);
 	return F.buildListPattern(
 		_resolveOneBranch<T.Patterns>(
 			configFieldOr(input, 'elements', () => input, TSKindId.ListPattern),
@@ -4203,6 +4261,8 @@ export const coerceToListSplatPattern: ConfigSeat<
 > = (input: T.ListSplatPattern.Loose): ReturnType<typeof F.buildListSplatPattern> => {
 	if (isNodeOfKind(input, TSKindId.ListSplatPattern))
 		return input as unknown as ReturnType<typeof F.buildListSplatPattern>;
+	if (isWrapperConfig(input, 'pattern', TSKindId.ListSplatPattern))
+		currentHandle()?.admit(TSKindId.ListSplatPattern, [input], undefined, true);
 	return F.buildListSplatPattern(
 		_resolveOne<T.Identifier | T.Subscript | T.Attribute>(
 			configFieldOr(input, 'pattern', () => input, TSKindId.ListSplatPattern),
@@ -4224,6 +4284,8 @@ export const coerceToDictionarySplatPattern: ConfigSeat<
 > = (input: T.DictionarySplatPattern.Loose): ReturnType<typeof F.buildDictionarySplatPattern> => {
 	if (isNodeOfKind(input, TSKindId.DictionarySplatPattern))
 		return input as unknown as ReturnType<typeof F.buildDictionarySplatPattern>;
+	if (isWrapperConfig(input, 'pattern', TSKindId.DictionarySplatPattern))
+		currentHandle()?.admit(TSKindId.DictionarySplatPattern, [input], undefined, true);
 	return F.buildDictionarySplatPattern(
 		_resolveOne<T.Identifier | T.Subscript | T.Attribute>(
 			configFieldOr(input, 'pattern', () => input, TSKindId.DictionarySplatPattern),
@@ -4269,6 +4331,8 @@ export function resolveNotOperator_argument(
 export const coerceToNotOperator: ConfigSeat<T.NotOperator.Loose, ReturnType<typeof F.buildNotOperator>> = (
 	input: T.NotOperator.Loose
 ): ReturnType<typeof F.buildNotOperator> => {
+	if (isWrapperConfig(input, 'argument', TSKindId.NotOperator))
+		currentHandle()?.admit(TSKindId.NotOperator, [input], undefined, true);
 	return F.buildNotOperator(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -4639,6 +4703,8 @@ export const coerceToYield: OptionalConfigSeat<T.Yield.Loose, ReturnType<typeof 
 ): ReturnType<typeof F.buildYield> => {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.Yield))
 		return input as unknown as ReturnType<typeof F.buildYield>;
+	if (isWrapperConfig(input, 'content', TSKindId.Yield))
+		currentHandle()?.admit(TSKindId.Yield, [input], undefined, true);
 	return F.buildYield(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -4800,6 +4866,7 @@ export const coerceToType: ConfigSeat<T.Type.Loose, ReturnType<typeof F.buildTyp
 	input: T.Type.Loose
 ): ReturnType<typeof F.buildType> => {
 	if (isNodeOfKind(input, TSKindId.Type)) return input as unknown as ReturnType<typeof F.buildType>;
+	if (isWrapperConfig(input, 'content', TSKindId.Type)) currentHandle()?.admit(TSKindId.Type, [input], undefined, true);
 	return F.buildType(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -4825,6 +4892,8 @@ export const coerceToSplatType: ConfigSeat<T.SplatType.Loose, ReturnType<typeof 
 	input: T.SplatType.Loose
 ): ReturnType<typeof F.buildSplatType> => {
 	if (isNodeOfKind(input, TSKindId.SplatType)) return input as unknown as ReturnType<typeof F.buildSplatType>;
+	if (isWrapperConfig(input, 'type', TSKindId.SplatType))
+		currentHandle()?.admit(TSKindId.SplatType, [input], undefined, true);
 	return F.buildSplatType(
 		_resolveOne<T.Identifier | T.GenericType>(
 			configFieldOr(input, 'type', () => input, TSKindId.SplatType),
@@ -4969,6 +5038,8 @@ export const coerceToList: EmptyForm<
 	if (args.length > 1)
 		return F.buildList(coerceToCollectionElements(...(args as Parameters<typeof coerceToCollectionElements>)));
 	const input = args[0] as T.List.Loose | undefined;
+	if (isWrapperConfig(input, 'elements', TSKindId.List))
+		currentHandle()?.admit(TSKindId.List, [input], undefined, true);
 	return F.buildList(
 		_resolveOneBranch<T.CollectionElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.List),
@@ -4990,6 +5061,7 @@ export const coerceToSet: Seat<T.CollectionElements.LooseArgs, ReturnType<typeof
 	if (args.length > 1)
 		return F.buildSet(coerceToCollectionElements(...(args as Parameters<typeof coerceToCollectionElements>)));
 	const input = args[0] as T.Set.Loose;
+	if (isWrapperConfig(input, 'elements', TSKindId.Set)) currentHandle()?.admit(TSKindId.Set, [input], undefined, true);
 	return F.buildSet(
 		_resolveOneBranch<T.CollectionElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.Set),
@@ -5017,6 +5089,8 @@ export const coerceToTuple: EmptyForm<
 	if (args.length > 1)
 		return F.buildTuple(coerceToTupleElements(...(args as Parameters<typeof coerceToTupleElements>)));
 	const input = args[0] as T.Tuple.Loose | undefined;
+	if (isWrapperConfig(input, 'elements', TSKindId.Tuple))
+		currentHandle()?.admit(TSKindId.Tuple, [input], undefined, true);
 	return F.buildTuple(
 		_resolveOneBranch<T.TupleElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.Tuple),
@@ -5050,6 +5124,8 @@ export const coerceToDictionary: EmptyForm<
 	const input = args[0] as T.Dictionary.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.Dictionary))
 		return input as unknown as ReturnType<typeof F.buildDictionary>;
+	if (isWrapperConfig(input, 'elements', TSKindId.Dictionary))
+		currentHandle()?.admit(TSKindId.Dictionary, [input], undefined, true);
 	return F.buildDictionary(
 		_resolveOneBranch<T.DictionaryElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.Dictionary),
@@ -5219,6 +5295,8 @@ export const coerceToParenthesizedExpression: ConfigSeat<
 	T.ParenthesizedExpression.Loose,
 	ReturnType<typeof F.buildParenthesizedExpression>
 > = (input: T.ParenthesizedExpression.Loose): ReturnType<typeof F.buildParenthesizedExpression> => {
+	if (isWrapperConfig(input, 'expression', TSKindId.ParenthesizedExpression))
+		currentHandle()?.admit(TSKindId.ParenthesizedExpression, [input], undefined, true);
 	return F.buildParenthesizedExpression(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -5363,6 +5441,8 @@ export const coerceToIfClause: ConfigSeat<T.IfClause.Loose, ReturnType<typeof F.
 	input: T.IfClause.Loose
 ): ReturnType<typeof F.buildIfClause> => {
 	if (isNodeOfKind(input, TSKindId.IfClause)) return input as unknown as ReturnType<typeof F.buildIfClause>;
+	if (isWrapperConfig(input, 'condition', TSKindId.IfClause))
+		currentHandle()?.admit(TSKindId.IfClause, [input], undefined, true);
 	return F.buildIfClause(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -5606,6 +5686,8 @@ export function resolveAwait_expression(value: T.Await.LooseConfig['expression']
 export const coerceToAwait: ConfigSeat<T.Await.Loose, ReturnType<typeof F.buildAwait>> = (
 	input: T.Await.Loose
 ): ReturnType<typeof F.buildAwait> => {
+	if (isWrapperConfig(input, 'expression', TSKindId.Await))
+		currentHandle()?.admit(TSKindId.Await, [input], undefined, true);
 	return F.buildAwait(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -5631,6 +5713,8 @@ export const coerceToComment: ConfigSeat<T.Comment.Loose, ReturnType<typeof F.bu
 	input: T.Comment.Loose
 ): ReturnType<typeof F.buildComment> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildComment>;
+	if (isWrapperConfig(input, 'content', TSKindId.Comment))
+		currentHandle()?.admit(TSKindId.Comment, [input], undefined, true);
 	return F.buildComment(
 		_resolveOne<string>(
 			configFieldOr(
@@ -6069,6 +6153,8 @@ export const coerceToSliceGroup: OptionalConfigSeat<T.SliceGroup.Loose, ReturnTy
 ): ReturnType<typeof F.buildSliceGroup> => {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.SliceGroup))
 		return input as unknown as ReturnType<typeof F.buildSliceGroup>;
+	if (isWrapperConfig(input, 'expression', TSKindId.SliceGroup))
+		currentHandle()?.admit(TSKindId.SliceGroup, [input], undefined, true);
 	return F.buildSliceGroup(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -6108,6 +6194,8 @@ export const coerceToTypeParams: Seat<T.TypeParamsItems.LooseArgs, ReturnType<ty
 		return F.buildTypeParams(coerceToTypeParamsItems(...(args as Parameters<typeof coerceToTypeParamsItems>)));
 	const input = args[0] as T.TypeParams.Loose;
 	if (isNodeOfKind(input, TSKindId.TypeParams)) return input as unknown as ReturnType<typeof F.buildTypeParams>;
+	if (isWrapperConfig(input, 'items', TSKindId.TypeParams))
+		currentHandle()?.admit(TSKindId.TypeParams, [input], undefined, true);
 	return F.buildTypeParams(
 		_resolveOneBranch<T.TypeParamsItems>(
 			configFieldOr(input, 'items', () => input, TSKindId.TypeParams),
@@ -6323,6 +6411,8 @@ export const coerceToCaseTuplePattern: EmptyForm<
 	const input = args[0] as T.CaseTuplePattern.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.CaseTuplePattern))
 		return input as unknown as ReturnType<typeof F.buildCaseTuplePattern>;
+	if (isWrapperConfig(input, 'elements', TSKindId.CaseTuplePattern))
+		currentHandle()?.admit(TSKindId.CaseTuplePattern, [input], undefined, true);
 	return F.buildCaseTuplePattern(
 		_resolveOneBranch<T.ListPatternCasePatterns>(
 			configFieldOr(input, 'elements', () => input, TSKindId.CaseTuplePattern),
@@ -6356,6 +6446,8 @@ export const coerceToCaseListPattern: EmptyForm<
 	const input = args[0] as T.CaseListPattern.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.CaseListPattern))
 		return input as unknown as ReturnType<typeof F.buildCaseListPattern>;
+	if (isWrapperConfig(input, 'elements', TSKindId.CaseListPattern))
+		currentHandle()?.admit(TSKindId.CaseListPattern, [input], undefined, true);
 	return F.buildCaseListPattern(
 		_resolveOneBranch<T.ListPatternCasePatterns>(
 			configFieldOr(input, 'elements', () => input, TSKindId.CaseListPattern),
@@ -6570,6 +6662,8 @@ export const coerceToPrintStatementPlain: Seat<
 	const input = args[0] as T.PrintStatementPlain.Loose;
 	if (isNodeOfKind(input, TSKindId.PrintStatementPlain))
 		return input as unknown as ReturnType<typeof F.buildPrintStatementPlain>;
+	if (isWrapperConfig(input, 'arguments', TSKindId.PrintStatementPlain))
+		currentHandle()?.admit(TSKindId.PrintStatementPlain, [input], undefined, true);
 	return F.buildPrintStatementPlain(
 		_resolveOneBranch<T.PrintArguments>(
 			configFieldOr(input, 'arguments', () => input, TSKindId.PrintStatementPlain),
@@ -6684,6 +6778,8 @@ export function coerceToIntegerHexLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, ['L', 'l'] as const) : undefined;
+	if (isWrapperConfig(input, 'content', TSKindId.IntegerHexLong))
+		currentHandle()?.admit(TSKindId.IntegerHexLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -6765,6 +6861,8 @@ export function coerceToIntegerHexPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, [''] as const) : undefined;
+	if (isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain))
+		currentHandle()?.admit(TSKindId.IntegerHexPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -6861,6 +6959,8 @@ export function coerceToIntegerOctalLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, ['L', 'l'] as const) : undefined;
+	if (isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong))
+		currentHandle()?.admit(TSKindId.IntegerOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -6942,6 +7042,8 @@ export function coerceToIntegerOctalPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, [''] as const) : undefined;
+	if (isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain))
+		currentHandle()?.admit(TSKindId.IntegerOctalPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -7038,6 +7140,8 @@ export function coerceToIntegerBinaryLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, ['L', 'l'] as const) : undefined;
+	if (isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong))
+		currentHandle()?.admit(TSKindId.IntegerBinaryLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -7119,6 +7223,8 @@ export function coerceToIntegerBinaryPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, [''] as const) : undefined;
+	if (isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain))
+		currentHandle()?.admit(TSKindId.IntegerBinaryPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -7194,6 +7300,8 @@ export function coerceToIntegerLegacyOctalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0'] as const, ['L', 'l'] as const) : undefined;
+	if (isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong))
+		currentHandle()?.admit(TSKindId.IntegerLegacyOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -7225,6 +7333,8 @@ export function coerceToIntegerLegacyOctalPlain(
 	input: T.IntegerLegacyOctalPlain.Loose
 ): ReturnType<typeof F.buildIntegerLegacyOctalPlain> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildIntegerLegacyOctalPlain>;
+	if (isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalPlain))
+		currentHandle()?.admit(TSKindId.IntegerLegacyOctalPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -7298,6 +7408,8 @@ export function coerceToIntegerDecimalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, [''] as const, ['L', 'l'] as const) : undefined;
+	if (isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong))
+		currentHandle()?.admit(TSKindId.IntegerDecimalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -7527,6 +7639,8 @@ export const coerceToEscapeSequenceUnicodeFixed: ConfigSeat<
 	ReturnType<typeof F.buildEscapeSequenceUnicodeFixed>
 > = (input: T.EscapeSequenceUnicodeFixed.Loose): ReturnType<typeof F.buildEscapeSequenceUnicodeFixed> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceUnicodeFixed>;
+	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequenceUnicodeFixed))
+		currentHandle()?.admit(TSKindId.EscapeSequenceUnicodeFixed, [input], undefined, true);
 	return F.buildEscapeSequenceUnicodeFixed(
 		_resolveOne<string>(
 			configFieldOr(
@@ -7555,6 +7669,8 @@ export const coerceToEscapeSequenceUnicodeWide: ConfigSeat<
 	ReturnType<typeof F.buildEscapeSequenceUnicodeWide>
 > = (input: T.EscapeSequenceUnicodeWide.Loose): ReturnType<typeof F.buildEscapeSequenceUnicodeWide> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceUnicodeWide>;
+	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequenceUnicodeWide))
+		currentHandle()?.admit(TSKindId.EscapeSequenceUnicodeWide, [input], undefined, true);
 	return F.buildEscapeSequenceUnicodeWide(
 		_resolveOne<string>(
 			configFieldOr(
@@ -7583,6 +7699,8 @@ export const coerceToEscapeSequenceHex: ConfigSeat<
 	ReturnType<typeof F.buildEscapeSequenceHex>
 > = (input: T.EscapeSequenceHex.Loose): ReturnType<typeof F.buildEscapeSequenceHex> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceHex>;
+	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequenceHex))
+		currentHandle()?.admit(TSKindId.EscapeSequenceHex, [input], undefined, true);
 	return F.buildEscapeSequenceHex(
 		_resolveOne<string>(
 			configFieldOr(
@@ -7615,6 +7733,8 @@ export function coerceToEscapeSequenceOctal(
 	input: T.EscapeSequenceOctal.Loose
 ): ReturnType<typeof F.buildEscapeSequenceOctal> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceOctal>;
+	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequenceOctal))
+		currentHandle()?.admit(TSKindId.EscapeSequenceOctal, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -7638,6 +7758,8 @@ export const coerceToEscapeSequenceLineBreak: ConfigSeat<
 	ReturnType<typeof F.buildEscapeSequenceLineBreak>
 > = (input: T.EscapeSequenceLineBreak.Loose): ReturnType<typeof F.buildEscapeSequenceLineBreak> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceLineBreak>;
+	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequenceLineBreak))
+		currentHandle()?.admit(TSKindId.EscapeSequenceLineBreak, [input], undefined, true);
 	return F.buildEscapeSequenceLineBreak(
 		_resolveOne<string>(
 			configFieldOr(
@@ -7666,6 +7788,8 @@ export const coerceToEscapeSequenceSimple: ConfigSeat<
 	ReturnType<typeof F.buildEscapeSequenceSimple>
 > = (input: T.EscapeSequenceSimple.Loose): ReturnType<typeof F.buildEscapeSequenceSimple> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceSimple>;
+	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequenceSimple))
+		currentHandle()?.admit(TSKindId.EscapeSequenceSimple, [input], undefined, true);
 	return F.buildEscapeSequenceSimple(
 		_resolveOne<string>(
 			configFieldOr(
@@ -7694,6 +7818,8 @@ export const coerceToEscapeSequenceNamed: ConfigSeat<
 	ReturnType<typeof F.buildEscapeSequenceNamed>
 > = (input: T.EscapeSequenceNamed.Loose): ReturnType<typeof F.buildEscapeSequenceNamed> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceNamed>;
+	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequenceNamed))
+		currentHandle()?.admit(TSKindId.EscapeSequenceNamed, [input], undefined, true);
 	return F.buildEscapeSequenceNamed(
 		_resolveOne<string>(
 			configFieldOr(
@@ -7731,6 +7857,8 @@ export const coerceToSimplePatternNegative: ConfigSeat<
 > = (input: T.SimplePatternNegative.Loose): ReturnType<typeof F.buildSimplePatternNegative> => {
 	if (isNodeOfKind(input, TSKindId.SimplePatternNegative))
 		return input as unknown as ReturnType<typeof F.buildSimplePatternNegative>;
+	if (isWrapperConfig(input, 'value', TSKindId.SimplePatternNegative))
+		currentHandle()?.admit(TSKindId.SimplePatternNegative, [input], undefined, true);
 	return F.buildSimplePatternNegative(
 		_resolveOne<T.Integer | T.Float>(
 			configFieldOr(input, 'value', () => input, TSKindId.SimplePatternNegative),
@@ -7775,6 +7903,8 @@ export const coerceToExceptClauseException: ConfigSeat<
 > = (input: T.ExceptClauseException.Loose): ReturnType<typeof F.buildExceptClauseException> => {
 	if (isNodeOfKind(input, TSKindId.ExceptClauseException))
 		return input as unknown as ReturnType<typeof F.buildExceptClauseException>;
+	if (isWrapperConfig(input, 'content', TSKindId.ExceptClauseException))
+		currentHandle()?.admit(TSKindId.ExceptClauseException, [input], undefined, true);
 	return F.buildExceptClauseException(
 		_resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(
 			configFieldOr(input, 'content', () => input, TSKindId.ExceptClauseException),
@@ -7807,6 +7937,8 @@ export const coerceToParenthesizedImportList: Seat<
 	const input = args[0] as T.ParenthesizedImportList.Loose;
 	if (isNodeOfKind(input, TSKindId.ParenthesizedImportList))
 		return input as unknown as ReturnType<typeof F.buildParenthesizedImportList>;
+	if (isWrapperConfig(input, 'importList', TSKindId.ParenthesizedImportList))
+		currentHandle()?.admit(TSKindId.ParenthesizedImportList, [input], undefined, true);
 	return F.buildParenthesizedImportList(
 		_resolveOneBranch<T.ImportList>(
 			configFieldOr(input, 'importList', () => input, TSKindId.ParenthesizedImportList),
@@ -7834,6 +7966,8 @@ export const coerceToSplatPatternList: ConfigSeat<
 > = (input: T.SplatPatternList.Loose): ReturnType<typeof F.buildSplatPatternList> => {
 	if (isNodeOfKind(input, TSKindId.SplatPatternList))
 		return input as unknown as ReturnType<typeof F.buildSplatPatternList>;
+	if (isWrapperConfig(input, 'pattern', TSKindId.SplatPatternList))
+		currentHandle()?.admit(TSKindId.SplatPatternList, [input], undefined, true);
 	return F.buildSplatPatternList(
 		_keywordOr(
 			configFieldOr(input, 'pattern', () => input, TSKindId.SplatPatternList),
@@ -7874,6 +8008,8 @@ export const coerceToSplatPatternDictionary: ConfigSeat<
 > = (input: T.SplatPatternDictionary.Loose): ReturnType<typeof F.buildSplatPatternDictionary> => {
 	if (isNodeOfKind(input, TSKindId.SplatPatternDictionary))
 		return input as unknown as ReturnType<typeof F.buildSplatPatternDictionary>;
+	if (isWrapperConfig(input, 'pattern', TSKindId.SplatPatternDictionary))
+		currentHandle()?.admit(TSKindId.SplatPatternDictionary, [input], undefined, true);
 	return F.buildSplatPatternDictionary(
 		_keywordOr(
 			configFieldOr(input, 'pattern', () => input, TSKindId.SplatPatternDictionary),
@@ -8099,6 +8235,8 @@ export const coerceToWithClauseParen: Seat<T.WithClauseWithItems.LooseArgs, Retu
 	const input = args[0] as T.WithClauseParen.Loose;
 	if (isNodeOfKind(input, TSKindId.WithClauseParen))
 		return input as unknown as ReturnType<typeof F.buildWithClauseParen>;
+	if (isWrapperConfig(input, 'items', TSKindId.WithClauseParen))
+		currentHandle()?.admit(TSKindId.WithClauseParen, [input], undefined, true);
 	return F.buildWithClauseParen(
 		_resolveOneBranch<T.WithClauseWithItems>(
 			configFieldOr(input, 'items', () => input, TSKindId.WithClauseParen),
@@ -8127,6 +8265,8 @@ export const coerceToSuiteInline: Seat<T.SimpleStatementsElements.LooseArgs, Ret
 		);
 	const input = args[0] as T.SuiteInline.Loose;
 	if (isNodeOfKind(input, TSKindId.SuiteInline)) return input as unknown as ReturnType<typeof F.buildSuiteInline>;
+	if (isWrapperConfig(input, 'statements', TSKindId.SuiteInline))
+		currentHandle()?.admit(TSKindId.SuiteInline, [input], undefined, true);
 	return F.buildSuiteInline(
 		_resolveOneBranch<T.SimpleStatementsElements>(
 			configFieldOr(input, 'statements', () => input, TSKindId.SuiteInline),
@@ -8150,6 +8290,8 @@ export const coerceToSuiteBlock: Seat<T.Block.LooseArgs, ReturnType<typeof F.bui
 	const input = args[0] as T.SuiteBlock.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.SuiteBlock))
 		return input as unknown as ReturnType<typeof F.buildSuiteBlock>;
+	if (isWrapperConfig(input, 'block', TSKindId.SuiteBlock))
+		currentHandle()?.admit(TSKindId.SuiteBlock, [input], undefined, true);
 	return F.buildSuiteBlock(
 		_resolveOneBranch<T.Block>(
 			configFieldOr(input, 'block', () => input, TSKindId.SuiteBlock),
@@ -8172,6 +8314,8 @@ export const coerceToSuiteEmpty: OptionalConfigSeat<T.SuiteEmpty.Loose, ReturnTy
 ): ReturnType<typeof F.buildSuiteEmpty> => {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.SuiteEmpty))
 		return input as unknown as ReturnType<typeof F.buildSuiteEmpty>;
+	if (isWrapperConfig(input, 'newline', TSKindId.SuiteEmpty))
+		currentHandle()?.admit(TSKindId.SuiteEmpty, [input], undefined, true);
 	return F.buildSuiteEmpty(
 		coerceKindEnumStorage<TSKindId.Newline>(
 			_resolveKindEnumScalar(
@@ -8258,6 +8402,8 @@ export const coerceToYieldFromClause: ConfigSeat<T.YieldFromClause.Loose, Return
 ): ReturnType<typeof F.buildYieldFromClause> => {
 	if (isNodeOfKind(input, TSKindId.YieldFromClause))
 		return input as unknown as ReturnType<typeof F.buildYieldFromClause>;
+	if (isWrapperConfig(input, 'expression', TSKindId.YieldFromClause))
+		currentHandle()?.admit(TSKindId.YieldFromClause, [input], undefined, true);
 	return F.buildYieldFromClause(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -8312,6 +8458,8 @@ export const coerceToTypeParamTypeVarTuple: ConfigSeat<
 > = (input: T.TypeParamTypeVarTuple.Loose): ReturnType<typeof F.buildTypeParamTypeVarTuple> => {
 	if (isNodeOfKind(input, TSKindId.TypeParamTypeVarTuple))
 		return input as unknown as ReturnType<typeof F.buildTypeParamTypeVarTuple>;
+	if (isWrapperConfig(input, 'name', TSKindId.TypeParamTypeVarTuple))
+		currentHandle()?.admit(TSKindId.TypeParamTypeVarTuple, [input], undefined, true);
 	return F.buildTypeParamTypeVarTuple(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(
@@ -8337,6 +8485,8 @@ export const coerceToTypeParamParamSpec: ConfigSeat<
 > = (input: T.TypeParamParamSpec.Loose): ReturnType<typeof F.buildTypeParamParamSpec> => {
 	if (isNodeOfKind(input, TSKindId.TypeParamParamSpec))
 		return input as unknown as ReturnType<typeof F.buildTypeParamParamSpec>;
+	if (isWrapperConfig(input, 'name', TSKindId.TypeParamParamSpec))
+		currentHandle()?.admit(TSKindId.TypeParamParamSpec, [input], undefined, true);
 	return F.buildTypeParamParamSpec(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(
@@ -8504,6 +8654,8 @@ export const coerceToSuiteBlockClassDeclaration: Seat<
 	const input = args[0] as T.SuiteBlockClassDeclaration.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.SuiteBlockClassDeclaration))
 		return input as unknown as ReturnType<typeof F.buildSuiteBlockClassDeclaration>;
+	if (isWrapperConfig(input, 'blockClassDeclaration', TSKindId.SuiteBlockClassDeclaration))
+		currentHandle()?.admit(TSKindId.SuiteBlockClassDeclaration, [input], undefined, true);
 	return F.buildSuiteBlockClassDeclaration(
 		_resolveOneBranch<T.BlockClassDeclaration>(
 			configFieldOr(input, 'blockClassDeclaration', () => input, TSKindId.SuiteBlockClassDeclaration),
@@ -8579,6 +8731,8 @@ export const coerceToAsPatternTarget: ConfigSeat<T.AsPatternTarget.Loose, Return
 ): ReturnType<typeof F.buildAsPatternTarget> => {
 	if (isNodeOfKind(input, TSKindId.AsPatternTarget))
 		return input as unknown as ReturnType<typeof F.buildAsPatternTarget>;
+	if (isWrapperConfig(input, 'content', TSKindId.AsPatternTarget))
+		currentHandle()?.admit(TSKindId.AsPatternTarget, [input], undefined, true);
 	return F.buildAsPatternTarget(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -9152,20 +9306,203 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
-	for_in_clause: ['trailingComma'],
-	string: [],
-	integer_hex_long: ['radixPrefix', 'marker'],
-	integer_hex_plain: ['radixPrefix'],
-	integer_octal_long: ['radixPrefix', 'marker'],
-	integer_octal_plain: ['radixPrefix'],
-	integer_binary_long: ['radixPrefix', 'marker'],
-	integer_binary_plain: ['radixPrefix'],
-	integer_legacy_octal_long: ['marker'],
-	integer_decimal_long: ['marker'],
-	float_point: ['marker'],
-	float_leading_point: ['marker'],
-	float_scientific: ['marker'],
-	string_start: ['quote'],
-	string_end: ['content', 'quote']
+export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+	Object.create(null),
+	{
+		for_in_clause: ['trailingComma'],
+		string: [],
+		integer_hex_long: ['radixPrefix', 'marker'],
+		integer_hex_plain: ['radixPrefix'],
+		integer_octal_long: ['radixPrefix', 'marker'],
+		integer_octal_plain: ['radixPrefix'],
+		integer_binary_long: ['radixPrefix', 'marker'],
+		integer_binary_plain: ['radixPrefix'],
+		integer_legacy_octal_long: ['marker'],
+		integer_decimal_long: ['marker'],
+		float_point: ['marker'],
+		float_leading_point: ['marker'],
+		float_scientific: ['marker'],
+		string_start: ['quote'],
+		string_end: ['content', 'quote']
+	}
+);
+const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
+	module: ['statements'],
+	_simple_statements: ['statements'],
+	import_statement: ['names'],
+	relative_import: ['dots', 'name'],
+	future_import_statement: ['content'],
+	import_from_statement: ['moduleName', 'content'],
+	import_list: ['names'],
+	aliased_import: ['name', 'rename'],
+	print_statement: ['content'],
+	chevron: ['expression'],
+	assert_statement: ['expressions'],
+	expression_statement: ['content'],
+	named_expression: ['left', 'right'],
+	return_statement: ['expressions'],
+	delete_statement: ['expressions'],
+	raise_statement: ['expressions', 'cause'],
+	if_statement: ['condition', 'consequence', 'alternatives'],
+	elif_clause: ['condition', 'consequence'],
+	else_clause: ['body'],
+	match_statement: ['subject', 'body'],
+	match_block: ['alternatives'],
+	case_clause: ['pattern', 'guard', 'body'],
+	for_statement: ['async', 'left', 'right', 'body', 'alternative'],
+	while_statement: ['condition', 'body', 'alternative'],
+	try_statement: ['body', 'handlers', 'alternative', 'finalizer'],
+	except_clause: ['group', 'exception', 'body'],
+	finally_clause: ['body'],
+	with_statement: ['async', 'withClause', 'body'],
+	with_item: ['value'],
+	function_definition: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
+	parameters: ['elements'],
+	lambda_parameters: ['parametersElements'],
+	list_splat: ['expression'],
+	dictionary_splat: ['expression'],
+	global_statement: ['names'],
+	nonlocal_statement: ['names'],
+	exec_statement: ['code', 'inClauses'],
+	type_alias_statement: ['name', 'typeParameters', 'value'],
+	class_definition: ['name', 'typeParameters', 'bases', 'body'],
+	type_parameter: ['types'],
+	parenthesized_list_splat: ['expression'],
+	argument_list: ['arguments'],
+	decorated_definition: ['decorators', 'definition'],
+	decorator: ['expression'],
+	block: ['statements'],
+	expression_list: ['elements'],
+	dotted_name: ['qualifier', 'name'],
+	case_pattern: ['content'],
+	_simple_pattern: ['content'],
+	case_as_pattern: ['casePattern', 'identifier'],
+	union_pattern: ['left', 'right'],
+	dict_pattern: ['elements'],
+	key_value_pattern: ['key', 'value'],
+	keyword_pattern: ['name', 'pattern'],
+	class_pattern: ['type', 'fields'],
+	complex_pattern: ['sign', 'real', 'operator', 'imaginary'],
+	parameters_elements: ['items'],
+	patterns: ['items'],
+	tuple_pattern: ['elements'],
+	list_pattern: ['elements'],
+	default_parameter: ['name', 'default'],
+	typed_default_parameter: ['name', 'type', 'default'],
+	list_splat_pattern: ['pattern'],
+	dictionary_splat_pattern: ['pattern'],
+	as_pattern: ['expression', 'alias'],
+	not_operator: ['argument'],
+	boolean_operator: ['left', 'operator', 'right'],
+	binary_operator: ['left', 'operator', 'right'],
+	unary_operator: ['operator', 'argument'],
+	comparison_operator: ['left', 'comparators'],
+	lambda: ['parameters', 'body'],
+	lambda_within_for_in_clause: ['parameters', 'body'],
+	augmented_assignment: ['left', 'operator', 'right'],
+	pattern_list: ['elements'],
+	yield: ['content'],
+	attribute: ['object', 'property'],
+	subscript: ['object', 'index'],
+	slice: ['start', 'stop', 'step'],
+	call: ['function', 'arguments'],
+	typed_parameter: ['name', 'type'],
+	type: ['content'],
+	splat_type: ['type'],
+	generic_type: ['name', 'typeParameter'],
+	union_type: ['left', 'right'],
+	constrained_type: ['baseType', 'constraint'],
+	member_type: ['qualifier', 'name'],
+	keyword_argument: ['name', 'value'],
+	list: ['elements'],
+	set: ['elements'],
+	tuple: ['elements'],
+	dictionary: ['elements'],
+	pair: ['key', 'value'],
+	list_comprehension: ['body', 'clauses'],
+	dictionary_comprehension: ['body', 'clauses'],
+	set_comprehension: ['body', 'clauses'],
+	generator_expression: ['body', 'clauses'],
+	parenthesized_expression: ['expression'],
+	collection_elements: ['items'],
+	for_in_clause: ['async', 'left', 'rights', 'trailingComma'],
+	if_clause: ['condition'],
+	conditional_expression: ['consequence', 'condition', 'alternative'],
+	concatenated_string: ['strings'],
+	string: ['stringStart', 'contents', 'stringEnd'],
+	string_content: ['elements'],
+	interpolation: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
+	format_specifier: ['elements'],
+	await: ['expression'],
+	comment: ['content'],
+	simple_statements_elements: ['items'],
+	subjects: ['elements'],
+	with_clause_with_items: ['items'],
+	types: ['items'],
+	argument_list_elements: ['items'],
+	list_pattern_case_patterns: ['items'],
+	dict_pattern_elements: ['items'],
+	subscripts: ['elements'],
+	dictionary_elements: ['items'],
+	slice_group: ['expression'],
+	type_params: ['items'],
+	type_params_items: ['items'],
+	tuple_pattern_elements: ['items'],
+	case_pattern_list: ['elements'],
+	tuple_elements: ['items'],
+	except_clause_exception_as: ['value', 'alias'],
+	case_tuple_pattern: ['elements'],
+	case_list_pattern: ['elements'],
+	print_arguments: ['items'],
+	print_chevron_arguments: ['items'],
+	print_statement_chevron: ['chevron', 'arguments'],
+	print_statement_plain: ['arguments'],
+	comprehension_clauses: ['contents'],
+	integer_hex_long: ['radixPrefix', 'content', 'marker'],
+	integer_hex_plain: ['radixPrefix', 'content'],
+	integer_octal_long: ['radixPrefix', 'content', 'marker'],
+	integer_octal_plain: ['radixPrefix', 'content'],
+	integer_binary_long: ['radixPrefix', 'content', 'marker'],
+	integer_binary_plain: ['radixPrefix', 'content'],
+	integer_legacy_octal_long: ['content', 'marker'],
+	integer_legacy_octal_plain: ['content'],
+	integer_decimal_long: ['content', 'marker'],
+	float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
+	float_leading_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
+	float_scientific: ['integer', 'marker', 'exponentSign', 'exponent', 'imaginary'],
+	escape_sequence_unicode_fixed: ['content'],
+	escape_sequence_unicode_wide: ['content'],
+	escape_sequence_hex: ['content'],
+	escape_sequence_octal: ['content'],
+	escape_sequence_line_break: ['content'],
+	escape_sequence_simple: ['content'],
+	escape_sequence_named: ['content'],
+	simple_pattern_negative: ['value'],
+	except_clause_exception_list: ['values'],
+	except_clause_exception: ['content'],
+	parenthesized_import_list: ['importList'],
+	splat_pattern_list: ['pattern'],
+	splat_pattern_dictionary: ['pattern'],
+	assignment_eq: ['name', 'value'],
+	assignment_type: ['name', 'type'],
+	assignment_typed: ['name', 'type', 'value'],
+	expression_statement_tuple: ['elements'],
+	with_clause_bare: ['items'],
+	with_clause_paren: ['items'],
+	suite_inline: ['statements'],
+	suite_block: ['block'],
+	suite_empty: ['newline'],
+	comparison_operator_comparator: ['operators', 'primaryExpression'],
+	yield_from_clause: ['expression'],
+	type_param_type_var: ['name', 'bounds'],
+	type_param_type_var_tuple: ['name'],
+	type_param_param_spec: ['name'],
+	constructor_declaration: ['async', 'typeParameters', 'parameters', 'returnType', 'body'],
+	block_class_declaration: ['statements'],
+	suite_block_class_declaration: ['blockClassDeclaration'],
+	decorated_definition_class_declaration: ['decorators', 'definition'],
+	names: ['names'],
+	as_pattern_target: ['content'],
+	format_expression: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
+	method_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
 });

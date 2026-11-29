@@ -107,8 +107,18 @@ export const querySlots: QuerySlots = Object.freeze({
 });
 
 export const structure: StructureTable = Object.freeze({
-	1: { kind: 'escape_sequence', required: [['_content', 'content']], single: [['_content', 'EscapeSequence.content']] },
-	11: { kind: 'comment', required: [['_content', 'content']], single: [['_content', 'Comment.content']] },
+	1: {
+		kind: 'escape_sequence',
+		required: [['_content', 'content']],
+		single: [['_content', 'EscapeSequence.content']],
+		config: ['content']
+	},
+	11: {
+		kind: 'comment',
+		required: [['_content', 'content']],
+		single: [['_content', 'Comment.content']],
+		config: ['content']
+	},
 	33: {
 		kind: 'program',
 		nodeOnly: [['_definitions', 'Program.definitions', 'a built Definition', [34]]],
@@ -118,19 +128,22 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'capture',
 		required: [['_name', 'name']],
 		single: [['_name', 'Capture.name']],
-		nodeOnly: [['_name', 'Capture.name', 'buildImmediateIdentifier(…)', [6]]]
+		nodeOnly: [['_name', 'Capture.name', 'buildImmediateIdentifier(…)', [6]]],
+		config: ['name']
 	},
 	40: {
 		kind: 'string',
 		single: [['_string_content', 'String.stringContent']],
 		nodeOnly: [['_string_content', 'String.stringContent', 'a built StringContent', [42]]],
-		hoisted: [['stringContent', 'String.stringContent', 'a built StringContent', [1, 23, 42]]]
+		hoisted: [['stringContent', 'String.stringContent', 'a built StringContent', [1, 23, 42]]],
+		config: ['stringContent']
 	},
 	41: {
 		kind: 'immediate_string',
 		single: [['_string_content', 'ImmediateString.stringContent']],
 		nodeOnly: [['_string_content', 'ImmediateString.stringContent', 'a built StringContent', [42]]],
-		hoisted: [['stringContent', 'ImmediateString.stringContent', 'a built StringContent', [1, 23, 42]]]
+		hoisted: [['stringContent', 'ImmediateString.stringContent', 'a built StringContent', [1, 23, 42]]],
+		config: ['stringContent']
 	},
 	42: {
 		kind: 'string_content',
@@ -211,7 +224,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'negated_field',
 		required: [['_identifier', 'identifier']],
 		single: [['_identifier', 'NegatedField.identifier']],
-		nodeOnly: [['_identifier', 'NegatedField.identifier', 'buildIdentifier(…)', [5]]]
+		nodeOnly: [['_identifier', 'NegatedField.identifier', 'buildIdentifier(…)', [5]]],
+		config: ['identifier']
 	},
 	52: {
 		kind: 'predicate',
@@ -238,7 +252,8 @@ export const structure: StructureTable = Object.freeze({
 	54: {
 		kind: 'list_element_quantifier',
 		required: [['_quantifier', 'quantifier']],
-		kindIds: [['_quantifier', 'ListElementQuantifier.quantifier', [2, 3, 4]]]
+		kindIds: [['_quantifier', 'ListElementQuantifier.quantifier', [2, 3, 4]]],
+		config: ['quantifier']
 	},
 	56: {
 		kind: 'group_expression_arm',
