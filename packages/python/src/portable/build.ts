@@ -7041,6 +7041,9 @@ type clause_import_alias$142_name$Item =
 	| PathInput<PythonMap, 'identifier.qualified'>
 	| PythonMap['nodes']['identifier.qualified'];
 const clause_import_alias$142_name = (value: clause_import_alias$142_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.alias.name', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -7100,6 +7103,9 @@ type clause_import_relative$138_name$Item =
 	| PathInput<PythonMap, 'identifier.qualified'>
 	| PythonMap['nodes']['identifier.qualified'];
 const clause_import_relative$138_name = (value: clause_import_relative$138_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.relative.name', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.relative.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -7113,6 +7119,9 @@ type clause_resource$306_items$Item =
 	| PathInput<PythonMap, 'clause.resource.item'>
 	| PythonMap['nodes']['clause.resource.item'];
 const clause_resource$306_items = (value: clause_resource$306_items$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.resource.items', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.resource.items', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -7126,6 +7135,9 @@ type clause_resource$307_items$item$Item =
 	| PathInput<PythonMap, 'clause.resource.item'>
 	| PythonMap['nodes']['clause.resource.item'];
 const clause_resource$307_items$item = (value: clause_resource$307_items$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.resource.items', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.resource.items', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -9641,6 +9653,9 @@ type declaration_function$170_typeParameters$Item =
 	| TailInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>
 	| PythonMap['nodes']['declaration.type_parameter.variadic'];
 const declaration_function$170_typeParameters = (value: declaration_function$170_typeParameters$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.function.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -9673,6 +9688,9 @@ type declaration_function$170_typeParameters$item$Item =
 	| TailInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>
 	| PythonMap['nodes']['declaration.type_parameter.variadic'];
 const declaration_function$170_typeParameters$item = (value: declaration_function$170_typeParameters$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.function.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -11846,6 +11864,9 @@ type declaration_member_constructor$316_typeParameters$Item =
 const declaration_member_constructor$316_typeParameters = (
 	value: declaration_member_constructor$316_typeParameters$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.member.constructor.typeParameters',
@@ -11883,6 +11904,9 @@ type declaration_member_constructor$316_typeParameters$item$Item =
 const declaration_member_constructor$316_typeParameters$item = (
 	value: declaration_member_constructor$316_typeParameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.member.constructor.typeParameters',
@@ -13907,6 +13931,9 @@ type declaration_member_property_getter$361_typeParameters$item$Item =
 const declaration_member_property_getter$361_typeParameters$item = (
 	value: declaration_member_property_getter$361_typeParameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.property.getter.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.member.property.getter.typeParameters',
@@ -16006,6 +16033,9 @@ type declaration_member_property_setter$361_typeParameters$item$Item =
 const declaration_member_property_setter$361_typeParameters$item = (
 	value: declaration_member_property_setter$361_typeParameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.property.setter.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.member.property.setter.typeParameters',
@@ -20820,6 +20850,9 @@ type declaration_type_class$179_typeParameters$Item =
 	| TailInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>
 	| PythonMap['nodes']['declaration.type_parameter.variadic'];
 const declaration_type_class$179_typeParameters = (value: declaration_type_class$179_typeParameters$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.class.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.class.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -20852,6 +20885,9 @@ type declaration_type_class$179_typeParameters$item$Item =
 	| TailInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>
 	| PythonMap['nodes']['declaration.type_parameter.variadic'];
 const declaration_type_class$179_typeParameters$item = (value: declaration_type_class$179_typeParameters$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.class.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.class.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -20955,6 +20991,9 @@ type declaration_type_type_alias$178_typeParameters$item$Item =
 const declaration_type_type_alias$178_typeParameters$item = (
 	value: declaration_type_type_alias$178_typeParameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.type_alias.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -26243,6 +26282,9 @@ type element_spread_parenthesized$181_expression$Item =
 	| TailInput<PythonMap, 'element.spread.parenthesized', 'parenthesized'>
 	| PythonMap['nodes']['element.spread.parenthesized'];
 const element_spread_parenthesized$181_expression = (value: element_spread_parenthesized$181_expression$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.spread.parenthesized.expression', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.spread.parenthesized.expression', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -44258,6 +44300,9 @@ type expression_binary_comparison_chain$218_comparators$Item =
 const expression_binary_comparison_chain$218_comparators = (
 	value: expression_binary_comparison_chain$218_comparators$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('expression.binary.comparison.chain.comparators', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'expression.binary.comparison.chain.comparators',
@@ -51704,6 +51749,9 @@ type expression_collection_map$241_elements$item$Item =
 	| TailInput<PythonMap, 'element.spread.map', 'map'>
 	| PythonMap['nodes']['element.spread.map'];
 const expression_collection_map$241_elements$item = (value: expression_collection_map$241_elements$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.collection.map.elements', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.collection.map.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -53966,6 +54014,9 @@ type expression_comprehension_generator$246_clauses$item$Item =
 const expression_comprehension_generator$246_clauses$item = (
 	value: expression_comprehension_generator$246_clauses$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('expression.comprehension.generator.clauses', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.comprehension.generator.clauses', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -54538,6 +54589,9 @@ type expression_comprehension_list$243_clauses$item$Item =
 	| TailInput<PythonMap, 'clause.comprehension.if', 'if'>
 	| PythonMap['nodes']['clause.comprehension.if'];
 const expression_comprehension_list$243_clauses$item = (value: expression_comprehension_list$243_clauses$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.comprehension.list.clauses', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.comprehension.list.clauses', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -54560,6 +54614,9 @@ type expression_comprehension_map$244_body$Item =
 	| PathInput<PythonMap, 'element.pair'>
 	| PythonMap['nodes']['element.pair'];
 const expression_comprehension_map$244_body = (value: expression_comprehension_map$244_body$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.comprehension.map.body', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.comprehension.map.body', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -54577,6 +54634,9 @@ type expression_comprehension_map$244_clauses$item$Item =
 	| TailInput<PythonMap, 'clause.comprehension.if', 'if'>
 	| PythonMap['nodes']['clause.comprehension.if'];
 const expression_comprehension_map$244_clauses$item = (value: expression_comprehension_map$244_clauses$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.comprehension.map.clauses', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.comprehension.map.clauses', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -55149,6 +55209,9 @@ type expression_comprehension_set$245_clauses$item$Item =
 	| TailInput<PythonMap, 'clause.comprehension.if', 'if'>
 	| PythonMap['nodes']['clause.comprehension.if'];
 const expression_comprehension_set$245_clauses$item = (value: expression_comprehension_set$245_clauses$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.comprehension.set.clauses', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.comprehension.set.clauses', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -57377,6 +57440,9 @@ type expression_interpolation$255_formatSpecifier$Item =
 	| PathInput<PythonMap, 'expression.interpolation.format'>
 	| PythonMap['nodes']['expression.interpolation.format'];
 const expression_interpolation$255_formatSpecifier = (value: expression_interpolation$255_formatSpecifier$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.interpolation.formatSpecifier', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.interpolation.formatSpecifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -57981,6 +58047,9 @@ type expression_interpolation$360_formatSpecifier$Item =
 	| PathInput<PythonMap, 'expression.interpolation.format'>
 	| PythonMap['nodes']['expression.interpolation.format'];
 const expression_interpolation$360_formatSpecifier = (value: expression_interpolation$360_formatSpecifier$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.interpolation.formatSpecifier', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.interpolation.formatSpecifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -65144,7 +65213,7 @@ type identifier_qualified$187_qualifier$Item =
 	| Unmapped<'python:as_pattern'>;
 const identifier_qualified$187_qualifier = (value: identifier_qualified$187_qualifier$Item) => {
 	if (typeof value === 'string') {
-		return identifier_qualified$187({ name: value });
+		return untexted('identifier.qualified.qualifier', value);
 	}
 	if (typeof value === 'bigint') {
 		return unnumbered('identifier.qualified.qualifier', 'bigint');
@@ -66388,6 +66457,9 @@ type literal_string_concatenated$252_strings$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
 const literal_string_concatenated$252_strings = (value: literal_string_concatenated$252_strings$Item) => {
+	if (typeof value === 'string') {
+		return untexted('literal.string.concatenated.strings', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('literal.string.concatenated.strings', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -66470,7 +66542,7 @@ const literal_string_interpolated$253_elements = (value: literal_string_interpol
 			case '\\':
 				return b.stringContent(258);
 			default:
-				return expression_interpolation$255({ expression: value });
+				return untexted('literal.string.interpolated.elements', value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -66559,7 +66631,7 @@ const literal_string_interpolated_deferred$253_elements = (
 			case '\\':
 				return b.stringContent(258);
 			default:
-				return expression_interpolation$255({ expression: value });
+				return untexted('literal.string.interpolated.deferred.elements', value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -66651,7 +66723,7 @@ const literal_string_interpolated_deferred_raw$253_elements = (
 			case '\\':
 				return b.stringContent(258);
 			default:
-				return expression_interpolation$255({ expression: value });
+				return untexted('literal.string.interpolated.deferred.raw.elements', value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -66741,7 +66813,7 @@ const literal_string_interpolated_raw$253_elements = (value: literal_string_inte
 			case '\\':
 				return b.stringContent(258);
 			default:
-				return expression_interpolation$255({ expression: value });
+				return untexted('literal.string.interpolated.raw.elements', value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -68325,6 +68397,9 @@ type pattern_map$192_elements$item$Item =
 	| PythonMap['nodes']['pattern.rest.map']
 	| Unmapped<'python:key_value_pattern'>;
 const pattern_map$192_elements$item = (value: pattern_map$192_elements$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('pattern.map.elements', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.map.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -69455,6 +69530,9 @@ type pattern_struct$196_type$Item =
 	| PathInput<PythonMap, 'identifier.qualified'>
 	| PythonMap['nodes']['identifier.qualified'];
 const pattern_struct$196_type = (value: pattern_struct$196_type$Item) => {
+	if (typeof value === 'string') {
+		return untexted('pattern.struct.type', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.struct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -72942,6 +73020,9 @@ type statement_if$156_alternatives$Item =
 	| TailInput<PythonMap, 'clause.else_if', 'else_if'>
 	| PythonMap['nodes']['clause.else_if'];
 const statement_if$156_alternatives = (value: statement_if$156_alternatives$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.if.alternatives', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.if.alternatives', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -74456,6 +74537,9 @@ type statement_import$136_names$item$Item =
 	| TailInput<PythonMap, 'identifier.qualified', 'qualified'>
 	| PythonMap['nodes']['identifier.qualified'];
 const statement_import$136_names$item = (value: statement_import$136_names$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.import.names', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.import.names', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -74482,6 +74566,9 @@ type statement_import_future$139_names$item$Item =
 	| TailInput<PythonMap, 'identifier.qualified', 'qualified'>
 	| PythonMap['nodes']['identifier.qualified'];
 const statement_import_future$139_names$item = (value: statement_import_future$139_names$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.import.future.names', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.import.future.names', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -74504,6 +74591,9 @@ type statement_loop_for_each$162_alternative$Item =
 	| PathInput<PythonMap, 'clause.else'>
 	| PythonMap['nodes']['clause.else'];
 const statement_loop_for_each$162_alternative = (value: statement_loop_for_each$162_alternative$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.for_each.alternative', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.for_each.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -76070,6 +76160,9 @@ type statement_loop_while$163_alternative$Item =
 	| PathInput<PythonMap, 'clause.else'>
 	| PythonMap['nodes']['clause.else'];
 const statement_loop_while$163_alternative = (value: statement_loop_while$163_alternative$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.while.alternative', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.while.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -77571,6 +77664,9 @@ type statement_match$159_arms$item$Item =
 	| PathInput<PythonMap, 'clause.case.match'>
 	| PythonMap['nodes']['clause.case.match'];
 const statement_match$159_arms$item = (value: statement_match$159_arms$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.match.arms', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.match.arms', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -79102,6 +79198,9 @@ type statement_resource$167_withClause$Item =
 	| PathInput<PythonMap, 'clause.resource'>
 	| PythonMap['nodes']['clause.resource'];
 const statement_resource$167_withClause = (value: statement_resource$167_withClause$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.resource.withClause', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.resource.withClause', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -80765,6 +80864,9 @@ const statement_throw$152_expression = (value: statement_throw$152_expression$It
 };
 type statement_try$164_alternative$Item = PathInput<PythonMap, 'clause.else'> | PythonMap['nodes']['clause.else'];
 const statement_try$164_alternative = (value: statement_try$164_alternative$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.try.alternative', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.try.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -80776,6 +80878,9 @@ const statement_try$164_alternative = (value: statement_try$164_alternative$Item
 };
 type statement_try$164_finalizer$Item = PathInput<PythonMap, 'clause.finally'> | PythonMap['nodes']['clause.finally'];
 const statement_try$164_finalizer = (value: statement_try$164_finalizer$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.try.finalizer', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.try.finalizer', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -80787,6 +80892,9 @@ const statement_try$164_finalizer = (value: statement_try$164_finalizer$Item) =>
 };
 type statement_try$164_handlers$Item = PathInput<PythonMap, 'clause.catch'> | PythonMap['nodes']['clause.catch'];
 const statement_try$164_handlers = (value: statement_try$164_handlers$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.try.handlers', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.try.handlers', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}

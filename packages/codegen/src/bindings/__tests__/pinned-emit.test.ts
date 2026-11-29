@@ -181,6 +181,44 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain("b.string({ prefix: 'f' })");
 	}, 60_000);
 
+	it('refuses a preset whose steps pass through a step that is not a plain slot', async () => {
+		const { diagnostics } = await runPinned('portableBuild', {
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			table: {
+				builders: { root: 'config', holder: 'config', leaf: 'text' },
+				paths: {
+					'element.mounted': {
+						root: true,
+						arms: [
+							{
+								kind: 3,
+								builder: 'root',
+								when: [],
+								slots: [],
+								presets: [{ steps: [{ key: 'child', builder: 'holder', mounted: { call: 'child', key: 'choice' } }, { key: 'flat', flatten: true }, { key: 'value' }], builder: 'leaf', text: 'abc' }],
+								flags: {}
+							}
+						]
+					}
+				}
+			},
+			slots: {},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+				decided: {}
+		});
+		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', message: 'a preset at child.flat.value passes a step that is not a plain slot', path: 'element.mounted' }]);
+	}, 60_000);
+
 	it('refuses a preset whose steps pass through one item of a list', async () => {
 		const { diagnostics } = await runPinned('portableBuild', {
 			grammar: 'python',
@@ -311,7 +349,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).not.toContain('const listed');
 	}, 60_000);
 
-	it('places a token in its seat\'s containers, builds a text through the one path whose arm takes it as its only required slot, and refuses a text no route seats', async () => {
+	it('places a token in its seat\'s containers, and refuses a text no token, leaf or text seat takes, whatever the slot\'s type admits', async () => {
 		const { text, diagnostics } = await runPinned('portableBuild', {
 			grammar: 'python',
 			node: 'PythonNode',
@@ -331,7 +369,8 @@ describe('the pinned child emits a portable build module', () => {
 									{ name: 'qualifier', steps: [{ key: 'qualifier', optional: true }], multiple: false, seats: [{ at: [5, 'qualifier'], kinds: [5] }] },
 									{ name: 'name', steps: [{ key: 'name' }], multiple: false, seats: [{ at: [5, 'name'], kinds: [1], leaf: 'identifier' }] },
 									{ name: 'marker', steps: [{ key: 'marker', optional: true }], multiple: false, seats: [{ at: [6, 'marker'], kinds: [8], tokens: { '*': 8 }, within: [{ key: 'marker', builder: 'lambdaParameters' }] }] },
-									{ name: 'note', steps: [{ key: 'note', optional: true }], multiple: false, seats: [{ at: [5, 'note'], kinds: [9] }] }
+									{ name: 'note', steps: [{ key: 'note', optional: true }], multiple: false, seats: [{ at: [5, 'note'], kinds: [9] }] },
+									{ name: 'tag', steps: [{ key: 'tag', optional: true }], multiple: false, seats: [{ at: [5, 'tag'], kinds: [9] }] }
 								],
 								presets: [],
 								flags: {}
@@ -345,7 +384,8 @@ describe('the pinned child emits a portable build module', () => {
 					qualifier: { paths: ['identifier.qualified'], texts: [], unmapped: [], string: true, scalars: [], optional: true },
 					name: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: false },
 					marker: { paths: [], texts: ['*'], unmapped: [], string: false, scalars: [], optional: true },
-					note: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: true }
+					note: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: true },
+					tag: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true }
 				}
 			},
 			viewed: ['identifier.qualified'],
@@ -359,7 +399,9 @@ describe('the pinned child emits a portable build module', () => {
 			decided: {}
 		});
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain('return identifier_qualified$5({ name: value });');
+		expect(text).not.toContain('identifier_qualified$5({ name: value })');
+		expect(text).toContain("return untexted('identifier.qualified.qualifier', value);");
+		expect(text).toContain("return untexted('identifier.qualified.tag', value);");
 		expect(text).toContain('return b.lambdaParameters(8);');
 		expect(text).toContain("return untexted('identifier.qualified.marker', value);");
 		expect(text).toContain("return untexted('identifier.qualified.note', value);");

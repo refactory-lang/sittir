@@ -1,7 +1,7 @@
 import { createEngine } from '@sittir/common';
 import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
 import { recordOf } from '@sittir/common/utils';
-import type { PortableStructure } from '@sittir/types';
+import type { PortableSlotRoute, PortableStructure } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../languages.ts';
 import { loadCorpusEntries } from '../validate/common.ts';
@@ -657,6 +657,58 @@ describe.each(GRAMMARS)('the portable builds of %s, given a bare boolean', (gram
 		const declare = functionAt(generated, named.$path) as PathFunction | undefined;
 		expect([declare === undefined ? 'refused' : outcome(() => declare(named)), outcome(() => runtime.build(named))]).toEqual(['refused', 'refused']);
 	});
+});
+
+type TextSeatTable = { readonly build: { readonly paths: Readonly<Record<string, { readonly root: boolean; readonly arms: readonly { readonly slots: readonly PortableSlotRoute[] }[] }>> } };
+
+const BARE_TEXT = 'zq';
+
+function* heldStructures(value: unknown): Generator<PortableStructure> {
+	if (Array.isArray(value)) for (const item of value) yield* heldStructures(item);
+	else if (isStructure(value)) yield value;
+}
+
+describe.each(GRAMMARS)('the portable builds of %s, given a bare text in a slot no leaf or text seat takes', (grammar) => {
+	it.each(STORAGES)('build it alike or refuse it alike, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		const { build: table } = (await import(`../../../${grammar}/src/portable/table.ts`)) as TextSeatTable;
+		const render = engine.render.bind(engine) as (node: never) => { toString(): string };
+		const textless = (path: string): readonly string[] => [
+			...new Set((table.paths[path]?.arms ?? []).flatMap((arm) => arm.slots.filter((slot) => slot.seats.every((seat) => seat.leaf === undefined && seat.text !== true)).map((slot) => slot.name)))
+		];
+		const alike = new WeakMap<PortableStructure, boolean>();
+		const buildsAlike = (root: PortableStructure, run: PathFunction): boolean => {
+			if (!alike.has(root)) {
+				const interpreted = textOrRefused(render, () => runtime.build(root));
+				alike.set(root, interpreted !== 'refused' && interpreted === textOrRefused(render, () => run(root)));
+			}
+			return alike.get(root)!;
+		};
+		const tried = new Set<string>();
+		const differences: string[] = [];
+		const visit = (name: string, structure: PortableStructure, holder: PortableStructure | undefined): void => {
+			const root = table.paths[structure.$path]?.root === true ? structure : holder;
+			const run = root === undefined ? undefined : (functionAt(generated, root.$path) as PathFunction | undefined);
+			for (const slot of textless(structure.$path)) {
+				const key = `${structure.$path}.${slot}`;
+				if (tried.has(key) || root === undefined || run === undefined || !buildsAlike(root, run)) continue;
+				tried.add(key);
+				const held = structure as unknown as Record<string, unknown>;
+				const original = held[slot];
+				held[slot] = Array.isArray(original) ? [BARE_TEXT] : BARE_TEXT;
+				const interpreted = textOrRefused(render, () => runtime.build(root));
+				const built = textOrRefused(render, () => run(root));
+				held[slot] = original;
+				if (interpreted !== built) differences.push(`${name}: ${key}: interpreter ${JSON.stringify(interpreted)}, generated ${JSON.stringify(built)}`);
+			}
+			for (const [key, member] of Object.entries(structure)) if (!key.startsWith('$')) for (const inner of heldStructures(member)) visit(name, inner, root);
+		};
+		for (const { name, source } of loadCorpusEntries(grammar)) for (const structure of heldStructures(runtime.read(engine.parse(source)))) visit(name, structure, undefined);
+		expect(tried.size).toBeGreaterThan(0);
+		expect(differences).toEqual([]);
+	}, 600_000);
 });
 
 describe.each(STORAGES)('python: a literal token in a slot, in %s storage', (nodeStorage) => {

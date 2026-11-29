@@ -4872,6 +4872,9 @@ type clause_export$193_exportSpecifiers$item$Item =
 	| TailInput<TypeScriptMap, 'clause.export.specifier.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['clause.export.specifier.typeof'];
 const clause_export$193_exportSpecifiers$item = (value: clause_export$193_exportSpecifiers$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.export.exportSpecifiers', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.export.exportSpecifiers', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5021,6 +5024,9 @@ const clause_export_specifier$194_name = (value: clause_export_specifier$194_nam
 };
 type clause_extends$310_types$Item = Unmapped<'typescript:extends_clause_single'>;
 const clause_extends$310_types = (value: clause_extends$310_types$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.extends.types', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.extends.types', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -6292,6 +6298,9 @@ type clause_import_attribute$204_object$Item =
 	| PathInput<TypeScriptMap, 'expression.collection.object'>
 	| TypeScriptMap['nodes']['expression.collection.object'];
 const clause_import_attribute$204_object = (value: clause_import_attribute$204_object$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.attribute.object', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.attribute.object', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -6361,6 +6370,9 @@ type clause_import_require$309_source$Item =
 	| PathInput<TypeScriptMap, 'literal.string'>
 	| TypeScriptMap['nodes']['literal.string'];
 const clause_import_require$309_source = (value: clause_import_require$309_source$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.require.source', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.require.source', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -7107,6 +7119,9 @@ type declaration_ambient$313_body$Item =
 	| TypeScriptMap['nodes']['statement.import.alias']
 	| Unmapped<'typescript:using_declaration'>;
 const declaration_ambient$313_body = (value: declaration_ambient$313_body$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.ambient.body', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.ambient.body', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -7187,6 +7202,9 @@ type declaration_member_constructor$469_parameters$item$Item =
 const declaration_member_constructor$469_parameters$item = (
 	value: declaration_member_constructor$469_parameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.parameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.constructor.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -8164,6 +8182,9 @@ type declaration_member_constructor_private$469_parameters$item$Item =
 const declaration_member_constructor_private$469_parameters$item = (
 	value: declaration_member_constructor_private$469_parameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.private.parameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.member.constructor.private.parameters',
@@ -9144,6 +9165,9 @@ type declaration_member_constructor_protected$469_parameters$item$Item =
 const declaration_member_constructor_protected$469_parameters$item = (
 	value: declaration_member_constructor_protected$469_parameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.protected.parameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.member.constructor.protected.parameters',
@@ -10124,6 +10148,9 @@ type declaration_member_constructor_public$469_parameters$item$Item =
 const declaration_member_constructor_public$469_parameters$item = (
 	value: declaration_member_constructor_public$469_parameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.public.parameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.member.constructor.public.parameters',
@@ -13053,6 +13080,9 @@ type declaration_member_signature_construct$376_parameters$item$Item =
 const declaration_member_signature_construct$376_parameters$item = (
 	value: declaration_member_signature_construct$376_parameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.signature.construct.parameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.member.signature.construct.parameters',
@@ -13375,6 +13405,9 @@ type declaration_member_signature_construct$376_typeParameters$item$Item =
 const declaration_member_signature_construct$376_typeParameters$item = (
 	value: declaration_member_signature_construct$376_typeParameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.signature.construct.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.member.signature.construct.typeParameters',
@@ -14017,6 +14050,9 @@ type declaration_member_signature_index_mapped$412_mappedTypeClause$Item =
 const declaration_member_signature_index_mapped$412_mappedTypeClause = (
 	value: declaration_member_signature_index_mapped$412_mappedTypeClause$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.signature.index.mapped.mappedTypeClause', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.member.signature.index.mapped.mappedTypeClause',
@@ -26802,6 +26838,9 @@ type declaration_type_enum$322_members$item$Item =
 	| PathInput<TypeScriptMap, 'declaration.member.enum_member'>
 	| TypeScriptMap['nodes']['declaration.member.enum_member'];
 const declaration_type_enum$322_members$item = (value: declaration_type_enum$322_members$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.enum.members', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -26874,6 +26913,9 @@ type declaration_type_type_alias$325_typeParameters$item$Item =
 const declaration_type_type_alias$325_typeParameters$item = (
 	value: declaration_type_type_alias$325_typeParameters$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.type_alias.typeParameters', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -28442,6 +28484,9 @@ type declaration_variable_constant$208_declarators$Item =
 	| TailInput<TypeScriptMap, 'declaration.variable.pattern', 'pattern'>
 	| TypeScriptMap['nodes']['declaration.variable.pattern'];
 const declaration_variable_constant$208_declarators = (value: declaration_variable_constant$208_declarators$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.variable.constant.declarators', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.constant.declarators', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -28475,6 +28520,9 @@ type declaration_variable_constant$448_declarators$Item =
 	| TailInput<TypeScriptMap, 'declaration.variable.pattern', 'pattern'>
 	| TypeScriptMap['nodes']['declaration.variable.pattern'];
 const declaration_variable_constant$448_declarators = (value: declaration_variable_constant$448_declarators$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.variable.constant.declarators', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.constant.declarators', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -28508,6 +28556,9 @@ type declaration_variable_pattern$440_name$Item =
 	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
 	| TypeScriptMap['nodes']['pattern.object'];
 const declaration_variable_pattern$440_name = (value: declaration_variable_pattern$440_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.variable.pattern.name', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.pattern.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -29455,6 +29506,9 @@ type declaration_variable_reassignable$208_declarators$Item =
 const declaration_variable_reassignable$208_declarators = (
 	value: declaration_variable_reassignable$208_declarators$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.variable.reassignable.declarators', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.variable.reassignable.declarators',
@@ -29493,6 +29547,9 @@ type declaration_variable_reassignable$448_declarators$Item =
 const declaration_variable_reassignable$448_declarators = (
 	value: declaration_variable_reassignable$448_declarators$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.variable.reassignable.declarators', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.variable.reassignable.declarators',
@@ -29531,6 +29588,9 @@ type declaration_variable_reassignable_function_scoped$207_declarators$Item =
 const declaration_variable_reassignable_function_scoped$207_declarators = (
 	value: declaration_variable_reassignable_function_scoped$207_declarators$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.variable.reassignable.function_scoped.declarators', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.variable.reassignable.function_scoped.declarators',
@@ -29569,6 +29629,9 @@ type declaration_variable_reassignable_function_scoped$449_declarators$Item =
 const declaration_variable_reassignable_function_scoped$449_declarators = (
 	value: declaration_variable_reassignable_function_scoped$449_declarators$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.variable.reassignable.function_scoped.declarators', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered(
 			'declaration.variable.reassignable.function_scoped.declarators',
@@ -81399,6 +81462,9 @@ type expression_call_template$424_arguments$Item =
 	| PathInput<TypeScriptMap, 'literal.string.interpolated'>
 	| TypeScriptMap['nodes']['literal.string.interpolated'];
 const expression_call_template$424_arguments = (value: expression_call_template$424_arguments$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.call.template.arguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.call.template.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -91751,7 +91817,7 @@ type expression_parenthesized$419_expression$Item =
 	  };
 const expression_parenthesized$419_expression = (value: expression_parenthesized$419_expression$Item) => {
 	if (typeof value === 'string') {
-		return expression_sequence$272({ expressions: [value] });
+		return untexted('expression.parenthesized.expression', value);
 	}
 	if (typeof value === 'bigint') {
 		return unnumbered('expression.parenthesized.expression', 'bigint');
@@ -105882,6 +105948,9 @@ type statement_export$434_declaration$Item =
 	| TypeScriptMap['nodes']['statement.import.alias']
 	| Unmapped<'typescript:using_declaration'>;
 const statement_export$434_declaration = (value: statement_export$434_declaration$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.export.declaration', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.export.declaration', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -105983,6 +106052,9 @@ type statement_if$213_alternative$Item =
 	| PathInput<TypeScriptMap, 'clause.else'>
 	| TypeScriptMap['nodes']['clause.else'];
 const statement_if$213_alternative = (value: statement_if$213_alternative$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.if.alternative', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.if.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -105996,6 +106068,9 @@ type statement_if$213_condition$Item =
 	| PathInput<TypeScriptMap, 'expression.parenthesized'>
 	| TypeScriptMap['nodes']['expression.parenthesized'];
 const statement_if$213_condition = (value: statement_if$213_condition$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.if.condition', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.if.condition', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -110863,6 +110938,9 @@ type statement_loop_do_while$219_condition$Item =
 	| PathInput<TypeScriptMap, 'expression.parenthesized'>
 	| TypeScriptMap['nodes']['expression.parenthesized'];
 const statement_loop_do_while$219_condition = (value: statement_loop_do_while$219_condition$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.do_while.condition', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.do_while.condition', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -111829,6 +111907,9 @@ type statement_loop_for_each$216_header$Item =
 	| Unmapped<'typescript:for_header_using_kind'>
 	| Unmapped<'typescript:for_header_var_kind'>;
 const statement_loop_for_each$216_header = (value: statement_loop_for_each$216_header$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.for_each.header', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.for_each.header', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -112786,6 +112867,9 @@ type statement_loop_while$218_condition$Item =
 	| PathInput<TypeScriptMap, 'expression.parenthesized'>
 	| TypeScriptMap['nodes']['expression.parenthesized'];
 const statement_loop_while$218_condition = (value: statement_loop_while$218_condition$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.while.condition', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.while.condition', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -115320,6 +115404,9 @@ type statement_scope$221_object$Item =
 	| PathInput<TypeScriptMap, 'expression.parenthesized'>
 	| TypeScriptMap['nodes']['expression.parenthesized'];
 const statement_scope$221_object = (value: statement_scope$221_object$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.scope.object', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.scope.object', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -115344,6 +115431,9 @@ type statement_switch$214_cases$item$Item =
 	| TailInput<TypeScriptMap, 'clause.case.switch', 'switch'>
 	| TypeScriptMap['nodes']['clause.case.switch'];
 const statement_switch$214_cases$item = (value: statement_switch$214_cases$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.switch.cases', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.switch.cases', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -115366,6 +115456,9 @@ type statement_switch$214_value$Item =
 	| PathInput<TypeScriptMap, 'expression.parenthesized'>
 	| TypeScriptMap['nodes']['expression.parenthesized'];
 const statement_switch$214_value = (value: statement_switch$214_value$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.switch.value', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.switch.value', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -117735,6 +117828,9 @@ type type_import$356_source$Item =
 			readonly $value: number | bigint;
 	  };
 const type_import$356_source = (value: type_import$356_source$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.import.source', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('type.import.source', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -118846,7 +118942,7 @@ type type_literal$362_value$Item =
 	  };
 const type_literal$362_value = (value: type_literal$362_value$Item) => {
 	if (typeof value === 'string') {
-		return unbuilt('type.literal.value', { $path: 'literal.number.negative' });
+		return untexted('type.literal.value', value);
 	}
 	if (typeof value === 'bigint') {
 		return literal_number$151({ $path: 'literal.number', $value: value });
@@ -119658,6 +119754,9 @@ type type_object$369_members$item$Item =
 	| TailInput<TypeScriptMap, 'statement.export.default', 'default'>
 	| TypeScriptMap['nodes']['statement.export.default'];
 const type_object$369_members$item = (value: type_object$369_members$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.object.members', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('type.object.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}

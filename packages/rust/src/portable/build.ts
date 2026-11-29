@@ -2301,6 +2301,9 @@ type clause_import_list_scoped$226_list$Item =
 	| PathInput<RustMap, 'clause.import.list'>
 	| RustMap['nodes']['clause.import.list'];
 const clause_import_list_scoped$226_list = (value: clause_import_list_scoped$226_list$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.list.scoped.list', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.list.scoped.list', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -2362,6 +2365,9 @@ const clause_import_list_scoped$226_path = (value: clause_import_list_scoped$226
 };
 type clause_import_wildcard$229_useWildcardGroup$Item = Unmapped<'rust:use_wildcard_group'>;
 const clause_import_wildcard$229_useWildcardGroup = (value: clause_import_wildcard$229_useWildcardGroup$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.wildcard.useWildcardGroup', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.wildcard.useWildcardGroup', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -4524,6 +4530,9 @@ type clause_macro_rule$181_left$Item =
 	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.pattern.paren'];
 const clause_macro_rule$181_left = (value: clause_macro_rule$181_left$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.macro.rule.left', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.macro.rule.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -4556,6 +4565,9 @@ type clause_macro_rule$181_right$Item =
 	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.paren'];
 const clause_macro_rule$181_right = (value: clause_macro_rule$181_right$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.macro.rule.right', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.macro.rule.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -4581,6 +4593,9 @@ type clause_where$211_wherePredicates$item$Item =
 	| PathInput<RustMap, 'clause.where.predicate'>
 	| RustMap['nodes']['clause.where.predicate'];
 const clause_where$211_wherePredicates$item = (value: clause_where$211_wherePredicates$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.where.wherePredicates', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.where.wherePredicates', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5789,6 +5804,9 @@ type declaration_macro$416_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro$416_rules$item = (value: declaration_macro$416_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5825,6 +5843,9 @@ type declaration_macro$417_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro$417_rules$item = (value: declaration_macro$417_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5861,6 +5882,9 @@ type declaration_macro$418_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro$418_rules$item = (value: declaration_macro$418_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5897,6 +5921,9 @@ type declaration_macro_brace$418_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro_brace$418_rules$item = (value: declaration_macro_brace$418_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.brace.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.brace.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5933,6 +5960,9 @@ type declaration_macro_bracket$417_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro_bracket$417_rules$item = (value: declaration_macro_bracket$417_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.bracket.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.bracket.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5969,6 +5999,9 @@ type declaration_macro_paren$416_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro_paren$416_rules$item = (value: declaration_macro_paren$416_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.paren.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.paren.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -7269,6 +7302,9 @@ type declaration_module_foreign$395_extern$Item =
 	| PathInput<RustMap, 'modifier.extern'>
 	| RustMap['nodes']['modifier.extern'];
 const declaration_module_foreign$395_extern = (value: declaration_module_foreign$395_extern$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.module.foreign.extern', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.foreign.extern', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -7282,6 +7318,9 @@ type declaration_module_foreign$396_extern$Item =
 	| PathInput<RustMap, 'modifier.extern'>
 	| RustMap['nodes']['modifier.extern'];
 const declaration_module_foreign$396_extern = (value: declaration_module_foreign$396_extern$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.module.foreign.extern', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.foreign.extern', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -7894,6 +7933,9 @@ type declaration_parameter_receiver$231_lifetime$Item =
 	| PathInput<RustMap, 'identifier.lifetime'>
 	| RustMap['nodes']['identifier.lifetime'];
 const declaration_parameter_receiver$231_lifetime = (value: declaration_parameter_receiver$231_lifetime$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.parameter.receiver.lifetime', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.receiver.lifetime', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -8967,6 +9009,9 @@ type declaration_type_parameter_lifetime$222_name$Item =
 	| PathInput<RustMap, 'identifier.lifetime'>
 	| RustMap['nodes']['identifier.lifetime'];
 const declaration_type_parameter_lifetime$222_name = (value: declaration_type_parameter_lifetime$222_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type_parameter.lifetime.name', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.lifetime.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -10379,6 +10424,9 @@ type declaration_variable$223_alternative$Item =
 	| PathInput<RustMap, 'statement.block'>
 	| RustMap['nodes']['statement.block'];
 const declaration_variable$223_alternative = (value: declaration_variable$223_alternative$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.variable.alternative', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -11462,6 +11510,9 @@ const declaration_variable$223_value = (value: declaration_variable$223_value$It
 };
 type element_attributed$363_attributes$Item = PathInput<RustMap, 'attribute'> | RustMap['nodes']['attribute'];
 const element_attributed$363_attributes = (value: element_attributed$363_attributes$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.attributed.attributes', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.attributed.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -12157,6 +12208,9 @@ type element_macro_token_binding$184_name$Item =
 	| BuildInput<RustMap, 'identifier.metavariable'>
 	| RustMap['nodes']['identifier.metavariable'];
 const element_macro_token_binding$184_name = (value: element_macro_token_binding$184_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.macro.token_binding.name', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.macro.token_binding.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -22550,6 +22604,9 @@ const element_struct_base$286_value = (value: element_struct_base$286_value$Item
 };
 type element_struct_field$284_attributes$Item = PathInput<RustMap, 'attribute'> | RustMap['nodes']['attribute'];
 const element_struct_field$284_attributes = (value: element_struct_field$284_attributes$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.struct.field.attributes', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.struct.field.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -22609,6 +22666,9 @@ const element_struct_field$284_name = (value: element_struct_field$284_name$Item
 };
 type element_struct_field$285_attributes$Item = PathInput<RustMap, 'attribute'> | RustMap['nodes']['attribute'];
 const element_struct_field$285_attributes = (value: element_struct_field$285_attributes$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.struct.field.attributes', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.struct.field.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -23501,6 +23561,9 @@ type element_type_binding$251_typeArguments$item$Item =
 	| PathInput<RustMap, 'element.type_argument'>
 	| RustMap['nodes']['element.type_argument'];
 const element_type_binding$251_typeArguments$item = (value: element_type_binding$251_typeArguments$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.type_binding.typeArguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.type_binding.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -60090,6 +60153,9 @@ type expression_call_macro$259_arguments$Item =
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
 const expression_call_macro$259_arguments = (value: expression_call_macro$259_arguments$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.call.macro.arguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.call.macro.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -62817,6 +62883,9 @@ type expression_collection_struct$282_fields$item$Item =
 	| TailInput<RustMap, 'element.struct.field', 'field'>
 	| RustMap['nodes']['element.struct.field'];
 const expression_collection_struct$282_fields$item = (value: expression_collection_struct$282_fields$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.collection.struct.fields', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.collection.struct.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -63537,6 +63606,9 @@ type expression_instantiation$245_typeArguments$item$Item =
 const expression_instantiation$245_typeArguments$item = (
 	value: expression_instantiation$245_typeArguments$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('expression.instantiation.typeArguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -83103,6 +83175,9 @@ type modifier_extern$234_abi$Item =
 	| TailInput<RustMap, 'literal.string.c', 'c'>
 	| RustMap['nodes']['literal.string.c'];
 const modifier_extern$234_abi = (value: modifier_extern$234_abi$Item) => {
+	if (typeof value === 'string') {
+		return untexted('modifier.extern.abi', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('modifier.extern.abi', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -83448,6 +83523,9 @@ type pattern_generic$315_typeArguments$item$Item =
 	| PathInput<RustMap, 'element.type_argument'>
 	| RustMap['nodes']['element.type_argument'];
 const pattern_generic$315_typeArguments$item = (value: pattern_generic$315_typeArguments$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('pattern.generic.typeArguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -88141,6 +88219,9 @@ const pattern_tuple$316_elements$item = (value: pattern_tuple$316_elements$item$
 };
 type statement_block$313_label$Item = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
 const statement_block$313_label = (value: statement_block$313_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.block.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.block.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -99729,6 +99810,9 @@ const statement_break$304_expression = (value: statement_break$304_expression$It
 };
 type statement_break$304_label$Item = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
 const statement_break$304_label = (value: statement_break$304_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.break.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.break.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -99740,6 +99824,9 @@ const statement_break$304_label = (value: statement_break$304_label$Item) => {
 };
 type statement_continue$305_label$Item = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
 const statement_continue$305_label = (value: statement_continue$305_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.continue.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.continue.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -99751,6 +99838,9 @@ const statement_continue$305_label = (value: statement_continue$305_label$Item) 
 };
 type statement_if$287_alternative$Item = PathInput<RustMap, 'clause.else'> | RustMap['nodes']['clause.else'];
 const statement_if$287_alternative = (value: statement_if$287_alternative$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.if.alternative', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.if.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -102338,6 +102428,9 @@ const statement_import_package$204_name = (value: statement_import_package$204_n
 };
 type statement_loop$298_label$Item = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
 const statement_loop$298_label = (value: statement_loop$298_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -104177,6 +104270,9 @@ type statement_loop_for_each$299_label$Item =
 	| PathInput<RustMap, 'identifier.label'>
 	| RustMap['nodes']['identifier.label'];
 const statement_loop_for_each$299_label = (value: statement_loop_for_each$299_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.for_each.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.for_each.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -107533,6 +107629,9 @@ type statement_loop_while$297_label$Item =
 	| PathInput<RustMap, 'identifier.label'>
 	| RustMap['nodes']['identifier.label'];
 const statement_loop_while$297_label = (value: statement_loop_while$297_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.while.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.while.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -111463,6 +111562,9 @@ type type_generic$246_typeArguments$item$Item =
 	| PathInput<RustMap, 'element.type_argument'>
 	| RustMap['nodes']['element.type_argument'];
 const type_generic$246_typeArguments$item = (value: type_generic$246_typeArguments$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.generic.typeArguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('type.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -111506,6 +111608,9 @@ type type_generic_turbofish$247_typeArguments$item$Item =
 	| PathInput<RustMap, 'element.type_argument'>
 	| RustMap['nodes']['element.type_argument'];
 const type_generic_turbofish$247_typeArguments$item = (value: type_generic_turbofish$247_typeArguments$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.generic.turbofish.typeArguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('type.generic.turbofish.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -112263,6 +112368,9 @@ type type_reference$252_lifetime$Item =
 	| PathInput<RustMap, 'identifier.lifetime'>
 	| RustMap['nodes']['identifier.lifetime'];
 const type_reference$252_lifetime = (value: type_reference$252_lifetime$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.reference.lifetime', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('type.reference.lifetime', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
