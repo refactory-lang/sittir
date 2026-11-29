@@ -52,6 +52,14 @@ describe.each(['rust', 'typescript', 'python'])('%s metadata lists match what tr
 });
 
 
+const rulesBeyond = (rules: Readonly<Record<string, unknown>>, other: Readonly<Record<string, unknown>>): string[] => Object.keys(rules).filter((name) => !Object.hasOwn(other, name));
+
+describe('rulesBeyond', () => {
+	it('lists a rule named like an Object.prototype property', () => {
+		expect(rulesBeyond({ constructor: {}, toString: {}, kept: {} }, { kept: {} })).toEqual(['constructor', 'toString']);
+	});
+});
+
 const withoutInlineFlags = (rule: unknown): unknown => {
 	if (Array.isArray(rule)) return rule.map(withoutInlineFlags);
 	if (rule === null || typeof rule !== 'object') return rule;
@@ -72,8 +80,8 @@ describe.each(allGrammars())('%s evaluated IR equals the IR of the grammar tree-
 
 	it('holds every rule of grammar.json, and beyond them only the external tokens, which grammar.json lists without rules', () => {
 		const externals = new Set((compiled.externals ?? []).flatMap((external) => (external.name === undefined ? [] : [external.name])));
-		expect(Object.keys(raw.rules).filter((name) => !(name in read.rules) && !externals.has(name))).toEqual([]);
-		expect(Object.keys(read.rules).filter((name) => !(name in raw.rules))).toEqual([]);
+		expect(rulesBeyond(raw.rules, read.rules).filter((name) => !externals.has(name))).toEqual([]);
+		expect(rulesBeyond(read.rules, raw.rules)).toEqual([]);
 	});
 
 	it("equals grammar.json's rules, but for each reference's inline flag, a splice decision grammar.json does not carry", () => {

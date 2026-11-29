@@ -64,6 +64,32 @@ describe('automatic variants', () => {
 		expect(choiceForm).toEqual(secondLabel({ type: OPTIONAL, content: banana }));
 	});
 
+	it('reads an arm through every optional around it, in either representation', () => {
+		const fruits = [{ type: SYMBOL, name: 'banana' }, { type: SYMBOL, name: 'cherry' }];
+		const [lead, , close] = (pick as unknown as Members).members;
+		const withArm = (arm: unknown) => ({ type: SEQ, members: [lead, { type: CHOICE, members: [{ type: SYMBOL, name: 'apple' }, arm] }, close] }) as unknown as Rule<'evaluate'>;
+		const labels = (arm: unknown) => {
+			const found: unknown[] = [];
+			const walk = (node: Arm): void => {
+				const label = variantLabel(node.annotations);
+				if (label !== undefined) found.push(label);
+				node.members?.forEach(walk);
+				if (node.content !== undefined) walk(node.content);
+			};
+			walk(choiceOf(enriched({ pick: withArm(arm), ...leaves, cherry: { type: STRING, value: 'c' } }).grammar.rules.pick).members[1]!);
+			return found;
+		};
+		const blank = { type: 'BLANK' };
+		const treeSitterOptional = (content: unknown) => ({ type: CHOICE, members: [content, blank] });
+		const sittirOptional = (content: unknown) => ({ type: OPTIONAL, content });
+		const one = labels(treeSitterOptional(treeSitterOptional(fruits[0])));
+		expect(one).toHaveLength(1);
+		expect(one).toEqual(labels(sittirOptional(sittirOptional(fruits[0]))));
+		const several = labels(treeSitterOptional(treeSitterOptional({ type: CHOICE, members: fruits })));
+		expect(several).toEqual(['banana', 'cherry'].map((name) => ({ variant: name, variantOf: 'pick' })));
+		expect(several).toEqual(labels(sittirOptional(sittirOptional({ type: CHOICE, members: fruits }))));
+	});
+
 	it('labels the members of an optional arm of several members in either representation', () => {
 		const fruits = [{ type: SYMBOL, name: 'banana' }, { type: SYMBOL, name: 'cherry' }];
 		const [lead, , close] = (pick as unknown as Members).members;

@@ -16,7 +16,8 @@ const TOKEN_WRAPPERS = new Set(['TOKEN', 'IMMEDIATE_TOKEN', 'PREC', 'PREC_LEFT',
 
 const isNode = (value: unknown): value is RuleNode => typeof value === 'object' && value !== null && !Array.isArray(value);
 const isToken = (node: RuleNode): boolean => node.type === 'TOKEN' || node.type === 'IMMEDIATE_TOKEN';
-const isImmediate = (node: RuleNode): boolean => node.type === 'IMMEDIATE_TOKEN' || (node.type === 'TOKEN' && node.immediate === true);
+const isRepetition = (node: RuleNode): boolean => node.type === 'REPEAT' || node.type === 'REPEAT1';
+const isImmediate =(node: RuleNode): boolean => node.type === 'IMMEDIATE_TOKEN' || (node.type === 'TOKEN' && node.immediate === true);
 const childrenOf = (node: RuleNode): unknown[] => [...(Array.isArray(node.members) ? node.members : []), ...(node.content === undefined ? [] : [node.content])];
 
 function visitNodes(rule: unknown, visit: (node: RuleNode) => boolean): void {
@@ -79,7 +80,7 @@ function aliasesOf(target: RuleNode, raw: Pick<RawGrammar, 'rules' | 'extras'>, 
 			else aliases.add(under);
 			return;
 		}
-		const inner = rule.type === 'ALIAS' ? aliasNameOf(rule) : under;
+		const inner = rule.type === 'ALIAS' ? aliasNameOf(rule) : isRepetition(rule) ? undefined : under;
 		for (const child of childrenOf(rule)) visit(child, inner);
 	};
 	for (const name of reachable) visit(raw.rules[name], undefined);

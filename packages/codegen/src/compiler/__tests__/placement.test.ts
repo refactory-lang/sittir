@@ -92,6 +92,13 @@ describe('placementRecords: a placed alias', () => {
 		expect(refusals(counted({ o1: seq(str('@'), wrapped('B'), str(';')), o2: seq(str('#'), wrapped('B'), str(';')) }))).toHaveLength(1);
 	});
 
+	it('reads an occurrence inside a repetition under an alias as unaliased, since tree-sitter makes the repetition a production of its own and the alias names it', () => {
+		const repeated = (body: unknown) => ({ o1: seq(str('@'), body, str(';')), o2: seq(str('#'), body, str(';')) });
+		expect(refusals(counted(repeated(alias({ type: 'REPEAT1', content: sym('w') }, 'B'))))).toEqual([]);
+		expect(refusals(counted(repeated(alias({ type: 'REPEAT', content: sym('w') }, 'B'))))).toEqual([]);
+		expect(refusals(counted(repeated({ type: 'REPEAT1', content: alias(sym('w'), 'B') })))).toHaveLength(1);
+	});
+
 	it('tells a named alias from an anonymous one of the same name', () => {
 		const anonymous = { ...alias(sym('w'), 'A'), named: false };
 		expect(refusals(counted({ o1: seq(str('@'), anonymous, str(';')), o2: seq(str('#'), anonymous, str(';')) }))).toEqual([

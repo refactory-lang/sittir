@@ -2683,7 +2683,7 @@ the rule in place. Called once from `enrich`, after
 labelled too. Returns the record, which `enrich` always attaches to its
 result as `ENRICH_AUTOMATIC_VARIANTS_KEY`.
 
-An arm of a choice that is itself a choice is not labelled whole; its own arms are labelled instead. An optional arm is read as its content (`optionalContentOf`), so `optional(x)` and `choice(x, blank())`, which tree-sitter builds alike, get the same answer in both runtimes: one member is labelled whole, and an optional of several members has its members labelled.
+An arm of a choice that is itself a choice is not labelled whole; its own arms are labelled instead. An optional arm is read as its content under every optional around it (`optionalContentOf`, repeated through precedences), so `optional(x)` and `choice(x, blank())`, which tree-sitter builds alike, get the same answer in both runtimes: one member is labelled whole, and an optional of several members has its members labelled.
 
 With `into`, the labels go onto an existing record instead of a fresh one, and `owners` limits the run to the rules named. `stampWiredVariants` uses both to label what wire created or changed with this same function, so a kind a patch authors after enrich ran carries the labels enrich would have given it. A supertype owner joins `into` only when stamping it added a label.
 

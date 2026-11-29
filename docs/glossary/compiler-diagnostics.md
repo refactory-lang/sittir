@@ -901,7 +901,7 @@ The tokens of every rule that could tie a plain string (`TokenTies`). From each 
 ### `packages/codegen/src/compiler/diagnostics/placement.ts::aliasesOf`
 
 Where a symbol or string appears in the rules reachable from the start rule or the extras (`reachableRules`), outside tokens. It returns the aliases the symbol or string appears under, and whether it appears unaliased anywhere, the extras included. These are the occurrences tree-sitter counts to choose a default alias.
-- An occurrence takes the nearest alias around it, through any field, precedence or other node between them, since tree-sitter carries an alias down to the step it names.
+- An occurrence takes the nearest alias around it, through any field, precedence or other node between them, since tree-sitter carries an alias down to the step it names. A repetition stops it: tree-sitter makes a repetition a production of its own, so an alias around one names that production, and an occurrence inside counts as unaliased unless an alias inside the repetition wraps it.
 - An alias is its name together with whether it is named: a named `'A'` and an anonymous `'A'` are different aliases to tree-sitter.
 
 ### `packages/codegen/src/compiler/diagnostics/placement.ts::reachableRules`
