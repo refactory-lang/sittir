@@ -342,14 +342,17 @@ function _splitOptions(
 	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
 		return { slots: rest, given: explicit };
 	const own: Record<string, unknown> = {};
-	const others: Record<string, unknown> = {};
-	for (const [k, v] of Object.entries(rest)) {
-		if (!keys.includes(k)) others[k] = v;
-		else if (v !== undefined) own[k] = v;
+	for (const k of keys) {
+		const v = (rest as Record<string, unknown>)[k];
+		if (v !== undefined) own[k] = v;
 	}
-	return Object.keys(own).length === 0
-		? { slots: rest, given: explicit }
-		: { slots: others, given: { ...own, ...explicit } };
+	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
+	const descriptors = Object.getOwnPropertyDescriptors(rest);
+	for (const k of keys) delete descriptors[k];
+	return {
+		slots: Object.create(Object.getPrototypeOf(rest), descriptors) as _LooseFieldInput,
+		given: { ...own, ...explicit }
+	};
 }
 
 function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {

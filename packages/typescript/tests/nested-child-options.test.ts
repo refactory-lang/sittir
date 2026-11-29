@@ -96,3 +96,20 @@ describe.each(['object', 'arena'] as const)('an option given as undefined is abs
 		expect(built.$render()).toBe('(this,)');
 	});
 });
+
+describe.each(['object', 'arena'] as const)('an option split keeps the slots the config inherits, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it('builds a constraint whose type is inherited and whose operator is its own', async () => {
+		const ts = await engine;
+		const constraint = Object.assign(Object.create({ type: ts.kinds.TypeIdentifier }), { operator: ts.kinds.Colon });
+		const parameter = ts.build.typeParameter({ name: ts.kinds.TypeIdentifier, constraint } as never) as unknown as {
+			constraint(): { operator(): unknown; type(): unknown };
+		};
+		expect(parameter.constraint().operator()).toBe(ts.kinds.Colon);
+		expect(parameter.constraint().type()).toBeDefined();
+	});
+});

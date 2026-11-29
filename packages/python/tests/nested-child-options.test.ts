@@ -43,3 +43,17 @@ describe.each(['object', 'arena'] as const)('a nested config tagged with its kin
 	});
 });
 
+describe.each(['object', 'arena'] as const)('an option split keeps the slots the config inherits, %s storage', (nodeStorage) => {
+	const engine = createEngine(python, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it("renders r'' for a string_start whose prefix is a getter and whose quote is its own", async () => {
+		const py = await engine;
+		const start = Object.defineProperty({ quote: "'" }, 'prefix', { get: () => 'r', enumerable: false });
+		const built = coerceToString({ stringStart: start, contents: [] } as never);
+		expect(String(await py.render(built))).toBe("r''");
+	});
+});
+
