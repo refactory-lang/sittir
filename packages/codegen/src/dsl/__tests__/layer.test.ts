@@ -6,7 +6,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { evaluateSittirGrammar, writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { parserRulesOf } from '../../compiler/canonical-rules.ts';
+import { canonicalGrammar, parserRulesOf } from '../../compiler/canonical-rules.ts';
+import { evaluateRecords } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import { diagnoseGrammar } from '../../compiler/compile.ts';
 import { evaluate, evaluateDsl, evaluatedGrammarOf, generatedLayerDiagnostics, withDslGlobals } from '../evaluate.ts';
 import { evaluatePackage } from '../evaluate-package.ts';
@@ -16,7 +17,7 @@ import { loadBindingsHash } from '../../bindings/module.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 import { canonical } from '../../transpile/evaluate-for-derivation.ts';
 import { runTreeSitterCliCapturing, treeSitterCliVersion } from '../../transpile/tree-sitter-cli.ts';
-import { alias, field, match, narrow, preference } from '../dsl-authoring.ts';
+import { alias, field, match, narrow, preference, rename } from '../dsl-authoring.ts';
 import type { GrammarResult } from '../enrich.ts';
 import type { SymbolRule } from '../../grammar-shapes/grammar-json.ts';
 import { layerOptions, pendingBase } from '../layer.ts';
@@ -232,6 +233,72 @@ describe('the enrich fixpoint of a layer', () => {
 				expect.objectContaining({ code: 'layer-not-enrich-fixpoint', canProceed: false, details: { layer: 'up', depth: 2, rules: ['pair'], addedFields: [{ rule: 'pair', field: 'a' }, { rule: 'pair', field: 'b' }] }, proposal: "Write what enrich changes in pair into the layer's entries. Enrich adds field('a', …), field('b', …) to 'pair'." })
 			);
 			expect(layerRecordOf(first)?.diagnostics).not.toContainEqual(expect.objectContaining({ code: 'layer-not-enrich-fixpoint' }));
+		});
+	});
+});
+
+describe('a mint a lower layer left dead', () => {
+	it('is live again where a higher layer reaches it, so every record it owns is raised', async () => {
+		await withDslGlobals(async () => {
+			const base = runtimeGrammar()({
+				name: 'demo',
+				extras: () => [],
+				rules: {
+					source: ($: Symbols) => repeat($.word!),
+					word: () => /[a-z]+/,
+					holder: ($: Symbols) => $.pair!,
+					pair: ($: Symbols) => choice(seq('a', $.word!), seq('b', $.word!, $.word!))
+				}
+			});
+			const first = layer(base, {});
+			expect(evaluatedGrammarOf(first).orphanedSyntheticGroups).toContain('pair_arm');
+			const revived = layer(first, { rules: { word: ($: Symbols) => $.pair_arm!, pair_arm: () => seq('!', choice(), eof(), 'b') } });
+			const raw = canonicalGrammar(evaluatedGrammarOf(revived), NO_FILE_TYPES);
+			expect(raw.orphanedSyntheticGroups ?? []).not.toContain('pair_arm');
+			expect(
+				evaluateRecords(raw)
+					.filter((record) => record.ownerKind === 'pair_arm')
+					.map((record) => record.code)
+					.sort()
+			).toEqual(['empty-choice', 'eof-not-last']);
+		});
+	});
+
+	const orphaningBase = () =>
+		layer(
+			runtimeGrammar()({
+				name: 'demo',
+				extras: () => [],
+				rules: {
+					source: ($: Symbols) => repeat($.word!),
+					word: () => /[a-z]+/,
+					holder: ($: Symbols) => $.pair!,
+					pair: ($: Symbols) => choice(seq('a', $.word!), seq('b', $.word!, $.word!))
+				}
+			}),
+			{}
+		);
+	const live = (grammar: GrammarResult) => {
+		const evaluated = evaluatedGrammarOf(grammar);
+		return [(evaluated.orphanedSyntheticGroups ?? []).includes('pair_arm'), (evaluated.rules.pair_arm as { type?: string } | undefined)?.type];
+	};
+
+	it('is reached through the lists as the layer renamed them, an extra renamed included', async () => {
+		await withDslGlobals(async () => {
+			const revived = layer(orphaningBase(), {
+				extras: ($: Symbols) => [$.holder!],
+				rules: { holder: ($: Symbols) => $.pair_arm!, pair_arm: () => /[0-9]+/ },
+				edits: { holder: { '.': rename('extra') } }
+			});
+			expect(live(revived)).toEqual([false, 'PATTERN']);
+		});
+	});
+
+	it('is reached through the word rule, whether the layer names it or inherits it', async () => {
+		await withDslGlobals(async () => {
+			const named = layer(orphaningBase(), { word: ($: Symbols) => $.pair_arm!, rules: { pair_arm: () => /[0-9]+/ } });
+			expect(live(named)).toEqual([false, 'PATTERN']);
+			expect(live(layer(named, {}))).toEqual([false, 'PATTERN']);
 		});
 	});
 });

@@ -327,4 +327,28 @@ describe('tryHoistSiblingVariants (via transform)', () => {
 		});
 		expect([...ctx.deposits.keys()].sort()).toEqual(['mixed_left_a', 'mixed_right_c']);
 	});
+
+	describe('sibling variants at a choice under a prec inside the sequence', () => {
+		const sym = (name: string): any => ({ type: 'SYMBOL', name });
+		const str = (value: string): any => ({ type: 'STRING', value });
+		const shape = (rule: any): unknown =>
+			rule.type === 'SEQ' || rule.type === 'CHOICE'
+				? [rule.type, ...rule.members.map(shape)]
+				: 'content' in rule
+					? [rule.type, ...(rule.value === undefined ? [] : [rule.value]), ...(rule.name === undefined ? [] : [rule.name]), shape(rule.content)]
+					: (rule.name ?? rule.value ?? rule.type);
+		const fnType = (g: any, fnArm: any): any =>
+			g.seq(g.optional(sym('L')), g.prec(15, g.seq(g.choice(g.field('trait', sym('T')), fnArm), g.field('parameters', sym('P')))), g.optional(sym('R')));
+
+		it('hoists each variant to the whole production, keeping the prec around the inner sequence', () => {
+			const { ctx, result } = withWireContext('fn_type', () => {
+				const g = globalThis as any;
+				return transform(fnType(g, g.seq(g.optional(sym('M')), str('fn'))), { '1/0/0': variant('trait_form'), '1/0/1': variant('fn_form') }) as any;
+			});
+			expect(result.type).toBe('CHOICE');
+			expect(result.members.map((m: any) => m.name)).toEqual(['fn_type_trait_form', 'fn_type_fn_form']);
+			expect(shape(ctx.deposits.get('fn_type_trait_form'))).toEqual(['SEQ', ['OPTIONAL', 'L'], ['PREC', 15, ['SEQ', ['FIELD', 'trait', 'T'], ['FIELD', 'parameters', 'P']]], ['OPTIONAL', 'R']]);
+			expect(shape(ctx.deposits.get('fn_type_fn_form'))).toEqual(['SEQ', ['OPTIONAL', 'L'], ['PREC', 15, ['SEQ', ['SEQ', ['OPTIONAL', 'M'], 'fn'], ['FIELD', 'parameters', 'P']]], ['OPTIONAL', 'R']]);
+		});
+	});
 });

@@ -27,6 +27,7 @@ import {
 	upstreamPackage,
 	type GrammarName
 } from '../grammars.ts';
+import { setCodegenSwitches } from '../compiler/codegen-switches.ts';
 
 export { REPO_ROOT };
 
@@ -322,6 +323,7 @@ export function computeSourceHash(grammar: GrammarName, src: ManifestSource = wo
 	hash.update('upstream\0');
 	hash.update(upstreamDigest(grammar, src));
 	hash.update('\0');
+	for (const [name, value] of setCodegenSwitches()) hash.update(`switch\0${name}=${value}\0`);
 	return hash.digest('hex');
 }
 

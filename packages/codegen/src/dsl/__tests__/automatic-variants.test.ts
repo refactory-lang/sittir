@@ -1,4 +1,4 @@
-import { ALIAS, CHOICE, FIELD, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { ALIAS, CHOICE, FIELD, OPTIONAL, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { enrich } from '../enrich.ts';
 import { transform } from '../transform/transform.ts';
@@ -52,6 +52,53 @@ describe('automatic variants', () => {
 			{ variant: 'apple', variantOf: 'pick' },
 			{ variant: 'banana', variantOf: 'pick' }
 		]);
+	});
+
+	it('labels an optional arm whole in either representation, since tree-sitter cannot tell choice(x, blank()) from optional(x)', () => {
+		const banana = { type: SYMBOL, name: 'banana' };
+		const [lead, , close] = (pick as unknown as Members).members;
+		const withArm = (arm: unknown) => ({ type: SEQ, members: [lead, { type: CHOICE, members: [{ type: SYMBOL, name: 'apple' }, arm] }, close] }) as unknown as Rule<'evaluate'>;
+		const secondLabel = (arm: unknown) => variantLabel(labelOf(choiceOf(enriched({ pick: withArm(arm), ...leaves }).grammar.rules.pick).members[1]!));
+		const choiceForm = secondLabel({ type: CHOICE, members: [banana, { type: 'BLANK' }] });
+		expect(choiceForm).toBeDefined();
+		expect(choiceForm).toEqual(secondLabel({ type: OPTIONAL, content: banana }));
+	});
+
+	it('reads an arm through every optional around it, in either representation', () => {
+		const fruits = [{ type: SYMBOL, name: 'banana' }, { type: SYMBOL, name: 'cherry' }];
+		const [lead, , close] = (pick as unknown as Members).members;
+		const withArm = (arm: unknown) => ({ type: SEQ, members: [lead, { type: CHOICE, members: [{ type: SYMBOL, name: 'apple' }, arm] }, close] }) as unknown as Rule<'evaluate'>;
+		const labels = (arm: unknown) => {
+			const found: unknown[] = [];
+			const walk = (node: Arm): void => {
+				const label = variantLabel(node.annotations);
+				if (label !== undefined) found.push(label);
+				node.members?.forEach(walk);
+				if (node.content !== undefined) walk(node.content);
+			};
+			walk(choiceOf(enriched({ pick: withArm(arm), ...leaves, cherry: { type: STRING, value: 'c' } }).grammar.rules.pick).members[1]!);
+			return found;
+		};
+		const blank = { type: 'BLANK' };
+		const treeSitterOptional = (content: unknown) => ({ type: CHOICE, members: [content, blank] });
+		const sittirOptional = (content: unknown) => ({ type: OPTIONAL, content });
+		const one = labels(treeSitterOptional(treeSitterOptional(fruits[0])));
+		expect(one).toHaveLength(1);
+		expect(one).toEqual(labels(sittirOptional(sittirOptional(fruits[0]))));
+		const several = labels(treeSitterOptional(treeSitterOptional({ type: CHOICE, members: fruits })));
+		expect(several).toEqual(['banana', 'cherry'].map((name) => ({ variant: name, variantOf: 'pick' })));
+		expect(several).toEqual(labels(sittirOptional(sittirOptional({ type: CHOICE, members: fruits }))));
+	});
+
+	it('labels the members of an optional arm of several members in either representation', () => {
+		const fruits = [{ type: SYMBOL, name: 'banana' }, { type: SYMBOL, name: 'cherry' }];
+		const [lead, , close] = (pick as unknown as Members).members;
+		const withArm = (arm: unknown) => ({ type: SEQ, members: [lead, { type: CHOICE, members: [{ type: SYMBOL, name: 'apple' }, arm] }, close] }) as unknown as Rule<'evaluate'>;
+		const secondArm = (arm: unknown) => choiceOf(enriched({ pick: withArm(arm), ...leaves, cherry: { type: STRING, value: 'c' } }).grammar.rules.pick).members[1]!;
+		const memberLabels = (arms: readonly Arm[]) => arms.filter((arm) => arm.type !== 'BLANK').map((arm) => variantLabel(labelOf(arm)));
+		const expected = ['banana', 'cherry'].map((name) => ({ variant: name, variantOf: 'pick' }));
+		expect(memberLabels(secondArm({ type: CHOICE, members: [...fruits, { type: 'BLANK' }] }).members!)).toEqual(expected);
+		expect(memberLabels(secondArm({ type: OPTIONAL, content: { type: CHOICE, members: fruits } }).content!.members!)).toEqual(expected);
 	});
 
 	it('gives an upstream-fielded choice no automatic stamp', () => {

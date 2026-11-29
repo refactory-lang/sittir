@@ -431,7 +431,7 @@ The codegen side of a grammar's source hash: every codegen source input (`codege
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::computeSourceHash`
 
-A grammar's source hash: its own inputs and the lockfile (`grammarSourceInputs`), the codegen source and the shared runtime it executes (`codegenSourceHash`), what builds the parsers (`treeSitterToolchainIdentity`: the tree-sitter CLI version and each wasm toolchain's), and the installed upstream grammar (`upstreamDigest`).
+A grammar's source hash: its own inputs and the lockfile (`grammarSourceInputs`), the codegen source and the shared runtime it executes (`codegenSourceHash`), what builds the parsers (`treeSitterToolchainIdentity`: the tree-sitter CLI version and each wasm toolchain's), the installed upstream grammar (`upstreamDigest`), and each codegen switch that is set (`setCodegenSwitches`), by name and value. A switch that is unset adds nothing, so an unset environment keeps the hash it had before the switches were hashed.
 
 #### body
 

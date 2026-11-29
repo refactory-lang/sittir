@@ -6,7 +6,7 @@ import type { nativeBackendOf } from '../validate/stored-layout.ts';
 export const nativePhases = ['parse', 'render', 'pipeline'] as const;
 type Backend = Awaited<ReturnType<typeof nativeBackendOf>>;
 type Entries = ReturnType<typeof loadCorpusEntries>;
-type RecordEngine = Required<Pick<NativeEngineLike, 'parseRecords' | 'readRenderAt'>>;
+type RecordEngine = Required<Pick<NativeEngineLike, 'parseRecords' | 'arenaRenderAt'>>;
 
 export interface NativeHydrationSample {
 	entries: number;
@@ -26,9 +26,9 @@ interface NativeContext {
 async function withRecordEngine<T>(backend: Backend, use: (engine: RecordEngine) => Promise<T>): Promise<T> {
 	const engine = nativeEngineOf(backend);
 	try {
-		const { parseRecords, readRenderAt } = engine;
-		if (!parseRecords || !readRenderAt) throw new Error('native workflow needs an addon exposing parseRecords and readRenderAt');
-		return await use({ parseRecords, readRenderAt });
+		const { parseRecords, arenaRenderAt } = engine;
+		if (!parseRecords || !arenaRenderAt) throw new Error('native workflow needs an addon exposing parseRecords and arenaRenderAt');
+		return await use({ parseRecords, arenaRenderAt });
 	} finally {
 		engine.dispose();
 	}
@@ -70,7 +70,7 @@ async function nativePopulation(ctx: NativeContext) {
 		for (const { index, root } of candidates) {
 			try {
 				if (root === null) throw new Error('root has no arena record');
-				rendered.push(engine.readRenderAt(root, false, false));
+				rendered.push(engine.arenaRenderAt(root, false, false));
 				eligible.push(index);
 			} catch (error) {
 				refused.push({ entry: ctx.entries[index]!.name, stage: 'render', error: String(error) });
@@ -95,7 +95,7 @@ async function timeNativeWorkflow(
 			const parsed = performance.now();
 			const rendered = roots.map((root) => {
 				if (root === null) throw new Error('native parse workload changed');
-				return engine.readRenderAt(root, false, false);
+				return engine.arenaRenderAt(root, false, false);
 			});
 			const finished = performance.now();
 			const fingerprint = renderFingerprint(rendered);

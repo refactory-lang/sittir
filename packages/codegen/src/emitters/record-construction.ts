@@ -6,7 +6,7 @@ import { firstBuiltCell, type RecordLayout, type RecordPlace } from './record-la
 import { VERBATIM_FIELD, nodeRecordLayout } from './render-module.ts';
 
 export const RECORD_CONSTRUCTION_IMPORTS = [
-	'builtArenaOf',
+	'engineArenaOf',
 	'builtInputs',
 	'listSettingsOf',
 	'patchesByCopy',
@@ -107,7 +107,7 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 	const options = spec.listOptions;
 	const listOptions = options === undefined ? undefined : `arena, record, ${options.delimiter ? '_delimiter' : 'undefined'}, ${options.separator ? '_separator' : 'undefined'}`;
 	const tailOf = (record: string, slots: readonly PlacedSlot[], store: (slot: PlacedSlot) => string, storeOptions: string | undefined, carried: readonly string[] = []): string[] => [
-		'  const arena = builtArenaOf(handle);',
+		'  const arena = engineArenaOf(handle);',
 		...(storeOptions === undefined ? [] : [`  handle?.verifyStored?.(${spec.kind}, { ${spec.slots.map((slot) => slot.storageKey).join(', ')} });`]),
 		'  return arena.scope(() => {',
 		`    const record = ${record};`,
@@ -136,7 +136,7 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 		return { tail, patchTail, slotTail, optionsTail, after: [] };
 	}
 	const setters = spec.setters ?? [];
-	const rows = [...placed.map(({ place }) => placeRow(place)), ...(sided ? [`['side', ${options.delimiter}, ${options.separator}]`] : [])];
+	const rows = [...placed.map(({ place, local }) => placeRow(place, local)), ...(sided ? [`['side', ${options.delimiter}, ${options.separator}]`] : [])];
 	return {
 		tail,
 		patchTail: setters.length === 0 ? undefined : patchTail,
@@ -159,7 +159,7 @@ export function recordRefusalLines(node: { readonly kind: string }): string[] {
 }
 
 export function leafAdoptLines(maker: string, textExpr: string, result: string): string[] {
-	return [`  return builtArenaOf(handle).leaf(${maker}, ${textExpr}) as unknown as ${result};`];
+	return [`  return engineArenaOf(handle).leaf(${maker}, ${textExpr}) as unknown as ${result};`];
 }
 
 const LEAF_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'leafLeading', trailing: 'leafTrailing', inner: 'leafInner' };
@@ -254,8 +254,8 @@ export class BuiltViewTable {
 	}
 }
 
-function placeRow(place: RecordPlace): string {
-	return 'bit' in place ? `[${place.word}, ${place.bit}]` : `[${place.word}, ${place.built}, ${place.width}, ${place.forms}, ${place.run ?? 0}]`;
+function placeRow(place: RecordPlace, storageKey: string): string {
+	return 'bit' in place ? `[${place.word}, ${place.bit}]` : `[${place.word}, ${place.built}, ${place.width}, ${place.forms}, ${place.run ?? 0}, ${JSON.stringify(storageKey)}]`;
 }
 
 function viewKindId(node: ViewKind): number {

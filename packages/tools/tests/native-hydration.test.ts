@@ -34,7 +34,7 @@ it('parses to records on a fresh engine each pass, transfers no node data, and d
 		},
 		read,
 		parseRecords,
-		readRenderAt: (_engine: object, node: number, leading: boolean, trailing: boolean) => render(node, leading, trailing)
+		arenaRenderAt: (_engine: object, node: number, leading: boolean, trailing: boolean) => render(node, leading, trailing)
 	} as unknown as Parameters<typeof sampleNativeHydration>[0];
 	const entries = ['ok', 'leaf', 'refused'].map((source) => ({ name: source, source })) as Parameters<
 		typeof sampleNativeHydration
@@ -65,7 +65,7 @@ it('parses to records on a fresh engine each pass, transfers no node data, and d
 	const { parseRecords: _absent, ...older } = backend as unknown as Record<string, unknown>;
 	await expect(
 		sampleNativeHydration(older as unknown as typeof backend, entries, 0, 1, async () => {})
-	).rejects.toThrow('native workflow needs an addon exposing parseRecords and readRenderAt');
+	).rejects.toThrow('native workflow needs an addon exposing parseRecords and arenaRenderAt');
 	expect(dispose).toHaveBeenCalledTimes(7);
 });
 

@@ -93,7 +93,7 @@ export declare class SittirEngine {
   parse(source: string, options?: NativeParseOptions | undefined | null): string
   /**
    * Release the engine: it frees its built arena's chunks and
-   * detaches every buffer over them (`builtWords`, `builtBytes`),
+   * detaches every buffer over them (`arenaWords`, `arenaBytes`),
    * so a record they hold no longer renders as a trivia entry. The
    * trees it parsed stay in the addon's table, since they belong to
    * whoever still names them.
@@ -108,59 +108,116 @@ export declare class SittirEngine {
 export declare const ARENA_CHUNK_SHIFT: number
 
 /**
- * r" Whether the records a read of `source` leaves answer its nodes
- * r" as the tree a parse of it gives does (`Engine::backer_parity`):
- * r" `{ nodes, differing, first? }`, `first` an index in the tree. The read's records stay in the engine's arena. A
- * r" diagnostic. Refuses an engine in use or disposed, and a
- * r" read the model refuses.
- */
-export declare function backerParity(engine: object, source: string): BackerParityRead
-
-/**
  * r" Takes `more` counts more of the built entry at `address`,
  * r" whose count saturated. Refuses an address no entry starts at
  * r" and a count that has not saturated.
  */
-export declare function builtBump(engine: object, address: number, more: number): void
+export declare function arenaBump(engine: object, address: number, more: number): void
 
 /**
  * r" The chunk of the built arena's strings that builders append
  * r" text to, with at least `least` bytes past those written into
  * r" it: the open one while it has the room, else a new one
- * r" native sizes. Answered as `builtWords` answers a chunk of
+ * r" native sizes. Answered as `arenaWords` answers a chunk of
  * r" words, its `data` a `Uint8Array`; its meta holds the cell
  * r" count, then the bytes written, where the next entry goes.
  */
-export declare function builtBytes(engine: object, least: number): { chunk: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
+export declare function arenaBytes(engine: object, least: number): { chunk: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
 
 /**
- * r" The entries a write gave `side` (`leading`, `trailing` or
- * r" `inner`) of the built leaf at the site `holder`, `word`,
- * r" `item`, or `null` when no write did. Refuses holder 0 and
- * r" any other side.
+ * r" `descendants` for a node a read left records of in the built
+ * r" arena: `from` names it past the call (JSON, see
+ * r" `query::NamedAddress`), and the batch names each node it
+ * r" finds and its start the same way (`query::NamedBatch`), as
+ * r" JSON `{ items, resume, origin }`. Refuses an engine already
+ * r" disposed, a name no read's record holds, and a plan whose
+ * r" pattern the native matcher cannot compile.
  */
-export declare function builtLeafSide(engine: object, holder: number, word: number, item: number, side: string): import('@sittir/types').WireNode[] | null
+export declare function arenaDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null, depth?: number | undefined | null): string
+
+/** r" `isEmpty` for the node a read left that the key `node` names. */
+export declare function arenaIsEmpty(engine: object, node: number): boolean
 
 /**
  * r" The bytes the built arena's chunks take, and of them the
  * r" bytes their counts take: `{ chunks, counts }`. A diagnostic.
  */
-export declare function builtMemory(engine: object): { chunks: number; counts: number; live: number }
+export declare function arenaMemory(engine: object): { chunks: number; counts: number; live: number }
 
 /**
- * r" The entries a write gave `side` (`leading`, `trailing` or
- * r" `inner`) of the built record at `address`, or `null` when
- * r" no write did. Refuses address 0 and any other side.
+ * r" `planHolds` for nodes a read left records of in the built
+ * r" arena: `addresses` (a JSON array of `query::NamedAddress`,
+ * r" all of one source) names each past the call. Refuses an
+ * r" engine already disposed, a name no read's record holds, and
+ * r" a plan whose pattern the native matcher cannot compile.
  */
-export declare function builtTriviaSide(engine: object, address: number, side: string): import('@sittir/types').WireNode[] | null
+export declare function arenaPlanHolds(engine: object, addresses: string, plan: string): Array<boolean>
 
 /**
- * r" The sides writes gave each unit the record at `address` in
- * r" the arena this engine built holds: `{ slot, item, leading?,
- * r" trailing?, inner? }`. Refuses an arena this engine no
- * r" longer holds and an address naming no record in it.
+ * r" Releases each entry `batch` names, as pairs of its address,
+ * r" a builder's or a read's, and its form: a record (`held` 0), a
+ * r" run (1), a side record (2) or a leaf entry (3), with
+ * r" `HELD_DROPPED` set beside it when the caller already dropped
+ * r" the entry's count to zero. Any other entry gives back one
+ * r" count. An entry whose count reaches zero releases what it
+ * r" holds, and a chunk left holding nothing live is freed and its
+ * r" buffers detached. Refuses a batch of an odd length and an
+ * r" unknown form before releasing any entry; otherwise releases
+ * r" every entry and refuses with the first of a count below zero,
+ * r" an address no entry starts at, and an engine already disposed.
  */
-export declare function builtUnitSides(engine: object, address: number): import('@sittir/types').UnitSidesWire[]
+export declare function arenaRelease(engine: object, batch: Float64Array): void
+
+/**
+ * r" The record at `address` of the built arena `owner` holds, a
+ * r" built one or one a read left, rendered as a render root whose
+ * r" `leading` and `trailing` edges have no neighbour, from the
+ * r" arena alone (`Engine::render_at`), with the sides `owner`
+ * r" holds: the engine that built the arena, which its records'
+ * r" side writes went to. Its options are `options` over this
+ * r" engine's. Its line endings
+ * r" are spelled. Refuses an address naming no record its words
+ * r" admit, a `source` no read wrote, and a record whose render
+ * r" refuses.
+ */
+export declare function arenaRender(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options?: object | undefined | null): string
+
+/**
+ * r" `renderAt` for the node a read left in the built arena that
+ * r" the key `node` names: rendered as a render root whose
+ * r" `leading` and `trailing` edges have no neighbour, under
+ * r" `options` over the engine's, from the arena alone; `templates` as `renderAt`.
+ * r" Refuses an engine already disposed, a number that is no key,
+ * r" a name no read's record holds, and a node whose render
+ * r" refuses.
+ */
+export declare function arenaRenderAt(engine: object, node: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null): string
+
+/**
+ * r" `arena_render`'s text written to `path` (`save_rendered`),
+ * r" answering whether it wrote.
+ */
+export declare function arenaRenderToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
+
+/** r" `slotLayouts` for the node a read left that the key `node` names. */
+export declare function arenaSlotLayouts(engine: object, node: number): import('@sittir/types').SlotLayoutWire[]
+
+/** r" `slotSeparator` for the node a read left that the key `node` names. */
+export declare function arenaSlotSeparator(engine: object, node: number): import('../src/types.ts').TSKindId | null
+
+/**
+ * r" `snapshotLayouts` for the node a read left that the key
+ * r" `node` names, as `[key, layout]` pairs in preorder, each
+ * r" node a record or a slot names by its key (`NodeId::key`). Refuses as
+ * r" `with_read_node` and as `snapshotLayouts`.
+ */
+export declare function arenaSnapshotLayouts(engine: object, node: number, holderByte?: number | undefined | null): [number, object][]
+
+/**
+ * r" `storedLayout` for the records of the source of the node a read
+ * r" left that the key `node` names: `{ slots }`. A diagnostic.
+ */
+export declare function arenaStoredLayout(engine: object, node: number): { slots: number }
 
 /**
  * r" A new chunk of `length` words of the built arena this
@@ -175,7 +232,16 @@ export declare function builtUnitSides(engine: object, address: number): import(
  * r" chunk, an engine already disposed, and a runtime that does
  * r" not allow external array buffers.
  */
-export declare function builtWords(engine: object, length: number): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
+export declare function arenaWords(engine: object, length: number): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
+
+/**
+ * r" Whether the records a read of `source` leaves answer its nodes
+ * r" as the tree a parse of it gives does (`Engine::backer_parity`):
+ * r" `{ nodes, differing, first? }`, `first` an index in the tree. The read's records stay in the engine's arena. A
+ * r" diagnostic. Refuses an engine in use or disposed, and a
+ * r" read the model refuses.
+ */
+export declare function backerParity(engine: object, source: string): BackerParityRead
 
 /**
  * r" The chunk-0 offset a built blank arm's cell names
@@ -206,14 +272,6 @@ export declare const CELL_TAG_UNIT: number
 
 /** A child's position under its parent as JavaScript holds it: a whole number. */
 export type ChildPosition = number
-
-/**
- * r" Writes the sides of every unit and leaf site of the built
- * r" record at `from` at the same site of the record at `to`,
- * r" except a site at a word `skip` names. Refuses address 0
- * r" as either record.
- */
-export declare function copyBuiltSites(engine: object, from: number, to: number, skip: Array<number>): void
 
 /**
  * r" The flag of a built entry's count byte the handle its
@@ -247,14 +305,6 @@ export declare function descendants(from: string, kinds: Array<import('../src/ty
  * way to know whether it already was.
  */
 export declare function disposeTree(treeId: number): void
-
-/**
- * Whether a write replaced a side of a node under the node at
- * `index` of the live tree `treeId`, its own `inner` included, and
- * its own leading and trailing too when `ownSides` is set. Refuses
- * a tree that is not live and an index naming no node of it.
- */
-export declare function editedWithin(treeId: TreeId, index: NodeIndex, ownSides: boolean): boolean
 
 export interface EngineOptions {
   /**
@@ -294,10 +344,19 @@ export declare function externalBuffers(): void
 export declare function framedSpan(treeId: TreeId, index: NodeIndex): { start: number; end: number }
 
 /**
- * r" The tags `releaseBuilt` reads (`count::held`): a record, a
- * r" run, a side record, a leaf entry.
+ * r" Set beside a tag in a release batch: the caller already
+ * r" dropped the entry's count to zero (`arenaRelease`).
+ */
+export declare const HELD_DROPPED: number
+
+/**
+ * r" The tags `arenaRelease` reads (`count::held`): a record, a
+ * r" run, a side record, a leaf entry, a read's list of replaced
+ * r" ranges.
  */
 export declare const HELD_RECORD: number
+
+export declare const HELD_REPLACED: number
 
 export declare const HELD_RUN: number
 
@@ -317,6 +376,36 @@ export declare function isEmpty(treeId: TreeId, index: NodeIndex): boolean
  * r" in the built arena (`EngineGrammar::KIND_BITS`).
  */
 export declare const KIND_BITS: number
+
+/**
+ * r" The layout codes a record header holds above its flags
+ * r" (`arena::cell::HeaderLayout`): the bits each takes, and how
+ * r" many its leading side and its trailing side hold.
+ */
+export declare const LAYOUT_CODE_BITS: number
+
+export declare const LAYOUT_GAP_BLANKLINE: number
+
+export declare const LAYOUT_GAP_DOUBLE_BLANKLINE: number
+
+export declare const LAYOUT_GAP_NEWLINE: number
+
+/**
+ * r" The kind id the grammar gives the gap each layout code names
+ * r" (`WhitespaceTable::gap_kind`), `LAYOUT_GAP_NONE` for a gap it
+ * r" has no member for (`napi_engine::gap_kind_word`).
+ */
+export declare const LAYOUT_GAP_NONE: number
+
+export declare const LAYOUT_GAP_SPACE: number
+
+export declare const LAYOUT_GAP_TAB: number
+
+export declare const LAYOUT_GAP_TIGHT: number
+
+export declare const LAYOUT_LEADING_CODES: number
+
+export declare const LAYOUT_TRAILING_CODES: number
 
 /**
  * The work the live tree `treeId`'s layout reads have done so far
@@ -400,105 +489,30 @@ export declare function planHolds(addresses: string, plan: string): Array<boolea
 export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | undefined | null): import('@sittir/types').WireNode
 
 /**
- * r" `descendants` for a node a read left records of in the built
- * r" arena: `from` names it past the call (JSON, see
- * r" `query::NamedAddress`), and the batch names each node it
- * r" finds and its start the same way (`query::NamedBatch`), as
- * r" JSON `{ items, resume, origin }`. Refuses an engine already
- * r" disposed, a name no read's record holds, and a plan whose
- * r" pattern the native matcher cannot compile.
- */
-export declare function readDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null, depth?: number | undefined | null): string
-
-/** r" `editedWithin` for the node a read left that the key `node` names. */
-export declare function readEditedWithin(engine: object, node: number, ownSides: boolean): boolean
-
-/** r" `isEmpty` for the node a read left that the key `node` names. */
-export declare function readIsEmpty(engine: object, node: number): boolean
-
-/**
- * r" `planHolds` for nodes a read left records of in the built
- * r" arena: `addresses` (a JSON array of `query::NamedAddress`,
- * r" all of one source) names each past the call. Refuses an
- * r" engine already disposed, a name no read's record holds, and
- * r" a plan whose pattern the native matcher cannot compile.
- */
-export declare function readPlanHolds(engine: object, addresses: string, plan: string): Array<boolean>
-
-/**
- * r" `renderAt` for the node a read left in the built arena that
- * r" the key `node` names: rendered as a render root whose
- * r" `leading` and `trailing` edges have no neighbour, under
- * r" `options` over the engine's, from the arena alone; `templates` as `renderAt`.
+ * r" The bytes of the unit the key `node` names, a site of a
+ * r" record a read left, in that read's source, as `{ start, end }`.
  * r" Refuses an engine already disposed, a number that is no key,
- * r" a name no read's record holds, and a node whose render
- * r" refuses.
+ * r" a name whose record names no source, and a site the source's
+ * r" parse finds no unit at.
  */
-export declare function readRenderAt(engine: object, node: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null): string
+export declare function readUnitSpan(engine: object, node: number): import('@sittir/types').ByteSpan
 
 /**
- * r" `{ leading, trailing, inner }`: `triviaSide` of each side for
- * r" the node a read left that the key `node` names, all from one
- * r" tree over its source's records.
+ * r" Chunk `chunk` of the built arena, which a read wrote into, with
+ * r" no copy: for a chunk of its records, `data`, a `Uint32Array`
+ * r" over every word of it; for a chunk of its sources, `bytes`, a
+ * r" `Uint8Array` over every byte of it; and `meta`, a `Uint8Array`
+ * r" over its meta, as `arenaWords` answers a chunk. Null for a
+ * r" chunk no read wrote. A chunk's memory never moves while the
+ * r" chunk lives, so a view taken once stays good and shows every
+ * r" later write: the entries a later read appends past an earlier
+ * r" one's in the open chunk they share, and a word written in
+ * r" place, such as a read's list of replaced ranges. A reader
+ * r" keeps no copy of such a word. Freeing the chunk, or disposing
+ * r" the engine, detaches both. Refuses an engine already disposed
+ * r" and a runtime that does not allow external array buffers.
  */
-export declare function readSides(engine: object, node: number): { leading: import('@sittir/types').WireNode[]; trailing: import('@sittir/types').WireNode[]; inner: import('@sittir/types').WireNode[] }
-
-/** r" `slotLayouts` for the node a read left that the key `node` names. */
-export declare function readSlotLayouts(engine: object, node: number): import('@sittir/types').SlotLayoutWire[]
-
-/** r" `slotSeparator` for the node a read left that the key `node` names. */
-export declare function readSlotSeparator(engine: object, node: number): import('../src/types.ts').TSKindId | null
-
-/**
- * r" `snapshotLayouts` for the node a read left that the key
- * r" `node` names, as `[key, layout]` pairs in preorder, each
- * r" node a record or a slot names by its key (`NodeId::key`). Refuses as
- * r" `with_read_node` and as `snapshotLayouts`.
- */
-export declare function readSnapshotLayouts(engine: object, node: number, holderByte?: number | undefined | null): [number, object][]
-
-/**
- * r" The address of the source entry each node a read left that
- * r" the keys `nodes` name was read from, in order. Refuses an
- * r" engine already disposed and a number that is no key.
- */
-export declare function readSources(engine: object, nodes: Array<number>): Array<number>
-
-/**
- * r" `storedLayout` for the records of the source of the node a read
- * r" left that the key `node` names: `{ slots }`. A diagnostic.
- */
-export declare function readStoredLayout(engine: object, node: number): { slots: number }
-
-/**
- * r" The text bytes `start` to `end` cover in the source the
- * r" record at `node` of the built arena was read from: one string
- * r" of that span's characters, so the source itself never
- * r" crosses. Refuses a record no read wrote, an engine already
- * r" disposed, and a span that is not one of the source's.
- */
-export declare function readText(engine: object, node: number, start: number, end: number): string
-
-/**
- * r" `triviaSide` for the node a read left that the key `node`
- * r" names. Refuses as `with_read_node`, and any other side.
- */
-export declare function readTriviaSide(engine: object, node: number, side: string): import('@sittir/types').WireNode[]
-
-/** r" `unitSides` for the node a read left that the key `node` names. */
-export declare function readUnitSides(engine: object, node: number): import('@sittir/types').UnitSidesWire[]
-
-/**
- * r" Chunk `chunk` of the built arena, which a read wrote its
- * r" records into: `data`, a `Uint32Array` over its native
- * r" memory, every word of it, and `meta`, a `Uint8Array` over its
- * r" meta, its counts included, as `builtWords` answers a chunk,
- * r" with no copy; null for a chunk no read wrote. Freeing the
- * r" chunk, or disposing the engine, detaches both. Refuses an
- * r" engine already disposed and a runtime that does not allow
- * r" external array buffers.
- */
-export declare function readWords(engine: object, chunk: number): { data: Uint32Array; meta: Uint8Array } | null
+export declare function readWords(engine: object, chunk: number): { data: Uint32Array; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | null
 
 /**
  * r" The bits a record header's flags take above its kind field;
@@ -514,18 +528,6 @@ export declare const RECORD_FLAG_LINK: number
  * r" least an embedded record takes.
  */
 export declare const RECORD_HEADER_WORDS: number
-
-/**
- * r" Releases a count of the entry at `address`, a builder's or a
- * r" read's, a record (`held` 0), a run (1), a side record (2) or
- * r" a leaf entry (3): with `owned`, the count the handle naming
- * r" it holds, a builder's or a parse's root's, a no-op when it
- * r" holds none. An entry whose count reaches zero releases what
- * r" it holds, and a chunk left holding nothing live is freed and
- * r" its buffers detached. Refuses a count below zero, an address
- * r" no entry starts at, and an engine already disposed.
- */
-export declare function releaseBuilt(engine: object, address: number, held: number, owned: boolean): void
 
 /**
  * Render a typed node object (napi-native, numeric `$type`).
@@ -548,50 +550,25 @@ export declare function render(engine: object, node: import('@sittir/types').Wir
 export declare function renderAt(engine: object, treeId: number, index: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null): string
 
 /**
- * r" The record at `address` of the built arena `owner` holds, a
- * r" built one or one a read left, rendered as a render root whose
- * r" `leading` and `trailing` edges have no neighbour, from the
- * r" arena alone (`Engine::render_at`), with the sides `owner`
- * r" holds: the engine that built the arena, which its records'
- * r" side writes went to. Its options are `options` over this
- * r" engine's. Its line endings
- * r" are spelled. Refuses an address naming no record its words
- * r" admit, a `source` no read wrote, and a record whose render
- * r" refuses.
- */
-export declare function renderBuilt(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options?: object | undefined | null): string
-
-/**
  * r" The lone built leaf of `kind` whose leaf entry the built
  * r" arena `owner` holds at `entry`, rendered as a render root whose
  * r" `leading` and `trailing` edges have no neighbour, under
  * r" `options` over this engine's, with `sides`, the sides the
- * r" leaf holds (`{ leading?, trailing?, inner? }`): a root has
- * r" no site in the store. Refuses a kind no node of the grammar
- * r" is written as, an entry of another kind or outside the
- * r" arena's strings, and a leaf whose render refuses.
+ * r" leaf holds (`{ leading?, trailing?, inner? }`), each the cells
+ * r" its entries are kept as in `owner`'s arena, whose counts the
+ * r" caller holds through the call: a root has no site in the
+ * r" store. Refuses a kind no node of the grammar is written as,
+ * r" an entry of another kind or outside the arena's strings, a
+ * r" side by any other name, a cell that is no side's entry, and a
+ * r" leaf whose render refuses.
  */
-export declare function renderBuiltLeaf(engine: object, owner: object, kind: number, entry: number, sides: object | undefined | null, leading: boolean, trailing: boolean, options?: object | undefined | null): string
+export declare function renderBuiltLeaf(engine: object, owner: object, kind: number, entry: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, options?: object | undefined | null): string
 
 /**
  * r" `render_built_leaf`'s text written to `path`
  * r" (`save_rendered`), answering whether it wrote.
  */
-export declare function renderBuiltLeafToFile(engine: object, owner: object, kind: number, entry: number, sides: object | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
-
-/**
- * r" `{ text, sides }`: `renderBuilt`'s text, and for a record a
- * r" read left what `readSides` answers for it, read from the
- * r" tree the render made over its source; `sides` is absent for
- * r" a built record. Refuses as `renderBuilt` does.
- */
-export declare function renderBuiltSides(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options?: object | undefined | null): { text: string; sides?: { leading: import('@sittir/types').WireNode[]; trailing: import('@sittir/types').WireNode[]; inner: import('@sittir/types').WireNode[] } }
-
-/**
- * r" `render_built`'s text written to `path` (`save_rendered`),
- * r" answering whether it wrote.
- */
-export declare function renderBuiltToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
+export declare function renderBuiltLeafToFile(engine: object, owner: object, kind: number, entry: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
 
 /**
  * `render`'s text written to `path` (`save_rendered`), answering
@@ -614,17 +591,65 @@ export declare const SIDE_FIELD_DELIMITER: number
 
 export declare const SIDE_FIELD_EDGES: number
 
+export declare const SIDE_FIELD_INNER: number
+
+export declare const SIDE_FIELD_LEADING: number
+
+/**
+ * r" A side record of rows' fields, each one's mask bit, and the
+ * r" words a site takes in its table (`arena::side::RowFields`).
+ */
+export declare const SIDE_FIELD_NEXT: number
+
+/**
+ * r" A read's own side record's list of replaced ranges: its mask
+ * r" bit, the words of one entry, and its key word's layout
+ * r" (`arena::side::Replaced`).
+ */
+export declare const SIDE_FIELD_REPLACED: number
+
 export declare const SIDE_FIELD_SEPARATOR_KIND: number
 
 export declare const SIDE_FIELD_SIDES: number
 
+export declare const SIDE_FIELD_SITES: number
+
+export declare const SIDE_FIELD_SOURCE: number
+
 export declare const SIDE_FIELD_SPAN: number
+
+export declare const SIDE_FIELD_TRAILING: number
+
+export declare const SIDE_INNER: number
+
+/**
+ * r" The code a key word holds each side as
+ * r" (`TriviaSide::code`), and the bits a site's key gives its
+ * r" side, below its item (`RowFields::SIDE_BITS`).
+ */
+export declare const SIDE_LEADING: number
+
+export declare const SIDE_REPLACED_SIDE_BITS: number
+
+export declare const SIDE_REPLACED_SITE_SHIFT: number
+
+export declare const SIDE_REPLACED_SLOT: number
+
+export declare const SIDE_SITE_SIDE_BITS: number
+
+export declare const SIDE_TRAILING: number
 
 export declare const SIDE_WORDS_AT: number
 
 export declare const SIDE_WORDS_EDGES: number
 
+export declare const SIDE_WORDS_REPLACED: number
+
 export declare const SIDE_WORDS_SIDES: number
+
+export declare const SIDE_WORDS_SITE: number
+
+export declare const SIDE_WORDS_SOURCE: number
 
 export declare const SIDE_WORDS_SPAN: number
 
@@ -656,6 +681,14 @@ export declare function slotSeparator(treeId: TreeId, index: NodeIndex): import(
  * and a `holderByte` after the first byte the snapshot measures.
  */
 export declare function snapshotLayouts(treeId: TreeId, index: NodeIndex, holderByte?: number | undefined | null): [number, object][]
+
+/**
+ * r" A source entry's head bytes, and where in it the address of
+ * r" the read's own side record starts (`arena::source`).
+ */
+export declare const SOURCE_HEAD_BYTES: number
+
+export declare const SOURCE_SIDE_BYTE: number
 
 /**
  * How much of its layout the live tree `treeId` stores apart from
@@ -702,43 +735,6 @@ export declare function triviaSide(treeId: TreeId, index: NodeIndex, side: strin
 export declare function unitSides(treeId: TreeId, index: NodeIndex): import('@sittir/types').UnitSidesWire[]
 
 /**
- * r" Replace `side` of the built leaf at each site `sites` names,
- * r" `[holder, word, item]` after another, with `entries`, which
- * r" `renderBuilt` then writes; a built record among them
- * r" renders as `writeTriviaSide` says. Refuses a list whose
- * r" length is not a multiple of three, holder 0 and any other
- * r" side, before writing any site.
- */
-export declare function writeBuiltLeafSide(engine: object, sites: number[], side: string, entries: import('@sittir/types').WireNode[]): void
-
-/**
- * r" Replace `side` of the built record at `address` with
- * r" `entries`, which `renderBuilt` then writes; a built record
- * r" among them renders as `writeTriviaSide` says. Refuses as
- * r" `builtTriviaSide` does.
- */
-export declare function writeBuiltTriviaSide(engine: object, address: number, side: string, entries: import('@sittir/types').WireNode[]): void
-
-/**
- * r" The units the record at `address` in the arena this engine
- * r" built holds have the sides `units` gives (`{ slot, item,
- * r" leading?, trailing?, inner? }`), in place of every unit
- * r" side it had; `renderBuilt` then writes them, and a built
- * r" record among them renders as `writeTriviaSide` says.
- * r" Refuses as `builtUnitSides` does, and a slot the record's
- * r" kind has no cell for.
- */
-export declare function writeBuiltUnitSides(engine: object, address: number, units: import('@sittir/types').UnitSidesWire[]): void
-
-/**
- * r" Replaces `side` of the node a read left that the key `node`
- * r" names with `entries`, which its render then writes. Refuses
- * r" an engine already disposed, a number that is no key, a name
- * r" whose record names no source, and any other side.
- */
-export declare function writeReadTriviaSide(engine: object, node: number, side: string, entries: import('@sittir/types').WireNode[]): void
-
-/**
  * `text`, which a render interceptor produced in JavaScript,
  * written to `path` as a render's file sibling writes its text
  * (`save_rendered`), answering whether it wrote.
@@ -752,3 +748,12 @@ export declare function writeText(path: string, text: string, create: boolean): 
  * wherever the side renders. Refuses as `triviaSide` does.
  */
 export declare function writeTriviaSide(treeId: number, index: number, side: string, entries: import('@sittir/types').WireNode[]): void
+
+/**
+ * Replace each side `units` gives (`{ slot, item, leading?,
+ * trailing?, inner? }`) of a unit child of the node at `index` of
+ * the live tree `treeId`, as `writeTriviaSide` replaces a node's
+ * side; the unit sides `units` does not give stay. Refuses as
+ * `writeTriviaSide` does, and a unit no child of the node is.
+ */
+export declare function writeUnitSides(treeId: number, index: number, units: import('@sittir/types').UnitSidesWire[]): void

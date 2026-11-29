@@ -33,7 +33,7 @@ import {
 	heldItems,
 	ownerView,
 	listOption,
-	refuseReadStub,
+	refuseParsedStub,
 	hydrateStored,
 	seatWith,
 	groupField,
@@ -1711,7 +1711,7 @@ export function buildEnumVariantList(...args: unknown[]) {
 function _buildEnumVariantList(value?: Admit<T.EnumVariantListElements>): T.EnumVariantList.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_variant_list', { elements: _elements });
 	const node = {
@@ -1973,7 +1973,7 @@ export function buildFieldDeclarationList(...args: unknown[]) {
 function _buildFieldDeclarationList(value?: Admit<T.FieldDeclarationListElements>): T.FieldDeclarationList.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_list', { elements: _elements });
 	const node = {
@@ -2227,7 +2227,7 @@ function _buildOrderedFieldDeclarationList(
 ): T.OrderedFieldDeclarationList.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'ordered_field_declaration_list', { elements: _elements });
 	const node = {
@@ -3542,7 +3542,7 @@ export function buildWhereClause(...args: unknown[]) {
 function _buildWhereClause(value?: Admit<T.WherePredicates>): T.WhereClause.Bound {
 	const _where_predicates = hydrateStored(value);
 	const listView = ownerView(_where_predicates, '_item');
-	if (listView.length === undefined) refuseReadStub('_where_predicates');
+	if (listView.length === undefined) refuseParsedStub('_where_predicates');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'where_clause', { wherePredicates: _where_predicates });
 	const node = {
@@ -4405,7 +4405,7 @@ export function buildTypeParameters(...args: unknown[]) {
 function _buildTypeParameters(value: Admit<T.TypeParametersElements>): T.TypeParameters.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameters', { elements: _elements });
 	const node = {
@@ -5128,7 +5128,7 @@ export function buildUseList(...args: unknown[]) {
 function _buildUseList(value?: Admit<T.UseClauses>): T.UseList.Bound {
 	const _use_clauses = hydrateStored(value);
 	const listView = ownerView(_use_clauses, '_item');
-	if (listView.length === undefined) refuseReadStub('_use_clauses');
+	if (listView.length === undefined) refuseParsedStub('_use_clauses');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_list', { useClauses: _use_clauses });
 	const node = {
@@ -5987,7 +5987,7 @@ export function buildForLifetimes(...args: unknown[]) {
 function _buildForLifetimes(value: Admit<T.Lifetimes>): T.ForLifetimes.Bound {
 	const _lifetimes = hydrateStored(value);
 	const listView = ownerView(_lifetimes, '_item');
-	if (listView.length === undefined) refuseReadStub('_lifetimes');
+	if (listView.length === undefined) refuseParsedStub('_lifetimes');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'for_lifetimes', { lifetimes: _lifetimes });
 	const node = {
@@ -6081,177 +6081,6 @@ function buildForLifetimes$with$lifetimes(this: Received<Held>, ...args: unknown
 	return buildForLifetimes$with(receiverOf(this, '$with.lifetimes'), 'lifetimes', args);
 }
 
-export function buildFunctionType<
-	ForLifetimesSlot extends T.FunctionType.Config['forLifetimes'],
-	ContentSlot extends T.FunctionType.Config['content'],
-	ParametersSlot extends T.FunctionType.Config['parameters'],
-	ReturnTypeSlot extends T.FunctionType.Config['returnType']
->(
-	config: RefusingConfig<
-		T.FunctionType.Config,
-		{ forLifetimes: ForLifetimesSlot; content: ContentSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot }
-	>
-): T.FunctionType.Bound;
-export function buildFunctionType(config: T.FunctionType.Config): T.FunctionType.Bound {
-	currentHandle()?.admit?.(TSKindId.FunctionType, [config]);
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.ForLifetimes
-	);
-	const _content = config.content;
-	const _parameters = orDefault(
-		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
-		() => buildParameters()
-	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionType['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionType['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'function_type', {
-			forLifetimes: _for_lifetimes,
-			content: _content,
-			parameters: _parameters,
-			returnType: _return_type
-		});
-	const node = {
-		$type: TSKindId.FunctionType as const,
-		_for_lifetimes,
-		_content,
-		_parameters,
-		_return_type,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		forLifetimes: () =>
-			hoistRead(hydrateStoredSlot(node, '_for_lifetimes'), [listElementsHop('lifetimes', 'items')], true),
-		content: () => hydrateStoredSlot(node, '_content'),
-		parameters: () =>
-			hoistRead(hydrateStoredSlot(node, '_parameters'), [storedHop('elements', '_elements', false)], true),
-		returnType: () => hydrateStoredSlot(node, '_return_type'),
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		forLifetimes: buildFunctionType$with$forLifetimes,
-		content: buildFunctionType$with$content,
-		parameters: buildFunctionType$with$parameters,
-		returnType: buildFunctionType$with$returnType,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FunctionType.Bound;
-}
-
-function buildFunctionType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.FunctionType.Config;
-	switch (setter) {
-		case 'forLifetimes':
-			return hoistedWith(
-				node,
-				'forLifetimes',
-				'_for_lifetimes',
-				'lifetimes',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.ForLifetimes as const, optional: true, make: buildForLifetimes },
-								(value?: Admit<NonNullable<T.FunctionType.Config>['forLifetimes']>) =>
-									buildFunctionType({ ...config, forLifetimes: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
-				],
-				TSKindId.ForLifetimes
-			);
-		case 'content':
-			return applySetter(args, (value: Admit<T.FunctionTypeTraitForm | T.FunctionTypeFnForm>) =>
-				rebuilt(node, handle, () => buildFunctionType({ ...config, content: value }))
-			);
-		case 'parameters':
-			return hoistedWith(
-				node,
-				'parameters',
-				'_parameters',
-				'elements',
-				false,
-				{
-					kind: TSKindId.ParametersElements as const,
-					optional: false,
-					make: buildParametersElements,
-					element: {
-						keys: ['attributeItem', 'content'],
-						make: buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
-					},
-					forms: [TSKindId.ParametersElementsReceiver]
-				},
-				handle,
-				args,
-				(args) =>
-					args.length === 0
-						? applySetter(args, (value: Admit<NonNullable<T.FunctionType.Config>['parameters']>) =>
-								rebuilt(node, handle, () => buildFunctionType({ ...config, parameters: value }))
-							)
-						: applySetter(args, (list: never) =>
-								rebuilt(node, handle, () =>
-									((value: Admit<NonNullable<T.FunctionType.Config>['parameters']>) =>
-										buildFunctionType({ ...config, parameters: value }))(
-										(list === undefined ? undefined : buildParameters(list)) as never
-									)
-								)
-							),
-				(value) =>
-					applySetter([value], (value: Admit<NonNullable<T.FunctionType.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildFunctionType({ ...config, parameters: value }))
-					),
-				undefined,
-				TSKindId.Parameters
-			);
-		case 'returnType':
-			return applySetter(args, (value?: Admit<NonNullable<T.FunctionType.Config>['returnType']>) =>
-				rebuilt(node, handle, () => buildFunctionType({ ...config, returnType: value }))
-			);
-	}
-	throw new Error(`function_type has no $with.${setter}`);
-}
-function buildFunctionType$with$forLifetimes(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildFunctionType$with(receiverOf(this, '$with.forLifetimes'), 'forLifetimes', args);
-}
-function buildFunctionType$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildFunctionType$with(receiverOf(this, '$with.content'), 'content', args);
-}
-function buildFunctionType$with$parameters(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildFunctionType$with(receiverOf(this, '$with.parameters'), 'parameters', args);
-}
-function buildFunctionType$with$returnType(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildFunctionType$with(receiverOf(this, '$with.returnType'), 'returnType', args);
-}
-
 export function buildTupleType<V extends Admit<T.Types>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTupleType>;
@@ -6289,7 +6118,7 @@ export function buildTupleType(...args: unknown[]) {
 function _buildTupleType(value: Admit<T.Types>): T.TupleType.Bound {
 	const _types = hydrateStored(value);
 	const listView = ownerView(_types, '_item');
-	if (listView.length === undefined) refuseReadStub('_types');
+	if (listView.length === undefined) refuseParsedStub('_types');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type', { types: _types });
 	const node = {
@@ -6798,7 +6627,7 @@ export function buildUseBounds(...args: unknown[]) {
 function _buildUseBounds(value?: Admit<T.UseBoundsElements>): T.UseBounds.Bound {
 	const _bounds = hydrateStored(value);
 	const listView = ownerView(_bounds, '_item');
-	if (listView.length === undefined) refuseReadStub('_bounds');
+	if (listView.length === undefined) refuseParsedStub('_bounds');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_bounds', { bounds: _bounds });
 	const node = {
@@ -6940,7 +6769,7 @@ export function buildTypeArguments(...args: unknown[]) {
 function _buildTypeArguments(value: Admit<T.TypeArgumentsElements>): T.TypeArguments.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_arguments', { elements: _elements });
 	const node = {
@@ -8332,7 +8161,7 @@ export function buildArguments(...args: unknown[]) {
 function _buildArguments(value?: Admit<T.ArgumentsElements>): T.Arguments.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'arguments', { elements: _elements });
 	const node = {
@@ -8518,7 +8347,7 @@ export function buildTupleExpression(...args: unknown[]) {
 function _buildTupleExpression(value: Admit<T.TupleExpressionElements>): T.TupleExpression.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression', { elements: _elements });
 	const node = {
@@ -8766,7 +8595,7 @@ export function buildFieldInitializerList(...args: unknown[]) {
 function _buildFieldInitializerList(value?: Admit<T.FieldInitializerListElements>): T.FieldInitializerList.Bound {
 	const _initializers = hydrateStored(value);
 	const listView = ownerView(_initializers, '_item');
-	if (listView.length === undefined) refuseReadStub('_initializers');
+	if (listView.length === undefined) refuseParsedStub('_initializers');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_initializer_list', { initializers: _initializers });
 	const node = {
@@ -10871,7 +10700,7 @@ export function buildTuplePattern(...args: unknown[]) {
 function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePattern.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern', { elements: _elements });
 	const node = {
@@ -11006,7 +10835,7 @@ export function buildSlicePattern(...args: unknown[]) {
 function _buildSlicePattern(value?: Admit<T.Patterns>): T.SlicePattern.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'slice_pattern', { elements: _elements });
 	const node = {
@@ -16778,22 +16607,59 @@ function buildVisibilityModifierPub$with$visibilityModifierPubScope(this: Receiv
 }
 
 export function buildFunctionTypeTraitForm<
-	V extends Admit<(T.TypeIdentifier | T.ScopedTypeIdentifier) | T.TypeIdentifier.Types>
->(value: V & RefuseUndeclared<V>): T.FunctionTypeTraitForm.Bound;
-export function buildFunctionTypeTraitForm(
-	value: Admit<(T.TypeIdentifier | T.ScopedTypeIdentifier) | T.TypeIdentifier.Types>
-): T.FunctionTypeTraitForm.Bound {
-	const _trait = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_trait']>>(value, [
+	ForLifetimesSlot extends T.FunctionTypeTraitForm.Config['forLifetimes'],
+	TraitSlot extends T.FunctionTypeTraitForm.Config['trait'],
+	ParametersSlot extends T.FunctionTypeTraitForm.Config['parameters'],
+	ReturnTypeSlot extends T.FunctionTypeTraitForm.Config['returnType']
+>(
+	config: RefusingConfig<
+		T.FunctionTypeTraitForm.Config,
+		{ forLifetimes: ForLifetimesSlot; trait: TraitSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot }
+	>
+): T.FunctionTypeTraitForm.Bound;
+export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Config): T.FunctionTypeTraitForm.Bound {
+	currentHandle()?.admit?.(TSKindId.FunctionTypeTraitForm, [config]);
+	const _for_lifetimes = wrapHoisted(
+		config.forLifetimes,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
+		TSKindId.ForLifetimes
+	);
+	const _trait = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_trait']>>(config.trait, [
 		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
 	]);
+	const _parameters = orDefault(
+		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
+		() => buildParameters()
+	);
+	const _return_type = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(
+		kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType),
+		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'function_type_trait_form', { trait: _trait });
+	if (handle !== undefined)
+		admitChildren(handle, 'function_type_trait_form', {
+			forLifetimes: _for_lifetimes,
+			trait: _trait,
+			parameters: _parameters,
+			returnType: _return_type
+		});
 	const node = {
 		$type: TSKindId.FunctionTypeTraitForm as const,
+		_for_lifetimes,
 		_trait,
+		_parameters,
+		_return_type,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
+		forLifetimes: () =>
+			hoistRead(hydrateStoredSlot(node, '_for_lifetimes'), [listElementsHop('lifetimes', 'items')], true),
 		trait: () => hydrateStoredSlot(node, '_trait'),
+		parameters: () =>
+			hoistRead(hydrateStoredSlot(node, '_parameters'), [storedHop('elements', '_elements', false)], true),
+		returnType: () => hydrateStoredSlot(node, '_return_type'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -16801,79 +16667,175 @@ export function buildFunctionTypeTraitForm(
 		$engine: handle && (() => handle.current),
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { trait: buildFunctionTypeTraitForm$with$trait, [RECEIVER]: node };
+	node.$with = {
+		forLifetimes: buildFunctionTypeTraitForm$with$forLifetimes,
+		trait: buildFunctionTypeTraitForm$with$trait,
+		parameters: buildFunctionTypeTraitForm$with$parameters,
+		returnType: buildFunctionTypeTraitForm$with$returnType,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FunctionTypeTraitForm.Bound;
 }
 
 function buildFunctionTypeTraitForm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.FunctionTypeTraitForm.Config;
 	switch (setter) {
+		case 'forLifetimes':
+			return hoistedWith(
+				node,
+				'forLifetimes',
+				'_for_lifetimes',
+				'lifetimes',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ForLifetimes as const, optional: true, make: buildForLifetimes },
+								(value?: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['forLifetimes']>) =>
+									buildFunctionTypeTraitForm({ ...config, forLifetimes: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
+				],
+				TSKindId.ForLifetimes
+			);
 		case 'trait':
-			return applySetter(args, (value: Admit<(T.TypeIdentifier | T.ScopedTypeIdentifier) | T.TypeIdentifier.Types>) =>
-				rebuilt(node, handle, () => buildFunctionTypeTraitForm(value))
+			return applySetter(args, (value: Admit<T.TypeIdentifier | T.ScopedTypeIdentifier | T.TypeIdentifier.Types>) =>
+				rebuilt(node, handle, () => buildFunctionTypeTraitForm({ ...config, trait: value }))
+			);
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				{
+					kind: TSKindId.ParametersElements as const,
+					optional: false,
+					make: buildParametersElements,
+					element: {
+						keys: ['attributeItem', 'content'],
+						make: buildAttributedParameter,
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+					},
+					forms: [TSKindId.ParametersElementsReceiver]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>) =>
+								rebuilt(node, handle, () => buildFunctionTypeTraitForm({ ...config, parameters: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>) =>
+										buildFunctionTypeTraitForm({ ...config, parameters: value }))(
+										(list === undefined ? undefined : buildParameters(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>) =>
+						rebuilt(node, handle, () => buildFunctionTypeTraitForm({ ...config, parameters: value }))
+					),
+				undefined,
+				TSKindId.Parameters
+			);
+		case 'returnType':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['returnType']>) =>
+				rebuilt(node, handle, () => buildFunctionTypeTraitForm({ ...config, returnType: value }))
 			);
 	}
 	throw new Error(`function_type_trait_form has no $with.${setter}`);
 }
+function buildFunctionTypeTraitForm$with$forLifetimes(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildFunctionTypeTraitForm$with(receiverOf(this, '$with.forLifetimes'), 'forLifetimes', args);
+}
 function buildFunctionTypeTraitForm$with$trait(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildFunctionTypeTraitForm$with(receiverOf(this, '$with.trait'), 'trait', args);
 }
-
-export function buildFunctionTypeFnForm<V extends Admit<T.FunctionModifiers>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildFunctionTypeFnForm>;
-export function buildFunctionTypeFnForm<
-	A extends NonEmptyArray<
-		Admit<
-			| TSKindId.AsyncKeyword
-			| TSKindId.DefaultKeyword
-			| TSKindId.ConstKeyword
-			| TSKindId.UnsafeKeyword
-			| T.ExternModifier
-		>
-	>
->(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildFunctionTypeFnForm>;
-export function buildFunctionTypeFnForm(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFunctionTypeFnForm(args[0] as Parameters<typeof _buildFunctionTypeFnForm>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FunctionModifiers as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FunctionTypeFnForm as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('FunctionTypeFnForm: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildFunctionTypeFnForm(args[0] as Parameters<typeof _buildFunctionTypeFnForm>[0])
-		: _buildFunctionTypeFnForm(
-				(buildFunctionModifiers as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildFunctionTypeFnForm
-				>[0]
-			);
+function buildFunctionTypeTraitForm$with$parameters(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildFunctionTypeTraitForm$with(receiverOf(this, '$with.parameters'), 'parameters', args);
 }
-function _buildFunctionTypeFnForm(value?: Admit<T.FunctionModifiers>): T.FunctionTypeFnForm.Bound {
-	const _function_modifiers = value;
+function buildFunctionTypeTraitForm$with$returnType(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildFunctionTypeTraitForm$with(receiverOf(this, '$with.returnType'), 'returnType', args);
+}
+
+export function buildFunctionTypeFnForm<
+	ForLifetimesSlot extends T.FunctionTypeFnForm.Config['forLifetimes'],
+	FunctionModifiersSlot extends T.FunctionTypeFnForm.Config['functionModifiers'],
+	ParametersSlot extends T.FunctionTypeFnForm.Config['parameters'],
+	ReturnTypeSlot extends T.FunctionTypeFnForm.Config['returnType']
+>(
+	config?: RefusingConfig<
+		Partial<T.FunctionTypeFnForm.Config>,
+		{
+			forLifetimes: ForLifetimesSlot;
+			functionModifiers: FunctionModifiersSlot;
+			parameters: ParametersSlot;
+			returnType: ReturnTypeSlot;
+		}
+	>
+): T.FunctionTypeFnForm.Bound;
+export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Config> = {}): T.FunctionTypeFnForm.Bound {
+	currentHandle()?.admit?.(TSKindId.FunctionTypeFnForm, [config]);
+	const _for_lifetimes = wrapHoisted(
+		config.forLifetimes,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
+		TSKindId.ForLifetimes
+	);
+	const _function_modifiers = config.functionModifiers;
+	const _parameters = orDefault(
+		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
+		() => buildParameters()
+	);
+	const _return_type = admitAliasContent<NonNullable<T.FunctionTypeFnForm['_return_type']>>(
+		kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType),
+		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'function_type_fn_form', { functionModifiers: _function_modifiers });
+	if (handle !== undefined)
+		admitChildren(handle, 'function_type_fn_form', {
+			forLifetimes: _for_lifetimes,
+			functionModifiers: _function_modifiers,
+			parameters: _parameters,
+			returnType: _return_type
+		});
 	const node = {
 		$type: TSKindId.FunctionTypeFnForm as const,
+		_for_lifetimes,
 		_function_modifiers,
+		_parameters,
+		_return_type,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
+		forLifetimes: () =>
+			hoistRead(hydrateStoredSlot(node, '_for_lifetimes'), [listElementsHop('lifetimes', 'items')], true),
 		functionModifiers: () => hydrateStoredSlot(node, '_function_modifiers'),
+		parameters: () =>
+			hoistRead(hydrateStoredSlot(node, '_parameters'), [storedHop('elements', '_elements', false)], true),
+		returnType: () => hydrateStoredSlot(node, '_return_type'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -16881,25 +16843,116 @@ function _buildFunctionTypeFnForm(value?: Admit<T.FunctionModifiers>): T.Functio
 		$engine: handle && (() => handle.current),
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { functionModifiers: buildFunctionTypeFnForm$with$functionModifiers, [RECEIVER]: node };
+	node.$with = {
+		forLifetimes: buildFunctionTypeFnForm$with$forLifetimes,
+		functionModifiers: buildFunctionTypeFnForm$with$functionModifiers,
+		parameters: buildFunctionTypeFnForm$with$parameters,
+		returnType: buildFunctionTypeFnForm$with$returnType,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FunctionTypeFnForm.Bound;
 }
 
 function buildFunctionTypeFnForm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.FunctionTypeFnForm.Config;
 	switch (setter) {
+		case 'forLifetimes':
+			return hoistedWith(
+				node,
+				'forLifetimes',
+				'_for_lifetimes',
+				'lifetimes',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ForLifetimes as const, optional: true, make: buildForLifetimes },
+								(value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['forLifetimes']>) =>
+									buildFunctionTypeFnForm({ ...config, forLifetimes: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
+				],
+				TSKindId.ForLifetimes
+			);
 		case 'functionModifiers':
 			return applySetter(args, (value?: Admit<T.FunctionModifiers>) =>
-				rebuilt(node, handle, () => _buildFunctionTypeFnForm(value))
+				rebuilt(node, handle, () => buildFunctionTypeFnForm({ ...config, functionModifiers: value }))
+			);
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				{
+					kind: TSKindId.ParametersElements as const,
+					optional: false,
+					make: buildParametersElements,
+					element: {
+						keys: ['attributeItem', 'content'],
+						make: buildAttributedParameter,
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+					},
+					forms: [TSKindId.ParametersElementsReceiver]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>) =>
+								rebuilt(node, handle, () => buildFunctionTypeFnForm({ ...config, parameters: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>) =>
+										buildFunctionTypeFnForm({ ...config, parameters: value }))(
+										(list === undefined ? undefined : buildParameters(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>) =>
+						rebuilt(node, handle, () => buildFunctionTypeFnForm({ ...config, parameters: value }))
+					),
+				undefined,
+				TSKindId.Parameters
+			);
+		case 'returnType':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['returnType']>) =>
+				rebuilt(node, handle, () => buildFunctionTypeFnForm({ ...config, returnType: value }))
 			);
 	}
 	throw new Error(`function_type_fn_form has no $with.${setter}`);
 }
+function buildFunctionTypeFnForm$with$forLifetimes(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildFunctionTypeFnForm$with(receiverOf(this, '$with.forLifetimes'), 'forLifetimes', args);
+}
 function buildFunctionTypeFnForm$with$functionModifiers(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildFunctionTypeFnForm$with(receiverOf(this, '$with.functionModifiers'), 'functionModifiers', args);
+}
+function buildFunctionTypeFnForm$with$parameters(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildFunctionTypeFnForm$with(receiverOf(this, '$with.parameters'), 'parameters', args);
+}
+function buildFunctionTypeFnForm$with$returnType(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildFunctionTypeFnForm$with(receiverOf(this, '$with.returnType'), 'returnType', args);
 }
 
 export function buildModItemExternal<
@@ -20746,7 +20799,7 @@ export function buildArrayExpressionList(...args: unknown[]) {
 function _buildArrayExpressionList(value?: Admit<T.ArrayExpressionListElements>): T.ArrayExpressionList.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_expression_list', { elements: _elements });
 	const node = {
@@ -21542,7 +21595,7 @@ function _buildParametersElementsReceiverGroup(
 ): T.ParametersElementsReceiverGroup.Bound {
 	const _elements = hydrateStored(value);
 	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseReadStub('_elements');
+	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters_elements_receiver_group', { elements: _elements });
 	const node = {
@@ -22418,7 +22471,6 @@ export type FluentKindMap = {
 	lifetime: T.Lifetime.Bound;
 	array_type: T.ArrayType.Bound;
 	for_lifetimes: T.ForLifetimes.Bound;
-	function_type: T.FunctionType.Bound;
 	tuple_type: T.TupleType.Bound;
 	unit_type: T.UnitType;
 	generic_function: T.GenericFunction.Bound;
@@ -22697,7 +22749,6 @@ export const _factoryMap = {
 	lifetime: buildLifetime,
 	array_type: buildArrayType,
 	for_lifetimes: buildForLifetimes,
-	function_type: buildFunctionType,
 	tuple_type: buildTupleType,
 	unit_type: buildUnitType,
 	generic_function: buildGenericFunction,

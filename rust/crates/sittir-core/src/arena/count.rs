@@ -24,8 +24,8 @@ use std::sync::Arc;
 
 use super::cell::{built_cells, flag, header_of, parsed_cell_walk, Cell, CellWord, ListCell, Lists, ParsedCell};
 use super::memory::ChunkMem;
-use super::side::{RunEntry, SideRecord};
-use super::{Address, ArenaError, ArenaRead, BuiltChunk, BuiltChunks, RecordShape, ARENA_RELEASED};
+use super::side::{RowFields, RunEntry, SideFacts, SideRecord};
+use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, RecordShape, ARENA_RELEASED};
 use crate::types::KindId;
 
 /// The flag of a count the handle a builder returned holds.
@@ -83,7 +83,7 @@ pub(super) fn strings_written(cells: &ChunkMem<u8>) -> u32 {
 }
 
 #[cfg(test)]
-impl BuiltChunks {
+impl ArenaChunks {
     /// The cells naming an entry of the string chunk `chunk`; none for a
     /// chunk that holds no strings.
     pub(crate) fn text_count(&self, chunk: u32) -> Option<u32> {
@@ -232,6 +232,20 @@ pub mod held {
     pub const RUN: u32 = 1;
     pub const SIDE: u32 = 2;
     pub const TEXT: u32 = 3;
+    pub const REPLACED: u32 = 4;
+    /// Set beside a tag in a batch release: its caller already dropped the
+    /// entry's count to zero (`ArenaChunks::release_batch`).
+    pub const DROPPED: u32 = 1 << 8;
+}
+
+/// The buffers a release walks with, kept across the records it releases
+/// and the entries of a batch: the entries whose count reached zero, a
+/// record's cells, and a run's items.
+#[derive(Default)]
+struct Releasing {
+    stack: Vec<Held>,
+    cells: Vec<(bool, CellWord)>,
+    items: Vec<CellWord>,
 }
 
 /// What a released count held, by what it is.
@@ -245,6 +259,9 @@ pub enum Held {
     Side(Address),
     /// A leaf entry, which a cell names: one count of its string chunk.
     Text(Address),
+    /// A read's list of replaced ranges, which its side record names: its
+    /// entries are no cells, and each holds its row.
+    Replaced(Address),
 }
 
 impl Held {
@@ -259,21 +276,22 @@ impl Held {
             held::RUN => Ok(Held::Run(at)),
             held::SIDE => Ok(Held::Side(at)),
             held::TEXT => Ok(Held::Text(at)),
+            held::REPLACED => Ok(Held::Replaced(at)),
             _ => Err(malformed("held entry tag", tag)),
         }
     }
 
     fn at(self) -> Address {
         match self {
-            Held::Record(at) | Held::Run(at) | Held::Side(at) | Held::Text(at) => at,
+            Held::Record(at) | Held::Run(at) | Held::Side(at) | Held::Text(at) | Held::Replaced(at) => at,
         }
     }
 }
 
-impl BuiltChunks {
+impl ArenaChunks {
     fn table(&mut self, chunk: u32) -> Result<&mut CountTable, ArenaError> {
         match self.chunks.get_mut(chunk as usize) {
-            Some(Some(BuiltChunk::Words { counts, .. })) => Ok(counts),
+            Some(Some(ArenaChunk::Words { counts, .. })) => Ok(counts),
             _ => Err(ArenaError::OutOfBounds { chunk, word: 0, len: 1 }),
         }
     }
@@ -304,7 +322,7 @@ impl BuiltChunks {
     ///
     /// As `hold_text`.
     pub(crate) fn hold_texts(&mut self, at: Address, more: u32) -> Result<(), ArenaError> {
-        let Some(Some(BuiltChunk::Bytes { cells, .. })) = self.chunks.get(at.chunk() as usize) else {
+        let Some(Some(ArenaChunk::Bytes { cells, .. })) = self.chunks.get(at.chunk() as usize) else {
             return Err(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 });
         };
         // SAFETY: the meta is reached through the arena's mutable borrow,
@@ -317,7 +335,7 @@ impl BuiltChunks {
     /// The memory and the meta of the string chunk `chunk`.
     pub(super) fn strings_of(&self, chunk: u32) -> Option<(&ChunkMem<u8>, &ChunkMem<u8>)> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(BuiltChunk::Bytes { mem, cells })) => Some((&**mem, &**cells)),
+            Some(Some(ArenaChunk::Bytes { mem, cells, .. })) => Some((&**mem, &**cells)),
             _ => None,
         }
     }
@@ -430,29 +448,57 @@ impl BuiltChunks {
 
     /// Releases a count of `held`: with `owned`, the count the handle that
     /// names it holds, a builder's or a parse's root's, a no-op when it
-    /// holds none or its chunk was freed. An entry whose count reaches zero releases what it holds,
-    /// on an explicit stack: a record each entry its cells name, the cells'
-    /// string chunks, its side record, and the records and leaf entries its
-    /// sides in the store name, which `sides` drops and answers, each
-    /// released as a cell naming it is; a parsed record, as its kind's shape
-    /// lays out its cells, also its lists' runs and each record its side
-    /// record's run names that no cell of it names; a link record the
-    /// record it names a node of; a side record the source it names and the
-    /// record its sides name. A sealed chunk left
-    /// with no live entry is freed, a chunk a read wrote as a built one.
+    /// holds none or its chunk was freed. An entry whose count reaches zero
+    /// releases what it holds, on an explicit stack: a record each entry its
+    /// cells name, the cells' string chunks and its side record; a parsed
+    /// record, as its kind's shape lays out its cells, also its lists' runs
+    /// and each record its side record's run names that no cell of it
+    /// names; a link record the record it names a node of; a side record of
+    /// rows each run it names and the side record under it; any other side
+    /// record the source it names and the record its sides name. A sealed
+    /// chunk left with no live entry is freed, a chunk a read wrote as a
+    /// built one.
     ///
     /// # Errors
     ///
     /// `ARENA_RELEASED` once released; `ArenaError::Malformed` for a count
     /// below zero, an address no entry starts at, and a record whose kind
     /// has no shape; and what reading the entries refuses.
-    pub fn release(&mut self, held: Held, owned: bool, sides: &mut dyn FnMut(Address) -> Vec<Address>) -> Result<(), ArenaError> {
+    pub fn release(&mut self, held: Held, owned: bool) -> Result<(), ArenaError> {
         if self.released {
             return Err(ARENA_RELEASED);
         }
-        let mut stack = Vec::new();
+        self.release_one(held, owned, false, &mut Releasing::default())
+    }
+
+    /// Releases each entry of `batch` as `release` releases it without a
+    /// handle's count, over one set of buffers: an entry whose count its
+    /// caller already dropped to zero (`true`) has what it holds released
+    /// without its count dropped again. Every entry is released, and the
+    /// first refusal is answered.
+    ///
+    /// # Errors
+    ///
+    /// What `release` refuses, for the first entry refused.
+    pub fn release_batch(&mut self, batch: impl IntoIterator<Item = (Held, bool)>) -> Result<(), ArenaError> {
+        if self.released {
+            return Err(ARENA_RELEASED);
+        }
+        let mut walk = Releasing::default();
+        let mut refused = Ok(());
+        for (held, dropped) in batch {
+            let released = self.release_one(held, false, dropped, &mut walk);
+            walk.stack.clear();
+            if refused.is_ok() {
+                refused = released;
+            }
+        }
+        refused
+    }
+
+    fn release_one(&mut self, held: Held, owned: bool, dropped: bool, walk: &mut Releasing) -> Result<(), ArenaError> {
         if let Held::Text(at) = held {
-            return self.drop_cell(at, &mut stack);
+            return self.drop_cell(at, walk);
         }
         if owned {
             if self.freed(held.at().chunk()) {
@@ -464,16 +510,20 @@ impl BuiltChunks {
             }
             *byte &= !OWNED;
         }
-        self.drop_count(held, &mut stack)?;
-        while let Some(dead) = stack.pop() {
-            self.release_held(dead, &mut stack, sides)?;
+        if dropped {
+            walk.stack.push(held);
+        } else {
+            self.drop_count(held, walk)?;
+        }
+        while let Some(dead) = walk.stack.pop() {
+            self.release_held(dead, walk)?;
         }
         Ok(())
     }
 
-    fn drop_count(&mut self, held: Held, stack: &mut Vec<Held>) -> Result<(), ArenaError> {
+    fn drop_count(&mut self, held: Held, walk: &mut Releasing) -> Result<(), ArenaError> {
         if self.drop_one(held.at())? {
-            stack.push(held);
+            walk.stack.push(held);
         }
         Ok(())
     }
@@ -527,13 +577,13 @@ impl BuiltChunks {
         Ok(())
     }
 
-    fn drop_cell(&mut self, at: Address, stack: &mut Vec<Held>) -> Result<(), ArenaError> {
+    fn drop_cell(&mut self, at: Address, walk: &mut Releasing) -> Result<(), ArenaError> {
         if at.chunk() == 0 {
             return Ok(());
         }
         match self.chunks.get_mut(at.chunk() as usize) {
-            Some(Some(BuiltChunk::Words { .. })) => self.drop_count(Held::Record(at), stack),
-            Some(Some(BuiltChunk::Bytes { cells, .. })) => {
+            Some(Some(ArenaChunk::Words { .. })) => self.drop_count(Held::Record(at), walk),
+            Some(Some(ArenaChunk::Bytes { cells, .. })) => {
                 // SAFETY: as `CountTable::bytes`.
                 let bytes = unsafe { cells.slice_mut() };
                 let count = read_u32(bytes, 0);
@@ -550,36 +600,79 @@ impl BuiltChunks {
         }
     }
 
-    fn release_held(&mut self, held: Held, stack: &mut Vec<Held>, sides: &mut dyn FnMut(Address) -> Vec<Address>) -> Result<(), ArenaError> {
+    /// Gives back the count each item of the run at `at` holds, the run
+    /// itself kept: a run about to be written over.
+    ///
+    /// # Errors
+    ///
+    /// As `release`.
+    pub fn release_items(&mut self, at: Address) -> Result<(), ArenaError> {
+        if self.released {
+            return Err(ARENA_RELEASED);
+        }
+        let mut walk = Releasing::default();
+        self.drop_items(at, &mut walk)?;
+        while let Some(dead) = walk.stack.pop() {
+            self.release_held(dead, &mut walk)?;
+        }
+        Ok(())
+    }
+
+    fn drop_items(&mut self, at: Address, walk: &mut Releasing) -> Result<(), ArenaError> {
+        let mut items = std::mem::take(&mut walk.items);
+        items.clear();
+        items.extend(ListCell::of_run(at, self)?.items(self, 1)?.map(|item| CellWord(item[0])));
+        for &item in &items {
+            self.drop_cell(item.address(), walk)?;
+        }
+        walk.items = items;
+        Ok(())
+    }
+
+    fn release_held(&mut self, held: Held, walk: &mut Releasing) -> Result<(), ArenaError> {
         match held {
             Held::Record(at) => {
                 let header = self.word(at)?;
                 match header_of(header, self.kind_bits) {
                     (_, flag::LINK) => {
                         let holder = self.word(at.offset(2).ok_or(malformed("link record", at.0))?)?;
-                        self.drop_cell(Address(holder), stack)?;
+                        self.drop_cell(Address(holder), walk)?;
                     }
-                    (kind, 0) if self.read_chunk(at.chunk()) => self.release_parsed(at, kind, stack, sides)?,
-                    (kind, 0) => self.release_record(at, kind, stack, sides)?,
+                    (kind, 0) if self.parsed_chunk(at.chunk()) => self.release_parsed(at, kind, walk)?,
+                    (kind, 0) => self.release_record(at, kind, walk)?,
                     (_, flags) => return Err(malformed("record flags", flags)),
                 }
             }
-            Held::Run(at) => {
-                let items: Vec<CellWord> = ListCell::of_run(at, self)?.items(self, 1)?.map(|item| CellWord(item[0])).collect();
-                for item in items {
-                    self.drop_cell(item.address(), stack)?;
+            Held::Run(at) => self.drop_items(at, walk)?,
+            Held::Side(at) => {
+                if let Some(rows) = RowFields::read(self, at)? {
+                    for cell in rows.cells().filter(|cell| cell.0 != 0) {
+                        self.drop_count(Held::Run(cell.address()), walk)?;
+                    }
+                    if let Some(next) = rows.next {
+                        self.drop_count(Held::Side(next), walk)?;
+                    }
+                } else {
+                    let (side, _) = SideRecord::read_facts(self, at)?;
+                    if let Some(source) = side.source {
+                        if let Some(read) = super::source::Source::source_side_of(self, Address(source))? {
+                            self.drop_count(Held::Side(read), walk)?;
+                        }
+                        self.drop_cell(Address(source), walk)?;
+                    }
+                    if let Some(sides) = side.sides {
+                        self.drop_cell(Address(sides.tree.0), walk)?;
+                    }
+                    if let Some(list) = side.replaced.filter(|list| list.0 != 0) {
+                        self.drop_count(Held::Replaced(list.address()), walk)?;
+                    }
                 }
             }
-            Held::Side(at) => {
-                let (side, _) = SideRecord::read_facts(self, at)?;
-                if let Some(source) = side.source {
-                    if let Some(read) = super::source::Source::read_side_of(self, Address(source))? {
-                        self.drop_count(Held::Side(read), stack)?;
+            Held::Replaced(at) => {
+                for entry in super::side::Replaced::read(self, ListCell::word(at)?)? {
+                    if entry.row.0 != 0 {
+                        self.drop_count(Held::Run(entry.row.address()), walk)?;
                     }
-                    self.drop_cell(Address(source), stack)?;
-                }
-                if let Some(sides) = side.sides {
-                    self.drop_cell(Address(sides.tree.0), stack)?;
                 }
             }
             Held::Text(at) => return Err(malformed("text entry on the release stack", at.0)),
@@ -602,31 +695,30 @@ impl BuiltChunks {
         Ok(())
     }
 
-    fn release_record(&mut self, at: Address, kind: KindId, stack: &mut Vec<Held>, sides: &mut dyn FnMut(Address) -> Vec<Address>) -> Result<(), ArenaError> {
+    fn release_record(&mut self, at: Address, kind: KindId, walk: &mut Releasing) -> Result<(), ArenaError> {
         let shape: RecordShape = (self.shape)(kind).ok_or(malformed("released record kind", u32::from(kind.0)))?;
-        let mut cells = Vec::with_capacity(shape.cells.len());
+        let mut cells = std::mem::take(&mut walk.cells);
+        cells.clear();
         built_cells(self, at, shape, Lists::Runs, |cell, _, word| {
             cells.push((cell.run.is_some(), word));
             Ok(())
         })?;
         let side = super::borrowed::side_of(self, at)?;
         if side != Address::NONE {
-            self.drop_count(Held::Side(side), stack)?;
+            self.drop_count(Held::Side(side), walk)?;
         }
-        for (list, word) in cells {
+        for &(list, word) in &cells {
             match (list, word) {
                 (true, CellWord(0)) => {}
-                (true, run) => self.drop_count(Held::Run(run.address()), stack)?,
-                (false, cell) => self.drop_cell(cell.address(), stack)?,
+                (true, run) => self.drop_count(Held::Run(run.address()), walk)?,
+                (false, cell) => self.drop_cell(cell.address(), walk)?,
             }
         }
-        for entry in sides(at) {
-            self.drop_cell(entry, stack)?;
-        }
+        walk.cells = cells;
         Ok(())
     }
 
-    fn release_parsed(&mut self, at: Address, kind: KindId, stack: &mut Vec<Held>, sides: &mut dyn FnMut(Address) -> Vec<Address>) -> Result<(), ArenaError> {
+    fn release_parsed(&mut self, at: Address, kind: KindId, walk: &mut Releasing) -> Result<(), ArenaError> {
         let (mut named, mut runs) = (Vec::new(), Vec::new());
         if let Some(shape) = (self.shape)(kind) {
             parsed_cell_walk(self, at, shape, self.kind_bits, |walked| {
@@ -640,7 +732,7 @@ impl BuiltChunks {
         }
         named.sort_unstable();
         let side = super::borrowed::side_of(self, at)?;
-        let run = if side == Address::NONE { None } else { SideRecord::read_facts(self, side)?.1 };
+        let run = SideFacts::read(self, side)?.run;
         let unnamed: Vec<Address> = match run {
             Some(run) => run.in_place(self)?.filter_map(|entry| match entry {
                 Ok(RunEntry::Record { at, .. }) if named.binary_search(&at).is_ok() => None,
@@ -654,48 +746,12 @@ impl BuiltChunks {
             self.retire(run)?;
         }
         for child in named.into_iter().chain(unnamed) {
-            self.drop_count(Held::Record(child), stack)?;
+            self.drop_count(Held::Record(child), walk)?;
         }
         if side != Address::NONE {
-            self.drop_count(Held::Side(side), stack)?;
-        }
-        for entry in sides(at) {
-            self.drop_cell(entry, stack)?;
+            self.drop_count(Held::Side(side), walk)?;
         }
         Ok(())
-    }
-
-    /// Whether the record at `from` reaches the record at `target` through
-    /// its cells, `from` itself included. A read's record is not walked: its
-    /// cells name only records of its own tree.
-    ///
-    /// # Errors
-    ///
-    /// What reading the records refuses.
-    pub fn reaches(&self, from: Address, target: Address) -> Result<bool, ArenaError> {
-        let mut stack = vec![from];
-        let mut seen = std::collections::HashSet::new();
-        while let Some(at) = stack.pop() {
-            if at == target {
-                return Ok(true);
-            }
-            if !seen.insert(at) || self.read_chunk(at.chunk()) {
-                continue;
-            }
-            let (kind, flags) = header_of(self.word(at)?, self.kind_bits);
-            if flags != 0 {
-                continue;
-            }
-            let shape = (self.shape)(kind).ok_or(malformed("record kind", u32::from(kind.0)))?;
-            built_cells(self, at, shape, Lists::Items, |_, _, word| {
-                let at = word.address();
-                if at.chunk() != 0 && self.chunk(at.chunk()).is_some() {
-                    stack.push(at);
-                }
-                Ok(())
-            })?;
-        }
-        Ok(false)
     }
 
     /// Frees chunk `chunk` when it is sealed and holds nothing live.
@@ -704,8 +760,8 @@ impl BuiltChunks {
             return;
         }
         let dead = match self.chunks.get_mut(chunk as usize) {
-            Some(Some(BuiltChunk::Words { counts, .. })) => counts.live() == 0,
-            Some(Some(BuiltChunk::Bytes { cells, .. })) => {
+            Some(Some(ArenaChunk::Words { counts, .. })) => counts.live() == 0,
+            Some(Some(ArenaChunk::Bytes { cells, .. })) => {
                 // SAFETY: as `CountTable::bytes`.
                 read_u32(unsafe { cells.slice() }, 0) == 0
             }
@@ -752,7 +808,7 @@ mod tests {
     /// A built arena JavaScript's builders would write: entries placed in
     /// order in one open words chunk, each with its count.
     struct Builder {
-        arena: BuiltChunks,
+        arena: ArenaChunks,
         chunk: u32,
         mem: Arc<ChunkMem<u32>>,
         used: u32,
@@ -761,7 +817,7 @@ mod tests {
 
     impl Builder {
         fn new() -> Self {
-            let mut arena = BuiltChunks::new(BITS, shape);
+            let mut arena = ArenaChunks::new(BITS, shape);
             let made = arena.alloc_words(1024).expect("a chunk");
             Self { arena, chunk: made.chunk, mem: made.mem, used: 0, ranked: 0 }
         }
@@ -817,7 +873,7 @@ mod tests {
         }
 
         fn release(&mut self, at: Address, owned: bool) -> Result<(), ArenaError> {
-            self.arena.release(Held::Record(at), owned, &mut |_| Vec::new())
+            self.arena.release(Held::Record(at), owned)
         }
     }
 
@@ -837,9 +893,9 @@ mod tests {
 
     #[test]
     fn releasing_a_root_drops_its_count_of_a_read_s_record_and_the_read_s_own_count_frees_it() {
-        use crate::arena::{ReadWriter, RecordSpace};
+        use crate::arena::{ParsedWriter, RecordSpace};
         let mut built = Builder::new();
-        let read = ReadWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
+        let read = ParsedWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         let root = built.pair(read, Address::NONE);
         built.release(root, true).expect("released");
         assert!(built.arena.released(root) && !built.arena.released(read), "the read still holds its record");
@@ -849,21 +905,21 @@ mod tests {
 
     #[test]
     fn a_later_read_writes_on_in_the_chunk_the_read_before_it_left_open() {
-        use crate::arena::{ReadWriter, RecordSpace, CHUNK_WORDS};
-        let mut arena = BuiltChunks::new(BITS, shape);
-        let first = ReadWriter::new(&mut arena).alloc(6).expect("a record");
-        let second = ReadWriter::new(&mut arena).alloc(6).expect("a record");
+        use crate::arena::{ParsedWriter, RecordSpace, CHUNK_WORDS};
+        let mut arena = ArenaChunks::new(BITS, shape);
+        let first = ParsedWriter::new(&mut arena).alloc(6).expect("a record");
+        let second = ParsedWriter::new(&mut arena).alloc(6).expect("a record");
         assert_eq!((second.chunk(), second.word()), (first.chunk(), first.word() + 6), "the second read's record follows the first's");
-        let whole = ReadWriter::new(&mut arena).alloc(CHUNK_WORDS).expect("a record");
+        let whole = ParsedWriter::new(&mut arena).alloc(CHUNK_WORDS).expect("a record");
         assert_ne!(whole.chunk(), first.chunk(), "a record the open chunk has no room for takes the next");
-        assert!(arena.read_chunk(first.chunk()) && arena.read_chunk(whole.chunk()));
+        assert!(arena.parsed_chunk(first.chunk()) && arena.parsed_chunk(whole.chunk()));
     }
 
     #[test]
     fn a_released_read_s_record_releases_the_records_its_cells_name() {
-        use crate::arena::{ReadWriter, RecordSpace};
+        use crate::arena::{ParsedWriter, RecordSpace};
         let mut built = Builder::new();
-        let mut reads = ReadWriter::new(&mut built.arena);
+        let mut reads = ParsedWriter::new(&mut built.arena);
         let child = reads.push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         let parsed = reads.push(&[with_kind(PAIR, BITS).expect("a kind"), 0, with_kind(LEAF, BITS).expect("a kind"), child.0, 0, 0]).expect("a read's record");
         built.release(parsed, false).expect("released");
@@ -872,17 +928,58 @@ mod tests {
 
     #[test]
     fn a_released_record_drops_what_its_sides_name_as_a_cell_naming_it_does() {
+        use crate::arena::side::RowFields;
         let mut built = Builder::new();
         let side = built.leaf();
         built.arena.adopt(side).expect("the side holds it");
         let text = crate::arena::BuiltWriter::new(&mut built.arena).entry(LEAF, "// a").expect("a leaf entry");
-        let read = crate::arena::RecordSpace::push(&mut crate::arena::ReadWriter::new(&mut built.arena), &[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
+        let read = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut built.arena), &[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         built.arena.adopt(read).expect("the side holds it");
-        let root = built.leaf();
-        built.arena.release(Held::Record(root), true, &mut |at| if at == root { vec![side, text, read] } else { Vec::new() }).expect("released");
+        let row = built.place(&[3, side.0 << 2, text.0 << 2, read.0 << 2], 1);
+        let rows = RowFields { leading: Some(ListCell::word(row).expect("a cell")), ..RowFields::default() };
+        let rows = built.place(&rows.words().expect("its words"), 1);
+        let root = built.place(&[with_kind(LEAF, BITS).expect("a kind"), rows.0], OWNED | 1);
+        built.release(root, true).expect("released");
         assert!(built.arena.released(root) && built.arena.released(side), "a record a side names");
         assert_eq!(built.arena.text_count(text.chunk()), Some(0), "a leaf entry a side names gives back its string count");
         assert_eq!(built.arena.count_of(read), Ok(1), "a read's record a side names gives back the side's count");
+    }
+
+    #[test]
+    fn a_released_record_drops_its_side_record_of_rows_what_its_rows_name_and_the_side_record_under_it() {
+        use crate::arena::side::{mask, RowFields};
+        let mut built = Builder::new();
+        let (comment, site_comment) = (built.leaf(), built.leaf());
+        let (row, site_row) = (built.run(&[comment]), built.run(&[site_comment]));
+        let under = built.place(&[mask::SEPARATOR_KIND, 7], 1);
+        let rows = RowFields { next: Some(under), leading: Some(ListCell::word(row).expect("a cell")), inner: Some(CellWord(0)), sites: vec![(RowFields::site_key(2, 0, 1), ListCell::word(site_row).expect("a cell"))], ..RowFields::default() };
+        let rows = built.place(&rows.words().expect("its words"), 1);
+        let root = built.place(&[with_kind(LEAF, BITS).expect("a kind"), rows.0], OWNED | 1);
+        built.release(root, true).expect("released");
+        for (at, what) in [(root, "the record"), (rows, "its side record of rows"), (under, "the side record under it"), (row, "its leading row"), (comment, "what its leading row names"), (site_row, "a site's row"), (site_comment, "what a site's row names")] {
+            assert!(built.arena.released(at), "{what}");
+        }
+    }
+
+    #[test]
+    fn a_released_read_side_record_drops_its_list_of_replaced_ranges_and_each_entry_s_row() {
+        use crate::arena::side::{Replaced, SideRecord};
+        use crate::trivia_table::TriviaSide;
+        let mut built = Builder::new();
+        let (comment, other) = (built.leaf(), built.leaf());
+        let (row, other_row) = (built.run(&[comment]), built.run(&[other]));
+        let entries = [
+            Replaced { node: crate::types::NodeId::record(4), side: TriviaSide::Leading, offset: 3, row: ListCell::word(row).expect("a cell") },
+            Replaced { node: crate::types::NodeId::leaf(4, 2, 1), side: TriviaSide::Trailing, offset: 9, row: ListCell::word(other_row).expect("a cell") },
+        ];
+        let words: Vec<u32> = std::iter::once(2).chain(entries.iter().flat_map(|entry| entry.words())).collect();
+        let list = built.place(&words, 1);
+        let read = SideRecord { spans: vec![Address(4)..Address(9)], replaced: Some(ListCell::word(list).expect("a cell")), ..SideRecord::default() };
+        let read = read.write(&mut |words| Ok(built.place(words, 1))).expect("written");
+        built.arena.release(Held::Side(read), false).expect("released");
+        for (at, what) in [(read, "the read's side record"), (list, "its list"), (row, "an entry's row"), (comment, "what that row names"), (other_row, "another entry's row"), (other, "what that row names")] {
+            assert!(built.arena.released(at), "{what}");
+        }
     }
 
     #[test]
@@ -926,25 +1023,25 @@ mod tests {
     #[test]
     fn the_bytes_the_chunks_take_are_kept_as_reads_and_builds_take_seal_and_free_them() {
         use crate::arena::source::Source;
-        use crate::arena::{ReadWriter, RecordSpace, CHUNK_WORDS, STRING_CHUNK_BYTES};
-        fn kept(arena: &BuiltChunks, after: &str) {
-            assert_eq!(arena.allocated_bytes(), arena.chunks.iter().flatten().map(BuiltChunk::byte_len).sum::<usize>(), "after {after}");
+        use crate::arena::{ParsedWriter, RecordSpace, CHUNK_WORDS, STRING_CHUNK_BYTES};
+        fn kept(arena: &ArenaChunks, after: &str) {
+            assert_eq!(arena.allocated_bytes(), arena.chunks.iter().flatten().map(ArenaChunk::byte_len).sum::<usize>(), "after {after}");
         }
         let mut built = Builder::new();
         let first = built.chunk;
         let leaf = built.leaf();
         kept(&built.arena, "a build's chunk");
-        ReadWriter::new(&mut built.arena).alloc(6).expect("a read's record");
+        ParsedWriter::new(&mut built.arena).alloc(6).expect("a read's record");
         kept(&built.arena, "a read's record");
-        ReadWriter::new(&mut built.arena).alloc(CHUNK_WORDS + 1).expect("a read's record wider than a chunk");
+        ParsedWriter::new(&mut built.arena).alloc(CHUNK_WORDS + 1).expect("a read's record wider than a chunk");
         kept(&built.arena, "a read's record wider than a chunk");
         built.arena.write_source(&Source { text: "fn f() {}\n", breaks_lf: true }).expect("a read's source");
         kept(&built.arena, "a read's source");
         built.arena.write_source(&Source { text: &"x".repeat(STRING_CHUNK_BYTES as usize), breaks_lf: true }).expect("a source wider than a chunk");
         kept(&built.arena, "a source wider than a chunk");
-        let unsealed = built.arena.chunks[first as usize].as_ref().map(BuiltChunk::byte_len);
+        let unsealed = built.arena.chunks[first as usize].as_ref().map(ArenaChunk::byte_len);
         built.arena.alloc_words(1024).expect("a second chunk seals the first");
-        assert!(built.arena.chunks[first as usize].as_ref().map(BuiltChunk::byte_len) < unsealed, "the seal sizes the first chunk's meta for its one entry");
+        assert!(built.arena.chunks[first as usize].as_ref().map(ArenaChunk::byte_len) < unsealed, "the seal sizes the first chunk's meta for its one entry");
         kept(&built.arena, "a seal");
         built.release(leaf, true).expect("released");
         assert_eq!(built.arena.take_freed(), vec![first]);
@@ -958,35 +1055,12 @@ mod tests {
 
     #[test]
     fn a_released_link_record_drops_its_count_of_its_holder_s_record() {
-        use crate::arena::{ReadWriter, RecordSpace};
+        use crate::arena::{ParsedWriter, RecordSpace};
         let mut built = Builder::new();
-        let holder = ReadWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
+        let holder = ParsedWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         built.arena.adopt(holder).expect("the link holds it");
         let link = built.place(&[with_kind(LEAF, BITS).expect("a kind") | flag::LINK << BITS, 0, holder.0, 1, 2, 0, 0, 3], 1);
         built.release(link, false).expect("released");
         assert_eq!(built.arena.count_of(holder), Ok(1), "the read still holds it");
-    }
-
-    #[test]
-    fn a_read_s_record_a_built_record_names_is_not_walked_as_a_built_one() {
-        use crate::arena::{ReadWriter, RecordSpace};
-        let mut built = Builder::new();
-        let target = built.leaf();
-        let mut reads = ReadWriter::new(&mut built.arena);
-        let child = reads.push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
-        let parsed = reads.push(&[with_kind(PAIR, BITS).expect("a kind"), 0, with_kind(LEAF, BITS).expect("a kind"), child.0, 0, 0]).expect("a read's record");
-        let root = built.place(&[with_kind(PAIR, BITS).expect("a kind"), 0, parsed.0 << 2, 0], OWNED | 1);
-        assert_eq!(built.arena.reaches(root, target), Ok(false), "a read's record names only records of its own tree");
-        assert_eq!(built.arena.reaches(root, parsed), Ok(true));
-    }
-
-    #[test]
-    fn a_record_reaches_what_its_cells_and_lists_name() {
-        let mut built = Builder::new();
-        let (child, item) = (built.leaf(), built.leaf());
-        let list = built.run(&[item]);
-        let root = built.pair(child, list);
-        assert_eq!(built.arena.reaches(root, item), Ok(true));
-        assert_eq!(built.arena.reaches(child, root), Ok(false));
     }
 }

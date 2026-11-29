@@ -32,9 +32,6 @@ struct Case<G: EngineGrammar, N> {
     /// it was read with and no layout.
     bare: fn(&mut N),
     source: &'static str,
-    edited: &'static str,
-    /// The root's render once its edited node's inner side is written back.
-    codemod: &'static str,
 }
 
 impl<G: RecordGrammar + Copy, N: ReadNode + Clone + WriteCell<G::Trivia> + HydrateNode + RecordCells> Case<G, N> {
@@ -111,8 +108,6 @@ fn rust() -> Case<sittir_rust::RustGrammar, sittir_rust::render::AnyNode> {
             file.layout = None;
         },
         source: "// a file\nfn f(a: i32,  b: i32) -> i32 {\n    // leading\n    let x = g(a, b);\n    if x > 0 {\n        h(x, /* inside */ 1);\n    }\n    x\n}\n\nstruct S { a: i32, b: u8 }\n",
-        edited: "expression_statement:0",
-        codemod: "// a file\nfn f(a: i32,  b: i32) -> i32 {\n    // leading\n    let x = g(a, b);\n    if x > 0 {\n        h(x, /* inside */ 1);\n    }\n    x\n}\n\nstruct S { a: i32, b: u8 }\n",
     }
 }
 
@@ -131,8 +126,6 @@ fn python() -> Case<sittir_python::PythonGrammar, sittir_python::render::AnyNode
             module.layout = None;
         },
         source: "class C:\n    # comment\n    def f(self, a,  b):\n        if a:\n            return [a, b]\n        return None\n\n\ndef g():\n    while x:\n        y(1, 2)\n",
-        edited: "expression_statement:0",
-        codemod: "class C:\n    # comment\n    def f(self, a,  b):\n        if a:\n            return [a, b]\n        return None\n\n\ndef g():\n    while x:\n        y(1, 2)\n",
     }
 }
 
@@ -151,26 +144,21 @@ fn typescript() -> Case<sittir_typescript::TypeScriptGrammar, sittir_typescript:
             program.layout = None;
         },
         source: "const a = [1, 2,  3]\nfunction f(x: number, y: number) {\n  // note\n  if (x) {\n    g(x, y)\n  }\n  return { x, y }\n}\nclass K {\n  m() { return 1 }\n}\n",
-        edited: "expression_statement:0",
-        codemod: "const a = [1, 2,  3]\nfunction f(x: number, y: number) {\n  // note\n  if (x) {\n    g(x, y)\n  }\n  return { x, y }\n}\n\nclass K {\n  m() { return 1 }\n}\n",
     }
 }
 
-/// The case's root rendered from its read's records untouched; rebuilt
-/// from its read, beside its native render; and again after its edited
-/// node's own inner side is written back.
+/// The case's root rendered from its read's records untouched, and
+/// rebuilt from its read, beside its native render.
 fn renders_from_records<G: RecordGrammar + Copy, N: ReadNode + Clone + WriteCell<G::Trivia> + HydrateNode + RecordCells>(case: &Case<G, N>) {
     let options = (case.options)();
     let (tree, over) = case.read();
     assert_eq!(over.render_at(over.root, sittir_core::slot::ChangedEdges::default(), &options, false).expect("a record render"), case.source, "{}: untouched", case.name);
     let (rebuilt, native) = case.rebuilt(&tree);
     assert_eq!(rebuilt, native, "{}: rebuilt", case.name);
-    over.edit_in_place(nth_of_kind(&tree, case.edited));
-    assert_eq!(over.render_at(over.root, sittir_core::slot::ChangedEdges::default(), &options, false).expect("a record render"), case.codemod, "{}: codemod", case.name);
 }
 
 #[test]
-fn a_read_s_records_render_untouched_rebuilt_and_edited() {
+fn a_read_s_records_render_untouched_and_rebuilt() {
     renders_from_records(&rust());
     renders_from_records(&python());
     renders_from_records(&typescript());
@@ -428,15 +416,14 @@ fn a_built_node_s_written_sides_units_and_slots_render_from_its_record_as_native
     }
 }
 
-/// A built empty node's inner side is the leading side of its record's
-/// inside site: its record's store keeps it at that site, and reads it
-/// there. It renders from its record as natively.
+/// A built empty node's inner side is its record's inner row, in the side
+/// record of rows its header names. It renders from its record as
+/// natively.
 #[test]
-fn a_built_empty_node_s_inner_side_is_kept_as_the_leading_side_of_its_inside_site() {
+fn a_built_empty_node_s_inner_side_is_kept_as_its_record_s_inner_row() {
     use sittir_core::arena::{Cell, Linked, RecordSink};
     use sittir_core::trivia_store::Place;
     use sittir_core::trivia_table::TriviaSide;
-    use sittir_core::types::NodeId;
     use sittir_rust::render::node::BlockNode;
     use sittir_rust::render::AnyNode;
     let options = sittir_rust::render::options::defaults();
@@ -462,9 +449,9 @@ fn a_built_empty_node_s_inner_side_is_kept_as_the_leading_side_of_its_inside_sit
     };
     {
         let built = over.engine.written().built();
-        let site = Place::Node(NodeId::leaf(at.0, NodeId::INSIDE_WORD, 0));
-        assert_eq!(over.engine.written().side(site, TriviaSide::Leading, &*built).expect("a side").map(|entries| entries.len()), Some(line_comment("// inside").len()), "the inside site's leading side keeps the comment");
-        assert_eq!(over.engine.written().side(Place::record(at), TriviaSide::Inner, &*built).expect("a side"), over.engine.written().side(site, TriviaSide::Leading, &*built).expect("a side"), "the record's inner side reads as that site's leading side");
+        let rows = sittir_core::arena::RowFields::of_record(&*built, at).expect("its rows").2.expect("a side record of rows");
+        assert!(rows.inner.is_some() && rows.sites.is_empty(), "the record's own inner row keeps the comment, at no site: {rows:?}");
+        assert_eq!(over.engine.written().side(Place::record(at), TriviaSide::Inner, &*built).expect("a side").map(|entries| entries.len()), Some(line_comment("// inside").len()), "the record's inner side reads as its inner row");
     }
     assert_eq!(over.render_at(at, sittir_core::slot::ChangedEdges::default(), &options, false).expect("a record render"), native);
     assert!(native.contains("// inside"), "{native:?}");

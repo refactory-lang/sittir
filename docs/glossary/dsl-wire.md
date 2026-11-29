@@ -290,7 +290,7 @@ The rule-list entries of an `extras` value in either runtime's shape; an entry t
 
 ### `packages/codegen/src/dsl/wire/dead-mints.ts::reachableRuleNames`
 
-The rules a wired grammar reaches, walking SYMBOL references from its roots: `grammarRootNames` (the start rule and the rules the extras name), the supertypes, the externals, the `word` rule and the names wire protects, which the context carries (`protectedWireRuleNames`). It reads the grammar's final rules, so every wire rewrite, rename and pattern replacement is already in them.
+The rules a wired grammar reaches, walking SYMBOL references from its roots: `grammarRootNames` (the start rule and the rules the extras name), the supertypes, the externals, the `word` rule (named as a string or a `SYMBOL`, read through `symbolNamesOf` like the lists) and the names wire protects, which the context carries (`protectedWireRuleNames`). It reads the grammar's final rules, so every wire rewrite, rename and pattern replacement is already in them.
 
 ### `packages/codegen/src/dsl/wire/dead-mints.ts::ReachableGrammar`
 
@@ -298,11 +298,11 @@ The parts of a grammar reachability reads: the rules, extras, supertypes, extern
 
 ### `packages/codegen/src/dsl/wire/dead-mints.ts::DeadMintCtx`
 
-What the dead-mint check reads beside the grammar: the rules enrich minted and the rule names wire protects.
+What reachability reads beside the grammar: the rule names wire protects, which count as roots.
 
 ### `packages/codegen/src/dsl/wire/dead-mints.ts::deadEnrichMints`
 
-The rules enrich minted that a grammar has and does not reach (`reachableRuleNames`). It changes nothing: the layer pass blanks what it names (`layer.ts::completeLayer`).
+The rules enrich minted that a grammar has and does not reach, given the reachable set (`reachableRuleNames`) the caller computed once, so the same reachability also decides which inherited dead mints stay dead. It changes nothing: the layer pass blanks what it names (`layer.ts::completeLayer`).
 
 ### `packages/codegen/src/dsl/wire/dead-mints.ts::withoutDeadNames`
 

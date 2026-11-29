@@ -111,6 +111,11 @@ export type DisplayUnions = ReadonlyMap<string, readonly DisplayUnionMember[]>;
 
 export type ReservedWordsets = Readonly<Record<string, readonly Rule<'evaluate'>[]>>;
 
+export interface EmptyChoice {
+	readonly ownerKind: string;
+	readonly path: string;
+}
+
 export interface RawGrammar {
 	readonly name: string;
 	readonly rules: Record<string, Rule<'evaluate'>>;
@@ -157,6 +162,7 @@ export interface RawGrammar {
 
 	readonly bodyPatternZeroMatches?: readonly string[];
 	readonly desugarDivergences?: readonly DesugarDivergenceEvent[];
+	readonly emptyChoices?: readonly EmptyChoice[];
 	readonly layerDiagnostics?: readonly GrammarDiagnostic[];
 	readonly derivationRecords?: DerivationRecords;
 	readonly renamedFrom?: Readonly<Record<string, string>>;

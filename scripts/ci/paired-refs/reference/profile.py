@@ -24,7 +24,7 @@ PHASES = [
     ('memory accounting', r'heap_bytes|HeapBytes|native_bytes'),
     ('cursor moves', r'^ts_(tree_cursor|node|subtree|language)_|tree_sitter::|goto|descendant|::row_of|::index_of'),
     ('side records: row, span, layout facts', r'trivia|layout|::side::|SideRecord|SideSlot|baseline'),
-    ('record and cell writes, patches', r'Hydration>::(draft|embed|cell|list|flag|finish|walk|new)|::place|Draft|Embed|ReadWriter|BuiltChunks|::cell::|Arena>::'),
+    ('record and cell writes, patches', r'Hydration>::(draft|embed|cell|list|flag|finish|walk|new)|::place|Draft|Embed|ReadWriter|ParsedWriter|BuiltChunks|ArenaChunks|::cell::|Arena>::'),
     ('routing children to slots', r'route|NodeSlots|HydrateSlot|take_held|finish_held|separator_held|SlotValue|read::survey|read::Child|::items|::slot::|try_process'),
     ('dispatch: variant, stamp', r'__variant|variant_of_kind|read::stamp|hydrate_whole|hydrate_into|AnyNode as'),
     ('generated per-kind hydrate bodies (inlined)', r'HydrateNode>::hydrate|hydrate_value'),

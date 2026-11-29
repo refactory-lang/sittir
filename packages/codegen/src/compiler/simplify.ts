@@ -46,6 +46,7 @@ export function makeNormalizedGrammar(rules: Record<string, RenderRule>): Normal
 import { inlineRefs, fuseHeadRepeatLists, type InlineRefsCtx } from '../dsl/rule-transforms.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import type { AssembledNode } from './model/node-map.ts';
+import { codegenSwitch } from './codegen-switches.ts';
 
 const seqOfLeavesWalker = new RuleWalker<RenderRule>();
 
@@ -254,7 +255,7 @@ export function computeSimplifiedRules(ctx: SimplifyCtx): Record<string, Simplif
 		const canonical = fuseHeadRepeatLists(flatten(canonicalizeSeqOfLeaves(rule)));
 		canonicalized[kind] = source === undefined ? canonical : withKindFacts(canonical, source);
 	}
-	if (process.env['SITTIR_ASSERT_UNIVERSAL_SHAPE'] === '1') {
+	if (codegenSwitch('SITTIR_ASSERT_UNIVERSAL_SHAPE') === '1') {
 		for (const [kind, rule] of Object.entries(canonicalized)) {
 			assertUniversalShapeRule(rule, kind);
 		}

@@ -3,7 +3,7 @@ import { createEngine } from '@sittir/common';
 import rust from '../src/index.ts';
 
 const items = (root: any): any[] => root.statements();
-const chunks = (rs: any): number => rs.diagnostics.builtMemory().chunks;
+const chunks = (rs: any): number => rs.diagnostics.arenaMemory().chunks;
 
 describe.each(['arena', 'object'] as const)('a parsed root released, %s storage', (nodeStorage) => {
 	it('leaves a built node naming one of its items rendering, the source included', async () => {

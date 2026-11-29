@@ -8,6 +8,7 @@ import {
 	isBlank,
 	isNamedArmChoice,
 	isParserHiddenName,
+	optionalContentOf,
 	separatedListBodyInfo,
 	throughPrec,
 	unwrapPrec,
@@ -45,6 +46,11 @@ const SLOT_BOUNDARIES = new Set(['FIELD', 'TOKEN', 'IMMEDIATE_TOKEN', 'ALIAS', '
 
 function coreOf(arm: ArmShape): ArmShape {
 	return unwrapPrec(arm) as ArmShape;
+}
+
+function underOptionals(arm: ArmShape): ArmShape {
+	const content = optionalContentOf(arm as Rule);
+	return content === undefined ? arm : underOptionals(coreOf(content as ArmShape));
 }
 
 function armDisplayOf(arm: ArmShape): string | undefined {
@@ -147,7 +153,7 @@ function stampRuleVariants(
 	const stamp = (member: ArmShape): ArmShape => {
 		const core = coreOf(member);
 		if (annotationsOf(core)?.variantOf !== undefined || isDisplayedLiteral(core)) return member;
-		return core.type === 'CHOICE' ? visit(member) : throughPrec(member, label);
+		return isChoiceType(underOptionals(core).type ?? '') ? visit(member) : throughPrec(member, label);
 	};
 	const visit = (node: ArmShape): ArmShape => {
 		if (node.type === 'CHOICE' && node.members !== undefined) {

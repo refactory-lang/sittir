@@ -422,7 +422,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		expect(engine.render(kept as never).toString()).toBe('a;');
 	});
 
-	const live = (engine: Engine<RustAPI>): number => engine.diagnostics.builtMemory?.()?.live ?? 0;
+	const live = (engine: Engine<RustAPI>): number => engine.diagnostics.arenaMemory?.()?.live ?? 0;
 	const failing = (verb: 'create' | 'render', engine: Engine<RustAPI>, fn: (build: BuildSurface<RustAPI, 'default'>) => void) => () => {
 		const run = (build: BuildSurface<RustAPI, 'default'>): never => {
 			fn(build);

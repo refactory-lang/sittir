@@ -218,28 +218,28 @@ pub trait HydrateInto: RecordSpace {
     fn names_source(&mut self);
 
     /// The side record at `at` is the read's own: its spans and entry
-    /// starts, which its source names (`BuiltChunks::name_read_side`).
-    fn keeps_read_side(&mut self, at: Address);
+    /// starts, which its source names (`ArenaChunks::name_source_side`).
+    fn keeps_source_side(&mut self, at: Address);
 
     /// The record at `at`, which lay inside a unit, is named by no run.
     fn leaves_unwritten(&mut self, at: Address);
 }
 
-impl HydrateInto for super::ReadWriter<'_> {
+impl HydrateInto for super::ParsedWriter<'_> {
     fn spans(&self) -> Vec<std::ops::Range<Address>> {
-        super::ReadWriter::spans(self)
+        super::ParsedWriter::spans(self)
     }
 
     fn names_source(&mut self) {
-        super::ReadWriter::names_source(self);
+        super::ParsedWriter::names_source(self);
     }
 
-    fn keeps_read_side(&mut self, at: Address) {
-        super::ReadWriter::keeps_read_side(self, at);
+    fn keeps_source_side(&mut self, at: Address) {
+        super::ParsedWriter::keeps_source_side(self, at);
     }
 
     fn leaves_unwritten(&mut self, at: Address) {
-        super::ReadWriter::leaves_unwritten(self, at);
+        super::ParsedWriter::leaves_unwritten(self, at);
     }
 }
 
@@ -1053,8 +1053,8 @@ impl<'a> Hydration<'a> {
                     holder.name(run.index, draft.at, run.depth, run.own, edges);
                 }
                 if parent.is_none() {
-                    let read = SideRecord { spans: self.tree.spans(), starts: self.starts.take().map(sorted), ..SideRecord::default() }.write_in(&mut *self.tree)?;
-                    self.tree.keeps_read_side(read);
+                    let read = SideRecord { spans: self.tree.spans(), starts: self.starts.take().map(sorted), replaced: Some(super::cell::CellWord(0)), ..SideRecord::default() }.write_in(&mut *self.tree)?;
+                    self.tree.keeps_source_side(read);
                 }
                 for at in 0..run.entries.len() {
                     if let RunEntry::Record { at: record, .. } = run.entries[at] {

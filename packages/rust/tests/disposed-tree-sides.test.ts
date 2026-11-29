@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { afterAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import type { TreeHandle } from '@sittir/common/utils';
-import { builtRefOf } from '../../common/src/built-ref.ts';
+import { arenaRefOf } from '../../common/src/built-ref.ts';
 import rust from '../src/index.ts';
 
 const native = createRequire(import.meta.url)('../native/index.cjs') as { disposeTree(treeId: number): void };
@@ -18,11 +18,12 @@ describe('disposing a tree no read made records of', () => {
 		const tree = rs.diagnostics.parseTree('fn f() {}\n') as TreeHandle;
 		const held = comment('held');
 		const words = wordsOf(held);
-		tree.writeTriviaSide!(0, 'leading', [{ $type: held.$type, $record: builtRefOf(held)!.at }]);
+		tree.writeTriviaSide!(0, 'leading', [{ $type: held.$type, $record: arenaRefOf(held)!.at }]);
 		const fillers = [comment('filler')];
 		while (wordsOf(fillers.at(-1)!) === words) fillers.push(comment('filler'));
 		for (const filler of fillers) rs.release(filler);
 		rs.release(held);
+		rs.diagnostics.arenaMemory?.();
 		expect(words.length).not.toBe(0);
 		native.disposeTree(tree.id!);
 		expect(words.length).toBe(0);

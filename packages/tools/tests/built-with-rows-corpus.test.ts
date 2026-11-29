@@ -5,7 +5,7 @@
 // reaches as its signature takes it.
 import { afterAll, describe, expect, it } from 'vitest';
 import { isNode, snapshotOf, storedSlotValues } from '@sittir/common/utils';
-import { builtRefOf } from '../../common/src/built-ref.ts';
+import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../codegen/src/__tests__/helpers/timeouts.ts';
 import { useValidationNodeStorage, disposeNativeEngines } from '../src/validate/common.ts';
 import { validateFactoryStorage } from '../src/validate/factory-storage.ts';
@@ -23,7 +23,7 @@ function items(value: unknown): readonly unknown[] | undefined {
 }
 
 function builtViews(node: object, out: Set<object>): Set<object> {
-	if (builtRefOf(node) === undefined || out.has(node)) return out;
+	if (arenaRefOf(node) === undefined || out.has(node)) return out;
 	out.add(node);
 	for (const [, value] of storedSlotValues(node)) {
 		for (const child of items(value) ?? [value]) if (isNode(child)) builtViews(child, out);

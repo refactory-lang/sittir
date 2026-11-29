@@ -2,7 +2,7 @@ import v8 from 'node:v8';
 import { describe, expect, it } from 'vitest';
 import { sharedEngine } from '@sittir/common/testing';
 import { createEngine } from '@sittir/common';
-import { isStorageKey, PLAIN_KINDS, toNodeData, treeTokenOf } from '@sittir/common/utils';
+import { coordinateOf, isStorageKey, PLAIN_KINDS, toNodeData, treeTokenOf } from '@sittir/common/utils';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
 import python from '../../python/src/index.ts';
@@ -76,17 +76,30 @@ const offenders = (value: unknown, path = '$'): string[] => {
 	});
 };
 
+const RUST_SOURCE = 'fn f(a: i32) { let x = g(a, a + 1); match x { 1 => 1, _ => 2 } }\n';
+const parsedRoots = ({ rs, ts, py }: typeof objects): Record<string, { readonly root: () => object; readonly source: string }> => ({
+	'rust parsed, shallow': { root: () => rs.parse(RUST_SOURCE), source: RUST_SOURCE },
+	'rust parsed, deep': { root: () => rs.parse(RUST_SOURCE, { depth: Infinity }), source: RUST_SOURCE },
+	'typescript parsed': { root: () => ts.parse('const x = f(a, b);\n'), source: 'const x = f(a, b);\n' },
+	'python parsed': { root: () => py.parse('x = f(a, b)\n'), source: 'x = f(a, b)\n' }
+});
+
 describe('what a node sends across the boundary carries no member', () => {
-	const source = 'fn f(a: i32) { let x = g(a, a + 1); match x { 1 => 1, _ => 2 } }\n';
-	const wrapped: Record<string, () => object> = {
-		'rust parsed, shallow': () => rs.parse(source),
-		'rust parsed, deep': () => rs.parse(source, { depth: Infinity }),
-		'typescript parsed': () => ts.parse('const x = f(a, b);\n'),
-		'python parsed': () => py.parse('x = f(a, b)\n')
-	};
-	for (const [label, make] of Object.entries({ ...classes.object, ...wrapped })) {
+	const parsed = Object.fromEntries(Object.entries(parsedRoots(objects)).map(([label, { root }]) => [label, root]));
+	for (const [label, make] of Object.entries({ ...classes.object, ...parsed })) {
 		it(label, () => {
 			expect(offenders(toNodeData(make() as never, PLAIN_KINDS))).toEqual([]);
+		});
+	}
+});
+
+describe('an arena parsed root crosses as its name alone, which its render reads its record by', () => {
+	const renders: Record<string, (node: never) => unknown> = { rust: (node) => rs.render(node), typescript: (node) => ts.render(node), python: (node) => py.render(node) };
+	for (const [label, { root, source }] of Object.entries(parsedRoots({ rs, ts, py }))) {
+		it(label, () => {
+			const node = root();
+			expect(coordinateOf(node)).toHaveProperty('$node');
+			expect(String(renders[label.split(' ')[0]!]!(node as never))).toBe(source);
 		});
 	}
 });

@@ -12,7 +12,7 @@ use sittir_parity_tests::{load_fixtures, ParityFixture};
 fn written<G: EngineGrammar>(engine: &Engine<G>) -> usize {
     let built = engine.written().built();
     (1..MAX_CHUNKS)
-        .filter(|&n| built.read_chunk(n))
+        .filter(|&n| built.parsed_chunk(n))
         .filter_map(|n| Some((n, u32::try_from(built.chunk(n)?.len()).ok()?)))
         .map(|(n, len)| (0..len).filter(|&word| Address::new(n, word).is_some_and(|at| built.read_entry(at))).count())
         .sum()

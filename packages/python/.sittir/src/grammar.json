@@ -4677,7 +4677,10 @@
                   {
                     "type": "BLANK"
                   }
-                ]
+                ],
+                "annotations": {
+                  "variantOf": "yield"
+                }
               }
             ]
           }

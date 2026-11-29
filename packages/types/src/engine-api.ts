@@ -294,7 +294,7 @@ export interface NativeLanguageEngine<API extends LanguageAPI> {
 	parseTree: EngineDiagnostics<AnyUntypedNode>['parseTree'];
 	parseAndRead: EngineDiagnostics<AnyUntypedNode>['parseAndRead'];
 	readonly buildProfile?: EngineDiagnostics['buildProfile'];
-	readonly builtMemory?: EngineDiagnostics['builtMemory'];
+	readonly arenaMemory?: EngineDiagnostics['arenaMemory'];
 	renderTemplates: EngineDiagnostics['renderTemplates'];
 	/** `text` written to `path` by the native writer that saves a render: a new file when `create`, and otherwise a replacement that leaves a file already holding `text` untouched. Answers whether it wrote. */
 	writeText(path: string, text: string, create: boolean): boolean;
@@ -317,11 +317,11 @@ export interface EngineDiagnostics<TRoot = unknown, TTree extends object = objec
 	/** The profile build-native built the engine's binary with; `undefined` for a binary build-native didn't build. */
 	readonly buildProfile: 'release' | 'gate' | 'dev' | undefined;
 	/**
-	 * The engine's built arena now: `chunks`, the bytes every chunk takes with its counts,
+	 * The engine's arena now: `chunks`, the bytes every chunk takes with its counts,
 	 * `counts`, the part of them the counts take, and `live`, the records, runs and side records
 	 * it holds that are not yet released. `undefined` when the engine does not build into an arena.
 	 */
-	readonly builtMemory?: () => { readonly chunks: number; readonly counts: number; readonly live: number } | undefined;
+	readonly arenaMemory?: () => { readonly chunks: number; readonly counts: number; readonly live: number } | undefined;
 	/**
 	 * Renders a parsed node as `render` renders it, but with the node and every node under it that has a record
 	 * written from its template, never from its source bytes; each leaf and unit still writes its source bytes.

@@ -2683,6 +2683,8 @@ the rule in place. Called once from `enrich`, after
 labelled too. Returns the record, which `enrich` always attaches to its
 result as `ENRICH_AUTOMATIC_VARIANTS_KEY`.
 
+An arm of a choice that is itself a choice is not labelled whole; its own arms are labelled instead. An optional arm is read as its content under every optional around it (`optionalContentOf`, repeated through precedences), so `optional(x)` and `choice(x, blank())`, which tree-sitter builds alike, get the same answer in both runtimes: one member is labelled whole, and an optional of several members has its members labelled.
+
 With `into`, the labels go onto an existing record instead of a fresh one, and `owners` limits the run to the rules named. `stampWiredVariants` uses both to label what wire created or changed with this same function, so a kind a patch authors after enrich ran carries the labels enrich would have given it. A supertype owner joins `into` only when stamping it added a label.
 
 `enrich` passes a `seedAutomaticVariants` copy of its input's record as `into`, so a grammar that was already enriched keeps the provenance of its earlier labels: stamping an already-labelled arm adds no key, and without the seed the second pass's record would be empty while the labels stay on the rules.
@@ -7363,7 +7365,7 @@ The conflict sets the `conflicts` callback returns. The first layer's are its se
 
 ### `packages/codegen/src/dsl/layer.ts::completeLayer`
 
-Completion, in order. The layer's lists, its conflict sets among them, are renamed by its renames (`verbs/rename.ts::renamedLists`, as `LAYER_LIST_RENAMES` says), and so are the enrich text tokens. Automatic variants are stamped over the layer's grammar view, with the supertype and inline lists the verbs' copies joined. Enrich mints that nothing reaches (`wire/dead-mints.ts::deadEnrichMints`) are blanked, and `inline` and `supertypes` leave them out. The dead set covers every way a mint dies without tracking any one of them: a lift renamed onto an authored variant, a lift whose owner the grammar re-authors, a lift left behind by a body rewrite. Each dead rule's entry is reassigned to the runtime's own `blank()` and no rule object is changed, so a body another rule shares is untouched, and reassigning an existing key keeps the key order, which fixes parser symbol ids. tree-sitter's generate drops the unreachable blank rule, `transpile/prune-grammar-json.ts::pruneOrphanedPlaceholderRules` removes it from grammar.json, and the canonical prune removes it from sittir's grammar. The record's dead mints, the inherited ones and the layer's own, become `orphanedSyntheticGroups`. The layer's result (`layerResult`), its bodies and lists as the runtime takes them, is checked against enrich (`enrichFixpoint`) with the display families every effect so far declares, the inherited ones and the layer's own. The check is the record's `fixpoint`, run at most once. Every layer is checked where it is produced: an authored layer runs it at completion and records its diagnostic, while a generated layer (`LayerConfig`'s `generated`) runs it only when asked, by the layer above taking its base or by its producer (`dsl/evaluate.ts::generatedLayerDiagnostics`). The layer's result is taken here, so a later run checks the layer as it completed. No layer checks its base again. The record is built: depth, upstream, whether the layer is generated, the fixpoint check, resolutions, dead mints, text tokens, lift names, effects, the records (`layer-record.ts::mergedRecords`: the ones its base's record carries, rewritten through the effects (`rewriteInherited`), under the layer's own (`ownRecordsOf`), which take the `groups:` entries that nothing in the final rules references (`wire/wire.ts::unmatchedGroupPatterns`)), where the layer's render bodies go (`layer-record.ts::synthesizedOf`, after the rules the runtime holds once the layer's bodies join its base's), wire's automatic-variant record, the stage bases, the projections, derivation records and diagnostics. A layer that inherits a record projects its effects (`provenanceOf`, over the rules before dead mints are blanked) after the ones it inherits (`appendProvenance`); layer 1 records its effects and projects nothing. The record rides on the start rule's body (`withLayerRecord`), normalized for it.
+Completion, in order. The layer's lists, its conflict sets among them, are renamed by its renames (`verbs/rename.ts::renamedLists`, as `LAYER_LIST_RENAMES` says), and so are the enrich text tokens. Automatic variants are stamped over the layer's grammar view, with the supertype and inline lists the verbs' copies joined. Enrich mints that nothing reaches (`wire/dead-mints.ts::deadEnrichMints`) are blanked, and `inline` and `supertypes` leave them out. The dead set covers every way a mint dies without tracking any one of them: a lift renamed onto an authored variant, a lift whose owner the grammar re-authors, a lift left behind by a body rewrite. Each dead rule's entry is reassigned to the runtime's own `blank()` and no rule object is changed, so a body another rule shares is untouched, and reassigning an existing key keeps the key order, which fixes parser symbol ids. tree-sitter's generate drops the unreachable blank rule, `transpile/prune-grammar-json.ts::pruneOrphanedPlaceholderRules` removes it from grammar.json, and the canonical prune removes it from sittir's grammar. The record's dead mints, the layer's own and the inherited ones this layer still does not reach, become `orphanedSyntheticGroups`: one reachability (`reachableRuleNames`) decides both, so a name a lower layer left dead and this layer reaches again is live, and every record it owns is raised. Reachability starts from the extras, externals and `word` as the layer renamed them, a list the layer leaves out being its base's, so a rule a renamed extra reaches is live. The layer's result (`layerResult`), its bodies and lists as the runtime takes them, is checked against enrich (`enrichFixpoint`) with the display families every effect so far declares, the inherited ones and the layer's own. The check is the record's `fixpoint`, run at most once. Every layer is checked where it is produced: an authored layer runs it at completion and records its diagnostic, while a generated layer (`LayerConfig`'s `generated`) runs it only when asked, by the layer above taking its base or by its producer (`dsl/evaluate.ts::generatedLayerDiagnostics`). The layer's result is taken here, so a later run checks the layer as it completed. No layer checks its base again. The record is built: depth, upstream, whether the layer is generated, the fixpoint check, resolutions, dead mints, text tokens, lift names, effects, the records (`layer-record.ts::mergedRecords`: the ones its base's record carries, rewritten through the effects (`rewriteInherited`), under the layer's own (`ownRecordsOf`), which take the `groups:` entries that nothing in the final rules references (`wire/wire.ts::unmatchedGroupPatterns`)), where the layer's render bodies go (`layer-record.ts::synthesizedOf`, after the rules the runtime holds once the layer's bodies join its base's), wire's automatic-variant record, the stage bases, the projections, derivation records and diagnostics. A layer that inherits a record projects its effects (`provenanceOf`, over the rules before dead mints are blanked) after the ones it inherits (`appendProvenance`); layer 1 records its effects and projects nothing. The record rides on the start rule's body (`withLayerRecord`), normalized for it.
 
 Each other body is returned as its callback returned it unless the pass replaced it: an object body as the pass left it, a dead mint as `blank()`, a kind a rename vacated as the blank the rename left (`verbs/rename.ts::vacatedNames`), and a string or RegExp as written, for the runtime to normalize, because the runtimes normalize a RegExp differently (sittir's `PATTERN` drops its flags). The rules the verbs created follow every body wire evaluated, in creation order, so the runtime appends them last.
 
@@ -7753,7 +7755,7 @@ a choice with a blank arm, which builds `optional` over its other arms
 (`optionalContentOf`): `choice(x, blank())` builds `optional(x)` and
 `choice(a, b, blank())` builds `optional(choice(a, b))`. It is the same
 language, and the representation pair `optionalContentOf` and `rulesEqual`
-read as one shape. `eof()` is not blank: `choice(x, eof())` matches `x` or
+read as one shape. A member that is an empty choice stops the rewrite: tree-sitter keeps `choice(choice(), b)` whole, where `b` stays required, so the choice is built as is and `canonicalGrammar` stamps the empty choice for refusal (`isEmptyChoice`). `eof()` is not blank: `choice(x, eof())` matches `x` or
 the end of the input, and stays a choice.
 
 ### `packages/codegen/src/dsl/evaluate.ts::optional`
@@ -8217,10 +8219,11 @@ Each `reserved` wordset callback runs like the list callbacks, with a fresh `$` 
 /**
  * Run all the metadata callbacks (extras, externals, supertypes,
  * inline, conflicts, precedences, word) and write their results into the
- * supplied accumulators. A precedences group keeps each entry's name: a
- * named precedence as its string, a rule reference as the rule's name, so
- * wire's precedence-ranked check reads the same table on this side as the
- * tree-sitter CLI hands it.
+ * supplied accumulators. A precedences group keeps each entry's name
+ * (`precedenceEntryName`): a named level, bare or a STRING, as its value,
+ * a rule reference as the rule's name. The name drops whether the entry
+ * was a level or a rule, so wire's precedence-ranked check reads a level
+ * that shares a rule's name as that rule.
  *
  * tree-sitter's pattern: each callback receives `($, baseValue)`
  * where `$` is a fresh proxy and `baseValue` is the base grammar's
@@ -9217,6 +9220,18 @@ The storage a rule's alias envelope holds.
 
 The alias storage a rule's metadata records.
 
+### `packages/codegen/src/dsl/rule-metadata.ts::Placement`
+
+The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`, as `verbs/narrow.ts::entryLabelOf` writes it) and the outermost supertype. It is stored in the node's metadata (`RuleMetadataShape::placement`), so it travels with the node through renames, later passes and later layers, or goes with it, and it reaches `grammar.json`.
+
+### `packages/codegen/src/dsl/rule-metadata.ts::withPlacement`
+
+The node's metadata with its `Placement` set, keeping every other key.
+
+### `packages/codegen/src/dsl/rule-metadata.ts::placementOf`
+
+The node's `Placement`, or `undefined` when no narrow placed it.
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::fieldThrough`
 
 The field a rule reaches through another rule.
@@ -9228,6 +9243,14 @@ Whether a rule, under its PREC wrappers, is a PATTERN, a STRING or a token: a ru
 ### `packages/codegen/src/dsl/rule-patterns.ts::unwrapPrecAndOptional`
 
 Strips `PREC*` and optional wrappers down to the node that decides an arm's slot topology.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::precedenceEntryName`
+
+The name a `precedences` entry stands for, read through `ruleListEntryOf` so every form a runtime hands it reads alike: a bare string (sittir's run) and a `STRING` (tree-sitter's) name a level by their value, and a `SYMBOL` names a rule. Any other entry names nothing. `evaluateMetadataCallbacks` stores precedences through it, and a reader of a grammar.json's precedences maps them through it to compare with the evaluated IR. It drops whether the name is a level or a rule, so a level that shares a rule's name reads as that rule.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::isEmptyChoice`
+
+Whether a rule is a `CHOICE` with no members. tree-sitter reads one as matching nothing and drops every production that holds it, while `isBlank` reads it as blank, as the canonical fold writes a blank. Before that fold it marks what the two runtimes read apart: evaluate's `choice` does not rewrite a choice that holds one, and `emptyChoicesOf` stamps each for refusal.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

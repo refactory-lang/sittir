@@ -48,8 +48,14 @@ pub trait EngineGrammar: Copy {
     }
     /// The grammar's trivia type: what a side of a parsed node holds.
     type Trivia: crate::trivia::FromTriviaText + crate::trivia::TriviaItem;
+    /// The grammar's whitespace table.
+    const WHITESPACE: &'static crate::render::WhitespaceTable;
+    /// The grammar's layout kinds, the whitespace table's domain.
+    const LAYOUT_KINDS: &'static [KindId];
     /// The grammar's whitespace table, and its layout kinds (the table's domain).
-    fn whitespace(self) -> (&'static crate::render::WhitespaceTable, &'static [KindId]);
+    fn whitespace(self) -> (&'static crate::render::WhitespaceTable, &'static [KindId]) {
+        (Self::WHITESPACE, Self::LAYOUT_KINDS)
+    }
     /// The grammar's surface kinds the trivia placement reads
     /// (`Placement`).
     fn surface_kinds(self) -> crate::trivia_table::SurfaceKinds;
@@ -92,6 +98,17 @@ pub trait EngineGrammar: Copy {
     fn router(self, grammar: KindId, display: KindId) -> Option<crate::read::Router> {
         let _ = (grammar, display);
         None
+    }
+    /// Writes the parsed node `at` names into `w` as a render writes a node
+    /// whose own inner side a write replaced, read from its tree one level into the grammar's
+    /// node (`prepare::render_read_node`); a grammar with no nodes refuses.
+    ///
+    /// # Errors
+    ///
+    /// What the node's read, prepare or render refuses.
+    fn render_read_node(self, at: crate::slot::NodeIdOrCoordinate<'_>, ctx: &crate::prepare::RenderContext<'_>, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+        let _ = (ctx, w);
+        Err(at.unknown().into())
     }
     /// Whether the read takes a node with these ids (`ReadNode::admits`);
     /// every node for a grammar with no nodes.
@@ -138,6 +155,33 @@ pub fn node_at_index(tree: &tree_sitter::Tree, index: NodeIndex) -> Option<tree_
 /// node.
 fn node(nodes: &mut dyn Nodes<'_>, index: NodeIndex) -> Option<Kid> {
     nodes.names(index).then(|| nodes.kid(index))
+}
+
+/// The display kind's name of the node at `index` of `tree` when a write of
+/// `side` to it is refused: an inner side of a node that is not empty
+/// (`Backing::is_empty`), whose trivia is its children's leading and
+/// trailing sides, as the `$trivia` surface refuses it (`not_empty`).
+pub(crate) fn refuses_inner<G: EngineGrammar, B: Backing<G>>(tree: &B, index: NodeIndex, side: TriviaSide) -> Option<&'static str> {
+    if side != TriviaSide::Inner || tree.is_empty(index) {
+        return None;
+    }
+    let mut nodes = tree.nodes();
+    Some(G::kind_name(node(&mut nodes, index).map_or(KindId::ERROR, |kid| kid.display)))
+}
+
+/// What the `$trivia` surface says when it refuses an inner side written to
+/// a node of the kind `kind` names that is not empty (`refuses_inner`).
+pub(crate) fn not_empty(kind: &str) -> String {
+    format!("trivia: {kind} is not empty; attach to a child with leading/trailing")
+}
+
+/// The spans of the extras and `ERROR`s a parse placed on `side` of the
+/// node at `index`, as `tree`'s table of placements assigns them
+/// (`Backing::cover_side`); none for a backer that keeps no such table.
+fn placed_records<'t, G: EngineGrammar, B: Backing<G>>(tree: &'t B, nodes: &mut Navigation<'t>, index: NodeIndex, side: TriviaSide) -> Vec<Span> {
+    let Some(table) = tree.cover_side(nodes, index, side) else { return Vec::new() };
+    let placed: Vec<NodeIndex> = table.side(index, side).iter().filter(|assigned| !matches!(assigned, crate::trivia_table::Assigned::Member(_))).map(|assigned| assigned.index()).collect();
+    placed.into_iter().map(|at| nodes.kid(at).span()).collect()
 }
 
 /// The byte offsets in `source` of the lines under the node at `index` that
@@ -382,6 +426,14 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// records its written sides name come from, and what answers them.
     fn store(&self) -> &TriviaStore<G::Trivia>;
 
+    /// The list of replaced ranges of the read this backer is over
+    /// (`TriviaStore::list_of_source`), read once a call; the empty list
+    /// for a backer over no read's records.
+    #[cfg(feature = "arena")]
+    fn replaced_list(&self) -> crate::arena::CellWord {
+        crate::arena::CellWord(0)
+    }
+
     /// The work this backer's layout reads have done.
     fn work(&self) -> &crate::layout::LayoutWorkCounter;
 
@@ -450,9 +502,37 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// backer keeps its written sides itself.
     fn written_side(&self, index: NodeIndex, side: TriviaSide) -> Option<Vec<TriviaEntry<G::Trivia>>>;
 
-    /// Whether a write lies on the node at `index`, on a side `own_sides`
-    /// counts, or under it, and how many written sides that walked.
-    fn edited_in(&self, nodes: &mut dyn Nodes<'_>, index: NodeIndex, own_sides: bool) -> (bool, u64);
+    /// Each side the list of replaced ranges of the read this backer is over
+    /// names: its node, by the id this call gives it, or for a unit, which
+    /// has no id of its own, its holder's id and the unit's name; its side;
+    /// and where its range starts in the source. None for a backer over no
+    /// read.
+    fn replaced_sides(&self) -> Vec<(NodeIndex, Option<crate::types::NodeId>, TriviaSide, u32)> {
+        Vec::new()
+    }
+
+    /// Whether the read this backer is over has a list of replaced ranges,
+    /// answered without reading it or naming a node; never for a backer over
+    /// no read.
+    fn replaces_ranges(&self) -> bool {
+        false
+    }
+
+    /// Whether the node at `index` lies under the node at `holder`, or is
+    /// it, through `nodes`.
+    fn under(&self, nodes: &mut dyn Nodes<'_>, holder: NodeIndex, index: NodeIndex) -> bool {
+        if index == holder {
+            return true;
+        }
+        let mut at = index;
+        while let Some(parent) = nodes.parent(at) {
+            if parent == holder {
+                return true;
+            }
+            at = parent;
+        }
+        false
+    }
 
     /// The blank-line kind the parse set the list item after the node at
     /// `index` apart from it with, as the parse stamped it on the node
@@ -931,22 +1011,6 @@ pub trait Backing<G: EngineGrammar>: Sized {
         let mut nodes = self.nodes();
         node(&mut nodes, index).is_some() && crate::trivia_table::is_empty(&mut nodes, index, &|kind| self.options().token_seam(kind).is_some())
     }
-
-    /// Whether a write replaced a side of a node under the node at `index`:
-    /// of a descendant, or of the node's own `inner`, and of its own leading
-    /// and trailing too when `own_sides` is set. It walks the written rows
-    /// alone (`TriviaStore::edit_walks`).
-    fn edited_within(&self, index: NodeIndex, own_sides: bool) -> bool {
-        edited_under(self, &mut self.nodes(), index, own_sides)
-    }
-}
-
-/// `Backing::edited_within`, through `nodes`, the walk counted in the
-/// engine's store.
-fn edited_under<G: EngineGrammar, B: Backing<G>>(tree: &B, nodes: &mut dyn Nodes<'_>, index: NodeIndex, own_sides: bool) -> bool {
-    let (edited, walked) = tree.edited_in(nodes, index, own_sides);
-    tree.store().walked(walked);
-    edited
 }
 
 /// What a walk of a node's descendants found (`Backing::descendants_under`).
@@ -1067,8 +1131,31 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
         self.sides.get(index, side).map(|written| self.store.answered(written))
     }
 
-    fn edited_in(&self, nodes: &mut dyn Nodes<'_>, index: NodeIndex, own_sides: bool) -> (bool, u64) {
-        node(nodes, index).map_or((false, 0), |kid| self.sides.edited_within(index, index + kid.count, own_sides))
+    fn replaces_ranges(&self) -> bool {
+        !self.sides.is_empty()
+    }
+
+    /// Each side a write gave a parsed node, keyed by its node, a unit's
+    /// included, with where its range starts: where the first record its
+    /// parse placed on a leading or inner side starts, else where the node
+    /// starts, and where the node ends for a trailing side.
+    fn replaced_sides(&self) -> Vec<(NodeIndex, Option<crate::types::NodeId>, TriviaSide, u32)> {
+        if self.sides.is_empty() {
+            return Vec::new();
+        }
+        let written: Vec<(NodeIndex, TriviaSide)> = self.sides.range(..).map(|(&key, _)| key).collect();
+        let mut nodes = self.nodes();
+        written
+            .into_iter()
+            .filter_map(|(index, side)| {
+                let kid = node(&mut nodes, index)?;
+                let offset = match side {
+                    TriviaSide::Trailing => kid.end,
+                    TriviaSide::Leading | TriviaSide::Inner => placed_records(self, &mut nodes, index, side).first().map_or(kid.start, |span| span.start),
+                };
+                Some((index, None, side, offset))
+            })
+            .collect()
     }
 
     fn node_names(&self) -> Option<&dyn crate::read::NodeNames> {
@@ -1122,6 +1209,9 @@ pub struct Records<'a, G: EngineGrammar> {
     render_unit: fn(&Self, KindId) -> Option<String>,
     /// The text of each unit kind the call asked about.
     unit_texts: PerCall<HashMap<KindId, Option<String>, crate::heap::IndexState>>,
+    /// The read's list of replaced ranges, read on the call's first ask
+    /// (`Backing::replaced_list`).
+    replaced: std::cell::OnceCell<crate::arena::CellWord>,
 }
 
 #[cfg(feature = "arena")]
@@ -1145,16 +1235,25 @@ impl<'a, G: EngineGrammar> Records<'a, G> {
         Some(std::borrow::Cow::Owned(starts))
     }
 
-    /// Where each side a write gave a node of the source is kept, the inside
-    /// of a record as that record's `inner`.
+    /// The id this call gives the node `name` names; none for a name no
+    /// record of the source holds a node of.
+    #[must_use]
+    pub fn index_named(&self, name: crate::types::NodeId) -> Option<NodeIndex> {
+        self.index_at(self.named(name)?)
+    }
+
+    /// The id this call gives the node kept at `site`; none for a site no
+    /// record of the source holds.
+    #[must_use]
+    pub fn index_at(&self, site: crate::arena::NodeSite) -> Option<NodeIndex> {
+        crate::arena::RunNodes::over(self.built, self.text, &self.table, self.shape).index_at(site)
+    }
+
+    /// Where each side a write gave a node of the source is kept: its read's
+    /// list of replaced ranges (`TriviaStore::written`).
     fn written_sites(&self) -> Option<Vec<(crate::arena::NodeSite, TriviaSide)>> {
-        let spans = crate::arena::read_spans(self.built, self.source).ok()?;
         let (shape, bits, _) = self.shape;
-        let site_of = |name: crate::types::NodeId, side: TriviaSide| match name.inside_of() {
-            Some(record) if side == TriviaSide::Leading => Some((crate::arena::NodeSite::Record(crate::arena::Address(record.address())), TriviaSide::Inner)),
-            _ => Some((crate::arena::site::node_site(self.built, shape, bits, name).ok()?, side)),
-        };
-        Some(self.store.written(&spans).into_iter().filter_map(|(name, side)| site_of(name, side)).collect())
+        Some(crate::trivia_store::TriviaStore::<G::Trivia>::written(self.replaced_list(), self.built).ok()?.into_iter().filter_map(|(name, side)| Some((crate::arena::site::node_site(self.built, shape, bits, name).ok()?, side))).collect())
     }
 }
 
@@ -1186,6 +1285,10 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
 
     fn store(&self) -> &TriviaStore<G::Trivia> {
         &self.store
+    }
+
+    fn replaced_list(&self) -> crate::arena::CellWord {
+        *self.replaced.get_or_init(|| self.store.list_of_source(self.source, self.built).unwrap_or(crate::arena::CellWord(0)))
     }
 
     fn work(&self) -> &crate::layout::LayoutWorkCounter {
@@ -1222,7 +1325,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         let Some(crate::arena::NodeSite::Record(at)) = self.table.site(index) else { return Vec::new() };
         let (shape, bits, _) = self.shape;
         let Some(record) = crate::arena::ArenaRead::header_kind(self.built, at, bits).ok().and_then(shape) else { return Vec::new() };
-        let units = self.store.units(at, self.built).unwrap_or_default();
+        let units = self.store.units_with(at, self.replaced_list(), self.built).unwrap_or_default();
         units.into_iter().filter_map(|(word, item, trivia)| Some(crate::layout::UnitSides { slot: record.cells.iter().find(|cell| cell.word == word)?.key.to_owned(), item, trivia })).collect()
     }
 
@@ -1292,18 +1395,30 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         None
     }
 
-    fn edited_in(&self, _: &mut dyn Nodes<'_>, index: NodeIndex, own_sides: bool) -> (bool, u64) {
-        let Some(written) = self.written_sites() else { return (false, 0) };
-        let mut runs = crate::arena::RunNodes::over(self.built, self.text, &self.table, self.shape);
-        let mut walked = 0;
-        let edited = written.into_iter().any(|(site, side)| {
-            walked += 1;
-            if runs.keeps(index, site) {
-                return own_sides || side == TriviaSide::Inner;
-            }
-            runs.under(index, site)
-        });
-        (edited, walked)
+    fn under(&self, _: &mut dyn Nodes<'_>, holder: NodeIndex, index: NodeIndex) -> bool {
+        let Some(site) = crate::read::NodeNames::name(self, index).and_then(|name| self.named(name)) else { return false };
+        crate::arena::RunNodes::over(self.built, self.text, &self.table, self.shape).under(holder, site)
+    }
+
+    fn replaces_ranges(&self) -> bool {
+        self.replaced_list() != crate::arena::CellWord(0)
+    }
+
+    fn replaced_sides(&self) -> Vec<(NodeIndex, Option<crate::types::NodeId>, TriviaSide, u32)> {
+        let list = self.replaced_list();
+        if list == crate::arena::CellWord(0) {
+            return Vec::new();
+        }
+        crate::arena::Replaced::read(self.built, list)
+            .ok()
+            .into_iter()
+            .flatten()
+            .filter_map(|entry| match self.index_named(entry.node) {
+                Some(index) => Some((index, None, entry.side, entry.offset)),
+                None if entry.node.site().is_some() => Some((self.index_named(crate::types::NodeId::record(entry.node.address()))?, Some(entry.node), entry.side, entry.offset)),
+                None => None,
+            })
+            .collect()
     }
 
     fn set_apart(&self, index: NodeIndex) -> Option<crate::layout_kinds::LayoutKinds> {
@@ -1311,7 +1426,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         let blank = [LayoutKinds::BLANKLINE, LayoutKinds::DOUBLE_BLANKLINE];
         let gaps = self.grammar.whitespace().0;
         Some(match self.place(index) {
-            Some(place @ crate::trivia_store::Place::Node(_)) => blank.into_iter().find(|&gap| gaps.gap_kind(gap).is_some_and(|kind| self.store.ends_with_layout(place, TriviaSide::Trailing, kind, self.built).unwrap_or(false))).unwrap_or(LayoutKinds::NONE),
+            Some(place @ crate::trivia_store::Place::Node(_)) => blank.into_iter().find(|&gap| gaps.gap_kind(gap).is_some_and(|kind| self.store.ends_with_layout(place, TriviaSide::Trailing, kind, self.replaced_list(), self.built).unwrap_or(false))).unwrap_or(LayoutKinds::NONE),
             _ => LayoutKinds::NONE,
         })
     }
@@ -1368,7 +1483,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// What reading the record or its source's entry refuses,
     /// `ArenaError::Malformed` for a record that names no source and for a
     /// record an `ERROR` holds.
-    pub fn over(engine: &'a Engine<G>, built: &'a crate::arena::BuiltChunks, record: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
+    pub fn over(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, record: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
         let records = Self::of_source(engine, built, crate::arena::RunNodes::source_of(built, record)?)?;
         crate::arena::RunNodes::holding(built, records.text, record, &records.table, records.shape)?;
         Ok(records)
@@ -1380,7 +1495,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// # Errors
     ///
     /// What reading the source's entry refuses.
-    pub fn of_source(engine: &'a Engine<G>, built: &'a crate::arena::BuiltChunks, source: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
+    pub fn of_source(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, source: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
         let crate::arena::source::Source { text, breaks_lf } = crate::arena::source::Source::read(built, source)?;
         Ok(Self {
             grammar: engine.grammar,
@@ -1398,6 +1513,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             work: crate::layout::LayoutWorkCounter::default(),
             render_unit: Self::rendered_unit,
             unit_texts: PerCall::default(),
+            replaced: std::cell::OnceCell::new(),
         })
     }
 
@@ -1449,20 +1565,6 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     #[must_use]
     pub fn name_at(&self, index: NodeIndex) -> Option<crate::types::NodeId> {
         crate::read::NodeNames::name(self, index)
-    }
-
-    /// The id this call gives the node `name` names; none for a name no
-    /// record of the source holds a node of.
-    #[must_use]
-    pub fn index_named(&self, name: crate::types::NodeId) -> Option<NodeIndex> {
-        self.index_at(self.named(name)?)
-    }
-
-    /// The id this call gives the node kept at `site`; none for a site no
-    /// record of the source holds.
-    #[must_use]
-    pub fn index_at(&self, site: crate::arena::NodeSite) -> Option<NodeIndex> {
-        crate::arena::RunNodes::over(self.built, self.text, &self.table, self.shape).index_at(site)
     }
 }
 
@@ -1814,10 +1916,14 @@ impl<G: EngineGrammar> ParsedTree<G> {
     ///
     /// # Errors
     ///
-    /// What holding or releasing a built record refuses, before the side is
+    /// An inner side of a node that is not empty (`refuses_inner`), and what
+    /// holding or releasing a built record refuses, before the side is
     /// written when a new entry's record is refused.
     #[cfg(feature = "arena")]
     pub fn write_trivia_side(&mut self, index: crate::types::NodeIndex, side: TriviaSide, entries: Vec<TriviaEntry<G::Trivia>>) -> Result<(), String> {
+        if let Some(kind) = refuses_inner(self, index, side) {
+            return Err(not_empty(kind));
+        }
         let entries = crate::trivia_store::kept(entries);
         self.store.adopt(&entries).map_err(|e| e.to_string())?;
         let replaced = self.sides.insert(index, side, entries);
@@ -1830,11 +1936,44 @@ impl<G: EngineGrammar> ParsedTree<G> {
     ///
     /// # Errors
     ///
-    /// None: no entry names a built record.
+    /// An inner side of a node that is not empty (`refuses_inner`); no entry
+    /// names a built record.
     #[cfg(not(feature = "arena"))]
     pub fn write_trivia_side(&mut self, index: crate::types::NodeIndex, side: TriviaSide, entries: Vec<TriviaEntry<G::Trivia>>) -> Result<(), String> {
+        if let Some(kind) = refuses_inner(self, index, side) {
+            return Err(not_empty(kind));
+        }
         self.sides.insert(index, side, crate::trivia_store::kept(entries));
         self.grew();
+        Ok(())
+    }
+
+    /// Replace each side `units` gives of a unit child of the node at
+    /// `index`, the unit named by its slot's key and its item there
+    /// (`read::unit_child`), as `write_trivia_side` replaces a node's side;
+    /// the sides `units` does not give stay.
+    ///
+    /// # Errors
+    ///
+    /// A unit no child of the node is, and what `write_trivia_side`
+    /// refuses, before any side is written when a unit is none.
+    pub fn write_unit_sides(&mut self, index: crate::types::NodeIndex, units: Vec<crate::layout::UnitSides<G::Trivia>>) -> Result<(), String> {
+        let targets = {
+            let seating = self.seating();
+            let routed = seating.routed(index);
+            let routed = routed.as_ref().as_ref().ok_or_else(|| format!("the node at {index:?} has no unit children"))?;
+            units
+                .into_iter()
+                .map(|unit| crate::read::unit_child(routed, &unit.slot, unit.item).map(|at| (at, unit.trivia)).ok_or_else(|| format!("the node at {index:?} has no unit at {} item {:?}", unit.slot, unit.item)))
+                .collect::<Result<Vec<_>, String>>()?
+        };
+        for (at, trivia) in targets {
+            for (side, entries) in [(TriviaSide::Leading, trivia.leading), (TriviaSide::Trailing, trivia.trailing), (TriviaSide::Inner, trivia.inner)] {
+                if let Some(entries) = entries {
+                    self.write_trivia_side(at, side, entries)?;
+                }
+            }
+        }
         Ok(())
     }
 }
@@ -2027,14 +2166,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         let tree = self.tree;
         let stored = match tree.place(index) {
             #[cfg(feature = "arena")]
-            Some(place) => {
-                let stored = tree.reads().and_then(|arena| tree.store().side(place, side, arena).ok().flatten()).unwrap_or_default();
-                let placed = stored.into_iter().filter_map(|entry| self.parse_placed(entry, layout || tree.store().edited(place, side)));
-                if !tree.store().edited(place, side) {
-                    return placed.collect();
-                }
-                return placed.map(|entry| SideEntry::Written(entry.into_entry())).collect();
-            }
+            Some(place) => return self.seated_at(place, side, layout),
             #[cfg(not(feature = "arena"))]
             Some(_) => Vec::new(),
             None => match tree.written_side(index, side) {
@@ -2044,6 +2176,22 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
             },
         };
         stored.into_iter().map(SideEntry::Written).collect()
+    }
+
+    /// `side` of the node or site at `place`, as `seated` seats a node this
+    /// tree's read keeps: the entries its parse placed, or the row its
+    /// read's list of replaced ranges holds for the side in their place.
+    #[cfg(feature = "arena")]
+    fn seated_at(&mut self, place: crate::trivia_store::Place, side: TriviaSide, layout: bool) -> Vec<SideEntry<G::Trivia>> {
+        let tree = self.tree;
+        let list = tree.replaced_list();
+        let stored = tree.reads().and_then(|arena| tree.store().side_in(place, side, list, arena).ok().flatten()).unwrap_or_default();
+        let edited = tree.reads().is_some_and(|arena| crate::trivia_store::TriviaStore::<G::Trivia>::edited(place, side, list, arena).unwrap_or(false));
+        let placed = stored.into_iter().filter_map(|entry| self.parse_placed(entry, layout || edited));
+        if !edited {
+            return placed.collect();
+        }
+        placed.map(|entry| SideEntry::Written(entry.into_entry())).collect()
     }
 
     /// The index of the node this tree's read left `entry`'s record for,
@@ -2295,19 +2443,195 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         }
     }
 
-    /// Whether a write replaced a side of a node under the node at `index`
-    /// or of its own `inner` (`ParsedTree::edited_within`).
-    fn edited_within(&mut self, index: NodeIndex) -> bool {
-        edited_under(self.tree, &mut self.nodes, index, false)
+    /// Whether the node at `index` renders through its template: the read's
+    /// list of replaced ranges replaces its own inner side. Every other side
+    /// the list holds is a hole in the bytes of a node above it (`holes`).
+    fn renders_through_template(&mut self, index: NodeIndex) -> bool {
+        self.tree.replaces_ranges() && self.tree.replaced_sides().iter().any(|&(at, unit, side, _)| at == index && unit.is_none() && side == TriviaSide::Inner)
     }
 
-    /// Whether the node at `index` still renders as its source: no write
-    /// lies in it (`edited_within`). The one test a render's root
+    /// Whether the node at `index` still renders as its source bytes, holes
+    /// aside (`renders_through_template`). The one test a render's root
     /// (`arena::source_root`), a record's prepared sides
     /// (`SourceTable::renders_as_source`) and a side its parse placed
     /// (`parse_placed`) apply to a read's node.
     fn renders_as_source(&mut self, index: NodeIndex) -> bool {
-        !self.edited_within(index)
+        !self.renders_through_template(index)
+    }
+
+    /// What `SourceTable::holes` answers for `at`: each side the read's
+    /// list names of a node under it that none of its frames holds
+    /// (`framed_items`), over its range of the source, filled by its written
+    /// entries; none for a coordinate over other bytes than its node's, as
+    /// an extra its node holds is. A leading side's range runs
+    /// from where the list says it starts to where its node starts; a
+    /// trailing side's from where its node ends to where the last record
+    /// its parse placed on it ends. At one offset a trailing side comes
+    /// before a leading one, an inner node's trailing side before an outer
+    /// node's, and an outer node's leading side before an inner node's.
+    fn holes(&mut self, at: Named) -> Vec<crate::trivia::Hole> {
+        let replaced = self.tree.replaced_sides();
+        if replaced.is_empty() {
+            return Vec::new();
+        }
+        let Some(holder) = self.kid(at.index).filter(|holder| holder.span() == at.span) else { return Vec::new() };
+        let framed = self.framed_items(holder.index);
+        let mut holes = Vec::new();
+        for (index, unit, side, offset) in replaced {
+            if let Some(unit) = unit {
+                if index == holder.index || self.tree.under(&mut self.nodes, holder.index, index) {
+                    holes.extend(self.unit_hole(holder, index, unit, side, offset).map(|hole| (index, hole)));
+                }
+                continue;
+            }
+            if index == holder.index || framed.contains(&(index, side)) || !self.tree.under(&mut self.nodes, holder.index, index) {
+                continue;
+            }
+            let Some(node) = self.kid(index) else { continue };
+            let (range, trivia) = match side {
+                TriviaSide::Inner => {
+                    let Some(through) = self.through_template(index) else { continue };
+                    (node.start..node.end, through)
+                }
+                TriviaSide::Leading => (offset..node.start, Box::new(crate::trivia::NodeTrivia { leading: Some(self.side_entries(index, side, false).into_iter().map(SideEntry::into_entry).collect()), trailing: None, inner: None }) as Box<dyn crate::trivia::FramedTrivia>),
+                TriviaSide::Trailing => {
+                    let end = self.placed_end(index, side).map_or(node.end, |end| end.max(node.end));
+                    (node.end..end, Box::new(crate::trivia::NodeTrivia { leading: None, trailing: Some(self.side_entries(index, side, false).into_iter().map(SideEntry::into_entry).collect()), inner: None }) as Box<dyn crate::trivia::FramedTrivia>)
+                }
+            };
+            let ends_in = if side == TriviaSide::Trailing { self.end_kind(node) } else { None };
+            let Some(name) = self.render_name(index) else { continue };
+            let line = self.line_node(holder, node);
+            let from = if line == index { None } else { self.render_name(line) };
+            holes.push((index, crate::trivia::Hole { range, side, fill: trivia, line: node.start, ends_in, node: name, from }));
+        }
+        let templates: Vec<_> = holes.iter().filter(|(_, hole)| hole.side == TriviaSide::Inner).map(|(_, hole)| hole.range.clone()).collect();
+        holes.retain(|(_, hole)| hole.side == TriviaSide::Inner || !templates.iter().any(|range| range.start <= hole.range.start && hole.range.end <= range.end && range.start < range.end));
+        let tree = self.tree;
+        let nodes = &mut self.nodes;
+        holes.sort_by(|(one, a), (other, b)| {
+            let order = |side: TriviaSide| u8::from(side != TriviaSide::Trailing);
+            let outer_first = if tree.under(nodes, *one, *other) { std::cmp::Ordering::Less } else if tree.under(nodes, *other, *one) { std::cmp::Ordering::Greater } else { std::cmp::Ordering::Equal };
+            let nested = if a.side == TriviaSide::Trailing { outer_first.reverse() } else { outer_first };
+            a.range.start.cmp(&b.range.start).then(order(a.side).cmp(&order(b.side))).then(nested)
+        });
+        holes.into_iter().map(|(_, hole)| hole).collect()
+    }
+
+    /// The sides of the items under the node at `index` that its frames
+    /// hold (`frame_levels`): the leading side of each item a list at its
+    /// start passes that edge's entries to, and the trailing side of each at
+    /// its end.
+    fn framed_items(&mut self, index: NodeIndex) -> Vec<(NodeIndex, TriviaSide)> {
+        let mut framed = Vec::new();
+        for side in [TriviaSide::Leading, TriviaSide::Trailing] {
+            let mut item = self.edge_item(index, side);
+            while let Some(at) = item {
+                framed.push((at, side));
+                item = self.edge_item(at, side);
+            }
+        }
+        framed
+    }
+
+    /// The node at `index` as an entry that renders it through its template:
+    /// its record, with the store its sides are read from; none for a node
+    /// with no record of its own.
+    fn through_template(&mut self, index: NodeIndex) -> Option<Box<dyn crate::trivia::FramedTrivia>> {
+        Some(Box::new(crate::trivia::ThroughTemplate { at: self.render_name(index)? }))
+    }
+
+    /// What a render names the node at `index` by: its id, where the
+    /// backer's nodes keep names past a call, else its coordinate.
+    fn render_name(&mut self, index: NodeIndex) -> Option<crate::slot::NodeIdOrOwnedCoordinate> {
+        match self.tree.node_names() {
+            Some(names) => names.name(index).map(crate::slot::NodeIdOrOwnedCoordinate::NodeId),
+            None => self.coordinate(index).map(crate::slot::NodeIdOrOwnedCoordinate::Coordinate),
+        }
+    }
+
+    /// The outermost node from `holder` down to `node` that starts on the
+    /// line `node` starts on: the first node of that line within `holder`,
+    /// from which a break inside one of `node`'s ranges counts the levels
+    /// its template opens; `node` itself when it starts that line.
+    /// The hole a written side of the unit `unit`, of the node at `owner`,
+    /// makes in the bytes of `holder`, the node a render slices: from
+    /// `offset` to where the unit starts, past the records its parse placed
+    /// on the side and the whitespace after them, for a leading side, and
+    /// from `offset` to where the last of those ends for a trailing side;
+    /// filled by the side's entries as its read seats them (`seated_at`).
+    /// A unit has no inside. A render writes the unit from its kind within
+    /// a slice of its owner, so a break in the hole counts the levels down
+    /// to the owner, the last node that render slices, from the first node
+    /// of the unit's line, when the owner starts on that line.
+    #[cfg(feature = "arena")]
+    fn unit_hole(&mut self, holder: Kid, owner: NodeIndex, unit: crate::types::NodeId, side: TriviaSide, offset: u32) -> Option<crate::trivia::Hole> {
+        let tree = self.tree;
+        let [word, item] = unit.site()?;
+        let place = crate::trivia_store::Place::site(crate::trivia_store::Site { holder: crate::arena::Address(unit.address()), word, item: crate::types::ItemIndex(item) });
+        let placed = self.placed_spans(place, side);
+        let source = tree.source().as_bytes();
+        let (range, line) = match side {
+            TriviaSide::Leading => {
+                let start = placed.iter().map(|span| span.end).max().map_or(offset, |end| end + crate::types::narrow(source[end as usize..].iter().take_while(|byte| byte.is_ascii_whitespace()).count()));
+                (offset..start, start)
+            }
+            TriviaSide::Trailing => (offset..placed.iter().map(|span| span.end).fold(offset, u32::max), offset),
+            TriviaSide::Inner => return None,
+        };
+        let entries: Vec<_> = self.seated_at(place, side, true).into_iter().map(SideEntry::into_entry).collect();
+        let fill = crate::trivia::NodeTrivia { leading: (side == TriviaSide::Leading).then(|| entries.clone()), trailing: (side == TriviaSide::Trailing).then_some(entries), inner: None };
+        let node = self.render_name(owner)?;
+        let owned = self.kid(owner)?;
+        let line_start = |at: u32| source[..at as usize].iter().rposition(|&byte| byte == b'\n').map_or(0, |at| at + 1);
+        let from = if line_start(owned.start) == line_start(line) {
+            let first = self.line_node(holder, owned);
+            if first == owner { None } else { self.render_name(first) }
+        } else {
+            None
+        };
+        Some(crate::trivia::Hole { range, side, fill: Box::new(fill), line, ends_in: None, node, from })
+    }
+
+    #[cfg(not(feature = "arena"))]
+    fn unit_hole(&mut self, holder: Kid, owner: NodeIndex, unit: crate::types::NodeId, side: TriviaSide, offset: u32) -> Option<crate::trivia::Hole> {
+        let _ = (&self, holder, owner, unit, side, offset);
+        None
+    }
+
+    fn line_node(&mut self, holder: Kid, node: Kid) -> NodeIndex {
+        let line = crate::types::narrow(self.tree.source()[..node.start as usize].rfind('\n').map_or(0, |at| at + 1));
+        let tree = self.tree;
+        let mut at = holder;
+        while at.index != node.index && at.start < line {
+            let kids = self.nodes.kids(at.index);
+            let Some(next) = kids.iter().find(|kid| kid.start <= node.start && node.end <= kid.end && tree.under(&mut self.nodes, kid.index, node.index)) else { return node.index };
+            at = *next;
+        }
+        at.index
+    }
+
+    /// Where the last record the parse placed on `side` of the node at
+    /// `index` ends, the list's writes aside; none where it placed none.
+    fn placed_end(&mut self, index: NodeIndex, side: TriviaSide) -> Option<u32> {
+        #[cfg(feature = "arena")]
+        if let Some(place) = self.tree.place(index) {
+            return self.placed_spans(place, side).into_iter().map(|span| span.end).max();
+        }
+        placed_records(self.tree, &mut self.nodes, index, side).into_iter().map(|span| span.end).max()
+    }
+
+    /// The bytes of each record the parse placed on `side` of the node or
+    /// site at `place`, the list's writes aside.
+    #[cfg(feature = "arena")]
+    fn placed_spans(&mut self, place: crate::trivia_store::Place, side: TriviaSide) -> Vec<Span> {
+        let tree = self.tree;
+        let Some(arena) = tree.reads() else { return Vec::new() };
+        let stored = tree.store().side_in(place, side, crate::arena::CellWord(0), arena).ok().flatten().unwrap_or_default();
+        stored.into_iter().filter_map(|entry| match self.parse_placed(entry, true)? {
+            SideEntry::Source { span, .. } => Some(span),
+            _ => None,
+        }).collect()
     }
 
     /// What `SourceTable::for_each_descendant` answers for the node at
@@ -2360,6 +2684,12 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
 
     fn spelled_end_kind(&mut self, at: Named) -> Option<KindId> {
         let kid = self.kid(at.index).filter(|kid| kid.span() == at.span)?;
+        self.end_kind(kid)
+    }
+
+    /// The kind the bytes of `kid` end in, where a node under it spells
+    /// them (`nodes::spelled_end`).
+    fn end_kind(&mut self, kid: Kid) -> Option<KindId> {
         let end = crate::nodes::spelled_end(&mut self.nodes, &kid);
         (end.index != kid.index).then_some(end.grammar)
     }
@@ -2550,6 +2880,13 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
         self.own(at).map_or_else(crate::trivia::Frames::default, |(mut lookups, named)| frames_of(lookups.side_levels(named)))
     }
 
+    fn holes(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Result<Vec<crate::trivia::Hole>, crate::render::RenderError> {
+        if !self.tree().replaces_ranges() {
+            return Ok(Vec::new());
+        }
+        Ok(self.own(at).map_or_else(Vec::new, |(mut lookups, named)| lookups.holes(named)))
+    }
+
     fn framed_span(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<Span> {
         match self.own(at) {
             Some((mut lookups, named)) => Some(lookups.framed_span(named)),
@@ -2560,8 +2897,8 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
         }
     }
 
-    fn edited_within(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.own(at).is_some_and(|(mut lookups, named)| lookups.edited_within(named.index))
+    fn renders_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        self.own(at).is_some_and(|(mut lookups, named)| lookups.renders_through_template(named.index))
     }
 
     fn renders_as_source(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -2750,8 +3087,10 @@ impl<G: EngineGrammar> Engine<G> {
     /// (`trivia_table::beyond_own_break`). The rest are the gaps a parent
     /// writes. On the trailing side of each list item the parse set apart
     /// from the item after it (`apart`, or a record's header) the member of
-    /// the blank-line kind it set it apart with comes last.
-    fn place_extras(&self, placed: Vec<crate::arena::Placed>, apart: Vec<(crate::arena::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<(), crate::arena::ArenaError> {
+    /// the blank-line kind it set it apart with comes last. Each side is
+    /// written through the read's `writer`, before the read finishes
+    /// (`TriviaStore::write_read_sides`).
+    fn place_extras(&self, writer: &mut crate::arena::ParsedWriter<'_>, placed: Vec<crate::arena::Placed>, apart: Vec<(crate::arena::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<(), crate::arena::ArenaError> {
         use crate::layout_kinds::LayoutKinds;
         use crate::trivia_store::CompactEntry;
         let gaps = self.grammar.whitespace().0;
@@ -2760,13 +3099,12 @@ impl<G: EngineGrammar> Engine<G> {
         met.extend(apart.into_iter().map(|(site, kind)| ((site, TriviaSide::Trailing), Err(kind))));
         met.extend(placed.into_iter().map(|extra| ((extra.site, extra.side), Ok(extra))));
         met.sort_by_key(|&(key, _)| key);
-        let mut chunks = self.written.built_mut();
-        let mut known = crate::arena::site::RowSites::default();
+        let mut sides = Vec::new();
         for run in met.chunk_by(|(one, _), (other, _)| one == other) {
             let ((site, side), _) = run[0];
             let mut kept = Vec::with_capacity(2 * run.len());
             let header_apart = match (site, side) {
-                (crate::arena::NodeSite::Record(at), TriviaSide::Trailing) => Some(crate::arena::cell::HeaderLayout::of(crate::arena::ArenaRead::word(&*chunks, at)?, G::KIND_BITS)?.trailing).filter(|kind| [LayoutKinds::BLANKLINE, LayoutKinds::DOUBLE_BLANKLINE].contains(kind)),
+                (crate::arena::NodeSite::Record(at), TriviaSide::Trailing) => Some(crate::arena::cell::HeaderLayout::of(crate::arena::ArenaRead::word(&*writer, at)?, G::KIND_BITS)?.trailing).filter(|kind| [LayoutKinds::BLANKLINE, LayoutKinds::DOUBLE_BLANKLINE].contains(kind)),
                 _ => None,
             };
             let extras = run.iter().filter_map(|&(_, met)| met.ok()).map(|extra| (CompactEntry::Record { kind: extra.kind, at: extra.extra }, (extra.before, crate::trivia_table::beyond_own_break(extra.after, self.options.ends_line(extra.kind)))));
@@ -2774,9 +3112,9 @@ impl<G: EngineGrammar> Engine<G> {
             if let Some(kind) = header_apart.or_else(|| run.iter().find_map(|(_, met)| met.err())) {
                 kept.extend(member(kind));
             }
-            self.written.write_placed(&mut chunks, site, side, kept, &mut known)?;
+            sides.push((site, side, kept));
         }
-        Ok(())
+        self.written.write_read_sides(writer, sides)
     }
 
     #[cfg(feature = "arena")]
@@ -2818,8 +3156,8 @@ impl<G: EngineGrammar> Engine<G> {
         let grammar = self.grammar;
         let mut built = self.written.built_mut();
         let entry = built.write_source(&crate::arena::source::Source { text: source, breaks_lf: !source.contains('\r') }).map_err(|refusal| refusal.to_string())?;
-        let mut writer = crate::arena::ReadWriter::new(&mut built);
-        let refused = |writer: crate::arena::ReadWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
+        let mut writer = crate::arena::ParsedWriter::new(&mut built);
+        let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
         let root = if root.is_error() {
             let root = match crate::arena::hydrate_error(&mut tree.walk(), source, Some(entry), grammar.surface_kinds(), &mut writer) {
                 Ok(root) => root,
@@ -2834,14 +3172,13 @@ impl<G: EngineGrammar> Engine<G> {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
-            writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
-            drop(built);
             if let Some(kept) = kept {
                 kept.extend_from_slice(&placed);
             }
-            if let Err(refusal) = self.place_extras(placed, apart) {
-                return Err(Self::given_back(refusal.to_string(), root.map_or(Ok(()), |root| self.written.release(crate::arena::count::Held::Record(root), true))));
+            if let Err(refusal) = self.place_extras(&mut writer, placed, apart) {
+                return Err(Self::given_back(refusal.to_string(), writer.abandon(entry)));
             }
+            writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
             root
         };
         Ok(ParsedRecords { root, source: entry, errors })
@@ -2937,9 +3274,22 @@ pub trait Trees<G: EngineGrammar, B: Backing<G> = ParsedTree<G>> {
     /// What the record's render refuses, and `RenderError::Record` when no
     /// arena is reachable from here.
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::BuiltEntry, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         let _ = (record, held, options, table, w);
         Err(crate::render::RenderError::Record(crate::render::NO_ARENA))
+    }
+
+    /// Writes the parsed node `at` names into `w` through its template,
+    /// under `options` over `table` (`SourceTable::render_through_template`):
+    /// read from the tree that holds it, by its grammar
+    /// (`EngineGrammar::render_read_node`).
+    ///
+    /// # Errors
+    ///
+    /// A node no tree here holds, and what its render refuses.
+    fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+        let tree = self.holding(at).ok_or_else(|| at.unknown())?;
+        tree.grammar().render_read_node(at, &crate::prepare::RenderContext::new(options, table), w)
     }
 }
 
@@ -3009,7 +3359,7 @@ impl<T> Made<T> {
 #[cfg(feature = "arena")]
 pub struct SourceRecords<'a, G: EngineGrammar> {
     engine: &'a Engine<G>,
-    built: &'a crate::arena::BuiltChunks,
+    built: &'a crate::arena::ArenaChunks,
     admit: AdmitEntry,
     made: Made<Records<'a, G>>,
     at: std::cell::RefCell<HashMap<crate::arena::Address, usize, crate::heap::IndexState>>,
@@ -3023,14 +3373,14 @@ impl<'a, G: EngineGrammar> SourceRecords<'a, G> {
     /// The records in `built`, read through `engine`, whose renders hold in
     /// a side only the built records `admit` passes; none made yet.
     #[must_use]
-    pub fn new(engine: &'a Engine<G>, built: &'a crate::arena::BuiltChunks, admit: AdmitEntry) -> Self {
+    pub fn new(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, admit: AdmitEntry) -> Self {
         Self { engine, built, admit, made: Made::new(), at: std::cell::RefCell::default(), last: std::cell::Cell::new(None) }
     }
 }
 
 #[cfg(feature = "arena")]
 impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceRecords<'a, G> {
-    fn render_record_entry(&self, record: crate::trivia::BuiltEntry, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         use crate::arena::ArenaRead;
         if self.built.read_record(record.at) && G::shape(record.kind).is_none() {
             let unread = || -> Result<&str, crate::arena::ArenaError> {
@@ -3046,6 +3396,12 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
             .downcast_ref::<crate::trivia_store::TriviaStore<G::Trivia>>()
             .ok_or(crate::render::RenderError::Record(crate::arena::ArenaError::Unwritable("a trivia entry's store is another grammar's")))?;
         crate::arena::render_entry_at(self.engine.grammar(), self.built, record, store, &crate::prepare::RenderContext::new(options, table), w)
+    }
+
+    fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+        let records = self.holding(at).ok_or_else(|| at.unknown())?;
+        let record = at.key().ok().and_then(crate::types::NodeId::as_record).ok_or_else(|| at.unknown())?;
+        crate::arena::render_arena_at(self.engine.grammar(), self.built, crate::arena::Address(record), records.store(), &crate::prepare::RenderContext::new(options, table), w)
     }
 
     fn tree(&self, _: TreeId) -> Option<&Records<'a, G>> {
@@ -3143,8 +3499,12 @@ impl<'t, G: EngineGrammar, B: Backing<G>> ReadSources<'t, G, B> {
 /// finds its source, which owns the text its spans index into.
 impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::BuiltEntry, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         self.trees.render_record_entry(record, held, options, self, w)
+    }
+
+    fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+        self.trees.render_through_template(at, options, table, w)
     }
 
     fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
@@ -3177,6 +3537,10 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
         self.seating(at).map_or_else(crate::trivia::Frames::default, |seating| seating.frames(at))
     }
 
+    fn holes(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Result<Vec<crate::trivia::Hole>, crate::render::RenderError> {
+        self.seating(at).map_or_else(|| Ok(Vec::new()), |seating| seating.holes(at))
+    }
+
     fn slot_layouts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<crate::layout::SlotLayout> {
         self.seating(at).map_or_else(Vec::new, |seating| seating.slot_layouts(at))
     }
@@ -3191,8 +3555,8 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
         }
     }
 
-    fn edited_within(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.seating(at).is_some_and(|seating| seating.edited_within(at))
+    fn renders_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        self.seating(at).is_some_and(|seating| seating.renders_through_template(at))
     }
 
     fn renders_as_source(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -3342,9 +3706,8 @@ mod tests {
 
         type Trivia = TestTrivia;
 
-        fn whitespace(self) -> (&'static crate::render::WhitespaceTable, &'static [KindId]) {
-            (&TEST_WHITESPACE, &[KindId(1), KindId(2)])
-        }
+        const WHITESPACE: &'static crate::render::WhitespaceTable = &TEST_WHITESPACE;
+        const LAYOUT_KINDS: &'static [KindId] = &[KindId(1), KindId(2)];
 
         fn surface_kinds(self) -> crate::trivia_table::SurfaceKinds {
             crate::trivia_table::SurfaceKinds::default()
@@ -3791,7 +4154,7 @@ mod tests {
     }
 
     #[test]
-    fn a_written_side_replaces_the_assigned_one_and_marks_its_ancestors_edited() {
+    fn a_written_side_replaces_the_assigned_one_and_leaves_every_node_rendering_as_its_source() {
         let (mut tree, _) = parsed("fn f() { a(); }\nfn g() {}\n");
         let f = index_of_kind(&tree, "function_item", 0);
         let g = index_of_kind(&tree, "function_item", 1);
@@ -3799,19 +4162,21 @@ mod tests {
         let written = vec![TriviaEntry::new(SlotValue::Node(TestTrivia::Text(TriviaText { kind: KindId(1), text: "// w".to_owned(), span: None, before: None, after: None })))];
         tree.write_trivia_side(a, TriviaSide::Leading, written.clone()).expect("a side write");
         assert_eq!(tree.trivia_side(a, TriviaSide::Leading), written);
-        assert!(tree.edited_within(NodeIndex::ROOT, false));
-        assert!(tree.edited_within(f, false));
-        assert!(!tree.edited_within(g, false));
-        assert!(!tree.edited_within(a, false), "a node's own leading is not within it");
-        assert!(tree.edited_within(a, true));
+        let mut lookups = lookups(&tree);
+        for at in [NodeIndex::ROOT, f, g, a] {
+            assert!(lookups.renders_as_source(at), "a leading side is a hole in the bytes of a node above {at:?}");
+        }
     }
 
     #[test]
-    fn a_written_inner_side_is_within_its_own_node() {
+    fn a_written_inner_side_renders_its_node_alone_through_its_template() {
         let (mut tree, _) = parsed("fn f() {}\n");
+        let f = index_of_kind(&tree, "function_item", 0);
         let block = index_of_kind(&tree, "block", 0);
         tree.write_trivia_side(block, TriviaSide::Inner, Vec::new()).expect("a side write");
-        assert!(tree.edited_within(block, false));
+        let mut lookups = lookups(&tree);
+        assert!(lookups.renders_through_template(block));
+        assert!(lookups.renders_as_source(f), "the block is a hole in its function's bytes");
     }
 
     #[test]
@@ -3845,7 +4210,7 @@ mod tests {
     }
 
     #[test]
-    fn an_unedited_tree_s_edit_checks_walk_none_of_the_sides_its_reads_placed() {
+    fn an_unedited_tree_renders_every_node_as_its_source_once_its_reads_placed_its_sides() {
         let (tree, _) = parsed("mod m {\n    // c\n    fn f() { a(); }\n}\nfn g() {}\n");
         let count = crate::read::descendant_count(&tree.tree().root_node());
         for index in (0..count).map(NodeIndex::new) {
@@ -3853,16 +4218,13 @@ mod tests {
                 let _ = tree.trivia_side(index, side);
             }
         }
-        let store = tree.store().clone();
         assert!(tree.trivia.tables().next().is_some(), "the reads placed the source's sides");
         let coordinates: Vec<NodeCoordinate> = (0..count).map(|at| coordinate(&tree, NodeIndex::new(at))).collect();
-        let walked = store.edit_walks();
         let trees = table(tree);
         let sources = ReadSources::new(&trees);
         for at in &coordinates {
             assert!(sources.renders_as_source(at.into()), "nothing was written under {at:?}");
         }
-        assert_eq!(store.edit_walks(), walked, "no check walked an assigned row");
     }
 
     #[test]
@@ -3873,11 +4235,11 @@ mod tests {
         let f = index_of_kind(&first, "function_item", 0);
         first.write_trivia_side(f, TriviaSide::Leading, Vec::new()).expect("a side write");
         second.write_trivia_side(f, TriviaSide::Trailing, Vec::new()).expect("a side write");
-        assert!(first.edited_within(NodeIndex::ROOT, false));
+        assert!(first.replaces_ranges());
         assert_eq!(second.trivia_side(f, TriviaSide::Leading), first.trivia_side(f, TriviaSide::Trailing), "each tree reads its own writes");
-        assert_eq!((first.sides.len(), second.sides.len(), engine.written.len()), (1, 1, 0), "each tree holds its own writes, and the engine's store none");
+        assert_eq!((first.sides.len(), second.sides.len()), (1, 1), "each tree holds its own writes");
         drop(first);
-        assert!(second.edited_within(NodeIndex::ROOT, false));
+        assert!(second.replaces_ranges());
     }
 
     #[test]
@@ -3910,7 +4272,7 @@ mod tests {
         let mut engine = Engine::new(TestGrammar, ResolvedOptions::default()).expect("engine");
         let mut tree = engine.parse("fn f() {}\n", claim()).expect("parse");
         assert!(!tree.release_sides(), "a tree with no sides");
-        let record = crate::trivia::RecordEntry { record: crate::trivia::BuiltEntry { kind: KindId(1), at: crate::arena::Address(5) }, store: None, as_source: None };
+        let record = crate::trivia::RecordEntry { record: crate::trivia::RecordRef { kind: KindId(1), at: crate::arena::Address(5) }, store: None, as_source: None };
         tree.sides.insert(NodeIndex::ROOT, TriviaSide::Leading, vec![TriviaEntry::Record(record)]);
         assert!(tree.release_sides(), "its side held a built record");
         assert!(!tree.release_sides(), "once released, none is left");
@@ -3921,7 +4283,7 @@ mod tests {
     fn a_side_write_refused_after_its_row_changed_still_marks_its_tree_grown() {
         let mut engine = Engine::new(TestGrammar, ResolvedOptions::default()).expect("engine");
         let mut tree = engine.parse("fn f() {}\n", claim()).expect("parse");
-        let record = crate::trivia::RecordEntry { record: crate::trivia::BuiltEntry { kind: KindId(1), at: crate::arena::Address(5) }, store: None, as_source: None };
+        let record = crate::trivia::RecordEntry { record: crate::trivia::RecordRef { kind: KindId(1), at: crate::arena::Address(5) }, store: None, as_source: None };
         tree.sides.insert(NodeIndex::ROOT, TriviaSide::Leading, vec![TriviaEntry::Record(record)]);
         let _ = tree.take_grown();
         let note = TriviaEntry::Value(SlotValue::Node(TestTrivia::Text(TriviaText::of(KindId(3), "// a note"))));
@@ -3997,25 +4359,28 @@ mod tests {
         let reading = ReadSources::new(&read);
         let refused = change_trees(&trees).map(|_| ()).expect_err("a write while the trees are being read");
         assert!(refused.contains("being read"), "refused by name: {refused}");
-        assert!(!reading.edited_within((&coordinate(&read[&read.keys().next().copied().expect("a tree")], f)).into()), "the read saw no write");
+        assert!(reading.renders_as_source((&coordinate(&read[&read.keys().next().copied().expect("a tree")], f)).into()), "the read saw no write");
         drop(reading);
         drop(read);
         let mut trees = change_trees(&trees).expect("a write once the read is over");
         let tree = trees.values_mut().next().expect("a tree");
         tree.write_trivia_side(f, TriviaSide::Leading, Vec::new()).expect("a side write");
-        assert!(tree.edited_within(NodeIndex::ROOT, false));
+        assert!(tree.replaces_ranges());
     }
 
     #[test]
-    fn the_tree_table_answers_whether_a_coordinates_range_holds_a_write() {
+    fn the_tree_table_answers_whether_a_coordinate_renders_through_its_template() {
         let (mut tree, _) = parsed("fn f() { a(); }\nfn g() {}\n");
         let f = coordinate(&tree, index_of_kind(&tree, "function_item", 0));
         let g = coordinate(&tree, index_of_kind(&tree, "function_item", 1));
+        let block = coordinate(&tree, index_of_kind(&tree, "block", 1));
         tree.write_trivia_side(index_of_kind(&tree, "expression_statement", 0), TriviaSide::Leading, Vec::new()).expect("a side write");
+        tree.write_trivia_side(block.index, TriviaSide::Inner, Vec::new()).expect("a side write");
         let trees = table(tree);
         let sources = ReadSources::new(&trees);
-        assert!(sources.edited_within((&f).into()));
-        assert!(!sources.edited_within((&g).into()));
+        assert!(sources.renders_as_source((&f).into()) && !sources.renders_through_template((&f).into()), "a leading side is a hole in its function's bytes");
+        assert!(sources.renders_as_source((&g).into()), "the block is a hole in its function's bytes");
+        assert!(sources.renders_through_template((&block).into()) && !sources.renders_as_source((&block).into()));
     }
 
     fn at(tree: TreeId, index: NodeIndex) -> NodeCoordinate {
