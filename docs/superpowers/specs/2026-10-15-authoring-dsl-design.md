@@ -602,10 +602,14 @@ Copies are named as `copy` names them (§4.1). Their effects give as origin the 
 **Through a supertype.** Both forms narrow a supertype the site references by placing its narrowed body at the site, inside any precedence around the reference, as tree-sitter's `inline` would at that one site. The supertype is not changed and nothing is copied: narrowing it in place would change its subtypes at every site, and copying it would mint a supertype per context.
 - This holds for every supertype, whatever its name, since tree-sitter hides them all, unless an admit names the supertype itself.
 - A supertype kept whole stays a reference; one excluded whole goes.
-- Inside it, a nested supertype, or a hidden rule partly admitted, is placed the same way, its arms joining the one choice, with the fields and aliases inside its body. A body that would be placed still holding a precedence is refused (below).
+- Inside it, a nested supertype, or a hidden rule partly admitted, is placed the same way, its arms joining the one choice.
+- **A placed body holds only** choices, blanks, strings, symbols of rules that are not `inline`, and aliases of a string or of such a symbol. Anything else is refused (below). A symbol of a rule that is not `inline` keeps that rule's own production.
+- **A placed string** keeps its effect only where no token can tie it. A string outranks a pattern by implicit precedence, unless the pattern sits under two or more `token.immediate` wrappers, each of which raises it by one. Two different strings never match the same text, and identical strings are one token, unless a `token(…)` or `token.immediate(…)` wraps the same string. Where none of these exists, a string's place in token order decides nothing.
+- **A placed alias** of a symbol or string X applies to one position of one production. It still counts toward the default alias tree-sitter gives X when X never appears unaliased: the alias it appears under most often, which names X in recovered trees. So it keeps its effect only where X appears unaliased, or every alias of X is the placed one, counting the rules reachable from the start rule or the extras, outside tokens; an `inline` X has no default alias.
+- **When they are judged.** Both conditions are facts of the rules tree-sitter receives, which later layers and passes can still change, so they are judged once on the evaluated grammar. The narrow stamps each placed string and alias with the entry that placed it and the supertype (`placement` in the node's metadata, which reaches `grammar.json`). The compiler raises a failed condition as `narrow-invalid` on that entry, and the placement stays in the rules.
 
 What placement keeps and what it changes:
-- **The named tree is unchanged** for every admitted text: a supertype shows no node, and the placed body holds the same kinds, fields and aliases.
+- **The named tree is unchanged** for every admitted text: a supertype shows no node, and the placed body holds the same kinds and aliases.
 - **The parser's decisions can change.** The site no longer reduces through the supertype, so the parser can meet, in one state, choices that upstream met in separate states. Tree-sitter reports such a choice as a new conflict when no precedence ranks its sides; when the site sits inside its owner's own precedence, that precedence can decide the choice with no report.
 - **Queries naming the supertype don't match at the site.** `(expr)` or `(expr/a)` finds no `expr` there, and the site's field is typed by the admitted kinds rather than by the supertype.
 
@@ -618,7 +622,7 @@ What placement keeps and what it changes:
 - an admitted kind sits where the narrowing cannot divide it;
 - a kind admitted `within` has no rule;
 - a visible kind narrowed in place sits at several positions of the site;
-- through a supertype: a kind admitted `within`, since that would copy it; a rule that holds itself; or a body that would be placed still holding a precedence (`prec`, `prec.left`, `prec.right` or `prec.dynamic`, outside a token), which placing would move into the site's production, where tree-sitter would compare it with precedences upstream never compares with it.
+- through a supertype: a kind admitted `within`, since that would copy it; a rule that holds itself; or a body that would be placed holding anything other than what a placed body may hold, since nothing else is shown to keep its effect: a precedence would move into the site's production and be compared with precedences upstream never compares with it, a field would override the site's, a pattern or token would change its place in token order, which breaks lexical ties for every site, and an `inline` rule's body would be copied into the site's production with whatever it holds; and, judged on the evaluated grammar, a placed string a token can tie, or a placed alias that can move a default alias.
 
 A refusal raised through a supertype names the supertype.
 

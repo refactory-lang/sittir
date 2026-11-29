@@ -178,7 +178,7 @@ Built: decision 4 (335ff4d3a), decision 5 (5e24a3738), decision 7's optional `$p
   - decision 7's optional `$path`: the map's `decided` names each slot's one structure-built path, and a path function's input is `PathInput<Map, P>`;
   - slots that take one value or a list, built by whether the value is a list;
   - number spelling in decimal parts (exponent forms included) through `decimalSpelling`, with a part the builder takes as an option passed in the call's options;
-  - strict calls for what the loose builders coerced: a token's kind id in its seat's containers, a text through the one path that takes it as its only required slot (else `untexted`), an integer passed to a direct builder once per scalar type;
+  - strict calls for what the loose builders coerced: a token's kind id in its seat's containers, a text no token, leaf or text seat takes refused (`untexted`), an integer passed to a direct builder once per scalar type;
   - the module's own `isNode` guard, typed by the grammar's node union;
   - token-only slots typed as their token texts, read and build (python 16, rust 5, typescript 9), the generated slot function taking its text type from the map;
   - a generated arm refuses a slot its path admits that the arm has no route for, as the interpreter does (`<path> has no slot <x>`);
