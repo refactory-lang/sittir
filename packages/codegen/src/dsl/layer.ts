@@ -19,7 +19,7 @@ import type { ExternalRole } from '../types/ir.ts';
 import { layerRecordOf, mergedRecords, synthesizedOf, withLayerRecord, type LayerFixpoint, type LayerRecord, type LayerRecords, type StageBases } from './layer-record.ts';
 import { withRoleScope } from './primitives/role.ts';
 import { ruleCauseOf, withRuleCause, type RuleCauseDeclaration } from './primitives/rule-cause.ts';
-import { isTokenWrapperType } from '../types/runtime-shapes.ts';
+import { isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
 import { isRecord, type GrammarRecord } from './rule-patterns.ts';
 import { spellingFieldsOf } from './primitives/spellings.ts';
 import { RuleWalker } from './rule-walker.ts';
@@ -44,10 +44,12 @@ import {
 	layerSymbols,
 	namedSymbols,
 	protectedWireRuleNames,
+	refuseChangedBaseCopyMints,
 	symbolNamesOf,
 	unmatchedGroupPatterns,
 	wireImpl,
 	type EditsCheck,
+	type EnrichedUpstream,
 	type EvaluatedConfig,
 	type IsShaped,
 	type OptionsCheck,
@@ -164,6 +166,7 @@ export interface LayerCtx extends VerbCtx {
 	readonly rules: Record<string, Rule>;
 	readonly symbols: Record<string, unknown>;
 	readonly stageBases: StageBases | undefined;
+	readonly enrichedUpstream: GrammarResult;
 }
 
 interface LayerHandle {
@@ -407,15 +410,34 @@ function enrichedTokenRules(refined: ReadonlyMap<string, RefinedToken>): Readonl
 	return Object.fromEntries([...refined].map(([name, { cause }]) => [name, withRuleCause((_$: unknown, previous?: unknown) => previous, cause)]));
 }
 
+function enrichedIntake(source: GrammarResult, { config, declared }: Pick<IntakeCtx, 'config' | 'declared'>): GrammarResult {
+	return enrich(source, {
+		groupBodies: declared.patterns.map((pattern) => pattern.body),
+		extras: config.extras,
+		fieldSites: authoredFieldSites(config.edits),
+		variantSites: authoredVariantSites(config.edits)
+	}) as unknown as GrammarResult;
+}
+
+function enrichedUpstreamOf(source: GrammarResult, completed: GrammarResult, ctx: IntakeCtx): GrammarResult {
+	if (ctx.inherited !== undefined) return ctx.inherited.enrichedUpstream;
+	return ctx.refined.size === 0 ? completed : enrichedIntake(source, ctx);
+}
+
+function renamedUpstream(snapshot: GrammarResult, inherited: LayerRecord | undefined): EnrichedUpstream {
+	const ruleBodies = baseRulesOf<RuntimeRule>(snapshot) ?? {};
+	const names = new Map(Object.keys(ruleBodies).map((name) => [name, name]));
+	for (const effect of inherited?.effects ?? []) {
+		if (effect.kind !== 'rename') continue;
+		for (const [rule, name] of names) if (name === effect.to) names.delete(rule);
+		for (const [rule, name] of names) if (name === effect.from) names.set(rule, effect.to);
+	}
+	return { ruleBodies, mints: getEnrichMints(snapshot), names };
+}
+
 function intake(source: GrammarResult, ctx: IntakeCtx): GrammarResult {
 	const { config, inherited } = ctx;
-	if (inherited === undefined)
-		return enrich(withRefinedTokens(source, ctx.refined), {
-			groupBodies: ctx.declared.patterns.map((pattern) => pattern.body),
-			extras: config.extras,
-			fieldSites: authoredFieldSites(config.edits),
-			variantSites: authoredVariantSites(config.edits)
-		}) as unknown as GrammarResult;
+	if (inherited === undefined) return enrichedIntake(withRefinedTokens(source, ctx.refined), ctx);
 	if (config.resolutions !== undefined)
 		throw new Error(`wire(): '${ctx.name}' gives resolutions, which belong to the first layer; its layer applies its section of the first layer's file`);
 	return inherited.fixpoint().checked;
@@ -441,10 +463,12 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 	const diagnostics = [...(inherited?.diagnostics ?? []), ...unknownConfigKeys(name, config)];
 	const declared = evaluatedConfig(config);
 	const refined = inherited === undefined ? refinedTokens(source, config.rules) : new Map<string, RefinedToken>();
-	const completed = intake(source, { config, name, inherited, declared, refined });
+	const intakeCtx: IntakeCtx = { config, name, inherited, declared, refined };
+	const completed = intake(source, intakeCtx);
 	completePendingBase(base, completed);
+	const enrichedUpstream = enrichedUpstreamOf(source, completed, intakeCtx);
 	const depth = (inherited?.depth ?? 0) + 1;
-	const layer: WireLayer = { name, depth, diagnostics, narrows: [], leads: [], renames: [] };
+	const layer: WireLayer = { name, depth, diagnostics, narrows: [], leads: [], renames: [], enrichedUpstream: renamedUpstream(enrichedUpstream, inherited) };
 	const wired = wireImpl(wireConfigOf(config, { name, inherited, refined }), completed, source, layer, declared);
 	const wire = wired.__wireContext__!;
 	const anyName = layerSymbols();
@@ -470,11 +494,13 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 		wire,
 		protectedNames: protectedWireRuleNames(wire),
 		symbols,
-		stageBases: inherited?.stageBases ?? (departsFromBase(wire, config) ? { name, raw: source, enriched: completed, inherited } : undefined)
+		stageBases: inherited?.stageBases ?? (departsFromBase(wire, config) ? { name, raw: source, enriched: enrichedUpstream, inherited } : undefined),
+		enrichedUpstream
 	};
 	for (const copy of wire.copies.values()) if (copy.part === '.') ctx.lists.enlist(copy.source, copy.copy);
 	applyNarrows(layer.narrows, ctx);
 	applyLeads(layer.leads, ctx);
+	refuseChangedBaseCopyMints(wire, ctx.rules);
 	if (layer.renames.length > 0) applyRenames(layer.renames, ctx, { depth, factoryInline: factoryInlineNames(source, config) });
 	return { evaluated, ctx };
 }
@@ -600,6 +626,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		synthesized: [...(ctx.inherited?.synthesized ?? []), ...synthesizedOf(new Set([...Object.keys(baseRules), ...bodies.keys()]).size, own)],
 		automaticVariants: wire.automaticVariants,
 		stageBases: ctx.stageBases,
+		enrichedUpstream: ctx.enrichedUpstream,
 		projections,
 		derivationRecords: derivationRecordsOf(rules, {
 			upstream: ctx.upstream,

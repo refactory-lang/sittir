@@ -78,6 +78,7 @@ export const edit = editImpl as unknown as AuthoringEdit;
 
 interface AuthoringCopy {
 	(source: string | SymbolRule<string>, options?: string | CopyOptions): AuthoringRule;
+	base(source: string | SymbolRule<string>, options?: string | CopyOptions): AuthoringRule;
 }
 export const copy = copyImpl as unknown as AuthoringCopy;
 

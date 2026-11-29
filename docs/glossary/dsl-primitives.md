@@ -292,7 +292,7 @@ witnesses and the gate's `isWitnessVerified` read the same list.
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::vocabulary`
 
 `vocabulary(body)` declares a `rules:` entry sittir adds and that replaces no
-upstream rule: every helper rule a re-authoring introduces. It returns `body` itself, tagged.
+upstream rule: every helper rule a re-authoring introduces. It returns `body` itself, tagged. `vocabulary({ serves }, body)` also names the reauthored rule the helper serves (`VocabularyOptions`).
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::ruleCauseOf`
 
@@ -371,7 +371,7 @@ Refuses to show a copy's reference as `shown` when the reference already has a d
 
 ### `packages/codegen/src/dsl/primitives/copy.ts::copy`
 
-`copy(source, options?)`: the context's copy of `source`, or of the part a path selects, made or reused (`wire/wire.ts::wireCopy`), and its reference. `options` is the path alone, or `CopyOptions` with a path and a name. A whole copy takes `copyReference`; a part, which is not the source's kind, is the bare copy (`bareReference`). It runs only during the layer pass: in a `rules:` callback, a replacing function or a helper. Called anywhere else it throws `edit-entry-invalid`. A refused copy leaves the source's own reference.
+`copy(source, options?)`: the context's copy of `source`, or of the part a path selects, made or reused (`wire/wire.ts::wireCopy`), and its reference. `options` is the path alone, or `CopyOptions` with a path and a name. A whole copy takes `copyReference`; a part, which is not the source's kind, is the bare copy (`bareReference`). It runs only during the layer pass: in a `rules:` callback, a replacing function or a helper. Called anywhere else it throws `edit-entry-invalid`. A refused copy leaves the source's own reference. `copy.base(source, options?)` is the same with the source's base body (`dsl-authoring.ts::AuthoringCopy::base`).
 
 ### `packages/codegen/src/dsl/primitives/copy.ts::namedCopy`
 
@@ -804,11 +804,15 @@ One cause of a `reauthored` declaration as recorded: the cause, and its witnesse
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::RuleCauseDeclaration`
 
-What `reauthored` or `vocabulary` tags a rule function with (`ruleCauseOf`): a re-authoring with its causes (`DeclaredCause`), or a vocabulary rule. The cause list is typed as it can arrive: a grammar file's types do not gate it, so the list may be empty, and the rule-cause gate refuses an empty one (`rule-cause-missing`). `reauthored` records the list dense: a hole in the declared list declares nothing and is skipped, so a list of holes records as empty.
+What `reauthored` or `vocabulary` tags a rule function with (`ruleCauseOf`): a re-authoring with its causes (`DeclaredCause`), or a vocabulary rule with the rule it serves, if it names one (`serves`). The cause list is typed as it can arrive: a grammar file's types do not gate it, so the list may be empty, and the rule-cause gate refuses an empty one (`rule-cause-missing`). `reauthored` records the list dense: a hole in the declared list declares nothing and is skipped, so a list of holes records as empty.
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::declaredCause`
 
 The recorded form of a cause pair (`CausePair`).
+
+### `packages/codegen/src/dsl/primitives/rule-cause.ts::VocabularyOptions`
+
+The options of `vocabulary(options, body)`: `serves` names the reauthored rule the helper exists for. The helper is then explained by that rule's witnesses, when the rule is witness-verified and the helper's body reaches it (`compiler/diagnostics/rule-causes.ts::servingVerdicts`), and stays verified whatever else reaches it.
 
 ### `packages/codegen/src/dsl/primitives/narrow.ts::NarrowPlaceholder`
 

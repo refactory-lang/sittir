@@ -505,6 +505,8 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'render-only-not-external',
 	'vocabulary-replaces-upstream',
 	'vocabulary-disagreement',
+	'vocabulary-serves-unwitnessed',
+	'vocabulary-serves-unrelated',
 	'whitespace-mint-collision',
 	'external-alias-outside-render-as',
 	'render-as-alias-invalid',

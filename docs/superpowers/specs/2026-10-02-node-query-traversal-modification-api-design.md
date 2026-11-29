@@ -93,7 +93,7 @@ Every shape keeps 1,000 of 1,000 nodes in fast mode. A node whose views were mad
 
 **Superseded decision:** the views and `$edit` were getters on the prototype of the node's class. Each view was one closure, made on the slot's first read and kept in a private field the class declares. After that first read (66 ns, 104 B held), `x.slot()` cost 9–10 ns, where today's method costs 8 ns. A kind declared one field per slot, at 8 B per slot per node. A kind with many slots could instead declare one field holding a record of its views: 8 B per node, but 26 ns per `x.slot()`.
 
-The prototype's methods reached the node's tree through the tree token the node already holds (the private symbol `holdReadTree` stamps), not through a closure.
+The prototype's methods reached the node's tree through the tree token the node already holds (the private symbol `holdParsedTree` stamps), not through a closure.
 
 ## 4. The view verbs
 
@@ -110,9 +110,9 @@ There is no `toArray`, `length`, `first`, `all` or `count`: `x.slot()` and `[...
 
 ### 5.1 What a read costs
 
-Every item a view yields is a node read. Today a child is read one native call at a time: the stub's coordinate goes to `readUntypedNode`, the JSON comes back, `holdReadTree` stamps it and `wrapNode` wraps it (`read-cost`, release natives, median of 5 runs, µs per named node):
+Every item a view yields is a node read. Today a child is read one native call at a time: the stub's coordinate goes to `readUntypedNode`, the JSON comes back, `holdParsedTree` stamps it and `wrapNode` wraps it (`read-cost`, release natives, median of 5 runs, µs per named node):
 
-| File | Named nodes | Native | `JSON.parse` | `holdReadTree` | `wrapNode` | Total | JavaScript share |
+| File | Named nodes | Native | `JSON.parse` | `holdParsedTree` | `wrapNode` | Total | JavaScript share |
 |---|---|---|---|---|---|---|---|
 | python `json/decoder.py` | 2,481 | 4.59 | 1.03 | 0.49 | 2.71 | 8.82 | 48% |
 | python `argparse.py` | 17,509 | 5.41 | 1.02 | 0.50 | 3.37 | 10.30 | 47% |
@@ -281,7 +281,7 @@ There is no engine or project ownership check. A node renders by its tree handle
 
 The arena draft makes a parsed node a view: an object holding its tree and its row, with its kind's accessors and methods on a per-kind prototype (its first open ruling, recommended there). The facets do not depend on that choice: `$query` and `$edit` are closures that forward to the engine, as `$engine` is, so either representation of a node carries them.
 
-Under the arena, a stub becomes a row and a batch becomes a range of rows, so the native walk returns rows rather than JSON stubs. The JavaScript half of a node read (§5.1: `JSON.parse`, `holdReadTree` and most of the wrap) is the cost the arena removes. The arena replaces `wire_slot` with routes stamped at generation. The `where` evaluator matches parser terms and keeps no slot knowledge, so the native side of `where` does not change. The plan, the batch limits and the `where` surface do not change.
+Under the arena, a stub becomes a row and a batch becomes a range of rows, so the native walk returns rows rather than JSON stubs. The JavaScript half of a node read (§5.1: `JSON.parse`, `holdParsedTree` and most of the wrap) is the cost the arena removes. The arena replaces `wire_slot` with routes stamped at generation. The `where` evaluator matches parser terms and keeps no slot knowledge, so the native side of `where` does not change. The plan, the batch limits and the `where` surface do not change.
 
 ## 12. Rulings
 
@@ -370,7 +370,7 @@ The probes live in `scratchpad/node-query/` in the main checkout. Its README say
 
 | Probe | Measures |
 |---|---|
-| `read-cost.mts` | where a node read's time goes: native call, `JSON.parse`, `holdReadTree`, `wrapNode` (§5.1) |
+| `read-cost.mts` | where a node read's time goes: native call, `JSON.parse`, `holdParsedTree`, `wrapNode` (§5.1) |
 | `batch-walk.mts` | the native walk's cost per stub and first-batch latency for each batch limit, and that stubs hydrate correctly (§5.4) |
 | `slot-accessor.mts` | build, read, call, heap, allocation and V8 fast mode of a getter in the literal and of views made per read (§3.5, superseded) |
 | `cached-view.mts` | a view kept per node in a declared field against one made per read, by callable (closure, bound function) and by how the prototype is given (`__proto__` in the literal, a class per kind): build, reads, calls, heap, allocation, fast mode and map sharing (§3.5, superseded) |

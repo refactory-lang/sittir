@@ -202,3 +202,19 @@ For each library rule the maintainer approved in Task 4, one task and one commit
 - [ ] **Step 3:** Adopt it in each of typescript, rust and python that spell the construct this way: add it to `library.ts`, delete the reauthoring or edits it replaces.
 - [ ] **Step 4:** Verify: where the library rule equals the replaced reauthoring, every generated output is byte-identical. Otherwise, each validation row it moves is named with its reason, and a corpus case that now reads differently because upstream was wrong is replaced by a corrected local entry.
 - [ ] **Step 5:** Three-way verification; commit; tick the task here and update Status.
+
+### Later: a label diff for witnessed reauthorings
+
+Out of scope until this plan's library tasks need it. A witnessed cause proves the forms its witnesses cite, not that the body changes nothing else (the authoring DSL spec, §3.4, "Known limit of a witnessed cause"); today a reviewer checks the rest.
+
+- [ ] **Step 1: Failing test.** A rule reauthored with `accepts-invalid-syntax` whose body also renames a slot (or drops one, or adds a hand-written alias) gets a non-blocking record naming each label it adds, drops or renames. The same rule without that change gets none.
+- [ ] **Step 2:** Implement: walk the expanded authored body and the enriched upstream body with the regrouping proof's walk (`regroupingShape`'s expansion), collect the hand-written field and alias labels on each side, and record the difference on the rule.
+- [ ] **Step 3:** What it won't catch, stated in the record's glossary entry: a narrowing inside a slot it keeps, such as an arm dropped from a slot's content, is a content change with the same labels; the reviewer still checks that.
+
+### Later: join-seam reachability from the parse stack
+
+Out of scope until a narrowing needs it; rust's `let` narrowing does. Rust's `let_declaration` takes `_pattern_no_top_alt`, witnessed by `fn g(y: E) { let E::A(x) | E::B(x) = y; }` (rustc: "`let` bindings require top-level or-patterns in parentheses"; upstream reads it clean). It waits on this task. The narrowing gives `let` its own parse states, and with them goes the only check that proved six closure-parameter seams' `next` arm (`..` then `=`, in the lex state the closure's pattern-initial `..` is lexed in). No context that reaches that lex state can put `=` after `..`, so no instance proves it, and the seams stay unproven. A test on the state after the shift alone can't decide it: tree-sitter merges that state with the `let` contexts' state, where a reduction does admit `=`.
+
+- [ ] **Step 1: Failing tests.** A (lex state, pair) whose only admitting path runs through a merged successor reached from another context is decided unreachable, and its check leaves the kept list with that verdict and its table evidence recorded. One a parse does reach, including through a reduction or a GLR fork, stays kept.
+- [ ] **Step 2:** Implement: for a check left `unbuildable` because every sighting's instance lexed the token in another state (or there was no sighting), simulate from each parse state in that lex state that shifts `previous`. Follow tree-sitter's own parse actions (each reduction's symbol and length, the goto from the stack the state was entered with, every action of a conflicting entry) and ask whether any path admits a token that starts with `next`. The actions come from tree-sitter's generated tables, not from the prover's walk; design reviews the shape before code.
+- [ ] **Step 3:** Each grammar's `join-seams.json` changes only by checks that leave the kept list as unreachable, each named with its evidence; validation rows +0 −0. Then the `let` narrowing lands as its own commit with its witness, and the six closure seams leave as unreachable.
