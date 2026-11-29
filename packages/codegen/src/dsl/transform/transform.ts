@@ -81,6 +81,7 @@ import {
 	wireAtomic,
 	wireEntry,
 	makeSimpleDollarProxy,
+	type PatchForm,
 	type PatchSite,
 	type SittirRuleFn
 } from '../wire/wire.ts';
@@ -98,6 +99,7 @@ import {
 } from '../../types/runtime-shapes.ts';
 import type { RuntimeRule, FieldLike } from '../../types/runtime-shapes.ts';
 import { makeRuleMetadata } from '../rule-metadata.ts';
+import { placeLabel, relabels } from '../evaluation-scope.ts';
 import { flattenedListBody, isArmChoice, isBlank, isHiddenKind, lexesAsOneToken, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
@@ -1032,8 +1034,14 @@ function resolveAt(patch: PatchValue, member: RuntimeRule, key: string, enclosin
 		refuseFlippedSite(aliasEdit, key);
 		recordSiteAlias(aliasEdit, since);
 	}
-	return wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member, wireAutomaticVariants()) : resolved);
+	const written = wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member, wireAutomaticVariants()) : resolved);
+	const placesLabel = aliasEdit !== undefined || LABEL_FORMS.has(patchFormOf(patch).form) || LABEL_TYPES.has(written.type);
+	return placesLabel && relabels(written, member) ? placeLabel(written) : written;
 }
+
+const LABEL_FORMS: ReadonlySet<PatchForm> = new Set(['field', 'alias', 'variant']);
+
+const LABEL_TYPES: ReadonlySet<string> = new Set(['FIELD', 'ALIAS']);
 
 function replacesMember(patch: PatchValue): boolean {
 	return typeof patch === 'function' || (typeof (patch as { type?: unknown }).type === 'string' && !('__sittirPlaceholder' in patch));

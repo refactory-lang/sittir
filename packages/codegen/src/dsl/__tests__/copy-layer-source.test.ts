@@ -141,9 +141,10 @@ describe('the enriched upstream is taken before any redefinition and with no edi
 		expect(raw.layerDiagnostics ?? []).toContainEqual(expect.objectContaining({ code: 'edit-entry-invalid', ownerKind: 'cp', details: expect.objectContaining({ kind: 'cp', source: 'src' }) }));
 	}, 60_000);
 
-	it('records the upstream token as the enriched stage, not its redefinition, which stays counted', async () => {
+	it('fails the regrouping proof for a redefinition that changes the language of a token, which stays counted', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: TOKEN_RULES }, redefined);
 		expect(raw.stages?.enriched.grammar.rules.tok).toMatchObject(letters);
+		expect(raw.regroupings?.tok).toBe(false);
 		expect(unverifiedRuleNames(raw)).toContain('tok');
 	}, 60_000);
 

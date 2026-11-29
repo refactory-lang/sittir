@@ -161,6 +161,7 @@ export interface RawGrammar {
 	readonly derivationRecords?: DerivationRecords;
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly splitFrom?: Readonly<Record<string, string>>;
+	readonly regroupings?: Readonly<Record<string, boolean>>;
 }
 
 export interface StageEvaluation<G = RawGrammar> {

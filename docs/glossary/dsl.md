@@ -119,14 +119,7 @@ The names a grammar lists under `supertypes`, `externals` or `inline`, whether t
 
 ### `packages/codegen/src/dsl/enrich.ts::makeField`
 
-```text
-/** Wrap `content` in a FIELD via the injected `field()` constructor. The
- *  runtime fn normalizes the content and stamps `fieldName` on inner symbol
- *  refs (subsuming the former hand-rolled `propagateFieldName`); we add
- *  enrich's `fieldSource` marker (opaque `metadata` bag — debt) so
- *  downstream passes recognize the promotion as enrich-originated rather
- *  than author-written. */
-```
+Wraps `content` in a FIELD through the injected `field()` constructor, which normalizes the content and stamps `fieldName` on the inner symbol references, and stamps enrich's marker (`fieldSource: 'enriched'`), so later passes tell the field from one an author wrote. It records the field as a placed label (`evaluation-scope.ts::placeLabel`), which the regrouping proof reads through as long as the node keeps that name.
 
 ### `packages/codegen/src/dsl/enrich.ts::registerKwRule`
 
@@ -8879,7 +8872,7 @@ Enriches an upstream grammar with the config's enrich inputs: the `groups:` bodi
 
 ### `packages/codegen/src/dsl/layer.ts::enrichedUpstreamOf`
 
-The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the rule-cause diagnostics read as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`). A layer above the first reads the snapshot its inherited record carries (`LayerRecord::enrichedUpstream`), which every first layer records, one that only declares `groups:` included, so no later layer reads a layered body as upstream's. The record keeps it in upstream's names; wire is handed it under the names the inherited layers' renames gave (`WireLayer::enrichedUpstream`).
+The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the rule-cause diagnostics and the regrouping proof read as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`). A layer above the first reads the snapshot its inherited record carries (`LayerRecord::enrichedUpstream`), which every first layer records, one that only declares `groups:` included, so no later layer reads a layered body as upstream's. The record keeps it in upstream's names; wire is handed it under the names the inherited layers' renames gave (`WireLayer::enrichedUpstream`).
 
 ### `packages/codegen/src/dsl/layer.ts::LayerCtx::enrichedUpstream`
 
@@ -9244,3 +9237,23 @@ The name a kind entry carries in the parse tree.
 ### `packages/codegen/src/dsl/symbol-table.ts::parsesUnderOwnName`
 
 Whether a kind parses under its own name, with no alias entry for it.
+
+### `packages/codegen/src/dsl/evaluation-scope.ts::openEvaluationScope`
+
+Opens a scope that records the labels sittir places while it is open, keyed by node identity. It returns the function that closes the scope and restores the one it replaced. `evaluate.ts::withDslGlobals` opens one around each evaluation, so the regrouping proof, which runs inside it, reads what enrich and the edits placed. Outside any scope nothing is recorded, and no label reads as placed.
+
+### `packages/codegen/src/dsl/evaluation-scope.ts::placeLabel`
+
+Records, in the open evaluation scope, that a field, symbol or alias node was placed with the label it carries now (its type, and its name or its alias value and namedness), and returns the node. It is called where sittir places a label: `enrich.ts::makeField` for a field enrich derives, and `transform/transform.ts::resolveAt` for a label an edit introduces or changes. It does nothing outside a scope or for a node that carries no label.
+
+### `packages/codegen/src/dsl/evaluation-scope.ts::isPlacedLabel`
+
+Whether a node was recorded as placed (`placeLabel`) and still carries the label recorded for it. A node built by spreading a placed one is another object, so it is not placed. A placed node whose label was rewritten no longer reads as placed. The regrouping proof reads a label as its content only while this holds (`compiler/diagnostics/regrouping-proof.ts::isDerivedLabel`).
+
+### `packages/codegen/src/dsl/evaluation-scope.ts::carryPlacedLabel`
+
+Gives a rebuilt node the placement of the node it was rebuilt from: when `from` is a placed label, `to` is recorded as placed with the label it carries. The passes that rebuild a node to rename what it names call it (`verbs/effects.ts::renamedKinds`, `wire/symbol-renames.ts::renameRule`), so a renamed label stays placed under its new name. A pass that rebuilds a node without it loses the placement.
+
+### `packages/codegen/src/dsl/evaluation-scope.ts::relabels`
+
+Whether an edit's resolved rule places a label on the member it edits. Its top must carry a label (a field, symbol or alias), and that label must differ from the member's, or the member's own label must have been placed. `transform/transform.ts::resolveAt` records the resolved rule as placed only then, so an edit that hands back a label the author wrote, unchanged, does not make it pass for one sittir placed.

@@ -1,3 +1,5 @@
+import { carryPlacedLabel } from '../evaluation-scope.ts';
+
 export type SymbolRenames = ReadonlyMap<string, string>;
 
 function resolveName(name: string, renames: SymbolRenames): string {
@@ -34,7 +36,7 @@ export function renameRule(value: unknown, renames: SymbolRenames): unknown {
 	if (Object.keys(changes).length === 0) return value;
 	const descriptors = Object.getOwnPropertyDescriptors(value);
 	for (const [key, entry] of Object.entries(changes)) descriptors[key] = { ...descriptors[key], value: entry };
-	return Object.create(Object.getPrototypeOf(value), descriptors);
+	return carryPlacedLabel(value, Object.create(Object.getPrototypeOf(value), descriptors));
 }
 
 export function renameNameList(value: unknown, renames: SymbolRenames): unknown {

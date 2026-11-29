@@ -91,7 +91,7 @@ const RENDER_AS_ALIAS_MESSAGES: Readonly<Record<RenderAsAliasProblemKind, (name:
 export interface RuleCausesInput {
 	readonly grammar: string;
 	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'renamedFrom' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems'> &
-		Partial<Pick<RawGrammar, 'references' | 'stages'>>;
+		Partial<Pick<RawGrammar, 'references' | 'stages' | 'splitFrom' | 'rules' | 'inline' | 'regroupings'>>;
 	readonly enriched?: StageDiagnosis;
 	readonly upstream?: UpstreamGrammar;
 	readonly authoredRules?: GrammarRules;
@@ -159,8 +159,12 @@ export function servingVerdicts(raw: ServingInput): ReadonlyMap<string, ServingV
 	);
 }
 
+function regroupingsOf(raw: Partial<Pick<RawGrammar, 'regroupings'>>): ReadonlyMap<string, boolean> {
+	return new Map(Object.entries(raw.regroupings ?? {}));
+}
+
 export function unverifiedRuleNames(
-	raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'references' | 'stages' | 'splitFrom'> & Partial<Pick<RawGrammar, 'rules' | 'extras' | 'externals' | 'word'>>
+	raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'references' | 'stages' | 'splitFrom'> & Partial<Pick<RawGrammar, 'rules' | 'extras' | 'externals' | 'word' | 'inline' | 'regroupings'>>
 ): string[] {
 	const causes = raw.ruleCauses ?? {};
 	const authored = new Set(authoredRuleNames(raw));
@@ -199,9 +203,12 @@ export function unverifiedRuleNames(
 		...servingVerified,
 		...[...reachedBy].flatMap(([name, reached]) => (roots.has(name) || reached.length === 0 ? [] : [name]))
 	]);
+	const regrouped = regroupingsOf(raw);
+	const isVerifiedReauthoring = (name: string, declaration: RuleCauseDeclaration): boolean =>
+		declaration.kind === 'reauthored' && (isWitnessVerified(declaration) || regrouped.get(name) === true);
 	const isVerifiedReacher = (name: string): boolean => {
 		const declaration = causes[name];
-		return verifiedHelpers.has(name) || (declaration?.kind === 'reauthored' && isWitnessVerified(declaration));
+		return verifiedHelpers.has(name) || (declaration !== undefined && isVerifiedReauthoring(name, declaration));
 	};
 	for (let changed = true; changed; ) {
 		changed = false;
@@ -212,7 +219,7 @@ export function unverifiedRuleNames(
 			}
 	}
 	const isVerified = (name: string, declaration: RuleCauseDeclaration): boolean =>
-		declaration.kind === 'reauthored' ? isWitnessVerified(declaration) : verifiedHelpers.has(name);
+		declaration.kind === 'reauthored' ? isVerifiedReauthoring(name, declaration) : verifiedHelpers.has(name);
 	const unverified = Object.entries(causes).filter(([name, declaration]) => !isVerified(name, declaration));
 	return [...unverified.map(([name]) => name), ...(raw.undeclaredRules ?? [])].sort();
 }
@@ -240,6 +247,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 		)
 	];
 	if (enriched === undefined) return [...collisions, ...aliases];
+	const regrouped = regroupingsOf(raw);
 	const out: GrammarDiagnostic[] = [
 		...collisions,
 		...aliases,
@@ -277,7 +285,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 								`rules: '${name}' is declared reauthored with no cause. Declare at least one: reauthored(cause, body), or reauthored([[cause, witnesses], …], body)`
 							)
 						]
-					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored));
+					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored, regrouped.get(name)));
 		for (const diagnostic of diagnostics) if (diagnostic !== undefined) out.push(diagnostic);
 	}
 	for (const [name, { serves, witnessed, linked }] of servingVerdicts(raw)) {
@@ -534,7 +542,8 @@ function judgeReauthored(
 	name: string,
 	declared: DeclaredCause,
 	upstream: Derivation,
-	authored: Derivation
+	authored: Derivation,
+	regrouping: boolean | undefined
 ): GrammarDiagnostic | undefined {
 	const { cause, witnesses } = declared;
 	if (!Object.hasOwn(PROVOKING_CODES, cause)) {
@@ -569,12 +578,14 @@ function judgeReauthored(
 		...new Set(enriched.diagnostics.filter((d) => d.ownerKind === name && ANY_PROVOKING.has(d.code)).map((d) => d.code))
 	].sort();
 	if (provoking.length === 0) {
+		if (cause === 'alias-shape' && regrouping === true) return undefined;
+		const unproved = cause === 'alias-shape' && regrouping === false ? ', and the regrouping proof fails: expanded through its helpers, the rule differs from upstream beyond the labels edits placed' : '';
 		return blocking(
 			grammar,
 			'rule-reauthored-without-cause',
 			name,
-			`rules: '${name}' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause '${cause}'). Delete the entry so the upstream rule compiles as is`,
-			{ cause }
+			`rules: '${name}' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause '${cause}')${unproved}. Delete the entry so the upstream rule compiles as is`,
+			{ cause, ...(regrouping === undefined ? {} : { regrouping }) }
 		);
 	}
 	if (provoking.some((code) => PROVOKING_CODES[cause].includes(code))) return undefined;

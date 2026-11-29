@@ -6,6 +6,7 @@ import { fieldNames, fieldThrough, isRecord, subtypeNames, supertypesOf, transpa
 import { LABELS_KEY } from '../wire/options-block.ts';
 import { groupLiftNames } from '../rule-metadata.ts';
 import { REPARSE_HOST_PRIORITY } from '../wire/reparse-hosts.ts';
+import { carryPlacedLabel } from '../evaluation-scope.ts';
 
 export interface LeadWithin {
 	readonly field: string | null;
@@ -123,7 +124,7 @@ function renamedKinds(value: unknown, rename: (name: string) => string, bareName
 		if (typeof v === 'string') out[key] = namesKind(value, key) ? rename(v) : v;
 		else out[key] = renamedKinds(v, rename, bareNames);
 	}
-	return out;
+	return carryPlacedLabel(value, out);
 }
 
 export function renameValue(value: unknown, rename: (name: string) => string): unknown {

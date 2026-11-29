@@ -148,6 +148,8 @@ describe('post-evaluate invariant', () => {
 				'polymorphVariants',
 				'splitFrom',
 				'leadFrom',
+				// The regrouping proof's verdicts, taken from the evaluated rules before canonicalization.
+				'regroupings',
 				'bindingEffects',
 				// refine() form metadata — populated per ADR-0010 phase 2.
 				'refineForms',

@@ -22,6 +22,7 @@ import {
 	type DisplayFamilies
 } from './rule-transforms.ts';
 import { makeRuleMetadata, normalizeEnumMembers } from './rule-metadata.ts';
+import { placeLabel } from './evaluation-scope.ts';
 import { isLexedBoundary, SyntacticRuleWalker } from './rule-walker.ts';
 import type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
 import type { EnrichRule } from '../grammar-shapes/enrich-type.ts';
@@ -1110,7 +1111,7 @@ export function nativeRuleFn<F>(...names: string[]): F {
 
 function makeField(name: string, content: unknown): Rule {
 	const field = nativeRuleFn<(n: string, c: unknown) => Rule>('field');
-	return { ...field(name, content), metadata: makeRuleMetadata({ fieldSource: 'enriched' }) };
+	return placeLabel({ ...field(name, content), metadata: makeRuleMetadata({ fieldSource: 'enriched' }) });
 }
 
 function distributeExclusiveFieldChoices(rule: Rule, rulesBag: Record<string, Rule>): Rule {
