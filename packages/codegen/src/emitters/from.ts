@@ -222,6 +222,35 @@ function emitFromMapDeclaration(
 	lines.push('export interface _FromMap {', ...rows.map(([key, fn]) => `  readonly ${key}: typeof ${fn};`), '}');
 	lines.push('export const _fromMap: _FromMap = {', ...rows.map(([key, fn]) => `  ${key}: ${fn},`), '};');
 	lines.push('');
+	const optioned = rows.flatMap(([key, fn]) => {
+		const form = coercerOptionsForm(JSON.parse(key) as string, nodeMap, kindEntries);
+		return form === undefined ? [] : [[key, fn, form] as const];
+	});
+	lines.push(
+		'export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = {',
+		...optioned.map(([key, fn, form]) =>
+			form === 'leading'
+				? `  ${key}: (rest, options) => ${fn}(options as never, rest as never),`
+				: `  ${key}: (rest, options) => ${fn}(rest as never, options as never),`
+		),
+		'};'
+	);
+	lines.push('');
+}
+
+type CoercerOptionsForm = 'leading' | 'trailing';
+
+function coercerOptionsForm(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): CoercerOptionsForm | undefined {
+	const node = nodeMap.nodes.get(kind);
+	if (node === undefined || !('slots' in node)) return undefined;
+	if (leadingOptionsOf(node, nodeMap) !== undefined) return 'leading';
+	if (spellingTypeOf(node, nodeMap, kindEntries) !== undefined || forwardedOptionsTarget(node as never, nodeMap) !== undefined) return 'trailing';
+	if (registeredSlots(node).length === 0) return undefined;
+	throw emitShapeFailure({
+		code: 'options-form-missing',
+		ownerKind: kind,
+		message: `'${kind}' has registered options but its coercer declares no options parameter (no leading, spelled or forwarded form)`
+	});
 }
 
 function emitInternedKindTable(lines: string[], namedEntries: Map<string, string>, kindTableLiterals: string[]): void {
@@ -1263,7 +1292,13 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('function _resolveByKind<K extends keyof _FromMap>(');
 	lines.push('  kind: K,');
 	lines.push('  rest: _LooseFieldInput,');
+	lines.push('  options?: object,');
 	lines.push('): ReturnType<_FromMap[K]> {');
+	lines.push('  if (options !== undefined && Object.keys(options).length > 0) {');
+	lines.push('    const optioned = _fromOptioned[kind];');
+	lines.push('    if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(options).join(", ")}`);');
+	lines.push('    return optioned(rest, options) as ReturnType<_FromMap[K]>;');
+	lines.push('  }');
 	lines.push('  const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;');
 	lines.push('  if (!(kind in _leafRegistry) || typeof rest !== "object" || rest === null || Array.isArray(rest) || isNodeValue(rest)) return fn(rest);');
 	lines.push('  const text = (rest as { text?: unknown }).text;');
@@ -1867,7 +1902,7 @@ function emitResolverHelpers(
 	emitWrapWithChildrenTable(lines, nodeMap, kindEntries);
 
 	lines.push(
-		'function _resolveOneBranch<T>(v: _LooseFieldInput, kind: string, altKinds?: readonly (string | number)[], optionalSlot?: boolean): Admit<T> {'
+		'function _resolveOneBranch<T>(v: _LooseFieldInput, kind: string, altKinds?: readonly (string | number)[], optionalSlot?: boolean, options?: object): Admit<T> {'
 	);
 	lines.push('  if (v === undefined || v === null) return v as Admit<T>;');
 	lines.push(`  if (optionalSlot === true && ${emptyOptionalListTest('v')}) return undefined as Admit<T>;`);
@@ -1880,7 +1915,7 @@ function emitResolverHelpers(
 	lines.push('  const tagged = _splitTag(v);');
 	lines.push('  if (tagged !== undefined) {');
 	lines.push('    const kn = _fromOfTag(tagged.tag, [kind]);');
-	lines.push('    if (kn !== kind && kind in _wrapKindIds) return _resolveOneBranch<T>(_resolveByKind(kn, tagged.rest), kind, altKinds);');
+	lines.push('    if (kn !== kind && kind in _wrapKindIds) return _resolveOneBranch<T>(_resolveByKind(kn, tagged.rest, options), kind, altKinds);');
 	lines.push('  }');
 	lines.push('  if (isNodeValue(v)) {');
 	lines.push('    const wrapId = _wrapKindIds[kind];');
@@ -1896,12 +1931,12 @@ function emitResolverHelpers(
 	lines.push(
 		'  if ((typeof v === "string" || typeof v === "number" || typeof v === "boolean") && _isFromKind(kind)) {'
 	);
-	lines.push('    return _resolveByKind(kind, v) as Admit<T>;');
+	lines.push('    return _resolveByKind(kind, v, options) as Admit<T>;');
 	lines.push('  }');
 	lines.push('  if (typeof v === "object" && !Array.isArray(v)) {');
 	lines.push('    const tagged = _splitTag(v);');
-	lines.push('    if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;');
-	lines.push('    if (_isFromKind(kind)) return _resolveByKind(kind, v) as Admit<T>;');
+	lines.push('    if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;');
+	lines.push('    if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;');
 	lines.push('  }');
 	lines.push(`  if (${UNRESOLVED_VALUE}) {`);
 	lines.push(
@@ -1920,11 +1955,11 @@ function emitResolverHelpers(
 	lines.push('');
 
 	lines.push(
-		'function _resolveManyBranch<T>(v: _LooseFieldInput, kind: string, altKinds?: readonly (string | number)[]): readonly Admit<T>[] {'
+		'function _resolveManyBranch<T>(v: _LooseFieldInput, kind: string, altKinds?: readonly (string | number)[], options?: object): readonly Admit<T>[] {'
 	);
 	lines.push('  if (v === undefined || v === null) return [];');
 	lines.push('  const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];');
-	lines.push('  return arr.map(e => _resolveOneBranch<T>(e, kind, altKinds));');
+	lines.push('  return arr.map(e => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));');
 	lines.push('}');
 	lines.push('');
 

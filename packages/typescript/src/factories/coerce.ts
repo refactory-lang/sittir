@@ -321,7 +321,16 @@ function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFi
 	return { tag: $type, rest };
 }
 
-function _resolveByKind<K extends keyof _FromMap>(kind: K, rest: _LooseFieldInput): ReturnType<_FromMap[K]> {
+function _resolveByKind<K extends keyof _FromMap>(
+	kind: K,
+	rest: _LooseFieldInput,
+	options?: object
+): ReturnType<_FromMap[K]> {
+	if (options !== undefined && Object.keys(options).length > 0) {
+		const optioned = _fromOptioned[kind];
+		if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(options).join(', ')}`);
+		return optioned(rest, options) as ReturnType<_FromMap[K]>;
+	}
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
 	if (!(kind in _leafRegistry) || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
 		return fn(rest);
@@ -1325,7 +1334,8 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean
+	optionalSlot?: boolean,
+	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
@@ -1333,7 +1343,7 @@ function _resolveOneBranch<T>(
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind]);
 		if (kn !== kind && kind in _wrapKindIds)
-			return _resolveOneBranch<T>(_resolveByKind(kn, tagged.rest), kind, altKinds);
+			return _resolveOneBranch<T>(_resolveByKind(kn, tagged.rest, options), kind, altKinds);
 	}
 	if (isNodeValue(v)) {
 		const wrapId = _wrapKindIds[kind];
@@ -1347,12 +1357,12 @@ function _resolveOneBranch<T>(
 		return _wrapArray(kind, v) as Admit<T>;
 	}
 	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _isFromKind(kind)) {
-		return _resolveByKind(kind, v) as Admit<T>;
+		return _resolveByKind(kind, v, options) as Admit<T>;
 	}
 	if (typeof v === 'object' && !Array.isArray(v)) {
 		const tagged = _splitTag(v);
-		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
-		if (_isFromKind(kind)) return _resolveByKind(kind, v) as Admit<T>;
+		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
+		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -1369,11 +1379,12 @@ function _resolveManyLeaf<T>(v: _LooseFieldInput, kind: string): readonly Admit<
 function _resolveManyBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	altKinds?: readonly (string | number)[]
+	altKinds?: readonly (string | number)[],
+	options?: object
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneBranch<T>(e, kind, altKinds));
+	return arr.map((e) => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));
 }
 
 function _resolveBooleanKeyword<T>(v: _LooseFieldInput): T {
@@ -12370,4 +12381,51 @@ export const _fromMap: _FromMap = {
 	type_identifier: coerceToTypeIdentifier,
 	interface_body: coerceToInterfaceBody,
 	this_type: coerceToThisType
+};
+
+export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = {
+	import_statement: (rest, options) => coerceToImportStatement(rest as never, options as never),
+	expression_statement: (rest, options) => coerceToExpressionStatement(rest as never, options as never),
+	variable_declaration: (rest, options) => coerceToVariableDeclaration(options as never, rest as never),
+	lexical_declaration: (rest, options) => coerceToLexicalDeclaration(rest as never, options as never),
+	using_declaration: (rest, options) => coerceToUsingDeclaration(rest as never, options as never),
+	statement_block: (rest, options) => coerceToStatementBlock(options as never, rest as never),
+	do_statement: (rest, options) => coerceToDoStatement(rest as never, options as never),
+	break_statement: (rest, options) => coerceToBreakStatement(rest as never, options as never),
+	continue_statement: (rest, options) => coerceToContinueStatement(rest as never, options as never),
+	debugger_statement: (rest, options) => coerceToDebuggerStatement(rest as never, options as never),
+	return_statement: (rest, options) => coerceToReturnStatement(rest as never, options as never),
+	throw_statement: (rest, options) => coerceToThrowStatement(rest as never, options as never),
+	class_declaration: (rest, options) => coerceToClassDeclaration(rest as never, options as never),
+	function_declaration: (rest, options) => coerceToFunctionDeclaration(rest as never, options as never),
+	generator_function_declaration: (rest, options) =>
+		coerceToGeneratorFunctionDeclaration(rest as never, options as never),
+	class_static_block: (rest, options) => coerceToClassStaticBlock(rest as never, options as never),
+	function_signature: (rest, options) => coerceToFunctionSignature(rest as never, options as never),
+	import_alias: (rest, options) => coerceToImportAlias(rest as never, options as never),
+	type_alias_declaration: (rest, options) => coerceToTypeAliasDeclaration(rest as never, options as never),
+	constraint: (rest, options) => coerceToConstraint(rest as never, options as never),
+	ambient_declaration_module: (rest, options) => coerceToAmbientDeclarationModule(rest as never, options as never),
+	number_hex: (rest, options) => coerceToNumberHex(rest as never, options as never),
+	number_float_point: (rest, options) => coerceToNumberFloatPoint(rest as never, options as never),
+	number_float_leading_point: (rest, options) => coerceToNumberFloatLeadingPoint(rest as never, options as never),
+	number_float_scientific: (rest, options) => coerceToNumberFloatScientific(rest as never, options as never),
+	number_binary: (rest, options) => coerceToNumberBinary(rest as never, options as never),
+	number_octal: (rest, options) => coerceToNumberOctal(rest as never, options as never),
+	class_body_member_method: (rest, options) => coerceToClassBodyMemberMethod(rest as never, options as never),
+	class_body_member_method_sig: (rest, options) => coerceToClassBodyMemberMethodSig(rest as never, options as never),
+	class_body_member_declaration: (rest, options) => coerceToClassBodyMemberDeclaration(rest as never, options as never),
+	export_statement_equals_export: (rest, options) =>
+		coerceToExportStatementEqualsExport(rest as never, options as never),
+	export_statement_namespace_export: (rest, options) =>
+		coerceToExportStatementNamespaceExport(rest as never, options as never),
+	export_statement_default_from: (rest, options) => coerceToExportStatementDefaultFrom(rest as never, options as never),
+	export_statement_default_declaration_default_kw_value: (rest, options) =>
+		coerceToExportStatementDefaultDeclarationDefaultKwValue(rest as never, options as never),
+	for_header_let_const_kind: (rest, options) => coerceToForHeaderLetConstKind(rest as never, options as never),
+	for_header_using_kind: (rest, options) => coerceToForHeaderUsingKind(rest as never, options as never),
+	_formal_parameters_set_accessor_signature: (rest, options) =>
+		coerceToFormalParametersSetAccessorSignature(rest as never, options as never),
+	_formal_parameters_elements_set_accessor_signature: (rest, options) =>
+		coerceToFormalParametersElementsSetAccessorSignature(rest as never, options as never)
 };
