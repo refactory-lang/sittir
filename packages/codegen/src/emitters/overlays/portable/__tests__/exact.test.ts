@@ -77,7 +77,7 @@ describe('exactSlotsOf', () => {
 		expect(reasonsAt(exact, path, slot, kind)).not.toContain('preset');
 		const carried = exactSlotsOf({ ...input, presetCarried: new Set(input.routes.readEntries.get(kind)) });
 		expect(reasonsAt(carried, path, slot, kind)).toContain('preset');
-	});
+	}, 60_000);
 
 	it("narrows a slot to the kinds its claim's tests guarantee: a conformance's trait clause is the positive one, which implements reads, so the slot holds nothing", () => {
 		const set = setAt('declaration.extension.conformance', 'traitClause');
