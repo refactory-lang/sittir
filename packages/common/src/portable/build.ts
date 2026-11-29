@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, buildsOnlyItem, isNumberSlots, leafSeatOf, readsEmptyWhenAbsent, seatSets, spells, takesTextValue, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, readsEmptyWhenAbsent, seatSets, spells, takesTextValue, tokenKind } from './facts.ts';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
 
 export interface PortableBuildContext {
@@ -433,8 +433,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const descend = (frame: Frame, steps: readonly PortableSlotStep[], create: boolean): Reached | undefined => {
 			let at = frame;
 			let reached = 0;
-			for (const step of steps) {
-				if (step.flatten === true) continue;
+			for (const step of builtSteps(steps)) {
 				if (step.mounted !== undefined) {
 					const entered = enter(at, step.builder!, step.mounted, create);
 					if (entered === undefined) return undefined;
@@ -460,8 +459,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		};
 		const frameAt = (frame: Frame, steps: readonly PortableSlotStep[]): Frame | undefined => {
 			let at = frame;
-			for (const step of steps) {
-				if (step.flatten === true) continue;
+			for (const step of builtSteps(steps)) {
 				if (step.mounted !== undefined) {
 					const entered = enter(at, step.builder!, step.mounted, false);
 					if (entered === undefined) return undefined;

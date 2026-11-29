@@ -32,7 +32,7 @@ The handle's `settle`, chosen once when the engine is assembled: the identity in
 
 ### `packages/common/src/create-engine.ts::admitterOf`
 
-The handle's `admit`, chosen once at assembly like `settle`: a function that does nothing in the default `'compileTimeOnly'` mode, and in `'runtime'` mode a lookup of the kind's row in the structure table followed by `checkInput`, passing the optional key list a refine form supplies. A kind id with no row, or one that is not a number, admits anything. The mode is never read per call, and every caller calls `handle.admit` rather than `checkInput`.
+The handle's `admit`, chosen once at assembly like `settle`: `undefined` in the default `'compileTimeOnly'` mode, so a generated site (`currentHandle()?.admit?.(…)`) evaluates none of its arguments and the check costs nothing when it is off, and in `'runtime'` mode a lookup of the kind's row in the structure table followed by `checkInput`, passing the optional key list a refine form supplies. A kind id with no row, or one that is not a number, admits anything. The mode is never read per call, and every caller calls `handle.admit` rather than `checkInput`.
 
 ### `packages/common/src/create-engine.ts::scopedBuild`
 
@@ -68,7 +68,7 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 ### `packages/common/src/engine-scope.ts::EngineHandle`
 
-The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `admit(kindId, args, declared?)` is what a call's input is handed to before the build is trusted (`admitterOf`); `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
+The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
 
 `records` and `builtArena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`).
 
@@ -1459,6 +1459,10 @@ Whether a read lands at or under a path's row: at or under the path itself (`por
 ### `packages/common/src/portable/facts.ts::readableFlags`
 
 The flags a read can state on an arm's structure: those the arm builds (`builtFlags`), minus any whose step `carriesNode`. A node where one of those holds is kept whole, because its source text is part of its value. The read and the exact read types both take the set from here, so a kept node is always admitted at its seat.
+
+### `packages/common/src/portable/facts.ts::builtSteps`
+
+The steps of a route or a preset that a build fills: every step but a `flatten` one. A flattened step's kind has no builder, so its holder takes the next step's key in its own input. The interpreter's frames descend through these steps, and the build table's route-conflict check compares them. The generated build's emitter keeps the same one-line filter for a preset's steps, since the pinned emitter imports nothing from `@sittir/common`; the generated-build parity test holds the two equal.
 
 ### `packages/common/src/portable/read.ts::PortableCarry`
 

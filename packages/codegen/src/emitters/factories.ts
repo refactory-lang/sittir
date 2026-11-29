@@ -2190,7 +2190,7 @@ export function admitStatement(
 	const node = nodeMap.nodes.get(kind);
 	if (!wrapperConfig && node !== undefined && isWrapperShape(classifyFactoryShape(node, nodeMap))) return [];
 	const keys = wrapperConfig ? ', undefined, true' : declared === undefined ? '' : `, ${JSON.stringify(declared)}`;
-	return [`  currentHandle()?.admit(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${keys});`];
+	return [`  currentHandle()?.admit?.(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${keys});`];
 }
 
 export function listStructureRow(node: AssembledList, nodeMap: NodeMap): StructureRow | undefined {

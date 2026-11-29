@@ -1424,16 +1424,16 @@ const clause_else$291_statements = (value: clause_else$291_statements$Item) => {
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('clause.else.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('clause.else.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('clause.else.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -2095,16 +2095,16 @@ const clause_else$291_trailingExpression = (value: clause_else$291_trailingExpre
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('clause.else.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('clause.else.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('clause.else.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -2301,6 +2301,9 @@ type clause_import_list_scoped$226_list$Item =
 	| PathInput<RustMap, 'clause.import.list'>
 	| RustMap['nodes']['clause.import.list'];
 const clause_import_list_scoped$226_list = (value: clause_import_list_scoped$226_list$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.list.scoped.list', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.list.scoped.list', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -2362,6 +2365,9 @@ const clause_import_list_scoped$226_path = (value: clause_import_list_scoped$226
 };
 type clause_import_wildcard$229_useWildcardGroup$Item = Unmapped<'rust:use_wildcard_group'>;
 const clause_import_wildcard$229_useWildcardGroup = (value: clause_import_wildcard$229_useWildcardGroup$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.wildcard.useWildcardGroup', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.wildcard.useWildcardGroup', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -2579,16 +2585,16 @@ const clause_let$288_pattern = (value: clause_let$288_pattern$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('clause.let.pattern', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('clause.let.pattern', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('clause.let.pattern', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -3201,16 +3207,16 @@ const clause_let$288_value = (value: clause_let$288_value$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('clause.let.value', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('clause.let.value', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('clause.let.value', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -3832,16 +3838,16 @@ const clause_let_chain$289_left = (value: clause_let_chain$289_left$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('clause.let.chain.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('clause.let.chain.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('clause.let.chain.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -4457,16 +4463,16 @@ const clause_let_chain$289_rights = (value: clause_let_chain$289_rights$Item) =>
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('clause.let.chain.rights', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('clause.let.chain.rights', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('clause.let.chain.rights', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -4524,6 +4530,9 @@ type clause_macro_rule$181_left$Item =
 	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.pattern.paren'];
 const clause_macro_rule$181_left = (value: clause_macro_rule$181_left$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.macro.rule.left', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.macro.rule.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -4556,6 +4565,9 @@ type clause_macro_rule$181_right$Item =
 	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.paren'];
 const clause_macro_rule$181_right = (value: clause_macro_rule$181_right$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.macro.rule.right', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.macro.rule.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -4581,6 +4593,9 @@ type clause_where$211_wherePredicates$item$Item =
 	| PathInput<RustMap, 'clause.where.predicate'>
 	| RustMap['nodes']['clause.where.predicate'];
 const clause_where$211_wherePredicates$item = (value: clause_where$211_wherePredicates$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.where.wherePredicates', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('clause.where.wherePredicates', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5706,16 +5721,16 @@ const declaration_constant$205_value = (value: declaration_constant$205_value$It
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('declaration.constant.value', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('declaration.constant.value', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('declaration.constant.value', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -5789,6 +5804,9 @@ type declaration_macro$416_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro$416_rules$item = (value: declaration_macro$416_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5825,6 +5843,9 @@ type declaration_macro$417_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro$417_rules$item = (value: declaration_macro$417_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5861,6 +5882,9 @@ type declaration_macro$418_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro$418_rules$item = (value: declaration_macro$418_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5897,6 +5921,9 @@ type declaration_macro_brace$418_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro_brace$418_rules$item = (value: declaration_macro_brace$418_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.brace.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.brace.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5933,6 +5960,9 @@ type declaration_macro_bracket$417_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro_bracket$417_rules$item = (value: declaration_macro_bracket$417_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.bracket.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.bracket.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -5969,6 +5999,9 @@ type declaration_macro_paren$416_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
 const declaration_macro_paren$416_rules$item = (value: declaration_macro_paren$416_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.paren.rules', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.paren.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -6564,16 +6597,16 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('declaration.member.enum_member.value', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('declaration.member.enum_member.value', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('declaration.member.enum_member.value', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -7269,6 +7302,9 @@ type declaration_module_foreign$395_extern$Item =
 	| PathInput<RustMap, 'modifier.extern'>
 	| RustMap['nodes']['modifier.extern'];
 const declaration_module_foreign$395_extern = (value: declaration_module_foreign$395_extern$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.module.foreign.extern', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.foreign.extern', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -7282,6 +7318,9 @@ type declaration_module_foreign$396_extern$Item =
 	| PathInput<RustMap, 'modifier.extern'>
 	| RustMap['nodes']['modifier.extern'];
 const declaration_module_foreign$396_extern = (value: declaration_module_foreign$396_extern$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.module.foreign.extern', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.foreign.extern', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -7894,6 +7933,9 @@ type declaration_parameter_receiver$231_lifetime$Item =
 	| PathInput<RustMap, 'identifier.lifetime'>
 	| RustMap['nodes']['identifier.lifetime'];
 const declaration_parameter_receiver$231_lifetime = (value: declaration_parameter_receiver$231_lifetime$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.parameter.receiver.lifetime', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.receiver.lifetime', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -8297,16 +8339,16 @@ const declaration_parameter_variadic$232_pattern = (value: declaration_parameter
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('declaration.parameter.variadic.pattern', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('declaration.parameter.variadic.pattern', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('declaration.parameter.variadic.pattern', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -8967,6 +9009,9 @@ type declaration_type_parameter_lifetime$222_name$Item =
 	| PathInput<RustMap, 'identifier.lifetime'>
 	| RustMap['nodes']['identifier.lifetime'];
 const declaration_type_parameter_lifetime$222_name = (value: declaration_type_parameter_lifetime$222_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type_parameter.lifetime.name', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.lifetime.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -9123,16 +9168,16 @@ const declaration_type_parameter_value$220_default = (value: declaration_type_pa
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('declaration.type_parameter.value.default', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('declaration.type_parameter.value.default', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('declaration.type_parameter.value.default', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -10319,16 +10364,16 @@ const declaration_variable$206_value = (value: declaration_variable$206_value$It
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -10379,6 +10424,9 @@ type declaration_variable$223_alternative$Item =
 	| PathInput<RustMap, 'statement.block'>
 	| RustMap['nodes']['statement.block'];
 const declaration_variable$223_alternative = (value: declaration_variable$223_alternative$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.variable.alternative', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.variable.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -10596,16 +10644,16 @@ const declaration_variable$223_name = (value: declaration_variable$223_name$Item
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('declaration.variable.name', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('declaration.variable.name', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('declaration.variable.name', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -11404,16 +11452,16 @@ const declaration_variable$223_value = (value: declaration_variable$223_value$It
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('declaration.variable.value', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -11462,6 +11510,9 @@ const declaration_variable$223_value = (value: declaration_variable$223_value$It
 };
 type element_attributed$363_attributes$Item = PathInput<RustMap, 'attribute'> | RustMap['nodes']['attribute'];
 const element_attributed$363_attributes = (value: element_attributed$363_attributes$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.attributed.attributes', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.attributed.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -12034,16 +12085,16 @@ const element_attributed$363_value = (value: element_attributed$363_value$Item) 
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.attributed.value', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.attributed.value', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.attributed.value', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -12157,6 +12208,9 @@ type element_macro_token_binding$184_name$Item =
 	| BuildInput<RustMap, 'identifier.metavariable'>
 	| RustMap['nodes']['identifier.metavariable'];
 const element_macro_token_binding$184_name = (value: element_macro_token_binding$184_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.macro.token_binding.name', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.macro.token_binding.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -12681,16 +12735,16 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_repetition.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_repetition.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_repetition.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_repetition.tokens', value);
 	}
@@ -13221,16 +13275,16 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_repetition.pattern.tokenPatterns', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_repetition.pattern.tokenPatterns', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_repetition.pattern.tokenPatterns', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_repetition.pattern.tokenPatterns', value);
 	}
@@ -13705,16 +13759,16 @@ const element_macro_token_tree$408_tokens = (value: element_macro_token_tree$408
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.tokens', value);
 	}
@@ -14189,16 +14243,16 @@ const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.tokens', value);
 	}
@@ -14673,16 +14727,16 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.tokens', value);
 	}
@@ -15157,16 +15211,16 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.brace.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.brace.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.brace.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.brace.tokens', value);
 	}
@@ -15641,16 +15695,16 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.bracket.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.bracket.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.bracket.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.bracket.tokens', value);
 	}
@@ -16114,16 +16168,16 @@ const element_macro_token_tree_delimited$411_tokens = (value: element_macro_toke
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.delimited.tokens', value);
 	}
@@ -16587,16 +16641,16 @@ const element_macro_token_tree_delimited$412_tokens = (value: element_macro_toke
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.delimited.tokens', value);
 	}
@@ -17060,16 +17114,16 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.delimited.tokens', value);
 	}
@@ -17535,16 +17589,16 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.delimited.brace.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.delimited.brace.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.delimited.brace.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.delimited.brace.tokens', value);
 	}
@@ -18010,16 +18064,16 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.delimited.bracket.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.delimited.bracket.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.delimited.bracket.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.delimited.bracket.tokens', value);
 	}
@@ -18485,16 +18539,16 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.delimited.paren.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.delimited.paren.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.delimited.paren.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.delimited.paren.tokens', value);
 	}
@@ -18969,16 +19023,16 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.paren.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.paren.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.paren.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.paren.tokens', value);
 	}
@@ -19459,16 +19513,16 @@ const element_macro_token_tree_pattern$405_tokens = (value: element_macro_token_
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.pattern.tokens', value);
 	}
@@ -19949,16 +20003,16 @@ const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.pattern.tokens', value);
 	}
@@ -20439,16 +20493,16 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.pattern.tokens', value);
 	}
@@ -20931,16 +20985,16 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.pattern.brace.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.pattern.brace.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.pattern.brace.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.pattern.brace.tokens', value);
 	}
@@ -21423,16 +21477,16 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.pattern.bracket.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.pattern.bracket.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.pattern.bracket.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.pattern.bracket.tokens', value);
 	}
@@ -21915,16 +21969,16 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 			return b.nonSpecialToken(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.macro.token_tree.pattern.paren.tokens', value);
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.nonSpecialToken(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.macro.token_tree.pattern.paren.tokens', value);
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.macro.token_tree.pattern.paren.tokens', value);
+			return b.nonSpecialToken(literal_string_raw$333(value));
 		default:
 			return unbuilt('element.macro.token_tree.pattern.paren.tokens', value);
 	}
@@ -22492,16 +22546,16 @@ const element_struct_base$286_value = (value: element_struct_base$286_value$Item
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.struct.base.value', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.struct.base.value', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.struct.base.value', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -22550,6 +22604,9 @@ const element_struct_base$286_value = (value: element_struct_base$286_value$Item
 };
 type element_struct_field$284_attributes$Item = PathInput<RustMap, 'attribute'> | RustMap['nodes']['attribute'];
 const element_struct_field$284_attributes = (value: element_struct_field$284_attributes$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.struct.field.attributes', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.struct.field.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -22609,6 +22666,9 @@ const element_struct_field$284_name = (value: element_struct_field$284_name$Item
 };
 type element_struct_field$285_attributes$Item = PathInput<RustMap, 'attribute'> | RustMap['nodes']['attribute'];
 const element_struct_field$285_attributes = (value: element_struct_field$285_attributes$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.struct.field.attributes', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.struct.field.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -23232,16 +23292,16 @@ const element_struct_field$285_value = (value: element_struct_field$285_value$It
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('element.struct.field.value', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('element.struct.field.value', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('element.struct.field.value', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -23501,6 +23561,9 @@ type element_type_binding$251_typeArguments$item$Item =
 	| PathInput<RustMap, 'element.type_argument'>
 	| RustMap['nodes']['element.type_argument'];
 const element_type_binding$251_typeArguments$item = (value: element_type_binding$251_typeArguments$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.type_binding.typeArguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('element.type_binding.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -24073,16 +24136,16 @@ const expression_assignment$271_left = (value: expression_assignment$271_left$It
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -24692,16 +24755,16 @@ const expression_assignment$271_right = (value: expression_assignment$271_right$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -25311,16 +25374,16 @@ const expression_assignment_compound_add$272_left = (value: expression_assignmen
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.add.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.add.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.add.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -25930,16 +25993,16 @@ const expression_assignment_compound_add$272_right = (value: expression_assignme
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -26551,16 +26614,16 @@ const expression_assignment_compound_bitwise_and$272_left = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -27172,16 +27235,16 @@ const expression_assignment_compound_bitwise_and$272_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -27793,16 +27856,16 @@ const expression_assignment_compound_bitwise_or$272_left = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -28414,16 +28477,16 @@ const expression_assignment_compound_bitwise_or$272_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -29035,16 +29098,16 @@ const expression_assignment_compound_bitwise_xor$272_left = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -29656,16 +29719,16 @@ const expression_assignment_compound_bitwise_xor$272_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -30275,16 +30338,16 @@ const expression_assignment_compound_divide$272_left = (value: expression_assign
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.divide.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.divide.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.divide.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -30896,16 +30959,16 @@ const expression_assignment_compound_divide$272_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -31515,16 +31578,16 @@ const expression_assignment_compound_modulo$272_left = (value: expression_assign
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.modulo.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.modulo.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.modulo.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -32136,16 +32199,16 @@ const expression_assignment_compound_modulo$272_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -32757,16 +32820,16 @@ const expression_assignment_compound_multiply$272_left = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.multiply.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.multiply.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.multiply.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -33378,16 +33441,16 @@ const expression_assignment_compound_multiply$272_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -33999,16 +34062,16 @@ const expression_assignment_compound_shift_left$272_left = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.shift_left.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.shift_left.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.shift_left.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -34620,16 +34683,16 @@ const expression_assignment_compound_shift_left$272_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -35241,16 +35304,16 @@ const expression_assignment_compound_shift_right$272_left = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.shift_right.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.shift_right.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.shift_right.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -35862,16 +35925,16 @@ const expression_assignment_compound_shift_right$272_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -36483,16 +36546,16 @@ const expression_assignment_compound_subtract$272_left = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.subtract.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.subtract.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.subtract.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -37104,16 +37167,16 @@ const expression_assignment_compound_subtract$272_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -37723,16 +37786,16 @@ const expression_await$307_expression = (value: expression_await$307_expression$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.await.expression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.await.expression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.await.expression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -38342,16 +38405,16 @@ const expression_binary_arithmetic_add$270_left = (value: expression_binary_arit
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -38961,16 +39024,16 @@ const expression_binary_arithmetic_add$270_right = (value: expression_binary_ari
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -39580,16 +39643,16 @@ const expression_binary_arithmetic_divide$270_left = (value: expression_binary_a
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -40199,16 +40262,16 @@ const expression_binary_arithmetic_divide$270_right = (value: expression_binary_
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -40818,16 +40881,16 @@ const expression_binary_arithmetic_modulo$270_left = (value: expression_binary_a
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -41437,16 +41500,16 @@ const expression_binary_arithmetic_modulo$270_right = (value: expression_binary_
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -42056,16 +42119,16 @@ const expression_binary_arithmetic_multiply$270_left = (value: expression_binary
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -42677,16 +42740,16 @@ const expression_binary_arithmetic_multiply$270_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -43296,16 +43359,16 @@ const expression_binary_arithmetic_subtract$270_left = (value: expression_binary
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -43917,16 +43980,16 @@ const expression_binary_arithmetic_subtract$270_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -44536,16 +44599,16 @@ const expression_binary_bitwise_and$270_left = (value: expression_binary_bitwise
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -45155,16 +45218,16 @@ const expression_binary_bitwise_and$270_right = (value: expression_binary_bitwis
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -45774,16 +45837,16 @@ const expression_binary_bitwise_or$270_left = (value: expression_binary_bitwise_
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -46393,16 +46456,16 @@ const expression_binary_bitwise_or$270_right = (value: expression_binary_bitwise
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -47012,16 +47075,16 @@ const expression_binary_bitwise_xor$270_left = (value: expression_binary_bitwise
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -47631,16 +47694,16 @@ const expression_binary_bitwise_xor$270_right = (value: expression_binary_bitwis
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -48250,16 +48313,16 @@ const expression_binary_comparison_equal$270_left = (value: expression_binary_co
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -48869,16 +48932,16 @@ const expression_binary_comparison_equal$270_right = (value: expression_binary_c
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -49488,16 +49551,16 @@ const expression_binary_comparison_greater$270_left = (value: expression_binary_
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -50107,16 +50170,16 @@ const expression_binary_comparison_greater$270_right = (value: expression_binary
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -50728,16 +50791,16 @@ const expression_binary_comparison_greater_equal$270_left = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -51349,16 +51412,16 @@ const expression_binary_comparison_greater_equal$270_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -51968,16 +52031,16 @@ const expression_binary_comparison_less$270_left = (value: expression_binary_com
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -52587,16 +52650,16 @@ const expression_binary_comparison_less$270_right = (value: expression_binary_co
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -53208,16 +53271,16 @@ const expression_binary_comparison_less_equal$270_left = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -53829,16 +53892,16 @@ const expression_binary_comparison_less_equal$270_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -54450,16 +54513,16 @@ const expression_binary_comparison_not_equal$270_left = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -55071,16 +55134,16 @@ const expression_binary_comparison_not_equal$270_right = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -55690,16 +55753,16 @@ const expression_binary_logical_and$270_left = (value: expression_binary_logical
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -56309,16 +56372,16 @@ const expression_binary_logical_and$270_right = (value: expression_binary_logica
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -56928,16 +56991,16 @@ const expression_binary_logical_or$270_left = (value: expression_binary_logical_
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -57547,16 +57610,16 @@ const expression_binary_logical_or$270_right = (value: expression_binary_logical
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -58166,16 +58229,16 @@ const expression_binary_shift_left$270_count = (value: expression_binary_shift_l
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -58785,16 +58848,16 @@ const expression_binary_shift_left$270_operand = (value: expression_binary_shift
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -59404,16 +59467,16 @@ const expression_binary_shift_right$270_count = (value: expression_binary_shift_
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -60023,16 +60086,16 @@ const expression_binary_shift_right$270_operand = (value: expression_binary_shif
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -60090,6 +60153,9 @@ type expression_call_macro$259_arguments$Item =
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
 const expression_call_macro$259_arguments = (value: expression_call_macro$259_arguments$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.call.macro.arguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.call.macro.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -60704,16 +60770,16 @@ const expression_cast_conversion$273_expression = (value: expression_cast_conver
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.cast.conversion.expression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.cast.conversion.expression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.cast.conversion.expression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -61515,16 +61581,16 @@ const expression_collection_list$435_elements$item = (value: expression_collecti
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.collection.list.elements', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.collection.list.elements', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.collection.list.elements', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -62134,16 +62200,16 @@ const expression_collection_list_repeat$434_element = (value: expression_collect
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.collection.list.repeat.element', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.collection.list.repeat.element', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.collection.list.repeat.element', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -62753,16 +62819,16 @@ const expression_collection_list_repeat$434_length = (value: expression_collecti
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.collection.list.repeat.length', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.collection.list.repeat.length', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.collection.list.repeat.length', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -62817,6 +62883,9 @@ type expression_collection_struct$282_fields$item$Item =
 	| TailInput<RustMap, 'element.struct.field', 'field'>
 	| RustMap['nodes']['element.struct.field'];
 const expression_collection_struct$282_fields$item = (value: expression_collection_struct$282_fields$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.collection.struct.fields', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.collection.struct.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -63440,16 +63509,16 @@ const expression_collection_tuple$280_elements$item = (value: expression_collect
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.collection.tuple.elements', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.collection.tuple.elements', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.collection.tuple.elements', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -63537,6 +63606,9 @@ type expression_instantiation$245_typeArguments$item$Item =
 const expression_instantiation$245_typeArguments$item = (
 	value: expression_instantiation$245_typeArguments$item$Item
 ) => {
+	if (typeof value === 'string') {
+		return untexted('expression.instantiation.typeArguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -64910,16 +64982,16 @@ const expression_lambda$369_statements = (value: expression_lambda$369_statement
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.lambda.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.lambda.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.lambda.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -65565,16 +65637,16 @@ const expression_lambda$369_trailingExpression = (value: expression_lambda$369_t
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.lambda.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.lambda.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.lambda.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -66184,16 +66256,16 @@ const expression_lambda$370_body = (value: expression_lambda$370_body$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.lambda.body', value);
+			return literal_string_raw$333(value);
 		case 'async':
 		case 'statement.block.async':
 			return statement_block_async$310(value);
@@ -67415,16 +67487,16 @@ const expression_lambda$370_statements = (value: expression_lambda$370_statement
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.lambda.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.lambda.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.lambda.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -68070,16 +68142,16 @@ const expression_lambda$370_trailingExpression = (value: expression_lambda$370_t
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.lambda.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.lambda.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.lambda.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -68689,16 +68761,16 @@ const expression_member$308_object = (value: expression_member$308_object$Item) 
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.member.object', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.member.object', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.member.object', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -69359,16 +69431,16 @@ const expression_parenthesized$279_expression = (value: expression_parenthesized
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.parenthesized.expression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.parenthesized.expression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.parenthesized.expression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -69978,16 +70050,16 @@ const expression_propagate$268_argument = (value: expression_propagate$268_argum
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.propagate.argument', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.propagate.argument', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.propagate.argument', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -70597,16 +70669,16 @@ const expression_range$391_start = (value: expression_range$391_start$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.range.start', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.range.start', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.range.start', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -71216,16 +71288,16 @@ const expression_range$392_end = (value: expression_range$392_end$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.range.end', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.range.end', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.range.end', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -71835,16 +71907,16 @@ const expression_range_exclusive$390_end = (value: expression_range_exclusive$39
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.range.exclusive.end', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.range.exclusive.end', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.range.exclusive.end', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -72454,16 +72526,16 @@ const expression_range_exclusive$390_start = (value: expression_range_exclusive$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.range.exclusive.start', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.range.exclusive.start', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.range.exclusive.start', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -73073,16 +73145,16 @@ const expression_range_exclusive$391_start = (value: expression_range_exclusive$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.range.exclusive.start', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.range.exclusive.start', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.range.exclusive.start', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -73692,16 +73764,16 @@ const expression_range_exclusive$392_end = (value: expression_range_exclusive$39
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.range.exclusive.end', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.range.exclusive.end', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.range.exclusive.end', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -74311,16 +74383,16 @@ const expression_range_inclusive$390_end = (value: expression_range_inclusive$39
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.range.inclusive.end', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.range.inclusive.end', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.range.inclusive.end', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -74930,16 +75002,16 @@ const expression_range_inclusive$390_start = (value: expression_range_inclusive$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.range.inclusive.start', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.range.inclusive.start', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.range.inclusive.start', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -75549,16 +75621,16 @@ const expression_range_inclusive_legacy$390_end = (value: expression_range_inclu
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.range.inclusive.legacy.end', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.range.inclusive.legacy.end', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.range.inclusive.legacy.end', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -76168,16 +76240,16 @@ const expression_range_inclusive_legacy$390_start = (value: expression_range_inc
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.range.inclusive.legacy.start', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.range.inclusive.legacy.start', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.range.inclusive.legacy.start', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -76787,16 +76859,16 @@ const expression_reference$371_argument = (value: expression_reference$371_argum
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -77406,16 +77478,16 @@ const expression_reference$372_argument = (value: expression_reference$372_argum
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -78025,16 +78097,16 @@ const expression_reference$373_argument = (value: expression_reference$373_argum
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -78644,16 +78716,16 @@ const expression_reference$374_argument = (value: expression_reference$374_argum
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.reference.argument', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -79263,16 +79335,16 @@ const expression_subscript$306_index = (value: expression_subscript$306_index$It
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.subscript.index', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.subscript.index', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.subscript.index', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -79882,16 +79954,16 @@ const expression_subscript$306_object = (value: expression_subscript$306_object$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.subscript.object', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.subscript.object', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.subscript.object', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -80501,16 +80573,16 @@ const expression_unary_deref$267_argument = (value: expression_unary_deref$267_a
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.unary.deref.argument', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.unary.deref.argument', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.unary.deref.argument', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -81120,16 +81192,16 @@ const expression_unary_negation$267_argument = (value: expression_unary_negation
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.unary.negation.argument', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.unary.negation.argument', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.unary.negation.argument', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -81739,16 +81811,16 @@ const expression_unary_not$267_argument = (value: expression_unary_not$267_argum
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.unary.not.argument', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.unary.not.argument', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.unary.not.argument', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -82358,16 +82430,16 @@ const expression_yield$275_expression = (value: expression_yield$275_expression$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.yield.expression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('expression.yield.expression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.yield.expression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -83103,6 +83175,9 @@ type modifier_extern$234_abi$Item =
 	| TailInput<RustMap, 'literal.string.c', 'c'>
 	| RustMap['nodes']['literal.string.c'];
 const modifier_extern$234_abi = (value: modifier_extern$234_abi$Item) => {
+	if (typeof value === 'string') {
+		return untexted('modifier.extern.abi', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('modifier.extern.abi', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -83355,16 +83430,16 @@ const pattern_as$325_pattern = (value: pattern_as$325_pattern$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.as.pattern', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.as.pattern', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.as.pattern', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -83448,6 +83523,9 @@ type pattern_generic$315_typeArguments$item$Item =
 	| PathInput<RustMap, 'element.type_argument'>
 	| RustMap['nodes']['element.type_argument'];
 const pattern_generic$315_typeArguments$item = (value: pattern_generic$315_typeArguments$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('pattern.generic.typeArguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -83665,16 +83743,16 @@ const pattern_list$317_elements$item = (value: pattern_list$317_elements$item$It
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.list.elements', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.list.elements', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.list.elements', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -83932,16 +84010,16 @@ const pattern_mutable$322_pattern = (value: pattern_mutable$322_pattern$Item) =>
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.mutable.pattern', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.mutable.pattern', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.mutable.pattern', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -84199,16 +84277,16 @@ const pattern_or$386_left = (value: pattern_or$386_left$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.or.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.or.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.or.left', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -84466,16 +84544,16 @@ const pattern_or$386_right = (value: pattern_or$386_right$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -84733,16 +84811,16 @@ const pattern_or$387_right = (value: pattern_or$387_right$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.or.right', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -84962,16 +85040,16 @@ const pattern_range$421_start = (value: pattern_range$421_start$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.range.start', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.range.start', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.range.start', value);
+			return literal_string_raw$333(value);
 		default:
 			return unbuilt('pattern.range.start', value);
 	}
@@ -85146,16 +85224,16 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$419_end$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.range.exclusive.end', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.range.exclusive.end', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.range.exclusive.end', value);
+			return literal_string_raw$333(value);
 		default:
 			return unbuilt('pattern.range.exclusive.end', value);
 	}
@@ -85330,16 +85408,16 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.range.exclusive.end', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.range.exclusive.end', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.range.exclusive.end', value);
+			return literal_string_raw$333(value);
 		default:
 			return unbuilt('pattern.range.exclusive.end', value);
 	}
@@ -85514,16 +85592,16 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$420_st
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.range.exclusive.start', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.range.exclusive.start', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.range.exclusive.start', value);
+			return literal_string_raw$333(value);
 		default:
 			return unbuilt('pattern.range.exclusive.start', value);
 	}
@@ -85698,16 +85776,16 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.range.exclusive.start', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.range.exclusive.start', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.range.exclusive.start', value);
+			return literal_string_raw$333(value);
 		default:
 			return unbuilt('pattern.range.exclusive.start', value);
 	}
@@ -85882,16 +85960,16 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$419_end$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.range.inclusive.end', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.range.inclusive.end', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.range.inclusive.end', value);
+			return literal_string_raw$333(value);
 		default:
 			return unbuilt('pattern.range.inclusive.end', value);
 	}
@@ -86066,16 +86144,16 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.range.inclusive.end', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.range.inclusive.end', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.range.inclusive.end', value);
+			return literal_string_raw$333(value);
 		default:
 			return unbuilt('pattern.range.inclusive.end', value);
 	}
@@ -86250,16 +86328,16 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$420_st
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.range.inclusive.start', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.range.inclusive.start', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.range.inclusive.start', value);
+			return literal_string_raw$333(value);
 		default:
 			return unbuilt('pattern.range.inclusive.start', value);
 	}
@@ -86434,16 +86512,16 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.range.inclusive.legacy.end', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.range.inclusive.legacy.end', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.range.inclusive.legacy.end', value);
+			return literal_string_raw$333(value);
 		default:
 			return unbuilt('pattern.range.inclusive.legacy.end', value);
 	}
@@ -86618,16 +86696,16 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.range.inclusive.legacy.start', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.range.inclusive.legacy.start', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.range.inclusive.legacy.start', value);
+			return literal_string_raw$333(value);
 		default:
 			return unbuilt('pattern.range.inclusive.legacy.start', value);
 	}
@@ -86840,16 +86918,16 @@ const pattern_reference$324_pattern = (value: pattern_reference$324_pattern$Item
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.reference.pattern', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.reference.pattern', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.reference.pattern', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -87107,16 +87185,16 @@ const pattern_reference_value$326_pattern = (value: pattern_reference_value$326_
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.reference.value.pattern', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.reference.value.pattern', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.reference.value.pattern', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -87481,16 +87559,16 @@ const pattern_struct_field$415_pattern = (value: pattern_struct_field$415_patter
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.struct.field.pattern', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.struct.field.pattern', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.struct.field.pattern', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -87748,16 +87826,16 @@ const pattern_struct_tuple$318_fields$item = (value: pattern_struct_tuple$318_fi
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.struct.tuple.fields', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.struct.tuple.fields', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.struct.tuple.fields', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -88080,16 +88158,16 @@ const pattern_tuple$316_elements$item = (value: pattern_tuple$316_elements$item$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.tuple.elements', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('pattern.tuple.elements', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('pattern.tuple.elements', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -88141,6 +88219,9 @@ const pattern_tuple$316_elements$item = (value: pattern_tuple$316_elements$item$
 };
 type statement_block$313_label$Item = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
 const statement_block$313_label = (value: statement_block$313_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.block.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.block.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -89265,16 +89346,16 @@ const statement_block$313_statements = (value: statement_block$313_statements$It
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -89920,16 +90001,16 @@ const statement_block$313_trailingExpression = (value: statement_block$313_trail
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -91091,16 +91172,16 @@ const statement_block_async$310_statements = (value: statement_block_async$310_s
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.async.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.async.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.async.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -91746,16 +91827,16 @@ const statement_block_async$310_trailingExpression = (value: statement_block_asy
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.async.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.async.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.async.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -92917,16 +92998,16 @@ const statement_block_const$300_statements = (value: statement_block_const$300_s
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.const.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.const.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.const.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -93572,16 +93653,16 @@ const statement_block_const$300_trailingExpression = (value: statement_block_con
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.const.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.const.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.const.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -94743,16 +94824,16 @@ const statement_block_generator$311_statements = (value: statement_block_generat
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.generator.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.generator.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.generator.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -95400,16 +95481,16 @@ const statement_block_generator$311_trailingExpression = (
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.generator.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.generator.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.generator.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -96571,16 +96652,16 @@ const statement_block_try$312_statements = (value: statement_block_try$312_state
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.try.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.try.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.try.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -97226,16 +97307,16 @@ const statement_block_try$312_trailingExpression = (value: statement_block_try$3
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.try.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.try.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.try.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -98397,16 +98478,16 @@ const statement_block_unsafe$309_statements = (value: statement_block_unsafe$309
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.unsafe.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.unsafe.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.unsafe.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -99052,16 +99133,16 @@ const statement_block_unsafe$309_trailingExpression = (value: statement_block_un
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.block.unsafe.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.block.unsafe.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.block.unsafe.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -99671,16 +99752,16 @@ const statement_break$304_expression = (value: statement_break$304_expression$It
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.break.expression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.break.expression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.break.expression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -99729,6 +99810,9 @@ const statement_break$304_expression = (value: statement_break$304_expression$It
 };
 type statement_break$304_label$Item = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
 const statement_break$304_label = (value: statement_break$304_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.break.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.break.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -99740,6 +99824,9 @@ const statement_break$304_label = (value: statement_break$304_label$Item) => {
 };
 type statement_continue$305_label$Item = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
 const statement_continue$305_label = (value: statement_continue$305_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.continue.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.continue.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -99751,6 +99838,9 @@ const statement_continue$305_label = (value: statement_continue$305_label$Item) 
 };
 type statement_if$287_alternative$Item = PathInput<RustMap, 'clause.else'> | RustMap['nodes']['clause.else'];
 const statement_if$287_alternative = (value: statement_if$287_alternative$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.if.alternative', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.if.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -100335,16 +100425,16 @@ const statement_if$287_condition = (value: statement_if$287_condition$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.if.condition', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.if.condition', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.if.condition', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -101506,16 +101596,16 @@ const statement_if$287_statements = (value: statement_if$287_statements$Item) =>
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.if.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.if.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.if.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -102161,16 +102251,16 @@ const statement_if$287_trailingExpression = (value: statement_if$287_trailingExp
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.if.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.if.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.if.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -102338,6 +102428,9 @@ const statement_import_package$204_name = (value: statement_import_package$204_n
 };
 type statement_loop$298_label$Item = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
 const statement_loop$298_label = (value: statement_loop$298_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -103462,16 +103555,16 @@ const statement_loop$298_statements = (value: statement_loop$298_statements$Item
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.loop.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.loop.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.loop.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -104117,16 +104210,16 @@ const statement_loop$298_trailingExpression = (value: statement_loop$298_trailin
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.loop.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.loop.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.loop.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -104177,6 +104270,9 @@ type statement_loop_for_each$299_label$Item =
 	| PathInput<RustMap, 'identifier.label'>
 	| RustMap['nodes']['identifier.label'];
 const statement_loop_for_each$299_label = (value: statement_loop_for_each$299_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.for_each.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.for_each.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -104394,16 +104490,16 @@ const statement_loop_for_each$299_left = (value: statement_loop_for_each$299_lef
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.loop.for_each.left', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.loop.for_each.left', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.loop.for_each.left', value);
+			return literal_string_raw$333(value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$325(value);
@@ -105016,16 +105112,16 @@ const statement_loop_for_each$299_right = (value: statement_loop_for_each$299_ri
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.loop.for_each.right', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.loop.for_each.right', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.loop.for_each.right', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -106187,16 +106283,16 @@ const statement_loop_for_each$299_statements = (value: statement_loop_for_each$2
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -106842,16 +106938,16 @@ const statement_loop_for_each$299_trailingExpression = (value: statement_loop_fo
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.loop.for_each.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.loop.for_each.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.loop.for_each.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -107473,16 +107569,16 @@ const statement_loop_while$297_condition = (value: statement_loop_while$297_cond
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.loop.while.condition', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.loop.while.condition', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.loop.while.condition', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -107533,6 +107629,9 @@ type statement_loop_while$297_label$Item =
 	| PathInput<RustMap, 'identifier.label'>
 	| RustMap['nodes']['identifier.label'];
 const statement_loop_while$297_label = (value: statement_loop_while$297_label$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.loop.while.label', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('statement.loop.while.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -108657,16 +108756,16 @@ const statement_loop_while$297_statements = (value: statement_loop_while$297_sta
 			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
 		case 'c':
 		case 'literal.string.c':
 			return b.expressionStatement.withSemi(literal_string_c$332(value));
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
 		case 'block':
 		case 'statement.block':
 			return b.expressionStatement(statement_block$313(value));
@@ -109312,16 +109411,16 @@ const statement_loop_while$297_trailingExpression = (value: statement_loop_while
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.loop.while.trailingExpression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.loop.while.trailingExpression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.loop.while.trailingExpression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -109931,16 +110030,16 @@ const statement_return$274_expression = (value: statement_return$274_expression$
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('statement.return.expression', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('statement.return.expression', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('statement.return.expression', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -110736,16 +110835,16 @@ const type_array$240_length = (value: type_array$240_length$Item) => {
 			return literal_string_bytes$332(value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('type.array.length', value);
+			return literal_string_bytes_raw$333(value);
 		case 'c':
 		case 'literal.string.c':
 			return literal_string_c$332(value);
 		case 'c.raw':
 		case 'literal.string.c.raw':
-			return unbuilt('type.array.length', value);
+			return literal_string_c_raw$333(value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('type.array.length', value);
+			return literal_string_raw$333(value);
 		case 'block':
 		case 'statement.block':
 			return statement_block$313(value);
@@ -111463,6 +111562,9 @@ type type_generic$246_typeArguments$item$Item =
 	| PathInput<RustMap, 'element.type_argument'>
 	| RustMap['nodes']['element.type_argument'];
 const type_generic$246_typeArguments$item = (value: type_generic$246_typeArguments$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.generic.typeArguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('type.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -111506,6 +111608,9 @@ type type_generic_turbofish$247_typeArguments$item$Item =
 	| PathInput<RustMap, 'element.type_argument'>
 	| RustMap['nodes']['element.type_argument'];
 const type_generic_turbofish$247_typeArguments$item = (value: type_generic_turbofish$247_typeArguments$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.generic.turbofish.typeArguments', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('type.generic.turbofish.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -112263,6 +112368,9 @@ type type_reference$252_lifetime$Item =
 	| PathInput<RustMap, 'identifier.lifetime'>
 	| RustMap['nodes']['identifier.lifetime'];
 const type_reference$252_lifetime = (value: type_reference$252_lifetime$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.reference.lifetime', value);
+	}
 	if (typeof value === 'number') {
 		return unnumbered('type.reference.lifetime', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
@@ -114323,6 +114431,14 @@ const literal_string_bytes$332 = (
 		stringOpen: b.stringOpen('b"')
 	});
 };
+const literal_string_bytes_raw$333 = (
+	input: PathInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+): ReturnType<typeof b.rawStringLiteral> => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('literal.string.bytes.raw', unroutedSlot);
+	const text = input.$value;
+	return b.rawStringLiteral({ stringContent: b.rawStringLiteralContent(text), prefix: 'br' });
+};
 const literal_string_c$332 = (
 	input: PathInput<RustMap, 'literal.string.c', 'c'>
 ): ReturnType<typeof b.stringLiteral> => {
@@ -114332,6 +114448,14 @@ const literal_string_c$332 = (
 		elements: (input.elements ?? []).map(literal_string_c$332_elements),
 		stringOpen: b.stringOpen('c"')
 	});
+};
+const literal_string_c_raw$333 = (
+	input: PathInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+): ReturnType<typeof b.rawStringLiteral> => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('literal.string.c.raw', unroutedSlot);
+	const text = input.$value;
+	return b.rawStringLiteral({ stringContent: b.rawStringLiteralContent(text), prefix: 'cr' });
 };
 const literal_string_escape$151 = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
@@ -114364,6 +114488,14 @@ const literal_string_escape$154 = (
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequenceHex(text);
+};
+const literal_string_raw$333 = (
+	input: PathInput<RustMap, 'literal.string.raw', 'string.raw'>
+): ReturnType<typeof b.rawStringLiteral> => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('literal.string.raw', unroutedSlot);
+	const text = input.$value;
+	return b.rawStringLiteral({ stringContent: b.rawStringLiteralContent(text), prefix: 'r' });
 };
 const literal_string_text$157 = (
 	input: PathInput<RustMap, 'literal.string.text', 'text'>
@@ -115984,8 +116116,14 @@ const literal_string = (input: PathInput<RustMap, 'literal.string'>) => {
 const literal_string_bytes = (input: PathInput<RustMap, 'literal.string.bytes'>) => {
 	return literal_string_bytes$332(input);
 };
+const literal_string_bytes_raw = (input: PathInput<RustMap, 'literal.string.bytes.raw'>) => {
+	return literal_string_bytes_raw$333(input);
+};
 const literal_string_c = (input: PathInput<RustMap, 'literal.string.c'>) => {
 	return literal_string_c$332(input);
+};
+const literal_string_c_raw = (input: PathInput<RustMap, 'literal.string.c.raw'>) => {
+	return literal_string_c_raw$333(input);
 };
 const literal_string_escape = (input: PathInput<RustMap, 'literal.string.escape'>) => {
 	if ((typeof input.$value !== 'string' || /^(?:(?:[^xu]))$/u.test(input.$value)) && input.$value !== undefined)
@@ -116001,6 +116139,9 @@ const literal_string_escape = (input: PathInput<RustMap, 'literal.string.escape'
 	)
 		return literal_string_escape$153(input);
 	return literal_string_escape$152(input);
+};
+const literal_string_raw = (input: PathInput<RustMap, 'literal.string.raw'>) => {
+	return literal_string_raw$333(input);
 };
 const modifier_extern = (input: PathInput<RustMap, 'modifier.extern'>) => {
 	return modifier_extern$234(input);
@@ -116264,9 +116405,10 @@ export const portableBuild = {
 			negative: literal_number_negative
 		},
 		string: Object.assign(literal_string, {
-			bytes: literal_string_bytes,
-			c: literal_string_c,
-			escape: literal_string_escape
+			bytes: Object.assign(literal_string_bytes, { raw: literal_string_bytes_raw }),
+			c: Object.assign(literal_string_c, { raw: literal_string_c_raw }),
+			escape: literal_string_escape,
+			raw: literal_string_raw
 		})
 	},
 	modifier: { extern: modifier_extern, visibility: { public: modifier_visibility_public } },

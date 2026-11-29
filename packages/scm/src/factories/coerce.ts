@@ -591,7 +591,7 @@ export const coerceToProgram: EmptyForm<
 	T.EmptyProgram,
 	Seat<T.Program.LooseArgs, ReturnType<typeof F.buildProgram>>
 > = withEmptyForm((...input: T.Program.LooseArgs): ReturnType<typeof F.buildProgram> => {
-	currentHandle()?.admit(TSKindId.Program, input);
+	currentHandle()?.admit?.(TSKindId.Program, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Program))
 		return input[0] as unknown as ReturnType<typeof F.buildProgram>;
 	const _elems: readonly unknown[] = (() => {
@@ -617,8 +617,8 @@ export const coerceToEscapeSequence: ConfigSeat<T.EscapeSequence.Loose, ReturnTy
 	input: T.EscapeSequence.Loose
 ): ReturnType<typeof F.buildEscapeSequence> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequence>;
-	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequence))
-		currentHandle()?.admit(TSKindId.EscapeSequence, [input], undefined, true);
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequence))
+		currentHandle()?.admit?.(TSKindId.EscapeSequence, [input], undefined, true);
 	return F.buildEscapeSequence(
 		_resolveOne<string>(
 			configFieldOr(
@@ -657,8 +657,8 @@ export const coerceToCapture: ConfigSeat<T.Capture.Loose, ReturnType<typeof F.bu
 	input: T.Capture.Loose
 ): ReturnType<typeof F.buildCapture> => {
 	if (isNodeOfKind(input, TSKindId.Capture)) return input as unknown as ReturnType<typeof F.buildCapture>;
-	if (isWrapperConfig(input, 'name', TSKindId.Capture))
-		currentHandle()?.admit(TSKindId.Capture, [input], undefined, true);
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'name', TSKindId.Capture))
+		currentHandle()?.admit?.(TSKindId.Capture, [input], undefined, true);
 	return F.buildCapture(
 		_resolveOneLeaf<T.ImmediateIdentifier>(
 			configFieldOr(
@@ -692,8 +692,8 @@ export const coerceToString: Seat<T.StringContent.LooseArgs, ReturnType<typeof F
 	const input = args[0] as T.String.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.String))
 		return input as unknown as ReturnType<typeof F.buildString>;
-	if (isWrapperConfig(input, 'stringContent', TSKindId.String))
-		currentHandle()?.admit(TSKindId.String, [input], undefined, true);
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'stringContent', TSKindId.String))
+		currentHandle()?.admit?.(TSKindId.String, [input], undefined, true);
 	return F.buildString(
 		_resolveOneBranch<T.StringContent>(
 			configFieldOr(input, 'stringContent', () => input, TSKindId.String),
@@ -724,8 +724,8 @@ export const coerceToImmediateString: Seat<T.StringContent.LooseArgs, ReturnType
 	const input = args[0] as T.ImmediateString.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ImmediateString))
 		return input as unknown as ReturnType<typeof F.buildImmediateString>;
-	if (isWrapperConfig(input, 'stringContent', TSKindId.ImmediateString))
-		currentHandle()?.admit(TSKindId.ImmediateString, [input], undefined, true);
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'stringContent', TSKindId.ImmediateString))
+		currentHandle()?.admit?.(TSKindId.ImmediateString, [input], undefined, true);
 	return F.buildImmediateString(
 		_resolveOneBranch<T.StringContent>(
 			configFieldOr(input, 'stringContent', () => input, TSKindId.ImmediateString),
@@ -739,7 +739,7 @@ export const coerceToImmediateString: Seat<T.StringContent.LooseArgs, ReturnType
 export const coerceToStringContent: Seat<T.StringContent.LooseArgs, ReturnType<typeof F.buildStringContent>> = (
 	...input: T.StringContent.LooseArgs
 ): ReturnType<typeof F.buildStringContent> => {
-	currentHandle()?.admit(TSKindId.StringContent, input);
+	currentHandle()?.admit?.(TSKindId.StringContent, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringContent))
 		return input[0] as unknown as ReturnType<typeof F.buildStringContent>;
 	const _elems: readonly unknown[] = (() => {
@@ -760,7 +760,7 @@ export const coerceToStringContent: Seat<T.StringContent.LooseArgs, ReturnType<t
 export const coerceToParameters: Seat<T.Parameters.LooseArgs, ReturnType<typeof F.buildParameters>> = (
 	...input: T.Parameters.LooseArgs
 ): ReturnType<typeof F.buildParameters> => {
-	currentHandle()?.admit(TSKindId.Parameters, input);
+	currentHandle()?.admit?.(TSKindId.Parameters, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Parameters))
 		return input[0] as unknown as ReturnType<typeof F.buildParameters>;
 	const _elems: readonly unknown[] = (() => {
@@ -786,8 +786,8 @@ export const coerceToComment: ConfigSeat<T.Comment.Loose, ReturnType<typeof F.bu
 	input: T.Comment.Loose
 ): ReturnType<typeof F.buildComment> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildComment>;
-	if (isWrapperConfig(input, 'content', TSKindId.Comment))
-		currentHandle()?.admit(TSKindId.Comment, [input], undefined, true);
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.Comment))
+		currentHandle()?.admit?.(TSKindId.Comment, [input], undefined, true);
 	return F.buildComment(
 		_resolveOne<string>(
 			configFieldOr(
@@ -814,7 +814,7 @@ export const coerceToList: ConfigSeat<T.List.Loose, ReturnType<typeof F.buildLis
 	input: T.List.Loose
 ): ReturnType<typeof F.buildList> => {
 	if (!_isLooseConfig<T.List.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildList>;
-	currentHandle()?.admit(TSKindId.List, [input]);
+	currentHandle()?.admit?.(TSKindId.List, [input]);
 	return F.buildList({
 		definitions: resolveList_definitions(input.definitions),
 		elements: resolveList_elements(input.elements)
@@ -835,7 +835,7 @@ export const coerceToGrouping: ConfigSeat<T.Grouping.Loose, ReturnType<typeof F.
 	input: T.Grouping.Loose
 ): ReturnType<typeof F.buildGrouping> => {
 	if (!_isLooseConfig<T.Grouping.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildGrouping>;
-	currentHandle()?.admit(TSKindId.Grouping, [input]);
+	currentHandle()?.admit?.(TSKindId.Grouping, [input]);
 	return F.buildGrouping({
 		groupingGroups: resolveGrouping_groupingGroups(input.groupingGroups),
 		elements: resolveGrouping_elements(input.elements)
@@ -858,7 +858,7 @@ export const coerceToMissingNode: EmptyForm<
 > = withEmptyForm((input?: T.MissingNode.Loose): ReturnType<typeof F.buildMissingNode> => {
 	if (!_isLooseConfig<T.MissingNode.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildMissingNode>;
-	currentHandle()?.admit(TSKindId.MissingNode, [input]);
+	currentHandle()?.admit?.(TSKindId.MissingNode, [input]);
 	return F.buildMissingNode({
 		name: resolveMissingNode_name(input?.name),
 		elements: resolveMissingNode_elements(input?.elements)
@@ -887,7 +887,7 @@ export const coerceToAnonymousNode: ConfigSeat<T.AnonymousNode.Loose, ReturnType
 ): ReturnType<typeof F.buildAnonymousNode> => {
 	if (!_isLooseConfig<T.AnonymousNode.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildAnonymousNode>;
-	currentHandle()?.admit(TSKindId.AnonymousNode, [input]);
+	currentHandle()?.admit?.(TSKindId.AnonymousNode, [input]);
 	return F.buildAnonymousNode({
 		name: resolveAnonymousNode_name(input.name),
 		elements: resolveAnonymousNode_elements(input.elements)
@@ -911,7 +911,7 @@ export const coerceToFieldDefinition: ConfigSeat<T.FieldDefinition.Loose, Return
 ): ReturnType<typeof F.buildFieldDefinition> => {
 	if (!_isLooseConfig<T.FieldDefinition.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildFieldDefinition>;
-	currentHandle()?.admit(TSKindId.FieldDefinition, [input]);
+	currentHandle()?.admit?.(TSKindId.FieldDefinition, [input]);
 	return F.buildFieldDefinition({
 		name: resolveFieldDefinition_name(input.name),
 		definition: resolveFieldDefinition_definition(input.definition)
@@ -928,8 +928,8 @@ export const coerceToNegatedField: ConfigSeat<T.NegatedField.Loose, ReturnType<t
 	input: T.NegatedField.Loose
 ): ReturnType<typeof F.buildNegatedField> => {
 	if (isNodeOfKind(input, TSKindId.NegatedField)) return input as unknown as ReturnType<typeof F.buildNegatedField>;
-	if (isWrapperConfig(input, 'identifier', TSKindId.NegatedField))
-		currentHandle()?.admit(TSKindId.NegatedField, [input], undefined, true);
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'identifier', TSKindId.NegatedField))
+		currentHandle()?.admit?.(TSKindId.NegatedField, [input], undefined, true);
 	return F.buildNegatedField(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(
@@ -976,7 +976,7 @@ export const coerceToPredicate: ConfigSeat<T.Predicate.Loose, ReturnType<typeof 
 	input: T.Predicate.Loose
 ): ReturnType<typeof F.buildPredicate> => {
 	if (!_isLooseConfig<T.Predicate.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildPredicate>;
-	currentHandle()?.admit(TSKindId.Predicate, [input]);
+	currentHandle()?.admit?.(TSKindId.Predicate, [input]);
 	return F.buildPredicate({
 		prefix: resolvePredicate_prefix(input.prefix),
 		name: resolvePredicate_name(input.name),
@@ -1002,8 +1002,8 @@ export const coerceToListElementQuantifier: ConfigSeat<
 > = (input: T.ListElementQuantifier.Loose): ReturnType<typeof F.buildListElementQuantifier> => {
 	if (isNodeOfKind(input, TSKindId.ListElementQuantifier))
 		return input as unknown as ReturnType<typeof F.buildListElementQuantifier>;
-	if (isWrapperConfig(input, 'quantifier', TSKindId.ListElementQuantifier))
-		currentHandle()?.admit(TSKindId.ListElementQuantifier, [input], undefined, true);
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'quantifier', TSKindId.ListElementQuantifier))
+		currentHandle()?.admit?.(TSKindId.ListElementQuantifier, [input], undefined, true);
 	return F.buildListElementQuantifier(
 		coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 			_resolveKindEnumScalar(
@@ -1037,7 +1037,7 @@ export const coerceToGroupExpressionArm: ConfigSeat<
 > = (input: T.GroupExpressionArm.Loose): ReturnType<typeof F.buildGroupExpressionArm> => {
 	if (!_isLooseConfig<T.GroupExpressionArm.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildGroupExpressionArm>;
-	currentHandle()?.admit(TSKindId.GroupExpressionArm, [input]);
+	currentHandle()?.admit?.(TSKindId.GroupExpressionArm, [input]);
 	return F.buildGroupExpressionArm({
 		left: resolveGroupExpressionArm_left(input.left),
 		right: resolveGroupExpressionArm_right(input.right)
@@ -1062,7 +1062,7 @@ export const coerceToNamedNodeExpressionArm: ConfigSeat<
 > = (input: T.NamedNodeExpressionArm.Loose): ReturnType<typeof F.buildNamedNodeExpressionArm> => {
 	if (!_isLooseConfig<T.NamedNodeExpressionArm.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildNamedNodeExpressionArm>;
-	currentHandle()?.admit(TSKindId.NamedNodeExpressionArm, [input]);
+	currentHandle()?.admit?.(TSKindId.NamedNodeExpressionArm, [input]);
 	return F.buildNamedNodeExpressionArm({
 		left: resolveNamedNodeExpressionArm_left(input.left),
 		right: resolveNamedNodeExpressionArm_right(input.right)
@@ -1086,7 +1086,7 @@ export const coerceToGroupingGroup: ConfigSeat<T.GroupingGroup.Loose, ReturnType
 ): ReturnType<typeof F.buildGroupingGroup> => {
 	if (!_isLooseConfig<T.GroupingGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildGroupingGroup>;
-	currentHandle()?.admit(TSKindId.GroupingGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.GroupingGroup, [input]);
 	return F.buildGroupingGroup({
 		groupExpression: resolveGroupingGroup_groupExpression(input.groupExpression),
 		anchor: resolveGroupingGroup_anchor(input.anchor)
@@ -1135,7 +1135,7 @@ export const coerceToNamedNodePlain: ConfigSeat<T.NamedNodePlain.Loose, ReturnTy
 ): ReturnType<typeof F.buildNamedNodePlain> => {
 	if (!_isLooseConfig<T.NamedNodePlain.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildNamedNodePlain>;
-	currentHandle()?.admit(TSKindId.NamedNodePlain, [input]);
+	currentHandle()?.admit?.(TSKindId.NamedNodePlain, [input]);
 	return F.buildNamedNodePlain({
 		name: resolveNamedNodePlain_name(input.name),
 		namedNodeGroup: resolveNamedNodePlain_namedNodeGroup(input.namedNodeGroup),
@@ -1173,7 +1173,7 @@ export const coerceToNamedNodeSupertyped: ConfigSeat<
 > = (input: T.NamedNodeSupertyped.Loose): ReturnType<typeof F.buildNamedNodeSupertyped> => {
 	if (!_isLooseConfig<T.NamedNodeSupertyped.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildNamedNodeSupertyped>;
-	currentHandle()?.admit(TSKindId.NamedNodeSupertyped, [input]);
+	currentHandle()?.admit?.(TSKindId.NamedNodeSupertyped, [input]);
 	return F.buildNamedNodeSupertyped({
 		supertype: resolveNamedNodeSupertyped_supertype(input.supertype),
 		name: resolveNamedNodeSupertyped_name(input.name),
@@ -1202,7 +1202,7 @@ export const coerceToNamedNodeGroupChildren: ConfigSeat<
 > = (input: T.NamedNodeGroupChildren.Loose): ReturnType<typeof F.buildNamedNodeGroupChildren> => {
 	if (!_isLooseConfig<T.NamedNodeGroupChildren.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildNamedNodeGroupChildren>;
-	currentHandle()?.admit(TSKindId.NamedNodeGroupChildren, [input]);
+	currentHandle()?.admit?.(TSKindId.NamedNodeGroupChildren, [input]);
 	return F.buildNamedNodeGroupChildren({
 		anchor: resolveNamedNodeGroupChildren_anchor(input.anchor),
 		namedNodeExpressions: resolveNamedNodeGroupChildren_namedNodeExpressions(input.namedNodeExpressions)
@@ -1233,7 +1233,7 @@ export const coerceToNamedNodeGroupAnchoredLast: ConfigSeat<
 > = (input: T.NamedNodeGroupAnchoredLast.Loose): ReturnType<typeof F.buildNamedNodeGroupAnchoredLast> => {
 	if (!_isLooseConfig<T.NamedNodeGroupAnchoredLast.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildNamedNodeGroupAnchoredLast>;
-	currentHandle()?.admit(TSKindId.NamedNodeGroupAnchoredLast, [input]);
+	currentHandle()?.admit?.(TSKindId.NamedNodeGroupAnchoredLast, [input]);
 	return F.buildNamedNodeGroupAnchoredLast({
 		anchor: resolveNamedNodeGroupAnchoredLast_anchor(input.anchor),
 		namedNodeExpressions: resolveNamedNodeGroupAnchoredLast_namedNodeExpressions(input.namedNodeExpressions),

@@ -848,7 +848,7 @@ A task of its own, after narrow through a supertype lands (brainstorm's ruling, 
 - `token.immediate(x)` is `TOKEN` marked `immediate`; tree-sitter's is `IMMEDIATE_TOKEN`;
 - a `precedences` entry is a bare name; tree-sitter's is a `STRING` (a named level) or a `SYMBOL` (a rule).
 
-Layer code that branches on the shape can therefore decide differently in the two runs. One case is found and fixed: automatic variants labelled python `yield`'s `optional($._expressions)` arm in sittir's run only (`automatic-variants.ts`, `stamp`, now through `rule-patterns.ts::optionalContentOf`). Until this task lands, the equality test guards the class: sittir's evaluated IR against `canonicalGrammar` of the committed `.sittir/src/grammar.json`, for every grammar on master.
+Layer code that branches on the shape can therefore decide differently in the two runs. One case is found and fixed: automatic variants labelled python `yield`'s `optional($._expressions)` arm in sittir's run only (`automatic-variants.ts`, `stamp`, which now reads an arm under every optional around it through `rule-patterns.ts::optionalContentOf`). Until this task lands, the equality test guards the class: sittir's evaluated IR against `canonicalGrammar` of the committed `.sittir/src/grammar.json`, for every grammar on master.
 
 **Option A, a census.** Read every layer site that branches on `CHOICE` or `OPTIONAL`, and either route it through `optionalContentOf` or state why its output can't diverge.
 - Size, in `packages/codegen/src/dsl` outside tests: about 60 literal `CHOICE` tests, 49 `isChoiceType` calls (which test `CHOICE` only), and 28 `OPTIONAL` lines in 9 files. About 110 sites to read; each fix red-first.
@@ -865,9 +865,10 @@ Layer code that branches on the shape can therefore decide differently in the tw
 - the layer receives `precedences` entries in tree-sitter's form in both runtimes;
 - the IR keeps the tag, named level or symbol, for the readers that take an entry as a rule: wire's ranking and link's `renameRules`. One helper maps an entry from every form a runtime hands it.
 
-**Order, after narrow through a supertype lands.** Two PRs:
-1. Precedences keep their tag, first, since its divergence is measured. Red-first: typescript's `precedenceRankedNames` equal in both runtimes and excluding `declaration` and `object`. The equality test then compares tags.
-2. The builders return tree-sitter's shapes: `optional`, `token.immediate`, and the evaluate-phase rule types. The equality test is its gate, and every other layer site then sees one representation.
+**Order and owners, after narrow through a supertype lands** (brainstorm's ruling, 2026-11-29):
+1. Precedences keep their tag (engine-api), built from master starting from `rule-patterns.ts::precedenceEntryName`, which narrow through a supertype extracts from evaluate's sink. Red-first: typescript's `precedenceRankedNames` equal in both runtimes and excluding `declaration` and `object`. The equality test then compares tags.
+2. Mint fix part 2 (engine-api), which the tag unblocks: on typescript, sittir's run mints 45→46 levels against tree-sitter's 45→84, because sittir's entries are bare strings.
+3. The builders return tree-sitter's shapes (design): `optional`, `token.immediate`, and the evaluate-phase rule types. Independent of 1 and 2. The equality test is its gate, and every other layer site then sees one representation.
 
 Each PR's merge box lists the exported types whose shape changes (the evaluate-phase rule types, `EvaluatedGrammar` and `RawGrammar.precedences`) as API rows.
 
