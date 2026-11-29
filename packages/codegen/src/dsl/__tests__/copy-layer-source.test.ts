@@ -171,6 +171,18 @@ describe('the enriched upstream is taken before any redefinition and with no edi
 			expect(raw.rules._tok_arm1_cp).toMatchObject({ type: 'SEQ', members: [{ type: 'STRING', value: 'w' }, {}] });
 		}, 60_000);
 
+		it('gives copy.base the renamed rule after a further rename, never the dropped mint', async () => {
+			const raw = await evaluateLayers(rules, first, renamed, "edits: { tok_arm1: { '.': rename('identifier') } }", "rules: { cp: ($) => copy.base('identifier') }");
+			expect((raw.layerDiagnostics ?? []).filter((d) => d.code === 'edit-entry-invalid')).toEqual([]);
+			expect(raw.rules._identifier_cp).toMatchObject({ type: 'SEQ', members: [{ type: 'STRING', value: 'w' }, {}] });
+		}, 60_000);
+
+		it('copies a body whose reference meant the renamed rule, under its new name', async () => {
+			const raw = await evaluateLayers(rules, first, renamed, "rules: { cp: ($) => copy.base('src') }");
+			expect((raw.layerDiagnostics ?? []).filter((d) => d.code === 'edit-entry-invalid')).toEqual([]);
+			expect(raw.rules._src_cp).toMatchObject({ type: 'SEQ', members: [{}, { type: 'FIELD', name: 'word', content: { type: 'SYMBOL', name: 'tok_arm1' } }, {}] });
+		}, 60_000);
+
 		it('refuses copy.base whose body reaches the name, which no longer says which rule it means', async () => {
 			const raw = await evaluateLayers(rules, first, renamed, "rules: { cp: ($) => copy.base('tok') }");
 			expect(raw.layerDiagnostics ?? []).toContainEqual(expect.objectContaining({ code: 'edit-entry-invalid', ownerKind: 'cp', details: expect.objectContaining({ kind: 'cp', source: 'tok' }) }));

@@ -26,7 +26,7 @@ import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { verbCtxOf, type VerbCtx } from './verbs/copy.ts';
-import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, renameRefs, rewriteInherited, scopedAlias, type Effect } from './verbs/effects.ts';
+import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect } from './verbs/effects.ts';
 import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
 import { applyRenames, renamedLists, vacatedNames, type ListRename } from './verbs/rename.ts';
@@ -425,17 +425,14 @@ function enrichedUpstreamOf(source: GrammarResult, completed: GrammarResult, ctx
 }
 
 function renamedUpstream(snapshot: GrammarResult, inherited: LayerRecord | undefined): EnrichedUpstream {
-	const renames = renameMapOf(inherited?.effects ?? []);
-	const rename = (name: string): string => renames.get(name) ?? name;
-	const bodies = baseRulesOf<RuntimeRule>(snapshot) ?? {};
-	const targets = new Set(renames.values());
-	const displaced = new Set(Object.keys(bodies).filter((name) => !renames.has(name) && targets.has(name)));
-	const kept = Object.entries(bodies).filter(([name]) => !displaced.has(name));
-	return {
-		ruleBodies: Object.fromEntries(kept.map(([name, body]) => [rename(name), renameRefs(body, rename) as RuntimeRule])),
-		mints: new Set([...getEnrichMints(snapshot)].filter((name) => !displaced.has(name)).map(rename)),
-		displaced
-	};
+	const ruleBodies = baseRulesOf<RuntimeRule>(snapshot) ?? {};
+	const names = new Map(Object.keys(ruleBodies).map((name) => [name, name]));
+	for (const effect of inherited?.effects ?? []) {
+		if (effect.kind !== 'rename') continue;
+		for (const [rule, name] of names) if (name === effect.to) names.delete(rule);
+		for (const [rule, name] of names) if (name === effect.from) names.set(rule, effect.to);
+	}
+	return { ruleBodies, mints: getEnrichMints(snapshot), names };
 }
 
 function intake(source: GrammarResult, ctx: IntakeCtx): GrammarResult {

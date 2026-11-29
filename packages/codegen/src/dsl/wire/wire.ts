@@ -1,4 +1,4 @@
-import type { AliasSite, CopyEffect, Lead, RecordedAlias, RecordedBindingEffect } from '../verbs/effects.ts';
+import { renameRefs, type AliasSite, type CopyEffect, type Lead, type RecordedAlias, type RecordedBindingEffect } from '../verbs/effects.ts';
 import { copyNameOf, VerbRefusal } from '../verbs/copy.ts';
 import { withHoistedAnnotation } from '../annotations.ts';
 import { isPrecWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
@@ -125,7 +125,7 @@ export interface WireContext {
 	readonly baseRuleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly upstreamRuleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly upstreamMints: ReadonlySet<string>;
-	readonly upstreamDisplaced: ReadonlySet<string>;
+	readonly upstreamNames: ReadonlyMap<string, string>;
 	readonly baseCopyMints: Map<string, BaseCopyMints>;
 	readonly textTokens: ReadonlyMap<string, readonly string[]>;
 	readonly symbols: () => SymbolSource | undefined;
@@ -200,7 +200,7 @@ export const WIRE_ENTRY_ROLES = {
 	baseRuleBodies: 'outside',
 	upstreamRuleBodies: 'outside',
 	upstreamMints: 'outside',
-	upstreamDisplaced: 'outside',
+	upstreamNames: 'outside',
 	baseCopyMints: 'undone',
 	textTokens: 'outside',
 	symbols: 'outside',
@@ -237,7 +237,7 @@ export interface WireLayer {
 export interface EnrichedUpstream {
 	readonly ruleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly mints: ReadonlySet<string>;
-	readonly displaced: ReadonlySet<string>;
+	readonly names: ReadonlyMap<string, string>;
 }
 
 export interface BaseCopyMints {
@@ -603,7 +603,22 @@ export function wireEditCopy(copy: string, edit: (body: RuntimeRule) => RuntimeR
 }
 
 function copySourceBody(context: WireContext, request: WireCopyRequest): RuntimeRule | undefined {
-	return request.base === true ? context.upstreamRuleBodies[request.source] : sourceBodyOf(context, request.source);
+	if (request.base !== true) return sourceBodyOf(context, request.source);
+	const body = upstreamBodyNamed(context, request.source);
+	return body === undefined ? undefined : underCurrentNames(context, body);
+}
+
+function unrenamed(ruleBodies: Readonly<Record<string, RuntimeRule>>): ReadonlyMap<string, string> {
+	return new Map(Object.keys(ruleBodies).map((name) => [name, name]));
+}
+
+function upstreamBodyNamed(context: WireContext, name: string): RuntimeRule | undefined {
+	for (const [rule, current] of context.upstreamNames) if (current === name) return context.upstreamRuleBodies[rule];
+	return undefined;
+}
+
+function underCurrentNames(context: WireContext, body: RuntimeRule): RuntimeRule {
+	return renameRefs(body, (name) => context.upstreamNames.get(name) ?? name) as RuntimeRule;
 }
 
 function sourceBodyOf(context: WireContext, source: string): RuntimeRule | undefined {
@@ -691,30 +706,33 @@ function freshCopyBody(context: WireContext, request: WireCopyRequest, name: str
 		});
 		return undefined;
 	}
-	const body = request.part === '.' ? source : copyPartOf(source, request, owner);
-	if (request.base !== true || body === undefined) return body;
+	if (request.base !== true) return request.part === '.' ? source : copyPartOf(source, request, owner);
+	const upstream = upstreamBodyNamed(context, request.source)!;
+	const body = request.part === '.' ? upstream : copyPartOf(upstream, request, owner);
+	if (body === undefined) return undefined;
 	const reached = reachedUpstreamMints(context, body);
-	if ('displaced' in reached) {
+	if ('evicted' in reached) {
 		wireRefuse({
 			code: 'edit-entry-invalid',
 			ownerKind: owner,
-			message: `copy.base: '${request.source}' reaches '${reached.displaced}', a name a layer renamed another rule onto, so it no longer says which rule upstream's body meant`,
-			details: { kind: owner, source: request.source, name: reached.displaced }
+			message: `copy.base: '${request.source}' reaches upstream's '${reached.evicted}', whose name a layer renamed another rule onto, so the grammar no longer has it`,
+			details: { kind: owner, source: request.source, name: reached.evicted }
 		});
 		return undefined;
 	}
 	if (reached.mints.length > 0) context.baseCopyMints.set(name, { owner, source: request.source, mints: reached.mints });
-	return body;
+	return underCurrentNames(context, body);
 }
 
-function reachedUpstreamMints(context: WireContext, body: RuntimeRule): { readonly mints: readonly string[] } | { readonly displaced: string } {
+function reachedUpstreamMints(context: WireContext, body: RuntimeRule): { readonly mints: readonly string[] } | { readonly evicted: string } {
 	const mints: string[] = [];
 	const seen = new Set<string>();
 	const pending = [...symbolNames(body)];
 	for (let name = pending.pop(); name !== undefined; name = pending.pop()) {
-		if (context.upstreamDisplaced.has(name)) return { displaced: name };
-		if (seen.has(name) || !context.upstreamMints.has(name)) continue;
+		if (seen.has(name)) continue;
 		seen.add(name);
+		if (Object.hasOwn(context.upstreamRuleBodies, name) && !context.upstreamNames.has(name)) return { evicted: name };
+		if (!context.upstreamMints.has(name)) continue;
 		mints.push(name);
 		pending.push(...symbolNames(context.upstreamRuleBodies[name]));
 	}
@@ -723,16 +741,17 @@ function reachedUpstreamMints(context: WireContext, body: RuntimeRule): { readon
 
 export function refuseChangedBaseCopyMints(context: WireContext, rules: Readonly<Record<string, unknown>>): void {
 	for (const { owner, source, mints } of context.baseCopyMints.values()) {
-		const mint = mints.find((name) => {
-			const live = rules[name] as RuntimeRule | undefined;
-			return live === undefined || !rulesEqual(live, context.upstreamRuleBodies[name]!);
+		const mint = mints.find((rule) => {
+			const live = rules[context.upstreamNames.get(rule)!] as RuntimeRule | undefined;
+			return live === undefined || !rulesEqual(live, underCurrentNames(context, context.upstreamRuleBodies[rule]!));
 		});
 		if (mint === undefined) continue;
+		const named = context.upstreamNames.get(mint)!;
 		recordRefusal(context, context.layer?.name ?? '', {
 			code: 'edit-entry-invalid',
 			ownerKind: owner,
-			message: `copy.base: '${source}' reaches '${mint}', which enrich minted upstream, and the grammar no longer has it as upstream has it`,
-			details: { kind: owner, source, mint }
+			message: `copy.base: '${source}' reaches '${named}', which enrich minted upstream, and the grammar no longer has it as upstream has it`,
+			details: { kind: owner, source, mint: named }
 		});
 	}
 }
@@ -929,7 +948,7 @@ export function withWireContext<T>(
 		baseRuleBodies: baseRuleBodiesOf(base as BaseArg | undefined),
 		upstreamRuleBodies: baseRuleBodiesOf(base as BaseArg | undefined),
 		upstreamMints: getEnrichMints(base),
-		upstreamDisplaced: new Set(),
+		upstreamNames: unrenamed(baseRuleBodiesOf(base as BaseArg | undefined)),
 		baseCopyMints: new Map(),
 		textTokens: getEnrichTextTokens(base),
 		symbols: baseSymbolSourceOf(base as BaseArg | undefined),
@@ -1184,7 +1203,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		baseRuleBodies: baseRuleBodiesOf(baseArg),
 		upstreamRuleBodies: layer?.enrichedUpstream?.ruleBodies ?? baseRuleBodiesOf(baseArg),
 		upstreamMints: layer?.enrichedUpstream?.mints ?? getEnrichMints(base),
-		upstreamDisplaced: layer?.enrichedUpstream?.displaced ?? new Set(),
+		upstreamNames: layer?.enrichedUpstream?.names ?? unrenamed(baseRuleBodiesOf(baseArg)),
 		baseCopyMints: new Map(),
 		textTokens: getEnrichTextTokens(base),
 		symbols: baseSymbolSourceOf(baseArg),
