@@ -9217,6 +9217,18 @@ The storage a rule's alias envelope holds.
 
 The alias storage a rule's metadata records.
 
+### `packages/codegen/src/dsl/rule-metadata.ts::Placement`
+
+The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`, as `verbs/narrow.ts::entryLabelOf` writes it) and the outermost supertype. It is stored in the node's metadata (`RuleMetadataShape::placement`), so it travels with the node through renames, later passes and later layers, or goes with it, and it reaches `grammar.json`.
+
+### `packages/codegen/src/dsl/rule-metadata.ts::withPlacement`
+
+The node's metadata with its `Placement` set, keeping every other key.
+
+### `packages/codegen/src/dsl/rule-metadata.ts::placementOf`
+
+The node's `Placement`, or `undefined` when no narrow placed it.
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::fieldThrough`
 
 The field a rule reaches through another rule.

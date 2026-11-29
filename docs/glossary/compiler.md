@@ -1630,7 +1630,8 @@ The one gate over a grammar's final diagnostics, shared by `compileGrammar` and 
 the tool reports exactly what generation rejects. It gates
 twice, each time with the floors its records are named against. Before link it checks the evaluate-time records
 (`evaluateRecords`, the conflict records `diagnostics/conflicts.ts::conflictRecords` and
-`diagnostics/dynamic-precedence.ts::dynamicPrecedenceRecords`, and when the grammar departs
+`diagnostics/dynamic-precedence.ts::dynamicPrecedenceRecords`, the placements a narrow made through a supertype
+(`diagnostics/placement.ts::placementRecords`), and when the grammar departs
 from its base, `diagnoseRuleCauses` over the enriched stage),
 with the evaluated grammar's `expectDiagnostics`; a grammar tree-sitter rejects therefore never reaches link, and
 the diagnosis stops there. Otherwise it collects the front half (`collectGrammarDiagnosticsForGrammar`), folds the

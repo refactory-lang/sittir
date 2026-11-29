@@ -14,6 +14,7 @@ import {
 	unwrapPrec,
 	type GrammarRecord
 } from '../rule-patterns.ts';
+import { withPlacement } from '../rule-metadata.ts';
 import { applyPathInRules, ApplyPathSkip, parsePath } from '../transform/transform-path.ts';
 import { applyCopy, applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
 import type { LeadMatch, LeadWithin, NarrowingOrigin } from './effects.ts';
@@ -52,7 +53,7 @@ interface Narrowing {
 
 export function applyNarrows(entries: readonly NarrowEntry[], ctx: VerbCtx): void {
 	for (const entry of entries)
-		applyEntry(ctx, { ownerKind: entry.owner, name: `narrow '${entry.owner}' at '${entry.path}'`, details: { kind: entry.owner, path: entry.path } }, () =>
+		applyEntry(ctx, { ...entryLabelOf({ kind: 'narrow', owner: entry.owner, path: entry.path }), details: { kind: entry.owner, path: entry.path } }, () =>
 			applyNarrowEntry(entry, ctx)
 		);
 }
@@ -181,7 +182,7 @@ function placedAtSite(n: Narrowing, ref: unknown, name: string, admits: readonly
 	const through = n.throughSupertype;
 	if (through === undefined) {
 		try {
-			return placedAtSite({ ...n, throughSupertype: { name, placed: [] } }, ref, name, admits);
+			return stampedPlacement(placedAtSite({ ...n, throughSupertype: { name, placed: [] } }, ref, name, admits), { ...entryLabelOf(n.site.origin), supertype: name });
 		} catch (error) {
 			if (!(error instanceof VerbRefusal)) throw error;
 			throw new VerbRefusal(error.code, `${error.reason}, through the supertype '${name}'`, error.details);
@@ -195,6 +196,30 @@ function placedAtSite(n: Narrowing, ref: unknown, name: string, admits: readonly
 	const held = unplaceable(n, narrowed);
 	if (held !== undefined) throw new VerbRefusal('narrow-invalid', `'${name}' holds ${held}, and a placed body holds only choices, strings, symbols and aliases of them`);
 	return throughPrec(ref, () => flatChoice(narrowed));
+}
+
+export function entryLabelOf(origin: NarrowingOrigin): { readonly ownerKind: string; readonly name: string } {
+	return origin.kind === 'lead' ? { ownerKind: origin.list, name: `lead '${origin.list}.${origin.field}'` } : { ownerKind: origin.owner, name: `narrow '${origin.owner}' at '${origin.path}'` };
+}
+
+function stampedPlacement(rule: unknown, label: { readonly ownerKind: string; readonly name: string; readonly supertype: string }): unknown {
+	if (Array.isArray(rule)) {
+		const members = rule.map((member) => stampedPlacement(member, label));
+		return members.every((member, i) => member === rule[i]) ? rule : members;
+	}
+	if (!isRecord(rule)) return rule;
+	if (rule.type === 'STRING' || rule.type === 'ALIAS') {
+		return { ...rule, metadata: withPlacement(rule.metadata, { ownerKind: label.ownerKind, entry: label.name, supertype: label.supertype }) };
+	}
+	if (rule.type === 'CHOICE') {
+		const members = stampedPlacement(rule.members, label);
+		return members === rule.members ? rule : { ...rule, members };
+	}
+	if (typeof rule.type === 'string' && rule.type.startsWith('PREC')) {
+		const content = stampedPlacement(rule.content, label);
+		return content === rule.content ? rule : { ...rule, content };
+	}
+	return rule;
 }
 
 function refersTo(ref: unknown, name: string): boolean {

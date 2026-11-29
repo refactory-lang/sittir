@@ -825,6 +825,7 @@ Narrows a supertype a site references, and puts the narrowed body at the site in
 
 - **What stays a reference.** A supertype kept whole stays a reference. One that is fully excluded goes.
 - **What is placed.** Inside it, a nested supertype, or a hidden rule only partly admitted, is placed the same way. Its arms join the one choice (`flatChoice`), and the aliases in its body come with them.
+- **What it stamps.** The outermost placement stamps each string and alias it places with the entry and the supertype (`stampedPlacement`). Whether a token can tie a placed string, or a placed alias can move a default alias, depends on the rules tree-sitter finally receives, so the compiler judges those on the evaluated grammar (`compiler/diagnostics/placement.ts::placementRecords`).
 - **What it keeps.** The named tree is unchanged for every admitted text, since a supertype shows no node of its own and the placed body holds the same kinds and aliases.
 - **What it changes.** The site no longer reduces through the supertype, so the parser can meet in one state choices upstream met in separate states: a new conflict when no precedence ranks them, or a silent decision when the site sits inside its owner's precedence. The grammar proves these with its consumer's probe against upstream. Queries naming the supertype find nothing at the site, and the site's field is typed by the admitted kinds.
 - **Refusals.** A rule already being placed on this walk is refused (`'<rule>' holds itself`). So is a kind admitted with a restriction, since that would copy it. So is a narrowed body holding anything a placed body may not hold (`unplaceable`), named as its builder (`'_super' holds field('inner'), and a placed body holds only choices, strings, symbols and aliases of them`): a precedence would be compared in the site's production with precedences upstream never compares with it, a field would override the site's, a pattern or token would change its place in token order, and an inline rule's body would be copied into the site's production. Any refusal raised inside the supertype gains `through the supertype '<name>'`, which names the outermost supertype.
@@ -840,7 +841,7 @@ Whether a name is one of the grammar's supertypes and has a rule, so that `narro
 ### `packages/codegen/src/dsl/verbs/narrow.ts::unplaceable`
 
 The first node of a narrowed body that may not be placed at a site, described for the refusal (`heldNode`), or `undefined` when the whole body may be placed.
-- A placed body may hold only choices, blanks, strings, symbols, and aliases of a string or a symbol. Each keeps its effect where it is placed: an alias applies to one position of one production; a string outranks every pattern and never ties with another string, so its place in token order decides nothing; a symbol keeps its rule's own production.
+- A placed body may hold only choices, blanks, strings, symbols, and aliases of a string or a symbol. Each keeps its effect where it is placed: an alias applies to one position of one production, and a string's place in token order decides nothing, each under a condition on the final rules that the compiler judges (`compiler/diagnostics/placement.ts::placementRecords`); a symbol keeps its rule's own production.
 - A symbol naming a rule in the grammar's `inline` list is refused (`the inline rule '<name>'`), since tree-sitter would copy that rule's body into the site's production. The list read is the one the layer emits (`VerbCtx::lists`), so a copy enlisted as inline before the narrowing counts.
 - Everything else is refused: a precedence, a field, a pattern, a token, a sequence, a repeat, a reserved context, and an alias of anything but a string or a symbol.
 
@@ -853,6 +854,14 @@ Whether a reference is a plain symbol naming the rule, under any precedence. An 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::heldNode`
 
 Describes a rule node as the DSL builder that writes it, for a refusal: a precedence with its value (`prec(3)`, `prec.left('call')`), a field or reserved context with its name (`field('inner')`), a pattern as its regex (`/[a-z]+/`), an alias as its content and value (`alias(seq(…), 'x')`), and any other node as its builder with its content elided (`token(…)`, `seq(…)`, `repeat(…)`).
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::entryLabelOf`
+
+The kind a narrowing is reported on and the name its refusals begin with, from its origin: `narrow '<owner>' at '<path>'` on the owner, or `lead '<list>.<field>'` on the list. `applyNarrows` and `applyLeads` label their entries with it, and `placedAtSite` stamps it on what it places, so a refusal the compiler raises later names the entry the same way.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::stampedPlacement`
+
+Stamps each string and alias of a placed body with its `Placement` (the entry that placed it and the outermost supertype), through the choices and the precedence around the reference. It copies what it stamps, so the supertype's and hidden rules' own nodes stay unstamped, and returns a node unchanged, by identity, when nothing in it is stamped. `placedAtSite` calls it once, for the outermost supertype. The compiler judges the stamped nodes on the evaluated grammar (`compiler/diagnostics/placement.ts::placementRecords`).
 
 ### `packages/codegen/src/dsl/verbs/rename.ts::RenameEntry::from`
 

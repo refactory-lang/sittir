@@ -115,6 +115,7 @@ describe('narrow through a supertype', () => {
 			supertypes: ['_super', '_inner'],
 			inline: []
 		});
+	const stamped = <T extends object>(node: T) => ({ ...node, metadata: { placement: { ownerKind: 'owner', entry: "narrow 'owner' at 'x:'", supertype: '_super' } } });
 	const untouched = (ctx: VerbCtx) => {
 		expect(ctx.rules._super).toEqual(SUPER);
 		expect(ctx.rules._inner).toEqual(choice(sym('c'), sym('d')));
@@ -146,7 +147,7 @@ describe('narrow through a supertype', () => {
 	it('places a hidden rule it holds, partly admitted, as its narrowed body, with the wrappers inside unchanged', () => {
 		const ctx = supertyped();
 		expect(narrowAt(ctx, sym('_super'), [match('e'), match('wildcard')], 'keep')).toEqual(sym('_hidden'));
-		expect(narrowAt(ctx, sym('_super'), [match('a'), match('wildcard')], 'keep')).toEqual(choice(sym('a'), alias(str('_'), 'wildcard')));
+		expect(narrowAt(ctx, sym('_super'), [match('a'), match('wildcard')], 'keep')).toEqual(choice(sym('a'), stamped(alias(str('_'), 'wildcard'))));
 		expect(narrowAt(ctx, sym('_super'), [match('wildcard')], 'except')).toEqual(choice(sym('a'), sym('b'), sym('_inner'), sym('e')));
 		untouched(ctx);
 	});
@@ -192,7 +193,7 @@ describe('narrow through a supertype', () => {
 
 	it('places a body of choices, blanks, strings, symbols and aliases of a string or a symbol', () => {
 		const ctx = supertyped({ _super: choice(sym('a'), sym('b'), str('k'), { type: 'BLANK' }, alias(sym('c'), 'x'), alias(str('_'), 'wildcard')) });
-		expect(narrowAt(ctx, sym('_super'), [match('b')], 'except')).toEqual(choice(sym('a'), str('k'), { type: 'BLANK' }, alias(sym('c'), 'x'), alias(str('_'), 'wildcard')));
+		expect(narrowAt(ctx, sym('_super'), [match('b')], 'except')).toEqual(choice(sym('a'), stamped(str('k')), { type: 'BLANK' }, stamped(alias(sym('c'), 'x')), stamped(alias(str('_'), 'wildcard'))));
 	});
 
 	it('refuses to place a body holding anything else, naming it', () => {
@@ -230,6 +231,13 @@ describe('narrow through a supertype', () => {
 		applyNarrows([entry('owner', 'outer:', 'except', match('b'))], ctx);
 		expect(diagnosticsOf(ctx)).toEqual([['narrow-invalid', expect.stringContaining(`'_super' holds field('inner'), ${PLACED_ONLY}, through the supertype '_super'`)]]);
 		expect(ctx.rules.owner).toEqual(field('outer', sym('_super')));
+	});
+
+	it('stamps each placed string and alias with the entry that placed it, leaving the rules it came from unstamped', () => {
+		const ctx = supertyped({ _super: choice(sym('a'), sym('b'), str('k'), sym('_hidden')) });
+		expect(narrowAt(ctx, sym('_super'), [match('b'), match('e')], 'except')).toEqual(choice(sym('a'), stamped(str('k')), stamped(alias(str('_'), 'wildcard'))));
+		expect(ctx.rules._super).toEqual(choice(sym('a'), sym('b'), str('k'), sym('_hidden')));
+		expect(ctx.rules._hidden).toEqual(choice(sym('e'), alias(str('_'), 'wildcard')));
 	});
 
 	it('refuses a placement that would move a pattern ahead of another site in token order', () => {

@@ -19,14 +19,14 @@ import {
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import { applyCopy, applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
 import { bindMatch, boundFieldNameOf, type Lead, type NarrowingOrigin, type SegmentEffect } from './effects.ts';
-import { applyNarrow, holdReached, NO_POSITIONS, sitePositions } from './narrow.ts';
+import { applyNarrow, entryLabelOf, holdReached, NO_POSITIONS, sitePositions } from './narrow.ts';
 
 export function applyLeads(leads: readonly Lead[], ctx: VerbCtx): void {
 	if (leads.length === 0) return;
 	const fieldNameOf = boundFieldNameOf(ctx.effects.filter((effect): effect is SegmentEffect => effect.kind === 'segment'));
 	for (const entry of leads) {
 		const bound: Lead = { ...entry, item: fieldNameOf(entry.list, entry.item), admits: entry.admits.map((admit) => bindMatch(admit, (kind) => kind, fieldNameOf)) };
-		applyEntry(ctx, { ownerKind: entry.list, name: `lead '${entry.list}.${entry.field}'`, details: { list: entry.list, field: entry.field } }, () => applyLead(bound, ctx));
+		applyEntry(ctx, { ...entryLabelOf({ ...entry, kind: 'lead' }), details: { list: entry.list, field: entry.field } }, () => applyLead(bound, ctx));
 	}
 	appendLeadGroups(ctx);
 }

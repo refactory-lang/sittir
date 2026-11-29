@@ -889,3 +889,31 @@ What `servingVerdicts` reads from the evaluated grammar: the rule causes, plus t
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::servingVerdicts`
 
 One `ServingVerdict` per `vocabulary` declaration that names the rule it serves. The link is followed from the helper only, down the grammar's references: a minted rule or a copy is walked through by its own references, until an authored or upstream rule is reached. A copy does not stand for its source, since its body may no longer reach what its source reaches. A helper is linked when that set holds the served rule, or holds another helper already linked to the same rule (a fixed point, so a chain of serving helpers links in any order). A served rule that references the helper does not link it; the reverse edge would let any helper a witnessed rule mentions claim its witness. Empty when no helper serves.
+
+### `packages/codegen/src/compiler/diagnostics/placement.ts::placementRecords`
+
+Judges every string and alias a narrow placed through a supertype (each carries a `dsl/rule-metadata.ts::Placement`) on the evaluated grammar, the rules tree-sitter receives, once all layers and passes have run. A placed string that a token can tie (`stringReason`), or a placed alias that can move the default alias tree-sitter gives its content (`aliasReason`), is `narrow-invalid` on the placement's kind, its message beginning with the narrow's entry and ending `through the supertype '<name>'`; the placement stays in the rules. `compile.ts::diagnoseGrammar` runs it with the other evaluation diagnostics. A grammar with no placement costs one walk.
+
+### `packages/codegen/src/compiler/diagnostics/placement.ts::tokenTies`
+
+The tokens of every rule that could tie a plain string (`TokenTies`). From each outermost `token` or `token.immediate` it follows the wrappers tree-sitter reads its implicit precedence through, counting the `token.immediate` ones, in either form: `IMMEDIATE_TOKEN` as `grammar.json` writes it, or a `TOKEN` marked `immediate` as the evaluated grammar holds it. The evaluated grammar holds no precedence wrappers, so a token's explicit precedence is not read; the check then refuses at least as much as tree-sitter would tie. A chain ending at a string records that string, written as the builder that wraps it (`token("a")`). Any other chain under two or more `token.immediate` wrappers sets `doubleImmediate`, since its implicit precedence then reaches a string's. Counting every rule, reachable or not, refuses at least as much as counting only the reachable ones.
+
+### `packages/codegen/src/compiler/diagnostics/placement.ts::aliasesOf`
+
+Where a symbol or string appears in the rules reachable from the start rule or the extras (`reachableRules`), outside tokens: the aliases it appears under, and whether it appears unaliased anywhere, the extras included. These are the occurrences tree-sitter counts to choose a default alias.
+
+### `packages/codegen/src/compiler/diagnostics/placement.ts::reachableRules`
+
+The rules a parse can reach: the start rule (the first rule) and the extras, and every rule their bodies reference, followed through.
+
+### `packages/codegen/src/compiler/diagnostics/placement.ts::stringReason`
+
+Why a placed string, or the string a placed alias holds, can't be placed: a token wrapping the same string, or a pattern token under two or more `token.immediate` wrappers (`tokenTies`). Either ties the string in implicit precedence, and tree-sitter then breaks the tie by token order, which placement changes. `undefined` when no token can tie it.
+
+### `packages/codegen/src/compiler/diagnostics/placement.ts::aliasReason`
+
+Why a placed alias can't be placed. Tree-sitter gives a symbol or string that never appears unaliased a default alias, the one it appears under most often, which names it in recovered trees. Placing one more alias can change that choice. It is `undefined`, so the alias may stay, when its content appears unaliased, when every alias of it is the placed one (`aliasesOf`), or when the content is an `inline` symbol, which has no default alias.
+
+### `packages/codegen/src/compiler/diagnostics/placement.ts::TokenTies`
+
+What `tokenTies` found: whether any pattern token sits under two or more `token.immediate` wrappers (`doubleImmediate`), and each string a token wraps, keyed to the builder that wraps it.
