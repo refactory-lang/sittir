@@ -22,6 +22,7 @@ import {
 	describeValue,
 	isNodeOfKind,
 	isNodeValue,
+	isWrapperConfig,
 	numberRefusal,
 	withEmptyForm
 } from '@sittir/common/utils';
@@ -156,30 +157,97 @@ function _isFromKind(k: string): k is keyof _FromMap {
 	return k in _fromMap;
 }
 
-function _fromOfTag(tag: unknown, candidates: readonly string[]): keyof _FromMap {
+function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 	const name = typeof tag === 'number' ? KIND_NAMES.get(tag) : undefined;
 	if (
 		name !== undefined &&
-		_isFromKind(name) &&
+		(_isFromKind(name) || name in _fromOptioned) &&
 		candidates.some((c) => c === name || _BARE_ACCEPTS[c]?.has(tag as number))
 	)
 		return name;
 	throw new Error(`the $type tag ${JSON.stringify(tag)} is not a kind id of [${candidates.join(', ')}]`);
 }
 
-function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
-	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	const { $type, ...rest } = v as Record<string, unknown>;
-	return { tag: $type, rest };
+function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
+	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
+	const split = _splitOptions(kind, rest, options);
+	return _buildWithOptions(kind, split.slots, split.given ?? {});
 }
 
-function _resolveByKind<K extends keyof _FromMap>(kind: K, rest: _LooseFieldInput): ReturnType<_FromMap[K]> {
-	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
-		return fn(rest);
-	const text = (rest as { text?: unknown }).text;
+function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
+	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
+	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+}
+
+function _defined(options: object): Record<string, unknown> {
+	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
+}
+
+function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
+	const found = _defined(options);
+	for (const k of keys) {
+		const v = (options as Record<string, unknown>)[k];
+		if (v !== undefined) found[k] = v;
+	}
+	return found;
+}
+
+function _strayKeys(value: object, kinds: readonly string[]): string[] {
+	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
+}
+
+function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
+	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
+	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
+		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
+		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
+		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
+		getOwnPropertyDescriptor: (_target, key) => {
+			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
+			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
+		}
+	}) as _LooseFieldInput;
+}
+
+function _splitOptions(
+	kind: string,
+	rest: _LooseFieldInput,
+	options?: object
+): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
+	const keys = _optionKeys[kind];
+	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
+	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
+	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
+		return { slots: rest, given: explicit };
+	const own: Record<string, unknown> = {};
+	for (const k of keys) {
+		const v = (rest as Record<string, unknown>)[k];
+		if (v !== undefined) own[k] = v;
+	}
+	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
+	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+}
+
+function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+	const optioned = _fromOptioned[kind];
+	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
+	return optioned(slots, given);
+}
+
+function _resolveByKind<K extends keyof _FromMap>(
+	kind: K,
+	rest: _LooseFieldInput,
+	options?: object
+): ReturnType<_FromMap[K]> {
+	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
+	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in rest)
+	const split = _splitOptions(kind, rest, options);
+	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
+	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
+	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
 	return fn(rest);
 }
@@ -313,7 +381,7 @@ function _resolveOne<T>(
 	}
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const built = _resolveByKind(
+		const built = _resolveByName(
 			_fromOfTag(tagged.tag, [...leafKinds, ...branchKinds]),
 			tagged.rest
 		) as _LooseFieldInput;
@@ -342,8 +410,12 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
+		const strays =
+			typeof v === 'object' && !Array.isArray(v) && !isNodeValue(v)
+				? _strayKeys(v, [...leafKinds, ...branchKinds])
+				: [];
 		throw new Error(
-			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}`
+			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}${strays.length === 0 ? '' : ` (keys that are neither slots nor options of these kinds: ${strays.join(', ')})`}`
 		);
 	}
 	if (typeof v === 'string') {
@@ -374,7 +446,7 @@ function _listElements(
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
-		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
+		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
 		if (bagKinds === undefined || bagKinds.length === 0) return e;
 		if (bagKinds.length > 1)
 			throw new Error(
@@ -402,7 +474,7 @@ function _resolveOneLeaf<T>(v: _LooseFieldInput, kind: string): Admit<T> {
 	}
 	if (typeof v === 'string' && _leafRegistry[kind] !== undefined) return _buildGuardedText(v, kind) as Admit<T>;
 	const tagged = _splitTag(v);
-	if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
+	if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneLeaf: cannot resolve value to leaf kind '${kind}': ${describeValue(v)}`);
 	}
@@ -497,7 +569,8 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean
+	optionalSlot?: boolean,
+	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
@@ -505,7 +578,7 @@ function _resolveOneBranch<T>(
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind]);
 		if (kn !== kind && kind in _wrapKindIds)
-			return _resolveOneBranch<T>(_resolveByKind(kn, tagged.rest), kind, altKinds);
+			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
 	if (isNodeValue(v)) {
 		const wrapId = _wrapKindIds[kind];
@@ -519,12 +592,15 @@ function _resolveOneBranch<T>(
 		return _wrapArray(kind, v) as Admit<T>;
 	}
 	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _isFromKind(kind)) {
-		return _resolveByKind(kind, v) as Admit<T>;
+		return _resolveByKind(kind, v, options) as Admit<T>;
 	}
 	if (typeof v === 'object' && !Array.isArray(v)) {
 		const tagged = _splitTag(v);
-		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
-		if (_isFromKind(kind)) return _resolveByKind(kind, v) as Admit<T>;
+		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
+		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
+		const split = _splitOptions(kind, v, options);
+		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
+			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -541,11 +617,12 @@ function _resolveManyLeaf<T>(v: _LooseFieldInput, kind: string): readonly Admit<
 function _resolveManyBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	altKinds?: readonly (string | number)[]
+	altKinds?: readonly (string | number)[],
+	options?: object
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneBranch<T>(e, kind, altKinds));
+	return arr.map((e) => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));
 }
 
 function _resolveBooleanKeyword<T>(v: _LooseFieldInput): T {
@@ -621,6 +698,8 @@ export const coerceToPattern: ConfigSeat<T.Pattern.Loose, ReturnType<typeof F.bu
 	input: T.Pattern.Loose
 ): ReturnType<typeof F.buildPattern> => {
 	if (isNodeOfKind(input, TSKindId.Pattern)) return input as unknown as ReturnType<typeof F.buildPattern>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.Pattern))
+		currentHandle()?.admit?.(TSKindId.Pattern, [input], undefined, true);
 	return F.buildPattern(
 		_resolveOne<T.Alternation | T.Term>(
 			configFieldOr(input, 'content', () => input, TSKindId.Pattern),
@@ -633,7 +712,7 @@ export const coerceToPattern: ConfigSeat<T.Pattern.Loose, ReturnType<typeof F.bu
 export const coerceToAlternation: Seat<T.Alternation.LooseArgs, ReturnType<typeof F.buildAlternation>> = (
 	...input: T.Alternation.LooseArgs
 ): ReturnType<typeof F.buildAlternation> => {
-	currentHandle()?.admit(TSKindId.Alternation, input);
+	currentHandle()?.admit?.(TSKindId.Alternation, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Alternation))
 		return input[0] as unknown as ReturnType<typeof F.buildAlternation>;
 	const _elems: readonly unknown[] = (() => {
@@ -652,7 +731,7 @@ export const coerceToAlternation: Seat<T.Alternation.LooseArgs, ReturnType<typeo
 export const coerceToTerm: Seat<T.Term.LooseArgs, ReturnType<typeof F.buildTerm>> = (
 	...input: T.Term.LooseArgs
 ): ReturnType<typeof F.buildTerm> => {
-	currentHandle()?.admit(TSKindId.Term, input);
+	currentHandle()?.admit?.(TSKindId.Term, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Term))
 		return input[0] as unknown as ReturnType<typeof F.buildTerm>;
 	const _elems: readonly unknown[] = (() => {
@@ -702,6 +781,8 @@ export const coerceToLookaroundAssertion: ConfigSeat<
 > = (input: T.LookaroundAssertion.Loose): ReturnType<typeof F.buildLookaroundAssertion> => {
 	if (isNodeOfKind(input, TSKindId.LookaroundAssertion))
 		return input as unknown as ReturnType<typeof F.buildLookaroundAssertion>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.LookaroundAssertion))
+		currentHandle()?.admit?.(TSKindId.LookaroundAssertion, [input], undefined, true);
 	return F.buildLookaroundAssertion(
 		_resolveOne<T.LookaheadAssertion | T.LookbehindAssertion>(
 			configFieldOr(input, 'content', () => input, TSKindId.LookaroundAssertion),
@@ -714,7 +795,7 @@ export const coerceToLookaroundAssertion: ConfigSeat<
 export function resolveLookaheadAssertion_operator(
 	value: T.LookaheadAssertion.LooseConfig['operator']
 ): Admit<T.LookaheadAssertion['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Eq | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'=' | '!'>(value, _K0, _K0)),
 		[['=', TSKindId.Eq] as const, ['!', TSKindId.Bang] as const]
 	);
@@ -732,7 +813,7 @@ export const coerceToLookaheadAssertion: ConfigSeat<
 > = (input: T.LookaheadAssertion.Loose): ReturnType<typeof F.buildLookaheadAssertion> => {
 	if (!_isLooseConfig<T.LookaheadAssertion.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildLookaheadAssertion>;
-	currentHandle()?.admit(TSKindId.LookaheadAssertion, [input]);
+	currentHandle()?.admit?.(TSKindId.LookaheadAssertion, [input]);
 	return F.buildLookaheadAssertion({
 		operator: resolveLookaheadAssertion_operator(input.operator),
 		pattern: resolveLookaheadAssertion_pattern(input.pattern)
@@ -742,7 +823,7 @@ export const coerceToLookaheadAssertion: ConfigSeat<
 export function resolveLookbehindAssertion_operator(
 	value: T.LookbehindAssertion.LooseConfig['operator']
 ): Admit<T.LookbehindAssertion['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Eq | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'=' | '!'>(value, _K0, _K0)),
 		[['=', TSKindId.Eq] as const, ['!', TSKindId.Bang] as const]
 	);
@@ -760,7 +841,7 @@ export const coerceToLookbehindAssertion: ConfigSeat<
 > = (input: T.LookbehindAssertion.Loose): ReturnType<typeof F.buildLookbehindAssertion> => {
 	if (!_isLooseConfig<T.LookbehindAssertion.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildLookbehindAssertion>;
-	currentHandle()?.admit(TSKindId.LookbehindAssertion, [input]);
+	currentHandle()?.admit?.(TSKindId.LookbehindAssertion, [input]);
 	return F.buildLookbehindAssertion({
 		operator: resolveLookbehindAssertion_operator(input.operator),
 		pattern: resolveLookbehindAssertion_pattern(input.pattern)
@@ -813,7 +894,7 @@ export const coerceToCharacterClass: EmptyForm<
 > = withEmptyForm((input?: T.CharacterClass.Loose): ReturnType<typeof F.buildCharacterClass> => {
 	if (!_isLooseConfig<T.CharacterClass.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildCharacterClass>;
-	currentHandle()?.admit(TSKindId.CharacterClass, [input]);
+	currentHandle()?.admit?.(TSKindId.CharacterClass, [input]);
 	return F.buildCharacterClass({
 		negation: resolveCharacterClass_negation(input?.negation),
 		leading: resolveCharacterClass_leading(input?.leading),
@@ -834,6 +915,8 @@ export const coerceToPosixCharacterClass: ConfigSeat<
 > = (input: T.PosixCharacterClass.Loose): ReturnType<typeof F.buildPosixCharacterClass> => {
 	if (isNodeOfKind(input, TSKindId.PosixCharacterClass))
 		return input as unknown as ReturnType<typeof F.buildPosixCharacterClass>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'posixClassName', TSKindId.PosixCharacterClass))
+		currentHandle()?.admit?.(TSKindId.PosixCharacterClass, [input], undefined, true);
 	return F.buildPosixCharacterClass(
 		_resolveOneLeaf<T.PosixClassName>(
 			configFieldOr(
@@ -876,7 +959,7 @@ export const coerceToClassRange: ConfigSeat<T.ClassRange.Loose, ReturnType<typeo
 	input: T.ClassRange.Loose
 ): ReturnType<typeof F.buildClassRange> => {
 	if (!_isLooseConfig<T.ClassRange.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildClassRange>;
-	currentHandle()?.admit(TSKindId.ClassRange, [input]);
+	currentHandle()?.admit?.(TSKindId.ClassRange, [input]);
 	return F.buildClassRange({
 		start: resolveClassRange_start(input.start),
 		end: resolveClassRange_end(input.end)
@@ -902,6 +985,8 @@ export const coerceToAnonymousCapturingGroup: ConfigSeat<
 > = (input: T.AnonymousCapturingGroup.Loose): ReturnType<typeof F.buildAnonymousCapturingGroup> => {
 	if (isNodeOfKind(input, TSKindId.AnonymousCapturingGroup))
 		return input as unknown as ReturnType<typeof F.buildAnonymousCapturingGroup>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.AnonymousCapturingGroup))
+		currentHandle()?.admit?.(TSKindId.AnonymousCapturingGroup, [input], undefined, true);
 	return F.buildAnonymousCapturingGroup(
 		_resolveOneBranch<T.Pattern>(
 			configFieldOr(input, 'pattern', () => input, TSKindId.AnonymousCapturingGroup),
@@ -913,7 +998,7 @@ export const coerceToAnonymousCapturingGroup: ConfigSeat<
 export function resolveNamedCapturingGroup_operator(
 	value: T.NamedCapturingGroup.LooseConfig['operator']
 ): Admit<T.NamedCapturingGroup['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.LparenQmarkLt | TSKindId.LparenQmarkPLt>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'(?<' | '(?P<'>(value, _K0, _K0)),
 		[['(?<', TSKindId.LparenQmarkLt] as const, ['(?P<', TSKindId.LparenQmarkPLt] as const]
 	);
@@ -937,7 +1022,7 @@ export const coerceToNamedCapturingGroup: ConfigSeat<
 > = (input: T.NamedCapturingGroup.Loose): ReturnType<typeof F.buildNamedCapturingGroup> => {
 	if (!_isLooseConfig<T.NamedCapturingGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildNamedCapturingGroup>;
-	currentHandle()?.admit(TSKindId.NamedCapturingGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.NamedCapturingGroup, [input]);
 	return F.buildNamedCapturingGroup({
 		operator: resolveNamedCapturingGroup_operator(input.operator),
 		groupName: resolveNamedCapturingGroup_groupName(input.groupName),
@@ -957,6 +1042,8 @@ export const coerceToNonCapturingGroup: ConfigSeat<
 > = (input: T.NonCapturingGroup.Loose): ReturnType<typeof F.buildNonCapturingGroup> => {
 	if (isNodeOfKind(input, TSKindId.NonCapturingGroup))
 		return input as unknown as ReturnType<typeof F.buildNonCapturingGroup>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.NonCapturingGroup))
+		currentHandle()?.admit?.(TSKindId.NonCapturingGroup, [input], undefined, true);
 	return F.buildNonCapturingGroup(
 		_resolveOneBranch<T.Pattern>(
 			configFieldOr(input, 'pattern', () => input, TSKindId.NonCapturingGroup),
@@ -981,7 +1068,7 @@ export const coerceToZeroOrMore: OptionalConfigSeat<T.ZeroOrMore.Loose, ReturnTy
 ): ReturnType<typeof F.buildZeroOrMore> => {
 	if (!_isLooseConfig<T.ZeroOrMore.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildZeroOrMore>;
-	currentHandle()?.admit(TSKindId.ZeroOrMore, [input]);
+	currentHandle()?.admit?.(TSKindId.ZeroOrMore, [input]);
 	return F.buildZeroOrMore({
 		lazy: resolveZeroOrMore_lazy(input?.lazy)
 	});
@@ -996,7 +1083,7 @@ export const coerceToOneOrMore: OptionalConfigSeat<T.OneOrMore.Loose, ReturnType
 ): ReturnType<typeof F.buildOneOrMore> => {
 	if (!_isLooseConfig<T.OneOrMore.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildOneOrMore>;
-	currentHandle()?.admit(TSKindId.OneOrMore, [input]);
+	currentHandle()?.admit?.(TSKindId.OneOrMore, [input]);
 	return F.buildOneOrMore({
 		lazy: resolveOneOrMore_lazy(input?.lazy)
 	});
@@ -1011,7 +1098,7 @@ export const coerceToOptional: OptionalConfigSeat<T.Optional.Loose, ReturnType<t
 ): ReturnType<typeof F.buildOptional> => {
 	if (!_isLooseConfig<T.Optional.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildOptional>;
-	currentHandle()?.admit(TSKindId.Optional, [input]);
+	currentHandle()?.admit?.(TSKindId.Optional, [input]);
 	return F.buildOptional({
 		lazy: resolveOptional_lazy(input?.lazy)
 	});
@@ -1034,7 +1121,7 @@ export const coerceToCountQuantifier: ConfigSeat<T.CountQuantifier.Loose, Return
 ): ReturnType<typeof F.buildCountQuantifier> => {
 	if (!_isLooseConfig<T.CountQuantifier.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildCountQuantifier>;
-	currentHandle()?.admit(TSKindId.CountQuantifier, [input]);
+	currentHandle()?.admit?.(TSKindId.CountQuantifier, [input]);
 	return F.buildCountQuantifier({
 		content: resolveCountQuantifier_content(input.content),
 		lazy: resolveCountQuantifier_lazy(input.lazy)
@@ -1053,6 +1140,8 @@ export const coerceToBackreferenceEscape: ConfigSeat<
 > = (input: T.BackreferenceEscape.Loose): ReturnType<typeof F.buildBackreferenceEscape> => {
 	if (isNodeOfKind(input, TSKindId.BackreferenceEscape))
 		return input as unknown as ReturnType<typeof F.buildBackreferenceEscape>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'groupName', TSKindId.BackreferenceEscape))
+		currentHandle()?.admit?.(TSKindId.BackreferenceEscape, [input], undefined, true);
 	return F.buildBackreferenceEscape(
 		_resolveOneLeaf<T.GroupName>(
 			configFieldOr(
@@ -1078,6 +1167,8 @@ export const coerceToNamedGroupBackreference: ConfigSeat<
 > = (input: T.NamedGroupBackreference.Loose): ReturnType<typeof F.buildNamedGroupBackreference> => {
 	if (isNodeOfKind(input, TSKindId.NamedGroupBackreference))
 		return input as unknown as ReturnType<typeof F.buildNamedGroupBackreference>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'groupName', TSKindId.NamedGroupBackreference))
+		currentHandle()?.admit?.(TSKindId.NamedGroupBackreference, [input], undefined, true);
 	return F.buildNamedGroupBackreference(
 		_resolveOneLeaf<T.GroupName>(
 			configFieldOr(
@@ -1114,6 +1205,8 @@ export const coerceToCharacterClassEscape: ConfigSeat<
 > = (input: T.CharacterClassEscape.Loose): ReturnType<typeof F.buildCharacterClassEscape> => {
 	if (isNodeOfKind(input, TSKindId.CharacterClassEscape))
 		return input as unknown as ReturnType<typeof F.buildCharacterClassEscape>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CharacterClassEscape))
+		currentHandle()?.admit?.(TSKindId.CharacterClassEscape, [input], undefined, true);
 	return F.buildCharacterClassEscape(
 		_resolveOne<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>(
 			configFieldOr(input, 'content', () => input, TSKindId.CharacterClassEscape),
@@ -1154,7 +1247,7 @@ export const coerceToUnicodePropertyValueExpression: ConfigSeat<
 > = (input: T.UnicodePropertyValueExpression.Loose): ReturnType<typeof F.buildUnicodePropertyValueExpression> => {
 	if (!_isLooseConfig<T.UnicodePropertyValueExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildUnicodePropertyValueExpression>;
-	currentHandle()?.admit(TSKindId.UnicodePropertyValueExpression, [input]);
+	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [input]);
 	return F.buildUnicodePropertyValueExpression({
 		unicodePropertyValueExpressionGroup: resolveUnicodePropertyValueExpression_unicodePropertyValueExpressionGroup(
 			input.unicodePropertyValueExpressionGroup
@@ -1196,6 +1289,8 @@ export const coerceToIdentityEscape: ConfigSeat<T.IdentityEscape.Loose, ReturnTy
 	input: T.IdentityEscape.Loose
 ): ReturnType<typeof F.buildIdentityEscape> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildIdentityEscape>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IdentityEscape))
+		currentHandle()?.admit?.(TSKindId.IdentityEscape, [input], undefined, true);
 	return F.buildIdentityEscape(
 		_resolveOne<string>(
 			configFieldOr(
@@ -1285,7 +1380,7 @@ export const coerceToTermGroup: ConfigSeat<T.TermGroup.Loose, ReturnType<typeof 
 	input: T.TermGroup.Loose
 ): ReturnType<typeof F.buildTermGroup> => {
 	if (!_isLooseConfig<T.TermGroup.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildTermGroup>;
-	currentHandle()?.admit(TSKindId.TermGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.TermGroup, [input]);
 	return F.buildTermGroup({
 		content: resolveTermGroup_content(input.content),
 		quantifier: resolveTermGroup_quantifier(input.quantifier)
@@ -1304,6 +1399,8 @@ export const coerceToCountQuantifierGroup: OptionalConfigSeat<
 > = (input?: T.CountQuantifierGroup.Loose): ReturnType<typeof F.buildCountQuantifierGroup> => {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.CountQuantifierGroup))
 		return input as unknown as ReturnType<typeof F.buildCountQuantifierGroup>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'decimalDigits', TSKindId.CountQuantifierGroup))
+		currentHandle()?.admit?.(TSKindId.CountQuantifierGroup, [input], undefined, true);
 	return F.buildCountQuantifierGroup(
 		_resolveOneLeaf<T.DecimalDigits>(
 			configFieldOr(
@@ -1335,7 +1432,7 @@ export const coerceToCountQuantifierArm: ConfigSeat<
 > = (input: T.CountQuantifierArm.Loose): ReturnType<typeof F.buildCountQuantifierArm> => {
 	if (!_isLooseConfig<T.CountQuantifierArm.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildCountQuantifierArm>;
-	currentHandle()?.admit(TSKindId.CountQuantifierArm, [input]);
+	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [input]);
 	return F.buildCountQuantifierArm({
 		decimalDigits: resolveCountQuantifierArm_decimalDigits(input.decimalDigits),
 		countQuantifierGroup: resolveCountQuantifierArm_countQuantifierGroup(input.countQuantifierGroup)
@@ -1360,7 +1457,7 @@ export const coerceToCharacterClassEscapeArm: ConfigSeat<
 > = (input: T.CharacterClassEscapeArm.Loose): ReturnType<typeof F.buildCharacterClassEscapeArm> => {
 	if (!_isLooseConfig<T.CharacterClassEscapeArm.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildCharacterClassEscapeArm>;
-	currentHandle()?.admit(TSKindId.CharacterClassEscapeArm, [input]);
+	currentHandle()?.admit?.(TSKindId.CharacterClassEscapeArm, [input]);
 	return F.buildCharacterClassEscapeArm({
 		characterClassEscapeText2: resolveCharacterClassEscapeArm_characterClassEscapeText2(
 			input.characterClassEscapeText2
@@ -1385,6 +1482,11 @@ export const coerceToUnicodePropertyValueExpressionGroup: ConfigSeat<
 ): ReturnType<typeof F.buildUnicodePropertyValueExpressionGroup> => {
 	if (isNodeOfKind(input, TSKindId.UnicodePropertyValueExpressionGroup))
 		return input as unknown as ReturnType<typeof F.buildUnicodePropertyValueExpressionGroup>;
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'unicodePropertyName', TSKindId.UnicodePropertyValueExpressionGroup)
+	)
+		currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpressionGroup, [input], undefined, true);
 	return F.buildUnicodePropertyValueExpressionGroup(
 		_resolveOneLeaf<T.UnicodePropertyName>(
 			configFieldOr(
@@ -1441,7 +1543,7 @@ export const coerceToInlineFlagsGroupEnable: ConfigSeat<
 > = (input: T.InlineFlagsGroupEnable.Loose): ReturnType<typeof F.buildInlineFlagsGroupEnable> => {
 	if (!_isLooseConfig<T.InlineFlagsGroupEnable.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildInlineFlagsGroupEnable>;
-	currentHandle()?.admit(TSKindId.InlineFlagsGroupEnable, [input]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [input]);
 	return F.buildInlineFlagsGroupEnable({
 		enabled: resolveInlineFlagsGroupEnable_enabled(input.enabled),
 		pattern: resolveInlineFlagsGroupEnable_pattern(input.pattern)
@@ -1477,7 +1579,7 @@ export const coerceToInlineFlagsGroupToggle: ConfigSeat<
 > = (input: T.InlineFlagsGroupToggle.Loose): ReturnType<typeof F.buildInlineFlagsGroupToggle> => {
 	if (!_isLooseConfig<T.InlineFlagsGroupToggle.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildInlineFlagsGroupToggle>;
-	currentHandle()?.admit(TSKindId.InlineFlagsGroupToggle, [input]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupToggle, [input]);
 	return F.buildInlineFlagsGroupToggle({
 		enabled: resolveInlineFlagsGroupToggle_enabled(input.enabled),
 		disabled: resolveInlineFlagsGroupToggle_disabled(input.disabled),
@@ -1508,7 +1610,7 @@ export const coerceToInlineFlagsGroupDisable: ConfigSeat<
 > = (input: T.InlineFlagsGroupDisable.Loose): ReturnType<typeof F.buildInlineFlagsGroupDisable> => {
 	if (!_isLooseConfig<T.InlineFlagsGroupDisable.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildInlineFlagsGroupDisable>;
-	currentHandle()?.admit(TSKindId.InlineFlagsGroupDisable, [input]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [input]);
 	return F.buildInlineFlagsGroupDisable({
 		disabled: resolveInlineFlagsGroupDisable_disabled(input.disabled),
 		pattern: resolveInlineFlagsGroupDisable_pattern(input.pattern)
@@ -1651,3 +1753,42 @@ export const _fromMap: _FromMap = {
 	_double_blankline: coerceToDoubleBlankline,
 	unicode_property_name: coerceToUnicodePropertyName
 };
+
+const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
+export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
+	Object.assign(Object.create(null), _fromOptionedRows);
+export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+	Object.create(null),
+	{}
+);
+const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
+	pattern: ['content'],
+	alternation: ['terms'],
+	term: ['termGroups'],
+	lookaround_assertion: ['content'],
+	lookahead_assertion: ['operator', 'pattern'],
+	lookbehind_assertion: ['operator', 'pattern'],
+	character_class: ['negation', 'leading', 'classAtoms', 'trailing'],
+	posix_character_class: ['posixClassName'],
+	class_range: ['start', 'end'],
+	anonymous_capturing_group: ['pattern'],
+	named_capturing_group: ['operator', 'groupName', 'pattern'],
+	non_capturing_group: ['pattern'],
+	zero_or_more: ['lazy'],
+	one_or_more: ['lazy'],
+	optional: ['lazy'],
+	count_quantifier: ['content', 'lazy'],
+	backreference_escape: ['groupName'],
+	named_group_backreference: ['groupName'],
+	character_class_escape: ['content'],
+	unicode_property_value_expression: ['unicodePropertyValueExpressionGroup', 'unicodePropertyValue'],
+	identity_escape: ['content'],
+	term_group: ['content', 'quantifier'],
+	count_quantifier_group: ['decimalDigits'],
+	count_quantifier_arm: ['decimalDigits', 'countQuantifierGroup'],
+	character_class_escape_arm: ['characterClassEscapeText2', 'unicodePropertyValueExpression'],
+	unicode_property_value_expression_group: ['unicodePropertyName'],
+	inline_flags_group_enable: ['enabled', 'pattern'],
+	inline_flags_group_toggle: ['enabled', 'disabled', 'pattern'],
+	inline_flags_group_disable: ['disabled', 'pattern']
+});

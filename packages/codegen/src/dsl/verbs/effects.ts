@@ -69,6 +69,7 @@ export interface CopyEffect {
 	readonly copy: string;
 	readonly source: string;
 	readonly part: string;
+	readonly base?: true;
 	readonly context: string;
 	readonly display: string | undefined;
 	readonly admitted: string | undefined;

@@ -1700,30 +1700,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.string.bytes.raw: a preset at rawStringLiteralStart.prefix below a holder with no builder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.string.c.raw: a preset at rawStringLiteralStart.prefix below a holder with no builder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.string.raw: a preset at rawStringLiteralStart.prefix below a holder with no builder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "modifier.visibility.private: a preset at visibilityModifierPubScope.content below a holder with no builder"
   },
   {

@@ -105,7 +105,7 @@ export function buildAlternation<A extends NonEmptyArray<Admit<T.Term> | null>>(
 	...children: A & RefuseUndeclared<A>
 ): T.Alternation.Bound;
 export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null>): T.Alternation.Bound {
-	currentHandle()?.admit(TSKindId.Alternation, children);
+	currentHandle()?.admit?.(TSKindId.Alternation, children);
 	const _terms = admitHoles(children, 'Alternation.terms');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
@@ -120,7 +120,7 @@ export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null
 }
 
 function buildAlternation$patch(source: object, ...children: NonEmptyArray<Admit<T.Term> | null>): T.Alternation.Bound {
-	currentHandle()?.admit(TSKindId.Alternation, children);
+	currentHandle()?.admit?.(TSKindId.Alternation, children);
 	const _terms = admitHoles(children, 'Alternation.terms');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
@@ -148,7 +148,7 @@ export function buildTerm<A extends NonEmptyArray<Admit<T.TermGroup>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.Term.Bound;
 export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Term.Bound {
-	currentHandle()?.admit(TSKindId.Term, children);
+	currentHandle()?.admit?.(TSKindId.Term, children);
 	const _term_group = children;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
@@ -163,7 +163,7 @@ export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Ter
 }
 
 function buildTerm$patch(source: object, ...children: NonEmptyArray<Admit<T.TermGroup>>): T.Term.Bound {
-	currentHandle()?.admit(TSKindId.Term, children);
+	currentHandle()?.admit?.(TSKindId.Term, children);
 	const _term_group = children;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
@@ -253,7 +253,7 @@ export function buildLookaheadAssertion<PatternSlot extends T.LookaheadAssertion
 	config: RefusingConfig<T.LookaheadAssertion.Config, { pattern: PatternSlot }>
 ): T.LookaheadAssertion.Bound;
 export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.LookaheadAssertion.Bound {
-	currentHandle()?.admit(TSKindId.LookaheadAssertion, [config]);
+	currentHandle()?.admit?.(TSKindId.LookaheadAssertion, [config]);
 	const _operator = kindIdStorage<NonNullable<T.LookaheadAssertion['_operator']>>(config.operator);
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
@@ -273,7 +273,7 @@ function buildLookaheadAssertion$patch(
 	source: object,
 	config: T.LookaheadAssertion.Config
 ): T.LookaheadAssertion.Bound {
-	currentHandle()?.admit(TSKindId.LookaheadAssertion, [config]);
+	currentHandle()?.admit?.(TSKindId.LookaheadAssertion, [config]);
 	const _operator = kindIdStorage<NonNullable<T.LookaheadAssertion['_operator']>>(config.operator);
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
@@ -362,7 +362,7 @@ export function buildLookbehindAssertion<PatternSlot extends T.LookbehindAsserti
 	config: RefusingConfig<T.LookbehindAssertion.Config, { pattern: PatternSlot }>
 ): T.LookbehindAssertion.Bound;
 export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): T.LookbehindAssertion.Bound {
-	currentHandle()?.admit(TSKindId.LookbehindAssertion, [config]);
+	currentHandle()?.admit?.(TSKindId.LookbehindAssertion, [config]);
 	const _operator = kindIdStorage<NonNullable<T.LookbehindAssertion['_operator']>>(config.operator);
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
@@ -382,7 +382,7 @@ function buildLookbehindAssertion$patch(
 	source: object,
 	config: T.LookbehindAssertion.Config
 ): T.LookbehindAssertion.Bound {
-	currentHandle()?.admit(TSKindId.LookbehindAssertion, [config]);
+	currentHandle()?.admit?.(TSKindId.LookbehindAssertion, [config]);
 	const _operator = kindIdStorage<NonNullable<T.LookbehindAssertion['_operator']>>(config.operator);
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
@@ -501,7 +501,7 @@ export function buildCharacterClass<ClassAtomsSlot extends T.CharacterClass.Conf
 	config?: RefusingConfig<Partial<T.CharacterClass.Config>, { classAtoms: ClassAtomsSlot }>
 ): T.CharacterClass.Bound;
 export function buildCharacterClass(config: Partial<T.CharacterClass.Config> = {}): T.CharacterClass.Bound {
-	currentHandle()?.admit(TSKindId.CharacterClass, [config]);
+	currentHandle()?.admit?.(TSKindId.CharacterClass, [config]);
 	const _negation = strictBooleanStorage(config.negation);
 	const _leading = strictBooleanStorage(config.leading);
 	const _class_atoms = listStorage<NonNullable<T.CharacterClass['_class_atoms']>>(config.classAtoms ?? []);
@@ -531,7 +531,7 @@ function buildCharacterClass$patch(
 	source: object,
 	config: Partial<T.CharacterClass.Config> = {}
 ): T.CharacterClass.Bound {
-	currentHandle()?.admit(TSKindId.CharacterClass, [config]);
+	currentHandle()?.admit?.(TSKindId.CharacterClass, [config]);
 	const _negation = strictBooleanStorage(config.negation);
 	const _leading = strictBooleanStorage(config.leading);
 	const _class_atoms = listStorage<NonNullable<T.CharacterClass['_class_atoms']>>(config.classAtoms ?? []);
@@ -739,7 +739,7 @@ export function buildClassRange<
 	EndSlot extends T.ClassRange.Config['end']
 >(config: RefusingConfig<T.ClassRange.Config, { start: StartSlot; end: EndSlot }>): T.ClassRange.Bound;
 export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound {
-	currentHandle()?.admit(TSKindId.ClassRange, [config]);
+	currentHandle()?.admit?.(TSKindId.ClassRange, [config]);
 	const _start = kindIdStorage<NonNullable<T.ClassRange['_start']>>(config.start);
 	const _end = kindIdStorage<NonNullable<T.ClassRange['_end']>>(config.end);
 	const handle = currentHandle();
@@ -756,7 +756,7 @@ export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound
 }
 
 function buildClassRange$patch(source: object, config: T.ClassRange.Config): T.ClassRange.Bound {
-	currentHandle()?.admit(TSKindId.ClassRange, [config]);
+	currentHandle()?.admit?.(TSKindId.ClassRange, [config]);
 	const _start = kindIdStorage<NonNullable<T.ClassRange['_start']>>(config.start);
 	const _end = kindIdStorage<NonNullable<T.ClassRange['_end']>>(config.end);
 	const handle = currentHandle();
@@ -864,12 +864,25 @@ export function buildAnonymousCapturingGroup(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildAnonymousCapturingGroup(args[0] as Parameters<typeof _buildAnonymousCapturingGroup>[0]);
 	}
-	const prebuilt =
-		args.length === 1 &&
+	const built =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
 		(args[0] as { $type?: unknown }).$type === (TSKindId.Pattern as const);
-	return prebuilt
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.AnonymousCapturingGroup as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError(
+			'AnonymousCapturingGroup: a built node carries its own options; pass them when the node is built'
+		);
+	}
+	return built && args[1] === undefined
 		? _buildAnonymousCapturingGroup(args[0] as Parameters<typeof _buildAnonymousCapturingGroup>[0])
 		: _buildAnonymousCapturingGroup(
 				(buildPattern as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildAnonymousCapturingGroup>[0]
@@ -934,7 +947,7 @@ export function buildNamedCapturingGroup<
 	config: RefusingConfig<T.NamedCapturingGroup.Config, { groupName: GroupNameSlot; pattern: PatternSlot }>
 ): T.NamedCapturingGroup.Bound;
 export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): T.NamedCapturingGroup.Bound {
-	currentHandle()?.admit(TSKindId.NamedCapturingGroup, [config]);
+	currentHandle()?.admit?.(TSKindId.NamedCapturingGroup, [config]);
 	const _operator = kindIdStorage<NonNullable<T.NamedCapturingGroup['_operator']>>(config.operator);
 	const _group_name = config.groupName;
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
@@ -957,7 +970,7 @@ function buildNamedCapturingGroup$patch(
 	source: object,
 	config: T.NamedCapturingGroup.Config
 ): T.NamedCapturingGroup.Bound {
-	currentHandle()?.admit(TSKindId.NamedCapturingGroup, [config]);
+	currentHandle()?.admit?.(TSKindId.NamedCapturingGroup, [config]);
 	const _operator = kindIdStorage<NonNullable<T.NamedCapturingGroup['_operator']>>(config.operator);
 	const _group_name = config.groupName;
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
@@ -1073,12 +1086,23 @@ export function buildNonCapturingGroup(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildNonCapturingGroup(args[0] as Parameters<typeof _buildNonCapturingGroup>[0]);
 	}
-	const prebuilt =
-		args.length === 1 &&
+	const built =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
 		(args[0] as { $type?: unknown }).$type === (TSKindId.Pattern as const);
-	return prebuilt
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.NonCapturingGroup as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('NonCapturingGroup: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
 		? _buildNonCapturingGroup(args[0] as Parameters<typeof _buildNonCapturingGroup>[0])
 		: _buildNonCapturingGroup(
 				(buildPattern as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildNonCapturingGroup>[0]
@@ -1165,7 +1189,7 @@ function leafFlags(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefine
 }
 
 export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.ZeroOrMore.Bound {
-	currentHandle()?.admit(TSKindId.ZeroOrMore, [config]);
+	currentHandle()?.admit?.(TSKindId.ZeroOrMore, [config]);
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'zero_or_more', { lazy: _lazy });
@@ -1180,7 +1204,7 @@ export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.Ze
 }
 
 function buildZeroOrMore$patch(source: object, config: Partial<T.ZeroOrMore.Config> = {}): T.ZeroOrMore.Bound {
-	currentHandle()?.admit(TSKindId.ZeroOrMore, [config]);
+	currentHandle()?.admit?.(TSKindId.ZeroOrMore, [config]);
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'zero_or_more', { lazy: _lazy });
@@ -1231,7 +1255,7 @@ function withZeroOrMore(node: object, setter: string, args: readonly unknown[]):
 }
 
 export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneOrMore.Bound {
-	currentHandle()?.admit(TSKindId.OneOrMore, [config]);
+	currentHandle()?.admit?.(TSKindId.OneOrMore, [config]);
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'one_or_more', { lazy: _lazy });
@@ -1246,7 +1270,7 @@ export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneO
 }
 
 function buildOneOrMore$patch(source: object, config: Partial<T.OneOrMore.Config> = {}): T.OneOrMore.Bound {
-	currentHandle()?.admit(TSKindId.OneOrMore, [config]);
+	currentHandle()?.admit?.(TSKindId.OneOrMore, [config]);
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'one_or_more', { lazy: _lazy });
@@ -1297,7 +1321,7 @@ function withOneOrMore(node: object, setter: string, args: readonly unknown[]): 
 }
 
 export function buildOptional(config: Partial<T.Optional.Config> = {}): T.Optional.Bound {
-	currentHandle()?.admit(TSKindId.Optional, [config]);
+	currentHandle()?.admit?.(TSKindId.Optional, [config]);
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'optional', { lazy: _lazy });
@@ -1312,7 +1336,7 @@ export function buildOptional(config: Partial<T.Optional.Config> = {}): T.Option
 }
 
 function buildOptional$patch(source: object, config: Partial<T.Optional.Config> = {}): T.Optional.Bound {
-	currentHandle()?.admit(TSKindId.Optional, [config]);
+	currentHandle()?.admit?.(TSKindId.Optional, [config]);
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'optional', { lazy: _lazy });
@@ -1356,7 +1380,7 @@ export function buildCountQuantifier<ContentSlot extends T.CountQuantifier.Confi
 	config: RefusingConfig<T.CountQuantifier.Config, { content: ContentSlot }>
 ): T.CountQuantifier.Bound;
 export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQuantifier.Bound {
-	currentHandle()?.admit(TSKindId.CountQuantifier, [config]);
+	currentHandle()?.admit?.(TSKindId.CountQuantifier, [config]);
 	const _content = config.content;
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
@@ -1373,7 +1397,7 @@ export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQ
 }
 
 function buildCountQuantifier$patch(source: object, config: T.CountQuantifier.Config): T.CountQuantifier.Bound {
-	currentHandle()?.admit(TSKindId.CountQuantifier, [config]);
+	currentHandle()?.admit?.(TSKindId.CountQuantifier, [config]);
 	const _content = config.content;
 	const _lazy = strictBooleanStorage(config.lazy);
 	const handle = currentHandle();
@@ -1650,7 +1674,7 @@ export function buildUnicodePropertyValueExpression<
 export function buildUnicodePropertyValueExpression(
 	config: T.UnicodePropertyValueExpression.Config
 ): T.UnicodePropertyValueExpression.Bound {
-	currentHandle()?.admit(TSKindId.UnicodePropertyValueExpression, [config]);
+	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [config]);
 	const _unicode_property_value_expression_group = config.unicodePropertyValueExpressionGroup;
 	const _unicode_property_value = config.unicodePropertyValue;
 	const handle = currentHandle();
@@ -1677,7 +1701,7 @@ function buildUnicodePropertyValueExpression$patch(
 	source: object,
 	config: T.UnicodePropertyValueExpression.Config
 ): T.UnicodePropertyValueExpression.Bound {
-	currentHandle()?.admit(TSKindId.UnicodePropertyValueExpression, [config]);
+	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [config]);
 	const _unicode_property_value_expression_group = config.unicodePropertyValueExpressionGroup;
 	const _unicode_property_value = config.unicodePropertyValue;
 	const handle = currentHandle();
@@ -1987,7 +2011,7 @@ export function buildTermGroup<
 	QuantifierSlot extends T.TermGroup.Config['quantifier']
 >(config: RefusingConfig<T.TermGroup.Config, { content: ContentSlot; quantifier: QuantifierSlot }>): T.TermGroup.Bound;
 export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
-	currentHandle()?.admit(TSKindId.TermGroup, [config]);
+	currentHandle()?.admit?.(TSKindId.TermGroup, [config]);
 	const _content = kindIdStorage<NonNullable<T.TermGroup['_content']>>(config.content);
 	const _quantifier = config.quantifier;
 	const handle = currentHandle();
@@ -2004,7 +2028,7 @@ export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
 }
 
 function buildTermGroup$patch(source: object, config: T.TermGroup.Config): T.TermGroup.Bound {
-	currentHandle()?.admit(TSKindId.TermGroup, [config]);
+	currentHandle()?.admit?.(TSKindId.TermGroup, [config]);
 	const _content = kindIdStorage<NonNullable<T.TermGroup['_content']>>(config.content);
 	const _quantifier = config.quantifier;
 	const handle = currentHandle();
@@ -2124,7 +2148,7 @@ export function buildCountQuantifierArm<
 	>
 ): T.CountQuantifierArm.Bound;
 export function buildCountQuantifierArm(config: T.CountQuantifierArm.Config): T.CountQuantifierArm.Bound {
-	currentHandle()?.admit(TSKindId.CountQuantifierArm, [config]);
+	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [config]);
 	const _decimal_digits = config.decimalDigits;
 	const _count_quantifier_group = config.countQuantifierGroup;
 	const handle = currentHandle();
@@ -2148,7 +2172,7 @@ function buildCountQuantifierArm$patch(
 	source: object,
 	config: T.CountQuantifierArm.Config
 ): T.CountQuantifierArm.Bound {
-	currentHandle()?.admit(TSKindId.CountQuantifierArm, [config]);
+	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [config]);
 	const _decimal_digits = config.decimalDigits;
 	const _count_quantifier_group = config.countQuantifierGroup;
 	const handle = currentHandle();
@@ -2240,7 +2264,7 @@ export function buildCharacterClassEscapeArm<
 export function buildCharacterClassEscapeArm(
 	config: T.CharacterClassEscapeArm.Config
 ): T.CharacterClassEscapeArm.Bound {
-	currentHandle()?.admit(TSKindId.CharacterClassEscapeArm, [config]);
+	currentHandle()?.admit?.(TSKindId.CharacterClassEscapeArm, [config]);
 	const _character_class_escape_text2 = config.characterClassEscapeText2;
 	const _unicode_property_value_expression = config.unicodePropertyValueExpression;
 	const handle = currentHandle();
@@ -2267,7 +2291,7 @@ function buildCharacterClassEscapeArm$patch(
 	source: object,
 	config: T.CharacterClassEscapeArm.Config
 ): T.CharacterClassEscapeArm.Bound {
-	currentHandle()?.admit(TSKindId.CharacterClassEscapeArm, [config]);
+	currentHandle()?.admit?.(TSKindId.CharacterClassEscapeArm, [config]);
 	const _character_class_escape_text2 = config.characterClassEscapeText2;
 	const _unicode_property_value_expression = config.unicodePropertyValueExpression;
 	const handle = currentHandle();
@@ -2483,7 +2507,7 @@ export function buildInlineFlagsGroupEnable<
 	config: RefusingConfig<T.InlineFlagsGroupEnable.Config, { enabled: EnabledSlot; pattern: PatternSlot }>
 ): T.InlineFlagsGroupEnable.Bound;
 export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Config): T.InlineFlagsGroupEnable.Bound {
-	currentHandle()?.admit(TSKindId.InlineFlagsGroupEnable, [config]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [config]);
 	const _enabled = config.enabled;
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
@@ -2504,7 +2528,7 @@ function buildInlineFlagsGroupEnable$patch(
 	source: object,
 	config: T.InlineFlagsGroupEnable.Config
 ): T.InlineFlagsGroupEnable.Bound {
-	currentHandle()?.admit(TSKindId.InlineFlagsGroupEnable, [config]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [config]);
 	const _enabled = config.enabled;
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
@@ -2604,7 +2628,7 @@ export function buildInlineFlagsGroupToggle<
 	>
 ): T.InlineFlagsGroupToggle.Bound;
 export function buildInlineFlagsGroupToggle(config: T.InlineFlagsGroupToggle.Config): T.InlineFlagsGroupToggle.Bound {
-	currentHandle()?.admit(TSKindId.InlineFlagsGroupToggle, [config]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupToggle, [config]);
 	const _enabled = config.enabled;
 	const _disabled = config.disabled;
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
@@ -2627,7 +2651,7 @@ function buildInlineFlagsGroupToggle$patch(
 	source: object,
 	config: T.InlineFlagsGroupToggle.Config
 ): T.InlineFlagsGroupToggle.Bound {
-	currentHandle()?.admit(TSKindId.InlineFlagsGroupToggle, [config]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupToggle, [config]);
 	const _enabled = config.enabled;
 	const _disabled = config.disabled;
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
@@ -2745,7 +2769,7 @@ export function buildInlineFlagsGroupDisable<
 export function buildInlineFlagsGroupDisable(
 	config: T.InlineFlagsGroupDisable.Config
 ): T.InlineFlagsGroupDisable.Bound {
-	currentHandle()?.admit(TSKindId.InlineFlagsGroupDisable, [config]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [config]);
 	const _disabled = config.disabled;
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();
@@ -2766,7 +2790,7 @@ function buildInlineFlagsGroupDisable$patch(
 	source: object,
 	config: T.InlineFlagsGroupDisable.Config
 ): T.InlineFlagsGroupDisable.Bound {
-	currentHandle()?.admit(TSKindId.InlineFlagsGroupDisable, [config]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [config]);
 	const _disabled = config.disabled;
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
 	const handle = currentHandle();

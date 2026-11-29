@@ -450,7 +450,7 @@ and feed the phantom-kind ratchet; they are not grammar diagnostics.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::UNEXPECTABLE_CODES`
 
-The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
+The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`, `vocabulary-serves-unwitnessed`, `vocabulary-serves-unrelated`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::unexpectableExpectEntries`
 
@@ -660,6 +660,10 @@ the declaration or deletion that resolves it:
   other causes.
 - `rule-reauthored-without-cause`: a `reauthored` entry no `PROVOKING_CODES`
   code provokes. The one floorable code; the floor applies at the gate.
+- `vocabulary-serves-unwitnessed`: a helper serving a rule that is not a
+  `reauthored` rule every cause of which is witnessed (`servingVerdicts`).
+- `vocabulary-serves-unrelated`: a helper serving a rule its body does not
+  reach, directly or through another helper serving that rule.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeVocabulary`
 
@@ -688,7 +692,11 @@ The causes `judgeNarrowingWitnesses` judges: the keys of `NARROWING_JUSTIFICATIO
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::unverifiedRuleNames`
 
-The `rules:` entries the hand-written rule ratchet counts, sorted: every undeclared rule, every `reauthored` rule with a cause the gate does not verify (`isWitnessVerified`), and every `vocabulary` rule the rules reaching it do not verify. Those rules are found by walking up the evaluated references (`RawGrammar.references`) from the helper to its referrers. The walk passes through the rules sittir minted (any rule upstream does not declare and the grammar does not author: a variant, a copy, a lifted helper) and stops at the first authored or upstream rule on each path. The helper is verified when there is at least one such rule and every one is a declaration `isWitnessVerified` accepts. A helper an upstream rule or an unverified declaration reaches stays counted, and so does one no rule reaches.
+The `rules:` entries the hand-written rule ratchet counts, sorted: every undeclared rule, every `reauthored` rule the gate does not verify, and every `vocabulary` rule it does not verify.
+
+- **A reauthored rule** is verified when every cause is witnessed (`isWitnessVerified`).
+- **A serving helper** (`vocabulary({ serves }, body)`) is verified when its `ServingVerdict` is witnessed and linked, and only then: it is explained by the reauthoring it serves, so what else reaches it neither keeps nor gives its verification.
+- **Any other helper** is verified by the rules reaching it. Those are found by walking up the evaluated references (`RawGrammar.references`) from the helper to its referrers. The walk passes through the rules sittir minted (any rule upstream does not declare and the grammar does not author: a variant, a copy, a lifted helper) and stops at the first authored or upstream rule on each path. The helper is verified when there is at least one such rule and every one is a verified reauthoring or a verified helper (a fixed point that only removes). A helper an upstream rule or an unverified declaration reaches stays counted, and so does one no rule reaches.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::statesInWords`
 
@@ -868,4 +876,16 @@ The cause code for a rule with a gap in its semantics.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RuleCausesInput`
 
-The input the rule-causes diagnostics read.
+The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::ServingVerdict`
+
+The gate's judgment of one serving helper (`vocabulary({ serves }, body)`): the rule it names (`serves`), whether that rule is a `reauthored` rule every cause of which is witnessed (`witnessed`, `isWitnessVerified`), and whether the helper's body reaches it (`linked`). A helper with both is verified and leaves the hand-written rule count; a missing one is `vocabulary-serves-unwitnessed` or `vocabulary-serves-unrelated`.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::ServingInput`
+
+What `servingVerdicts` reads from the evaluated grammar: the rule causes, plus the references, the undeclared rules and the upstream rules (`stages.raw`) when the caller has them. `diagnoseRuleCauses` and `unverifiedRuleNames` both pass their own input through, so the two judge serving from one derivation.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::servingVerdicts`
+
+One `ServingVerdict` per `vocabulary` declaration that names the rule it serves. The link is followed from the helper only, down the grammar's references: a minted rule or a copy is walked through by its own references, until an authored or upstream rule is reached. A copy does not stand for its source, since its body may no longer reach what its source reaches. A helper is linked when that set holds the served rule, or holds another helper already linked to the same rule (a fixed point, so a chain of serving helpers links in any order). A served rule that references the helper does not link it; the reverse edge would let any helper a witnessed rule mentions claim its witness. Empty when no helper serves.

@@ -77,6 +77,7 @@ import {
 	isSlotBearingCompound,
 	classifyFactoryEmission,
 	forwardedTargetKind,
+	forwardedOptionsTarget,
 	forwardsTargetArguments,
 	ownTextLeaf,
 	type OwnTextLeaf,
@@ -97,6 +98,7 @@ import {
 	enumMemberDiscriminant,
 	expandAndDedupeContentTypes,
 	registeredSlots,
+	optionKeysOf,
 	withEmptyOverload,
 	listOptionsParam,
 	listRestParamType,
@@ -119,6 +121,7 @@ import {
 	quoteKey,
 	refuseUndeclared,
 	refusingParam,
+	appendParam,
 	withTrailingParam,
 	type RefusingParams,
 	spelledReadImports
@@ -1463,6 +1466,7 @@ interface FactorySurfaceFields {
 	readonly opt: '' | '?';
 	readonly spellingType?: string;
 	readonly leadingOptions?: LeadingOptions;
+	readonly optionsParam?: true;
 }
 
 interface ParamFactorySurface extends FactorySurfaceFields {
@@ -1535,8 +1539,24 @@ function refusingSlots(
 	};
 }
 
-function publicParams(surface: { readonly params: string; readonly generic?: RefusingParams }): RefusingParams {
-	return surface.generic ?? plainParams(surface.params);
+interface OverloadParams {
+	readonly params: string;
+	readonly optionsParam?: true;
+	readonly valueForm?: true;
+}
+
+function publicParams(surface: {
+	readonly params: string;
+	readonly generic?: RefusingParams;
+	readonly optionsParam?: true;
+	readonly param?: FactoryParam;
+}): RefusingParams {
+	const declared = surface.generic ?? plainParams(surface.params);
+	return {
+		...declared,
+		...(surface.optionsParam === true ? { optionsParam: true as const } : {}),
+		...(surface.param?.label === 'value' ? { valueForm: true as const } : {})
+	};
 }
 
 function declarationOf(declared: RefusingParams): RefusingParams {
@@ -1544,7 +1564,7 @@ function declarationOf(declared: RefusingParams): RefusingParams {
 }
 
 function ledByOptions(optionsType: string, declared: RefusingParams): RefusingParams {
-	return { ...declared, params: withLeadingOptions(optionsType, declared.params) };
+	return { ...declared, params: withLeadingOptions(optionsType, declared.params), optionsParam: true };
 }
 
 
@@ -1591,7 +1611,7 @@ function presencePeersOf(node: FieldCarryingNode, slot: AssembledNonterminal): A
 }
 
 export function omitRegistered(type: string, node: { readonly slots: readonly AssembledNonterminal[] }, omitter: 'OmitEach' | 'OmitRegistered' = 'OmitEach'): string {
-	const keys = registeredSlots(node).map((slot) => JSON.stringify(slot.propertyName));
+	const keys = optionKeysOf(node).map((key) => JSON.stringify(key));
 	return keys.length === 0 ? type : `${omitter}<${type}, ${keys.join(' | ')}>`;
 }
 
@@ -1610,20 +1630,27 @@ function resolveFactorySurface(
 	const surface = resolveConfigFactorySurface(node, nodeMap, kindEntries);
 	if (surface.nullary === true) return surface;
 	const spellingType = spellingTypeOf(node, nodeMap, kindEntries);
-	if (spellingType === undefined) return surface;
+	if (spellingType === undefined) {
+		const forwarded = forwardedOptionsTarget(node, nodeMap);
+		return forwarded === undefined ? surface : withTrailingOptions(surface, `T.${forwarded.typeName}.Options`);
+	}
 	const leadingOptions = leadingOptionsOf(node, nodeMap);
 	if (leadingOptions !== undefined) return { ...surface, spellingType, leadingOptions };
-	const trailing = `options?: T.${node.typeName}.Options`;
+	return { ...withTrailingOptions(surface, `T.${node.typeName}.Options`), spellingType };
+}
+
+function withTrailingOptions(surface: FactorySurface, optionsType: string): FactorySurface {
+	const trailing = `options?: ${optionsType}`;
 	return {
 		...surface,
-		params: `${surface.params}, ${trailing}`,
+		params: appendParam(surface.params, trailing),
 		...(surface.generic === undefined ? {} : { generic: withTrailingParam(surface.generic, trailing) }),
-		looseParams: `${surface.looseParams}, ${trailing}`,
-		rowParams: `${surface.rowParams}, ${trailing}`,
-		rowLooseParams: `${surface.rowLooseParams}, ${trailing}`,
+		looseParams: appendParam(surface.looseParams, trailing),
+		rowParams: appendParam(surface.rowParams, trailing),
+		rowLooseParams: appendParam(surface.rowLooseParams, trailing),
 		arity: surface.arity === undefined ? undefined : surface.arity + 1,
-		args: `${surface.args}, options`,
-		spellingType
+		args: appendParam(surface.args, 'options'),
+		optionsParam: true
 	};
 }
 
@@ -1698,7 +1725,8 @@ function resolveConfigFactorySurface(
 		const singleShape = numericSlotShape(singleField);
 		const withNumber = (type: string): string => (singleShape === undefined ? type : `${type} | ${numberInputType(singleShape)}`);
 		const elemType = withNumber(baseType);
-		const optional = !isRequired(singleField) || holdsFixedText(singleField);
+		const directOptional = !isRequired(singleField) || holdsFixedText(singleField);
+		const optional = slotFilledWhenOmitted(singleField, nodeMap);
 		const valueParam: FactoryParam = {
 			label: 'value',
 			optional,
@@ -1726,7 +1754,7 @@ function resolveConfigFactorySurface(
 			...renderSurfaceParams(param),
 			args: 'value',
 			directParamType: elemType,
-			directParamOptional: optional,
+			directParamOptional: directOptional,
 			opt: optional ? '?' : ''
 		};
 	}
@@ -1783,6 +1811,10 @@ export function forwardedConstructorTarget(
 	kindEntries: readonly KindEnumEntry[]
 ): string | null {
 	if (resolveFactorySurface(node, nodeMap, kindEntries).directParamType === undefined) return null;
+	return forwardedChildTarget(node, nodeMap, kindEntries);
+}
+
+function forwardedChildTarget(node: FieldCarryingNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | null {
 	const target = forwardedTargetKind(node, nodeMap);
 	if (target === null) return null;
 	if (!hasCatalogEntry(kindEntries, target)) return null;
@@ -1799,7 +1831,57 @@ interface ForwardedConstruction {
 	readonly target: string;
 	readonly targetParams: string | undefined;
 	readonly overloads: readonly RefusingParams[];
+	readonly rowParams: readonly string[];
 	readonly rows: readonly string[];
+	readonly hasOwnOptions: boolean;
+	readonly optionsOnly: boolean;
+}
+
+const OPTION_CHAIN_MAX_HOPS = 8;
+
+function refuseOptionDepth(node: FieldCarryingNode, nodeMap: NodeMap): void {
+	const owns = (n: AssembledNode): boolean => registeredSlots(n).length > 0;
+	const next = (n: AssembledNode): AssembledNode | undefined => {
+		const kind = forwardedTargetKind(n, nodeMap);
+		const child = kind === null ? undefined : nodeMap.nodes.get(kind);
+		return child === undefined || classifyFactoryShape(child, nodeMap) === 'spread' ? undefined : child;
+	};
+	const refuse = (message: string, details: Readonly<Record<string, string>>): never => {
+		throw emitShapeFailure({ code: 'option-chain-depth', ownerKind: node.kind, message, details: { ...details } });
+	};
+	if (owns(node)) {
+		let hop = next(node);
+		for (let hops = 1; hop !== undefined && hops < OPTION_CHAIN_MAX_HOPS; hops++) {
+			if (owns(hop)) {
+				refuse(
+					`${node.kind} carries its own options and forwards to ${hop.kind}, which takes options too; two option bags on one chain are not supported`,
+					{ owner: hop.kind }
+				);
+			}
+			hop = next(hop);
+		}
+		return;
+	}
+	let hop = next(node);
+	for (let hops = 1; hop !== undefined && hops < OPTION_CHAIN_MAX_HOPS; hops++) {
+		if (owns(hop)) {
+			if (hops >= 2) {
+				refuse(
+					`${node.kind} forwards its options ${hops} hops to ${hop.kind}, which takes them; options are supported one hop from the forwarder`,
+					{ owner: hop.kind, hops: String(hops) }
+				);
+			}
+			const after = next(hop);
+			if (after !== undefined && after.modelType === 'pattern') {
+				refuse(
+					`${node.kind} forwards its options to ${hop.kind}, which forwards into the pattern ${after.kind}; the pattern cannot take the options`,
+					{ owner: hop.kind, pattern: after.kind }
+				);
+			}
+			return;
+		}
+		hop = next(hop);
+	}
 }
 
 function forwardedConstruction(
@@ -1808,28 +1890,72 @@ function forwardedConstruction(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): ForwardedConstruction | null {
+	refuseOptionDepth(node, nodeMap);
 	const target = forwardedConstructorTarget(node, nodeMap, kindEntries);
 	if (target === null) return null;
 	const targetNode = nodeMap.nodes.get(target)!;
 	const withheld = registeredSlots(node).length > 0 && restForwardTarget(node, nodeMap, kindEntries) !== null;
-	const targetSurface = constructorSurface(target, nodeMap, kindEntries);
+	const forwardedOptions = forwardedOptionsTarget(node, nodeMap);
+	const trailingOptions =
+		forwardedOptions !== undefined
+			? `options?: T.${forwardedOptions.typeName}.Options`
+			: spellingTypeOf(node, nodeMap, kindEntries) === undefined
+				? undefined
+				: `options?: T.${node.typeName}.Options`;
+	const targetSurface = constructorSurface(target, nodeMap, kindEntries, { immediate: true });
+	const chainedSurface = constructorSurface(target, nodeMap, kindEntries);
 	const targetParams = targetSurface?.params;
-	const targetOverloads = withheld ? [] : (targetSurface?.paramsOverloads ?? (targetParams === undefined ? undefined : [targetParams]));
-	const targetDeclarations = withheld ? [] : targetSurface?.declarations;
+	const trailingFor = (entry: OverloadParams): string | undefined =>
+		trailingOptions === undefined || entry.optionsParam === true || (forwardedOptions !== undefined && entry.valueForm === true)
+			? undefined
+			: trailingOptions;
+	const surfaceOverloads = (surfaceOf: typeof targetSurface, trailing?: (entry: OverloadParams) => string | undefined): readonly string[] | undefined =>
+		(surfaceOf?.paramsOverloads ?? (surfaceOf?.params === undefined ? [] : [{ params: surfaceOf.params, optionsParam: surfaceOf.optionsParam }])).map((entry) => {
+			const extra = trailing?.(entry);
+			return extra === undefined ? entry.params : appendParam(entry.params, extra);
+		});
+	const targetOverloads = withheld
+		? []
+		: targetSurface === undefined
+			? undefined
+			: [...new Set([...(surfaceOverloads(targetSurface) ?? []), ...(surfaceOverloads(chainedSurface, trailingFor) ?? [])])];
+	const chainedDeclarations = (chainedSurface?.declarations ?? []).map((entry) => {
+		const extra = trailingFor(entry);
+		return extra === undefined ? entry : withTrailingParam(entry, extra);
+	});
+	const publicTargetDeclarations = isAuthoredCompound(targetNode)
+		? forwardedConstruction(targetNode, resolveFactorySurface(targetNode, nodeMap, kindEntries), nodeMap, kindEntries)?.overloads
+		: undefined;
+	const forwardingTargetDeclarations = publicTargetDeclarations?.map((entry) => {
+		const extra = trailingFor(entry);
+		return extra === undefined ? entry : withTrailingParam(entry, extra);
+	});
+	const uniqueForwardingDeclarations = forwardingTargetDeclarations && [
+		...new Map(forwardingTargetDeclarations.map((entry) => [JSON.stringify(entry), entry])).values()
+	];
+	const targetDeclarations = withheld
+		? []
+		: targetSurface === undefined
+			? undefined
+			: (uniqueForwardingDeclarations ??
+				[...new Map([...targetSurface.declarations, ...chainedDeclarations].map((entry) => [JSON.stringify(entry), entry])).values()]);
+	const ownSurface = forwardedOptionsTarget(node, nodeMap) === undefined ? surface : resolveConfigFactorySurface(node, nodeMap, kindEntries);
 	const ordered = <E>(all: readonly E[], paramsOf: (entry: E) => string): E[] => [
 		...all.filter((entry) => paramsOf(entry) === ''),
 		...all.filter((entry) => paramsOf(entry) !== '')
 	];
+	const rowParams = ordered([ownSurface.rowParams, ...(targetOverloads ?? [`...args: T.${targetNode.typeName}.BuildArgs`])].map(declarationParams), (params) => params);
 	return {
 		target,
 		targetParams,
+		hasOwnOptions: spellingTypeOf(node, nodeMap, kindEntries) !== undefined,
+		optionsOnly: trailingOptions !== undefined && (targetDeclarations ?? []).some((entry) => entry.params === trailingOptions),
 		overloads: ordered(
-			[publicParams(surface), ...(targetDeclarations ?? [plainParams(`...args: Parameters<typeof ${targetNode.rawFactoryName!}>`)])].map(declarationOf),
+			[publicParams(ownSurface), ...(targetDeclarations ?? [plainParams(`...args: Parameters<typeof ${targetNode.rawFactoryName!}>`)])].map(declarationOf),
 			(declared) => declared.params
 		),
-		rows: ordered([surface.rowParams, ...(targetOverloads ?? [`...args: T.${targetNode.typeName}.BuildArgs`])].map(declarationParams), (params) => params).map(
-			(params) => `[${params}]`
-		)
+		rowParams,
+		rows: rowParams.map((params) => `[${params}]`)
 	};
 }
 
@@ -1874,18 +2000,20 @@ function chainParamOptional(kind: string, nodeMap: NodeMap, kindEntries: readonl
 export function constructorSurface(
 	kind: string,
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	options?: { readonly immediate?: boolean }
 ):
 	| {
 			params: string;
-			paramsOverloads?: readonly string[];
+			paramsOverloads?: readonly OverloadParams[];
 			declarations: readonly RefusingParams[];
 			looseParams?: string;
 			args: string;
 			argOptional?: boolean;
+			optionsParam?: true;
 	  }
 	| undefined {
-	const target = nodeMap.nodes.get(constructorTargetKind(kind, nodeMap, kindEntries));
+	const target = nodeMap.nodes.get(options?.immediate ? kind : constructorTargetKind(kind, nodeMap, kindEntries));
 	if (target === undefined) return undefined;
 	const plain = (params: string): readonly RefusingParams[] => [plainParams(params)];
 	switch (target.modelType) {
@@ -1896,8 +2024,11 @@ export function constructorSurface(
 				? { params: `...elements: ${list.elementsType}`, declarations: [elements], args: '...elements' }
 				: {
 						params: `...elements: ${list.elementsType}`,
-						paramsOverloads: [withLeadingOptions(list.optionsType, `...elements: ${list.elementsType}`), `...elements: ${list.elementsType}`],
-						declarations: [{ ...elements, params: withLeadingOptions(list.optionsType, elements.params) }, elements],
+						paramsOverloads: [
+							{ params: withLeadingOptions(list.optionsType, `...elements: ${list.elementsType}`), optionsParam: true },
+							{ params: `...elements: ${list.elementsType}` }
+						],
+						declarations: [{ ...elements, params: withLeadingOptions(list.optionsType, elements.params), optionsParam: true }, elements],
 						args: '...args'
 					};
 		}
@@ -1916,12 +2047,13 @@ export function constructorSurface(
 				...(surface.leadingOptions === undefined
 					? { declarations: [optionalized ? optionalRefusing(declared) : declared] }
 					: {
-							paramsOverloads: [withLeadingOptions(surface.leadingOptions.type, surface.params), surface.params],
+							paramsOverloads: [{ params: withLeadingOptions(surface.leadingOptions.type, surface.params), optionsParam: true }, { params: surface.params }],
 							declarations: [ledByOptions(surface.leadingOptions.type, declared), declared]
 						}),
 				looseParams: relax(surface.looseParams),
 				args: surface.args,
-				argOptional: optionalized
+				argOptional: optionalized,
+				...(surface.optionsParam === true ? { optionsParam: true as const } : {})
 			};
 		}
 		case 'keyword':
@@ -1964,10 +2096,11 @@ export function compoundStructureRow(
 	);
 	const scalar = new Set([...checks.booleans, ...checks.kindIds, ...checks.texts].map(([key]) => key));
 	const single = stored.filter((f) => !isMultiple(f) && !scalar.has(f.storageKey)).map((f) => [f.storageKey, bareTextLabel(f, node.typeName)] as const);
-	const configFirst = classifyFactoryShape(node, nodeMap) === 'config';
+	const shape = classifyFactoryShape(node, nodeMap);
+	const configFirst = shape === 'config';
 	const arrival = configFirst ? 'key' : leadingOptions === undefined ? 0 : 1;
 	const lists = stored.filter(isMultiple).map((f) => [f.propertyName, hasOptionalElements(f), arrival] as const);
-	const options = [...registered].map((f) => f.propertyName);
+	const options = optionKeysOf(node);
 	const final = stored.flatMap((f) => {
 		const seat = finalSeatOf(f);
 		if (seat === undefined) return [];
@@ -1979,7 +2112,7 @@ export function compoundStructureRow(
 		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
-	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst ? configKeysOf(node) : [], lists, options });
+	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? configKeysOf(node) : [], lists, options });
 }
 
 function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undefined {
@@ -2040,17 +2173,24 @@ export function structureRowOfKind(
 	return node !== undefined && isAuthoredCompound(node) ? compoundStructureRow(node, nodeMap, kindEntries) : undefined;
 }
 
+function isWrapperShape(shape: ReturnType<typeof classifyFactoryShape>): boolean {
+	return shape === 'direct' || shape === 'forwarded';
+}
+
 export function admitStatement(
 	kind: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	args: string,
-	declared?: readonly string[]
+	declared?: readonly string[],
+	wrapperConfig = false
 ): string[] {
 	const row = structureRowOfKind(kind, nodeMap, kindEntries);
 	if (kindEntries === undefined || (row?.config === undefined && row?.lists === undefined)) return [];
-	const keys = declared === undefined ? '' : `, ${JSON.stringify(declared)}`;
-	return [`  currentHandle()?.admit(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${keys});`];
+	const node = nodeMap.nodes.get(kind);
+	if (!wrapperConfig && node !== undefined && isWrapperShape(classifyFactoryShape(node, nodeMap))) return [];
+	const keys = wrapperConfig ? ', undefined, true' : declared === undefined ? '' : `, ${JSON.stringify(declared)}`;
+	return [`  currentHandle()?.admit?.(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${keys});`];
 }
 
 export function listStructureRow(node: AssembledList, nodeMap: NodeMap): StructureRow | undefined {
@@ -2126,9 +2266,10 @@ function fieldCarryingFactoryText(
 	const builtName = `T.${node.typeName}.Bound`;
 	const configType = surface.configType ?? `T.${node.typeName}.Config`;
 	const leadingOptions = surface.leadingOptions;
+	const recordParams = forwardedOptionsTarget(node, nodeMap) === undefined ? surface.params : resolveConfigFactorySurface(node, nodeMap, kindEntries).params;
 	const signature =
 		leadingOptions === undefined
-			? `${exportKw}function ${fn}(${surface.params}): ${builtName} {`
+			? `${exportKw}function ${fn}(${recordParams}): ${builtName} {`
 			: `${exportKw}function ${fn}(...args: unknown[]): ${builtName} {`;
 	let valueSourceFor: (f: AssembledNonterminal) => string;
 	const registered = registeredSlots(node);
@@ -2184,7 +2325,7 @@ function fieldCarryingFactoryText(
 	} else if (singleField) {
 		const elemType = surface.directParamType!;
 		valueSourceFor = (f) =>
-			slotStorageFromValueExpr(f, holdsFixedText(f) ? defaultedValueExpr(f, 'value', nodeMap, kindEntries) : 'value', nodeMap, kindEntries, node.typeName);
+			slotStorageFromValueExpr(f, holdsFixedText(f) || (isRequired(f) && forwardedChildTarget(node, nodeMap, kindEntries) === null) ? defaultedValueExpr(f, 'value', nodeMap, kindEntries) : 'value', nodeMap, kindEntries, node.typeName);
 		const setterType = setterElemType(singleField, elemType, elemType, nodeMap, true);
 		const setterSig = setterValueSignature(singleField, setterType);
 		valueType = isRequired(singleField) ? admitNodes(setterType) : `${admitNodes(setterType)} | undefined`;
@@ -2372,30 +2513,47 @@ function fieldCarryingFactoryText(
 		const targetEmpty = targetIsConstant ? targetFn : `${targetFn}()`;
 		const targetTakesNoArgs =
 			targetSurfaceParams !== undefined && targetNode !== undefined && targetNode.argumentOptional(nodeMap);
-		const splicedEnvelope = surface.singleField === undefined ? undefined : splicedEnvelopeOf(surface.singleField, nodeMap);
+		const omittedInputArgs = targetNode !== undefined && classifyFactoryShape(targetNode, nodeMap) === 'spread' ? '...args.slice(1)' : '...args';
+			const splicedEnvelope = surface.singleField === undefined ? undefined : splicedEnvelopeOf(surface.singleField, nodeMap);
 		const prebuiltTest = [forwardTarget, ...(splicedEnvelope === undefined ? [] : [splicedEnvelope.kind])]
 			.map((kind) => `(args[0] as { $type?: unknown }).$type === (${factoryTypeDiscriminant(kind, nodeMap, kindEntries)})`)
 			.join(' || ');
-		const prebuiltCheck = splicedEnvelope === undefined ? prebuiltTest : `(${prebuiltTest})`;
+		const prebuiltCheck = `(${prebuiltTest})`;
 		const wrapper = withEmptyOverload(nodeMap, node.kind, `${exportKw}function ${fn}`, [
 			...forwarded.overloads.map((declared) => declaredOverload(`${exportKw}function ${fn}`, declared, `ReturnType<typeof _${fn}>`)),
 			`${exportKw}function ${fn}(...args: unknown[]) {`
 		]);
 		if (!forwardsTargetArguments(node, nodeMap)) {
+			if (optionsOnlyRoutes(node, forwarded, nodeMap)) {
+				wrapper.push(
+					`  if (typeof args[0] === 'object' && args[0] !== null && !isNodeValue(args[0])) {`,
+					`    return _${fn}(${targetEmpty} as Parameters<typeof _${fn}>[0], args[0] as never);`,
+					`  }`
+				);
+			}
 			if (!directParamOptional && targetTakesNoArgs) {
 				wrapper.push(
 					`  if (args.length === 0 || args[0] === undefined) {`,
-					`    return _${fn}(${targetEmpty} as Parameters<typeof _${fn}>[0], args[0] as never);`,
+					`    return _${fn}(${targetEmpty} as Parameters<typeof _${fn}>[0], args[1] as never);`,
 					`  }`
 				);
 			}
 			wrapper.push(
 				`  if (args[0] === undefined) {`,
 				`    return _${fn}(args[0] as unknown as Parameters<typeof _${fn}>[0], args[1] as never);`,
-				`  }`,
+				`  }`
+			);
+			wrapper.push(
 				`  const prebuilt =`,
 				`    typeof args[0] === 'object' && args[0] !== null &&`,
 				`    ${prebuiltCheck};`,
+				...(forwarded.hasOwnOptions
+					? [
+							`  if (args.slice(1).some((arg) => arg !== undefined) && typeof args[0] === 'object' && args[0] !== null && (args[0] as { $type?: unknown }).$type === (${factoryTypeDiscriminant(node.kind, nodeMap, kindEntries)})) {`,
+							`    throw new TypeError('${node.typeName}: a built node carries its own options; pass them when the node is built');`,
+							`  }`
+						]
+					: []),
 				`  return prebuilt`,
 				`    ? _${fn}(args[0] as Parameters<typeof _${fn}>[0], args[1] as never)`,
 				`    : _${fn}(${targetBuilt('args[0]')} as Parameters<typeof _${fn}>[0], args[1] as never);`,
@@ -2403,16 +2561,22 @@ function fieldCarryingFactoryText(
 			);
 		} else {
 			if (!directParamOptional && targetTakesNoArgs) {
-				wrapper.push(`  if (args.length === 0) {`, `    return _${fn}(${targetEmpty} as Parameters<typeof _${fn}>[0]);`, `  }`);
+				wrapper.push(`  if (args.length === 0 || args[0] === undefined) {`, `    return _${fn}(${targetBuilt(omittedInputArgs)} as Parameters<typeof _${fn}>[0]);`, `  }`);
 			}
 			wrapper.push(
 				`  if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {`,
 				`    return _${fn}(args[0] as Parameters<typeof _${fn}>[0]);`,
 				`  }`,
-				`  const prebuilt =`,
-				`    args.length === 1 && typeof args[0] === 'object' && args[0] !== null &&`,
+				`  const built =`,
+				`    typeof args[0] === 'object' && args[0] !== null &&`,
 				`    ${prebuiltCheck};`,
-				`  return prebuilt`,
+				`  const builtSelf =`,
+				`    typeof args[0] === 'object' && args[0] !== null &&`,
+				`    (args[0] as { $type?: unknown }).$type === (${factoryTypeDiscriminant(node.kind, nodeMap, kindEntries)});`,
+				`  if ((built || builtSelf) && typeof args[1] === 'object' && args[1] !== null && (args[1] as { $type?: unknown }).$type === undefined) {`,
+				`    throw new TypeError('${node.typeName}: a built node carries its own options; pass them when the node is built');`,
+				`  }`,
+				`  return built && args[1] === undefined`,
 				`    ? _${fn}(args[0] as Parameters<typeof _${fn}>[0])`,
 				`    : _${fn}(${targetBuilt('...args')} as Parameters<typeof _${fn}>[0]);`,
 				'}'
@@ -2807,6 +2971,20 @@ export function hasShapes(node: AssembledNode, nodeMap: NodeMap, kindEntries: re
 
 export function anyShapes(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {
 	return [...nodeMap.nodes.values()].some((node) => hasShapes(node, nodeMap, kindEntries));
+}
+
+function optionsOnlyRoutes(node: FieldCarryingNode, forwarded: ForwardedConstruction, nodeMap: NodeMap): boolean {
+	if (!forwarded.optionsOnly || forwardsTargetArguments(node, nodeMap)) return false;
+	const targetNode = nodeMap.nodes.get(forwarded.target);
+	return forwarded.targetParams !== undefined && targetNode !== undefined && targetNode.argumentOptional(nodeMap);
+}
+
+function anyOptionsOnlyRoutes(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {
+	return [...nodeMap.nodes.values()].some((node) => {
+		if (!isAuthoredCompound(node)) return false;
+		const forwarded = forwardedConstruction(node, resolveFactorySurface(node, nodeMap, kindEntries), nodeMap, kindEntries);
+		return forwarded !== null && optionsOnlyRoutes(node, forwarded, nodeMap);
+	});
 }
 
 export function groupSeatHints(
@@ -3295,12 +3473,28 @@ export function withLeadingOptions(optionsType: string, params: string): string 
 	return `options: ${listOptionsParam(optionsType)}, ${params}`;
 }
 
-export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args'): string[] {
+export interface KeyedConfigSplit {
+	readonly kind: string;
+	readonly listKey: string;
+}
+
+export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args', keyed?: KeyedConfigSplit): string[] {
+	const head = `${source}[0]`;
+	const optsFirst =
+		`  const _optsFirst = typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !('$type' in (${head} as object)) && ` +
+		`Object.keys(${head} as object).every((k) => ${JSON.stringify(options.keys)}.includes(k));`;
+	if (keyed === undefined) {
+		return [
+			optsFirst,
+			`  const options = (_optsFirst ? (${head} as unknown) : {}) as ${options.type};`,
+			`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
+		];
+	}
 	return [
-		`  const _optsFirst = typeof ${source}[0] === 'object' && ${source}[0] !== null && !Array.isArray(${source}[0]) && !('$type' in (${source}[0] as object)) && ` +
-			`Object.keys(${source}[0] as object).every((k) => ${JSON.stringify(options.keys)}.includes(k));`,
-		`  const options = (_optsFirst ? (${source}[0] as unknown) : {}) as ${options.type};`,
-		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
+		optsFirst,
+		`  const _keyed = !_optsFirst && ${source}.length === 1 && typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !isNodeValue(${head}) && ${JSON.stringify(keyed.listKey)} in (${head} as object) ? _splitOptions(${JSON.stringify(keyed.kind)}, ${head} as _LooseFieldInput) : undefined;`,
+		`  const options = (_optsFirst ? (${head} as unknown) : _keyed?.given ?? {}) as ${options.type};`,
+		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : _keyed === undefined ? ${source} : [_keyed.slots]) as unknown as ${restType};`
 	];
 }
 
@@ -3563,7 +3757,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
 		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
 		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
-		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'renderText', 'refuseJSON', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', 'hydrateStoredSlot', 'hydrateStoredSlots', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(nodeMap), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
+		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'renderText', 'refuseJSON', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', 'hydrateStoredSlot', 'hydrateStoredSlots', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(nodeMap), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
 		lines.push('');

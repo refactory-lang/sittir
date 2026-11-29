@@ -26,7 +26,7 @@ Maintainer, 2026-10-15:
   - A declarative entry and an inline call that target the same site are a diagnostic.
 - **Generated layers write the section as data,** so the staleness hash and the existence checks carry over. The section is named `edits`.
 - **Replace.** Declaratively, a bare rule or `($, member) => rule` at a path replaces the member. Inline, `replace(previous, path, rule)`.
-- **Copy.** `copy(source, path?)` returns a reference to a new hidden rule, aliased back to its source, with the copy effect and the form-of fact.
+- **Copy.** `copy(source, path?)`, or `copy(source, { path?, name? })`, returns a reference to a new hidden rule, aliased back to its source, with the copy effect and the form-of fact.
   - Naming is `alias(copy(…), $.name)`, and editing is `replace(copy(…), path, rule)`.
   - Copy takes no name and no edits.
 - **Lead** is a helper composed of general verbs. Its facts derive from the copy effects, and its refusals are the verbs' refusals.
@@ -386,7 +386,7 @@ The "parser" column says whether tree-sitter sees the edit, or only the model do
 | `variant` | `variant(name, { default?, absent? })` | `variant(name, rule, options?)` | yes where it mints, else a label | stays; gains the direct form |
 | `rule` | `rule(name, body)` | write the rule in `rules:` | yes | stays |
 | replace | a rule, or `($, member) => rule` | `replace(rule, path, rule)` | yes | stays as today's literal entry; gains the function form and the inline form |
-| `copy` | used inside a replacement | `copy(source, path?)` | yes | new; the copy primitive (§4) |
+| `copy` | used inside a replacement | `copy(source, path? \| { path?, name? })` | yes | new; the copy primitive (§4) |
 | `narrow` | `narrow(...admits)`, `narrow.except(...admits)` | through `edit()` | yes | new (§5.1) |
 | `lead` | `lead(item, field, ...admits)` at a list's `.` | — | yes | moves from the bindings record; a helper over `copy`, `narrow`, `replace` and `alias` (§5.2) |
 | `match` | the admit builder of `narrow` and `lead` | — | — | stays (§5.3) |
@@ -456,7 +456,31 @@ The generated grammar bindings use it: each derived kind rename (§2.4) is a `re
   - A `reauthored` rule declares at least one cause. One that declares none is refused, is never witness-verified, and counts toward the hand-written rule ratchet.
   - A rule with two or more causes lists each with its own witnesses, and each cause is judged on its own. A rule is witness-verified when every one of its causes is a witnessed cause.
   - The witnessed causes take witness arrays. `accepts-invalid-syntax` and `ruled-narrowing` make the same claim: upstream derives each witness form and the authored rule does not. An `accepts-invalid-syntax` witness cites the production that excludes the form. A `ruled-narrowing` witness states, in words, the maintainer ruling's constraint that excludes it, never a PR, spec or task number.
-  - A `vocabulary` entry is verified when every authored or upstream rule that reaches it is a witness-verified `reauthored` rule. The hand-written rule ratchet counts every other entry and every undeclared rule.
+  - **Known limit of a witnessed cause.** Witnesses prove the cause: each form they cite is one upstream derives and the rule does not, or the reverse. They do not prove the body changes nothing else. A rule reauthored for one witnessed cause verifies as clean even when its body, or an `edits:` entry applied to the redefinition, also makes an unrelated change, such as narrowing another slot no witness covers. Only the regrouping proof checks that nothing else changed, and it judges `alias-shape` alone. A reviewer checks a witnessed reauthoring's diff against upstream's rule for changes its cause does not explain.
+  - `vocabulary({ serves: rule }, body)` declares a helper that serves a witnessed reauthoring. It is verified on its own when two things hold:
+    - the rule `serves` names is `reauthored` with witnessed causes only, each judged clean (otherwise `vocabulary-serves-unwitnessed`);
+    - the helper's body references that rule, or another helper that serves it (otherwise `vocabulary-serves-unrelated`). The link runs from the helper to the served rule only. It passes through minted rules and copies by their own bodies' references: a copy does not stand for its source, since its body may no longer reach what its source reaches.
+
+    Rust's `block` is reauthored with `accepts-invalid-syntax` to drop the label rustc rejects on a body. `label_block_expression` serves it: the labelled block the reauthoring moves out of `block`. `_block_or_label_block_expression` serves it too, admitting both where an expression ends with a block.
+  - An `alias-shape` reauthoring may be proved a regrouping: its language is upstream's, regrouped into helpers. The proof both justifies the cause and verifies the rule.
+    - **Justified.** A rule no `PROVOKING_CODES` code provokes is justified by a passing proof. A failing proof leaves `rule-reauthored-without-cause`, and its message says the proof failed. A provoked rule is justified by its codes as before. It raises nothing either way.
+    - **Verified.** A passing proof verifies the rule. A failing one leaves it counted by the hand-written rule ratchet.
+    - **What is compared.** The rule's final body, its `edits:` applied, against the enriched upstream body of the same rule. The enriched upstream is one snapshot, taken with no edits and before the first layer's token redefinitions apply, so a redefined token is compared with upstream's own. `copy.base` reads the same snapshot.
+    - **Expansion.** The authored side is expanded through the hidden rules it references.
+      - A helper, a copy or a mint is expanded by its final body, a copy's own edits included. A variant an edit placed is expanded by its body.
+      - A hidden rule upstream also has is expanded by its upstream body, on both sides: its own changes are its own declaration's to justify.
+      - A visible helper is not expanded. It shows its arms as a kind of its own, so it stays a symbol and fails the match.
+
+      Both sides are then flattened through nested choices and nested seqs. So arms a narrowing on a copy splits between helpers, and the items of a sequence a helper holds, read as upstream's.
+    - **What may differ.** Labels nobody wrote by hand. An alias, field or variant an edit placed carries the edit's site, the owner kind and path stamped where the edit resolves, whether the entry gives the label directly or a replacing function returns it; a field enrich derived is marked as enrich's. Both stamps record the label they placed, and either reads as its content only while the node still carries that label. A node built by spreading a stamped one under another name keeps the stamp but not the label, so it reads as written by hand. A copy's name reads as its source's. So an alias edit on an arm that moved into a copy reads as the arm it wraps.
+    - **What must match.** Everything else, arm for arm, as a set in any order:
+      - aliases and fields written by hand in a redefinition or a helper, since they name kinds and slots, public surface no witness covers;
+      - precedence wrappers, token and immediate-token wrappers, strings, patterns and symbols. A `prec` dropped or moved in the regrouping fails.
+
+      Whether the regrouping adds conflicts is the conflict-resolution gate's question, not this one's.
+    - **Known limit.** An edit that replaces an alias or field upstream already has fails the proof, since the upstream side keeps the old label. The failure is conservative: the rule counts.
+    - **Shape, not parse.** The proof compares shapes, not parses. A hidden helper adds a reduction, and a mint can move where a precedence is compared, so a body with upstream's shape can still parse differently. A passing proof is not a parse guarantee; parse neutrality comes from the corpus and the validation rows.
+  - A `vocabulary` entry without `serves` is verified when every authored or upstream rule that reaches it is a witness-verified `reauthored` rule or a verified helper. The hand-written rule ratchet counts every other entry and every undeclared rule.
   - They are layer-1 only, since a generated layer has no `rules:`.
 - **`role(symbol, 'indent' | 'dedent' | 'newline')`,** in the `externals` callback, is unchanged. The pass calls that callback, so it records the roles in the layer record.
 - **`preference(arm)`,** in `options:`, is unchanged. `options:` stays its own key:
@@ -488,18 +512,22 @@ A key outside this table is refused. The layer pass records `config-key-unknown`
 
 ## 4. The copy primitive
 
-### 4.1 `copy(source, path?)`
+### 4.1 `copy(source, path? | { path?, name? })`
 
 A copy is a rule made from a source rule for one context. Every rule a verb makes from another one is a copy: the copies that paths entering rules make, `copy()` itself, `narrow`'s copies, and the lead's forms.
 
 - **Arguments.**
   - `source` names a rule: `'name'` or `$.name`.
   - `path` selects the part copied. It is omitted, or `.`, for the whole rule; `'2'` copies the third member, one arm of a choice. A part is reached by index and field segments only.
+  - `name` gives the copy its own name, in place of the name from its context. It is passed with `path` as an options object: `copy('_pattern', { name: '_pattern_no_top_alt' })`.
 - **Context.** The kind whose `edits` entry or `rules:` callback makes the copy. A helper sets its own: the lead copies in the context of its field or its item (§5.2).
-- **Body.** The source's body, or the selected part.
+- **Body.** The source's body, or the selected part. `copy()` reads the layered body, a `rules:` redefinition included.
+- **`copy.base(source, path? | { path?, name? })`** reads the source's base body instead: the enriched upstream rule as upstream gave it, with no layer's edits and before any `rules:` redefinition, the first layer's token redefinitions included. In a layer above the first it is still upstream's, not the layer below's. Its naming, reference and options are `copy`'s. It lets a rule's redefinition seed a copy from the body it replaces. A source with no upstream rule has no base, and `copy.base` of it is `edit-entry-invalid`.
+- **Edits stay with the rule they name.** A rule's `edits:` entries apply to its body after any `rules:` redefinition, as they always have, so they address the redefinition's paths. They don't travel into a copy. An edit for an arm that a copy holds is written on the copy, `edit(copy.base('_pattern', …), { '-1': … })`, with the base body's paths.
 - **Name.** A copy is always hidden.
   - A whole copy is `_<source>_<context>`, with the source's and the context's own leading underscores dropped. So `_declaration_statement` copied in `impl_item_body` gives `_declaration_statement_impl_item_body`, as split clones and lead mints are named today, and `formal_parameters` copied in `_get_accessor_signature` gives `_formal_parameters_get_accessor_signature`.
   - A part copy puts the part's segments between the two: `_<source>_<part>_<context>`, so arm 2 of `_declaration` in `impl_item_body` gives `_declaration_2_impl_item_body`.
+  - A copy given a `name` takes that name instead. A `rules:` entry whose callback returns a copy named for the entry is that copy: the entry holds the copy's body itself, with no rule between it and its source, and a copy of a supertype's member joins the supertype's list under that name. Rust's reference has one PatternNoTopAlt for function parameters, `let` and closure parameters. `_pattern_no_top_alt: () => edit(copy('_pattern', { name: '_pattern_no_top_alt' }), { '.': narrow.except(match('or_pattern')) })` is that one rule, where a name taken from its context would have made `_pattern_pattern_no_top_alt` and a second rule passing through to it.
   - A name that some other rule already has is `rule-name-taken`.
 - **The reference.** `copy()` returns `alias($._<copy>, $.<source>)` when the source is visible, so the tree shows the source's kind. A copy of a hidden rule returns `$._<copy>`.
 - **Naming.** `alias(copy(…), $.name)` shows the copy as `name`. The alias replaces the alias back to the source, and the alias effect records `(source, name)`.
@@ -571,13 +599,32 @@ The two forms differ in what they may change:
 
 Copies are named as `copy` names them (§4.1). Their effects give as origin the narrow, or the helper entry that applied it.
 
+**Through a supertype.** Both forms narrow a supertype the site references by placing its narrowed body at the site, inside any precedence around the reference, as tree-sitter's `inline` would at that one site. The supertype is not changed and nothing is copied: narrowing it in place would change its subtypes at every site, and copying it would mint a supertype per context.
+- This holds for every supertype, whatever its name, since tree-sitter hides them all, unless an admit names the supertype itself.
+- A supertype kept whole stays a reference; one excluded whole goes.
+- Inside it, a nested supertype, or a hidden rule partly admitted, is placed the same way, its arms joining the one choice.
+- **A placed body holds only** choices, blanks, strings, symbols of rules that are not `inline`, and aliases of a string or of such a symbol. Anything else is refused (below). A symbol of a rule that is not `inline` keeps that rule's own production.
+- **A placed string** keeps its effect only where no token can tie it. A string outranks a pattern by implicit precedence, unless the pattern sits under two or more `token.immediate` wrappers, each of which raises it by one. Two different strings never match the same text, and identical strings are one token, unless a `token(…)` or `token.immediate(…)` wraps the same string. Where none of these exists, a string's place in token order decides nothing.
+- **A placed alias** of a symbol or string X applies to one position of one production. It still counts toward the default alias tree-sitter gives X when X never appears unaliased: the alias it appears under most often, which names X in recovered trees. So it keeps its effect only where X appears unaliased, or every alias of X is the placed one, counting the rules reachable from the start rule or the extras, outside tokens; an `inline` X has no default alias. An alias is its name together with whether it is named, and an occurrence of X takes the nearest alias around it, through any field or precedence between them, since tree-sitter carries the alias down to the step. A repetition stops it: tree-sitter makes a repetition a production of its own, which an alias around it names, so X inside counts as unaliased unless an alias inside the repetition wraps it.
+- **When they are judged.** Both conditions are facts of the rules tree-sitter receives, which later layers and passes can still change, so they are judged once on the evaluated grammar. The evaluated grammar holds no token precedence, so the string condition ignores a token's explicit precedence: a token with a nonzero one beats or loses to the string whatever the token order, so ignoring it only refuses more. The narrow stamps each placed string and alias with the entry that placed it and the supertype (`placement` in the node's metadata, which reaches `grammar.json`). The compiler raises a failed condition as `narrow-invalid` on that entry, and the placement stays in the rules.
+
+What placement keeps and what it changes:
+- **The named tree is unchanged** for every admitted text: a supertype shows no node, and the placed body holds the same kinds and aliases.
+- **The parser's decisions can change.** The site no longer reduces through the supertype, so the parser can meet, in one state, choices that upstream met in separate states. Tree-sitter reports such a choice as a new conflict when no precedence ranks its sides; when the site sits inside its owner's own precedence, that precedence can decide the choice with no report.
+- **Queries naming the supertype don't match at the site.** `(expr)` or `(expr/a)` finds no `expr` there, and the site's field is typed by the admitted kinds rather than by the supertype.
+
+**The consumer's probe.** A grammar that narrows through a supertype proves the parser's new decisions with a probe table: texts parsed by both the grammar and its upstream, with the trees compared. It covers each new conflict its placements cause, and each placed site inside its owner's precedence, whether or not a conflict is reported. Only the witnesses of the site's cause may parse differently from upstream.
+
 **Refusals.** Each is `narrow-invalid`, naming the site and the reason:
 - an admit names a kind twice;
 - the narrowing leaves the site, or a field it reaches into, no arm;
 - a `within` names no position in its kind, several positions, or one under a repeat;
 - an admitted kind sits where the narrowing cannot divide it;
 - a kind admitted `within` has no rule;
-- a visible kind narrowed in place sits at several positions of the site.
+- a visible kind narrowed in place sits at several positions of the site;
+- through a supertype: a kind admitted `within`, since that would copy it; a rule that holds itself; or a body that would be placed holding anything other than what a placed body may hold, since nothing else is shown to keep its effect: a precedence would move into the site's production and be compared with precedences upstream never compares with it, a field would override the site's, a pattern or token would change its place in token order, which breaks lexical ties for every site, and an `inline` rule's body would be copied into the site's production with whatever it holds; and, judged on the evaluated grammar, a placed string a token can tie, or a placed alias that can move a default alias.
+
+A refusal raised through a supertype names the supertype.
 
 A narrowing that changes, in place, a rule that an earlier narrowing reached, or changes one rule two ways, is `edit-site-conflict`.
 

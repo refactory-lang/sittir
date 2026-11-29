@@ -83,7 +83,7 @@ for (const grammar of GRAMMARS) {
 				expect(rt.fail, `read-render-parse regressions (ceiling ${ceiling.readRenderParse})`).toBeLessThanOrEqual(
 					ceiling.readRenderParse
 				);
-			}, 30_000);
+			});
 
 			it('factory render-parse — factory → render → parse matches', async () => {
 				const frt = await validateFactoryStorage(grammar);
@@ -92,7 +92,7 @@ for (const grammar of GRAMMARS) {
 					frt.fail,
 					`factory-storage regressions (ceiling ${ceiling.factoryStorage})`
 				).toBeLessThanOrEqual(ceiling.factoryStorage);
-			}, 30_000);
+			});
 		});
 	});
 }

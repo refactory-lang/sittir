@@ -1,9 +1,9 @@
 import { defineConfig } from 'vitest/config';
-import { engineGuard } from '../../vitest.engine-guard.config.ts';
+import { sharedTest } from '../../vitest.base.config.ts';
 
 export default defineConfig({
 	test: {
-		...engineGuard,
+		...sharedTest,
 		include: ['tests/**/*.test.ts'],
 		exclude: ['**/node_modules/**', '**/dist/**']
 	}

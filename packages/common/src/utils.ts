@@ -845,15 +845,19 @@ export function preferredFacet<V>(token: V, facet: string, preference: string | 
 	return faceted.$with[facet]!(preference);
 }
 
-export function configFieldOr(input: unknown, key: string, orElse: () => unknown, own: unknown): unknown {
-	return input !== null &&
+export function isWrapperConfig(input: unknown, key: string, own: unknown): input is Record<string, unknown> {
+	return (
+		input !== null &&
 		typeof input === 'object' &&
 		!Array.isArray(input) &&
 		!isNodeValue(input) &&
 		(!('$type' in input) || input.$type === own) &&
 		(key in input || Object.keys(input).length === 0)
-		? (input as Record<string, unknown>)[key]
-		: orElse();
+	);
+}
+
+export function configFieldOr(input: unknown, key: string, orElse: () => unknown, own: unknown): unknown {
+	return isWrapperConfig(input, key, own) ? input[key] : orElse();
 }
 
 /** Whether a read produced `v`, or rebuilt it from a node a read produced. */

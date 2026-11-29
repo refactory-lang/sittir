@@ -631,7 +631,7 @@ The structure row a kind's own builder and coercer are held to: a separated list
 
 ### `packages/codegen/src/emitters/factories.ts::admitStatement`
 
-The generated line that hands a call's input to the current engine handle: `currentHandle()?.admit(<the kind's id>, <args>);`, or nothing when the kind's row has neither `config` nor `lists`. The raw builder emits it first, over `[config]` for a config-first kind and over its rest arguments (`children`, or `args` after a leading options argument) for a spread kind; a separated list's builder over `elements`. The loose coercer of the same kind emits it over `[input]` or its rest `input`. Each of these functions knows its own kind and exactly what it reads, which a proxy over the builder table does not: a form or variant builder returns the same kind but takes keys of its own, and would be refused against the kind's row. A variant builder builds through the kind's own raw builder, so what it passes on is checked there, against the kind's config. A refine form is the exception: it writes a node of the parent kind with its own narrowed config, so it emits its own call over `[config]`, with `declared` set to the slots it does not narrow, since the parent's row would refuse its valid keys (`emitRefineFormFactory`).
+The generated line that hands a call's input to the current engine handle: `currentHandle()?.admit?.(<the kind's id>, <args>);`, which evaluates no argument when the engine has no `admit`, or nothing when the kind's row has neither `config` nor `lists`. The raw builder emits it first, over `[config]` for a config-first kind and over its rest arguments (`children`, or `args` after a leading options argument) for a spread kind; a separated list's builder over `elements`. The loose coercer of the same kind emits it over `[input]` or its rest `input`. A single-slot kind that unwraps its config (`direct` and `forwarded` shapes) emits it too, guarded by `isWrapperConfig`, so the row's `config` (its slot keys) bounds a config written under a parent's slot before the slot is read; its raw builder takes a value, not a config, and emits none. Each of these functions knows its own kind and exactly what it reads, which a proxy over the builder table does not: a form or variant builder returns the same kind but takes keys of its own, and would be refused against the kind's row. A variant builder builds through the kind's own raw builder, so what it passes on is checked there, against the kind's config. A refine form is the exception: it writes a node of the parent kind with its own narrowed config, so it emits its own call over `[config]`, with `declared` set to the slots it does not narrow, since the parent's row would refuse its valid keys (`emitRefineFormFactory`).
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
@@ -1103,7 +1103,7 @@ A parameter list with the options parameter put first, typed `ListOptions<option
 
 ### `packages/codegen/src/emitters/factories.ts::leadingOptionsSplit`
 
-The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list.
+The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list. The coercer also passes `keyed` (`KeyedConfigSplit`: the kind and its list key): when the sole argument is a keyed config, the kind's option keys are lifted out of it with `_splitOptions` and become the options, as a nested config's are, so a keyed config passed directly honours its option keys.
 
 ### `packages/codegen/src/emitters/shared.ts::pruneUnusedImports`
 
@@ -4612,6 +4612,10 @@ slot, the escaped suffix; `"{}"` when the slot has no flanks.
 ### `packages/codegen/src/emitters/shared.ts::registeredSlots`
 
 The slots of a node that take their value from the options argument instead of the config: the node's slots minus its `configSlots`. The options argument trails a direct value or a config and leads spread children (`leadingOptionsOf`). It inherits the model's inert-registration rule, so a compound whose every slot is registered keeps them all as config slots and has no registered slots here. Every consumer that asks whether a slot is registered (the factory surface, `from()`, the test emitter, `leadingOptionsOf` and the exported `FactorySlotMeta.registered`) reads it from this one function, never from the raw `registeredOption` stamp. A node with no `configSlots` falls back to the stamp.
+
+### `packages/codegen/src/emitters/shared.ts::optionKeysOf`
+
+The property names of a node's registered slots: the keys its options argument takes. It is the one derivation of that fact. The structure row's `options` (`compoundStructureRow`), the coercer's stamped `_optionKeys` table and the `OmitEach` omission of the config type (`omitRegistered`) all read it. The row and the table are two placements of one fact, because a loose coercer runs without an engine handle and cannot read the engine's structure table, and a lexed kind with options has no structure row. A guard test pins every row's `options` equal to its coercer's `_optionKeys` entry in all five grammars.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyFactoryShape`
 
@@ -14629,6 +14633,10 @@ The context a factory dispatch runs in.
 
 Whether a node's factory forwards its arguments to its target.
 
+### `packages/codegen/src/emitters/shared.ts::forwardedOptionsTarget`
+
+The target a forwarding builder takes its options from: the immediate target of a kind whose factory forwards its arguments, when the target has registered slots and is neither a list nor a spread kind. The strict surface and the loose coercer both read it, so the options a forwarder admits are the target's options, passed on as received.
+
 ### `packages/codegen/src/emitters/shared.ts::FromDispatchContext`
 
 The context a from-dispatch runs in.
@@ -15541,6 +15549,10 @@ The imports a file needs for spelled reads: `spelledMember` when any slot of the
 
 The type text of a spelled slot: its members as a union of string literals, or undefined when the slot has no spelled read.
 
+### `packages/codegen/src/emitters/shared.ts::appendParam`
+
+Joins a parameter, argument or row entry after an existing list. When the list is empty the entry stands alone, so a zero-argument target that gains options emits `options?: …` rather than a leading comma.
+
 ### `packages/codegen/src/typecheck.ts::TypeCheckDiagnostic`
 
 One error from type-checker output: the file, position, code and message from its first line, and the indented lines that follow it.
@@ -15664,6 +15676,10 @@ Whether a slot's setter takes no `undefined`: every arm that holds the slot requ
 ### `packages/codegen/src/emitters/factories.ts::armClearsOfNode`
 
 For each slot of a kind that is a required choice of arms, the names of the slots its setter clears (`armCrossingClears`), omitting a slot that clears none. The node's `$clears` hint is printed from it, so the type a setter returns reads each cleared slot as `undefined` instead of the refinement an earlier setter in the chain gave it. Empty for a kind without arms and for a list.
+
+### `packages/codegen/src/emitters/factories.ts::KeyedConfigSplit`
+
+What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, is split by `_splitOptions` for the kind: its option keys become the call's options, and its slots become the one rest argument. Without it the split reads only a leading options bag.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

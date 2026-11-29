@@ -938,11 +938,11 @@ Runs a patch application with the given sites as the active ones (`WireContext.a
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireCopyRequest`
 
-A copy to make or reuse: its source, the part copied (`.` for the whole rule), and whether a path or a `copy()` call asks for it. `from` names the copy a path reached, when the reference it entered already stands for one; the request then edits that copy.
+A copy to make or reuse: its source, the part copied (`.` for the whole rule), and whether a path or a `copy()` call asks for it. `from` names the copy a path reached, when the reference it entered already stands for one; the request then edits that copy. `base` asks for the source's base body (`copy.base`, `copySourceBody`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireCopy`
 
-The context's copy of a source part, made or reused, with `edit` applied to its body; returns the copy's name. The context is the rule kind being evaluated, and the name is `verbs/copy.ts::copyNameOf`'s. A copy is made only during a layer pass; elsewhere it is `edit-entry-invalid`. Its body is the source's (a deposit before the base's), or the selected part (`copyPartOf`). The body is a deposit, so the layer gains it as a rule, and the copy effect is recorded once, with the path or `copy()` origin that makes it inherit its source's options. One copy per source, part and context: a request from another entry edits the same body. A request `from` a copy the path reached edits that copy under its own name. A reached copy is always the current kind's own, because a copy starts from its source's deposit or base body and a kind's edited body is never a deposit, so no walked body holds another kind's copy; one that is not is refused as `edit-entry-invalid` (`refuseForeignCopy`). A name the grammar already has, or a second source for one name, is `rule-name-taken` (`refuseCopyName`), and a source the grammar lacks is `edit-site-missing`; a refused copy returns `undefined`. The edit runs inside the copy (`insideCopy`). A new copy is registered before its edit runs, so a reference to it inside its own body finds no deposit and is not entered. Within one edits entry a copy is edited once: a later reach of the same copy returns its name without editing it, so the entry only re-points or re-shows that reference (`WireEntryScope`). When an edit throws, the registration is undone by whichever caller catches the throw (`wireAtomic`).
+The context's copy of a source part, made or reused, with `edit` applied to its body; returns the copy's name. The context is the rule kind being evaluated, and the name is `verbs/copy.ts::copyNameOf`'s. A copy is made only during a layer pass; elsewhere it is `edit-entry-invalid`. Its body is the source's (a deposit before the base's), or the selected part (`copyPartOf`). The body is a deposit, so the layer gains it as a rule, and the copy effect is recorded once, with the path or `copy()` origin that makes it inherit its source's options. One copy per source, part and context: a request from another entry edits the same body. A request `from` a copy the path reached edits that copy under its own name. A reached copy is always the current kind's own, because a copy starts from its source's deposit or base body and a kind's edited body is never a deposit, so no walked body holds another kind's copy; one that is not is refused as `edit-entry-invalid` (`refuseForeignCopy`). A name the grammar already has, or a second source for one name, is `rule-name-taken` (`refuseCopyName`), and a source the grammar lacks is `edit-site-missing`; a refused copy returns `undefined`. The edit runs inside the copy (`insideCopy`). A new copy is registered before its edit runs, so a reference to it inside its own body finds no deposit and is not entered. Within one edits entry a copy is edited once: a later reach of the same copy, once it asks for the same source, part and mode (`sameCopy`, so `copy` and `copy.base` of one source collide inside one replacing function as across entries), returns its name without editing it, so the entry only re-points or re-shows that reference (`WireEntryScope`). When an edit throws, the registration is undone by whichever caller catches the throw (`wireAtomic`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireCopyBody`
 
@@ -990,7 +990,7 @@ A source rule's body as the layer leaves it: a lift's body as an edit in place l
 
 ### `packages/codegen/src/dsl/wire/wire.ts::sameCopy`
 
-Whether a request reuses the copy a name already holds. A request for another source or part under the same name is refused (`refuseCopyName`).
+Whether a request reuses the copy a name already holds. A request for another source, part or body (a `copy.base` request against a layered copy, or the reverse) under the same name is refused (`refuseCopyName`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::refuseCopyName`
 
@@ -1002,7 +1002,7 @@ The `edit-entry-invalid` refusal of a path that reached a copy another kind made
 
 ### `packages/codegen/src/dsl/wire/wire.ts::freshCopyBody`
 
-The body a new copy starts from, or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`, and a source with no body is `edit-site-missing`.
+The body a new copy starts from (`copySourceBody`), or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`; a `copy.base` source with no upstream rule is `edit-entry-invalid`, and so is a `copy.base` whose copied body reaches an evicted upstream rule (`reachedUpstreamMints`, the rule in `details.name`). A base copy selects its part from the upstream body in upstream's names, walks it there (`reachedUpstreamMints`), and only then takes the names now (`underCurrentNames`). The walk reads only the upstream bodies, never the layer's rules, so judging a copy evaluates nothing: it follows the rules enrich minted upstream (`WireContext::upstreamMints`) through their upstream bodies and stops at any rule upstream declares, which the copy shares as the grammar has it. The mints a base copy reaches are recorded (`WireContext::baseCopyMints`) and judged once the layer's rules settle (`refuseChangedBaseCopyMints`). Any other source with no body is `edit-site-missing`.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::copyPartOf`
 
@@ -1569,7 +1569,7 @@ The layer pass's handle (`WireLayer`), where wire's refusals and the lead entrie
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireLayer`
 
-What a layer pass hands wire: the layer's name and depth (1 for the authored layer, one more for each layer above it), the diagnostics list wire's refusals join, and the `narrow`, lead and rename entries wire queues for the whole-grammar phase, each in the order it evaluates them.
+What a layer pass hands wire: the layer's name and depth (1 for the authored layer, one more for each layer above it), the diagnostics list wire's refusals join, the `narrow`, lead and rename entries wire queues for the whole-grammar phase, each in the order it evaluates them, and the enriched upstream (`enrichedUpstream`) that `copy.base` reads.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::recordRefusal`
 
@@ -2268,3 +2268,55 @@ The refusal's extra details.
 ### `packages/codegen/src/dsl/wire/wire.ts::WireNotice::message`
 
 The message the refusal carries.
+
+### `packages/codegen/src/dsl/wire/wire.ts::copySourceBody`
+
+The body a copy request starts from: for `copy.base`, the body of the upstream rule that bears the source's name now (`upstreamBodyNamed`), with no layer's edits and before any redefinition, under the names now (`underCurrentNames`); otherwise the layered body (`sourceBodyOf`). Undefined when the source has none, which `freshCopyBody` refuses: `edit-entry-invalid` for a base copy, `edit-site-missing` for a layered one.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireLayer::enrichedUpstream`
+
+The enriched upstream (`layer.ts::enrichedUpstreamOf`) as wire reads it (`EnrichedUpstream`): the snapshot in upstream's names, with each rule's name now. Wire reads it into `upstreamRuleBodies`, `upstreamMints` and `upstreamNames`; without it, those are the base's, every rule under its own name.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::upstreamRuleBodies`
+
+The rule bodies of the enriched upstream, keyed and referenced in upstream's names, read-only: what `copy.base` copies (`copySourceBody`), under the names now (`WireContext::upstreamNames`). They differ from `baseRuleBodies` where the first layer redefines a token, which its base carries already, and in every layer above the first, whose base is the layer below.
+
+### `packages/codegen/src/dsl/wire/wire.ts::EnrichedUpstream`
+
+The enriched upstream as `copy.base` reads it: its rule bodies (`ruleBodies`) and the names enrich minted in it (`mints`, `enrich.ts::getEnrichMints`), both as the snapshot has them, in upstream's names, and `names`, which gives each upstream rule the name it bears now. An upstream rule a later rename took the name of is evicted, absent from `names`: the grammar no longer has it under any name. A layer pass builds it from its snapshot (`layer.ts::renamedUpstream`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::upstreamMints`
+
+The names enrich minted in the enriched upstream, in upstream's names (`EnrichedUpstream::mints`), read-only. A `copy.base` body's walk follows them and records the ones it reaches (`freshCopyBody`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::baseCopyMints`
+
+The upstream mints each base copy made in this layer reaches (`BaseCopyMints`), keyed by the copy's name. `freshCopyBody` fills it; `refuseChangedBaseCopyMints` reads it once the layer's rules settle. It is undone with `copies` when an entry is refused, so a withdrawn copy leaves no record.
+
+### `packages/codegen/src/dsl/wire/wire.ts::BaseCopyMints`
+
+What a base copy's mint check needs once the layer settles: the kind that made the copy (`owner`, the refusal's `ownerKind`), the copied rule (`source`), and the upstream mints its body reaches (`mints`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::refuseChangedBaseCopyMints`
+
+Judges each base copy's recorded mints (`WireContext::baseCopyMints`) against the layer's settled rules. A mint the rules no longer hold under its name now, or hold with another body than its upstream body under the names now (`underCurrentNames`, compared by `rule-patterns.ts::rulesEqual`, which ignores ids and metadata but not pattern flags), is `edit-entry-invalid` on the kind that made the copy, the mint's name now in `details.mint`: the copy would reference a rule that is not the one upstream's body reached. The layer pass calls it after every rule, deposit, narrow and lead has settled and before the layer's own renames (`layer.ts::evaluatedLayer`), so an edit to a mint lands whatever order the rules evaluate in, and judging a copy never evaluates a rule early.
+
+### `packages/codegen/src/dsl/wire/wire.ts::reachedUpstreamMints`
+
+The upstream mints a copied body reaches, in upstream's names, or the first evicted upstream rule it reaches (absent from `WireContext::upstreamNames`). It walks the body as the snapshot has it, so every reference names the upstream rule it meant whatever a later rename did, and it follows references through the mints' upstream bodies only (`WireContext::upstreamRuleBodies`), stopping at any other name: it reads no layer rule and evaluates nothing.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::upstreamNames`
+
+Each enriched upstream rule's name now (`EnrichedUpstream::names`), read-only; outside a layer pass every rule keeps its own name. A `copy.base` source is looked up by its name now (`upstreamBodyNamed`), its body is walked in upstream's names, and the copied body takes the names now (`underCurrentNames`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::upstreamBodyNamed`
+
+The upstream body of the rule that bears a name now (`WireContext::upstreamNames`), in upstream's names, or undefined when no upstream rule bears it. The renames keep names now distinct, so at most one rule bears a name.
+
+### `packages/codegen/src/dsl/wire/wire.ts::underCurrentNames`
+
+An upstream body with each kind reference under the name its upstream rule bears now (`WireContext::upstreamNames`, through `verbs/effects.ts::renameRefs`, which leaves field names alone). A reference to a name no upstream rule bore keeps it.
+
+### `packages/codegen/src/dsl/wire/wire.ts::unrenamed`
+
+Every rule under its own name: the `WireContext::upstreamNames` of a wire outside a layer pass, or of a layer that inherits no renames.

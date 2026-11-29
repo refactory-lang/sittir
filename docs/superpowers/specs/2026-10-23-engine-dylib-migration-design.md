@@ -108,18 +108,18 @@ A parsed node's coordinate reaches its tree through the tree's holder, never by 
 - In object storage, a long-lived built node keeps its source trees in memory.
 
 - **Object storage.** A coordinate holds its `Tree` object, its descendant index and its span, and it crosses the boundary that way. `$treeHandle` packs no tree id. The generated wrappers' per-kind `[TREE]` stamp holds the `Tree` object instead of a token.
-- **Arena storage.** A link record stays 8 words and names a node, not a tree. There's no held-tree table. The JavaScript-side `BuiltArena` map of tree tokens goes.
+- **Arena storage.** A link record stays 8 words and names a node, not a tree. There's no held-tree table. The JavaScript-side `Arena` map of tree tokens goes.
 - **The hold.**
-  - *Today:* a read object holds its tree through a token (`holdTree`), while its coordinate names the tree by id. Dropping the token (`detachCoordinates`) leaves a bare handle, which the render refuses until the tree is held again.
+  - *Today:* a parsed object holds its tree through a token (`holdTree`), while its coordinate names the tree by id. Dropping the token (`detachCoordinates`) leaves a bare handle, which the render refuses until the tree is held again.
   - *After the migration, object storage:* a copy of a node copies its coordinates, and so holds their trees.
-  - *After the migration, arena storage:* a copy of a read handle is another uncounted borrow. A built node that takes a parsed node links it. Cross-node reuse is one node-level mechanism for parsed and built nodes alike, and it belongs to the node work (arena spec, Decided).
+  - *After the migration, arena storage:* a copy of a parsed handle is another uncounted borrow. A built node that takes a parsed node links it. Cross-node reuse is one node-level mechanism for parsed and built nodes alike, and it belongs to the node work (arena spec, Decided).
   - *An edit:* an edit that rebuilds a node drops that node's own hold, since its content is now built and renders from its options. Its untouched parsed descendants keep theirs. Materializing a coordinate keeps the hold, because the node still renders from its tree's source. In arena storage, its content is the tree's own records.
-  - What goes: the tokens, `holdTree`, `holdReadTree`, `carryReadTree`, `detachCoordinates`, and the validators' detach-then-hold pairs. No handle exists without its holder.
+  - What goes: the tokens, `holdTree`, `holdParsedTree`, `carryParsedTree`, `detachCoordinates`, and the validators' detach-then-hold pairs. No handle exists without its holder.
 - **Identity.** In object storage, the tree's id stays its identity (`TreeClaim`), never the way to reach it.
 - **Built slots.** A built node's slot that takes a parsed node holds that node's coordinate, tree included.
   - A built node made from the nodes of two trees holds both, and each coordinate slices its own tree's source. It renders with no tree layer of options (render options spec, Precedence).
   - One made from one tree's nodes renders over that tree's layer, found from its coordinates.
-- **The render takes no tree.** The public `render(node, options)` already takes none. Natively, `render`, `render_to_file`, `render_record` and `render_built` lose their tree-id argument. The options layer comes from the node's coordinates, and the sources come from the trees the node reaches, not from every live tree.
+- **The render takes no tree.** The public `render(node, options)` already takes none. Natively, `render`, `render_to_file`, `render_record` and `render_arena` lose their tree-id argument. The options layer comes from the node's coordinates, and the sources come from the trees the node reaches, not from every live tree.
 
 ## Packaging
 

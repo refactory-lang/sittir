@@ -55,11 +55,12 @@ interface FakeSession {
 	readonly read: (label: string, count?: number) => Promise<number[]>;
 }
 
-async function fakeSession(dir: string, work = ['sleep 60', 'sleep 60']): Promise<FakeSession> {
+async function fakeSession(dir: string, work = ['sleep 60', 'sleep 60'], forkWindowSeconds = 0): Promise<FakeSession> {
 	const shell = join(dir, 'claude');
 	copyFileSync('/bin/bash', shell);
 	execFileSync('codesign', ['-s', '-', '-f', shell], { stdio: 'ignore' });
-	const session = spawn(shell, ['-c', `${work.map((command) => `${command} & echo "work $!";`).join(' ')} wait`], {
+	const started = (command: string) => (forkWindowSeconds === 0 ? command : `( sleep ${forkWindowSeconds}; exec ${command} )`);
+	const session = spawn(shell, ['-c', `${work.map((command) => `${started(command)} & echo "work $!";`).join(' ')} wait`], {
 		stdio: ['ignore', 'pipe', 'ignore'],
 		detached: true
 	});
@@ -70,7 +71,12 @@ async function fakeSession(dir: string, work = ['sleep 60', 'sleep 60']): Promis
 		session.kill('SIGKILL');
 	});
 	const read = pidLines(session.stdout!);
-	return { root: session.pid!, work: await read('work', work.length), session, read };
+	const pids = await read('work', work.length);
+	await eventually(() => {
+		const taken = new Set(peerWork(processTable(), undefined).map((row) => row.pid));
+		return pids.every((pid) => taken.has(pid));
+	});
+	return { root: session.pid!, work: pids, session, read };
 }
 
 function holderProcess(root: number, state: string, env: NodeJS.ProcessEnv = process.env): Promise<ChildProcess> {
@@ -231,7 +237,7 @@ it.runIf(darwin)('gives back what it held when its process is killed outright', 
 	holder.kill('SIGKILL');
 	await eventually(() => !existsSync(state));
 	expect(work.map(throttled)).toEqual([false, false]);
-}, 20_000);
+});
 
 it.runIf(darwin)('waits for another hold to end before it holds anything', async () => {
 	const dir = scratch();
@@ -258,7 +264,7 @@ it.runIf(darwin)('waits for another hold to end before it holds anything', async
 	expect(work.map(throttled)).toEqual([true, true]);
 	hold.release();
 	expect(work.map(throttled)).toEqual([false, false]);
-}, 20_000);
+});
 
 it.runIf(darwin)('gives back what a hold whose owner died left held before it holds anything', async () => {
 	const dir = scratch();
@@ -276,7 +282,7 @@ it.runIf(darwin)('gives back what a hold whose owner died left held before it ho
 	const hold = await holdPeers({ within: elsewhere, state, intervalMs: 200 });
 	expect(work.map(throttled)).toEqual([false, false]);
 	hold.release();
-}, 20_000);
+});
 
 it('leaves nothing held that a held process starts while it is being given back', () => {
 	const processes = new Map<number, { ppid: number; started: string; background: boolean }>([
@@ -318,7 +324,7 @@ it.runIf(darwin)('neither holds nor gives back a process already in the backgrou
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([true, true]);
 	expect(hold.release().held).toBe(1);
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([false, true]);
-}, 20_000);
+});
 
 it.runIf(darwin)('leaves a process already in the background class there when a held process runs it and the holder is killed outright', async () => {
 	const dir = scratch();
@@ -333,7 +339,7 @@ it.runIf(darwin)('leaves a process already in the background class there when a 
 	holder.kill('SIGKILL');
 	await eventually(() => !existsSync(state));
 	expect([throttled(shell!), throttled(deliberate!)]).toEqual([false, true]);
-}, 20_000);
+});
 
 it.runIf(darwin)('gives back what a held process started and left behind before the next look', async () => {
 	const dir = scratch();
@@ -356,7 +362,15 @@ it.runIf(darwin)('gives back what a held process started and left behind before 
 	expect(processTable().find((row) => row.pid === left)).toMatchObject({ ppid: 1, group: root, background: true });
 	hold.release();
 	expect(throttled(left!)).toBe(false);
-}, 20_000);
+});
+
+it.runIf(darwin)('holds a work process that has left the session name by the time the session is handed over', async () => {
+	const dir = scratch();
+	const { root, work } = await fakeSession(dir, ['sleep 60'], 1);
+	const hold = await holdPeers({ within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
+	expect(work.map(throttled)).toEqual([true]);
+	hold.release();
+});
 
 it.runIf(darwin)('holds after a holder that died while it wrote its state', async () => {
 	const dir = scratch();
@@ -367,7 +381,7 @@ it.runIf(darwin)('holds after a holder that died while it wrote its state', asyn
 	expect(work.map(throttled)).toEqual([true, true]);
 	hold.release();
 	expect(work.map(throttled)).toEqual([false, false]);
-}, 20_000);
+});
 
 it.runIf(darwin)('starts no hold while a killed holder’s peers are still being given back', async () => {
 	const dir = scratch();
@@ -384,4 +398,4 @@ it.runIf(darwin)('starts no hold while a killed holder’s peers are still being
 	expect(work.map(throttled)).toEqual(work.map(() => true));
 	expect(hold.release().held).toBe(work.length);
 	expect(work.map(throttled)).toEqual(work.map(() => false));
-}, 30_000);
+});
