@@ -15677,9 +15677,9 @@ Whether a slot's setter takes no `undefined`: every arm that holds the slot requ
 
 For each slot of a kind that is a required choice of arms, the names of the slots its setter clears (`armCrossingClears`), omitting a slot that clears none. The node's `$clears` hint is printed from it, so the type a setter returns reads each cleared slot as `undefined` instead of the refinement an earlier setter in the chain gave it. Empty for a kind without arms and for a list.
 
-### `packages/codegen/src/emitters/factories.ts::twoLevelTarget`
+### `packages/codegen/src/emitters/factories.ts::KeyedConfigSplit`
 
-The target a forwarder takes when the forwarder has options of its own and the target has options too: its immediate target, when the target has registered options and is not a spread (list) shape. Such a forwarder's declared forms append its own options after the target's, the target's options slot in between, and its wrapper routes the target the leading arguments and its own options at the position after them. A spread target has no position after its rest, so forwarders of one keep the single-level forms. Forwarders with no target options, and forward-all wrappers, return undefined.
+What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, is split by `_splitOptions` for the kind: its option keys become the call's options, and its slots become the one rest argument. Without it the split reads only a leading options bag.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
