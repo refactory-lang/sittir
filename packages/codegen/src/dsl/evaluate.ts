@@ -4,8 +4,7 @@ import type { AliasRule, FieldRule, PatternRule, Rule, StringRule, SymbolRule, T
 import { structuralBuilder } from './builders.ts';
 import type { RawGrammar, EvaluatedGrammar, EvaluationStages, StageEvaluation } from '../compiler/types.ts';
 import { canonicalGrammar } from '../compiler/canonical-rules.ts';
-import { emptyChoicesOf } from '../compiler/diagnostics/empty-choice.ts';
-import { isRecord, optionalContentOf, precedenceEntryName, ruleListEntryOf, type RuleListEntry } from './rule-patterns.ts';
+import { isEmptyChoice, isRecord, optionalContentOf, precedenceEntryName, ruleListEntryOf, type RuleListEntry } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
 import { wireWithoutConfig, type WiredOpts } from './wire/wire.ts';
 import { ownRecordsOf } from './layer.ts';
@@ -46,8 +45,9 @@ function seq(...members: Input[]): Rule<'evaluate'> {
 
 function choice(...members: Input[]): Rule<'evaluate'> {
 	const normalized = members.map(coerceToRule);
-	const optionalContent = optionalContentOf(structuralBuilder.choice(...normalized));
-	return optionalContent !== undefined ? optional(optionalContent) : structuralBuilder.choice(...normalized);
+	const built = structuralBuilder.choice(...normalized);
+	const optionalContent = normalized.some(isEmptyChoice) ? undefined : optionalContentOf(built);
+	return optionalContent !== undefined ? optional(optionalContent) : built;
 }
 
 function optional(content: Input): Rule<'evaluate'> {
@@ -461,13 +461,7 @@ let evaluateMutex: Promise<void> = Promise.resolve();
 export async function evaluate(entryPath: string, fileTypes: readonly string[]): Promise<ProjectedGrammar<RawGrammar>> {
 	const evaluated = await evaluateDsl(entryPath);
 	const { leadFrom, bindingEffects } = evaluated;
-	const emptyChoices = emptyChoicesOf(evaluated.rules);
-	return {
-		...canonicalGrammar(evaluated, fileTypes),
-		...(emptyChoices.length === 0 ? {} : { emptyChoices }),
-		...(leadFrom === undefined ? {} : { leadFrom }),
-		...(bindingEffects === undefined ? {} : { bindingEffects })
-	};
+	return { ...canonicalGrammar(evaluated, fileTypes), ...(leadFrom === undefined ? {} : { leadFrom }), ...(bindingEffects === undefined ? {} : { bindingEffects }) };
 }
 
 export async function evaluateDsl(entryPath: string): Promise<ProjectedGrammar<EvaluatedGrammar>> {

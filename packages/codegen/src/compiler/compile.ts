@@ -6,7 +6,6 @@ import { stampIrSurface } from './model/ir-surface.ts';
 import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
 import { dynamicPrecedenceRecords } from './diagnostics/dynamic-precedence.ts';
-import { emptyChoiceRecords } from './diagnostics/empty-choice.ts';
 import { placementRecords } from './diagnostics/placement.ts';
 import { blockedRecords, CompilePhaseFailed, expectationsInEitherSpelling, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError, SURFACED_COMPILER_CODES } from './diagnostics/grammar-diagnostics.ts';
 import type { SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
@@ -126,8 +125,7 @@ export function diagnoseGrammar(cfg: DiagnoseGrammarConfig): GrammarDiagnosis {
 		}),
 		...conflictRecords(evaluated),
 		...dynamicPrecedenceRecords(evaluated),
-		...placementRecords(evaluated),
-		...emptyChoiceRecords(evaluated)
+		...placementRecords(evaluated)
 	];
 	const expectations = expectationsInEitherSpelling(evaluated);
 	const evaluateBlocked = blockedRecords(evaluateDiagnostics, expectations, allowDiagnostics);

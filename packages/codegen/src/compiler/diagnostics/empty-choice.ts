@@ -1,3 +1,4 @@
+import { isEmptyChoice } from '../../dsl/rule-patterns.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import type { EmptyChoice, RawGrammar } from '../types.ts';
 
@@ -15,7 +16,7 @@ export function emptyChoicesOf(rules: Readonly<Record<string, unknown>>): EmptyC
 	const visit = (rule: unknown, ownerKind: string, path: string): void => {
 		if (!isNode(rule)) return;
 		const members: readonly unknown[] = Array.isArray(rule.members) ? rule.members : [];
-		if (rule.type === 'CHOICE' && members.length === 0) found.push({ ownerKind, path });
+		if (isEmptyChoice(rule)) found.push({ ownerKind, path });
 		members.forEach((member, index) => visit(member, ownerKind, within(path, `members.${index}`)));
 		if (rule.content !== undefined) visit(rule.content, ownerKind, within(path, 'content'));
 	};

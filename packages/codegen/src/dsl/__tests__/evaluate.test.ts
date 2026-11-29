@@ -18,7 +18,10 @@ import { expectCompleteCatalog, serializeCatalog, walkRule } from '../../__tests
 import { readRuleMetadata } from '../rule-metadata.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 import { emptyChoiceRecords } from '../../compiler/diagnostics/empty-choice.ts';
-import { unexpectableExpectEntries } from '../../compiler/diagnostics/grammar-diagnostics.ts';
+import { diagnoseStage, unexpectableExpectEntries } from '../../compiler/diagnostics/grammar-diagnostics.ts';
+import { diagnoseGrammar } from '../../compiler/compile.ts';
+import { predictedIdTablesOf } from '../symbol-table.ts';
+import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 
 beforeAll(() => installFakeDsl());
 afterAll(() => restoreFakeDsl());
@@ -277,33 +280,45 @@ describe('Evaluate — edge cases', () => {
 	});
 
 	describe('an empty choice', () => {
-		it('is refused with its rule and path, read before canonicalization folds it as blank, since tree-sitter reads it as matching nothing', async () => {
+		const evaluated = async (name: string, rules: string) => {
 			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
 			const entry = resolve(dir, 'grammar.js');
-			writeFileSync(
-				entry,
-				`module.exports = grammar({
-  name: "empty_choice",
-  rules: {
+			writeFileSync(entry, `module.exports = grammar({ name: "${name}", rules: { ${rules} } });\n`, 'utf8');
+			try {
+				return await evaluate(entry, NO_FILE_TYPES);
+			} finally {
+				rmSync(dir, { recursive: true, force: true });
+			}
+		};
+		const refused = (diagnostics: readonly GrammarDiagnostic[]) =>
+			diagnostics.filter((record) => record.code === 'empty-choice').map((record) => [record.ownerKind, record.details]);
+		const dead = `
     source_file: ($) => repeat(choice($.repeated, $.plain, $.kept)),
     repeated: ($) => seq('@', alias(repeat1(choice(seq(choice(), $.w), $.b)), 'C'), ';'),
     plain: ($) => seq('#', choice(), $.w),
     kept: ($) => seq('%', choice($.w, blank())),
     w: ($) => /x/,
-    b: ($) => 'b',
-  },
-});\n`,
-				'utf8'
-			);
-			try {
-				const raw = await evaluate(entry, NO_FILE_TYPES);
-				expect(emptyChoiceRecords(raw).map((record) => [record.code, record.ownerKind, record.details])).toEqual([
-					['empty-choice', 'repeated', { path: 'members.1/content/content/members.0/members.0' }],
-					['empty-choice', 'plain', { path: 'members.1' }]
-				]);
-			} finally {
-				rmSync(dir, { recursive: true, force: true });
-			}
+    b: ($) => 'b',`;
+
+		it('is refused with its rule and path, read before canonicalization folds it as blank, since tree-sitter reads it as matching nothing', async () => {
+			expect(refused(emptyChoiceRecords(await evaluated('empty_choice', dead)))).toEqual([
+				['repeated', { path: 'members.1/content/content/members.0/members.0' }],
+				['plain', { path: 'members.1' }]
+			]);
+		});
+
+		it('is refused inside a choice, which tree-sitter keeps whole, though sittir would read the empty arm as blank and fold the choice into an optional', async () => {
+			const raw = await evaluated('nested_empty_choice', `
+    source_file: ($) => repeat($.body),
+    body: ($) => seq('@', choice(choice(), 'b'), $.w, ';'),
+    w: ($) => /x/,`);
+			const diagnosis = diagnoseGrammar({ grammar: raw.name, evaluated: raw, generatedIdTables: predictedIdTablesOf(raw) });
+			expect(diagnosis.passed).toBe(false);
+			expect(refused(diagnosis.blocked)).toEqual([['body', { path: 'members.1/members.0' }]]);
+		});
+
+		it('is refused in a stage diagnosis too', async () => {
+			expect(refused(diagnoseStage(await evaluated('empty_choice_stage', dead)).diagnostics)).toHaveLength(2);
 		});
 
 		it('cannot be expected away, since blank() writes what it means', () => {

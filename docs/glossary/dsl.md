@@ -7755,7 +7755,7 @@ a choice with a blank arm, which builds `optional` over its other arms
 (`optionalContentOf`): `choice(x, blank())` builds `optional(x)` and
 `choice(a, b, blank())` builds `optional(choice(a, b))`. It is the same
 language, and the representation pair `optionalContentOf` and `rulesEqual`
-read as one shape. `eof()` is not blank: `choice(x, eof())` matches `x` or
+read as one shape. A member that is an empty choice stops the rewrite: tree-sitter keeps `choice(choice(), b)` whole, where `b` stays required, so the choice is built as is and `canonicalGrammar` stamps the empty choice for refusal (`isEmptyChoice`). `eof()` is not blank: `choice(x, eof())` matches `x` or
 the end of the input, and stays a choice.
 
 ### `packages/codegen/src/dsl/evaluate.ts::optional`
@@ -9247,6 +9247,10 @@ Strips `PREC*` and optional wrappers down to the node that decides an arm's slot
 ### `packages/codegen/src/dsl/rule-patterns.ts::precedenceEntryName`
 
 The name a `precedences` entry stands for, read through `ruleListEntryOf` so every form a runtime hands it reads alike: a bare string (sittir's run) and a `STRING` (tree-sitter's) name a level by their value, and a `SYMBOL` names a rule. Any other entry names nothing. `evaluateMetadataCallbacks` stores precedences through it, and a reader of a grammar.json's precedences maps them through it to compare with the evaluated IR. It drops whether the name is a level or a rule, so a level that shares a rule's name reads as that rule.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::isEmptyChoice`
+
+Whether a rule is a `CHOICE` with no members. tree-sitter reads one as matching nothing and drops every production that holds it, while `isBlank` reads it as blank, as the canonical fold writes a blank. Before that fold it marks what the two runtimes read apart: evaluate's `choice` does not rewrite a choice that holds one, and `emptyChoicesOf` stamps each for refusal.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

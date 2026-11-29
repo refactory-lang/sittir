@@ -493,7 +493,7 @@ throw; the hydrate-time unresolved reference in `assemble.ts::hydrateValues` is 
 
 The records answerable from the evaluated grammar alone, before link: the prediction records, `eof-in-token` and `eof-not-last`, the
 `expect-diagnostics-invalid` entries, evaluate's own events (`body-pattern-zero-match`,
-`desugar-divergence-*`), and the diagnostics recorded while the grammar was evaluated (`RawGrammar.layerDiagnostics`).
+`desugar-divergence-*`), `empty-choice` (`emptyChoiceRecords`), and the diagnostics recorded while the grammar was evaluated (`RawGrammar.layerDiagnostics`).
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::diagnoseStage`
 
@@ -922,8 +922,8 @@ What `tokenTies` found: whether any pattern token sits under two or more `token.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoicesOf`
 
-Every `CHOICE` with no members in a set of rules, as `EmptyChoice`s in rule order and walk order. `evaluate` runs it on the evaluated rules before `canonicalGrammar`. There a `CHOICE []` still comes only from an empty choice, authored or minted (sittir's `blank()` builds `BLANK`); after it, the canonical fold writes a blank as `CHOICE []`, so the two can no longer be told apart.
+Every empty choice (`dsl/rule-patterns.ts::isEmptyChoice`) in a set of rules, as `EmptyChoice`s in rule order and walk order. `canonicalGrammar` runs it on the rules it is handed, before its fold. There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` keeps a choice with an empty member whole. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoiceRecords`
 
-One blocking `empty-choice` diagnostic per stamped `EmptyChoice` (`RawGrammar.emptyChoices`), naming the rule and the path, with the path in `details`. The two runtimes read an empty choice differently: tree-sitter as matching nothing (a production that holds one is dropped), sittir's `isBlank` as matching the empty string. Refusing it keeps every reader of the IR, the placement check's alias count included, on one reading. `diagnoseGrammar` raises it beside `placementRecords`. The proposal is `blank()` for an alternative that matches the empty string.
+One blocking `empty-choice` diagnostic per stamped `EmptyChoice` (`RawGrammar.emptyChoices`), naming the rule and the path, with the path in `details`. The two runtimes read an empty choice differently: tree-sitter as matching nothing (a production that holds one is dropped), sittir's `isBlank` as matching the empty string. Refusing it keeps every reader of the IR, the placement check's alias count included, on one reading. `evaluateRecords` raises it, so a grammar's diagnosis and each stage's diagnosis both refuse it. The proposal is `blank()` for an alternative that matches the empty string.
