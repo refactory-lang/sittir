@@ -1363,25 +1363,32 @@ export class Arena {
 	readSide(key: number, side: TriviaSideName): WireNode[] | undefined {
 		const { node, site } = keyName(key, this.format.nodeId);
 		if (site !== 0 && side === 'inner') return [];
-		const parsed = this.parsed(node);
-		const source = parsed ? this.sourceOf(node) : 0;
-		const replaced = parsed ? this.#replacedOf(source) : [];
+		if (!this.parsed(node)) return this.#heldSide(node, site, side, undefined);
+		const source = this.sourceOf(node);
+		const replaced = this.#replacedOf(source);
 		const code = this.format.sideCodes[side];
 		const written = replaced.find((entry) => entry.node === node && entry.site === site && entry.side === code);
+		return this.#heldSide(node, site, side, written?.row, (entry) => this.#parsePlaced(source, entry, replaced)) ?? [];
+	}
+
+	/** What the record at `node` holds for `side` of its own node or of the node at the packed `site`: the gap kinds its header keeps for a side of its own, then its row's entries, each through `place` when given; `row` in place of the row its record's rows hold, and of the gap kinds; `undefined` when it holds neither. */
+	#heldSide(node: number, site: number, side: TriviaSideName, row: number | undefined, place?: (entry: WireNode) => WireNode): WireNode[] | undefined {
 		const words = this.words(node, 2);
 		const start = wordOf(node, this.format);
-		const gaps = written === undefined && site === 0 ? headerGapKinds(words[start]!, this.format, side) : [];
-		const row = written?.row ?? this.#placedRow(words[start + 1]!, site, side);
-		if (!parsed && row === undefined && gaps.length === 0) return undefined;
-		const entries = row === undefined || row === 0 ? [] : this.#rowEntries(row);
-		return [...gaps, ...(parsed ? entries.map((entry) => this.#parsePlaced(source, entry, replaced)) : entries)];
+		const gaps = row === undefined && site === 0 ? headerGapKinds(words[start]!, this.format, side) : [];
+		const held = row ?? this.#placedRow(words[start + 1]!, site, side);
+		if (held === undefined) return gaps.length === 0 ? undefined : gaps;
+		if (held === 0) return gaps;
+		const entries = this.#rowEntries(held);
+		return [...gaps, ...(place === undefined ? entries : entries.map(place))];
 	}
 
 	/** The sides of the units the record `key` names holds (`keyName`), by slot and item, as their wires: each of its site rows (`#siteRows`) whose cell is a unit's; none for a node a site names. */
 	readUnitSides(key: number): UnitSidesWire[] {
 		const { node, site } = keyName(key, this.format.nodeId);
 		if (site !== 0) return [];
-		const rows = this.#siteRows(node);
+		const parsed = this.parsed(node);
+		const rows = parsed ? this.#siteRows(node) : this.#sitesOf(node);
 		if (rows.length === 0) return [];
 		const kind = this.kindAt(node);
 		const units: { slot: string; item: number; leading?: WireNode[]; trailing?: WireNode[] }[] = [];
@@ -1389,7 +1396,7 @@ export class Arena {
 		for (const [key, cell] of rows) {
 			const { word, item, side } = siteOfKey(key, this.format);
 			const place = this.#cellPlace(kind, word);
-			if (!this.#holdsUnit(node, place, item)) continue;
+			if (!this.#holdsUnit(node, place, item, parsed)) continue;
 			if (last?.word !== word || last.item !== item) units.push({ slot: place[5], item });
 			last = { word, item };
 			units[units.length - 1]![side] = cell === 0 ? [] : this.#rowEntries(cell);
@@ -1607,8 +1614,8 @@ export class Arena {
 	}
 
 	/** Whether the cell `place` names in the record at `at`, at `item` of a list, is a unit's, decoded as its record's origin writes it. */
-	#holdsUnit(at: number, place: Extract<BuiltPlaceRow, { readonly length: 6 }>, item: number): boolean {
-		if (this.parsed(at)) return this.#parsedCellAt(at, place, item)?.form === 'unit';
+	#holdsUnit(at: number, place: Extract<BuiltPlaceRow, { readonly length: 6 }>, item: number, parsed = this.parsed(at)): boolean {
+		if (parsed) return this.#parsedCellAt(at, place, item)?.form === 'unit';
 		const [, built, , , run] = place;
 		const cell = this.words(at, built + 1)[wordOf(at, this.format) + built]!;
 		if (run === 0) return item === 0 && decodeBuiltCell(this, cell).form === 'unit';
