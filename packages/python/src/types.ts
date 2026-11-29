@@ -78,14 +78,6 @@ export type LeafStringMap = {
 	[TSKindId.KeywordSeparator]: '*';
 	[TSKindId.WildcardPattern]: '_';
 	[TSKindId.LineContinuationNul]: '\\\u0000';
-	[TSKindId.Indent]: '﷐\n';
-	[TSKindId.Dedent]: '﷑\n';
-	[TSKindId.Tight]: '';
-	[TSKindId.Space]: ' ';
-	[TSKindId.Tab]: '\t';
-	[TSKindId.Newline]: '\n';
-	[TSKindId.Blankline]: '\n\n';
-	[TSKindId.DoubleBlankline]: '\n\n\n';
 	[TSKindId.ImportKeyword]: 'import';
 	[TSKindId.Dot]: '.';
 	[TSKindId.FromKeyword]: 'from';

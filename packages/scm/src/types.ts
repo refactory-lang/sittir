@@ -44,14 +44,6 @@ export type LeafScalarMap = {};
 
 export type LeafStringMap = {
 	[TSKindId.Anchor]: '.';
-	[TSKindId.Tight]: '';
-	[TSKindId.Space]: ' ';
-	[TSKindId.Tab]: '\t';
-	[TSKindId.Newline]: '\n';
-	[TSKindId.Blankline]: '\n\n';
-	[TSKindId.DoubleBlankline]: '\n\n\n';
-	[TSKindId.Indent]: '﷐\n';
-	[TSKindId.Dedent]: '﷑\n';
 	[TSKindId.Star]: '*';
 	[TSKindId.Plus]: '+';
 	[TSKindId.Qmark]: '?';

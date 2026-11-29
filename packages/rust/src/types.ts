@@ -75,14 +75,6 @@ export type LeafStringMap = {
 	[TSKindId.WildcardPattern]: '_';
 	[TSKindId.OuterDocCommentMarker]: '*';
 	[TSKindId.InnerDocCommentMarker]: '!';
-	[TSKindId.Tight]: '';
-	[TSKindId.Space]: ' ';
-	[TSKindId.Tab]: '\t';
-	[TSKindId.Newline]: '\n';
-	[TSKindId.Blankline]: '\n\n';
-	[TSKindId.DoubleBlankline]: '\n\n\n';
-	[TSKindId.Indent]: '﷐\n';
-	[TSKindId.Dedent]: '﷑\n';
 	[TSKindId.SelfModule]: 'self';
 	[TSKindId.CrateVisibilityModifier]: 'crate';
 	[TSKindId.Semi]: ';';

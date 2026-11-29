@@ -565,6 +565,7 @@ interface NodeCategories {
 }
 
 function collectNodesByCategory(nodeMap: NodeMap): NodeCategories {
+	const layout = layoutTokenKindsOf(nodeMap);
 	const structNodes: StructuralNode[] = [];
 	const leafKinds: string[] = [];
 	const supertypes: { kind: string; subtypes: string[] }[] = [];
@@ -591,7 +592,7 @@ function collectNodesByCategory(nodeMap: NodeMap): NodeCategories {
 				break;
 			case 'keyword':
 			case 'punctuation':
-				tokenTexts.set(kind, node.text);
+				if (!layout.has(kind)) tokenTexts.set(kind, node.text);
 				if (isWordOrBuilderTextLeaf(node)) leafKinds.push(kind);
 				break;
 			case 'enum':

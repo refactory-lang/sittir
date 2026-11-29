@@ -20,6 +20,12 @@ describe.each(Object.entries(layoutKinds))('the layout kinds of %s', (grammar, n
 		expect(types).not.toMatch(new RegExp(`${name}Ns extends KeywordNs`));
 	});
 
+	it('leaves layout texts out of the string map slot inputs read', () => {
+		const start = types.indexOf('export type LeafStringMap = {');
+		const map = types.slice(start, types.indexOf('};', start));
+		for (const name of names) expect(map, name).not.toContain(`[TSKindId.${name}]:`);
+	});
+
 	it('leaves layout texts out of the loose text table', () => {
 		const registry = coerce.slice(coerce.indexOf('const _leafRegistry'), coerce.indexOf('};', coerce.indexOf('const _leafRegistry')));
 		for (const name of names) {

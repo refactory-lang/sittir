@@ -82,14 +82,6 @@ export type LeafStringMap = {
 	[TSKindId.FormalParametersGetAccessorSignature]: '()';
 	[TSKindId.AutomaticSemicolon]: '\n';
 	[TSKindId.FunctionSignatureAutomaticSemicolon]: '\n';
-	[TSKindId.Tight]: '';
-	[TSKindId.Space]: ' ';
-	[TSKindId.Tab]: '\t';
-	[TSKindId.Newline]: '\n';
-	[TSKindId.Blankline]: '\n\n';
-	[TSKindId.DoubleBlankline]: '\n\n\n';
-	[TSKindId.Indent]: '﷐\n';
-	[TSKindId.Dedent]: '﷑\n';
 	[TSKindId.ThisType]: 'this';
 	[TSKindId.Star]: '*';
 	[TSKindId.AsKeyword]: 'as';

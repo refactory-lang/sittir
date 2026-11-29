@@ -51,10 +51,6 @@ export type LeafStringMap = {
 	[TSKindId.NonBoundaryAssertion]: '\\B';
 	[TSKindId.Lazy]: '?';
 	[TSKindId.Negation]: '^';
-	[TSKindId.Tight]: '';
-	[TSKindId.Newline]: '\n';
-	[TSKindId.Blankline]: '\n\n';
-	[TSKindId.DoubleBlankline]: '\n\n\n';
 	[TSKindId.Caret]: '^';
 	[TSKindId.LparenQmark]: '(?';
 	[TSKindId.Eq]: '=';
