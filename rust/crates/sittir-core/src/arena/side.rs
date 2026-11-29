@@ -1042,7 +1042,7 @@ impl SideRecord {
         if flags & !mask::ALL != 0 || flags == 0 {
             return Err(malformed("side record mask", flags));
         }
-        if let Some(rows) = RowFields::read_after(&mut fields, flags)? {
+        if let Some(rows) = if flags & mask::ROWS != 0 { RowFields::read_after(&mut fields, flags)? } else { None } {
             let found = match rows.next {
                 Some(next) => record.read_into(arena, next, slots, entries)?,
                 None => ListsAt::default(),
