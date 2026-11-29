@@ -79,6 +79,7 @@ import {
 	withJoinArm,
 	type Body
 } from './render-body.ts';
+import { codegenSwitch } from '../compiler/codegen-switches.ts';
 
 export interface EmitTemplatesConfig {
 	grammar: string;
@@ -279,7 +280,7 @@ export class TemplateEmitter implements CodegenEmitter<EmittedTemplates> {
 			this.#bodies.set(node.kind, EMPTY);
 			return;
 		}
-		if (process.env['SITTIR_SLOT_PRESERVATION'] !== '0') {
+		if (codegenSwitch('SITTIR_SLOT_PRESERVATION') !== '0') {
 			assertSlotPreservation(node, body);
 			assertNoDuplicateSlots(node, body);
 		}

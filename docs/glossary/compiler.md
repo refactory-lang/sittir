@@ -1038,6 +1038,22 @@ The classification left after every structural check: an all-text subtree is `'p
 // correctly serves all three real callers.
 ```
 
+### `packages/codegen/src/compiler/codegen-switches.ts::CODEGEN_SWITCHES`
+
+The environment variables that change what codegen emits, declared once: `SITTIR_SLOT_PRESERVATION`, `SITTIR_UNION_SLOT_ROUTING` and `SITTIR_ASSERT_UNIVERSAL_SHAPE`. Each reader reads its switch through `codegenSwitch`, and the source hash (`setCodegenSwitches`) hashes from the same list, so a switch cannot be added without reaching the hash. A variable the generated package reads at run time, or one that only locates a build, is not codegen input and is not listed.
+
+### `packages/codegen/src/compiler/codegen-switches.ts::CodegenSwitch`
+
+The name of one codegen switch: a member of `CODEGEN_SWITCHES`.
+
+### `packages/codegen/src/compiler/codegen-switches.ts::codegenSwitch`
+
+The value of one codegen switch in the environment, `undefined` when it is unset. The only way a codegen module reads a switch.
+
+### `packages/codegen/src/compiler/codegen-switches.ts::setCodegenSwitches`
+
+The switches that are set, each as `[name, value]`, in the order of `CODEGEN_SWITCHES`. The source hash adds one entry per element and nothing for an unset switch.
+
 ### `packages/codegen/src/compiler/collect-slots.ts::findNestedSeparator`
 
 ```text
