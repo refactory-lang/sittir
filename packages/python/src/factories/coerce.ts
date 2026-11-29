@@ -167,15 +167,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		factory: F.buildLineContinuationNewline
 	},
 	string_fragment: { pattern: F._leafRe_buildStringFragment, factory: F.buildStringFragment },
-	escape_interpolation: { pattern: F._leafRe_buildEscapeInterpolation, factory: F.buildEscapeInterpolation },
-	_indent: { values: ['﷐\n'], factory: () => F.buildIndent },
-	_dedent: { values: ['﷑\n'], factory: () => F.buildDedent },
-	_tight: { values: [''], factory: () => F.buildTight },
-	_space: { values: [' '], factory: () => F.buildSpace },
-	_tab: { values: ['\t'], factory: () => F.buildTab },
-	_newline: { values: ['\n'], factory: () => F.buildNewline },
-	_blankline: { values: ['\n\n'], factory: () => F.buildBlankline },
-	_double_blankline: { values: ['\n\n\n'], factory: () => F.buildDoubleBlankline }
+	escape_interpolation: { pattern: F._leafRe_buildEscapeInterpolation, factory: F.buildEscapeInterpolation }
 };
 const _AFFIXED_KINDS: ReadonlySet<string> = new Set([
 	'comment',
@@ -210,15 +202,7 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'integer_decimal_plain',
 	'line_continuation_newline',
 	'string_fragment',
-	'escape_interpolation',
-	'_indent',
-	'_dedent',
-	'_tight',
-	'_space',
-	'_tab',
-	'_newline',
-	'_blankline',
-	'_double_blankline'
+	'escape_interpolation'
 ]);
 
 function _buildGuardedText(v: string, kind: string): AnyUntypedNode | number {
@@ -230,16 +214,8 @@ function _buildGuardedText(v: string, kind: string): AnyUntypedNode | number {
 }
 
 const _TEXT_KINDS_BY_RANK: readonly string[] = [
-	'_newline',
-	'_indent',
-	'_dedent',
 	'string_fragment',
 	'escape_interpolation',
-	'_tight',
-	'_space',
-	'_tab',
-	'_blankline',
-	'_double_blankline',
 	'format_specifier_text',
 	'wildcard_import',
 	'ellipsis',

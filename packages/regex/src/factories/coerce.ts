@@ -66,10 +66,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		factory: F.buildCharacterClassEscapeText2
 	},
 	negation: { values: ['^'], factory: () => F.buildNegation },
-	_tight: { values: [''], factory: () => F.buildTight },
-	_newline: { values: ['\n'], factory: () => F.buildNewline },
-	_blankline: { values: ['\n\n'], factory: () => F.buildBlankline },
-	_double_blankline: { values: ['\n\n\n'], factory: () => F.buildDoubleBlankline },
 	unicode_property_name: { pattern: F._leafRe_buildUnicodePropertyName, factory: F.buildUnicodePropertyName }
 };
 const _AFFIXED_KINDS: ReadonlySet<string> = new Set(['identity_escape']);
@@ -94,10 +90,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'character_class_escape_text1',
 	'character_class_escape_text2',
 	'negation',
-	'_tight',
-	'_newline',
-	'_blankline',
-	'_double_blankline',
 	'unicode_property_name'
 ]);
 
@@ -110,10 +102,6 @@ function _buildGuardedText(v: string, kind: string): AnyUntypedNode | number {
 }
 
 const _TEXT_KINDS_BY_RANK: readonly string[] = [
-	'_tight',
-	'_newline',
-	'_blankline',
-	'_double_blankline',
 	'any_character',
 	'start_assertion',
 	'end_assertion',

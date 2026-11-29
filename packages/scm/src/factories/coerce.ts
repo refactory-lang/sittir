@@ -43,30 +43,14 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	_immediate_identifier: { pattern: F._leafRe_buildImmediateIdentifier, factory: F.buildImmediateIdentifier },
 	comment: { factory: (content: string) => _resolveByKind('comment', content) },
 	string_content_text: { pattern: F._leafRe_buildStringContentText, factory: F.buildStringContentText },
-	anchor: { values: ['.'], factory: () => F.buildAnchor },
-	_tight: { values: [''], factory: () => F.buildTight },
-	_space: { values: [' '], factory: () => F.buildSpace },
-	_tab: { values: ['\t'], factory: () => F.buildTab },
-	_newline: { values: ['\n'], factory: () => F.buildNewline },
-	_blankline: { values: ['\n\n'], factory: () => F.buildBlankline },
-	_double_blankline: { values: ['\n\n\n'], factory: () => F.buildDoubleBlankline },
-	_indent: { values: ['﷐\n'], factory: () => F.buildIndent },
-	_dedent: { values: ['﷑\n'], factory: () => F.buildDedent }
+	anchor: { values: ['.'], factory: () => F.buildAnchor }
 };
 const _AFFIXED_KINDS: ReadonlySet<string> = new Set(['escape_sequence', 'comment']);
 const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'identifier',
 	'_immediate_identifier',
 	'string_content_text',
-	'anchor',
-	'_tight',
-	'_space',
-	'_tab',
-	'_newline',
-	'_blankline',
-	'_double_blankline',
-	'_indent',
-	'_dedent'
+	'anchor'
 ]);
 
 function _buildGuardedText(v: string, kind: string): AnyUntypedNode | number {
@@ -77,20 +61,7 @@ function _buildGuardedText(v: string, kind: string): AnyUntypedNode | number {
 	return entry.factory(v);
 }
 
-const _TEXT_KINDS_BY_RANK: readonly string[] = [
-	'_tight',
-	'_space',
-	'_tab',
-	'_newline',
-	'_blankline',
-	'_double_blankline',
-	'_indent',
-	'_dedent',
-	'string_content_text',
-	'anchor',
-	'identifier',
-	'_immediate_identifier'
-];
+const _TEXT_KINDS_BY_RANK: readonly string[] = ['string_content_text', 'anchor', 'identifier', '_immediate_identifier'];
 
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
 

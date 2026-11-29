@@ -14517,7 +14517,7 @@ The record module's import of the constants both builder modules use: the leaf a
 
 ### `packages/codegen/src/emitters/built-from-text.ts::builtFromText`
 
-The kinds a builder can make from text, each with the form its text takes. This is the one place the fact is decided; the coercer's `_leafRegistry`, its `_AFFIXED_KINDS` and `_SLOTLESS_TEXT_KINDS`, the wraps' `wrapLeaf` rows and the grammar's `jsonFacts.leaves` all read it.
+The kinds a builder can make from text, each with the form its text takes. This is the one place the fact is decided; the coercer's `_leafRegistry`, its `_AFFIXED_KINDS` and `_SLOTLESS_TEXT_KINDS`, the wraps' `wrapLeaf` rows and the grammar's `jsonFacts.leaves` all read it. A layout kind (`layoutTokenKindsOf`) is not built from text: its bytes come from the render options, so it is left out and the loose text table never matches a layout text.
 
 - `fixed`: a visible keyword or punctuation leaf (`isBuilderTextLeaf`), whose one spelling is its text; a slot holds it as a kind id.
 - `affixed`: a token whose text differs from its content by a required fixed member (`isAffixedLeaf`); its text input is the content.

@@ -140,14 +140,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		values: ['\n'],
 		factory: () => F.buildFunctionSignatureAutomaticSemicolon
 	},
-	_tight: { values: [''], factory: () => F.buildTight },
-	_space: { values: [' '], factory: () => F.buildSpace },
-	_tab: { values: ['\t'], factory: () => F.buildTab },
-	_newline: { values: ['\n'], factory: () => F.buildNewline },
-	_blankline: { values: ['\n\n'], factory: () => F.buildBlankline },
-	_double_blankline: { values: ['\n\n\n'], factory: () => F.buildDoubleBlankline },
-	_indent: { values: ['﷐\n'], factory: () => F.buildIndent },
-	_dedent: { values: ['﷑\n'], factory: () => F.buildDedent },
 	statement_identifier: {
 		pattern: F._leafRe_buildIdentifier,
 		factory: (text: string) => F.buildStatementIdentifier(F.buildIdentifier(text) as never)
@@ -208,14 +200,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'_template_chars',
 	'_automatic_semicolon',
 	'_function_signature_automatic_semicolon',
-	'_tight',
-	'_space',
-	'_tab',
-	'_newline',
-	'_blankline',
-	'_double_blankline',
-	'_indent',
-	'_dedent',
 	'this_type'
 ]);
 
@@ -233,14 +217,6 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'html_comment',
 	'jsx_text',
 	'_function_signature_automatic_semicolon',
-	'_tight',
-	'_space',
-	'_tab',
-	'_newline',
-	'_blankline',
-	'_double_blankline',
-	'_indent',
-	'_dedent',
 	'regex_pattern',
 	'unescaped_double_string_fragment',
 	'unescaped_single_string_fragment',

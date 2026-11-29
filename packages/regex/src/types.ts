@@ -5,6 +5,7 @@ import type {
 	LooseValue,
 	NodeNs,
 	KeywordNs,
+	LayoutNs,
 	LeafNs,
 	Terminal,
 	NonEmptyArray,
@@ -1920,10 +1921,10 @@ export interface NonBoundaryAssertionNs extends KeywordNs<
 > {}
 export interface LazyNs extends KeywordNs<TSKindId.Lazy, '?', TSKindId.Lazy> {}
 export interface NegationNs extends KeywordNs<TSKindId.Negation, '^', TSKindId.Negation> {}
-export interface TightNs extends KeywordNs<TSKindId.Tight, '', TSKindId.Tight> {}
-export interface NewlineNs extends KeywordNs<TSKindId.Newline, '\n', TSKindId.Newline> {}
-export interface BlanklineNs extends KeywordNs<TSKindId.Blankline, '\n\n', TSKindId.Blankline> {}
-export interface DoubleBlanklineNs extends KeywordNs<TSKindId.DoubleBlankline, '\n\n\n', TSKindId.DoubleBlankline> {}
+export interface TightNs extends LayoutNs<TSKindId.Tight, TSKindId.Tight> {}
+export interface NewlineNs extends LayoutNs<TSKindId.Newline, TSKindId.Newline> {}
+export interface BlanklineNs extends LayoutNs<TSKindId.Blankline, TSKindId.Blankline> {}
+export interface DoubleBlanklineNs extends LayoutNs<TSKindId.DoubleBlankline, TSKindId.DoubleBlankline> {}
 export interface PatternCharacterNs extends LeafNs<
 	PatternCharacter,
 	string,
