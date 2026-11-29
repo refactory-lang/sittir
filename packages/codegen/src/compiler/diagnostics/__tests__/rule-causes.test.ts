@@ -896,6 +896,22 @@ describe('a helper that serves a witnessed reauthoring', () => {
 		], ['block', 'loose']);
 		expect(unverifiedRuleNames(input)).toEqual(['loose', 'plain']);
 	});
+
+	it('stays counted when its serving fails, though a verified rule reaches it, and so does a plain helper it reaches', () => {
+		const input = raw({ ok: verified, block: loose, labelled: serving('block'), plain: { kind: 'vocabulary' } }, [
+			{ from: 'ok', to: 'labelled' },
+			{ from: 'labelled', to: 'block' },
+			{ from: 'labelled', to: 'plain' }
+		], ['ok', 'block']);
+		expect(unverifiedRuleNames(input)).toEqual(['block', 'labelled', 'plain']);
+		expect(judged(input)).toEqual(['vocabulary-serves-unwitnessed:labelled']);
+	});
+
+	it('stays counted when it is unrelated to what it serves, though a verified rule reaches it', () => {
+		const input = raw({ ok: verified, block: verified, labelled: serving('block') }, [{ from: 'ok', to: 'labelled' }], ['ok', 'block']);
+		expect(unverifiedRuleNames(input)).toEqual(['labelled']);
+		expect(judged(input)).toEqual(['vocabulary-serves-unrelated:labelled']);
+	});
 });
 
 describe('an alias-shape reauthoring is justified and verified by the regrouping proof', () => {

@@ -436,7 +436,7 @@ Each labelled arm's copy is noted as an inline write (`wire/wire.ts::wireNoteInl
 
 ### `packages/codegen/src/dsl/transform/transform.ts::resolveAt`
 
-Resolves an entry at the member a path reached: first the same-site check (`refuseSameSite`), then `resolvePatch`. Inside a copy, a replacement keeps the label of the arm it replaced (`automatic-variants.ts::carriedLabel`), because a copy keeps its members' `variantOf` stamps. The result is noted as an inline write when a rule callback, not an `edits:` set, applied it. Every route that rewrites one member goes through it: path entries, variant entries and flat positional entries.
+Resolves an entry at the member a path reached: first the same-site check (`refuseSameSite`), then `resolvePatch`. Inside a copy, a replacement keeps the label of the arm it replaced (`automatic-variants.ts::carriedLabel`), because a copy keeps its members' `variantOf` stamps. The result is noted as an inline write when a rule callback, not an `edits:` set, applied it. When the entry places a label, the result is recorded as a placed label (`evaluation-scope.ts::placeLabel`), but only if the label is new or changed or the member's own label was placed (`evaluation-scope.ts::relabels`). An entry places a label when it is a label form (`LABEL_FORMS`, as `patchFormOf` classifies it), when its resolved rule's top is a field or an alias (`LABEL_TYPES`), or when it is an alias of the edited member (`aliasEditOf`). Every route that rewrites one member goes through it: path entries, variant entries and flat positional entries.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::replacesMember`
 
@@ -1798,13 +1798,9 @@ A copy of a rule with every `variantOf` annotation naming `owner` removed. A lif
 
 `transform`, told which paths inline `variant()` labels already name. `withDirectVariants` strips those labels and applies them after the edit sets, so without their paths a hoist would take a labelled arm for one with no variant of its own (`entriesInUnnamedArms`).
 
-### `packages/codegen/src/dsl/transform/transform.ts::stampedEditSite`
-
-Stamps the active edit's site (`wire/wire.ts::wireActiveEditSite`) and the label the rule carries (`rule-metadata.ts::labelOf`) into the metadata of the rule an edit resolved to. `resolveAt` calls it when the edit places a label: a label form (`LABEL_FORMS`, as `patchFormOf` classifies it, the same classification the patch site records), a resolved rule whose top is a field or an alias (`LABEL_TYPES`, so a replacing function that returns `field('inner')` is stamped like the direct form), or an alias of the edited member (`aliasEditOf`), so `alias(member, $.name)` in a function entry, or an ALIAS rule written as the entry, is stamped like the `alias(name)` placeholder, and the first two still resolve to equal rules. The stamp is made where the label is placed and survives enrich to the final rules; the regrouping proof reads it to tell a label an edit placed from one written by hand. Outside an edit the rule is returned unchanged.
-
 ### `packages/codegen/src/dsl/transform/transform.ts::LABEL_FORMS`
 
-The patch forms that place a label (a slot or a kind name) on the member they edit: `field`, `alias` and `variant`. `resolveAt` stamps these with `stampedEditSite`, as it stamps a resolved field or alias (`LABEL_TYPES`) and an alias of the edited member whatever its form.
+The patch forms that place a label (a slot or a kind name) on the member they edit: `field`, `alias` and `variant`. `resolveAt` records these as placed labels (`evaluation-scope.ts::placeLabel`). It does the same for a resolved field or alias (`LABEL_TYPES`) and for an alias of the edited member, whatever its form.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::LABEL_TYPES`
 

@@ -194,7 +194,9 @@ export function unverifiedRuleNames(
 		...(raw.word == null ? [] : [raw.word])
 	]);
 	const reachedBy = new Map(
-		Object.entries(causes).flatMap(([name, declaration]) => (declaration.kind === 'vocabulary' ? [[name, reachers(name)] as const] : []))
+		Object.entries(causes).flatMap(([name, declaration]) =>
+			declaration.kind === 'vocabulary' && declaration.serves === undefined ? [[name, reachers(name)] as const] : []
+		)
 	);
 	const servingVerified = new Set([...servingVerdicts(raw)].flatMap(([name, { witnessed, linked }]) => (witnessed && linked ? [name] : [])));
 	const verifiedHelpers = new Set([
@@ -211,7 +213,7 @@ export function unverifiedRuleNames(
 	for (let changed = true; changed; ) {
 		changed = false;
 		for (const name of verifiedHelpers)
-			if (!servingVerified.has(name) && !(reachedBy.get(name) ?? []).every(isVerifiedReacher)) {
+			if (!(reachedBy.get(name) ?? []).every(isVerifiedReacher)) {
 				verifiedHelpers.delete(name);
 				changed = true;
 			}
