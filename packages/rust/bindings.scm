@@ -215,14 +215,16 @@
 ; Each owner keeps the ordinary list after receiver extraction.
 (function_item (parameters (parameters_elements item: (_)* @parameters)?))
 (function_signature_item (parameters (parameters_elements item: (_)* @parameters)?))
-(function_type (parameters (parameters_elements item: (_)* @parameters)?))
+(function_type_trait_form (parameters (parameters_elements item: (_)* @parameters)?))
+(function_type_fn_form (parameters (parameters_elements item: (_)* @parameters)?))
 (function_item (parameters (parameters_elements . (attributed_parameter (self_parameter)) @receiver)))
 (function_item (parameters (parameters_elements . (attributed_parameter (parameter name: (self))) @receiver)))
 (function_item body: (block statements: (_) @statements))
 (function_item body: (block trailing_expression: (_) @trailingExpression))
 (function_signature_item (parameters (parameters_elements . (attributed_parameter (self_parameter)) @receiver)))
 (function_signature_item (parameters (parameters_elements . (attributed_parameter (parameter name: (self))) @receiver)))
-((function_type (parameters (parameters_elements . (attributed_parameter (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
+((function_type_trait_form (parameters (parameters_elements . (attributed_parameter (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
+((function_type_fn_form (parameters (parameters_elements . (attributed_parameter (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
 
 ; ── statement ──────────────────────────────────────────────────────────────────
 (block) @statement.block
@@ -465,10 +467,11 @@
 (tuple_type) @type.tuple
 (unit_type) @type.unit
 (never_type) @type.primitive.never
-(function_type) @type.function
-(function_type (function_type_trait_form trait: (_) @trait))
-(function_type (function_type_fn_form (function_modifiers "unsafe" @unsafe)))
-(function_type (function_type_fn_form (function_modifiers (extern_modifier) @extern)))
+(function_type_trait_form) @type.function
+(function_type_fn_form) @type.function
+(function_type_trait_form trait: (_) @trait)
+(function_type_fn_form (function_modifiers "unsafe" @unsafe))
+(function_type_fn_form (function_modifiers (extern_modifier) @extern))
 (abstract_type) @type.abstract
 (dynamic_type) @type.dynamic
 (bounded_type) @type.bounded

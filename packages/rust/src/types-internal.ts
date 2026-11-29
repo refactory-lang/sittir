@@ -215,6 +215,8 @@ export interface SubBuilderRowKind {
 	'fieldPattern.shorthand': TSKindId.FieldPatternShorthand;
 	'foreignModItem.body': TSKindId.ForeignModItemBody;
 	'foreignModItem.semi': TSKindId.ForeignModItemSemi;
+	'functionType.fnForm': TSKindId.FunctionTypeFnForm;
+	'functionType.traitForm': TSKindId.FunctionTypeTraitForm;
 	'implItem.body': TSKindId.ImplItemBody;
 	'implItem.semi': TSKindId.ImplItemSemi;
 	integerLiteral: TSKindId.IntegerLiteralDecimal;

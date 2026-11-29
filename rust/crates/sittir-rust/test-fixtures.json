@@ -3759,17 +3759,7 @@
                     "_type": {
                       "$type": 255,
                       "_trait": {
-                        "$type": 242,
-                        "_content": {
-                          "$type": 382,
-                          "_trait": {
-                            "$type": 483,
-                            "_content": {
-                              "$text": "FnOnce",
-                              "$type": 1
-                            }
-                          }
-                        },
+                        "$type": 382,
                         "_parameters": {
                           "$type": 230
                         },
@@ -3817,6 +3807,13 @@
                                 }
                               ]
                             }
+                          }
+                        },
+                        "_trait": {
+                          "$type": 483,
+                          "_content": {
+                            "$text": "FnOnce",
+                            "$type": 1
                           }
                         }
                       }
@@ -4083,7 +4080,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters) body: (block)) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))))) return_type: (primitive_type) body: (block statements: (expression_statement (expression_statement_with_semi expression: (return_expression expression: (binary_expression left: (identifier) right: (identifier))))))) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type type: (primitive_type)))))) body: (block statements: (expression_statement (expression_statement_with_semi expression: (macro_invocation function: (identifier) arguments: (delim_token_tree_paren delim_tokens: (non_special_token (string_literal string_open: (string_open) elements: (string_content))) delim_tokens: (non_special_token (token_tree_punctuation)) delim_tokens: (non_special_token (identifier)))))))) statements: (function_item name: (identifier) parameters: (parameters) return_type: (array_type element: (primitive_type) length: (integer_literal_decimal)) body: (block statements: (expression_statement (expression_statement_with_semi expression: (return_expression expression: (array_expression_list elements: (array_expression_list_elements item: (integer_literal_decimal) item: (integer_literal_decimal)))))))) statements: (function_item name: (identifier) parameters: (parameters) return_type: (tuple_type types: (types item: (primitive_type) item: (primitive_type))) body: (block statements: (expression_statement (expression_statement_with_semi expression: (return_expression expression: (tuple_expression elements: (tuple_expression_elements item: (integer_literal_decimal) item: (integer_literal_decimal)))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block trailing_expression: (return_expression))) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (abstract_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier))))))))))) body: (block)) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (attribute_item attribute: (attribute path: (identifier))) (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (attribute_item attribute: (attribute path: (identifier))) (parameter name: (identifier) type: (primitive_type))))) body: (block)) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements_receiver receiver: (attributed_parameter_receiver (self_parameter self: (self))))) return_type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (block trailing_expression: (qualified_identifier qualifier: (identifier) name: (identifier))))))) body: (block)) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (abstract_type type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (lifetime_parameter name: (lifetime name: (identifier)))))) trait: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier))))))))))))))) body: (block)))",
+    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters) body: (block)) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))))) return_type: (primitive_type) body: (block statements: (expression_statement (expression_statement_with_semi expression: (return_expression expression: (binary_expression left: (identifier) right: (identifier))))))) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type type: (primitive_type)))))) body: (block statements: (expression_statement (expression_statement_with_semi expression: (macro_invocation function: (identifier) arguments: (delim_token_tree_paren delim_tokens: (non_special_token (string_literal string_open: (string_open) elements: (string_content))) delim_tokens: (non_special_token (token_tree_punctuation)) delim_tokens: (non_special_token (identifier)))))))) statements: (function_item name: (identifier) parameters: (parameters) return_type: (array_type element: (primitive_type) length: (integer_literal_decimal)) body: (block statements: (expression_statement (expression_statement_with_semi expression: (return_expression expression: (array_expression_list elements: (array_expression_list_elements item: (integer_literal_decimal) item: (integer_literal_decimal)))))))) statements: (function_item name: (identifier) parameters: (parameters) return_type: (tuple_type types: (types item: (primitive_type) item: (primitive_type))) body: (block statements: (expression_statement (expression_statement_with_semi expression: (return_expression expression: (tuple_expression elements: (tuple_expression_elements item: (integer_literal_decimal) item: (integer_literal_decimal)))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block trailing_expression: (return_expression))) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (abstract_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier))))))))))) body: (block)) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (attribute_item attribute: (attribute path: (identifier))) (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (attribute_item attribute: (attribute path: (identifier))) (parameter name: (identifier) type: (primitive_type))))) body: (block)) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements_receiver receiver: (attributed_parameter_receiver (self_parameter self: (self))))) return_type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (block trailing_expression: (qualified_identifier qualifier: (identifier) name: (identifier))))))) body: (block)) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (abstract_type type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (lifetime_parameter name: (lifetime name: (identifier)))))) trait: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier))))))))))))))) body: (block)))",
     "expectedSourceOut": "\nfn main() {}\n\nfn add(x: i32, y: i32) -> i32 {\n    return x + y;\n}\n\nfn takes_slice(slice: &str) {\n    println!(\"Got: {}\", slice);\n}\n\nfn foo() -> [u32; 2] {\n    return [1, 2];\n}\n\nfn foo() -> (u32, u16) {\n    return (1, 2);\n}\n\nfn foo() {\n    return\n}\n\nfn foo(x: impl FnOnce() -> result::Result<T, E>) {}\n\nfn foo(#[attr] x: i32, #[attr] x: i64) {}\n\nfn accumulate(self) -> Machine<{\n    State::Accumulate\n}> {}\n\nfn foo(bar: impl for<'a> Baz<Quux<'a>>) {}\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -4512,17 +4509,7 @@
                 "_type": {
                   "$type": 255,
                   "_trait": {
-                    "$type": 242,
-                    "_content": {
-                      "$type": 382,
-                      "_trait": {
-                        "$type": 483,
-                        "_content": {
-                          "$text": "FnOnce",
-                          "$type": 1
-                        }
-                      }
-                    },
+                    "$type": 382,
                     "_parameters": {
                       "$type": 230
                     },
@@ -4571,6 +4558,13 @@
                           ]
                         }
                       }
+                    },
+                    "_trait": {
+                      "$type": 483,
+                      "_content": {
+                        "$text": "FnOnce",
+                        "$type": 1
+                      }
                     }
                   }
                 }
@@ -4586,7 +4580,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (abstract_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier))))))))))) body: (block))",
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (abstract_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier))))))))))) body: (block))",
     "expectedSourceOut": "fn foo(x: impl FnOnce() -> result::Result<T, E>) {}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -5082,17 +5076,7 @@
               "_type": {
                 "$type": 255,
                 "_trait": {
-                  "$type": 242,
-                  "_content": {
-                    "$type": 382,
-                    "_trait": {
-                      "$type": 483,
-                      "_content": {
-                        "$text": "FnOnce",
-                        "$type": 1
-                      }
-                    }
-                  },
+                  "$type": 382,
                   "_parameters": {
                     "$type": 230
                   },
@@ -5141,6 +5125,13 @@
                         ]
                       }
                     }
+                  },
+                  "_trait": {
+                    "$type": 483,
+                    "_content": {
+                      "$text": "FnOnce",
+                      "$type": 1
+                    }
                   }
                 }
               }
@@ -5155,7 +5146,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (abstract_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier)))))))))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (abstract_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier)))))))))))",
     "expectedSourceOut": "(x: impl FnOnce() -> result::Result<T, E>)",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -5888,17 +5879,7 @@
             "_type": {
               "$type": 255,
               "_trait": {
-                "$type": 242,
-                "_content": {
-                  "$type": 382,
-                  "_trait": {
-                    "$type": 483,
-                    "_content": {
-                      "$text": "FnOnce",
-                      "$type": 1
-                    }
-                  }
-                },
+                "$type": 382,
                 "_parameters": {
                   "$type": 230
                 },
@@ -5947,6 +5928,13 @@
                       ]
                     }
                   }
+                },
+                "_trait": {
+                  "$type": 483,
+                  "_content": {
+                    "$text": "FnOnce",
+                    "$type": 1
+                  }
                 }
               }
             }
@@ -5960,7 +5948,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (abstract_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier))))))))))",
+    "expectedReparseTree": "(parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (abstract_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier))))))))))",
     "expectedSourceOut": "x: impl FnOnce() -> result::Result<T, E>",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -6258,17 +6246,7 @@
         "_type": {
           "$type": 255,
           "_trait": {
-            "$type": 242,
-            "_content": {
-              "$type": 382,
-              "_trait": {
-                "$type": 483,
-                "_content": {
-                  "$text": "FnOnce",
-                  "$type": 1
-                }
-              }
-            },
+            "$type": 382,
             "_parameters": {
               "$type": 230
             },
@@ -6317,6 +6295,13 @@
                   ]
                 }
               }
+            },
+            "_trait": {
+              "$type": 483,
+              "_content": {
+                "$text": "FnOnce",
+                "$type": 1
+              }
             }
           }
         }
@@ -6328,7 +6313,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(attributed_parameter (parameter name: (identifier) type: (abstract_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier)))))))))",
+    "expectedReparseTree": "(attributed_parameter (parameter name: (identifier) type: (abstract_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier)))))))))",
     "expectedSourceOut": "x: impl FnOnce() -> result::Result<T, E>",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -6621,17 +6606,7 @@
       "_type": {
         "$type": 255,
         "_trait": {
-          "$type": 242,
-          "_content": {
-            "$type": 382,
-            "_trait": {
-              "$type": 483,
-              "_content": {
-                "$text": "FnOnce",
-                "$type": 1
-              }
-            }
-          },
+          "$type": 382,
           "_parameters": {
             "$type": 230
           },
@@ -6680,6 +6655,13 @@
                 ]
               }
             }
+          },
+          "_trait": {
+            "$type": 483,
+            "_content": {
+              "$text": "FnOnce",
+              "$type": 1
+            }
           }
         }
       }
@@ -6690,7 +6672,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter name: (identifier) type: (abstract_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier))))))))",
+    "expectedReparseTree": "(parameter name: (identifier) type: (abstract_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier))))))))",
     "expectedSourceOut": "x: impl FnOnce() -> result::Result<T, E>",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -7957,17 +7939,7 @@
     "input": {
       "$type": 255,
       "_trait": {
-        "$type": 242,
-        "_content": {
-          "$type": 382,
-          "_trait": {
-            "$type": 483,
-            "_content": {
-              "$text": "FnOnce",
-              "$type": 1
-            }
-          }
-        },
+        "$type": 382,
         "_parameters": {
           "$type": 230
         },
@@ -8016,6 +7988,13 @@
               ]
             }
           }
+        },
+        "_trait": {
+          "$type": 483,
+          "_content": {
+            "$text": "FnOnce",
+            "$type": 1
+          }
         }
       }
     },
@@ -8025,7 +8004,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(abstract_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier)))))))",
+    "expectedReparseTree": "(abstract_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier)))))))",
     "expectedSourceOut": "impl FnOnce() -> result::Result<T, E>",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -8133,17 +8112,7 @@
     "expectedOutput": "FnOnce() -> result::Result<T, E>",
     "grammar": "rust",
     "input": {
-      "$type": 242,
-      "_content": {
-        "$type": 382,
-        "_trait": {
-          "$type": 483,
-          "_content": {
-            "$text": "FnOnce",
-            "$type": 1
-          }
-        }
-      },
+      "$type": 382,
       "_parameters": {
         "$type": 230
       },
@@ -8192,28 +8161,7 @@
             ]
           }
         }
-      }
-    },
-    "kind": "render",
-    "pattern": "function_type",
-    "source": "\nfn main() {}\n\nfn add(x: i32, y: i32) -> i32 {\n    return x + y;\n}\n\nfn takes_slice(slice: &str) {\n    println!(\"Got: {}\", slice);\n}\n\nfn foo() -> [u32; 2] {\n    return [1, 2];\n}\n\nfn foo() -> (u32, u16) {\n    return (1, 2);\n}\n\nfn foo() {\n    return\n}\n\nfn foo(x: impl FnOnce() -> result::Result<T, E>) {}\n\nfn foo(#[attr] x: i32, #[attr] x: i64) {}\n\nfn accumulate(self) -> Machine<{State::Accumulate}> {}\n\nfn foo(bar: impl for<'a> Baz<Quux<'a>>) {}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier))))))",
-    "expectedSourceOut": "FnOnce() -> result::Result<T, E>",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "function_type",
-    "sourceIn": "FnOnce() -> result::Result<T, E>",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = FnOnce() -> result::Result<T, E>;"
-  },
-  {
-    "expectedOutput": "FnOnce",
-    "grammar": "rust",
-    "input": {
-      "$type": 382,
+      },
       "_trait": {
         "$type": 483,
         "_content": {
@@ -8228,14 +8176,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type_trait_form trait: (type_identifier))",
-    "expectedSourceOut": "FnOnce",
+    "expectedReparseTree": "(function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (generic_type type: (qualified_identifier qualifier: (identifier) name: (type_identifier)) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)) item: (type_argument (type_identifier))))))",
+    "expectedSourceOut": "FnOnce() -> result::Result<T, E>",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "function_type_trait_form",
-    "sourceIn": "FnOnce",
+    "sourceIn": "FnOnce() -> result::Result<T, E>",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = FnOnce(&B) -> C;"
+    "wrappedText": "type _X = FnOnce() -> result::Result<T, E>;"
   },
   {
     "expectedOutput": "FnOnce",
@@ -34976,17 +34924,7 @@
                       "_delimiter": 0,
                       "_item": [
                         {
-                          "$type": 242,
-                          "_content": {
-                            "$type": 382,
-                            "_trait": {
-                              "$type": 483,
-                              "_content": {
-                                "$text": "FnOnce",
-                                "$type": 1
-                              }
-                            }
-                          },
+                          "$type": 382,
                           "_parameters": {
                             "$type": 230
                           },
@@ -34994,6 +34932,13 @@
                             "$type": 483,
                             "_content": {
                               "$text": "Capture",
+                              "$type": 1
+                            }
+                          },
+                          "_trait": {
+                            "$type": 483,
+                            "_content": {
+                              "$text": "FnOnce",
                               "$type": 1
                             }
                           }
@@ -35035,7 +34980,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (type_item name: (type_identifier) value: (primitive_type)) statements: (type_item name: (type_identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) value: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)))))) statements: (type_item name: (type_identifier) value: (bounded_type left: (bounded_type left: (bounded_type left: (abstract_type trait: (tuple_type types: (types item: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (type_identifier))))) right: (type_identifier)) right: (type_identifier)) right: (type_identifier))))",
+    "expectedReparseTree": "(source_file statements: (type_item name: (type_identifier) value: (primitive_type)) statements: (type_item name: (type_identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) value: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)))))) statements: (type_item name: (type_identifier) value: (bounded_type left: (bounded_type left: (bounded_type left: (abstract_type trait: (tuple_type types: (types item: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (type_identifier))))) right: (type_identifier)) right: (type_identifier)) right: (type_identifier))))",
     "expectedSourceOut": "\ntype Inch = u64;\ntype Name<T> = Vec<T>;\ntype LazyResolve = impl (FnOnce() -> Capture) + Send + Sync + UnwindSafe;\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -35180,17 +35125,7 @@
                   "_delimiter": 0,
                   "_item": [
                     {
-                      "$type": 242,
-                      "_content": {
-                        "$type": 382,
-                        "_trait": {
-                          "$type": 483,
-                          "_content": {
-                            "$text": "FnOnce",
-                            "$type": 1
-                          }
-                        }
-                      },
+                      "$type": 382,
                       "_parameters": {
                         "$type": 230
                       },
@@ -35198,6 +35133,13 @@
                         "$type": 483,
                         "_content": {
                           "$text": "Capture",
+                          "$type": 1
+                        }
+                      },
+                      "_trait": {
+                        "$type": 483,
+                        "_content": {
+                          "$text": "FnOnce",
                           "$type": 1
                         }
                       }
@@ -35237,7 +35179,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_item name: (type_identifier) value: (bounded_type left: (bounded_type left: (bounded_type left: (abstract_type trait: (tuple_type types: (types item: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (type_identifier))))) right: (type_identifier)) right: (type_identifier)) right: (type_identifier)))",
+    "expectedReparseTree": "(type_item name: (type_identifier) value: (bounded_type left: (bounded_type left: (bounded_type left: (abstract_type trait: (tuple_type types: (types item: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (type_identifier))))) right: (type_identifier)) right: (type_identifier)) right: (type_identifier)))",
     "expectedSourceOut": "type LazyResolve = impl (FnOnce() -> Capture) + Send + Sync + UnwindSafe;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -35824,17 +35766,7 @@
                 "_delimiter": 0,
                 "_item": [
                   {
-                    "$type": 242,
-                    "_content": {
-                      "$type": 382,
-                      "_trait": {
-                        "$type": 483,
-                        "_content": {
-                          "$text": "FnOnce",
-                          "$type": 1
-                        }
-                      }
-                    },
+                    "$type": 382,
                     "_parameters": {
                       "$type": 230
                     },
@@ -35842,6 +35774,13 @@
                       "$type": 483,
                       "_content": {
                         "$text": "Capture",
+                        "$type": 1
+                      }
+                    },
+                    "_trait": {
+                      "$type": 483,
+                      "_content": {
+                        "$text": "FnOnce",
                         "$type": 1
                       }
                     }
@@ -35880,7 +35819,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(bounded_type left: (bounded_type left: (bounded_type left: (abstract_type trait: (tuple_type types: (types item: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (type_identifier))))) right: (type_identifier)) right: (type_identifier)) right: (type_identifier))",
+    "expectedReparseTree": "(bounded_type left: (bounded_type left: (bounded_type left: (abstract_type trait: (tuple_type types: (types item: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (type_identifier))))) right: (type_identifier)) right: (type_identifier)) right: (type_identifier))",
     "expectedSourceOut": "impl (FnOnce() -> Capture) + Send + Sync + UnwindSafe",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -35905,17 +35844,7 @@
               "_delimiter": 0,
               "_item": [
                 {
-                  "$type": 242,
-                  "_content": {
-                    "$type": 382,
-                    "_trait": {
-                      "$type": 483,
-                      "_content": {
-                        "$text": "FnOnce",
-                        "$type": 1
-                      }
-                    }
-                  },
+                  "$type": 382,
                   "_parameters": {
                     "$type": 230
                   },
@@ -35923,6 +35852,13 @@
                     "$type": 483,
                     "_content": {
                       "$text": "Capture",
+                      "$type": 1
+                    }
+                  },
+                  "_trait": {
+                    "$type": 483,
+                    "_content": {
+                      "$text": "FnOnce",
                       "$type": 1
                     }
                   }
@@ -35953,7 +35889,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(bounded_type left: (bounded_type left: (abstract_type trait: (tuple_type types: (types item: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (type_identifier))))) right: (type_identifier)) right: (type_identifier))",
+    "expectedReparseTree": "(bounded_type left: (bounded_type left: (abstract_type trait: (tuple_type types: (types item: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (type_identifier))))) right: (type_identifier)) right: (type_identifier))",
     "expectedSourceOut": "impl (FnOnce() -> Capture) + Send + Sync",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -35976,17 +35912,7 @@
             "_delimiter": 0,
             "_item": [
               {
-                "$type": 242,
-                "_content": {
-                  "$type": 382,
-                  "_trait": {
-                    "$type": 483,
-                    "_content": {
-                      "$text": "FnOnce",
-                      "$type": 1
-                    }
-                  }
-                },
+                "$type": 382,
                 "_parameters": {
                   "$type": 230
                 },
@@ -35994,6 +35920,13 @@
                   "$type": 483,
                   "_content": {
                     "$text": "Capture",
+                    "$type": 1
+                  }
+                },
+                "_trait": {
+                  "$type": 483,
+                  "_content": {
+                    "$text": "FnOnce",
                     "$type": 1
                   }
                 }
@@ -36016,7 +35949,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(bounded_type left: (abstract_type trait: (tuple_type types: (types item: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (type_identifier))))) right: (type_identifier))",
+    "expectedReparseTree": "(bounded_type left: (abstract_type trait: (tuple_type types: (types item: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (type_identifier))))) right: (type_identifier))",
     "expectedSourceOut": "impl (FnOnce() -> Capture) + Send",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -36037,17 +35970,7 @@
           "_delimiter": 0,
           "_item": [
             {
-              "$type": 242,
-              "_content": {
-                "$type": 382,
-                "_trait": {
-                  "$type": 483,
-                  "_content": {
-                    "$text": "FnOnce",
-                    "$type": 1
-                  }
-                }
-              },
+              "$type": 382,
               "_parameters": {
                 "$type": 230
               },
@@ -36055,6 +35978,13 @@
                 "$type": 483,
                 "_content": {
                   "$text": "Capture",
+                  "$type": 1
+                }
+              },
+              "_trait": {
+                "$type": 483,
+                "_content": {
+                  "$text": "FnOnce",
                   "$type": 1
                 }
               }
@@ -36069,7 +35999,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(abstract_type trait: (tuple_type types: (types item: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (type_identifier)))))",
+    "expectedReparseTree": "(abstract_type trait: (tuple_type types: (types item: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (type_identifier)))))",
     "expectedSourceOut": "impl (FnOnce() -> Capture)",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -36088,17 +36018,7 @@
         "_delimiter": 0,
         "_item": [
           {
-            "$type": 242,
-            "_content": {
-              "$type": 382,
-              "_trait": {
-                "$type": 483,
-                "_content": {
-                  "$text": "FnOnce",
-                  "$type": 1
-                }
-              }
-            },
+            "$type": 382,
             "_parameters": {
               "$type": 230
             },
@@ -36106,6 +36026,13 @@
               "$type": 483,
               "_content": {
                 "$text": "Capture",
+                "$type": 1
+              }
+            },
+            "_trait": {
+              "$type": 483,
+              "_content": {
+                "$text": "FnOnce",
                 "$type": 1
               }
             }
@@ -36119,7 +36046,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(tuple_type types: (types item: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (type_identifier))))",
+    "expectedReparseTree": "(tuple_type types: (types item: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (type_identifier))))",
     "expectedSourceOut": "(FnOnce() -> Capture)",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -36136,17 +36063,7 @@
       "_delimiter": 0,
       "_item": [
         {
-          "$type": 242,
-          "_content": {
-            "$type": 382,
-            "_trait": {
-              "$type": 483,
-              "_content": {
-                "$text": "FnOnce",
-                "$type": 1
-              }
-            }
-          },
+          "$type": 382,
           "_parameters": {
             "$type": 230
           },
@@ -36154,6 +36071,13 @@
             "$type": 483,
             "_content": {
               "$text": "Capture",
+              "$type": 1
+            }
+          },
+          "_trait": {
+            "$type": 483,
+            "_content": {
+              "$text": "FnOnce",
               "$type": 1
             }
           }
@@ -36166,7 +36090,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (type_identifier)))",
+    "expectedReparseTree": "(types item: (function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (type_identifier)))",
     "expectedSourceOut": "FnOnce() -> Capture",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -36179,17 +36103,7 @@
     "expectedOutput": "FnOnce() -> Capture",
     "grammar": "rust",
     "input": {
-      "$type": 242,
-      "_content": {
-        "$type": 382,
-        "_trait": {
-          "$type": 483,
-          "_content": {
-            "$text": "FnOnce",
-            "$type": 1
-          }
-        }
-      },
+      "$type": 382,
       "_parameters": {
         "$type": 230
       },
@@ -36199,28 +36113,7 @@
           "$text": "Capture",
           "$type": 1
         }
-      }
-    },
-    "kind": "render",
-    "pattern": "function_type",
-    "source": "\ntype Inch = u64;\ntype Name<T> = Vec<T>;\ntype LazyResolve = impl (FnOnce() -> Capture) + Send + Sync + UnwindSafe;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters) return_type: (type_identifier))",
-    "expectedSourceOut": "FnOnce() -> Capture",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "function_type",
-    "sourceIn": "FnOnce() -> Capture",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = FnOnce() -> Capture;"
-  },
-  {
-    "expectedOutput": "FnOnce",
-    "grammar": "rust",
-    "input": {
-      "$type": 382,
+      },
       "_trait": {
         "$type": 483,
         "_content": {
@@ -36235,14 +36128,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type_trait_form trait: (type_identifier))",
-    "expectedSourceOut": "FnOnce",
+    "expectedReparseTree": "(function_type_trait_form trait: (type_identifier) parameters: (parameters) return_type: (type_identifier))",
+    "expectedSourceOut": "FnOnce() -> Capture",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "function_type_trait_form",
-    "sourceIn": "FnOnce",
+    "sourceIn": "FnOnce() -> Capture",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = FnOnce(&B) -> C;"
+    "wrappedText": "type _X = FnOnce() -> Capture;"
   },
   {
     "expectedOutput": "()",
@@ -73347,17 +73240,7 @@
                     "$type": 216,
                     "_bounds": [
                       {
-                        "$type": 242,
-                        "_content": {
-                          "$type": 382,
-                          "_trait": {
-                            "$type": 483,
-                            "_content": {
-                              "$text": "FnMut",
-                              "$type": 1
-                            }
-                          }
-                        },
+                        "$type": 382,
                         "_parameters": {
                           "$type": 230,
                           "_elements": {
@@ -73381,7 +73264,14 @@
                             ]
                           }
                         },
-                        "_return_type": 72
+                        "_return_type": 72,
+                        "_trait": {
+                          "$type": 483,
+                          "_content": {
+                            "$text": "FnMut",
+                            "$type": 1
+                          }
+                        }
                       }
                     ]
                   },
@@ -74469,7 +74359,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) parameters: (parameters elements: (parameters_elements_receiver receiver: (attributed_parameter_receiver (self_parameter self: (self))) (parameters_elements_receiver_group elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type exclusive: (mutable_specifier) type: (type_identifier)))))))) return_type: (primitive_type) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type)))))) body: (block trailing_expression: (return_expression expression: (boolean_literal)))) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (lifetime_parameter name: (lifetime name: (identifier)))) item: (attributed_type_parameter (type_parameter name: (type_identifier) bounds: (trait_bounds bounds: (lifetime name: (identifier)) bounds: (type_identifier)))))) trait_clause: (impl_item_positive_clause trait: (type_identifier)) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier))) item: (type_argument (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (lifetime name: (identifier)))))) body: (extension_declaration_body)) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) trait_clause: (impl_item_positive_clause trait: (type_identifier)) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) bounds: (trait_bounds bounds: (type_identifier))) item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (lifetime name: (identifier)))) item: (where_predicate left: (lifetime name: (identifier)) bounds: (trait_bounds bounds: (lifetime name: (identifier)))))) body: (extension_declaration_body)) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (lifetime_parameter name: (lifetime name: (identifier)))) item: (attributed_type_parameter (type_parameter name: (type_identifier))))) type: (type_identifier) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (reference_type lifetime: (lifetime name: (identifier)) type: (type_identifier)) bounds: (trait_bounds bounds: (type_identifier))))) body: (extension_declaration_body)) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) trait_clause: (impl_item_positive_clause trait: (type_identifier)) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (tuple_type types: (types item: (type_identifier) item: (type_identifier) item: (type_identifier))) bounds: (trait_bounds bounds: (type_identifier))))) body: (extension_declaration_body)) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) trait_clause: (impl_item_positive_clause trait: (type_identifier)) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (higher_ranked_trait_bound type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (lifetime_parameter name: (lifetime name: (identifier)))))) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)))))) bounds: (trait_bounds bounds: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier)))))))))) body: (extension_declaration_body)) statements: (trait_item visibility_modifier: (visibility_modifier (visibility_modifier_pub)) name: (type_identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (type_identifier))))) body: (trait_interface_declaration_body)) statements: (function_item name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) parameters: (parameters) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (type_identifier) bounds: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type))))))) item: (where_predicate left: (primitive_type) bounds: (trait_bounds bounds: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))))))) body: (block)) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) trait_clause: (impl_item_positive_clause trait: (type_identifier)) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (pointer_type_mut writable: (mutable_specifier) type: (type_identifier)) bounds: (trait_bounds bounds: (type_identifier) bounds: (type_identifier))))) body: (extension_declaration_body)))",
+    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) parameters: (parameters elements: (parameters_elements_receiver receiver: (attributed_parameter_receiver (self_parameter self: (self))) (parameters_elements_receiver_group elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type exclusive: (mutable_specifier) type: (type_identifier)))))))) return_type: (primitive_type) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type)))))) body: (block trailing_expression: (return_expression expression: (boolean_literal)))) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (lifetime_parameter name: (lifetime name: (identifier)))) item: (attributed_type_parameter (type_parameter name: (type_identifier) bounds: (trait_bounds bounds: (lifetime name: (identifier)) bounds: (type_identifier)))))) trait_clause: (impl_item_positive_clause trait: (type_identifier)) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier))) item: (type_argument (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (lifetime name: (identifier)))))) body: (extension_declaration_body)) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) trait_clause: (impl_item_positive_clause trait: (type_identifier)) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) bounds: (trait_bounds bounds: (type_identifier))) item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (lifetime name: (identifier)))) item: (where_predicate left: (lifetime name: (identifier)) bounds: (trait_bounds bounds: (lifetime name: (identifier)))))) body: (extension_declaration_body)) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (lifetime_parameter name: (lifetime name: (identifier)))) item: (attributed_type_parameter (type_parameter name: (type_identifier))))) type: (type_identifier) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (reference_type lifetime: (lifetime name: (identifier)) type: (type_identifier)) bounds: (trait_bounds bounds: (type_identifier))))) body: (extension_declaration_body)) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) trait_clause: (impl_item_positive_clause trait: (type_identifier)) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (tuple_type types: (types item: (type_identifier) item: (type_identifier) item: (type_identifier))) bounds: (trait_bounds bounds: (type_identifier))))) body: (extension_declaration_body)) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) trait_clause: (impl_item_positive_clause trait: (type_identifier)) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (higher_ranked_trait_bound type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (lifetime_parameter name: (lifetime name: (identifier)))))) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier)))))) bounds: (trait_bounds bounds: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier)))))))))) body: (extension_declaration_body)) statements: (trait_item visibility_modifier: (visibility_modifier (visibility_modifier_pub)) name: (type_identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (type_identifier))))) body: (trait_interface_declaration_body)) statements: (function_item name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) parameters: (parameters) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (type_identifier) bounds: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type))))))) item: (where_predicate left: (primitive_type) bounds: (trait_bounds bounds: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))))))) body: (block)) statements: (impl_item_body type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) trait_clause: (impl_item_positive_clause trait: (type_identifier)) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (pointer_type_mut writable: (mutable_specifier) type: (type_identifier)) bounds: (trait_bounds bounds: (type_identifier) bounds: (type_identifier))))) body: (extension_declaration_body)))",
     "expectedSourceOut": "\nfn walk<F>(&self, it: &mut F) -> bool where F: FnMut(&Pat) -> bool {\n    return false\n}\n\nimpl<'a, T: 'a + Item> Iterator for Iter<'a, T> where Self: 'a {}\n\nimpl<T> A for B<T> where C<T>: D, T: 'c, 'c: 'b, {}\n\nimpl<'a, E> Read where &'a E: Read, {}\n\nimpl<T> A for B<T> where (T, T, T): C, {}\n\nimpl<T> A for B<T> where for<'a> D<T>: E<'a>, {}\n\npub trait A<B> where B: C, {}\n\nfn foo<A>() where A: B + As<f64>, f64: As<A> {}\n\nimpl<A> Default for B<A> where *mut A: C + D {}\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -74576,17 +74466,7 @@
                 "$type": 216,
                 "_bounds": [
                   {
-                    "$type": 242,
-                    "_content": {
-                      "$type": 382,
-                      "_trait": {
-                        "$type": 483,
-                        "_content": {
-                          "$text": "FnMut",
-                          "$type": 1
-                        }
-                      }
-                    },
+                    "$type": 382,
                     "_parameters": {
                       "$type": 230,
                       "_elements": {
@@ -74610,7 +74490,14 @@
                         ]
                       }
                     },
-                    "_return_type": 72
+                    "_return_type": 72,
+                    "_trait": {
+                      "$type": 483,
+                      "_content": {
+                        "$text": "FnMut",
+                        "$type": 1
+                      }
+                    }
                   }
                 ]
               },
@@ -74632,7 +74519,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) parameters: (parameters elements: (parameters_elements_receiver receiver: (attributed_parameter_receiver (self_parameter self: (self))) (parameters_elements_receiver_group elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type exclusive: (mutable_specifier) type: (type_identifier)))))))) return_type: (primitive_type) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type)))))) body: (block trailing_expression: (return_expression expression: (boolean_literal))))",
+    "expectedReparseTree": "(function_item name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (type_identifier))))) parameters: (parameters elements: (parameters_elements_receiver receiver: (attributed_parameter_receiver (self_parameter self: (self))) (parameters_elements_receiver_group elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type exclusive: (mutable_specifier) type: (type_identifier)))))))) return_type: (primitive_type) where_clause: (where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type)))))) body: (block trailing_expression: (return_expression expression: (boolean_literal))))",
     "expectedSourceOut": "fn walk<F>(&self, it: &mut F) -> bool where F: FnMut(&Pat) -> bool {\n    return false\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -78306,17 +78193,7 @@
               "$type": 216,
               "_bounds": [
                 {
-                  "$type": 242,
-                  "_content": {
-                    "$type": 382,
-                    "_trait": {
-                      "$type": 483,
-                      "_content": {
-                        "$text": "FnMut",
-                        "$type": 1
-                      }
-                    }
-                  },
+                  "$type": 382,
                   "_parameters": {
                     "$type": 230,
                     "_elements": {
@@ -78340,7 +78217,14 @@
                       ]
                     }
                   },
-                  "_return_type": 72
+                  "_return_type": 72,
+                  "_trait": {
+                    "$type": 483,
+                    "_content": {
+                      "$text": "FnMut",
+                      "$type": 1
+                    }
+                  }
                 }
               ]
             },
@@ -78361,7 +78245,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type))))))",
+    "expectedReparseTree": "(where_clause where_predicates: (where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type))))))",
     "expectedSourceOut": "where F: FnMut(&Pat) -> bool",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -79016,17 +78900,7 @@
             "$type": 216,
             "_bounds": [
               {
-                "$type": 242,
-                "_content": {
-                  "$type": 382,
-                  "_trait": {
-                    "$type": 483,
-                    "_content": {
-                      "$text": "FnMut",
-                      "$type": 1
-                    }
-                  }
-                },
+                "$type": 382,
                 "_parameters": {
                   "$type": 230,
                   "_elements": {
@@ -79050,7 +78924,14 @@
                     ]
                   }
                 },
-                "_return_type": 72
+                "_return_type": 72,
+                "_trait": {
+                  "$type": 483,
+                  "_content": {
+                    "$text": "FnMut",
+                    "$type": 1
+                  }
+                }
               }
             ]
           },
@@ -79070,7 +78951,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type)))))",
+    "expectedReparseTree": "(where_predicates item: (where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type)))))",
     "expectedSourceOut": "F: FnMut(&Pat) -> bool",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -79697,17 +79578,7 @@
         "$type": 216,
         "_bounds": [
           {
-            "$type": 242,
-            "_content": {
-              "$type": 382,
-              "_trait": {
-                "$type": 483,
-                "_content": {
-                  "$text": "FnMut",
-                  "$type": 1
-                }
-              }
-            },
+            "$type": 382,
             "_parameters": {
               "$type": 230,
               "_elements": {
@@ -79731,7 +79602,14 @@
                 ]
               }
             },
-            "_return_type": 72
+            "_return_type": 72,
+            "_trait": {
+              "$type": 483,
+              "_content": {
+                "$text": "FnMut",
+                "$type": 1
+              }
+            }
           }
         ]
       },
@@ -79749,7 +79627,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type))))",
+    "expectedReparseTree": "(where_predicate left: (type_identifier) bounds: (trait_bounds bounds: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type))))",
     "expectedSourceOut": "F: FnMut(&Pat) -> bool",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -80380,17 +80258,7 @@
       "$type": 216,
       "_bounds": [
         {
-          "$type": 242,
-          "_content": {
-            "$type": 382,
-            "_trait": {
-              "$type": 483,
-              "_content": {
-                "$text": "FnMut",
-                "$type": 1
-              }
-            }
-          },
+          "$type": 382,
           "_parameters": {
             "$type": 230,
             "_elements": {
@@ -80414,7 +80282,14 @@
               ]
             }
           },
-          "_return_type": 72
+          "_return_type": 72,
+          "_trait": {
+            "$type": 483,
+            "_content": {
+              "$text": "FnMut",
+              "$type": 1
+            }
+          }
         }
       ]
     },
@@ -80424,7 +80299,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(trait_bounds bounds: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type)))",
+    "expectedReparseTree": "(trait_bounds bounds: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type)))",
     "expectedSourceOut": ": FnMut(&Pat) -> bool",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -80878,17 +80753,7 @@
     "expectedOutput": "FnMut(&Pat) -> bool",
     "grammar": "rust",
     "input": {
-      "$type": 242,
-      "_content": {
-        "$type": 382,
-        "_trait": {
-          "$type": 483,
-          "_content": {
-            "$text": "FnMut",
-            "$type": 1
-          }
-        }
-      },
+      "$type": 382,
       "_parameters": {
         "$type": 230,
         "_elements": {
@@ -80912,28 +80777,7 @@
           ]
         }
       },
-      "_return_type": 72
-    },
-    "kind": "render",
-    "pattern": "function_type",
-    "source": "\nfn walk<F>(&self, it: &mut F) -> bool\n    where F: FnMut(&Pat) -> bool\n{\n  return false\n}\n\nimpl<'a, T: 'a + Item> Iterator for Iter<'a, T> where Self: 'a {\n}\n\nimpl<T> A for B<T>\n    where C<T>: D,\n          T: 'c,\n          'c: 'b,\n{\n}\n\nimpl<'a, E> Read\nwhere &'a E: Read,\n{\n}\n\nimpl<T> A for B<T> where (T, T, T): C, {}\n\nimpl<T> A for B<T>\n    where for<'a> D<T>: E<'a>,\n{\n}\n\npub trait A<B> where B: C,\n{\n}\n\nfn foo<A>() where A: B + As<f64>, f64: As<A> {}\n\nimpl<A> Default for B<A> where *mut A: C + D {}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type))",
-    "expectedSourceOut": "FnMut(&Pat) -> bool",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "function_type",
-    "sourceIn": "FnMut(&Pat) -> bool",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = FnMut(&Pat) -> bool;"
-  },
-  {
-    "expectedOutput": "FnMut",
-    "grammar": "rust",
-    "input": {
-      "$type": 382,
+      "_return_type": 72,
       "_trait": {
         "$type": 483,
         "_content": {
@@ -80948,14 +80792,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type_trait_form trait: (type_identifier))",
-    "expectedSourceOut": "FnMut",
+    "expectedReparseTree": "(function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (primitive_type))",
+    "expectedSourceOut": "FnMut(&Pat) -> bool",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "function_type_trait_form",
-    "sourceIn": "FnMut",
+    "sourceIn": "FnMut(&Pat) -> bool",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = FnMut(&B) -> C;"
+    "wrappedText": "type _X = FnMut(&Pat) -> bool;"
   },
   {
     "expectedOutput": "{\n    return false\n}",
@@ -167188,10 +167032,7 @@
                       "$type": 1
                     },
                     "_type": {
-                      "$type": 242,
-                      "_content": {
-                        "$type": 383
-                      },
+                      "$type": 383,
                       "_parameters": {
                         "$type": 230,
                         "_elements": {
@@ -167282,10 +167123,7 @@
                       "$type": 1
                     },
                     "_type": {
-                      "$type": 242,
-                      "_content": {
-                        "$type": 383
-                      },
+                      "$type": 383,
                       "_parameters": {
                         "$type": 230,
                         "_elements": {
@@ -167380,17 +167218,7 @@
                       "$type": 252,
                       "_exclusive": false,
                       "_type": {
-                        "$type": 242,
-                        "_content": {
-                          "$type": 382,
-                          "_trait": {
-                            "$type": 483,
-                            "_content": {
-                              "$text": "FnOnce",
-                              "$type": 1
-                            }
-                          }
-                        },
+                        "$type": 382,
                         "_parameters": {
                           "$type": 230,
                           "_elements": {
@@ -167404,7 +167232,14 @@
                             ]
                           }
                         },
-                        "_return_type": 63
+                        "_return_type": 63,
+                        "_trait": {
+                          "$type": 483,
+                          "_content": {
+                            "$text": "FnOnce",
+                            "$type": 1
+                          }
+                        }
                       }
                     }
                   }
@@ -167424,10 +167259,7 @@
             }
           },
           "_value": {
-            "$type": 242,
-            "_content": {
-              "$type": 383
-            },
+            "$type": 383,
             "_for_lifetimes": {
               "$type": 241,
               "_lifetimes": {
@@ -167567,7 +167399,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type))))))))) return_type: (primitive_type) body: (block)) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))))) return_type: (primitive_type) body: (block trailing_expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier))))))) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type type: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))))) return_type: (primitive_type) body: (block trailing_expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier))))))) statements: (type_item name: (type_identifier) value: (function_type for_lifetimes: (for_lifetimes (lifetimes item: (lifetime name: (identifier)) item: (lifetime name: (identifier)))) (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) type: (type_identifier)))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) exclusive: (mutable_specifier) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier))) item: (type_argument (lifetime name: (identifier))))))))))) return_type: (type_identifier))))",
+    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type))))))))) return_type: (primitive_type) body: (block)) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))))) return_type: (primitive_type) body: (block trailing_expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier))))))) statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type type: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))))) return_type: (primitive_type) body: (block trailing_expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier))))))) statements: (type_item name: (type_identifier) value: (function_type_fn_form for_lifetimes: (for_lifetimes (lifetimes item: (lifetime name: (identifier)) item: (lifetime name: (identifier)))) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) type: (type_identifier)))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) exclusive: (mutable_specifier) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier))) item: (type_argument (lifetime name: (identifier))))))))))) return_type: (type_identifier))))",
     "expectedSourceOut": "\nfn high_order1(value: i32, f: fn(i32)) -> i32 {}\n\nfn high_order2(value: i32, f: fn(i32) -> i32) -> i32 {\n    f(value)\n}\n\nfn high_order3(value: i32, f: &FnOnce(i32) -> i32) -> i32 {\n    f(value)\n}\n\ntype F = for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C;\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -167617,10 +167449,7 @@
                   "$type": 1
                 },
                 "_type": {
-                  "$type": 242,
-                  "_content": {
-                    "$type": 383
-                  },
+                  "$type": 383,
                   "_parameters": {
                     "$type": 230,
                     "_elements": {
@@ -167648,7 +167477,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type))))))))) return_type: (primitive_type) body: (block))",
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type))))))))) return_type: (primitive_type) body: (block))",
     "expectedSourceOut": "fn high_order1(value: i32, f: fn(i32)) -> i32 {}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -167722,10 +167551,7 @@
                   "$type": 1
                 },
                 "_type": {
-                  "$type": 242,
-                  "_content": {
-                    "$type": 383
-                  },
+                  "$type": 383,
                   "_parameters": {
                     "$type": 230,
                     "_elements": {
@@ -167754,7 +167580,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))))) return_type: (primitive_type) body: (block trailing_expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier)))))))",
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))))) return_type: (primitive_type) body: (block trailing_expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier)))))))",
     "expectedSourceOut": "fn high_order2(value: i32, f: fn(i32) -> i32) -> i32 {\n    f(value)\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -167831,17 +167657,7 @@
                   "$type": 252,
                   "_exclusive": false,
                   "_type": {
-                    "$type": 242,
-                    "_content": {
-                      "$type": 382,
-                      "_trait": {
-                        "$type": 483,
-                        "_content": {
-                          "$text": "FnOnce",
-                          "$type": 1
-                        }
-                      }
-                    },
+                    "$type": 382,
                     "_parameters": {
                       "$type": 230,
                       "_elements": {
@@ -167855,7 +167671,14 @@
                         ]
                       }
                     },
-                    "_return_type": 63
+                    "_return_type": 63,
+                    "_trait": {
+                      "$type": 483,
+                      "_content": {
+                        "$text": "FnOnce",
+                        "$type": 1
+                      }
+                    }
                   }
                 }
               }
@@ -167871,7 +167694,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type type: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))))) return_type: (primitive_type) body: (block trailing_expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier)))))))",
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type type: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))))) return_type: (primitive_type) body: (block trailing_expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier)))))))",
     "expectedSourceOut": "fn high_order3(value: i32, f: &FnOnce(i32) -> i32) -> i32 {\n    f(value)\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -167911,10 +167734,7 @@
                 "$type": 1
               },
               "_type": {
-                "$type": 242,
-                "_content": {
-                  "$type": 383
-                },
+                "$type": 383,
                 "_parameters": {
                   "$type": 230,
                   "_elements": {
@@ -167940,7 +167760,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))))))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))))))))",
     "expectedSourceOut": "(value: i32, f: fn(i32))",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -168011,10 +167831,7 @@
                 "$type": 1
               },
               "_type": {
-                "$type": 242,
-                "_content": {
-                  "$type": 383
-                },
+                "$type": 383,
                 "_parameters": {
                   "$type": 230,
                   "_elements": {
@@ -168041,7 +167858,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))))",
     "expectedSourceOut": "(value: i32, f: fn(i32) -> i32)",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -168115,17 +167932,7 @@
                 "$type": 252,
                 "_exclusive": false,
                 "_type": {
-                  "$type": 242,
-                  "_content": {
-                    "$type": 382,
-                    "_trait": {
-                      "$type": 483,
-                      "_content": {
-                        "$text": "FnOnce",
-                        "$type": 1
-                      }
-                    }
-                  },
+                  "$type": 382,
                   "_parameters": {
                     "$type": 230,
                     "_elements": {
@@ -168139,7 +167946,14 @@
                       ]
                     }
                   },
-                  "_return_type": 63
+                  "_return_type": 63,
+                  "_trait": {
+                    "$type": 483,
+                    "_content": {
+                      "$text": "FnOnce",
+                      "$type": 1
+                    }
+                  }
                 }
               }
             }
@@ -168153,7 +167967,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type type: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type type: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))))))",
     "expectedSourceOut": "(value: i32, f: &FnOnce(i32) -> i32)",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -168339,10 +168153,7 @@
               "$type": 1
             },
             "_type": {
-              "$type": 242,
-              "_content": {
-                "$type": 383
-              },
+              "$type": 383,
               "_parameters": {
                 "$type": 230,
                 "_elements": {
@@ -168367,7 +168178,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type))))))))",
+    "expectedReparseTree": "(parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type))))))))",
     "expectedSourceOut": "value: i32, f: fn(i32)",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -168433,10 +168244,7 @@
               "$type": 1
             },
             "_type": {
-              "$type": 242,
-              "_content": {
-                "$type": 383
-              },
+              "$type": 383,
               "_parameters": {
                 "$type": 230,
                 "_elements": {
@@ -168462,7 +168270,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))))",
+    "expectedReparseTree": "(parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))))",
     "expectedSourceOut": "value: i32, f: fn(i32) -> i32",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -168531,17 +168339,7 @@
               "$type": 252,
               "_exclusive": false,
               "_type": {
-                "$type": 242,
-                "_content": {
-                  "$type": 382,
-                  "_trait": {
-                    "$type": 483,
-                    "_content": {
-                      "$text": "FnOnce",
-                      "$type": 1
-                    }
-                  }
-                },
+                "$type": 382,
                 "_parameters": {
                   "$type": 230,
                   "_elements": {
@@ -168555,7 +168353,14 @@
                     ]
                   }
                 },
-                "_return_type": 63
+                "_return_type": 63,
+                "_trait": {
+                  "$type": 483,
+                  "_content": {
+                    "$text": "FnOnce",
+                    "$type": 1
+                  }
+                }
               }
             }
           }
@@ -168568,7 +168373,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type type: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))))",
+    "expectedReparseTree": "(parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type type: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))))",
     "expectedSourceOut": "value: i32, f: &FnOnce(i32) -> i32",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -168762,10 +168567,7 @@
           "$type": 1
         },
         "_type": {
-          "$type": 242,
-          "_content": {
-            "$type": 383
-          },
+          "$type": 383,
           "_parameters": {
             "$type": 230,
             "_elements": {
@@ -168788,7 +168590,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(attributed_parameter (parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))))))",
+    "expectedReparseTree": "(attributed_parameter (parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))))))",
     "expectedSourceOut": "f: fn(i32)",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -168862,10 +168664,7 @@
           "$type": 1
         },
         "_type": {
-          "$type": 242,
-          "_content": {
-            "$type": 383
-          },
+          "$type": 383,
           "_parameters": {
             "$type": 230,
             "_elements": {
@@ -168889,7 +168688,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(attributed_parameter (parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))",
+    "expectedReparseTree": "(attributed_parameter (parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))",
     "expectedSourceOut": "f: fn(i32) -> i32",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -168966,17 +168765,7 @@
           "$type": 252,
           "_exclusive": false,
           "_type": {
-            "$type": 242,
-            "_content": {
-              "$type": 382,
-              "_trait": {
-                "$type": 483,
-                "_content": {
-                  "$text": "FnOnce",
-                  "$type": 1
-                }
-              }
-            },
+            "$type": 382,
             "_parameters": {
               "$type": 230,
               "_elements": {
@@ -168990,7 +168779,14 @@
                 ]
               }
             },
-            "_return_type": 63
+            "_return_type": 63,
+            "_trait": {
+              "$type": 483,
+              "_content": {
+                "$text": "FnOnce",
+                "$type": 1
+              }
+            }
           }
         }
       }
@@ -169001,7 +168797,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(attributed_parameter (parameter name: (identifier) type: (reference_type type: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))))",
+    "expectedReparseTree": "(attributed_parameter (parameter name: (identifier) type: (reference_type type: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))))",
     "expectedSourceOut": "f: &FnOnce(i32) -> i32",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -169196,10 +168992,7 @@
         "$type": 1
       },
       "_type": {
-        "$type": 242,
-        "_content": {
-          "$type": 383
-        },
+        "$type": 383,
         "_parameters": {
           "$type": 230,
           "_elements": {
@@ -169221,7 +169014,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type))))))",
+    "expectedReparseTree": "(parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type))))))",
     "expectedSourceOut": "f: fn(i32)",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -169268,10 +169061,7 @@
         "$type": 1
       },
       "_type": {
-        "$type": 242,
-        "_content": {
-          "$type": 383
-        },
+        "$type": 383,
         "_parameters": {
           "$type": 230,
           "_elements": {
@@ -169294,7 +169084,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter name: (identifier) type: (function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))",
+    "expectedReparseTree": "(parameter name: (identifier) type: (function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))",
     "expectedSourceOut": "f: fn(i32) -> i32",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -169344,17 +169134,7 @@
         "$type": 252,
         "_exclusive": false,
         "_type": {
-          "$type": 242,
-          "_content": {
-            "$type": 382,
-            "_trait": {
-              "$type": 483,
-              "_content": {
-                "$text": "FnOnce",
-                "$type": 1
-              }
-            }
-          },
+          "$type": 382,
           "_parameters": {
             "$type": 230,
             "_elements": {
@@ -169368,7 +169148,14 @@
               ]
             }
           },
-          "_return_type": 63
+          "_return_type": 63,
+          "_trait": {
+            "$type": 483,
+            "_content": {
+              "$text": "FnOnce",
+              "$type": 1
+            }
+          }
         }
       }
     },
@@ -169378,7 +169165,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter name: (identifier) type: (reference_type type: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))",
+    "expectedReparseTree": "(parameter name: (identifier) type: (reference_type type: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))))",
     "expectedSourceOut": "f: &FnOnce(i32) -> i32",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -169511,10 +169298,7 @@
     "expectedOutput": "fn(i32)",
     "grammar": "rust",
     "input": {
-      "$type": 242,
-      "_content": {
-        "$type": 383
-      },
+      "$type": 383,
       "_parameters": {
         "$type": 230,
         "_elements": {
@@ -169530,16 +169314,16 @@
       }
     },
     "kind": "render",
-    "pattern": "function_type",
+    "pattern": "function_type_fn_form",
     "source": "\nfn high_order1(value: i32, f: fn(i32)) -> i32 {}\n\nfn high_order2(value: i32, f: fn(i32) -> i32) -> i32 {\n    f(value)\n}\n\nfn high_order3(value: i32, f: &FnOnce(i32) -> i32) -> i32 {\n    f(value)\n}\n\ntype F = for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))))",
+    "expectedReparseTree": "(function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))))",
     "expectedSourceOut": "fn(i32)",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "function_type",
+    "pattern": "function_type_fn_form",
     "sourceIn": "fn(i32)",
     "wrappedOffset": 10,
     "wrappedText": "type _X = fn(i32);"
@@ -169548,10 +169332,7 @@
     "expectedOutput": "fn(i32) -> i32",
     "grammar": "rust",
     "input": {
-      "$type": 242,
-      "_content": {
-        "$type": 383
-      },
+      "$type": 383,
       "_parameters": {
         "$type": 230,
         "_elements": {
@@ -169568,73 +169349,25 @@
       "_return_type": 63
     },
     "kind": "render",
-    "pattern": "function_type",
+    "pattern": "function_type_fn_form",
     "source": "\nfn high_order1(value: i32, f: fn(i32)) -> i32 {}\n\nfn high_order2(value: i32, f: fn(i32) -> i32) -> i32 {\n    f(value)\n}\n\nfn high_order3(value: i32, f: &FnOnce(i32) -> i32) -> i32 {\n    f(value)\n}\n\ntype F = for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))",
+    "expectedReparseTree": "(function_type_fn_form parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))",
     "expectedSourceOut": "fn(i32) -> i32",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "function_type",
+    "pattern": "function_type_fn_form",
     "sourceIn": "fn(i32) -> i32",
     "wrappedOffset": 10,
     "wrappedText": "type _X = fn(i32) -> i32;"
   },
   {
-    "expectedOutput": "FnOnce(i32) -> i32",
-    "grammar": "rust",
-    "input": {
-      "$type": 242,
-      "_content": {
-        "$type": 382,
-        "_trait": {
-          "$type": 483,
-          "_content": {
-            "$text": "FnOnce",
-            "$type": 1
-          }
-        }
-      },
-      "_parameters": {
-        "$type": 230,
-        "_elements": {
-          "$type": 349,
-          "_delimiter": 0,
-          "_item": [
-            {
-              "$type": 428,
-              "_content": 63
-            }
-          ]
-        }
-      },
-      "_return_type": 63
-    },
-    "kind": "render",
-    "pattern": "function_type",
-    "source": "\nfn high_order1(value: i32, f: fn(i32)) -> i32 {}\n\nfn high_order2(value: i32, f: fn(i32) -> i32) -> i32 {\n    f(value)\n}\n\nfn high_order3(value: i32, f: &FnOnce(i32) -> i32) -> i32 {\n    f(value)\n}\n\ntype F = for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))",
-    "expectedSourceOut": "FnOnce(i32) -> i32",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "function_type",
-    "sourceIn": "FnOnce(i32) -> i32",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = FnOnce(i32) -> i32;"
-  },
-  {
     "expectedOutput": "for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C",
     "grammar": "rust",
     "input": {
-      "$type": 242,
-      "_content": {
-        "$type": 383
-      },
+      "$type": 383,
       "_for_lifetimes": {
         "$type": 241,
         "_lifetimes": {
@@ -169766,82 +169499,19 @@
       }
     },
     "kind": "render",
-    "pattern": "function_type",
+    "pattern": "function_type_fn_form",
     "source": "\nfn high_order1(value: i32, f: fn(i32)) -> i32 {}\n\nfn high_order2(value: i32, f: fn(i32) -> i32) -> i32 {\n    f(value)\n}\n\nfn high_order3(value: i32, f: &FnOnce(i32) -> i32) -> i32 {\n    f(value)\n}\n\ntype F = for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type for_lifetimes: (for_lifetimes (lifetimes item: (lifetime name: (identifier)) item: (lifetime name: (identifier)))) (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) type: (type_identifier)))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) exclusive: (mutable_specifier) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier))) item: (type_argument (lifetime name: (identifier))))))))))) return_type: (type_identifier))",
+    "expectedReparseTree": "(function_type_fn_form for_lifetimes: (for_lifetimes (lifetimes item: (lifetime name: (identifier)) item: (lifetime name: (identifier)))) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) type: (type_identifier)))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) exclusive: (mutable_specifier) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier))) item: (type_argument (lifetime name: (identifier))))))))))) return_type: (type_identifier))",
     "expectedSourceOut": "for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "function_type",
+    "pattern": "function_type_fn_form",
     "sourceIn": "for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C",
     "wrappedOffset": 10,
     "wrappedText": "type _X = for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C;"
-  },
-  {
-    "expectedOutput": "fn",
-    "grammar": "rust",
-    "input": {
-      "$type": 383
-    },
-    "kind": "render",
-    "pattern": "function_type_fn_form",
-    "source": "\nfn high_order1(value: i32, f: fn(i32)) -> i32 {}\n\nfn high_order2(value: i32, f: fn(i32) -> i32) -> i32 {\n    f(value)\n}\n\nfn high_order3(value: i32, f: &FnOnce(i32) -> i32) -> i32 {\n    f(value)\n}\n\ntype F = for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(function_type_fn_form)",
-    "expectedSourceOut": "fn",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "function_type_fn_form",
-    "sourceIn": "fn",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = fn(i32);"
-  },
-  {
-    "expectedOutput": "fn",
-    "grammar": "rust",
-    "input": {
-      "$type": 383
-    },
-    "kind": "render",
-    "pattern": "function_type_fn_form",
-    "source": "\nfn high_order1(value: i32, f: fn(i32)) -> i32 {}\n\nfn high_order2(value: i32, f: fn(i32) -> i32) -> i32 {\n    f(value)\n}\n\nfn high_order3(value: i32, f: &FnOnce(i32) -> i32) -> i32 {\n    f(value)\n}\n\ntype F = for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(function_type_fn_form)",
-    "expectedSourceOut": "fn",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "function_type_fn_form",
-    "sourceIn": "fn",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = fn(i32);"
-  },
-  {
-    "expectedOutput": "fn",
-    "grammar": "rust",
-    "input": {
-      "$type": 383
-    },
-    "kind": "render",
-    "pattern": "function_type_fn_form",
-    "source": "\nfn high_order1(value: i32, f: fn(i32)) -> i32 {}\n\nfn high_order2(value: i32, f: fn(i32) -> i32) -> i32 {\n    f(value)\n}\n\nfn high_order3(value: i32, f: &FnOnce(i32) -> i32) -> i32 {\n    f(value)\n}\n\ntype F = for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(function_type_fn_form)",
-    "expectedSourceOut": "fn",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "function_type_fn_form",
-    "sourceIn": "fn",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = fn(i32);"
   },
   {
     "expectedOutput": "{}",
@@ -170234,17 +169904,7 @@
       "$type": 252,
       "_exclusive": false,
       "_type": {
-        "$type": 242,
-        "_content": {
-          "$type": 382,
-          "_trait": {
-            "$type": 483,
-            "_content": {
-              "$text": "FnOnce",
-              "$type": 1
-            }
-          }
-        },
+        "$type": 382,
         "_parameters": {
           "$type": 230,
           "_elements": {
@@ -170258,7 +169918,14 @@
             ]
           }
         },
-        "_return_type": 63
+        "_return_type": 63,
+        "_trait": {
+          "$type": 483,
+          "_content": {
+            "$text": "FnOnce",
+            "$type": 1
+          }
+        }
       }
     },
     "kind": "render",
@@ -170267,7 +169934,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(reference_type type: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))",
+    "expectedReparseTree": "(reference_type type: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type)))",
     "expectedSourceOut": "&FnOnce(i32) -> i32",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -170381,10 +170048,24 @@
     "wrappedText": "type _X = &'a mut B<'i, 't>;"
   },
   {
-    "expectedOutput": "FnOnce",
+    "expectedOutput": "FnOnce(i32) -> i32",
     "grammar": "rust",
     "input": {
       "$type": 382,
+      "_parameters": {
+        "$type": 230,
+        "_elements": {
+          "$type": 349,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 428,
+              "_content": 63
+            }
+          ]
+        }
+      },
+      "_return_type": 63,
       "_trait": {
         "$type": 483,
         "_content": {
@@ -170399,14 +170080,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type_trait_form trait: (type_identifier))",
-    "expectedSourceOut": "FnOnce",
+    "expectedReparseTree": "(function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (primitive_type)))) return_type: (primitive_type))",
+    "expectedSourceOut": "FnOnce(i32) -> i32",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "function_type_trait_form",
-    "sourceIn": "FnOnce",
+    "sourceIn": "FnOnce(i32) -> i32",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = FnOnce(&B) -> C;"
+    "wrappedText": "type _X = FnOnce(i32) -> i32;"
   },
   {
     "expectedOutput": "FnOnce",
@@ -170546,10 +170227,7 @@
         }
       },
       "_value": {
-        "$type": 242,
-        "_content": {
-          "$type": 383
-        },
+        "$type": 383,
         "_for_lifetimes": {
           "$type": 241,
           "_lifetimes": {
@@ -170687,7 +170365,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_item name: (type_identifier) value: (function_type for_lifetimes: (for_lifetimes (lifetimes item: (lifetime name: (identifier)) item: (lifetime name: (identifier)))) (function_type_fn_form) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) type: (type_identifier)))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) exclusive: (mutable_specifier) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier))) item: (type_argument (lifetime name: (identifier))))))))))) return_type: (type_identifier)))",
+    "expectedReparseTree": "(type_item name: (type_identifier) value: (function_type_fn_form for_lifetimes: (for_lifetimes (lifetimes item: (lifetime name: (identifier)) item: (lifetime name: (identifier)))) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) type: (type_identifier)))) item: (attributed_parameter (parameter name: (identifier) type: (reference_type lifetime: (lifetime name: (identifier)) exclusive: (mutable_specifier) type: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (lifetime name: (identifier))) item: (type_argument (lifetime name: (identifier))))))))))) return_type: (type_identifier)))",
     "expectedSourceOut": "type F = for<'a, 'b> fn(x: &'a A, y: &'a mut B<'i, 't>,) -> C;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -171146,30 +170824,27 @@
             }
           },
           "_value": {
-            "$type": 242,
-            "_content": {
-              "$type": 383,
-              "_function_modifiers": {
-                "$type": 210,
-                "_modifier": [
-                  {
-                    "$type": 234,
-                    "_abi": {
-                      "$type": 332,
-                      "_elements": [
-                        {
-                          "$text": "C",
-                          "$type": 157
-                        }
-                      ],
-                      "_string_open": {
-                        "$text": "\"",
-                        "$type": 133
+            "$type": 383,
+            "_function_modifiers": {
+              "$type": 210,
+              "_modifier": [
+                {
+                  "$type": 234,
+                  "_abi": {
+                    "$type": 332,
+                    "_elements": [
+                      {
+                        "$text": "C",
+                        "$type": 157
                       }
+                    ],
+                    "_string_open": {
+                      "$text": "\"",
+                      "$type": 133
                     }
                   }
-                ]
-              }
+                }
+              ]
             },
             "_parameters": {
               "$type": 230,
@@ -171205,31 +170880,28 @@
             }
           },
           "_value": {
-            "$type": 242,
-            "_content": {
-              "$type": 383,
-              "_function_modifiers": {
-                "$type": 210,
-                "_modifier": [
-                  111,
-                  {
-                    "$type": 234,
-                    "_abi": {
-                      "$type": 332,
-                      "_elements": [
-                        {
-                          "$text": "C",
-                          "$type": 157
-                        }
-                      ],
-                      "_string_open": {
-                        "$text": "\"",
-                        "$type": 133
+            "$type": 383,
+            "_function_modifiers": {
+              "$type": 210,
+              "_modifier": [
+                111,
+                {
+                  "$type": 234,
+                  "_abi": {
+                    "$type": 332,
+                    "_elements": [
+                      {
+                        "$text": "C",
+                        "$type": 157
                       }
+                    ],
+                    "_string_open": {
+                      "$text": "\"",
+                      "$type": 133
                     }
                   }
-                ]
-              }
+                }
+              ]
             },
             "_parameters": {
               "$type": 230
@@ -171254,7 +170926,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (type_item name: (type_identifier) value: (function_type (function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))))) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (pointer_type_mut writable: (mutable_specifier) type: (type_identifier))))))) statements: (type_item name: (type_identifier) value: (function_type (function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))))) parameters: (parameters) return_type: (pointer_type_mut writable: (mutable_specifier) type: (type_identifier)))))",
+    "expectedReparseTree": "(source_file statements: (type_item name: (type_identifier) value: (function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content)))) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (pointer_type_mut writable: (mutable_specifier) type: (type_identifier))))))) statements: (type_item name: (type_identifier) value: (function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content)))) parameters: (parameters) return_type: (pointer_type_mut writable: (mutable_specifier) type: (type_identifier)))))",
     "expectedSourceOut": "\ntype a = extern \"C\" fn(*mut c_void);\ntype b = unsafe extern \"C\" fn() -> *mut c_void;\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -171276,30 +170948,27 @@
         }
       },
       "_value": {
-        "$type": 242,
-        "_content": {
-          "$type": 383,
-          "_function_modifiers": {
-            "$type": 210,
-            "_modifier": [
-              {
-                "$type": 234,
-                "_abi": {
-                  "$type": 332,
-                  "_elements": [
-                    {
-                      "$text": "C",
-                      "$type": 157
-                    }
-                  ],
-                  "_string_open": {
-                    "$text": "\"",
-                    "$type": 133
+        "$type": 383,
+        "_function_modifiers": {
+          "$type": 210,
+          "_modifier": [
+            {
+              "$type": 234,
+              "_abi": {
+                "$type": 332,
+                "_elements": [
+                  {
+                    "$text": "C",
+                    "$type": 157
                   }
+                ],
+                "_string_open": {
+                  "$text": "\"",
+                  "$type": 133
                 }
               }
-            ]
-          }
+            }
+          ]
         },
         "_parameters": {
           "$type": 230,
@@ -171331,7 +171000,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_item name: (type_identifier) value: (function_type (function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))))) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (pointer_type_mut writable: (mutable_specifier) type: (type_identifier)))))))",
+    "expectedReparseTree": "(type_item name: (type_identifier) value: (function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content)))) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (pointer_type_mut writable: (mutable_specifier) type: (type_identifier)))))))",
     "expectedSourceOut": "type a = extern \"C\" fn(*mut c_void);",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -171353,31 +171022,28 @@
         }
       },
       "_value": {
-        "$type": 242,
-        "_content": {
-          "$type": 383,
-          "_function_modifiers": {
-            "$type": 210,
-            "_modifier": [
-              111,
-              {
-                "$type": 234,
-                "_abi": {
-                  "$type": 332,
-                  "_elements": [
-                    {
-                      "$text": "C",
-                      "$type": 157
-                    }
-                  ],
-                  "_string_open": {
-                    "$text": "\"",
-                    "$type": 133
+        "$type": 383,
+        "_function_modifiers": {
+          "$type": 210,
+          "_modifier": [
+            111,
+            {
+              "$type": 234,
+              "_abi": {
+                "$type": 332,
+                "_elements": [
+                  {
+                    "$text": "C",
+                    "$type": 157
                   }
+                ],
+                "_string_open": {
+                  "$text": "\"",
+                  "$type": 133
                 }
               }
-            ]
-          }
+            }
+          ]
         },
         "_parameters": {
           "$type": 230
@@ -171400,7 +171066,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_item name: (type_identifier) value: (function_type (function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))))) parameters: (parameters) return_type: (pointer_type_mut writable: (mutable_specifier) type: (type_identifier))))",
+    "expectedReparseTree": "(type_item name: (type_identifier) value: (function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content)))) parameters: (parameters) return_type: (pointer_type_mut writable: (mutable_specifier) type: (type_identifier))))",
     "expectedSourceOut": "type b = unsafe extern \"C\" fn() -> *mut c_void;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -171513,30 +171179,27 @@
     "expectedOutput": "extern \"C\" fn(*mut c_void)",
     "grammar": "rust",
     "input": {
-      "$type": 242,
-      "_content": {
-        "$type": 383,
-        "_function_modifiers": {
-          "$type": 210,
-          "_modifier": [
-            {
-              "$type": 234,
-              "_abi": {
-                "$type": 332,
-                "_elements": [
-                  {
-                    "$text": "C",
-                    "$type": 157
-                  }
-                ],
-                "_string_open": {
-                  "$text": "\"",
-                  "$type": 133
+      "$type": 383,
+      "_function_modifiers": {
+        "$type": 210,
+        "_modifier": [
+          {
+            "$type": 234,
+            "_abi": {
+              "$type": 332,
+              "_elements": [
+                {
+                  "$text": "C",
+                  "$type": 157
                 }
+              ],
+              "_string_open": {
+                "$text": "\"",
+                "$type": 133
               }
             }
-          ]
-        }
+          }
+        ]
       },
       "_parameters": {
         "$type": 230,
@@ -171562,123 +171225,22 @@
       }
     },
     "kind": "render",
-    "pattern": "function_type",
+    "pattern": "function_type_fn_form",
     "source": "\ntype a = extern \"C\" fn(*mut c_void);\ntype b = unsafe extern \"C\" fn() -> *mut c_void;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type (function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))))) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (pointer_type_mut writable: (mutable_specifier) type: (type_identifier))))))",
+    "expectedReparseTree": "(function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content)))) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (pointer_type_mut writable: (mutable_specifier) type: (type_identifier))))))",
     "expectedSourceOut": "extern \"C\" fn(*mut c_void)",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "function_type",
+    "pattern": "function_type_fn_form",
     "sourceIn": "extern \"C\" fn(*mut c_void)",
     "wrappedOffset": 10,
     "wrappedText": "type _X = extern \"C\" fn(*mut c_void);"
   },
   {
     "expectedOutput": "unsafe extern \"C\" fn() -> *mut c_void",
-    "grammar": "rust",
-    "input": {
-      "$type": 242,
-      "_content": {
-        "$type": 383,
-        "_function_modifiers": {
-          "$type": 210,
-          "_modifier": [
-            111,
-            {
-              "$type": 234,
-              "_abi": {
-                "$type": 332,
-                "_elements": [
-                  {
-                    "$text": "C",
-                    "$type": 157
-                  }
-                ],
-                "_string_open": {
-                  "$text": "\"",
-                  "$type": 133
-                }
-              }
-            }
-          ]
-        }
-      },
-      "_parameters": {
-        "$type": 230
-      },
-      "_return_type": {
-        "$type": 389,
-        "_type": {
-          "$type": 483,
-          "_content": {
-            "$text": "c_void",
-            "$type": 1
-          }
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "function_type",
-    "source": "\ntype a = extern \"C\" fn(*mut c_void);\ntype b = unsafe extern \"C\" fn() -> *mut c_void;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(function_type (function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))))) parameters: (parameters) return_type: (pointer_type_mut writable: (mutable_specifier) type: (type_identifier)))",
-    "expectedSourceOut": "unsafe extern \"C\" fn() -> *mut c_void",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "function_type",
-    "sourceIn": "unsafe extern \"C\" fn() -> *mut c_void",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = unsafe extern \"C\" fn() -> *mut c_void;"
-  },
-  {
-    "expectedOutput": "extern \"C\" fn",
-    "grammar": "rust",
-    "input": {
-      "$type": 383,
-      "_function_modifiers": {
-        "$type": 210,
-        "_modifier": [
-          {
-            "$type": 234,
-            "_abi": {
-              "$type": 332,
-              "_elements": [
-                {
-                  "$text": "C",
-                  "$type": 157
-                }
-              ],
-              "_string_open": {
-                "$text": "\"",
-                "$type": 133
-              }
-            }
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "function_type_fn_form",
-    "source": "\ntype a = extern \"C\" fn(*mut c_void);\ntype b = unsafe extern \"C\" fn() -> *mut c_void;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content)))))",
-    "expectedSourceOut": "extern \"C\" fn",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "function_type_fn_form",
-    "sourceIn": "extern \"C\" fn",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = extern \"C\" fn(i32);"
-  },
-  {
-    "expectedOutput": "unsafe extern \"C\" fn",
     "grammar": "rust",
     "input": {
       "$type": 383,
@@ -171703,6 +171265,19 @@
             }
           }
         ]
+      },
+      "_parameters": {
+        "$type": 230
+      },
+      "_return_type": {
+        "$type": 389,
+        "_type": {
+          "$type": 483,
+          "_content": {
+            "$text": "c_void",
+            "$type": 1
+          }
+        }
       }
     },
     "kind": "render",
@@ -171711,14 +171286,14 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content)))))",
-    "expectedSourceOut": "unsafe extern \"C\" fn",
+    "expectedReparseTree": "(function_type_fn_form (function_modifiers modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content)))) parameters: (parameters) return_type: (pointer_type_mut writable: (mutable_specifier) type: (type_identifier)))",
+    "expectedSourceOut": "unsafe extern \"C\" fn() -> *mut c_void",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "function_type_fn_form",
-    "sourceIn": "unsafe extern \"C\" fn",
+    "sourceIn": "unsafe extern \"C\" fn() -> *mut c_void",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = unsafe extern \"C\" fn(i32);"
+    "wrappedText": "type _X = unsafe extern \"C\" fn() -> *mut c_void;"
   },
   {
     "expectedOutput": "extern \"C\"",
@@ -172244,17 +171819,7 @@
                       "_type": {
                         "$type": 256,
                         "_trait": {
-                          "$type": 242,
-                          "_content": {
-                            "$type": 382,
-                            "_trait": {
-                              "$type": 483,
-                              "_content": {
-                                "$text": "Fn",
-                                "$type": 1
-                              }
-                            }
-                          },
+                          "$type": 382,
                           "_parameters": {
                             "$type": 230,
                             "_elements": {
@@ -172284,6 +171849,13 @@
                               "$text": "C",
                               "$type": 1
                             }
+                          },
+                          "_trait": {
+                            "$type": 483,
+                            "_content": {
+                              "$text": "Fn",
+                              "$type": 1
+                            }
                           }
                         }
                       }
@@ -172302,7 +171874,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (type_item name: (type_identifier) value: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (bounded_type left: (type_identifier) right: (lifetime name: (identifier)))))))) statements: (type_item name: (type_identifier) value: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (dynamic_type trait: (type_identifier))))))) statements: (type_item name: (type_identifier) value: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (reference_type type: (dynamic_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier))))))))))",
+    "expectedReparseTree": "(source_file statements: (type_item name: (type_identifier) value: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (bounded_type left: (type_identifier) right: (lifetime name: (identifier)))))))) statements: (type_item name: (type_identifier) value: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (dynamic_type trait: (type_identifier))))))) statements: (type_item name: (type_identifier) value: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (reference_type type: (dynamic_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier))))))))))",
     "expectedSourceOut": "\ntype a = Box<Something + 'a>;\ntype b = Rc<dyn Something>;\ntype c = A<&dyn Fn(&B) -> C>;\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -172473,17 +172045,7 @@
                   "_type": {
                     "$type": 256,
                     "_trait": {
-                      "$type": 242,
-                      "_content": {
-                        "$type": 382,
-                        "_trait": {
-                          "$type": 483,
-                          "_content": {
-                            "$text": "Fn",
-                            "$type": 1
-                          }
-                        }
-                      },
+                      "$type": 382,
                       "_parameters": {
                         "$type": 230,
                         "_elements": {
@@ -172513,6 +172075,13 @@
                           "$text": "C",
                           "$type": 1
                         }
+                      },
+                      "_trait": {
+                        "$type": 483,
+                        "_content": {
+                          "$text": "Fn",
+                          "$type": 1
+                        }
                       }
                     }
                   }
@@ -172529,7 +172098,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_item name: (type_identifier) value: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (reference_type type: (dynamic_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier)))))))))",
+    "expectedReparseTree": "(type_item name: (type_identifier) value: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (reference_type type: (dynamic_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier)))))))))",
     "expectedSourceOut": "type c = A<&dyn Fn(&B) -> C>;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -172946,17 +172515,7 @@
                 "_type": {
                   "$type": 256,
                   "_trait": {
-                    "$type": 242,
-                    "_content": {
-                      "$type": 382,
-                      "_trait": {
-                        "$type": 483,
-                        "_content": {
-                          "$text": "Fn",
-                          "$type": 1
-                        }
-                      }
-                    },
+                    "$type": 382,
                     "_parameters": {
                       "$type": 230,
                       "_elements": {
@@ -172986,6 +172545,13 @@
                         "$text": "C",
                         "$type": 1
                       }
+                    },
+                    "_trait": {
+                      "$type": 483,
+                      "_content": {
+                        "$text": "Fn",
+                        "$type": 1
+                      }
                     }
                   }
                 }
@@ -173001,7 +172567,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (reference_type type: (dynamic_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier))))))))",
+    "expectedReparseTree": "(generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (reference_type type: (dynamic_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier))))))))",
     "expectedSourceOut": "A<&dyn Fn(&B) -> C>",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -173114,17 +172680,7 @@
               "_type": {
                 "$type": 256,
                 "_trait": {
-                  "$type": 242,
-                  "_content": {
-                    "$type": 382,
-                    "_trait": {
-                      "$type": 483,
-                      "_content": {
-                        "$text": "Fn",
-                        "$type": 1
-                      }
-                    }
-                  },
+                  "$type": 382,
                   "_parameters": {
                     "$type": 230,
                     "_elements": {
@@ -173154,6 +172710,13 @@
                       "$text": "C",
                       "$type": 1
                     }
+                  },
+                  "_trait": {
+                    "$type": 483,
+                    "_content": {
+                      "$text": "Fn",
+                      "$type": 1
+                    }
                   }
                 }
               }
@@ -173168,7 +172731,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments elements: (type_arguments_elements item: (type_argument (reference_type type: (dynamic_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier)))))))",
+    "expectedReparseTree": "(type_arguments elements: (type_arguments_elements item: (type_argument (reference_type type: (dynamic_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier)))))))",
     "expectedSourceOut": "<&dyn Fn(&B) -> C>",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -173273,17 +172836,7 @@
             "_type": {
               "$type": 256,
               "_trait": {
-                "$type": 242,
-                "_content": {
-                  "$type": 382,
-                  "_trait": {
-                    "$type": 483,
-                    "_content": {
-                      "$text": "Fn",
-                      "$type": 1
-                    }
-                  }
-                },
+                "$type": 382,
                 "_parameters": {
                   "$type": 230,
                   "_elements": {
@@ -173313,6 +172866,13 @@
                     "$text": "C",
                     "$type": 1
                   }
+                },
+                "_trait": {
+                  "$type": 483,
+                  "_content": {
+                    "$text": "Fn",
+                    "$type": 1
+                  }
                 }
               }
             }
@@ -173326,7 +172886,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments_elements item: (type_argument (reference_type type: (dynamic_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier))))))",
+    "expectedReparseTree": "(type_arguments_elements item: (type_argument (reference_type type: (dynamic_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier))))))",
     "expectedSourceOut": "&dyn Fn(&B) -> C",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -173415,17 +172975,7 @@
         "_type": {
           "$type": 256,
           "_trait": {
-            "$type": 242,
-            "_content": {
-              "$type": 382,
-              "_trait": {
-                "$type": 483,
-                "_content": {
-                  "$text": "Fn",
-                  "$type": 1
-                }
-              }
-            },
+            "$type": 382,
             "_parameters": {
               "$type": 230,
               "_elements": {
@@ -173455,6 +173005,13 @@
                 "$text": "C",
                 "$type": 1
               }
+            },
+            "_trait": {
+              "$type": 483,
+              "_content": {
+                "$text": "Fn",
+                "$type": 1
+              }
             }
           }
         }
@@ -173466,7 +173023,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_argument (reference_type type: (dynamic_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier)))))",
+    "expectedReparseTree": "(type_argument (reference_type type: (dynamic_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier)))))",
     "expectedSourceOut": "&dyn Fn(&B) -> C",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -173569,17 +173126,7 @@
     "input": {
       "$type": 256,
       "_trait": {
-        "$type": 242,
-        "_content": {
-          "$type": 382,
-          "_trait": {
-            "$type": 483,
-            "_content": {
-              "$text": "Fn",
-              "$type": 1
-            }
-          }
-        },
+        "$type": 382,
         "_parameters": {
           "$type": 230,
           "_elements": {
@@ -173609,6 +173156,13 @@
             "$text": "C",
             "$type": 1
           }
+        },
+        "_trait": {
+          "$type": 483,
+          "_content": {
+            "$text": "Fn",
+            "$type": 1
+          }
         }
       }
     },
@@ -173618,7 +173172,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(dynamic_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier)))",
+    "expectedReparseTree": "(dynamic_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier)))",
     "expectedSourceOut": "dyn Fn(&B) -> C",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -173636,17 +173190,7 @@
       "_type": {
         "$type": 256,
         "_trait": {
-          "$type": 242,
-          "_content": {
-            "$type": 382,
-            "_trait": {
-              "$type": 483,
-              "_content": {
-                "$text": "Fn",
-                "$type": 1
-              }
-            }
-          },
+          "$type": 382,
           "_parameters": {
             "$type": 230,
             "_elements": {
@@ -173676,6 +173220,13 @@
               "$text": "C",
               "$type": 1
             }
+          },
+          "_trait": {
+            "$type": 483,
+            "_content": {
+              "$text": "Fn",
+              "$type": 1
+            }
           }
         }
       }
@@ -173686,7 +173237,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(reference_type type: (dynamic_type trait: (function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier))))",
+    "expectedReparseTree": "(reference_type type: (dynamic_type trait: (function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier))))",
     "expectedSourceOut": "&dyn Fn(&B) -> C",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -173728,17 +173279,7 @@
     "expectedOutput": "Fn(&B) -> C",
     "grammar": "rust",
     "input": {
-      "$type": 242,
-      "_content": {
-        "$type": 382,
-        "_trait": {
-          "$type": 483,
-          "_content": {
-            "$text": "Fn",
-            "$type": 1
-          }
-        }
-      },
+      "$type": 382,
       "_parameters": {
         "$type": 230,
         "_elements": {
@@ -173768,28 +173309,7 @@
           "$text": "C",
           "$type": 1
         }
-      }
-    },
-    "kind": "render",
-    "pattern": "function_type",
-    "source": "\ntype a = Box<Something + 'a>;\ntype b = Rc<dyn Something>;\ntype c = A<&dyn Fn(&B) -> C>;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(function_type (function_type_trait_form trait: (type_identifier)) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier))",
-    "expectedSourceOut": "Fn(&B) -> C",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "function_type",
-    "sourceIn": "Fn(&B) -> C",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = Fn(&B) -> C;"
-  },
-  {
-    "expectedOutput": "Fn",
-    "grammar": "rust",
-    "input": {
-      "$type": 382,
+      },
       "_trait": {
         "$type": 483,
         "_content": {
@@ -173804,12 +173324,12 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_type_trait_form trait: (type_identifier))",
-    "expectedSourceOut": "Fn",
+    "expectedReparseTree": "(function_type_trait_form trait: (type_identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (reference_type type: (type_identifier))))) return_type: (type_identifier))",
+    "expectedSourceOut": "Fn(&B) -> C",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "function_type_trait_form",
-    "sourceIn": "Fn",
+    "sourceIn": "Fn(&B) -> C",
     "wrappedOffset": 10,
     "wrappedText": "type _X = Fn(&B) -> C;"
   },

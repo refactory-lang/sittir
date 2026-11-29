@@ -1,7 +1,15 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { generate } from '../../../../compiler/generate.ts';
-import { rawGroupOf, type ExactSlots } from '../exact.ts';
+import { exactSlotsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
+import type { PortableTypedInput } from '../typed.ts';
 import { tmpdir } from 'node:os';
+
+const typedInputs = new Map<string, PortableTypedInput>();
+
+vi.mock('../typed.ts', async (importOriginal) => {
+	const original = await importOriginal<typeof import('../typed.ts')>();
+	return { ...original, emitPortableTyped: (input: PortableTypedInput) => (typedInputs.set(input.input.grammar, input), original.emitPortableTyped(input)) };
+});
 
 let exact: ExactSlots;
 
@@ -63,8 +71,12 @@ describe('exactSlotsOf', () => {
 		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('metavariable');
 	});
 
-	it("keeps the preset reason where the build picks a form the read doesn't record", () => {
-		expect(reasonsAt(exact, 'clause.where.predicate', 'bounds', 'function_type')).toContain('preset');
+	it("gives a raw arm the preset reason where the build picks a form the read doesn't record", () => {
+		const input = typedInputs.get('rust')!;
+		const [path, slot, kind] = [...exact].flatMap(([path, at]) => [...at].flatMap(([slot, set]) => set.raw.map((arm) => [path, slot, arm.kind] as const))).find(([at, name, held]) => !reasonsAt(exact, at, name, held).includes('preset') && input.routes.readEntries.has(held))!;
+		expect(reasonsAt(exact, path, slot, kind)).not.toContain('preset');
+		const carried = exactSlotsOf({ ...input, presetCarried: new Set(input.routes.readEntries.get(kind)) });
+		expect(reasonsAt(carried, path, slot, kind)).toContain('preset');
 	});
 
 	it("narrows a slot to the kinds its claim's tests guarantee: a conformance's trait clause is the positive one, which implements reads, so the slot holds nothing", () => {

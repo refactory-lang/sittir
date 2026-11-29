@@ -303,15 +303,11 @@ describe('Phase 1 — single-concrete-kind field slots (rust grammar)', () => {
 // array_expression has two forms — semi (index 0) and list (index 1) —
 // so the bug mapped array_expression_list → "semi" instead of "list".
 
-// A variant parent's content slot pairs each variant kind with its own form.
-// function_type has two forms — trait_form (index 0) and fn_form (index 1) —
-// so pairing every variant with forms[0] would map function_type_fn_form onto
-// trait_form.
-it('variant pairing: function_type_fn_form renders through fn_form (not trait_form)', async () => {
+it("variant pairing: a variant parent's content slot renders each of its forms through that form, not its first", async () => {
 	const node = await getRustTemplatesRs();
-	expect(node).toContain('pub enum FunctionTypeContentNodeSlot {');
-	expect(node).toMatch(/FunctionTypeContentNodeSlot::FunctionTypeFnForm\(inner\) => inner(?:\.as_ref\(\))?\.render\(w\),/);
-	expect(node).toMatch(/FunctionTypeContentNodeSlot::FunctionTypeTraitForm\(inner\) => inner(?:\.as_ref\(\))?\.render\(w\),/);
+	expect(node).toContain('pub enum LineCommentContentNodeSlot {');
+	for (const form of ['LineCommentExtraSlashes', 'LineCommentDocOuter', 'LineCommentDocInner', 'LineCommentRegular'])
+		expect(node).toMatch(new RegExp(`LineCommentContentNodeSlot::${form}\\(inner\\) => inner(?:\\.as_ref\\(\\))?\\.render\\(w\\),`));
 });
 
 describe('render options on nodes', () => {

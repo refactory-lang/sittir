@@ -159,6 +159,48 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
+    "message": "conflict between _wildcard_pattern, _attributed_parameter on ')' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_wildcard_pattern",
+          "_attributed_parameter"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_wildcard_pattern",
+          "_pattern"
+        ],
+        [
+          "_attributed_parameter"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'fn'",
+          "identifier",
+          "'('",
+          "identifier",
+          "'('",
+          "'_'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_wildcard_pattern",
+          "_attributed_parameter"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
     "message": "conflict between function_modifiers, foreign_mod_item_semi, foreign_mod_item_body on 'extern' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -193,6 +235,48 @@
           "foreign_mod_item_semi",
           "foreign_mod_item_body",
           "function_modifiers_repeat1"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between parameters, tuple_struct_pattern on ')' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "parameters",
+          "tuple_struct_pattern"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "parameters"
+        ],
+        [
+          "tuple_struct_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'fn'",
+          "identifier",
+          "'('",
+          "'('",
+          "identifier",
+          "'('",
+          "')'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "parameters",
+          "tuple_struct_pattern"
         ]
       }
     }
@@ -370,20 +454,6 @@
       "symbols": [
         "parameters",
         "_pattern"
-      ]
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-unnecessary-upstream",
-    "severity": "info",
-    "grammar": "rust",
-    "message": "upstream declares the conflict parameters, tuple_struct_pattern, which the reshaped grammar never reports",
-    "canProceed": true,
-    "details": {
-      "symbols": [
-        "parameters",
-        "tuple_struct_pattern"
       ]
     }
   },

@@ -60,7 +60,6 @@ export {
 	buildLifetime,
 	buildArrayType,
 	buildForLifetimes,
-	buildFunctionType,
 	buildTupleType,
 	buildUnitType,
 	buildGenericFunction,

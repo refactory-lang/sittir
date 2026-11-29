@@ -610,18 +610,19 @@ function planSiblingVariantHoist(
 	if (parsed.length === 0) return bail('no variant arms to hoist');
 	const { site } = parsed[0]!;
 	if (parsed.some((p) => p.site.through !== site.through))
-		return bail('variant patches mix N/M, N/0/M and name:/M paths — hoist needs all siblings addressed the same way');
+		return bail('variant patches mix index and name:/M paths — hoist needs all siblings addressed the same way');
 	const positions = parsed.map((p) => hoistPositionOf(p.site, core));
-	const at = positions[0];
-	if (at === undefined) return bail(`variant patch '${parsed[0]!.key}' names a field that is not the rule's only field of that name, reached through its sequences`);
+	const resolved = positions[0];
+	if (resolved === undefined) return bail(`variant patch '${parsed[0]!.key}' reaches no choice through the rule's sequences, or names a field that is not the rule's only field of that name`);
+	const { at, through } = resolved;
 	const position = at.join('/');
-	if (positions.some((p) => p?.join('/') !== position))
-		return bail(`variant patches target mixed choice positions (${positions.map((p) => p?.join('/')).join(',')}) — hoist needs all siblings at one choice`);
+	if (positions.some((p) => p?.at.join('/') !== position || p.through !== through))
+		return bail(`variant patches target mixed choice positions (${positions.map((p) => p?.at.join('/')).join(',')}) — hoist needs all siblings at one choice`);
 	const member = memberAt(core, at);
-	const hoistChoice = hoistChoiceOf(member, site);
+	const hoistChoice = hoistChoiceOf(member, resolved);
 	if (!hoistChoice) return bail(`position ${position} is '${member?.type}', not a hoistable choice`);
 	const { choice, choiceMembers, absent, place } = hoistChoice;
-	const armCount = site.through === 'optional' ? choiceMembers.length - 1 : choiceMembers.length;
+	const armCount = through === 'optional' ? choiceMembers.length - 1 : choiceMembers.length;
 	for (const p of parsed) p.altIdx = memberIndex(p.altIdx, armCount);
 	if (absentEntries.length > 1) return bail(`more than one absent variant declared (${absentEntries.map(([k]) => k).join(', ')})`);
 	for (const [key, v] of absentEntries) {
@@ -633,7 +634,7 @@ function planSiblingVariantHoist(
 		if (absent === undefined) return bail(`absent variant '${v.name}' at '${key}' addresses a choice that is not optional`);
 	}
 	const declared = absentEntries[0];
-	if (absent !== undefined && (site.through === 'optional' || declared !== undefined) && !parsed.some((p) => p.altIdx === absent.idx)) {
+	if (absent !== undefined && (through === 'optional' || declared !== undefined) && !parsed.some((p) => p.altIdx === absent.idx)) {
 		parsed.push({
 			key: declared?.[0] ?? absent.key,
 			v: declared?.[1] ?? variant(ABSENT_VARIANT_NAME),
@@ -648,9 +649,10 @@ function planSiblingVariantHoist(
 		if (lift === null) return bail(`arm ${altIdx} has no variant() and no enrich lift to carry it`);
 		lifted.push({ altIdx, lift });
 	}
+	const pathPrecs = precsAlong(core, at);
 	const placed = (arm: RuntimeRule): readonly RuntimeRule[] => {
 		if (isBlank(arm)) return [];
-		const member = place(arm);
+		const member = place(withoutPrecsOf(arm, pathPrecs));
 		return spliceSequences && isSeqType(member.type) ? membersOf(member) : [member];
 	};
 	const body = (arm: RuntimeRule): RuntimeRule => replaceAt(core, at, placed(arm));
@@ -661,9 +663,18 @@ function planSiblingVariantHoist(
 	return { precStack, body, choice, choiceMembers, parsed, lifted };
 }
 
-function hoistPositionOf(site: HoistSite, core: RuntimeRule): readonly number[] | undefined {
-	if (site.through !== 'field') return [memberIndex(site.at, membersOf(core).length)];
-	return namedFieldCount(core, site.field) === 1 ? fieldPathOf(core, site.field) : undefined;
+function hoistPositionOf(site: HoistSite, core: RuntimeRule): HoistPosition | undefined {
+	if (site.through === 'field') {
+		const at = namedFieldCount(core, site.field) === 1 ? fieldPathOf(core, site.field) : undefined;
+		return at === undefined ? undefined : { at, through: 'field' };
+	}
+	const prefix = site.at.slice(0, -1);
+	const step = site.at[site.at.length - 1]!;
+	const parent = memberAt(core, prefix);
+	if (parent === undefined) return undefined;
+	if (prefix.length > 0 && step === 0 && optionalContentOf(parent) !== undefined) return { at: prefix, through: 'optional' };
+	const sequence = peelPrecs(parent).core;
+	return isSeqType(sequence.type) ? { at: [...prefix, memberIndex(step, membersOf(sequence).length)], through: 'choice' } : undefined;
 }
 
 function fieldPathOf(seq: RuntimeRule, field: string): readonly number[] | undefined {
@@ -678,10 +689,32 @@ function fieldPathOf(seq: RuntimeRule, field: string): readonly number[] | undef
 }
 
 function memberAt(seq: RuntimeRule, at: readonly number[]): RuntimeRule | undefined {
-	return at.reduce<RuntimeRule | undefined>((node, i) => (node !== undefined && isSeqType(node.type) ? membersOf(node)[i] : undefined), seq);
+	return at.reduce<RuntimeRule | undefined>((node, i) => {
+		const sequence = node === undefined ? undefined : peelPrecs(node).core;
+		return sequence !== undefined && isSeqType(sequence.type) ? membersOf(sequence)[i] : undefined;
+	}, seq);
+}
+
+function precsAlong(seq: RuntimeRule, at: readonly number[]): readonly RuntimeRule[] {
+	const precs: RuntimeRule[] = [];
+	at.reduce<RuntimeRule | undefined>((node, i) => {
+		if (node === undefined) return undefined;
+		const peeled = peelPrecs(node);
+		precs.push(...peeled.precs);
+		return isSeqType(peeled.core.type) ? membersOf(peeled.core)[i] : undefined;
+	}, seq);
+	return precs;
+}
+
+function withoutPrecsOf(rule: RuntimeRule, precs: readonly RuntimeRule[]): RuntimeRule {
+	const same = (wrapper: RuntimeRule): boolean =>
+		wrapper.type !== 'RESERVED' && precs.some((prec) => prec.type === wrapper.type && (prec as { value?: unknown }).value === (wrapper as { value?: unknown }).value);
+	return isPrecWrapper(rule) && same(rule) ? withoutPrecsOf(contentOf(rule), precs) : rule;
 }
 
 function replaceAt(seq: RuntimeRule, at: readonly number[], replacement: readonly RuntimeRule[]): RuntimeRule {
+	const { precs, core } = peelPrecs(seq);
+	if (precs.length > 0) return wrapInPrec(replaceAt(core, at, replacement), precs);
 	const [i, ...rest] = at;
 	const members = membersOf(seq);
 	const next = rest.length === 0 ? replacement : [replaceAt(members[i!]!, rest, replacement)];
@@ -698,7 +731,7 @@ interface HoistChoice {
 	readonly place: (arm: RuntimeRule) => RuntimeRule;
 }
 
-function hoistChoiceOf(rule: RuntimeRule | undefined, site: HoistSite): HoistChoice | null {
+function hoistChoiceOf(rule: RuntimeRule | undefined, site: HoistPosition): HoistChoice | null {
 	if (!rule) return null;
 	if (site.through === 'field') {
 		const content = isFieldLike(rule) ? contentOf(rule) : undefined;
@@ -714,7 +747,7 @@ function hoistChoiceOf(rule: RuntimeRule | undefined, site: HoistSite): HoistCho
 		return {
 			choice: { type: 'CHOICE', members } as unknown as RuntimeRule,
 			choiceMembers: members,
-			absent: { idx: members.length - 1, key: String(site.at) },
+			absent: { idx: members.length - 1, key: site.at.join('/') },
 			place
 		};
 	}
@@ -755,9 +788,12 @@ function peelPrecWrappersFromRule(rule: RuntimeRule): {
 	return { bail, precStack, core };
 }
 
-type HoistSite =
-	| { readonly through: 'choice' | 'optional'; readonly at: number }
-	| { readonly through: 'field'; readonly field: string };
+type HoistSite = { readonly through: 'index'; readonly at: readonly number[] } | { readonly through: 'field'; readonly field: string };
+
+interface HoistPosition {
+	readonly at: readonly number[];
+	readonly through: 'choice' | 'optional' | 'field';
+}
 
 interface HoistVariantPath {
 	key: string;
@@ -773,19 +809,18 @@ function parseVariantPathsForHoist(
 	const parsed: HoistVariantPath[] = [];
 	for (const [key, v] of variantEntries) {
 		const path = hoistPathOf(key, v, parsePath(key));
-		if (path === null) return bail(`variant patch '${key}' is not N/M, N/0/M through an optional, or name:/M through a field`);
+		if (path === null) return bail(`variant patch '${key}' is neither an index path nor name:/M through a field`);
 		parsed.push(path);
 	}
 	return parsed;
 }
 
 function hoistPathOf(key: string, v: VariantPlaceholder, segs: readonly PathSegment[]): HoistVariantPath | null {
-	const [head, second, third] = segs;
+	const [head, second] = segs;
 	if (segs.length === 2 && head?.kind === 'fieldName' && second?.kind === 'index') return { key, v, site: { through: 'field', field: head.name }, altIdx: second.value };
-	if (head?.kind !== 'index' || second?.kind !== 'index') return null;
-	if (segs.length === 2) return { key, v, site: { through: 'choice', at: head.value }, altIdx: second.value };
-	if (segs.length === 3 && second.value === 0 && third?.kind === 'index') return { key, v, site: { through: 'optional', at: head.value }, altIdx: third.value };
-	return null;
+	if (segs.length < 2 || segs.some((seg) => seg.kind !== 'index')) return null;
+	const indices = segs.map((seg) => (seg as { value: number }).value);
+	return { key, v, site: { through: 'index', at: indices.slice(0, -1) }, altIdx: indices[indices.length - 1]! };
 }
 
 function buildHoistedVariants(plan: SiblingVariantHoistPlan, parentKind: string): { rule: RuntimeRule; consumed: Set<string> } {

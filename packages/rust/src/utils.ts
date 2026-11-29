@@ -314,12 +314,6 @@ export const querySlots: QuerySlots = Object.freeze({
 		['length', 1, undefined, '_length']
 	],
 	241: [['lifetimes', 0, undefined, '_lifetimes']],
-	242: [
-		['forLifetimes', 0, undefined, '_for_lifetimes'],
-		['content', 1, undefined, '_content'],
-		['parameters', 2, undefined, '_parameters'],
-		['returnType', 3, undefined, '_return_type']
-	],
 	243: [['types', 0, undefined, '_types']],
 	245: [
 		['function', 0, undefined, '_function'],
@@ -596,8 +590,18 @@ export const querySlots: QuerySlots = Object.freeze({
 	379: [['path', 0, undefined, '_path']],
 	380: [['content', 0, undefined, '_content']],
 	381: [['visibilityModifierPubScope', 0, undefined, '_visibility_modifier_pub_scope']],
-	382: [['trait', 0, undefined, '_trait']],
-	383: [['functionModifiers', 0, undefined, '_function_modifiers']],
+	382: [
+		['forLifetimes', 0, undefined, '_for_lifetimes'],
+		['trait', 1, undefined, '_trait'],
+		['parameters', 2, undefined, '_parameters'],
+		['returnType', 3, undefined, '_return_type']
+	],
+	383: [
+		['forLifetimes', 0, undefined, '_for_lifetimes'],
+		['functionModifiers', 1, undefined, '_function_modifiers'],
+		['parameters', 2, undefined, '_parameters'],
+		['returnType', 3, undefined, '_return_type']
+	],
 	384: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
 		['name', 1, undefined, '_name']
@@ -1757,35 +1761,6 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [['_lifetimes', 'ForLifetimes.lifetimes', 'a built Lifetimes', [350]]],
 		hoisted: [['lifetimes', 'ForLifetimes.lifetimes', 'a built Lifetimes', [239, 350]]],
 		config: ['lifetimes']
-	},
-	242: {
-		kind: 'function_type',
-		required: [
-			['_content', 'content'],
-			['_parameters', 'parameters']
-		],
-		single: [
-			['_for_lifetimes', 'FunctionType.forLifetimes'],
-			['_content', 'FunctionType.content'],
-			['_parameters', 'FunctionType.parameters'],
-			['_return_type', 'FunctionType.returnType']
-		],
-		nodeOnly: [
-			['_for_lifetimes', 'FunctionType.forLifetimes', 'a built ForLifetimes', [241]],
-			['_content', 'FunctionType.content', 'a built FunctionTypeTraitForm / FunctionTypeFnForm', [382, 383]],
-			['_parameters', 'FunctionType.parameters', 'a built Parameters', [230]],
-			['_return_type', 'FunctionType.returnType', 'a built Type', [236]]
-		],
-		hoisted: [
-			['forLifetimes', 'FunctionType.forLifetimes', 'a built ForLifetimes', [239, 241, 350]],
-			[
-				'parameters',
-				'FunctionType.parameters',
-				'a built Parameters',
-				[230, 231, 232, 233, 236, 349, 428, 438, 439, 440]
-			]
-		],
-		config: ['forLifetimes', 'content', 'parameters', 'returnType']
 	},
 	243: {
 		kind: 'tuple_type',
@@ -3074,16 +3049,58 @@ export const structure: StructureTable = Object.freeze({
 	},
 	382: {
 		kind: 'function_type_trait_form',
-		required: [['_trait', 'trait']],
-		single: [['_trait', 'FunctionTypeTraitForm.trait']],
-		nodeOnly: [['_trait', 'FunctionTypeTraitForm.trait', 'a built TypeIdentifier / ScopedTypeIdentifier', [265, 483]]],
-		config: ['trait']
+		required: [
+			['_trait', 'trait'],
+			['_parameters', 'parameters']
+		],
+		single: [
+			['_for_lifetimes', 'FunctionTypeTraitForm.forLifetimes'],
+			['_trait', 'FunctionTypeTraitForm.trait'],
+			['_parameters', 'FunctionTypeTraitForm.parameters'],
+			['_return_type', 'FunctionTypeTraitForm.returnType']
+		],
+		nodeOnly: [
+			['_for_lifetimes', 'FunctionTypeTraitForm.forLifetimes', 'a built ForLifetimes', [241]],
+			['_trait', 'FunctionTypeTraitForm.trait', 'a built TypeIdentifier / ScopedTypeIdentifier', [265, 483]],
+			['_parameters', 'FunctionTypeTraitForm.parameters', 'a built Parameters', [230]],
+			['_return_type', 'FunctionTypeTraitForm.returnType', 'a built Type', [236]]
+		],
+		hoisted: [
+			['forLifetimes', 'FunctionTypeTraitForm.forLifetimes', 'a built ForLifetimes', [239, 241, 350]],
+			[
+				'parameters',
+				'FunctionTypeTraitForm.parameters',
+				'a built Parameters',
+				[230, 231, 232, 233, 236, 349, 428, 438, 439, 440]
+			]
+		],
+		config: ['forLifetimes', 'trait', 'parameters', 'returnType']
 	},
 	383: {
 		kind: 'function_type_fn_form',
-		single: [['_function_modifiers', 'FunctionTypeFnForm.functionModifiers']],
-		nodeOnly: [['_function_modifiers', 'FunctionTypeFnForm.functionModifiers', 'a built FunctionModifiers', [210]]],
-		config: ['functionModifiers']
+		required: [['_parameters', 'parameters']],
+		single: [
+			['_for_lifetimes', 'FunctionTypeFnForm.forLifetimes'],
+			['_function_modifiers', 'FunctionTypeFnForm.functionModifiers'],
+			['_parameters', 'FunctionTypeFnForm.parameters'],
+			['_return_type', 'FunctionTypeFnForm.returnType']
+		],
+		nodeOnly: [
+			['_for_lifetimes', 'FunctionTypeFnForm.forLifetimes', 'a built ForLifetimes', [241]],
+			['_function_modifiers', 'FunctionTypeFnForm.functionModifiers', 'a built FunctionModifiers', [210]],
+			['_parameters', 'FunctionTypeFnForm.parameters', 'a built Parameters', [230]],
+			['_return_type', 'FunctionTypeFnForm.returnType', 'a built Type', [236]]
+		],
+		hoisted: [
+			['forLifetimes', 'FunctionTypeFnForm.forLifetimes', 'a built ForLifetimes', [239, 241, 350]],
+			[
+				'parameters',
+				'FunctionTypeFnForm.parameters',
+				'a built Parameters',
+				[230, 231, 232, 233, 236, 349, 428, 438, 439, 440]
+			]
+		],
+		config: ['forLifetimes', 'functionModifiers', 'parameters', 'returnType']
 	},
 	384: {
 		kind: 'mod_item_external',
