@@ -747,7 +747,7 @@ pub struct SideRecord {
     /// whose `next` is the side record that holds the fields above. A
     /// write never writes them: they are a side record of their own
     /// (`RowFields::words`).
-    pub rows: RowFields,
+    pub rows: Option<Box<RowFields>>,
     /// A read's own side record: the list of ranges of its source that
     /// writes replaced (`Replaced`), a run of entries; the empty list until
     /// a write replaces one. Every read writes it, one word, first after
@@ -884,7 +884,7 @@ impl SideRecord {
     /// Hands `put` each word after the flags word, in field order, and
     /// answers the flags word.
     fn fields(&self, put: &mut dyn FnMut(u32)) -> Result<u32, ArenaError> {
-        if !self.rows.is_empty() {
+        if self.rows.as_ref().is_some_and(|rows| !rows.is_empty()) {
             return Err(ArenaError::Unwritable("a side record's rows, which are a side record of their own"));
         }
         let mut flags = 0;
@@ -1047,10 +1047,10 @@ impl SideRecord {
                 Some(next) => record.read_into(arena, next, slots, entries)?,
                 None => ListsAt::default(),
             };
-            if !record.rows.is_empty() {
+            if record.rows.as_ref().is_some_and(|rows| !rows.is_empty()) {
                 return Err(malformed("side record of rows over another", flags));
             }
-            record.rows = rows;
+            record.rows = Some(Box::new(rows));
             return Ok(found);
         }
         let has = |bit: u32| flags & bit != 0;

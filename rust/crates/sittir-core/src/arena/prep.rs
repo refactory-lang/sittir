@@ -251,7 +251,7 @@ impl RecordKey {
     /// rows when `place` is the record's.
     fn stored_sides<T: Clone + crate::trivia::FromTriviaText>(&self, prep: &RecordPrep<'_, T>, place: Place, side: &super::SideRecord) -> Result<Option<NodeTrivia<T>>, ArenaError> {
         match self.at {
-            Some(at) if place.as_record() == Some(at) => prep.store.sides_under(place, self.header, &side.rows, prep.replaced(side.source)?, prep.built),
+            Some(at) if place.as_record() == Some(at) => prep.store.sides_under(place, self.header, &side.rows.as_deref().cloned().unwrap_or_default(), prep.replaced(side.source)?, prep.built),
             _ => prep.store.sides(place, prep.built),
         }
     }
@@ -402,7 +402,7 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
         let units = |id: crate::types::NodeId| -> Result<Vec<UnitSides<T>>, ArenaError> {
             let key_of = |word: u32| (self.keys)(word).ok_or(malformed("slot word", word));
             let holder = Address(id.address());
-            let units = if self.key.at == Some(holder) { prep.store.units_in(holder, &side.rows, prep.replaced(side.source)?, prep.built)? } else { prep.store.units(holder, prep.built)? };
+            let units = if self.key.at == Some(holder) { prep.store.units_in(holder, &side.rows.as_deref().cloned().unwrap_or_default(), prep.replaced(side.source)?, prep.built)? } else { prep.store.units(holder, prep.built)? };
             units.into_iter().map(|(word, item, trivia)| Ok(UnitSides { slot: key_of(word)?.to_owned(), item, trivia })).collect()
         };
         let (mut trivia, units) = match (self.at(prep)?, self.key.place) {
