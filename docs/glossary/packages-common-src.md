@@ -503,6 +503,10 @@ Storage for a slot that holds only kind ids: text, or a node's text, in the slot
 
 Whether a value is a node of one kind id, a coordinate of that kind included (`isNodeValue`). It answers a boolean and never narrows. Narrowing an argument typed as a union that holds a node's `.Bound` beside its storage type filters the members against each other, and that comparison exceeds the checker's depth on deeply nested grammars; a caller that already knows what it will do with a hit casts once instead.
 
+### `packages/common/src/utils.ts::isWrapperConfig`
+
+Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. An object that fails it is the child's config, and the child's own admission checks it.
+
 ### `packages/common/src/utils.ts::configFieldOr`
 
 The value of the key `key` when the input is a config object (not a node, not an array) that carries it, else `orElse()`. An empty object is a config too, one that leaves the slot out (`undefined`), never the slot's content: `build.parameters({})` is `build.parameters()`. The fallback is a thunk so it runs only when no config was given, which keeps a bare-input refusal from firing for a config. It takes and returns `unknown` for the reason `isNodeOfKind` never narrows: the `in` and `!isNode` narrowing it replaces relates the members of a `.Bound`-bearing union. A coordinate is a node value, never a config (`isNodeValue`).

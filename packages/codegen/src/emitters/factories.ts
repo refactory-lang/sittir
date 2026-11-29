@@ -2096,7 +2096,8 @@ export function compoundStructureRow(
 	);
 	const scalar = new Set([...checks.booleans, ...checks.kindIds, ...checks.texts].map(([key]) => key));
 	const single = stored.filter((f) => !isMultiple(f) && !scalar.has(f.storageKey)).map((f) => [f.storageKey, bareTextLabel(f, node.typeName)] as const);
-	const configFirst = classifyFactoryShape(node, nodeMap) === 'config';
+	const shape = classifyFactoryShape(node, nodeMap);
+	const configFirst = shape === 'config';
 	const arrival = configFirst ? 'key' : leadingOptions === undefined ? 0 : 1;
 	const lists = stored.filter(isMultiple).map((f) => [f.propertyName, hasOptionalElements(f), arrival] as const);
 	const options = optionKeysOf(node);
@@ -2111,7 +2112,7 @@ export function compoundStructureRow(
 		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
-	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst ? configKeysOf(node) : [], lists, options });
+	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? configKeysOf(node) : [], lists, options });
 }
 
 function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undefined {
@@ -2172,15 +2173,22 @@ export function structureRowOfKind(
 	return node !== undefined && isAuthoredCompound(node) ? compoundStructureRow(node, nodeMap, kindEntries) : undefined;
 }
 
+function isWrapperShape(shape: ReturnType<typeof classifyFactoryShape>): boolean {
+	return shape === 'direct' || shape === 'forwarded';
+}
+
 export function admitStatement(
 	kind: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	args: string,
-	declared?: readonly string[]
+	declared?: readonly string[],
+	wrapperConfig = false
 ): string[] {
 	const row = structureRowOfKind(kind, nodeMap, kindEntries);
 	if (kindEntries === undefined || (row?.config === undefined && row?.lists === undefined)) return [];
+	const node = nodeMap.nodes.get(kind);
+	if (!wrapperConfig && node !== undefined && isWrapperShape(classifyFactoryShape(node, nodeMap))) return [];
 	const keys = declared === undefined ? '' : `, ${JSON.stringify(declared)}`;
 	return [`  currentHandle()?.admit(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${keys});`];
 }

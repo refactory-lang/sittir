@@ -22,6 +22,7 @@ import {
 	describeValue,
 	isNodeOfKind,
 	isNodeValue,
+	isWrapperConfig,
 	withEmptyForm
 } from '@sittir/common/utils';
 
@@ -616,6 +617,8 @@ export const coerceToEscapeSequence: ConfigSeat<T.EscapeSequence.Loose, ReturnTy
 	input: T.EscapeSequence.Loose
 ): ReturnType<typeof F.buildEscapeSequence> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequence>;
+	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequence))
+		currentHandle()?.admit(TSKindId.EscapeSequence, [input]);
 	return F.buildEscapeSequence(
 		_resolveOne<string>(
 			configFieldOr(
@@ -654,6 +657,7 @@ export const coerceToCapture: ConfigSeat<T.Capture.Loose, ReturnType<typeof F.bu
 	input: T.Capture.Loose
 ): ReturnType<typeof F.buildCapture> => {
 	if (isNodeOfKind(input, TSKindId.Capture)) return input as unknown as ReturnType<typeof F.buildCapture>;
+	if (isWrapperConfig(input, 'name', TSKindId.Capture)) currentHandle()?.admit(TSKindId.Capture, [input]);
 	return F.buildCapture(
 		_resolveOneLeaf<T.ImmediateIdentifier>(
 			configFieldOr(
@@ -687,6 +691,7 @@ export const coerceToString: Seat<T.StringContent.LooseArgs, ReturnType<typeof F
 	const input = args[0] as T.String.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.String))
 		return input as unknown as ReturnType<typeof F.buildString>;
+	if (isWrapperConfig(input, 'stringContent', TSKindId.String)) currentHandle()?.admit(TSKindId.String, [input]);
 	return F.buildString(
 		_resolveOneBranch<T.StringContent>(
 			configFieldOr(input, 'stringContent', () => input, TSKindId.String),
@@ -717,6 +722,8 @@ export const coerceToImmediateString: Seat<T.StringContent.LooseArgs, ReturnType
 	const input = args[0] as T.ImmediateString.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ImmediateString))
 		return input as unknown as ReturnType<typeof F.buildImmediateString>;
+	if (isWrapperConfig(input, 'stringContent', TSKindId.ImmediateString))
+		currentHandle()?.admit(TSKindId.ImmediateString, [input]);
 	return F.buildImmediateString(
 		_resolveOneBranch<T.StringContent>(
 			configFieldOr(input, 'stringContent', () => input, TSKindId.ImmediateString),
@@ -777,6 +784,7 @@ export const coerceToComment: ConfigSeat<T.Comment.Loose, ReturnType<typeof F.bu
 	input: T.Comment.Loose
 ): ReturnType<typeof F.buildComment> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildComment>;
+	if (isWrapperConfig(input, 'content', TSKindId.Comment)) currentHandle()?.admit(TSKindId.Comment, [input]);
 	return F.buildComment(
 		_resolveOne<string>(
 			configFieldOr(
@@ -917,6 +925,8 @@ export const coerceToNegatedField: ConfigSeat<T.NegatedField.Loose, ReturnType<t
 	input: T.NegatedField.Loose
 ): ReturnType<typeof F.buildNegatedField> => {
 	if (isNodeOfKind(input, TSKindId.NegatedField)) return input as unknown as ReturnType<typeof F.buildNegatedField>;
+	if (isWrapperConfig(input, 'identifier', TSKindId.NegatedField))
+		currentHandle()?.admit(TSKindId.NegatedField, [input]);
 	return F.buildNegatedField(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(
@@ -989,6 +999,8 @@ export const coerceToListElementQuantifier: ConfigSeat<
 > = (input: T.ListElementQuantifier.Loose): ReturnType<typeof F.buildListElementQuantifier> => {
 	if (isNodeOfKind(input, TSKindId.ListElementQuantifier))
 		return input as unknown as ReturnType<typeof F.buildListElementQuantifier>;
+	if (isWrapperConfig(input, 'quantifier', TSKindId.ListElementQuantifier))
+		currentHandle()?.admit(TSKindId.ListElementQuantifier, [input]);
 	return F.buildListElementQuantifier(
 		coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 			_resolveKindEnumScalar(

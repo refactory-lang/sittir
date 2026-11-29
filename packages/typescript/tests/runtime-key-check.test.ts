@@ -70,6 +70,39 @@ describe.each(['object', 'arena'] as const)('runtime structure check refuses unk
 		).toThrow("statement_block: undeclared config key 'bogus'");
 	});
 
+	it('refuses an unknown key beside a wrapper config body, naming the wrapper', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		expect(() => build['tryStatement']!({ body: ts.build.statementBlock(), finalizer: { body: ts.build.statementBlock(), bogus: 1 } })).toThrow(
+			"finally_clause: undeclared config key 'bogus'"
+		);
+	});
+
+	it('refuses a direct-shape kind unknown key, naming the kind', async () => {
+		const ts = await engine;
+		expect(() => (ts.build as unknown as Build)['classStaticBlock']!({ body: ts.build.statementBlock(), bogus: 1 })).toThrow(
+			"class_static_block: undeclared config key 'bogus'"
+		);
+	});
+
+	it('names the child kind when a wrapper position holds a config that is the child own', async () => {
+		const ts = await engine;
+		expect(() => (ts.build as unknown as Build)['tryStatement']!({ body: ts.build.statementBlock(), finalizer: { bogus: 1 } })).toThrow(
+			/statement_block.*bogus|bogus.*statement_block/
+		);
+	});
+
+	it('checks each hop of a chain against its own row', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		expect(() =>
+			build['tryStatement']!({ body: ts.build.statementBlock(), finalizer: { body: { statements: [statement(ts)], bogus: 1 } } })
+		).toThrow("statement_block: undeclared config key 'bogus'");
+		expect(() =>
+			build['tryStatement']!({ body: ts.build.statementBlock(), finalizer: { body: { statements: [statement(ts)] }, bogus: 1 } })
+		).toThrow("finally_clause: undeclared config key 'bogus'");
+	});
+
 	it('admits a valid options bag, a keyed config and its options together', async () => {
 		const ts = await engine;
 		const build = ts.build as unknown as Build;
