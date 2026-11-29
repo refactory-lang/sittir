@@ -841,11 +841,12 @@ Ruled (maintainer): the TypeScript grammar authors ECMAScript's productions for 
 
 ## The two runtimes build one representation
 
-A task of its own, after narrow through a supertype lands (brainstorm's ruling, 2026-11-29). Brainstorm chooses between the two options below from their costs before either is built.
+A task of its own, after narrow through a supertype lands (brainstorm's ruling, 2026-11-29). **Option B is chosen** (below): it closes the class instead of keeping it open site by site, its cost is bounded, and its predicted IR change is none. Option A stays here as the costed alternative.
 
 **Why.** The layer runs in tree-sitter's runtime and in sittir's, and sittir's builders return shapes tree-sitter's `dsl.js` doesn't:
 - `optional(x)` is `OPTIONAL`; tree-sitter's is `CHOICE(x, BLANK)`;
-- `token.immediate(x)` is `TOKEN` marked `immediate`; tree-sitter's is `IMMEDIATE_TOKEN`.
+- `token.immediate(x)` is `TOKEN` marked `immediate`; tree-sitter's is `IMMEDIATE_TOKEN`;
+- a `precedences` entry is a bare name; tree-sitter's is a `STRING` (a named level) or a `SYMBOL` (a rule).
 
 Layer code that branches on the shape can therefore decide differently in the two runs. One case is found and fixed: automatic variants labelled python `yield`'s `optional($._expressions)` arm in sittir's run only (`automatic-variants.ts`, `stamp`, now through `rule-patterns.ts::optionalContentOf`). Until this task lands, the equality test guards the class: sittir's evaluated IR against `canonicalGrammar` of the committed `.sittir/src/grammar.json`, for every grammar on master.
 
@@ -859,6 +860,16 @@ Layer code that branches on the shape can therefore decide differently in the tw
 - the layer code that reads `OPTIONAL` or the flag (about 22 `OPTIONAL` lines and 3 flag lines in `dsl/`), which then sees what it already sees in tree-sitter's run;
 - about 112 lines in `dsl` tests that build or assert those shapes. Compiler and emitter tests read the IR after canonicalization and should not move (about 144 lines; not checked);
 - predicted IR change: only the sites where the two runs differ today, which the equality test lists (none once `yield` is fixed). No row move is predicted. Regen, the IR diff and the rows measure it when built.
+
+**Precedences are the same class.** sittir's run hands wire bare names where tree-sitter's hands it `STRING` and `SYMBOL` entries, so wire's ranking (`precedenceRankedNames`, which refuses a sibling-variant hoist on a ranked rule) reads a named level as a rule in sittir's run only. Measured on typescript: 79 names ranked in sittir's form against 53 in tree-sitter's, and the rules ranked on one side only are `declaration` and `object`, two named levels equal to rule names. Latent today: no hoist is attempted on them. Under Option B:
+- the layer receives `precedences` entries in tree-sitter's form in both runtimes;
+- the IR keeps the tag, named level or symbol, for the readers that take an entry as a rule: wire's ranking and link's `renameRules`. One helper maps an entry from every form a runtime hands it.
+
+**Order, after narrow through a supertype lands.** Two PRs:
+1. Precedences keep their tag, first, since its divergence is measured. Red-first: typescript's `precedenceRankedNames` equal in both runtimes and excluding `declaration` and `object`. The equality test then compares tags.
+2. The builders return tree-sitter's shapes: `optional`, `token.immediate`, and the evaluate-phase rule types. The equality test is its gate, and every other layer site then sees one representation.
+
+Each PR's merge box lists the exported types whose shape changes (the evaluate-phase rule types, `EvaluatedGrammar` and `RawGrammar.precedences`) as API rows.
 
 ## Then
 
