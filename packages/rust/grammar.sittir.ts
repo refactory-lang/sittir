@@ -22,6 +22,11 @@ import {
 	spellings,
 	preference,
 	reauthored,
+	replace,
+	edit,
+	copy,
+	narrow,
+	match,
 	vocabulary,
 	enrich,
 	wire
@@ -53,10 +58,64 @@ const TUPLE_ATTRIBUTE_WITNESSES = [
 	}
 ] as const;
 
+const IDENTIFIER_PATTERN_PRODUCTION =
+	'Rust reference IdentifierPattern: `ref`? `mut`? IDENTIFIER ( `@` PatternNoTopAlt )?. The pattern after `@` has no top-level or-pattern; rustc reads `|` there as no binding pattern';
+
+const CAPTURED_TOP_ALT_WITNESSES = [
+	{
+		text: 'fn f(x: i32) { match x { y @ | a => 0 } }\n',
+		form: [{ symbol: 'identifier' }, '@', { symbol: 'or_pattern' }],
+		kind: 'captured_pattern',
+		production: IDENTIFIER_PATTERN_PRODUCTION
+	}
+] as const;
+
+const FUNCTION_PARAM_PRODUCTION =
+	'Rust reference FunctionParamPattern: PatternNoTopAlt `:` ( Type | `...` ); ClosureParam: OuterAttribute* PatternNoTopAlt ( `:` Type )?. A typed parameter has no top-level or-pattern; rustc rejects it with "function parameters require top-level or-patterns in parentheses"';
+
+const PARAMETER_TOP_ALT_WITNESSES = [
+	{
+		text: 'fn f(E::A(x) | E::B(x): E) {}\n',
+		form: [{ symbol: 'or_pattern' }, ':', { symbol: '_type_identifier' }],
+		kind: 'parameter',
+		production: FUNCTION_PARAM_PRODUCTION
+	}
+] as const;
+
+const REFERENCE_PATTERN_PRODUCTION =
+	'Rust reference ReferencePattern: ( `&` | `&&` ) `mut`? PatternWithoutRange. The pattern after `&` is neither an or-pattern nor a range pattern; rustc rejects `&1..=2` as a range pattern of ambiguous interpretation';
+
+const REFERENCE_OPERAND_WITNESSES = [
+	{ text: 'fn f(x: &i32) { match x { & | a => 0 } }\n', form: ['&', { symbol: 'or_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION },
+	{ text: 'fn f(x: &i32) { match x { &1..=2 => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION },
+	{ text: 'fn f(x: &i32) { match x { &a..b => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION },
+	{ text: 'fn f(x: &i32) { match x { &..=2 => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION }
+] as const;
+
+const beforeLogicalOperator = (text: string) => token(prec(1, text));
+
+const CLOSURE_OPERAND_MISREAD = [
+	{ text: 'fn f() { return || 1; }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: 'fn f() { yield || 1; }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: 'fn f() { loop { break || 1; } }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: "fn f() { 'a: loop { break 'a || 1; } }\n", form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: 'fn f() { let r = .. || 1; }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: 'fn f() { let r = 0.. || 1; }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' },
+	{ text: 'fn f() { if a {} || 1; }\n', form: ['||'], kind: 'closure_parameters', read: 'binary_expression' }
+] as const;
+
+const BORROW_OPERAND_MISREAD = [
+	{ text: 'fn f() { return &&x; }\n', form: ['&&', { symbol: '_expression' }], kind: 'reference_expression', read: 'binary_expression' },
+	{ text: 'fn f() { yield &&x; }\n', form: ['&&', { symbol: '_expression' }], kind: 'reference_expression', read: 'binary_expression' },
+	{ text: 'fn f() { loop { break &&x; } }\n', form: ['&&', { symbol: '_expression' }], kind: 'reference_expression', read: 'binary_expression' },
+	{ text: 'fn f() { let r = .. &&x; }\n', form: ['&&', { symbol: '_expression' }], kind: 'reference_expression', read: 'binary_expression' },
+	{ text: 'fn f() { if a {} &&x; }\n', form: ['&&', { symbol: '_expression' }], kind: 'reference_expression', read: 'binary_expression' }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'rust',
-	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement],
+	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement, $._pattern_no_top_alt],
 
 	groups: {
 		attributed_field_declaration: ($) => seq(repeat($.attribute_item), $.field_declaration),
@@ -370,6 +429,7 @@ export default grammar(enrich(base), wire({
 		enum_variant: { '2/0/0/0': arm.default },
 
 		reference_expression: { '1/0/0': variant('raw_const'), '1/0/1': variant('raw_mut'), '1/0/2': variant('mut') },
+		compound_assignment_expr: { 'operator:/"&="': () => beforeLogicalOperator('&='), 'operator:/"|="': () => beforeLogicalOperator('|=') },
 
 		// Both trait-clause arms wrap the same `field('trait', <type>)`,
 		// the negative one behind a leading `!`, so a bare type name fits
@@ -580,16 +640,6 @@ export default grammar(enrich(base), wire({
 
 		struct_item: { '4/0': variant('brace'), '4/1': variant('tuple'), '4/2': variant('unit') },
 
-		// The wildcard `_` is a bare literal alternative of the `_pattern`
-		// supertype choice. At multi-valued list positions (`sepBy(',',
-		// $._pattern)` in tuple_struct_pattern, tuple_pattern, slice_pattern,
-		// closure parameters) tree-sitter surfaces `_` as an anonymous child
-		// that the read's named-only capture drops. Aliasing it to the named
-		// `wildcard_pattern` kind (alias() mints the `_wildcard_pattern` leaf)
-		// gives it a real node, so every `_pattern` list position round-trips
-		// without render-side heuristics.
-		_pattern: { '-1': alias('wildcard_pattern') },
-
 		// `self` at a path's root names the current module; everywhere else
 		// it is the receiver. The alias gives the module reading its own kind.
 		_path: { '0': alias('self_module') }
@@ -603,6 +653,29 @@ export default grammar(enrich(base), wire({
 		]
 	},
 	rules: {
+		_pattern: reauthored('alias-shape', ($) => choice($._pattern_no_top_alt, $.or_pattern)),
+
+		_pattern_no_top_alt: vocabulary(($) => choice($._pattern_without_range, $.range_pattern)),
+
+		// The wildcard `_` is a bare literal alternative of the `_pattern`
+		// supertype choice, so it is one of PatternWithoutRange's arms. At multi-valued list positions (`sepBy(',',
+		// $._pattern)` in tuple_struct_pattern, tuple_pattern, slice_pattern,
+		// closure parameters) tree-sitter surfaces `_` as an anonymous child
+		// that the read's named-only capture drops. Aliasing it to the named
+		// `wildcard_pattern` kind (alias() mints the `_wildcard_pattern` leaf)
+		// gives it a real node, so every `_pattern` list position round-trips
+		// without render-side heuristics.
+		_pattern_without_range: vocabulary(() =>
+			edit(copy.base('_pattern', { name: '_pattern_without_range' }), {
+				'.': narrow.except(match('or_pattern'), match('range_pattern')),
+				'-1': alias('wildcard_pattern')
+			})
+		),
+
+		captured_pattern: reauthored('accepts-invalid-syntax', CAPTURED_TOP_ALT_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_no_top_alt))),
+
+		reference_pattern: reauthored('accepts-invalid-syntax', REFERENCE_OPERAND_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_without_range))),
+
 		_token_tree_punctuation: vocabulary(($) =>
 			choice(
 				'+',
@@ -624,8 +697,8 @@ export default grammar(enrich(base), wire({
 				'/=',
 				'%=',
 				'^=',
-				'&=',
-				'|=',
+				beforeLogicalOperator('&='),
+				beforeLogicalOperator('|='),
 				'<<=',
 				'>>=',
 				'=',
@@ -725,11 +798,13 @@ export default grammar(enrich(base), wire({
 			seq('(', field('elements', alias($._tuple_expression_elements, $.tuple_expression_elements)), ')')
 		),
 
-		reference_expression: reauthored('ambiguity', ($) =>
+		closure_parameters: reauthored('misreads-valid-syntax', CLOSURE_OPERAND_MISREAD, ($, original) => replace(original, '0', beforeLogicalOperator('|'))),
+
+		reference_expression: reauthored([['ambiguity'], ['misreads-valid-syntax', BORROW_OPERAND_MISREAD]], ($) =>
 			prec(
 				12,
 				seq(
-					'&',
+					beforeLogicalOperator('&'),
 					optional(choice(seq('raw', 'const'), seq('raw', $.mutable_specifier), $.mutable_specifier)),
 					field('value', $._expression)
 				)

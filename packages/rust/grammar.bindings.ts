@@ -122,7 +122,7 @@ export default grammar(
 		edits: {
 			_expression_except_range: { "-16": alias("qualified_identifier") },
 			_path: { "-5": alias("qualified_identifier") },
-			_pattern: { "-20": alias("qualified_identifier") },
+			_pattern_without_range: { "-18": alias("qualified_identifier") },
 			_type: { "-12": alias("qualified_identifier") },
 			abstract_type: { "2/0/1": alias("qualified_identifier") },
 			attributed_element: { "0": field("attributes") },

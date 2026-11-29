@@ -1527,8 +1527,8 @@
 			"kind": "slot",
 			"name": "parameters",
 			"join": {
-				"previous": true,
-				"next": false
+				"previous": false,
+				"next": true
 			}
 		},
 		{
@@ -1537,11 +1537,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "|",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"text": "|"
 		},
 		{
 			"kind": "seam",
@@ -6001,11 +5997,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "argument",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "argument"
 		},
 		{
 			"kind": "seam",

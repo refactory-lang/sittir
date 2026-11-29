@@ -244,7 +244,6 @@ export const buildRangePatternLowerBounded = dispatched(() => backend().buildRan
 export const buildStructItemBrace = dispatched(() => backend().buildStructItemBrace);
 export const buildStructItemTuple = dispatched(() => backend().buildStructItemTuple);
 export const buildStructItemUnit = dispatched(() => backend().buildStructItemUnit);
-export const buildWildcardPattern = O.buildWildcardPattern;
 export const buildAttributedFieldDeclaration = dispatched(() => backend().buildAttributedFieldDeclaration);
 export const buildAttributedEnumVariant = dispatched(() => backend().buildAttributedEnumVariant);
 export const buildAttributedParameter = dispatched(() => backend().buildAttributedParameter);
@@ -253,6 +252,7 @@ export const buildArgument = dispatched(() => backend().buildArgument);
 export const buildAttributedOrderedField = dispatched(() => backend().buildAttributedOrderedField);
 export const buildTypeArgument = dispatched(() => backend().buildTypeArgument);
 export const buildMatchBlockArms = dispatched(() => backend().buildMatchBlockArms);
+export const buildWildcardPattern = O.buildWildcardPattern;
 export const buildArrayExpressionSemi = dispatched(() => backend().buildArrayExpressionSemi);
 export const buildArrayExpressionList = dispatched(() => backend().buildArrayExpressionList);
 export const buildFloatLiteral = dispatched(() => backend().buildFloatLiteral);
@@ -522,7 +522,6 @@ export const _factoryMap = {
 	struct_item_brace: buildStructItemBrace,
 	struct_item_tuple: buildStructItemTuple,
 	struct_item_unit: buildStructItemUnit,
-	wildcard_pattern: buildWildcardPattern,
 	attributed_field_declaration: buildAttributedFieldDeclaration,
 	attributed_enum_variant: buildAttributedEnumVariant,
 	attributed_parameter: buildAttributedParameter,
@@ -531,6 +530,7 @@ export const _factoryMap = {
 	attributed_ordered_field: buildAttributedOrderedField,
 	type_argument: buildTypeArgument,
 	match_block_arms: buildMatchBlockArms,
+	wildcard_pattern: buildWildcardPattern,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,
 	float_literal: buildFloatLiteral,

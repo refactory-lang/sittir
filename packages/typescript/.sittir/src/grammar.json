@@ -517,13 +517,6 @@
           "annotations": {
             "variant": "namespace_import",
             "variantOf": "import_clause"
-          },
-          "metadata": {
-            "fieldSource": "override",
-            "editSite": {
-              "ownerKind": "import_clause",
-              "path": "0"
-            }
           }
         },
         {
@@ -532,13 +525,6 @@
           "annotations": {
             "variant": "named_imports",
             "variantOf": "import_clause"
-          },
-          "metadata": {
-            "fieldSource": "override",
-            "editSite": {
-              "ownerKind": "import_clause",
-              "path": "1"
-            }
           }
         },
         {
@@ -5286,13 +5272,6 @@
           "annotations": {
             "variant": "implements_clause",
             "variantOf": "class_heritage"
-          },
-          "metadata": {
-            "fieldSource": "override",
-            "editSite": {
-              "ownerKind": "class_heritage",
-              "path": "1"
-            }
           }
         }
       ]
@@ -7279,7 +7258,7 @@
               "symbolSource": "group-lift",
               "editSite": {
                 "ownerKind": "binary_expression",
-                "path": "24"
+                "path": "1"
               }
             },
             "annotations": {
@@ -7599,11 +7578,8 @@
           }
         },
         {
-          "type": "IMMEDIATE_TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "`"
-          }
+          "type": "STRING",
+          "value": "`"
         }
       ]
     },
@@ -7611,11 +7587,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "IMMEDIATE_TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "${"
-          }
+          "type": "STRING",
+          "value": "${"
         },
         {
           "type": "FIELD",
@@ -9621,13 +9594,6 @@
               "annotations": {
                 "variant": "declaration",
                 "variantOf": "ambient_declaration"
-              },
-              "metadata": {
-                "fieldSource": "override",
-                "editSite": {
-                  "ownerKind": "ambient_declaration",
-                  "path": "1/0"
-                }
               }
             },
             {
@@ -11201,11 +11167,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "IMMEDIATE_TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "${"
-          }
+          "type": "STRING",
+          "value": "${"
         },
         {
           "type": "FIELD",
@@ -11273,11 +11236,8 @@
           }
         },
         {
-          "type": "IMMEDIATE_TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "`"
-          }
+          "type": "STRING",
+          "value": "`"
         }
       ]
     },
