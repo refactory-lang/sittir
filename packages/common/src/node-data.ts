@@ -782,6 +782,7 @@ interface NodeValueTask {
 	readonly sided: boolean;
 	readonly holder: Record<string, unknown> | unknown[];
 	readonly key: string | number;
+	readonly slot: string | undefined;
 }
 
 interface NodeValueWalk {
@@ -793,7 +794,7 @@ interface NodeValueWalk {
 
 function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, bearer?: Record<string, unknown>, sided = true): unknown {
 	const root: Record<string, unknown> = {};
-	const walk: NodeValueWalk = { view, fold, work: [{ value, changed, bearer, sided, holder: root, key: 'value' }], path: new Set() };
+	const walk: NodeValueWalk = { view, fold, work: [{ value, changed, bearer, sided, holder: root, key: 'value', slot: undefined }], path: new Set() };
 	while (walk.work.length > 0) {
 		const task = walk.work.pop()!;
 		if (typeof task === 'function') task();
@@ -803,12 +804,12 @@ function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold
 }
 
 function nodeValueStep(task: NodeValueTask, { view, fold, work, path }: NodeValueWalk): unknown {
-	const { value, changed, bearer, sided } = task;
+	const { value, changed, bearer, sided, slot } = task;
 	if (Array.isArray(value)) {
 		enterPath(path, value);
 		work.push(() => path.delete(value));
 		const out = value.map(() => undefined) as unknown[];
-		const items: NodeValueTask[] = value.map((entry, index) => ({ value: entry, changed: NO_EDGES, bearer: isRecord(entry) ? evidenceOf(entry, view) : undefined, sided: true, holder: out, key: index }));
+		const items: NodeValueTask[] = value.map((entry, index) => ({ value: entry, changed: NO_EDGES, bearer: isRecord(entry) ? evidenceOf(entry, view) : undefined, sided: true, holder: out, key: index, slot }));
 		for (let at = items.length - 1; at >= 0; at -= 1) work.push(items[at]!);
 		return out;
 	}
@@ -818,6 +819,7 @@ function nodeValueStep(task: NodeValueTask, { view, fold, work, path }: NodeValu
 	const at = coordinateOf(value);
 	if (at !== undefined && (isCoordinate(value) || (fold && treeOf(value) !== undefined))) {
 		if (fold) assertHoldsTree(value);
+		if (typeof at.$treeHandle !== 'number') throw new Error(`the kind ${at.$type} node in ${slot === undefined ? 'the render root' : `slot ${slot}`} names no tree by its handle, so no render reads it`);
 		const out = fold ? coordinateCrossing(at, edges) : plainCoordinate(at);
 		return out;
 	}
@@ -837,7 +839,7 @@ function nodeValueStep(task: NodeValueTask, { view, fold, work, path }: NodeValu
 			continue;
 		}
 		out[key] = undefined;
-		children.push({ value: raw, changed: bears ? NO_EDGES : changed, bearer: bears ? undefined : bearer, sided: fold || !isAliasContent(value, raw), holder: out, key });
+		children.push({ value: raw, changed: bears ? NO_EDGES : changed, bearer: bears ? undefined : bearer, sided: fold || !isAliasContent(value, raw), holder: out, key, slot: key });
 	}
 	work.push(() => {
 		finishNodeValue(value, out, edges, fold, sided);
