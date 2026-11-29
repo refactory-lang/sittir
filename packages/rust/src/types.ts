@@ -181,6 +181,7 @@ export type LeafStringMap = {
 	[TSKindId.MoveKeyword]: 'move';
 	[TSKindId.GenKeyword]: 'gen';
 	[TSKindId.TryKeyword]: 'try';
+	[TSKindId.RawKeyword]: 'raw';
 	[TSKindId.At]: '@';
 	[TSKindId.StringClose]: '"';
 	[TSKindId.TrueKeyword]: 'true';
@@ -210,7 +211,6 @@ export type LeafStringMap = {
 	[TSKindId.ModKeyword]: 'mod';
 	[TSKindId.PubKeyword]: 'pub';
 	[TSKindId.StructKeyword]: 'struct';
-	[TSKindId.RawKeyword]: 'raw';
 	[TSKindId.MacroRulesBang]: 'macro_rules!';
 	[TSKindId.FragmentSpecifier]:
 		| 'block'
@@ -5705,7 +5705,7 @@ export interface SelfParameter {
 export interface VariadicParameter {
 	readonly $type: TSKindId.VariadicParameter;
 	readonly _mutable: boolean;
-	readonly _pattern?: Pattern;
+	readonly _pattern?: PatternNoTopAlt;
 	readonly __slotNames__?: {
 		readonly _mutable: 'mutable';
 		readonly _pattern: 'pattern';
@@ -5717,7 +5717,7 @@ export interface VariadicParameter {
 					'true' | 'false' | '..' | '_',
 					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
 			  >
-			| Pattern;
+			| PatternNoTopAlt;
 	};
 	readonly __looseHints__?: {
 		readonly mutable?: 'mut' | 'mut';
@@ -5727,13 +5727,13 @@ export interface VariadicParameter {
 		readonly pattern: SlotHint<NonNullable<T.VariadicParameter.Config>['pattern'], true>;
 	};
 	readonly mutable: () => boolean;
-	readonly pattern: () => Pattern | undefined;
+	readonly pattern: () => PatternNoTopAlt | undefined;
 }
 
 export interface Parameter {
 	readonly $type: TSKindId.Parameter;
 	readonly _mutable: boolean;
-	readonly _name: Pattern;
+	readonly _name: PatternNoTopAlt;
 	readonly _type: Type;
 	readonly __slotNames__?: {
 		readonly _mutable: 'mutable';
@@ -5747,7 +5747,7 @@ export interface Parameter {
 					'true' | 'false' | '..' | '_',
 					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
 			  >
-			| Pattern;
+			| PatternNoTopAlt;
 		readonly type:
 			| KindEnum<
 					| '!'
@@ -5798,7 +5798,7 @@ export interface Parameter {
 		readonly type: SlotHint<NonNullable<T.Parameter.Config>['type']>;
 	};
 	readonly mutable: () => boolean;
-	readonly name: () => Pattern;
+	readonly name: () => PatternNoTopAlt;
 	readonly type: () => Type;
 }
 
@@ -8189,42 +8189,90 @@ export interface StructPattern {
 
 export interface MutPattern {
 	readonly $type: TSKindId.MutPattern;
-	readonly _pattern: Pattern;
+	readonly _pattern:
+		| Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| CapturedPattern;
 	readonly __slotNames__?: {
 		readonly _pattern: 'pattern';
 	};
 	readonly __inputHints__?: {
 		readonly pattern:
 			| KindEnum<
-					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					'default' | 'union' | 'gen' | 'raw',
+					TSKindId.DefaultKeyword | TSKindId.UnionKeyword | TSKindId.GenKeyword | TSKindId.RawKeyword
 			  >
-			| Pattern;
+			| Identifier
+			| CapturedPattern;
 	};
 	readonly __slotHints__?: {
-		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
+		readonly pattern: SlotHint<
+			NonNullable<
+				| T.Identifier
+				| TSKindId.DefaultKeyword
+				| TSKindId.UnionKeyword
+				| TSKindId.GenKeyword
+				| TSKindId.RawKeyword
+				| T.CapturedPattern
+			>
+		>;
 	};
-	readonly pattern: () => Pattern;
+	readonly pattern: () =>
+		| Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| CapturedPattern;
 }
 
 export interface RefPattern {
 	readonly $type: TSKindId.RefPattern;
-	readonly _pattern: Pattern;
+	readonly _pattern:
+		| Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| MutPattern
+		| CapturedPattern;
 	readonly __slotNames__?: {
 		readonly _pattern: 'pattern';
 	};
 	readonly __inputHints__?: {
 		readonly pattern:
 			| KindEnum<
-					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
+					'default' | 'union' | 'gen' | 'raw',
+					TSKindId.DefaultKeyword | TSKindId.UnionKeyword | TSKindId.GenKeyword | TSKindId.RawKeyword
 			  >
-			| Pattern;
+			| Identifier
+			| MutPattern
+			| CapturedPattern;
 	};
 	readonly __slotHints__?: {
-		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
+		readonly pattern: SlotHint<
+			NonNullable<
+				| T.Identifier
+				| TSKindId.DefaultKeyword
+				| TSKindId.UnionKeyword
+				| TSKindId.GenKeyword
+				| TSKindId.RawKeyword
+				| T.MutPattern
+				| T.CapturedPattern
+			>
+		>;
 	};
-	readonly pattern: () => Pattern;
+	readonly pattern: () =>
+		| Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| MutPattern
+		| CapturedPattern;
 }
 
 export interface CapturedPattern {
@@ -14084,7 +14132,11 @@ export namespace MutPattern {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
+			readonly defaultKeyword?: { readonly before?: LayoutKindId };
+			readonly genKeyword?: { readonly before?: LayoutKindId };
 			readonly mutableSpecifier?: { readonly after?: LayoutKindId };
+			readonly rawKeyword?: { readonly before?: LayoutKindId };
+			readonly unionKeyword?: { readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -14094,7 +14146,11 @@ export namespace RefPattern {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
+			readonly defaultKeyword?: { readonly before?: LayoutKindId };
+			readonly genKeyword?: { readonly before?: LayoutKindId };
+			readonly rawKeyword?: { readonly before?: LayoutKindId };
 			readonly refKeyword?: { readonly after?: LayoutKindId };
+			readonly unionKeyword?: { readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -20094,6 +20150,7 @@ export type FixedTextKindId =
 	| TSKindId.MoveKeyword
 	| TSKindId.GenKeyword
 	| TSKindId.TryKeyword
+	| TSKindId.RawKeyword
 	| TSKindId.At
 	| TSKindId.StringClose
 	| TSKindId.TrueKeyword
@@ -20123,7 +20180,6 @@ export type FixedTextKindId =
 	| TSKindId.ModKeyword
 	| TSKindId.PubKeyword
 	| TSKindId.StructKeyword
-	| TSKindId.RawKeyword
 	| TSKindId.MacroRulesBang;
 
 export interface TypeKeyOf {
@@ -23476,7 +23532,16 @@ export namespace MutPattern {
 	}
 	export type Loose = LooseFor<TSKindId.MutPattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.MutPattern>;
-	export type BuildArgs = [value: Admit<T.Pattern>];
+	export type BuildArgs = [
+		value: Admit<
+			| T.Identifier
+			| TSKindId.DefaultKeyword
+			| TSKindId.UnionKeyword
+			| TSKindId.GenKeyword
+			| TSKindId.RawKeyword
+			| T.CapturedPattern
+		>
+	];
 	export type LooseArgs = [value: T.MutPattern.Loose];
 	export type Kind = TSKindId.MutPattern;
 }
@@ -23500,7 +23565,17 @@ export namespace RefPattern {
 	}
 	export type Loose = LooseFor<TSKindId.RefPattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.RefPattern>;
-	export type BuildArgs = [value: Admit<T.Pattern>];
+	export type BuildArgs = [
+		value: Admit<
+			| T.Identifier
+			| TSKindId.DefaultKeyword
+			| TSKindId.UnionKeyword
+			| TSKindId.GenKeyword
+			| TSKindId.RawKeyword
+			| T.MutPattern
+			| T.CapturedPattern
+		>
+	];
 	export type LooseArgs = [value: T.RefPattern.Loose];
 	export type Kind = TSKindId.RefPattern;
 }

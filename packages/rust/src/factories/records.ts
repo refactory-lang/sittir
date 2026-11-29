@@ -15051,9 +15051,32 @@ function withStructPattern(node: object, setter: string, args: readonly unknown[
 
 export const buildRemainingFieldPattern: TSKindId.RemainingFieldPattern = TSKindId.RemainingFieldPattern;
 
-export function buildMutPattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.MutPattern.Bound;
-export function buildMutPattern(value: Admit<T.Pattern>): T.MutPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.MutPattern['_pattern']>>(value);
+export function buildMutPattern<
+	V extends Admit<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.CapturedPattern
+	>
+>(value: V & RefuseUndeclared<V>): T.MutPattern.Bound;
+export function buildMutPattern(
+	value: Admit<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.CapturedPattern
+	>
+): T.MutPattern.Bound {
+	const _pattern = rejectKeywordText(
+		kindIdStorage<NonNullable<T.MutPattern['_pattern']>>(value),
+		'MutPattern.pattern',
+		TSKindId.Identifier,
+		['default', 'union', 'gen', 'raw']
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'mut_pattern', { pattern: _pattern });
 	const arena = builtArenaOf(handle);
@@ -15066,8 +15089,23 @@ export function buildMutPattern(value: Admit<T.Pattern>): T.MutPattern.Bound {
 	});
 }
 
-function buildMutPattern$patch(source: object, value: Admit<T.Pattern>): T.MutPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.MutPattern['_pattern']>>(value);
+function buildMutPattern$patch(
+	source: object,
+	value: Admit<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.CapturedPattern
+	>
+): T.MutPattern.Bound {
+	const _pattern = rejectKeywordText(
+		kindIdStorage<NonNullable<T.MutPattern['_pattern']>>(value),
+		'MutPattern.pattern',
+		TSKindId.Identifier,
+		['default', 'union', 'gen', 'raw']
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'mut_pattern', { pattern: _pattern });
 	const arena = builtArenaOf(handle);
@@ -15083,16 +15121,53 @@ function withMutPattern(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildMutPattern$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							| T.Identifier
+							| TSKindId.DefaultKeyword
+							| TSKindId.UnionKeyword
+							| TSKindId.GenKeyword
+							| TSKindId.RawKeyword
+							| T.CapturedPattern
+						>
+					>
+				) => rebuilt(node, handle, () => buildMutPattern$patch(node, value))
 			);
 	}
 	throw new Error(`mut_pattern has no $with.${setter}`);
 }
 
-export function buildRefPattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.RefPattern.Bound;
-export function buildRefPattern(value: Admit<T.Pattern>): T.RefPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.RefPattern['_pattern']>>(value);
+export function buildRefPattern<
+	V extends Admit<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.MutPattern
+		| T.CapturedPattern
+	>
+>(value: V & RefuseUndeclared<V>): T.RefPattern.Bound;
+export function buildRefPattern(
+	value: Admit<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.MutPattern
+		| T.CapturedPattern
+	>
+): T.RefPattern.Bound {
+	const _pattern = rejectKeywordText(
+		kindIdStorage<NonNullable<T.RefPattern['_pattern']>>(value),
+		'RefPattern.pattern',
+		TSKindId.Identifier,
+		['default', 'union', 'gen', 'raw']
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'ref_pattern', { pattern: _pattern });
 	const arena = builtArenaOf(handle);
@@ -15105,8 +15180,24 @@ export function buildRefPattern(value: Admit<T.Pattern>): T.RefPattern.Bound {
 	});
 }
 
-function buildRefPattern$patch(source: object, value: Admit<T.Pattern>): T.RefPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.RefPattern['_pattern']>>(value);
+function buildRefPattern$patch(
+	source: object,
+	value: Admit<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.MutPattern
+		| T.CapturedPattern
+	>
+): T.RefPattern.Bound {
+	const _pattern = rejectKeywordText(
+		kindIdStorage<NonNullable<T.RefPattern['_pattern']>>(value),
+		'RefPattern.pattern',
+		TSKindId.Identifier,
+		['default', 'union', 'gen', 'raw']
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'ref_pattern', { pattern: _pattern });
 	const arena = builtArenaOf(handle);
@@ -15122,8 +15213,21 @@ function withRefPattern(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildRefPattern$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							| T.Identifier
+							| TSKindId.DefaultKeyword
+							| TSKindId.UnionKeyword
+							| TSKindId.GenKeyword
+							| TSKindId.RawKeyword
+							| T.MutPattern
+							| T.CapturedPattern
+						>
+					>
+				) => rebuilt(node, handle, () => buildRefPattern$patch(node, value))
 			);
 	}
 	throw new Error(`ref_pattern has no $with.${setter}`);

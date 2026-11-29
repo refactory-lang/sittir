@@ -5242,7 +5242,7 @@ export function wrapVariadicParameter(data: T.VariadicParameter, tree: TreeHandl
 			return this._mutable;
 		},
 		pattern() {
-			return hydrateSlot<T.Pattern | undefined>(this, '_pattern', tree);
+			return hydrateSlot<T.PatternNoTopAlt | undefined>(this, '_pattern', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -5309,7 +5309,7 @@ export function wrapParameter(data: T.Parameter, tree: TreeHandle): T.Parameter.
 			return this._mutable;
 		},
 		name() {
-			return hydrateSlot<T.Pattern>(this, '_name', tree);
+			return hydrateSlot<T.PatternNoTopAlt>(this, '_name', tree);
 		},
 		type() {
 			return hydrateSlot<T.Type>(this, '_type', tree);
@@ -10972,7 +10972,14 @@ export function wrapMutPattern(data: T.MutPattern, tree: TreeHandle): T.MutPatte
 		...data,
 		$type: TSKindId.MutPattern as const,
 		pattern() {
-			return hydrateSlot<T.Pattern>(this, '_pattern', tree);
+			return hydrateSlot<
+				| T.Identifier
+				| TSKindId.DefaultKeyword
+				| TSKindId.UnionKeyword
+				| TSKindId.GenKeyword
+				| TSKindId.RawKeyword
+				| T.CapturedPattern
+			>(this, '_pattern', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -11017,7 +11024,15 @@ export function wrapRefPattern(data: T.RefPattern, tree: TreeHandle): T.RefPatte
 		...data,
 		$type: TSKindId.RefPattern as const,
 		pattern() {
-			return hydrateSlot<T.Pattern>(this, '_pattern', tree);
+			return hydrateSlot<
+				| T.Identifier
+				| TSKindId.DefaultKeyword
+				| TSKindId.UnionKeyword
+				| TSKindId.GenKeyword
+				| TSKindId.RawKeyword
+				| T.MutPattern
+				| T.CapturedPattern
+			>(this, '_pattern', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -24133,7 +24148,7 @@ function viewVariadicParameter$mutable(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewVariadicParameter$pattern(this: RecordHandle) {
-	return viewSlot<T.Pattern | undefined>(this, 3, 4, 3, 3);
+	return viewSlot<T.PatternNoTopAlt | undefined>(this, 3, 4, 3, 3);
 }
 function viewVariadicParameter(data: RecordPosition, tree: TreeHandle): T.VariadicParameter.Parsed {
 	const node = {
@@ -24164,7 +24179,7 @@ function viewParameter$mutable(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewParameter$name(this: RecordHandle) {
-	return viewSlot<T.Pattern>(this, 3, 4, 3, 3);
+	return viewSlot<T.PatternNoTopAlt>(this, 3, 4, 3, 3);
 }
 function viewParameter$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 7, 4, 3, 4);
@@ -26918,7 +26933,14 @@ function viewStructPattern(data: RecordPosition, tree: TreeHandle): T.StructPatt
 }
 
 function viewMutPattern$pattern(this: RecordHandle) {
-	return viewSlot<T.Pattern>(this, 2, 4, 3, 2);
+	return viewSlot<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.CapturedPattern
+	>(this, 2, 4, 3, 2);
 }
 function viewMutPattern(data: RecordPosition, tree: TreeHandle): T.MutPattern.Parsed {
 	const node = {
@@ -26945,7 +26967,15 @@ function viewMutPattern(data: RecordPosition, tree: TreeHandle): T.MutPattern.Pa
 }
 
 function viewRefPattern$pattern(this: RecordHandle) {
-	return viewSlot<T.Pattern>(this, 2, 4, 3, 2);
+	return viewSlot<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.MutPattern
+		| T.CapturedPattern
+	>(this, 2, 4, 3, 2);
 }
 function viewRefPattern(data: RecordPosition, tree: TreeHandle): T.RefPattern.Parsed {
 	const node = {

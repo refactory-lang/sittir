@@ -1645,7 +1645,7 @@ export const structure: StructureTable = Object.freeze({
 	234: {
 		kind: 'variadic_parameter',
 		single: [['_pattern', 'VariadicParameter.pattern']],
-		nodeOnly: [['_pattern', 'VariadicParameter.pattern', 'a built Pattern', [316]]],
+		nodeOnly: [['_pattern', 'VariadicParameter.pattern', 'a built PatternNoTopAlt', [362]]],
 		booleans: [['_mutable', 'VariadicParameter.mutable']],
 		config: ['mutable', 'pattern']
 	},
@@ -1660,7 +1660,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'Parameter.type']
 		],
 		nodeOnly: [
-			['_name', 'Parameter.name', 'a built Pattern', [316]],
+			['_name', 'Parameter.name', 'a built PatternNoTopAlt', [362]],
 			['_type', 'Parameter.type', 'a built Type', [238]]
 		],
 		booleans: [['_mutable', 'Parameter.mutable']],
@@ -2561,13 +2561,13 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'mut_pattern',
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'MutPattern.pattern']],
-		nodeOnly: [['_pattern', 'MutPattern.pattern', 'a built Pattern', [316]]]
+		nodeOnly: [['_pattern', 'MutPattern.pattern', 'buildIdentifier(…)', [1, 327]]]
 	},
 	326: {
 		kind: 'ref_pattern',
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'RefPattern.pattern']],
-		nodeOnly: [['_pattern', 'RefPattern.pattern', 'a built Pattern', [316]]]
+		nodeOnly: [['_pattern', 'RefPattern.pattern', 'buildIdentifier(…)', [1, 324, 327]]]
 	},
 	327: {
 		kind: 'captured_pattern',

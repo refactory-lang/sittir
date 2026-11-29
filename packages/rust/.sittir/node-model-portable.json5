@@ -14133,15 +14133,7 @@
             }
           ]
         }
-      ],
-      "container": {
-        "slot": "pattern",
-        "kinds": [
-          "_pattern"
-        ],
-        "terminals": [],
-        "list": false
-      }
+      ]
     },
     "negative_literal": {
       "vocab": "literal.number.negative",
@@ -15161,15 +15153,7 @@
             }
           ]
         }
-      ],
-      "container": {
-        "slot": "pattern",
-        "kinds": [
-          "_pattern"
-        ],
-        "terminals": [],
-        "list": false
-      }
+      ]
     },
     "reference_expression_bare": {
       "vocab": "expression.reference",

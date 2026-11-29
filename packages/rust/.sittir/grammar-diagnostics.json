@@ -164,6 +164,55 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
+    "message": "conflict between _type, mut_pattern, _pattern_without_range on ')' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_type",
+          "mut_pattern",
+          "_pattern_without_range"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_type"
+        ],
+        [
+          "mut_pattern"
+        ],
+        [
+          "_pattern_without_range",
+          "_pattern_no_top_alt",
+          "_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'fn'",
+          "identifier",
+          "'('",
+          "'('",
+          "'&'",
+          "mutable_specifier",
+          "identifier"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_type",
+          "_pattern_without_range",
+          "mut_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
     "message": "conflict between function_modifiers, foreign_mod_item_semi, foreign_mod_item_body on 'extern' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -198,46 +247,6 @@
           "foreign_mod_item_semi",
           "foreign_mod_item_body",
           "function_modifiers_repeat1"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
-    "message": "conflict between reference_pattern, _pattern_no_top_alt on '|' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "reference_pattern",
-          "_pattern_no_top_alt"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "reference_pattern"
-        ],
-        [
-          "_pattern_no_top_alt",
-          "_pattern"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'for'",
-          "'&'",
-          "mutable_specifier",
-          "_pattern_without_range"
-        ],
-        "lookahead": "'|'",
-        "interpretations": [
-          "_pattern_no_top_alt",
-          "reference_pattern"
         ]
       }
     }

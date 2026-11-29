@@ -11048,9 +11048,32 @@ function buildStructPattern$with$fields(this: Received<Held>, ...args: unknown[]
 
 export const buildRemainingFieldPattern: TSKindId.RemainingFieldPattern = TSKindId.RemainingFieldPattern;
 
-export function buildMutPattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.MutPattern.Bound;
-export function buildMutPattern(value: Admit<T.Pattern>): T.MutPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.MutPattern['_pattern']>>(value);
+export function buildMutPattern<
+	V extends Admit<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.CapturedPattern
+	>
+>(value: V & RefuseUndeclared<V>): T.MutPattern.Bound;
+export function buildMutPattern(
+	value: Admit<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.CapturedPattern
+	>
+): T.MutPattern.Bound {
+	const _pattern = rejectKeywordText(
+		kindIdStorage<NonNullable<T.MutPattern['_pattern']>>(value),
+		'MutPattern.pattern',
+		TSKindId.Identifier,
+		['default', 'union', 'gen', 'raw']
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'mut_pattern', { pattern: _pattern });
 	const node = {
@@ -11077,8 +11100,20 @@ function buildMutPattern$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildMutPattern(value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							| T.Identifier
+							| TSKindId.DefaultKeyword
+							| TSKindId.UnionKeyword
+							| TSKindId.GenKeyword
+							| TSKindId.RawKeyword
+							| T.CapturedPattern
+						>
+					>
+				) => rebuilt(node, handle, () => buildMutPattern(value))
 			);
 	}
 	throw new Error(`mut_pattern has no $with.${setter}`);
@@ -11087,9 +11122,34 @@ function buildMutPattern$with$pattern(this: Received<Held>, ...args: unknown[]):
 	return buildMutPattern$with(receiverOf(this, '$with.pattern'), 'pattern', args);
 }
 
-export function buildRefPattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.RefPattern.Bound;
-export function buildRefPattern(value: Admit<T.Pattern>): T.RefPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.RefPattern['_pattern']>>(value);
+export function buildRefPattern<
+	V extends Admit<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.MutPattern
+		| T.CapturedPattern
+	>
+>(value: V & RefuseUndeclared<V>): T.RefPattern.Bound;
+export function buildRefPattern(
+	value: Admit<
+		| T.Identifier
+		| TSKindId.DefaultKeyword
+		| TSKindId.UnionKeyword
+		| TSKindId.GenKeyword
+		| TSKindId.RawKeyword
+		| T.MutPattern
+		| T.CapturedPattern
+	>
+): T.RefPattern.Bound {
+	const _pattern = rejectKeywordText(
+		kindIdStorage<NonNullable<T.RefPattern['_pattern']>>(value),
+		'RefPattern.pattern',
+		TSKindId.Identifier,
+		['default', 'union', 'gen', 'raw']
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'ref_pattern', { pattern: _pattern });
 	const node = {
@@ -11116,8 +11176,21 @@ function buildRefPattern$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildRefPattern(value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							| T.Identifier
+							| TSKindId.DefaultKeyword
+							| TSKindId.UnionKeyword
+							| TSKindId.GenKeyword
+							| TSKindId.RawKeyword
+							| T.MutPattern
+							| T.CapturedPattern
+						>
+					>
+				) => rebuilt(node, handle, () => buildRefPattern(value))
 			);
 	}
 	throw new Error(`ref_pattern has no $with.${setter}`);

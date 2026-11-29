@@ -9586,6 +9586,7 @@ const table: PortableTable = {
 		[TSKindId.MoveKeyword]: 'move',
 		[TSKindId.GenKeyword]: 'gen',
 		[TSKindId.TryKeyword]: 'try',
+		[TSKindId.RawKeyword]: 'raw',
 		[TSKindId.At]: '@',
 		[TSKindId.StringClose]: '"',
 		[TSKindId.TrueKeyword]: 'true',
@@ -9615,7 +9616,6 @@ const table: PortableTable = {
 		[TSKindId.ModKeyword]: 'mod',
 		[TSKindId.PubKeyword]: 'pub',
 		[TSKindId.StructKeyword]: 'struct',
-		[TSKindId.RawKeyword]: 'raw',
 		[TSKindId.MacroRulesBang]: 'macro_rules!'
 	},
 	literals: [TSKindId.FalseKeyword, TSKindId.TrueKeyword]
@@ -10315,8 +10315,6 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			writable: { types: [375], kinds: [] }
 		}
 	},
-	324: { pattern: { byte: { types: [], kinds: [146, 148, 149, 150, 151] }, exclusive: { types: [], kinds: [328] } } },
-	326: { pattern: { byte: { types: [], kinds: [146, 148, 149, 150, 151] }, exclusive: { types: [], kinds: [328] } } },
 	327: { pattern: { byte: { types: [], kinds: [146, 148, 149, 150, 151] }, exclusive: { types: [], kinds: [328] } } },
 	328: { pattern: { byte: { types: [], kinds: [146, 148, 149, 150, 151] }, exclusive: { types: [], kinds: [328] } } },
 	353: {
@@ -11015,12 +11013,6 @@ declare module '../types.js' {
 			readonly statements: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'static' | 'unsafe';
 			readonly trailingExpression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
-	}
-	interface MutPattern {
-		readonly __slotFlags__?: { readonly pattern: 'byte' | 'exclusive' };
-	}
-	interface RefPattern {
-		readonly __slotFlags__?: { readonly pattern: 'byte' | 'exclusive' };
 	}
 	interface CapturedPattern {
 		readonly __slotFlags__?: { readonly pattern: 'byte' | 'exclusive' };

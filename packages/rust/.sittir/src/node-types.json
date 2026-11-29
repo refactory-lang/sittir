@@ -4949,8 +4949,28 @@
         "required": true,
         "types": [
           {
-            "type": "_pattern",
+            "type": "captured_pattern",
             "named": true
+          },
+          {
+            "type": "default",
+            "named": false
+          },
+          {
+            "type": "gen",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "raw",
+            "named": false
+          },
+          {
+            "type": "union",
+            "named": false
           }
         ]
       }
@@ -5122,7 +5142,7 @@
         "required": true,
         "types": [
           {
-            "type": "_pattern",
+            "type": "_pattern_no_top_alt",
             "named": true
           }
         ]
@@ -5724,8 +5744,32 @@
         "required": true,
         "types": [
           {
-            "type": "_pattern",
+            "type": "captured_pattern",
             "named": true
+          },
+          {
+            "type": "default",
+            "named": false
+          },
+          {
+            "type": "gen",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "mut_pattern",
+            "named": true
+          },
+          {
+            "type": "raw",
+            "named": false
+          },
+          {
+            "type": "union",
+            "named": false
           }
         ]
       }
@@ -7868,7 +7912,7 @@
         "required": false,
         "types": [
           {
-            "type": "_pattern",
+            "type": "_pattern_no_top_alt",
             "named": true
           }
         ]

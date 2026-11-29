@@ -3345,7 +3345,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "_pattern"
+            "name": "_pattern_no_top_alt"
           },
           "metadata": {
             "fieldSource": "override",
@@ -8109,11 +8109,28 @@
             "type": "FIELD",
             "name": "pattern",
             "content": {
-              "type": "SYMBOL",
-              "name": "_pattern"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_reserved_identifier"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "captured_pattern"
+                }
+              ]
             },
             "metadata": {
-              "fieldSource": "enriched"
+              "fieldSource": "override",
+              "editSite": {
+                "ownerKind": "mut_pattern",
+                "path": "1"
+              }
             }
           }
         ]
@@ -8166,11 +8183,32 @@
           "type": "FIELD",
           "name": "pattern",
           "content": {
-            "type": "SYMBOL",
-            "name": "_pattern"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_reserved_identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "mut_pattern"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "captured_pattern"
+              }
+            ]
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "override",
+            "editSite": {
+              "ownerKind": "ref_pattern",
+              "path": "1"
+            }
           }
         }
       ]
@@ -9256,6 +9294,39 @@
       "type": "PATTERN",
       "value": "#!(?<content>[\\r\\f\\t\\v ]*(?:[^\\[\\n].*)?)\\n"
     },
+    "_reserved_identifier": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "default",
+          "annotations": {
+            "variantOf": "_reserved_identifier"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "union",
+          "annotations": {
+            "variantOf": "_reserved_identifier"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "gen",
+          "annotations": {
+            "variantOf": "_reserved_identifier"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "raw",
+          "annotations": {
+            "variantOf": "_reserved_identifier"
+          }
+        }
+      ]
+    },
     "_type_identifier": {
       "type": "ALIAS",
       "content": {
@@ -10113,7 +10184,7 @@
           "name": "pattern",
           "content": {
             "type": "SYMBOL",
-            "name": "_pattern"
+            "name": "_pattern_no_top_alt"
           }
         },
         {
@@ -17013,13 +17084,14 @@
       "_pattern_without_range"
     ],
     [
+      "_type",
+      "mut_pattern",
+      "_pattern_without_range"
+    ],
+    [
       "function_modifiers",
       "foreign_mod_item_semi",
       "foreign_mod_item_body"
-    ],
-    [
-      "reference_pattern",
-      "_pattern_no_top_alt"
     ],
     [
       "scoped_identifier",
@@ -17123,6 +17195,7 @@
     "_tokens",
     "_field_identifier",
     "_declaration_statement",
+    "_reserved_identifier",
     "_expression_ending_with_block",
     "_enum_variant_optional1",
     "_extern_crate_declaration_optional1",

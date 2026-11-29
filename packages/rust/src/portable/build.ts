@@ -8169,9 +8169,6 @@ type declaration_parameter_variadic$234_pattern$Item =
 	| BuildInput<RustMap, 'pattern.mutable'>
 	| TailInput<RustMap, 'pattern.mutable', 'mutable'>
 	| RustMap['nodes']['pattern.mutable']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
 	| BuildInput<RustMap, 'pattern.range.exclusive'>
 	| TailInput<RustMap, 'pattern.range.exclusive', 'exclusive'>
 	| RustMap['nodes']['pattern.range.exclusive']
@@ -8225,9 +8222,8 @@ const declaration_parameter_variadic$234_pattern = (value: declaration_parameter
 			seated(
 				value,
 				[
-					1, 119, 120, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 164, 261, 265, 302, 316, 317, 318, 319, 320,
-					321, 323, 324, 325, 326, 327, 328, 329, 331, 332, 333, 334, 335, 336, 338, 362, 370, 389, 390, 422, 423, 424,
-					436, 437
+					1, 119, 120, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 164, 261, 265, 302, 317, 318, 319, 320, 321,
+					323, 324, 325, 326, 327, 328, 331, 332, 333, 334, 335, 336, 338, 362, 370, 422, 423, 424, 436, 437
 				]
 			)
 		)
@@ -8322,10 +8318,6 @@ const declaration_parameter_variadic$234_pattern = (value: declaration_parameter
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$324(value);
-		case 'or':
-		case 'pattern.or':
-			if (value.right !== undefined && value.left === undefined) return pattern_or$390(value);
-			return pattern_or$389(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
 			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$424(value);
@@ -83723,269 +83715,46 @@ const pattern_list$319_elements$item = (value: pattern_list$319_elements$item$It
 	}
 };
 type pattern_mutable$324_pattern$Item =
-	| '..'
-	| '_'
-	| 'false'
-	| 'true'
+	| 'default'
+	| 'gen'
+	| 'raw'
+	| 'union'
 	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'pattern.struct.rest'>
-	| Text<RustMap, 'pattern.wildcard'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'expression.call.macro'>
-	| TailInput<RustMap, 'expression.call.macro', 'macro'>
-	| RustMap['nodes']['expression.call.macro']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.number.negative'>
-	| TailInput<RustMap, 'literal.number.negative', 'negative'>
-	| RustMap['nodes']['literal.number.negative']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
-	| BuildInput<RustMap, 'pattern.as'>
+	| PathInput<RustMap, 'pattern.as'>
 	| TailInput<RustMap, 'pattern.as', 'as'>
-	| RustMap['nodes']['pattern.as']
-	| BuildInput<RustMap, 'pattern.generic'>
-	| TailInput<RustMap, 'pattern.generic', 'generic'>
-	| RustMap['nodes']['pattern.generic']
-	| BuildInput<RustMap, 'pattern.list'>
-	| TailInput<RustMap, 'pattern.list', 'list'>
-	| RustMap['nodes']['pattern.list']
-	| BuildInput<RustMap, 'pattern.mutable'>
-	| TailInput<RustMap, 'pattern.mutable', 'mutable'>
-	| RustMap['nodes']['pattern.mutable']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
-	| BuildInput<RustMap, 'pattern.range.exclusive'>
-	| TailInput<RustMap, 'pattern.range.exclusive', 'exclusive'>
-	| RustMap['nodes']['pattern.range.exclusive']
-	| BuildInput<RustMap, 'pattern.range.inclusive'>
-	| TailInput<RustMap, 'pattern.range.inclusive', 'inclusive'>
-	| RustMap['nodes']['pattern.range.inclusive']
-	| BuildInput<RustMap, 'pattern.range.inclusive.legacy'>
-	| TailInput<RustMap, 'pattern.range.inclusive.legacy', 'legacy'>
-	| RustMap['nodes']['pattern.range.inclusive.legacy']
-	| BuildInput<RustMap, 'pattern.reference'>
-	| TailInput<RustMap, 'pattern.reference', 'reference'>
-	| RustMap['nodes']['pattern.reference']
-	| BuildInput<RustMap, 'pattern.reference.value'>
-	| TailInput<RustMap, 'pattern.reference.value', 'value'>
-	| RustMap['nodes']['pattern.reference.value']
-	| BuildInput<RustMap, 'pattern.struct'>
-	| TailInput<RustMap, 'pattern.struct', 'struct'>
-	| RustMap['nodes']['pattern.struct']
-	| BuildInput<RustMap, 'pattern.struct.tuple'>
-	| TailInput<RustMap, 'pattern.struct.tuple', 'struct.tuple'>
-	| RustMap['nodes']['pattern.struct.tuple']
-	| BuildInput<RustMap, 'pattern.tuple'>
-	| RustMap['nodes']['pattern.tuple']
-	| BuildInput<RustMap, 'statement.block.const'>
-	| TailInput<RustMap, 'statement.block.const', 'const'>
-	| RustMap['nodes']['statement.block.const'];
+	| RustMap['nodes']['pattern.as'];
 const pattern_mutable$324_pattern = (value: pattern_mutable$324_pattern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
-			case '..':
-				return 323;
-			case '_':
-				return 437;
+			case 'default':
+				return 51;
+			case 'gen':
+				return 52;
+			case 'raw':
+				return 53;
+			case 'union':
+				return 33;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$142({ $path: 'literal.number.integer', $value: value });
-		}
-		return literal_number_float$164({ $path: 'literal.number.float', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value });
+		return unnumbered('pattern.mutable.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 119, 120, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 164, 261, 265, 302, 316, 317, 318, 319, 320,
-					321, 323, 324, 325, 326, 327, 328, 329, 331, 332, 333, 334, 335, 336, 338, 362, 370, 389, 390, 422, 423, 424,
-					436, 437
-				]
-			)
-		)
-			return value;
+		if (seated(value, [1, 33, 51, 52, 53, 327])) return value;
 		return unseated('pattern.mutable.pattern', value);
 	}
 	switch (value.$path) {
-		case 'macro':
-		case 'expression.call.macro':
-			return expression_call_macro$261(value);
 		case 'identifier':
 			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$120(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$119(value);
-		case 'character':
-		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
-				return literal_character$146(value);
-			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$151(value);
-			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$148(value);
-			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$150(value);
-			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$149(value);
-			return unbuilt('pattern.mutable.pattern', value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$164(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$142(value);
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$144(value);
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$143(value);
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$145(value);
-		case 'negative':
-		case 'literal.number.negative':
-			return literal_number_negative$332(value);
-		case 'string':
-		case 'literal.string':
-			return literal_string$334(value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return literal_string_bytes$334(value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.mutable.pattern', value);
-		case 'c':
-		case 'literal.string.c':
-			return literal_string_c$334(value);
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return unbuilt('pattern.mutable.pattern', value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return unbuilt('pattern.mutable.pattern', value);
+		case undefined:
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$327(value);
-		case 'generic':
-		case 'pattern.generic':
-			return pattern_generic$317(value);
-		case 'list':
-		case 'pattern.list':
-			return pattern_list$319(value);
-		case 'mutable':
-		case 'pattern.mutable':
-			return pattern_mutable$324(value);
-		case 'or':
-		case 'pattern.or':
-			if (value.right !== undefined && value.left === undefined) return pattern_or$390(value);
-			return pattern_or$389(value);
-		case 'exclusive':
-		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$424(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$422(value);
-			return pattern_range_exclusive$423(value);
-		case 'inclusive':
-		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$422(value);
-			return pattern_range_inclusive$423(value);
-		case 'legacy':
-		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$423(value);
-		case 'reference':
-		case 'pattern.reference':
-			return pattern_reference$326(value);
-		case 'value':
-		case 'pattern.reference.value':
-			return pattern_reference_value$328(value);
-		case 'struct':
-		case 'pattern.struct':
-			return pattern_struct$321(value);
-		case 'struct.tuple':
-		case 'pattern.struct.tuple':
-			return pattern_struct_tuple$320(value);
-		case 'pattern.tuple':
-			return pattern_tuple$318(value);
-		case 'const':
-		case 'statement.block.const':
-			return statement_block_const$302(value);
 		default:
 			return unbuilt('pattern.mutable.pattern', value);
 	}
@@ -86635,269 +86404,51 @@ const pattern_range_inclusive_legacy$423_start = (value: pattern_range_inclusive
 	}
 };
 type pattern_reference$326_pattern$Item =
-	| '..'
-	| '_'
-	| 'false'
-	| 'true'
+	| 'default'
+	| 'gen'
+	| 'raw'
+	| 'union'
 	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'pattern.struct.rest'>
-	| Text<RustMap, 'pattern.wildcard'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'expression.call.macro'>
-	| TailInput<RustMap, 'expression.call.macro', 'macro'>
-	| RustMap['nodes']['expression.call.macro']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.number.negative'>
-	| TailInput<RustMap, 'literal.number.negative', 'negative'>
-	| RustMap['nodes']['literal.number.negative']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
 	| BuildInput<RustMap, 'pattern.as'>
 	| TailInput<RustMap, 'pattern.as', 'as'>
 	| RustMap['nodes']['pattern.as']
-	| BuildInput<RustMap, 'pattern.generic'>
-	| TailInput<RustMap, 'pattern.generic', 'generic'>
-	| RustMap['nodes']['pattern.generic']
-	| BuildInput<RustMap, 'pattern.list'>
-	| TailInput<RustMap, 'pattern.list', 'list'>
-	| RustMap['nodes']['pattern.list']
 	| BuildInput<RustMap, 'pattern.mutable'>
 	| TailInput<RustMap, 'pattern.mutable', 'mutable'>
-	| RustMap['nodes']['pattern.mutable']
-	| BuildInput<RustMap, 'pattern.or'>
-	| TailInput<RustMap, 'pattern.or', 'or'>
-	| RustMap['nodes']['pattern.or']
-	| BuildInput<RustMap, 'pattern.range.exclusive'>
-	| TailInput<RustMap, 'pattern.range.exclusive', 'exclusive'>
-	| RustMap['nodes']['pattern.range.exclusive']
-	| BuildInput<RustMap, 'pattern.range.inclusive'>
-	| TailInput<RustMap, 'pattern.range.inclusive', 'inclusive'>
-	| RustMap['nodes']['pattern.range.inclusive']
-	| BuildInput<RustMap, 'pattern.range.inclusive.legacy'>
-	| TailInput<RustMap, 'pattern.range.inclusive.legacy', 'legacy'>
-	| RustMap['nodes']['pattern.range.inclusive.legacy']
-	| BuildInput<RustMap, 'pattern.reference'>
-	| TailInput<RustMap, 'pattern.reference', 'reference'>
-	| RustMap['nodes']['pattern.reference']
-	| BuildInput<RustMap, 'pattern.reference.value'>
-	| TailInput<RustMap, 'pattern.reference.value', 'value'>
-	| RustMap['nodes']['pattern.reference.value']
-	| BuildInput<RustMap, 'pattern.struct'>
-	| TailInput<RustMap, 'pattern.struct', 'struct'>
-	| RustMap['nodes']['pattern.struct']
-	| BuildInput<RustMap, 'pattern.struct.tuple'>
-	| TailInput<RustMap, 'pattern.struct.tuple', 'struct.tuple'>
-	| RustMap['nodes']['pattern.struct.tuple']
-	| BuildInput<RustMap, 'pattern.tuple'>
-	| RustMap['nodes']['pattern.tuple']
-	| BuildInput<RustMap, 'statement.block.const'>
-	| TailInput<RustMap, 'statement.block.const', 'const'>
-	| RustMap['nodes']['statement.block.const'];
+	| RustMap['nodes']['pattern.mutable'];
 const pattern_reference$326_pattern = (value: pattern_reference$326_pattern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
-			case '..':
-				return 323;
-			case '_':
-				return 437;
+			case 'default':
+				return 51;
+			case 'gen':
+				return 52;
+			case 'raw':
+				return 53;
+			case 'union':
+				return 33;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
 		}
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$142({ $path: 'literal.number.integer', $value: value });
-		}
-		return literal_number_float$164({ $path: 'literal.number.float', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value });
+		return unnumbered('pattern.reference.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 119, 120, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 164, 261, 265, 302, 316, 317, 318, 319, 320,
-					321, 323, 324, 325, 326, 327, 328, 329, 331, 332, 333, 334, 335, 336, 338, 362, 370, 389, 390, 422, 423, 424,
-					436, 437
-				]
-			)
-		)
-			return value;
+		if (seated(value, [1, 33, 51, 52, 53, 324, 327])) return value;
 		return unseated('pattern.reference.pattern', value);
 	}
 	switch (value.$path) {
-		case 'macro':
-		case 'expression.call.macro':
-			return expression_call_macro$261(value);
 		case 'identifier':
 			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$120(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$119(value);
-		case 'character':
-		case 'literal.character':
-			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
-				return literal_character$146(value);
-			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$151(value);
-			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$148(value);
-			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$150(value);
-			if (
-				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$149(value);
-			return unbuilt('pattern.reference.pattern', value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$164(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$142(value);
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$144(value);
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$143(value);
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$145(value);
-		case 'negative':
-		case 'literal.number.negative':
-			return literal_number_negative$332(value);
-		case 'string':
-		case 'literal.string':
-			return literal_string$334(value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return literal_string_bytes$334(value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.reference.pattern', value);
-		case 'c':
-		case 'literal.string.c':
-			return literal_string_c$334(value);
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return unbuilt('pattern.reference.pattern', value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return unbuilt('pattern.reference.pattern', value);
 		case 'as':
 		case 'pattern.as':
 			return pattern_as$327(value);
-		case 'generic':
-		case 'pattern.generic':
-			return pattern_generic$317(value);
-		case 'list':
-		case 'pattern.list':
-			return pattern_list$319(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$324(value);
-		case 'or':
-		case 'pattern.or':
-			if (value.right !== undefined && value.left === undefined) return pattern_or$390(value);
-			return pattern_or$389(value);
-		case 'exclusive':
-		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$424(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$422(value);
-			return pattern_range_exclusive$423(value);
-		case 'inclusive':
-		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$422(value);
-			return pattern_range_inclusive$423(value);
-		case 'legacy':
-		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$423(value);
-		case 'reference':
-		case 'pattern.reference':
-			return pattern_reference$326(value);
-		case 'value':
-		case 'pattern.reference.value':
-			return pattern_reference_value$328(value);
-		case 'struct':
-		case 'pattern.struct':
-			return pattern_struct$321(value);
-		case 'struct.tuple':
-		case 'pattern.struct.tuple':
-			return pattern_struct_tuple$320(value);
-		case 'pattern.tuple':
-			return pattern_tuple$318(value);
-		case 'const':
-		case 'statement.block.const':
-			return statement_block_const$302(value);
 		default:
 			return unbuilt('pattern.reference.pattern', value);
 	}
