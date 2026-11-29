@@ -2679,6 +2679,11 @@ export enum TypeKind {
 	PrimitiveType = 'primitive_type'
 }
 
+export enum FunctionTypeKind {
+	FunctionTypeTraitForm = 'function_type_trait_form',
+	FunctionTypeFnForm = 'function_type_fn_form'
+}
+
 export enum PointerTypeKind {
 	PointerTypeConst = 'pointer_type_const',
 	PointerTypeMut = 'pointer_type_mut'
@@ -6054,95 +6059,6 @@ export interface ForLifetimes {
 		};
 	};
 	readonly lifetimes: () => NonEmptyArray<Lifetime>;
-}
-
-export interface FunctionType {
-	readonly $type: TSKindId.FunctionType;
-	readonly _for_lifetimes?: ForLifetimes;
-	readonly _content: FunctionTypeTraitForm | FunctionTypeFnForm;
-	readonly _parameters: Parameters;
-	readonly _return_type?: Type;
-	readonly __slotNames__?: {
-		readonly _for_lifetimes: 'forLifetimes';
-		readonly _content: 'content';
-		readonly _parameters: 'parameters';
-		readonly _return_type: 'returnType';
-	};
-	readonly __inputHints__?: {
-		readonly for_lifetimes?: readonly Lifetime[] | undefined;
-		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
-		readonly return_type?:
-			| KindEnum<
-					| '!'
-					| 'u8'
-					| 'i8'
-					| 'u16'
-					| 'i16'
-					| 'u32'
-					| 'i32'
-					| 'u64'
-					| 'i64'
-					| 'u128'
-					| 'i128'
-					| 'isize'
-					| 'usize'
-					| 'f32'
-					| 'f64'
-					| 'bool'
-					| 'str'
-					| 'char',
-					| TSKindId.Bang
-					| TSKindId.U8Keyword
-					| TSKindId.I8Keyword
-					| TSKindId.U16Keyword
-					| TSKindId.I16Keyword
-					| TSKindId.U32Keyword
-					| TSKindId.I32Keyword
-					| TSKindId.U64Keyword
-					| TSKindId.I64Keyword
-					| TSKindId.U128Keyword
-					| TSKindId.I128Keyword
-					| TSKindId.IsizeKeyword
-					| TSKindId.UsizeKeyword
-					| TSKindId.F32Keyword
-					| TSKindId.F64Keyword
-					| TSKindId.BoolKeyword
-					| TSKindId.StrKeyword
-					| TSKindId.CharKeyword
-			  >
-			| Type;
-	};
-	readonly __wrapperHints__?: {
-		readonly for_lifetimes: ForLifetimes;
-		readonly parameters: Parameters;
-	};
-	readonly __looseHints__?: {
-		readonly for_lifetimes?: NonEmptyArray<Lifetime> | Lifetimes;
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
-	};
-	readonly __slotHints__?: {
-		readonly forLifetimes: SlotHint<NonNullable<T.FunctionType.Config>['forLifetimes'], true>;
-		readonly content: SlotHint<T.FunctionTypeTraitForm | T.FunctionTypeFnForm>;
-		readonly parameters: SlotHint<NonNullable<T.FunctionType.Config>['parameters']>;
-		readonly returnType: SlotHint<NonNullable<T.FunctionType.Config>['returnType'], true>;
-		readonly $listSlots: {
-			readonly forLifetimes: ListSlotHint<T.Lifetime, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
-			readonly parameters: ListSlotHint<
-				| T.AttributedParameter
-				| T.Parameter
-				| T.VariadicParameter
-				| TSKindId.Underscore
-				| T.Type
-				| T.TypeIdentifier.Types,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing },
-				T.AttributedParameter.Config
-			>;
-		};
-	};
-	readonly forLifetimes: () => readonly Lifetime[] | undefined;
-	readonly content: () => FunctionTypeTraitForm | FunctionTypeFnForm;
-	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
-	readonly returnType: () => Type | undefined;
 }
 
 export interface TupleType {
@@ -9711,29 +9627,181 @@ export interface VisibilityModifierPub {
 
 export interface FunctionTypeTraitForm {
 	readonly $type: TSKindId.FunctionTypeTraitForm;
+	readonly _for_lifetimes?: ForLifetimes;
 	readonly _trait: TypeIdentifier | ScopedTypeIdentifier;
+	readonly _parameters: Parameters;
+	readonly _return_type?: Type;
 	readonly __slotNames__?: {
+		readonly _for_lifetimes: 'forLifetimes';
 		readonly _trait: 'trait';
+		readonly _parameters: 'parameters';
+		readonly _return_type: 'returnType';
+	};
+	readonly __inputHints__?: {
+		readonly for_lifetimes?: readonly Lifetime[] | undefined;
+		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
+		readonly return_type?:
+			| KindEnum<
+					| '!'
+					| 'u8'
+					| 'i8'
+					| 'u16'
+					| 'i16'
+					| 'u32'
+					| 'i32'
+					| 'u64'
+					| 'i64'
+					| 'u128'
+					| 'i128'
+					| 'isize'
+					| 'usize'
+					| 'f32'
+					| 'f64'
+					| 'bool'
+					| 'str'
+					| 'char',
+					| TSKindId.Bang
+					| TSKindId.U8Keyword
+					| TSKindId.I8Keyword
+					| TSKindId.U16Keyword
+					| TSKindId.I16Keyword
+					| TSKindId.U32Keyword
+					| TSKindId.I32Keyword
+					| TSKindId.U64Keyword
+					| TSKindId.I64Keyword
+					| TSKindId.U128Keyword
+					| TSKindId.I128Keyword
+					| TSKindId.IsizeKeyword
+					| TSKindId.UsizeKeyword
+					| TSKindId.F32Keyword
+					| TSKindId.F64Keyword
+					| TSKindId.BoolKeyword
+					| TSKindId.StrKeyword
+					| TSKindId.CharKeyword
+			  >
+			| Type;
+	};
+	readonly __wrapperHints__?: {
+		readonly for_lifetimes: ForLifetimes;
+		readonly parameters: Parameters;
+	};
+	readonly __looseHints__?: {
+		readonly for_lifetimes?: NonEmptyArray<Lifetime> | Lifetimes;
+		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 	};
 	readonly __slotHints__?: {
-		readonly trait: SlotHint<(T.TypeIdentifier | T.ScopedTypeIdentifier) | T.TypeIdentifier.Types>;
+		readonly forLifetimes: SlotHint<NonNullable<T.FunctionTypeTraitForm.Config>['forLifetimes'], true>;
+		readonly trait: SlotHint<T.TypeIdentifier | T.ScopedTypeIdentifier | T.TypeIdentifier.Types>;
+		readonly parameters: SlotHint<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>;
+		readonly returnType: SlotHint<NonNullable<T.FunctionTypeTraitForm.Config>['returnType'], true>;
+		readonly $listSlots: {
+			readonly forLifetimes: ListSlotHint<T.Lifetime, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly parameters: ListSlotHint<
+				| T.AttributedParameter
+				| T.Parameter
+				| T.VariadicParameter
+				| TSKindId.Underscore
+				| T.Type
+				| T.TypeIdentifier.Types,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing },
+				T.AttributedParameter.Config
+			>;
+		};
 	};
+	readonly forLifetimes: () => readonly Lifetime[] | undefined;
 	readonly trait: () => TypeIdentifier | ScopedTypeIdentifier;
+	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
+	readonly returnType: () => Type | undefined;
 }
 
 export interface FunctionTypeFnForm {
 	readonly $type: TSKindId.FunctionTypeFnForm;
+	readonly _for_lifetimes?: ForLifetimes;
 	readonly _function_modifiers?: FunctionModifiers;
+	readonly _parameters: Parameters;
+	readonly _return_type?: Type;
 	readonly __slotNames__?: {
+		readonly _for_lifetimes: 'forLifetimes';
 		readonly _function_modifiers: 'functionModifiers';
+		readonly _parameters: 'parameters';
+		readonly _return_type: 'returnType';
+	};
+	readonly __inputHints__?: {
+		readonly for_lifetimes?: readonly Lifetime[] | undefined;
+		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
+		readonly return_type?:
+			| KindEnum<
+					| '!'
+					| 'u8'
+					| 'i8'
+					| 'u16'
+					| 'i16'
+					| 'u32'
+					| 'i32'
+					| 'u64'
+					| 'i64'
+					| 'u128'
+					| 'i128'
+					| 'isize'
+					| 'usize'
+					| 'f32'
+					| 'f64'
+					| 'bool'
+					| 'str'
+					| 'char',
+					| TSKindId.Bang
+					| TSKindId.U8Keyword
+					| TSKindId.I8Keyword
+					| TSKindId.U16Keyword
+					| TSKindId.I16Keyword
+					| TSKindId.U32Keyword
+					| TSKindId.I32Keyword
+					| TSKindId.U64Keyword
+					| TSKindId.I64Keyword
+					| TSKindId.U128Keyword
+					| TSKindId.I128Keyword
+					| TSKindId.IsizeKeyword
+					| TSKindId.UsizeKeyword
+					| TSKindId.F32Keyword
+					| TSKindId.F64Keyword
+					| TSKindId.BoolKeyword
+					| TSKindId.StrKeyword
+					| TSKindId.CharKeyword
+			  >
+			| Type;
+	};
+	readonly __wrapperHints__?: {
+		readonly for_lifetimes: ForLifetimes;
+		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
+		readonly for_lifetimes?: NonEmptyArray<Lifetime> | Lifetimes;
 		readonly function_modifiers?: NonEmptyArray<'async' | 'default' | 'const' | 'unsafe' | ExternModifier>;
+		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 	};
 	readonly __slotHints__?: {
+		readonly forLifetimes: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['forLifetimes'], true>;
 		readonly functionModifiers: SlotHint<T.FunctionModifiers, true>;
+		readonly parameters: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>;
+		readonly returnType: SlotHint<NonNullable<T.FunctionTypeFnForm.Config>['returnType'], true>;
+		readonly $listSlots: {
+			readonly forLifetimes: ListSlotHint<T.Lifetime, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly parameters: ListSlotHint<
+				| T.AttributedParameter
+				| T.Parameter
+				| T.VariadicParameter
+				| TSKindId.Underscore
+				| T.Type
+				| T.TypeIdentifier.Types,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing },
+				T.AttributedParameter.Config
+			>;
+		};
 	};
+	readonly forLifetimes: () => readonly Lifetime[] | undefined;
 	readonly functionModifiers: () => FunctionModifiers | undefined;
+	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
+	readonly returnType: () => Type | undefined;
 }
 
 export interface ModItemExternal {
@@ -12019,6 +12087,8 @@ export type Type =
 	| RemovedTraitBound
 	| PrimitiveType;
 
+export type FunctionType = FunctionTypeTraitForm | FunctionTypeFnForm;
+
 export type PointerType = PointerTypeConst | PointerTypeMut;
 
 export type Expression =
@@ -12246,6 +12316,12 @@ export namespace Type {
 	export type Parsed = SupertypeSurface<Type, ParsedByKindId>;
 }
 
+export namespace FunctionType {
+	export type Kind = 'function_type';
+	export type Bound = SupertypeSurface<FunctionType, BoundByKindId>;
+	export type Parsed = SupertypeSurface<FunctionType, ParsedByKindId>;
+}
+
 export namespace PointerType {
 	export type Kind = 'pointer_type';
 	export type Bound = SupertypeSurface<PointerType, BoundByKindId>;
@@ -12434,7 +12510,6 @@ export interface OptionsHintMap {
 	lifetime: Lifetime.Hints;
 	arrayType: ArrayType.Hints;
 	forLifetimes: ForLifetimes.Hints;
-	functionType: FunctionType.Hints;
 	tupleType: TupleType.Hints;
 	genericFunction: GenericFunction.Hints;
 	genericType: GenericType.Hints;
@@ -12541,6 +12616,7 @@ export interface OptionsHintMap {
 	visibilityModifierPubScopeInPath: VisibilityModifierPubScopeInPath.Hints;
 	visibilityModifierPubScope: VisibilityModifierPubScope.Hints;
 	visibilityModifierPub: VisibilityModifierPub.Hints;
+	functionTypeTraitForm: FunctionTypeTraitForm.Hints;
 	functionTypeFnForm: FunctionTypeFnForm.Hints;
 	modItemExternal: ModItemExternal.Hints;
 	modItemInline: ModItemInline.Hints;
@@ -13023,7 +13099,8 @@ export namespace TraitBounds {
 				readonly boundedType?: { readonly after?: LayoutKindId };
 				readonly dynamicType?: { readonly after?: LayoutKindId };
 				readonly end?: LayoutKindId;
-				readonly functionType?: { readonly after?: LayoutKindId };
+				readonly functionTypeFnForm?: { readonly after?: LayoutKindId };
+				readonly functionTypeTraitForm?: { readonly after?: LayoutKindId };
 				readonly genericType?: { readonly after?: LayoutKindId };
 				readonly higherRankedTraitBound?: { readonly after?: LayoutKindId };
 				readonly lifetime?: { readonly after?: LayoutKindId };
@@ -13279,16 +13356,6 @@ export namespace ForLifetimes {
 			readonly forKeyword?: { readonly after?: LayoutKindId };
 			readonly gt?: { readonly before?: LayoutKindId };
 			readonly lt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-		};
-	}
-}
-
-export namespace FunctionType {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly dashGt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -14301,7 +14368,8 @@ export namespace Types {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
 				readonly dynamicType?: { readonly after?: LayoutKindId };
 				readonly end?: LayoutKindId;
-				readonly functionType?: { readonly after?: LayoutKindId };
+				readonly functionTypeFnForm?: { readonly after?: LayoutKindId };
+				readonly functionTypeTraitForm?: { readonly after?: LayoutKindId };
 				readonly genericType?: { readonly after?: LayoutKindId };
 				readonly macroInvocation?: { readonly after?: LayoutKindId };
 				readonly neverType?: { readonly after?: LayoutKindId };
@@ -14800,12 +14868,23 @@ export namespace VisibilityModifierPub {
 	}
 }
 
+export namespace FunctionTypeTraitForm {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly dashGt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		};
+	}
+}
+
 export namespace FunctionTypeFnForm {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly fnKeyword?: { readonly before?: LayoutKindId };
+			readonly dashGt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly fnKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -16423,20 +16502,6 @@ export interface ForLifetimesNs extends NodeNs<
 > {
 	readonly BuildArgs: ForLifetimes.BuildArgs;
 	readonly LooseArgs: ForLifetimes.LooseArgs;
-}
-export interface FunctionTypeNs extends NodeNs<
-	FunctionType,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	FunctionType.Bound,
-	never,
-	TSKindId.FunctionType,
-	FunctionType.Parsed,
-	never
-> {
-	readonly BuildArgs: FunctionType.BuildArgs;
-	readonly LooseArgs: FunctionType.LooseArgs;
 }
 export interface TupleTypeNs extends NodeNs<
 	TupleType,
@@ -18129,7 +18194,7 @@ export interface FunctionTypeTraitFormNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	FunctionTypeTraitForm.Bound,
-	'trait',
+	never,
 	TSKindId.FunctionTypeTraitForm,
 	FunctionTypeTraitForm.Parsed,
 	never
@@ -18143,7 +18208,7 @@ export interface FunctionTypeFnFormNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	FunctionTypeFnForm.Bound,
-	'function_modifiers',
+	never,
 	TSKindId.FunctionTypeFnForm,
 	FunctionTypeFnForm.Parsed,
 	never
@@ -19199,7 +19264,6 @@ export interface NamespaceMap {
 	[TSKindId.Lifetime]: LifetimeNs;
 	[TSKindId.ArrayType]: ArrayTypeNs;
 	[TSKindId.ForLifetimes]: ForLifetimesNs;
-	[TSKindId.FunctionType]: FunctionTypeNs;
 	[TSKindId.TupleType]: TupleTypeNs;
 	[TSKindId.GenericFunction]: GenericFunctionNs;
 	[TSKindId.GenericType]: GenericTypeNs;
@@ -19479,7 +19543,6 @@ export interface BoundByKindId {
 	[TSKindId.Lifetime]: Lifetime.Bound;
 	[TSKindId.ArrayType]: ArrayType.Bound;
 	[TSKindId.ForLifetimes]: ForLifetimes.Bound;
-	[TSKindId.FunctionType]: FunctionType.Bound;
 	[TSKindId.TupleType]: TupleType.Bound;
 	[TSKindId.GenericFunction]: GenericFunction.Bound;
 	[TSKindId.GenericType]: GenericType.Bound;
@@ -19734,7 +19797,6 @@ export interface ParsedByKindId {
 	[TSKindId.Lifetime]: Lifetime.Parsed;
 	[TSKindId.ArrayType]: ArrayType.Parsed;
 	[TSKindId.ForLifetimes]: ForLifetimes.Parsed;
-	[TSKindId.FunctionType]: FunctionType.Parsed;
 	[TSKindId.TupleType]: TupleType.Parsed;
 	[TSKindId.GenericFunction]: GenericFunction.Parsed;
 	[TSKindId.GenericType]: GenericType.Parsed;
@@ -20144,7 +20206,6 @@ export interface TypeKeyOf {
 	[TSKindId.Lifetime]: 'lifetime';
 	[TSKindId.ArrayType]: 'arrayType';
 	[TSKindId.ForLifetimes]: 'forLifetimes';
-	[TSKindId.FunctionType]: 'functionType';
 	[TSKindId.TupleType]: 'tupleType';
 	[TSKindId.GenericFunction]: 'genericFunction';
 	[TSKindId.GenericType]: 'genericType';
@@ -21854,30 +21915,6 @@ export namespace ForLifetimes {
 	export type BuildArgs = [value: Admit<T.Lifetimes>] | T.Lifetimes.BuildArgs;
 	export type LooseArgs = [value: T.ForLifetimes.Loose] | T.Lifetimes.LooseArgs;
 	export type Kind = TSKindId.ForLifetimes;
-}
-export namespace FunctionType {
-	export type Config = ConfigFor<TSKindId.FunctionType>;
-	export interface Bound extends BoundOf<T.FunctionType, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.FunctionType['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.FunctionType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.FunctionType['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.FunctionType['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.FunctionType>;
-	export type LooseConfig = LooseConfigFor<TSKindId.FunctionType>;
-	export type BuildArgs = [config: ConfigOf<T.FunctionType>];
-	export type LooseArgs = [config: T.FunctionType.Loose];
-	export type Kind = TSKindId.FunctionType;
 }
 export namespace TupleType {
 	export type Config = ConfigFor<TSKindId.TupleType>;
@@ -25807,8 +25844,8 @@ export namespace FunctionTypeTraitForm {
 	}
 	export type Loose = LooseFor<TSKindId.FunctionTypeTraitForm>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FunctionTypeTraitForm>;
-	export type BuildArgs = [value: Admit<(T.TypeIdentifier | T.ScopedTypeIdentifier) | T.TypeIdentifier.Types>];
-	export type LooseArgs = [value: T.FunctionTypeTraitForm.Loose];
+	export type BuildArgs = [config: ConfigOf<T.FunctionTypeTraitForm>];
+	export type LooseArgs = [config: T.FunctionTypeTraitForm.Loose];
 	export type Kind = TSKindId.FunctionTypeTraitForm;
 }
 export namespace FunctionTypeFnForm {
@@ -25832,8 +25869,8 @@ export namespace FunctionTypeFnForm {
 	}
 	export type Loose = LooseFor<TSKindId.FunctionTypeFnForm>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FunctionTypeFnForm>;
-	export type BuildArgs = [value?: Admit<T.FunctionModifiers>] | T.FunctionModifiers.BuildArgs;
-	export type LooseArgs = [value?: T.FunctionTypeFnForm.Loose] | T.FunctionModifiers.LooseArgs;
+	export type BuildArgs = [config?: Partial<ConfigOf<T.FunctionTypeFnForm>>];
+	export type LooseArgs = [config?: T.FunctionTypeFnForm.Loose];
 	export type Kind = TSKindId.FunctionTypeFnForm;
 }
 export namespace ModItemExternal {

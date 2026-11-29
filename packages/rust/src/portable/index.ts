@@ -1112,7 +1112,8 @@ export interface PortableIds {
 		| TSKindId.F32Keyword
 		| TSKindId.F64Keyword
 		| TSKindId.FieldIdentifier
-		| TSKindId.FunctionType
+		| TSKindId.FunctionTypeFnForm
+		| TSKindId.FunctionTypeTraitForm
 		| TSKindId.GenericType
 		| TSKindId.GenericTypeWithTurbofish
 		| TSKindId.I128Keyword
@@ -1153,7 +1154,7 @@ export interface PortableIds {
 	'type.bounded': TSKindId.BoundedType;
 	'type.bracketed': TSKindId.BracketedType;
 	'type.dynamic': TSKindId.DynamicType;
-	'type.function': TSKindId.FunctionType;
+	'type.function': TSKindId.FunctionTypeFnForm | TSKindId.FunctionTypeTraitForm;
 	'type.generic': TSKindId.GenericType | TSKindId.GenericTypeWithTurbofish;
 	'type.generic.turbofish': TSKindId.GenericTypeWithTurbofish;
 	'type.identifier':
@@ -6619,7 +6620,8 @@ const table: PortableTable = {
 				TSKindId.F32Keyword,
 				TSKindId.F64Keyword,
 				TSKindId.FieldIdentifier,
-				TSKindId.FunctionType,
+				TSKindId.FunctionTypeFnForm,
+				TSKindId.FunctionTypeTraitForm,
 				TSKindId.GenericType,
 				TSKindId.GenericTypeWithTurbofish,
 				TSKindId.I128Keyword,
@@ -6664,7 +6666,7 @@ const table: PortableTable = {
 		'type.bounded': { ids: [TSKindId.BoundedType], exact: true },
 		'type.bracketed': { ids: [TSKindId.BracketedType], exact: true },
 		'type.dynamic': { ids: [TSKindId.DynamicType], exact: true },
-		'type.function': { ids: [TSKindId.FunctionType], exact: true },
+		'type.function': { ids: [TSKindId.FunctionTypeFnForm, TSKindId.FunctionTypeTraitForm], exact: true },
 		'type.generic': { ids: [TSKindId.GenericType, TSKindId.GenericTypeWithTurbofish], exact: true },
 		'type.generic.turbofish': { ids: [TSKindId.GenericTypeWithTurbofish], exact: true },
 		'type.identifier': {
@@ -7958,7 +7960,8 @@ const table: PortableTable = {
 			},
 			{ path: 'declaration.function.signature', within: [], test: [] }
 		],
-		[TSKindId.FunctionType]: [{ path: 'type.function', within: [], test: [] }],
+		[TSKindId.FunctionTypeFnForm]: [{ path: 'type.function', within: [], test: [] }],
+		[TSKindId.FunctionTypeTraitForm]: [{ path: 'type.function', within: [], test: [] }],
 		[TSKindId.GenBlock]: [{ path: 'statement.block.generator', within: [], test: [] }],
 		[TSKindId.GenericFunction]: [{ path: 'expression.instantiation', within: [], test: [] }],
 		[TSKindId.GenericPattern]: [{ path: 'pattern.generic', within: [], test: [] }],
@@ -9660,12 +9663,8 @@ export const queryFlags: QueryFlags = Object.freeze({
 		unsafe: { op: 'child', slots: { '209': 1 }, of: { op: 'eq', text: 'unsafe', slots: { '210': 0 } } },
 		default: { op: 'child', slots: { '209': 1 }, of: { op: 'eq', text: 'default', slots: { '210': 0 } } }
 	},
-	[TSKindId.FunctionType]: {
-		unsafe: {
-			op: 'child',
-			slots: { '242': 1 },
-			of: { op: 'child', slots: { '383': 0 }, of: { op: 'eq', text: 'unsafe', slots: { '210': 0 } } }
-		}
+	[TSKindId.FunctionTypeFnForm]: {
+		unsafe: { op: 'child', slots: { '383': 1 }, of: { op: 'eq', text: 'unsafe', slots: { '210': 0 } } }
 	},
 	[TSKindId.GenBlock]: { move: { op: 'present', slots: { '311': 0 } } },
 	[TSKindId.ImplItemBody]: { unsafe: { op: 'present', slots: { '377': 0 } } },
@@ -9758,7 +9757,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	202: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9766,7 +9765,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	205: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		},
@@ -9783,7 +9782,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	206: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		},
@@ -9800,7 +9799,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	207: {
 		value: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9808,7 +9807,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	208: {
 		returnType: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9816,7 +9815,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	209: {
 		returnType: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9831,7 +9830,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	216: {
 		bounds: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9839,7 +9838,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	217: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9847,7 +9846,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	218: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9855,7 +9854,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	220: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		},
@@ -9864,7 +9863,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	221: {
 		default: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9873,7 +9872,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		name: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } },
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		},
@@ -9892,7 +9891,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		name: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } },
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9900,7 +9899,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	237: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9908,13 +9907,13 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	238: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		},
 		alias: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9922,7 +9921,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	240: {
 		element: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		},
@@ -9936,24 +9935,16 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			writable: { types: [372], kinds: [] }
 		}
 	},
-	242: {
-		returnType: {
-			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
-			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
-			writable: { types: [389], kinds: [] }
-		}
-	},
 	248: {
 		left: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		},
 		right: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9961,7 +9952,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	251: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -9969,13 +9960,13 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	252: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
 	},
-	255: { trait: { unsafe: { types: [], kinds: [242] } } },
-	256: { trait: { unsafe: { types: [], kinds: [242] } } },
+	255: { trait: { unsafe: { types: [], kinds: [383] } } },
+	256: { trait: { unsafe: { types: [], kinds: [383] } } },
 	267: {
 		argument: {
 			async: { types: [], kinds: [369, 370] },
@@ -10070,7 +10061,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		},
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10322,7 +10313,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	351: {
 		items: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10385,7 +10376,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	369: {
 		returnType: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10448,7 +10439,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	377: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10456,7 +10447,23 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	378: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
+			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
+			writable: { types: [389], kinds: [] }
+		}
+	},
+	382: {
+		returnType: {
+			exclusive: { types: [], kinds: [252] },
+			unsafe: { types: [], kinds: [383] },
+			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
+			writable: { types: [389], kinds: [] }
+		}
+	},
+	383: {
+		returnType: {
+			exclusive: { types: [], kinds: [252] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10469,7 +10476,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	388: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10477,7 +10484,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	389: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10558,7 +10565,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		content: {
 			exclusive: { types: [], kinds: [252] },
 			mutable: { types: [], kinds: [232, 233] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10577,7 +10584,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	431: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10586,7 +10593,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		content: {
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10636,7 +10643,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	438: {
 		type: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10646,7 +10653,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	479: {
 		returnType: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10654,7 +10661,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	482: {
 		returnType: {
 			exclusive: { types: [], kinds: [252] },
-			unsafe: { types: [], kinds: [242] },
+			unsafe: { types: [], kinds: [383] },
 			unsigned: { types: [58, 60, 62, 64, 66, 69], kinds: [] },
 			writable: { types: [389], kinds: [] }
 		}
@@ -10705,7 +10712,7 @@ declare module '../types.js' {
 	interface FunctionSignatureItem {
 		readonly __flags__?: 'async' | 'const' | 'unsafe' | 'default';
 	}
-	interface FunctionType {
+	interface FunctionTypeFnForm {
 		readonly __flags__?: 'unsafe';
 	}
 	interface GenBlock {
@@ -10858,9 +10865,6 @@ declare module '../types.js' {
 			readonly element: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
 			readonly length: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
-	}
-	interface FunctionType {
-		readonly __slotFlags__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface BoundedType {
 		readonly __slotFlags__?: {
@@ -11091,6 +11095,12 @@ declare module '../types.js' {
 	}
 	interface ImplItemSemi {
 		readonly __slotFlags__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+	}
+	interface FunctionTypeTraitForm {
+		readonly __slotFlags__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+	}
+	interface FunctionTypeFnForm {
+		readonly __slotFlags__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface OrPatternBinary {
 		readonly __slotFlags__?: { readonly left: 'byte' | 'exclusive'; readonly right: 'byte' | 'exclusive' };

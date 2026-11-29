@@ -8439,263 +8439,6 @@ function withForLifetimes(node: object, setter: string, args: readonly unknown[]
 	throw new Error(`for_lifetimes has no $with.${setter}`);
 }
 
-export function buildFunctionType<
-	ForLifetimesSlot extends T.FunctionType.Config['forLifetimes'],
-	ContentSlot extends T.FunctionType.Config['content'],
-	ParametersSlot extends T.FunctionType.Config['parameters'],
-	ReturnTypeSlot extends T.FunctionType.Config['returnType']
->(
-	config: RefusingConfig<
-		T.FunctionType.Config,
-		{ forLifetimes: ForLifetimesSlot; content: ContentSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot }
-	>
-): T.FunctionType.Bound;
-export function buildFunctionType(config: T.FunctionType.Config): T.FunctionType.Bound {
-	currentHandle()?.admit?.(TSKindId.FunctionType, [config]);
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.ForLifetimes
-	);
-	const _content = config.content;
-	const _parameters = orDefault(
-		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
-		() => buildParameters()
-	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionType['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionType['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'function_type', {
-			forLifetimes: _for_lifetimes,
-			content: _content,
-			parameters: _parameters,
-			returnType: _return_type
-		});
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FunctionType as const, { _for_lifetimes, _content, _parameters, _return_type });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.FunctionType as const);
-		storeCell(arena, record, 2, 2, _for_lifetimes);
-		storeCell(arena, record, 3, 5, _content);
-		storeCell(arena, record, 4, 8, _parameters);
-		storeCell(arena, record, 5, 11, _return_type);
-		const node = arena.view(record);
-		return node as unknown as T.FunctionType.Bound;
-	});
-}
-
-function buildFunctionType$patch(source: object, config: T.FunctionType.Config): T.FunctionType.Bound {
-	currentHandle()?.admit?.(TSKindId.FunctionType, [config]);
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.ForLifetimes
-	);
-	const _content = config.content;
-	const _parameters = orDefault(
-		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
-		() => buildParameters()
-	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionType['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionType['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'function_type', {
-			forLifetimes: _for_lifetimes,
-			content: _content,
-			parameters: _parameters,
-			returnType: _return_type
-		});
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FunctionType as const, { _for_lifetimes, _content, _parameters, _return_type });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.FunctionType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'forLifetimes', _for_lifetimes));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'returnType', _return_type));
-		const node = arena.view(record);
-		return node as unknown as T.FunctionType.Bound;
-	});
-}
-function buildFunctionType$set(
-	source: object,
-	...[slot, input]:
-		| ['forLifetimes', Partial<T.FunctionType.Config>]
-		| ['content', Partial<T.FunctionType.Config>]
-		| ['parameters', Partial<T.FunctionType.Config>]
-		| ['returnType', Partial<T.FunctionType.Config>]
-): T.FunctionType.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'forLifetimes':
-			case 'content':
-			case 'parameters':
-			case 'returnType':
-				return buildFunctionType$patch(source, { ...(inputs.config as T.FunctionType.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'forLifetimes': {
-			const config = input;
-			const _for_lifetimes = wrapHoisted(
-				config.forLifetimes,
-				(v: readonly never[]) =>
-					v.length === 0
-						? undefined
-						: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
-				TSKindId.ForLifetimes
-			);
-			return setSlot(
-				source,
-				TSKindId.FunctionType as const,
-				'function_type',
-				0,
-				'forLifetimes',
-				_for_lifetimes
-			) as unknown as T.FunctionType.Bound;
-		}
-		case 'content': {
-			const config = input;
-			const _content = config.content;
-			return setSlot(
-				source,
-				TSKindId.FunctionType as const,
-				'function_type',
-				1,
-				'content',
-				_content
-			) as unknown as T.FunctionType.Bound;
-		}
-		case 'parameters': {
-			const config = input;
-			const _parameters = orDefault(
-				wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
-				() => buildParameters()
-			);
-			return setSlot(
-				source,
-				TSKindId.FunctionType as const,
-				'function_type',
-				2,
-				'parameters',
-				_parameters
-			) as unknown as T.FunctionType.Bound;
-		}
-		case 'returnType': {
-			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.FunctionType['_return_type']>>(
-				kindIdStorage<NonNullable<T.FunctionType['_return_type']>>(config.returnType),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
-			return setSlot(
-				source,
-				TSKindId.FunctionType as const,
-				'function_type',
-				3,
-				'returnType',
-				_return_type
-			) as unknown as T.FunctionType.Bound;
-		}
-	}
-}
-function withFunctionType(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'forLifetimes':
-			return hoistedWith(
-				node,
-				'forLifetimes',
-				'_for_lifetimes',
-				'lifetimes',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.ForLifetimes as const, optional: true, make: buildForLifetimes },
-								(value?: Admit<NonNullable<T.FunctionType.Config>['forLifetimes']>) =>
-									buildFunctionType$set(node, 'forLifetimes', { forLifetimes: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
-				],
-				TSKindId.ForLifetimes
-			);
-		case 'content':
-			return applySetter(args, (value: Admit<T.FunctionTypeTraitForm | T.FunctionTypeFnForm>) =>
-				rebuilt(node, handle, () => buildFunctionType$set(node, 'content', { content: value }))
-			);
-		case 'parameters':
-			return hoistedWith(
-				node,
-				'parameters',
-				'_parameters',
-				'elements',
-				false,
-				{
-					kind: TSKindId.ParametersElements as const,
-					optional: false,
-					make: buildParametersElements,
-					element: {
-						keys: ['attributeItem', 'content'],
-						make: buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
-					},
-					forms: [TSKindId.ParametersElementsReceiver]
-				},
-				handle,
-				args,
-				(args) =>
-					args.length === 0
-						? applySetter(args, (value: Admit<NonNullable<T.FunctionType.Config>['parameters']>) =>
-								rebuilt(node, handle, () => buildFunctionType$set(node, 'parameters', { parameters: value }))
-							)
-						: applySetter(args, (list: never) =>
-								rebuilt(node, handle, () =>
-									((value: Admit<NonNullable<T.FunctionType.Config>['parameters']>) =>
-										buildFunctionType$set(node, 'parameters', { parameters: value }))(
-										(list === undefined ? undefined : buildParameters(list)) as never
-									)
-								)
-							),
-				(value) =>
-					applySetter([value], (value: Admit<NonNullable<T.FunctionType.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildFunctionType$set(node, 'parameters', { parameters: value }))
-					),
-				undefined,
-				TSKindId.Parameters
-			);
-		case 'returnType':
-			return applySetter(args, (value?: Admit<NonNullable<T.FunctionType.Config>['returnType']>) =>
-				rebuilt(node, handle, () => buildFunctionType$set(node, 'returnType', { returnType: value }))
-			);
-	}
-	throw new Error(`function_type has no $with.${setter}`);
-}
-
 export function buildTupleType<V extends Admit<T.Types>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTupleType>;
@@ -22382,21 +22125,58 @@ function withVisibilityModifierPub(node: object, setter: string, args: readonly 
 }
 
 export function buildFunctionTypeTraitForm<
-	V extends Admit<(T.TypeIdentifier | T.ScopedTypeIdentifier) | T.TypeIdentifier.Types>
->(value: V & RefuseUndeclared<V>): T.FunctionTypeTraitForm.Bound;
-export function buildFunctionTypeTraitForm(
-	value: Admit<(T.TypeIdentifier | T.ScopedTypeIdentifier) | T.TypeIdentifier.Types>
-): T.FunctionTypeTraitForm.Bound {
-	const _trait = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_trait']>>(value, [
+	ForLifetimesSlot extends T.FunctionTypeTraitForm.Config['forLifetimes'],
+	TraitSlot extends T.FunctionTypeTraitForm.Config['trait'],
+	ParametersSlot extends T.FunctionTypeTraitForm.Config['parameters'],
+	ReturnTypeSlot extends T.FunctionTypeTraitForm.Config['returnType']
+>(
+	config: RefusingConfig<
+		T.FunctionTypeTraitForm.Config,
+		{ forLifetimes: ForLifetimesSlot; trait: TraitSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot }
+	>
+): T.FunctionTypeTraitForm.Bound;
+export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Config): T.FunctionTypeTraitForm.Bound {
+	currentHandle()?.admit?.(TSKindId.FunctionTypeTraitForm, [config]);
+	const _for_lifetimes = wrapHoisted(
+		config.forLifetimes,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
+		TSKindId.ForLifetimes
+	);
+	const _trait = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_trait']>>(config.trait, [
 		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
 	]);
+	const _parameters = orDefault(
+		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
+		() => buildParameters()
+	);
+	const _return_type = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(
+		kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType),
+		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'function_type_trait_form', { trait: _trait });
+	if (handle !== undefined)
+		admitChildren(handle, 'function_type_trait_form', {
+			forLifetimes: _for_lifetimes,
+			trait: _trait,
+			parameters: _parameters,
+			returnType: _return_type
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FunctionTypeTraitForm as const, { _trait });
+	handle?.verifyStored?.(TSKindId.FunctionTypeTraitForm as const, {
+		_for_lifetimes,
+		_trait,
+		_parameters,
+		_return_type
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionTypeTraitForm as const);
-		storeCell(arena, record, 2, 2, _trait);
+		storeCell(arena, record, 2, 2, _for_lifetimes);
+		storeCell(arena, record, 3, 5, _trait);
+		storeCell(arena, record, 4, 8, _parameters);
+		storeCell(arena, record, 5, 11, _return_type);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeTraitForm.Bound;
 	});
@@ -22404,111 +22184,497 @@ export function buildFunctionTypeTraitForm(
 
 function buildFunctionTypeTraitForm$patch(
 	source: object,
-	value: Admit<(T.TypeIdentifier | T.ScopedTypeIdentifier) | T.TypeIdentifier.Types>
+	config: T.FunctionTypeTraitForm.Config
 ): T.FunctionTypeTraitForm.Bound {
-	const _trait = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_trait']>>(value, [
+	currentHandle()?.admit?.(TSKindId.FunctionTypeTraitForm, [config]);
+	const _for_lifetimes = wrapHoisted(
+		config.forLifetimes,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
+		TSKindId.ForLifetimes
+	);
+	const _trait = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_trait']>>(config.trait, [
 		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
 	]);
+	const _parameters = orDefault(
+		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
+		() => buildParameters()
+	);
+	const _return_type = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(
+		kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType),
+		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'function_type_trait_form', { trait: _trait });
+	if (handle !== undefined)
+		admitChildren(handle, 'function_type_trait_form', {
+			forLifetimes: _for_lifetimes,
+			trait: _trait,
+			parameters: _parameters,
+			returnType: _return_type
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FunctionTypeTraitForm as const, { _trait });
+	handle?.verifyStored?.(TSKindId.FunctionTypeTraitForm as const, {
+		_for_lifetimes,
+		_trait,
+		_parameters,
+		_return_type
+	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionTypeTraitForm as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'trait', _trait));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'forLifetimes', _for_lifetimes));
+		patchCell(arena, record, 3, 5, carriedSlot(source, 'trait', _trait));
+		patchCell(arena, record, 4, 8, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 11, carriedSlot(source, 'returnType', _return_type));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeTraitForm.Bound;
 	});
 }
+function buildFunctionTypeTraitForm$set(
+	source: object,
+	...[slot, input]:
+		| ['forLifetimes', Partial<T.FunctionTypeTraitForm.Config>]
+		| ['trait', Partial<T.FunctionTypeTraitForm.Config>]
+		| ['parameters', Partial<T.FunctionTypeTraitForm.Config>]
+		| ['returnType', Partial<T.FunctionTypeTraitForm.Config>]
+): T.FunctionTypeTraitForm.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'forLifetimes':
+			case 'trait':
+			case 'parameters':
+			case 'returnType':
+				return buildFunctionTypeTraitForm$patch(source, {
+					...(inputs.config as T.FunctionTypeTraitForm.Config),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'forLifetimes': {
+			const config = input;
+			const _for_lifetimes = wrapHoisted(
+				config.forLifetimes,
+				(v: readonly never[]) =>
+					v.length === 0
+						? undefined
+						: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
+				TSKindId.ForLifetimes
+			);
+			return setSlot(
+				source,
+				TSKindId.FunctionTypeTraitForm as const,
+				'function_type_trait_form',
+				0,
+				'forLifetimes',
+				_for_lifetimes
+			) as unknown as T.FunctionTypeTraitForm.Bound;
+		}
+		case 'trait': {
+			const config = input;
+			const _trait = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_trait']>>(config.trait, [
+				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
+			]);
+			return setSlot(
+				source,
+				TSKindId.FunctionTypeTraitForm as const,
+				'function_type_trait_form',
+				1,
+				'trait',
+				_trait
+			) as unknown as T.FunctionTypeTraitForm.Bound;
+		}
+		case 'parameters': {
+			const config = input;
+			const _parameters = orDefault(
+				wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
+				() => buildParameters()
+			);
+			return setSlot(
+				source,
+				TSKindId.FunctionTypeTraitForm as const,
+				'function_type_trait_form',
+				2,
+				'parameters',
+				_parameters
+			) as unknown as T.FunctionTypeTraitForm.Bound;
+		}
+		case 'returnType': {
+			const config = input;
+			const _return_type = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(
+				kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType),
+				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+			);
+			return setSlot(
+				source,
+				TSKindId.FunctionTypeTraitForm as const,
+				'function_type_trait_form',
+				3,
+				'returnType',
+				_return_type
+			) as unknown as T.FunctionTypeTraitForm.Bound;
+		}
+	}
+}
 function withFunctionTypeTraitForm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'forLifetimes':
+			return hoistedWith(
+				node,
+				'forLifetimes',
+				'_for_lifetimes',
+				'lifetimes',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ForLifetimes as const, optional: true, make: buildForLifetimes },
+								(value?: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['forLifetimes']>) =>
+									buildFunctionTypeTraitForm$set(node, 'forLifetimes', { forLifetimes: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
+				],
+				TSKindId.ForLifetimes
+			);
 		case 'trait':
-			return applySetter(args, (value: Admit<(T.TypeIdentifier | T.ScopedTypeIdentifier) | T.TypeIdentifier.Types>) =>
-				rebuilt(node, handle, () => buildFunctionTypeTraitForm$patch(node, value))
+			return applySetter(args, (value: Admit<T.TypeIdentifier | T.ScopedTypeIdentifier | T.TypeIdentifier.Types>) =>
+				rebuilt(node, handle, () => buildFunctionTypeTraitForm$set(node, 'trait', { trait: value }))
+			);
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				{
+					kind: TSKindId.ParametersElements as const,
+					optional: false,
+					make: buildParametersElements,
+					element: {
+						keys: ['attributeItem', 'content'],
+						make: buildAttributedParameter,
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+					},
+					forms: [TSKindId.ParametersElementsReceiver]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>) =>
+								rebuilt(node, handle, () => buildFunctionTypeTraitForm$set(node, 'parameters', { parameters: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>) =>
+										buildFunctionTypeTraitForm$set(node, 'parameters', { parameters: value }))(
+										(list === undefined ? undefined : buildParameters(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>) =>
+						rebuilt(node, handle, () => buildFunctionTypeTraitForm$set(node, 'parameters', { parameters: value }))
+					),
+				undefined,
+				TSKindId.Parameters
+			);
+		case 'returnType':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypeTraitForm.Config>['returnType']>) =>
+				rebuilt(node, handle, () => buildFunctionTypeTraitForm$set(node, 'returnType', { returnType: value }))
 			);
 	}
 	throw new Error(`function_type_trait_form has no $with.${setter}`);
 }
 
-export function buildFunctionTypeFnForm<V extends Admit<T.FunctionModifiers>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildFunctionTypeFnForm>;
 export function buildFunctionTypeFnForm<
-	A extends NonEmptyArray<
-		Admit<
-			| TSKindId.AsyncKeyword
-			| TSKindId.DefaultKeyword
-			| TSKindId.ConstKeyword
-			| TSKindId.UnsafeKeyword
-			| T.ExternModifier
-		>
+	ForLifetimesSlot extends T.FunctionTypeFnForm.Config['forLifetimes'],
+	FunctionModifiersSlot extends T.FunctionTypeFnForm.Config['functionModifiers'],
+	ParametersSlot extends T.FunctionTypeFnForm.Config['parameters'],
+	ReturnTypeSlot extends T.FunctionTypeFnForm.Config['returnType']
+>(
+	config?: RefusingConfig<
+		Partial<T.FunctionTypeFnForm.Config>,
+		{
+			forLifetimes: ForLifetimesSlot;
+			functionModifiers: FunctionModifiersSlot;
+			parameters: ParametersSlot;
+			returnType: ReturnTypeSlot;
+		}
 	>
->(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildFunctionTypeFnForm>;
-export function buildFunctionTypeFnForm(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFunctionTypeFnForm(args[0] as Parameters<typeof _buildFunctionTypeFnForm>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FunctionModifiers as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FunctionTypeFnForm as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('FunctionTypeFnForm: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildFunctionTypeFnForm(args[0] as Parameters<typeof _buildFunctionTypeFnForm>[0])
-		: _buildFunctionTypeFnForm(
-				(buildFunctionModifiers as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildFunctionTypeFnForm
-				>[0]
-			);
-}
-function _buildFunctionTypeFnForm(value?: Admit<T.FunctionModifiers>): T.FunctionTypeFnForm.Bound {
-	const _function_modifiers = value;
+): T.FunctionTypeFnForm.Bound;
+export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Config> = {}): T.FunctionTypeFnForm.Bound {
+	currentHandle()?.admit?.(TSKindId.FunctionTypeFnForm, [config]);
+	const _for_lifetimes = wrapHoisted(
+		config.forLifetimes,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
+		TSKindId.ForLifetimes
+	);
+	const _function_modifiers = config.functionModifiers;
+	const _parameters = orDefault(
+		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
+		() => buildParameters()
+	);
+	const _return_type = admitAliasContent<NonNullable<T.FunctionTypeFnForm['_return_type']>>(
+		kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType),
+		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'function_type_fn_form', { functionModifiers: _function_modifiers });
+	if (handle !== undefined)
+		admitChildren(handle, 'function_type_fn_form', {
+			forLifetimes: _for_lifetimes,
+			functionModifiers: _function_modifiers,
+			parameters: _parameters,
+			returnType: _return_type
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FunctionTypeFnForm as const, { _function_modifiers });
+	handle?.verifyStored?.(TSKindId.FunctionTypeFnForm as const, {
+		_for_lifetimes,
+		_function_modifiers,
+		_parameters,
+		_return_type
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionTypeFnForm as const);
-		storeCell(arena, record, 2, 2, _function_modifiers);
+		storeCell(arena, record, 2, 2, _for_lifetimes);
+		storeCell(arena, record, 3, 5, _function_modifiers);
+		storeCell(arena, record, 4, 8, _parameters);
+		storeCell(arena, record, 5, 11, _return_type);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeFnForm.Bound;
 	});
 }
 
-function _buildFunctionTypeFnForm$patch(
+function buildFunctionTypeFnForm$patch(
 	source: object,
-	value?: Admit<T.FunctionModifiers>
+	config: Partial<T.FunctionTypeFnForm.Config> = {}
 ): T.FunctionTypeFnForm.Bound {
-	const _function_modifiers = value;
+	currentHandle()?.admit?.(TSKindId.FunctionTypeFnForm, [config]);
+	const _for_lifetimes = wrapHoisted(
+		config.forLifetimes,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
+		TSKindId.ForLifetimes
+	);
+	const _function_modifiers = config.functionModifiers;
+	const _parameters = orDefault(
+		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
+		() => buildParameters()
+	);
+	const _return_type = admitAliasContent<NonNullable<T.FunctionTypeFnForm['_return_type']>>(
+		kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType),
+		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'function_type_fn_form', { functionModifiers: _function_modifiers });
+	if (handle !== undefined)
+		admitChildren(handle, 'function_type_fn_form', {
+			forLifetimes: _for_lifetimes,
+			functionModifiers: _function_modifiers,
+			parameters: _parameters,
+			returnType: _return_type
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FunctionTypeFnForm as const, { _function_modifiers });
+	handle?.verifyStored?.(TSKindId.FunctionTypeFnForm as const, {
+		_for_lifetimes,
+		_function_modifiers,
+		_parameters,
+		_return_type
+	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionTypeFnForm as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'forLifetimes', _for_lifetimes));
+		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 8, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 11, carriedSlot(source, 'returnType', _return_type));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeFnForm.Bound;
 	});
 }
+function buildFunctionTypeFnForm$set(
+	source: object,
+	...[slot, input]:
+		| ['forLifetimes', Partial<T.FunctionTypeFnForm.Config>]
+		| ['functionModifiers', Partial<T.FunctionTypeFnForm.Config>]
+		| ['parameters', Partial<T.FunctionTypeFnForm.Config>]
+		| ['returnType', Partial<T.FunctionTypeFnForm.Config>]
+): T.FunctionTypeFnForm.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'forLifetimes':
+			case 'functionModifiers':
+			case 'parameters':
+			case 'returnType':
+				return buildFunctionTypeFnForm$patch(source, { ...(inputs.config as T.FunctionTypeFnForm.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'forLifetimes': {
+			const config = input;
+			const _for_lifetimes = wrapHoisted(
+				config.forLifetimes,
+				(v: readonly never[]) =>
+					v.length === 0
+						? undefined
+						: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
+				TSKindId.ForLifetimes
+			);
+			return setSlot(
+				source,
+				TSKindId.FunctionTypeFnForm as const,
+				'function_type_fn_form',
+				0,
+				'forLifetimes',
+				_for_lifetimes
+			) as unknown as T.FunctionTypeFnForm.Bound;
+		}
+		case 'functionModifiers': {
+			const config = input;
+			const _function_modifiers = config.functionModifiers;
+			return setSlot(
+				source,
+				TSKindId.FunctionTypeFnForm as const,
+				'function_type_fn_form',
+				1,
+				'functionModifiers',
+				_function_modifiers
+			) as unknown as T.FunctionTypeFnForm.Bound;
+		}
+		case 'parameters': {
+			const config = input;
+			const _parameters = orDefault(
+				wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
+				() => buildParameters()
+			);
+			return setSlot(
+				source,
+				TSKindId.FunctionTypeFnForm as const,
+				'function_type_fn_form',
+				2,
+				'parameters',
+				_parameters
+			) as unknown as T.FunctionTypeFnForm.Bound;
+		}
+		case 'returnType': {
+			const config = input;
+			const _return_type = admitAliasContent<NonNullable<T.FunctionTypeFnForm['_return_type']>>(
+				kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType),
+				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+			);
+			return setSlot(
+				source,
+				TSKindId.FunctionTypeFnForm as const,
+				'function_type_fn_form',
+				3,
+				'returnType',
+				_return_type
+			) as unknown as T.FunctionTypeFnForm.Bound;
+		}
+	}
+}
 function withFunctionTypeFnForm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'forLifetimes':
+			return hoistedWith(
+				node,
+				'forLifetimes',
+				'_for_lifetimes',
+				'lifetimes',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ForLifetimes as const, optional: true, make: buildForLifetimes },
+								(value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['forLifetimes']>) =>
+									buildFunctionTypeFnForm$set(node, 'forLifetimes', { forLifetimes: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
+				],
+				TSKindId.ForLifetimes
+			);
 		case 'functionModifiers':
 			return applySetter(args, (value?: Admit<T.FunctionModifiers>) =>
-				rebuilt(node, handle, () => _buildFunctionTypeFnForm$patch(node, value))
+				rebuilt(node, handle, () =>
+					buildFunctionTypeFnForm$set(node, 'functionModifiers', { functionModifiers: value })
+				)
+			);
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				{
+					kind: TSKindId.ParametersElements as const,
+					optional: false,
+					make: buildParametersElements,
+					element: {
+						keys: ['attributeItem', 'content'],
+						make: buildAttributedParameter,
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+					},
+					forms: [TSKindId.ParametersElementsReceiver]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>) =>
+								rebuilt(node, handle, () => buildFunctionTypeFnForm$set(node, 'parameters', { parameters: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>) =>
+										buildFunctionTypeFnForm$set(node, 'parameters', { parameters: value }))(
+										(list === undefined ? undefined : buildParameters(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.FunctionTypeFnForm.Config>['parameters']>) =>
+						rebuilt(node, handle, () => buildFunctionTypeFnForm$set(node, 'parameters', { parameters: value }))
+					),
+				undefined,
+				TSKindId.Parameters
+			);
+		case 'returnType':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['returnType']>) =>
+				rebuilt(node, handle, () => buildFunctionTypeFnForm$set(node, 'returnType', { returnType: value }))
 			);
 	}
 	throw new Error(`function_type_fn_form has no $with.${setter}`);
@@ -30237,7 +30403,6 @@ export type FluentKindMap = {
 	lifetime: T.Lifetime.Bound;
 	array_type: T.ArrayType.Bound;
 	for_lifetimes: T.ForLifetimes.Bound;
-	function_type: T.FunctionType.Bound;
 	tuple_type: T.TupleType.Bound;
 	unit_type: T.UnitType;
 	generic_function: T.GenericFunction.Bound;
@@ -30516,7 +30681,6 @@ export const _factoryMap = {
 	lifetime: buildLifetime,
 	array_type: buildArrayType,
 	for_lifetimes: buildForLifetimes,
-	function_type: buildFunctionType,
 	tuple_type: buildTupleType,
 	unit_type: buildUnitType,
 	generic_function: buildGenericFunction,
@@ -30813,7 +30977,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		239: withLifetime,
 		240: withArrayType,
 		241: withForLifetimes,
-		242: withFunctionType,
 		243: withTupleType,
 		245: withGenericFunction,
 		246: withGenericType,
@@ -31054,7 +31217,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		239: 3,
 		240: 4,
 		241: 3,
-		242: 6,
 		243: 3,
 		245: 4,
 		246: 4,
@@ -31160,8 +31322,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		379: 3,
 		380: 3,
 		381: 3,
-		382: 3,
-		383: 3,
+		382: 6,
+		383: 6,
 		384: 4,
 		385: 5,
 		386: 4,
@@ -31295,7 +31457,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		239: 2,
 		240: 2,
 		241: 2,
-		242: 2,
 		243: 2,
 		245: 2,
 		246: 2,
@@ -31709,12 +31870,6 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 3, 4, 3, 0, '_length']
 		],
 		241: [[2, 2, 3, 1, 0, '_lifetimes']],
-		242: [
-			[2, 2, 3, 1, 0, '_for_lifetimes'],
-			[5, 3, 3, 1, 0, '_content'],
-			[8, 4, 3, 1, 0, '_parameters'],
-			[11, 5, 4, 3, 0, '_return_type']
-		],
 		243: [[2, 2, 3, 1, 0, '_types']],
 		245: [
 			[2, 2, 3, 1, 0, '_function'],
@@ -32048,8 +32203,18 @@ export const builtViews: BuiltViews = Object.freeze({
 		379: [[2, 2, 4, 3, 0, '_path']],
 		380: [[2, 2, 4, 3, 0, '_content']],
 		381: [[2, 2, 3, 1, 0, '_visibility_modifier_pub_scope']],
-		382: [[2, 2, 3, 1, 0, '_trait']],
-		383: [[2, 2, 3, 1, 0, '_function_modifiers']],
+		382: [
+			[2, 2, 3, 1, 0, '_for_lifetimes'],
+			[5, 3, 3, 1, 0, '_trait'],
+			[8, 4, 3, 1, 0, '_parameters'],
+			[11, 5, 4, 3, 0, '_return_type']
+		],
+		383: [
+			[2, 2, 3, 1, 0, '_for_lifetimes'],
+			[5, 3, 3, 1, 0, '_function_modifiers'],
+			[8, 4, 3, 1, 0, '_parameters'],
+			[11, 5, 4, 3, 0, '_return_type']
+		],
 		384: [
 			[2, 2, 3, 1, 0, '_visibility_modifier'],
 			[5, 3, 3, 1, 0, '_name']

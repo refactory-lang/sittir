@@ -253,12 +253,20 @@ describe('the portable build table', () => {
 	});
 
 	it("splits a required form slot by the form that builds from nothing: its sibling arm presets the form's mount", () => {
-		const [fnForm, traitForm] = armsOf('rust', 'type.function');
-		expect([fnForm!.kind, traitForm!.kind]).toEqual([rust.kinds.FunctionType, rust.kinds.FunctionType]);
-		expect(fnForm!.presets).toEqual([{ steps: [{ key: 'content', builder: 'functionType.fnForm', mounted: { call: 'keyedArgs', key: 'content', seats: 'forwarded' } }] }]);
-		expect(fnForm!.when).toEqual([{ absent: ['trait'], required: [] }]);
-		expect(traitForm!.presets).toEqual([]);
+		const [nothing, stated] = armsOf('rust', 'comment.line');
+		expect([nothing!.kind, stated!.kind]).toEqual([rust.kinds.LineComment, rust.kinds.LineComment]);
+		expect(nothing!.presets).toEqual([{ steps: [{ key: 'content', builder: 'lineComment.extraSlashes', mounted: { call: 'child', key: 'content' } }] }]);
+		expect(nothing!.when).toContainEqual({ absent: ['$value'], required: [] });
+		expect(stated!.presets).toEqual([]);
+		expect(stated!.when).toContainEqual({ absent: [], required: ['$value'] });
+	});
+
+	it('builds a function type through its two forms, each its own kind with nothing to preset', () => {
+		const [traitForm, fnForm] = armsOf('rust', 'type.function');
+		expect([traitForm!.kind, fnForm!.kind]).toEqual([rust.kinds.FunctionTypeTraitForm, rust.kinds.FunctionTypeFnForm]);
+		expect([traitForm!.presets, fnForm!.presets]).toEqual([[], []]);
 		expect(traitForm!.when).toEqual([{ absent: ['extern'], required: ['trait'] }]);
+		expect(fnForm!.when).toEqual([{ absent: ['trait'], required: [] }]);
 	});
 
 	it('drops an arm with a required grammar slot no slot, flag or preset fills, so a bare path builds only the forms with nothing to preset', () => {

@@ -344,7 +344,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -410,7 +411,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -1889,7 +1891,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -2014,7 +2017,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -2207,7 +2211,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -2400,7 +2405,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -2593,7 +2599,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -2786,7 +2793,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -2988,7 +2996,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -3287,7 +3296,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -3467,7 +3477,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -3543,7 +3554,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -3602,7 +3614,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -4048,7 +4061,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -4107,7 +4121,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -4553,7 +4568,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -4612,7 +4628,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -5058,7 +5075,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -5117,7 +5135,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -5563,7 +5582,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -5622,7 +5642,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -6068,7 +6089,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -6127,7 +6149,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -6582,7 +6605,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -6641,7 +6665,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -6719,7 +6744,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -6778,7 +6804,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -6856,7 +6883,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -6915,7 +6943,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -6993,7 +7022,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -7052,7 +7082,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -7130,7 +7161,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -7189,7 +7221,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -7267,7 +7300,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -7326,7 +7360,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -10099,7 +10134,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -10160,7 +10196,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -10221,7 +10258,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -10282,7 +10320,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -10343,7 +10382,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -10413,7 +10453,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -10481,7 +10522,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -10540,7 +10582,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -10986,7 +11029,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -11045,7 +11089,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -11491,7 +11536,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -11550,7 +11596,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -11996,7 +12043,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -12055,7 +12103,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -12501,7 +12550,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -12560,7 +12610,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -13006,7 +13057,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -13065,7 +13117,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -13520,7 +13573,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -13579,7 +13633,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -13657,7 +13712,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -13716,7 +13772,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -13794,7 +13851,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -13853,7 +13911,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -13931,7 +13990,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -13990,7 +14050,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -14068,7 +14129,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -14127,7 +14189,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -14205,7 +14268,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -14264,7 +14328,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -15185,7 +15250,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -15246,7 +15312,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -15575,7 +15642,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -15752,7 +15820,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -15929,7 +15998,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -16106,7 +16176,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -16283,7 +16354,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -16460,7 +16532,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -17029,7 +17102,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -17091,7 +17165,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -17171,7 +17246,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -17240,7 +17316,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -17309,7 +17386,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -17378,7 +17456,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -17456,7 +17535,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -17648,7 +17728,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -17705,7 +17786,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -17768,7 +17850,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -17865,7 +17948,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -17987,7 +18071,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -18181,7 +18266,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -18375,7 +18461,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -18569,7 +18656,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -18763,7 +18851,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -18966,7 +19055,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -21683,7 +21773,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.CharLiteralEscapedUnicodeFixed.Parsed
 				| T.CharLiteralPlain.Parsed
 				| T.FloatLiteral.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
@@ -21747,7 +21838,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -21808,7 +21900,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -31044,7 +31137,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -31810,7 +31904,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -41032,7 +41127,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.tuple'>
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.RemovedTraitBound.Parsed
 				| T.ScopedTypeIdentifier.Parsed;
 			readonly typeParameters:
@@ -41095,7 +41191,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -41289,7 +41386,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -41347,7 +41445,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -41407,7 +41506,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.QualifiedType.Parsed
@@ -41425,7 +41525,8 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.function'>
 				| V.Read<RustMap, 'type.generic'>
 				| V.Read<RustMap, 'type.tuple'>
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
 				| T.ScopedTypeIdentifier.Parsed;
 			readonly $forms: V.Form<'trait'>;
@@ -41487,7 +41588,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
@@ -41545,7 +41647,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -41556,7 +41659,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| T.ScopedTypeIdentifier.Parsed;
-			readonly $forms: V.Form<never, 'trait'> | V.Form<'trait', 'extern'>;
+			readonly $forms: V.Form<'trait', 'extern'> | V.Form<never, 'trait'>;
 		};
 		readonly 'type.generic': {
 			readonly type:
@@ -41627,7 +41730,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -41725,7 +41829,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -41781,7 +41886,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -41841,7 +41947,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -41900,7 +42007,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed
 				| T.BoundedType.Parsed
-				| T.FunctionType.Parsed
+				| T.FunctionTypeFnForm.Parsed
+				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
 				| T.ReferenceType.Parsed
@@ -42278,7 +42386,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'type.bounded': TSKindId.BoundedType;
 			readonly 'type.bracketed': TSKindId.BracketedType;
 			readonly 'type.dynamic': TSKindId.DynamicType;
-			readonly 'type.function': TSKindId.FunctionType;
+			readonly 'type.function': TSKindId.FunctionTypeFnForm | TSKindId.FunctionTypeTraitForm;
 			readonly 'type.generic': TSKindId.GenericType;
 			readonly 'type.generic.turbofish': TSKindId.GenericTypeWithTurbofish;
 			readonly 'type.pointer': TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;

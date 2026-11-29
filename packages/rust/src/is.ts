@@ -66,7 +66,8 @@ export interface KindMembers {
 		| TSKindId.TupleType
 		| TSKindId.UnitType
 		| TSKindId.ArrayType
-		| TSKindId.FunctionType
+		| TSKindId.FunctionTypeTraitForm
+		| TSKindId.FunctionTypeFnForm
 		| TSKindId.MacroInvocation
 		| TSKindId.NeverType
 		| TSKindId.DynamicType
@@ -89,6 +90,7 @@ export interface KindMembers {
 		| TSKindId.BoolKeyword
 		| TSKindId.StrKeyword
 		| TSKindId.CharKeyword;
+	[TSKindId.FunctionType]: TSKindId.FunctionTypeTraitForm | TSKindId.FunctionTypeFnForm;
 	[TSKindId.PointerType]: TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;
 	[TSKindId.Expression]:
 		| TSKindId.ScopedIdentifier
@@ -581,13 +583,6 @@ export interface IsGuards {
 	forLifetimes<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ForLifetimes };
-	readonly functionType: {
-		<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.FunctionType };
-		traitForm<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.FunctionType };
-		fnForm<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.FunctionType };
-	};
 	tupleType<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TupleType };
@@ -1320,6 +1315,15 @@ export interface IsGuards {
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ImplItemSemi };
 	};
 	type<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.Type]>;
+	readonly functionType: {
+		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.FunctionType]>;
+		traitForm<T extends { readonly $type: number } | number>(
+			v: T
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.FunctionTypeTraitForm };
+		fnForm<T extends { readonly $type: number } | number>(
+			v: T
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.FunctionTypeFnForm };
+	};
 	readonly pointerType: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.PointerType]>;
 		const<T extends { readonly $type: number } | number>(
@@ -1624,9 +1628,10 @@ const _supertype_foreignModItem_ids = new Set<number>([395, 396]);
 const _supertype_structItem_ids = new Set<number>([422, 423, 424]);
 const _supertype_implItem_ids = new Set<number>([377, 378]);
 const _supertype_type_ids = new Set<number>([
-	263, 483, 255, 252, 127, 388, 389, 246, 265, 243, 244, 240, 242, 259, 254, 256, 248, 218, 58, 59, 60, 61, 62, 63, 64,
-	65, 66, 67, 68, 69, 70, 71, 72, 73, 74
+	263, 483, 255, 252, 127, 388, 389, 246, 265, 243, 244, 240, 382, 383, 259, 254, 256, 248, 218, 58, 59, 60, 61, 62, 63,
+	64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74
 ]);
+const _supertype_functionType_ids = new Set<number>([382, 383]);
 const _supertype_pointerType_ids = new Set<number>([388, 389]);
 const _supertype_expression_ids = new Set<number>([
 	263, 267, 371, 372, 373, 374, 268, 270, 271, 272, 273, 276, 274, 275, 332, 333, 147, 148, 149, 150, 145, 146, 116,
@@ -1677,6 +1682,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.StructItem, _supertype_structItem_ids],
 	[TSKindId.ImplItem, _supertype_implItem_ids],
 	[TSKindId.Type, _supertype_type_ids],
+	[TSKindId.FunctionType, _supertype_functionType_ids],
 	[TSKindId.PointerType, _supertype_pointerType_ids],
 	[TSKindId.Expression, _supertype_expression_ids],
 	[TSKindId.DelimTokenTree, _supertype_delimTokenTree_ids],
@@ -1801,6 +1807,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_StructItemUnit_guard = _g(TSKindId.StructItemUnit);
 	const _kind_ImplItemBody_guard = _g(TSKindId.ImplItemBody);
 	const _kind_ImplItemSemi_guard = _g(TSKindId.ImplItemSemi);
+	const _kind_FunctionTypeTraitForm_guard = _g(TSKindId.FunctionTypeTraitForm);
+	const _kind_FunctionTypeFnForm_guard = _g(TSKindId.FunctionTypeFnForm);
 	const _kind_PointerTypeConst_guard = _g(TSKindId.PointerTypeConst);
 	const _kind_PointerTypeMut_guard = _g(TSKindId.PointerTypeMut);
 	const _kind_DelimTokenTreeParen_guard = _g(TSKindId.DelimTokenTreeParen);
@@ -1901,9 +1909,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_Lifetime_guard = _g(TSKindId.Lifetime);
 	const _kind_ArrayType_guard = _g(TSKindId.ArrayType);
 	const _kind_ForLifetimes_guard = _g(TSKindId.ForLifetimes);
-	const _kind_FunctionTypeTraitForm_guard = _g(TSKindId.FunctionTypeTraitForm);
-	const _kind_FunctionType_guard = _g(TSKindId.FunctionType);
-	const _kind_FunctionTypeFnForm_guard = _g(TSKindId.FunctionTypeFnForm);
 	const _kind_TupleType_guard = _g(TSKindId.TupleType);
 	const _kind_GenericFunction_guard = _g(TSKindId.GenericFunction);
 	const _kind_GenericType_guard = _g(TSKindId.GenericType);
@@ -2092,10 +2097,6 @@ export function guardsWith(test: KindTest): IsGuards {
 			true
 		)
 	});
-	const _form_FunctionType_guard = _vg(_g(TSKindId.FunctionType), {
-		traitForm: _at(_kind_FunctionType_guard, 'content', _kind_FunctionTypeTraitForm_guard),
-		fnForm: _at(_kind_FunctionType_guard, 'content', _kind_FunctionTypeFnForm_guard)
-	});
 	const _supertype_macroDefinition_guard = _vg(_mg(180), {
 		paren: _kind_MacroDefinitionParen_guard,
 		bracket: _kind_MacroDefinitionBracket_guard,
@@ -2125,6 +2126,10 @@ export function guardsWith(test: KindTest): IsGuards {
 		unit: _kind_StructItemUnit_guard
 	});
 	const _supertype_implItem_guard = _vg(_mg(213), { body: _kind_ImplItemBody_guard, semi: _kind_ImplItemSemi_guard });
+	const _supertype_functionType_guard = _vg(_mg(242), {
+		traitForm: _kind_FunctionTypeTraitForm_guard,
+		fnForm: _kind_FunctionTypeFnForm_guard
+	});
 	const _supertype_pointerType_guard = _vg(_mg(253), {
 		const: _kind_PointerTypeConst_guard,
 		mut: _kind_PointerTypeMut_guard
@@ -2275,7 +2280,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		lifetime: _kind_Lifetime_guard,
 		arrayType: _kind_ArrayType_guard,
 		forLifetimes: _kind_ForLifetimes_guard,
-		functionType: _form_FunctionType_guard,
 		tupleType: _kind_TupleType_guard,
 		genericFunction: _kind_GenericFunction_guard,
 		genericType: _kind_GenericType_guard,
@@ -2472,6 +2476,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		structItem: _supertype_structItem_guard,
 		implItem: _supertype_implItem_guard,
 		type: _mg(236),
+		functionType: _supertype_functionType_guard,
 		pointerType: _supertype_pointerType_guard,
 		expression: _mg(258),
 		delimTokenTree: _supertype_delimTokenTree_guard,

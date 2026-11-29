@@ -612,6 +612,20 @@
     ]
   },
   {
+    "type": "function_type",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "function_type_fn_form",
+        "named": true
+      },
+      {
+        "type": "function_type_trait_form",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "impl_item",
     "named": true,
     "subtypes": [
@@ -3555,7 +3569,7 @@
     }
   },
   {
-    "type": "function_type",
+    "type": "function_type_fn_form",
     "named": true,
     "fields": {
       "for_lifetimes": {
@@ -3591,25 +3605,6 @@
     },
     "children": {
       "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "function_type_fn_form",
-          "named": true
-        },
-        {
-          "type": "function_type_trait_form",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "function_type_fn_form",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
       "required": false,
       "types": [
         {
@@ -3623,6 +3618,36 @@
     "type": "function_type_trait_form",
     "named": true,
     "fields": {
+      "for_lifetimes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "for_lifetimes",
+            "named": true
+          }
+        ]
+      },
+      "parameters": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parameters",
+            "named": true
+          }
+        ]
+      },
+      "return_type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "_type",
+            "named": true
+          }
+        ]
+      },
       "trait": {
         "multiple": false,
         "required": true,
