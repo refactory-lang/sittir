@@ -181,6 +181,44 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain("b.string({ prefix: 'f' })");
 	}, 60_000);
 
+	it('refuses a preset whose steps pass through one item of a list', async () => {
+		const { diagnostics } = await runPinned('portableBuild', {
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			table: {
+				builders: { root: 'config', holder: 'config', leaf: 'text' },
+				paths: {
+					'element.listed': {
+						root: true,
+						arms: [
+							{
+								kind: 3,
+								builder: 'root',
+								when: [],
+								slots: [],
+								presets: [{ steps: [{ key: 'items', builder: 'holder', many: true }, { key: 'flat', flatten: true }, { key: 'value' }], builder: 'leaf', text: 'abc' }],
+								flags: {}
+							}
+						]
+					}
+				}
+			},
+			slots: {},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+				decided: {}
+		});
+		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', message: 'a preset at items.flat.value is one item of a list', path: 'element.listed' }]);
+	}, 60_000);
+
 	it.each([
 		[[], false],
 		[[[1, 'elements']], true]

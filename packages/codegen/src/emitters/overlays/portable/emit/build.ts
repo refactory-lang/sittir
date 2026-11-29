@@ -1229,6 +1229,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				continue;
 			}
 			if (leaf === undefined || steps.slice(0, -1).some((step) => step.builder === undefined)) return fail(`a preset at ${where} below a holder with no builder`);
+			if (steps.some((step) => step.many === true)) return fail(`a preset at ${where} is one item of a list`);
 			const within = steps.slice(0, -1).map((step, i): PortableContainer => ({ builder: step.builder!, key: steps[i + 1]!.key, ...(steps[i + 1]!.optional === true ? { optional: true } : {}) }));
 			const inner = within.at(-1)!;
 			const listed = shapeOf(inner.builder!) === 'spread' || shapeOf(inner.builder!) === 'elements';
