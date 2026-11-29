@@ -121,6 +121,11 @@ describe('the enriched upstream is taken before any redefinition and with no edi
 		);
 	}, 60_000);
 
+	it('refuses copy.base whose body reaches a mint the layer redefines with other pattern flags', async () => {
+		const raw = await evaluateLayers("src: ($) => seq('w', /[a-z]+/)", '', "rules: { cp: ($) => copy.base('src'), src_text: () => /[a-z]+/i }");
+		expect(raw.layerDiagnostics ?? []).toContainEqual(expect.objectContaining({ code: 'edit-entry-invalid', ownerKind: 'cp', details: expect.objectContaining({ kind: 'cp', source: 'src', mint: 'src_text' }) }));
+	}, 60_000);
+
 	it('copies a body reaching rules enrich minted upstream when the grammar keeps them as upstream has them', async () => {
 		const rules = `${RULES}, tok: () => token(choice('a', /[0-9]+/))`;
 		const raw = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: "rules: { cp: ($) => copy.base('tok') }" });

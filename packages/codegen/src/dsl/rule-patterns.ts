@@ -201,8 +201,9 @@ function canonicalRuleForm(rule: unknown): CanonicalForm {
 	const optional = optionalContentOf(r);
 	if (optional !== undefined) return [OPTIONAL, null, null, null, separator, [canonicalRuleForm(optional)]];
 	const type = isImmediateToken(r) ? IMMEDIATE_TOKEN : ((r.type as string | undefined) ?? null);
-	const name = typeof r.name === 'string' ? r.name : null;
-	const value = typeof r.value === 'string' || typeof r.value === 'number' ? r.value : null;
+	const name = typeof r.name === 'string' ? r.name : typeof r.context_name === 'string' ? r.context_name : null;
+	const plain = typeof r.value === 'string' || typeof r.value === 'number' ? r.value : null;
+	const value = typeof r.flags === 'string' && r.flags !== '' ? [plain, r.flags] : plain;
 	const named = typeof r.named === 'boolean' ? r.named : null;
 
 	const members = r.members as readonly unknown[] | undefined;
