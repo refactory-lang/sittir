@@ -618,7 +618,7 @@ What placement keeps and what it changes:
 - an admitted kind sits where the narrowing cannot divide it;
 - a kind admitted `within` has no rule;
 - a visible kind narrowed in place sits at several positions of the site;
-- through a supertype: a kind admitted `within`, since that would copy it; a rule that holds itself; or a body that would be placed still holding a precedence (`prec`, `prec.left`, `prec.right` or `prec.dynamic`, outside a token), which placing would move into the site's production, where tree-sitter would compare it with precedences upstream never compares with it.
+- through a supertype: a kind admitted `within`, since that would copy it; a rule that holds itself; or a body that would be placed still holding a precedence (`prec`, `prec.left`, `prec.right` or `prec.dynamic`, outside a token, including one in an `inline` rule it references), which placing would move into the site's production, where tree-sitter would compare it with precedences upstream never compares with it.
 
 A refusal raised through a supertype names the supertype.
 
