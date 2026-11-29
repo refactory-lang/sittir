@@ -76,3 +76,23 @@ describe.each(['object', 'arena'] as const)('a nested config tagged with its kin
 		expect(ambient.content().terminator()).toBe(ts.kinds.AutomaticSemicolon);
 	});
 });
+
+describe.each(['object', 'arena'] as const)('an option given as undefined is absent, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it.each([['undefined', undefined], ['defined', '0X']] as const)('decodes a tagged number text when its option is %s', async (_label, radixPrefix) => {
+		const ts = await engine;
+		const built = ts.build.expressionStatement({ $type: ts.kinds.NumberHex, text: '0Xff', radixPrefix } as never) as unknown as { $render(): string };
+		expect(built.$render()).toBe('0Xff;');
+	});
+
+	it('keeps a nested option when the options bag names it as undefined', async () => {
+		const ts = await engine;
+		const nested = { elements: { item: { pattern: ts.kinds.This }, trailingComma: ts.kinds.Comma } } as never;
+		const built = ts.build.formalParametersSetAccessorSignature(nested, { trailingComma: undefined } as never);
+		expect(built.$render()).toBe('(this,)');
+	});
+});

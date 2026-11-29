@@ -158,7 +158,7 @@ const RAW_IMPORT = `import * as RawBuilders from './raw.js';`;
 
 function nestedOptionsMerge(typeName: string, field: string, keys: readonly string[], child: string, ownBag: string): string[] {
 	return [
-		`  const _ownOptions = (${ownBag} ?? {}) as Record<string, unknown>;`,
+		`  const _ownOptions = _defined((${ownBag} ?? {}) as object);`,
 		`  const _nestedOptions: Record<string, unknown> = {};`,
 		`  for (const _key of [${keys.join(', ')}]) {`,
 		`    const _nested = ${child} !== undefined && ${child} !== null && typeof ${child} === 'object' && !isNodeValue(${child}) ? (${child} as Record<string, unknown>)[_key] : undefined;`,
@@ -1318,13 +1318,21 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  return { tag: $type, rest };');
 	lines.push('}');
 	lines.push('');
+	lines.push('function _defined(options: object): Record<string, unknown> {');
+	lines.push('  return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));');
+	lines.push('}');
+	lines.push('');
 	lines.push('function _splitOptions(kind: string, rest: _LooseFieldInput, options?: object): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {');
 	lines.push('  const keys = _optionKeys[kind];');
-	lines.push('  const explicit = options !== undefined && Object.keys(options).length > 0 ? options : undefined;');
+	lines.push('  const supplied = options === undefined ? undefined : _defined(options);');
+	lines.push('  const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;');
 	lines.push('  if (keys === undefined || typeof rest !== "object" || rest === null || Array.isArray(rest) || isNodeValue(rest)) return { slots: rest, given: explicit };');
 	lines.push('  const own: Record<string, unknown> = {};');
 	lines.push('  const others: Record<string, unknown> = {};');
-	lines.push('  for (const [k, v] of Object.entries(rest)) (keys.includes(k) ? own : others)[k] = v;');
+	lines.push('  for (const [k, v] of Object.entries(rest)) {');
+	lines.push('    if (!keys.includes(k)) others[k] = v;');
+	lines.push('    else if (v !== undefined) own[k] = v;');
+	lines.push('  }');
 	lines.push('  return Object.keys(own).length === 0 ? { slots: rest, given: explicit } : { slots: others, given: { ...own, ...explicit } };');
 	lines.push('}');
 	lines.push('');
@@ -1339,13 +1347,14 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  rest: _LooseFieldInput,');
 	lines.push('  options?: object,');
 	lines.push('): ReturnType<_FromMap[K]> {');
+	lines.push('  const config = typeof rest === "object" && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);');
+	lines.push('  const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;');
+	lines.push('  if (typeof text === "string") return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;');
 	lines.push('  const split = _splitOptions(kind, rest, options);');
 	lines.push('  if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;');
 	lines.push('  const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;');
-	lines.push('  if (!(kind in _leafRegistry) || typeof rest !== "object" || rest === null || Array.isArray(rest) || isNodeValue(rest)) return fn(rest);');
-	lines.push('  const text = (rest as { text?: unknown }).text;');
-	lines.push('  if (typeof text === "string") return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;');
-	lines.push('  if (_SLOTLESS_TEXT_KINDS.has(kind) || "text" in rest) throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);');
+	lines.push('  if (!(kind in _leafRegistry) || !config) return fn(rest);');
+	lines.push('  if (_SLOTLESS_TEXT_KINDS.has(kind) || "text" in (rest as object)) throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);');
 	lines.push('  return fn(rest);');
 	lines.push('}');
 	lines.push('');

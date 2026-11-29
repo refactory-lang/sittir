@@ -301,6 +301,7 @@ describe('a loose input that forwards options to an optional child', () => {
 			return { $type: 'Inner', args: callArgs };
 		};
 		const _resolveByKind = (_kind: string, child: unknown, options: unknown) => coerceToInner(child, options);
+		const _defined = (options: object) => Object.fromEntries(Object.entries(options).filter(([, value]) => value !== undefined));
 		const isNodeOfKind = (value: unknown, kind: unknown) => (value as { $type?: unknown } | undefined)?.$type === kind;
 		const configFieldOr = (input: unknown, name: string, fallback: () => unknown) =>
 			input !== null && typeof input === 'object' && (input as { $type?: unknown }).$type === undefined
@@ -311,12 +312,13 @@ describe('a loose input that forwards options to an optional child', () => {
 			'F',
 			'coerceToInner',
 			'_resolveByKind',
+			'_defined',
 			'isNodeOfKind',
 			'isNodeValue',
 			'configFieldOr',
 			'TSKindId',
 			`${emittedFunction(from, 'coerceToOuter')}\nreturn coerceToOuter;`
-		)(F, coerceToInner, _resolveByKind, isNodeOfKind, isNodeValue, configFieldOr, kinds) as (...a: unknown[]) => unknown;
+		)(F, coerceToInner, _resolveByKind, _defined, isNodeOfKind, isNodeValue, configFieldOr, kinds) as (...a: unknown[]) => unknown;
 		return { result: coerceToOuter(...args), forwarded };
 	}
 
@@ -390,9 +392,11 @@ describe('an empty list given for an optional forwarded child is absent in the l
 		const { pkg } = await emitted(optionalInner);
 		const body = `${emittedFunction(pkg.from, 'coerceToOuter')}\nreturn coerceToOuter;`;
 		const built: unknown[] = [];
-		const coerceToOuter = new Function('F', 'coerceToInner', 'configFieldOr', 'isNodeOfKind', 'TSKindId', body)(
+		const coerceToOuter = new Function('F', 'coerceToInner', '_defined', 'isNodeValue', 'configFieldOr', 'isNodeOfKind', 'TSKindId', body)(
 			{ buildOuter: (child: unknown) => built.push(child) },
 			(input: unknown) => ({ inner: input }),
+			(options: object) => Object.fromEntries(Object.entries(options).filter(([, value]) => value !== undefined)),
+			isNodeValue,
 			configFieldOr,
 			isNodeOfKind,
 			new Proxy({}, { get: (_target, key) => String(key) })
