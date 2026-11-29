@@ -8,6 +8,7 @@ import {
 	isBlank,
 	isNamedArmChoice,
 	isParserHiddenName,
+	optionalContentOf,
 	separatedListBodyInfo,
 	throughPrec,
 	unwrapPrec,
@@ -147,7 +148,8 @@ function stampRuleVariants(
 	const stamp = (member: ArmShape): ArmShape => {
 		const core = coreOf(member);
 		if (annotationsOf(core)?.variantOf !== undefined || isDisplayedLiteral(core)) return member;
-		return core.type === 'CHOICE' ? visit(member) : throughPrec(member, label);
+		const arms = coreOf((optionalContentOf(core as Rule) ?? core) as ArmShape);
+		return isChoiceType(arms.type ?? '') ? visit(member) : throughPrec(member, label);
 	};
 	const visit = (node: ArmShape): ArmShape => {
 		if (node.type === 'CHOICE' && node.members !== undefined) {
