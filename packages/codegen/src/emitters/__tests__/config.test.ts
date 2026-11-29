@@ -11,8 +11,8 @@ describe('emitConfig', () => {
 		expect(emitConfig({ grammar: 'rust', stable: true })).not.toContain('passWithNoTests');
 	});
 
-	it('runs every grammar package under the engine guard', () => {
-		expect(emitConfig({ grammar: 'rust', stable: true })).toContain('...engineGuard');
+	it('runs every grammar package under the shared test base', () => {
+		expect(emitConfig({ grammar: 'rust', stable: true })).toContain('...sharedTest');
 	});
 
 	it('reads stability from the grammar package manifest', () => {

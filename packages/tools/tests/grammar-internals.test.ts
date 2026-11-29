@@ -70,7 +70,7 @@ describe.each(stableGrammars())('%s grammar internals', (grammar) => {
 		} finally {
 			engine.dispose();
 		}
-	}, 30_000);
+	});
 });
 
 describe('missing grammar artifacts', () => {
