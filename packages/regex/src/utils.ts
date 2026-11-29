@@ -100,13 +100,15 @@ export const structure: StructureTable = Object.freeze({
 	37: {
 		kind: 'identity_escape',
 		required: [['_content', 'content']],
-		single: [['_content', 'IdentityEscape.content']]
+		single: [['_content', 'IdentityEscape.content']],
+		config: ['content']
 	},
 	51: {
 		kind: 'pattern',
 		required: [['_content', 'content']],
 		single: [['_content', 'Pattern.content']],
-		nodeOnly: [['_content', 'Pattern.content', 'a built Alternation / Term', [52, 53]]]
+		nodeOnly: [['_content', 'Pattern.content', 'a built Alternation / Term', [52, 53]]],
+		config: ['content']
 	},
 	52: {
 		kind: 'alternation',
@@ -133,7 +135,8 @@ export const structure: StructureTable = Object.freeze({
 		single: [['_content', 'LookaroundAssertion.content']],
 		nodeOnly: [
 			['_content', 'LookaroundAssertion.content', 'a built LookaheadAssertion / LookbehindAssertion', [56, 57]]
-		]
+		],
+		config: ['content']
 	},
 	56: {
 		kind: 'lookahead_assertion',
@@ -181,7 +184,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'posix_character_class',
 		required: [['_posix_class_name', 'posixClassName']],
 		single: [['_posix_class_name', 'PosixCharacterClass.posixClassName']],
-		nodeOnly: [['_posix_class_name', 'PosixCharacterClass.posixClassName', 'buildPosixClassName(…)', [60]]]
+		nodeOnly: [['_posix_class_name', 'PosixCharacterClass.posixClassName', 'buildPosixClassName(…)', [60]]],
+		config: ['posixClassName']
 	},
 	61: {
 		kind: 'class_range',
@@ -204,7 +208,8 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'AnonymousCapturingGroup.pattern']],
 		nodeOnly: [['_pattern', 'AnonymousCapturingGroup.pattern', 'a built Pattern', [51]]],
-		hoisted: [['pattern', 'AnonymousCapturingGroup.pattern', 'a built Pattern', [51, 52, 53]]]
+		hoisted: [['pattern', 'AnonymousCapturingGroup.pattern', 'a built Pattern', [51, 52, 53]]],
+		config: ['pattern']
 	},
 	63: {
 		kind: 'named_capturing_group',
@@ -230,7 +235,8 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'NonCapturingGroup.pattern']],
 		nodeOnly: [['_pattern', 'NonCapturingGroup.pattern', 'a built Pattern', [51]]],
-		hoisted: [['pattern', 'NonCapturingGroup.pattern', 'a built Pattern', [51, 52, 53]]]
+		hoisted: [['pattern', 'NonCapturingGroup.pattern', 'a built Pattern', [51, 52, 53]]],
+		config: ['pattern']
 	},
 	67: { kind: 'zero_or_more', booleans: [['_lazy', 'ZeroOrMore.lazy']], config: ['lazy'] },
 	68: { kind: 'one_or_more', booleans: [['_lazy', 'OneOrMore.lazy']], config: ['lazy'] },
@@ -247,13 +253,15 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'backreference_escape',
 		required: [['_group_name', 'groupName']],
 		single: [['_group_name', 'BackreferenceEscape.groupName']],
-		nodeOnly: [['_group_name', 'BackreferenceEscape.groupName', 'buildGroupName(…)', [38]]]
+		nodeOnly: [['_group_name', 'BackreferenceEscape.groupName', 'buildGroupName(…)', [38]]],
+		config: ['groupName']
 	},
 	72: {
 		kind: 'named_group_backreference',
 		required: [['_group_name', 'groupName']],
 		single: [['_group_name', 'NamedGroupBackreference.groupName']],
-		nodeOnly: [['_group_name', 'NamedGroupBackreference.groupName', 'buildGroupName(…)', [38]]]
+		nodeOnly: [['_group_name', 'NamedGroupBackreference.groupName', 'buildGroupName(…)', [38]]],
+		config: ['groupName']
 	},
 	73: {
 		kind: 'character_class_escape',
@@ -266,7 +274,8 @@ export const structure: StructureTable = Object.freeze({
 				'buildCharacterClassEscapeText1(…) / buildUnicodeCharacterEscape(…)',
 				[41, 74, 81]
 			]
-		]
+		],
+		config: ['content']
 	},
 	75: {
 		kind: 'unicode_property_value_expression',
@@ -320,7 +329,8 @@ export const structure: StructureTable = Object.freeze({
 	79: {
 		kind: 'count_quantifier_group',
 		single: [['_decimal_digits', 'CountQuantifierGroup.decimalDigits']],
-		nodeOnly: [['_decimal_digits', 'CountQuantifierGroup.decimalDigits', 'buildDecimalDigits(…)', [39]]]
+		nodeOnly: [['_decimal_digits', 'CountQuantifierGroup.decimalDigits', 'buildDecimalDigits(…)', [39]]],
+		config: ['decimalDigits']
 	},
 	80: {
 		kind: 'count_quantifier_arm',
@@ -372,7 +382,8 @@ export const structure: StructureTable = Object.freeze({
 				'buildUnicodePropertyName(…)',
 				[90]
 			]
-		]
+		],
+		config: ['unicodePropertyName']
 	},
 	84: {
 		kind: 'inline_flags_group_enable',

@@ -22,6 +22,7 @@ import {
 	describeValue,
 	isNodeOfKind,
 	isNodeValue,
+	isWrapperConfig,
 	withEmptyForm
 } from '@sittir/common/utils';
 
@@ -144,6 +145,11 @@ function _optionsOf(options: object, keys: readonly string[]): Record<string, un
 		if (v !== undefined) found[k] = v;
 	}
 	return found;
+}
+
+function _strayKeys(value: object, kinds: readonly string[]): string[] {
+	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
 function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
@@ -332,8 +338,12 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
+		const strays =
+			typeof v === 'object' && !Array.isArray(v) && !isNodeValue(v)
+				? _strayKeys(v, [...leafKinds, ...branchKinds])
+				: [];
 		throw new Error(
-			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}`
+			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}${strays.length === 0 ? '' : ` (keys that are neither slots nor options of these kinds: ${strays.join(', ')})`}`
 		);
 	}
 	if (typeof v === 'string') {
@@ -607,6 +617,8 @@ export const coerceToEscapeSequence: ConfigSeat<T.EscapeSequence.Loose, ReturnTy
 	input: T.EscapeSequence.Loose
 ): ReturnType<typeof F.buildEscapeSequence> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequence>;
+	if (isWrapperConfig(input, 'content', TSKindId.EscapeSequence))
+		currentHandle()?.admit(TSKindId.EscapeSequence, [input], undefined, true);
 	return F.buildEscapeSequence(
 		_resolveOne<string>(
 			configFieldOr(
@@ -645,6 +657,8 @@ export const coerceToCapture: ConfigSeat<T.Capture.Loose, ReturnType<typeof F.bu
 	input: T.Capture.Loose
 ): ReturnType<typeof F.buildCapture> => {
 	if (isNodeOfKind(input, TSKindId.Capture)) return input as unknown as ReturnType<typeof F.buildCapture>;
+	if (isWrapperConfig(input, 'name', TSKindId.Capture))
+		currentHandle()?.admit(TSKindId.Capture, [input], undefined, true);
 	return F.buildCapture(
 		_resolveOneLeaf<T.ImmediateIdentifier>(
 			configFieldOr(
@@ -678,6 +692,8 @@ export const coerceToString: Seat<T.StringContent.LooseArgs, ReturnType<typeof F
 	const input = args[0] as T.String.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.String))
 		return input as unknown as ReturnType<typeof F.buildString>;
+	if (isWrapperConfig(input, 'stringContent', TSKindId.String))
+		currentHandle()?.admit(TSKindId.String, [input], undefined, true);
 	return F.buildString(
 		_resolveOneBranch<T.StringContent>(
 			configFieldOr(input, 'stringContent', () => input, TSKindId.String),
@@ -708,6 +724,8 @@ export const coerceToImmediateString: Seat<T.StringContent.LooseArgs, ReturnType
 	const input = args[0] as T.ImmediateString.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ImmediateString))
 		return input as unknown as ReturnType<typeof F.buildImmediateString>;
+	if (isWrapperConfig(input, 'stringContent', TSKindId.ImmediateString))
+		currentHandle()?.admit(TSKindId.ImmediateString, [input], undefined, true);
 	return F.buildImmediateString(
 		_resolveOneBranch<T.StringContent>(
 			configFieldOr(input, 'stringContent', () => input, TSKindId.ImmediateString),
@@ -768,6 +786,8 @@ export const coerceToComment: ConfigSeat<T.Comment.Loose, ReturnType<typeof F.bu
 	input: T.Comment.Loose
 ): ReturnType<typeof F.buildComment> => {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildComment>;
+	if (isWrapperConfig(input, 'content', TSKindId.Comment))
+		currentHandle()?.admit(TSKindId.Comment, [input], undefined, true);
 	return F.buildComment(
 		_resolveOne<string>(
 			configFieldOr(
@@ -908,6 +928,8 @@ export const coerceToNegatedField: ConfigSeat<T.NegatedField.Loose, ReturnType<t
 	input: T.NegatedField.Loose
 ): ReturnType<typeof F.buildNegatedField> => {
 	if (isNodeOfKind(input, TSKindId.NegatedField)) return input as unknown as ReturnType<typeof F.buildNegatedField>;
+	if (isWrapperConfig(input, 'identifier', TSKindId.NegatedField))
+		currentHandle()?.admit(TSKindId.NegatedField, [input], undefined, true);
 	return F.buildNegatedField(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(
@@ -980,6 +1002,8 @@ export const coerceToListElementQuantifier: ConfigSeat<
 > = (input: T.ListElementQuantifier.Loose): ReturnType<typeof F.buildListElementQuantifier> => {
 	if (isNodeOfKind(input, TSKindId.ListElementQuantifier))
 		return input as unknown as ReturnType<typeof F.buildListElementQuantifier>;
+	if (isWrapperConfig(input, 'quantifier', TSKindId.ListElementQuantifier))
+		currentHandle()?.admit(TSKindId.ListElementQuantifier, [input], undefined, true);
 	return F.buildListElementQuantifier(
 		coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 			_resolveKindEnumScalar(
@@ -1327,4 +1351,32 @@ export const _fromMap: _FromMap = {
 const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {});
+export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+	Object.create(null),
+	{}
+);
+const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
+	program: ['definitions'],
+	escape_sequence: ['content'],
+	capture: ['name'],
+	string: ['stringContent'],
+	immediate_string: ['stringContent'],
+	string_content: ['contents'],
+	parameters: ['elements'],
+	comment: ['content'],
+	list: ['definitions', 'elements'],
+	grouping: ['groupingGroups', 'elements'],
+	missing_node: ['name', 'elements'],
+	anonymous_node: ['name', 'elements'],
+	field_definition: ['name', 'definition'],
+	negated_field: ['identifier'],
+	predicate: ['prefix', 'name', 'type', 'parameters'],
+	list_element_quantifier: ['quantifier'],
+	group_expression_arm: ['left', 'right'],
+	named_node_expression_arm: ['left', 'right'],
+	grouping_group: ['groupExpression', 'anchor'],
+	named_node_plain: ['name', 'namedNodeGroup', 'elements'],
+	named_node_supertyped: ['supertype', 'name', 'namedNodeGroup', 'elements'],
+	named_node_group_children: ['anchor', 'namedNodeExpressions'],
+	named_node_group_anchored_last: ['anchor', 'namedNodeExpressions', 'last']
+});

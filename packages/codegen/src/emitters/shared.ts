@@ -1079,6 +1079,13 @@ export function registeredSlots(node: {
 	return node.slots.filter((slot) => !config.has(slot));
 }
 
+export function optionKeysOf(node: {
+	readonly slots: readonly AssembledNonterminal[];
+	readonly configSlots?: readonly AssembledNonterminal[];
+}): readonly string[] {
+	return registeredSlots(node).map((slot) => slot.propertyName);
+}
+
 export function blankArmImports(nodeMap: NodeMap): readonly string[] {
 	return [...nodeMap.nodes.values()].some((node) => node.slots.some(hasBlankArm)) ? ['blankArmRead', 'blankArmStored'] : [];
 }

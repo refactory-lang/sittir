@@ -98,6 +98,7 @@ import {
 	enumMemberDiscriminant,
 	expandAndDedupeContentTypes,
 	registeredSlots,
+	optionKeysOf,
 	withEmptyOverload,
 	listOptionsParam,
 	listRestParamType,
@@ -1610,7 +1611,7 @@ function presencePeersOf(node: FieldCarryingNode, slot: AssembledNonterminal): A
 }
 
 export function omitRegistered(type: string, node: { readonly slots: readonly AssembledNonterminal[] }, omitter: 'OmitEach' | 'OmitRegistered' = 'OmitEach'): string {
-	const keys = registeredSlots(node).map((slot) => JSON.stringify(slot.propertyName));
+	const keys = optionKeysOf(node).map((key) => JSON.stringify(key));
 	return keys.length === 0 ? type : `${omitter}<${type}, ${keys.join(' | ')}>`;
 }
 
@@ -2095,10 +2096,11 @@ export function compoundStructureRow(
 	);
 	const scalar = new Set([...checks.booleans, ...checks.kindIds, ...checks.texts].map(([key]) => key));
 	const single = stored.filter((f) => !isMultiple(f) && !scalar.has(f.storageKey)).map((f) => [f.storageKey, bareTextLabel(f, node.typeName)] as const);
-	const configFirst = classifyFactoryShape(node, nodeMap) === 'config';
+	const shape = classifyFactoryShape(node, nodeMap);
+	const configFirst = shape === 'config';
 	const arrival = configFirst ? 'key' : leadingOptions === undefined ? 0 : 1;
 	const lists = stored.filter(isMultiple).map((f) => [f.propertyName, hasOptionalElements(f), arrival] as const);
-	const options = [...registered].map((f) => f.propertyName);
+	const options = optionKeysOf(node);
 	const final = stored.flatMap((f) => {
 		const seat = finalSeatOf(f);
 		if (seat === undefined) return [];
@@ -2110,7 +2112,7 @@ export function compoundStructureRow(
 		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
-	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst ? configKeysOf(node) : [], lists, options });
+	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? configKeysOf(node) : [], lists, options });
 }
 
 function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undefined {
@@ -2171,16 +2173,23 @@ export function structureRowOfKind(
 	return node !== undefined && isAuthoredCompound(node) ? compoundStructureRow(node, nodeMap, kindEntries) : undefined;
 }
 
+function isWrapperShape(shape: ReturnType<typeof classifyFactoryShape>): boolean {
+	return shape === 'direct' || shape === 'forwarded';
+}
+
 export function admitStatement(
 	kind: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	args: string,
-	declared?: readonly string[]
+	declared?: readonly string[],
+	wrapperConfig = false
 ): string[] {
 	const row = structureRowOfKind(kind, nodeMap, kindEntries);
 	if (kindEntries === undefined || (row?.config === undefined && row?.lists === undefined)) return [];
-	const keys = declared === undefined ? '' : `, ${JSON.stringify(declared)}`;
+	const node = nodeMap.nodes.get(kind);
+	if (!wrapperConfig && node !== undefined && isWrapperShape(classifyFactoryShape(node, nodeMap))) return [];
+	const keys = wrapperConfig ? ', undefined, true' : declared === undefined ? '' : `, ${JSON.stringify(declared)}`;
 	return [`  currentHandle()?.admit(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${keys});`];
 }
 
@@ -3464,12 +3473,28 @@ export function withLeadingOptions(optionsType: string, params: string): string 
 	return `options: ${listOptionsParam(optionsType)}, ${params}`;
 }
 
-export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args'): string[] {
+export interface KeyedConfigSplit {
+	readonly kind: string;
+	readonly listKey: string;
+}
+
+export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args', keyed?: KeyedConfigSplit): string[] {
+	const head = `${source}[0]`;
+	const optsFirst =
+		`  const _optsFirst = typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !('$type' in (${head} as object)) && ` +
+		`Object.keys(${head} as object).every((k) => ${JSON.stringify(options.keys)}.includes(k));`;
+	if (keyed === undefined) {
+		return [
+			optsFirst,
+			`  const options = (_optsFirst ? (${head} as unknown) : {}) as ${options.type};`,
+			`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
+		];
+	}
 	return [
-		`  const _optsFirst = typeof ${source}[0] === 'object' && ${source}[0] !== null && !Array.isArray(${source}[0]) && !('$type' in (${source}[0] as object)) && ` +
-			`Object.keys(${source}[0] as object).every((k) => ${JSON.stringify(options.keys)}.includes(k));`,
-		`  const options = (_optsFirst ? (${source}[0] as unknown) : {}) as ${options.type};`,
-		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
+		optsFirst,
+		`  const _keyed = !_optsFirst && ${source}.length === 1 && typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !isNodeValue(${head}) && ${JSON.stringify(keyed.listKey)} in (${head} as object) ? _splitOptions(${JSON.stringify(keyed.kind)}, ${head} as _LooseFieldInput) : undefined;`,
+		`  const options = (_optsFirst ? (${head} as unknown) : _keyed?.given ?? {}) as ${options.type};`,
+		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : _keyed === undefined ? ${source} : [_keyed.slots]) as unknown as ${restType};`
 	];
 }
 

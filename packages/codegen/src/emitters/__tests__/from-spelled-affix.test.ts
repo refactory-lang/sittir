@@ -1,6 +1,6 @@
 import { stripTypeScriptTypes } from 'node:module';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { configFieldOr, spelledForm } from '@sittir/common/utils';
+import { configFieldOr, isWrapperConfig, spelledForm } from '@sittir/common/utils';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
@@ -80,11 +80,13 @@ const PASSED = { passed: true };
 function runLong(emitted: string): (input: unknown, options?: unknown) => Built | typeof PASSED {
 	const source = stripTypeScriptTypes(coercerOf(emitted, 'coerceToLong').replace(/^export /gm, ''));
 	const F = { buildLong: (content: unknown, options: unknown): Built => ({ content, options }) };
-	return new Function('F', 'isNodeValue', 'spelledForm', 'configFieldOr', 'TSKindId', '_resolveOne', '_K0', `${source}\nreturn coerceToLong;`)(
+	return new Function('F', 'isNodeValue', 'spelledForm', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'TSKindId', '_resolveOne', '_K0', `${source}\nreturn coerceToLong;`)(
 		F,
 		(value: unknown) => value === PASSED,
 		spelledForm,
 		configFieldOr,
+		isWrapperConfig,
+		() => undefined,
 		{ Long: 1 },
 		(value: unknown) => value,
 		0

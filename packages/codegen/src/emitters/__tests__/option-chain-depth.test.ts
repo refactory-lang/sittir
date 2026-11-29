@@ -12,7 +12,7 @@ import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { emitAll, type EmitAllResult } from '../emit.ts';
 import { probeDiagnostics, type TypeCheckDiagnostic } from '../../typecheck.ts';
 import { REPO_ROOT } from '../../grammars.ts';
-import { configFieldOr, isNodeOfKind, isNodeValue } from '@sittir/common/utils';
+import { configFieldOr, isNodeOfKind, isNodeValue, isWrapperConfig } from '@sittir/common/utils';
 
 const tokens = [
 	"semi: () => ';'",
@@ -320,9 +320,11 @@ describe('a loose input that forwards options to an optional child', () => {
 			'isNodeOfKind',
 			'isNodeValue',
 			'configFieldOr',
+			'isWrapperConfig',
+			'currentHandle',
 			'TSKindId',
 			`${emittedFunction(from, 'coerceToOuter')}\nreturn coerceToOuter;`
-		)(F, coerceToInner, _resolveByKind, _optionsOf, isNodeOfKind, isNodeValue, configFieldOr, kinds) as (...a: unknown[]) => unknown;
+		)(F, coerceToInner, _resolveByKind, _optionsOf, isNodeOfKind, isNodeValue, configFieldOr, isWrapperConfig, () => undefined, kinds) as (...a: unknown[]) => unknown;
 		return { result: coerceToOuter(...args), forwarded };
 	}
 
@@ -396,7 +398,7 @@ describe('an empty list given for an optional forwarded child is absent in the l
 		const { pkg } = await emitted(optionalInner);
 		const body = `${emittedFunction(pkg.from, 'coerceToOuter')}\nreturn coerceToOuter;`;
 		const built: unknown[] = [];
-		const coerceToOuter = new Function('F', 'coerceToInner', '_optionsOf', 'isNodeValue', 'configFieldOr', 'isNodeOfKind', 'TSKindId', body)(
+		const coerceToOuter = new Function('F', 'coerceToInner', '_optionsOf', 'isNodeValue', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'isNodeOfKind', 'TSKindId', body)(
 			{ buildOuter: (child: unknown) => built.push(child) },
 			(input: unknown) => ({ inner: input }),
 			(options: object, keys: readonly string[]) => {
@@ -406,6 +408,8 @@ describe('an empty list given for an optional forwarded child is absent in the l
 		},
 			isNodeValue,
 			configFieldOr,
+			isWrapperConfig,
+			() => undefined,
 			isNodeOfKind,
 			new Proxy({}, { get: (_target, key) => String(key) })
 		) as (...args: unknown[]) => void;
