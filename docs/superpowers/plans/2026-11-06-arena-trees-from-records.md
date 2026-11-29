@@ -862,6 +862,7 @@ Two kinds of counting are involved, and this task touches only the second.
 **Files:**
 - Modify: `engine.rs`, `arena.rs`, `arena/*.rs` and `napi_engine.rs`.
   - Arena storage's records, slots, items and gaps, its arena, lines and depth members: no `Mutex`, `OnceLock` or atomic. Lazily built values are `Option` fields.
+  - The hot spot, measured: since a render keeps no table of the nodes it visits, each answer of a render begins with `Records::forget_met`, which locks and empties both `ReadCaches` maps (`slots`, `items`), and every `node_slots` and `routed` read locks one again. On the long list (49,153 items, edited, rendered; macOS, release addon) the lock and unlock samples are about 3% of the arena render, and the answers' starts (`begin_answer`, both tables) about 21%.
   - Task 5's rows `Arc`: the rows are node data the engine owns, and `RecordNodes` borrows them.
   - The source: since Task 6d an arena source is an entry in the string pool, counted once per parsed side record that names it and freed with its string chunk. It is read as `&str` from that entry, and `SourceTable::source_of` returns `Option<&str>`. Object storage's source stays its tree's.
   - Cached `Arc` values (`Record`, `NodeSlots`, `SlotItems`) become owned values that lookups borrow.
