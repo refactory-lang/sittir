@@ -1417,7 +1417,8 @@ function _resolveOneBranch<T>(
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
 		const split = _splitOptions(kind, v, options);
-		if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as Admit<T>;
+		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
+			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -12415,7 +12416,7 @@ export const _fromMap: _FromMap = {
 	this_type: coerceToThisType
 };
 
-export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = {
+const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {
 	import_statement: (rest, options) => coerceToImportStatement(rest as never, options as never),
 	expression_statement: (rest, options) => coerceToExpressionStatement(rest as never, options as never),
 	variable_declaration: (rest, options) =>
@@ -12466,7 +12467,9 @@ export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options:
 	_formal_parameters_elements_set_accessor_signature: (rest, options) =>
 		coerceToFormalParametersElementsSetAccessorSignature(rest as never, options as never)
 };
-const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = {
+export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
+	Object.assign(Object.create(null), _fromOptionedRows);
+const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
 	import_statement: ['terminator'],
 	expression_statement: ['terminator'],
 	variable_declaration: ['terminator'],
@@ -12505,4 +12508,4 @@ const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = 
 	for_header_using_kind: ['terminator'],
 	_formal_parameters_set_accessor_signature: [],
 	_formal_parameters_elements_set_accessor_signature: ['trailingComma']
-};
+});

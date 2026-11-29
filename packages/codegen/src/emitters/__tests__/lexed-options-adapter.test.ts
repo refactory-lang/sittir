@@ -1,4 +1,6 @@
+import { stripTypeScriptTypes } from 'node:module';
 import { describe, expect, it } from 'vitest';
+import { isNodeValue } from '@sittir/common/utils';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { FromEmitter } from '../from.ts';
 
@@ -24,3 +26,24 @@ describe('a lexed kind with registered options and no coercer', () => {
 		);
 	}, COMPILE_TIMEOUT);
 });
+
+describe('the emitted option lookup tables', () => {
+	it('find nothing for a kind named like an inherited object member', async () => {
+		const model = await emitReadyModel('python');
+		const from = new FromEmitter({ grammar: 'python', nodeMap: model.nodeMap, generatedIdTables: model.generatedIdTables }).finalize();
+		const slice = (head: string): string => {
+			const start = from.indexOf(head);
+			if (start < 0) throw new Error(`no ${head} in the emitted output`);
+			return from.slice(start, from.indexOf('\n\n', start));
+		};
+		const source = stripTypeScriptTypes(
+			[slice('const _optionKeys'), slice('function _defined('), slice('function _optionsOf('), slice('function _withoutKeys('), slice('function _splitOptions(')].join('\n\n')
+		);
+		const split = new Function('isNodeValue', `${source}\nreturn _splitOptions;`)(isNodeValue) as (kind: string, rest: unknown) => { slots: unknown; given: unknown };
+		for (const kind of ['constructor', 'toString', 'hasOwnProperty', '__proto__']) {
+			const config = { slot: 1 };
+			expect(split(kind, config)).toEqual({ slots: config, given: undefined });
+		}
+	}, COMPILE_TIMEOUT);
+});
+

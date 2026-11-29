@@ -1380,7 +1380,8 @@ function _resolveOneBranch<T>(
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
 		const split = _splitOptions(kind, v, options);
-		if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as Admit<T>;
+		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
+			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -9127,7 +9128,7 @@ export const _fromMap: _FromMap = {
 	method_declaration: coerceToMethodDeclaration
 };
 
-export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = {
+const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {
 	for_in_clause: (rest, options) => coerceToForInClause(rest as never, options as never),
 	string: (rest, options) => coerceToString(rest as never, options as never),
 	integer_hex_long: (rest, options) => coerceToIntegerHexLong(rest as never, options as never),
@@ -9149,7 +9150,9 @@ export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options:
 	string_end: (rest, options) =>
 		F.buildStringEnd((typeof rest === 'object' && rest !== null ? rest : {}) as never, options as never)
 };
-const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = {
+export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
+	Object.assign(Object.create(null), _fromOptionedRows);
+const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
 	for_in_clause: ['trailingComma'],
 	string: [],
 	integer_hex_long: ['radixPrefix', 'marker'],
@@ -9165,4 +9168,4 @@ const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = 
 	float_scientific: ['marker'],
 	string_start: ['quote'],
 	string_end: ['content', 'quote']
-};
+});

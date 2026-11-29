@@ -236,7 +236,7 @@ function emitFromMapDeclaration(
 		return [[JSON.stringify(kind), `F.${factory}`, takesConfig ? ('config' as const) : valueSlots[0]?.propertyName] as const];
 	});
 	lines.push(
-		'export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = {',
+		'const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {',
 		...optioned.map(([key, fn, form]) =>
 			form === 'leading'
 				? `  ${key}: (rest, options) => ${fn}(options as never, ...((Object.keys(rest as object).length === 0 ? [] : [rest]) as never[])),`
@@ -252,12 +252,15 @@ function emitFromMapDeclaration(
 		'};'
 	);
 	lines.push(
-		'const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = {',
+		'export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = Object.assign(Object.create(null), _fromOptionedRows);'
+	);
+	lines.push(
+		'const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {',
 		...[...optioned.map(([key]) => key), ...builtOptioned.map(([key]) => key)].map((key) => {
 			const node = nodeMap.nodes.get(JSON.parse(key) as string)!;
 			return `  ${key}: ${JSON.stringify(registeredSlots(node as never).map((slot) => slot.propertyName))},`;
 		}),
-		'};'
+		'});'
 	);
 	lines.push('');
 }
@@ -2006,7 +2009,7 @@ function emitResolverHelpers(
 	lines.push('    if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;');
 	lines.push('    if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;');
 	lines.push('    const split = _splitOptions(kind, v, options);');
-	lines.push('    if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as Admit<T>;');
+	lines.push('    if (split.given !== undefined || _fromOptioned[kind] !== undefined) return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;');
 	lines.push('  }');
 	lines.push(`  if (${UNRESOLVED_VALUE}) {`);
 	lines.push(

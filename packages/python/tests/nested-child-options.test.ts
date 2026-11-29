@@ -111,3 +111,22 @@ describe('a tagged config built from nodes read out of a parse, object storage',
 		expect(tagged).toBe(untagged);
 	});
 });
+
+describe.each(['object', 'arena'] as const)('a lexed config without its options uses their defaults, %s storage', (nodeStorage) => {
+	const engine = createEngine(python, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it.each([
+		['the option omitted', { prefix: 'r' }],
+		['the option undefined', { prefix: 'r', quote: undefined }],
+		['no keys at all', {}]
+	] as const)('builds a string_start with %s', async (_label, stringStart) => {
+		const py = await engine;
+		const built = coerceToString({ stringStart, contents: [] } as never);
+		const expected = _label === 'no keys at all' ? '""' : 'r""';
+		expect(String(await py.render(built))).toBe(expected);
+	});
+});
+
