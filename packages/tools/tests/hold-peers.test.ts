@@ -356,6 +356,60 @@ it.runIf(darwin)('releases again after a release could not take the lock', async
 	expect(work.map(throttled)).toEqual([false, false]);
 });
 
+const sweepingHold = (root: number, state: string, extra: { exclusive?: boolean; holdWaitMs?: number } = {}) =>
+	holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 100, ...extra });
+
+it.runIf(darwin)('holds nothing for a plain hold that starts while an exclusive hold is live, until that hold ends', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root, work } = await fakeSession(dir);
+	const bench = await sweepingHold(root, state, { exclusive: true });
+	const suite = sweepingHold(root, state);
+	expect(await within(suite, 1000)).toBeUndefined();
+	bench.release();
+	expect(work.map(throttled)).toEqual([false, false]);
+	const hold = await suite;
+	expect(work.map(throttled)).toEqual([true, true]);
+	hold.release();
+});
+
+it.runIf(darwin)('holds nothing for an exclusive hold that starts while any hold is live, until it ends', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root, work } = await fakeSession(dir);
+	const suite = await sweepingHold(root, state);
+	const bench = sweepingHold(root, state, { exclusive: true });
+	expect(await within(bench, 1000)).toBeUndefined();
+	suite.release();
+	const hold = await bench;
+	expect(work.map(throttled)).toEqual([true, true]);
+	hold.release();
+});
+
+it.runIf(darwin)('serialises two exclusive holds', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root } = await fakeSession(dir);
+	const first = await sweepingHold(root, state, { exclusive: true });
+	const second = sweepingHold(root, state, { exclusive: true });
+	expect(await within(second, 1000)).toBeUndefined();
+	first.release();
+	(await second).release();
+});
+
+it.runIf(darwin)('stops waiting for a hold that does not end, naming it', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root } = await fakeSession(dir);
+	const bench = await sweepingHold(root, state, { exclusive: true });
+	cleanups.push(() => bench.release());
+	const outcome = await sweepingHold(root, state, { holdWaitMs: 400 }).then(
+		() => 'held',
+		(error: Error) => error.message
+	);
+	expect(outcome).toContain(`the hold of pid ${process.pid}`);
+});
+
 it.runIf(darwin)('keeps what a killed hold took held while another hold still holds it', async () => {
 	const dir = scratch();
 	const state = join(dir, 'hold.json');

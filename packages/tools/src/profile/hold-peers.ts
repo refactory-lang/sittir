@@ -23,6 +23,8 @@ export interface HoldOptions {
 	readonly state?: string;
 	readonly sessionName?: string;
 	readonly lockWaitMs?: number;
+	readonly exclusive?: boolean;
+	readonly holdWaitMs?: number;
 }
 
 interface Owner {
@@ -46,6 +48,7 @@ export interface Claim {
 
 interface HoldState extends Holding {
 	readonly id: string;
+	readonly exclusive?: boolean;
 	readonly owner: Owner;
 }
 
@@ -66,6 +69,7 @@ const WATCH = '--watch';
 const SESSION = 'claude';
 const LOCK_WAIT_MS = 5000;
 const LOCK_POLL_MS = 10;
+const HOLD_WAIT_MS = 30 * 60 * 1000;
 const DEFAULT_STATE = join(homedir(), 'Library', 'Caches', 'sittir', 'hold-peers.json');
 
 const isSession = (command: string, name: string) => command === name || command.endsWith(`/${name}`);
@@ -292,10 +296,27 @@ export async function holdPeers(options: HoldOptions = {}): Promise<PeerHold> {
 	const bystanders = new Map<number, Mark>();
 	const holding = (): Holding => ({ held: [...held.values()], kept: [...kept.values()], bystanders: [...bystanders.values()] });
 	const id = `${owner.pid} ${owner.started} ${acquired++}`;
-	const entry = (): HoldState => ({ id, owner, ...holding() });
+	const exclusive = options.exclusive === true;
+	const entry = (): HoldState => ({ id, owner, exclusive, ...holding() });
 	const record = (ledger: Ledger) => writeLedger(path, { holds: [...ledger.holds.filter((hold) => hold.id !== id), entry()] });
-	settle(path, waitMs);
-	withLock(path, waitMs, () => record(readLedger(path)));
+	const holdDeadline = Date.now() + (options.holdWaitMs ?? HOLD_WAIT_MS);
+	let waitingOn: number | undefined;
+	for (;;) {
+		settle(path, waitMs);
+		const blocker = withLock(path, waitMs, () => {
+			const ledger = readLedger(path);
+			const blocking = ledger.holds.find((hold) => exclusive || hold.exclusive === true);
+			if (blocking === undefined) record(ledger);
+			return blocking;
+		});
+		if (blocker === undefined) break;
+		if (Date.now() >= holdDeadline) throw new Error(`hold-peers: gave up waiting for the hold of pid ${blocker.owner.pid} to end`);
+		if (blocker.owner.pid !== waitingOn) {
+			waitingOn = blocker.owner.pid;
+			process.stderr.write(`hold-peers: waiting for the hold of pid ${waitingOn} to end\n`);
+		}
+		await new Promise((resolve) => setTimeout(resolve, intervalMs));
+	}
 	const watchdog = spawn(process.execPath, [fileURLToPath(import.meta.url), WATCH, path, id, String(owner.pid), owner.started, String(Math.min(intervalMs, 500)), String(waitMs)], {
 		detached: true,
 		stdio: 'ignore'
