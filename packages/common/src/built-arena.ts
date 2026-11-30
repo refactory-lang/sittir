@@ -1191,17 +1191,21 @@ export class Arena {
 		this.#setRow(holder, siteKey(word, item, side, this.format)!, this.#keptEntries(entries).map((entry) => entry.cell));
 	}
 
-	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, and a kind with text as a leaf entry, which holds its string chunk once more. Refuses any other entry, and a node named by no record a read left, before any is written. */
+	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, held once more, and a kind with text as a leaf entry, which holds its string chunk once more. Refuses any other entry, and a node named by no record a read left, before any is written. */
 	#keptEntries(entries: readonly WireNode[], take: (at: number) => void = (at) => this.adopt(at)): KeptEntry[] {
 		const forms = entries.map((entry) => keptForm(entry, this));
 		const kept = forms.map((form): KeptEntry => {
 			if (form.form === 'layout') return { cell: unitCell(form.kind, this.format), layout: form.kind, counted: false };
-			if (form.form === 'record') return { cell: builtCell(form.at), counted: form.adopt };
+			if (form.form === 'record') return { cell: builtCell(form.at), counted: true };
 			const entry = this.entry(form.kind === BLANK_KIND_ID ? 0 : form.kind, form.text);
 			this.holdText(entry.at);
 			return { cell: builtCell(entry.at), counted: true };
 		});
-		for (const form of forms) if (form.form === 'record' && form.adopt) take(form.at);
+		for (const form of forms) {
+			if (form.form !== 'record') continue;
+			if (form.adopt) take(form.at);
+			else this.hold(form.at);
+		}
 		return kept;
 	}
 
@@ -2092,7 +2096,10 @@ function parsedCell(arena: Arena, value: object): number {
 	if (coordinate !== undefined && named?.$node !== undefined) {
 		if (treeOf(value)?.arena !== arena) throw new Error(otherEngineRefusal(BUILT_RECORD, value, 'parsed'));
 		const kind = (value as { readonly $type?: unknown }).$type;
-		if (named.$site === undefined && (typeof kind !== 'number' || kind === arena.kindAt(named.$node))) return builtCell(named.$node);
+		if (named.$site === undefined && (typeof kind !== 'number' || kind === arena.kindAt(named.$node))) {
+			arena.hold(named.$node);
+			return builtCell(named.$node);
+		}
 		return builtCell(arena.linkRow(typeof kind === 'number' ? kind : named.$type!, named.$node, named.$site, coordinate.$span));
 	}
 	throw new Error(`a built record holds only nodes its own engine built or parsed, not ${foreignValue(value)}`);
