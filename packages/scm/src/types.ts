@@ -5,6 +5,7 @@ import type {
 	LooseValue,
 	NodeNs,
 	KeywordNs,
+	LayoutNs,
 	LeafNs,
 	Terminal,
 	NonEmptyArray,
@@ -43,14 +44,6 @@ export type LeafScalarMap = {};
 
 export type LeafStringMap = {
 	[TSKindId.Anchor]: '.';
-	[TSKindId.Tight]: '';
-	[TSKindId.Space]: ' ';
-	[TSKindId.Tab]: '\t';
-	[TSKindId.Newline]: '\n';
-	[TSKindId.Blankline]: '\n\n';
-	[TSKindId.DoubleBlankline]: '\n\n\n';
-	[TSKindId.Indent]: '﷐\n';
-	[TSKindId.Dedent]: '﷑\n';
 	[TSKindId.Star]: '*';
 	[TSKindId.Plus]: '+';
 	[TSKindId.Qmark]: '?';
@@ -1596,14 +1589,14 @@ export interface NamedNodeGroupAnchoredLastNs extends NodeNs<
 	readonly LooseArgs: NamedNodeGroupAnchoredLast.LooseArgs;
 }
 export interface AnchorNs extends KeywordNs<TSKindId.Anchor, '.', TSKindId.Anchor> {}
-export interface TightNs extends KeywordNs<TSKindId.Tight, '', TSKindId.Tight> {}
-export interface SpaceNs extends KeywordNs<TSKindId.Space, ' ', TSKindId.Space> {}
-export interface TabNs extends KeywordNs<TSKindId.Tab, '\t', TSKindId.Tab> {}
-export interface NewlineNs extends KeywordNs<TSKindId.Newline, '\n', TSKindId.Newline> {}
-export interface BlanklineNs extends KeywordNs<TSKindId.Blankline, '\n\n', TSKindId.Blankline> {}
-export interface DoubleBlanklineNs extends KeywordNs<TSKindId.DoubleBlankline, '\n\n\n', TSKindId.DoubleBlankline> {}
-export interface IndentNs extends KeywordNs<TSKindId.Indent, '﷐\n', TSKindId.Indent> {}
-export interface DedentNs extends KeywordNs<TSKindId.Dedent, '﷑\n', TSKindId.Dedent> {}
+export interface TightNs extends LayoutNs<TSKindId.Tight, TSKindId.Tight> {}
+export interface SpaceNs extends LayoutNs<TSKindId.Space, TSKindId.Space> {}
+export interface TabNs extends LayoutNs<TSKindId.Tab, TSKindId.Tab> {}
+export interface NewlineNs extends LayoutNs<TSKindId.Newline, TSKindId.Newline> {}
+export interface BlanklineNs extends LayoutNs<TSKindId.Blankline, TSKindId.Blankline> {}
+export interface DoubleBlanklineNs extends LayoutNs<TSKindId.DoubleBlankline, TSKindId.DoubleBlankline> {}
+export interface IndentNs extends LayoutNs<TSKindId.Indent, TSKindId.Indent> {}
+export interface DedentNs extends LayoutNs<TSKindId.Dedent, TSKindId.Dedent> {}
 export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
 export interface ImmediateIdentifierNs extends LeafNs<
 	ImmediateIdentifier,

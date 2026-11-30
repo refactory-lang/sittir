@@ -1341,6 +1341,29 @@ export interface KeywordNs<Id extends number, Text extends string, Kind extends 
 }
 
 /**
+ * LayoutNs<Id, Kind> — the namespace family for a layout kind: a member of
+ * the grammar's `_layout` supertype or a depth mover (tight, space, tab,
+ * newline, blankline, double blankline, indent, dedent, whichever the
+ * grammar declares). Like a keyword its storage is its id, so `Node` /
+ * `Bound` are the id and the builder takes no arguments. Unlike a keyword
+ * it has no text of its own: the bytes a layout kind renders come from the
+ * render options (the newline arm, the indent unit), so `Loose` is the kind
+ * id alone. Same member set as {@link NodeNs} and {@link KeywordNs} so
+ * every `*For<K>` projection and the `WidenValue` namespace lookup index it
+ * uniformly.
+ */
+export interface LayoutNs<Id extends number, Kind extends number = number> {
+	readonly Node: Id;
+	readonly Config: never;
+	readonly Bound: Id;
+	readonly BuildArgs: [];
+	readonly LooseArgs: [];
+	readonly Loose: Id;
+	readonly LooseConfig: never;
+	readonly Kind: Kind;
+}
+
+/**
  * LeafNs<Node, Text, Bound, Kind> — the namespace family for a
  * text-constructible leaf kind: a pattern (any string) or an enum (one of
  * its literals). The factory takes the text and returns the built node, so
