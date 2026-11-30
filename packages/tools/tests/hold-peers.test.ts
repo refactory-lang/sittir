@@ -52,32 +52,45 @@ function scratch(): string {
 interface FakeSession {
 	readonly root: number;
 	readonly work: number[];
-	readonly session: ChildProcess;
+	readonly ended: () => Promise<void>;
 	readonly read: (label: string, count?: number) => Promise<number[]>;
 }
+
+const alive = (pid: number) => {
+	try {
+		process.kill(pid, 0);
+		return true;
+	} catch {
+		return false;
+	}
+};
 
 async function fakeSession(dir: string, work = ['sleep 60', 'sleep 60'], forkWindowSeconds = 0): Promise<FakeSession> {
 	const shell = join(dir, FAKE_SESSION);
 	copyFileSync('/bin/bash', shell);
 	execFileSync('codesign', ['-s', '-', '-f', shell], { stdio: 'ignore' });
 	const started = (command: string) => (forkWindowSeconds === 0 ? command : `( sleep ${forkWindowSeconds}; exec ${command} )`);
-	const session = spawn(shell, ['-c', `${work.map((command) => `${started(command)} & echo "work $!";`).join(' ')} wait`], {
-		stdio: ['ignore', 'pipe', 'ignore'],
-		detached: true
-	});
+	const script = `${work.map((command) => `${started(command)} & echo "work $!";`).join(' ')} wait`;
+	const launcher = spawn('/bin/bash', ['-c', 'set -m; "$0" -c "$1" & echo "root $!"', shell, script], { stdio: ['ignore', 'pipe', 'ignore'] });
+	const read = pidLines(launcher.stdout!);
+	const [root] = await read('root');
 	cleanups.push(() => {
 		try {
-			execFileSync('pkill', ['-P', String(session.pid)]);
+			execFileSync('pkill', ['-P', String(root)]);
 		} catch {}
-		session.kill('SIGKILL');
+		try {
+			process.kill(root!, 'SIGKILL');
+		} catch {}
 	});
-	const read = pidLines(session.stdout!);
 	const pids = await read('work', work.length);
 	await eventually(() => {
 		const taken = new Set(peerWork(processTable(), undefined, FAKE_SESSION).map((row) => row.pid));
 		return pids.every((pid) => taken.has(pid));
 	});
-	return { root: session.pid!, work: pids, session, read };
+	const ended = async () => {
+		while (alive(root!)) await pause(20);
+	};
+	return { root: root!, work: pids, ended, read };
 }
 
 function holderProcess(root: number, state: string, env: NodeJS.ProcessEnv = process.env): Promise<ChildProcess> {
@@ -346,12 +359,12 @@ it.runIf(darwin)('gives back what a held process started and left behind before 
 	const dir = scratch();
 	const go = join(dir, 'go');
 	execFileSync('mkfifo', [go]);
-	const { root, work, session, read } = await fakeSession(dir, [`bash -c 'read _ < ${go}; sleep 60 & taskpolicy -b -p $!; echo "left $!"; exit'`]);
+	const { root, work, ended: sessionEnded, read } = await fakeSession(dir, [`bash -c 'read _ < ${go}; sleep 60 & taskpolicy -b -p $!; echo "left $!"; exit'`]);
 	const [shell] = work;
 	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
 	expect(throttled(shell!)).toBe(true);
 	execFileSync('taskpolicy', ['-B', '-p', String(shell)]);
-	const ended = new Promise((resolve) => session.once('exit', resolve));
+	const ended = sessionEnded();
 	writeFileSync(go, '\n');
 	const [left] = await read('left');
 	cleanups.push(() => {
@@ -405,13 +418,13 @@ it.runIf(darwin)('leaves a session that is not named like the hold’s sessions 
 	const dir = scratch();
 	const go = join(dir, 'go');
 	execFileSync('mkfifo', [go]);
-	const { root, work, session, read } = await fakeSession(dir, [`bash -c 'read _ < ${go}; sleep 60 & taskpolicy -b -p $!; echo "left $!"; exit'`]);
+	const { root, work, ended: sessionEnded, read } = await fakeSession(dir, [`bash -c 'read _ < ${go}; sleep 60 & taskpolicy -b -p $!; echo "left $!"; exit'`]);
 	const [shell] = work;
 	const foreign = await holdPeers({ within: root, state: join(dir, 'foreign.json'), intervalMs: 60_000 });
 	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
 	expect(throttled(shell!)).toBe(true);
 	execFileSync('taskpolicy', ['-B', '-p', String(shell)]);
-	const ended = new Promise((resolve) => session.once('exit', resolve));
+	const ended = sessionEnded();
 	writeFileSync(go, '\n');
 	const [left] = await read('left');
 	cleanups.push(() => {
@@ -424,4 +437,11 @@ it.runIf(darwin)('leaves a session that is not named like the hold’s sessions 
 	expect(throttled(left!)).toBe(true);
 	hold.release();
 	expect(throttled(left!)).toBe(false);
+});
+
+it.runIf(darwin)('runs its fixture sessions outside the ancestry of any real session', async () => {
+	const { root, work } = await fakeSession(scratch());
+	const rows = processTable();
+	expect([root, ...work].map((pid) => sessionOf(rows, pid))).toEqual([root, ...work].map(() => undefined));
+	expect(peerWork(rows, undefined).filter((row) => [root, ...work].includes(row.pid))).toEqual([]);
 });
