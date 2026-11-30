@@ -1,6 +1,7 @@
 // The built side of the text phases. A read tree is rebuilt through the
 // grammar's factories, the dispatch the factory-storage validator uses
-// (materialize, then buildFactoryNodeFromReference), with the factories run
+// (materialize, then buildFactoryNodeFromReference with the read's tree, as
+// the validator passes it, so each child is rebuilt too), with the factories run
 // in the measured engine's build scope (scopeBuilders), so arena storage
 // builds records and object storage builds object nodes. A node that does not
 // rebuild, or whose rebuild still holds a node it did not build (one the read
@@ -11,8 +12,9 @@
 // built leaf reached through its parent's slot, a text slot's value (a
 // token interior's capture, which the slot's reader returns as a string), and
 // a lone built leaf, each placed leaf's text built again on its own through its
-// kind's builder. A version whose tree lacks one of the exports the rebuild
-// needs fails, naming it.
+// kind's builder, except a text the builder refuses on its own, which only its
+// parent's form takes (a raw string's content). A version whose tree lacks one
+// of the exports the rebuild needs fails, naming it.
 import { performance } from 'node:perf_hooks';
 
 const REREADS = 10;
@@ -45,6 +47,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
   const scopeBuilders = await exportOf(common + 'engine-boundary.js', 'scopeBuilders');
   const storedSlotValues = await exportOf(common + 'utils.js', 'storedSlotValues');
   const sourceOf = await exportOf(common + 'utils.js', 'sourceOf');
+  const treeOf = await exportOf(common + 'tree-token.js', 'treeOf');
   const { Factory } = await exportOf(common + 'source.js', 'Source');
   const factoryMap = await exportOf(root + '/packages/' + grammar + '/dist/factories/raw.js', '_factoryMap');
   const artifacts = { ...(await loadFactoryArtifacts(grammar)), factoryMap: scopeBuilders(engine, factoryMap) };
@@ -61,7 +64,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
   function rebuilt(node, into) {
     let built = null;
     try {
-      built = buildFactoryNodeFromReference(materialize(node, accessorOf), kindNameFromId(node.$type), artifacts, { kindNameFromId, accessorOf, placeText: true });
+      built = buildFactoryNodeFromReference(materialize(node, accessorOf), kindNameFromId(node.$type), artifacts, { kindNameFromId, accessorOf, tree: treeOf(node), placeText: true });
     } catch {
       built = null;
     }
@@ -100,7 +103,12 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     const slots = nodes.flatMap((node) => accessorsOf(node).filter((accessor) => textSlots.has(`${node.$type} ${accessor}`)).map((accessor) => [node, accessor]));
     const lone = placed.flatMap((leaf) => {
       const builder = engine.build[builderName(kindNameFromId(leaf.$type))];
-      return typeof builder === 'function' ? [builder(leaf.$text())] : [];
+      if (typeof builder !== 'function') return [];
+      try {
+        return [builder(leaf.$text())];
+      } catch {
+        return [];
+      }
     });
     return { pairs, built, placed, slots, lone };
   }
