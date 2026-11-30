@@ -34,6 +34,16 @@ describe('distributeInlineAliasChoices', () => {
 		);
 	});
 
+	it('an alias over an optional is unchanged, and an optional arm stays one arm, as an OPTIONAL did, so its blank is never aliased', () => {
+		const blank = { type: 'BLANK' } as Rule<'evaluate'>;
+		const whole = alias(choice(sym('a'), blank), 'display');
+		expect(distributeInlineAliasChoices(whole, inlining())).toBe(whole);
+		const several = alias(choice(sym('a'), sym('b'), blank), 'display');
+		expect(distributeInlineAliasChoices(several, inlining())).toBe(several);
+		const nested = alias(choice(choice(sym('a'), blank), S('b')), 'display');
+		expect(distributeInlineAliasChoices(nested, inlining())).toEqual(choice(alias(choice(sym('a'), blank), 'display'), alias(S('b'), 'display')));
+	});
+
 	it('an alias over a single symbol or literal is unchanged', () => {
 		const rule = alias(sym('x'), 'y');
 		expect(distributeInlineAliasChoices(rule, inlining())).toBe(rule);

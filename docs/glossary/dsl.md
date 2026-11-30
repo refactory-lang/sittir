@@ -3602,8 +3602,7 @@ Whether a rule body contains a SYMBOL reference to its own name (direct self-ref
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::choiceArmsOf`
 
-The arms of a choice, nested choices flattened, or `undefined` for content
-that is not a choice.
+The arms of a choice, nested choices flattened, or `undefined` for content that is not a choice. An optional (a choice with a blank arm, as both runtimes build one; `optionalContentOf`) is not a choice of arms here: it is `undefined` at the top and one whole arm when nested, as an `OPTIONAL` was. So an alias over an optional is never distributed onto its blank.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::terminalContentOf`
 
@@ -9222,6 +9221,14 @@ Whether a rule is a `CHOICE` with no members. tree-sitter reads one as matching 
 ### `packages/codegen/src/dsl/rule-patterns.ts::ruleOf`
 
 The rule a rule-body value stands for, as tree-sitter's `dsl.js` normalizes it: a string is a `STRING`, a RegExp a `PATTERN` with its source as the value and its flags kept when it has any, a rule object passes through, and a `ReferenceError` (a reference to a name the grammar lacks) is thrown again. `undefined` or `null` throws, naming the rule when `name` is given, and anything else throws `Invalid rule`. Every place sittir turns an authored value into a rule goes through it: evaluate's builders and metadata lists, the layer's rule bodies, `ruleListEntryOf` and `normalizeMember`. So a RegExp reads the same in both runtimes, flags included.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::optionalStepOf`
+
+An optional's content and the step that reaches it: the member index when the content is one member of a choice with a blank arm, and `content` otherwise, both for an `OPTIONAL` and for a choice of several arms with a blank, whose content (`optionalContentOf`) is a choice of its other arms and no member of it. `mapRuleAt` rebuilds such a choice through `withOptionalContent`, so a terminated list whose last element is `choice(a, b, blank())` maps its element as it maps `optional(choice(a, b))`.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::mapRuleAt`
+
+Applies `fn` to the rule a path of steps reaches and rebuilds every rule on the way. A member index rebuilds the members; a `content` step rebuilds a wrapper's content, or, on a choice with a blank arm, its optional content (`optionalContentOf`), put back through `withOptionalContent` so the blanks stay where they were.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

@@ -1000,7 +1000,7 @@ function stripRuleAnnotations(rule: unknown): unknown {
 
 export function choiceArmsOf<R extends AnyRule>(content: R): readonly R[] | undefined {
 	const rule: AnyRule = content;
-	if (rule.type !== CHOICE) return undefined;
+	if (rule.type !== CHOICE || optionalContentOf(rule) !== undefined) return undefined;
 	return (rule.members as unknown as readonly R[]).flatMap((m) => choiceArmsOf(m) ?? [m]);
 }
 
@@ -1193,7 +1193,8 @@ function separatorPairOfRepeat<P extends PhaseName>(rule: Rule<P>, symbols: Symb
 function optionalStepOf<P extends PhaseName>(rule: Rule<P>): { content: Rule<P>; step: RuleStep } | undefined {
 	const content = optionalContentOf(rule);
 	if (content === undefined) return undefined;
-	return { content, step: rule.type === OPTIONAL ? 'content' : membersOf(rule).indexOf(content) };
+	const index = rule.type === OPTIONAL ? -1 : membersOf(rule).indexOf(content);
+	return { content, step: index === -1 ? 'content' : index };
 }
 
 function suffixTerminatedList<P extends PhaseName>(members: Rule<P>[], symbols: SymbolSource): TerminatedList<P> | null {
@@ -1242,6 +1243,8 @@ function mapRuleAt<P extends PhaseName>(rule: Rule<P>, path: readonly RuleStep[]
 	const [step, ...rest] = path;
 	if (step === undefined) return fn(rule);
 	if (step === 'content') {
+		const optional = rule.type === CHOICE ? optionalContentOf(rule) : undefined;
+		if (optional !== undefined) return withOptionalContent(rule, mapRuleAt(optional, rest, fn));
 		return { ...rule, content: mapRuleAt((rule as unknown as { content: Rule<P> }).content, rest, fn) } as Rule<P>;
 	}
 	const members = membersOf(rule).slice();

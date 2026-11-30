@@ -241,6 +241,25 @@ describe('enrich()', () => {
 			expect(rules.elems_element_name).toMatchObject({ type: FIELD, name: 'name', content: { type: SYMBOL, name: '_name' } });
 		});
 
+		it('reads a terminated list whose last element is an optional of several arms, as tree-sitter builds choice(a, b, blank())', () => {
+			const element = (): Rule<'evaluate'> => ({ type: CHOICE, members: [{ type: SYMBOL, name: 'a' }, { type: SYMBOL, name: 'b' }] }) as Rule<'evaluate'>;
+			const input = mkGrammar({
+				items: {
+					type: SEQ,
+					members: [
+						{ type: SEQ, members: [element(), { type: STRING, value: ';' }] },
+						{ type: REPEAT, content: { type: SEQ, members: [element(), { type: STRING, value: ';' }] } },
+						{ type: CHOICE, members: [{ type: SYMBOL, name: 'a' }, { type: SYMBOL, name: 'b' }, { type: 'BLANK' }] }
+					]
+				} as Rule<'evaluate'>,
+				a: { type: STRING, value: 'a' } as Rule<'evaluate'>,
+				b: { type: STRING, value: 'b' } as Rule<'evaluate'>
+			});
+			const tail = (runEnrich(input).grammar.rules.items as { members: Rule<'evaluate'>[] }).members[2];
+			expect(tail).toMatchObject({ type: CHOICE, members: [{}, { type: 'BLANK' }] });
+			expect((tail as { members: unknown[] }).members).toHaveLength(2);
+		});
+
 		it('leaves a separated list alone when its element may be absent, so the span field keeps the holes', () => {
 			const element = (): Rule<'evaluate'> =>
 				({
