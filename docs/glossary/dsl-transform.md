@@ -1725,11 +1725,11 @@ Removes `annotations.default` from a member, looking through an `ALIAS` to the a
 
 The rule algebra behind the token-form hoist. For a rule whose prec-peeled core is a `TOKEN` or `IMMEDIATE_TOKEN`, finds the outermost form alternation on any path from the token root (`findOutermostForms`) and distributes the whole token body over the arms: each arm becomes its own token of the same wrapper kind with the surrounding structure kept, and the result is a `CHOICE` of those tokens under the original prec stack. An arm that is itself an alternation is not descended into here; it stays one lexeme until the enrich hoist recurses into the minted arm. Two hazards are diagnostics: an arm that matches the empty string (a pattern is tested as an anchored regex against the empty string), and two arms with identical bodies. A presence choice is recognised in both spellings the two pipelines produce: a `CHOICE` with a blank arm (tree-sitter's) and an `OPTIONAL` node (sittir's evaluate), so both mint the same arms. Any other rule shape is returned as is.
 
-`fielded` holds the field sites as index paths from the rule root; each prec or token wrapper peeled on the way down consumes one path segment (`underWrapper`), so the sites handed to `findOutermostForms` are relative to the token body.
+`fielded` holds the field sites as edit paths from the rule root, as `applyPath` reads an edit key: a prec wrapper consumes no segment and the token wrapper consumes one (`underWrapper`), so the sites handed to `outermostChoices` are relative to the token body. The walk carries two paths: the index path through every node, where a site's arms replace or drop the choice, and the edit path, which skips each prec wrapper, where it compares against the field sites.
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::isFieldedAt`
 
-Whether an index path is exactly one of the field sites.
+Whether an edit path (prec wrappers consume no segment) is exactly one of the field sites.
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::underWrapper`
 
@@ -1753,11 +1753,15 @@ The factoring step of `factorSharedOptional` at one choice whose members are alr
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::innerOptionalContentOf`
 
-The content of an optional (`rule-patterns.ts::optionalContentOf`), read through every optional directly inside it, or `undefined` when the rule is no optional. It takes the optional's index path in the token body and the authored field sites (`isFieldedAt`), and stops at an optional whose content, or that content's own content, is a field site, so an authored `field()` inside a doubled optional keeps the site it names and the token stays whole. An optional of an optional matches the same text as the inner one, so `outermostChoices` classifies `optional(optional(choice(x, yz)))` by `choice(x, yz)`, as it does `optional(choice(x, yz))`: every spelling of one token language splits into the same forms, and the hoist, which replaces or drops the outer site, removes both layers. Only a token body's choices are read through it.
+The content of an optional (`rule-patterns.ts::optionalContentOf`), read through every optional directly inside it, or `undefined` when the rule is no optional. It takes the optional's edit path in the token body and the authored field sites (`isFieldedAt`), and stops at an optional whose content, or that content's own content, is a field site, so an authored `field()` inside a doubled optional keeps the site it names and the token stays whole. An optional of an optional matches the same text as the inner one, so `outermostChoices` classifies `optional(optional(choice(x, yz)))` by `choice(x, yz)`, as it does `optional(choice(x, yz))`: every spelling of one token language splits into the same forms, and the hoist, which replaces or drops the outer site, removes both layers. Only a token body's choices are read through it.
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::contentIndex`
 
 The index of an optional's content in its holder's index path: the content's position among the members when the optional is written as a choice with a blank arm, and `0` when it is an `OPTIONAL` node, whose content is its only child. `innerOptionalContentOf` extends the path by it at each optional it reads through, so the path it checks against the authored field sites is the one an edit key addresses.
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::splitsIntoForms`
+
+Whether the token-form hoist would split a rule with no authored sites: its prec-peeled core is a token wrapper whose body holds a form alternation (`outermostChoices` finds a `forms` site). Unlike `distributeTokenForms` it builds no arms and raises no diagnostic. Enrich passes it to `mintInlineTextTokens` as `selects`, so the inline tokens the hoist would split are named before the hoist runs.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`

@@ -99,6 +99,8 @@ export function tokenBodyKey(rule: AnyRule): string {
 export interface TextTokenMintCtx<R> {
 	readonly symbol: (name: string) => R;
 	readonly namingRules?: Readonly<Record<string, AnyRule>>;
+	readonly selects?: (site: AnyRule) => boolean;
+	readonly minted?: ReadonlySet<string>;
 }
 
 interface TextSiteCtx<T> {
@@ -116,8 +118,14 @@ function mapTextTokenSites<T extends AnyRule>(rule: T, ctx: TextSiteCtx<T>): T {
 	if (isTextTokenSite(rule)) return ctx.visit(rule);
 	if (rule.type === ALIAS && (rule as unknown as { named?: boolean }).named === true) return rule;
 	const { content, members } = rule as unknown as { content?: T; members?: readonly T[] };
-	if (content !== undefined) return { ...rule, content: mapTextTokenSites(content, ctx) };
-	if (members !== undefined) return { ...rule, members: members.map((member) => mapTextTokenSites(member, ctx)) };
+	if (content !== undefined) {
+		const mapped = mapTextTokenSites(content, ctx);
+		return mapped === content ? rule : { ...rule, content: mapped };
+	}
+	if (members !== undefined) {
+		const mapped = members.map((member) => mapTextTokenSites(member, ctx));
+		return mapped.every((member, i) => member === members[i]) ? rule : { ...rule, members: mapped };
+	}
 	return rule;
 }
 
@@ -128,6 +136,12 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 	};
 	const bodyKey = (site: AnyRule): string => tokenBodyKey(bodyOf(site));
 	const nonTerminal = <T extends AnyRule>(bag: Readonly<Record<string, T>>): [string, T][] => Object.entries(bag).filter(([, rule]) => !isTerminalRootRule(rule));
+	const { selects } = ctx;
+	if (selects !== undefined) {
+		let selected = false;
+		for (const [, rule] of nonTerminal(rules)) mapTextTokenSites(rule, { visit: (site) => ((selected ||= selects(site)), site) });
+		if (!selected) return { rules, mintedNames: [], owners: {} };
+	}
 	const nameOf = new Map<string, string>();
 	const nameSites = (bag: Readonly<Record<string, AnyRule>>): void => {
 		for (const [owner, rule] of nonTerminal(bag)) {
@@ -142,7 +156,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 			const base = `${owner.replace(/^_+/, '')}_text`;
 			fresh.forEach((key, i) => {
 				const name = fresh.length === 1 ? base : `${base}${i + 1}`;
-				if (Object.hasOwn(rules, name)) throw new Error(`mintInlineTextTokens: '${owner}' mints '${name}', which the grammar already names`);
+				if (Object.hasOwn(rules, name) && ctx.minted?.has(name) !== true) throw new Error(`mintInlineTextTokens: '${owner}' mints '${name}', which the grammar already names`);
 				nameOf.set(key, name);
 			});
 		}
@@ -156,6 +170,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 		let holds = false;
 		const rewritten = mapTextTokenSites(rule, {
 			visit: (site) => {
+				if (selects?.(site) === false) return site;
 				holds = true;
 				const { annotations } = site as R & { annotations?: unknown };
 				const name = nameOf.get(bodyKey(site))!;

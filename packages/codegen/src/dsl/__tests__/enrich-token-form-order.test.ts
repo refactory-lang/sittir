@@ -55,3 +55,29 @@ describe('a token mints the same forms whichever spelling writes its optional ch
 		expect(Object.keys(raw.rules).filter((name) => name.startsWith('text'))).toEqual(['text', 'text_arm1', 'text_arm2', 'text_arm3']);
 	}, 60_000);
 });
+
+const FORM_CHOICES = [
+	['choice(x, yz)', "choice('x', seq('y', 'z'))", ['_arm1', '_arm2']],
+	['choice(optional(x), optional(yz))', "choice(optional('x'), optional(seq('y', 'z')))", ['_arm1', '_arm2', '_arm3']],
+	['optional(optional(choice(x, yz)))', "optional(optional(choice('x', seq('y', 'z'))))", ['_arm1', '_arm2', '_arm3']]
+] as const;
+
+describe('an inline token over a form alternation splits in the first enrich', () => {
+	it.each(FORM_CHOICES)('%s', async (_, choice, arms) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `source: ($) => repeat($.item), item: () => seq('(', token(seq('[', ${choice}, ']')), ')')` }, '', {});
+		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+		expect(Object.keys(raw.rules).filter((name) => name.startsWith('item'))).toEqual(['item', 'item_text', ...arms.map((arm) => `item_text${arm}`)]);
+	}, 60_000);
+});
+
+describe('a field site under a prec wrapper keeps its token whole', () => {
+	it.each(FORM_CHOICES.flatMap(([label, choice]) => [
+		[`prec inside the token, ${label}`, `token(seq('[', prec(1, ${choice}), ']'))`],
+		[`prec over the token, ${label}`, `prec(1, token(seq('[', ${choice}, ']')))`]
+	]))('%s', async (_, body) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `source: ($) => repeat($.text), text: () => ${body}` }, "edits: { text: { '0/1': field('v') } }");
+		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+		expect(Object.keys(raw.rules).filter((name) => name.startsWith('text'))).toEqual(['text']);
+		expect(JSON.stringify(raw.rules.text)).toContain('"FIELD"');
+	}, 60_000);
+});
