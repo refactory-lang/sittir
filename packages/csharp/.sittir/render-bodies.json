@@ -1530,7 +1530,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "condition"
+			"name": "condition",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -1564,7 +1568,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "condition"
+			"name": "condition",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -8568,7 +8576,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "pattern"
+			"name": "pattern",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "if",
@@ -8578,7 +8590,11 @@
 					"body": [
 						{
 							"kind": "slot",
-							"name": "when_clause"
+							"name": "when_clause",
+							"join": {
+								"previous": false,
+								"next": true
+							}
 						}
 					]
 				}

@@ -2910,7 +2910,11 @@
 	"interpolation": [
 		{
 			"kind": "text",
-			"text": "{"
+			"text": "{",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -3312,7 +3316,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "*"
+			"text": "*",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",

@@ -8,18 +8,25 @@
 			"snapshot": "async {"
 		},
 		{
+			"entry": "Async closure",
+			"line": 1,
+			"class": "whitespace",
+			"live": "let _ = async || ();",
+			"snapshot": "let _ = async | | ();"
+		},
+		{
+			"entry": "Async move async move closure",
+			"line": 1,
+			"class": "whitespace",
+			"live": "let a = async move || async move {};",
+			"snapshot": "let a = async move | | async move {};"
+		},
+		{
 			"entry": "Gen Block",
 			"line": 2,
 			"class": "whitespace",
 			"live": "gen { let x = 10; }",
 			"snapshot": "gen {"
-		},
-		{
-			"entry": "Modules",
-			"line": 2,
-			"class": "whitespace",
-			"live": "",
-			"snapshot": "mod english {}"
 		},
 		{
 			"entry": "Function declarations",
@@ -106,25 +113,11 @@
 			"snapshot": ""
 		},
 		{
-			"entry": "Constant items",
-			"line": 2,
-			"class": "whitespace",
-			"live": "",
-			"snapshot": "trait Foo {"
-		},
-		{
 			"entry": "Static items",
 			"line": 2,
 			"class": "whitespace",
 			"live": "static mut __progname: *mut ::c_char;",
 			"snapshot": "static mut __progname: *mut::c_char;"
-		},
-		{
-			"entry": "Attributes",
-			"line": 6,
-			"class": "whitespace",
-			"live": "",
-			"snapshot": "#[derive(Debug, Eq,)]"
 		},
 		{
 			"entry": "Inner attributes",
@@ -142,17 +135,17 @@
 		},
 		{
 			"entry": "Attribute macros",
-			"line": 2,
+			"line": 3,
 			"class": "whitespace",
-			"live": "",
+			"live": "foo(#[bar(some tokens are special in other contexts: $/';()*()+.)] x);",
 			"snapshot": "foo(#[bar(some tokens are special in other contexts: $ /';() *() +.)] x);"
 		},
 		{
 			"entry": "Derive macro helper attributes",
-			"line": 4,
+			"line": 9,
 			"class": "whitespace",
-			"live": "",
-			"snapshot": "#[derive(Error, Debug)]"
+			"live": "    #[error(\"invalid index {idx}, expected at least {} and at most {}\", .limits.lo, .limits.hi)]",
+			"snapshot": "    #[error(\"invalid index {idx}, expected at least {} and at most {}\",.limits.lo,.limits.hi)]"
 		},
 		{
 			"entry": "Attributes and Expressions",
@@ -390,7 +383,14 @@
 			"line": 6,
 			"class": "whitespace",
 			"live": "h(|| -> i { j });",
-			"snapshot": "h(|| -> i {"
+			"snapshot": "h(| | -> i {"
+		},
+		{
+			"entry": "Generators",
+			"line": 1,
+			"class": "whitespace",
+			"live": "move || {",
+			"snapshot": "move | | {"
 		},
 		{
 			"entry": "Unsafe blocks",
@@ -468,13 +468,6 @@
 			"class": "whitespace",
 			"live": "  a @ A(_) | b @ B(..) => a,",
 			"snapshot": "    a @ A(_) | b @ B(..) => a,"
-		},
-		{
-			"entry": "Or patterns",
-			"line": 4,
-			"class": "whitespace",
-			"live": "",
-			"snapshot": "while let A(x) | B(x) = expr {"
 		},
 		{
 			"entry": "Inline const or Const blocks as pattern",

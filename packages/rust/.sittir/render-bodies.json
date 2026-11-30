@@ -324,7 +324,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "left",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -752,7 +756,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "expression"
+			"name": "expression",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -1517,7 +1525,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "|"
+			"text": "|",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -2537,7 +2549,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "object"
+			"name": "object",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -5720,7 +5736,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "start"
+			"name": "start",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -5758,7 +5778,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "start"
+			"name": "start",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",

@@ -54681,6 +54681,7 @@ fn render_conditional_expression<N: ConditionalExpressionFields + ?Sized>(node: 
     let condition = node.condition();
     let consequence = node.consequence();
     w.edge(::sittir_core::types::KindId(423), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     w.site_at(options::SITE_CONDITIONAL_EXPRESSION_QMARK_BEFORE);
     w.join_arm(::sittir_core::render::JoinArm::BOTH);
@@ -54701,6 +54702,7 @@ fn render_conditional_access_expression<N: ConditionalAccessExpressionFields + ?
     let condition = node.condition();
     let content = node.content();
     w.edge(::sittir_core::types::KindId(424), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     w.site_at(options::SITE_CONDITIONAL_ACCESS_EXPRESSION_QMARK_BEFORE);
     w.join_arm(::sittir_core::render::JoinArm::BOTH);
@@ -54821,7 +54823,9 @@ fn render_switch_expression_arm<N: SwitchExpressionArmFields + ?Sized>(node: &N,
     let pattern = node.pattern();
     let when_clause = View::new(node.when_clause(), "{}");
     w.edge(::sittir_core::types::KindId(433), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
+    if when_clause.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_when_clause", ::sittir_core::types::ItemIndex(0), w, |w| when_clause.render(w))?;
     w.site_at(options::SITE_SWITCH_EXPRESSION_ARM_EQ_GT_BEFORE);
     w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);

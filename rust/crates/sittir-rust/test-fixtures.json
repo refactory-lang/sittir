@@ -1716,7 +1716,7 @@
     "wrappedText": "fn _f() { let _ = 10; }"
   },
   {
-    "expectedOutput": "\nlet _ = async || ();\n",
+    "expectedOutput": "\nlet _ = async | | ();\n",
     "grammar": "rust",
     "input": {
       "$errors": [],
@@ -1747,16 +1747,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (unit_expression))))",
-    "expectedSourceOut": "\nlet _ = async || ();\n",
+    "expectedSourceOut": "\nlet _ = async | | ();\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nlet _ = async || ();\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nlet _ = async || ();\n"
+    "wrappedText": "\nlet _ = async | | ();\n"
   },
   {
-    "expectedOutput": "let _ = async || ();",
+    "expectedOutput": "let _ = async | | ();",
     "grammar": "rust",
     "input": {
       "$type": 223,
@@ -1781,16 +1781,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (unit_expression)))",
-    "expectedSourceOut": "let _ = async || ();",
+    "expectedSourceOut": "let _ = async | | ();",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "let_declaration",
     "sourceIn": "let _ = async || ();",
     "wrappedOffset": 0,
-    "wrappedText": "let _ = async || ();"
+    "wrappedText": "let _ = async | | ();"
   },
   {
-    "expectedOutput": "async || ()",
+    "expectedOutput": "async | | ()",
     "grammar": "rust",
     "input": {
       "$type": 371,
@@ -1810,16 +1810,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (unit_expression))",
-    "expectedSourceOut": "async || ()",
+    "expectedSourceOut": "async | | ()",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "async || ()",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = async || (); }"
+    "wrappedText": "fn _f() { let _ = async | | (); }"
   },
   {
-    "expectedOutput": "||",
+    "expectedOutput": "| |",
     "grammar": "rust",
     "input": {
       "$type": 302,
@@ -1832,16 +1832,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || expr(); }"
+    "wrappedText": "fn _f() { let _ = | | expr(); }"
   },
   {
-    "expectedOutput": "\nlet a = async move || async move {};\n",
+    "expectedOutput": "\nlet a = async move | | async move {};\n",
     "grammar": "rust",
     "input": {
       "$errors": [],
@@ -1882,16 +1882,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (let_declaration name: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (async_block body: (block)))))",
-    "expectedSourceOut": "\nlet a = async move || async move {};\n",
+    "expectedSourceOut": "\nlet a = async move | | async move {};\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nlet a = async move || async move {};\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nlet a = async move || async move {};\n"
+    "wrappedText": "\nlet a = async move | | async move {};\n"
   },
   {
-    "expectedOutput": "let a = async move || async move {};",
+    "expectedOutput": "let a = async move | | async move {};",
     "grammar": "rust",
     "input": {
       "$type": 223,
@@ -1926,16 +1926,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(let_declaration name: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (async_block body: (block))))",
-    "expectedSourceOut": "let a = async move || async move {};",
+    "expectedSourceOut": "let a = async move | | async move {};",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "let_declaration",
     "sourceIn": "let a = async move || async move {};",
     "wrappedOffset": 0,
-    "wrappedText": "let a = async move || async move {};"
+    "wrappedText": "let a = async move | | async move {};"
   },
   {
-    "expectedOutput": "async move || async move {}",
+    "expectedOutput": "async move | | async move {}",
     "grammar": "rust",
     "input": {
       "$type": 371,
@@ -1962,16 +1962,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (async_block body: (block)))",
-    "expectedSourceOut": "async move || async move {}",
+    "expectedSourceOut": "async move | | async move {}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "async move || async move {}",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = async move || async move {}; }"
+    "wrappedText": "fn _f() { let _ = async move | | async move {}; }"
   },
   {
-    "expectedOutput": "||",
+    "expectedOutput": "| |",
     "grammar": "rust",
     "input": {
       "$type": 302,
@@ -1984,13 +1984,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || expr(); }"
+    "wrappedText": "fn _f() { let _ = | | expr(); }"
   },
   {
     "expectedOutput": "async move {}",
@@ -103660,7 +103660,7 @@
     "wrappedText": "fn _f() { let _ = {}; }"
   },
   {
-    "expectedOutput": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n",
+    "expectedOutput": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = | | baz && quux {}\n\nif a && let b = | | c || d && e {}\n",
     "grammar": "rust",
     "input": {
       "$errors": [],
@@ -103919,13 +103919,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (expression_statement (if_expression condition: (let_condition pattern: (tuple_pattern elements: (tuple_pattern_elements item: (string_literal string_open: (string_open) elements: (string_content)) item: (identifier))) value: (identifier)) consequence: (block))) statements: (expression_statement (if_expression condition: (let_chain left: (let_condition pattern: (tuple_struct_pattern type: (identifier) fields: (patterns item: (string_literal string_open: (string_open) elements: (string_content)))) value: (identifier)) right: (identifier) right: (let_condition pattern: (tuple_pattern elements: (tuple_pattern_elements item: (identifier) item: (identifier))) value: (identifier))) consequence: (block))) statements: (expression_statement (if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier))))) consequence: (block))) statements: (expression_statement (if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier)))))) consequence: (block))))",
-    "expectedSourceOut": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n",
+    "expectedSourceOut": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = | | baz && quux {}\n\nif a && let b = | | c || d && e {}\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
+    "wrappedText": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = | | baz && quux {}\n\nif a && let b = | | c || d && e {}\n"
   },
   {
     "expectedOutput": "if let (\"Bacon\", b) = dish {}",
@@ -104083,7 +104083,7 @@
     "wrappedText": "if let Some(\"chained\") = a && b && let (C, D) = e {}\n"
   },
   {
-    "expectedOutput": "if foo && let bar = || baz && quux {}",
+    "expectedOutput": "if foo && let bar = | | baz && quux {}",
     "grammar": "rust",
     "input": {
       "$type": 179,
@@ -104140,16 +104140,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier))))) consequence: (block)))",
-    "expectedSourceOut": "if foo && let bar = || baz && quux {}",
+    "expectedSourceOut": "if foo && let bar = | | baz && quux {}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "if foo && let bar = || baz && quux {}",
     "wrappedOffset": 0,
-    "wrappedText": "if foo && let bar = || baz && quux {}\n"
+    "wrappedText": "if foo && let bar = | | baz && quux {}\n"
   },
   {
-    "expectedOutput": "if a && let b = || c || d && e {}",
+    "expectedOutput": "if a && let b = | | c || d && e {}",
     "grammar": "rust",
     "input": {
       "$type": 179,
@@ -104214,13 +104214,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier)))))) consequence: (block)))",
-    "expectedSourceOut": "if a && let b = || c || d && e {}",
+    "expectedSourceOut": "if a && let b = | | c || d && e {}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "if a && let b = || c || d && e {}",
     "wrappedOffset": 0,
-    "wrappedText": "if a && let b = || c || d && e {}\n"
+    "wrappedText": "if a && let b = | | c || d && e {}\n"
   },
   {
     "expectedOutput": "if let (\"Bacon\", b) = dish {}",
@@ -104372,7 +104372,7 @@
     "wrappedText": "fn _f() { let _ = if let Some(\"chained\") = a && b && let (C, D) = e {}; }"
   },
   {
-    "expectedOutput": "if foo && let bar = || baz && quux {}",
+    "expectedOutput": "if foo && let bar = | | baz && quux {}",
     "grammar": "rust",
     "input": {
       "$type": 287,
@@ -104426,16 +104426,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier))))) consequence: (block))",
-    "expectedSourceOut": "if foo && let bar = || baz && quux {}",
+    "expectedSourceOut": "if foo && let bar = | | baz && quux {}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "if_expression",
     "sourceIn": "if foo && let bar = || baz && quux {}",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = if foo && let bar = || baz && quux {}; }"
+    "wrappedText": "fn _f() { let _ = if foo && let bar = | | baz && quux {}; }"
   },
   {
-    "expectedOutput": "if a && let b = || c || d && e {}",
+    "expectedOutput": "if a && let b = | | c || d && e {}",
     "grammar": "rust",
     "input": {
       "$type": 287,
@@ -104497,13 +104497,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier)))))) consequence: (block))",
-    "expectedSourceOut": "if a && let b = || c || d && e {}",
+    "expectedSourceOut": "if a && let b = | | c || d && e {}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "if_expression",
     "sourceIn": "if a && let b = || c || d && e {}",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = if a && let b = || c || d && e {}; }"
+    "wrappedText": "fn _f() { let _ = if a && let b = | | c || d && e {}; }"
   },
   {
     "expectedOutput": "let (\"Bacon\", b) = dish",
@@ -104650,7 +104650,7 @@
     "wrappedText": "fn _f() { let _ = if let (C, D) = e {}; }"
   },
   {
-    "expectedOutput": "let bar = || baz && quux",
+    "expectedOutput": "let bar = | | baz && quux",
     "grammar": "rust",
     "input": {
       "$type": 288,
@@ -104688,16 +104688,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier))))",
-    "expectedSourceOut": "let bar = || baz && quux",
+    "expectedSourceOut": "let bar = | | baz && quux",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "let_condition",
     "sourceIn": "let bar = || baz && quux",
     "wrappedOffset": 21,
-    "wrappedText": "fn _f() { let _ = if let bar = || baz && quux {}; }"
+    "wrappedText": "fn _f() { let _ = if let bar = | | baz && quux {}; }"
   },
   {
-    "expectedOutput": "let b = || c || d && e",
+    "expectedOutput": "let b = | | c || d && e",
     "grammar": "rust",
     "input": {
       "$type": 288,
@@ -104743,13 +104743,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier)))))",
-    "expectedSourceOut": "let b = || c || d && e",
+    "expectedSourceOut": "let b = | | c || d && e",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "let_condition",
     "sourceIn": "let b = || c || d && e",
     "wrappedOffset": 21,
-    "wrappedText": "fn _f() { let _ = if let b = || c || d && e {}; }"
+    "wrappedText": "fn _f() { let _ = if let b = | | c || d && e {}; }"
   },
   {
     "expectedOutput": "(\"Bacon\", b)",
@@ -105138,7 +105138,7 @@
     "wrappedText": "fn _f() { let _ = if let Some(\"chained\") = a && b && let (C, D) = e {}; }"
   },
   {
-    "expectedOutput": "foo && let bar = || baz && quux",
+    "expectedOutput": "foo && let bar = | | baz && quux",
     "grammar": "rust",
     "input": {
       "$type": 289,
@@ -105185,16 +105185,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier)))))",
-    "expectedSourceOut": "foo && let bar = || baz && quux",
+    "expectedSourceOut": "foo && let bar = | | baz && quux",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "_let_chain",
     "sourceIn": "foo && let bar = || baz && quux",
     "wrappedOffset": 21,
-    "wrappedText": "fn _f() { let _ = if foo && let bar = || baz && quux {}; }"
+    "wrappedText": "fn _f() { let _ = if foo && let bar = | | baz && quux {}; }"
   },
   {
-    "expectedOutput": "a && let b = || c || d && e",
+    "expectedOutput": "a && let b = | | c || d && e",
     "grammar": "rust",
     "input": {
       "$type": 289,
@@ -105249,13 +105249,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier))))))",
-    "expectedSourceOut": "a && let b = || c || d && e",
+    "expectedSourceOut": "a && let b = | | c || d && e",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "_let_chain",
     "sourceIn": "a && let b = || c || d && e",
     "wrappedOffset": 21,
-    "wrappedText": "fn _f() { let _ = if a && let b = || c || d && e {}; }"
+    "wrappedText": "fn _f() { let _ = if a && let b = | | c || d && e {}; }"
   },
   {
     "expectedOutput": "Some(\"chained\")",
@@ -105339,7 +105339,7 @@
     "wrappedText": "fn _f() { let [\"chained\"] = (); }"
   },
   {
-    "expectedOutput": "|| baz && quux",
+    "expectedOutput": "| | baz && quux",
     "grammar": "rust",
     "input": {
       "$type": 371,
@@ -105370,16 +105370,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier)))",
-    "expectedSourceOut": "|| baz && quux",
+    "expectedSourceOut": "| | baz && quux",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "|| baz && quux",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || baz && quux; }"
+    "wrappedText": "fn _f() { let _ = | | baz && quux; }"
   },
   {
-    "expectedOutput": "|| c || d && e",
+    "expectedOutput": "| | c || d && e",
     "grammar": "rust",
     "input": {
       "$type": 371,
@@ -105418,16 +105418,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier))))",
-    "expectedSourceOut": "|| c || d && e",
+    "expectedSourceOut": "| | c || d && e",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "|| c || d && e",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || c || d && e; }"
+    "wrappedText": "fn _f() { let _ = | | c || d && e; }"
   },
   {
-    "expectedOutput": "||",
+    "expectedOutput": "| |",
     "grammar": "rust",
     "input": {
       "$type": 302,
@@ -105440,16 +105440,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || expr(); }"
+    "wrappedText": "fn _f() { let _ = | | expr(); }"
   },
   {
-    "expectedOutput": "||",
+    "expectedOutput": "| |",
     "grammar": "rust",
     "input": {
       "$type": 302,
@@ -105462,13 +105462,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || expr(); }"
+    "wrappedText": "fn _f() { let _ = | | expr(); }"
   },
   {
     "expectedOutput": "baz && quux",
@@ -119981,7 +119981,7 @@
     "wrappedText": "fn _f() { let _ = 8; }"
   },
   {
-    "expectedOutput": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i {\n    j\n});\n",
+    "expectedOutput": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(| | -> i {\n    j\n});\n",
     "grammar": "rust",
     "input": {
       "$errors": [],
@@ -120264,13 +120264,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (expression_statement (expression_statement_with_semi expression: (call_expression function: (field_expression object: (identifier) property: (field_identifier)) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_expr parameters: (closure_parameters parameters: (closure_parameter (tuple_pattern elements: (tuple_pattern_elements item: (identifier) item: (identifier))))) body: (call_expression function: (field_expression object: (identifier) property: (field_identifier)) arguments: (arguments elements: (arguments_elements item: (argument (identifier)))))))))))) statements: (expression_statement (expression_statement_with_semi expression: (call_expression function: (field_expression object: (identifier) property: (field_identifier)) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_expr parameters: (closure_parameters parameters: (closure_parameter (mut_pattern mutable_specifier: (mutable_specifier) pattern: (identifier)))) body: (block statements: (expression_statement (expression_statement_with_semi expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier))))))) trailing_expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier))))))))))))) statements: (expression_statement (expression_statement_with_semi expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (type_identifier) body: (block trailing_expression: (identifier))))))))))",
-    "expectedSourceOut": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i {\n    j\n});\n",
+    "expectedSourceOut": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(| | -> i {\n    j\n});\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n",
     "wrappedOffset": 0,
-    "wrappedText": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i {\n    j\n});\n"
+    "wrappedText": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(| | -> i {\n    j\n});\n"
   },
   {
     "expectedOutput": "a.map(|(b, c)| b.push(c));",
@@ -120574,7 +120574,7 @@
     "wrappedText": "f(e);\n"
   },
   {
-    "expectedOutput": "h(|| -> i {\n    j\n});",
+    "expectedOutput": "h(| | -> i {\n    j\n});",
     "grammar": "rust",
     "input": {
       "$type": 179,
@@ -120634,13 +120634,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (expression_statement_with_semi expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (type_identifier) body: (block trailing_expression: (identifier)))))))))",
-    "expectedSourceOut": "h(|| -> i {\n    j\n});",
+    "expectedSourceOut": "h(| | -> i {\n    j\n});",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "h(|| -> i { j });",
     "wrappedOffset": 0,
-    "wrappedText": "h(|| -> i {\n    j\n});\n"
+    "wrappedText": "h(| | -> i {\n    j\n});\n"
   },
   {
     "expectedOutput": "a.map(|(b, c)| b.push(c));",
@@ -120935,7 +120935,7 @@
     "wrappedText": "f(e);\n"
   },
   {
-    "expectedOutput": "h(|| -> i {\n    j\n});",
+    "expectedOutput": "h(| | -> i {\n    j\n});",
     "grammar": "rust",
     "input": {
       "$type": 395,
@@ -120992,13 +120992,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement_with_semi expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (type_identifier) body: (block trailing_expression: (identifier))))))))",
-    "expectedSourceOut": "h(|| -> i {\n    j\n});",
+    "expectedSourceOut": "h(| | -> i {\n    j\n});",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement_with_semi",
     "sourceIn": "h(|| -> i { j });",
     "wrappedOffset": 0,
-    "wrappedText": "h(|| -> i {\n    j\n});\n"
+    "wrappedText": "h(| | -> i {\n    j\n});\n"
   },
   {
     "expectedOutput": "a.map(|(b, c)| b.push(c))",
@@ -121378,7 +121378,7 @@
     "wrappedText": "fn _f() { let _ = g(e); }"
   },
   {
-    "expectedOutput": "h(|| -> i {\n    j\n})",
+    "expectedOutput": "h(| | -> i {\n    j\n})",
     "grammar": "rust",
     "input": {
       "$type": 276,
@@ -121432,13 +121432,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (type_identifier) body: (block trailing_expression: (identifier)))))))",
-    "expectedSourceOut": "h(|| -> i {\n    j\n})",
+    "expectedSourceOut": "h(| | -> i {\n    j\n})",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "call_expression",
     "sourceIn": "h(|| -> i { j })",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = h(|| -> i {\n    j\n}); }"
+    "wrappedText": "fn _f() { let _ = h(| | -> i {\n    j\n}); }"
   },
   {
     "expectedOutput": "a.map",
@@ -121924,7 +121924,7 @@
     "wrappedText": "f(e);"
   },
   {
-    "expectedOutput": "(|| -> i {\n    j\n})",
+    "expectedOutput": "(| | -> i {\n    j\n})",
     "grammar": "rust",
     "input": {
       "$type": 277,
@@ -121971,13 +121971,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(arguments elements: (arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (type_identifier) body: (block trailing_expression: (identifier))))))",
-    "expectedSourceOut": "(|| -> i {\n    j\n})",
+    "expectedSourceOut": "(| | -> i {\n    j\n})",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "arguments",
     "sourceIn": "(|| -> i { j })",
     "wrappedOffset": 1,
-    "wrappedText": "f(|| -> i {\n    j\n});"
+    "wrappedText": "f(| | -> i {\n    j\n});"
   },
   {
     "expectedOutput": "|(b, c)| b.push(c)",
@@ -122277,7 +122277,7 @@
     "wrappedText": "f(e);"
   },
   {
-    "expectedOutput": "|| -> i {\n    j\n}",
+    "expectedOutput": "| | -> i {\n    j\n}",
     "grammar": "rust",
     "input": {
       "$type": 354,
@@ -122321,13 +122321,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (type_identifier) body: (block trailing_expression: (identifier)))))",
-    "expectedSourceOut": "|| -> i {\n    j\n}",
+    "expectedSourceOut": "| | -> i {\n    j\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "arguments_elements",
     "sourceIn": "|| -> i { j }",
     "wrappedOffset": 2,
-    "wrappedText": "f(|| -> i {\n    j\n});"
+    "wrappedText": "f(| | -> i {\n    j\n});"
   },
   {
     "expectedOutput": "|(b, c)| b.push(c)",
@@ -122597,7 +122597,7 @@
     "wrappedText": "f(e);"
   },
   {
-    "expectedOutput": "|| -> i {\n    j\n}",
+    "expectedOutput": "| | -> i {\n    j\n}",
     "grammar": "rust",
     "input": {
       "$type": 430,
@@ -122635,13 +122635,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(argument (closure_expression_block parameters: (closure_parameters) return_type: (type_identifier) body: (block trailing_expression: (identifier))))",
-    "expectedSourceOut": "|| -> i {\n    j\n}",
+    "expectedSourceOut": "| | -> i {\n    j\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "argument",
     "sourceIn": "|| -> i { j }",
     "wrappedOffset": 2,
-    "wrappedText": "f(|| -> i {\n    j\n});"
+    "wrappedText": "f(| | -> i {\n    j\n});"
   },
   {
     "expectedOutput": "|(b, c)| b.push(c)",
@@ -122901,7 +122901,7 @@
     "wrappedText": "fn _f() { let _ = |mut e| expr(); }"
   },
   {
-    "expectedOutput": "||",
+    "expectedOutput": "| |",
     "grammar": "rust",
     "input": {
       "$type": 302,
@@ -122914,13 +122914,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || expr(); }"
+    "wrappedText": "fn _f() { let _ = | | expr(); }"
   },
   {
     "expectedOutput": "(b, c)",
@@ -123184,7 +123184,7 @@
     "wrappedText": "fn _f() { let _ = {\n    j\n}; }"
   },
   {
-    "expectedOutput": "|| -> i {\n    j\n}",
+    "expectedOutput": "| | -> i {\n    j\n}",
     "grammar": "rust",
     "input": {
       "$type": 370,
@@ -123218,13 +123218,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_expression_block parameters: (closure_parameters) return_type: (type_identifier) body: (block trailing_expression: (identifier)))",
-    "expectedSourceOut": "|| -> i {\n    j\n}",
+    "expectedSourceOut": "| | -> i {\n    j\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_block",
     "sourceIn": "|| -> i { j }",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || -> i {\n    j\n}; }"
+    "wrappedText": "fn _f() { let _ = | | -> i {\n    j\n}; }"
   },
   {
     "expectedOutput": "i",
@@ -124314,7 +124314,7 @@
     "wrappedText": "fn _f(b: usize) {}"
   },
   {
-    "expectedOutput": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n",
+    "expectedOutput": "\nmove | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n",
     "grammar": "rust",
     "input": {
       "$errors": [],
@@ -124413,16 +124413,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (expression_statement (expression_statement_with_semi expression: (closure_expression_expr parameters: (closure_parameters) body: (block statements: (expression_statement (while_expression condition: (binary_expression left: (identifier) right: (identifier)) body: (block statements: (expression_statement (expression_statement_with_semi expression: (yield_expression expression: (identifier)))) statements: (expression_statement (expression_statement_with_semi expression: (compound_assignment_expr left: (identifier) right: (integer_literal_decimal))))))) statements: (expression_statement (expression_statement_with_semi expression: (return_expression))))))))",
-    "expectedSourceOut": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n",
+    "expectedSourceOut": "\nmove | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
+    "wrappedText": "\nmove | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
   },
   {
-    "expectedOutput": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
+    "expectedOutput": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
     "grammar": "rust",
     "input": {
       "$type": 179,
@@ -124515,13 +124515,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (expression_statement_with_semi expression: (closure_expression_expr parameters: (closure_parameters) body: (block statements: (expression_statement (while_expression condition: (binary_expression left: (identifier) right: (identifier)) body: (block statements: (expression_statement (expression_statement_with_semi expression: (yield_expression expression: (identifier)))) statements: (expression_statement (expression_statement_with_semi expression: (compound_assignment_expr left: (identifier) right: (integer_literal_decimal))))))) statements: (expression_statement (expression_statement_with_semi expression: (return_expression)))))))",
-    "expectedSourceOut": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
+    "expectedSourceOut": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
     "wrappedOffset": 0,
-    "wrappedText": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
+    "wrappedText": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
   },
   {
     "expectedOutput": "while i <= n {\n    yield i;\n    i += 1;\n}",
@@ -124690,7 +124690,7 @@
     "wrappedText": "return;\n"
   },
   {
-    "expectedOutput": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
+    "expectedOutput": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
     "grammar": "rust",
     "input": {
       "$type": 395,
@@ -124780,13 +124780,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement_with_semi expression: (closure_expression_expr parameters: (closure_parameters) body: (block statements: (expression_statement (while_expression condition: (binary_expression left: (identifier) right: (identifier)) body: (block statements: (expression_statement (expression_statement_with_semi expression: (yield_expression expression: (identifier)))) statements: (expression_statement (expression_statement_with_semi expression: (compound_assignment_expr left: (identifier) right: (integer_literal_decimal))))))) statements: (expression_statement (expression_statement_with_semi expression: (return_expression))))))",
-    "expectedSourceOut": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
+    "expectedSourceOut": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement_with_semi",
     "sourceIn": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
     "wrappedOffset": 0,
-    "wrappedText": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
+    "wrappedText": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
   },
   {
     "expectedOutput": "yield i;",
@@ -124874,7 +124874,7 @@
     "wrappedText": "return;\n"
   },
   {
-    "expectedOutput": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
+    "expectedOutput": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
     "grammar": "rust",
     "input": {
       "$type": 371,
@@ -124961,16 +124961,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (block statements: (expression_statement (while_expression condition: (binary_expression left: (identifier) right: (identifier)) body: (block statements: (expression_statement (expression_statement_with_semi expression: (yield_expression expression: (identifier)))) statements: (expression_statement (expression_statement_with_semi expression: (compound_assignment_expr left: (identifier) right: (integer_literal_decimal))))))) statements: (expression_statement (expression_statement_with_semi expression: (return_expression)))))",
-    "expectedSourceOut": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
+    "expectedSourceOut": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}; }"
+    "wrappedText": "fn _f() { let _ = move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}; }"
   },
   {
-    "expectedOutput": "||",
+    "expectedOutput": "| |",
     "grammar": "rust",
     "input": {
       "$type": 302,
@@ -124983,13 +124983,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || expr(); }"
+    "wrappedText": "fn _f() { let _ = | | expr(); }"
   },
   {
     "expectedOutput": "{\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
