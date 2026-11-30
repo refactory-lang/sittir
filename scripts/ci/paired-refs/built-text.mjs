@@ -39,7 +39,7 @@ const stringRead = (node, accessor) => {
 export async function builtText(root, grammar, engine, nodeStorage) {
   const tools = root + '/packages/tools/dist/';
   const common = root + '/packages/common/dist/';
-  const loadFactoryArtifacts = await exportOf(tools + 'exercise/roundtrip.js', 'loadFactoryArtifacts');
+  const loadNodeModel = await exportOf(tools + 'validate/common.js', 'loadNodeModel');
   const buildFactoryNodeFromReference = await exportOf(tools + 'validate/common.js', 'buildFactoryNodeFromReference');
   const materialize = await exportOf(tools + 'validate/common.js', nodeStorage === 'arena' ? 'materializeHoldingTree' : 'materialize');
   const accessorOf = await (await exportOf(tools + 'validate/common.js', 'loadSlotAccessorOf'))(grammar);
@@ -50,7 +50,8 @@ export async function builtText(root, grammar, engine, nodeStorage) {
   const treeOf = await exportOf(common + 'tree-token.js', 'treeOf');
   const { Factory } = await exportOf(common + 'source.js', 'Source');
   const factoryMap = await exportOf(root + '/packages/' + grammar + '/dist/factories/raw.js', '_factoryMap');
-  const artifacts = { ...(await loadFactoryArtifacts(grammar)), factoryMap: scopeBuilders(engine, factoryMap) };
+  const { factoryShapes, fieldAliasMap, factoryFields, factorySlots, polymorphVariants } = await loadNodeModel(grammar);
+  const artifacts = { factoryMap: scopeBuilders(engine, factoryMap), factoryShapes, fieldAliasMap, factoryFields, factorySlots, polymorphVariants };
   const nodesUnder = (value) => storedSlotValues(value).flatMap(([, held]) => (Array.isArray(held) ? held : [held])).filter((held) => held !== null && typeof held === 'object' && typeof held.$type === 'number');
   const accessorsOf = (node) => Object.values(accessorOf(node.$type).accessors ?? {});
 
