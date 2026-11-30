@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import { beforeAll, describe, it, expect } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
-import { precedenceEntryName } from '../../dsl/rule-patterns.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
 import { canonicalGrammar } from '../canonical-rules.ts';
 import type { EvaluatedGrammar } from '../types.ts';
@@ -94,7 +93,7 @@ describe.each(allGrammars())('%s evaluated IR equals the IR of the grammar tree-
 		expect(raw.word).toEqual(read.word ?? null);
 	});
 
-	it("names grammar.json's precedences entry for entry", () => {
-		expect(raw.precedences).toEqual((compiled.precedences ?? []).map((group) => group.flatMap((entry) => precedenceEntryName(entry) ?? [])));
+	it("equals grammar.json's precedences entry for entry, a named level apart from a rule", () => {
+		expect(raw.precedences).toEqual(compiled.precedences ?? []);
 	});
 });

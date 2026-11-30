@@ -4,7 +4,7 @@ import type { AliasRule, FieldRule, PatternRule, Rule, StringRule, SymbolRule, T
 import { structuralBuilder } from './builders.ts';
 import type { RawGrammar, EvaluatedGrammar, EvaluationStages, StageEvaluation } from '../compiler/types.ts';
 import { canonicalGrammar } from '../compiler/canonical-rules.ts';
-import { isEmptyChoice, isRecord, optionalContentOf, precedenceEntryName, ruleListEntryOf, type RuleListEntry } from './rule-patterns.ts';
+import { isEmptyChoice, isRecord, optionalContentOf, precedenceEntryOf, ruleListEntryOf, type PrecedenceEntry, type RuleListEntry } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
 import { wireWithoutConfig, type WiredOpts } from './wire/wire.ts';
 import { ownRecordsOf } from './layer.ts';
@@ -158,7 +158,7 @@ interface MetadataSinks {
 	factoryInline: string[];
 	inline: string[];
 	conflicts: string[][];
-	precedences: string[][];
+	precedences: PrecedenceEntry[][];
 	reserved: Record<string, Rule<'evaluate'>[]>;
 }
 
@@ -192,7 +192,7 @@ function grammarFn(
 	const factoryInline: string[] = [];
 	const inline: string[] = [];
 	const conflicts: string[][] = [];
-	const precedences: string[][] = [];
+	const precedences: PrecedenceEntry[][] = [];
 	const reserved: Record<string, Rule<'evaluate'>[]> = {};
 	let word: string | null = null;
 
@@ -296,7 +296,7 @@ function inheritBaseGrammarMetadata(opts: GrammarOptions, ctx: EvaluateCtx): voi
 		factoryInline?: string[];
 		inline?: string[];
 		conflicts?: string[][];
-		precedences?: string[][];
+		precedences?: PrecedenceEntry[][];
 		word?: string;
 		reserved?: Record<string, Rule<'evaluate'>[]>;
 	} | null;
@@ -377,7 +377,7 @@ function evaluateMetadataCallbacks(opts: GrammarOptions, ctx: EvaluateCtx): void
 		factoryInline?: string[];
 		inline?: string[];
 		conflicts?: string[][];
-		precedences?: string[][];
+		precedences?: PrecedenceEntry[][];
 		word?: string;
 		reserved?: Record<string, Rule<'evaluate'>[]>;
 	} | null;
@@ -443,7 +443,7 @@ function evaluateMetadataCallbacks(opts: GrammarOptions, ctx: EvaluateCtx): void
 		if (Array.isArray(result)) {
 			for (const group of result) {
 				if (!Array.isArray(group)) continue;
-				sinks.precedences.push(group.flatMap((entry) => precedenceEntryName(coerceToRule(entry)) ?? []));
+				sinks.precedences.push(group.flatMap((entry) => precedenceEntryOf(coerceToRule(entry)) ?? []));
 			}
 		}
 	}

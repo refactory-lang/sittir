@@ -851,11 +851,11 @@ export function ruleListEntryOf(value: unknown): RuleListEntry | undefined {
 	return undefined;
 }
 
-export function precedenceEntryName(entry: unknown): string | undefined {
+export type PrecedenceEntry = Extract<RuleListEntry, { readonly type: typeof SYMBOL | typeof STRING }>;
+
+export function precedenceEntryOf(entry: unknown): PrecedenceEntry | undefined {
 	const listed = ruleListEntryOf(entry);
-	if (listed?.type === SYMBOL) return listed.name;
-	if (listed?.type === STRING) return listed.value;
-	return undefined;
+	return listed?.type === PATTERN ? undefined : listed;
 }
 
 export interface RuleListParts {
