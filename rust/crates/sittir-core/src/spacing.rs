@@ -599,6 +599,15 @@ impl crate::render::SourceTable for MeasuringTable<'_> {
         self.sources.render_record_entry(record, held, options, w)
     }
 
+    fn is_built(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        self.sources.is_built(at)
+    }
+
+    #[cfg(feature = "arena")]
+    fn record_root(&self, id: crate::types::NodeId) -> Option<crate::arena::RecordRoot<'_>> {
+        self.sources.record_root(id)
+    }
+
     fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn crate::render::SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         self.sources.render_through_template(at, options, table, w)
     }
@@ -1807,7 +1816,7 @@ impl<W: std::fmt::Write + ?Sized> crate::render::RenderSink for SpacingWriter<'_
         let Some(sources) = self.sources else { return Ok(crate::trivia::Frames::default()) };
         let mut frames = sources.frames(coord);
         if let Some(options) = self.options {
-            let ctx = crate::prepare::RenderContext { options, sources };
+            let ctx = crate::prepare::RenderContext::new(options, sources);
             for frame in frames.iter_mut() {
                 frame.prepare(&ctx)?;
             }
@@ -1819,7 +1828,7 @@ impl<W: std::fmt::Write + ?Sized> crate::render::RenderSink for SpacingWriter<'_
         let Some(sources) = self.sources else { return Ok(Vec::new()) };
         let mut holes = sources.holes(coord)?;
         if let Some(options) = self.options {
-            let ctx = crate::prepare::RenderContext { options, sources };
+            let ctx = crate::prepare::RenderContext::new(options, sources);
             for hole in &mut holes {
                 hole.fill.prepare(&ctx)?;
             }
@@ -1837,6 +1846,10 @@ impl<W: std::fmt::Write + ?Sized> crate::render::RenderSink for SpacingWriter<'_
     fn render_through_template(&mut self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::render::RenderResult {
         let (Some(sources), Some(options)) = (self.sources, self.options) else { return Err(at.unknown().into()) };
         sources.render_through_template(at, options, sources, self)
+    }
+
+    fn is_built(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        self.sources.is_some_and(|sources| sources.is_built(at))
     }
 
     fn end_lines_after(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>) {

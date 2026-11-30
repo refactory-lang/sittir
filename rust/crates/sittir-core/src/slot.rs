@@ -46,8 +46,9 @@ impl HeapBytes for NodeCoordinate {
 
 /// What a coordinate carries past its place in a tree, kept off the read's
 /// own path in one box (`NodeCoordinate::carried`): what JavaScript wrote on
-/// a coordinate it sent back, and the node's name where its records outlive
-/// its tree. A coordinate a tree's read built carries neither.
+/// a coordinate it sent back, the node's name where its records outlive
+/// its tree, and the facet its holder gave it. A coordinate a tree's read
+/// built carries none of them.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct CoordinateCarried {
     /// The edges whose neighbour a built holder changed (`$_layout.changed`):
@@ -56,12 +57,15 @@ pub struct CoordinateCarried {
     /// The node's name where its records outlive its tree
     /// (`ReadCtx::names`): `tree` and `index` name it for one call only.
     pub name: Option<crate::types::NodeId>,
+    /// The derived facet the delimiter token its name names renders in,
+    /// which its holder's prepare chose (`delimiters::fill`).
+    pub(crate) facet: Option<String>,
 }
 
 impl HeapBytes for CoordinateCarried {
     fn heap_bytes(&self) -> usize {
-        let Self { changed: ChangedEdges { leading: _, trailing: _ }, name: _ } = self;
-        0
+        let Self { changed: ChangedEdges { leading: _, trailing: _ }, name: _, facet } = self;
+        facet.as_ref().map_or(0, String::capacity)
     }
 }
 
@@ -131,6 +135,9 @@ pub enum NodeIdOrCoordinate<'c> {
         edges: Option<CoordinateEdges>,
         /// The edges whose neighbour its holder changed.
         changed: ChangedEdges,
+        /// The derived facet its holder gave it, which it renders in
+        /// through its record.
+        facet: Option<&'c str>,
     },
     Coordinate(&'c NodeCoordinate),
 }
@@ -162,17 +169,31 @@ impl From<NodeIdOrCoordinate<'_>> for NodeIdOrOwnedCoordinate {
     }
 }
 
+/// A coordinate that names its node (`NodeCoordinate::name`) is that name,
+/// with its edges and facet; its tree and index mean nothing.
 impl<'c> From<&'c NodeCoordinate> for NodeIdOrCoordinate<'c> {
     fn from(coord: &'c NodeCoordinate) -> Self {
-        Self::Coordinate(coord)
+        match coord.name() {
+            Some(id) => Self::NodeId { id, edges: coord.edges, changed: coord.changed(), facet: coord.facet() },
+            None => Self::Coordinate(coord),
+        }
     }
 }
 
-impl NodeIdOrCoordinate<'_> {
+impl<'c> NodeIdOrCoordinate<'c> {
     /// The node `id` names, with nothing its place would give it.
     #[must_use]
     pub fn of(id: crate::types::NodeId) -> Self {
-        Self::NodeId { id, edges: None, changed: ChangedEdges::default() }
+        Self::NodeId { id, edges: None, changed: ChangedEdges::default(), facet: None }
+    }
+
+    /// The derived facet the node's holder gave it.
+    #[must_use]
+    pub(crate) fn facet(self) -> Option<&'c str> {
+        match self {
+            Self::NodeId { facet, .. } => facet,
+            Self::Coordinate(coord) => coord.facet(),
+        }
     }
 
     /// The tree of a coordinate; none for a node named by its id.
@@ -382,23 +403,42 @@ impl NodeCoordinate {
         self.carried.as_ref().and_then(|carried| carried.name)
     }
 
+    /// The derived facet its holder gave the node (`CoordinateCarried::facet`).
+    #[must_use]
+    pub(crate) fn facet(&self) -> Option<&str> {
+        self.carried.as_ref().and_then(|carried| carried.facet.as_deref())
+    }
+
     /// The coordinate with `changed` for the edges whose neighbour changed.
     #[must_use]
     pub fn with_changed(self, changed: ChangedEdges) -> Self {
-        let name = self.name();
-        self.carrying(changed, name)
+        let carried = CoordinateCarried { changed, ..self.carried() };
+        self.carrying(carried)
     }
 
     /// The coordinate naming its node `name` past the call.
     #[must_use]
     pub fn named(self, name: Option<crate::types::NodeId>) -> Self {
-        let changed = self.changed();
-        self.carrying(changed, name)
+        let carried = CoordinateCarried { name, ..self.carried() };
+        self.carrying(carried)
     }
 
-    fn carrying(self, changed: ChangedEdges, name: Option<crate::types::NodeId>) -> Self {
-        let carried = (changed != ChangedEdges::default() || name.is_some()).then(|| Box::new(CoordinateCarried { changed, name }));
-        Self { carried, ..self }
+    /// The node renders in the derived facet `facet`.
+    pub fn set_facet(&mut self, facet: Option<String>) {
+        let carried = CoordinateCarried { facet, ..self.carried() };
+        self.carried = Self::boxed(carried);
+    }
+
+    fn carried(&self) -> CoordinateCarried {
+        self.carried.as_deref().cloned().unwrap_or_default()
+    }
+
+    fn carrying(self, carried: CoordinateCarried) -> Self {
+        Self { carried: Self::boxed(carried), ..self }
+    }
+
+    fn boxed(carried: CoordinateCarried) -> Option<Box<CoordinateCarried>> {
+        (carried != CoordinateCarried::default()).then(|| Box::new(carried))
     }
 
     /// The tree and the index packed as one handle: the wire's `$treeHandle`.
@@ -464,13 +504,21 @@ impl<T, const ADJACENT: bool> SlotValue<T, ADJACENT> {
 }
 
 /// Two slot values are equal when they hold equal nodes, or
-/// coordinates naming the same node: the same tree, span and kind. A
-/// coordinate may address its node by any index its tree answers.
+/// coordinates naming the same node: the same tree, span and kind, or the
+/// same name, with the same changed edges and facet. A coordinate may
+/// address its node by any index its tree answers.
 impl<T: PartialEq, const ADJACENT: bool> PartialEq for SlotValue<T, ADJACENT> {
     fn eq(&self, other: &Self) -> bool {
         match (self, other) {
             (Self::Node(a), Self::Node(b)) => a == b,
-            (Self::Coord(a), Self::Coord(b)) => a.tree == b.tree && a.span == b.span && a.kind == b.kind && a.changed() == b.changed(),
+            (Self::Coord(a), Self::Coord(b)) => {
+                let same = match (a.name(), b.name()) {
+                    (Some(one), Some(other)) => one == other,
+                    (None, None) => a.tree == b.tree && a.span == b.span && a.kind == b.kind,
+                    _ => false,
+                };
+                same && a.changed() == b.changed() && a.facet() == b.facet()
+            }
             _ => false,
         }
     }
@@ -490,8 +538,13 @@ impl<T: crate::render::Render, const ADJACENT: bool> crate::render::Render
 /// Write a node's bytes, framed by its frames as nested rendered owners are
 /// (`RenderSink::frames`, `render_framed`), the outermost naming the node,
 /// unless that node's frame is already open (`RenderSink::in_frame_of`); its
-/// kind's edges are its own (`NodeIdOrCoordinate::write_between_edges`).
+/// kind's edges are its own (`NodeIdOrCoordinate::write_between_edges`). A
+/// node its holder gave a facet, and a built record, have no bytes to copy:
+/// each renders through its record (`RenderSink::render_through_template`).
 pub fn write_coordinate(at: NodeIdOrCoordinate<'_>, adjacent: bool, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    if at.facet().is_some() || w.is_built(at) {
+        return w.render_through_template(at);
+    }
     if w.in_frame_of(at) {
         return at.write_between_edges(w, adjacent);
     }
@@ -599,9 +652,12 @@ impl<T: crate::codec::WireNode, const ADJACENT: bool> ::napi::bindgen_prelude::T
 }
 
 /// The coordinate the object `napi_val` spells, `{ $treeHandle, $end, $span,
-/// $type?, $_layout?: { gap?, changed? } }`, or `None` when it carries no
-/// `$treeHandle`.
-/// A `$treeHandle` without a `$span` or an `$end` is refused.
+/// $type?, $_layout?: { gap?, changed? } }`, or a node of an arena by its
+/// name, `{ $node, $site?, $span?, $type?, $_layout? }` (`named_to_napi`'s
+/// object; a built record has no span), or `None` when it carries neither
+/// `$treeHandle` nor `$node`.
+/// A `$treeHandle` without a `$span` or an `$end` is refused, and so is a
+/// `$node` and `$site` that name no node.
 ///
 /// # Safety
 /// `napi_val` must be a live object in `env`.
@@ -610,7 +666,8 @@ pub(crate) unsafe fn coordinate_from_napi(env: ::napi::sys::napi_env, napi_val: 
     use crate::boundary::property;
     // SAFETY: this fn requires `napi_val` to be a live object in `env`.
     let Some(handle) = (unsafe { property::<f64>(env, napi_val, c"$treeHandle")? }) else {
-        return Ok(None);
+        // SAFETY: as above.
+        return unsafe { named_from_napi(env, napi_val) };
     };
     let handle = crate::napi_engine::checked_index(handle, "$treeHandle")?;
     // SAFETY: this fn requires `napi_val` to be a live object in `env`.
@@ -629,6 +686,42 @@ pub(crate) unsafe fn coordinate_from_napi(env: ::napi::sys::napi_env, napi_val: 
     };
     let (tree, index) = crate::engine::decode_handle(crate::types::TreeHandle(handle));
     Ok(Some(NodeCoordinate { kind, ..NodeCoordinate::new(tree, index, end, span) }.with_changed(changed)))
+}
+
+/// The node of an arena `napi_val` names, `{ $node, $site?, $span?, $type?,
+/// $_layout?: { changed? } }`, as a coordinate named by it whose tree and
+/// index mean nothing, or `None` when it carries no `$node`.
+///
+/// # Safety
+/// `napi_val` must be a live object in `env`.
+#[cfg(feature = "napi-bindings")]
+unsafe fn named_from_napi(env: ::napi::sys::napi_env, napi_val: ::napi::sys::napi_value) -> ::napi::Result<Option<NodeCoordinate>> {
+    use crate::boundary::property;
+    // SAFETY: this fn requires `napi_val` to be a live object in `env`.
+    let Some(node) = (unsafe { property::<f64>(env, napi_val, c"$node")? }) else {
+        return Ok(None);
+    };
+    let node = crate::napi_engine::checked_whole::<u32>(node, "$node")?;
+    // SAFETY: as above.
+    let site: Option<Vec<u32>> = unsafe { property(env, napi_val, c"$site")? };
+    let name = match site.as_deref() {
+        None => Some(crate::types::NodeId::record(node)),
+        Some(&[word, item]) => crate::types::NodeId::try_leaf(node, word, item),
+        Some(_) => None,
+    }
+    .ok_or_else(|| ::napi::Error::from_reason(format!("$node {node} and $site {site:?} name no node")))?;
+    // SAFETY: as above.
+    let span: Span = unsafe { property(env, napi_val, c"$span")? }.unwrap_or(Span { start: 0, end: 0 });
+    // SAFETY: as above.
+    let kind: Option<crate::types::KindId> = unsafe { property(env, napi_val, c"$type")? };
+    // SAFETY: as above.
+    let changed = match unsafe { property::<::napi::bindgen_prelude::Object>(env, napi_val, c"$_layout")? } {
+        // SAFETY: `layout` was just read from `napi_val`, so it is live in `env`.
+        Some(layout) => unsafe { property::<ChangedEdges>(env, ::napi::JsValue::raw(&layout), c"changed")?.unwrap_or_default() },
+        None => ChangedEdges::default(),
+    };
+    let unnamed = NodeCoordinate::new(crate::types::TreeId(0), crate::types::NodeIndex(0), crate::types::NodeIndex(0), span);
+    Ok(Some(NodeCoordinate { kind, ..unnamed }.named(Some(name)).with_changed(changed)))
 }
 
 /// `{ $treeHandle, $end, $span, $type? }`, the object `coordinate_from_napi`

@@ -371,6 +371,22 @@ pub trait SourceTable {
         Err(RenderError::Record(NO_ARENA))
     }
 
+    /// Whether `at` names a built record, which no read left, so it has no
+    /// source bytes to copy and renders through its record
+    /// (`render_through_template`).
+    fn is_built(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        let _ = at;
+        false
+    }
+
+    /// The node `id` names as the root of a render of its own, with the
+    /// arena that holds it; none where this table reaches no arena.
+    #[cfg(feature = "arena")]
+    fn record_root(&self, id: crate::types::NodeId) -> Option<crate::arena::RecordRoot<'_>> {
+        let _ = id;
+        None
+    }
+
     /// Writes the parsed node `at` names into `w` as a render writes a node
     /// whose own inner side a write replaced, under `options` over `table`: through its template,
     /// each node under it as `table` decides, which no side admits as an
@@ -488,6 +504,15 @@ impl SourceTable for ThroughTemplates<'_> {
     #[cfg(feature = "arena")]
     fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn RenderSink) -> RenderResult {
         self.0.render_record_entry(record, held, options, w)
+    }
+
+    fn is_built(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        self.0.is_built(at)
+    }
+
+    #[cfg(feature = "arena")]
+    fn record_root(&self, id: crate::types::NodeId) -> Option<crate::arena::RecordRoot<'_>> {
+        self.0.record_root(id)
     }
 
     fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn RenderSink) -> RenderResult {
@@ -781,6 +806,12 @@ pub trait RenderSink {
     /// What the node's render refuses.
     fn render_through_template(&mut self, at: crate::slot::NodeIdOrCoordinate<'_>) -> RenderResult {
         Err(at.unknown().into())
+    }
+    /// Whether `at` names a built record, from the tree table this writer
+    /// holds (`SourceTable::is_built`).
+    fn is_built(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        let _ = at;
+        false
     }
     /// The kind a read stamped on the node `coord` names, from the tree table
     /// this writer holds; a coordinate carries its own.

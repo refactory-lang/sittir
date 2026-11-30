@@ -4,7 +4,7 @@
 // node storage), deep-read (the arena whole read's native call alone, on the
 // addon: per file one parseRecords, which parses and reads the tree whole and
 // keeps no tree, with the bytes the engine's arena holds after each chunk's
-// reads, arenaMemory's count (builtMemory on a ref built before the rename), and the tree's visible nodes, backerParity's
+// reads, arenaMemory's count, and the tree's visible nodes, backerParity's
 // count, both taken outside the timed call) or oxfmt
 // (format() in process, one file at a time, each call awaited before the next
 // starts, so one file is formatted at a time). sittir runs the corpus in
@@ -77,7 +77,7 @@ if (tool === 'oxfmt') {
         assert(root !== null, 'a root with a record');
         roots.push(root);
       }
-      readBytes += (native.arenaMemory ?? native.builtMemory)(engine.handle).chunks;
+      readBytes += native.arenaMemory(engine.handle).chunks;
       const start = performance.now();
       engine.dispose();
       times.releaseMs += performance.now() - start;

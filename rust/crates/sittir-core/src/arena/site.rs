@@ -40,7 +40,7 @@ fn slot_words(words: &[u32], cell: CellShape) -> Result<&[u32], ArenaError> {
 
 /// The cell at `site` of the read's record at `holder`, the record's shape
 /// found by `shape`; none for an item past the end of the list there.
-fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<Option<Cell>, ArenaError> {
+pub(crate) fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<Option<Cell>, ArenaError> {
     let (shape, words) = shape_of(arena, holder, shape, bits)?;
     let cell = *shape.cells.iter().find(|cell| cell.word == site.word).ok_or(malformed("cell site word", site.word))?;
     match cell.run {

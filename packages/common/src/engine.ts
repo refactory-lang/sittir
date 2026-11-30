@@ -726,7 +726,7 @@ export function createNativeEngine<
 				const text = (): string => readRendered(node as object, named, perCall, false);
 				return createRenderHandle(text, (path, create) => writeText(path, text(), create), writeText);
 			}
-			const data = typeof node === 'number' ? node : toNodeData(node, kindView);
+			const data = typeof node === 'number' ? node : toNodeData(node, kindView, engine.handle);
 			return createRenderHandle(
 				() => {
 					holdsTrees();

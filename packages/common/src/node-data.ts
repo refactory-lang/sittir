@@ -4,6 +4,7 @@ import { decodeIndex, isCoordinate, type TreeHandle, type TriviaSideName } from 
 import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfToken, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, siteOf, type ArenaRef } from './built-ref.ts';
+import { refuseOtherEngine, type Arena } from './built-arena.ts';
 import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, type LeafHandle } from './handle.ts';
 import { hydrateOn } from './engine-scope.ts';
 import { storedSlotValues } from './record-view.ts';
@@ -632,8 +633,8 @@ export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | un
  * sides it holds, and names the node it was rebuilt from (`$_layout.sides`)
  * for the sides it does not hold.
  */
-export function toNodeData(node: AnyUntypedNode, view: KindView): AnyUntypedNode {
-	return toNodeValue(node, view, rootEdges(node), true, rootBearer(node, view)) as AnyUntypedNode;
+export function toNodeData(node: AnyUntypedNode, view: KindView, owner?: object): AnyUntypedNode {
+	return toNodeValue(node, view, rootEdges(node), true, rootBearer(node, view), true, owner) as AnyUntypedNode;
 }
 
 /**
@@ -766,9 +767,20 @@ function setLayout<K extends keyof NodeDataLayout>(out: Record<string, unknown>,
 
 /** A coordinate crossing, with the edges whose neighbour changed. */
 function coordinateCrossing(coordinate: Parameters<typeof plainCoordinate>[0], changed: ChangedEdges): Record<string, unknown> {
-	const out = plainCoordinate(coordinate);
+	return withChanged(plainCoordinate(coordinate), changed);
+}
+
+function withChanged(out: Record<string, unknown>, changed: ChangedEdges): Record<string, unknown> {
 	if (changed.leading || changed.trailing) setLayout(out, 'changed', changed);
 	return out;
+}
+
+const RENDERED_NODE = 'a node an engine renders';
+
+function builtCrossing(arena: Arena, at: number, kind: unknown, changed: ChangedEdges): Record<string, unknown> {
+	arena.refuseRender(at);
+	arena.settle();
+	return withChanged({ $node: at, $type: kind }, changed);
 }
 
 function assertTriviaHoldsTree(entries: readonly unknown[]): void {
@@ -788,13 +800,14 @@ interface NodeValueTask {
 interface NodeValueWalk {
 	readonly view: KindView;
 	readonly fold: boolean;
+	readonly owner: object | undefined;
 	readonly work: (NodeValueTask | (() => void))[];
 	readonly path: Set<object>;
 }
 
-function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, bearer?: Record<string, unknown>, sided = true): unknown {
+function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, bearer?: Record<string, unknown>, sided = true, owner?: object): unknown {
 	const root: Record<string, unknown> = {};
-	const walk: NodeValueWalk = { view, fold, work: [{ value, changed, bearer, sided, holder: root, key: 'value', slot: undefined }], path: new Set() };
+	const walk: NodeValueWalk = { view, fold, owner, work: [{ value, changed, bearer, sided, holder: root, key: 'value', slot: undefined }], path: new Set() };
 	while (walk.work.length > 0) {
 		const task = walk.work.pop()!;
 		if (typeof task === 'function') task();
@@ -803,7 +816,7 @@ function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold
 	return root.value;
 }
 
-function nodeValueStep(task: NodeValueTask, { view, fold, work, path }: NodeValueWalk): unknown {
+function nodeValueStep(task: NodeValueTask, { view, fold, owner, work, path }: NodeValueWalk): unknown {
 	const { value, changed, bearer, sided, slot } = task;
 	if (Array.isArray(value)) {
 		enterPath(path, value);
@@ -816,9 +829,14 @@ function nodeValueStep(task: NodeValueTask, { view, fold, work, path }: NodeValu
 	if (!isRecord(value)) return value;
 	const bears = bearer === undefined || bearer === value;
 	const edges = bears ? changed : NO_EDGES;
+	if (owner !== undefined && slot !== undefined) refuseOtherEngine(RENDERED_NODE, value, owner);
+	const built = arenaRefOf(value);
+	if (fold && built?.at !== undefined && !isParsed(value)) return builtCrossing(built.arena, built.at, value.$type, edges);
 	const at = coordinateOf(value);
 	if (at !== undefined && (isCoordinate(value) || (fold && treeOf(value) !== undefined))) {
 		if (fold) assertHoldsTree(value);
+		const named = at as { readonly $node?: number; readonly $site?: CellSite };
+		if (fold && typeof at.$treeHandle !== 'number' && named.$node !== undefined) return withChanged({ $node: named.$node, $site: named.$site, $span: { start: at.$span.start, end: at.$span.end }, $type: at.$type }, edges);
 		if (typeof at.$treeHandle !== 'number') throw new Error(`the kind ${at.$type} node in ${slot === undefined ? 'the render root' : `slot ${slot}`} names no tree by its handle, so no render reads it`);
 		const out = fold ? coordinateCrossing(at, edges) : plainCoordinate(at);
 		return out;

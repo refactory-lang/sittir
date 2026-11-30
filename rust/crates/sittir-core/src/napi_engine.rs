@@ -671,7 +671,7 @@ macro_rules! napi_engine {
             with_live_trees(&env, |trees| {
                 let resolved = render_options(&engine, options)?;
                 let table = &resolved;
-                let canonical = $crate::napi_engine::entry_sources(engine.grammar(), trees, |sources| {
+                let canonical = $crate::napi_engine::entry_sources(&engine, trees, |sources| {
                     let ctx = $crate::prepare::RenderContext::new(table, sources);
                     $render_parts(node, &ctx).map(|(_, canonical)| canonical)
                 })
@@ -705,7 +705,7 @@ macro_rules! napi_engine {
                 let parsed = trees.get(tree_id).ok_or_else(|| $crate::napi_engine::tree_not_live(tree_id))?;
                 $crate::napi_engine::check_node(parsed, index)?;
                 let table = render_options(&engine, options)?;
-                let canonical = $crate::napi_engine::entry_sources(engine.grammar(), trees, |sources| {
+                let canonical = $crate::napi_engine::entry_sources(&engine, trees, |sources| {
                     let coord = parsed.row_coordinate(index).ok_or_else(|| format!("index {} names no node of tree {}", index.0, tree_id.0))?;
                     let through = $crate::render::ThroughTemplates(sources);
                     let sources: &dyn $crate::render::SourceTable = if templates == Some(true) { &through } else { sources };
@@ -1021,7 +1021,7 @@ macro_rules! napi_engine {
                 let trees = $crate::engine::SourceRecords::new(&engine, &built, $crate::napi_engine::admit_entry::<$grammar>);
                 let read = $crate::engine::ReadSources::over(&trees);
                 let no_node = || ::napi::Error::from_reason(format!("no read wrote a node named {name:?}"));
-                let at = $crate::slot::NodeIdOrCoordinate::NodeId { id: name, edges: None, changed };
+                let at = $crate::slot::NodeIdOrCoordinate::NodeId { id: name, edges: None, changed, facet: None };
                 read.holding(at).and_then(|tree| tree.index_named(name)).ok_or_else(no_node)?;
                 let through = $crate::render::ThroughTemplates(&read);
                 let sources: &dyn $crate::render::SourceTable = if templates == Some(true) { &through } else { &read };
@@ -2005,107 +2005,122 @@ pub fn arena_release<T>(_env: &napi::Env, _store: &crate::trivia_store::TriviaSt
     Ok(())
 }
 
-/// The table one call renders through: every lookup is the live `trees`',
-/// and a trivia entry's built record renders from the arena its store holds
-/// (`ArenaChunks`), with this table as its context's, so the entries inside
-/// it render here too.
+/// The table one call renders through: a node a coordinate names is the
+/// live `trees`', and a node named by its id the engine's arena's
+/// (`records`, over `built`, the call's one borrow of it). A trivia entry's
+/// built record renders from `built` too, with this table as its context's,
+/// so the entries inside it render here too.
 #[cfg(feature = "arena")]
-struct ArenaSources<'a, 't, G: crate::engine::EngineGrammar> {
+struct ArenaSources<'a, 't, 'r, G: crate::arena::RecordGrammar> {
     grammar: G,
     trees: &'a crate::engine::ReadSources<'t, G>,
+    records: &'a crate::engine::ReadSources<'r, G, crate::engine::Records<'r, G>>,
+    built: &'a crate::arena::ArenaChunks,
+    store: &'a crate::trivia_store::TriviaStore<G::Trivia>,
 }
 
 #[cfg(feature = "arena")]
-impl<G: crate::arena::RecordGrammar> crate::render::SourceTable for ArenaSources<'_, '_, G>
+impl<G: crate::arena::RecordGrammar> ArenaSources<'_, '_, '_, G> {
+    /// The table that holds the node `at` names.
+    fn table(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> &dyn crate::render::SourceTable {
+        match at {
+            crate::slot::NodeIdOrCoordinate::NodeId { .. } => self.records,
+            crate::slot::NodeIdOrCoordinate::Coordinate(_) => self.trees,
+        }
+    }
+}
+
+#[cfg(feature = "arena")]
+impl<G: crate::arena::RecordGrammar> crate::render::SourceTable for ArenaSources<'_, '_, '_, G>
 where
     G::Trivia: crate::boundary::DecodesKind,
 {
     fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
-        self.trees.source_of(at)
+        self.table(at).source_of(at)
     }
 
     fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.trees.breaks_spelled_lf(at)
+        self.table(at).breaks_spelled_lf(at)
     }
 
     fn kind_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::KindId> {
-        self.trees.kind_of(at)
+        self.table(at).kind_of(at)
     }
 
     fn for_each_descendant(&self, at: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(crate::types::KindId, &str) -> bool) {
-        self.trees.for_each_descendant(at, visit);
+        self.table(at).for_each_descendant(at, visit);
     }
 
     fn line_starts_inside_tokens(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        self.trees.line_starts_inside_tokens(at)
+        self.table(at).line_starts_inside_tokens(at)
     }
 
     fn list_delimiter(&self, at: crate::slot::NodeIdOrCoordinate<'_>, kind: crate::types::KindId) -> Option<crate::types::Delimiter> {
-        self.trees.list_delimiter(at, kind)
+        self.table(at).list_delimiter(at, kind)
     }
 
     fn for_each_edge_level(&self, at: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(crate::render::EdgeLevel)) {
-        self.trees.for_each_edge_level(at, side, f);
+        self.table(at).for_each_edge_level(at, side, f);
     }
 
     fn spelled_end_kind(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::KindId> {
-        self.trees.spelled_end_kind(at)
+        self.table(at).spelled_end_kind(at)
     }
 
     fn depth_move(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> i32 {
-        self.trees.depth_move(at)
+        self.table(at).depth_move(at)
     }
 
     fn sides(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<Box<dyn crate::trivia::FramedTrivia>> {
-        self.trees.sides(at)
+        self.table(at).sides(at)
     }
 
     fn frames(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::trivia::Frames {
-        self.trees.frames(at)
+        self.table(at).frames(at)
     }
 
     fn holes(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Result<Vec<crate::trivia::Hole>, crate::render::RenderError> {
-        self.trees.holes(at)
+        self.table(at).holes(at)
     }
 
     fn slot_layouts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<crate::layout::SlotLayout> {
-        crate::render::SourceTable::slot_layouts(self.trees, at)
+        self.table(at).slot_layouts(at)
     }
 
     fn framed_span(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::Span> {
-        self.trees.framed_span(at)
+        self.table(at).framed_span(at)
     }
 
     fn renders_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        crate::render::SourceTable::renders_through_template(self.trees, at)
+        self.table(at).renders_through_template(at)
     }
 
     fn renders_as_source(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        crate::render::SourceTable::renders_as_source(self.trees, at)
+        self.table(at).renders_as_source(at)
     }
 
     fn seat_through(&self, at: crate::slot::NodeIdOrCoordinate<'_>, wrappers: &[Option<crate::options::SeatPath>], seat: &dyn Fn(crate::types::KindId) -> Option<crate::types::SiteId>) -> Option<crate::types::SiteId> {
-        self.trees.seat_through(at, wrappers, seat)
+        self.table(at).seat_through(at, wrappers, seat)
     }
 
     fn read_node(&self, coord: &crate::slot::NodeCoordinate, read: &mut dyn FnMut(&mut crate::tree_sitter::TreeCursor<'_>, &mut crate::read::ReadCtx<'_>)) -> bool {
-        crate::render::SourceTable::read_node(self.trees, coord, read)
+        self.table(coord.into()).read_node(coord, read)
     }
 
     fn span_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::Span> {
-        self.trees.span_of(at)
+        self.table(at).span_of(at)
     }
 
     fn stamp_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::KindId> {
-        self.trees.stamp_of(at)
+        self.table(at).stamp_of(at)
     }
 
     fn same_node(&self, one: crate::types::NodeId, other: crate::types::NodeId) -> bool {
-        self.trees.same_node(one, other)
+        self.records.same_node(one, other)
     }
 
     fn is_source_root(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.trees.is_source_root(at)
+        self.table(at).is_source_root(at)
     }
 
     fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
@@ -2114,13 +2129,23 @@ where
         let store = held
             .downcast_ref::<crate::trivia_store::TriviaStore<G::Trivia>>()
             .ok_or(RenderError::Record(crate::arena::ArenaError::Unwritable("a trivia entry's store is another grammar's")))?;
-        let built = store.built();
-        let arena = built.readable().map_err(RenderError::Record)?;
+        if store != self.store {
+            return Err(RenderError::Record(crate::arena::ArenaError::Unwritable("a trivia entry's store is another engine's")));
+        }
+        let arena = self.built.readable().map_err(RenderError::Record)?;
         crate::arena::render_record_entry(self.grammar, arena, record, store, self.trees, &crate::prepare::RenderContext::new(options, self), w)
     }
 
+    fn is_built(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        self.table(at).is_built(at)
+    }
+
+    fn record_root(&self, id: crate::types::NodeId) -> Option<crate::arena::RecordRoot<'_>> {
+        self.records.record_root(id)
+    }
+
     fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn crate::render::SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
-        crate::render::SourceTable::render_through_template(self.trees, at, options, table, w)
+        self.table(at).render_through_template(at, options, table, w)
     }
 }
 
@@ -2197,26 +2222,29 @@ where
     if kind == crate::types::KindId::ERROR || G::Trivia::decodes(kind) { Ok(()) } else { Err(crate::arena::ArenaError::UnknownKind { kind, name: Some(G::kind_name(kind)), owner: G::Trivia::OWNER }) }
 }
 
-/// `f` over the table a call renders through: the live `trees`, which also
-/// render each trivia entry's built record from its store's arena
-/// (`ArenaSources`).
+/// `f` over the table a call renders through: the live `trees`, and the
+/// nodes of `engine`'s arena, which the call borrows once, here, and which
+/// each trivia entry's built record renders from (`ArenaSources`).
 #[cfg(feature = "arena")]
 pub fn entry_sources<G: crate::arena::RecordGrammar, R>(
-    grammar: G,
+    engine: &crate::engine::Engine<G>,
     trees: &crate::engine::ReadSources<'_, G>,
     f: impl FnOnce(&dyn crate::render::SourceTable) -> R,
 ) -> R
 where
     G::Trivia: crate::boundary::DecodesKind,
 {
-    f(&ArenaSources { grammar, trees })
+    let built = engine.written().built();
+    let records = crate::engine::SourceRecords::new(engine, &built, admit_entry::<G>);
+    let read = crate::engine::ReadSources::over(&records);
+    f(&ArenaSources { grammar: engine.grammar(), trees, records: &read, built: &built, store: engine.written() })
 }
 
 /// `f` over the table a call renders through: the live `trees`; without the
 /// arena no trivia entry names a built record.
 #[cfg(not(feature = "arena"))]
 pub fn entry_sources<G: crate::engine::EngineGrammar, R>(
-    _grammar: G,
+    _engine: &crate::engine::Engine<G>,
     trees: &crate::engine::ReadSources<'_, G>,
     f: impl FnOnce(&dyn crate::render::SourceTable) -> R,
 ) -> R {
