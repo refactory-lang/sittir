@@ -704,8 +704,8 @@ export class Arena {
 		return { counts: table.counts, index: ordinal };
 	}
 
-	/** Holds the entry at `at` once more for a holder that takes the handle naming it, a builder's or a read's: moves the count that handle holds, else takes one more. */
-	adopt(at: number): void {
+	/** Holds the entry at `at` once more for a holder that takes the handle naming it, a builder's or a read's: moves the count that handle holds, else takes one more. Answers whether it moved the handle's count. */
+	adopt(at: number): boolean {
 		this.#crossReleases();
 		const { counts, index } = this.#countAt(at);
 		const byte = counts[index]!;
@@ -713,9 +713,17 @@ export class Arena {
 		if ((byte & countOwned) !== 0 && !this.#kept(at)) {
 			counts[index] = byte & ~countOwned;
 			if (this.#scopes > 0) this.#moved[this.#movedCount++] = at;
-			return;
+			return true;
 		}
 		this.#countOneMore(at, counts, index);
+		return false;
+	}
+
+	/** Gives the handle of the entry at `at` back the count `adopt` moved from it, the last move this scope made. */
+	#unmove(at: number): void {
+		const { counts, index } = this.#countAt(at);
+		counts[index] = counts[index]! | this.format.countOwned;
+		if (this.#scopes > 0 && this.#moved[this.#movedCount - 1] === at) this.#movedCount--;
 	}
 
 	/** Takes one more count of the entry at `at`, a builder's or a read's, for a holder that only names it: a count the handle naming it holds stays with that handle. */
@@ -1191,23 +1199,34 @@ export class Arena {
 		this.#setRow(holder, siteKey(word, item, side, this.format)!, this.#keptEntries(entries).map((entry) => entry.cell));
 	}
 
-	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, held once more, and a kind with text as a leaf entry, which holds its string chunk once more. Refuses any other entry, a node named by no record a read left, and a record already released, before it takes any count. */
-	#keptEntries(entries: readonly WireNode[], take: (at: number) => void = (at) => this.adopt(at)): KeptEntry[] {
+	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, held once more, and a kind with text as a leaf entry, which holds its string chunk once more. Refuses any other entry, and a node named by no record a read left, before it takes any count; an entry refused while it takes them (a record already released, a text no leaf entry's length holds) gives back every count taken before it. */
+	#keptEntries(entries: readonly WireNode[], take: (at: number) => boolean = (at) => this.adopt(at)): KeptEntry[] {
 		const forms = entries.map((entry) => keptForm(entry, this));
-		for (const form of forms) if (form.form === 'record') this.refuseReleased(form.at);
-		const kept = forms.map((form): KeptEntry => {
-			if (form.form === 'layout') return { cell: unitCell(form.kind, this.format), layout: form.kind, counted: false };
-			if (form.form === 'record') return { cell: builtCell(form.at), counted: true };
-			const entry = this.entry(form.kind === BLANK_KIND_ID ? 0 : form.kind, form.text);
-			this.holdText(entry.at);
-			return { cell: builtCell(entry.at), counted: true };
-		});
-		for (const form of forms) {
-			if (form.form !== 'record') continue;
-			if (form.adopt) take(form.at);
-			else this.hold(form.at);
+		const kept: KeptEntry[] = [];
+		try {
+			for (const form of forms) kept.push(this.#keptEntry(form, take));
+		} catch (error) {
+			for (let n = kept.length - 1; n >= 0; n--) this.#giveBackKept(kept[n]!);
+			throw error;
 		}
 		return kept;
+	}
+
+	#keptEntry(form: KeptForm, take: (at: number) => boolean): KeptEntry {
+		if (form.form === 'layout') return { cell: unitCell(form.kind, this.format), layout: form.kind, counted: false };
+		if (form.form === 'record') {
+			if (form.adopt) return { cell: builtCell(form.at), counted: true, moved: take(form.at) };
+			this.hold(form.at);
+			return { cell: builtCell(form.at), counted: true };
+		}
+		const entry = this.entry(form.kind === BLANK_KIND_ID ? 0 : form.kind, form.text);
+		this.holdText(entry.at);
+		return { cell: builtCell(entry.at), counted: true };
+	}
+
+	#giveBackKept(entry: KeptEntry): void {
+		if (entry.moved === true) this.#unmove(entry.cell >>> 2);
+		else if (entry.counted) this.dropCell(entry.cell, false);
 	}
 
 	/** `use`'s answer, given `sides` kept as a side keeps its entries (`#keptEntries`), each side as its entries' cells, or `null` for no sides: a record a handle names is held once more rather than taken from its handle, and every count the cells hold is given back once `use` returns. */
@@ -1215,7 +1234,10 @@ export class Arena {
 		if (sides === undefined) return use(null);
 		const counted: number[] = [];
 		const keep = (entries: readonly WireNode[]): number[] =>
-			this.#keptEntries(entries, (at) => this.hold(at)).map((entry) => {
+			this.#keptEntries(entries, (at) => {
+				this.hold(at);
+				return false;
+			}).map((entry) => {
 				if (entry.counted) counted.push(entry.cell);
 				return entry.cell;
 			});
@@ -1884,6 +1906,7 @@ interface KeptEntry {
 	readonly cell: number;
 	readonly layout?: number;
 	readonly counted: boolean;
+	readonly moved?: boolean;
 }
 
 type KeptForm = { readonly form: 'layout'; readonly kind: number } | { readonly form: 'record'; readonly at: number; readonly adopt: boolean } | { readonly form: 'text'; readonly kind: number; readonly text: string };
@@ -1948,7 +1971,7 @@ function setRowAt(rows: EditableRows, slot: TriviaSideName | number, cell: numbe
 	else rows.sites.splice(at === -1 ? rows.sites.length : at, 0, [slot, cell]);
 }
 
-export function sideEntryOf(entry: object, arena: Arena | undefined, holder: EngineIdentity | undefined): RecordEntry | ParsedName | NodeCoordinate | undefined {
+export function sideEntryOf(entry: object, arena: Arena | undefined, holder: EngineIdentity | undefined): RecordEntry | NodeCoordinate | undefined {
 	refuseForeignEntry(entry, holder);
 	if (arena === undefined && isArenaNode(entry)) throw new Error(NO_RECORDS);
 	const built = recordRefOf(entry);
@@ -1959,10 +1982,10 @@ export function sideEntryOf(entry: object, arena: Arena | undefined, holder: Eng
 	return { $type: (entry as { readonly $type: number }).$type, $record: built.at };
 }
 
-function unreadRecordOf(entry: object, arena: Arena | undefined): ParsedName | undefined {
-	const at = coordinateOf(entry) as { readonly $node?: number; readonly $site?: CellSite; readonly $span: ByteSpan } | undefined;
+function unreadRecordOf(entry: object, arena: Arena | undefined): RecordEntry | undefined {
+	const at = coordinateOf(entry) as { readonly $node?: number; readonly $site?: CellSite } | undefined;
 	if (arena === undefined || at?.$node === undefined || at.$site !== undefined || treeOf(entry)?.arena !== arena) return undefined;
-	return { $node: at.$node, $span: at.$span, $type: (entry as { readonly $type: number }).$type };
+	return { $type: (entry as { readonly $type: number }).$type, $record: at.$node };
 }
 
 export function refuseForeignEntry(entry: object, holder: EngineIdentity | undefined): void {
