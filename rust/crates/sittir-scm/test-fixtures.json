@@ -18464,8 +18464,8 @@
                   "trivia": {
                     "leading": [
                       {
-                        "$text": "; bar",
-                        "$type": 11
+                        "$type": 11,
+                        "_content": " bar"
                       }
                     ]
                   }
@@ -18505,8 +18505,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "; Capture the name",
-                    "$type": 11
+                    "$type": 11,
+                    "_content": " Capture the name"
                   }
                 ]
               }
@@ -18541,8 +18541,8 @@
                 "trailing": [
                   28,
                   {
-                    "$text": "; wild comment!",
-                    "$type": 11
+                    "$type": 11,
+                    "_content": " wild comment!"
                   }
                 ]
               }
@@ -18592,8 +18592,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "; bar",
-                    "$type": 11
+                    "$type": 11,
+                    "_content": " bar"
                   }
                 ]
               }
@@ -18647,8 +18647,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "; bar",
-                  "$type": 11
+                  "$type": 11,
+                  "_content": " bar"
                 }
               ]
             }
@@ -18778,8 +18778,8 @@
           "trivia": {
             "leading": [
               {
-                "$text": "; Capture the name",
-                "$type": 11
+                "$type": 11,
+                "_content": " Capture the name"
               }
             ]
           }
@@ -18858,8 +18858,8 @@
             "trailing": [
               28,
               {
-                "$text": "; wild comment!",
-                "$type": 11
+                "$type": 11,
+                "_content": " wild comment!"
               }
             ]
           }

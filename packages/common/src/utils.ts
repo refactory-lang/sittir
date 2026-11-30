@@ -13,7 +13,7 @@ import { hydrateSlotBy, hydrateSlotsBy, storedSlotRead } from './stored-slot.ts'
 import { treeOf, treeOfToken, treeTokenOf } from './tree-token.ts';
 import { sourceOf } from './source-stamp.ts';
 import { spelledForm } from './interior.ts';
-import { spelledMember } from './spelled.ts';
+import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { cacheOf, chosenSeparatorOf, recordOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { HANDLE, isParsedPosition, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
@@ -23,7 +23,7 @@ import { builtRecordOf, holdSideEntries, isArenaNode, patchCell, patchFlag, patc
 export { Delimiter } from './delimiter.ts';
 export { BLANK_KIND_ID, blankArmRead, blankArmStored } from './blank-arm.ts';
 export { refuseJSON } from './json-refusal.ts';
-export { spelledMember } from './spelled.ts';
+export { readStored, spelledMember } from './spelled.ts';
 import { EMPTY as NO_HOISTED_ITEMS, type HoistHop } from './hoist-read.ts';
 export { hoistRead, type HoistHop } from './hoist-read.ts';
 export { Source };
@@ -913,10 +913,12 @@ export function hydrateSlotWith(node: object, key: string, tree: TreeHandle, wra
 
 export function childSlot(node: RecordHandle, word: number, width: number, forms: number, built: number, wrap?: WrapNode, aliasContent = false, spellings?: Readonly<Record<string, string>>): unknown {
 	const cache = cacheOf(node);
-	if (word in cache) return cache[word];
+	const uncached = spellings !== undefined && readingStored();
+	if (!uncached && word in cache) return cache[word];
 	const value = recordSlot(node, word, width, forms, built);
 	const role = aliasContent ? contentRole(node, () => value) : 'node';
 	const child = wrap === undefined ? value : hydrateWith(value, node.$tree, wrap, undefined, role);
+	if (uncached) return child;
 	undoIfFillFails(cache, word, undefined);
 	return (cache[word] = spelledMember(child, spellings));
 }

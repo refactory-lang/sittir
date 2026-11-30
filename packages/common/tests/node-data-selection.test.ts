@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PLAIN_KINDS, toNodeData } from '../src/node-data.ts';
+import { PLAIN_KINDS, toDetachedNodeData, toNodeData } from '../src/node-data.ts';
 import { isDataKey, isEmptyNode, isNode } from '../src/utils.ts';
 import { factoryNode } from './support/factory-node.ts';
 
@@ -48,6 +48,7 @@ describe('a node is selected by key', () => {
 			enumerable: true
 		});
 		expect(() => toNodeData(owner as never, PLAIN_KINDS)).not.toThrow();
+		expect(() => toDetachedNodeData(owner as never, PLAIN_KINDS)).not.toThrow();
 	});
 
 	it('isEmptyNode and isNode agree for a node with every member enumerable', () => {
