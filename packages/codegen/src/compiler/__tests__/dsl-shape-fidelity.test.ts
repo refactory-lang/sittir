@@ -29,12 +29,12 @@ describe('the DSL builds the rule shapes tree-sitter builds', () => {
 		expect(divergent).toEqual([]);
 	}, 60_000);
 
-	it('ranks a rule by the precedences only where they name the rule, not a level that shares its name, so the sibling variants hoist in both runtimes', async () => {
-		const dir = mkdtempSync(join(tmpdir(), 'dsl-shape-level-'));
+	it("hoists a ranked owner's sibling variants in both runtimes, and ranks each form by the owner's levels while a level that shares the owner's name stays one level", async () => {
+		const dir = mkdtempSync(join(tmpdir(), 'dsl-shape-ranked-'));
 		try {
 			writeFileSync(
 				join(dir, 'base.js'),
-				"module.exports = grammar({ name: 'demo', precedences: () => [['object', 'other']], rules: { source: ($) => repeat(choice($.object, $.word)), object: ($) => prec('object', seq('{', optional($.word), '}')), word: () => /[a-z]+/ } });\n"
+				"module.exports = grammar({ name: 'demo', precedences: ($) => [['object', 'other'], [$.object, $.word]], rules: { source: ($) => repeat(choice($.object, $.word)), object: ($) => prec('object', seq('{', optional($.word), '}')), word: () => /[a-z]+/ } });\n"
 			);
 			writeSittirGrammarPackage(dir, join(dir, 'base.js'), 'demo', "edits: { object: { '1/0': variant('full'), '1/1': variant('empty') } }");
 			const entry = join(dir, '.sittir', 'grammar.js');
@@ -43,10 +43,18 @@ describe('the DSL builds the rule shapes tree-sitter builds', () => {
 			mkdirSync(out);
 			const run = runTreeSitterCliCapturing(['generate', '--no-parser', '-o', out, entry], dirname(entry));
 			if (run.status !== 0) throw new Error(`tree-sitter generate failed: ${run.stderr}`);
-			const shipped = JSON.parse(readFileSync(join(out, 'grammar.json'), 'utf8')) as { rules: Record<string, RuntimeRule> };
+			const shipped = JSON.parse(readFileSync(join(out, 'grammar.json'), 'utf8')) as { rules: Record<string, RuntimeRule>; precedences: unknown[][] };
 			const evaluated = await evaluateDsl(join(dir, 'grammar.sittir.ts'));
 			expect((shipped.rules.object as { members?: { name?: string }[] }).members?.map((member) => member.name)).toEqual(['object_full', 'object_empty']);
 			expect(['object', 'object_full', 'object_empty'].filter((name) => !rulesEqual(evaluated.rules[name] as RuntimeRule, shipped.rules[name]!))).toEqual([]);
+			const symbol = (name: string) => ({ type: 'SYMBOL', name });
+			expect(shipped.precedences).toEqual([
+				[{ type: 'STRING', value: 'object' }, { type: 'STRING', value: 'other' }],
+				[symbol('object'), symbol('word')],
+				[symbol('object_empty'), symbol('word')],
+				[symbol('object_full'), symbol('word')]
+			]);
+			expect(evaluated.precedences).toEqual(shipped.precedences);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}
