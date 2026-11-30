@@ -53,6 +53,28 @@ function rendered(body: Body, present: ReadonlySet<string> | ReadonlyMap<string,
 	return out;
 }
 
+describe('a choice whose arms share no slot tests each arm on a slot that arm requires', () => {
+	const { emit } = compile({
+		host: choice(
+			seq(sym('regular_start'), str('"'), field('contents', repeat(sym('content'))), str('"')),
+			seq(sym('verbatim_start'), str('"'), field('verbatim_contents', repeat(sym('content'))), str('"'))
+		),
+		regular_start: pattern('\\$'),
+		verbatim_start: pattern('@\\$'),
+		content: pattern('[a-z]+')
+	});
+	const body = emit().bodies.get('host')!;
+
+	it('renders an arm from its start alone, where its list is empty', () => {
+		expect(rendered(body, new Set(['regular_start']))).toEqual(['regular_start', '"', '"']);
+		expect(rendered(body, new Set(['verbatim_start']))).toEqual(['verbatim_start', '"', '"']);
+	});
+
+	it('renders an arm with its list', () => {
+		expect(rendered(body, new Set(['verbatim_start', 'verbatim_contents']))).toEqual(['verbatim_start', '"', 'verbatim_contents', '"']);
+	});
+});
+
 describe('a choice whose arms share a slot takes exactly one arm', () => {
 	it("tests scm's named_node arms on the slot only the anchored arm holds", () => {
 		const { emit } = compile({

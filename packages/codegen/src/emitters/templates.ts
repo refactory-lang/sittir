@@ -135,6 +135,7 @@ export interface EmitCtx {
 	readonly lexedTop?: RenderRule;
 	readonly currentKind?: string;
 	readonly diagnostics?: DiagnosticSink;
+	readonly requiredInArm?: ReadonlySet<string>;
 }
 
 export function stringifyRule(rule: RenderRule): string {
@@ -1020,7 +1021,7 @@ function emitSlotReference(rule: RenderRule, slot: AssembledNonterminal, ctx: Em
 	if (mult === 'array' || mult === 'nonEmptyArray' || isMultiple(slot)) {
 		return emitListSlot(slotName, rule, slot, ctx);
 	}
-	if (mult === 'optional' || !isRequired(slot)) {
+	if (mult === 'optional' || (!isRequired(slot) && ctx.requiredInArm?.has(slotName) !== true)) {
 		return gate(slotName, emitScalarSlot(slotName));
 	}
 	return emitScalarSlot(slotName);
@@ -1438,9 +1439,9 @@ function bodyOfPartition(tree: PartitionTree, bodies: readonly Body[], rule: Ren
 function emitPartitioned(rule: Extract<RenderRule, { type: 'CHOICE' }>, partition: ChoicePartition, ctx: EmitCtx): Body {
 	if (partition.form === 'refused') throw emitShapeFailure(partition.failure);
 	const claimed = new Set<string>();
-	const bodies = rule.members.map((arm) => {
+	const bodies = rule.members.map((arm, index) => {
 		const beforeSlots = new Set(ctx.emittedSlotNames);
-		const body = emitRule(arm as RenderRule, ctx);
+		const body = emitRule(arm as RenderRule, partition.form === 'chain' ? { ...ctx, requiredInArm: new Set(partition.required[index]) } : ctx);
 		for (const name of ctx.emittedSlotNames) if (!beforeSlots.has(name)) claimed.add(name);
 		restoreEmittedSlotNames(ctx, beforeSlots);
 		return body;

@@ -6544,7 +6544,7 @@ How a node's slots select one arm of a choice. A leaf is a group of arm indices 
 
 ### `packages/codegen/src/compiler/model/choice-partition.ts::ChoicePartition`
 
-The stamped lowering of a choice whose arms share a slot. `flat`: every arm is a run of slots in an order they all agree with, so each slot is written once. `chain`: a `PartitionTree` selects one arm. `refused`: neither presence nor kind tells two arms apart, and it holds the `shared-slot-choice` failure.
+The stamped lowering of a choice whose arms share a slot, or whose arms share none but one of them would otherwise be told apart by a slot it does not require: a list that may be empty, or a slot only optional on the node (C#'s interpolated string, whose arms each hold their own start and contents, would be tested on its contents and render nothing from a start alone). `flat`: every arm is a run of slots in an order they all agree with, so each slot is written once; only arms that share a slot take it. `chain`: a `PartitionTree` selects one arm, and `required` names, by member index, the slots each arm requires (its group's, so arms of one group render alike), which the emitter writes ungated inside that arm. `refused`: neither presence nor kind tells two arms apart, and it holds the `shared-slot-choice` failure; arms that share no slot and can't be split keep the unpartitioned lowering instead.
 
 ### `packages/codegen/src/compiler/model/choice-partition.ts::ChoicePartitionInput`
 

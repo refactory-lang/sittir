@@ -15,7 +15,7 @@ export type PartitionTree = { readonly group: readonly number[] } | { readonly t
 
 export type ChoicePartition =
 	| { readonly form: 'flat' }
-	| { readonly form: 'chain'; readonly tree: PartitionTree }
+	| { readonly form: 'chain'; readonly tree: PartitionTree; readonly required: readonly (readonly string[])[] }
 	| { readonly form: 'refused'; readonly failure: EmitShapeFailure };
 
 export interface ChoicePartitionInput {
@@ -230,8 +230,14 @@ function partitionOfChoice(kind: string, choice: Extract<RenderRule, { type: 'CH
 	const arms = listed.filter((arm, i) => !listed.slice(0, i).some((earlier) => isOtherOrder(arm.rule, earlier.rule)));
 	const shared = arms.some((arm, i) => arm.order.some((slot) => arms.some((other, j) => j !== i && other.order.includes(slot))));
 	const ordered = arms.length < listed.length;
-	if (!shared && !ordered) return undefined;
-	if (!ordered && arms.every((arm) => slotOnly(arm.rule))) {
+	const testedOnUnrequired = arms.some((arm) => {
+		const slots = slotsIn(arm.rule);
+		const tested = slots.find((slot) => isMultiple(slot) || slot.required === true) ?? slots[0];
+		const required = requiredParts(arm.rule);
+		return tested !== undefined && required.length > 0 && !required.some((part) => part.includes(slotNameInBody(tested)));
+	});
+	if (!shared && !ordered && !testedOnUnrequired) return undefined;
+	if (shared && !ordered && arms.every((arm) => slotOnly(arm.rule))) {
 		const orders = arms.map((arm) => arm.order);
 		if (flatOrderParses(orders, flatSlotOrder(orders))) return { form: 'flat' };
 	}
@@ -250,7 +256,13 @@ function partitionOfChoice(kind: string, choice: Extract<RenderRule, { type: 'CH
 		same.required = same.required.filter((part) => required.some((other) => other.length === part.length && other.every((slot) => part.includes(slot))));
 	}
 	const tree = partitionTree(groups);
-	return isUnsplit(tree) ? { form: 'refused', failure: sharedSlotFailure(kind, choice.id!, tree) } : { form: 'chain', tree };
+	if (isUnsplit(tree)) return shared || ordered ? { form: 'refused', failure: sharedSlotFailure(kind, choice.id!, tree) } : undefined;
+	const required: (readonly string[])[] = choice.members.map(() => []);
+	for (const group of groups) {
+		const own = group.required.filter((part) => part.length === 1).map((part) => part[0]!);
+		for (const index of group.indices) required[index] = own;
+	}
+	return { form: 'chain', tree, required };
 }
 
 function fixedTextsOf(rule: RenderRule): string[] {

@@ -3098,18 +3098,8 @@
 							"field": "colon_after"
 						},
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "end",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "end"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "end"
 						},
 						{
 							"kind": "seam",
@@ -3124,18 +3114,8 @@
 							"field": "colon_after"
 						},
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "capacity",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "capacity"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "capacity"
 						}
 					]
 				}
