@@ -1,11 +1,7 @@
 import { placementOf, type Placement } from '../../dsl/rule-metadata.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import type { RawGrammar } from '../types.ts';
-
-interface RuleNode {
-	readonly type?: unknown;
-	readonly [key: string]: unknown;
-}
+import { childPositionsOf, isRuleNode, positionsWithin, rulePositionsOf, type RuleNode } from './rule-positions.ts';
 
 interface TokenTies {
 	readonly doubleImmediate: boolean;
@@ -14,15 +10,14 @@ interface TokenTies {
 
 const TOKEN_WRAPPERS = new Set(['TOKEN', 'IMMEDIATE_TOKEN', 'PREC', 'PREC_LEFT', 'PREC_RIGHT', 'PREC_DYNAMIC', 'ALIAS', 'FIELD', 'RESERVED']);
 
-const isNode = (value: unknown): value is RuleNode => typeof value === 'object' && value !== null && !Array.isArray(value);
 const isToken = (node: RuleNode): boolean => node.type === 'TOKEN' || node.type === 'IMMEDIATE_TOKEN';
 const isRepetition = (node: RuleNode): boolean => node.type === 'REPEAT' || node.type === 'REPEAT1';
 const isImmediate =(node: RuleNode): boolean => node.type === 'IMMEDIATE_TOKEN' || (node.type === 'TOKEN' && node.immediate === true);
-const childrenOf = (node: RuleNode): unknown[] => [...(Array.isArray(node.members) ? node.members : []), ...(node.content === undefined ? [] : [node.content])];
+const childrenOf = (node: RuleNode): unknown[] => childPositionsOf(node).map(({ child }) => child);
 
 function visitNodes(rule: unknown, visit: (node: RuleNode) => boolean): void {
 	if (Array.isArray(rule)) return rule.forEach((member) => visitNodes(member, visit));
-	if (!isNode(rule)) return;
+	if (!isRuleNode(rule)) return;
 	if (visit(rule)) for (const child of childrenOf(rule)) visitNodes(child, visit);
 }
 
@@ -34,11 +29,11 @@ function tokenTies(rules: Readonly<Record<string, unknown>>): TokenTies {
 			if (!isToken(node)) return true;
 			let immediates = 0;
 			let inner: unknown = node;
-			while (isNode(inner) && typeof inner.type === 'string' && TOKEN_WRAPPERS.has(inner.type)) {
+			while (isRuleNode(inner) && typeof inner.type === 'string' && TOKEN_WRAPPERS.has(inner.type)) {
 				if (isImmediate(inner)) immediates += 1;
 				inner = inner.content;
 			}
-			if (isNode(inner) && inner.type === 'STRING' && typeof inner.value === 'string') strings.set(inner.value, `${isImmediate(node) ? 'token.immediate' : 'token'}(${JSON.stringify(inner.value)})`);
+			if (isRuleNode(inner) && inner.type === 'STRING' && typeof inner.value === 'string') strings.set(inner.value, `${isImmediate(node) ? 'token.immediate' : 'token'}(${JSON.stringify(inner.value)})`);
 			else if (immediates >= 2) doubleImmediate = true;
 			return false;
 		});
@@ -49,12 +44,11 @@ function reachableRules(rules: Readonly<Record<string, unknown>>, extras: readon
 	const start = Object.keys(rules)[0];
 	const reached = new Set<string>();
 	const pending = start === undefined ? [] : [start];
-	const reach = (rule: unknown) =>
-		visitNodes(rule, (node) => {
-			if (node.type === 'SYMBOL' && typeof node.name === 'string' && node.name in rules && !reached.has(node.name)) pending.push(node.name);
-			return true;
-		});
-	reach(extras);
+	const reach = (rule: unknown) => {
+		for (const { found } of positionsWithin(rule, (node) => (node.type === 'SYMBOL' && typeof node.name === 'string' && node.name in rules ? node.name : undefined)))
+			if (!reached.has(found)) pending.push(found);
+	};
+	extras.forEach(reach);
 	for (let name = pending.pop(); name !== undefined; name = pending.pop()) {
 		if (reached.has(name)) continue;
 		reached.add(name);
@@ -64,7 +58,7 @@ function reachableRules(rules: Readonly<Record<string, unknown>>, extras: readon
 }
 
 const sameTarget = (node: unknown, target: RuleNode): boolean =>
-	isNode(node) && node.type === target.type && (target.type === 'SYMBOL' ? node.name === target.name : node.value === target.value);
+	isRuleNode(node) && node.type === target.type && (target.type === 'SYMBOL' ? node.name === target.name : node.value === target.value);
 const targetName = (target: RuleNode): string => String(target.type === 'SYMBOL' ? target.name : target.value);
 
 const aliasNameOf = (node: RuleNode): string => (node.named === false ? `anonymous '${String(node.value)}'` : `'${String(node.value)}'`);
@@ -74,7 +68,7 @@ function aliasesOf(target: RuleNode, raw: Pick<RawGrammar, 'rules' | 'extras'>, 
 	const aliases = new Set<string>();
 	const visit = (rule: unknown, under: string | undefined): void => {
 		if (Array.isArray(rule)) return rule.forEach((member) => visit(member, under));
-		if (!isNode(rule) || isToken(rule)) return;
+		if (!isRuleNode(rule) || isToken(rule)) return;
 		if (sameTarget(rule, target)) {
 			if (under === undefined) unaliased = true;
 			else aliases.add(under);
@@ -89,13 +83,13 @@ function aliasesOf(target: RuleNode, raw: Pick<RawGrammar, 'rules' | 'extras'>, 
 
 function stringReason(node: RuleNode, ties: TokenTies): string | undefined {
 	const content = node.type === 'ALIAS' ? node.content : node;
-	if (!isNode(content) || content.type !== 'STRING' || typeof content.value !== 'string') return undefined;
+	if (!isRuleNode(content) || content.type !== 'STRING' || typeof content.value !== 'string') return undefined;
 	const tie = ties.strings.get(content.value) ?? (ties.doubleImmediate ? 'a pattern token under two token.immediate wrappers' : undefined);
 	return tie === undefined ? undefined : `the placed '${content.value}' can tie ${tie}, which token order would decide`;
 }
 
 function aliasReason(node: RuleNode, raw: Pick<RawGrammar, 'rules' | 'extras' | 'inline'>, reachable: ReadonlySet<string>): string | undefined {
-	if (node.type !== 'ALIAS' || !isNode(node.content)) return undefined;
+	if (node.type !== 'ALIAS' || !isRuleNode(node.content)) return undefined;
 	const target = node.content;
 	if (target.type === 'SYMBOL' && raw.inline.includes(String(target.name))) return undefined;
 	const { unaliased, aliases } = aliasesOf(target, raw, reachable);
@@ -106,17 +100,14 @@ function aliasReason(node: RuleNode, raw: Pick<RawGrammar, 'rules' | 'extras' | 
 }
 
 export function placementRecords(raw: Pick<RawGrammar, 'name' | 'rules' | 'extras' | 'inline'>): GrammarDiagnostic[] {
-	const placed: { readonly node: RuleNode; readonly placement: Placement }[] = [];
-	for (const body of Object.values(raw.rules))
-		visitNodes(body, (node) => {
-			const placement = placementOf(node.metadata);
-			if (placement !== undefined) placed.push({ node, placement });
-			return true;
-		});
+	const placed = rulePositionsOf(raw.rules, (node): { readonly node: RuleNode; readonly placement: Placement } | undefined => {
+		const placement = placementOf(node.metadata);
+		return placement === undefined ? undefined : { node, placement };
+	});
 	if (placed.length === 0) return [];
 	const ties = tokenTies(raw.rules);
 	const reachable = reachableRules(raw.rules, raw.extras);
-	return placed.flatMap(({ node, placement }): GrammarDiagnostic[] => {
+	return placed.flatMap(({ found: { node, placement } }): GrammarDiagnostic[] => {
 		const reason = stringReason(node, ties) ?? aliasReason(node, raw, reachable);
 		if (reason === undefined) return [];
 		return [

@@ -938,11 +938,11 @@ One blocking `flagged-pattern` diagnostic per stamped `FlaggedPattern` (`RawGram
 
 ### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::rulePositionsOf`
 
-Every node of a set of rules that `read` answers for, as `RulePosition`s in rule order and walk order: the rule that holds it (`ownerKind`), its path from that rule's root, and what `read` returned. The walk follows `members` and `content` only, so the path is `members.<index>` and `content` steps joined by `/`, the root being the empty path. The refusals that name a position in the evaluated rules (`emptyChoicesOf`, `flaggedPatternsOf`) share it.
+Every node of a set of rules that `read` answers for, as `RulePosition`s in rule order and walk order: the rule that holds it (`ownerKind`), its path from that rule's root, and what `read` returned. The walk follows `childPositionsOf`, so the path is `members.<index>` and `content` steps joined by `/`, the root being the empty path. The diagnostics that collect nodes of the evaluated rules share it: the refusals that name a position (`emptyChoicesOf`, `flaggedPatternsOf`) and the placements `placement.ts::placementRecords` judges.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::positionsWithin`
 
-The walk `rulePositionsOf` runs over one rule: each node `read` answers for, with its path from `path` (the empty path by default). A caller that walks a list rather than a rule passes the list entry's own path as the start, as `flaggedPatternsOf` does for the extras and the reserved word sets.
+The walk `rulePositionsOf` runs over one rule: each node `read` answers for, with its path from `path` (the empty path by default), descending through `childPositionsOf`. A caller that walks a list rather than a rule passes each entry on its own: `flaggedPatternsOf` passes the list entry's path as the start for the extras and the reserved word sets, and `placement.ts::reachableRules` collects the references of each extra.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::RulePosition`
 
@@ -950,4 +950,12 @@ One node `rulePositionsOf` found: the rule that holds it, its path from that rul
 
 ### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::RuleNode`
 
-The part of a rule node the position walk reads: its type, for a reader to test, and the `members` and `content` it descends through. A value with neither is a leaf of the walk.
+A rule node as the diagnostics that walk the evaluated rules read it: its type, the `members` and `content` a walk descends through (`childPositionsOf`), and any other field a reader tests (`name`, `value`, `named`, `metadata`). A value with neither `members` nor `content` is a leaf. It is the one node shape for every such walk: the position walk (`positionsWithin`) and placement's walks (`placement.ts::tokenTies`, `placement.ts::aliasesOf`).
+
+### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::isRuleNode`
+
+Whether a value is a `RuleNode`: an object that is not an array. A list of rules, such as the extras, is walked entry by entry by its caller.
+
+### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::childPositionsOf`
+
+A node's children in walk order, each with its path: the `members` in order as `members.<index>`, then the `content` as `content`, each step joined to `path` by `/` (the root being the empty path). It is the one definition of what a walk of the evaluated rules descends through; `positionsWithin` follows it, and placement's walks read its children from it.

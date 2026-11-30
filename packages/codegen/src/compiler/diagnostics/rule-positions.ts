@@ -8,19 +8,27 @@ export interface RuleNode {
 	readonly type?: unknown;
 	readonly members?: unknown;
 	readonly content?: unknown;
+	readonly [key: string]: unknown;
 }
 
-const isNode = (value: unknown): value is RuleNode => typeof value === 'object' && value !== null && !Array.isArray(value);
+export const isRuleNode = (value: unknown): value is RuleNode => typeof value === 'object' && value !== null && !Array.isArray(value);
+
 const within = (path: string, step: string): string => (path === '' ? step : `${path}/${step}`);
 
+export function childPositionsOf(node: RuleNode, path = ''): { readonly path: string; readonly child: unknown }[] {
+	const members: readonly unknown[] = Array.isArray(node.members) ? node.members : [];
+	return [
+		...members.map((child, index) => ({ path: within(path, `members.${index}`), child })),
+		...(node.content === undefined ? [] : [{ path: within(path, 'content'), child: node.content }])
+	];
+}
+
 export function positionsWithin<T>(rule: unknown, read: (node: RuleNode) => T | undefined, path = ''): { readonly path: string; readonly found: T }[] {
-	if (!isNode(rule)) return [];
+	if (!isRuleNode(rule)) return [];
 	const value = read(rule);
-	const members: readonly unknown[] = Array.isArray(rule.members) ? rule.members : [];
 	return [
 		...(value === undefined ? [] : [{ path, found: value }]),
-		...members.flatMap((member, index) => positionsWithin(member, read, within(path, `members.${index}`))),
-		...(rule.content === undefined ? [] : positionsWithin(rule.content, read, within(path, 'content')))
+		...childPositionsOf(rule, path).flatMap(({ path: at, child }) => positionsWithin(child, read, at))
 	];
 }
 
