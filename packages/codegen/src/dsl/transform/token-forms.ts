@@ -42,10 +42,27 @@ const NO_SITES: AuthoredSitePaths = { fielded: [], variants: [] };
 const isFieldedAt = (fielded: SitePaths, path: readonly number[]): boolean =>
 	fielded.some((site) => site.length === path.length && site.every((index, i) => index === path[i]));
 
+const contentIndex = (holder: RuntimeRule, content: RuntimeRule): number =>
+	Array.isArray((holder as Typed).members) ? membersOf(holder).indexOf(content) : 0;
+
+function innerOptionalContentOf(rule: RuntimeRule, path: readonly number[], fielded: SitePaths): RuntimeRule | undefined {
+	let content = optionalContentOf(rule);
+	let holder = rule;
+	let at = path;
+	for (let inner = content && optionalContentOf(content); inner !== undefined; inner = optionalContentOf(content)) {
+		const contentAt = [...at, contentIndex(holder, content!)];
+		if (isFieldedAt(fielded, contentAt) || isFieldedAt(fielded, [...contentAt, contentIndex(content!, inner)])) break;
+		holder = content!;
+		at = contentAt;
+		content = inner;
+	}
+	return content;
+}
+
 function outermostChoices(rule: RuntimeRule, path: readonly number[], fielded: SitePaths): Site[] {
 	const t = typeOf(rule);
 	if (t === 'FIELD' || isRepeatType(t)) return [];
-	const optional = optionalContentOf(rule);
+	const optional = innerOptionalContentOf(rule, path, fielded);
 	if ((optional !== undefined || isChoiceType(t)) && isFieldedAt(fielded, path)) return [];
 	if (optional !== undefined) {
 		const forms = isChoiceType(typeOf(optional)) && classifyTokenChoice(optional) === 'forms';

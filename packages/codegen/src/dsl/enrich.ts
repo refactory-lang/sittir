@@ -163,16 +163,9 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const { kwRules, clauseGroupRules, ruleOrigins } = ctx;
 	const priorLayout = ctx.priorOrigins.get(LAYOUT_SUPERTYPE)?.kind === 'whitespace' ? rulesBag[LAYOUT_SUPERTYPE] : undefined;
 	if (priorLayout !== undefined) delete rulesBag[LAYOUT_SUPERTYPE];
-	const enrichedRules: Record<string, Rule> = {};
-	for (const name of Object.keys(rulesBag)) {
-		const rule = rulesBag[name];
-		enrichedRules[name] = rule ? applyFieldWrapPasses(name, rule, ctx) : rule!;
-	}
-	for (const name of Object.keys(enrichedRules)) {
-		const rule = enrichedRules[name];
-		if (!rule) continue;
-		enrichedRules[name] = flattenedListBody(rule, ctx.sourceSymbols);
-	}
+	const enrichedRules: Record<string, Rule> = { ...rulesBag };
+	const wordName = extractWordName(grammarMeta?.word);
+	const unhoistableNames = new Set([...ruleListParts(ctx.externals).names, ...(wordName === null ? [] : [wordName])]);
 	const literalAliasStorage = mintInlineLiteralAliasStorage(enrichedRules, { word: ctx.word ?? undefined });
 	Object.assign(enrichedRules, literalAliasStorage.rules);
 	for (const name of literalAliasStorage.storageNames) ruleOrigins.set(name, { kind: 'literal-alias-storage' });
@@ -189,16 +182,6 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 			})
 		);
 	}
-	const enrichedSymbols = enrichSymbolSource(ctx, { ...enrichedRules, ...ctx.kwRules, ...ctx.clauseGroupRules });
-	const unaliased = unaliasOverloadedDisplays(enrichedRules, { symbols: enrichedSymbols, families: authored.displayFamilies ?? new Map() });
-	for (const [name, rule] of Object.entries(unaliased)) enrichedRules[name] = applyFieldWrapPasses(name, rule, ctx);
-	for (const name of Object.keys(enrichedRules)) {
-		const rule = enrichedRules[name];
-		if (!rule) continue;
-		enrichedRules[name] = distributeExclusiveFieldChoices(rule, enrichedRules);
-	}
-	const wordName = extractWordName(grammarMeta?.word);
-	const unhoistableNames = new Set([...ruleListParts(ctx.externals).names, ...(wordName === null ? [] : [wordName])]);
 	for (const name of Object.keys(enrichedRules)) {
 		const rule = enrichedRules[name];
 		if (!rule) continue;
@@ -223,6 +206,19 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		if (hoisted !== rule) enrichedRules[name] = hoisted;
 	}
 	const formCtx = ctx.withSupertypes(tokenFormParents);
+	for (const name of Object.keys(enrichedRules)) {
+		const rule = enrichedRules[name];
+		if (!rule) continue;
+		enrichedRules[name] = flattenedListBody(applyFieldWrapPasses(name, rule, formCtx), ctx.sourceSymbols);
+	}
+	const enrichedSymbols = enrichSymbolSource(formCtx, { ...enrichedRules, ...ctx.kwRules, ...ctx.clauseGroupRules });
+	const unaliased = unaliasOverloadedDisplays(enrichedRules, { symbols: enrichedSymbols, families: authored.displayFamilies ?? new Map() });
+	for (const [name, rule] of Object.entries(unaliased)) enrichedRules[name] = applyFieldWrapPasses(name, rule, formCtx);
+	for (const name of Object.keys(enrichedRules)) {
+		const rule = enrichedRules[name];
+		if (!rule) continue;
+		enrichedRules[name] = distributeExclusiveFieldChoices(rule, enrichedRules);
+	}
 	const hoistCtx = formCtx.withHoist({
 		separatedListNameCounts: collectSeparatedListNameProposals(enrichedRules, ctx.sourceSymbols),
 		hiddenListPromotionNames: new Map(),
