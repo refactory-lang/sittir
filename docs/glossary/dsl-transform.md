@@ -1751,6 +1751,10 @@ Rewrites `choice(optional(x), optional(y), …, optional(n))` to `optional(choic
 
 The factoring step of `factorSharedOptional` at one choice whose members are already factored. A choice with blank arms (`rule-patterns.ts::isBlankArm`) factors its other arms as one choice, the blank kept outside; a choice whose every arm is optional becomes the optional over the choice of their contents. The choice it builds is factored at its root again, never by descending into the members, so nested blank-bearing choices cost one pass each.
 
+### `packages/codegen/src/dsl/transform/token-forms.ts::innerOptionalContentOf`
+
+The content of an optional (`rule-patterns.ts::optionalContentOf`), read through every optional directly inside it, or `undefined` when the rule is no optional. An optional of an optional matches the same text as the inner one, so `outermostChoices` classifies `optional(optional(choice(x, yz)))` by `choice(x, yz)`, as it does `optional(choice(x, yz))`: every spelling of one token language splits into the same forms, and the hoist, which replaces or drops the outer site, removes both layers. Only a token body's choices are read through it.
+
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`
 

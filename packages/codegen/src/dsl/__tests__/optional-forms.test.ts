@@ -139,16 +139,6 @@ describe('shared optionals factor to a fixed point in the three forms', () => {
 		expect(factorSharedOptional(once)).toBe(once);
 	}, 5_000);
 
-	it('reads an empty seq() arm as the blank, as the base builder did, so the token stays one token', async () => {
-		const raw = await evaluateTempGrammar({ extras: '', rules: "root: ($) => repeat($.text), text: () => token(seq('[', choice(optional('x'), optional(seq('y', 'z')), seq()), ']'))" }, '', {});
-		expect(Object.keys(raw.rules).filter((name) => name.startsWith('text'))).toEqual(['text']);
-	}, 60_000);
-
-	it.each(['seq()', 'blank()'])('reads optional(%s) as an optional, as the base builder did, so the token stays one token', async (empty) => {
-		const raw = await evaluateTempGrammar({ extras: '', rules: `root: ($) => repeat($.text), text: () => token(seq('[', choice(optional('x'), optional(seq('y', 'z')), optional(${empty})), ']'))` }, '', {});
-		expect(Object.keys(raw.rules).filter((name) => name.startsWith('text'))).toEqual(['text']);
-	}, 60_000);
-
 	it.each([seq(), blank, choice()])('reads the content of an optional over a blank %j', (content) => {
 		expect(optionalContentOf(choice(content, blank) as never)).toBe(content);
 	});

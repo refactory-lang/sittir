@@ -42,10 +42,16 @@ const NO_SITES: AuthoredSitePaths = { fielded: [], variants: [] };
 const isFieldedAt = (fielded: SitePaths, path: readonly number[]): boolean =>
 	fielded.some((site) => site.length === path.length && site.every((index, i) => index === path[i]));
 
+function innerOptionalContentOf(rule: RuntimeRule): RuntimeRule | undefined {
+	let content = optionalContentOf(rule);
+	for (let inner = content && optionalContentOf(content); inner !== undefined; inner = optionalContentOf(content)) content = inner;
+	return content;
+}
+
 function outermostChoices(rule: RuntimeRule, path: readonly number[], fielded: SitePaths): Site[] {
 	const t = typeOf(rule);
 	if (t === 'FIELD' || isRepeatType(t)) return [];
-	const optional = optionalContentOf(rule);
+	const optional = innerOptionalContentOf(rule);
 	if ((optional !== undefined || isChoiceType(t)) && isFieldedAt(fielded, path)) return [];
 	if (optional !== undefined) {
 		const forms = isChoiceType(typeOf(optional)) && classifyTokenChoice(optional) === 'forms';
