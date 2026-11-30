@@ -330,24 +330,30 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 - Modify: `packages/codegen/src/compiler/alias-envelopes.ts` (the storage-count check reaches use-site displays), `packages/codegen/src/compiler/model/node-map.ts` (the fold's node; `resolveSlotAliasPairs`)
 - Modify: the emitters that key by grammar kind: `emitters/factories.ts` and the typed overlays (builder and types), `emitters/render-module.ts` (the native variant and the id dispatch), `emitters/render-options-rs.ts` (spacing and edge rows). Which other emitter keys a kind's builder or variant by grammar kind is not checked.
 - Regenerate: `packages/{rust,typescript,python}/grammar.bindings.ts` (`tool bindings-inventory --write`), then `pnpm run regen:all`
-- Test: `packages/codegen/src/dsl/__tests__/merge.test.ts`, `packages/codegen/src/bindings/__tests__/grammar-bindings.test.ts`, a per-grammar rebuild test in `packages/{rust,typescript,python}/tests/`, a type test per grammar for the narrowed slot types
+- Modify: `packages/tools/src/validate/factory-storage.ts`, or whichever validator owns the rebuild rows (Step 1)
+- Test: `packages/codegen/src/dsl/__tests__/merge.test.ts`, `packages/codegen/src/bindings/__tests__/grammar-bindings.test.ts`, a per-grammar rebuild test in `packages/{rust,typescript,python}/tests/`, a type test per grammar for the narrowed slot types, the validator's own tests
 
-- [ ] **Step 1: Write the failing tests.**
+- [ ] **Step 1: The validator fails a rebuild that drops text.** The three losses passed the factory-storage rows silently; prototype's bench caught them only by comparing read and rebuilt leaf text by kind.
+  - Find out why the rows let them through. It is not checked whether the rows compare only the kinds a rebuild reaches, compare a rebuilt subtree against itself, or skip a node whose kind has no builder.
+  - Add the check the validator lacks, whichever of these it is: the rebuilt tree's leaf text equals the read tree's, or the rebuilt subtree renders the source span it was read from. A kind with no builder is a failed row, never a skip.
+  - Red first on master: the check fails on the three losses (rust `Result`, typescript `Iterable.Keyed`, python `*objects`) in both storages, and on no other corpus entry, or every other entry it fails is listed for brainstorm before Step 5. It turns green in Step 6. The row counts rise and fall within this task's PR, so no ceiling moves on master.
+  - Cost: validation time only, the tooling path; no product path changes. Measure the validator's time before and after, and state it in the PR.
+- [ ] **Step 2: Write the failing tests.**
   - The text losses, in object and arena storage: parse, rebuild through the builders, render equals the source. Rust `Result` as a scoped type path, typescript `Iterable.Keyed<K, V>`, python `objects` (the `*objects` rest in a case list pattern, corpus "Matching multiple values", `splat_pattern_list` under `rest_pattern`), and one row per remaining fold: rust `a::b()` and `<T as a::B>::C`, python a lambda in a comprehension's `for … in` clause, `*rest` and `**rest` in an assignment target and a `case` pattern, a bare tuple pattern in both.
   - `merge`: a fold whose slots, options or templates disagree is refused with a blocking diagnostic naming the kinds and the first difference; templates that differ only in join stamps agree; the verb writes the alias at every use site, in both runtimes.
   - The derivation writes one `merge` per fold and no per-site alias; python's `dotted_name`/`member_type` and `block`/`suite_inline` are not merged.
   - A display with no rule of its own over two or more nonterminal grammar kinds that no `merge` declares is refused with `alias-envelope-storage-count`. Displays over terminal kinds are not folds and pass unchanged: typescript's word displays and `string_fragment`, rust's `doc_comment`.
   - Types: `qualifiedIdentifier({ qualifier: 'x', name: 'super' })` is assignable at an expression position and not at a type position (rust); the matching pair in typescript.
   - Run-time placement: under `verifyStructure: 'runtime'`, the rust `x::super` value placed at `field_declaration.type` is refused, naming the kind and the slot; under the default it is not checked.
-- [ ] **Step 2: Run them and confirm they fail** for the reason each names.
-- [ ] **Step 3: The verb and the derivation.** Add `merge`, move the derivation to it, regenerate the three `grammar.bindings.ts`. Each must stay enrich's fixpoint (`bindings-inventory --check`).
-- [ ] **Step 4: The fold's node, builder, types, native variant and tables,** and the check extended to use-site displays.
-- [ ] **Step 5: Three-way verification,** in both storages:
-  - the tests of Step 1;
+- [ ] **Step 3: Run them and confirm they fail** for the reason each names.
+- [ ] **Step 4: The verb and the derivation.** Add `merge`, move the derivation to it, regenerate the three `grammar.bindings.ts`. Each must stay enrich's fixpoint (`bindings-inventory --check`).
+- [ ] **Step 5: The fold's node, builder, types, native variant and tables,** and the check extended to use-site displays.
+- [ ] **Step 6: Three-way verification,** in both storages:
+  - the tests of Step 2, and Step 1's validator check green on the three losses;
   - `pnpm run regen:all` and the generated diff: the three grammars' `grammar.bindings.ts`, python's parser for the two unfolds, and the per-kind tables; any other moved file is a finding;
   - `pnpm run validate:history` against master, numbers compared; the rust `qualified_identifier` edge row, and any row it moves, goes to brainstorm before the commit;
   - the suite, the workspace type-check and the type tests.
-- [ ] **Step 6: Open the PR** with `Owner: sittir-implement`, and these API rows:
+- [ ] **Step 7: Open the PR** with `Owner: sittir-implement`, the validator's time before and after, and these API rows:
   - new builders: rust and typescript `qualifiedIdentifier`; python `lambdaExpression`, `bareTuplePattern`, `mapRestPattern`, `restPattern`;
   - internal, leaving the public build namespace: rust `scopedIdentifier`, `scopedTypeIdentifier`, `scopedTypeIdentifierInExpressionPosition`; typescript `nestedIdentifier`, `nestedTypeIdentifier`; python `lambda`, `lambdaWithinForInClause`, `patternList`, `casePatternList`, `dictionarySplatPattern`, `splatPatternDictionary`, `listSplatPattern`, `splatPatternList`;
   - python `$type` of parsed nodes: `dotted_name` and `member_type` in place of `qualified_identifier`, `block` and `suite_inline` in place of `block_statement`;
