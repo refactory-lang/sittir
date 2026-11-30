@@ -70,7 +70,7 @@ const SESSION = 'claude';
 const LOCK_WAIT_MS = 5000;
 const LOCK_POLL_MS = 10;
 const HOLD_WAIT_MS = 30 * 60 * 1000;
-const DEFAULT_STATE = join(homedir(), 'Library', 'Caches', 'sittir', 'hold-peers.json');
+const DEFAULT_STATE = join(homedir(), 'Library', 'Caches', 'sittir', 'hold-peers-ledger.json');
 
 const isSession = (command: string, name: string) => command === name || command.endsWith(`/${name}`);
 const isCompilerCache = (command: string) => /(^|\/)sccache$/.test(command);
@@ -156,7 +156,11 @@ export function claim(
 	const marked = new Set([...holding.held, ...holding.kept, ...holding.bystanders].map(([pid, started]) => `${pid} ${started}`));
 	const unmarked = (row: ProcessRow) => !marked.has(`${row.pid} ${row.started}`);
 	const fresh = peerWork(scope, self, name).filter(unmarked);
-	const adopted = table.filter((row) => shared.has(row.pid) && unmarked(row) && !fresh.includes(row));
+	const byPid = index(table);
+	const scopeGroups = new Set(scope.map((row) => row.group));
+	const eligible = (row: ProcessRow) =>
+		(self === undefined || ![...ancestors(byPid, row)].some((up) => up.pid === self)) && (root === undefined || scopeGroups.has(row.group));
+	const adopted = table.filter((row) => shared.has(row.pid) && unmarked(row) && !fresh.includes(row) && eligible(row));
 	const taken = [...fresh.filter((row) => !row.background || inherited.has(row.pid) || shared.has(row.pid)), ...adopted];
 	const passed = fresh.filter((row) => !taken.includes(row));
 	const owned = new Set(holding.held.map(([, , group]) => group));

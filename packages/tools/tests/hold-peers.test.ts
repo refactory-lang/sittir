@@ -256,6 +256,24 @@ it('joins a process another hold demoted that has since been orphaned out of eve
 	expect(pids(claim(rows, undefined, undefined, none, undefined, new Set([12])).taken)).toEqual([11, 12]);
 });
 
+it('adopts a process another hold demoted only when this hold could have taken it', () => {
+	const rows = parseProcessTable(
+		[
+			'   10     1    10   31 Mon Nov  9 09:00:00 2026 claude',
+			'   11    10    10    4 Mon Nov  9 09:00:01 2026 node',
+			'   20     1    20   31 Mon Nov  9 09:00:00 2026 claude',
+			'   21    20    20    4 Mon Nov  9 09:00:01 2026 node',
+			'   22     1    20    4 Mon Nov  9 09:00:02 2026 node',
+			'   30     1    30   31 Mon Nov  9 09:00:00 2026 claude',
+			'   31    30    30    4 Mon Nov  9 09:00:01 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	const shared = new Set([11, 21, 22, 31]);
+	expect(pids(claim(rows, 30, 10, none, undefined, shared).taken)).toEqual([11]);
+	expect(pids(claim(rows, 30, undefined, none, undefined, shared).taken)).toEqual([11, 21, 22]);
+});
+
 it('gives back, of what a hold took, only what no other hold still holds', () => {
 	const processes = new Map([
 		[11, true],
