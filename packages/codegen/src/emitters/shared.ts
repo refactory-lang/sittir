@@ -1046,7 +1046,12 @@ export function kindEnumTextEntries(
 							? kindDiscriminantExpr(resolved.kind, nodeMap, kindEntries)
 							: `kindIdFromName(${JSON.stringify(resolved.kind)})`;
 			const keywordKind = rec !== undefined ? rec.kind : findKindEntryForLiteral(kindEntries, text)?.kind;
-			byText.push({ text, discriminant, keyword: isKeywordKindIn(nodeMap, keywordKind) });
+			byText.push({
+				text,
+				discriminant,
+				keyword: isKeywordKindIn(nodeMap, keywordKind),
+				...(keywordKind !== undefined && isLayoutArm(layout, nodeMap, keywordKind, rec?.id) ? { layout: true as const } : {})
+			});
 		}
 	}
 	return byText;

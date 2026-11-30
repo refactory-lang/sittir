@@ -11,11 +11,13 @@ import {
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
 import { flatten } from '../../compiler/flatten.ts';
-import { makeNodeMapWith } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { layoutNodes, makeNodeMapWith } from '../../__tests__/helpers/node-map-fixtures.ts';
 import {
 	classifyValueStorage,
 	enumArmsOf,
 	fieldTypeComponents,
+	kindEnumSpelledEntries,
+	kindEnumTextEntries,
 	resolveFieldStorageInfo
 } from '../shared.ts';
 import type { KindEnumEntry } from '../kind-discriminant.ts';
@@ -178,5 +180,36 @@ describe('a visible enum leaf reads as its own parser symbol', () => {
 	it('the walk records the enum symbol of a visible enum arm', () => {
 		const { nodeMap, slot } = makeMixedEnumNodeMap('primitive_type');
 		expect(enumArmsOf(slot, nodeMap).ownSymbolIds).toEqual([346]);
+	});
+});
+
+describe('an enum member that is a layout kind spells no text', () => {
+	const entries: KindEnumEntry[] = [
+		{ id: 1, kind: '_tight', member: 'Tight', symbolName: '_tight', literalText: 'u8', anon: true },
+		{ id: 2, kind: 'bool', member: 'Bool', symbolName: 'primitive_type', literalText: 'bool', anon: true }
+	];
+	const rule: SeqRule<'link'> = {
+		type: SEQ,
+		members: [{ type: FIELD, name: 'type', content: { type: SYMBOL, name: '_primitive_type' } }]
+	};
+	const nodes = new Map<string, AssembledNode>(layoutNodes(entries));
+	nodes.set('holder', new AssembledBranch('holder', flatten(rule), flatten(rule), { kindEntries: entries }));
+	nodes.set(
+		'_primitive_type',
+		new AssembledEnum(
+			'_primitive_type',
+			{ type: CHOICE, members: [{ type: STRING, value: 'u8' }, { type: STRING, value: 'bool' }] },
+			{ kindEntries: entries }
+		)
+	);
+	const nodeMap = makeNodeMapWith(nodes);
+	const slot = nodeMap.nodes.get('holder')!.slots.find((s) => s.name === 'type')!;
+
+	it('keeps the layout member in the member list and out of the spelled rows', () => {
+		expect(kindEnumTextEntries(slot, nodeMap, entries).map((entry) => [entry.text, entry.layout === true])).toEqual([
+			['u8', true],
+			['bool', false]
+		]);
+		expect(kindEnumSpelledEntries(slot, nodeMap, entries).map((entry) => entry.text)).toEqual(['bool']);
 	});
 });
