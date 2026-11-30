@@ -8,7 +8,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { enrich } from '../enrich.ts';
 import { factorSharedOptional } from '../transform/token-forms.ts';
 import { makeRuleMetadata } from '../rule-metadata.ts';
-import { isComplexBody } from '../rule-patterns.ts';
+import { isComplexBody, optionalContentOf } from '../rule-patterns.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 beforeAll(() => installFakeDsl());
@@ -143,6 +143,15 @@ describe('shared optionals factor to a fixed point in the three forms', () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: "root: ($) => repeat($.text), text: () => token(seq('[', choice(optional('x'), optional(seq('y', 'z')), seq()), ']'))" }, '', {});
 		expect(Object.keys(raw.rules).filter((name) => name.startsWith('text'))).toEqual(['text']);
 	}, 60_000);
+
+	it.each(['seq()', 'blank()'])('reads optional(%s) as an optional, as the base builder did, so the token stays one token', async (empty) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `root: ($) => repeat($.text), text: () => token(seq('[', choice(optional('x'), optional(seq('y', 'z')), optional(${empty})), ']'))` }, '', {});
+		expect(Object.keys(raw.rules).filter((name) => name.startsWith('text'))).toEqual(['text']);
+	}, 60_000);
+
+	it.each([seq(), blank, choice()])('reads the content of an optional over a blank %j', (content) => {
+		expect(optionalContentOf(choice(content, blank) as never)).toBe(content);
+	});
 
 	it('leaves a doubled optional around a symbol as written, so the layer is its own fixed point', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: "root: ($) => seq('(', optional(optional($.id)), ')'), id: () => /[a-z]+/" }, '', {});

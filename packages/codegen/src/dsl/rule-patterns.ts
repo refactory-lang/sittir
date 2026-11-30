@@ -182,9 +182,16 @@ export function optionalContentOf<R extends RuleLike>(rule: R): R | undefined {
 	if (rule.type !== CHOICE) return undefined;
 	const choice = rule as unknown as RuleLike & { readonly members?: readonly R[] };
 	if (!Array.isArray(choice.members)) return undefined;
-	const arms = withoutBlankMembers(choice as RuleLike & { readonly members: readonly R[] }).members;
-	if (arms === choice.members || arms.length === 0) return undefined;
+	const blanked = withoutBlankMembers(choice as RuleLike & { readonly members: readonly R[] }).members;
+	if (blanked === choice.members) return undefined;
+	const arms = blanked.length > 0 ? blanked : withoutLastBlank(choice.members);
+	if (arms.length === 0) return undefined;
 	return arms.length === 1 ? arms[0] : ({ type: CHOICE, members: arms } as unknown as R);
+}
+
+function withoutLastBlank<R extends RuleLike>(members: readonly R[]): readonly R[] {
+	const at = members.map((member) => member.type).lastIndexOf('BLANK');
+	return at < 0 ? [] : [...members.slice(0, at), ...members.slice(at + 1)];
 }
 
 export function isArmChoice(rule: RuleLike): boolean {

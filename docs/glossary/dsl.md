@@ -164,7 +164,7 @@ compares a rule type against `'BLANK'` or checks for zero members to mean
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::optionalContentOf`
 
-The content of an optional rule in either representation: `OPTIONAL(x)`, or a `CHOICE` with at least one blank member (`isBlank`) and at least one other, whose content is the one non-blank member or a fresh `CHOICE` of the non-blank members in their order. Returns `undefined` for anything else, including a choice with no blank member and one whose members are all blank. Every site that treats a rule as "optional x" reads through it, so an `OPTIONAL` and a choice with blank arms, wherever they sit, always take the same path: the compile boundary (`compiler/canonical-rules.ts::canonicalChoiceRule`) and link's stamping (`compiler/link.ts::rewriteRuleForStamp`) build their `OPTIONAL` from it. The fresh choice carries none of the original's facts; they stay on the wrapper the caller builds.
+The content of an optional rule in either representation: `OPTIONAL(x)`, or a `CHOICE` with at least one blank member (`isBlank`) and at least one other, whose content is the one non-blank member or a fresh `CHOICE` of the non-blank members in their order. A choice whose members are all blank is the optional of a blank when one of them is a `BLANK`: its content is the other members without the last `BLANK` (`withoutLastBlank`), so `optional(seq())` and `optional(blank())`, which the builders build as `CHOICE(seq(), BLANK)` and `CHOICE(BLANK, BLANK)`, read back as their content, and `optionalContentOf(optional(x))` is `x` for every `x`. Returns `undefined` for anything else, including a choice with no blank member and an all-blank choice with no `BLANK`. Every site that treats a rule as "optional x" reads through it, so an `OPTIONAL` and a choice with blank arms, wherever they sit, always take the same path: the compile boundary (`compiler/canonical-rules.ts::canonicalChoiceRule`) and link's stamping (`compiler/link.ts::rewriteRuleForStamp`) build their `OPTIONAL` from it. The fresh choice carries none of the original's facts; they stay on the wrapper the caller builds.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isArmChoice`
 
@@ -9253,6 +9253,10 @@ Applies `fn` to the rule a path of steps reaches and rebuilds every rule on the 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isBlankArm`
 
 Whether a choice member is a blank arm in the sense of the fold an optional is: a blank (`isBlank`: `BLANK`, or an empty `seq()`) other than an authored empty `choice()` (`isEmptyChoice`). An empty choice is not a blank arm: tree-sitter reads it as matching nothing, the `empty-choice` diagnostic reports it, and a choice that holds one is not read as an optional. `transform/token-forms.ts::factorChoiceRoot` reads blank arms through it, so a choice with blank arms factors as the optional over its other arms by the one rule.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::withoutLastBlank`
+
+The members of an all-blank choice without its last `BLANK` member, or no members when it has none. `optionalContentOf` calls it only when every member is blank, to read `optional(x)` with a blank `x` back as `x`: an optional built by the builders puts its `BLANK` last, so the members before it are the content. It runs only on that branch, so a choice with a non-blank arm never reaches it.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 
