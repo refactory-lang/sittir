@@ -54,6 +54,11 @@ describe('selfContainedRenderInput', () => {
 		expect(trivia).toContainEqual({ side: 'trailing', entry: { $type: K.Comment, _content: ' b' } });
 	});
 
+	it('keeps what a spelled slot stores, not the member its reader spells', () => {
+		const prefixes = JSON.stringify(input("x = UR'a'\ny = B\"b\"\n")).match(/"_prefix":"[^"]*"/g);
+		expect(prefixes).toEqual(['"_prefix":"UR"', '"_prefix":"B"']);
+	});
+
 	it('keeps a storage-less compound as its identity, never as text', () => {
 		expect(selfContainedRenderInput({ $type: 9, $_layout: { at: { $treeHandle: 1, $span: { start: 2, end: 4 }, $type: 9 } } }, PLAIN_KINDS)).toEqual({ $type: 9 });
 	});

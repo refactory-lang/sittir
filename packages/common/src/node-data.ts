@@ -8,6 +8,7 @@ import { refuseOtherEngine, type Arena } from './built-arena.ts';
 import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, type LeafHandle } from './handle.ts';
 import { hydrateOn, hydrateStored } from './engine-scope.ts';
 import { storedSlotValues } from './record-view.ts';
+import { readStored } from './spelled.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -854,7 +855,7 @@ function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 		const raw = value[key];
 		if (typeof raw !== 'function') out[key] = raw;
 	}
-	for (const [key, raw] of fold ? Object.keys(value).filter(isStorageKey).map((key): [string, unknown] => [key, value[key]]) : storedSlotValues(value)) {
+	for (const [key, raw] of fold ? Object.keys(value).filter(isStorageKey).map((key): [string, unknown] => [key, value[key]]) : readStored(() => storedSlotValues(value))) {
 		if (typeof raw === 'function') continue;
 		out[key] = undefined;
 		children.push({ value: raw, changed: bears ? NO_EDGES : changed, bearer: bears ? undefined : bearer, sided: fold || !isAliasContent(value, raw), holder: out, key, slot: key });

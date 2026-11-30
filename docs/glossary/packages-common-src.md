@@ -1601,7 +1601,15 @@ Reads a stored slot value back. The `BLANK_KIND_ID` marker becomes `null`, and a
 
 ### `packages/common/src/spelled.ts::spelledMember`
 
-The text in its spelled form: the spelling the text is declared under, or the text itself when no spelling is declared.
+The text in its spelled form: the spelling the text is declared under, or the text itself when no spelling is declared or a `readStored` read is running.
+
+### `packages/common/src/spelled.ts::readStored`
+
+Runs a synchronous read with spelling off, and restores the outer state afterwards, also when the read throws. Inside it, `spelledMember` returns a slot's text as the slot stores it, so a reader of either storage gives the source's spelling (`UR`) rather than the member it spells (`ur`), and a record's reader (`childSlot`) reads past its cache without filling it, leaving the cached spelled value as it was. Detached data reads its slots this way (`toDetachedNodeData`, the validator's `materializeDetached`): it carries what a slot stores, and the spelled view is for reading.
+
+### `packages/common/src/spelled.ts::readingStored`
+
+Whether a `readStored` read is running: a record's reader checks it to read a spelled slot past its cache.
 
 ### `packages/common/src/pending.ts::FileCommit`
 
