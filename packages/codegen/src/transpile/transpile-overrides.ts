@@ -92,7 +92,7 @@ export function transpileOverrides(opts: TranspileOptions): TranspileResult {
 
 const SCANNER_SOURCES = ['scanner.c', 'scanner.cc'];
 
-function stubScannerSource(grammar: string): string {
+export function stubScannerSource(grammar: string): string {
 	const fn = `tree_sitter_${grammar}_external_scanner`;
 	return [
 		'#include "tree_sitter/parser.h"',

@@ -50,7 +50,6 @@ import {
 	wireGetFieldOwner,
 	wireGetCurrentDollar,
 	wireIsExtraRule,
-	wireIsPrecedenceRankedRule,
 	wireRegisterFlattenedParent,
 	wireHasDeposit,
 	wireDeclareRuleBody,
@@ -764,8 +763,6 @@ function tryHoistSiblingVariants(
 	const plan = planSiblingVariantHoist(rule, variantEntries, (reason) => bail(reason), spliceSequences);
 	if (plan === null) return null;
 	if (wireIsExtraRule(parentKind)) return bail(`'${parentKind}' is an extra; a non-token rule may not appear inside an extra`);
-	if (wireIsPrecedenceRankedRule(parentKind))
-		return bail(`'${parentKind}' is ranked by name in the grammar's precedences; its variants would reduce unranked`);
 	const authored = plan.parsed.map((p) => polymorphVisibleName(parentKind, variantMintName(p.v))).find((name) => wireHasAuthoredRule(name));
 	if (authored !== undefined) return bail(`'${authored}' is an authored rule and would not carry the hoisted scaffolding`);
 	return buildHoistedVariants(plan, parentKind);

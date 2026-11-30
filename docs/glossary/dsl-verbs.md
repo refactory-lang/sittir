@@ -236,6 +236,10 @@ A refusal a verb throws: its `code`, its `reason`, and any `details` it names (n
 
 The grammar's `supertypes` and `inline` lists, copied for an edit that mints rules, and `enlist`, which lists a minted rule beside its origin.
 
+### `packages/codegen/src/dsl/verbs/copy.ts::enlistWholeCopies`
+
+Enlists each whole-rule copy (a copy of part `.`) in the lists its source is in (`MintLists::enlist`). The layer applies it to its lists after evaluation, and wire's inline callback applies it to the list it records (`WireContext::inlinedRules`), so both read one rule for which copies join the inline list.
+
 ### `packages/codegen/src/dsl/verbs/copy.ts::mintLists`
 
 Copies the grammar's `supertypes` and `inline` lists and returns them with `enlist(base, name)`: a rule minted from `base` joins each list `base` is in, spelled as the list spells its entries (a name, or a symbol record). `bind.ts::splitGrammar` and the verb context (`verbCtxOf`) mint through it.

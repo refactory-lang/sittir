@@ -13259,15 +13259,21 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$text": "// CHECK: call void @llvm.va_start",
-                      "$type": 337
+                      "$type": 337,
+                      "_content": {
+                        "$text": " CHECK: call void @llvm.va_start",
+                        "$type": 155
+                      }
                     }
                   ],
                   "trailing": [
                     171,
                     {
-                      "$text": "// CHECK: call void @llvm.va_end",
-                      "$type": 337
+                      "$type": 337,
+                      "_content": {
+                        "$text": " CHECK: call void @llvm.va_end",
+                        "$type": 155
+                      }
                     }
                   ]
                 }
@@ -13551,15 +13557,21 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// CHECK: call void @llvm.va_start",
-                  "$type": 337
+                  "$type": 337,
+                  "_content": {
+                    "$text": " CHECK: call void @llvm.va_start",
+                    "$type": 155
+                  }
                 }
               ],
               "trailing": [
                 171,
                 {
-                  "$text": "// CHECK: call void @llvm.va_end",
-                  "$type": 337
+                  "$type": 337,
+                  "_content": {
+                    "$text": " CHECK: call void @llvm.va_end",
+                    "$type": 155
+                  }
                 }
               ]
             }
@@ -14185,15 +14197,21 @@
           "trivia": {
             "leading": [
               {
-                "$text": "// CHECK: call void @llvm.va_start",
-                "$type": 337
+                "$type": 337,
+                "_content": {
+                  "$text": " CHECK: call void @llvm.va_start",
+                  "$type": 155
+                }
               }
             ],
             "trailing": [
               171,
               {
-                "$text": "// CHECK: call void @llvm.va_end",
-                "$type": 337
+                "$type": 337,
+                "_content": {
+                  "$text": " CHECK: call void @llvm.va_end",
+                  "$type": 155
+                }
               }
             ]
           }
@@ -45343,8 +45361,11 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// Example from https://github.com/dtolnay/thiserror/blob/21c26903e29cb92ba1a7ff11e82ae2001646b60d/README.md",
-                  "$type": 337
+                  "$type": 337,
+                  "_content": {
+                    "$text": " Example from https://github.com/dtolnay/thiserror/blob/21c26903e29cb92ba1a7ff11e82ae2001646b60d/README.md",
+                    "$type": 155
+                  }
                 },
                 172
               ],
@@ -56853,8 +56874,11 @@
                         "trivia": {
                           "leading": [
                             {
-                              "$text": "// Make 'default' still works as an identifier",
-                              "$type": 337
+                              "$type": 337,
+                              "_content": {
+                                "$text": " Make 'default' still works as an identifier",
+                                "$type": 155
+                              }
                             }
                           ]
                         }
@@ -56948,8 +56972,11 @@
                     "trivia": {
                       "leading": [
                         {
-                          "$text": "// Make 'default' still works as an identifier",
-                          "$type": 337
+                          "$type": 337,
+                          "_content": {
+                            "$text": " Make 'default' still works as an identifier",
+                            "$type": 155
+                          }
                         }
                       ]
                     }
@@ -57064,8 +57091,11 @@
                   "trivia": {
                     "leading": [
                       {
-                        "$text": "// Make 'default' still works as an identifier",
-                        "$type": 337
+                        "$type": 337,
+                        "_content": {
+                          "$text": " Make 'default' still works as an identifier",
+                          "$type": 155
+                        }
                       }
                     ]
                   }
@@ -57143,8 +57173,11 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "// Make 'default' still works as an identifier",
-                    "$type": 337
+                    "$type": 337,
+                    "_content": {
+                      "$text": " Make 'default' still works as an identifier",
+                      "$type": 155
+                    }
                   }
                 ]
               }
@@ -57264,8 +57297,11 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// Make 'default' still works as an identifier",
-                  "$type": 337
+                  "$type": 337,
+                  "_content": {
+                    "$text": " Make 'default' still works as an identifier",
+                    "$type": 155
+                  }
                 }
               ]
             }
@@ -137578,12 +137614,18 @@
                 "inner": [
                   171,
                   {
-                    "$text": "// one",
-                    "$type": 337
+                    "$type": 337,
+                    "_content": {
+                      "$text": " one",
+                      "$type": 155
+                    }
                   },
                   {
-                    "$text": "/* two */",
-                    "$type": 340
+                    "$type": 340,
+                    "_content": {
+                      "$text": " two ",
+                      "$type": 404
+                    }
                   },
                   171
                 ]
@@ -137625,12 +137667,18 @@
             "inner": [
               171,
               {
-                "$text": "// one",
-                "$type": 337
+                "$type": 337,
+                "_content": {
+                  "$text": " one",
+                  "$type": 155
+                }
               },
               {
-                "$text": "/* two */",
-                "$type": 340
+                "$type": 340,
+                "_content": {
+                  "$text": " two ",
+                  "$type": 404
+                }
               },
               171
             ]
@@ -137672,12 +137720,18 @@
           "inner": [
             171,
             {
-              "$text": "// one",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$text": " one",
+                "$type": 155
+              }
             },
             {
-              "$text": "/* two */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$text": " two ",
+                "$type": 404
+              }
             },
             171
           ]
@@ -161741,27 +161795,44 @@
         "trivia": {
           "inner": [
             {
-              "$text": "/*\n * Block comments\n */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$text": "\n * Block comments\n ",
+                "$type": 404
+              }
             },
             172,
             {
-              "$text": "/* Comment with asterisks **/",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$text": " Comment with asterisks *",
+                "$type": 404
+              }
             },
             172,
             {
-              "$text": "/** Outer block comment */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$type": 402,
+                "_doc": {
+                  "$text": " Outer block comment ",
+                  "$type": 165
+                }
+              }
             },
             173,
             {
-              "$text": "/*! Inner block comment */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$type": 403,
+                "_doc": {
+                  "$text": " Inner block comment ",
+                  "$type": 165
+                }
+              }
             },
             171,
             {
-              "$text": "/**/",
               "$type": 340
             }
           ]
@@ -161794,33 +161865,51 @@
         "trivia": {
           "inner": [
             {
-              "$text": "/* /* double nested */ */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$text": " /* double nested */ ",
+                "$type": 404
+              }
             },
             172,
             {
-              "$text": "// ---",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$text": " ---",
+                "$type": 155
+              }
             },
             172,
             {
-              "$text": "/*/*/* triple nested */*/*/",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$text": "/*/* triple nested */*/",
+                "$type": 404
+              }
             },
             172,
             {
-              "$text": "// ---",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$text": " ---",
+                "$type": 155
+              }
             },
             172,
             {
-              "$text": "/****\n  /****\n    nested with extra stars which makes it a regular block comment\n    and not a block doc comment\n  ****/\n****/",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$text": "***\n  /****\n    nested with extra stars which makes it a regular block comment\n    and not a block doc comment\n  ****/\n***",
+                "$type": 404
+              }
             },
             172,
             {
-              "$text": "// ---",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$text": " ---",
+                "$type": 155
+              }
             }
           ]
         }
@@ -161852,18 +161941,33 @@
         "trivia": {
           "inner": [
             {
-              "$text": "// Comment",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$text": " Comment",
+                "$type": 155
+              }
             },
             172,
             {
-              "$text": "/// Outer line doc comment\n",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$type": 400,
+                "_doc": {
+                  "$text": " Outer line doc comment\n",
+                  "$type": 166
+                }
+              }
             },
             172,
             {
-              "$text": "//! Inner line doc comment\n",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$type": 401,
+                "_doc": {
+                  "$text": " Inner line doc comment\n",
+                  "$type": 166
+                }
+              }
             }
           ]
         }
@@ -161895,29 +161999,59 @@
         "trivia": {
           "inner": [
             {
-              "$text": "//!  - Inner line doc\n",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$type": 401,
+                "_doc": {
+                  "$text": "  - Inner line doc\n",
+                  "$type": 166
+                }
+              }
             },
             {
-              "$text": "//!! - Still an inner line doc (but with a bang at the beginning)\n",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$type": 401,
+                "_doc": {
+                  "$text": "! - Still an inner line doc (but with a bang at the beginning)\n",
+                  "$type": 166
+                }
+              }
             },
             172,
             {
-              "$text": "//   - Only a comment",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$text": "   - Only a comment",
+                "$type": 155
+              }
             },
             {
-              "$text": "///  - Outer line doc (exactly 3 slashes)\n",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$type": 400,
+                "_doc": {
+                  "$text": "  - Outer line doc (exactly 3 slashes)\n",
+                  "$type": 166
+                }
+              }
             },
             {
-              "$text": "///\n",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$type": 400,
+                "_doc": {
+                  "$text": "\n",
+                  "$type": 166
+                }
+              }
             },
             {
-              "$text": "//// - Only a comment",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$text": "// - Only a comment",
+                "$type": 399
+              }
             }
           ]
         }
@@ -161949,28 +162083,52 @@
         "trivia": {
           "inner": [
             {
-              "$text": "/*!  - Inner block doc */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$type": 403,
+                "_doc": {
+                  "$text": "  - Inner block doc ",
+                  "$type": 165
+                }
+              }
             },
             171,
             {
-              "$text": "/*!! - Still an inner block doc (but with a bang at the beginning) */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$type": 403,
+                "_doc": {
+                  "$text": "! - Still an inner block doc (but with a bang at the beginning) ",
+                  "$type": 165
+                }
+              }
             },
             172,
             {
-              "$text": "/*   - Only a comment */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$text": "   - Only a comment ",
+                "$type": 404
+              }
             },
             171,
             {
-              "$text": "/**  - Outer block doc (exactly) 2 asterisks */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$type": 402,
+                "_doc": {
+                  "$text": "  - Outer block doc (exactly) 2 asterisks ",
+                  "$type": 165
+                }
+              }
             },
             171,
             {
-              "$text": "/*** - Only a comment */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$text": "** - Only a comment ",
+                "$type": 404
+              }
             }
           ]
         }
@@ -162002,18 +162160,33 @@
         "trivia": {
           "inner": [
             {
-              "$text": "/*   /* */  /** */  /*! */  */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$text": "   /* */  /** */  /*! */  ",
+                "$type": 404
+              }
             },
             171,
             {
-              "$text": "/*!  /* */  /** */  /*! */  */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$type": 403,
+                "_doc": {
+                  "$text": "  /* */  /** */  /*! */  ",
+                  "$type": 165
+                }
+              }
             },
             171,
             {
-              "$text": "/**  /* */  /** */  /*! */  */",
-              "$type": 340
+              "$type": 340,
+              "_content": {
+                "$type": 402,
+                "_doc": {
+                  "$text": "  /* */  /** */  /*! */  ",
+                  "$type": 165
+                }
+              }
             }
           ]
         }
@@ -162049,39 +162222,61 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "//!\n",
-                  "$type": 337
+                  "$type": 337,
+                  "_content": {
+                    "$type": 401,
+                    "_doc": {
+                      "$text": "\n",
+                      "$type": 166
+                    }
+                  }
                 },
                 172,
                 {
-                  "$text": "/*!*/",
-                  "$type": 340
+                  "$type": 340,
+                  "_content": {
+                    "$type": 403
+                  }
                 },
                 172,
                 {
-                  "$text": "//",
-                  "$type": 337
+                  "$type": 337,
+                  "_content": {
+                    "$text": "",
+                    "$type": 155
+                  }
                 },
                 172,
                 {
-                  "$text": "///\n",
-                  "$type": 337
+                  "$type": 337,
+                  "_content": {
+                    "$type": 400,
+                    "_doc": {
+                      "$text": "\n",
+                      "$type": 166
+                    }
+                  }
                 }
               ],
               "trailing": [
                 {
-                  "$text": "// <- immediate item after an empty line doc comment",
-                  "$type": 337
+                  "$type": 337,
+                  "_content": {
+                    "$text": " <- immediate item after an empty line doc comment",
+                    "$type": 155
+                  }
                 },
                 172,
                 {
-                  "$text": "/**/",
                   "$type": 340
                 },
                 172,
                 {
-                  "$text": "/***/",
-                  "$type": 340
+                  "$type": 340,
+                  "_content": {
+                    "$text": "*",
+                    "$type": 404
+                  }
                 }
               ]
             }
@@ -162144,8 +162339,14 @@
         "trivia": {
           "inner": [
             {
-              "$text": "//! Doc comment",
-              "$type": 337
+              "$type": 337,
+              "_content": {
+                "$type": 401,
+                "_doc": {
+                  "$text": " Doc comment",
+                  "$type": 166
+                }
+              }
             }
           ]
         }
@@ -174738,8 +174939,11 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "/* plain block comment */",
-                  "$type": 340
+                  "$type": 340,
+                  "_content": {
+                    "$text": " plain block comment ",
+                    "$type": 404
+                  }
                 },
                 171
               ]

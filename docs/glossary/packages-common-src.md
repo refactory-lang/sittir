@@ -613,11 +613,11 @@ Carries read provenance from a read object to an object made from it that is the
 
 ### `packages/common/src/node-data.ts::toDetachedNodeData`
 
-The native node for data leaving the tree it was read from, such as a render fixture's input. It is the same walk as `toNodeData`: each entry's changed edges and the bearer a rebuilt wrapper's edges pass to are judged the same way, so a detached render lays out what a live render of the same data does. The difference is that no node crosses as its coordinate: every node crosses as its storage, with its sides as data (`sidesOf`), and trivia coordinates are not asserted to hold their tree, because the caller turns every range into the text it names before the data leaves.
+The native node for data leaving the tree it was read from, such as a render fixture's input. It is the same walk as `toNodeData`: each entry's changed edges and the bearer a rebuilt wrapper's edges pass to are judged the same way, so a detached render lays out what a live render of the same data does. The difference is that no node crosses as its coordinate: a coordinate that a slot, a side or a unit holds is read into its node (`hydrateStored`), every node crosses as the slots its reader gives (`storedSlotValues`), and its sides and units cross through the same walk, so a node detaches to the same data in either storage and nothing in the result names its tree.
 
 ### `packages/common/src/node-data.ts::toNodeValue`
 
-The walk behind `toNodeData` and `toDetachedNodeData`. A parsed node of a live tree, and a coordinate a slot stores raw, crosses as its coordinate (`coordinateCrossing`) with the edges whose neighbour changed; the render frames it with the sides its tree's table gives it, and reads it into its native node when a write lies in its range. Detached, a raw coordinate crosses plain, and every other node as its storage. A built node crosses as its storage with the trivia it holds, names the node it was rebuilt from for the sides it does not hold (`$_layout.sides`), and names its changed edges (`$_layout.changed`) when it has sides for them to touch. Every other key a node's `$_layout` holds crosses as it is (`DECIDED_LAYOUT_KEYS` names the ones the walk decides), so a fact the native read writes, such as a snapshot's `span` and `flanks`, crosses back without the walk naming it; a fold crosses the `slots` it already holds: data a tool detached from its tree keeps the layout facts the tree would have given. A node crosses with the changed edges its holder judged only when it bears them (the entry itself, or the node a rebuilt wrapper holds, `evidenceOf`); a list node's edges are its holder's like any other node's. An alias envelope's content crosses without sides, which its envelope holds (`envelopeKindOf`). A node's source stamp does not cross: it is a symbol member, and nothing native reads it.
+The walk behind `toNodeData` and `toDetachedNodeData`. A parsed node of a live tree, and a coordinate a slot stores raw, crosses as its coordinate (`coordinateCrossing`) with the edges whose neighbour changed; the render frames it with the sides its tree's table gives it, and reads it into its native node when a write lies in its range. Detached, a coordinate is read into its node and walked like any other, every node crosses as the slots its reader gives (`storedSlotValues`), and its trivia entries and units are walked the same way, so no coordinate crosses. A built node crosses as its storage with the trivia it holds, names the node it was rebuilt from for the sides it does not hold (`$_layout.sides`), and names its changed edges (`$_layout.changed`) when it has sides for them to touch. Every other key a node's `$_layout` holds crosses as it is (`DECIDED_LAYOUT_KEYS` names the ones the walk decides), so a fact the native read writes, such as a snapshot's `span` and `flanks`, crosses back without the walk naming it; a fold crosses the `slots` it already holds: data a tool detached from its tree keeps the layout facts the tree would have given. A node crosses with the changed edges its holder judged only when it bears them (the entry itself, or the node a rebuilt wrapper holds, `evidenceOf`); a list node's edges are its holder's like any other node's. An alias envelope's content crosses without sides, which its envelope holds (`envelopeKindOf`). A node's source stamp does not cross: it is a symbol member, and nothing native reads it.
 
 ### `packages/common/src/node-data.ts::aliasContentOf`
 
@@ -1601,7 +1601,15 @@ Reads a stored slot value back. The `BLANK_KIND_ID` marker becomes `null`, and a
 
 ### `packages/common/src/spelled.ts::spelledMember`
 
-The text in its spelled form: the spelling the text is declared under, or the text itself when no spelling is declared.
+The text in its spelled form: the spelling the text is declared under, or the text itself when no spelling is declared or a `readStored` read is running.
+
+### `packages/common/src/spelled.ts::readStored`
+
+Runs a synchronous read with spelling off, and restores the outer state afterwards, also when the read throws. Inside it, `spelledMember` returns a slot's text as the slot stores it, so a reader of either storage gives the source's spelling (`UR`) rather than the member it spells (`ur`), and a record's reader (`childSlot`) reads past its cache without filling it, leaving the cached spelled value as it was. Detached data reads its slots this way (`toDetachedNodeData`, the validator's `materializeDetached`): it carries what a slot stores, and the spelled view is for reading.
+
+### `packages/common/src/spelled.ts::readingStored`
+
+Whether a `readStored` read is running: a record's reader checks it to read a spelled slot past its cache.
 
 ### `packages/common/src/pending.ts::FileCommit`
 

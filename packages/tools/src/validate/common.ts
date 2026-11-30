@@ -15,6 +15,7 @@ import {
 	coordinateOf,
 	hydrateTriviaEntry,
 	listSeparatorOf,
+	readStored,
 	slotValuesOf as readSlotValues,
 	storedSlotValues as readStoredSlotValues,
 	spelledMember,
@@ -956,7 +957,7 @@ export function materializeDetached(
 	onAccessorThrow?: (rec: AccessorThrowRecord) => void
 ): AnyUntypedNode {
 	const token = root !== null && typeof root === 'object' ? treeTokenOf(root) : undefined;
-	return materializeValue(root, accessorOf, onAccessorThrow, undefined, token, true) as AnyUntypedNode;
+	return readStored(() => materializeValue(root, accessorOf, onAccessorThrow, undefined, token, true)) as AnyUntypedNode;
 }
 
 export function materializeShallow(

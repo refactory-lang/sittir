@@ -6,8 +6,9 @@ import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } f
 import { arenaRefOf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
 import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, type LeafHandle } from './handle.ts';
-import { hydrateOn } from './engine-scope.ts';
+import { hydrateOn, hydrateStored } from './engine-scope.ts';
 import { storedSlotValues } from './record-view.ts';
+import { readStored } from './spelled.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -639,11 +640,12 @@ export function toNodeData(node: AnyUntypedNode, view: KindView, owner?: object)
 
 /**
  * `toNodeData` for data that will leave the tree it was read from: no
- * node crosses as its coordinate, so every node crosses as its own storage
- * with its sides as data (`sidesOf`), and nothing but the layout evidence
- * still names the tree. An alias envelope and its content are one parser
- * node, whose sides the envelope holds. The caller turns that evidence into
- * the text it names.
+ * node crosses as its coordinate, so every node crosses as the slots its
+ * reader gives, with its sides as data (`sidesOf`), the same in either
+ * storage, and nothing in the result names the tree. An alias envelope and
+ * its content are one parser node, whose sides the envelope holds.
+ *
+ * @throws when a coordinate it holds names a tree that is no longer live.
  */
 export function toDetachedNodeData(node: AnyUntypedNode, view: KindView): AnyUntypedNode {
 	return toNodeValue(node, view, rootEdges(node), false, rootBearer(node, view)) as AnyUntypedNode;
@@ -816,7 +818,8 @@ function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold
 	return root.value;
 }
 
-function nodeValueStep(task: NodeValueTask, { view, fold, owner, work, path }: NodeValueWalk): unknown {
+function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
+	const { view, fold, owner, work, path } = walk;
 	const { value, changed, bearer, sided, slot } = task;
 	if (Array.isArray(value)) {
 		enterPath(path, value);
@@ -838,36 +841,35 @@ function nodeValueStep(task: NodeValueTask, { view, fold, owner, work, path }: N
 		const named = at as { readonly $node?: number; readonly $site?: CellSite };
 		if (fold && typeof at.$treeHandle !== 'number' && named.$node !== undefined) return withChanged({ $node: named.$node, $site: named.$site, $span: { start: at.$span.start, end: at.$span.end }, $type: at.$type }, edges);
 		if (typeof at.$treeHandle !== 'number') throw new Error(`the kind ${at.$type} node in ${slot === undefined ? 'the render root' : `slot ${slot}`} names no tree by its handle, so no render reads it`);
-		const out = fold ? coordinateCrossing(at, edges) : plainCoordinate(at);
-		return out;
+		return fold ? coordinateCrossing(at, edges) : nodeValueStep({ ...task, value: hydrateStored(value) }, walk);
 	}
 	enterPath(path, value);
 	const out: Record<string, unknown> = {};
 	const children: NodeValueTask[] = [];
 	for (const key of Object.keys(value)) {
-		if (!isDataKey(key) || key === '$_layout') continue;
+		if (!isDataKey(key) || key === '$_layout' || isStorageKey(key)) continue;
 		if (key === '$text') {
 			out.$text = nodeText(value);
 			continue;
 		}
 		const raw = value[key];
+		if (typeof raw !== 'function') out[key] = raw;
+	}
+	for (const [key, raw] of fold ? Object.keys(value).filter(isStorageKey).map((key): [string, unknown] => [key, value[key]]) : readStored(() => storedSlotValues(value))) {
 		if (typeof raw === 'function') continue;
-		if (!isStorageKey(key)) {
-			out[key] = raw;
-			continue;
-		}
 		out[key] = undefined;
 		children.push({ value: raw, changed: bears ? NO_EDGES : changed, bearer: bears ? undefined : bearer, sided: fold || !isAliasContent(value, raw), holder: out, key, slot: key });
 	}
 	work.push(() => {
-		finishNodeValue(value, out, edges, fold, sided);
+		finishNodeValue(value, out, edges, fold, sided, view);
 		path.delete(value);
 	});
 	for (let index = children.length - 1; index >= 0; index -= 1) work.push(children[index]!);
 	return out;
 }
 
-function finishNodeValue(value: Record<string, unknown>, out: Record<string, unknown>, edges: ChangedEdges, fold: boolean, sided: boolean): void {
+function finishNodeValue(value: Record<string, unknown>, out: Record<string, unknown>, edges: ChangedEdges, fold: boolean, sided: boolean, view: KindView): void {
+	const entryOf = fold ? entryData : (entry: unknown): unknown => toNodeValue(entry, view, NO_EDGES, false);
 	const given = (value as { readonly $_layout?: NodeDataLayout }).$_layout;
 	for (const [key, held] of Object.entries(given ?? {})) {
 		if (!DECIDED_LAYOUT_KEYS.has(key)) ((out.$_layout ??= {}) as Record<string, unknown>)[key] = held;
@@ -877,10 +879,10 @@ function finishNodeValue(value: Record<string, unknown>, out: Record<string, unk
 	const trivia = fold ? triviaOf(value) : sided ? sidesOf(value) : undefined;
 	if (trivia != null) {
 		if (fold) forEachTriviaList(trivia as TriviaSides<unknown>, assertTriviaHoldsTree);
-		setLayout(out, 'trivia', mapSideEntries(trivia as TriviaSides<unknown>, entryData));
+		setLayout(out, 'trivia', mapSideEntries(trivia as TriviaSides<unknown>, entryOf));
 	}
 	const units = fold || sided ? unitSidesOf(value) : undefined;
-	if (units !== undefined && units.length > 0) setLayout(out, 'units', mapUnitSides(units, entryData));
+	if (units !== undefined && units.length > 0) setLayout(out, 'units', mapUnitSides(units, entryOf));
 	const source = fold ? placeOf(value) : undefined;
 	if (source !== undefined && sourceTree(source) !== undefined) {
 		setLayout(out, 'sides', plainCoordinate({ $treeHandle: source.treeHandle, $end: source.end, $span: source.span, $type: source.kind }));

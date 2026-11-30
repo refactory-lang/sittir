@@ -3,7 +3,7 @@ import { sharedEngine } from '@sittir/common/testing';
 import type { AnyUntypedNode } from '@sittir/types';
 import { createEngine } from '@sittir/common';
 import rust from '../../rust/src/index.ts';
-import { fixtureReplayOf, kindViewOf, loadIsLeafKind, loadNativeEngine, loadSlotAccessorOf, materializeDetached, nativeLanguageEngineOf, parseNativeTree, readNodeOf, disposeNativeEngines } from '../src/validate/common.ts';
+import { fixtureReplayOf, kindViewOf, loadNativeEngine, loadSlotAccessorOf, materializeDetached, nativeLanguageEngineOf, parseNativeTree, readNodeOf, disposeNativeEngines } from '../src/validate/common.ts';
 import { selfContainedRenderInput } from '../src/validate/read-render-parse.ts';
 
 afterAll(disposeNativeEngines);
@@ -12,13 +12,12 @@ const parsed = await sharedEngine(() => createEngine(rust));
 const K = parsed.kinds;
 const engine = await loadNativeEngine('rust');
 const native = await nativeLanguageEngineOf('rust');
-const isLeafKind = await loadIsLeafKind('rust');
 const accessorOf = await loadSlotAccessorOf('rust');
 const readNode = await readNodeOf('rust');
 
 function detachedInput(source: string): AnyUntypedNode {
 	const tree = parseNativeTree(engine, source);
-	return selfContainedRenderInput(materializeDetached(readNode(tree), accessorOf), source, isLeafKind, kindViewOf(engine)) as AnyUntypedNode;
+	return selfContainedRenderInput(materializeDetached(readNode(tree), accessorOf), kindViewOf(engine)) as AnyUntypedNode;
 }
 
 function detached(source: string, edges: { readonly before?: number; readonly after?: number }): string {

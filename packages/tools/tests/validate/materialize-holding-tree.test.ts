@@ -3,11 +3,11 @@
 // that a walk of the finished copy holds it on (`holdingTreeOf`), on every
 // corpus entry of every grammar. That holds for the build input, for the
 // shallow copy (one level, children as coordinates) and for the detached copy
-// (no coordinate a render would slice), which also equals the copy detached
-// after it was made.
+// (no coordinate a render would slice, and each slot as it is stored), which
+// also equals the copy detached after it was made.
 import { afterAll, describe, expect, it } from 'vitest';
 import { detachCoordinates } from '@sittir/common';
-import { TREE, treeTokenOf, type TreeToken } from '@sittir/common/utils';
+import { readStored, TREE, treeTokenOf, type TreeToken } from '@sittir/common/utils';
 import { FULL_PIPELINE_TIMEOUT } from '../../../codegen/src/__tests__/helpers/timeouts.ts';
 import {
 	buildReadHandle,
@@ -113,7 +113,7 @@ describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, 
 			let held = 0;
 			for await (const { name, root, token } of roots()) {
 				const made = materializeDetached(root, accessorOf);
-				const walked = holdingTreeOf(root, detachCoordinates(materialize(root, accessorOf)));
+				const walked = holdingTreeOf(root, detachCoordinates(readStored(() => materialize(root, accessorOf))));
 				expect(JSON.stringify(made), name).toBe(JSON.stringify(walked));
 				const madeHolds = holds(made, token);
 				expect(madeHolds, name).toEqual(holds(walked, token));

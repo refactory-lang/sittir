@@ -4,7 +4,7 @@ import type { RuntimeRule } from '../../types/runtime-shapes.ts';
 import { undisplayedKindAddress } from '../arm-names.ts';
 import type { EnrichRuleOrigin } from '../enrich-ctx.ts';
 import { isRecord, listEntryName, nodelessNamesOf, rulesEqual, supertypesOf, type GrammarRecord } from '../rule-patterns.ts';
-import type { CopyOrigin, Effect, NarrowingOrigin } from './effects.ts';
+import type { CopyEffect, CopyOrigin, Effect, NarrowingOrigin } from './effects.ts';
 
 export type VerbRefusalCode = 'edit-site-missing' | 'edit-entry-invalid' | 'narrow-invalid' | 'rename-invalid' | 'edit-site-conflict' | 'rule-name-taken';
 
@@ -34,6 +34,10 @@ export function mintLists(grammar: GrammarRecord): MintLists {
 		for (const list of [supertypes, inline]) if (listed(list, base) && !listed(list, name)) list.push(typeof list[0] === 'string' ? name : { type: 'SYMBOL', name });
 	};
 	return { supertypes, inline, enlist };
+}
+
+export function enlistWholeCopies(lists: MintLists, copies: Iterable<CopyEffect>): void {
+	for (const copy of copies) if (copy.part === '.') lists.enlist(copy.source, copy.copy);
 }
 
 export interface GroupMints {
