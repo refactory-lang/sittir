@@ -1479,8 +1479,9 @@ export function isHiddenRule(name: string, rules: Readonly<Record<string, AnyRul
 export function isComplexBody(rule: { readonly type: string; readonly members?: unknown; readonly content?: unknown }): boolean {
 	switch (rule.type) {
 		case SEQ:
-		case CHOICE:
 			return Array.isArray(rule.members) && rule.members.length >= 2;
+		case CHOICE:
+			return isArmChoice(rule) && Array.isArray(rule.members) && rule.members.length >= 2;
 		case REPEAT:
 		case REPEAT1: {
 			const content = rule.content as { readonly type?: unknown } | undefined;

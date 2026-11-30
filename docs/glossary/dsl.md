@@ -4332,7 +4332,9 @@ The list a lead can split: a head-form separated list (`separatedListBodyInfo`) 
 
 ```text
 // A REPEAT is complex only when its content is itself non-trivial
-// (not a bare string or symbol).
+// (not a bare string or symbol). A CHOICE is complex only as a choice
+// of two or more arms with no blank arm (`isArmChoice`): an optional,
+// in either form, is no structural pattern, as `OPTIONAL` is not.
 ```
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::deriveComplexAliasTargetHidden`
@@ -6127,7 +6129,7 @@ any `PREC` wrappers (`throughPrec`).
 
 ### `packages/codegen/src/dsl/enrich.ts::defaultTokenFormArm`
 
-The arm a token-form parent's own factory builds from a bare value. Among the arms whose body holds at least one pattern, the one with the fewest enum choices (a choice of literals is a slot the caller must fill), then the fewest leaves; ties go to the first arm, and a parent with no pattern arm defaults to its first. It is a heuristic and the author overrides it with `variant(name, { default: true })`.
+The arm a token-form parent's own factory builds from a bare value. Among the arms whose body holds at least one pattern, the one with the fewest enum choices (a choice of literals is a slot the caller must fill), then the fewest leaves. An optional is measured as its content (`optionalContentOf`), so a choice of literals with a blank arm is still one enum choice. Ties go to the first arm, and a parent with no pattern arm defaults to its first. It is a heuristic and the author overrides it with `variant(name, { default: true })`.
 
 ### `packages/codegen/src/dsl/enrich.ts::appendGrammarNames`
 
@@ -7548,7 +7550,7 @@ One authored `field()` patch on a kind: the index path it addresses and the fiel
 
 ### `packages/codegen/src/dsl/enrich.ts::elementChoiceSlots`
 
-The choices under a `REPEAT`/`REPEAT1` whose arms produce more than one slot topology (`isTopologyMixed` at the DSL stage), keyed by `ruleKey`, each with the slot its elements fill. The key also matches the same choice outside the repeat, which is the head element of a separated list. Tokens and aliases are not entered.
+The choices under a `REPEAT`/`REPEAT1` whose arms produce more than one slot topology (`isTopologyMixed` at the DSL stage), keyed by `ruleKey`, each with the slot its elements fill. The key also matches the same choice outside the repeat, which is the head element of a separated list. Tokens and aliases are not entered. An optional is no element choice: its content is, keyed as `applyClauseHoist` looks it up. A choice with a blank arm and one other arm walks into that arm; one with several other arms records the choice of them (`optionalContentOf`), as `OPTIONAL(CHOICE(…))` records its content.
 
 The slot name has one derivation. An authored `field()` at the repeat's index path (or on the repeat's content) gives it. Otherwise it is `elementSlotName`: `elements` for a choice that is the repeat's whole content, the separated-list element name for a choice inside a sequence. One choice found under two different slot names in one rule throws.
 

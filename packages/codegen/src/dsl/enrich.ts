@@ -565,6 +565,8 @@ function defaultTokenFormArm(members: readonly Rule[], rules: Record<string, Rul
 		const t = (rule as { type?: string }).type ?? '';
 		if (t === 'PATTERN') return { leaves: 1, patterns: 1, enums: 0 };
 		if (t === 'STRING') return { leaves: 1, patterns: 0, enums: 0 };
+		const optional = optionalContentOf(rule);
+		if (optional !== undefined) return measure(optional);
 		const kids = (rule as unknown as { members?: RuntimeRule[] }).members ?? [(rule as unknown as { content?: RuntimeRule }).content];
 		const own = t === 'CHOICE' && kids.every((kid) => (kid as { type?: string } | undefined)?.type === 'STRING') ? 1 : 0;
 		return kids.reduce<Measure>(
@@ -2290,11 +2292,13 @@ function elementChoiceSlots(
 			return;
 		}
 		switch (node.type) {
-			case CHOICE:
-				if (repeat !== undefined && isTopologyMixed(partitionChoiceArms(node, dslArmStage))) {
+			case CHOICE: {
+				const optional = optionalContentOf(node);
+				const dispatch = optional === undefined ? node : optional.type === CHOICE && !node.members.includes(optional) ? optional : undefined;
+				if (dispatch !== undefined && repeat !== undefined && isTopologyMixed(partitionChoiceArms(dispatch, dslArmStage))) {
 					const authored = authoredAt(repeat.path) ?? authoredAt([...repeat.path, 0]);
-					const found: ElementSlot = { slot: authored ?? elementSlotName(node as Rule, repeat.separated ? 'separated' : 'repeat', ruleOrigins), authoredSlot: authored !== undefined };
-					const key = ruleKey(node as RuntimeRule);
+					const found: ElementSlot = { slot: authored ?? elementSlotName(dispatch as Rule, repeat.separated ? 'separated' : 'repeat', ruleOrigins), authoredSlot: authored !== undefined };
+					const key = ruleKey(dispatch as RuntimeRule);
 					const known = slots.get(key);
 					if (known !== undefined && known.slot !== found.slot) {
 						throw new Error(`enrich: one element choice sits in two slots, '${known.slot}' and '${found.slot}'`);
@@ -2303,6 +2307,7 @@ function elementChoiceSlots(
 				}
 				node.members.forEach((m, i) => walk(m, [...path, i], repeat));
 				return;
+			}
 			case SEQ:
 				node.members.forEach((m, i) => walk(m, [...path, i], repeat === undefined ? undefined : { path: repeat.path, separated: true }));
 				return;
