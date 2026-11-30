@@ -11138,9 +11138,11 @@ function buildStructPattern$with$fields(this: Received<Held>, ...args: unknown[]
 
 export const buildRemainingFieldPattern: TSKindId.RemainingFieldPattern = TSKindId.RemainingFieldPattern;
 
-export function buildMutPattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.MutPattern.Bound;
-export function buildMutPattern(value: Admit<T.Pattern>): T.MutPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.MutPattern['_pattern']>>(value);
+export function buildMutPattern<V extends Admit<T.Identifier | T.CapturedPattern>>(
+	value: V & RefuseUndeclared<V>
+): T.MutPattern.Bound;
+export function buildMutPattern(value: Admit<T.Identifier | T.CapturedPattern>): T.MutPattern.Bound {
+	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'mut_pattern', { pattern: _pattern });
 	const node = {
@@ -11167,7 +11169,7 @@ function buildMutPattern$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.CapturedPattern>) =>
 				rebuilt(node, handle, () => buildMutPattern(value))
 			);
 	}
@@ -11177,9 +11179,11 @@ function buildMutPattern$with$pattern(this: Received<Held>, ...args: unknown[]):
 	return buildMutPattern$with(receiverOf(this, '$with.pattern'), 'pattern', args);
 }
 
-export function buildRefPattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.RefPattern.Bound;
-export function buildRefPattern(value: Admit<T.Pattern>): T.RefPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.RefPattern['_pattern']>>(value);
+export function buildRefPattern<V extends Admit<T.Identifier | T.CapturedPattern | T.MutPattern>>(
+	value: V & RefuseUndeclared<V>
+): T.RefPattern.Bound;
+export function buildRefPattern(value: Admit<T.Identifier | T.CapturedPattern | T.MutPattern>): T.RefPattern.Bound {
+	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'ref_pattern', { pattern: _pattern });
 	const node = {
@@ -11206,7 +11210,7 @@ function buildRefPattern$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.CapturedPattern | T.MutPattern>) =>
 				rebuilt(node, handle, () => buildRefPattern(value))
 			);
 	}

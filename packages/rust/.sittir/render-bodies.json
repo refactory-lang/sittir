@@ -5251,11 +5251,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "pattern",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "pattern"
 		},
 		{
 			"kind": "seam",
@@ -6027,11 +6023,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "pattern",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "pattern"
 		},
 		{
 			"kind": "seam",
@@ -6230,7 +6222,7 @@
 			"name": "pattern",
 			"join": {
 				"previous": true,
-				"next": true
+				"next": false
 			}
 		},
 		{

@@ -9,6 +9,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
+import type { SymbolRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
 
 import {
 	field,
@@ -69,6 +70,43 @@ const CAPTURED_TOP_ALT_WITNESSES = [
 		production: IDENTIFIER_PATTERN_PRODUCTION
 	}
 ] as const;
+
+const FUNCTION_PARAM_PRODUCTION =
+	'Rust reference FunctionParamPattern: PatternNoTopAlt `:` ( Type | `...` ); ClosureParam: OuterAttribute* PatternNoTopAlt ( `:` Type )?. A typed parameter has no top-level or-pattern; rustc rejects it with "function parameters require top-level or-patterns in parentheses"';
+
+const PARAMETER_TOP_ALT_WITNESSES = [
+	{
+		text: 'fn f(E::A(x) | E::B(x): E) {}\n',
+		form: [{ symbol: 'or_pattern' }, ':', { symbol: '_type_identifier' }],
+		kind: 'parameter',
+		production: FUNCTION_PARAM_PRODUCTION
+	}
+] as const;
+
+const VARIADIC_TOP_ALT_WITNESSES = [
+	{
+		text: 'unsafe extern "C" fn f(n: i32, a | a: ...) {}\n',
+		form: [{ symbol: 'or_pattern' }, ':', '...'],
+		kind: 'variadic_parameter',
+		production: FUNCTION_PARAM_PRODUCTION
+	}
+] as const;
+
+const BINDING_MODE_PRODUCTION =
+	'Rust reference IdentifierPattern: `ref`? `mut`? IDENTIFIER ( `@` PatternNoTopAlt )?. `ref` and `mut` bind one identifier; rustc rejects `mut (a, b)` with "`mut` must be attached to each individual binding" and `ref (a, b)` with "expected identifier"';
+
+const MUT_OPERAND_WITNESSES = [
+	{ text: 'fn f() { match (1, 2) { mut (a, b) => 0 }; }\n', form: [{ symbol: 'mutable_specifier' }, { symbol: 'tuple_pattern' }], kind: 'mut_pattern', production: BINDING_MODE_PRODUCTION },
+	{ text: 'fn f() { match &1 { mut &a => 0 }; }\n', form: [{ symbol: 'mutable_specifier' }, { symbol: 'reference_pattern' }], kind: 'mut_pattern', production: BINDING_MODE_PRODUCTION },
+	{ text: 'fn f() { match Some(1) { mut Some(a) => 0, _ => 1 }; }\n', form: [{ symbol: 'mutable_specifier' }, { symbol: 'tuple_struct_pattern' }], kind: 'mut_pattern', production: BINDING_MODE_PRODUCTION }
+] as const;
+
+const REF_OPERAND_WITNESSES = [
+	{ text: 'fn f() { match (1, 2) { ref (a, b) => 0 }; }\n', form: ['ref', { symbol: 'tuple_pattern' }], kind: 'ref_pattern', production: BINDING_MODE_PRODUCTION },
+	{ text: 'fn f() { match Some(1) { ref Some(a) => 0, _ => 1 }; }\n', form: ['ref', { symbol: 'tuple_struct_pattern' }], kind: 'ref_pattern', production: BINDING_MODE_PRODUCTION }
+] as const;
+
+const bindingModeOperands = ($: Readonly<Record<string, SymbolRule<string>>>) => [$.identifier, $.captured_pattern] as const;
 
 const REFERENCE_PATTERN_PRODUCTION =
 	'Rust reference ReferencePattern: ( `&` | `&&` ) `mut`? PatternWithoutRange. The pattern after `&` is neither an or-pattern nor a range pattern; rustc rejects `&1..=2` as a range pattern of ambiguous interpretation';
@@ -640,6 +678,14 @@ export default grammar(enrich(base), wire({
 				'-1': alias('wildcard_pattern')
 			})
 		),
+
+		parameter: reauthored('accepts-invalid-syntax', PARAMETER_TOP_ALT_WITNESSES, ($, original) => replace(original, '1/0/0', $._pattern_no_top_alt)),
+
+		mut_pattern: reauthored('accepts-invalid-syntax', MUT_OPERAND_WITNESSES, ($, original) => replace(original, '1', field('pattern', choice(...bindingModeOperands($))))),
+
+		ref_pattern: reauthored('accepts-invalid-syntax', REF_OPERAND_WITNESSES, ($, original) => replace(original, '1', field('pattern', choice(...bindingModeOperands($), $.mut_pattern)))),
+
+		variadic_parameter: reauthored('accepts-invalid-syntax', VARIADIC_TOP_ALT_WITNESSES, ($, original) => replace(original, '1/0/0/0', $._pattern_no_top_alt)),
 
 		captured_pattern: reauthored('accepts-invalid-syntax', CAPTURED_TOP_ALT_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_no_top_alt))),
 

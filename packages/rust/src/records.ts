@@ -530,8 +530,8 @@ export const records = {
 		type_: { word: 2, width: 3, forms: 1, built: 2 },
 		fields: { word: 5, width: 3, forms: 1, built: 3 }
 	},
-	MutPatternNode: { words: 6, builtWords: 3, pattern: { word: 2, width: 4, forms: 3, built: 2 } },
-	RefPatternNode: { words: 6, builtWords: 3, pattern: { word: 2, width: 4, forms: 3, built: 2 } },
+	MutPatternNode: { words: 5, builtWords: 3, pattern: { word: 2, width: 3, forms: 1, built: 2 } },
+	RefPatternNode: { words: 5, builtWords: 3, pattern: { word: 2, width: 3, forms: 1, built: 2 } },
 	CapturedPatternNode: {
 		words: 9,
 		builtWords: 4,

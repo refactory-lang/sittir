@@ -10306,8 +10306,6 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			writable: { types: [373], kinds: [] }
 		}
 	},
-	322: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
-	324: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
 	325: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
 	326: { pattern: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
 	351: {
@@ -11019,12 +11017,6 @@ declare module '../types.js' {
 			readonly statements: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'static' | 'unsafe';
 			readonly trailingExpression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
-	}
-	interface MutPattern {
-		readonly __slotFlags__?: { readonly pattern: 'byte' | 'exclusive' };
-	}
-	interface RefPattern {
-		readonly __slotFlags__?: { readonly pattern: 'byte' | 'exclusive' };
 	}
 	interface CapturedPattern {
 		readonly __slotFlags__?: { readonly pattern: 'byte' | 'exclusive' };

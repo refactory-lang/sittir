@@ -3179,7 +3179,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "_pattern"
+            "name": "_pattern_no_top_alt"
           },
           "metadata": {
             "fieldSource": "override"
@@ -7495,11 +7495,20 @@
             "type": "FIELD",
             "name": "pattern",
             "content": {
-              "type": "SYMBOL",
-              "name": "_pattern"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "captured_pattern"
+                }
+              ]
             },
             "metadata": {
-              "fieldSource": "enriched"
+              "fieldSource": "override"
             }
           }
         ]
@@ -7548,11 +7557,24 @@
           "type": "FIELD",
           "name": "pattern",
           "content": {
-            "type": "SYMBOL",
-            "name": "_pattern"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "captured_pattern"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "mut_pattern"
+              }
+            ]
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         }
       ]
@@ -9347,7 +9369,7 @@
           "name": "pattern",
           "content": {
             "type": "SYMBOL",
-            "name": "_pattern"
+            "name": "_pattern_no_top_alt"
           }
         },
         {
@@ -16018,6 +16040,11 @@
       "_pattern_without_range"
     ],
     [
+      "_type",
+      "mut_pattern",
+      "_pattern_without_range"
+    ],
+    [
       "function_modifiers",
       "foreign_mod_item_semi",
       "foreign_mod_item_body"
@@ -16025,10 +16052,6 @@
     [
       "parameters",
       "tuple_struct_pattern"
-    ],
-    [
-      "reference_pattern",
-      "_pattern_no_top_alt"
     ],
     [
       "scoped_identifier",

@@ -5695,7 +5695,7 @@ export interface SelfParameter {
 export interface VariadicParameter {
 	readonly $type: TSKindId.VariadicParameter;
 	readonly _mutable: boolean;
-	readonly _pattern?: Pattern;
+	readonly _pattern?: PatternNoTopAlt;
 	readonly __slotNames__?: {
 		readonly _mutable: 'mutable';
 		readonly _pattern: 'pattern';
@@ -5707,7 +5707,7 @@ export interface VariadicParameter {
 					'true' | 'false' | '..' | '_',
 					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
 			  >
-			| Pattern;
+			| PatternNoTopAlt;
 	};
 	readonly __looseHints__?: {
 		readonly mutable?: 'mut' | 'mut';
@@ -5717,13 +5717,13 @@ export interface VariadicParameter {
 		readonly pattern: SlotHint<NonNullable<T.VariadicParameter.Config>['pattern'], true>;
 	};
 	readonly mutable: () => boolean;
-	readonly pattern: () => Pattern | undefined;
+	readonly pattern: () => PatternNoTopAlt | undefined;
 }
 
 export interface Parameter {
 	readonly $type: TSKindId.Parameter;
 	readonly _mutable: boolean;
-	readonly _name: Pattern;
+	readonly _name: PatternNoTopAlt;
 	readonly _type: Type;
 	readonly __slotNames__?: {
 		readonly _mutable: 'mutable';
@@ -5737,7 +5737,7 @@ export interface Parameter {
 					'true' | 'false' | '..' | '_',
 					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
 			  >
-			| Pattern;
+			| PatternNoTopAlt;
 		readonly type:
 			| KindEnum<
 					| '!'
@@ -5788,7 +5788,7 @@ export interface Parameter {
 		readonly type: SlotHint<NonNullable<T.Parameter.Config>['type']>;
 	};
 	readonly mutable: () => boolean;
-	readonly name: () => Pattern;
+	readonly name: () => PatternNoTopAlt;
 	readonly type: () => Type;
 }
 
@@ -8090,42 +8090,26 @@ export interface StructPattern {
 
 export interface MutPattern {
 	readonly $type: TSKindId.MutPattern;
-	readonly _pattern: Pattern;
+	readonly _pattern: Identifier | CapturedPattern;
 	readonly __slotNames__?: {
 		readonly _pattern: 'pattern';
 	};
-	readonly __inputHints__?: {
-		readonly pattern:
-			| KindEnum<
-					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
-			  >
-			| Pattern;
-	};
 	readonly __slotHints__?: {
-		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
+		readonly pattern: SlotHint<T.Identifier | T.CapturedPattern>;
 	};
-	readonly pattern: () => Pattern;
+	readonly pattern: () => Identifier | CapturedPattern;
 }
 
 export interface RefPattern {
 	readonly $type: TSKindId.RefPattern;
-	readonly _pattern: Pattern;
+	readonly _pattern: Identifier | CapturedPattern | MutPattern;
 	readonly __slotNames__?: {
 		readonly _pattern: 'pattern';
 	};
-	readonly __inputHints__?: {
-		readonly pattern:
-			| KindEnum<
-					'true' | 'false' | '..' | '_',
-					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
-			  >
-			| Pattern;
-	};
 	readonly __slotHints__?: {
-		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
+		readonly pattern: SlotHint<T.Identifier | T.CapturedPattern | T.MutPattern>;
 	};
-	readonly pattern: () => Pattern;
+	readonly pattern: () => Identifier | CapturedPattern | MutPattern;
 }
 
 export interface CapturedPattern {
@@ -23498,7 +23482,7 @@ export namespace MutPattern {
 	}
 	export type Loose = LooseFor<TSKindId.MutPattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.MutPattern>;
-	export type BuildArgs = [value: Admit<T.Pattern>];
+	export type BuildArgs = [value: Admit<T.Identifier | T.CapturedPattern>];
 	export type LooseArgs = [value: T.MutPattern.Loose];
 	export type Kind = TSKindId.MutPattern;
 }
@@ -23522,7 +23506,7 @@ export namespace RefPattern {
 	}
 	export type Loose = LooseFor<TSKindId.RefPattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.RefPattern>;
-	export type BuildArgs = [value: Admit<T.Pattern>];
+	export type BuildArgs = [value: Admit<T.Identifier | T.CapturedPattern | T.MutPattern>];
 	export type LooseArgs = [value: T.RefPattern.Loose];
 	export type Kind = TSKindId.RefPattern;
 }

@@ -4974,7 +4974,11 @@
         "required": true,
         "types": [
           {
-            "type": "_pattern",
+            "type": "captured_pattern",
+            "named": true
+          },
+          {
+            "type": "identifier",
             "named": true
           }
         ]
@@ -5147,7 +5151,7 @@
         "required": true,
         "types": [
           {
-            "type": "_pattern",
+            "type": "_pattern_no_top_alt",
             "named": true
           }
         ]
@@ -5749,7 +5753,15 @@
         "required": true,
         "types": [
           {
-            "type": "_pattern",
+            "type": "captured_pattern",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "mut_pattern",
             "named": true
           }
         ]
@@ -7893,7 +7905,7 @@
         "required": false,
         "types": [
           {
-            "type": "_pattern",
+            "type": "_pattern_no_top_alt",
             "named": true
           }
         ]
