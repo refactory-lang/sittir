@@ -9252,7 +9252,7 @@ One entry of a grammar's `precedences` groups, in the form grammar.json writes: 
 
 A `precedences` entry as tree-sitter's `grammar()` normalizes it, read through `ruleListEntryOf` so every form a runtime hands it reads alike. A bare string and a `STRING` are a named level, a `SYMBOL` is a rule, and an entry keeps only its `type` and its value or name. Any other entry, a `PATTERN` among them, reads as nothing. Every reader of `precedences` goes through it, so a level that shares a rule's name stays a level:
 - `evaluateMetadataCallbacks` stores the IR's precedences through it;
-- wire's `evaluateWireLists` normalizes the evaluated lists through it before it ranks or renames;
+- wire's `evaluateWireLists` normalizes the evaluated lists through it, and `rankedRuleOf` reads a level's rules through it, before levels are copied for mints or renamed;
 - link's `renameRules` renames only the rule entries it gives.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isEmptyChoice`

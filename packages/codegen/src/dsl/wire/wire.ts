@@ -35,7 +35,7 @@ import { foldedDisplays } from './hidden-displays.ts';
 import { keywordRuleName, resolveKeywordNames, spelledKeywordRuleName } from './keyword-names.ts';
 import { aliasOf, isBlank, isComplexBody, isParserHiddenName, onlyAliasedSymbols, rulesEqual, precedenceEntryOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
-import { getEnrichElementSupertypes, getEnrichFieldBackings, getEnrichHiddenSubsequences, getEnrichMints, getEnrichTextTokens, getEnrichVisibleSubsequenceSources, getEnrichWhitespace, nativeRuleFn, type AuthoredFieldSite, type GrammarResult } from '../enrich.ts';
+import { getEnrichElementSupertypes, getEnrichFieldBackings, getEnrichHiddenSubsequences, getEnrichMints, getEnrichRuleOrigins, getEnrichTextTokens, getEnrichVisibleSubsequenceSources, getEnrichWhitespace, nativeRuleFn, type AuthoredFieldSite, type GrammarResult } from '../enrich.ts';
 import type { WhitespaceCollision } from '../whitespace.ts';
 import {
 	externalAliasKey,
@@ -55,6 +55,7 @@ import type { GrammarJson, GrammarRule, SymbolRule, AuthoringRule } from '../../
 import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
+import { SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 
 export type RenderAsConfig = ($: Record<string, AuthoringRule>) => Record<string, unknown>;
 
@@ -116,7 +117,6 @@ export interface WireContext {
 	readonly patchSites: Map<string, PatchSite>;
 	readonly bindingEffects: RecordedBindingEffect[];
 	extraRuleNames: ReadonlySet<string>;
-	precedenceRankedNames: ReadonlySet<string>;
 	lists?: WireLists;
 	readonly flattenedParents: Set<string>;
 	readonly aliasTargets: Set<string>;
@@ -191,7 +191,6 @@ export const WIRE_ENTRY_ROLES = {
 	patchSites: 'undone',
 	bindingEffects: 'undone',
 	extraRuleNames: 'outside',
-	precedenceRankedNames: 'outside',
 	lists: 'outside',
 	flattenedParents: 'undone',
 	aliasTargets: 'outside',
@@ -321,10 +320,6 @@ export function wireRegisterFlattenedParent(name: string): boolean {
 	if (!currentContext) return false;
 	currentContext.flattenedParents.add(name);
 	return true;
-}
-
-export function wireIsPrecedenceRankedRule(name: string): boolean {
-	return currentContext?.precedenceRankedNames.has(name) ?? false;
 }
 
 export function wireLiftRenamedTo(name: string): string | undefined {
@@ -940,7 +935,6 @@ export function withWireContext<T>(
 		patchSites: new Map(),
 		bindingEffects: [],
 		extraRuleNames: new Set(),
-		precedenceRankedNames: new Set(),
 		flattenedParents: new Set(),
 		aliasTargets: new Set(),
 		editedMints: new Set(),
@@ -1195,7 +1189,6 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		patchSites: new Map(),
 		bindingEffects: [],
 		extraRuleNames: new Set(),
-		precedenceRankedNames: new Set(),
 		flattenedParents: new Set(),
 		aliasTargets: new Set(),
 		editedMints: new Set(),
@@ -1268,7 +1261,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 	const renamedCallbacks = Object.fromEntries(
 		(['extras', 'precedences'] as const)
 			.filter((key) => key in cfg || baseDeclares(baseArg, key))
-			.map((key) => [key, renamingCallback(evaluatedList(key, context), renameNameList, context)])
+			.map((key) => [key, renamingCallback(key === 'precedences' ? mintRankedLevels(evaluatedList(key, context), context, baseArg) : evaluatedList(key, context), renameNameList, context)])
 	);
 	const wired = {
 		...cfg,
@@ -1473,9 +1466,6 @@ function evaluateWireLists(cfg: WireConfig<any>, ctx: WireEntryCtx & { readonly 
 	};
 	context.lists = lists;
 	context.extraRuleNames = extraRuleNamesOf(lists, base);
-	context.precedenceRankedNames = new Set(
-		(Array.isArray(lists.precedences) ? lists.precedences : []).flatMap((group: unknown) => [...symbolNamesOf(group)])
-	);
 }
 
 function normalizedPrecedences(groups: unknown): unknown {
@@ -1525,6 +1515,67 @@ function renamingCallback<F extends (...args: never[]) => unknown>(
 	return function renamed(this: unknown, $: unknown, previous?: unknown) {
 		const value = user === undefined ? previous : (user as unknown as (d: unknown, p?: unknown) => unknown).call(this, $, previous);
 		return rename(value, liftRenames(context.liftNames));
+	} as unknown as DollarFn<unknown>;
+}
+
+const MINTED_PRODUCTION_ORIGINS: ReadonlySet<string> = new Set(['hidden-subsequence', 'visible-subsequence', 'field-enum']);
+
+function mintedProductionRules(context: WireContext, base: BaseArg | undefined): ReadonlySet<string> {
+	const enriched = [...getEnrichRuleOrigins(base)].flatMap(([name, origin]) => (MINTED_PRODUCTION_ORIGINS.has(origin.kind) ? [name] : []));
+	const deposited = [...context.deposits.keys()].filter((name) => !context.keywordMints.has(name) && !context.copies.has(name) && !context.syntheticInline.has(name));
+	return new Set([...enriched, ...deposited]);
+}
+
+function mintsOf(owner: string, minted: ReadonlySet<string>, bodies: ReadonlyMap<string, unknown>): readonly string[] {
+	const found = new Set<string>();
+	const visit = (name: string): void => {
+		for (const reached of symbolNames(bodies.get(name)))
+			if (minted.has(reached) && reached !== owner && !found.has(reached)) {
+				found.add(reached);
+				visit(reached);
+			}
+	};
+	visit(owner);
+	return [...found].sort();
+}
+
+function levelCombinations(choices: readonly (readonly unknown[])[]): unknown[][] {
+	return choices.reduce<unknown[][]>((partial, options) => partial.flatMap((prefix) => options.map((option) => [...prefix, option])), [[]]);
+}
+
+function rankedRuleOf(entry: unknown): string | undefined {
+	const listed = precedenceEntryOf(entry);
+	return listed?.type === SYMBOL ? listed.name : undefined;
+}
+
+function mintRankedLevels(list: DollarFn<unknown>, context: WireContext, base: BaseArg | undefined): DollarFn<unknown> {
+	return function ranked(this: unknown, $: unknown, previous?: unknown) {
+		const levels = (list as unknown as (d: unknown, p?: unknown) => unknown).call(this, $, previous);
+		const bodies = context.evaluatedBodies;
+		if (!Array.isArray(levels) || bodies === undefined) return levels;
+		const minted = mintedProductionRules(context, base);
+		const renames = liftRenames(context.liftNames);
+		const seen = new Set<string>();
+		const once = (level: unknown): boolean => {
+			const key = JSON.stringify(level);
+			if (seen.has(key)) return false;
+			seen.add(key);
+			return true;
+		};
+		return levels.flatMap((level: unknown): unknown[] => {
+			if (!Array.isArray(level)) return [level];
+			const choices = level.map((entry: unknown) => {
+				const owner = rankedRuleOf(entry);
+				if (owner === undefined) return [entry];
+				const shown = new Set(mintsOf(owner, minted, bodies).map((mint) => renames.get(mint) ?? mint));
+				shown.delete(renames.get(owner) ?? owner);
+				return [entry, ...[...shown].map((name) => ({ type: SYMBOL, name }))];
+			});
+			return levelCombinations(choices).filter((combination) => {
+				const names = combination.flatMap((entry) => rankedRuleOf(entry) ?? []);
+				return new Set(names).size === names.length;
+			});
+		}).filter(once);
 	} as unknown as DollarFn<unknown>;
 }
 

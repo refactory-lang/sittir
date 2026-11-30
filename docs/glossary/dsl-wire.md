@@ -253,10 +253,6 @@ it. A parent referenced under an alias of its own is listed, and
 `dropFlattenedParentAliases` drops those aliases once the grammar is
 evaluated.
 
-### `packages/codegen/src/dsl/wire/wire.ts::wireIsPrecedenceRankedRule`
-
-Whether `name` is a rule the grammar's `precedences` table ranks by symbol (tree-sitter-javascript ranks `$.arrow_function`, `$.await_expression`, …). The whole-arm hoist leaves such a parent in its per-arm form: its reduction would move into hidden variant rules the table does not rank, and adding those rules to the table beside their parent does not restore the resolution.
-
 ### `packages/codegen/src/dsl/wire/wire.ts::overriddenList`
 
 One grammar list as the override sees it: the base grammar's list (its callback evaluated through the simple `$` proxy), or the override's callback applied to that list, or the override's literal list. The one reader of `extras`, `precedences` and `supertypes`.
@@ -1601,7 +1597,7 @@ Replaces every rule callback with one that returns the body the entry evaluated,
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluateWireLists`
 
-Evaluates the config's `extras`, `supertypes` and `precedences` callbacks once, each with the entry's `$` and the base's list (empty when the base has none), takes the base's list where the config gives no callback, and stores the three on `WireContext.lists`. It stores `precedences` with each entry read through `precedenceEntryOf`, the form tree-sitter's `grammar()` gives them. That way both runtimes rank and rename the same entries: a base list of sittir's run and a layer's bare string are named levels, as they are in tree-sitter's run. From the lists it fills the names the rule wrappers read: the extra rule names (`extraRuleNamesOf`), and the precedence-ranked names, which are the `SYMBOL` entries of the `precedences` groups. A named level is never a ranked rule, even when a rule shares its name.
+Evaluates the config's `extras`, `supertypes` and `precedences` callbacks once, each with the entry's `$` and the base's list (empty when the base has none), takes the base's list where the config gives no callback, and stores the three on `WireContext.lists`. It stores `precedences` with each entry read through `precedenceEntryOf`, the form tree-sitter's `grammar()` gives them. That way both runtimes copy levels for mints (`mintRankedLevels`) and rename the same entries: a base list of sittir's run and a layer's bare string are named levels, as they are in tree-sitter's run. From the lists it fills the extra rule names the rule wrappers read (`extraRuleNamesOf`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluatedList`
 
@@ -2323,4 +2319,37 @@ Every rule under its own name: the `WireContext::upstreamNames` of a wire outsid
 
 ### `packages/codegen/src/dsl/wire/wire.ts::normalizedPrecedences`
 
-The evaluated `precedences` groups with each entry read through `precedenceEntryOf`, the form tree-sitter's `grammar()` gives them. Every entry becomes a `STRING` level or a `SYMBOL` rule, and anything else is left as it is, for tree-sitter to refuse. A value that is not an array, or a group that is not one, is returned as it is. `evaluateWireLists` stores the list in this form, so the precedence-ranked names and the renaming callback read the same entries in both runtimes.
+The evaluated `precedences` groups with each entry read through `precedenceEntryOf`, the form tree-sitter's `grammar()` gives them. Every entry becomes a `STRING` level or a `SYMBOL` rule, and anything else is left as it is, for tree-sitter to refuse. A value that is not an array, or a group that is not one, is returned as it is. `evaluateWireLists` stores the list in this form, so `mintRankedLevels` and the renaming callback read the same entries in both runtimes.
+
+### `packages/codegen/src/dsl/wire/wire.ts::mintRankedLevels`
+
+Wraps wire's `precedences` list callback so a minted rule is ranked as its owner was.
+
+A level ranks a rule by naming it as a `SYMBOL` (`rankedRuleOf`). When a mint moves some of that rule's productions into new rules, the entry no longer reaches them. typescript ranks `update_expression` by name, so after the mint `void a++` read as `(void a)++`.
+
+For each level, the wrapper therefore emits every combination of {owner} ∪ its mints (`mintsOf`) across the level's ranked entries:
+- it keeps only combinations whose rule names are distinct, and drops a level already emitted;
+- the original level comes first, so a level with no minted owner stays as it was;
+- a level with mints adds ∏(1+mᵢ)−1 copies.
+
+One copy per combination, rather than the mints written into the original level, matters for two reasons:
+- a level is an ordered list, so writing the mints into it would rank an owner against its own mints, which upstream never did;
+- copies per mint alone would leave two mints of different owners in the same level unranked against each other.
+
+The mints come from `mintedProductionRules`, under their lift-renamed names. The wrapper runs inside the `precedences` callback both runtimes call after the rules, so the parser and the IR get the same levels. That is never a compile-time post-pass. The renaming callback then applies the remaining renames.
+
+### `packages/codegen/src/dsl/wire/wire.ts::mintedProductionRules`
+
+The rules that hold productions moved out of another rule, which `mintRankedLevels` ranks in their owner's place. It takes enrich's minted subsequences and field enums, by their rule origins (`MINTED_PRODUCTION_ORIGINS`: `hidden-subsequence`, `visible-subsequence`, `field-enum`). It also takes wire's deposits that are not keyword mints, `copy()` bodies or inlined rules. A keyword mint and a copy are rules of their own rather than moved productions, and an inlined rule reduces as part of its holder.
+
+### `packages/codegen/src/dsl/wire/wire.ts::mintsOf`
+
+The minted rules an owner's evaluated body reaches, directly or through other mints, sorted, and never the owner itself. A mint of a mint holds productions that were the owner's, so it is ranked by the owner's levels too.
+
+### `packages/codegen/src/dsl/wire/wire.ts::levelCombinations`
+
+Every way to take one option from each position's choices, in position order, with the first option of every position first. Given the choices of a precedences level, the first combination is the level itself.
+
+### `packages/codegen/src/dsl/wire/wire.ts::rankedRuleOf`
+
+The rule a precedences entry ranks, read through `precedenceEntryOf`: the name of a `SYMBOL` entry, and nothing for a named level or any other entry.
