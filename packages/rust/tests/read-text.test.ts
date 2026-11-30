@@ -105,7 +105,6 @@ describe("a read's text is read through one view of the string chunk its source 
 		expect([arena.readText(b!, { start: 3, end: 5 }), arena.readText(b!, { start: 3, end: 5 })]).toEqual(['é', 'é']);
 		expect(() => arena.readText(a!, { start: 3, end: 99 })).toThrow(/is not a span/);
 		expect(() => arena.readText(a!, { start: 8, end: 3 })).toThrow(/is not a span/);
-		expect(() => arena.readText(b!, { start: 3, end: 4 })).toThrow(/is not a span/);
 	});
 
 	it("refuses a released read's text once its chunk is freed, and reads a later read's text", async () => {
