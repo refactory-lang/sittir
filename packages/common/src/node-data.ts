@@ -831,12 +831,12 @@ function nodeValueStep(task: NodeValueTask, { view, fold, owner, work, path }: N
 	const edges = bears ? changed : NO_EDGES;
 	if (owner !== undefined && slot !== undefined) refuseOtherEngine(RENDERED_NODE, value, owner);
 	const built = arenaRefOf(value);
-	if (built?.at !== undefined && !isParsed(value)) return builtCrossing(built.arena, built.at, value.$type, edges);
+	if (fold && built?.at !== undefined && !isParsed(value)) return builtCrossing(built.arena, built.at, value.$type, edges);
 	const at = coordinateOf(value);
 	if (at !== undefined && (isCoordinate(value) || (fold && treeOf(value) !== undefined))) {
 		if (fold) assertHoldsTree(value);
 		const named = at as { readonly $node?: number; readonly $site?: CellSite };
-		if (typeof at.$treeHandle !== 'number' && named.$node !== undefined) return withChanged({ $node: named.$node, $site: named.$site, $span: { start: at.$span.start, end: at.$span.end }, $type: at.$type }, edges);
+		if (fold && typeof at.$treeHandle !== 'number' && named.$node !== undefined) return withChanged({ $node: named.$node, $site: named.$site, $span: { start: at.$span.start, end: at.$span.end }, $type: at.$type }, edges);
 		if (typeof at.$treeHandle !== 'number') throw new Error(`the kind ${at.$type} node in ${slot === undefined ? 'the render root' : `slot ${slot}`} names no tree by its handle, so no render reads it`);
 		const out = fold ? coordinateCrossing(at, edges) : plainCoordinate(at);
 		return out;

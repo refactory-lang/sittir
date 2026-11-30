@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { PLAIN_KINDS, toDetachedNodeData } from '@sittir/common/utils';
 import python from '../src/index.ts';
 import { coerceToExecStatement, coerceToString } from '../src/factories/coerce.ts';
 
 type ParsedString = { stringStart(): unknown; contents(): readonly unknown[]; stringEnd(): unknown };
 type Engine = {
 	parse(source: string): { $query(): { $descendants: { ofType(kind: number): Iterable<unknown> } } };
-	build: { string(input: object): unknown; stringContent(text: string): unknown };
+	build: { string(input: object): ParsedString; stringContent(text: string): unknown };
+	render(node: unknown): unknown;
 };
 
 const stringsOf = (engine: object, source: string): ParsedString[] => Array.from((engine as Engine).parse(source).$query().$descendants.ofType(python.kinds.String)) as ParsedString[];
@@ -47,6 +49,22 @@ describe.each(['object', 'arena'] as const)('a node a factory outside any engine
 		using engine = await createEngine(python, { nodeStorage });
 		const code = builtString(engine);
 		expect(String(engine.render(coerceToExecStatement({ code } as never) as never))).toBe(`exec ${String(engine.render(code as never))}`);
+	});
+
+	it('refuses an interpolation between delimiters the engine built with no prefix, as a build of the engine does', async () => {
+		using engine = await createEngine(python, { nodeStorage });
+		const { build, render } = engine as Engine;
+		const [interpolated] = stringsOf(engine, "x = f'{y}'\n");
+		const delimiters = build.string({ contents: [] });
+		const parts = { stringStart: delimiters.stringStart(), contents: interpolated!.contents(), stringEnd: delimiters.stringEnd() };
+		expect(() => String(render.call(engine, build.string(parts)))).toThrow(/its interpolation is no part of it under no prefix/);
+		expect(() => String(engine.render(coerceToString(parts as never) as never))).toThrow(/its interpolation is no part of it under no prefix/);
+	});
+
+	it('detaches a string the engine built without naming it by its address in the engine', async () => {
+		using engine = await createEngine(python, { nodeStorage });
+		const detached = toDetachedNodeData(coerceToExecStatement({ code: builtString(engine) } as never) as never, PLAIN_KINDS) as unknown as { _code: Record<string, unknown> };
+		expect(detached._code).not.toHaveProperty('$node');
 	});
 });
 

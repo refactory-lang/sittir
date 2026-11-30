@@ -246,7 +246,7 @@ where
         let prepared = crate::arena::Prepared::new();
         let view = crate::arena::RecordCtx::of(found.root.node, found.arena, Some(found.arena), ctx.sources, store, &prepared, found.bits).ok()?;
         let token = T::Record::from_cell(view, found.root.cell, None).ok()?;
-        Some(TokenFacts { read: true, ..TokenFacts::of(&token) })
+        Some(TokenFacts::of(&token))
     }
 }
 
