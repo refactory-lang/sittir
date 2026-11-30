@@ -25,6 +25,7 @@ export interface HoldOptions {
 	readonly within?: number;
 	readonly state?: string;
 	readonly sessionName?: string;
+	readonly lockWaitMs?: number;
 }
 
 interface Owner {
@@ -50,6 +51,10 @@ interface HoldState extends Holding {
 	readonly owner: Owner;
 }
 
+interface Ledger {
+	readonly holds: readonly HoldState[];
+}
+
 const TABLE = ['-axo', 'pid=,ppid=,pgid=,pri=,lstart=,comm='];
 const ROW = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\S+\s+\S+\s+\d+\s+[\d:]+\s+\d+)\s+(.+?)\s*$/;
 export const THROTTLED_PRIORITY = 4;
@@ -61,6 +66,8 @@ const LAUNCHD = 1;
 const GIVE_BACK_PASSES = 5;
 const WATCH = '--watch';
 const SESSION = 'claude';
+const LOCK_WAIT_MS = 5000;
+const LOCK_POLL_MS = 10;
 const DEFAULT_STATE = join(homedir(), 'Library', 'Caches', 'sittir', 'hold-peers.json');
 
 const isSession = (command: string, name: string) => command === name || command.endsWith(`/${name}`);
@@ -134,13 +141,20 @@ export function stillHeld(rows: readonly ProcessRow[], { held, kept, bystanders 
 		.sort((a, b) => a - b);
 }
 
-export function claim(table: readonly ProcessRow[], self: number | undefined, root: number | undefined, holding: Holding, name: string = SESSION): Claim {
+export function claim(
+	table: readonly ProcessRow[],
+	self: number | undefined,
+	root: number | undefined,
+	holding: Holding,
+	name: string = SESSION,
+	shared: ReadonlySet<number> = new Set()
+): Claim {
 	const scope = within(table, root);
 	const inherited = new Set(stillHeld(scope, holding));
 	const marked = new Set([...holding.held, ...holding.kept, ...holding.bystanders].map(([pid, started]) => `${pid} ${started}`));
 	const unmarked = (row: ProcessRow) => !marked.has(`${row.pid} ${row.started}`);
 	const fresh = peerWork(scope, self, name).filter(unmarked);
-	const taken = fresh.filter((row) => !row.background || inherited.has(row.pid));
+	const taken = fresh.filter((row) => !row.background || inherited.has(row.pid) || shared.has(row.pid));
 	const passed = fresh.filter((row) => !taken.includes(row));
 	const owned = new Set(holding.held.map(([, , group]) => group));
 	const claimed = new Set(taken.map((row) => row.group).filter((group) => !owned.has(group)));
@@ -167,18 +181,48 @@ function setClass(pid: number, background: boolean): boolean {
 
 const isRunning = (rows: readonly ProcessRow[], owner: Owner) => rows.some((row) => row.pid === owner.pid && row.started === owner.started);
 
-function writeState(path: string, state: HoldState): void {
+const sameOwner = (a: Owner, b: Owner) => a.pid === b.pid && a.started === b.started;
+
+function writeLedger(path: string, ledger: Ledger): void {
+	if (ledger.holds.length === 0) {
+		rmSync(path, { force: true });
+		return;
+	}
 	const temporary = `${path}.${process.pid}.tmp`;
-	writeFileSync(temporary, JSON.stringify(state));
+	writeFileSync(temporary, JSON.stringify(ledger));
 	renameSync(temporary, path);
 }
 
-function readState(path: string): HoldState | undefined {
+function readLedger(path: string): Ledger {
 	try {
-		return JSON.parse(readFileSync(path, 'utf8')) as HoldState;
+		const parsed = JSON.parse(readFileSync(path, 'utf8')) as Partial<Ledger> & Partial<HoldState>;
+		if (Array.isArray(parsed.holds)) return { holds: parsed.holds };
+		return parsed.owner === undefined ? { holds: [] } : { holds: [parsed as HoldState] };
 	} catch (error) {
-		if ((error as NodeJS.ErrnoException).code === 'ENOENT' || error instanceof SyntaxError) return undefined;
+		if ((error as NodeJS.ErrnoException).code === 'ENOENT' || error instanceof SyntaxError) return { holds: [] };
 		throw error;
+	}
+}
+
+const pauseSync = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+function withLock<T>(path: string, waitMs: number, run: () => T): T {
+	mkdirSync(dirname(path), { recursive: true });
+	const deadline = Date.now() + waitMs;
+	let lock: number | undefined;
+	while (lock === undefined) {
+		try {
+			lock = openSync(`${path}.lock`, LOCK);
+		} catch (error) {
+			if ((error as NodeJS.ErrnoException).code !== 'EAGAIN') throw error;
+			if (Date.now() >= deadline) throw new Error(`hold-peers: the lock ${path}.lock stayed taken for ${waitMs} ms`);
+			pauseSync(LOCK_POLL_MS);
+		}
+	}
+	try {
+		return run();
+	} finally {
+		closeSync(lock);
 	}
 }
 
@@ -189,45 +233,49 @@ export interface ProcessControl {
 
 const system: ProcessControl = { table: processTable, setClass };
 
-export function giveBack(holding: Holding, control: ProcessControl = system): number {
+export function giveBack(holding: Holding, control: ProcessControl = system, others: readonly Holding[] = []): number {
 	const restored = new Set<number>();
 	for (let pass = 0; pass < GIVE_BACK_PASSES; pass++) {
-		const fresh = stillHeld(control.table(), holding).filter((pid) => !restored.has(pid));
+		const table = control.table();
+		const theirs = new Set(others.flatMap((other) => stillHeld(table, other)));
+		const fresh = stillHeld(table, holding).filter((pid) => !restored.has(pid) && !theirs.has(pid));
 		if (fresh.length === 0) break;
 		for (const pid of fresh) if (control.setClass(pid, false)) restored.add(pid);
 	}
 	return restored.size;
 }
 
-function watch(path: string, owner: Owner, intervalMs: number): void {
-	const timer = setInterval(() => {
-		const state = readState(path);
-		const ours = state !== undefined && state.owner.pid === owner.pid && state.owner.started === owner.started;
-		if (ours && isRunning(processTable(), owner)) return;
-		clearInterval(timer);
-		if (ours) {
-			giveBack(state);
-			rmSync(path, { force: true });
+function settle(path: string, waitMs: number, leaving?: HoldState): number {
+	return withLock(path, waitMs, () => {
+		const table = processTable();
+		const { holds } = readLedger(path);
+		const goes = (hold: HoldState) => (leaving !== undefined && sameOwner(hold.owner, leaving.owner)) || !isRunning(table, hold.owner);
+		const staying = holds.filter((hold) => !goes(hold));
+		const leavers = holds.filter(goes);
+		if (leaving !== undefined && !leavers.some((hold) => sameOwner(hold.owner, leaving.owner))) leavers.push(leaving);
+		let restored = 0;
+		for (const hold of leavers) {
+			const count = giveBack(hold, system, staying);
+			if (leaving !== undefined && sameOwner(hold.owner, leaving.owner)) restored = count;
 		}
-	}, intervalMs);
+		writeLedger(path, { holds: staying });
+		return restored;
+	});
 }
 
-async function acquire(path: string, intervalMs: number): Promise<number> {
-	mkdirSync(dirname(path), { recursive: true });
-	let waitingOn: number | undefined;
-	for (;;) {
+function watch(path: string, owner: Owner, intervalMs: number, waitMs: number): void {
+	const timer = setInterval(() => {
+		const listed = readLedger(path).holds.some((hold) => sameOwner(hold.owner, owner));
+		if (listed && isRunning(processTable(), owner)) return;
+		if (!listed) {
+			clearInterval(timer);
+			return;
+		}
 		try {
-			return openSync(`${path}.lock`, LOCK);
-		} catch (error) {
-			if ((error as NodeJS.ErrnoException).code !== 'EAGAIN') throw error;
-		}
-		const holder = readState(path)?.owner.pid;
-		if (holder !== undefined && holder !== waitingOn) {
-			waitingOn = holder;
-			process.stderr.write(`hold-peers: waiting for the hold of pid ${holder} to end\n`);
-		}
-		await new Promise((resolve) => setTimeout(resolve, intervalMs));
-	}
+			settle(path, waitMs);
+			clearInterval(timer);
+		} catch {}
+	}, intervalMs);
 }
 
 export async function holdPeers(options: HoldOptions = {}): Promise<PeerHold> {
@@ -235,22 +283,22 @@ export async function holdPeers(options: HoldOptions = {}): Promise<PeerHold> {
 		throw new Error('--hold-peers moves other sessions to the efficiency cores with macOS taskpolicy, which this platform does not have');
 	const intervalMs = options.intervalMs ?? 2000;
 	const path = options.state ?? DEFAULT_STATE;
+	const waitMs = options.lockWaitMs ?? LOCK_WAIT_MS;
 	const rows = processTable();
 	const owner: Owner = { pid: process.pid, started: rows.find((row) => row.pid === process.pid)!.started };
 	const name = options.sessionName ?? SESSION;
 	const self = sessionOf(rows, process.pid, name);
-	const lock = await acquire(path, intervalMs);
-	const left = readState(path);
-	if (left !== undefined) giveBack(left);
 	const held = new Map<number, Mark>();
 	const kept = new Map<number, Mark>();
 	const bystanders = new Map<number, Mark>();
 	const holding = (): Holding => ({ held: [...held.values()], kept: [...kept.values()], bystanders: [...bystanders.values()] });
-	const record = () => writeState(path, { owner, ...holding() });
-	record();
-	const watchdog = spawn(process.execPath, [fileURLToPath(import.meta.url), WATCH, path, String(owner.pid), owner.started, String(Math.min(intervalMs, 500))], {
+	const entry = (): HoldState => ({ owner, ...holding() });
+	const record = (ledger: Ledger) => writeLedger(path, { holds: [...ledger.holds.filter((hold) => !sameOwner(hold.owner, owner)), entry()] });
+	settle(path, waitMs);
+	withLock(path, waitMs, () => record(readLedger(path)));
+	const watchdog = spawn(process.execPath, [fileURLToPath(import.meta.url), WATCH, path, String(owner.pid), owner.started, String(Math.min(intervalMs, 500)), String(waitMs)], {
 		detached: true,
-		stdio: ['ignore', 'ignore', 'ignore', lock]
+		stdio: 'ignore'
 	});
 	watchdog.unref();
 	let total = 0;
@@ -260,20 +308,25 @@ export async function holdPeers(options: HoldOptions = {}): Promise<PeerHold> {
 	const sweep = async () => {
 		const table = parseProcessTable((await execute('ps', TABLE, { maxBuffer: 16 << 20 })).stdout);
 		if (released) return;
-		const found = claim(table, self, options.within, holding(), name);
-		if (found.taken.length + found.kept.length + found.bystanders.length === 0) return;
-		for (const [marks, rows] of [
-			[held, found.taken],
-			[kept, found.kept],
-			[bystanders, found.bystanders]
-		] as const)
-			for (const row of rows) marks.set(row.pid, [row.pid, row.started, row.group]);
-		record();
-		const { taken } = found;
-		const refused = taken.filter((row) => !setClass(row.pid, true));
-		for (const row of refused) held.delete(row.pid);
-		if (refused.length > 0) record();
-		total += taken.length - refused.length;
+		withLock(path, waitMs, () => {
+			if (released) return;
+			const ledger = readLedger(path);
+			const shared = new Set(ledger.holds.filter((hold) => !sameOwner(hold.owner, owner)).flatMap((hold) => stillHeld(table, hold)));
+			const found = claim(table, self, options.within, holding(), name, shared);
+			if (found.taken.length + found.kept.length + found.bystanders.length === 0) return;
+			for (const [marks, group] of [
+				[held, found.taken],
+				[kept, found.kept],
+				[bystanders, found.bystanders]
+			] as const)
+				for (const row of group) marks.set(row.pid, [row.pid, row.started, row.group]);
+			record(ledger);
+			const { taken } = found;
+			const refused = taken.filter((row) => !setClass(row.pid, true));
+			for (const row of refused) held.delete(row.pid);
+			if (refused.length > 0) record(ledger);
+			total += taken.length - refused.length;
+		});
 	};
 	const release = () => {
 		if (released) return { held: total, restored: 0 };
@@ -281,10 +334,8 @@ export async function holdPeers(options: HoldOptions = {}): Promise<PeerHold> {
 		clearInterval(timer);
 		for (const signal of SIGNALS) process.off(signal, onSignal);
 		process.off('exit', release);
-		const restored = giveBack(holding());
-		rmSync(path, { force: true });
+		const restored = settle(path, waitMs, entry());
 		watchdog.kill();
-		closeSync(lock);
 		return { held: total, restored };
 	};
 	const onSignal = (signal: NodeJS.Signals) => {
@@ -306,6 +357,6 @@ export async function holdPeers(options: HoldOptions = {}): Promise<PeerHold> {
 }
 
 if (process.argv[2] === WATCH && process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
-	const [path, pid, started, intervalMs] = process.argv.slice(3);
-	watch(path!, { pid: Number(pid), started: started! }, Number(intervalMs));
+	const [path, pid, started, intervalMs, waitMs] = process.argv.slice(3);
+	watch(path!, { pid: Number(pid), started: started! }, Number(intervalMs), Number(waitMs));
 }
