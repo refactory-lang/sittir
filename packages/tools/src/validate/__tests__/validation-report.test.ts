@@ -11,6 +11,8 @@ import {
 	type ValidationReport,
 	type ValidationReportEntry
 } from '../validation-report.ts';
+import { readGrammarDiagnostics } from '../grammar-diagnostics-file.ts';
+import { stableGrammars } from '@sittir/codegen/grammars';
 import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -150,6 +152,12 @@ describe('committed diagnostic ratchet', () => {
 		const ceilings = readCodeCeilings(join(toolsRoot, 'diagnostic-ceilings.json'));
 		const grammars = [...new Set([...Object.keys(committed.grammars), ...committed.rows.map((e) => e.grammar)])];
 		expect(checkCodeCeilings(committed, ceilings, grammars).violations).toEqual([]);
+	});
+
+	it.each(stableGrammars())("records %s's committed grammar-diagnostics.json as it stands: the same counts, blocking counts and digest", (grammar) => {
+		const toolsRoot = fileURLToPath(new URL('../../..', import.meta.url));
+		const committed = readValidationReport(join(toolsRoot, 'validation-report.json'));
+		expect(committed.grammars[grammar]).toEqual(buildValidationReport({ [grammar]: readGrammarDiagnostics(grammar) }, {}).grammars[grammar]);
 	});
 
 	it('stores only positive ceilings: an absent code has ceiling 0, so a 0 entry or an empty grammar would restate the default', () => {
