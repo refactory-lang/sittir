@@ -6243,11 +6243,11 @@ Names come from `ctx.namingRules`, which defaults to `rules` itself. Enrich pass
 
 The minted rule is the body without its site annotations. Each site becomes a reference to it that keeps the site's annotations (`variantOf` and the like belong to the arm, not to the token), and `owners` lists the rules that reference each minted name. The walk does not descend into a named ALIAS (the alias already names its content) or into a token (a token is one site). A rule whose root is a terminal is skipped, since it is already a named token. `ctx.symbol` builds the reference in the calling runtime's own shape. A minted name the grammar already uses is an error.
 
-Enrich runs it after its hoists and automatic-variant stamping, so it does not change any shape enrich decides. It also runs once before the token-form hoist, with `selects` set to `splitsIntoForms`: an inline token over a form alternation is named there, so the hoist splits it in the same run, as a second enrich would split the rule the first one minted. With `selects`, a walk that finds no accepted site returns the rules unchanged before any naming. The later call receives those names as `minted`. Wire then addresses a patch that lands on a minted reference through the mint (`transform/transform.ts::resolvePatch`).
+Enrich runs it after its hoists and automatic-variant stamping, so it does not change any shape enrich decides. It also runs once before the token-form hoist, with `selects` set to `splitsIntoForms`: an inline token over a form alternation is named there, so the hoist splits it in the same run, as a second enrich would split the rule the first one minted. With `selects`, a walk that finds no accepted site returns the rules unchanged before any naming. The later call receives those names as `minted` and lists their owners from the final rules, so an edit through such a token sees every rule that shares it. A keyword or clause-group mint that takes one of those names is refused (`TextMintCollision`), as the later call refuses a name the grammar holds. Wire then addresses a patch that lands on a minted reference through the mint (`transform/transform.ts::resolvePatch`).
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::TextTokenMintCtx`
 
-What `mintInlineTextTokens` needs beyond the rules it rewrites: `symbol`, the reference builder in the calling runtime's shape, `namingRules`, the rules whose sites name each body; `selects`, which limits the sites rewritten to those it accepts while every site still takes part in naming, so a site keeps the name it would get in a call without it; and `minted`, the names an earlier call in the same run minted, which the grammar may already hold without that being a collision.
+What `mintInlineTextTokens` needs beyond the rules it rewrites: `symbol`, the reference builder in the calling runtime's shape, `namingRules`, the rules whose sites name each body; `selects`, which limits the sites rewritten to those it accepts while every site still takes part in naming, so a site keeps the name it would get in a call without it; and `minted`, the names an earlier call in the same run minted, which the grammar may already hold without that being a collision, and whose `owners` the call lists afresh from the rules that reference them, since passes between the two calls move references into new rules.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::TextSiteCtx`
 
@@ -6315,6 +6315,10 @@ family's display.
 ```text
 The content under a chain of named aliases.
 ```
+
+### `packages/codegen/src/dsl/rule-transforms.ts::TextMintCollision`
+
+The refusal for a text-token name that another rule already holds: `owner` mints `name`, which the grammar already names. `mintInlineTextTokens` raises it when a fresh name meets an existing rule, and enrich raises it when a keyword or clause-group mint takes the name of a text token minted before the hoist, which the merge would otherwise overwrite.
 
 ### `packages/codegen/src/dsl/builders.ts::collapsedInto`
 

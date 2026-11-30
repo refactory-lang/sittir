@@ -81,3 +81,21 @@ describe('a field site under a prec wrapper keeps its token whole', () => {
 		expect(JSON.stringify(raw.rules.text)).toContain('"FIELD"');
 	}, 60_000);
 });
+
+describe('a text token minted before the hoist keeps the refusals the late mint gives', () => {
+	it('a group mint that takes its name is refused', async () => {
+		await expect(
+			evaluateTempGrammar({ extras: '', rules: "source: ($) => field('text', optional(seq('(', token(choice('x', seq('y', 'z'))), ')')))" }, '', {})
+		).rejects.toThrow("mintInlineTextTokens: 'source' mints 'source_text', which the grammar already names");
+	}, 60_000);
+
+	it('an edit through it sees every owner the clause hoist moved a reference into', async () => {
+		await expect(
+			evaluateTempGrammar(
+				{ extras: '', rules: "source: ($) => seq(token(choice('x', seq('y', 'z'))), field('tail', optional(seq(token(choice('x', seq('y', 'z'))), $.word))))" },
+				"edits: { source: { 0: () => token('NEW') } }",
+				{}
+			)
+		).rejects.toThrow('would rewrite the text token source, _source_optional1 share');
+	}, 60_000);
+});

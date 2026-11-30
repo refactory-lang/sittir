@@ -18,6 +18,7 @@ import {
 	liftAliasedHiddenRuleBodies,
 	mintInlineLiteralAliasStorage,
 	mintInlineTextTokens,
+	TextMintCollision,
 	unaliasOverloadedDisplays,
 	type DisplayFamilies
 } from './rule-transforms.ts';
@@ -260,6 +261,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		const groupBody = clauseGroupRules[groupName];
 		if (groupBody) clauseGroupRules[groupName] = applyFieldWrapPasses(groupName, groupBody, hoistCtx);
 	}
+	for (const name of formTokens.mintedNames) if (name in kwRules || name in clauseGroupRules) throw new TextMintCollision(formTokens.owners[name]![0]!, name);
 	const mergedRules = { ...enrichedRules, ...kwRules, ...clauseGroupRules };
 	collapseSingletonMintOrdinals(mergedRules, clauseGroupRules, ruleOrigins);
 	for (const parent of tokenFormParents) annotateTokenFormArms(parent, mergedRules, isSupertypeOwner(parent, mergedRules, formCtx.supertypeNames, inlineNames));
@@ -285,7 +287,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		minted: new Set(formTokens.mintedNames)
 	});
 	Object.assign(mergedRules, textTokens.rules);
-	for (const name of textTokens.mintedNames) ruleOrigins.set(name, { kind: 'text', owners: textTokens.owners[name]! });
+	for (const name of [...formTokens.mintedNames, ...textTokens.mintedNames]) ruleOrigins.set(name, { kind: 'text', owners: textTokens.owners[name] ?? [] });
 	const priorWhitespaceExternals = new Set(getEnrichWhitespace(baseInput).addedExternals);
 	const upstreamExternals = ctx.externals.filter((entry) => !ruleListParts([entry]).names.some((name) => priorWhitespaceExternals.has(name)));
 	const whitespace = enrichWhitespace(upstreamExternals, ctx.extras, mergedRules);
