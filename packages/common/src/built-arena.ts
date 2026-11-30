@@ -10,6 +10,7 @@ import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
 import { addressOf, chunkOf, decodeListCell, decodeParsedCell, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
+import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, leafSitesOf, liveRecordAt, moveLeafSite, packSite, placeLeaf, type ArenaRecordRef } from './built-ref.ts';
 import { cacheOf, freedRecord, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, parsedLeaf, parsedPosition } from './record-view.ts';
 import { isParsedPosition, isRecordPosition, type LeafMaker, type RecordHandle, type RecordPosition } from './handle.ts';
@@ -320,7 +321,7 @@ export class Arena {
 	readonly #errors = new Map<number, readonly unknown[]>();
 	readonly #entries: (Map<string, BuiltText> | undefined)[] = [];
 	readonly #entryAt: (Map<number, BuiltText> | undefined)[] = [];
-	readonly #sourceTexts: (Map<number, string | null> | undefined)[] = [];
+	readonly #sourceTexts: (Map<number, SourceText> | undefined)[] = [];
 	readonly #unitSpan: ArenaRecords['unitSpan'];
 	readonly #writeLeafSites: WriteLeafSites;
 	readonly #parkedBy = new WeakMap<object, object>();
@@ -425,6 +426,12 @@ export class Arena {
 			this.#cells[chunk] = undefined;
 			this.#heads[chunk] = undefined;
 			this.#entryAt[chunk] = undefined;
+			for (const text of this.#sourceTexts[chunk]?.values() ?? []) {
+				text.live = false;
+				text.raw = null;
+				text.text = null;
+				text.table = null;
+			}
 			this.#sourceTexts[chunk] = undefined;
 			this.#deferredCount -= this.#deferred[chunk]?.size ?? 0;
 			this.#deferred[chunk] = undefined;
@@ -1630,29 +1637,47 @@ export class Arena {
 
 	/** The text `span` covers in the source the read's record at `node` was read from, `known` that source's entry when its caller already has it. */
 	readText(node: number, span: { readonly start: number; readonly end: number }, known?: number): string {
-		if (known !== undefined && (this.#parsedWords(chunkOf(node, this.format))?.length ?? 0) === 0) throw new Error(releasedRecord(node));
-		const source = known ?? this.sourceOf(node);
+		return this.spanText(this.sourceText(known ?? this.sourceOf(node), node), this.liveWords(node), node, span);
+	}
+
+	liveWords(node: number): ArrayLike<number> {
+		const words = this.#parsedWords(chunkOf(node, this.format));
+		if (words === undefined || words.length === 0) throw new Error(releasedRecord(node));
+		return words;
+	}
+
+	sourceText(source: number, node: number): SourceText {
 		const chunk = chunkOf(source, this.format);
+		const known = this.#sourceTexts[chunk]?.get(source);
+		if (known !== undefined) return known;
 		const bytes = this.#parsedBytes(chunk);
 		if (bytes === undefined || bytes.length === 0) throw new Error(releasedRecord(node));
-		const at = wordOf(source, this.format);
-		const text = at + this.format.sourceEntry.headBytes;
-		const len = byteWord(bytes, at);
+		const text: SourceText = { at: source, raw: undefined, text: undefined, table: undefined, length: 0, live: true };
+		(this.#sourceTexts[chunk] ??= new Map()).set(source, text);
+		return text;
+	}
+
+	spanText(source: SourceText, words: ArrayLike<number>, node: number, span: { readonly start: number; readonly end: number }): string {
+		if (!source.live || words.length === 0) throw new Error(releasedRecord(node));
+		const text = source.text ?? this.#wholeText(source, node);
 		const { start, end } = span;
-		const texts = (this.#sourceTexts[chunk] ??= new Map());
-		let whole = texts.get(source);
-		if (whole === undefined) {
-			const decoded = decoder.decode(bytes.subarray(text, text + len));
-			whole = decoded.length === len ? decoded : null;
-			texts.set(source, whole);
-		}
-		if (whole !== null) {
-			if (!(start <= end && end <= len)) throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
-			return whole.slice(start, end);
-		}
-		const boundary = (n: number): boolean => n === len || (bytes[text + n]! & 0xc0) !== 0x80;
-		if (!(start <= end && end <= len && boundary(start) && boundary(end))) throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
-		return decoder.decode(bytes.subarray(text + start, text + end));
+		if (!(start <= end && end <= source.length)) throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
+		const table = source.table!;
+		return table === null ? text.slice(start, end) : text.slice(indexAt(table, start), indexAt(table, end));
+	}
+
+	#wholeText(source: SourceText, node: number): string {
+		const bytes = this.#parsedBytes(chunkOf(source.at, this.format));
+		if (bytes === undefined || bytes.length === 0) throw new Error(releasedRecord(node));
+		const at = wordOf(source.at, this.format);
+		const start = at + this.format.sourceEntry.headBytes;
+		const length = byteWord(bytes, at);
+		const text = typeof source.raw === 'string' ? source.raw.toWellFormed() : decoder.decode(bytes.subarray(start, start + length));
+		source.raw = null;
+		source.length = length;
+		source.table = length === text.length ? null : byteIndexTable(text);
+		source.text = text;
+		return text;
 	}
 
 	/** The address of the source entry the read's record at `at` was read from. */
@@ -1678,6 +1703,7 @@ export class Arena {
 		const { root, errors, source: entry } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
 		this.#roots.set(root, entry);
+		(this.#sourceTexts[chunkOf(entry, this.format)] ??= new Map()).set(entry, { at: entry, raw: source, text: undefined, table: undefined, length: 0, live: true });
 		if (this.#commits.length > 0) this.#recordMinted(root, this.#chunk(root, 1));
 		const regions = Object.freeze(errors);
 		if (regions.length > 0) this.#errors.set(entry, regions);
@@ -1873,6 +1899,15 @@ export function recordEntryNode(entry: RecordEntry, table: object): object {
 function recordRefOf(entry: unknown): ArenaRecordRef | undefined {
 	const built = typeof entry === 'object' && entry !== null ? arenaRefOf(entry) : undefined;
 	return built?.at === undefined ? undefined : built;
+}
+
+export interface SourceText {
+	readonly at: number;
+	raw: string | null | undefined;
+	text: string | null | undefined;
+	table: ByteIndexTable | null | undefined;
+	length: number;
+	live: boolean;
 }
 
 interface KeptEntry {

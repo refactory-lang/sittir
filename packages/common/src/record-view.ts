@@ -6,7 +6,7 @@ import { arenaRefOf } from './built-ref.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { treeOf } from './tree-token.ts';
 import { treeArena, treeNativeSlots, treeSlotTable, treeStructureTable } from './engine-scope.ts';
-import { decodeBuiltCell, type Arena } from './built-arena.ts';
+import { decodeBuiltCell, type Arena, type SourceText } from './built-arena.ts';
 import { builderInputs, type BuilderInputs } from './builder-inputs.ts';
 import {
 	decodeListCell,
@@ -161,8 +161,16 @@ export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeH
 /** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which the arena answers each time it is asked, and its coordinate, which names it by its holder and site. */
 export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined): ReadOutput {
 	const at = site === undefined ? { $node: holder, $span: span, $type: parsedRow(arena.tree, holder).stamped } : { $node: holder, $site: site, $span: span, $type: kind };
-	let source: number | undefined;
-	const leaf = asReadOutput({ $type: kind, $text: () => arena.readText(holder, span, (source ??= arena.sourceOf(holder))), $_layout: { at: at as unknown as NodeCoordinate } });
+	let source: SourceText | undefined;
+	let words: ArrayLike<number> = [];
+	const text = (): string => {
+		if (source === undefined) {
+			words = arena.liveWords(holder);
+			source = arena.sourceText(arena.sourceOf(holder), holder);
+		}
+		return arena.spanText(source, words, holder, span);
+	};
+	const leaf = asReadOutput({ $type: kind, $text: text, $_layout: { at: at as unknown as NodeCoordinate } });
 	holdParsedTree(leaf, arena.token);
 	return leaf;
 }
