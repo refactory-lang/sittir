@@ -4,6 +4,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { canonicalRuleTree } from '../../compiler/canonical-rules.ts';
 import { grammarPackage, stableGrammars, upstreamGrammarEntry } from '../../grammars.ts';
+import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { enrich } from '../enrich.ts';
 import { isComplexBody } from '../rule-patterns.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
@@ -11,7 +12,7 @@ import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 beforeAll(() => installFakeDsl());
 afterAll(() => restoreFakeDsl());
 
-type Node = { type?: string; name?: string; value?: string; annotations?: { variantOf?: string; default?: true }; members?: Node[]; content?: Node };
+type Node = { type?: string; name?: string; value?: string; annotations?: { variant?: string; variantOf?: string; default?: true }; members?: Node[]; content?: Node };
 
 const sym = (name: string): Node => ({ type: 'SYMBOL', name });
 const str = (value: string): Node => ({ type: 'STRING', value });
@@ -68,6 +69,33 @@ describe('an optional reads alike in either form', () => {
 	});
 });
 
+describe('the layer reads an authored optional alike in the three forms', () => {
+	const symbolsOf = (rule: unknown) => nodes(rule as Node).filter((n) => n.type === 'SYMBOL').map((n) => [n.name, n.annotations?.variant]);
+
+	it.each([
+		['OPTIONAL', 'optional(choice($.a, $.b))', "'1/0/0': variant('a'), '1/0/1': variant('b')"],
+		['a choice of the content and a blank', 'choice(choice($.a, $.b), blank())', "'1/0/0': variant('a'), '1/0/1': variant('b')"],
+		['a choice of the arms and a blank', 'choice($.a, $.b, blank())', "'1/0': variant('a'), '1/1': variant('b'), '1/2': variant('bare')"],
+		['a choice of a blank and the arms', 'choice(blank(), $.a, $.b)', "'1/1': variant('a'), '1/2': variant('b'), '1/0': variant('bare')"]
+	])('hoists sibling variants, the absent form included, as %s', async (_, optional, variants) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `root: ($) => seq('(', ${optional}, ')'), a: () => 'a', b: () => 'b'` }, '', { bindings: `edits: { root: { ${variants} } }` });
+		expect(raw.layerDiagnostics ?? []).toEqual([]);
+		expect(Object.fromEntries(['root_a', 'root_b', 'root_bare'].map((name) => [name, symbolsOf(raw.rules[name]).map(([n]) => n)]))).toEqual({ root_a: ['a'], root_b: ['b'], root_bare: [] });
+	}, 60_000);
+
+	it.each([
+		['OPTIONAL', 'optional(choice(optional($.a), optional($.c)))'],
+		['a choice of the content and a blank', 'choice(choice(optional($.a), optional($.c)), blank())'],
+		['a choice of the arms and a blank', 'choice(optional($.a), optional($.c), blank())']
+	])('names each optional arm of an optional as its variant child as %s', async (_, optional) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `root: ($) => seq('(', ${optional}, ')'), a: () => 'a', c: () => 'c'` }, '', {});
+		expect(symbolsOf(raw.rules.root)).toEqual([
+			['a', 'a'],
+			['c', 'c']
+		]);
+	}, 60_000);
+});
+
 type Form = 0 | 1 | 2;
 
 function writtenAs(node: Node, form: Form): Node {
@@ -92,15 +120,16 @@ function optionalsOf(node: Node, out: Map<string, Node>): Map<string, Node> {
 	return out;
 }
 
-type Seat = 'a rule' | 'a hidden helper' | 'a repeat element';
+type Seat = 'a rule' | 'a hidden helper' | 'a repeat element' | 'an optional of two optionals';
 
-const SEATS: Readonly<Record<Seat, (optional: Node, i: number) => [string, Node][]>> = {
+const SEATS: Readonly<Record<Seat, (optional: Node, i: number, next: Node | undefined) => [string, Node][]>> = {
 	'a rule': (optional, i) => [[`seated_${i}`, optional]],
 	'a hidden helper': (optional, i) => [
 		[`_seated_${i}`, optional],
 		[`seated_host_${i}`, seq(str('('), sym(`_seated_${i}`), str(')'))]
 	],
-	'a repeat element': (optional, i) => [[`seated_${i}`, repeat(seq(str('!'), optional))]]
+	'a repeat element': (optional, i) => [[`seated_${i}`, repeat(seq(str('!'), optional))]],
+	'an optional of two optionals': (optional, i, next) => (next === undefined ? [] : [[`seated_${i}`, seq(str('('), choice(optional, next, blank), str(')'))]])
 };
 
 function upstreamGrammarOf(name: string): { rules: Record<string, Node> } {
@@ -112,7 +141,7 @@ function upstreamGrammarOf(name: string): { rules: Record<string, Node> } {
 function seated(grammar: { rules: Record<string, Node> }, seat: Seat | undefined): { rules: Record<string, Node> } {
 	if (seat === undefined) return grammar;
 	const optionals = [...Object.values(grammar.rules).reduce((out, rule) => optionalsOf(rule, out), new Map<string, Node>()).values()];
-	return { ...grammar, rules: { ...grammar.rules, ...Object.fromEntries(optionals.flatMap((optional, i) => SEATS[seat](optional, i))) } };
+	return { ...grammar, rules: { ...grammar.rules, ...Object.fromEntries(optionals.flatMap((optional, i) => SEATS[seat](optional, i, optionals[i + 1]))) } };
 }
 
 function canonicalEnrich(grammar: { rules: Record<string, Node> }, form: Form): Record<string, unknown> {

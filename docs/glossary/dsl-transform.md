@@ -531,11 +531,13 @@ A choice under `optional()` (arm paths `N/0/M`) has one more arm, the absent cas
 
 ### `packages/codegen/src/dsl/transform/transform.ts::hoistChoiceOf`
 
-The arms at a hoist position in the one shape both runtimes agree on. For
-`N/M` paths: a choice as is, or an optional as `[content, BLANK]`. For
-`N/0/M` paths: an optional whose content is a choice, as its members plus a
-trailing `BLANK` — the absent arm, whose index is returned so the plan can name
-it. The blank never reaches a hoisted body: a blank member of a sequence
+The arms at a hoist position, indexed as the path indexes them. For
+`N/M` paths: a choice as is, its members at their own indexes and its one
+blank member, if any, the absent arm (a choice with more than one blank does
+not hoist); or an `OPTIONAL` as `[content, BLANK]`, as tree-sitter writes it.
+For `N/K/M` paths, where member `K` is the optional's content
+(`optionalContentAt`): that content's arms plus a trailing `BLANK`, the absent
+arm. The absent arm's index is returned so the plan can name it. The blank never reaches a hoisted body: a blank member of a sequence
 contributes nothing, so its variant is the scaffolding alone. A plan whose
 blank (or empty-matching) arm would leave a variant matching the empty string
 bails, since tree-sitter rejects such a rule; so does one whose arm would
@@ -1743,7 +1745,7 @@ The choice of the token wrapper around each arm, under the precedence wrappers i
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::factorSharedOptional`
 
-Rewrites `choice(optional(x), optional(y), …, optional(n))` to `optional(choice(x, y, …, n))` wherever every member of a choice (two or more) is optional, bottom-up, so a choice nested in a choice is factored first. The two spellings match the same text; the factored one keeps the blank case in one place, so the token-form hoist splits the inner choice into disjoint arms plus one blank arm, instead of one arm per optional member that each also accepts the blank. A mixed choice is left alone. The result of a rewrite no longer matches (its members are the inner choice and a blank), so the rewrite is idempotent; an unchanged rule is returned as the same object. Enrich runs it on every rule, so the rewrite reaches both the parser and the IR, and the DSL builders stay faithful to what the grammar wrote.
+Rewrites `choice(optional(x), optional(y), …, optional(n))` to `optional(choice(x, y, …, n))` wherever every non-blank arm of a choice (two or more) is optional, bottom-up, so a choice nested in a choice is factored first. A blank arm beside them is ignored: `choice(optional(x), optional(y), blank())` factors as `choice(optional(x), optional(y))` does. The two spellings match the same text; the factored one keeps the blank case in one place, so the token-form hoist splits the inner choice into disjoint arms plus one blank arm, instead of one arm per optional member that each also accepts the blank. A mixed choice is left alone. The result of a rewrite no longer matches (its members are the inner choice and a blank), so the rewrite is idempotent; an unchanged rule is returned as the same object. Enrich runs it on every rule, so the rewrite reaches both the parser and the IR, and the DSL builders stay faithful to what the grammar wrote.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`
@@ -1802,6 +1804,10 @@ A copy of a rule with every `variantOf` annotation naming `owner` removed. A lif
 
 Refuses every patch on a `BLANK` site except one that puts something in its place: a replacement value (`literal`, or a full `field(name, content)`) or a `rule()` placeholder. A blank holds nothing for a field, a variant, an alias, a refine or a regex to read, and the canonical rules fold a blank arm away with its annotations (`compiler/canonical-rules.ts::canonicalChoiceRule`), so such a patch would name nothing. The refusal is an `ApplyPathSkip` naming the patch's form (`patchFormOf`): an index naming the blank arm of an optional is `edit-site-missing`, and a wildcard leaves the blank as it is and applies to the other arms. A refine never reaches a blank arm: it applies only at the rule itself, and any other path is `edit-entry-invalid`.
 
+### `packages/codegen/src/dsl/transform/transform.ts::optionalContentAt`
+
+The content of an optional when the path step addresses it: index 0 of an `OPTIONAL`, or the member at that index of a choice whose one non-blank arm it is (`rule-patterns.ts::optionalContentOf` returning a member). A choice with several non-blank arms has no single content member, so a step into one of its arms is not a step through an optional.
+
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 
 Rebuilds a precedence wrapper with its original precedence value and kind, then
@@ -1820,6 +1826,10 @@ Resolves a member index against a member count. A negative index counts from the
 ### `packages/codegen/src/dsl/transform/transform-path.ts::namedFieldCount`
 
 The number of occurrences of a named field in a rule. It walks the rule and counts each leaf that carries the field name; the rule is not changed.
+
+### `packages/codegen/src/dsl/transform/transform-path.ts::blankSiteSkip`
+
+The `ApplyPathSkip` for a patch form that would read a `BLANK` site, naming the form and its name where it has one. A blank holds nothing to field, annotate, alias or narrow, and only a replacement or `rule()` puts something in its place, so an index naming a blank arm is `edit-site-missing` and a wildcard leaves it. Raised by `transform.ts::refuseBlankSite` for the edits forms and by `verbs/narrow.ts::applyNarrowEntry` for a narrow.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::peelPrecs`
 

@@ -10,6 +10,7 @@ import {
 	memberIndex,
 	namedFieldCount,
 	ApplyPathSkip,
+	blankSiteSkip,
 	EVERY_ARM_KEY
 } from './transform-path.ts';
 import type { PathSegment } from './transform-path.ts';
@@ -230,7 +231,7 @@ function refuseBlankSite(patch: PatchValue, member: RuntimeRule): void {
 	if (member.type !== 'BLANK') return;
 	const { form, name } = patchFormOf(patch);
 	if (form === 'literal' || form === 'rule' || (isFieldLike(patch) && !isFieldPlaceholder(patch))) return;
-	throw new ApplyPathSkip(`transform: ${form}(${name === undefined ? '' : `'${name}'`}) names a BLANK, which holds nothing for it to read; only a replacement or rule() goes in its place`);
+	throw blankSiteSkip(form, name);
 }
 
 function patchFormOf(value: PatchValue): Pick<PatchSite, 'form' | 'name'> {
@@ -679,7 +680,7 @@ function hoistPositionOf(site: HoistSite, core: RuntimeRule): HoistPosition | un
 	const step = site.at[site.at.length - 1]!;
 	const parent = memberAt(core, prefix);
 	if (parent === undefined) return undefined;
-	if (prefix.length > 0 && step === 0 && optionalContentOf(parent) !== undefined) return { at: prefix, through: 'optional' };
+	if (prefix.length > 0 && optionalContentAt(parent, step) !== undefined) return { at: prefix, through: 'optional' };
 	const sequence = peelPrecs(parent).core;
 	return isSeqType(sequence.type) ? { at: [...prefix, memberIndex(step, membersOf(sequence).length)], through: 'choice' } : undefined;
 }
@@ -729,20 +730,27 @@ function hoistChoiceOf(rule: RuntimeRule | undefined, site: HoistPosition): Hois
 		return { choice: content, choiceMembers: [...membersOf(content)], absent: undefined, place: (arm) => reconstructWrapper(rule, arm) };
 	}
 	const place = (arm: RuntimeRule): RuntimeRule => arm;
+	const key = site.at.join('/');
 	const blank = { type: 'BLANK' } as unknown as RuntimeRule;
-	const content = optionalContentOf(rule);
-	if (content !== undefined) {
-		const members = site.through === 'optional' ? (isChoiceType(content.type) ? [...membersOf(content), blank] : null) : [content, blank];
-		if (members === null) return null;
-		return {
-			choice: { type: 'CHOICE', members } as unknown as RuntimeRule,
-			choiceMembers: members,
-			absent: { idx: members.length - 1, key: site.at.join('/') },
-			place
-		};
+	const synthesized = (members: RuntimeRule[]): HoistChoice => ({ choice: { type: 'CHOICE', members } as unknown as RuntimeRule, choiceMembers: members, absent: { idx: members.length - 1, key }, place });
+	if (site.through === 'optional') {
+		const content = optionalContentOf(rule);
+		return content !== undefined && isChoiceType(content.type) ? synthesized([...membersOf(content), blank]) : null;
 	}
-	if (site.through === 'optional' || !isChoiceType(rule.type)) return null;
-	return { choice: rule, choiceMembers: [...membersOf(rule)], absent: undefined, place };
+	if (rule.type === 'OPTIONAL') return synthesized([contentOf(rule), blank]);
+	if (!isChoiceType(rule.type)) return null;
+	const members = [...membersOf(rule)];
+	const blanks = members.flatMap((member, idx) => (isBlank(member) ? [idx] : []));
+	if (blanks.length > 1) return null;
+	return { choice: rule, choiceMembers: members, absent: blanks.length === 0 ? undefined : { idx: blanks[0]!, key }, place };
+}
+
+function optionalContentAt(rule: RuntimeRule, step: number): RuntimeRule | undefined {
+	const content = optionalContentOf(rule);
+	if (content === undefined) return undefined;
+	if (rule.type === 'OPTIONAL') return step === 0 ? content : undefined;
+	const members = membersOf(rule);
+	return members[memberIndex(step, members.length)] === content ? content : undefined;
 }
 
 function tryHoistSiblingVariants(

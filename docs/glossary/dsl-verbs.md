@@ -319,6 +319,7 @@ Applies one `narrow` entry at the member its path names in its kind's rule (`tra
 - Whether a hidden rule is the site's own is read from every rule's references (`rule-patterns.ts::countSymbols`), counted once for the entry, before it applies.
 - The site's positions are counted on each member before it narrows (`sitePositions`), expanding the kinds the admits restrict (`withinKinds`); the expression itself is `the site`.
 - A narrowing that leaves the member nothing is `narrow-invalid`. Each rule the site holds is then marked reached by the entry (`holdReached`).
+- A member that is a `BLANK` is not a site (`transform/transform-path.ts::blankSiteSkip`): an index naming one is `edit-site-missing`, and a wildcard leaves it.
 - A path that names no member is `edit-site-missing`: the path model reports one as `transform/transform-path.ts::ApplyPathSkip`. A field segment that names another field stays the path model's hard error, as it is for every entry.
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::withinKinds`
