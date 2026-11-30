@@ -39,16 +39,17 @@ export async function setup() {
 	if (!process.env.CI) {
 		try {
 			const t0 = Date.now();
-			execFileSync('pnpm', ['--filter', './packages/**', '-r', 'run', 'build'], {
+			execFileSync('pnpm', ['--filter', './packages/**', '-r', '--no-bail', 'run', 'build'], {
 				cwd: import.meta.dirname,
 				stdio: 'pipe'
 			});
-			console.log(`[vitest-setup] pnpm --filter ./packages/** -r run build (${Date.now() - t0}ms)`);
+			console.log(`[vitest-setup] pnpm --filter ./packages/** -r --no-bail run build (${Date.now() - t0}ms)`);
 		} catch {
-			// The dist artifacts are already present from the last successful build.
+			// `--no-bail` builds every package that can build, so one failing
+			// package leaves only its own dist (and its dependents') stale.
 			// Warn but continue — tests resolve via tsconfig paths (tsx runtime),
 			// not from dist.
-			console.warn('[vitest-setup] pnpm -r run build failed — continuing with cached dist');
+			console.warn('[vitest-setup] pnpm -r run build failed for at least one package — the others are built; continuing with cached dist for the failed ones');
 		}
 	} else {
 		console.log('[vitest-setup] CI detected — skipping redundant pnpm -r run build (workflow already built)');
