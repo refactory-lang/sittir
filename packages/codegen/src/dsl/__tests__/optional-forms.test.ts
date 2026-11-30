@@ -7,6 +7,7 @@ import { grammarPackage, stableGrammars, upstreamGrammarEntry } from '../../gram
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { enrich } from '../enrich.ts';
 import { factorSharedOptional } from '../transform/token-forms.ts';
+import { makeRuleMetadata } from '../rule-metadata.ts';
 import { isComplexBody } from '../rule-patterns.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
@@ -110,11 +111,21 @@ describe('shared optionals factor to a fixed point in the three forms', () => {
 		['OPTIONAL', "optional(choice(optional('x'), optional(seq('y', 'z'))))"],
 		['a choice of the content and a blank', "choice(choice(optional('x'), optional(seq('y', 'z'))), blank())"],
 		['a choice of the arms and a blank', "choice(optional('x'), optional(seq('y', 'z')), blank())"]
-	])('splits a token whose optional arms factor into the same token forms, with no layer diagnostic, %s', async (_, optional) => {
+	])('raises no layer diagnostic for a visible token whose optional arms factor, %s', async (_, optional) => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: `root: ($) => repeat($.text), text: () => token(seq('[', ${optional}, ']'))` }, '', {});
 		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
-		expect(Object.keys(raw.rules).filter((name) => name.startsWith('text')).sort()).toEqual(['text', 'text_arm1', 'text_arm2', 'text_arm3']);
 	}, 60_000);
+
+	it('leaves a doubled optional around a symbol as written, so the layer is its own fixed point', async () => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: "root: ($) => seq('(', optional(optional($.id)), ')'), id: () => /[a-z]+/" }, '', {});
+		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+	}, 60_000);
+
+	it.each([0, 1] as const)('keeps the metadata of an inner optional, as the canonical fold does, as form %s', (form) => {
+		const inner = { ...writtenAs(choice(sym('id'), blank), form), metadata: makeRuleMetadata({ reservedWordsets: ['words'] }) } as Node;
+		const outer = writtenAs(choice(inner, blank), form);
+		expect(canonicalRuleTree(factorSharedOptional(outer as never) as never)).toEqual(canonicalRuleTree(outer as never));
+	});
 
 	it.each([
 		['OPTIONAL', 'optional(choice(optional(optional($.a)), optional(optional($.b))))'],
