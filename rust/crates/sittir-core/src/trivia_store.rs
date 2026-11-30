@@ -544,12 +544,6 @@ impl<T> TriviaStore<T> {
         self.built.read().unwrap_or_else(PoisonError::into_inner)
     }
 
-    /// Whether this store and `other` hold the same engine's built arena.
-    #[cfg(all(feature = "arena", feature = "napi-bindings"))]
-    pub(crate) fn shares_arena(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.built, &other.built)
-    }
-
     /// Marks the engine's built arena as one whose builder chunks JavaScript
     /// opens (`ArenaChunks::open_builder_chunks_in_javascript`), as the
     /// addon does for each engine it constructs.

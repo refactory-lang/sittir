@@ -2129,7 +2129,7 @@ where
         let store = held
             .downcast_ref::<crate::trivia_store::TriviaStore<G::Trivia>>()
             .ok_or(RenderError::Record(crate::arena::ArenaError::Unwritable("a trivia entry's store is another grammar's")))?;
-        if !store.shares_arena(self.store) {
+        if store != self.store {
             return Err(RenderError::Record(crate::arena::ArenaError::Unwritable("a trivia entry's store is another engine's")));
         }
         let arena = self.built.readable().map_err(RenderError::Record)?;
