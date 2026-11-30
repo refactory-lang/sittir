@@ -1191,9 +1191,10 @@ export class Arena {
 		this.#setRow(holder, siteKey(word, item, side, this.format)!, this.#keptEntries(entries).map((entry) => entry.cell));
 	}
 
-	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, held once more, and a kind with text as a leaf entry, which holds its string chunk once more. Refuses any other entry, and a node named by no record a read left, before any is written. */
+	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, held once more, and a kind with text as a leaf entry, which holds its string chunk once more. Refuses any other entry, a node named by no record a read left, and a record already released, before it takes any count. */
 	#keptEntries(entries: readonly WireNode[], take: (at: number) => void = (at) => this.adopt(at)): KeptEntry[] {
 		const forms = entries.map((entry) => keptForm(entry, this));
+		for (const form of forms) if (form.form === 'record') this.refuseReleased(form.at);
 		const kept = forms.map((form): KeptEntry => {
 			if (form.form === 'layout') return { cell: unitCell(form.kind, this.format), layout: form.kind, counted: false };
 			if (form.form === 'record') return { cell: builtCell(form.at), counted: true };
@@ -1947,7 +1948,7 @@ function setRowAt(rows: EditableRows, slot: TriviaSideName | number, cell: numbe
 	else rows.sites.splice(at === -1 ? rows.sites.length : at, 0, [slot, cell]);
 }
 
-export function sideEntryOf(entry: object, arena: Arena | undefined, holder: EngineIdentity | undefined): RecordEntry | NodeCoordinate | undefined {
+export function sideEntryOf(entry: object, arena: Arena | undefined, holder: EngineIdentity | undefined): RecordEntry | ParsedName | NodeCoordinate | undefined {
 	refuseForeignEntry(entry, holder);
 	if (arena === undefined && isArenaNode(entry)) throw new Error(NO_RECORDS);
 	const built = recordRefOf(entry);
@@ -1958,10 +1959,10 @@ export function sideEntryOf(entry: object, arena: Arena | undefined, holder: Eng
 	return { $type: (entry as { readonly $type: number }).$type, $record: built.at };
 }
 
-function unreadRecordOf(entry: object, arena: Arena | undefined): RecordEntry | undefined {
-	const at = coordinateOf(entry) as { readonly $node?: number; readonly $site?: CellSite } | undefined;
+function unreadRecordOf(entry: object, arena: Arena | undefined): ParsedName | undefined {
+	const at = coordinateOf(entry) as { readonly $node?: number; readonly $site?: CellSite; readonly $span: ByteSpan } | undefined;
 	if (arena === undefined || at?.$node === undefined || at.$site !== undefined || treeOf(entry)?.arena !== arena) return undefined;
-	return { $type: (entry as { readonly $type: number }).$type, $record: at.$node };
+	return { $node: at.$node, $span: at.$span, $type: (entry as { readonly $type: number }).$type };
 }
 
 export function refuseForeignEntry(entry: object, holder: EngineIdentity | undefined): void {
