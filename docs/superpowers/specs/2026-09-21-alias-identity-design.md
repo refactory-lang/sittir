@@ -443,7 +443,10 @@ shape under the display's kind id. It has no `content` member, slot, wire
 key, record word or builder parameter. Its storage is a model fact link
 resolves once (a display → storage table) and the emitters consume at
 codegen. An alias envelope has exactly one storage: one with several is a
-compile-time diagnostic, so the table maps each display to one kind.
+compile-time diagnostic, so the table maps each display to one kind. A
+bindings fold is the one display over several storages: they render one
+template, and the fold is one kind with one builder (portable generated
+builders spec, "A fold is one kind with one builder").
 
 **Identity (A.2's paragraph kept).** `$type` is the display's type id, as
 the native read already stamps it. The storage keeps its identity inside:
