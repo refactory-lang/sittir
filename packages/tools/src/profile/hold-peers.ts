@@ -158,8 +158,10 @@ export function claim(
 	const fresh = peerWork(scope, self, name).filter(unmarked);
 	const byPid = index(table);
 	const scopeGroups = new Set(scope.map((row) => row.group));
+	const inScope = new Set(scope.map((row) => row.pid));
 	const eligible = (row: ProcessRow) =>
-		(self === undefined || ![...ancestors(byPid, row)].some((up) => up.pid === self)) && (root === undefined || scopeGroups.has(row.group));
+		(self === undefined || ![...ancestors(byPid, row)].some((up) => up.pid === self)) &&
+		(root === undefined || inScope.has(row.pid) || (row.ppid === LAUNCHD && scopeGroups.has(row.group)));
 	const adopted = table.filter((row) => shared.has(row.pid) && unmarked(row) && !fresh.includes(row) && eligible(row));
 	const taken = [...fresh.filter((row) => !row.background || inherited.has(row.pid) || shared.has(row.pid)), ...adopted];
 	const passed = fresh.filter((row) => !taken.includes(row));

@@ -274,6 +274,19 @@ it('adopts a process another hold demoted only when this hold could have taken i
 	expect(pids(claim(rows, 30, undefined, none, undefined, shared).taken)).toEqual([11, 21, 22]);
 });
 
+it('does not adopt a live process that only shares a process group with the scope', () => {
+	const rows = parseProcessTable(
+		[
+			'   40     1    40   31 Mon Nov  9 09:00:00 2026 claude',
+			'   41    40    41   31 Mon Nov  9 09:00:01 2026 node',
+			'   42    40    41    4 Mon Nov  9 09:00:02 2026 node',
+			'   43    41    41    4 Mon Nov  9 09:00:03 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	expect(pids(claim(rows, undefined, 41, none, undefined, new Set([42, 43])).taken)).toEqual([43]);
+});
+
 it('gives back, of what a hold took, only what no other hold still holds', () => {
 	const processes = new Map([
 		[11, true],
