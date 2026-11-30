@@ -6,6 +6,7 @@ import { aliasPatternLeaf, classifyFactoryEmission, isAffixedLeaf, referencedKin
 import { interiorOf, type NodeInterior } from './interior.ts';
 import { leafReDeclaration } from './factories.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
+import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
 
 type LeafGuard = NonNullable<ReturnType<typeof leafReDeclaration>>;
 type AliasLeaf = NonNullable<ReturnType<typeof aliasPatternLeaf>>;
@@ -26,11 +27,12 @@ export interface BuiltFromTextCtx {
 	readonly nodeMap: NodeMap;
 	readonly kindEntries: readonly KindEnumEntry[];
 	readonly referenced: ReadonlySet<string>;
+	readonly layout: ReadonlySet<string>;
 }
 
 function builtFromTextOf(kind: string, node: AssembledNode, ctx: BuiltFromTextCtx): BuiltFromText | TextlessLeaf | undefined {
 	const { nodeMap, kindEntries, referenced } = ctx;
-	if (classifyFactoryEmission(kind, node, { nodeMap, kindEntries }) !== 'emit' || isDelimiterToken(node)) return undefined;
+	if (ctx.layout.has(kind) || classifyFactoryEmission(kind, node, { nodeMap, kindEntries }) !== 'emit' || isDelimiterToken(node)) return undefined;
 	if (isBuilderTextLeaf(node)) return { form: 'fixed', kind, node };
 	if (isAffixedLeaf(node)) return { form: 'affixed', kind, node };
 	const interior = interiorOf(node);
@@ -53,7 +55,7 @@ function builtFromTextOf(kind: string, node: AssembledNode, ctx: BuiltFromTextCt
 }
 
 function classifiedLeaves(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): (BuiltFromText | TextlessLeaf)[] {
-	const ctx = { nodeMap, kindEntries, referenced: referencedKinds(nodeMap) };
+	const ctx = { nodeMap, kindEntries, referenced: referencedKinds(nodeMap), layout: layoutTokenKindsOf(nodeMap) };
 	return [...nodeMap.nodes].flatMap(([kind, node]) => builtFromTextOf(kind, node, ctx) ?? []);
 }
 

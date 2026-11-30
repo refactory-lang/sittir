@@ -6,6 +6,7 @@ import type {
 	LooseValue,
 	NodeNs,
 	KeywordNs,
+	LayoutNs,
 	LeafNs,
 	Terminal,
 	NonEmptyArray,
@@ -71,14 +72,6 @@ export type LeafStringMap = {
 	[TSKindId.TypeParameterConstraintUnmanaged]: 'unmanaged';
 	[TSKindId.DeclarationListBodyWithoutBody]: ';';
 	[TSKindId.OptionalSemi]: ';';
-	[TSKindId.Tight]: '';
-	[TSKindId.Space]: ' ';
-	[TSKindId.Tab]: '\t';
-	[TSKindId.Newline]: '\n';
-	[TSKindId.Blankline]: '\n\n';
-	[TSKindId.DoubleBlankline]: '\n\n\n';
-	[TSKindId.Indent]: '﷐\n';
-	[TSKindId.Dedent]: '﷑\n';
 	[TSKindId.ExternKeyword]: 'extern';
 	[TSKindId.AliasKeyword]: 'alias';
 	[TSKindId.Semi]: ';';
@@ -25419,14 +25412,14 @@ export interface DeclarationListBodyWithoutBodyNs extends KeywordNs<
 	TSKindId.DeclarationListBodyWithoutBody
 > {}
 export interface OptionalSemiNs extends KeywordNs<TSKindId.OptionalSemi, ';', TSKindId.OptionalSemi> {}
-export interface TightNs extends KeywordNs<TSKindId.Tight, '', TSKindId.Tight> {}
-export interface SpaceNs extends KeywordNs<TSKindId.Space, ' ', TSKindId.Space> {}
-export interface TabNs extends KeywordNs<TSKindId.Tab, '\t', TSKindId.Tab> {}
-export interface NewlineNs extends KeywordNs<TSKindId.Newline, '\n', TSKindId.Newline> {}
-export interface BlanklineNs extends KeywordNs<TSKindId.Blankline, '\n\n', TSKindId.Blankline> {}
-export interface DoubleBlanklineNs extends KeywordNs<TSKindId.DoubleBlankline, '\n\n\n', TSKindId.DoubleBlankline> {}
-export interface IndentNs extends KeywordNs<TSKindId.Indent, '﷐\n', TSKindId.Indent> {}
-export interface DedentNs extends KeywordNs<TSKindId.Dedent, '﷑\n', TSKindId.Dedent> {}
+export interface TightNs extends LayoutNs<TSKindId.Tight, TSKindId.Tight> {}
+export interface SpaceNs extends LayoutNs<TSKindId.Space, TSKindId.Space> {}
+export interface TabNs extends LayoutNs<TSKindId.Tab, TSKindId.Tab> {}
+export interface NewlineNs extends LayoutNs<TSKindId.Newline, TSKindId.Newline> {}
+export interface BlanklineNs extends LayoutNs<TSKindId.Blankline, TSKindId.Blankline> {}
+export interface DoubleBlanklineNs extends LayoutNs<TSKindId.DoubleBlankline, TSKindId.DoubleBlankline> {}
+export interface IndentNs extends LayoutNs<TSKindId.Indent, TSKindId.Indent> {}
+export interface DedentNs extends LayoutNs<TSKindId.Dedent, TSKindId.Dedent> {}
 export interface ThisKeywordNs extends KeywordNs<TSKindId.ThisKeyword, 'this', TSKindId.ThisKeyword> {}
 export interface BaseKeywordNs extends KeywordNs<TSKindId.BaseKeyword, 'base', TSKindId.BaseKeyword> {}
 export interface AttributeTargetSpecifierNs extends LeafNs<
@@ -29296,7 +29289,7 @@ export namespace FinallyClause {
 	}
 	export type Loose = LooseFor<TSKindId.FinallyClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FinallyClause>;
-	export type BuildArgs = [value: Admit<T.Block>] | T.Block.BuildArgs;
+	export type BuildArgs = [value?: Admit<T.Block>] | T.Block.BuildArgs;
 	export type LooseArgs = [value?: T.FinallyClause.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.FinallyClause;
 }
@@ -29320,7 +29313,7 @@ export namespace UnsafeStatement {
 	}
 	export type Loose = LooseFor<TSKindId.UnsafeStatement>;
 	export type LooseConfig = LooseConfigFor<TSKindId.UnsafeStatement>;
-	export type BuildArgs = [value: Admit<T.Block>] | T.Block.BuildArgs;
+	export type BuildArgs = [value?: Admit<T.Block>] | T.Block.BuildArgs;
 	export type LooseArgs = [value?: T.UnsafeStatement.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.UnsafeStatement;
 }
@@ -31333,7 +31326,7 @@ export namespace ImplicitStackallocExpression {
 	}
 	export type Loose = LooseFor<TSKindId.ImplicitStackallocExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImplicitStackallocExpression>;
-	export type BuildArgs = [value: Admit<T.InitializerExpression>] | T.InitializerExpression.BuildArgs;
+	export type BuildArgs = [value?: Admit<T.InitializerExpression>] | T.InitializerExpression.BuildArgs;
 	export type LooseArgs = [value?: T.ImplicitStackallocExpression.Loose] | T.InitializerExpression.LooseArgs;
 	export type Kind = TSKindId.ImplicitStackallocExpression;
 }
@@ -34229,7 +34222,7 @@ export namespace DeclarationListBodyWithBody {
 	}
 	export type Loose = LooseFor<TSKindId.DeclarationListBodyWithBody>;
 	export type LooseConfig = LooseConfigFor<TSKindId.DeclarationListBodyWithBody>;
-	export type BuildArgs = [value: Admit<T.DeclarationList>] | T.DeclarationList.BuildArgs;
+	export type BuildArgs = [value?: Admit<T.DeclarationList>] | T.DeclarationList.BuildArgs;
 	export type LooseArgs = [value?: T.DeclarationListBodyWithBody.Loose] | T.DeclarationList.LooseArgs;
 	export type Kind = TSKindId.DeclarationListBodyWithBody;
 }

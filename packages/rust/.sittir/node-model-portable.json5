@@ -10012,7 +10012,7 @@
         }
       ]
     },
-    "function_type": {
+    "function_type_fn_form": {
       "vocab": "type.function",
       "read": [
         {
@@ -10030,7 +10030,7 @@
           "slot": "for_lifetimes",
           "path": [
             {
-              "owner": "function_type",
+              "owner": "function_type_fn_form",
               "slot": "for_lifetimes"
             }
           ]
@@ -10041,7 +10041,7 @@
           "slot": "return_type",
           "path": [
             {
-              "owner": "function_type",
+              "owner": "function_type_fn_form",
               "slot": "return_type"
             }
           ]
@@ -10068,7 +10068,7 @@
           "multiple": true,
           "path": [
             {
-              "owner": "function_type",
+              "owner": "function_type_fn_form",
               "slot": "parameters"
             },
             {
@@ -10115,7 +10115,7 @@
           "multiple": true,
           "path": [
             {
-              "owner": "function_type",
+              "owner": "function_type_fn_form",
               "slot": "parameters"
             },
             {
@@ -10137,31 +10137,6 @@
           ]
         },
         {
-          "name": "trait",
-          "route": "nested",
-          "via": [
-            {
-              "field": null,
-              "kind": "function_type_trait_form",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "function_type_trait_form",
-          "slot": "trait",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "function_type",
-              "slot": "content"
-            },
-            {
-              "owner": "function_type_trait_form",
-              "slot": "trait"
-            }
-          ]
-        },
-        {
           "name": "unsafe",
           "route": "presence",
           "via": [
@@ -10170,20 +10145,10 @@
               "kind": "function_modifiers",
               "after": null,
               "anchor": null
-            },
-            {
-              "field": null,
-              "kind": "function_type_fn_form",
-              "after": null,
-              "anchor": null
             }
           ],
           "token": "unsafe",
           "path": [
-            {
-              "owner": "function_type",
-              "slot": "content"
-            },
             {
               "owner": "function_type_fn_form",
               "slot": "function_modifiers"
@@ -10204,22 +10169,12 @@
               "kind": "function_modifiers",
               "after": null,
               "anchor": null
-            },
-            {
-              "field": null,
-              "kind": "function_type_fn_form",
-              "after": null,
-              "anchor": null
             }
           ],
           "parent": "function_modifiers",
           "slot": "modifier",
           "multiple": false,
           "path": [
-            {
-              "owner": "function_type",
-              "slot": "content"
-            },
             {
               "owner": "function_type_fn_form",
               "slot": "function_modifiers"
@@ -10232,15 +10187,142 @@
         }
       ]
     },
-    "function_type_fn_form": {
-      "container": {
-        "slot": "function_modifiers",
-        "kinds": [
-          "function_modifiers"
-        ],
-        "terminals": [],
-        "list": false
-      }
+    "function_type_trait_form": {
+      "vocab": "type.function",
+      "read": [
+        {
+          "vocab": "type.function",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "forLifetimes",
+          "route": "slot",
+          "slot": "for_lifetimes",
+          "path": [
+            {
+              "owner": "function_type_trait_form",
+              "slot": "for_lifetimes"
+            }
+          ]
+        },
+        {
+          "name": "trait",
+          "route": "slot",
+          "slot": "trait",
+          "path": [
+            {
+              "owner": "function_type_trait_form",
+              "slot": "trait"
+            }
+          ]
+        },
+        {
+          "name": "returnType",
+          "route": "slot",
+          "slot": "return_type",
+          "path": [
+            {
+              "owner": "function_type_trait_form",
+              "slot": "return_type"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "function_type_trait_form",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": "elements",
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters_elements_receiver_group",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters_elements_receiver",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "function_type_trait_form",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements_receiver",
+              "slot": "parameters_elements_receiver_group"
+            },
+            {
+              "owner": "parameters_elements_receiver_group",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item"
+            }
+          ]
+        }
+      ]
     },
     "gen_block": {
       "vocab": "statement.block.generator",
@@ -23475,7 +23557,7 @@
       {
         "depth": 2,
         "paths": 85,
-        "kinds": 119,
+        "kinds": 120,
         "refinements": 5
       },
       {

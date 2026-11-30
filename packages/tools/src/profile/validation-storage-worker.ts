@@ -74,7 +74,7 @@ export async function sampleValidationStorage(options: ValidationStorageOptions)
 		buckets.push(first!);
 	}
 	await collectGarbage();
-	const built = engine.diagnostics.builtMemory?.();
+	const built = engine.diagnostics.arenaMemory?.();
 	const memory = {
 		baseline,
 		after: process.memoryUsage(),

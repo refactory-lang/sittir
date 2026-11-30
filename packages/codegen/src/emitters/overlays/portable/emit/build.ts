@@ -6,6 +6,7 @@ import type {
 	PortableBuildTable,
 	PortableContainer,
 	PortableSlotRoute,
+	PortableSlotStep,
 	PortablePickTest,
 	PortableSeat,
 	PortableSpelledFact
@@ -165,6 +166,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 	};
 	const unbuilt = (owner: string, value: Expression) => ret(call(id(uses('unbuilt')), str(owner), value));
+	const untexted = (owner: string, value: Expression) => ret(call(id(uses('untexted')), str(owner), value));
 	const unbuiltHelper = constant(
 		'unbuilt',
 		arrow('owner', 'string', block(raise(binary(binary(binary(id('owner'), '+', str(': ')), '+', paren(binary(dot(id('value'), '$path'), '??', id('owner')))), '+', str(' is not generated')))), 'never', [['value', shaped('$path', 'string', true)]])
@@ -604,23 +606,6 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	let armFunctions = new Map<string, Statement>();
 	let grew = false;
 
-	const wrappedText = (owner: string, holder: PortableBuildArm, exact: PortableEmitSlot, slot: PortableSlotRoute, skip: number, value: Expression, every: readonly PortableSeat[]): Statement[] => {
-		const takesText = (path: string, name: string): boolean => {
-			const set = input.slots[path]?.[name];
-			return set !== undefined && (set.string || set.texts.length > 0 || set.paths.some(textTyped));
-		};
-		const wrappers = exact.paths.flatMap((path) => {
-			const fitting = viewed.has(path) ? fittingOf(path, slot.seats) : [];
-			if (fitting.length !== 1) return [];
-			const required = fitting[0]!.arm.slots.filter((route) => input.slots[path]?.[route.name]?.optional !== true || (!isListed(route) && route.steps[0]?.optional !== true));
-			return required.length === 1 && takesText(path, required[0]!.name) ? [[path, required[0]!] as const] : [];
-		});
-		const outermost = wrappers.filter(([path]) => !wrappers.some(([other]) => path.startsWith(`${other}.`)));
-		if (outermost.length !== 1) return [ret(call(id(uses('untexted')), str(`${owner}.${slot.name}`), value))];
-		const [path, route] = outermost[0]!;
-		return caseOf(owner, holder, path, slot, skip, obj([[route.name, isListed(route) ? t.array(value) : value]]), every, obj([['$path', str(path)]]));
-	};
-
 	const textSeatsOf = (slot: PortableSlotRoute, skip: number): readonly PortableSeat[] => slot.seats.filter((seat) => fillsWithout(seat, skip));
 	const tokensOf = (seats: readonly PortableSeat[]): readonly (readonly [string, number])[] => [...new Map(seats.flatMap((seat) => Object.entries(seat.tokens ?? {}))).entries()];
 	const placesText = (seats: readonly PortableSeat[], texted: boolean): boolean => texted || tokensOf(seats).length > 0 || seats.some((seat) => seat.leaf !== undefined || seat.text === true);
@@ -651,11 +636,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 							value: paren(value),
 							body: t.switchBody(
 								...spelledTexts.map((text, i) => t.switchCase({ value: str(text), bodies: i === spelledTexts.length - 1 ? [ret(place(textSeat))] : [] })),
-								t.switchDefault({ bodies: [ret(call(id(uses('untexted')), str(`${owner}.${slot.name}`), value))] })
+								t.switchDefault({ bodies: [untexted(`${owner}.${slot.name}`, value)] })
 							)
 						})
 			);
-		if (placed.length === 0 && (texted || tokens.length > 0)) placed.push(...wrappedText(owner, holder, exact, slot, skip, value, every));
+		if (placed.length === 0 && (texted || tokens.length > 0)) placed.push(untexted(`${owner}.${slot.name}`, value));
 		if (tokens.length === 0) return placed;
 		return [
 			t.switchStatement({
@@ -885,7 +870,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const statements: Statement[] = [];
 		if (takesHoles(slot) && (slot.multiple || skip > 0)) statements.push(when(binary(value, '===', 'null'), ret('null')));
 		const text = stringBranch(owner, arm, at.exact, slot, skip, value, every, at.texted);
-		if (text !== undefined) statements.push(when(typeIs(value, 'string'), block(...text)));
+		statements.push(when(typeIs(value, 'string'), block(...(text ?? [untexted(`${owner}.${slot.name}`, value)]))));
 		statements.push(...scalarBranches(owner, slot, skip, value, at.exact.scalars));
 		statements.push(when(call(id(uses('isNode')), value), block(...placedByKind(owner, slot, skip, value))));
 		const refused = () => unbuilt(`${owner}.${slot.name}`, value);
@@ -1015,8 +1000,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		};
 	};
 
+	const plainStep = (step: PortableSlotStep): boolean => step.mounted === undefined && step.flatten !== true && step.seated === undefined;
+
 	const plainRoute = (route: PortableSlotRoute): void => {
-		for (const step of route.steps) if (step.mounted !== undefined || step.flatten === true || step.seated !== undefined) fail(`${route.name}'s step at ${step.key} is not a plain slot`);
+		for (const step of route.steps) if (!plainStep(step)) fail(`${route.name}'s step at ${step.key} is not a plain slot`);
 		const last = route.steps.at(-1)!;
 		if (last.many === true) fail(`${route.name}'s step at ${last.key} is not a plain slot`);
 	};
@@ -1223,15 +1210,18 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if ((preset.builder !== undefined && leaf === undefined) || preset.among !== undefined || (preset.kind === undefined && preset.text === undefined))
 				return fail(`a preset at ${where} that is not one keyword or text`);
 			const value = leaf !== undefined ? call(builderRef(leaf), str(preset.text!)) : preset.kind === undefined ? str(preset.text!) : preset.presence === true ? t.true : num(preset.kind);
-			if (preset.steps.length === 1) {
-				entries.push([preset.steps[0]!.key, value]);
+			const steps = preset.steps.filter((step) => step.flatten !== true);
+			if (steps.length === 1) {
+				entries.push([steps[0]!.key, value]);
 				continue;
 			}
-			if (leaf === undefined || preset.steps.slice(0, -1).some((step) => step.builder === undefined)) return fail(`a preset at ${where} below a holder with no builder`);
-			const within = preset.steps.slice(0, -1).map((step, i): PortableContainer => ({ builder: step.builder!, key: preset.steps[i + 1]!.key, ...(preset.steps[i + 1]!.optional === true ? { optional: true } : {}) }));
+			if (leaf === undefined || steps.slice(0, -1).some((step) => step.builder === undefined)) return fail(`a preset at ${where} below a holder with no builder`);
+			if (steps.some((step) => step.many === true)) return fail(`a preset at ${where} is one item of a list`);
+			if (!steps.every(plainStep)) return fail(`a preset at ${where} passes a step that is not a plain slot`);
+			const within = steps.slice(0, -1).map((step, i): PortableContainer => ({ builder: step.builder!, key: steps[i + 1]!.key, ...(steps[i + 1]!.optional === true ? { optional: true } : {}) }));
 			const inner = within.at(-1)!;
 			const listed = shapeOf(inner.builder!) === 'spread' || shapeOf(inner.builder!) === 'elements';
-			entries.push([preset.steps[0]!.key, listed ? wrapOne(within.slice(0, -1), call(builderRef(inner.builder!), value)) : wrapOne(within, value)]);
+			entries.push([steps[0]!.key, listed ? wrapOne(within.slice(0, -1), call(builderRef(inner.builder!), value)) : wrapOne(within, value)]);
 		}
 		const delimiters: (readonly [flag: string, bits: number])[] = [];
 		for (const [flag, step] of Object.entries(arm.flags)) {

@@ -1,5 +1,5 @@
 {
-	"grammarHash": "aea2646d6bc02485e4e821f811290814be4d8f144119b2cfddb94599e1993a3d",
+	"grammarHash": "8287cdfc764473c2d3c9e37a3f4841fd1c72559f9b043be648991ff2bbbcf62d",
 	"resolutions": [
 		{"resolution":{"kind":"AddConflict","symbols":["_array_base_type","stackalloc_expression"]},"step":"upstream-declared","sourceChains":[["_array_base_type"],["stackalloc_expression"]],"conflict":{"symbolSequence":["'stackalloc'","array_type"],"lookahead":"'['","interpretations":["_array_base_type","stackalloc_expression"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_constructor_declaration_initializer","_simple_name"]},"step":"upstream-declared","sourceChains":[["_constructor_declaration_initializer"],["_simple_name"]],"conflict":{"symbolSequence":["_class_declaration_initializer","'{'","identifier"],"lookahead":"'('","interpretations":["_constructor_declaration_initializer","_constructor_declaration_initializer","_simple_name"]}},
@@ -9,7 +9,6 @@
 		{"resolution":{"kind":"AddConflict","symbols":["_parenthesized_pattern_with_designation","parenthesized_pattern"]},"step":"upstream-declared","sourceChains":[["_parenthesized_pattern_with_designation"],["parenthesized_pattern"]],"conflict":{"symbolSequence":["expression","'is'","'('","pattern","')'"],"lookahead":"'('","interpretations":["_parenthesized_pattern_with_designation","parenthesized_pattern"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_reserved_identifier","type_parameter_constraint_notnull"]},"step":"upstream-declared","sourceChains":[["_reserved_identifier"],["type_parameter_constraint_notnull","type_parameter_constraint"]],"conflict":{"symbolSequence":["_delegate_declaration_initializer","'where'","identifier","':'","'notnull'"],"lookahead":"';'","interpretations":["_reserved_identifier","type_parameter_constraint_notnull"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_reserved_identifier","type_parameter_constraint_unmanaged"]},"step":"upstream-declared","sourceChains":[["_reserved_identifier"],["type_parameter_constraint_unmanaged","type_parameter_constraint"]],"conflict":{"symbolSequence":["_delegate_declaration_initializer","'where'","identifier","':'","'unmanaged'"],"lookahead":"';'","interpretations":["_reserved_identifier","type_parameter_constraint_unmanaged"]}},
-		{"resolution":{"kind":"AddConflict","symbols":["_simple_name","anonymous_object_member_declarator_arm"]},"step":"default","sourceChains":[["_simple_name"],["anonymous_object_member_declarator_arm","_anonymous_object_member_declarator"]],"conflict":{"symbolSequence":["'new'","'{'","identifier"],"lookahead":"'='","interpretations":["_simple_name","anonymous_object_member_declarator_arm"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_simple_name","generic_name"]},"step":"upstream-declared","sourceChains":[["_simple_name"],["generic_name"]],"conflict":{"symbolSequence":["identifier"],"lookahead":"'<'","interpretations":["_simple_name","generic_name"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_simple_name","subpattern_arm"]},"step":"upstream-declared","sourceChains":[["_simple_name"],["subpattern_arm","subpattern"]],"conflict":{"symbolSequence":["expression","'is'","'{'","identifier"],"lookahead":"':'","interpretations":["_simple_name","subpattern_arm"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_simple_name","tuple_pattern_element_name"]},"step":"default","sourceChains":[["_simple_name"],["tuple_pattern_element_name","_tuple_pattern_element"]],"conflict":{"symbolSequence":["type","'('","'('","identifier"],"lookahead":"','","interpretations":["_simple_name","tuple_pattern_element_name"]}},
@@ -56,7 +55,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["using_variable_declarator","tuple_element"]},"step":"upstream-declared","sourceChains":[["using_variable_declarator"],["tuple_element"]],"conflict":{"symbolSequence":["'using'","'('","type","identifier"],"lookahead":"','","interpretations":["using_variable_declarator","tuple_element"]}}
 	],
 	"bound": {
-		"grammarHash": "aea2646d6bc02485e4e821f811290814be4d8f144119b2cfddb94599e1993a3d",
+		"grammarHash": "8287cdfc764473c2d3c9e37a3f4841fd1c72559f9b043be648991ff2bbbcf62d",
 		"resolutions": []
 	}
 }

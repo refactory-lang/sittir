@@ -66,7 +66,7 @@ The backend each measurement makes its native engine from (`withRecordEngine`), 
 
 ### `packages/tools/src/profile/native-hydration.ts::withRecordEngine`
 
-Makes a native engine from the backend and hands the callback its records parse (`parseRecords`) and its render of a read record (`readRenderAt`). It refuses an addon without them, and disposes the engine in a finally block, including on a parse or callback failure. Disposal is outside all recorded timers.
+Makes a native engine from the backend and hands the callback its records parse (`parseRecords`) and its render of a read record (`arenaRenderAt`). It refuses an addon without them, and disposes the engine in a finally block, including on a parse or callback failure. Disposal is outside all recorded timers.
 
 ### `packages/tools/src/profile/native-hydration.ts::nativePopulation`
 
@@ -123,3 +123,9 @@ The non-timing identity of a bucket: complete validator-result digest, counts, o
 ### `packages/tools/src/profile/validation-storage.ts::summarizeValidationStorage`
 
 Requires all canonical buckets, identical ordered work, complete validation results and call/throw counts across modes, and exactly paired distinct rounds. Rendered bytes must be stable within each storage mode; factory and IR bytes must also agree across modes. Deep read byte fingerprints are retained for both modes because their production render paths can format whitespace differently. Medians summarize iterations within workers, then medians and ranges across rounds; no expected winner is encoded.
+
+### `packages/tools/src/profile/hold-peers.ts::HoldOptions`
+
+How a hold runs: the seconds between looks (`intervalMs`), the process whose descendants alone it may take (`within`), the ledger file (`state`), the program name that marks a process as a Claude session whose work it takes (`sessionName`, `claude` unless given), how long it waits for the ledger's lock (`lockWaitMs`, five seconds unless given), whether it is exclusive (`exclusive`), and how long it waits to be admitted (`holdWaitMs`, thirty minutes unless given). A process whose program is named otherwise is no session to this hold: its work is never taken and never given back, so a fixture session named differently stays out of every other hold on the machine, including a real one.
+
+The ledger holds one entry per live hold: its owner (pid and start) and the processes it took, kept and left. Holds that name the same ledger overlap: a process found in the background class that another entry holds is joined (the hold lists it as its own), and one no entry holds is kept, never given back. A hold that leaves, by release or because its owner is gone, gives back what it held that no remaining entry holds, so the last of the holds that took a process restores it. Every read and write of the ledger happens under one exclusive lock that is taken for a bounded time and fails by name when it stays taken; a write is a temporary file renamed over the ledger, so a hold killed mid-write leaves no torn file. An exclusive hold, the one a benchmark takes while it measures, is admitted only when no hold is live, and no hold is admitted while an exclusive one is live; a hold that is not admitted checks again every `intervalMs`, says once which pid it waits for, and fails naming that pid when `holdWaitMs` passes. Holds that are not exclusive overlap freely. A file in the earlier one-hold shape is read as a ledger of that one entry; the default ledger is its own file, so a client that still writes the earlier shape to its own default never reads this one.

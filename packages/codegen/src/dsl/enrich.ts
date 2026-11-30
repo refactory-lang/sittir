@@ -9,7 +9,7 @@ import {
 	coveredByAuthoredGroup
 } from './automatic-groups.ts';
 import { withAnnotations, withHoistedAnnotation } from './annotations.ts';
-import { EnrichCtx, enrichSymbolSource, isMintOrigin, type EnrichRuleOrigin } from './enrich-ctx.ts';
+import { EnrichCtx, enrichSymbolSource, isMintOrigin, recordMintOwner, type EnrichRuleOrigin } from './enrich-ctx.ts';
 import { ENRICH_SHAPES_KEY } from './enrich-shapes.ts';
 import { keywordRuleName } from './wire/keyword-names.ts';
 import type { Rule, AnyRule } from '../types/rule.ts';
@@ -2128,10 +2128,8 @@ function clauseHoistSynthName(
 	const key = ruleKey(seqBody as RuntimeRule);
 	const existing = dedupeMap[key];
 	if (existing !== undefined) {
-		if (!(existing in clauseGroupRules)) {
-			clauseGroupRules[existing] = seqBody;
-			ruleOrigins.set(existing, { kind: 'hidden-subsequence' });
-		}
+		if (!(existing in clauseGroupRules)) clauseGroupRules[existing] = seqBody;
+		recordMintOwner(ruleOrigins, existing, 'hidden-subsequence', parentKind);
 		return existing;
 	}
 	counter.opt += 1;
@@ -2144,7 +2142,7 @@ function clauseHoistSynthName(
 	}
 	dedupeMap[key] = name;
 	clauseGroupRules[name] = seqBody;
-	ruleOrigins.set(name, { kind: 'hidden-subsequence' });
+	recordMintOwner(ruleOrigins, name, 'hidden-subsequence', parentKind);
 	return name;
 }
 
@@ -2535,7 +2533,8 @@ function synthesizeFieldEnumRules(rules: Record<string, Rule>, ruleOrigins: Map<
 
 	const rewrites = new Map<string, Rule>();
 	const newRules = new Map<string, Rule>();
-	const sweep: FieldEnumSweepState = { rules, newRules, memberKeyToCanonicalName, conflictingSites };
+	const owners = new Map<string, string[]>();
+	const sweep: FieldEnumSweepState = { rules, newRules, memberKeyToCanonicalName, conflictingSites, owners };
 	for (const [parentKind, rule] of Object.entries(rules)) {
 		const rewritten = rewriteFieldEnums(rule, parentKind, sweep);
 		if (rewritten !== rule) rewrites.set(parentKind, rewritten);
@@ -2547,7 +2546,7 @@ function synthesizeFieldEnumRules(rules: Record<string, Rule>, ruleOrigins: Map<
 	for (const [kindName, enumRule] of newRules) {
 		if (!rules[kindName]) {
 			rules[kindName] = enumRule;
-			ruleOrigins.set(kindName, { kind: 'field-enum' });
+			for (const owner of owners.get(kindName) ?? []) recordMintOwner(ruleOrigins, kindName, 'field-enum', owner);
 		}
 	}
 }
@@ -2748,6 +2747,7 @@ interface FieldEnumSweepState {
 	readonly newRules: Map<string, Rule>;
 	readonly memberKeyToCanonicalName: Map<string, string>;
 	readonly conflictingSites: ReadonlySet<string>;
+	readonly owners: Map<string, string[]>;
 }
 
 function rewriteFieldEnums(rule: Rule, parentKind: string, sweep: FieldEnumSweepState): Rule {
@@ -2766,6 +2766,8 @@ function rewriteFieldEnums(rule: Rule, parentKind: string, sweep: FieldEnumSweep
 				if (!newRules.has(enumKindName)) {
 					newRules.set(enumKindName, synthesizedRule);
 				}
+				const owners = sweep.owners.get(enumKindName) ?? [];
+				if (!owners.includes(parentKind)) sweep.owners.set(enumKindName, [...owners, parentKind]);
 				return {
 					type: 'FIELD',
 					name: fieldRule.name,

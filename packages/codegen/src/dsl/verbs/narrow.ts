@@ -4,6 +4,7 @@ import {
 	countSymbols,
 	isParserHiddenName,
 	isRecord,
+	listedNames,
 	OPAQUE_RULES,
 	optionalContentOf,
 	refKind,
@@ -13,6 +14,7 @@ import {
 	unwrapPrec,
 	type GrammarRecord
 } from '../rule-patterns.ts';
+import { withPlacement } from '../rule-metadata.ts';
 import { applyPathInRules, ApplyPathSkip, parsePath } from '../transform/transform-path.ts';
 import { applyCopy, applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
 import type { LeadMatch, LeadWithin, NarrowingOrigin } from './effects.ts';
@@ -46,11 +48,12 @@ interface Narrowing {
 	readonly ctx: VerbCtx;
 	readonly site: NarrowSite;
 	readonly keep: boolean;
+	readonly throughSupertype?: { readonly name: string; readonly placed: readonly string[] };
 }
 
 export function applyNarrows(entries: readonly NarrowEntry[], ctx: VerbCtx): void {
 	for (const entry of entries)
-		applyEntry(ctx, { ownerKind: entry.owner, name: `narrow '${entry.owner}' at '${entry.path}'`, details: { kind: entry.owner, path: entry.path } }, () =>
+		applyEntry(ctx, { ...entryLabelOf({ kind: 'narrow', owner: entry.owner, path: entry.path }), details: { kind: entry.owner, path: entry.path } }, () =>
 			applyNarrowEntry(entry, ctx)
 		);
 }
@@ -117,11 +120,13 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 		const [admitted] = matches;
 		if (admitted === undefined) {
 			const rule = refRule(ref);
+			if (rule !== undefined && refersTo(ref, rule) && isSupertype(n, rule)) return placedAtSite(n, ref, rule, admits);
 			const inside = rule !== undefined && ctx.transparent(rule) ? admittedInside(n, ctx.rules[rule], new Set(admits.map((m) => m.kind)), [rule]) : undefined;
 			if (inside !== undefined) throw new VerbRefusal('narrow-invalid', `'${inside}' sits where the split cannot divide it`);
 			return keep ? undefined : ref;
 		}
 		if (admitted.within === undefined) return keep ? (admitted.as === undefined ? ref : renamedKind(ref, admitted.as)) : undefined;
+		if (n.throughSupertype !== undefined) throw new VerbRefusal('narrow-invalid', `'${kind}' narrows within an admit, which would copy it`);
 		const name = refRule(ref);
 		if (name === undefined) throw new VerbRefusal('narrow-invalid', `'${kind}' has no rule to narrow`);
 		const inPlace = !keep && (!isParserHiddenName(name) || exclusiveTo(n, name, exclusive));
@@ -149,9 +154,11 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 		const arms = members.map((arm) => narrowRef(n, arm, admits, exclusive)).filter((arm) => arm !== undefined);
 		if (arms.length === 0) return undefined;
 		if (arms.length === members.length && arms.every((arm, i) => arm === members[i])) return ref;
-		return arms.length === 1 ? arms[0] : throughPrec(ref, () => ({ ...node, members: arms }));
+		return throughPrec(ref, () => (arms.length === 1 ? arms[0] : { ...node, members: arms }));
 	}
 	const name = refRule(ref);
+	if (isRecord(node) && node.type === 'SYMBOL' && name !== undefined && (isSupertype(n, name) || (n.throughSupertype !== undefined && isDescended(n, name))))
+		return placedAtSite(n, ref, name, admits);
 	if (isRecord(node) && node.type === 'SYMBOL' && name !== undefined && isDescended(n, name)) {
 		const inPlace = !keep && exclusiveTo(n, name, exclusive);
 		site.reach.add(name);
@@ -167,6 +174,96 @@ function narrowRef(n: Narrowing, ref: unknown, admits: readonly LeadMatch[], exc
 	const inside = admittedInside(n, ref, new Set(admits.map((m) => m.kind)));
 	if (inside !== undefined) throw new VerbRefusal('narrow-invalid', `'${inside}' sits where the split cannot divide it`);
 	return keep ? undefined : ref;
+}
+
+const isSupertype = (n: Narrowing, name: string): boolean => n.ctx.supertypes.has(name) && name in n.ctx.rules;
+
+function placedAtSite(n: Narrowing, ref: unknown, name: string, admits: readonly LeadMatch[]): unknown {
+	const through = n.throughSupertype;
+	if (through === undefined) {
+		try {
+			return stampedPlacement(placedAtSite({ ...n, throughSupertype: { name, placed: [] } }, ref, name, admits), { ...entryLabelOf(n.site.origin), supertype: name });
+		} catch (error) {
+			if (!(error instanceof VerbRefusal)) throw error;
+			throw new VerbRefusal(error.code, `${error.reason}, through the supertype '${name}'`, error.details);
+		}
+	}
+	if (through.placed.includes(name)) throw new VerbRefusal('narrow-invalid', `'${name}' holds itself`);
+	n.site.reach.add(name);
+	const body = n.ctx.rules[name];
+	const narrowed = narrowRef({ ...n, throughSupertype: { ...through, placed: [...through.placed, name] } }, body, admits, false);
+	if (narrowed === undefined || narrowed === body) return narrowed === undefined ? undefined : ref;
+	const held = unplaceable(n, narrowed);
+	if (held !== undefined) throw new VerbRefusal('narrow-invalid', `'${name}' holds ${held}, and a placed body holds only choices, strings, symbols and aliases of them`);
+	return throughPrec(ref, () => flatChoice(narrowed));
+}
+
+export function entryLabelOf(origin: NarrowingOrigin): { readonly ownerKind: string; readonly name: string } {
+	return origin.kind === 'lead' ? { ownerKind: origin.list, name: `lead '${origin.list}.${origin.field}'` } : { ownerKind: origin.owner, name: `narrow '${origin.owner}' at '${origin.path}'` };
+}
+
+function stampedPlacement(rule: unknown, label: { readonly ownerKind: string; readonly name: string; readonly supertype: string }): unknown {
+	if (Array.isArray(rule)) {
+		const members = rule.map((member) => stampedPlacement(member, label));
+		return members.every((member, i) => member === rule[i]) ? rule : members;
+	}
+	if (!isRecord(rule)) return rule;
+	if (rule.type === 'STRING' || rule.type === 'ALIAS') {
+		return { ...rule, metadata: withPlacement(rule.metadata, { ownerKind: label.ownerKind, entry: label.name, supertype: label.supertype }) };
+	}
+	if (rule.type === 'CHOICE') {
+		const members = stampedPlacement(rule.members, label);
+		return members === rule.members ? rule : { ...rule, members };
+	}
+	if (typeof rule.type === 'string' && rule.type.startsWith('PREC')) {
+		const content = stampedPlacement(rule.content, label);
+		return content === rule.content ? rule : { ...rule, content };
+	}
+	return rule;
+}
+
+function refersTo(ref: unknown, name: string): boolean {
+	const node = unwrapPrec(ref);
+	return isRecord(node) && node.type === 'SYMBOL' && node.name === name;
+}
+
+const BUILDERS: Readonly<Record<string, string>> = {
+	PREC: 'prec',
+	PREC_LEFT: 'prec.left',
+	PREC_RIGHT: 'prec.right',
+	PREC_DYNAMIC: 'prec.dynamic',
+	FIELD: 'field',
+	RESERVED: 'reserved',
+	TOKEN: 'token',
+	IMMEDIATE_TOKEN: 'token.immediate',
+	SEQ: 'seq',
+	REPEAT: 'repeat',
+	REPEAT1: 'repeat1'
+};
+function unplaceable(n: Narrowing, rule: unknown): string | undefined {
+	if (Array.isArray(rule)) return rule.map((member) => unplaceable(n, member)).find((held) => held !== undefined);
+	if (!isRecord(rule)) return undefined;
+	if (rule.type === 'CHOICE') return unplaceable(n, rule.members);
+	if (rule.type === 'BLANK' || rule.type === 'STRING') return undefined;
+	if (rule.type === 'SYMBOL') return typeof rule.name === 'string' && listedNames(n.ctx.lists.inline).has(rule.name) ? `the inline rule '${rule.name}'` : undefined;
+	if (rule.type === 'ALIAS' && isRecord(rule.content) && (rule.content.type === 'STRING' || rule.content.type === 'SYMBOL')) return unplaceable(n, rule.content);
+	return heldNode(rule);
+}
+function heldNode(rule: GrammarRecord): string {
+	const quoted = (value: unknown): string => (typeof value === 'string' ? `'${value}'` : String(value));
+	if (rule.type === 'PATTERN') return `/${String(rule.value)}/`;
+	if (rule.type === 'ALIAS') return `alias(${isRecord(rule.content) ? heldNode(rule.content) : '…'}, ${quoted(rule.value)})`;
+	const builder = typeof rule.type === 'string' ? (BUILDERS[rule.type] ?? rule.type) : 'a rule';
+	if (rule.type === 'FIELD') return `${builder}(${quoted(rule.name)})`;
+	if (rule.type === 'RESERVED') return `${builder}(${quoted(rule.context_name)})`;
+	if (typeof rule.type === 'string' && rule.type.startsWith('PREC')) return `${builder}(${quoted(rule.value)})`;
+	return `${builder}(…)`;
+}
+
+function flatChoice(rule: unknown): unknown {
+	const isChoice = (node: unknown): node is GrammarRecord & { readonly members: readonly unknown[] } => isRecord(node) && node.type === 'CHOICE' && Array.isArray(node.members);
+	if (!isChoice(rule) || !rule.members.some(isChoice)) return rule;
+	return { ...rule, members: rule.members.flatMap((member) => (isChoice(member) ? member.members : [member])) };
 }
 
 function admittedInside(n: Narrowing, rule: unknown, admitted: ReadonlySet<string>, path: readonly string[] = []): string | undefined {

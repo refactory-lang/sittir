@@ -6,6 +6,7 @@ import type {
 	LooseValue,
 	NodeNs,
 	KeywordNs,
+	LayoutNs,
 	LeafNs,
 	Terminal,
 	NonEmptyArray,
@@ -81,14 +82,6 @@ export type LeafStringMap = {
 	[TSKindId.FormalParametersGetAccessorSignature]: '()';
 	[TSKindId.AutomaticSemicolon]: '\n';
 	[TSKindId.FunctionSignatureAutomaticSemicolon]: '\n';
-	[TSKindId.Tight]: '';
-	[TSKindId.Space]: ' ';
-	[TSKindId.Tab]: '\t';
-	[TSKindId.Newline]: '\n';
-	[TSKindId.Blankline]: '\n\n';
-	[TSKindId.DoubleBlankline]: '\n\n\n';
-	[TSKindId.Indent]: '﷐\n';
-	[TSKindId.Dedent]: '﷑\n';
 	[TSKindId.ThisType]: 'this';
 	[TSKindId.Star]: '*';
 	[TSKindId.AsKeyword]: 'as';
@@ -10258,13 +10251,25 @@ export interface FormalParametersSetAccessorSignature {
 export interface FormalParametersElementsSetAccessorSignature {
 	readonly $type: TSKindId.FormalParametersElementsSetAccessorSignature;
 	readonly _item: SetterParameter;
+	readonly _trailing_comma?: TSKindId.Comma | 0;
 	readonly __slotNames__?: {
 		readonly _item: 'item';
+		readonly _trailing_comma: 'trailingComma';
+	};
+	readonly __inputHints__?: {
+		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
 	};
 	readonly __slotHints__?: {
 		readonly item: SlotHint<T.SetterParameter>;
+		readonly trailingComma: SlotHint<
+			NonNullable<T.FormalParametersElementsSetAccessorSignature.Options>['trailingComma'],
+			true
+		>;
 	};
 	readonly item: () => SetterParameter;
+	readonly trailingComma: () =>
+		| NonNullable<T.FormalParametersElementsSetAccessorSignature.Options>['trailingComma']
+		| undefined;
 }
 
 export interface SetterParameter {
@@ -10521,7 +10526,7 @@ export interface MethodDefinitionSetter {
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
 		readonly override?: BaseBooleanKeyword<'override'>;
-		readonly parameters: SetterParameter;
+		readonly parameters: FormalParametersElementsSetAccessorSignature;
 	};
 	readonly __wrapperHints__?: {
 		readonly parameters: FormalParametersSetAccessorSignature;
@@ -10557,7 +10562,7 @@ export interface MethodDefinitionSetter {
 	readonly static: () => boolean;
 	readonly override: () => boolean;
 	readonly name: () => PropertyIdentifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly parameters: () => SetterParameter;
+	readonly parameters: () => FormalParametersElementsSetAccessorSignature;
 	readonly body: () => StatementBlock;
 }
 
@@ -10731,7 +10736,7 @@ export interface MethodSignatureSetter {
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
 		readonly override?: BaseBooleanKeyword<'override'>;
-		readonly parameters: SetterParameter;
+		readonly parameters: FormalParametersElementsSetAccessorSignature;
 	};
 	readonly __wrapperHints__?: {
 		readonly parameters: FormalParametersSetAccessorSignature;
@@ -10765,7 +10770,7 @@ export interface MethodSignatureSetter {
 	readonly static: () => boolean;
 	readonly override: () => boolean;
 	readonly name: () => PropertyIdentifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly parameters: () => SetterParameter;
+	readonly parameters: () => FormalParametersElementsSetAccessorSignature;
 }
 
 export interface AbstractMethodSignaturePlain {
@@ -10918,7 +10923,7 @@ export interface AbstractMethodSignatureSetter {
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly override?: BaseBooleanKeyword<'override'>;
-		readonly parameters: SetterParameter;
+		readonly parameters: FormalParametersElementsSetAccessorSignature;
 	};
 	readonly __wrapperHints__?: {
 		readonly parameters: FormalParametersSetAccessorSignature;
@@ -10950,7 +10955,7 @@ export interface AbstractMethodSignatureSetter {
 		| undefined;
 	readonly override: () => boolean;
 	readonly name: () => PropertyIdentifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly parameters: () => SetterParameter;
+	readonly parameters: () => FormalParametersElementsSetAccessorSignature;
 }
 
 export interface PublicFieldDefinitionPlain {
@@ -14141,6 +14146,7 @@ export namespace FormalParametersElements {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
+			readonly comma?: { readonly before?: LayoutKindId };
 			readonly item?: {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
 				readonly end?: LayoutKindId;
@@ -14151,6 +14157,7 @@ export namespace FormalParametersElements {
 				};
 				readonly start?: LayoutKindId;
 			};
+			readonly trailingComma?: TSKindId.Comma | null;
 		};
 	}
 }
@@ -18570,14 +18577,14 @@ export interface FunctionSignatureAutomaticSemicolonNs extends KeywordNs<
 	'\n',
 	TSKindId.FunctionSignatureAutomaticSemicolon
 > {}
-export interface TightNs extends KeywordNs<TSKindId.Tight, '', TSKindId.Tight> {}
-export interface SpaceNs extends KeywordNs<TSKindId.Space, ' ', TSKindId.Space> {}
-export interface TabNs extends KeywordNs<TSKindId.Tab, '\t', TSKindId.Tab> {}
-export interface NewlineNs extends KeywordNs<TSKindId.Newline, '\n', TSKindId.Newline> {}
-export interface BlanklineNs extends KeywordNs<TSKindId.Blankline, '\n\n', TSKindId.Blankline> {}
-export interface DoubleBlanklineNs extends KeywordNs<TSKindId.DoubleBlankline, '\n\n\n', TSKindId.DoubleBlankline> {}
-export interface IndentNs extends KeywordNs<TSKindId.Indent, '﷐\n', TSKindId.Indent> {}
-export interface DedentNs extends KeywordNs<TSKindId.Dedent, '﷑\n', TSKindId.Dedent> {}
+export interface TightNs extends LayoutNs<TSKindId.Tight, TSKindId.Tight> {}
+export interface SpaceNs extends LayoutNs<TSKindId.Space, TSKindId.Space> {}
+export interface TabNs extends LayoutNs<TSKindId.Tab, TSKindId.Tab> {}
+export interface NewlineNs extends LayoutNs<TSKindId.Newline, TSKindId.Newline> {}
+export interface BlanklineNs extends LayoutNs<TSKindId.Blankline, TSKindId.Blankline> {}
+export interface DoubleBlanklineNs extends LayoutNs<TSKindId.DoubleBlankline, TSKindId.DoubleBlankline> {}
+export interface IndentNs extends LayoutNs<TSKindId.Indent, TSKindId.Indent> {}
+export interface DedentNs extends LayoutNs<TSKindId.Dedent, TSKindId.Dedent> {}
 export interface ThisTypeNs extends KeywordNs<TSKindId.ThisType, 'this', TSKindId.ThisType> {}
 export interface DefaultKeywordNs extends KeywordNs<TSKindId.DefaultKeyword, 'default', TSKindId.DefaultKeyword> {}
 export interface ConstKeywordNs extends KeywordNs<TSKindId.ConstKeyword, 'const', TSKindId.ConstKeyword> {}
@@ -20629,7 +20636,8 @@ export namespace BreakStatement {
 	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.BreakStatement>, 'terminator'>;
 	export type BuildArgs =
 		| [value?: Admit<T.StatementIdentifier | T.StatementIdentifier.Types>, options?: T.BreakStatement.Options]
-		| [value: Admit<T.Identifier>];
+		| [value: Admit<T.Identifier>]
+		| [value: Admit<T.Identifier>, options?: T.BreakStatement.Options];
 	export type LooseArgs = [value?: T.BreakStatement.Loose, options?: T.BreakStatement.Options];
 	export type Kind = TSKindId.BreakStatement;
 }
@@ -20656,7 +20664,8 @@ export namespace ContinueStatement {
 	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ContinueStatement>, 'terminator'>;
 	export type BuildArgs =
 		| [value?: Admit<T.StatementIdentifier | T.StatementIdentifier.Types>, options?: T.ContinueStatement.Options]
-		| [value: Admit<T.Identifier>];
+		| [value: Admit<T.Identifier>]
+		| [value: Admit<T.Identifier>, options?: T.ContinueStatement.Options];
 	export type LooseArgs = [value?: T.ContinueStatement.Loose, options?: T.ContinueStatement.Options];
 	export type Kind = TSKindId.ContinueStatement;
 }
@@ -20911,7 +20920,7 @@ export namespace FinallyClause {
 	}
 	export type Loose = LooseFor<TSKindId.FinallyClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FinallyClause>;
-	export type BuildArgs = [value: Admit<T.StatementBlock>] | T.StatementBlock.BuildArgs;
+	export type BuildArgs = [value?: Admit<T.StatementBlock>] | T.StatementBlock.BuildArgs;
 	export type LooseArgs = [value?: T.FinallyClause.Loose] | T.StatementBlock.LooseArgs;
 	export type Kind = TSKindId.FinallyClause;
 }
@@ -22084,7 +22093,7 @@ export namespace ClassStaticBlock {
 	}
 	export type Loose = OmitEach<LooseFor<TSKindId.ClassStaticBlock>, 'terminator'>;
 	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassStaticBlock>, 'terminator'>;
-	export type BuildArgs = [value: Admit<T.StatementBlock>, options?: T.ClassStaticBlock.Options];
+	export type BuildArgs = [value?: Admit<T.StatementBlock>, options?: T.ClassStaticBlock.Options];
 	export type LooseArgs = [value?: T.ClassStaticBlock.Loose, options?: T.ClassStaticBlock.Options];
 	export type Kind = TSKindId.ClassStaticBlock;
 }
@@ -23454,7 +23463,7 @@ export namespace TypeQueryCallExpression {
 	}
 	export type Loose = LooseFor<TSKindId.TypeQueryCallExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TypeQueryCallExpression>;
-	export type BuildArgs = [value: Admit<T.Arguments>] | T.Arguments.BuildArgs;
+	export type BuildArgs = [value?: Admit<T.Arguments>] | T.Arguments.BuildArgs;
 	export type LooseArgs = [value?: T.TypeQueryCallExpression.Loose] | T.Arguments.LooseArgs;
 	export type Kind = TSKindId.TypeQueryCallExpression;
 }
@@ -24638,7 +24647,7 @@ export namespace AmbientDeclarationGlobal {
 	}
 	export type Loose = LooseFor<TSKindId.AmbientDeclarationGlobal>;
 	export type LooseConfig = LooseConfigFor<TSKindId.AmbientDeclarationGlobal>;
-	export type BuildArgs = [value: Admit<T.StatementBlock>] | T.StatementBlock.BuildArgs;
+	export type BuildArgs = [value?: Admit<T.StatementBlock>] | T.StatementBlock.BuildArgs;
 	export type LooseArgs = [value?: T.AmbientDeclarationGlobal.Loose] | T.StatementBlock.LooseArgs;
 	export type Kind = TSKindId.AmbientDeclarationGlobal;
 }
@@ -26506,12 +26515,17 @@ export namespace FormalParametersSetAccessorSignature {
 	export type LooseConfig = LooseConfigFor<TSKindId.FormalParametersSetAccessorSignature>;
 	export type BuildArgs =
 		| [value: Admit<T.FormalParametersElementsSetAccessorSignature>]
-		| [config: T.SetterParameter.Config];
-	export type LooseArgs = [value: T.FormalParametersSetAccessorSignature.Loose];
+		| [value: Admit<T.SetterParameter>, options?: T.FormalParametersElementsSetAccessorSignature.Options]
+		| [config: T.SetterParameter.Config, options?: T.FormalParametersElementsSetAccessorSignature.Options];
+	export type LooseArgs = [
+		value: T.FormalParametersSetAccessorSignature.Loose,
+		options?: T.FormalParametersElementsSetAccessorSignature.Options
+	];
 	export type Kind = TSKindId.FormalParametersSetAccessorSignature;
 }
 export namespace FormalParametersElementsSetAccessorSignature {
-	export type Config = ConfigFor<TSKindId.FormalParametersElementsSetAccessorSignature>;
+	export type Config = OmitEach<ConfigFor<TSKindId.FormalParametersElementsSetAccessorSignature>, 'trailingComma'>;
+	export type Options = { readonly trailingComma?: TSKindId.Comma | null };
 	export interface Bound
 		extends BoundOf<T.FormalParametersElementsSetAccessorSignature, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.FormalParametersElementsSetAccessorSignature['$type'];
@@ -26534,10 +26548,19 @@ export namespace FormalParametersElementsSetAccessorSignature {
 		>;
 		readonly $snapshot: () => Snapshot<T.FormalParametersElementsSetAccessorSignature['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.FormalParametersElementsSetAccessorSignature>;
-	export type LooseConfig = LooseConfigFor<TSKindId.FormalParametersElementsSetAccessorSignature>;
-	export type BuildArgs = [value: Admit<T.SetterParameter>] | [config: T.SetterParameter.Config];
-	export type LooseArgs = [value: T.FormalParametersElementsSetAccessorSignature.Loose];
+	export type Loose = OmitEach<LooseFor<TSKindId.FormalParametersElementsSetAccessorSignature>, 'trailingComma'>;
+	export type LooseConfig = OmitEach<
+		LooseConfigFor<TSKindId.FormalParametersElementsSetAccessorSignature>,
+		'trailingComma'
+	>;
+	export type BuildArgs =
+		| [value: Admit<T.SetterParameter>, options?: T.FormalParametersElementsSetAccessorSignature.Options]
+		| [config: T.SetterParameter.Config]
+		| [config: T.SetterParameter.Config, options?: T.FormalParametersElementsSetAccessorSignature.Options];
+	export type LooseArgs = [
+		value: T.FormalParametersElementsSetAccessorSignature.Loose,
+		options?: T.FormalParametersElementsSetAccessorSignature.Options
+	];
 	export type Kind = TSKindId.FormalParametersElementsSetAccessorSignature;
 }
 export namespace SetterParameter {

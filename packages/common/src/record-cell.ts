@@ -19,6 +19,16 @@ export interface RecordCodecConstants {
 	readonly KIND_BITS: number;
 	readonly RECORD_FLAG_LINK: number;
 	readonly RECORD_FLAG_BITS: number;
+	readonly LAYOUT_CODE_BITS: number;
+	readonly LAYOUT_LEADING_CODES: number;
+	readonly LAYOUT_TRAILING_CODES: number;
+	readonly LAYOUT_GAP_NONE: number;
+	readonly LAYOUT_GAP_TIGHT: number;
+	readonly LAYOUT_GAP_SPACE: number;
+	readonly LAYOUT_GAP_TAB: number;
+	readonly LAYOUT_GAP_NEWLINE: number;
+	readonly LAYOUT_GAP_BLANKLINE: number;
+	readonly LAYOUT_GAP_DOUBLE_BLANKLINE: number;
 	readonly LINK_RECORD_WORDS: number;
 	readonly RECORD_HEADER_WORDS: number;
 	readonly COUNT_OWNED: number;
@@ -27,6 +37,8 @@ export interface RecordCodecConstants {
 	readonly HELD_RUN: number;
 	readonly HELD_SIDE: number;
 	readonly HELD_TEXT: number;
+	readonly HELD_REPLACED: number;
+	readonly HELD_DROPPED: number;
 	readonly ARENA_CHUNK_SHIFT: number;
 	readonly SIDE_FIELD_AT: number;
 	readonly SIDE_WORDS_AT: number;
@@ -36,10 +48,29 @@ export interface RecordCodecConstants {
 	readonly SIDE_WORDS_SPAN: number;
 	readonly SIDE_FIELD_SIDES: number;
 	readonly SIDE_WORDS_SIDES: number;
+	readonly SIDE_FIELD_SOURCE: number;
+	readonly SIDE_WORDS_SOURCE: number;
 	readonly SIDE_FIELD_CHANGED_LEADING: number;
 	readonly SIDE_FIELD_CHANGED_TRAILING: number;
 	readonly SIDE_FIELD_DELIMITER: number;
 	readonly SIDE_FIELD_SEPARATOR_KIND: number;
+	readonly SIDE_FIELD_NEXT: number;
+	readonly SIDE_FIELD_LEADING: number;
+	readonly SIDE_FIELD_TRAILING: number;
+	readonly SIDE_FIELD_INNER: number;
+	readonly SIDE_FIELD_SITES: number;
+	readonly SIDE_WORDS_SITE: number;
+	readonly SIDE_LEADING: number;
+	readonly SIDE_TRAILING: number;
+	readonly SIDE_INNER: number;
+	readonly SIDE_SITE_SIDE_BITS: number;
+	readonly SIDE_FIELD_REPLACED: number;
+	readonly SIDE_WORDS_REPLACED: number;
+	readonly SIDE_REPLACED_SIDE_BITS: number;
+	readonly SIDE_REPLACED_SLOT: number;
+	readonly SIDE_REPLACED_SITE_SHIFT: number;
+	readonly SOURCE_HEAD_BYTES: number;
+	readonly SOURCE_SIDE_BYTE: number;
 	readonly NODE_ID_HOLDER_BITS: number;
 	readonly NODE_ID_ITEM_BITS: number;
 	readonly NODE_ID_WORD_BITS: number;
@@ -56,6 +87,33 @@ export interface NodeIdFormat {
 export interface SideField {
 	readonly bit: number;
 	readonly words: number;
+}
+
+/** The layout codes a record header holds above its flags: the bits each takes, how many each side holds, and each code's gap kind id, by code, `none` at code 0 and for a gap the grammar has no member for. */
+export interface HeaderLayoutFormat {
+	readonly codeBits: number;
+	readonly leadingCodes: number;
+	readonly trailingCodes: number;
+	readonly gapKinds: readonly number[];
+	readonly none: number;
+}
+
+export interface SideRowFields {
+	readonly next: number;
+	readonly leading: number;
+	readonly trailing: number;
+	readonly inner: number;
+	readonly sites: number;
+	readonly siteWords: number;
+	/** The bits a site's key gives its side, below its item. */
+	readonly siteSideBits: number;
+}
+
+/** The code a key word holds each side as. */
+export interface SideCodes {
+	readonly leading: number;
+	readonly trailing: number;
+	readonly inner: number;
 }
 
 /** The forms a parsed cell holds, as a slot's `forms` stamp names them. */
@@ -80,11 +138,12 @@ export interface CellFormat {
 	readonly linkFlag: number;
 	/** The bits a record header's flags take above its kind field. */
 	readonly flagBits: number;
+	readonly layout: HeaderLayoutFormat;
 	readonly linkWords: number;
 	readonly headerWords: number;
 	readonly countOwned: number;
 	readonly countSaturated: number;
-	readonly held: { readonly record: number; readonly run: number; readonly side: number; readonly text: number };
+	readonly held: { readonly record: number; readonly run: number; readonly side: number; readonly text: number; readonly replaced: number; readonly dropped: number };
 	readonly chunkShift: number;
 	/** The side record's `at`, its first field: a parsed node's coordinate kind and its byte span. */
 	readonly sideAt: SideField;
@@ -93,9 +152,14 @@ export interface CellFormat {
 	readonly sideDelimiter: number;
 	/** The side record's `sides`: the parsed node a built one stands for, by its tree, rows and byte span. */
 	readonly sideSides: SideField;
+	readonly sideSource: SideField;
+	readonly sideReplaced: { readonly bit: number; readonly entryWords: number; readonly sideBits: number; readonly slot: number; readonly siteShift: number };
+	readonly sourceEntry: { readonly headBytes: number; readonly sideByte: number };
 	readonly sideChanged: { readonly leading: number; readonly trailing: number };
 	/** The mask bit of a list's chosen separator, the one word after its delimiters setting. */
 	readonly sideSeparatorKind: number;
+	readonly sideRows: SideRowFields;
+	readonly sideCodes: SideCodes;
 	readonly nodeId: NodeIdFormat;
 }
 
@@ -154,6 +218,16 @@ const CODEC_KEYS = [
 	'KIND_BITS',
 	'RECORD_FLAG_LINK',
 	'RECORD_FLAG_BITS',
+	'LAYOUT_CODE_BITS',
+	'LAYOUT_LEADING_CODES',
+	'LAYOUT_TRAILING_CODES',
+	'LAYOUT_GAP_NONE',
+	'LAYOUT_GAP_TIGHT',
+	'LAYOUT_GAP_SPACE',
+	'LAYOUT_GAP_TAB',
+	'LAYOUT_GAP_NEWLINE',
+	'LAYOUT_GAP_BLANKLINE',
+	'LAYOUT_GAP_DOUBLE_BLANKLINE',
 	'LINK_RECORD_WORDS',
 	'RECORD_HEADER_WORDS',
 	'COUNT_OWNED',
@@ -162,6 +236,8 @@ const CODEC_KEYS = [
 	'HELD_RUN',
 	'HELD_SIDE',
 	'HELD_TEXT',
+	'HELD_REPLACED',
+	'HELD_DROPPED',
 	'ARENA_CHUNK_SHIFT',
 	'SIDE_FIELD_AT',
 	'SIDE_WORDS_AT',
@@ -171,10 +247,29 @@ const CODEC_KEYS = [
 	'SIDE_WORDS_SPAN',
 	'SIDE_FIELD_SIDES',
 	'SIDE_WORDS_SIDES',
+	'SIDE_FIELD_SOURCE',
+	'SIDE_WORDS_SOURCE',
 	'SIDE_FIELD_CHANGED_LEADING',
 	'SIDE_FIELD_CHANGED_TRAILING',
 	'SIDE_FIELD_DELIMITER',
 	'SIDE_FIELD_SEPARATOR_KIND',
+	'SIDE_FIELD_NEXT',
+	'SIDE_FIELD_LEADING',
+	'SIDE_FIELD_TRAILING',
+	'SIDE_FIELD_INNER',
+	'SIDE_FIELD_SITES',
+	'SIDE_WORDS_SITE',
+	'SIDE_LEADING',
+	'SIDE_TRAILING',
+	'SIDE_INNER',
+	'SIDE_SITE_SIDE_BITS',
+	'SIDE_FIELD_REPLACED',
+	'SIDE_WORDS_REPLACED',
+	'SIDE_REPLACED_SIDE_BITS',
+	'SIDE_REPLACED_SLOT',
+	'SIDE_REPLACED_SITE_SHIFT',
+	'SOURCE_HEAD_BYTES',
+	'SOURCE_SIDE_BYTE',
 	'NODE_ID_HOLDER_BITS',
 	'NODE_ID_ITEM_BITS',
 	'NODE_ID_WORD_BITS'
@@ -197,23 +292,42 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		kindBits: codec.KIND_BITS,
 		linkFlag: codec.RECORD_FLAG_LINK,
 		flagBits: codec.RECORD_FLAG_BITS,
+		layout: {
+			codeBits: codec.LAYOUT_CODE_BITS,
+			leadingCodes: codec.LAYOUT_LEADING_CODES,
+			trailingCodes: codec.LAYOUT_TRAILING_CODES,
+			gapKinds: [codec.LAYOUT_GAP_NONE, codec.LAYOUT_GAP_TIGHT, codec.LAYOUT_GAP_SPACE, codec.LAYOUT_GAP_TAB, codec.LAYOUT_GAP_NEWLINE, codec.LAYOUT_GAP_BLANKLINE, codec.LAYOUT_GAP_DOUBLE_BLANKLINE],
+			none: codec.LAYOUT_GAP_NONE
+		},
 		linkWords: codec.LINK_RECORD_WORDS,
 		headerWords: codec.RECORD_HEADER_WORDS,
 		countOwned: codec.COUNT_OWNED,
 		countSaturated: codec.COUNT_SATURATED,
-		held: { record: codec.HELD_RECORD, run: codec.HELD_RUN, side: codec.HELD_SIDE, text: codec.HELD_TEXT },
+		held: { record: codec.HELD_RECORD, run: codec.HELD_RUN, side: codec.HELD_SIDE, text: codec.HELD_TEXT, replaced: codec.HELD_REPLACED, dropped: codec.HELD_DROPPED },
 		chunkShift: codec.ARENA_CHUNK_SHIFT,
 		sideAt: { bit: codec.SIDE_FIELD_AT, words: codec.SIDE_WORDS_AT },
 		sideBeforeDelimiter: [
 			{ bit: codec.SIDE_FIELD_AT, words: codec.SIDE_WORDS_AT },
 			{ bit: codec.SIDE_FIELD_EDGES, words: codec.SIDE_WORDS_EDGES },
 			{ bit: codec.SIDE_FIELD_SPAN, words: codec.SIDE_WORDS_SPAN },
-			{ bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES }
+			{ bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
+			{ bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE }
 		],
 		sideDelimiter: codec.SIDE_FIELD_DELIMITER,
 		sideSides: { bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
+		sideSource: { bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
+		sideReplaced: {
+			bit: codec.SIDE_FIELD_REPLACED,
+			entryWords: codec.SIDE_WORDS_REPLACED,
+			sideBits: codec.SIDE_REPLACED_SIDE_BITS,
+			slot: codec.SIDE_REPLACED_SLOT,
+			siteShift: codec.SIDE_REPLACED_SITE_SHIFT
+		},
+		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES, sideByte: codec.SOURCE_SIDE_BYTE },
 		sideChanged: { leading: codec.SIDE_FIELD_CHANGED_LEADING, trailing: codec.SIDE_FIELD_CHANGED_TRAILING },
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,
+		sideRows: { next: codec.SIDE_FIELD_NEXT, leading: codec.SIDE_FIELD_LEADING, trailing: codec.SIDE_FIELD_TRAILING, inner: codec.SIDE_FIELD_INNER, sites: codec.SIDE_FIELD_SITES, siteWords: codec.SIDE_WORDS_SITE, siteSideBits: codec.SIDE_SITE_SIDE_BITS },
+		sideCodes: { leading: codec.SIDE_LEADING, trailing: codec.SIDE_TRAILING, inner: codec.SIDE_INNER },
 		nodeId: { holderBits: codec.NODE_ID_HOLDER_BITS, itemBits: codec.NODE_ID_ITEM_BITS, wordBits: codec.NODE_ID_WORD_BITS }
 	};
 }
@@ -359,6 +473,70 @@ export function decodeSideRow(words: ArrayLike<number>, at: number, format: Cell
 	return { kind: word(1), span: { start: word(2), end: word(3) } };
 }
 
+/** The gap kind ids the record header `header` keeps at the head of `side`, by its layout codes up to the first empty one: none for an inner side. */
+export function headerGapKinds(header: number, format: CellFormat, side: 'leading' | 'trailing' | 'inner'): number[] {
+	if (side === 'inner') return [];
+	const { codeBits, leadingCodes, trailingCodes, gapKinds, none } = format.layout;
+	const [first, count] = side === 'leading' ? [0, leadingCodes] : [leadingCodes, trailingCodes];
+	const codes = header >>> (format.kindBits + format.flagBits);
+	const kinds: number[] = [];
+	for (let n = first; n < first + count; n++) {
+		const code = (codes >>> (n * codeBits)) & ((1 << codeBits) - 1);
+		if (code === 0) break;
+		const kind = gapKinds[code];
+		if (kind === undefined || kind === none) throw new Error(`a record header's layout code ${code} names no gap kind of the grammar`);
+		kinds.push(kind);
+	}
+	return kinds;
+}
+
+/** The rows a side record of rows holds, each a list cell: the side record it was written over, its record's own sides' rows, and its sites' rows by key, in key order. */
+export interface SideRows {
+	readonly next: number;
+	readonly leading: number | undefined;
+	readonly trailing: number | undefined;
+	readonly inner: number | undefined;
+	readonly sites: readonly (readonly [key: number, cell: number])[];
+}
+
+/** The rows the side record at `side` holds, `undefined` for none or a side record that holds no rows. */
+export function decodeSideRows(records: RecordWords, side: number): SideRows | undefined {
+	if (side === 0) return undefined;
+	const rows = records.format.sideRows;
+	const start = wordOf(side, records.format);
+	const mask = records.words(side, 1)[start]!;
+	if ((mask & (rows.next | rows.leading | rows.trailing | rows.inner | rows.sites)) === 0) return undefined;
+	const fields = [rows.next, rows.leading, rows.trailing, rows.inner].filter((bit) => (mask & bit) !== 0).length;
+	const head = records.words(side, 1 + fields + ((mask & rows.sites) === 0 ? 0 : 1));
+	let at = start + 1;
+	const field = (bit: number): number | undefined => ((mask & bit) === 0 ? undefined : head[at++]!);
+	const next = field(rows.next) ?? 0;
+	const leading = field(rows.leading);
+	const trailing = field(rows.trailing);
+	const inner = field(rows.inner);
+	const count = field(rows.sites) ?? 0;
+	const table = count === 0 ? head : records.words(side, at - start + count * rows.siteWords);
+	const sites = Array.from({ length: count }, (_, n) => [table[at + n * rows.siteWords]!, table[at + n * rows.siteWords + 1]!] as const);
+	return { next, leading, trailing, inner, sites };
+}
+
+/** The key of `side` of the unit or leaf at item `item` of the slot whose stamped word is `word`, as native's `RowFields::site_key` makes it; `undefined` for an inner side, which a site has none of. */
+export function siteKey(word: number, item: number, side: 'leading' | 'trailing' | 'inner', format: CellFormat): number | undefined {
+	if (side === 'inner') return undefined;
+	return (((word << format.nodeId.itemBits) | item) << format.sideRows.siteSideBits) | format.sideCodes[side];
+}
+
+/** The slot word, the item and the side a site's key holds (`siteKey`). */
+export function siteOfKey(key: number, format: CellFormat): { readonly word: number; readonly item: number; readonly side: 'leading' | 'trailing' } {
+	const site = key >>> format.sideRows.siteSideBits;
+	const side = key & ((1 << format.sideRows.siteSideBits) - 1);
+	return { word: site >>> format.nodeId.itemBits, item: site & ((1 << format.nodeId.itemBits) - 1), side: side === format.sideCodes.trailing ? 'trailing' : 'leading' };
+}
+
+export function sideUnderRows(records: RecordWords, side: number): number {
+	return decodeSideRows(records, side)?.next ?? side;
+}
+
 export function decodeSideDelimiter(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
 	return sideListSetting(words, at, format, format.sideDelimiter, 'delimiters setting');
 }
@@ -368,8 +546,27 @@ export function decodeSideSeparatorKind(words: ArrayLike<number>, at: number, fo
 }
 
 export function sideListSettingOffset(mask: number, format: CellFormat, bit: number): number {
-	const before = format.sideBeforeDelimiter.reduce((sum, field) => sum + ((mask & field.bit) === 0 ? 0 : field.words), 1);
+	const before = sideFieldOffset(mask, format, format.sideDelimiter);
 	return bit === format.sideDelimiter || (mask & format.sideDelimiter) === 0 ? before : before + 1;
+}
+
+function sideFieldOffset(mask: number, format: CellFormat, bit: number): number {
+	let offset = 1;
+	for (const field of format.sideBeforeDelimiter) {
+		if (field.bit === bit) break;
+		if ((mask & field.bit) !== 0) offset += field.words;
+	}
+	return offset;
+}
+
+export function decodeSideSource(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
+	const mask = words[at];
+	if (mask === undefined) throw new Error(`no side record at word ${at}`);
+	if ((mask & format.sideSource.bit) === 0) return undefined;
+	const offset = sideFieldOffset(mask, format, format.sideSource.bit);
+	const source = words[at + offset];
+	if (source === undefined) throw new Error(`a side record's source ends at word ${at + offset}`);
+	return source;
 }
 
 function sideListSetting(words: ArrayLike<number>, at: number, format: CellFormat, bit: number, what: string): number | undefined {

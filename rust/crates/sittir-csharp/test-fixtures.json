@@ -18294,8 +18294,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// expression bodied constructor",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " expression bodied constructor"
                 }
               ],
               "trailing": [
@@ -18361,8 +18361,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// static constructor",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " static constructor"
                 }
               ]
             }
@@ -18446,8 +18446,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// extern destructor",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " extern destructor"
                 }
               ],
               "trailing": [
@@ -18479,8 +18479,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// expression bodied destructor",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " expression bodied destructor"
                 }
               ],
               "trailing": [
@@ -18525,8 +18525,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// constants",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " constants"
                 }
               ]
             }
@@ -18616,8 +18616,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// indexer",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " indexer"
                 }
               ],
               "trailing": [
@@ -18714,8 +18714,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// expression bodied indexer",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " expression bodied indexer"
                 }
               ],
               "trailing": [
@@ -117192,8 +117192,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "//var a = new object() is null as Object == false; // this parses with wrong precedence",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": "var a = new object() is null as Object == false; // this parses with wrong precedence"
                 }
               ]
             }
@@ -129600,8 +129600,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "//is_pattern_expression with type_pattern",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": "is_pattern_expression with type_pattern"
                 }
               ]
             }
@@ -129656,8 +129656,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "//is_expression with type",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": "is_expression with type"
                 }
               ]
             }
@@ -156285,8 +156285,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// keyword names",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " keyword names"
                 }
               ],
               "trailing": [
@@ -156330,8 +156330,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// contextual keyword names",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " contextual keyword names"
                 }
               ]
             }
@@ -156405,8 +156405,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// unicode identifiers",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " unicode identifiers"
                 }
               ]
             }
@@ -162996,8 +162996,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// integer",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " integer"
                 },
                 248
               ]
@@ -163280,8 +163280,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// boolean",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " boolean"
                 },
                 248
               ],
@@ -163333,8 +163333,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// char",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " char"
                 },
                 248
               ]
@@ -163555,8 +163555,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// real",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " real"
                 },
                 248
               ]
@@ -163859,8 +163859,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// string",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " string"
                 },
                 248
               ]
@@ -164430,8 +164430,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// utf-8 string",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " utf-8 string"
                 },
                 248
               ]
@@ -164661,8 +164661,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// interpolated string",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " interpolated string"
                 },
                 248
               ]
@@ -165767,8 +165767,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// raw string",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " raw string"
                 },
                 248
               ]
@@ -190814,13 +190814,27 @@
         "trivia": {
           "inner": [
             {
-              "$text": "#define SOMETHING\n",
-              "$type": 515
+              "$type": 515,
+              "_preproc_arg": {
+                "$text": "SOMETHING",
+                "$type": 183
+              },
+              "_preproc_if_text2": {
+                "$text": "\n",
+                "$type": 179
+              }
             },
             247,
             {
-              "$text": "#undef BAD\n",
-              "$type": 516
+              "$type": 516,
+              "_preproc_arg": {
+                "$text": "BAD",
+                "$type": 183
+              },
+              "_preproc_if_text2": {
+                "$text": "\n",
+                "$type": 179
+              }
             }
           ]
         }
@@ -190843,110 +190857,6 @@
     "sourceIn": "\n#define SOMETHING\n#undef BAD\n",
     "wrappedOffset": 0,
     "wrappedText": "\n#define SOMETHING\n#undef BAD\n"
-  },
-  {
-    "expectedOutput": "\nclass Of1879 { void AMethod ( ) {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n} };\n",
-    "grammar": "csharp",
-    "input": {
-      "$errors": [],
-      "$type": 252,
-      "_top_level_items": [
-        {
-          "$type": 267,
-          "_attribute_lists": [],
-          "_declaration_list_body": {
-            "$type": 554,
-            "_body": {
-              "$type": 293,
-              "_declarations": [
-                {
-                  "$type": 299,
-                  "_attribute_lists": [],
-                  "_body": {
-                    "$_layout": {
-                      "trivia": {
-                        "inner": [
-                          247,
-                          {
-                            "$text": "#line 2001 \"A Space\" // Comment\n",
-                            "$type": 510
-                          },
-                          247,
-                          {
-                            "$text": "#line hidden\n",
-                            "$type": 510
-                          },
-                          247,
-                          {
-                            "$text": "#line default\n",
-                            "$type": 510
-                          },
-                          247,
-                          {
-                            "$text": "#line (1, 1) - (1, 3) 1 \"a.cs\"\n",
-                            "$type": 510
-                          },
-                          247,
-                          {
-                            "$text": "#line (2, 1) - (2, 3) \"a.cs\"\n",
-                            "$type": 510
-                          },
-                          247,
-                          {
-                            "$text": "# line 2001 \"A Space\"\n",
-                            "$type": 510
-                          },
-                          247,
-                          {
-                            "$text": "#  line hidden\n",
-                            "$type": 510
-                          },
-                          247,
-                          {
-                            "$text": "#    line default\n",
-                            "$type": 510
-                          },
-                          247
-                        ]
-                      }
-                    },
-                    "$type": 315,
-                    "_statements": []
-                  },
-                  "_modifier": [],
-                  "_name": {
-                    "$type": 487,
-                    "_content": {
-                      "$text": "AMethod",
-                      "$type": 1
-                    }
-                  },
-                  "_parameters": {
-                    "$type": 308,
-                    "_element": []
-                  },
-                  "_returns": 93,
-                  "_type_parameter_constraints_clause": []
-                }
-              ]
-            }
-          },
-          "_elements": [],
-          "_modifier": [],
-          "_name": {
-            "$type": 487,
-            "_content": {
-              "$text": "Of1879",
-              "$type": 1
-            }
-          },
-          "_type_parameter_constraints_clause": []
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "compilation_unit",
-    "source": "\nclass Of1879 {\n  void AMethod() {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n  }\n}\n"
   },
   {
     "edits": [],
@@ -191010,87 +190920,6 @@
     "wrappedText": "enum A: byte { One, Two = 2, Three = 0x03 }\n\nenum AMethod;\n"
   },
   {
-    "expectedOutput": "{ void AMethod ( ) {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n} }",
-    "grammar": "csharp",
-    "input": {
-      "$type": 293,
-      "_declarations": [
-        {
-          "$type": 299,
-          "_attribute_lists": [],
-          "_body": {
-            "$_layout": {
-              "trivia": {
-                "inner": [
-                  247,
-                  {
-                    "$text": "#line 2001 \"A Space\" // Comment\n",
-                    "$type": 510
-                  },
-                  247,
-                  {
-                    "$text": "#line hidden\n",
-                    "$type": 510
-                  },
-                  247,
-                  {
-                    "$text": "#line default\n",
-                    "$type": 510
-                  },
-                  247,
-                  {
-                    "$text": "#line (1, 1) - (1, 3) 1 \"a.cs\"\n",
-                    "$type": 510
-                  },
-                  247,
-                  {
-                    "$text": "#line (2, 1) - (2, 3) \"a.cs\"\n",
-                    "$type": 510
-                  },
-                  247,
-                  {
-                    "$text": "# line 2001 \"A Space\"\n",
-                    "$type": 510
-                  },
-                  247,
-                  {
-                    "$text": "#  line hidden\n",
-                    "$type": 510
-                  },
-                  247,
-                  {
-                    "$text": "#    line default\n",
-                    "$type": 510
-                  },
-                  247
-                ]
-              }
-            },
-            "$type": 315,
-            "_statements": []
-          },
-          "_modifier": [],
-          "_name": {
-            "$type": 487,
-            "_content": {
-              "$text": "AMethod",
-              "$type": 1
-            }
-          },
-          "_parameters": {
-            "$type": 308,
-            "_element": []
-          },
-          "_returns": 93,
-          "_type_parameter_constraints_clause": []
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "declaration_list",
-    "source": "\nclass Of1879 {\n  void AMethod() {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n  }\n}\n"
-  },
-  {
     "edits": [],
     "expectedReparseTree": "(declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier (identifier_token)) parameters: (parameter_list) body: (block (preproc_line (preproc_line_arm1 (integer_literal_arm1) (string_literal elements: (string_literal_content))) (comment_arm1) (preproc_if_text2)) (preproc_line (preproc_if_text2)) (preproc_line (preproc_if_text2)) (preproc_line (preproc_line_arm2 start_line: (integer_literal_arm1) start_character: (integer_literal_arm1) end_line: (integer_literal_arm1) end_character: (integer_literal_arm1) character_offset: (integer_literal_arm1) (string_literal elements: (string_literal_content))) (preproc_if_text2)) (preproc_line (preproc_line_arm2 start_line: (integer_literal_arm1) start_character: (integer_literal_arm1) end_line: (integer_literal_arm1) end_character: (integer_literal_arm1) (string_literal elements: (string_literal_content))) (preproc_if_text2)) (preproc_line (preproc_line_arm1 (integer_literal_arm1) (string_literal elements: (string_literal_content))) (preproc_if_text2)) (preproc_line (preproc_if_text2)) (preproc_line (preproc_if_text2)))))",
     "expectedSourceOut": "{ void AMethod ( ) {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n} }",
@@ -191102,82 +190931,6 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A { void AMethod ( ) {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n} }\n"
   },
   {
-    "expectedOutput": "void AMethod ( ) {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n}",
-    "grammar": "csharp",
-    "input": {
-      "$type": 299,
-      "_attribute_lists": [],
-      "_body": {
-        "$_layout": {
-          "trivia": {
-            "inner": [
-              247,
-              {
-                "$text": "#line 2001 \"A Space\" // Comment\n",
-                "$type": 510
-              },
-              247,
-              {
-                "$text": "#line hidden\n",
-                "$type": 510
-              },
-              247,
-              {
-                "$text": "#line default\n",
-                "$type": 510
-              },
-              247,
-              {
-                "$text": "#line (1, 1) - (1, 3) 1 \"a.cs\"\n",
-                "$type": 510
-              },
-              247,
-              {
-                "$text": "#line (2, 1) - (2, 3) \"a.cs\"\n",
-                "$type": 510
-              },
-              247,
-              {
-                "$text": "# line 2001 \"A Space\"\n",
-                "$type": 510
-              },
-              247,
-              {
-                "$text": "#  line hidden\n",
-                "$type": 510
-              },
-              247,
-              {
-                "$text": "#    line default\n",
-                "$type": 510
-              },
-              247
-            ]
-          }
-        },
-        "$type": 315,
-        "_statements": []
-      },
-      "_modifier": [],
-      "_name": {
-        "$type": 487,
-        "_content": {
-          "$text": "AMethod",
-          "$type": 1
-        }
-      },
-      "_parameters": {
-        "$type": 308,
-        "_element": []
-      },
-      "_returns": 93,
-      "_type_parameter_constraints_clause": []
-    },
-    "kind": "render",
-    "pattern": "method_declaration",
-    "source": "\nclass Of1879 {\n  void AMethod() {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n  }\n}\n"
-  },
-  {
     "edits": [],
     "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier (identifier_token)) parameters: (parameter_list) body: (block (preproc_line (preproc_line_arm1 (integer_literal_arm1) (string_literal elements: (string_literal_content))) (comment_arm1) (preproc_if_text2)) (preproc_line (preproc_if_text2)) (preproc_line (preproc_if_text2)) (preproc_line (preproc_line_arm2 start_line: (integer_literal_arm1) start_character: (integer_literal_arm1) end_line: (integer_literal_arm1) end_character: (integer_literal_arm1) character_offset: (integer_literal_arm1) (string_literal elements: (string_literal_content))) (preproc_if_text2)) (preproc_line (preproc_line_arm2 start_line: (integer_literal_arm1) start_character: (integer_literal_arm1) end_line: (integer_literal_arm1) end_character: (integer_literal_arm1) (string_literal elements: (string_literal_content))) (preproc_if_text2)) (preproc_line (preproc_line_arm1 (integer_literal_arm1) (string_literal elements: (string_literal_content))) (preproc_if_text2)) (preproc_line (preproc_if_text2)) (preproc_line (preproc_if_text2))))",
     "expectedSourceOut": "void AMethod ( ) {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n}",
@@ -191187,68 +190940,6 @@
     "sourceIn": "void AMethod() {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n  }",
     "wrappedOffset": 209,
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void AMethod ( ) {\n  #line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n}\n}\n"
-  },
-  {
-    "expectedOutput": "{\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n}",
-    "grammar": "csharp",
-    "input": {
-      "$_layout": {
-        "changed": {
-          "leading": true,
-          "trailing": true
-        },
-        "trivia": {
-          "inner": [
-            247,
-            {
-              "$text": "#line 2001 \"A Space\" // Comment\n",
-              "$type": 510
-            },
-            247,
-            {
-              "$text": "#line hidden\n",
-              "$type": 510
-            },
-            247,
-            {
-              "$text": "#line default\n",
-              "$type": 510
-            },
-            247,
-            {
-              "$text": "#line (1, 1) - (1, 3) 1 \"a.cs\"\n",
-              "$type": 510
-            },
-            247,
-            {
-              "$text": "#line (2, 1) - (2, 3) \"a.cs\"\n",
-              "$type": 510
-            },
-            247,
-            {
-              "$text": "# line 2001 \"A Space\"\n",
-              "$type": 510
-            },
-            247,
-            {
-              "$text": "#  line hidden\n",
-              "$type": 510
-            },
-            247,
-            {
-              "$text": "#    line default\n",
-              "$type": 510
-            },
-            247
-          ]
-        }
-      },
-      "$type": 315,
-      "_statements": []
-    },
-    "kind": "render",
-    "pattern": "block",
-    "source": "\nclass Of1879 {\n  void AMethod() {\n#line 2001 \"A Space\" // Comment\n#line hidden\n#line default\n#line (1, 1) - (1, 3) 1 \"a.cs\"\n#line (2, 1) - (2, 3) \"a.cs\"\n# line 2001 \"A Space\"\n#  line hidden\n#    line default\n  }\n}\n"
   },
   {
     "edits": [],
@@ -191288,8 +190979,8 @@
                             "trailing": [
                               247,
                               {
-                                "$text": "/* Only a comment\n    #if NOPE\n    */",
-                                "$type": 212
+                                "$type": 212,
+                                "_content": " Only a comment\n    #if NOPE\n    *"
                               }
                             ]
                           }
@@ -191461,8 +191152,8 @@
                     "trailing": [
                       247,
                       {
-                        "$text": "/* Only a comment\n    #if NOPE\n    */",
-                        "$type": 212
+                        "$type": 212,
+                        "_content": " Only a comment\n    #if NOPE\n    *"
                       }
                     ]
                   }
@@ -191542,8 +191233,8 @@
                 "trailing": [
                   247,
                   {
-                    "$text": "/* Only a comment\n    #if NOPE\n    */",
-                    "$type": 212
+                    "$type": 212,
+                    "_content": " Only a comment\n    #if NOPE\n    *"
                   }
                 ]
               }
@@ -191618,8 +191309,8 @@
               "trailing": [
                 247,
                 {
-                  "$text": "/* Only a comment\n    #if NOPE\n    */",
-                  "$type": 212
+                  "$type": 212,
+                  "_content": " Only a comment\n    #if NOPE\n    *"
                 }
               ]
             }
@@ -243254,8 +242945,8 @@
                     "trivia": {
                       "leading": [
                         {
-                          "$text": "// Function pointer equivalent without calling convention",
-                          "$type": 211
+                          "$type": 211,
+                          "_content": " Function pointer equivalent without calling convention"
                         }
                       ]
                     }
@@ -243355,8 +243046,8 @@
                     "trivia": {
                       "leading": [
                         {
-                          "$text": "// Function pointer equivalent with calling convention",
-                          "$type": 211
+                          "$type": 211,
+                          "_content": " Function pointer equivalent with calling convention"
                         }
                       ]
                     }
@@ -245283,8 +244974,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// Function pointer equivalent without calling convention",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " Function pointer equivalent without calling convention"
                 }
               ]
             }
@@ -245384,8 +245075,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// Function pointer equivalent with calling convention",
-                  "$type": 211
+                  "$type": 211,
+                  "_content": " Function pointer equivalent with calling convention"
                 }
               ]
             }

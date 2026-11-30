@@ -23,7 +23,7 @@ import type {
 } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@sittir/common/delimiter';
-import { builtSlots, buildsOnlyItem, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
+import { builtSlots, builtSteps, buildsOnlyItem, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry, SlotStep } from '../../../bindings/routes.ts';
 import { capturedKinds, concreteKinds, entryRoutes, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
@@ -149,14 +149,12 @@ interface Arm {
 
 const portableTemplate = (template: TemplateFact): PortableTemplate => ({ slot: template.target, pattern: template.template, holes: template.holes, match: template.match });
 
-const routeSteps = (slot: PortableSlotRoute): readonly PortableSlotStep[] => slot.steps.filter((step) => step.flatten !== true);
-
 const sameSlotStep = (a: PortableSlotStep, b: PortableSlotStep): boolean =>
 	a.key === b.key && a.builder === b.builder && a.mounted?.key === b.mounted?.key && a.mounted?.call === b.mounted?.call;
 
 function conflicts(a: PortableSlotRoute, b: PortableSlotRoute): boolean {
-	const x = routeSteps(a);
-	const y = routeSteps(b);
+	const x = builtSteps(a.steps);
+	const y = builtSteps(b.steps);
 	for (const [i, step] of x.slice(0, y.length).entries()) {
 		if (step.key !== y[i]!.key) return false;
 		if (!sameSlotStep(step, y[i]!)) return true;

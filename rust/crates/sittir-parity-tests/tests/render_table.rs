@@ -7,7 +7,7 @@ use std::alloc::{GlobalAlloc, Layout, System};
 use std::fmt::Write;
 
 use sittir_core::arena::side::{run_entries_decoded, RunEntry, SideRecord};
-use sittir_core::arena::{coordinate_cell, prepare_root, Address, ArenaError, ArenaRead, BuiltChunks, BuiltWriter, Cell, CellAt, ListCell, RecordCells, RecordShape, RecordSink};
+use sittir_core::arena::{coordinate_cell, prepare_root, Address, ArenaError, ArenaRead, ArenaChunks, BuiltWriter, Cell, CellAt, ListCell, RecordCells, RecordShape, RecordSink};
 use sittir_core::engine::{Engine, EngineGrammar, ReadSources, SourceRecords};
 use sittir_core::prepare::RenderContext;
 use sittir_core::render::ThroughTemplates;
@@ -19,6 +19,15 @@ struct Peak;
 thread_local! {
     static LIVE: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
     static HIGHEST: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    static ALLOCATIONS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+fn allocations() -> usize {
+    ALLOCATIONS.with(std::cell::Cell::get)
+}
+
+fn allocated() {
+    ALLOCATIONS.with(|allocations| allocations.set(allocations.get() + 1));
 }
 
 fn grew(by: usize) {
@@ -36,6 +45,7 @@ fn shrank(by: usize) {
 // SAFETY: each method passes its arguments to `System` unchanged.
 unsafe impl GlobalAlloc for Peak {
     unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+        allocated();
         grew(layout.size());
         // SAFETY: the caller's contract for this call is `System`'s.
         unsafe { System.alloc(layout) }
@@ -48,6 +58,7 @@ unsafe impl GlobalAlloc for Peak {
     }
 
     unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
+        allocated();
         grew(new_size);
         shrank(layout.size());
         // SAFETY: the caller's contract for this call is `System`'s.
@@ -196,8 +207,8 @@ impl ArenaRead for CountedChunks<'_> {
         self.0.string_chunk(n)
     }
 
-    fn read_chunk(&self, n: u32) -> bool {
-        self.0.read_chunk(n)
+    fn parsed_chunk(&self, n: u32) -> bool {
+        self.0.parsed_chunk(n)
     }
 
     fn read_entry(&self, at: Address) -> bool {
@@ -222,10 +233,49 @@ fn a_records_sides_read_its_header_once() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").root.expect("a root");
     let built = engine.written().built();
+    let list = engine.written().list_of(root, &*built).expect("its read's list");
     let counted = CountedChunks(&*built, std::cell::Cell::new(0));
-    let sides = engine.written().sides(sittir_core::trivia_store::Place::record(root), &counted).expect("its sides");
+    let sides = engine.written().sides_in(sittir_core::trivia_store::Place::record(root), list, &counted).expect("its sides");
     assert_eq!(sides, None, "a record no write and no parse gave a side");
-    assert!(counted.1.get() <= 1, "{} chunk lookups for the sides of one record: one for its header", counted.1.get());
+    assert!(counted.1.get() <= 1, "{} chunk lookups for the sides of one record, its read's list in hand: one for its header", counted.1.get());
+}
+
+/// The chunk lookups one read of a read's list of replaced ranges takes
+/// from one of its records (`TriviaStore::list_of`): the record's header,
+/// its side record, its source's entry, and the read's side record.
+const LIST_LOOKUPS: u32 = 4;
+
+#[test]
+fn a_read_s_list_of_replaced_ranges_is_read_from_one_of_its_records_in_a_few_lookups() {
+    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+    let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").root.expect("a root");
+    let built = engine.written().built();
+    let counted = CountedChunks(&*built, std::cell::Cell::new(0));
+    assert_eq!(engine.written().list_of(root, &counted).expect("its read's list"), sittir_core::arena::CellWord(0), "a read no write replaced a range of");
+    assert!(counted.1.get() <= LIST_LOOKUPS, "{} chunk lookups for a read's list", counted.1.get());
+}
+
+/// The reads of its read's list of replaced ranges a render of parsed
+/// records takes, whatever their number: once for its prepare and once for
+/// the tree over their source.
+const LIST_READS_A_RENDER: u64 = 2;
+
+#[test]
+fn a_render_of_many_parsed_records_reads_their_read_s_list_once_a_call() {
+    let reads = |n: usize| {
+        let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+        let options = engine.options().clone();
+        let source = functions(n);
+        let root = engine.parse_records::<sittir_rust::render::node::AnyNode>(&source).expect("a parse").root.expect("a root");
+        let built = engine.written().built();
+        let before = engine.written().list_reads();
+        let text = engine.render_at(&built, root, ChangedEdges::default(), &options, true, |_| Ok(())).expect("a render");
+        assert_eq!(text, source, "the render is the source");
+        engine.written().list_reads() - before
+    };
+    let (few, many) = (reads(4), reads(64));
+    assert_eq!(few, many, "a render reads its read's list once a call, not once a record");
+    assert!(many <= LIST_READS_A_RENDER, "{many} reads of a read's list in one render");
 }
 
 #[test]
@@ -241,7 +291,7 @@ fn a_calls_records_read_the_engines_options_through_a_borrow() {
 type RustNode = sittir_rust::render::AnyNode;
 type RustStore = sittir_core::trivia_store::TriviaStore<<sittir_rust::RustGrammar as EngineGrammar>::Trivia>;
 
-fn shape_of(built: &BuiltChunks, at: Address) -> RecordShape {
+fn shape_of(built: &ArenaChunks, at: Address) -> RecordShape {
     <RustNode as RecordCells>::shape(built.header_kind(at, sittir_rust::RustGrammar::KIND_BITS).expect("a kind")).expect("a shape")
 }
 
@@ -253,7 +303,7 @@ fn coordinate(kind: KindId, span: Span, name: NodeId) -> NodeCoordinate {
 
 /// The parsed node `value`, item `item` of the cell `word` of the record at
 /// `holder`, as a built record links it.
-fn held(built: &BuiltChunks, holder: Address, word: u32, item: u32, value: Cell) -> NodeCoordinate {
+fn held(built: &ArenaChunks, holder: Address, word: u32, item: u32, value: Cell) -> NodeCoordinate {
     match value {
         Cell::ParsedLeaf { kind, span, .. } => coordinate(kind, span, NodeId::leaf(holder.0, word, item)),
         Cell::Child { kind, at, .. } => {
@@ -264,14 +314,14 @@ fn held(built: &BuiltChunks, holder: Address, word: u32, item: u32, value: Cell)
     }
 }
 
-fn linked(chunks: &mut BuiltChunks, store: &RustStore, coordinate: &NodeCoordinate) -> u32 {
+fn linked(chunks: &mut ArenaChunks, store: &RustStore, coordinate: &NodeCoordinate) -> u32 {
     let mut unlinked = |_: &NodeCoordinate| Err(ArenaError::Unwritable("a node no link names"));
     coordinate_cell(&mut RecordSink::built(chunks, store, &mut unlinked), coordinate).expect("a link").0
 }
 
 /// A built record of the kind of the parsed record at `at`, linking what
 /// each of its single cells holds, its list cells replaced by `list`.
-fn rebuilt_record(chunks: &mut BuiltChunks, store: &RustStore, at: Address, list: Option<&[u32]>) -> Address {
+fn rebuilt_record(chunks: &mut ArenaChunks, store: &RustStore, at: Address, list: Option<&[u32]>) -> Address {
     let shape = shape_of(chunks, at);
     let mut words = vec![0; shape.built_words as usize];
     let kind = chunks_kind(chunks, at);
@@ -292,13 +342,13 @@ fn rebuilt_record(chunks: &mut BuiltChunks, store: &RustStore, at: Address, list
     BuiltWriter::new(chunks).record(&words, true).expect("a built record")
 }
 
-fn chunks_kind(built: &BuiltChunks, at: Address) -> KindId {
+fn chunks_kind(built: &ArenaChunks, at: Address) -> KindId {
     built.header_kind(at, sittir_rust::RustGrammar::KIND_BITS).expect("a kind")
 }
 
 /// The parsed records under `root` whose list holds `items` items, in
 /// document order, each with those items.
-fn lists_of(built: &BuiltChunks, root: Address, items: usize) -> Vec<(Address, Vec<Cell>)> {
+fn lists_of(built: &ArenaChunks, root: Address, items: usize) -> Vec<(Address, Vec<Cell>)> {
     let (mut pending, mut lists) = (vec![root], Vec::new());
     while let Some(at) = pending.pop() {
         let side = SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
@@ -352,7 +402,7 @@ fn rebuilding(shape: Rebuilt, items: usize) -> (Engine<sittir_rust::RustGrammar>
         let lists = lists_of(&chunks, root, items);
         let (first, first_items) = lists.first().expect("a list").clone();
         let list_word = shape_of(&chunks, first).cells.iter().find(|cell| cell.run.is_some()).expect("a list cell").word;
-        let link = |chunks: &mut BuiltChunks, holder: Address, item: usize, value: Cell| {
+        let link = |chunks: &mut ArenaChunks, holder: Address, item: usize, value: Cell| {
             let coordinate = held(chunks, holder, list_word, u32::try_from(item).expect("an item"), value);
             linked(chunks, &store, &coordinate)
         };
@@ -446,4 +496,20 @@ fn a_renders_sources_hold_a_few_words_until_it_reads_one() {
     let read = std::mem::size_of::<ReadSources<'_, sittir_rust::RustGrammar, Records<'_>>>();
     assert!(made <= UNREAD_SOURCES_BYTES, "a render's records of its sources take {made} bytes before it reads a source");
     assert!(read <= UNREAD_SOURCES_BYTES, "a render's sources read take {read} bytes before it reads one");
+}
+
+/// The allocations a release of a built list adds when the list doubles:
+/// its walk's buffers each grow once, and no record allocates.
+const RELEASE_ALLOCATIONS_A_DOUBLING: usize = 4;
+
+#[test]
+fn a_release_allocates_its_buffers_once_not_per_record_it_releases() {
+    let made = |items: usize| {
+        let (engine, at) = rebuilding(Rebuilt::AlternatingWithCalls, items);
+        let before = allocations();
+        engine.written().release(sittir_core::arena::count::Held::Record(at), true).expect("a release");
+        allocations() - before
+    };
+    let (narrow, wide) = (made(200), made(400));
+    assert!(wide.saturating_sub(narrow) <= RELEASE_ALLOCATIONS_A_DOUBLING, "releasing a built list of 100 calls made {narrow} allocations and one of 200 calls {wide}: more than {RELEASE_ALLOCATIONS_A_DOUBLING} more for twice the records");
 }

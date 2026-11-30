@@ -45,6 +45,29 @@ pub enum TriviaSide {
     Inner,
 }
 
+impl TriviaSide {
+    /// The side as a key word holds it: 0 leading, 1 trailing, 2 inner.
+    #[must_use]
+    pub const fn code(self) -> u32 {
+        match self {
+            Self::Leading => 0,
+            Self::Trailing => 1,
+            Self::Inner => 2,
+        }
+    }
+
+    /// The side `code` names (`code`); none for any other value.
+    #[must_use]
+    pub const fn of_code(code: u32) -> Option<Self> {
+        match code {
+            0 => Some(Self::Leading),
+            1 => Some(Self::Trailing),
+            2 => Some(Self::Inner),
+            _ => None,
+        }
+    }
+}
+
 impl HeapBytes for TriviaSide {
     fn heap_bytes(&self) -> usize {
         match self {
@@ -644,11 +667,11 @@ mod tests {
     #[test]
     fn owner_gives_an_entry_after_a_holder_whose_text_ends_its_line_to_the_holder_after() {
         let source = "a\n\n/* c */\nb\n";
-        assert_eq!(owner(&[sibling(0, 3, true)], Span { start: 3, end: 10 }, &[sibling(11, 13, true)], source), Owner::Leading { at: 0 });
+        assert_eq!(owner(&[sibling(0, 3, true)], Span { start: 3, end: 10 }, COMMENT, &[sibling(11, 13, true)], source, false), Owner::Leading { at: 0 });
         let source = "a\n/* c */";
-        assert_eq!(owner(&[sibling(0, 2, true)], Span { start: 2, end: 9 }, &[], source), Owner::Trailing { at: 0 });
+        assert_eq!(owner(&[sibling(0, 2, true)], Span { start: 2, end: 9 }, COMMENT, &[], source, false), Owner::Trailing { at: 0 });
         let source = "a /* c */\nb";
-        assert_eq!(owner(&[sibling(0, 1, true)], Span { start: 2, end: 9 }, &[sibling(10, 11, true)], source), Owner::Trailing { at: 0 });
+        assert_eq!(owner(&[sibling(0, 1, true)], Span { start: 2, end: 9 }, COMMENT, &[sibling(10, 11, true)], source, false), Owner::Trailing { at: 0 });
     }
 
     #[test]

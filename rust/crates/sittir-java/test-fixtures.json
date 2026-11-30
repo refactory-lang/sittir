@@ -11,29 +11,29 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// This is a comment",
-                  "$type": 117
+                  "$type": 117,
+                  "_content": " This is a comment"
                 },
                 {
-                  "$text": "/* This is also a comment */",
-                  "$type": 118
-                },
-                154,
-                {
-                  "$text": "/* this comment /* // /** ends here: */",
-                  "$type": 118
+                  "$type": 118,
+                  "_content": " This is also a comment *"
                 },
                 154,
                 {
-                  "$text": "/**/",
-                  "$type": 118
+                  "$type": 118,
+                  "_content": " this comment /* // /** ends here: *"
+                },
+                154,
+                {
+                  "$type": 118,
+                  "_content": "*"
                 },
                 155
               ],
               "trailing": [
                 {
-                  "$text": "/* ***** */",
-                  "$type": 118
+                  "$type": 118,
+                  "_content": " ***** *"
                 }
               ]
             }
@@ -46,8 +46,8 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$text": "/* dkjfhsdf + */",
-                      "$type": 118
+                      "$type": 118,
+                      "_content": " dkjfhsdf + *"
                     }
                   ]
                 }
@@ -91,8 +91,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "/* dkjfhsdf + */",
-                  "$type": 118
+                  "$type": 118,
+                  "_content": " dkjfhsdf + *"
                 }
               ]
             }
@@ -132,8 +132,8 @@
           "trivia": {
             "trailing": [
               {
-                "$text": "/* dkjfhsdf + */",
-                "$type": 118
+                "$type": 118,
+                "_content": " dkjfhsdf + *"
               }
             ]
           }
@@ -175,8 +175,8 @@
               "trailing": [
                 154,
                 {
-                  "$text": "// comment",
-                  "$type": 117
+                  "$type": 117,
+                  "_content": " comment"
                 }
               ]
             }
@@ -8020,8 +8020,8 @@
                       "inner": [
                         154,
                         {
-                          "$text": "//do the calculation here",
-                          "$type": 117
+                          "$type": 117,
+                          "_content": "do the calculation here"
                         }
                       ]
                     }
@@ -8113,8 +8113,8 @@
                   "inner": [
                     154,
                     {
-                      "$text": "//do the calculation here",
-                      "$type": 117
+                      "$type": 117,
+                      "_content": "do the calculation here"
                     }
                   ]
                 }
@@ -8202,8 +8202,8 @@
                 "inner": [
                   154,
                   {
-                    "$text": "//do the calculation here",
-                    "$type": 117
+                    "$type": 117,
+                    "_content": "do the calculation here"
                   }
                 ]
               }
@@ -8283,8 +8283,8 @@
             "inner": [
               154,
               {
-                "$text": "//do the calculation here",
-                "$type": 117
+                "$type": 117,
+                "_content": "do the calculation here"
               }
             ]
           }
@@ -8522,8 +8522,8 @@
           "inner": [
             154,
             {
-              "$text": "//do the calculation here",
-              "$type": 117
+              "$type": 117,
+              "_content": "do the calculation here"
             }
           ]
         }
@@ -44755,8 +44755,8 @@
                         "trivia": {
                           "leading": [
                             {
-                              "$text": "// switch expressions inside of a binary expression",
-                              "$type": 117
+                              "$type": 117,
+                              "_content": " switch expressions inside of a binary expression"
                             }
                           ]
                         }
@@ -44926,8 +44926,8 @@
                     "trivia": {
                       "leading": [
                         {
-                          "$text": "// switch expressions inside of a binary expression",
-                          "$type": 117
+                          "$type": 117,
+                          "_content": " switch expressions inside of a binary expression"
                         }
                       ]
                     }
@@ -45093,8 +45093,8 @@
                   "trivia": {
                     "leading": [
                       {
-                        "$text": "// switch expressions inside of a binary expression",
-                        "$type": 117
+                        "$type": 117,
+                        "_content": " switch expressions inside of a binary expression"
                       }
                     ]
                   }
@@ -45382,8 +45382,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "// switch expressions inside of a binary expression",
-                    "$type": 117
+                    "$type": 117,
+                    "_content": " switch expressions inside of a binary expression"
                   }
                 ]
               }
@@ -45638,8 +45638,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// switch expressions inside of a binary expression",
-                  "$type": 117
+                  "$type": 117,
+                  "_content": " switch expressions inside of a binary expression"
                 }
               ]
             }
@@ -57468,8 +57468,8 @@
                     "trailing": [
                       154,
                       {
-                        "$text": "// more code",
-                        "$type": 117
+                        "$type": 117,
+                        "_content": " more code"
                       }
                     ]
                   }
@@ -57604,8 +57604,8 @@
                 "trailing": [
                   154,
                   {
-                    "$text": "// more code",
-                    "$type": 117
+                    "$type": 117,
+                    "_content": " more code"
                   }
                 ]
               }
@@ -57874,8 +57874,8 @@
               "trailing": [
                 154,
                 {
-                  "$text": "// more code",
-                  "$type": 117
+                  "$type": 117,
+                  "_content": " more code"
                 }
               ]
             }

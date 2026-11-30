@@ -62,7 +62,6 @@ export {
 	coerceToLifetime as buildLifetime,
 	coerceToArrayType as buildArrayType,
 	coerceToForLifetimes as buildForLifetimes,
-	coerceToFunctionType as buildFunctionType,
 	coerceToTupleType as buildTupleType,
 	coerceToUnitType as buildUnitType,
 	coerceToGenericFunction as buildGenericFunction,

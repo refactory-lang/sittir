@@ -319,45 +319,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between _simple_name, anonymous_object_member_declarator_arm on '=' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_simple_name",
-          "anonymous_object_member_declarator_arm"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_simple_name"
-        ],
-        [
-          "anonymous_object_member_declarator_arm",
-          "_anonymous_object_member_declarator"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'new'",
-          "'{'",
-          "identifier"
-        ],
-        "lookahead": "'='",
-        "interpretations": [
-          "_simple_name",
-          "anonymous_object_member_declarator_arm"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
     "message": "conflict between _simple_name, generic_name on '<' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {

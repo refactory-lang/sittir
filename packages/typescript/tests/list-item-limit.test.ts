@@ -21,7 +21,7 @@ interface ArenaEngine extends Disposable {
 	parse(source: string): object;
 	render(node: object): { toString(): string };
 	release(node: object): void;
-	readonly diagnostics: { builtMemory(): { chunks: number; counts: number; live: number } };
+	readonly diagnostics: { arenaMemory(): { chunks: number; counts: number; live: number } };
 }
 
 const released = { chunks: 0, counts: 0, live: 0 };
@@ -65,24 +65,24 @@ describe('a list slot names its leaf items by their item, 262,144 of them in are
 		const refused = arrayOf(262_145);
 		for (let attempt = 0; attempt < 3; attempt++) {
 			expect(() => ts.parse(refused)).toThrow(REFUSED);
-			expect(ts.diagnostics.builtMemory()).toEqual(released);
+			expect(ts.diagnostics.arenaMemory()).toEqual(released);
 		}
 		const source = arrayOf(3);
 		const root = ts.parse(source);
 		expect(String(ts.render(root))).toBe(source);
 		ts.release(root);
-		expect(ts.diagnostics.builtMemory()).toEqual(released);
+		expect(ts.diagnostics.arenaMemory()).toEqual(released);
 	});
 
 	it('arena: a parse refused beside a live one gives back its own entries and leaves the live one whole', { timeout: 120_000 }, async () => {
 		using ts = (await createEngine(typescript, { nodeStorage: 'arena' })) as unknown as ArenaEngine;
 		const source = arrayOf(3);
 		const live = ts.parse(source);
-		const held = ts.diagnostics.builtMemory();
+		const held = ts.diagnostics.arenaMemory();
 		expect(() => ts.parse(arrayOf(262_145))).toThrow(REFUSED);
-		expect(ts.diagnostics.builtMemory()).toEqual(held);
+		expect(ts.diagnostics.arenaMemory()).toEqual(held);
 		expect(String(ts.render(live))).toBe(source);
 		ts.release(live);
-		expect(ts.diagnostics.builtMemory()).toEqual(released);
+		expect(ts.diagnostics.arenaMemory()).toEqual(released);
 	});
 });

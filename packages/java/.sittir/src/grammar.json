@@ -4379,7 +4379,10 @@
                 {
                   "type": "BLANK"
                 }
-              ]
+              ],
+              "annotations": {
+                "variantOf": "annotation_argument_list"
+              }
             }
           ]
         },

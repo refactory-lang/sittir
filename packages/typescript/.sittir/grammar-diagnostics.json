@@ -459,87 +459,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between _type_query_call_expression, call_expression_call on '[' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_type_query_call_expression",
-          "call_expression_call"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_type_query_call_expression"
-        ],
-        [
-          "call_expression_call",
-          "call_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'<'",
-          "'('",
-          "'typeof'",
-          "import",
-          "arguments"
-        ],
-        "lookahead": "'['",
-        "interpretations": [
-          "_type_query_call_expression",
-          "call_expression_call"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between _type_query_call_expression_in_type_annotation, call_expression_call on '.' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_type_query_call_expression_in_type_annotation",
-          "call_expression_call"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_type_query_call_expression_in_type_annotation"
-        ],
-        [
-          "call_expression_call",
-          "call_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'<'",
-          "'('",
-          "import",
-          "arguments"
-        ],
-        "lookahead": "'.'",
-        "interpretations": [
-          "_type_query_call_expression_in_type_annotation",
-          "call_expression_call"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between array, array_pattern, tuple_type on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -739,45 +658,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between arrow_function, update_expression_postfix on '++' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "arrow_function",
-          "update_expression_postfix"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "arrow_function"
-        ],
-        [
-          "update_expression_postfix",
-          "update_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "call_signature",
-          "'=>'",
-          "expression"
-        ],
-        "lookahead": "'++'",
-        "interpretations": [
-          "update_expression_postfix",
-          "arrow_function"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between assignment_expression, pattern on '=' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -854,44 +734,6 @@
           "instantiation_expression",
           "binary_expression_default",
           "call_expression_call",
-          "await_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between await_expression, update_expression_postfix on '++' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "await_expression",
-          "update_expression_postfix"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "await_expression"
-        ],
-        [
-          "update_expression_postfix",
-          "update_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'await'",
-          "expression"
-        ],
-        "lookahead": "'++'",
-        "interpretations": [
-          "update_expression_postfix",
           "await_expression"
         ]
       }
@@ -1057,34 +899,47 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between import, meta_property_import_meta on '.' resolved by AddConflict (default)",
+    "message": "conflict between instantiation_expression, binary_expression_default, call_expression_call, update_expression_prefix on '<' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "import",
-          "meta_property_import_meta"
+          "instantiation_expression",
+          "binary_expression_default",
+          "call_expression_call",
+          "update_expression_prefix"
         ]
       },
-      "step": "default",
+      "step": "upstream-declared",
       "sourceChains": [
         [
-          "import"
+          "instantiation_expression"
         ],
         [
-          "meta_property_import_meta",
-          "meta_property"
+          "binary_expression_default",
+          "binary_expression"
+        ],
+        [
+          "call_expression_call",
+          "call_expression"
+        ],
+        [
+          "update_expression_prefix",
+          "update_expression"
         ]
       ],
       "conflict": {
         "symbolSequence": [
-          "'import'"
+          "'++'",
+          "expression"
         ],
-        "lookahead": "'.'",
+        "lookahead": "'<'",
         "interpretations": [
-          "import",
-          "meta_property_import_meta"
+          "instantiation_expression",
+          "binary_expression_default",
+          "call_expression_call",
+          "update_expression_prefix"
         ]
       }
     }
@@ -2024,82 +1879,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_expression, export_statement_default_from on '*' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_expression",
-          "export_statement_default_from"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "primary_expression"
-        ],
-        [
-          "export_statement_default_from",
-          "export_statement_default",
-          "export_statement"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'export'"
-        ],
-        "lookahead": "'*'",
-        "interpretations": [
-          "primary_expression",
-          "export_statement_default_from",
-          "export_statement_default_from"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between primary_expression, export_statement_namespace_export on 'as' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_expression",
-          "export_statement_namespace_export"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "primary_expression"
-        ],
-        [
-          "export_statement_namespace_export",
-          "export_statement"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'export'"
-        ],
-        "lookahead": "'as'",
-        "interpretations": [
-          "primary_expression",
-          "export_statement_namespace_export"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between primary_expression, for_header_let_const_kind on '[' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -2335,43 +2114,6 @@
         "interpretations": [
           "primary_expression",
           "literal_type"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between primary_expression, meta_property_new_target on '.' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_expression",
-          "meta_property_new_target"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "primary_expression"
-        ],
-        [
-          "meta_property_new_target",
-          "meta_property"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'new'"
-        ],
-        "lookahead": "'.'",
-        "interpretations": [
-          "primary_expression",
-          "meta_property_new_target"
         ]
       }
     }
@@ -3063,22 +2805,6 @@
       "symbols": [
         "assignment_expression",
         "object_assignment_pattern"
-      ]
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-unnecessary-upstream",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "upstream declares the conflict call_expression, instantiation_expression, binary_expression, update_expression, which the reshaped grammar never reports",
-    "canProceed": true,
-    "details": {
-      "symbols": [
-        "call_expression",
-        "instantiation_expression",
-        "binary_expression",
-        "update_expression"
       ]
     }
   },

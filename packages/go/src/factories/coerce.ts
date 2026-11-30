@@ -24,6 +24,7 @@ import {
 	describeValue,
 	isNodeOfKind,
 	isNodeValue,
+	isWrapperConfig,
 	listStorage,
 	numberRefusal,
 	withOptions
@@ -107,14 +108,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	comment_arm1: { factory: (content: string) => _resolveByKind('comment_arm1', content) },
 	comment_arm2: { factory: (content: string) => _resolveByKind('comment_arm2', content) },
 	import_spec_list_arm: { pattern: F._leafRe_buildImportSpecListArm, factory: F.buildImportSpecListArm },
-	_tight: { values: [''], factory: () => F.buildTight },
-	_space: { values: [' '], factory: () => F.buildSpace },
-	_tab: { values: ['\t'], factory: () => F.buildTab },
-	_newline: { values: ['\n'], factory: () => F.buildNewline },
-	_blankline: { values: ['\n\n'], factory: () => F.buildBlankline },
-	_double_blankline: { values: ['\n\n\n'], factory: () => F.buildDoubleBlankline },
-	_indent: { values: ['﷐\n'], factory: () => F.buildIndent },
-	_dedent: { values: ['﷑\n'], factory: () => F.buildDedent },
 	package_identifier: {
 		pattern: F._leafRe_buildIdentifier,
 		factory: (text: string) => F.buildPackageIdentifier(F.buildIdentifier(text) as never)
@@ -180,15 +173,7 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'int_literal_arm4',
 	'int_literal_arm5',
 	'float_literal_arm2',
-	'import_spec_list_arm',
-	'_tight',
-	'_space',
-	'_tab',
-	'_newline',
-	'_blankline',
-	'_double_blankline',
-	'_indent',
-	'_dedent'
+	'import_spec_list_arm'
 ]);
 
 function _buildGuardedText(v: string, kind: string): AnyUntypedNode | number {
@@ -200,14 +185,6 @@ function _buildGuardedText(v: string, kind: string): AnyUntypedNode | number {
 }
 
 const _TEXT_KINDS_BY_RANK: readonly string[] = [
-	'_tight',
-	'_space',
-	'_tab',
-	'_newline',
-	'_blankline',
-	'_double_blankline',
-	'_indent',
-	'_dedent',
 	'raw_string_literal_content',
 	'interpreted_string_literal_content',
 	'dot',
@@ -260,30 +237,97 @@ function _isFromKind(k: string): k is keyof _FromMap {
 	return k in _fromMap;
 }
 
-function _fromOfTag(tag: unknown, candidates: readonly string[]): keyof _FromMap {
+function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 	const name = typeof tag === 'number' ? KIND_NAMES.get(tag) : undefined;
 	if (
 		name !== undefined &&
-		_isFromKind(name) &&
+		(_isFromKind(name) || name in _fromOptioned) &&
 		candidates.some((c) => c === name || _BARE_ACCEPTS[c]?.has(tag as number))
 	)
 		return name;
 	throw new Error(`the $type tag ${JSON.stringify(tag)} is not a kind id of [${candidates.join(', ')}]`);
 }
 
-function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
-	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	const { $type, ...rest } = v as Record<string, unknown>;
-	return { tag: $type, rest };
+function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
+	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
+	const split = _splitOptions(kind, rest, options);
+	return _buildWithOptions(kind, split.slots, split.given ?? {});
 }
 
-function _resolveByKind<K extends keyof _FromMap>(kind: K, rest: _LooseFieldInput): ReturnType<_FromMap[K]> {
-	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
-		return fn(rest);
-	const text = (rest as { text?: unknown }).text;
+function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
+	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
+	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+}
+
+function _defined(options: object): Record<string, unknown> {
+	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
+}
+
+function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
+	const found = _defined(options);
+	for (const k of keys) {
+		const v = (options as Record<string, unknown>)[k];
+		if (v !== undefined) found[k] = v;
+	}
+	return found;
+}
+
+function _strayKeys(value: object, kinds: readonly string[]): string[] {
+	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
+}
+
+function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
+	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
+	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
+		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
+		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
+		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
+		getOwnPropertyDescriptor: (_target, key) => {
+			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
+			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
+		}
+	}) as _LooseFieldInput;
+}
+
+function _splitOptions(
+	kind: string,
+	rest: _LooseFieldInput,
+	options?: object
+): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
+	const keys = _optionKeys[kind];
+	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
+	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
+	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
+		return { slots: rest, given: explicit };
+	const own: Record<string, unknown> = {};
+	for (const k of keys) {
+		const v = (rest as Record<string, unknown>)[k];
+		if (v !== undefined) own[k] = v;
+	}
+	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
+	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+}
+
+function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+	const optioned = _fromOptioned[kind];
+	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
+	return optioned(slots, given);
+}
+
+function _resolveByKind<K extends keyof _FromMap>(
+	kind: K,
+	rest: _LooseFieldInput,
+	options?: object
+): ReturnType<_FromMap[K]> {
+	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
+	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in rest)
+	const split = _splitOptions(kind, rest, options);
+	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
+	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
+	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
 	return fn(rest);
 }
@@ -552,7 +596,7 @@ function _resolveOne<T>(
 	}
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
-		const built = _resolveByKind(
+		const built = _resolveByName(
 			_fromOfTag(tagged.tag, [...leafKinds, ...branchKinds]),
 			tagged.rest
 		) as _LooseFieldInput;
@@ -581,8 +625,12 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
+		const strays =
+			typeof v === 'object' && !Array.isArray(v) && !isNodeValue(v)
+				? _strayKeys(v, [...leafKinds, ...branchKinds])
+				: [];
 		throw new Error(
-			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}`
+			`_resolveOne: cannot resolve value to any of [${[...leafKinds, ...branchKinds].join(', ')}]: ${describeValue(v)}${strays.length === 0 ? '' : ` (keys that are neither slots nor options of these kinds: ${strays.join(', ')})`}`
 		);
 	}
 	if (typeof v === 'string') {
@@ -613,7 +661,7 @@ function _listElements(
 	const elements = input.map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
-		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
+		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
 		if (bagKinds === undefined || bagKinds.length === 0) return e;
 		if (bagKinds.length > 1)
 			throw new Error(
@@ -641,7 +689,7 @@ function _resolveOneLeaf<T>(v: _LooseFieldInput, kind: string): Admit<T> {
 	}
 	if (typeof v === 'string' && _leafRegistry[kind] !== undefined) return _buildGuardedText(v, kind) as Admit<T>;
 	const tagged = _splitTag(v);
-	if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
+	if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneLeaf: cannot resolve value to leaf kind '${kind}': ${describeValue(v)}`);
 	}
@@ -991,7 +1039,8 @@ function _resolveOneBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	altKinds?: readonly (string | number)[],
-	optionalSlot?: boolean
+	optionalSlot?: boolean,
+	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
@@ -999,7 +1048,7 @@ function _resolveOneBranch<T>(
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind]);
 		if (kn !== kind && kind in _wrapKindIds)
-			return _resolveOneBranch<T>(_resolveByKind(kn, tagged.rest), kind, altKinds);
+			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
 	if (isNodeValue(v)) {
 		const wrapId = _wrapKindIds[kind];
@@ -1013,12 +1062,15 @@ function _resolveOneBranch<T>(
 		return _wrapArray(kind, v) as Admit<T>;
 	}
 	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _isFromKind(kind)) {
-		return _resolveByKind(kind, v) as Admit<T>;
+		return _resolveByKind(kind, v, options) as Admit<T>;
 	}
 	if (typeof v === 'object' && !Array.isArray(v)) {
 		const tagged = _splitTag(v);
-		if (tagged !== undefined) return _resolveByKind(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;
-		if (_isFromKind(kind)) return _resolveByKind(kind, v) as Admit<T>;
+		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
+		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
+		const split = _splitOptions(kind, v, options);
+		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
+			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -1035,11 +1087,12 @@ function _resolveManyLeaf<T>(v: _LooseFieldInput, kind: string): readonly Admit<
 function _resolveManyBranch<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	altKinds?: readonly (string | number)[]
+	altKinds?: readonly (string | number)[],
+	options?: object
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneBranch<T>(e, kind, altKinds));
+	return arr.map((e) => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));
 }
 
 function _resolveBooleanKeyword<T>(v: _LooseFieldInput): T {
@@ -1377,7 +1430,7 @@ export function coerceToSourceFile(input?: undefined): ReturnType<typeof F.build
 export function coerceToSourceFile(input?: T.SourceFile.Loose): ReturnType<typeof F.buildSourceFile> {
 	if (!_isLooseConfig<T.SourceFile.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildSourceFile>;
-	currentHandle()?.admit(TSKindId.SourceFile, [input]);
+	currentHandle()?.admit?.(TSKindId.SourceFile, [input]);
 	return F.buildSourceFile({
 		elements: resolveSourceFile_elements(input?.elements),
 		topLevelDeclaration: resolveSourceFile_topLevelDeclaration(input?.topLevelDeclaration)
@@ -1403,6 +1456,8 @@ export function coerceToPackageClause<const I extends T.PackageClause.Loose>(
 ): ReturnType<typeof F.buildPackageClause>;
 export function coerceToPackageClause(input: T.PackageClause.Loose): ReturnType<typeof F.buildPackageClause> {
 	if (isNodeOfKind(input, TSKindId.PackageClause)) return input as unknown as ReturnType<typeof F.buildPackageClause>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'packageIdentifier', TSKindId.PackageClause))
+		currentHandle()?.admit?.(TSKindId.PackageClause, [input], undefined, true);
 	return F.buildPackageClause(
 		_resolveOneBranch<T.PackageIdentifier>(
 			configFieldOr(input, 'packageIdentifier', () => input, TSKindId.PackageClause),
@@ -1425,6 +1480,8 @@ export function coerceToImportDeclaration(
 ): ReturnType<typeof F.buildImportDeclaration> {
 	if (isNodeOfKind(input, TSKindId.ImportDeclaration))
 		return input as unknown as ReturnType<typeof F.buildImportDeclaration>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImportDeclaration))
+		currentHandle()?.admit?.(TSKindId.ImportDeclaration, [input], undefined, true);
 	return F.buildImportDeclaration(
 		_resolveOne<T.ImportSpec | T.ImportSpecList>(
 			configFieldOr(input, 'content', () => input, TSKindId.ImportDeclaration),
@@ -1454,7 +1511,7 @@ export function coerceToImportSpec<const I extends T.ImportSpec.Loose>(
 ): ReturnType<typeof F.buildImportSpec>;
 export function coerceToImportSpec(input: T.ImportSpec.Loose): ReturnType<typeof F.buildImportSpec> {
 	if (!_isLooseConfig<T.ImportSpec.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildImportSpec>;
-	currentHandle()?.admit(TSKindId.ImportSpec, [input]);
+	currentHandle()?.admit?.(TSKindId.ImportSpec, [input]);
 	return F.buildImportSpec({
 		name: resolveImportSpec_name(input.name),
 		path: resolveImportSpec_path(input.path)
@@ -1483,6 +1540,8 @@ export function coerceToImportSpecList(input?: undefined): ReturnType<typeof F.b
 export function coerceToImportSpecList(input?: T.ImportSpecList.Loose): ReturnType<typeof F.buildImportSpecList> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ImportSpecList))
 		return input as unknown as ReturnType<typeof F.buildImportSpecList>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'importSpecListGroup', TSKindId.ImportSpecList))
+		currentHandle()?.admit?.(TSKindId.ImportSpecList, [input], undefined, true);
 	return F.buildImportSpecList(
 		_resolveOneBranch<T.ImportSpecListGroup>(
 			configFieldOr(input, 'importSpecListGroup', () => input, TSKindId.ImportSpecList),
@@ -1505,6 +1564,8 @@ export function coerceToConstDeclaration<const I extends T.ConstDeclaration.Loos
 export function coerceToConstDeclaration(input: T.ConstDeclaration.Loose): ReturnType<typeof F.buildConstDeclaration> {
 	if (isNodeOfKind(input, TSKindId.ConstDeclaration))
 		return input as unknown as ReturnType<typeof F.buildConstDeclaration>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ConstDeclaration))
+		currentHandle()?.admit?.(TSKindId.ConstDeclaration, [input], undefined, true);
 	return F.buildConstDeclaration(
 		_resolveOne<T.ConstSpec | T.ConstDeclarationArm>(
 			configFieldOr(input, 'content', () => input, TSKindId.ConstDeclaration),
@@ -1529,7 +1590,7 @@ export function coerceToConstSpec<const I extends T.ConstSpec.Loose>(
 ): ReturnType<typeof F.buildConstSpec>;
 export function coerceToConstSpec(input: T.ConstSpec.Loose): ReturnType<typeof F.buildConstSpec> {
 	if (!_isLooseConfig<T.ConstSpec.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildConstSpec>;
-	currentHandle()?.admit(TSKindId.ConstSpec, [input]);
+	currentHandle()?.admit?.(TSKindId.ConstSpec, [input]);
 	return F.buildConstSpec({
 		names: resolveConstSpec_names(input.names),
 		constSpecGroup: resolveConstSpec_constSpecGroup(input.constSpecGroup)
@@ -1547,6 +1608,8 @@ export function coerceToVarDeclaration<const I extends T.VarDeclaration.Loose>(
 ): ReturnType<typeof F.buildVarDeclaration>;
 export function coerceToVarDeclaration(input: T.VarDeclaration.Loose): ReturnType<typeof F.buildVarDeclaration> {
 	if (isNodeOfKind(input, TSKindId.VarDeclaration)) return input as unknown as ReturnType<typeof F.buildVarDeclaration>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.VarDeclaration))
+		currentHandle()?.admit?.(TSKindId.VarDeclaration, [input], undefined, true);
 	return F.buildVarDeclaration(
 		_resolveOne<T.VarSpec | T.VarSpecList>(
 			configFieldOr(input, 'content', () => input, TSKindId.VarDeclaration),
@@ -1569,7 +1632,7 @@ export function coerceToVarSpec<const I extends T.VarSpec.Loose>(
 ): ReturnType<typeof F.buildVarSpec>;
 export function coerceToVarSpec(input: T.VarSpec.Loose): ReturnType<typeof F.buildVarSpec> {
 	if (!_isLooseConfig<T.VarSpec.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildVarSpec>;
-	currentHandle()?.admit(TSKindId.VarSpec, [input]);
+	currentHandle()?.admit?.(TSKindId.VarSpec, [input]);
 	return F.buildVarSpec({
 		names: resolveVarSpec_names(input.names),
 		content: resolveVarSpec_content(input.content)
@@ -1581,7 +1644,7 @@ export function coerceToVarSpecList<const A extends T.VarSpecList.LooseArgs>(
 	...args: RefusingInput<A, T.VarSpecList.LooseArgs>
 ): ReturnType<typeof F.buildVarSpecList>;
 export function coerceToVarSpecList(...input: T.VarSpecList.LooseArgs): ReturnType<typeof F.buildVarSpecList> {
-	currentHandle()?.admit(TSKindId.VarSpecList, input);
+	currentHandle()?.admit?.(TSKindId.VarSpecList, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -1656,7 +1719,7 @@ export function coerceToFunctionDeclaration(
 ): ReturnType<typeof F.buildFunctionDeclaration> {
 	if (!_isLooseConfig<T.FunctionDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildFunctionDeclaration>;
-	currentHandle()?.admit(TSKindId.FunctionDeclaration, [input]);
+	currentHandle()?.admit?.(TSKindId.FunctionDeclaration, [input]);
 	return F.buildFunctionDeclaration({
 		name: resolveFunctionDeclaration_name(input.name),
 		typeParameters: resolveFunctionDeclaration_typeParameters(input.typeParameters),
@@ -1715,7 +1778,7 @@ export function coerceToMethodDeclaration(
 ): ReturnType<typeof F.buildMethodDeclaration> {
 	if (!_isLooseConfig<T.MethodDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildMethodDeclaration>;
-	currentHandle()?.admit(TSKindId.MethodDeclaration, [input]);
+	currentHandle()?.admit?.(TSKindId.MethodDeclaration, [input]);
 	return F.buildMethodDeclaration({
 		receiver: resolveMethodDeclaration_receiver(input.receiver),
 		name: resolveMethodDeclaration_name(input.name),
@@ -1750,6 +1813,11 @@ export function coerceToTypeParameterList(...args: unknown[]): ReturnType<typeof
 	const input = args[0] as T.TypeParameterList.Loose;
 	if (isNodeOfKind(input, TSKindId.TypeParameterList))
 		return input as unknown as ReturnType<typeof F.buildTypeParameterList>;
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'typeParameterDeclarations', TSKindId.TypeParameterList)
+	)
+		currentHandle()?.admit?.(TSKindId.TypeParameterList, [input], undefined, true);
 	return F.buildTypeParameterList(
 		_resolveOneBranch<T.TypeParameterDeclarations>(
 			configFieldOr(input, 'typeParameterDeclarations', () => input, TSKindId.TypeParameterList),
@@ -1778,7 +1846,7 @@ export function coerceToTypeParameterDeclaration(
 ): ReturnType<typeof F.buildTypeParameterDeclaration> {
 	if (!_isLooseConfig<T.TypeParameterDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildTypeParameterDeclaration>;
-	currentHandle()?.admit(TSKindId.TypeParameterDeclaration, [input]);
+	currentHandle()?.admit?.(TSKindId.TypeParameterDeclaration, [input]);
 	return F.buildTypeParameterDeclaration({
 		names: resolveTypeParameterDeclaration_names(input.names),
 		bounds: resolveTypeParameterDeclaration_bounds(input.bounds)
@@ -1814,6 +1882,8 @@ export function coerceToParameterList(...args: unknown[]): ReturnType<typeof F.b
 	const input = args[0] as T.ParameterList.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ParameterList))
 		return input as unknown as ReturnType<typeof F.buildParameterList>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.ParameterList))
+		currentHandle()?.admit?.(TSKindId.ParameterList, [input], undefined, true);
 	return F.buildParameterList(
 		_resolveOneBranch<T.ParameterListElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.ParameterList),
@@ -1844,7 +1914,7 @@ export function coerceToParameterDeclaration(
 ): ReturnType<typeof F.buildParameterDeclaration> {
 	if (!_isLooseConfig<T.ParameterDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildParameterDeclaration>;
-	currentHandle()?.admit(TSKindId.ParameterDeclaration, [input]);
+	currentHandle()?.admit?.(TSKindId.ParameterDeclaration, [input]);
 	return F.buildParameterDeclaration({
 		names: resolveParameterDeclaration_names(input.names),
 		type: resolveParameterDeclaration_type(input.type)
@@ -1871,7 +1941,7 @@ export function coerceToVariadicParameterDeclaration(
 ): ReturnType<typeof F.buildVariadicParameterDeclaration> {
 	if (!_isLooseConfig<T.VariadicParameterDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildVariadicParameterDeclaration>;
-	currentHandle()?.admit(TSKindId.VariadicParameterDeclaration, [input]);
+	currentHandle()?.admit?.(TSKindId.VariadicParameterDeclaration, [input]);
 	return F.buildVariadicParameterDeclaration({
 		name: resolveVariadicParameterDeclaration_name(input.name),
 		type: resolveVariadicParameterDeclaration_type(input.type)
@@ -1906,7 +1976,7 @@ export function coerceToTypeAlias<const I extends T.TypeAlias.Loose>(
 ): ReturnType<typeof F.buildTypeAlias>;
 export function coerceToTypeAlias(input: T.TypeAlias.Loose): ReturnType<typeof F.buildTypeAlias> {
 	if (!_isLooseConfig<T.TypeAlias.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildTypeAlias>;
-	currentHandle()?.admit(TSKindId.TypeAlias, [input]);
+	currentHandle()?.admit?.(TSKindId.TypeAlias, [input]);
 	return F.buildTypeAlias({
 		name: resolveTypeAlias_name(input.name),
 		typeParameters: resolveTypeAlias_typeParameters(input.typeParameters),
@@ -1926,6 +1996,8 @@ export function coerceToTypeDeclaration<const I extends T.TypeDeclaration.Loose>
 export function coerceToTypeDeclaration(input: T.TypeDeclaration.Loose): ReturnType<typeof F.buildTypeDeclaration> {
 	if (isNodeOfKind(input, TSKindId.TypeDeclaration))
 		return input as unknown as ReturnType<typeof F.buildTypeDeclaration>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.TypeDeclaration))
+		currentHandle()?.admit?.(TSKindId.TypeDeclaration, [input], undefined, true);
 	return F.buildTypeDeclaration(
 		_resolveOne<T.TypeSpec | T.TypeAlias | T.TypeDeclarationArm>(
 			configFieldOr(input, 'content', () => input, TSKindId.TypeDeclaration),
@@ -1963,7 +2035,7 @@ export function coerceToTypeSpec<const I extends T.TypeSpec.Loose>(
 ): ReturnType<typeof F.buildTypeSpec>;
 export function coerceToTypeSpec(input: T.TypeSpec.Loose): ReturnType<typeof F.buildTypeSpec> {
 	if (!_isLooseConfig<T.TypeSpec.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildTypeSpec>;
-	currentHandle()?.admit(TSKindId.TypeSpec, [input]);
+	currentHandle()?.admit?.(TSKindId.TypeSpec, [input]);
 	return F.buildTypeSpec({
 		name: resolveTypeSpec_name(input.name),
 		typeParameters: resolveTypeSpec_typeParameters(input.typeParameters),
@@ -1975,7 +2047,7 @@ export function coerceToExpressionList<const A extends T.ExpressionList.LooseArg
 	...args: RefusingInput<A, T.ExpressionList.LooseArgs>
 ): ReturnType<typeof F.buildExpressionList>;
 export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): ReturnType<typeof F.buildExpressionList> {
-	currentHandle()?.admit(TSKindId.ExpressionList, input);
+	currentHandle()?.admit?.(TSKindId.ExpressionList, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ExpressionList))
 		return input[0] as unknown as ReturnType<typeof F.buildExpressionList>;
 	const _elems: readonly unknown[] = (() => {
@@ -2006,6 +2078,8 @@ export function coerceToParenthesizedType<const I extends T.ParenthesizedType.Lo
 export function coerceToParenthesizedType(
 	input: T.ParenthesizedType.Loose
 ): ReturnType<typeof F.buildParenthesizedType> {
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.ParenthesizedType))
+		currentHandle()?.admit?.(TSKindId.ParenthesizedType, [input], undefined, true);
 	return F.buildParenthesizedType(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'type', () => input, TSKindId.ParenthesizedType),
@@ -2033,7 +2107,7 @@ export function coerceToGenericType<const I extends T.GenericType.Loose>(
 export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<typeof F.buildGenericType> {
 	if (!_isLooseConfig<T.GenericType.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildGenericType>;
-	currentHandle()?.admit(TSKindId.GenericType, [input]);
+	currentHandle()?.admit?.(TSKindId.GenericType, [input]);
 	return F.buildGenericType({
 		type: resolveGenericType_type(input.type),
 		typeArguments: resolveGenericType_typeArguments(input.typeArguments)
@@ -2059,6 +2133,8 @@ export function coerceToTypeArguments(...args: unknown[]): ReturnType<typeof F.b
 		return F.buildTypeArguments(coerceToTypeElems(...(args as Parameters<typeof coerceToTypeElems>)));
 	const input = args[0] as T.TypeArguments.Loose;
 	if (isNodeOfKind(input, TSKindId.TypeArguments)) return input as unknown as ReturnType<typeof F.buildTypeArguments>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'typeElems', TSKindId.TypeArguments))
+		currentHandle()?.admit?.(TSKindId.TypeArguments, [input], undefined, true);
 	return F.buildTypeArguments(
 		_resolveOneBranch<T.TypeElems>(
 			configFieldOr(input, 'typeElems', () => input, TSKindId.TypeArguments),
@@ -2075,6 +2151,8 @@ export function coerceToPointerType<const I extends T.PointerType.Loose>(
 	input: RefusingInput<I, T.PointerType.Loose>
 ): ReturnType<typeof F.buildPointerType>;
 export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<typeof F.buildPointerType> {
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerType))
+		currentHandle()?.admit?.(TSKindId.PointerType, [input], undefined, true);
 	return F.buildPointerType(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'type', () => input, TSKindId.PointerType),
@@ -2100,7 +2178,7 @@ export function coerceToArrayType<const I extends T.ArrayType.Loose>(
 ): ReturnType<typeof F.buildArrayType>;
 export function coerceToArrayType(input: T.ArrayType.Loose): ReturnType<typeof F.buildArrayType> {
 	if (!_isLooseConfig<T.ArrayType.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildArrayType>;
-	currentHandle()?.admit(TSKindId.ArrayType, [input]);
+	currentHandle()?.admit?.(TSKindId.ArrayType, [input]);
 	return F.buildArrayType({
 		length: resolveArrayType_length(input.length),
 		element: resolveArrayType_element(input.element)
@@ -2121,6 +2199,8 @@ export function coerceToImplicitLengthArrayType(
 ): ReturnType<typeof F.buildImplicitLengthArrayType> {
 	if (isNodeOfKind(input, TSKindId.ImplicitLengthArrayType))
 		return input as unknown as ReturnType<typeof F.buildImplicitLengthArrayType>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'element', TSKindId.ImplicitLengthArrayType))
+		currentHandle()?.admit?.(TSKindId.ImplicitLengthArrayType, [input], undefined, true);
 	return F.buildImplicitLengthArrayType(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'element', () => input, TSKindId.ImplicitLengthArrayType),
@@ -2138,6 +2218,8 @@ export function coerceToSliceType<const I extends T.SliceType.Loose>(
 	input: RefusingInput<I, T.SliceType.Loose>
 ): ReturnType<typeof F.buildSliceType>;
 export function coerceToSliceType(input: T.SliceType.Loose): ReturnType<typeof F.buildSliceType> {
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'element', TSKindId.SliceType))
+		currentHandle()?.admit?.(TSKindId.SliceType, [input], undefined, true);
 	return F.buildSliceType(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'element', () => input, TSKindId.SliceType),
@@ -2163,6 +2245,8 @@ export function coerceToStructType(input?: undefined): ReturnType<typeof F.build
 export function coerceToStructType(input?: T.StructType.Loose): ReturnType<typeof F.buildStructType> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.StructType))
 		return input as unknown as ReturnType<typeof F.buildStructType>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'fieldDeclarationList', TSKindId.StructType))
+		currentHandle()?.admit?.(TSKindId.StructType, [input], undefined, true);
 	return F.buildStructType(
 		_resolveOneBranch<T.FieldDeclarationList>(
 			configFieldOr(input, 'fieldDeclarationList', () => input, TSKindId.StructType),
@@ -2179,6 +2263,8 @@ export function coerceToNegatedType<const I extends T.NegatedType.Loose>(
 	input: RefusingInput<I, T.NegatedType.Loose>
 ): ReturnType<typeof F.buildNegatedType>;
 export function coerceToNegatedType(input: T.NegatedType.Loose): ReturnType<typeof F.buildNegatedType> {
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.NegatedType))
+		currentHandle()?.admit?.(TSKindId.NegatedType, [input], undefined, true);
 	return F.buildNegatedType(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'type', () => input, TSKindId.NegatedType),
@@ -2204,6 +2290,11 @@ export function coerceToFieldDeclarationList(
 ): ReturnType<typeof F.buildFieldDeclarationList> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.FieldDeclarationList))
 		return input as unknown as ReturnType<typeof F.buildFieldDeclarationList>;
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'fieldDeclarationListGroup', TSKindId.FieldDeclarationList)
+	)
+		currentHandle()?.admit?.(TSKindId.FieldDeclarationList, [input], undefined, true);
 	return F.buildFieldDeclarationList(
 		_resolveOneBranch<T.FieldDeclarationListGroup>(
 			configFieldOr(input, 'fieldDeclarationListGroup', () => input, TSKindId.FieldDeclarationList),
@@ -2250,7 +2341,7 @@ export function coerceToFieldDeclaration(input?: undefined): ReturnType<typeof F
 export function coerceToFieldDeclaration(input?: T.FieldDeclaration.Loose): ReturnType<typeof F.buildFieldDeclaration> {
 	if (!_isLooseConfig<T.FieldDeclaration.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildFieldDeclaration>;
-	currentHandle()?.admit(TSKindId.FieldDeclaration, [input]);
+	currentHandle()?.admit?.(TSKindId.FieldDeclaration, [input]);
 	return F.buildFieldDeclaration({
 		names: resolveFieldDeclaration_names(input?.names),
 		type: resolveFieldDeclaration_type(input?.type),
@@ -2273,6 +2364,8 @@ export function coerceToInterfaceType(input?: undefined): ReturnType<typeof F.bu
 export function coerceToInterfaceType(input?: T.InterfaceType.Loose): ReturnType<typeof F.buildInterfaceType> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.InterfaceType))
 		return input as unknown as ReturnType<typeof F.buildInterfaceType>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'interfaceTypeGroup', TSKindId.InterfaceType))
+		currentHandle()?.admit?.(TSKindId.InterfaceType, [input], undefined, true);
 	return F.buildInterfaceType(
 		_resolveOneBranch<T.InterfaceTypeGroup>(
 			configFieldOr(input, 'interfaceTypeGroup', () => input, TSKindId.InterfaceType),
@@ -2308,7 +2401,7 @@ export function coerceToMethodElem<const I extends T.MethodElem.Loose>(
 ): ReturnType<typeof F.buildMethodElem>;
 export function coerceToMethodElem(input: T.MethodElem.Loose): ReturnType<typeof F.buildMethodElem> {
 	if (!_isLooseConfig<T.MethodElem.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildMethodElem>;
-	currentHandle()?.admit(TSKindId.MethodElem, [input]);
+	currentHandle()?.admit?.(TSKindId.MethodElem, [input]);
 	return F.buildMethodElem({
 		name: resolveMethodElem_name(input.name),
 		parameters: resolveMethodElem_parameters(input.parameters),
@@ -2320,7 +2413,7 @@ export function coerceToTypeElem<const A extends T.TypeElem.LooseArgs>(
 	...args: RefusingInput<A, T.TypeElem.LooseArgs>
 ): ReturnType<typeof F.buildTypeElem>;
 export function coerceToTypeElem(...input: T.TypeElem.LooseArgs): ReturnType<typeof F.buildTypeElem> {
-	currentHandle()?.admit(TSKindId.TypeElem, input);
+	currentHandle()?.admit?.(TSKindId.TypeElem, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeElem))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeElem>;
 	const _elems: readonly unknown[] = (() => {
@@ -2347,7 +2440,7 @@ export function coerceToMapType<const I extends T.MapType.Loose>(
 ): ReturnType<typeof F.buildMapType>;
 export function coerceToMapType(input: T.MapType.Loose): ReturnType<typeof F.buildMapType> {
 	if (!_isLooseConfig<T.MapType.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildMapType>;
-	currentHandle()?.admit(TSKindId.MapType, [input]);
+	currentHandle()?.admit?.(TSKindId.MapType, [input]);
 	return F.buildMapType({
 		key: resolveMapType_key(input.key),
 		value: resolveMapType_value(input.value)
@@ -2377,7 +2470,7 @@ export function coerceToFunctionType(input?: undefined): ReturnType<typeof F.bui
 export function coerceToFunctionType(input?: T.FunctionType.Loose): ReturnType<typeof F.buildFunctionType> {
 	if (!_isLooseConfig<T.FunctionType.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildFunctionType>;
-	currentHandle()?.admit(TSKindId.FunctionType, [input]);
+	currentHandle()?.admit?.(TSKindId.FunctionType, [input]);
 	return F.buildFunctionType({
 		parameters: resolveFunctionType_parameters(input?.parameters),
 		result: resolveFunctionType_result(input?.result)
@@ -2403,6 +2496,8 @@ export function coerceToBlock(input?: undefined): ReturnType<typeof F.buildBlock
 export function coerceToBlock(input?: T.Block.Loose): ReturnType<typeof F.buildBlock> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.Block))
 		return input as unknown as ReturnType<typeof F.buildBlock>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'statementList', TSKindId.Block))
+		currentHandle()?.admit?.(TSKindId.Block, [input], undefined, true);
 	return F.buildBlock(
 		_resolveOneBranch<T.StatementList>(
 			configFieldOr(input, 'statementList', () => input, TSKindId.Block),
@@ -2424,6 +2519,8 @@ export function coerceToStatementList<const I extends T.StatementList.Loose>(
 ): ReturnType<typeof F.buildStatementList>;
 export function coerceToStatementList(input: T.StatementList.Loose): ReturnType<typeof F.buildStatementList> {
 	if (isNodeOfKind(input, TSKindId.StatementList)) return input as unknown as ReturnType<typeof F.buildStatementList>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.StatementList))
+		currentHandle()?.admit?.(TSKindId.StatementList, [input], undefined, true);
 	return F.buildStatementList(
 		_resolveOne<T.StatementListArm | T.EmptyLabeledStatement>(
 			configFieldOr(input, 'content', () => input, TSKindId.StatementList),
@@ -2454,6 +2551,8 @@ export function coerceToExpressionStatement(
 ): ReturnType<typeof F.buildExpressionStatement> {
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement))
 		return input as unknown as ReturnType<typeof F.buildExpressionStatement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.ExpressionStatement))
+		currentHandle()?.admit?.(TSKindId.ExpressionStatement, [input], undefined, true);
 	return F.buildExpressionStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -2495,7 +2594,7 @@ export function coerceToSendStatement<const I extends T.SendStatement.Loose>(
 export function coerceToSendStatement(input: T.SendStatement.Loose): ReturnType<typeof F.buildSendStatement> {
 	if (!_isLooseConfig<T.SendStatement.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildSendStatement>;
-	currentHandle()?.admit(TSKindId.SendStatement, [input]);
+	currentHandle()?.admit?.(TSKindId.SendStatement, [input]);
 	return F.buildSendStatement({
 		channel: resolveSendStatement_channel(input.channel),
 		value: resolveSendStatement_value(input.value)
@@ -2523,7 +2622,7 @@ export function coerceToReceiveStatement<const I extends T.ReceiveStatement.Loos
 export function coerceToReceiveStatement(input: T.ReceiveStatement.Loose): ReturnType<typeof F.buildReceiveStatement> {
 	if (!_isLooseConfig<T.ReceiveStatement.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildReceiveStatement>;
-	currentHandle()?.admit(TSKindId.ReceiveStatement, [input]);
+	currentHandle()?.admit?.(TSKindId.ReceiveStatement, [input]);
 	return F.buildReceiveStatement({
 		receiveStatementGroup: resolveReceiveStatement_receiveStatementGroup(input.receiveStatementGroup),
 		right: resolveReceiveStatement_right(input.right)
@@ -2544,6 +2643,8 @@ export function coerceToIncStatement<const I extends T.IncStatement.Loose>(
 ): ReturnType<typeof F.buildIncStatement>;
 export function coerceToIncStatement(input: T.IncStatement.Loose): ReturnType<typeof F.buildIncStatement> {
 	if (isNodeOfKind(input, TSKindId.IncStatement)) return input as unknown as ReturnType<typeof F.buildIncStatement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.IncStatement))
+		currentHandle()?.admit?.(TSKindId.IncStatement, [input], undefined, true);
 	return F.buildIncStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -2575,6 +2676,8 @@ export function coerceToDecStatement<const I extends T.DecStatement.Loose>(
 ): ReturnType<typeof F.buildDecStatement>;
 export function coerceToDecStatement(input: T.DecStatement.Loose): ReturnType<typeof F.buildDecStatement> {
 	if (isNodeOfKind(input, TSKindId.DecStatement)) return input as unknown as ReturnType<typeof F.buildDecStatement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.DecStatement))
+		currentHandle()?.admit?.(TSKindId.DecStatement, [input], undefined, true);
 	return F.buildDecStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -2604,7 +2707,20 @@ export function resolveAssignmentStatement_left(
 export function resolveAssignmentStatement_operator(
 	value: T.AssignmentStatement.LooseConfig['operator']
 ): Admit<T.AssignmentStatement['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.StarEq
+		| TSKindId.SlashEq
+		| TSKindId.PercentEq
+		| TSKindId.LtLtEq
+		| TSKindId.GtGtEq
+		| TSKindId.AmpEq
+		| TSKindId.AmpCaretEq
+		| TSKindId.PlusEq
+		| TSKindId.DashEq
+		| TSKindId.PipeEq
+		| TSKindId.CaretEq
+		| TSKindId.Eq
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOne<'*=' | '/=' | '%=' | '<<=' | '>>=' | '&=' | '&^=' | '+=' | '-=' | '|=' | '^=' | '='>(value, _K0, _K0)
 		),
@@ -2642,7 +2758,7 @@ export function coerceToAssignmentStatement(
 ): ReturnType<typeof F.buildAssignmentStatement> {
 	if (!_isLooseConfig<T.AssignmentStatement.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildAssignmentStatement>;
-	currentHandle()?.admit(TSKindId.AssignmentStatement, [input]);
+	currentHandle()?.admit?.(TSKindId.AssignmentStatement, [input]);
 	return F.buildAssignmentStatement({
 		left: resolveAssignmentStatement_left(input.left),
 		operator: resolveAssignmentStatement_operator(input.operator),
@@ -2676,7 +2792,7 @@ export function coerceToShortVarDeclaration(
 ): ReturnType<typeof F.buildShortVarDeclaration> {
 	if (!_isLooseConfig<T.ShortVarDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildShortVarDeclaration>;
-	currentHandle()?.admit(TSKindId.ShortVarDeclaration, [input]);
+	currentHandle()?.admit?.(TSKindId.ShortVarDeclaration, [input]);
 	return F.buildShortVarDeclaration({
 		left: resolveShortVarDeclaration_left(input.left),
 		right: resolveShortVarDeclaration_right(input.right)
@@ -2704,7 +2820,7 @@ export function coerceToLabeledStatement<const I extends T.LabeledStatement.Loos
 export function coerceToLabeledStatement(input: T.LabeledStatement.Loose): ReturnType<typeof F.buildLabeledStatement> {
 	if (!_isLooseConfig<T.LabeledStatement.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildLabeledStatement>;
-	currentHandle()?.admit(TSKindId.LabeledStatement, [input]);
+	currentHandle()?.admit?.(TSKindId.LabeledStatement, [input]);
 	return F.buildLabeledStatement({
 		label: resolveLabeledStatement_label(input.label),
 		statement: resolveLabeledStatement_statement(input.statement)
@@ -2725,6 +2841,8 @@ export function coerceToEmptyLabeledStatement(
 ): ReturnType<typeof F.buildEmptyLabeledStatement> {
 	if (isNodeOfKind(input, TSKindId.EmptyLabeledStatement))
 		return input as unknown as ReturnType<typeof F.buildEmptyLabeledStatement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'label', TSKindId.EmptyLabeledStatement))
+		currentHandle()?.admit?.(TSKindId.EmptyLabeledStatement, [input], undefined, true);
 	return F.buildEmptyLabeledStatement(
 		_resolveOneBranch<T.LabelName>(
 			configFieldOr(
@@ -2757,6 +2875,8 @@ export function coerceToBreakStatement(input?: undefined): ReturnType<typeof F.b
 export function coerceToBreakStatement(input?: T.BreakStatement.Loose): ReturnType<typeof F.buildBreakStatement> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BreakStatement))
 		return input as unknown as ReturnType<typeof F.buildBreakStatement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'label', TSKindId.BreakStatement))
+		currentHandle()?.admit?.(TSKindId.BreakStatement, [input], undefined, true);
 	return F.buildBreakStatement(
 		_resolveOneBranch<T.LabelName>(
 			configFieldOr(input, 'label', () => input, TSKindId.BreakStatement),
@@ -2782,6 +2902,8 @@ export function coerceToContinueStatement(
 ): ReturnType<typeof F.buildContinueStatement> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ContinueStatement))
 		return input as unknown as ReturnType<typeof F.buildContinueStatement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'label', TSKindId.ContinueStatement))
+		currentHandle()?.admit?.(TSKindId.ContinueStatement, [input], undefined, true);
 	return F.buildContinueStatement(
 		_resolveOneBranch<T.LabelName>(
 			configFieldOr(input, 'label', () => input, TSKindId.ContinueStatement),
@@ -2803,6 +2925,8 @@ export function coerceToGotoStatement<const I extends T.GotoStatement.Loose>(
 ): ReturnType<typeof F.buildGotoStatement>;
 export function coerceToGotoStatement(input: T.GotoStatement.Loose): ReturnType<typeof F.buildGotoStatement> {
 	if (isNodeOfKind(input, TSKindId.GotoStatement)) return input as unknown as ReturnType<typeof F.buildGotoStatement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'labelName', TSKindId.GotoStatement))
+		currentHandle()?.admit?.(TSKindId.GotoStatement, [input], undefined, true);
 	return F.buildGotoStatement(
 		_resolveOneBranch<T.LabelName>(
 			configFieldOr(input, 'labelName', () => input, TSKindId.GotoStatement),
@@ -2835,6 +2959,8 @@ export function coerceToReturnStatement(...args: unknown[]): ReturnType<typeof F
 	const input = args[0] as T.ReturnStatement.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement))
 		return input as unknown as ReturnType<typeof F.buildReturnStatement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expressionList', TSKindId.ReturnStatement))
+		currentHandle()?.admit?.(TSKindId.ReturnStatement, [input], undefined, true);
 	return F.buildReturnStatement(
 		_resolveOneBranch<T.ExpressionList>(
 			configFieldOr(input, 'expressionList', () => input, TSKindId.ReturnStatement),
@@ -2859,6 +2985,8 @@ export function coerceToGoStatement<const I extends T.GoStatement.Loose>(
 ): ReturnType<typeof F.buildGoStatement>;
 export function coerceToGoStatement(input: T.GoStatement.Loose): ReturnType<typeof F.buildGoStatement> {
 	if (isNodeOfKind(input, TSKindId.GoStatement)) return input as unknown as ReturnType<typeof F.buildGoStatement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.GoStatement))
+		currentHandle()?.admit?.(TSKindId.GoStatement, [input], undefined, true);
 	return F.buildGoStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -2890,6 +3018,8 @@ export function coerceToDeferStatement<const I extends T.DeferStatement.Loose>(
 ): ReturnType<typeof F.buildDeferStatement>;
 export function coerceToDeferStatement(input: T.DeferStatement.Loose): ReturnType<typeof F.buildDeferStatement> {
 	if (isNodeOfKind(input, TSKindId.DeferStatement)) return input as unknown as ReturnType<typeof F.buildDeferStatement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.DeferStatement))
+		currentHandle()?.admit?.(TSKindId.DeferStatement, [input], undefined, true);
 	return F.buildDeferStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -2940,7 +3070,7 @@ export function coerceToIfStatement<const I extends T.IfStatement.Loose>(
 export function coerceToIfStatement(input: T.IfStatement.Loose): ReturnType<typeof F.buildIfStatement> {
 	if (!_isLooseConfig<T.IfStatement.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildIfStatement>;
-	currentHandle()?.admit(TSKindId.IfStatement, [input]);
+	currentHandle()?.admit?.(TSKindId.IfStatement, [input]);
 	return F.buildIfStatement({
 		initializer: resolveIfStatement_initializer(input.initializer),
 		condition: resolveIfStatement_condition(input.condition),
@@ -2971,7 +3101,7 @@ export function coerceToForStatement(input?: undefined): ReturnType<typeof F.bui
 export function coerceToForStatement(input?: T.ForStatement.Loose): ReturnType<typeof F.buildForStatement> {
 	if (!_isLooseConfig<T.ForStatement.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildForStatement>;
-	currentHandle()?.admit(TSKindId.ForStatement, [input]);
+	currentHandle()?.admit?.(TSKindId.ForStatement, [input]);
 	return F.buildForStatement({
 		content: resolveForStatement_content(input?.content),
 		body: resolveForStatement_body(input?.body)
@@ -3005,7 +3135,7 @@ export function coerceToForClause(input?: undefined): ReturnType<typeof F.buildF
 export function coerceToForClause(input?: T.ForClause.Loose): ReturnType<typeof F.buildForClause> {
 	if (!_isLooseConfig<T.ForClause.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildForClause>;
-	currentHandle()?.admit(TSKindId.ForClause, [input]);
+	currentHandle()?.admit?.(TSKindId.ForClause, [input]);
 	return F.buildForClause({
 		initializer: resolveForClause_initializer(input?.initializer),
 		condition: resolveForClause_condition(input?.condition),
@@ -3032,7 +3162,7 @@ export function coerceToRangeClause<const I extends T.RangeClause.Loose>(
 export function coerceToRangeClause(input: T.RangeClause.Loose): ReturnType<typeof F.buildRangeClause> {
 	if (!_isLooseConfig<T.RangeClause.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildRangeClause>;
-	currentHandle()?.admit(TSKindId.RangeClause, [input]);
+	currentHandle()?.admit?.(TSKindId.RangeClause, [input]);
 	return F.buildRangeClause({
 		receiveStatementGroup: resolveRangeClause_receiveStatementGroup(input.receiveStatementGroup),
 		right: resolveRangeClause_right(input.right)
@@ -3072,7 +3202,7 @@ export function coerceToExpressionSwitchStatement(
 ): ReturnType<typeof F.buildExpressionSwitchStatement> {
 	if (!_isLooseConfig<T.ExpressionSwitchStatement.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildExpressionSwitchStatement>;
-	currentHandle()?.admit(TSKindId.ExpressionSwitchStatement, [input]);
+	currentHandle()?.admit?.(TSKindId.ExpressionSwitchStatement, [input]);
 	return F.buildExpressionSwitchStatement({
 		initializer: resolveExpressionSwitchStatement_initializer(input?.initializer),
 		value: resolveExpressionSwitchStatement_value(input?.value),
@@ -3103,7 +3233,7 @@ export function coerceToExpressionCase<const I extends T.ExpressionCase.Loose>(
 export function coerceToExpressionCase(input: T.ExpressionCase.Loose): ReturnType<typeof F.buildExpressionCase> {
 	if (!_isLooseConfig<T.ExpressionCase.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildExpressionCase>;
-	currentHandle()?.admit(TSKindId.ExpressionCase, [input]);
+	currentHandle()?.admit?.(TSKindId.ExpressionCase, [input]);
 	return F.buildExpressionCase({
 		value: resolveExpressionCase_value(input.value),
 		statementList: resolveExpressionCase_statementList(input.statementList)
@@ -3128,6 +3258,8 @@ export function coerceToDefaultCase(input?: undefined): ReturnType<typeof F.buil
 export function coerceToDefaultCase(input?: T.DefaultCase.Loose): ReturnType<typeof F.buildDefaultCase> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.DefaultCase))
 		return input as unknown as ReturnType<typeof F.buildDefaultCase>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'statementList', TSKindId.DefaultCase))
+		currentHandle()?.admit?.(TSKindId.DefaultCase, [input], undefined, true);
 	return F.buildDefaultCase(
 		_resolveOneBranch<T.StatementList>(
 			configFieldOr(input, 'statementList', () => input, TSKindId.DefaultCase),
@@ -3178,7 +3310,7 @@ export function coerceToTypeSwitchStatement(
 ): ReturnType<typeof F.buildTypeSwitchStatement> {
 	if (!_isLooseConfig<T.TypeSwitchStatement.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildTypeSwitchStatement>;
-	currentHandle()?.admit(TSKindId.TypeSwitchStatement, [input]);
+	currentHandle()?.admit?.(TSKindId.TypeSwitchStatement, [input]);
 	return F.buildTypeSwitchStatement({
 		initializer: resolveTypeSwitchStatement_initializer(input.initializer),
 		alias: resolveTypeSwitchStatement_alias(input.alias),
@@ -3207,7 +3339,7 @@ export function coerceToTypeCase<const I extends T.TypeCase.Loose>(
 ): ReturnType<typeof F.buildTypeCase>;
 export function coerceToTypeCase(input: T.TypeCase.Loose): ReturnType<typeof F.buildTypeCase> {
 	if (!_isLooseConfig<T.TypeCase.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildTypeCase>;
-	currentHandle()?.admit(TSKindId.TypeCase, [input]);
+	currentHandle()?.admit?.(TSKindId.TypeCase, [input]);
 	return F.buildTypeCase({
 		types: resolveTypeCase_types(input.types),
 		statementList: resolveTypeCase_statementList(input.statementList)
@@ -3221,7 +3353,7 @@ export function coerceToSelectStatement<const A extends T.SelectStatement.LooseA
 export function coerceToSelectStatement(
 	...input: T.SelectStatement.LooseArgs
 ): ReturnType<typeof F.buildSelectStatement> {
-	currentHandle()?.admit(TSKindId.SelectStatement, input);
+	currentHandle()?.admit?.(TSKindId.SelectStatement, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SelectStatement))
 		return input[0] as unknown as ReturnType<typeof F.buildSelectStatement>;
 	const _elems: readonly unknown[] = (() => {
@@ -3264,7 +3396,7 @@ export function coerceToCommunicationCase(
 ): ReturnType<typeof F.buildCommunicationCase> {
 	if (!_isLooseConfig<T.CommunicationCase.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildCommunicationCase>;
-	currentHandle()?.admit(TSKindId.CommunicationCase, [input]);
+	currentHandle()?.admit?.(TSKindId.CommunicationCase, [input]);
 	return F.buildCommunicationCase({
 		communication: resolveCommunicationCase_communication(input.communication),
 		statementList: resolveCommunicationCase_statementList(input.statementList)
@@ -3286,6 +3418,8 @@ export function coerceToParenthesizedExpression<const I extends T.ParenthesizedE
 export function coerceToParenthesizedExpression(
 	input: T.ParenthesizedExpression.Loose
 ): ReturnType<typeof F.buildParenthesizedExpression> {
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.ParenthesizedExpression))
+		currentHandle()?.admit?.(TSKindId.ParenthesizedExpression, [input], undefined, true);
 	return F.buildParenthesizedExpression(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3314,6 +3448,8 @@ export function coerceToCallExpression<const I extends T.CallExpression.Loose>(
 ): ReturnType<typeof F.buildCallExpression>;
 export function coerceToCallExpression(input: T.CallExpression.Loose): ReturnType<typeof F.buildCallExpression> {
 	if (isNodeOfKind(input, TSKindId.CallExpression)) return input as unknown as ReturnType<typeof F.buildCallExpression>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CallExpression))
+		currentHandle()?.admit?.(TSKindId.CallExpression, [input], undefined, true);
 	return F.buildCallExpression(
 		_resolveOne<T.CallExpressionArm1 | T.CallExpressionArm2>(
 			configFieldOr(input, 'content', () => input, TSKindId.CallExpression),
@@ -3338,6 +3474,8 @@ export function coerceToVariadicArgument<const I extends T.VariadicArgument.Loos
 export function coerceToVariadicArgument(input: T.VariadicArgument.Loose): ReturnType<typeof F.buildVariadicArgument> {
 	if (isNodeOfKind(input, TSKindId.VariadicArgument))
 		return input as unknown as ReturnType<typeof F.buildVariadicArgument>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.VariadicArgument))
+		currentHandle()?.admit?.(TSKindId.VariadicArgument, [input], undefined, true);
 	return F.buildVariadicArgument(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3362,22 +3500,53 @@ export function resolveSpecialArgumentList_specialArgumentListGroup(
 }
 
 export function coerceToSpecialArgumentList(): T.EmptySpecialArgumentList;
-export function coerceToSpecialArgumentList<const I extends T.SpecialArgumentList.Loose | undefined>(
-	input: RefusingInput<I, T.SpecialArgumentList.Loose>
+export function coerceToSpecialArgumentList<const I extends T.SpecialArgumentList.Loose>(
+	...input: [input?: I, ...options: [options?: T.SpecialArgumentListGroup.Options]] &
+		RefuseUndeclared<I, T.SpecialArgumentList.Loose>
 ): ReturnType<typeof F.buildSpecialArgumentList>;
-export function coerceToSpecialArgumentList(input?: undefined): ReturnType<typeof F.buildSpecialArgumentList>;
 export function coerceToSpecialArgumentList(
-	input?: T.SpecialArgumentList.Loose
+	input?: T.SpecialArgumentList.Loose,
+	...options: [options?: T.SpecialArgumentListGroup.Options]
 ): ReturnType<typeof F.buildSpecialArgumentList> {
+	if (input !== undefined && isNodeOfKind(input, TSKindId.SpecialArgumentList) && options[0] !== undefined)
+		throw new TypeError('SpecialArgumentList: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.SpecialArgumentList))
 		return input as unknown as ReturnType<typeof F.buildSpecialArgumentList>;
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'specialArgumentListGroup', TSKindId.SpecialArgumentList)
+	)
+		currentHandle()?.admit?.(TSKindId.SpecialArgumentList, [input], undefined, true);
+	const _rawChild = configFieldOr(input, 'specialArgumentListGroup', () => input, TSKindId.SpecialArgumentList);
+	const _child = Array.isArray(_rawChild) && _rawChild.length === 0 ? undefined : _rawChild;
+	if (_child === undefined && options[0] !== undefined)
+		throw new TypeError(
+			'SpecialArgumentList: options were given with no specialArgumentListGroup; they belong to the node that specialArgumentListGroup builds'
+		);
+	const _ownOptions = _optionsOf((options[0] ?? {}) as object, ['trailingComma']);
+	const _nestedOptions: Record<string, unknown> = {};
+	for (const _key of ['trailingComma']) {
+		const _nested =
+			_child !== undefined && _child !== null && typeof _child === 'object' && !isNodeValue(_child)
+				? (_child as Record<string, unknown>)[_key]
+				: undefined;
+		if (_nested === undefined) continue;
+		if (_ownOptions[_key] !== undefined)
+			throw new TypeError(
+				`SpecialArgumentList: ${_key} given twice, in the options and in the nested specialArgumentListGroup config`
+			);
+		_nestedOptions[_key] = _nested;
+	}
+	const _forwardedOptions =
+		Object.keys(_nestedOptions).length === 0 && options[0] === undefined
+			? undefined
+			: { ..._nestedOptions, ..._ownOptions };
+	if (_child !== undefined && isNodeOfKind(_child, TSKindId.SpecialArgumentListGroup) && options[0] !== undefined)
+		throw new TypeError('SpecialArgumentList: a built node carries its own options; pass them when the node is built');
 	return F.buildSpecialArgumentList(
-		_resolveOneBranch<T.SpecialArgumentListGroup>(
-			configFieldOr(input, 'specialArgumentListGroup', () => input, TSKindId.SpecialArgumentList),
-			'special_argument_list_group',
-			undefined,
-			true
-		)
+		_child === undefined
+			? undefined
+			: _resolveByKind('special_argument_list_group', _child as _LooseFieldInput, _forwardedOptions)
 	);
 }
 
@@ -3410,6 +3579,8 @@ export function coerceToArgumentList(...args: unknown[]): ReturnType<typeof F.bu
 	const input = args[0] as T.ArgumentList.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ArgumentList))
 		return input as unknown as ReturnType<typeof F.buildArgumentList>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.ArgumentList))
+		currentHandle()?.admit?.(TSKindId.ArgumentList, [input], undefined, true);
 	return F.buildArgumentList(
 		_resolveOneBranch<T.ArgumentListElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.ArgumentList),
@@ -3443,7 +3614,7 @@ export function coerceToSelectorExpression(
 ): ReturnType<typeof F.buildSelectorExpression> {
 	if (!_isLooseConfig<T.SelectorExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildSelectorExpression>;
-	currentHandle()?.admit(TSKindId.SelectorExpression, [input]);
+	currentHandle()?.admit?.(TSKindId.SelectorExpression, [input]);
 	return F.buildSelectorExpression({
 		operand: resolveSelectorExpression_operand(input.operand),
 		field: resolveSelectorExpression_field(input.field)
@@ -3474,7 +3645,7 @@ export function coerceToIndexExpression<const I extends T.IndexExpression.Loose>
 export function coerceToIndexExpression(input: T.IndexExpression.Loose): ReturnType<typeof F.buildIndexExpression> {
 	if (!_isLooseConfig<T.IndexExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildIndexExpression>;
-	currentHandle()?.admit(TSKindId.IndexExpression, [input]);
+	currentHandle()?.admit?.(TSKindId.IndexExpression, [input]);
 	return F.buildIndexExpression({
 		operand: resolveIndexExpression_operand(input.operand),
 		index: resolveIndexExpression_index(input.index)
@@ -3523,7 +3694,7 @@ export function coerceToSliceExpression<const I extends T.SliceExpression.Loose>
 export function coerceToSliceExpression(input: T.SliceExpression.Loose): ReturnType<typeof F.buildSliceExpression> {
 	if (!_isLooseConfig<T.SliceExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildSliceExpression>;
-	currentHandle()?.admit(TSKindId.SliceExpression, [input]);
+	currentHandle()?.admit?.(TSKindId.SliceExpression, [input]);
 	return F.buildSliceExpression({
 		operand: resolveSliceExpression_operand(input.operand),
 		start: resolveSliceExpression_start(input.start),
@@ -3555,7 +3726,7 @@ export function coerceToTypeAssertionExpression(
 ): ReturnType<typeof F.buildTypeAssertionExpression> {
 	if (!_isLooseConfig<T.TypeAssertionExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildTypeAssertionExpression>;
-	currentHandle()?.admit(TSKindId.TypeAssertionExpression, [input]);
+	currentHandle()?.admit?.(TSKindId.TypeAssertionExpression, [input]);
 	return F.buildTypeAssertionExpression({
 		operand: resolveTypeAssertionExpression_operand(input.operand),
 		type: resolveTypeAssertionExpression_type(input.type)
@@ -3587,7 +3758,7 @@ export function coerceToTypeConversionExpression(
 ): ReturnType<typeof F.buildTypeConversionExpression> {
 	if (!_isLooseConfig<T.TypeConversionExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildTypeConversionExpression>;
-	currentHandle()?.admit(TSKindId.TypeConversionExpression, [input]);
+	currentHandle()?.admit?.(TSKindId.TypeConversionExpression, [input]);
 	return F.buildTypeConversionExpression(
 		{
 			type: resolveTypeConversionExpression_type(input.type),
@@ -3619,7 +3790,7 @@ export function coerceToTypeInstantiationExpression(
 ): ReturnType<typeof F.buildTypeInstantiationExpression> {
 	if (!_isLooseConfig<T.TypeInstantiationExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildTypeInstantiationExpression>;
-	currentHandle()?.admit(TSKindId.TypeInstantiationExpression, [input]);
+	currentHandle()?.admit?.(TSKindId.TypeInstantiationExpression, [input]);
 	return F.buildTypeInstantiationExpression({
 		type: resolveTypeInstantiationExpression_type(input.type),
 		types: resolveTypeInstantiationExpression_types(input.types)
@@ -3657,7 +3828,7 @@ export function coerceToCompositeLiteral<const I extends T.CompositeLiteral.Loos
 export function coerceToCompositeLiteral(input: T.CompositeLiteral.Loose): ReturnType<typeof F.buildCompositeLiteral> {
 	if (!_isLooseConfig<T.CompositeLiteral.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildCompositeLiteral>;
-	currentHandle()?.admit(TSKindId.CompositeLiteral, [input]);
+	currentHandle()?.admit?.(TSKindId.CompositeLiteral, [input]);
 	return F.buildCompositeLiteral({
 		type: resolveCompositeLiteral_type(input.type),
 		body: resolveCompositeLiteral_body(input.body)
@@ -3693,6 +3864,8 @@ export function coerceToLiteralValue(...args: unknown[]): ReturnType<typeof F.bu
 	const input = args[0] as T.LiteralValue.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.LiteralValue))
 		return input as unknown as ReturnType<typeof F.buildLiteralValue>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.LiteralValue))
+		currentHandle()?.admit?.(TSKindId.LiteralValue, [input], undefined, true);
 	return F.buildLiteralValue(
 		_resolveOneBranch<T.LiteralValueElements>(
 			configFieldOr(input, 'elements', () => input, TSKindId.LiteralValue),
@@ -3717,6 +3890,8 @@ export function coerceToLiteralElement<const I extends T.LiteralElement.Loose>(
 ): ReturnType<typeof F.buildLiteralElement>;
 export function coerceToLiteralElement(input: T.LiteralElement.Loose): ReturnType<typeof F.buildLiteralElement> {
 	if (isNodeOfKind(input, TSKindId.LiteralElement)) return input as unknown as ReturnType<typeof F.buildLiteralElement>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.LiteralElement))
+		currentHandle()?.admit?.(TSKindId.LiteralElement, [input], undefined, true);
 	return F.buildLiteralElement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
@@ -3753,7 +3928,7 @@ export function coerceToKeyedElement<const I extends T.KeyedElement.Loose>(
 export function coerceToKeyedElement(input: T.KeyedElement.Loose): ReturnType<typeof F.buildKeyedElement> {
 	if (!_isLooseConfig<T.KeyedElement.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildKeyedElement>;
-	currentHandle()?.admit(TSKindId.KeyedElement, [input]);
+	currentHandle()?.admit?.(TSKindId.KeyedElement, [input]);
 	return F.buildKeyedElement({
 		key: resolveKeyedElement_key(input.key),
 		value: resolveKeyedElement_value(input.value)
@@ -3789,7 +3964,7 @@ export function coerceToFuncLiteral(input?: undefined): ReturnType<typeof F.buil
 export function coerceToFuncLiteral(input?: T.FuncLiteral.Loose): ReturnType<typeof F.buildFuncLiteral> {
 	if (!_isLooseConfig<T.FuncLiteral.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildFuncLiteral>;
-	currentHandle()?.admit(TSKindId.FuncLiteral, [input]);
+	currentHandle()?.admit?.(TSKindId.FuncLiteral, [input]);
 	return F.buildFuncLiteral({
 		parameters: resolveFuncLiteral_parameters(input?.parameters),
 		returnType: resolveFuncLiteral_returnType(input?.returnType),
@@ -3800,7 +3975,9 @@ export function coerceToFuncLiteral(input?: T.FuncLiteral.Loose): ReturnType<typ
 export function resolveUnaryExpression_operator(
 	value: T.UnaryExpression.LooseConfig['operator']
 ): Admit<T.UnaryExpression['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		TSKindId.Plus | TSKindId.Dash | TSKindId.Bang | TSKindId.Caret | TSKindId.Star | TSKindId.Amp | TSKindId.LtDash
+	>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'+' | '-' | '!' | '^' | '*' | '&' | '<-'>(value, _K0, _K0)),
 		[
 			['+', TSKindId.Plus] as const,
@@ -3829,7 +4006,7 @@ export function coerceToUnaryExpression<const I extends T.UnaryExpression.Loose>
 export function coerceToUnaryExpression(input: T.UnaryExpression.Loose): ReturnType<typeof F.buildUnaryExpression> {
 	if (!_isLooseConfig<T.UnaryExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildUnaryExpression>;
-	currentHandle()?.admit(TSKindId.UnaryExpression, [input]);
+	currentHandle()?.admit?.(TSKindId.UnaryExpression, [input]);
 	return F.buildUnaryExpression({
 		operator: resolveUnaryExpression_operator(input.operator),
 		operand: resolveUnaryExpression_operand(input.operand)
@@ -3848,7 +4025,27 @@ export function resolveBinaryExpression_left(
 export function resolveBinaryExpression_operator(
 	value: T.BinaryExpression.LooseConfig['operator']
 ): Admit<T.BinaryExpression['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<
+		| TSKindId.Star
+		| TSKindId.Slash
+		| TSKindId.Percent
+		| TSKindId.LtLt
+		| TSKindId.GtGt
+		| TSKindId.Amp
+		| TSKindId.AmpCaret
+		| TSKindId.Plus
+		| TSKindId.Dash
+		| TSKindId.Pipe
+		| TSKindId.Caret
+		| TSKindId.EqEq
+		| TSKindId.BangEq
+		| TSKindId.Lt
+		| TSKindId.LtEq
+		| TSKindId.Gt
+		| TSKindId.GtEq
+		| TSKindId.AmpAmp
+		| TSKindId.PipePipe
+	>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOne<
 				| '*'
@@ -3911,7 +4108,7 @@ export function coerceToBinaryExpression<const I extends T.BinaryExpression.Loos
 export function coerceToBinaryExpression(input: T.BinaryExpression.Loose): ReturnType<typeof F.buildBinaryExpression> {
 	if (!_isLooseConfig<T.BinaryExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildBinaryExpression>;
-	currentHandle()?.admit(TSKindId.BinaryExpression, [input]);
+	currentHandle()?.admit?.(TSKindId.BinaryExpression, [input]);
 	return F.buildBinaryExpression({
 		left: resolveBinaryExpression_left(input.left),
 		operator: resolveBinaryExpression_operator(input.operator),
@@ -3935,7 +4132,7 @@ export function coerceToQualifiedType<const I extends T.QualifiedType.Loose>(
 export function coerceToQualifiedType(input: T.QualifiedType.Loose): ReturnType<typeof F.buildQualifiedType> {
 	if (!_isLooseConfig<T.QualifiedType.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildQualifiedType>;
-	currentHandle()?.admit(TSKindId.QualifiedType, [input]);
+	currentHandle()?.admit?.(TSKindId.QualifiedType, [input]);
 	return F.buildQualifiedType({
 		package: resolveQualifiedType_package(input.package),
 		name: resolveQualifiedType_name(input.name)
@@ -3962,6 +4159,11 @@ export function coerceToRawStringLiteral<const I extends T.RawStringLiteral.Loos
 export function coerceToRawStringLiteral(input: T.RawStringLiteral.Loose): ReturnType<typeof F.buildRawStringLiteral> {
 	if (isNodeOfKind(input, TSKindId.RawStringLiteral))
 		return input as unknown as ReturnType<typeof F.buildRawStringLiteral>;
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'rawStringLiteralContent', TSKindId.RawStringLiteral)
+	)
+		currentHandle()?.admit?.(TSKindId.RawStringLiteral, [input], undefined, true);
 	return F.buildRawStringLiteral(
 		_resolveOneLeaf<T.RawStringLiteralContent>(
 			configFieldOr(
@@ -3981,7 +4183,7 @@ export function coerceToInterpretedStringLiteral<const A extends T.InterpretedSt
 export function coerceToInterpretedStringLiteral(
 	...input: T.InterpretedStringLiteral.LooseArgs
 ): ReturnType<typeof F.buildInterpretedStringLiteral> {
-	currentHandle()?.admit(TSKindId.InterpretedStringLiteral, input);
+	currentHandle()?.admit?.(TSKindId.InterpretedStringLiteral, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.InterpretedStringLiteral))
 		return input[0] as unknown as ReturnType<typeof F.buildInterpretedStringLiteral>;
 	const _elems: readonly unknown[] = (() => {
@@ -4050,6 +4252,8 @@ export function coerceToEscapeSequenceArm1(
 	input: T.EscapeSequenceArm1.Loose
 ): ReturnType<typeof F.buildEscapeSequenceArm1> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceArm1>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceArm1))
+		currentHandle()?.admit?.(TSKindId.EscapeSequenceArm1, [input], undefined, true);
 	return F.buildEscapeSequenceArm1(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4082,6 +4286,8 @@ export function coerceToEscapeSequenceArm2(
 	input: T.EscapeSequenceArm2.Loose
 ): ReturnType<typeof F.buildEscapeSequenceArm2> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceArm2>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceArm2))
+		currentHandle()?.admit?.(TSKindId.EscapeSequenceArm2, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4107,6 +4313,8 @@ export function coerceToEscapeSequenceArm3(
 	input: T.EscapeSequenceArm3.Loose
 ): ReturnType<typeof F.buildEscapeSequenceArm3> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceArm3>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceArm3))
+		currentHandle()?.admit?.(TSKindId.EscapeSequenceArm3, [input], undefined, true);
 	return F.buildEscapeSequenceArm3(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4137,6 +4345,8 @@ export function coerceToEscapeSequenceArm4(
 	input: T.EscapeSequenceArm4.Loose
 ): ReturnType<typeof F.buildEscapeSequenceArm4> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceArm4>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceArm4))
+		currentHandle()?.admit?.(TSKindId.EscapeSequenceArm4, [input], undefined, true);
 	return F.buildEscapeSequenceArm4(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4167,6 +4377,8 @@ export function coerceToEscapeSequenceArm5(
 	input: T.EscapeSequenceArm5.Loose
 ): ReturnType<typeof F.buildEscapeSequenceArm5> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildEscapeSequenceArm5>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceArm5))
+		currentHandle()?.admit?.(TSKindId.EscapeSequenceArm5, [input], undefined, true);
 	return F.buildEscapeSequenceArm5(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4244,7 +4456,7 @@ export function coerceToFloatLiteralArm1<const I extends T.FloatLiteralArm1.Loos
 export function coerceToFloatLiteralArm1(input: T.FloatLiteralArm1.Loose): ReturnType<typeof F.buildFloatLiteralArm1> {
 	if (!_isLooseConfig<T.FloatLiteralArm1.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatLiteralArm1>;
-	currentHandle()?.admit(TSKindId.FloatLiteralArm1, [input]);
+	currentHandle()?.admit?.(TSKindId.FloatLiteralArm1, [input]);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number'
 			? lexedConfig(numberText('float', '.0', input), TOKEN_INTERIORS['float_literal_arm1'], 'float_literal_arm1')
@@ -4278,6 +4490,8 @@ export function coerceToFloatLiteralArm3<const I extends T.FloatLiteralArm3.Loos
 ): ReturnType<typeof F.buildFloatLiteralArm3>;
 export function coerceToFloatLiteralArm3(input: T.FloatLiteralArm3.Loose): ReturnType<typeof F.buildFloatLiteralArm3> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildFloatLiteralArm3>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.FloatLiteralArm3))
+		currentHandle()?.admit?.(TSKindId.FloatLiteralArm3, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4310,7 +4524,7 @@ export function coerceToFloatLiteralArm4Arm1(
 ): ReturnType<typeof F.buildFloatLiteralArm4Arm1> {
 	if (!_isLooseConfig<T.FloatLiteralArm4Arm1.LooseConfig | string>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatLiteralArm4Arm1>;
-	currentHandle()?.admit(TSKindId.FloatLiteralArm4Arm1, [input]);
+	currentHandle()?.admit?.(TSKindId.FloatLiteralArm4Arm1, [input]);
 	const _cfg = (typeof input === 'string' ? { content: input } : input) as T.FloatLiteralArm4Arm1.LooseConfig;
 	return F.buildFloatLiteralArm4Arm1({
 		prefix: resolveFloatLiteralArm4Arm1_prefix(_cfg.prefix),
@@ -4338,7 +4552,7 @@ export function coerceToFloatLiteralArm4Arm2(
 ): ReturnType<typeof F.buildFloatLiteralArm4Arm2> {
 	if (!_isLooseConfig<T.FloatLiteralArm4Arm2.LooseConfig | string>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatLiteralArm4Arm2>;
-	currentHandle()?.admit(TSKindId.FloatLiteralArm4Arm2, [input]);
+	currentHandle()?.admit?.(TSKindId.FloatLiteralArm4Arm2, [input]);
 	const _cfg = (typeof input === 'string' ? { content: input } : input) as T.FloatLiteralArm4Arm2.LooseConfig;
 	return F.buildFloatLiteralArm4Arm2({
 		prefix: resolveFloatLiteralArm4Arm2_prefix(_cfg.prefix),
@@ -4366,7 +4580,7 @@ export function coerceToFloatLiteralArm4Arm3(
 ): ReturnType<typeof F.buildFloatLiteralArm4Arm3> {
 	if (!_isLooseConfig<T.FloatLiteralArm4Arm3.LooseConfig | string>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatLiteralArm4Arm3>;
-	currentHandle()?.admit(TSKindId.FloatLiteralArm4Arm3, [input]);
+	currentHandle()?.admit?.(TSKindId.FloatLiteralArm4Arm3, [input]);
 	const _cfg = (typeof input === 'string' ? { content: input } : input) as T.FloatLiteralArm4Arm3.LooseConfig;
 	return F.buildFloatLiteralArm4Arm3({
 		prefix: resolveFloatLiteralArm4Arm3_prefix(_cfg.prefix),
@@ -4389,6 +4603,8 @@ export function coerceToImaginaryLiteralArm1(
 	input: T.ImaginaryLiteralArm1.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm1> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm1>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm1))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm1, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4416,6 +4632,8 @@ export function coerceToImaginaryLiteralArm2(
 	input: T.ImaginaryLiteralArm2.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm2> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm2>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm2))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm2, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4443,6 +4661,8 @@ export function coerceToImaginaryLiteralArm3(
 	input: T.ImaginaryLiteralArm3.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm3> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm3>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm3))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm3, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4470,6 +4690,8 @@ export function coerceToImaginaryLiteralArm4(
 	input: T.ImaginaryLiteralArm4.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm4> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm4>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm4))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm4, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4497,6 +4719,8 @@ export function coerceToImaginaryLiteralArm5(
 	input: T.ImaginaryLiteralArm5.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm5> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm5>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm5))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm5, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4522,6 +4746,8 @@ export function coerceToImaginaryLiteralArm6(
 	input: T.ImaginaryLiteralArm6.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm6> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm6>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm6))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm6, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4545,6 +4771,8 @@ export function coerceToImaginaryLiteralArm7(
 	input: T.ImaginaryLiteralArm7.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm7> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm7>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm7))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm7, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4568,6 +4796,8 @@ export function coerceToImaginaryLiteralArm8(
 	input: T.ImaginaryLiteralArm8.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm8> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm8>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm8))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm8, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
@@ -4591,6 +4821,8 @@ export function coerceToImaginaryLiteralArm9Arm1(
 	input: T.ImaginaryLiteralArm9Arm1.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm9Arm1> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm9Arm1>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm9Arm1))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm9Arm1, [input], undefined, true);
 	return F.buildImaginaryLiteralArm9Arm1(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4621,6 +4853,8 @@ export function coerceToImaginaryLiteralArm9Arm2(
 	input: T.ImaginaryLiteralArm9Arm2.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm9Arm2> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm9Arm2>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm9Arm2))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm9Arm2, [input], undefined, true);
 	return F.buildImaginaryLiteralArm9Arm2(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4651,6 +4885,8 @@ export function coerceToImaginaryLiteralArm9Arm3(
 	input: T.ImaginaryLiteralArm9Arm3.Loose
 ): ReturnType<typeof F.buildImaginaryLiteralArm9Arm3> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm9Arm3>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm9Arm3))
+		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm9Arm3, [input], undefined, true);
 	return F.buildImaginaryLiteralArm9Arm3(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4679,6 +4915,8 @@ export function coerceToRuneLiteralArm1<const I extends T.RuneLiteralArm1.Loose>
 ): ReturnType<typeof F.buildRuneLiteralArm1>;
 export function coerceToRuneLiteralArm1(input: T.RuneLiteralArm1.Loose): ReturnType<typeof F.buildRuneLiteralArm1> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm1>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm1))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralArm1, [input], undefined, true);
 	return F.buildRuneLiteralArm1(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4707,6 +4945,8 @@ export function coerceToRuneLiteralArm2Arm1(
 	input: T.RuneLiteralArm2Arm1.Loose
 ): ReturnType<typeof F.buildRuneLiteralArm2Arm1> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm2Arm1>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm2Arm1))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralArm2Arm1, [input], undefined, true);
 	return F.buildRuneLiteralArm2Arm1(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4737,6 +4977,8 @@ export function coerceToRuneLiteralArm2Arm2(
 	input: T.RuneLiteralArm2Arm2.Loose
 ): ReturnType<typeof F.buildRuneLiteralArm2Arm2> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm2Arm2>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm2Arm2))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralArm2Arm2, [input], undefined, true);
 	return F.buildRuneLiteralArm2Arm2(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4767,6 +5009,8 @@ export function coerceToRuneLiteralArm2Arm3(
 	input: T.RuneLiteralArm2Arm3.Loose
 ): ReturnType<typeof F.buildRuneLiteralArm2Arm3> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm2Arm3>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm2Arm3))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralArm2Arm3, [input], undefined, true);
 	return F.buildRuneLiteralArm2Arm3(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4797,6 +5041,8 @@ export function coerceToRuneLiteralArm2Arm4(
 	input: T.RuneLiteralArm2Arm4.Loose
 ): ReturnType<typeof F.buildRuneLiteralArm2Arm4> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm2Arm4>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm2Arm4))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralArm2Arm4, [input], undefined, true);
 	return F.buildRuneLiteralArm2Arm4(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4827,6 +5073,8 @@ export function coerceToRuneLiteralArm2Arm5(
 	input: T.RuneLiteralArm2Arm5.Loose
 ): ReturnType<typeof F.buildRuneLiteralArm2Arm5> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildRuneLiteralArm2Arm5>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.RuneLiteralArm2Arm5))
+		currentHandle()?.admit?.(TSKindId.RuneLiteralArm2Arm5, [input], undefined, true);
 	return F.buildRuneLiteralArm2Arm5(
 		_resolveOne<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(
 			configFieldOr(
@@ -4855,6 +5103,8 @@ export function coerceToCommentArm1<const I extends T.CommentArm1.Loose>(
 ): ReturnType<typeof F.buildCommentArm1>;
 export function coerceToCommentArm1(input: T.CommentArm1.Loose): ReturnType<typeof F.buildCommentArm1> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildCommentArm1>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentArm1))
+		currentHandle()?.admit?.(TSKindId.CommentArm1, [input], undefined, true);
 	return F.buildCommentArm1(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4881,6 +5131,8 @@ export function coerceToCommentArm2<const I extends T.CommentArm2.Loose>(
 ): ReturnType<typeof F.buildCommentArm2>;
 export function coerceToCommentArm2(input: T.CommentArm2.Loose): ReturnType<typeof F.buildCommentArm2> {
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildCommentArm2>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentArm2))
+		currentHandle()?.admit?.(TSKindId.CommentArm2, [input], undefined, true);
 	return F.buildCommentArm2(
 		_resolveOne<string>(
 			configFieldOr(
@@ -4922,7 +5174,7 @@ export function coerceToSourceFileArm1<const I extends T.SourceFileArm1.Loose>(
 export function coerceToSourceFileArm1(input: T.SourceFileArm1.Loose): ReturnType<typeof F.buildSourceFileArm1> {
 	if (!_isLooseConfig<T.SourceFileArm1.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildSourceFileArm1>;
-	currentHandle()?.admit(TSKindId.SourceFileArm1, [input]);
+	currentHandle()?.admit?.(TSKindId.SourceFileArm1, [input]);
 	return F.buildSourceFileArm1({
 		statement: resolveSourceFileArm1_statement(input.statement),
 		terminator: resolveSourceFileArm1_terminator(input.terminator)
@@ -4956,7 +5208,7 @@ export function coerceToSourceFileArm2<const I extends T.SourceFileArm2.Loose>(
 export function coerceToSourceFileArm2(input: T.SourceFileArm2.Loose): ReturnType<typeof F.buildSourceFileArm2> {
 	if (!_isLooseConfig<T.SourceFileArm2.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildSourceFileArm2>;
-	currentHandle()?.admit(TSKindId.SourceFileArm2, [input]);
+	currentHandle()?.admit?.(TSKindId.SourceFileArm2, [input]);
 	return F.buildSourceFileArm2({
 		topLevelDeclaration: resolveSourceFileArm2_topLevelDeclaration(input.topLevelDeclaration),
 		terminator: resolveSourceFileArm2_terminator(input.terminator)
@@ -4967,7 +5219,7 @@ export function coerceToImportSpecs<const A extends T.ImportSpecs.LooseArgs>(
 	...args: RefusingInput<A, T.ImportSpecs.LooseArgs>
 ): ReturnType<typeof F.buildImportSpecs>;
 export function coerceToImportSpecs(...input: T.ImportSpecs.LooseArgs): ReturnType<typeof F.buildImportSpecs> {
-	currentHandle()?.admit(TSKindId.ImportSpecs, input);
+	currentHandle()?.admit?.(TSKindId.ImportSpecs, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -4998,7 +5250,7 @@ export function coerceToTypeParameterDeclarations<const A extends T.TypeParamete
 export function coerceToTypeParameterDeclarations(
 	...input: T.TypeParameterDeclarations.LooseArgs
 ): ReturnType<typeof F.buildTypeParameterDeclarations> {
-	currentHandle()?.admit(TSKindId.TypeParameterDeclarations, input);
+	currentHandle()?.admit?.(TSKindId.TypeParameterDeclarations, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5028,7 +5280,7 @@ export function coerceToParameterListElements<const A extends T.ParameterListEle
 export function coerceToParameterListElements(
 	...input: T.ParameterListElements.LooseArgs
 ): ReturnType<typeof F.buildParameterListElements> {
-	currentHandle()?.admit(TSKindId.ParameterListElements, input);
+	currentHandle()?.admit?.(TSKindId.ParameterListElements, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5056,7 +5308,7 @@ export function coerceToTypeDeclarationElements<const A extends T.TypeDeclaratio
 export function coerceToTypeDeclarationElements(
 	...input: T.TypeDeclarationElements.LooseArgs
 ): ReturnType<typeof F.buildTypeDeclarationElements> {
-	currentHandle()?.admit(TSKindId.TypeDeclarationElements, input);
+	currentHandle()?.admit?.(TSKindId.TypeDeclarationElements, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5082,7 +5334,7 @@ export function coerceToTypeElems<const A extends T.TypeElems.LooseArgs>(
 	...args: RefusingInput<A, T.TypeElems.LooseArgs>
 ): ReturnType<typeof F.buildTypeElems>;
 export function coerceToTypeElems(...input: T.TypeElems.LooseArgs): ReturnType<typeof F.buildTypeElems> {
-	currentHandle()?.admit(TSKindId.TypeElems, input);
+	currentHandle()?.admit?.(TSKindId.TypeElems, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5107,7 +5359,7 @@ export function coerceToFieldDeclarations<const A extends T.FieldDeclarations.Lo
 export function coerceToFieldDeclarations(
 	...input: T.FieldDeclarations.LooseArgs
 ): ReturnType<typeof F.buildFieldDeclarations> {
-	currentHandle()?.admit(TSKindId.FieldDeclarations, input);
+	currentHandle()?.admit?.(TSKindId.FieldDeclarations, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5132,7 +5384,7 @@ export function coerceToInterfaceElems<const A extends T.InterfaceElems.LooseArg
 	...args: RefusingInput<A, T.InterfaceElems.LooseArgs>
 ): ReturnType<typeof F.buildInterfaceElems>;
 export function coerceToInterfaceElems(...input: T.InterfaceElems.LooseArgs): ReturnType<typeof F.buildInterfaceElems> {
-	currentHandle()?.admit(TSKindId.InterfaceElems, input);
+	currentHandle()?.admit?.(TSKindId.InterfaceElems, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5158,7 +5410,7 @@ export function coerceToStatements<const A extends T.Statements.LooseArgs>(
 	...args: RefusingInput<A, T.Statements.LooseArgs>
 ): ReturnType<typeof F.buildStatements>;
 export function coerceToStatements(...input: T.Statements.LooseArgs): ReturnType<typeof F.buildStatements> {
-	currentHandle()?.admit(TSKindId.Statements, input);
+	currentHandle()?.admit?.(TSKindId.Statements, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5234,7 +5486,7 @@ export function coerceToCallExpressionArm1(
 ): ReturnType<typeof F.buildCallExpressionArm1> {
 	if (!_isLooseConfig<T.CallExpressionArm1.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildCallExpressionArm1>;
-	currentHandle()?.admit(TSKindId.CallExpressionArm1, [input]);
+	currentHandle()?.admit?.(TSKindId.CallExpressionArm1, [input]);
 	return F.buildCallExpressionArm1({
 		function: resolveCallExpressionArm1_function(input.function),
 		arguments: resolveCallExpressionArm1_arguments(input.arguments)
@@ -5281,7 +5533,7 @@ export function coerceToCallExpressionArm2(
 ): ReturnType<typeof F.buildCallExpressionArm2> {
 	if (!_isLooseConfig<T.CallExpressionArm2.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildCallExpressionArm2>;
-	currentHandle()?.admit(TSKindId.CallExpressionArm2, [input]);
+	currentHandle()?.admit?.(TSKindId.CallExpressionArm2, [input]);
 	return F.buildCallExpressionArm2({
 		function: resolveCallExpressionArm2_function(input.function),
 		typeArguments: resolveCallExpressionArm2_typeArguments(input.typeArguments),
@@ -5295,7 +5547,7 @@ export function coerceToArgumentListElements<const A extends T.ArgumentListEleme
 export function coerceToArgumentListElements(
 	...input: T.ArgumentListElements.LooseArgs
 ): ReturnType<typeof F.buildArgumentListElements> {
-	currentHandle()?.admit(TSKindId.ArgumentListElements, input);
+	currentHandle()?.admit?.(TSKindId.ArgumentListElements, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5374,7 +5626,7 @@ export function coerceToTypes<const A extends T.Types.LooseArgs>(
 	...args: RefusingInput<A, T.Types.LooseArgs>
 ): ReturnType<typeof F.buildTypes>;
 export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.buildTypes> {
-	currentHandle()?.admit(TSKindId.Types, input);
+	currentHandle()?.admit?.(TSKindId.Types, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5413,7 +5665,7 @@ export function coerceToLiteralValueElements<const A extends T.LiteralValueEleme
 export function coerceToLiteralValueElements(
 	...input: T.LiteralValueElements.LooseArgs
 ): ReturnType<typeof F.buildLiteralValueElements> {
-	currentHandle()?.admit(TSKindId.LiteralValueElements, input);
+	currentHandle()?.admit?.(TSKindId.LiteralValueElements, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5468,7 +5720,7 @@ export function coerceToImportSpecListGroup(
 ): ReturnType<typeof F.buildImportSpecListGroup> {
 	if (!_isLooseConfig<T.ImportSpecListGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildImportSpecListGroup>;
-	currentHandle()?.admit(TSKindId.ImportSpecListGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.ImportSpecListGroup, [input]);
 	return F.buildImportSpecListGroup({
 		importSpecs: resolveImportSpecListGroup_importSpecs(input.importSpecs),
 		importSpecListArm: resolveImportSpecListGroup_importSpecListArm(input.importSpecListArm)
@@ -5482,7 +5734,7 @@ export function coerceToConstDeclarationArm<const A extends T.ConstDeclarationAr
 export function coerceToConstDeclarationArm(
 	...input: T.ConstDeclarationArm.LooseArgs
 ): ReturnType<typeof F.buildConstDeclarationArm> {
-	currentHandle()?.admit(TSKindId.ConstDeclarationArm, input);
+	currentHandle()?.admit?.(TSKindId.ConstDeclarationArm, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
 		input[0] !== null &&
@@ -5521,7 +5773,7 @@ export function coerceToConstSpecGroup<const I extends T.ConstSpecGroup.Loose>(
 export function coerceToConstSpecGroup(input: T.ConstSpecGroup.Loose): ReturnType<typeof F.buildConstSpecGroup> {
 	if (!_isLooseConfig<T.ConstSpecGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildConstSpecGroup>;
-	currentHandle()?.admit(TSKindId.ConstSpecGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.ConstSpecGroup, [input]);
 	return F.buildConstSpecGroup({
 		type: resolveConstSpecGroup_type(input.type),
 		value: resolveConstSpecGroup_value(input.value)
@@ -5546,7 +5798,7 @@ export function coerceToVarSpecArm<const I extends T.VarSpecArm.Loose>(
 ): ReturnType<typeof F.buildVarSpecArm>;
 export function coerceToVarSpecArm(input: T.VarSpecArm.Loose): ReturnType<typeof F.buildVarSpecArm> {
 	if (!_isLooseConfig<T.VarSpecArm.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildVarSpecArm>;
-	currentHandle()?.admit(TSKindId.VarSpecArm, [input]);
+	currentHandle()?.admit?.(TSKindId.VarSpecArm, [input]);
 	return F.buildVarSpecArm({
 		type: resolveVarSpecArm_type(input.type),
 		value: resolveVarSpecArm_value(input.value)
@@ -5578,7 +5830,7 @@ export function coerceToTypeDeclarationGroup(
 ): ReturnType<typeof F.buildTypeDeclarationGroup> {
 	if (!_isLooseConfig<T.TypeDeclarationGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildTypeDeclarationGroup>;
-	currentHandle()?.admit(TSKindId.TypeDeclarationGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.TypeDeclarationGroup, [input]);
 	return F.buildTypeDeclarationGroup({
 		elements: resolveTypeDeclarationGroup_elements(input.elements),
 		importSpecListArm: resolveTypeDeclarationGroup_importSpecListArm(input.importSpecListArm)
@@ -5601,6 +5853,11 @@ export function coerceToTypeDeclarationArm(
 ): ReturnType<typeof F.buildTypeDeclarationArm> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.TypeDeclarationArm))
 		return input as unknown as ReturnType<typeof F.buildTypeDeclarationArm>;
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'typeDeclarationGroup', TSKindId.TypeDeclarationArm)
+	)
+		currentHandle()?.admit?.(TSKindId.TypeDeclarationArm, [input], undefined, true);
 	return F.buildTypeDeclarationArm(
 		_resolveOneBranch<T.TypeDeclarationGroup>(
 			configFieldOr(input, 'typeDeclarationGroup', () => input, TSKindId.TypeDeclarationArm),
@@ -5636,7 +5893,7 @@ export function coerceToFieldDeclarationListGroup(
 ): ReturnType<typeof F.buildFieldDeclarationListGroup> {
 	if (!_isLooseConfig<T.FieldDeclarationListGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildFieldDeclarationListGroup>;
-	currentHandle()?.admit(TSKindId.FieldDeclarationListGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.FieldDeclarationListGroup, [input]);
 	return F.buildFieldDeclarationListGroup({
 		fieldDeclarations: resolveFieldDeclarationListGroup_fieldDeclarations(input.fieldDeclarations),
 		importSpecListArm: resolveFieldDeclarationListGroup_importSpecListArm(input.importSpecListArm)
@@ -5661,6 +5918,8 @@ export function coerceToFieldDeclarationArm(
 ): ReturnType<typeof F.buildFieldDeclarationArm> {
 	if (isNodeOfKind(input, TSKindId.FieldDeclarationArm))
 		return input as unknown as ReturnType<typeof F.buildFieldDeclarationArm>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.FieldDeclarationArm))
+		currentHandle()?.admit?.(TSKindId.FieldDeclarationArm, [input], undefined, true);
 	return F.buildFieldDeclarationArm(
 		_resolveOne<T.PointerTypeFieldDeclarationArm | T.TypeIdentifier | T.QualifiedType | T.GenericType>(
 			configFieldOr(input, 'type', () => input, TSKindId.FieldDeclarationArm),
@@ -5695,7 +5954,7 @@ export function coerceToInterfaceTypeGroup(
 ): ReturnType<typeof F.buildInterfaceTypeGroup> {
 	if (!_isLooseConfig<T.InterfaceTypeGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildInterfaceTypeGroup>;
-	currentHandle()?.admit(TSKindId.InterfaceTypeGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.InterfaceTypeGroup, [input]);
 	return F.buildInterfaceTypeGroup({
 		interfaceElems: resolveInterfaceTypeGroup_interfaceElems(input.interfaceElems),
 		importSpecListArm: resolveInterfaceTypeGroup_importSpecListArm(input.importSpecListArm)
@@ -5732,7 +5991,7 @@ export function coerceToStatementListGroup(
 ): ReturnType<typeof F.buildStatementListGroup> {
 	if (!_isLooseConfig<T.StatementListGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildStatementListGroup>;
-	currentHandle()?.admit(TSKindId.StatementListGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.StatementListGroup, [input]);
 	return F.buildStatementListGroup({
 		sourceFileText: resolveStatementListGroup_sourceFileText(input.sourceFileText),
 		emptyLabeledStatement: resolveStatementListGroup_emptyLabeledStatement(input.emptyLabeledStatement)
@@ -5759,7 +6018,7 @@ export function coerceToStatementListArm<const I extends T.StatementListArm.Loos
 export function coerceToStatementListArm(input: T.StatementListArm.Loose): ReturnType<typeof F.buildStatementListArm> {
 	if (!_isLooseConfig<T.StatementListArm.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildStatementListArm>;
-	currentHandle()?.admit(TSKindId.StatementListArm, [input]);
+	currentHandle()?.admit?.(TSKindId.StatementListArm, [input]);
 	return F.buildStatementListArm({
 		statements: resolveStatementListArm_statements(input.statements),
 		statementListGroup: resolveStatementListArm_statementListGroup(input.statementListGroup)
@@ -5778,7 +6037,7 @@ export function resolveReceiveStatementGroup_left(
 export function resolveReceiveStatementGroup_operator(
 	value: T.ReceiveStatementGroup.LooseConfig['operator']
 ): Admit<T.ReceiveStatementGroup['_operator']> {
-	return coerceKindEnumStorage(
+	return coerceKindEnumStorage<TSKindId.Eq | TSKindId.ColonEq>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'=' | ':='>(value, _K0, _K0)),
 		[['=', TSKindId.Eq] as const, [':=', TSKindId.ColonEq] as const]
 	);
@@ -5792,7 +6051,7 @@ export function coerceToReceiveStatementGroup(
 ): ReturnType<typeof F.buildReceiveStatementGroup> {
 	if (!_isLooseConfig<T.ReceiveStatementGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildReceiveStatementGroup>;
-	currentHandle()?.admit(TSKindId.ReceiveStatementGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.ReceiveStatementGroup, [input]);
 	return F.buildReceiveStatementGroup({
 		left: resolveReceiveStatementGroup_left(input.left),
 		operator: resolveReceiveStatementGroup_operator(input.operator)
@@ -5824,7 +6083,7 @@ export function coerceToSpecialArgumentListGroup(
 ): ReturnType<typeof F.buildSpecialArgumentListGroup> {
 	if (!_isLooseConfig<T.SpecialArgumentListGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildSpecialArgumentListGroup>;
-	currentHandle()?.admit(TSKindId.SpecialArgumentListGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.SpecialArgumentListGroup, [input]);
 	return F.buildSpecialArgumentListGroup(
 		{
 			type: resolveSpecialArgumentListGroup_type(input.type),
@@ -5846,6 +6105,8 @@ export function coerceToChannelTypeBidirectional<const I extends T.ChannelTypeBi
 export function coerceToChannelTypeBidirectional(
 	input: T.ChannelTypeBidirectional.Loose
 ): ReturnType<typeof F.buildChannelTypeBidirectional> {
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'value', TSKindId.ChannelTypeBidirectional))
+		currentHandle()?.admit?.(TSKindId.ChannelTypeBidirectional, [input], undefined, true);
 	return F.buildChannelTypeBidirectional(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'value', () => input, TSKindId.ChannelTypeBidirectional),
@@ -5867,6 +6128,8 @@ export function coerceToChannelTypeSendOnly<const I extends T.ChannelTypeSendOnl
 export function coerceToChannelTypeSendOnly(
 	input: T.ChannelTypeSendOnly.Loose
 ): ReturnType<typeof F.buildChannelTypeSendOnly> {
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'value', TSKindId.ChannelTypeSendOnly))
+		currentHandle()?.admit?.(TSKindId.ChannelTypeSendOnly, [input], undefined, true);
 	return F.buildChannelTypeSendOnly(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'value', () => input, TSKindId.ChannelTypeSendOnly),
@@ -5888,6 +6151,8 @@ export function coerceToChannelTypeReceiveOnly<const I extends T.ChannelTypeRece
 export function coerceToChannelTypeReceiveOnly(
 	input: T.ChannelTypeReceiveOnly.Loose
 ): ReturnType<typeof F.buildChannelTypeReceiveOnly> {
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'value', TSKindId.ChannelTypeReceiveOnly))
+		currentHandle()?.admit?.(TSKindId.ChannelTypeReceiveOnly, [input], undefined, true);
 	return F.buildChannelTypeReceiveOnly(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'value', () => input, TSKindId.ChannelTypeReceiveOnly),
@@ -5911,6 +6176,8 @@ export function coerceToPointerTypeFieldDeclarationArm(
 ): ReturnType<typeof F.buildPointerTypeFieldDeclarationArm> {
 	if (isNodeOfKind(input, TSKindId.PointerTypeFieldDeclarationArm))
 		return input as unknown as ReturnType<typeof F.buildPointerTypeFieldDeclarationArm>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerTypeFieldDeclarationArm))
+		currentHandle()?.admit?.(TSKindId.PointerTypeFieldDeclarationArm, [input], undefined, true);
 	return F.buildPointerTypeFieldDeclarationArm(
 		_resolveOne<T.TypeIdentifier | T.QualifiedType | T.GenericType>(
 			configFieldOr(input, 'type', () => input, TSKindId.PointerTypeFieldDeclarationArm),
@@ -5966,6 +6233,8 @@ export function coerceToPackageIdentifier(
 ): ReturnType<typeof F.buildPackageIdentifier> {
 	if (isNodeOfKind(input, TSKindId.PackageIdentifier))
 		return input as unknown as ReturnType<typeof F.buildPackageIdentifier>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.PackageIdentifier))
+		currentHandle()?.admit?.(TSKindId.PackageIdentifier, [input], undefined, true);
 	return F.buildPackageIdentifier(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'content', () => input, TSKindId.PackageIdentifier),
@@ -5986,6 +6255,8 @@ export function coerceToFieldIdentifier<const I extends T.FieldIdentifier.Loose>
 export function coerceToFieldIdentifier(input: T.FieldIdentifier.Loose): ReturnType<typeof F.buildFieldIdentifier> {
 	if (isNodeOfKind(input, TSKindId.FieldIdentifier))
 		return input as unknown as ReturnType<typeof F.buildFieldIdentifier>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.FieldIdentifier))
+		currentHandle()?.admit?.(TSKindId.FieldIdentifier, [input], undefined, true);
 	return F.buildFieldIdentifier(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'content', () => input, TSKindId.FieldIdentifier),
@@ -5998,7 +6269,7 @@ export function coerceToTypeConstraint<const A extends T.TypeConstraint.LooseArg
 	...args: RefusingInput<A, T.TypeConstraint.LooseArgs>
 ): ReturnType<typeof F.buildTypeConstraint>;
 export function coerceToTypeConstraint(...input: T.TypeConstraint.LooseArgs): ReturnType<typeof F.buildTypeConstraint> {
-	currentHandle()?.admit(TSKindId.TypeConstraint, input);
+	currentHandle()?.admit?.(TSKindId.TypeConstraint, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeConstraint))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeConstraint>;
 	const _elems: readonly unknown[] = (() => {
@@ -6025,6 +6296,8 @@ export function coerceToTypeIdentifier<const I extends T.TypeIdentifier.Loose>(
 ): ReturnType<typeof F.buildTypeIdentifier>;
 export function coerceToTypeIdentifier(input: T.TypeIdentifier.Loose): ReturnType<typeof F.buildTypeIdentifier> {
 	if (isNodeOfKind(input, TSKindId.TypeIdentifier)) return input as unknown as ReturnType<typeof F.buildTypeIdentifier>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.TypeIdentifier))
+		currentHandle()?.admit?.(TSKindId.TypeIdentifier, [input], undefined, true);
 	return F.buildTypeIdentifier(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'content', () => input, TSKindId.TypeIdentifier),
@@ -6042,6 +6315,8 @@ export function coerceToLabelName<const I extends T.LabelName.Loose>(
 ): ReturnType<typeof F.buildLabelName>;
 export function coerceToLabelName(input: T.LabelName.Loose): ReturnType<typeof F.buildLabelName> {
 	if (isNodeOfKind(input, TSKindId.LabelName)) return input as unknown as ReturnType<typeof F.buildLabelName>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.LabelName))
+		currentHandle()?.admit?.(TSKindId.LabelName, [input], undefined, true);
 	return F.buildLabelName(
 		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'content', () => input, TSKindId.LabelName),
@@ -6412,3 +6687,173 @@ export const _fromMap: _FromMap = {
 	type_identifier: coerceToTypeIdentifier,
 	label_name: coerceToLabelName
 };
+
+const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {
+	special_argument_list: (rest, options) => coerceToSpecialArgumentList(rest as never, options as never),
+	type_conversion_expression: (rest, options) => coerceToTypeConversionExpression(rest as never, options as never),
+	special_argument_list_group: (rest, options) => coerceToSpecialArgumentListGroup(rest as never, options as never)
+};
+export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
+	Object.assign(Object.create(null), _fromOptionedRows);
+export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+	Object.create(null),
+	{
+		special_argument_list: [],
+		type_conversion_expression: ['trailingComma'],
+		special_argument_list_group: ['trailingComma']
+	}
+);
+const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
+	source_file: ['elements', 'topLevelDeclaration'],
+	package_clause: ['packageIdentifier'],
+	import_declaration: ['content'],
+	import_spec: ['name', 'path'],
+	import_spec_list: ['importSpecListGroup'],
+	const_declaration: ['content'],
+	const_spec: ['names', 'constSpecGroup'],
+	var_declaration: ['content'],
+	var_spec: ['names', 'content'],
+	var_spec_list: ['varSpecs'],
+	function_declaration: ['name', 'typeParameters', 'parameters', 'returnType', 'body'],
+	method_declaration: ['receiver', 'name', 'parameters', 'returnType', 'body'],
+	type_parameter_list: ['typeParameterDeclarations'],
+	type_parameter_declaration: ['names', 'bounds'],
+	parameter_list: ['elements'],
+	parameter_declaration: ['names', 'type'],
+	variadic_parameter_declaration: ['name', 'type'],
+	type_alias: ['name', 'typeParameters', 'type'],
+	type_declaration: ['content'],
+	type_spec: ['name', 'typeParameters', 'type'],
+	expression_list: ['expressions'],
+	parenthesized_type: ['type'],
+	generic_type: ['type', 'typeArguments'],
+	type_arguments: ['typeElems'],
+	pointer_type: ['type'],
+	array_type: ['length', 'element'],
+	implicit_length_array_type: ['element'],
+	slice_type: ['element'],
+	struct_type: ['fieldDeclarationList'],
+	negated_type: ['type'],
+	field_declaration_list: ['fieldDeclarationListGroup'],
+	field_declaration: ['names', 'type', 'fieldDeclarationArm', 'tag'],
+	interface_type: ['interfaceTypeGroup'],
+	method_elem: ['name', 'parameters', 'returnType'],
+	type_elem: ['types'],
+	map_type: ['key', 'value'],
+	function_type: ['parameters', 'result'],
+	block: ['statementList'],
+	statement_list: ['content'],
+	expression_statement: ['expression'],
+	send_statement: ['channel', 'value'],
+	receive_statement: ['receiveStatementGroup', 'right'],
+	inc_statement: ['expression'],
+	dec_statement: ['expression'],
+	assignment_statement: ['left', 'operator', 'right'],
+	short_var_declaration: ['left', 'right'],
+	labeled_statement: ['label', 'statement'],
+	empty_labeled_statement: ['label'],
+	break_statement: ['label'],
+	continue_statement: ['label'],
+	goto_statement: ['labelName'],
+	return_statement: ['expressionList'],
+	go_statement: ['expression'],
+	defer_statement: ['expression'],
+	if_statement: ['initializer', 'condition', 'consequence', 'alternative'],
+	for_statement: ['content', 'body'],
+	for_clause: ['initializer', 'condition', 'update'],
+	range_clause: ['receiveStatementGroup', 'right'],
+	expression_switch_statement: ['initializer', 'value', 'elements'],
+	expression_case: ['value', 'statementList'],
+	default_case: ['statementList'],
+	type_switch_statement: ['initializer', 'alias', 'value', 'elements'],
+	type_case: ['types', 'statementList'],
+	select_statement: ['elements'],
+	communication_case: ['communication', 'statementList'],
+	parenthesized_expression: ['expression'],
+	call_expression: ['content'],
+	variadic_argument: ['expression'],
+	special_argument_list: ['specialArgumentListGroup'],
+	argument_list: ['elements'],
+	selector_expression: ['operand', 'field'],
+	index_expression: ['operand', 'index'],
+	slice_expression: ['operand', 'start', 'end', 'capacity'],
+	type_assertion_expression: ['operand', 'type'],
+	type_conversion_expression: ['type', 'operand', 'trailingComma'],
+	type_instantiation_expression: ['type', 'types'],
+	composite_literal: ['type', 'body'],
+	literal_value: ['elements'],
+	literal_element: ['content'],
+	keyed_element: ['key', 'value'],
+	func_literal: ['parameters', 'returnType', 'body'],
+	unary_expression: ['operator', 'operand'],
+	binary_expression: ['left', 'operator', 'right'],
+	qualified_type: ['package', 'name'],
+	raw_string_literal: ['rawStringLiteralContent'],
+	interpreted_string_literal: ['elements'],
+	escape_sequence_arm1: ['content'],
+	escape_sequence_arm2: ['content'],
+	escape_sequence_arm3: ['content'],
+	escape_sequence_arm4: ['content'],
+	escape_sequence_arm5: ['content'],
+	float_literal_arm1: ['content', 'content2'],
+	float_literal_arm3: ['content'],
+	float_literal_arm4_arm1: ['prefix', 'content'],
+	float_literal_arm4_arm2: ['prefix', 'content'],
+	float_literal_arm4_arm3: ['prefix', 'content'],
+	imaginary_literal_arm1: ['content'],
+	imaginary_literal_arm2: ['content'],
+	imaginary_literal_arm3: ['content'],
+	imaginary_literal_arm4: ['content'],
+	imaginary_literal_arm5: ['content'],
+	imaginary_literal_arm6: ['content'],
+	imaginary_literal_arm7: ['content'],
+	imaginary_literal_arm8: ['content'],
+	imaginary_literal_arm9_arm1: ['content'],
+	imaginary_literal_arm9_arm2: ['content'],
+	imaginary_literal_arm9_arm3: ['content'],
+	rune_literal_arm1: ['content'],
+	rune_literal_arm2_arm1: ['content'],
+	rune_literal_arm2_arm2: ['content'],
+	rune_literal_arm2_arm3: ['content'],
+	rune_literal_arm2_arm4: ['content'],
+	rune_literal_arm2_arm5: ['content'],
+	comment_arm1: ['content'],
+	comment_arm2: ['content'],
+	source_file_arm1: ['statement', 'terminator'],
+	source_file_arm2: ['topLevelDeclaration', 'terminator'],
+	import_specs: ['items'],
+	type_parameter_declarations: ['items'],
+	parameter_list_elements: ['items'],
+	type_declaration_elements: ['items'],
+	type_elems: ['items'],
+	field_declarations: ['items'],
+	interface_elems: ['items'],
+	statements: ['items'],
+	call_expression_arm1: ['function', 'arguments'],
+	call_expression_arm2: ['function', 'typeArguments', 'arguments'],
+	argument_list_elements: ['items'],
+	types: ['items'],
+	literal_value_elements: ['items'],
+	import_spec_list_group: ['importSpecs', 'importSpecListArm'],
+	const_declaration_arm: ['constSpecs'],
+	const_spec_group: ['type', 'value'],
+	var_spec_arm: ['type', 'value'],
+	type_declaration_group: ['elements', 'importSpecListArm'],
+	type_declaration_arm: ['typeDeclarationGroup'],
+	field_declaration_list_group: ['fieldDeclarations', 'importSpecListArm'],
+	field_declaration_arm: ['type'],
+	interface_type_group: ['interfaceElems', 'importSpecListArm'],
+	statement_list_group: ['sourceFileText', 'emptyLabeledStatement'],
+	statement_list_arm: ['statements', 'statementListGroup'],
+	receive_statement_group: ['left', 'operator'],
+	special_argument_list_group: ['type', 'expressions', 'trailingComma'],
+	channel_type_bidirectional: ['value'],
+	channel_type_send_only: ['value'],
+	channel_type_receive_only: ['value'],
+	_pointer_type_field_declaration_arm: ['type'],
+	package_identifier: ['content'],
+	field_identifier: ['content'],
+	type_constraint: ['types'],
+	type_identifier: ['content'],
+	label_name: ['content']
+});

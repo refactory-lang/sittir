@@ -631,7 +631,7 @@ The structure row a kind's own builder and coercer are held to: a separated list
 
 ### `packages/codegen/src/emitters/factories.ts::admitStatement`
 
-The generated line that hands a call's input to the current engine handle: `currentHandle()?.admit(<the kind's id>, <args>);`, or nothing when the kind's row has neither `config` nor `lists`. The raw builder emits it first, over `[config]` for a config-first kind and over its rest arguments (`children`, or `args` after a leading options argument) for a spread kind; a separated list's builder over `elements`. The loose coercer of the same kind emits it over `[input]` or its rest `input`. Each of these functions knows its own kind and exactly what it reads, which a proxy over the builder table does not: a form or variant builder returns the same kind but takes keys of its own, and would be refused against the kind's row. A variant builder builds through the kind's own raw builder, so what it passes on is checked there, against the kind's config. A refine form is the exception: it writes a node of the parent kind with its own narrowed config, so it emits its own call over `[config]`, with `declared` set to the slots it does not narrow, since the parent's row would refuse its valid keys (`emitRefineFormFactory`).
+The generated line that hands a call's input to the current engine handle: `currentHandle()?.admit?.(<the kind's id>, <args>);`, which evaluates no argument when the engine has no `admit`, or nothing when the kind's row has neither `config` nor `lists`. The raw builder emits it first, over `[config]` for a config-first kind and over its rest arguments (`children`, or `args` after a leading options argument) for a spread kind; a separated list's builder over `elements`. The loose coercer of the same kind emits it over `[input]` or its rest `input`. A single-slot kind that unwraps its config (`direct` and `forwarded` shapes) emits it too, guarded by `isWrapperConfig`, so the row's `config` (its slot keys) bounds a config written under a parent's slot before the slot is read; its raw builder takes a value, not a config, and emits none. Each of these functions knows its own kind and exactly what it reads, which a proxy over the builder table does not: a form or variant builder returns the same kind but takes keys of its own, and would be refused against the kind's row. A variant builder builds through the kind's own raw builder, so what it passes on is checked there, against the kind's config. A refine form is the exception: it writes a node of the parent kind with its own narrowed config, so it emits its own call over `[config]`, with `declared` set to the slots it does not narrow, since the parent's row would refuse its valid keys (`emitRefineFormFactory`).
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
@@ -1103,7 +1103,7 @@ A parameter list with the options parameter put first, typed `ListOptions<option
 
 ### `packages/codegen/src/emitters/factories.ts::leadingOptionsSplit`
 
-The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list.
+The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list. The coercer also passes `keyed` (`KeyedConfigSplit`: the kind and its list key): when the sole argument is a keyed config, the kind's option keys are lifted out of it with `_splitOptions` and become the options, as a nested config's are, so a keyed config passed directly honours its option keys.
 
 ### `packages/codegen/src/emitters/shared.ts::pruneUnusedImports`
 
@@ -4594,6 +4594,10 @@ slot, the escaped suffix; `"{}"` when the slot has no flanks.
 ### `packages/codegen/src/emitters/shared.ts::registeredSlots`
 
 The slots of a node that take their value from the options argument instead of the config: the node's slots minus its `configSlots`. The options argument trails a direct value or a config and leads spread children (`leadingOptionsOf`). It inherits the model's inert-registration rule, so a compound whose every slot is registered keeps them all as config slots and has no registered slots here. Every consumer that asks whether a slot is registered (the factory surface, `from()`, the test emitter, `leadingOptionsOf` and the exported `FactorySlotMeta.registered`) reads it from this one function, never from the raw `registeredOption` stamp. A node with no `configSlots` falls back to the stamp.
+
+### `packages/codegen/src/emitters/shared.ts::optionKeysOf`
+
+The property names of a node's registered slots: the keys its options argument takes. It is the one derivation of that fact. The structure row's `options` (`compoundStructureRow`), the coercer's stamped `_optionKeys` table and the `OmitEach` omission of the config type (`omitRegistered`) all read it. The row and the table are two placements of one fact, because a loose coercer runs without an engine handle and cannot read the engine's structure table, and a lexed kind with options has no structure row. A guard test pins every row's `options` equal to its coercer's `_optionKeys` entry in all five grammars.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyFactoryShape`
 
@@ -9562,7 +9566,11 @@ The kind discriminant of each literal member of a kind-enum or mixed-enum slot: 
 
 ### `packages/codegen/src/emitters/shared.ts::kindEnumTextEntries`
 
-The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keyword` when its text is a keyword: a fixed-text leaf whose model type is `keyword`, an enum member whose kind (or literal's catalog kind) is a keyword kind, or a terminal whose literal's catalog kind is one. Fixed-text values resolve through `fixedTextEntryOf`, the same derivation `emptyDefaultOf` uses for a default.
+The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keyword` when its text is a keyword: a fixed-text leaf whose model type is `keyword`, an enum member whose kind (or literal's catalog kind) is a keyword kind, or a terminal whose literal's catalog kind is one. Fixed-text values resolve through `fixedTextEntryOf`, the same derivation `emptyDefaultOf` uses for a default. A row whose kind is a layout kind (`layoutTokenKindsOf`) is flagged `layout`: the member list keeps it, because the slot still stores that kind's id.
+
+### `packages/codegen/src/emitters/shared.ts::kindEnumSpelledEntries`
+
+`kindEnumTextEntries` without the layout rows: the rows that carry a text a caller may spell. The loose text table and the keyword table read it, so no layout text survives in a slot's own enum; a refine form's pinned literal reads the complete rows, because it selects a stored kind rather than a caller's spelling; the slot's empty default still names the layout kind's id.
 
 ### `packages/codegen/src/emitters/shared.ts::fixedTextEntryOf`
 
@@ -11271,7 +11279,7 @@ Assembles the wrap module: the imports `pruneUnusedImports` leaves, `ParsedOfDat
 
 `hydrate`, `hydrateSlot` and `hydrateSlots` bind `@sittir/common`'s `hydrateWith`, `hydrateSlotWith` and `hydrateSlotsWith` to this module's `wrapNode` (`hydrateSlot` also passes the route's registry role): a stored coordinate is read through `readNode` on the holder's tree and wrapped, a native node is wrapped, anything else (a kind id) is returned as it is. A slot accessor writes what it hydrated back into the slot and adopts it, so the next read returns the same node, and a list is stored once as a frozen array. `hydrate` is exported, so a tool that hydrates read data takes the same path as the accessors.
 
-`wrapNode` dispatches on `data.$type` through `_wrapTable` and runs the kind's wrap function inside `inTreeEngine`, so a node is built under the engine that read its tree however long after the parse it is first reached; the wrapped node is a read object, so it takes the data's tree, source stamp and read provenance (`carryReadTree`). Every wrap and view function returns a node object, and the two tables are typed so. Data whose kind has no row (an ERROR read) is returned as it crossed. A text leaf has a row: the one shared `wrapLeaf`, registered for every pattern leaf kind (`isPatternLeaf`) that has a kind id. It keeps the leaf's own `$type` and text and adds the members every node has (`nodeMemberLines` with no accessors and the parsed `$query` and `$snapshot`), so a parsed leaf renders itself, interpolates into a template string, carries `$trivia`, and still holds its tree. With a catalog, `wrapNode` has a narrowing overload: a `$type`-narrowed input (an `is.*` guard) resolves to that kind's wrapped surface, read through an indexed `D['$type']` so a guard-narrowed intersection reduces instead of unioning every constituent's discriminant.
+`wrapNode` dispatches on `data.$type` through `_wrapTable` and runs the kind's wrap function inside `inTreeEngine`, so a node is built under the engine that read its tree however long after the parse it is first reached; the wrapped node is a read object, so it takes the data's tree, source stamp and read provenance (`carryParsedTree`). Every wrap and view function returns a node object, and the two tables are typed so. Data whose kind has no row (an ERROR read) is returned as it crossed. A text leaf has a row: the one shared `wrapLeaf`, registered for every pattern leaf kind (`isPatternLeaf`) that has a kind id. It keeps the leaf's own `$type` and text and adds the members every node has (`nodeMemberLines` with no accessors and the parsed `$query` and `$snapshot`), so a parsed leaf renders itself, interpolates into a template string, carries `$trivia`, and still holds its tree. With a catalog, `wrapNode` has a narrowing overload: a `$type`-narrowed input (an `is.*` guard) resolves to that kind's wrapped surface, read through an indexed `D['$type']` so a guard-narrowed intersection reduces instead of unioning every constituent's discriminant.
 
 #### body
 
@@ -13773,7 +13781,7 @@ The setters of a node as its literal writes them, after its seats. A list slot's
 
 ### `packages/codegen/src/emitters/node-members.ts::ownerViewParts`
 
-The lines that make a list owner read as an array: before the literal, the owner's view of its list; as members, `length`, the items under `LIST_ITEMS`, the shared array methods, the iterator, `isConcatSpreadable`, `unscopables` and the list's options (a wrapped owner's `separator` is defined after the literal by `defineListSeparator`, naming its list accessor); after the literal, the index positions. Built and wrapped owners hold no items until first use (`LIST_READ`), read them through the owner's own list accessor (so `at`, an index and iteration return what the accessors return, hydrated), and take the shared index getters; only the view before the literal differs. A wrapped owner and a record view (`view`, whose storage is its list cell's value, `recordSlot`) hand `ownerView` their own `hydrate`, so a list stored as a stub or a record is read wrapped; a raw factory has already resolved its list through `hydrateStored`, and refuses a list that is still a read stub (`refuseReadStub`) before the literal.
+The lines that make a list owner read as an array: before the literal, the owner's view of its list; as members, `length`, the items under `LIST_ITEMS`, the shared array methods, the iterator, `isConcatSpreadable`, `unscopables` and the list's options (a wrapped owner's `separator` is defined after the literal by `defineListSeparator`, naming its list accessor); after the literal, the index positions. Built and wrapped owners hold no items until first use (`LIST_READ`), read them through the owner's own list accessor (so `at`, an index and iteration return what the accessors return, hydrated), and take the shared index getters; only the view before the literal differs. A wrapped owner and a record view (`view`, whose storage is its list cell's value, `recordSlot`) hand `ownerView` their own `hydrate`, so a list stored as a stub or a record is read wrapped; a raw factory has already resolved its list through `hydrateStored`, and refuses a list that is still a read stub (`refuseParsedStub`) before the literal.
 
 ### `packages/codegen/src/emitters/node-members.ts::listSelfViewParts`
 
@@ -14343,11 +14351,11 @@ The place a verbatim record field occupies in a compound or list, or undefined w
 
 ### `packages/codegen/src/emitters/record-construction.ts::leafAdoptLines`
 
-A text leaf's record tail: the leaf stays the object node its builder made, and the engine's arena gives it a header-only record and its interned text (`BuiltArena::adoptLeaf`), which a parent's cell names.
+A text leaf's record tail: the leaf stays the object node its builder made, and the engine's arena gives it a header-only record and its interned text (`Arena::adoptLeaf`), which a parent's cell names.
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
-A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`builtArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`BuiltArena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A kind without record places gets the refusal instead.
+A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A kind without record places gets the refusal instead.
 
 ### `packages/codegen/src/emitters/factories.ts::sharedImportLine`
 
@@ -14355,7 +14363,7 @@ The record module's import of the constants both builder modules use: the leaf a
 
 ### `packages/codegen/src/emitters/built-from-text.ts::builtFromText`
 
-The kinds a builder can make from text, each with the form its text takes. This is the one place the fact is decided; the coercer's `_leafRegistry`, its `_AFFIXED_KINDS` and `_SLOTLESS_TEXT_KINDS`, the wraps' `wrapLeaf` rows and the grammar's `jsonFacts.leaves` all read it.
+The kinds a builder can make from text, each with the form its text takes. This is the one place the fact is decided; the coercer's `_leafRegistry`, its `_AFFIXED_KINDS` and `_SLOTLESS_TEXT_KINDS`, the wraps' `wrapLeaf` rows and the grammar's `jsonFacts.leaves` all read it. A layout kind (`layoutTokenKindsOf`) is not built from text: its bytes come from the render options, so it is left out and the loose text table never matches a layout text.
 
 - `fixed`: a visible keyword or punctuation leaf (`isBuilderTextLeaf`), whose one spelling is its text; a slot holds it as a kind id.
 - `affixed`: a token whose text differs from its content by a required fixed member (`isAffixedLeaf`); its text input is the content.
@@ -14461,7 +14469,7 @@ The Rust expression a `ListView`'s `leading` or `trailing` takes for a delimiter
 
 ### `packages/codegen/src/emitters/shared.ts::EnumArm`
 
-One arm of an enum: its kind and its name.
+One arm of an enum: its kind and its name. The name is absent for a layout kind, which has no text of its own.
 
 ### `packages/codegen/src/emitters/shared.ts::EnumArms`
 
@@ -14474,6 +14482,10 @@ The context a factory dispatch runs in.
 ### `packages/codegen/src/emitters/shared.ts::forwardsTargetArguments`
 
 Whether a node's factory forwards its arguments to its target.
+
+### `packages/codegen/src/emitters/shared.ts::forwardedOptionsTarget`
+
+The target a forwarding builder takes its options from: the immediate target of a kind whose factory forwards its arguments, when the target has registered slots and is neither a list nor a spread kind. The strict surface and the loose coercer both read it, so the options a forwarder admits are the target's options, passed on as received.
 
 ### `packages/codegen/src/emitters/shared.ts::FromDispatchContext`
 
@@ -15411,6 +15423,10 @@ A seat's signatures as overload declarations, the same signatures in the same or
 
 Prints a coercer declared by its seats: the zero-argument overload when the kind has an empty form (`withEmptyOverload`), each seat's signatures (`declaredOverload`), then the plain implementation and its body. It is the one place a seated coercer is written. A coercer is a function declaration and never a const typed by its seat: TypeScript checks a function against its overloads by a looser rule that never evaluates the refusal over the loose input, where a const assigns a plain implementation to the generic seat. That assignment costs type-check time and memory in every grammar, and for a loose input such as C#'s `global_statement` it fails as a union too complex to represent.
 
+### `packages/codegen/src/emitters/shared.ts::appendParam`
+
+Joins a parameter, argument or row entry after an existing list. When the list is empty the entry stands alone, so a zero-argument target that gains options emits `options?: …` rather than a leading comma.
+
 ### `packages/codegen/src/typecheck.ts::TypeCheckDiagnostic`
 
 One error from type-checker output: the file, position, code and message from its first line, and the indented lines that follow it.
@@ -15542,6 +15558,10 @@ The object entries that clear slots an arm-crossing setter leaves behind (`armCr
 ### `packages/codegen/src/emitters/factories.ts::storedSlotType`
 
 The type a slot's stored value has: `NonNullable<T.<Kind>['<storage key>']>`, the kind's storage entry for the slot. Every typed storage call and admission of a slot reads it: `storedSlotValueExpr`'s storage call, `admitSplicedEnvelope` and `admitAliasContent` in `admittedSlotInput`, and the wrap's rest and single setter types (`inlineSetters`).
+
+### `packages/codegen/src/emitters/factories.ts::KeyedConfigSplit`
+
+What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, is split by `_splitOptions` for the kind: its option keys become the call's options, and its slots become the one rest argument. Without it the split reads only a leading options bag.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

@@ -62,13 +62,13 @@ impl<T> TriviaEntry<T> {
 /// side write was given as an entry.
 #[cfg(feature = "arena")]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct BuiltEntry {
+pub struct RecordRef {
     pub kind: KindId,
     pub at: crate::arena::Address,
 }
 
 #[cfg(feature = "arena")]
-impl HeapBytes for BuiltEntry {
+impl HeapBytes for RecordRef {
     fn heap_bytes(&self) -> usize {
         let Self { kind: _, at: _ } = self;
         0
@@ -80,7 +80,7 @@ impl HeapBytes for BuiltEntry {
 #[cfg(feature = "arena")]
 #[derive(Debug, Clone, PartialEq)]
 pub struct RecordEntry<T> {
-    pub record: BuiltEntry,
+    pub record: RecordRef,
     pub store: Option<crate::trivia_store::TriviaStore<T>>,
     /// Set on a record a read left whose node renders as its source bytes.
     pub as_source: Option<SourceEntry>,
@@ -112,7 +112,7 @@ impl<T: Render + 'static> Render for TriviaEntry<T> {
             Self::Value(value) => value.render(w),
             #[cfg(feature = "arena")]
             Self::Record(RecordEntry { record, as_source: Some(source), .. }) => {
-                crate::slot::write_coordinate(crate::slot::NodeIdOrCoordinate::NodeId { id: crate::types::NodeId::record(record.at.0), edges: source.edges, changed: crate::slot::ChangedEdges::default() }, false, w)
+                crate::slot::write_coordinate(crate::slot::NodeIdOrCoordinate::NodeId { id: crate::types::NodeId::record(record.at.0), edges: source.edges, changed: crate::slot::ChangedEdges::default(), facet: None }, false, w)
             }
             #[cfg(feature = "arena")]
             Self::Record(entry) => {
@@ -155,7 +155,7 @@ impl<T> TriviaEntry<T> {
     #[must_use]
     pub fn source_bytes(&self) -> Option<(crate::slot::NodeIdOrOwnedCoordinate, (bool, u32), crate::types::Span)> {
         match self {
-            Self::Value(SlotValue::Coord(coord)) => Some((crate::slot::NodeIdOrOwnedCoordinate::Coordinate(coord.clone()), (false, coord.tree.0), coord.span)),
+            Self::Value(SlotValue::Coord(coord)) if coord.name().is_none() => Some((crate::slot::NodeIdOrOwnedCoordinate::Coordinate(coord.clone()), (false, coord.tree.0), coord.span)),
             #[cfg(feature = "arena")]
             Self::Record(RecordEntry { record, as_source: Some(source), .. }) => Some((crate::slot::NodeIdOrOwnedCoordinate::NodeId(crate::types::NodeId::record(record.at.0)), (true, source.source.0), source.span)),
             _ => None,
@@ -497,10 +497,11 @@ macro_rules! refuse_napi_codec {
 }
 
 /// Trivia that frames what a node renders: its leading entries before, its
-/// trailing entries after.
+/// trailing entries after, and its inner entries where its inner site is.
 pub trait Framing {
     fn frame_leading(&self, w: &mut dyn RenderSink) -> RenderResult;
     fn frame_trailing(&self, w: &mut dyn RenderSink) -> RenderResult;
+    fn frame_inner(&self, w: &mut dyn RenderSink) -> RenderResult;
 }
 
 impl<T: Render + TriviaSeam> Framing for NodeTrivia<T> {
@@ -510,6 +511,10 @@ impl<T: Render + TriviaSeam> Framing for NodeTrivia<T> {
 
     fn frame_trailing(&self, w: &mut dyn RenderSink) -> RenderResult {
         self.render_trailing(w)
+    }
+
+    fn frame_inner(&self, w: &mut dyn RenderSink) -> RenderResult {
+        self.render_inner(w)
     }
 }
 
@@ -542,6 +547,85 @@ impl Frames {
 
     pub fn iter_mut(&mut self) -> impl Iterator<Item = &mut Box<dyn FramedTrivia>> {
         self.own.iter_mut().chain(self.items.iter_mut())
+    }
+}
+
+/// A parsed node, as what fills the hole of its inner side: the node,
+/// written through its template (`RenderSink::render_through_template`).
+#[derive(Debug, Clone)]
+pub struct ThroughTemplate {
+    pub at: crate::slot::NodeIdOrOwnedCoordinate,
+}
+
+impl Framing for ThroughTemplate {
+    fn frame_leading(&self, _: &mut dyn RenderSink) -> RenderResult {
+        Ok(())
+    }
+
+    fn frame_trailing(&self, _: &mut dyn RenderSink) -> RenderResult {
+        Ok(())
+    }
+
+    fn frame_inner(&self, w: &mut dyn RenderSink) -> RenderResult {
+        w.render_through_template(self.at.at())
+    }
+}
+
+impl FramedTrivia for ThroughTemplate {
+    fn prepare(&mut self, _: &crate::prepare::RenderContext<'_>) -> Result<(), crate::render::RenderError> {
+        Ok(())
+    }
+
+    fn boxed_clone(&self) -> Box<dyn FramedTrivia> {
+        Box::new(self.clone())
+    }
+
+    fn as_any(&self) -> &dyn std::any::Any {
+        self
+    }
+
+    fn into_any(self: Box<Self>) -> Box<dyn std::any::Any> {
+        self
+    }
+
+    fn same_as(&self, other: &dyn FramedTrivia) -> bool {
+        other.as_any().downcast_ref::<Self>().is_some_and(|other| other.at == self.at)
+    }
+}
+
+/// A range of a parsed node's source that a side of the read's list of
+/// replaced ranges replaces, and what fills it through the writer: a
+/// leading or trailing side's written entries, with that side's seams; for
+/// an inner side, the node that holds it, whose bytes are the range,
+/// through its template, whose seams an inner side's are.
+///
+/// `line` is where the node whose side it is starts, whose line a line the
+/// writer breaks inside the hole indents to; `ends_in` the kind that node's
+/// bytes end in, where the text before a trailing side's hole is that
+/// kind's. `node` names that node, and `from` the first node of its line
+/// within the sliced node when that is another node: a line the writer
+/// breaks inside the hole indents one unit more for each level the
+/// templates from `from` down to `node` open.
+#[derive(Debug)]
+pub struct Hole {
+    pub range: std::ops::Range<u32>,
+    pub side: crate::trivia_table::TriviaSide,
+    pub fill: Box<dyn FramedTrivia>,
+    pub line: u32,
+    pub ends_in: Option<KindId>,
+    pub node: crate::slot::NodeIdOrOwnedCoordinate,
+    pub from: Option<crate::slot::NodeIdOrOwnedCoordinate>,
+}
+
+impl Hole {
+    /// Writes what fills the range, as its side's owner frames it
+    /// (`Framing`).
+    pub fn fill(&self, w: &mut dyn RenderSink) -> RenderResult {
+        match self.side {
+            crate::trivia_table::TriviaSide::Leading => self.fill.frame_leading(w),
+            crate::trivia_table::TriviaSide::Trailing => self.fill.frame_trailing(w),
+            crate::trivia_table::TriviaSide::Inner => self.fill.frame_inner(w),
+        }
     }
 }
 
@@ -744,7 +828,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
             if let Some(at) = unsafe { crate::boundary::property_whole::<u32>(env, napi_val, c"$record", "TriviaEntry")? } {
                 // SAFETY: `napi_val` is a live object in `env`.
                 let kind = unsafe { crate::boundary::required(env, napi_val, c"$type", "TriviaEntry")? };
-                return Ok(Self::Record(RecordEntry { record: BuiltEntry { kind, at: crate::arena::Address(at) }, store: None, as_source: None }));
+                return Ok(Self::Record(RecordEntry { record: RecordRef { kind, at: crate::arena::Address(at) }, store: None, as_source: None }));
             }
         }
         // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
@@ -796,13 +880,13 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for TriviaE
             // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
             Self::Value(value) => unsafe { SlotValue::to_napi_value(env, value) },
             #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record: BuiltEntry { kind, at }, as_source: Some(source), .. }) => {
+            Self::Record(RecordEntry { record: RecordRef { kind, at }, as_source: Some(source), .. }) => {
                 use crate::boundary::{object_with_present, present};
                 // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
                 unsafe { object_with_present(env, &[present(env, c"$node", Some(at.0))?, present(env, c"$span", Some(source.span))?, present(env, c"$type", Some(u32::from(kind.0)))?]) }
             }
             #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record: BuiltEntry { kind, at }, .. }) => {
+            Self::Record(RecordEntry { record: RecordRef { kind, at }, .. }) => {
                 use crate::boundary::{object_with_present, present};
                 // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
                 unsafe { object_with_present(env, &[present(env, c"$type", Some(kind.0))?, present(env, c"$record", Some(at.0))?]) }

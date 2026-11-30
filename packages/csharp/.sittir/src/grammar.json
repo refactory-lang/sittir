@@ -17115,10 +17115,6 @@
     ],
     [
       "_simple_name",
-      "anonymous_object_member_declarator_arm"
-    ],
-    [
-      "_simple_name",
       "generic_name"
     ],
     [
@@ -17317,11 +17313,31 @@
     [
       {
         "type": "SYMBOL",
+        "name": "anonymous_object_member_declarator_arm"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_simple_name"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
         "name": "block"
       },
       {
         "type": "SYMBOL",
         "name": "initializer_expression"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "block"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "expressions"
       }
     ]
   ],

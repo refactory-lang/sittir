@@ -10,7 +10,7 @@
 // row, is kept: its kind and text, and the call's render.
 // A child process, because a collection can only be forced under `--expose-gc`.
 import { createEngine } from '../../src/index.ts';
-import { builtRefOf } from '../../src/built-ref.ts';
+import { arenaRefOf } from '../../src/built-ref.ts';
 import { isNode, isParsedNode, nodeText, snapshotOf } from '../../src/utils.ts';
 import { structureOf } from '../../../../examples/helpers.ts';
 import rust, { type Engine } from '../../../rust/src/index.ts';
@@ -66,7 +66,7 @@ console.log(
 		node,
 		leaf,
 		edited: edited === undefined ? editing : attempt(() => rs.render(edited as never).toString()),
-		editedBuilt: edited !== undefined && builtRefOf(edited) !== undefined,
+		editedBuilt: edited !== undefined && arenaRefOf(edited) !== undefined,
 		sided: siding.startsWith('throws') ? siding : attempt(() => rs.render(block as never).toString()),
 		parsedName: attemptValue(() => structureOf(snapshotOf(named.function() as object))),
 		parsed: isParsedNode(named.function()),

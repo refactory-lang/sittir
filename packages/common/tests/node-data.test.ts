@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { markEdited, detachCoordinates, carryPlace, holdReadTree, holdTree, PLAIN_KINDS, sideOf, toNodeData, treeHandleOf } from '../src/node-data.ts';
+import { markEdited, detachCoordinates, carryPlace, holdParsedTree, holdTree, PLAIN_KINDS, sideOf, toNodeData, treeHandleOf } from '../src/node-data.ts';
 import { mintTreeToken, registerTree, treeTokenOf } from '../src/tree-token.ts';
 
 // A coordinate crosses only while it holds its tree, so a copy of each
@@ -42,6 +42,17 @@ describe('toNodeData', () => {
 		expect(treeHandleOf(out)).toBeUndefined();
 		expect(out.$_layout).toBeUndefined();
 		expect(out._body).toEqual(rebuilt);
+	});
+
+	it('refuses a coordinate that names neither a tree by its handle nor a node by its id, naming its kind and slot, rather than crossing as its span alone', () => {
+		const span = { start: 0, end: 1 };
+		expect(() => project({ $type: 3, _content: [{ $treeHandle: null, $span: span, $type: 7 }] } as never)).toThrow(/kind 7 .*slot _content/);
+	});
+
+	it('crosses a coordinate that names its node by its id as that name', () => {
+		const span = { start: 0, end: 1 };
+		const out = project({ $type: 3, _code: { $node: 5, $site: [2, 0], $span: span, $type: 8 } } as never) as unknown as Record<string, unknown>;
+		expect(out._code).toEqual({ $node: 5, $site: [2, 0], $span: span, $type: 8 });
 	});
 
 	it('crosses a child past the read\'s depth inside an edited parent as its coordinate', () => {
@@ -268,6 +279,6 @@ describe('holding a tree', () => {
 
 	it("walks unchecked only what a read returned", () => {
 		// @ts-expect-error a tree a caller built is not a read's output
-		holdReadTree({ $type: 1 }, mintTreeToken(1));
+		holdParsedTree({ $type: 1 }, mintTreeToken(1));
 	});
 });

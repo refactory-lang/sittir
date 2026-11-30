@@ -19,7 +19,7 @@ const [grammar, mode, occurrences = '3'] = process.argv.slice(2);
 if (grammar === undefined || (mode !== 'default' && mode !== 'runtime')) throw new Error('usage: with-parity.mts <grammar> <default|runtime> [occurrences]');
 
 type Chunk = { readonly chunk: number; readonly data: ArrayBufferView; meta: Uint8Array; readonly freed: readonly number[]; readonly sealed?: { readonly chunk: number; readonly meta: Uint8Array } };
-type Native = Record<'builtWords' | 'builtBytes', (handle: object, length: number) => Chunk> & { builtMemory(handle: object): { chunks: number; counts: number } };
+type Native = Record<'arenaWords' | 'arenaBytes', (handle: object, length: number) => Chunk> & { arenaMemory(handle: object): { chunks: number; counts: number } };
 
 const { getActiveBackend } = await import(`../../../../${grammar}/src/backend.ts`);
 const status = getActiveBackend();
@@ -29,7 +29,7 @@ const native = status.native as Native;
 const live = new Map<number, Chunk>();
 const freed: number[] = [];
 let owner: object | undefined;
-const capture = (name: 'builtWords' | 'builtBytes'): void => {
+const capture = (name: 'arenaWords' | 'arenaBytes'): void => {
 	const made = native[name];
 	native[name] = (handle, length) => {
 		owner = handle;
@@ -43,8 +43,8 @@ const capture = (name: 'builtWords' | 'builtBytes'): void => {
 		return chunk;
 	};
 };
-capture('builtWords');
-capture('builtBytes');
+capture('arenaWords');
+capture('arenaBytes');
 
 const lang = (await import(`../../../../${grammar}/src/index.ts`)).default;
 const engine = await createEngine(lang, { nodeStorage: 'arena', ...(mode === 'runtime' ? { verifyStructure: 'runtime' } : {}) });
@@ -152,8 +152,8 @@ for (const kind of [...byKind.keys()].sort((a, b) => a - b)) {
 }
 
 for (const root of roots) engine.release(root as never);
-if (owner !== undefined) native.builtWords(owner, 16);
-const memory = owner === undefined ? undefined : native.builtMemory(owner);
+if (owner !== undefined) native.arenaWords(owner, 16);
+const memory = owner === undefined ? undefined : native.arenaMemory(owner);
 const end = { step: 'released', arena: arenaDigest(), live: [...live.keys()].sort((a, b) => a - b), freed, memory };
 for (const line of steps) console.log(JSON.stringify(line));
 console.log(JSON.stringify(end));

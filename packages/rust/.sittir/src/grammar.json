@@ -3550,82 +3550,23 @@
       ]
     },
     "function_type": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "for_lifetimes",
-              "content": {
-                "type": "SYMBOL",
-                "name": "for_lifetimes"
-              },
-              "metadata": {
-                "fieldSource": "enriched"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "PREC",
-          "value": 15,
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "function_type_trait_form",
-                    "annotations": {
-                      "variant": "trait_form",
-                      "variantOf": "function_type"
-                    }
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "function_type_fn_form",
-                    "metadata": {
-                      "symbolSource": "group-lift"
-                    },
-                    "annotations": {
-                      "variant": "fn_form",
-                      "variantOf": "function_type"
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "FIELD",
-                "name": "parameters",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "parameters"
-                }
-              }
-            ]
+          "type": "SYMBOL",
+          "name": "function_type_trait_form",
+          "annotations": {
+            "variant": "trait_form",
+            "variantOf": "function_type"
           }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_function_item_optional1",
-              "metadata": {
-                "symbolSource": "group-lift"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "function_type_fn_form",
+          "annotations": {
+            "variant": "fn_form",
+            "variantOf": "function_type"
+          }
         }
       ]
     },
@@ -12586,59 +12527,172 @@
       }
     },
     "function_type_trait_form": {
-      "type": "PREC",
-      "value": 15,
-      "content": {
-        "type": "FIELD",
-        "name": "trait",
-        "content": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "for_lifetimes",
+              "content": {
+                "type": "SYMBOL",
+                "name": "for_lifetimes"
+              },
+              "metadata": {
+                "fieldSource": "enriched"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "PREC",
+          "value": 15,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "trait",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_type_identifier"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "scoped_type_identifier"
+                      },
+                      "named": true,
+                      "value": "qualified_identifier"
+                    }
+                  ]
+                },
+                "annotations": {
+                  "variantOf": "function_type"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "parameters",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "parameters"
+                }
+              }
+            ]
+          }
+        },
+        {
           "type": "CHOICE",
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_type_identifier"
+              "name": "_function_item_optional1",
+              "metadata": {
+                "symbolSource": "group-lift"
+              }
             },
             {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "scoped_type_identifier"
-              },
-              "named": true,
-              "value": "qualified_identifier"
+              "type": "BLANK"
             }
           ]
-        },
-        "annotations": {
-          "variantOf": "function_type",
-          "hoisted": true
         }
+      ],
+      "annotations": {
+        "hoisted": true
       }
     },
     "function_type_fn_form": {
-      "type": "PREC",
-      "value": 15,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "for_lifetimes",
+              "content": {
+                "type": "SYMBOL",
+                "name": "for_lifetimes"
+              },
+              "metadata": {
+                "fieldSource": "enriched"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "PREC",
+          "value": 15,
+          "content": {
+            "type": "SEQ",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "function_modifiers"
+                "type": "PREC",
+                "value": 15,
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "function_modifiers"
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "fn"
+                    }
+                  ]
+                },
+                "annotations": {
+                  "hoisted": true
+                }
               },
               {
-                "type": "BLANK"
+                "type": "FIELD",
+                "name": "parameters",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "parameters"
+                }
               }
             ]
-          },
-          {
-            "type": "STRING",
-            "value": "fn"
           }
-        ]
-      },
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_function_item_optional1",
+              "metadata": {
+                "symbolSource": "group-lift"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ],
       "annotations": {
         "hoisted": true
       }
@@ -15948,6 +16002,10 @@
   ],
   "conflicts": [
     [
+      "_attributed_parameter",
+      "_wildcard_pattern"
+    ],
+    [
       "_primitive_type",
       "_pattern_without_range"
     ],
@@ -15963,6 +16021,10 @@
       "function_modifiers",
       "foreign_mod_item_semi",
       "foreign_mod_item_body"
+    ],
+    [
+      "parameters",
+      "tuple_struct_pattern"
     ],
     [
       "reference_pattern",
@@ -16119,6 +16181,7 @@
     "reference_expression",
     "impl_item",
     "closure_expression",
+    "function_type",
     "mod_item",
     "or_pattern",
     "pointer_type",

@@ -168,7 +168,7 @@ for cpu in sorted({e['cpu'] for e in summary}):
                          + ' | '.join(cell(ts[k]) for k in ['walk / parse', 'walk / object whole read', 'walk / arena whole read', 'parse / object parse', 'parse / arena parse']) + ' |')
     read = [e for e in entries if 'deepRead' in e]
     if read:
-        lines += ['', 'The arena whole read\'s native call alone (deep-read): per file the addon\'s parseRecords, which parses and reads the tree whole and keeps no tree, and the release of each chunk\'s engine; read bytes are the bytes the engine\'s arena holds (builtMemory), the source\'s copy among them. Ratios paired by round on this runner.', '',
+        lines += ['', 'The arena whole read\'s native call alone (deep-read): per file the addon\'s parseRecords, which parses and reads the tree whole and keeps no tree, and the release of each chunk\'s engine; read bytes are the bytes the engine\'s arena holds (arenaMemory), the source\'s copy among them. Ratios paired by round on this runner.', '',
                   '| corpus | visible nodes | whole read ns/node | release ns/node | read bytes / node | whole read ÷ ts parse | whole read ÷ arena whole read | peak RSS MB |',
                   '|---|---|---|---|---|---|---|---|']
         for e in read:

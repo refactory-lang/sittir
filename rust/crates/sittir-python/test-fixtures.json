@@ -41367,7 +41367,7 @@
     "wrappedText": "_ = (-1e10)"
   },
   {
-    "expectedOutput": "\n\"I'm ok\"\n'\"ok\"'\nur'bye'\nb'sup'\nb\"sup\"\n`1`\n\"\\\\\"\n\"/\"\n\"multiline \\\nstring\"\nb\"\\x12\\u12\\U12\\x13\\N{WINKING FACE}\"\n\"\\xab\\1\\12\\123\\'\\\"\\a\\b\\f\\r\\n\\t\\v\\\\\"\n\"\\xgh\\o123\\p\\q\\c\\d\\e\\u12\\U1234\"\nf'\\N{GREEK CAPITAL LETTER DELTA}'\n",
+    "expectedOutput": "\n\"I'm ok\"\n'\"ok\"'\nUR'bye'\nb'sup'\nB\"sup\"\n`1`\n\"\\\\\"\n\"/\"\n\"multiline \\\nstring\"\nb\"\\x12\\u12\\U12\\x13\\N{WINKING FACE}\"\n\"\\xab\\1\\12\\123\\'\\\"\\a\\b\\f\\r\\n\\t\\v\\\\\"\n\"\\xgh\\o123\\p\\q\\c\\d\\e\\u12\\U1234\"\nf'\\N{GREEK CAPITAL LETTER DELTA}'\n",
     "grammar": "python",
     "input": {
       "$errors": [],
@@ -41471,7 +41471,7 @@
                   },
                   "_string_start": {
                     "$type": 124,
-                    "_prefix": "ur",
+                    "_prefix": "UR",
                     "_quote": "'"
                   }
                 }
@@ -41543,7 +41543,7 @@
                   },
                   "_string_start": {
                     "$type": 124,
-                    "_prefix": "b",
+                    "_prefix": "B",
                     "_quote": "\""
                   }
                 }
@@ -41955,13 +41955,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (escape_sequence_simple)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_sequence_line_break) elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (escape_sequence_hex) elements: (string_fragment) elements: (escape_sequence_hex) elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (escape_sequence_hex) elements: (escape_sequence_octal) elements: (escape_sequence_octal) elements: (escape_sequence_octal) elements: (escape_sequence_simple) elements: (escape_sequence_simple) elements: (escape_sequence_simple) elements: (escape_sequence_simple) elements: (escape_sequence_simple) elements: (escape_sequence_simple) elements: (escape_sequence_simple) elements: (escape_sequence_simple) elements: (escape_sequence_simple) elements: (escape_sequence_simple)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (not_escape_sequence) elements: (string_fragment) elements: (not_escape_sequence) elements: (string_fragment) elements: (not_escape_sequence) elements: (string_fragment) elements: (not_escape_sequence) elements: (string_fragment) elements: (not_escape_sequence) elements: (string_fragment) elements: (not_escape_sequence) elements: (string_fragment) elements: (not_escape_sequence) elements: (string_fragment) elements: (not_escape_sequence) elements: (string_fragment) elements: (not_escape_sequence) elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (escape_sequence_named)) string_end: (string_end)))) (newline)))",
-    "expectedSourceOut": "\n\"I'm ok\"\n'\"ok\"'\nur'bye'\nb'sup'\nb\"sup\"\n`1`\n\"\\\\\"\n\"/\"\n\"multiline \\\nstring\"\nb\"\\x12\\u12\\U12\\x13\\N{WINKING FACE}\"\n\"\\xab\\1\\12\\123\\'\\\"\\a\\b\\f\\r\\n\\t\\v\\\\\"\n\"\\xgh\\o123\\p\\q\\c\\d\\e\\u12\\U1234\"\nf'\\N{GREEK CAPITAL LETTER DELTA}'\n",
+    "expectedSourceOut": "\n\"I'm ok\"\n'\"ok\"'\nUR'bye'\nb'sup'\nB\"sup\"\n`1`\n\"\\\\\"\n\"/\"\n\"multiline \\\nstring\"\nb\"\\x12\\u12\\U12\\x13\\N{WINKING FACE}\"\n\"\\xab\\1\\12\\123\\'\\\"\\a\\b\\f\\r\\n\\t\\v\\\\\"\n\"\\xgh\\o123\\p\\q\\c\\d\\e\\u12\\U1234\"\nf'\\N{GREEK CAPITAL LETTER DELTA}'\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "module",
     "sourceIn": "\n\"I'm ok\"\n'\"ok\"'\nUR'bye'\nb'sup'\nB\"sup\"\n`1`\n\"\\\\\"\n\"/\"\n\"multiline \\\nstring\"\nb\"\\x12\\u12\\U12\\x13\\N{WINKING FACE}\"\n\"\\xab\\1\\12\\123\\'\\\"\\a\\b\\f\\r\\n\\t\\v\\\\\"\n\"\\xgh\\o123\\p\\q\\c\\d\\e\\u12\\U1234\"\nf'\\N{GREEK CAPITAL LETTER DELTA}'\n",
     "wrappedOffset": 0,
-    "wrappedText": "\n\"I'm ok\"\n'\"ok\"'\nur'bye'\nb'sup'\nb\"sup\"\n`1`\n\"\\\\\"\n\"/\"\n\"multiline \\\nstring\"\nb\"\\x12\\u12\\U12\\x13\\N{WINKING FACE}\"\n\"\\xab\\1\\12\\123\\'\\\"\\a\\b\\f\\r\\n\\t\\v\\\\\"\n\"\\xgh\\o123\\p\\q\\c\\d\\e\\u12\\U1234\"\nf'\\N{GREEK CAPITAL LETTER DELTA}'\n"
+    "wrappedText": "\n\"I'm ok\"\n'\"ok\"'\nUR'bye'\nb'sup'\nB\"sup\"\n`1`\n\"\\\\\"\n\"/\"\n\"multiline \\\nstring\"\nb\"\\x12\\u12\\U12\\x13\\N{WINKING FACE}\"\n\"\\xab\\1\\12\\123\\'\\\"\\a\\b\\f\\r\\n\\t\\v\\\\\"\n\"\\xgh\\o123\\p\\q\\c\\d\\e\\u12\\U1234\"\nf'\\N{GREEK CAPITAL LETTER DELTA}'\n"
   },
   {
     "expectedOutput": "\"I'm ok\"\n",
@@ -42070,7 +42070,7 @@
     "wrappedText": "'\"ok\"'\n\n"
   },
   {
-    "expectedOutput": "ur'bye'\n",
+    "expectedOutput": "UR'bye'\n",
     "grammar": "python",
     "input": {
       "$type": 135,
@@ -42100,7 +42100,7 @@
               },
               "_string_start": {
                 "$type": 124,
-                "_prefix": "ur",
+                "_prefix": "UR",
                 "_quote": "'"
               }
             }
@@ -42115,13 +42115,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline))",
-    "expectedSourceOut": "ur'bye'\n",
+    "expectedSourceOut": "UR'bye'\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "_simple_statements",
     "sourceIn": "UR'bye'",
     "wrappedOffset": 0,
-    "wrappedText": "ur'bye'\n\n"
+    "wrappedText": "UR'bye'\n\n"
   },
   {
     "expectedOutput": "b'sup'\n",
@@ -42178,7 +42178,7 @@
     "wrappedText": "b'sup'\n\n"
   },
   {
-    "expectedOutput": "b\"sup\"\n",
+    "expectedOutput": "B\"sup\"\n",
     "grammar": "python",
     "input": {
       "$type": 135,
@@ -42208,7 +42208,7 @@
               },
               "_string_start": {
                 "$type": 124,
-                "_prefix": "b",
+                "_prefix": "B",
                 "_quote": "\""
               }
             }
@@ -42223,13 +42223,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline))",
-    "expectedSourceOut": "b\"sup\"\n",
+    "expectedSourceOut": "B\"sup\"\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "_simple_statements",
     "sourceIn": "B\"sup\"",
     "wrappedOffset": 0,
-    "wrappedText": "b\"sup\"\n\n"
+    "wrappedText": "B\"sup\"\n\n"
   },
   {
     "expectedOutput": "`1`\n",
@@ -42871,7 +42871,7 @@
     "wrappedText": "'\"ok\"'\n"
   },
   {
-    "expectedOutput": "ur'bye'",
+    "expectedOutput": "UR'bye'",
     "grammar": "python",
     "input": {
       "$type": 265,
@@ -42899,7 +42899,7 @@
             },
             "_string_start": {
               "$type": 124,
-              "_prefix": "ur",
+              "_prefix": "UR",
               "_quote": "'"
             }
           }
@@ -42913,13 +42913,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))",
-    "expectedSourceOut": "ur'bye'",
+    "expectedSourceOut": "UR'bye'",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "simple_statements_elements",
     "sourceIn": "UR'bye'",
     "wrappedOffset": 0,
-    "wrappedText": "ur'bye'\n"
+    "wrappedText": "UR'bye'\n"
   },
   {
     "expectedOutput": "b'sup'",
@@ -42973,7 +42973,7 @@
     "wrappedText": "b'sup'\n"
   },
   {
-    "expectedOutput": "b\"sup\"",
+    "expectedOutput": "B\"sup\"",
     "grammar": "python",
     "input": {
       "$type": 265,
@@ -43001,7 +43001,7 @@
             },
             "_string_start": {
               "$type": 124,
-              "_prefix": "b",
+              "_prefix": "B",
               "_quote": "\""
             }
           }
@@ -43015,13 +43015,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))",
-    "expectedSourceOut": "b\"sup\"",
+    "expectedSourceOut": "B\"sup\"",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "simple_statements_elements",
     "sourceIn": "B\"sup\"",
     "wrappedOffset": 0,
-    "wrappedText": "b\"sup\"\n"
+    "wrappedText": "B\"sup\"\n"
   },
   {
     "expectedOutput": "`1`",
@@ -43627,7 +43627,7 @@
     "wrappedText": "'\"ok\"'"
   },
   {
-    "expectedOutput": "ur'bye'",
+    "expectedOutput": "UR'bye'",
     "grammar": "python",
     "input": {
       "$type": 147,
@@ -43651,7 +43651,7 @@
         },
         "_string_start": {
           "$type": 124,
-          "_prefix": "ur",
+          "_prefix": "UR",
           "_quote": "'"
         }
       }
@@ -43663,13 +43663,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))",
-    "expectedSourceOut": "ur'bye'",
+    "expectedSourceOut": "UR'bye'",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "UR'bye'",
     "wrappedOffset": 0,
-    "wrappedText": "ur'bye'"
+    "wrappedText": "UR'bye'"
   },
   {
     "expectedOutput": "b'sup'",
@@ -43717,7 +43717,7 @@
     "wrappedText": "b'sup'"
   },
   {
-    "expectedOutput": "b\"sup\"",
+    "expectedOutput": "B\"sup\"",
     "grammar": "python",
     "input": {
       "$type": 147,
@@ -43741,7 +43741,7 @@
         },
         "_string_start": {
           "$type": 124,
-          "_prefix": "b",
+          "_prefix": "B",
           "_quote": "\""
         }
       }
@@ -43753,13 +43753,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))",
-    "expectedSourceOut": "b\"sup\"",
+    "expectedSourceOut": "B\"sup\"",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "B\"sup\"",
     "wrappedOffset": 0,
-    "wrappedText": "b\"sup\""
+    "wrappedText": "B\"sup\""
   },
   {
     "expectedOutput": "`1`",
@@ -44311,7 +44311,7 @@
     "wrappedText": "_ = ('\"ok\"')"
   },
   {
-    "expectedOutput": "ur'bye'",
+    "expectedOutput": "UR'bye'",
     "grammar": "python",
     "input": {
       "$type": 253,
@@ -44333,7 +44333,7 @@
       },
       "_string_start": {
         "$type": 124,
-        "_prefix": "ur",
+        "_prefix": "UR",
         "_quote": "'"
       }
     },
@@ -44344,13 +44344,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))",
-    "expectedSourceOut": "ur'bye'",
+    "expectedSourceOut": "UR'bye'",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "string",
     "sourceIn": "UR'bye'",
     "wrappedOffset": 5,
-    "wrappedText": "_ = (ur'bye')"
+    "wrappedText": "_ = (UR'bye')"
   },
   {
     "expectedOutput": "b'sup'",
@@ -44395,7 +44395,7 @@
     "wrappedText": "_ = (b'sup')"
   },
   {
-    "expectedOutput": "b\"sup\"",
+    "expectedOutput": "B\"sup\"",
     "grammar": "python",
     "input": {
       "$type": 253,
@@ -44417,7 +44417,7 @@
       },
       "_string_start": {
         "$type": 124,
-        "_prefix": "b",
+        "_prefix": "B",
         "_quote": "\""
       }
     },
@@ -44428,13 +44428,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))",
-    "expectedSourceOut": "b\"sup\"",
+    "expectedSourceOut": "B\"sup\"",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "string",
     "sourceIn": "B\"sup\"",
     "wrappedOffset": 5,
-    "wrappedText": "_ = (b\"sup\")"
+    "wrappedText": "_ = (B\"sup\")"
   },
   {
     "expectedOutput": "`1`",
@@ -44880,7 +44880,7 @@
     "wrappedText": "_ = (f'\\N{GREEK CAPITAL LETTER DELTA}')"
   },
   {
-    "expectedOutput": "\n'ab\\x00cd'\n\"\\n\"\n\n# no escape sequences in these\nr'ab\\x00cd'\nur\"\\n\"\n\n# raw f-string\nrf\"\\{0}\"\n\nr\"\\\\\"\nr'\"a\\\nde\\\nfg\"'\n",
+    "expectedOutput": "\n'ab\\x00cd'\n\"\\n\"\n\n# no escape sequences in these\nr'ab\\x00cd'\nur\"\\n\"\n\n# raw f-string\nfr\"\\{0}\"\n\nr\"\\\\\"\nr'\"a\\\nde\\\nfg\"'\n",
     "grammar": "python",
     "input": {
       "$errors": [],
@@ -44976,8 +44976,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# no escape sequences in these",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " no escape sequences in these"
                 }
               ]
             }
@@ -45065,8 +45065,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# raw f-string",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " raw f-string"
                 }
               ],
               "trailing": [
@@ -45106,7 +45106,7 @@
                   },
                   "_string_start": {
                     "$type": 124,
-                    "_prefix": "rf",
+                    "_prefix": "fr",
                     "_quote": "\""
                   }
                 }
@@ -45185,13 +45185,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_sequence_hex) elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (escape_sequence_simple)) string_end: (string_end)))) (newline)) (comment) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) (comment) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (not_escape_sequence)) content: (interpolation expression: (integer_decimal_plain)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)))",
-    "expectedSourceOut": "\n'ab\\x00cd'\n\"\\n\"\n\n# no escape sequences in these\nr'ab\\x00cd'\nur\"\\n\"\n\n# raw f-string\nrf\"\\{0}\"\n\nr\"\\\\\"\nr'\"a\\\nde\\\nfg\"'\n",
+    "expectedSourceOut": "\n'ab\\x00cd'\n\"\\n\"\n\n# no escape sequences in these\nr'ab\\x00cd'\nur\"\\n\"\n\n# raw f-string\nfr\"\\{0}\"\n\nr\"\\\\\"\nr'\"a\\\nde\\\nfg\"'\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "module",
     "sourceIn": "\n'ab\\x00cd'\n\"\\n\"\n\n# no escape sequences in these\nr'ab\\x00cd'\nur\"\\n\"\n\n# raw f-string\nfr\"\\{0}\"\n\nr\"\\\\\"\nr'\"a\\\nde\\\nfg\"'\n",
     "wrappedOffset": 0,
-    "wrappedText": "\n'ab\\x00cd'\n\"\\n\"\n\n# no escape sequences in these\nr'ab\\x00cd'\nur\"\\n\"\n\n# raw f-string\nrf\"\\{0}\"\n\nr\"\\\\\"\nr'\"a\\\nde\\\nfg\"'\n"
+    "wrappedText": "\n'ab\\x00cd'\n\"\\n\"\n\n# no escape sequences in these\nr'ab\\x00cd'\nur\"\\n\"\n\n# raw f-string\nfr\"\\{0}\"\n\nr\"\\\\\"\nr'\"a\\\nde\\\nfg\"'\n"
   },
   {
     "expectedOutput": "'ab\\x00cd'\n",
@@ -45416,7 +45416,7 @@
     "wrappedText": "ur\"\\n\"\n\n"
   },
   {
-    "expectedOutput": "rf\"\\{0}\"\n",
+    "expectedOutput": "fr\"\\{0}\"\n",
     "grammar": "python",
     "input": {
       "$type": 135,
@@ -45451,7 +45451,7 @@
               },
               "_string_start": {
                 "$type": 124,
-                "_prefix": "rf",
+                "_prefix": "fr",
                 "_quote": "\""
               }
             }
@@ -45466,13 +45466,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (not_escape_sequence)) content: (interpolation expression: (integer_decimal_plain)) string_end: (string_end)))) (newline))",
-    "expectedSourceOut": "rf\"\\{0}\"\n",
+    "expectedSourceOut": "fr\"\\{0}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "_simple_statements",
     "sourceIn": "fr\"\\{0}\"",
     "wrappedOffset": 0,
-    "wrappedText": "rf\"\\{0}\"\n\n"
+    "wrappedText": "fr\"\\{0}\"\n\n"
   },
   {
     "expectedOutput": "r\"\\\\\"\n",
@@ -45783,7 +45783,7 @@
     "wrappedText": "ur\"\\n\"\n"
   },
   {
-    "expectedOutput": "rf\"\\{0}\"",
+    "expectedOutput": "fr\"\\{0}\"",
     "grammar": "python",
     "input": {
       "$type": 265,
@@ -45816,7 +45816,7 @@
             },
             "_string_start": {
               "$type": 124,
-              "_prefix": "rf",
+              "_prefix": "fr",
               "_quote": "\""
             }
           }
@@ -45830,13 +45830,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (not_escape_sequence)) content: (interpolation expression: (integer_decimal_plain)) string_end: (string_end))))",
-    "expectedSourceOut": "rf\"\\{0}\"",
+    "expectedSourceOut": "fr\"\\{0}\"",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "simple_statements_elements",
     "sourceIn": "fr\"\\{0}\"",
     "wrappedOffset": 0,
-    "wrappedText": "rf\"\\{0}\"\n"
+    "wrappedText": "fr\"\\{0}\"\n"
   },
   {
     "expectedOutput": "r\"\\\\\"",
@@ -46117,7 +46117,7 @@
     "wrappedText": "ur\"\\n\""
   },
   {
-    "expectedOutput": "rf\"\\{0}\"",
+    "expectedOutput": "fr\"\\{0}\"",
     "grammar": "python",
     "input": {
       "$type": 147,
@@ -46146,7 +46146,7 @@
         },
         "_string_start": {
           "$type": 124,
-          "_prefix": "rf",
+          "_prefix": "fr",
           "_quote": "\""
         }
       }
@@ -46158,13 +46158,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (string_content elements: (not_escape_sequence)) content: (interpolation expression: (integer_decimal_plain)) string_end: (string_end)))",
-    "expectedSourceOut": "rf\"\\{0}\"",
+    "expectedSourceOut": "fr\"\\{0}\"",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "fr\"\\{0}\"",
     "wrappedOffset": 0,
-    "wrappedText": "rf\"\\{0}\""
+    "wrappedText": "fr\"\\{0}\""
   },
   {
     "expectedOutput": "r\"\\\\\"",
@@ -46421,7 +46421,7 @@
     "wrappedText": "_ = (ur\"\\n\")"
   },
   {
-    "expectedOutput": "rf\"\\{0}\"",
+    "expectedOutput": "fr\"\\{0}\"",
     "grammar": "python",
     "input": {
       "$type": 253,
@@ -46448,7 +46448,7 @@
       },
       "_string_start": {
         "$type": 124,
-        "_prefix": "rf",
+        "_prefix": "fr",
         "_quote": "\""
       }
     },
@@ -46459,13 +46459,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (not_escape_sequence)) content: (interpolation expression: (integer_decimal_plain)) string_end: (string_end))",
-    "expectedSourceOut": "rf\"\\{0}\"",
+    "expectedSourceOut": "fr\"\\{0}\"",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "string",
     "sourceIn": "fr\"\\{0}\"",
     "wrappedOffset": 5,
-    "wrappedText": "_ = (rf\"\\{0}\")"
+    "wrappedText": "_ = (fr\"\\{0}\")"
   },
   {
     "expectedOutput": "r\"\\\\\"",
@@ -47432,8 +47432,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# nested!",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " nested!"
                 }
               ]
             }
@@ -48193,8 +48193,8 @@
                                           "trivia": {
                                             "trailing": [
                                               {
-                                                "$text": "# two",
-                                                "$type": 73
+                                                "$type": 73,
+                                                "_content": " two"
                                               }
                                             ]
                                           }
@@ -49229,8 +49229,8 @@
                               "trivia": {
                                 "trailing": [
                                   {
-                                    "$text": "# two",
-                                    "$type": 73
+                                    "$type": 73,
+                                    "_content": " two"
                                   }
                                 ]
                               }
@@ -50204,8 +50204,8 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$text": "# two",
-                                  "$type": 73
+                                  "$type": 73,
+                                  "_content": " two"
                                 }
                               ]
                             }
@@ -51003,8 +51003,8 @@
                         "trivia": {
                           "trailing": [
                             {
-                              "$text": "# two",
-                              "$type": 73
+                              "$type": 73,
+                              "_content": " two"
                             }
                           ]
                         }
@@ -51994,8 +51994,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# two",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " two"
                   }
                 ]
               }
@@ -52486,8 +52486,8 @@
           "trivia": {
             "trailing": [
               {
-                "$text": "# two",
-                "$type": 73
+                "$type": 73,
+                "_content": " two"
               }
             ]
           }
@@ -52617,8 +52617,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# two",
-                            "$type": 73
+                            "$type": 73,
+                            "_content": " two"
                           }
                         ]
                       }
@@ -52789,8 +52789,8 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$text": "# two",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " two"
                         }
                       ]
                     }
@@ -52944,8 +52944,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# two",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " two"
                       }
                     ]
                   }
@@ -53289,8 +53289,8 @@
                                       "trivia": {
                                         "trailing": [
                                           {
-                                            "$text": "# two",
-                                            "$type": 73
+                                            "$type": 73,
+                                            "_content": " two"
                                           }
                                         ]
                                       }
@@ -53601,8 +53601,8 @@
                                     "trivia": {
                                       "trailing": [
                                         {
-                                          "$text": "# two",
-                                          "$type": 73
+                                          "$type": 73,
+                                          "_content": " two"
                                         }
                                       ]
                                     }
@@ -53838,8 +53838,8 @@
                                   "trivia": {
                                     "trailing": [
                                       {
-                                        "$text": "# two",
-                                        "$type": 73
+                                        "$type": 73,
+                                        "_content": " two"
                                       }
                                     ]
                                   }
@@ -56928,7 +56928,7 @@
     "wrappedText": "_ = (width + padding)"
   },
   {
-    "expectedOutput": "\nt\"Hello, {first_name} {last_name}!\"\nt\"a {b:2} {c:34.5}\"\nrt\"Path: {path}\\n\"\nt\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"\nt\"Use {{braces}} to escape\"\nt\"Result: {a + b}\"\n",
+    "expectedOutput": "\nt\"Hello, {first_name} {last_name}!\"\nt\"a {b:2} {c:34.5}\"\ntr\"Path: {path}\\n\"\nt\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"\nt\"Use {{braces}} to escape\"\nt\"Result: {a + b}\"\n",
     "grammar": "python",
     "input": {
       "$errors": [],
@@ -57128,7 +57128,7 @@
                   },
                   "_string_start": {
                     "$type": 124,
-                    "_prefix": "rt",
+                    "_prefix": "tr",
                     "_quote": "\""
                   }
                 }
@@ -57302,13 +57302,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) format_specifier: (format_specifier elements: (format_specifier_text))) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment) elements: (escape_interpolation) elements: (string_fragment) elements: (escape_interpolation) elements: (string_fragment)) string_end: (string_end)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (binary_operator left: (identifier) right: (identifier))) string_end: (string_end)))) (newline)))",
-    "expectedSourceOut": "\nt\"Hello, {first_name} {last_name}!\"\nt\"a {b:2} {c:34.5}\"\nrt\"Path: {path}\\n\"\nt\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"\nt\"Use {{braces}} to escape\"\nt\"Result: {a + b}\"\n",
+    "expectedSourceOut": "\nt\"Hello, {first_name} {last_name}!\"\nt\"a {b:2} {c:34.5}\"\ntr\"Path: {path}\\n\"\nt\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"\nt\"Use {{braces}} to escape\"\nt\"Result: {a + b}\"\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "module",
     "sourceIn": "\nt\"Hello, {first_name} {last_name}!\"\nt\"a {b:2} {c:34.5}\"\ntr\"Path: {path}\\n\"\nt\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"\nt\"Use {{braces}} to escape\"\nt\"Result: {a + b}\"\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nt\"Hello, {first_name} {last_name}!\"\nt\"a {b:2} {c:34.5}\"\nrt\"Path: {path}\\n\"\nt\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"\nt\"Use {{braces}} to escape\"\nt\"Result: {a + b}\"\n"
+    "wrappedText": "\nt\"Hello, {first_name} {last_name}!\"\nt\"a {b:2} {c:34.5}\"\ntr\"Path: {path}\\n\"\nt\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"\nt\"Use {{braces}} to escape\"\nt\"Result: {a + b}\"\n"
   },
   {
     "expectedOutput": "t\"Hello, {first_name} {last_name}!\"\n",
@@ -57496,7 +57496,7 @@
     "wrappedText": "t\"a {b:2} {c:34.5}\"\n\n"
   },
   {
-    "expectedOutput": "rt\"Path: {path}\\n\"\n",
+    "expectedOutput": "tr\"Path: {path}\\n\"\n",
     "grammar": "python",
     "input": {
       "$type": 135,
@@ -57543,7 +57543,7 @@
               },
               "_string_start": {
                 "$type": 124,
-                "_prefix": "rt",
+                "_prefix": "tr",
                 "_quote": "\""
               }
             }
@@ -57558,13 +57558,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))) (newline))",
-    "expectedSourceOut": "rt\"Path: {path}\\n\"\n",
+    "expectedSourceOut": "tr\"Path: {path}\\n\"\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "_simple_statements",
     "sourceIn": "tr\"Path: {path}\\n\"",
     "wrappedOffset": 0,
-    "wrappedText": "rt\"Path: {path}\\n\"\n\n"
+    "wrappedText": "tr\"Path: {path}\\n\"\n\n"
   },
   {
     "expectedOutput": "t\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"\n",
@@ -57957,7 +57957,7 @@
     "wrappedText": "t\"a {b:2} {c:34.5}\"\n"
   },
   {
-    "expectedOutput": "rt\"Path: {path}\\n\"",
+    "expectedOutput": "tr\"Path: {path}\\n\"",
     "grammar": "python",
     "input": {
       "$type": 265,
@@ -58002,7 +58002,7 @@
             },
             "_string_start": {
               "$type": 124,
-              "_prefix": "rt",
+              "_prefix": "tr",
               "_quote": "\""
             }
           }
@@ -58016,13 +58016,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(simple_statements_elements item: (expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end))))",
-    "expectedSourceOut": "rt\"Path: {path}\\n\"",
+    "expectedSourceOut": "tr\"Path: {path}\\n\"",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "simple_statements_elements",
     "sourceIn": "tr\"Path: {path}\\n\"",
     "wrappedOffset": 0,
-    "wrappedText": "rt\"Path: {path}\\n\"\n"
+    "wrappedText": "tr\"Path: {path}\\n\"\n"
   },
   {
     "expectedOutput": "t\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"",
@@ -58394,7 +58394,7 @@
     "wrappedText": "t\"a {b:2} {c:34.5}\""
   },
   {
-    "expectedOutput": "rt\"Path: {path}\\n\"",
+    "expectedOutput": "tr\"Path: {path}\\n\"",
     "grammar": "python",
     "input": {
       "$type": 147,
@@ -58435,7 +58435,7 @@
         },
         "_string_start": {
           "$type": 124,
-          "_prefix": "rt",
+          "_prefix": "tr",
           "_quote": "\""
         }
       }
@@ -58447,13 +58447,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end)))",
-    "expectedSourceOut": "rt\"Path: {path}\\n\"",
+    "expectedSourceOut": "tr\"Path: {path}\\n\"",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "tr\"Path: {path}\\n\"",
     "wrappedOffset": 0,
-    "wrappedText": "rt\"Path: {path}\\n\""
+    "wrappedText": "tr\"Path: {path}\\n\""
   },
   {
     "expectedOutput": "t\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"",
@@ -58801,7 +58801,7 @@
     "wrappedText": "_ = (t\"a {b:2} {c:34.5}\")"
   },
   {
-    "expectedOutput": "rt\"Path: {path}\\n\"",
+    "expectedOutput": "tr\"Path: {path}\\n\"",
     "grammar": "python",
     "input": {
       "$type": 253,
@@ -58840,7 +58840,7 @@
       },
       "_string_start": {
         "$type": 124,
-        "_prefix": "rt",
+        "_prefix": "tr",
         "_quote": "\""
       }
     },
@@ -58851,13 +58851,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) content: (string_content elements: (string_fragment)) string_end: (string_end))",
-    "expectedSourceOut": "rt\"Path: {path}\\n\"",
+    "expectedSourceOut": "tr\"Path: {path}\\n\"",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "string",
     "sourceIn": "tr\"Path: {path}\\n\"",
     "wrappedOffset": 5,
-    "wrappedText": "_ = (rt\"Path: {path}\\n\")"
+    "wrappedText": "_ = (tr\"Path: {path}\\n\")"
   },
   {
     "expectedOutput": "t\"\"\"\nMulti-line template\nwith {variable}\n\"\"\"",
@@ -75776,8 +75776,8 @@
                     "trailing": [
                       121,
                       {
-                        "$text": "# The rest of your commands go here",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " The rest of your commands go here"
                       }
                     ]
                   }
@@ -76271,8 +76271,8 @@
                 "trailing": [
                   121,
                   {
-                    "$text": "# The rest of your commands go here",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " The rest of your commands go here"
                   }
                 ]
               }
@@ -77240,8 +77240,8 @@
               "trailing": [
                 121,
                 {
-                  "$text": "# The rest of your commands go here",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " The rest of your commands go here"
                 }
               ]
             }
@@ -83259,8 +83259,8 @@
                   "trivia": {
                     "leading": [
                       {
-                        "$text": "# ^ conditional",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " ^ conditional"
                       }
                     ]
                   }
@@ -83277,8 +83277,8 @@
                           "trivia": {
                             "trailing": [
                               {
-                                "$text": "# Code omitted for brevity",
-                                "$type": 73
+                                "$type": 73,
+                                "_content": " Code omitted for brevity"
                               }
                             ]
                           }
@@ -83608,8 +83608,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "# ^ conditional",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " ^ conditional"
                   }
                 ]
               }
@@ -83626,8 +83626,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# Code omitted for brevity",
-                            "$type": 73
+                            "$type": 73,
+                            "_content": " Code omitted for brevity"
                           }
                         ]
                       }
@@ -84079,8 +84079,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# ^ conditional",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " ^ conditional"
                 }
               ]
             }
@@ -84097,8 +84097,8 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$text": "# Code omitted for brevity",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " Code omitted for brevity"
                         }
                       ]
                     }
@@ -84405,8 +84405,8 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$text": "# Code omitted for brevity",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " Code omitted for brevity"
                     }
                   ]
                 }
@@ -86172,8 +86172,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# Code omitted for brevity",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " Code omitted for brevity"
                   }
                 ]
               }
@@ -86267,8 +86267,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# Code omitted for brevity",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " Code omitted for brevity"
                 }
               ]
             }
@@ -111287,8 +111287,8 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$text": "# Ignore other keystrokes",
-                                  "$type": 73
+                                  "$type": 73,
+                                  "_content": " Ignore other keystrokes"
                                 }
                               ]
                             }
@@ -111799,8 +111799,8 @@
                         "trivia": {
                           "trailing": [
                             {
-                              "$text": "# Ignore other keystrokes",
-                              "$type": 73
+                              "$type": 73,
+                              "_content": " Ignore other keystrokes"
                             }
                           ]
                         }
@@ -112805,8 +112805,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# Ignore other keystrokes",
-                            "$type": 73
+                            "$type": 73,
+                            "_content": " Ignore other keystrokes"
                           }
                         ]
                       }
@@ -113340,8 +113340,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# Ignore other keystrokes",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " Ignore other keystrokes"
                       }
                     ]
                   }
@@ -115487,8 +115487,8 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$text": "# Ignore other keystrokes",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " Ignore other keystrokes"
                     }
                   ]
                 }
@@ -115793,8 +115793,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# Ignore other keystrokes",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " Ignore other keystrokes"
                   }
                 ]
               }
@@ -116095,8 +116095,8 @@
           "trivia": {
             "trailing": [
               {
-                "$text": "# Ignore other keystrokes",
-                "$type": 73
+                "$type": 73,
+                "_content": " Ignore other keystrokes"
               }
             ]
           }
@@ -118827,8 +118827,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# This is a left click",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " This is a left click"
                         }
                       ]
                     }
@@ -118978,8 +118978,8 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$text": "# ignore other clicks",
-                                  "$type": 73
+                                  "$type": 73,
+                                  "_content": " ignore other clicks"
                                 }
                               ]
                             }
@@ -119070,8 +119070,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# This is a left click",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " This is a left click"
                     }
                   ]
                 }
@@ -119221,8 +119221,8 @@
                         "trivia": {
                           "trailing": [
                             {
-                              "$text": "# ignore other clicks",
-                              "$type": 73
+                              "$type": 73,
+                              "_content": " ignore other clicks"
                             }
                           ]
                         }
@@ -119512,8 +119512,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# This is a left click",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " This is a left click"
                   }
                 ]
               }
@@ -119663,8 +119663,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# ignore other clicks",
-                            "$type": 73
+                            "$type": 73,
+                            "_content": " ignore other clicks"
                           }
                         ]
                       }
@@ -119724,8 +119724,8 @@
             "leading": [
               129,
               {
-                "$text": "# This is a left click",
-                "$type": 73
+                "$type": 73,
+                "_content": " This is a left click"
               }
             ]
           }
@@ -119893,8 +119893,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# ignore other clicks",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " ignore other clicks"
                       }
                     ]
                   }
@@ -121080,8 +121080,8 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$text": "# ignore other clicks",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " ignore other clicks"
                     }
                   ]
                 }
@@ -121183,8 +121183,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# ignore other clicks",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " ignore other clicks"
                   }
                 ]
               }
@@ -121277,8 +121277,8 @@
           "trivia": {
             "trailing": [
               {
-                "$text": "# ignore other clicks",
-                "$type": 73
+                "$type": 73,
+                "_content": " ignore other clicks"
               }
             ]
           }
@@ -143543,8 +143543,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# no args",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " no args"
                         }
                       ]
                     }
@@ -143603,8 +143603,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# more complex class name",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " more complex class name"
                         }
                       ]
                     }
@@ -143670,8 +143670,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# three args",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " three args"
                         }
                       ]
                     }
@@ -143766,8 +143766,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# kw args",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " kw args"
                         }
                       ]
                     }
@@ -143874,8 +143874,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# positional + kw args",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " positional + kw args"
                         }
                       ]
                     }
@@ -143992,8 +143992,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# three args + trail comma",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " three args + trail comma"
                         }
                       ]
                     }
@@ -144088,8 +144088,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# kw args + trail comma",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " kw args + trail comma"
                         }
                       ]
                     }
@@ -144196,8 +144196,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# positional + kw args + trail comma",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " positional + kw args + trail comma"
                         }
                       ]
                     }
@@ -144352,8 +144352,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# no args",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " no args"
                     }
                   ]
                 }
@@ -144412,8 +144412,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# more complex class name",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " more complex class name"
                     }
                   ]
                 }
@@ -144479,8 +144479,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# three args",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " three args"
                     }
                   ]
                 }
@@ -144575,8 +144575,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# kw args",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " kw args"
                     }
                   ]
                 }
@@ -144683,8 +144683,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# positional + kw args",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " positional + kw args"
                     }
                   ]
                 }
@@ -144801,8 +144801,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# three args + trail comma",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " three args + trail comma"
                     }
                   ]
                 }
@@ -144897,8 +144897,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# kw args + trail comma",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " kw args + trail comma"
                     }
                   ]
                 }
@@ -145005,8 +145005,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# positional + kw args + trail comma",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " positional + kw args + trail comma"
                     }
                   ]
                 }
@@ -145185,8 +145185,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# no args",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " no args"
                   }
                 ]
               }
@@ -145245,8 +145245,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# more complex class name",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " more complex class name"
                   }
                 ]
               }
@@ -145312,8 +145312,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# three args",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " three args"
                   }
                 ]
               }
@@ -145408,8 +145408,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# kw args",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " kw args"
                   }
                 ]
               }
@@ -145516,8 +145516,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# positional + kw args",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " positional + kw args"
                   }
                 ]
               }
@@ -145634,8 +145634,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# three args + trail comma",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " three args + trail comma"
                   }
                 ]
               }
@@ -145730,8 +145730,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# kw args + trail comma",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " kw args + trail comma"
                   }
                 ]
               }
@@ -145838,8 +145838,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# positional + kw args + trail comma",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " positional + kw args + trail comma"
                   }
                 ]
               }
@@ -145976,8 +145976,8 @@
             "leading": [
               129,
               {
-                "$text": "# no args",
-                "$type": 73
+                "$type": 73,
+                "_content": " no args"
               }
             ]
           }
@@ -146054,8 +146054,8 @@
             "leading": [
               129,
               {
-                "$text": "# more complex class name",
-                "$type": 73
+                "$type": 73,
+                "_content": " more complex class name"
               }
             ]
           }
@@ -146139,8 +146139,8 @@
             "leading": [
               129,
               {
-                "$text": "# three args",
-                "$type": 73
+                "$type": 73,
+                "_content": " three args"
               }
             ]
           }
@@ -146253,8 +146253,8 @@
             "leading": [
               129,
               {
-                "$text": "# kw args",
-                "$type": 73
+                "$type": 73,
+                "_content": " kw args"
               }
             ]
           }
@@ -146379,8 +146379,8 @@
             "leading": [
               129,
               {
-                "$text": "# positional + kw args",
-                "$type": 73
+                "$type": 73,
+                "_content": " positional + kw args"
               }
             ]
           }
@@ -146515,8 +146515,8 @@
             "leading": [
               129,
               {
-                "$text": "# three args + trail comma",
-                "$type": 73
+                "$type": 73,
+                "_content": " three args + trail comma"
               }
             ]
           }
@@ -146629,8 +146629,8 @@
             "leading": [
               129,
               {
-                "$text": "# kw args + trail comma",
-                "$type": 73
+                "$type": 73,
+                "_content": " kw args + trail comma"
               }
             ]
           }
@@ -146755,8 +146755,8 @@
             "leading": [
               129,
               {
-                "$text": "# positional + kw args + trail comma",
-                "$type": 73
+                "$type": 73,
+                "_content": " positional + kw args + trail comma"
               }
             ]
           }
@@ -186205,20 +186205,20 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# These are not actually valid python; blocks",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " These are not actually valid python; blocks"
                 },
                 {
-                  "$text": "# must contain at least one statement. But we",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " must contain at least one statement. But we"
                 },
                 {
-                  "$text": "# allow them because error recovery for empty",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " allow them because error recovery for empty"
                 },
                 {
-                  "$text": "# blocks doesn't work very well otherwise.",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " blocks doesn't work very well otherwise."
                 }
               ],
               "trailing": [
@@ -193552,8 +193552,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# hi",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " hi"
                 }
               ]
             }
@@ -193568,8 +193568,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# bye",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " bye"
                       }
                     ]
                   }
@@ -193691,8 +193691,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# bye",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " bye"
                   }
                 ]
               }
@@ -193825,8 +193825,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# bye",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " bye"
                 }
               ]
             }
@@ -194203,16 +194203,16 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$text": "# one",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " one"
                     },
                     {
-                      "$text": "# two",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " two"
                     },
                     {
-                      "$text": "# three",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " three"
                     }
                   ]
                 }
@@ -194240,8 +194240,8 @@
                     "trivia": {
                       "leading": [
                         {
-                          "$text": "# four",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " four"
                         }
                       ]
                     }
@@ -194299,16 +194299,16 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# one",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " one"
                 },
                 {
-                  "$text": "# two",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " two"
                 },
                 {
-                  "$text": "# three",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " three"
                 }
               ]
             }
@@ -194336,8 +194336,8 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$text": "# four",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " four"
                     }
                   ]
                 }
@@ -194386,16 +194386,16 @@
           "trivia": {
             "leading": [
               {
-                "$text": "# one",
-                "$type": 73
+                "$type": 73,
+                "_content": " one"
               },
               {
-                "$text": "# two",
-                "$type": 73
+                "$type": 73,
+                "_content": " two"
               },
               {
-                "$text": "# three",
-                "$type": 73
+                "$type": 73,
+                "_content": " three"
               }
             ]
           }
@@ -194423,8 +194423,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "# four",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " four"
                   }
                 ]
               }
@@ -194489,8 +194489,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# four",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " four"
                 }
               ]
             }
@@ -194758,8 +194758,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# one",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " one"
                 }
               ]
             }
@@ -195139,12 +195139,12 @@
                       "trailing": [
                         121,
                         {
-                          "$text": "# one",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " one"
                         },
                         {
-                          "$text": "# two",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " two"
                         }
                       ]
                     }
@@ -195193,12 +195193,12 @@
                       "trailing": [
                         121,
                         {
-                          "$text": "# three",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " three"
                         },
                         {
-                          "$text": "# four",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " four"
                         }
                       ]
                     }
@@ -195228,8 +195228,8 @@
               "trailing": [
                 131,
                 {
-                  "$text": "# five",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " five"
                 }
               ]
             }
@@ -195264,8 +195264,8 @@
                                   "trivia": {
                                     "trailing": [
                                       {
-                                        "$text": "# comment",
-                                        "$type": 73
+                                        "$type": 73,
+                                        "_content": " comment"
                                       }
                                     ]
                                   }
@@ -195294,8 +195294,8 @@
                           "trivia": {
                             "trailing": [
                               {
-                                "$text": "# comment",
-                                "$type": 73
+                                "$type": 73,
+                                "_content": " comment"
                               }
                             ]
                           }
@@ -195358,12 +195358,12 @@
                   "trailing": [
                     121,
                     {
-                      "$text": "# one",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " one"
                     },
                     {
-                      "$text": "# two",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " two"
                     }
                   ]
                 }
@@ -195423,12 +195423,12 @@
                   "trailing": [
                     121,
                     {
-                      "$text": "# three",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " three"
                     },
                     {
-                      "$text": "# four",
-                      "$type": 73
+                      "$type": 73,
+                      "_content": " four"
                     }
                   ]
                 }
@@ -195493,8 +195493,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# comment",
-                            "$type": 73
+                            "$type": 73,
+                            "_content": " comment"
                           }
                         ]
                       }
@@ -195541,12 +195541,12 @@
                 "trailing": [
                   121,
                   {
-                    "$text": "# one",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " one"
                   },
                   {
-                    "$text": "# two",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " two"
                   }
                 ]
               }
@@ -195598,12 +195598,12 @@
                 "trailing": [
                   121,
                   {
-                    "$text": "# three",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " three"
                   },
                   {
-                    "$text": "# four",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " four"
                   }
                 ]
               }
@@ -195672,8 +195672,8 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$text": "# comment",
-                                  "$type": 73
+                                  "$type": 73,
+                                  "_content": " comment"
                                 }
                               ]
                             }
@@ -195702,8 +195702,8 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$text": "# comment",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " comment"
                         }
                       ]
                     }
@@ -195754,8 +195754,8 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$text": "# comment",
-                          "$type": 73
+                          "$type": 73,
+                          "_content": " comment"
                         }
                       ]
                     }
@@ -195799,12 +195799,12 @@
               "trailing": [
                 121,
                 {
-                  "$text": "# one",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " one"
                 },
                 {
-                  "$text": "# two",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " two"
                 }
               ]
             }
@@ -195853,12 +195853,12 @@
               "trailing": [
                 121,
                 {
-                  "$text": "# three",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " three"
                 },
                 {
-                  "$text": "# four",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " four"
                 }
               ]
             }
@@ -195924,8 +195924,8 @@
                           "trivia": {
                             "trailing": [
                               {
-                                "$text": "# comment",
-                                "$type": 73
+                                "$type": 73,
+                                "_content": " comment"
                               }
                             ]
                           }
@@ -195954,8 +195954,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# comment",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " comment"
                       }
                     ]
                   }
@@ -196003,8 +196003,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# comment",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " comment"
                       }
                     ]
                   }
@@ -196117,8 +196117,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# comment",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " comment"
                   }
                 ]
               }
@@ -196161,8 +196161,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# comment",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " comment"
                   }
                 ]
               }
@@ -196265,8 +196265,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# comment",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " comment"
                 }
               ]
             }
@@ -196306,8 +196306,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# comment",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " comment"
                 }
               ]
             }
@@ -196469,8 +196469,8 @@
                               "trivia": {
                                 "trailing": [
                                   {
-                                    "$text": "# comment",
-                                    "$type": 73
+                                    "$type": 73,
+                                    "_content": " comment"
                                   }
                                 ]
                               }
@@ -196499,8 +196499,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# comment",
-                            "$type": 73
+                            "$type": 73,
+                            "_content": " comment"
                           }
                         ]
                       }
@@ -196574,8 +196574,8 @@
               "trailing": [
                 121,
                 {
-                  "$text": "# We need to recognize the newline *preceding* this comment, because there's no newline after it",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " We need to recognize the newline *preceding* this comment, because there's no newline after it"
                 }
               ]
             }
@@ -201399,8 +201399,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# ParamSpec",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " ParamSpec"
                       }
                     ]
                   }
@@ -201474,8 +201474,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# TypeVarTuple",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " TypeVarTuple"
                       }
                     ]
                   }
@@ -201552,8 +201552,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# TypeVar with bound",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " TypeVar with bound"
                       }
                     ]
                   }
@@ -201627,8 +201627,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# TypeVar with constraints",
-                        "$type": 73
+                        "$type": 73,
+                        "_content": " TypeVar with constraints"
                       }
                     ]
                   }
@@ -201885,8 +201885,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# ParamSpec",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " ParamSpec"
                   }
                 ]
               }
@@ -201978,8 +201978,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# TypeVarTuple",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " TypeVarTuple"
                   }
                 ]
               }
@@ -202074,8 +202074,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# TypeVar with bound",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " TypeVar with bound"
                   }
                 ]
               }
@@ -202167,8 +202167,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# TypeVar with constraints",
-                    "$type": 73
+                    "$type": 73,
+                    "_content": " TypeVar with constraints"
                   }
                 ]
               }
@@ -202415,8 +202415,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# ParamSpec",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " ParamSpec"
                 }
               ]
             }
@@ -202505,8 +202505,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# TypeVarTuple",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " TypeVarTuple"
                 }
               ]
             }
@@ -202598,8 +202598,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# TypeVar with bound",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " TypeVar with bound"
                 }
               ]
             }
@@ -202688,8 +202688,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# TypeVar with constraints",
-                  "$type": 73
+                  "$type": 73,
+                  "_content": " TypeVar with constraints"
                 }
               ]
             }

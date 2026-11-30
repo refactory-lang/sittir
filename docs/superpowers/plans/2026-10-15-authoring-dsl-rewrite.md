@@ -839,6 +839,47 @@ Ruled (maintainer): the TypeScript grammar authors ECMAScript's productions for 
   - the scm and typescript resolutions.json, because the conflict hash keys only what the derivation reads (Stage 7).
 - 9e7623bbf writes no generated file. From here, "byte-identical to the previous commit" means equal to 9e7623bbf.
 
+## The two runtimes build one representation
+
+A task of its own, after narrow through a supertype lands (brainstorm's ruling, 2026-11-29). **Option B is chosen** (below): it closes the class instead of keeping it open site by site, its cost is bounded, and its predicted IR change is none. Option A stays here as the costed alternative.
+
+**Why.** The layer runs in tree-sitter's runtime and in sittir's, and sittir's builders return shapes tree-sitter's `dsl.js` doesn't:
+- `optional(x)` is `OPTIONAL`; tree-sitter's is `CHOICE(x, BLANK)`;
+- `token.immediate(x)` is `TOKEN` marked `immediate`; tree-sitter's is `IMMEDIATE_TOKEN`;
+- a `precedences` entry is a bare name; tree-sitter's is a `STRING` (a named level) or a `SYMBOL` (a rule).
+
+Layer code that branches on the shape can therefore decide differently in the two runs. One case is found and fixed: automatic variants labelled python `yield`'s `optional($._expressions)` arm in sittir's run only (`automatic-variants.ts`, `stamp`, which now reads an arm under every optional around it through `rule-patterns.ts::optionalContentOf`). Until this task lands, the equality test guards the class: sittir's evaluated IR against `canonicalGrammar` of the committed `.sittir/src/grammar.json`, for every grammar on master.
+
+**Option A, a census.** Read every layer site that branches on `CHOICE` or `OPTIONAL`, and either route it through `optionalContentOf` or state why its output can't diverge.
+- Size, in `packages/codegen/src/dsl` outside tests: about 60 literal `CHOICE` tests, 49 `isChoiceType` calls (which test `CHOICE` only), and 28 `OPTIONAL` lines in 9 files. About 110 sites to read; each fix red-first.
+- It leaves the class open. A new site must remember the predicate, and the equality test catches only the shapes the grammars hold.
+
+**Option B, one representation.** sittir's builders return what tree-sitter's `dsl.js` returns, and `canonicalGrammar` folds those shapes for the IR, as it already does for `grammar.json` (the equality test shows it). The layer then sees identical values in both runtimes, and no site can diverge by representation. Estimated cost, not built:
+- `dsl/builders.ts`: `optional` and `token.immediate`;
+- the evaluate-phase rule types (`OptionalRule`, the immediate flag in `Rule<'evaluate'>`);
+- the layer code that reads `OPTIONAL` or the flag (about 22 `OPTIONAL` lines and 3 flag lines in `dsl/`), which then sees what it already sees in tree-sitter's run;
+- about 112 lines in `dsl` tests that build or assert those shapes. Compiler and emitter tests read the IR after canonicalization and should not move (about 144 lines; not checked);
+- predicted IR change: only the sites where the two runs differ today, which the equality test lists (none once `yield` is fixed). No row move is predicted. Regen, the IR diff and the rows measure it when built.
+
+**Precedences are the same class.** sittir's run hands wire bare names where tree-sitter's hands it `STRING` and `SYMBOL` entries, so wire's ranking (`precedenceRankedNames`, which refuses a sibling-variant hoist on a ranked rule) reads a named level as a rule in sittir's run only. Measured on typescript: 79 names ranked in sittir's form against 53 in tree-sitter's, and the rules ranked on one side only are `declaration` and `object`, two named levels equal to rule names. Latent today: no hoist is attempted on them. Under Option B:
+- the layer receives `precedences` entries in tree-sitter's form in both runtimes;
+- the IR keeps the tag, named level or symbol, for the readers that take an entry as a rule: wire's ranking and link's `renameRules`. One helper maps an entry from every form a runtime hands it.
+
+**Order and owners, after narrow through a supertype lands** (brainstorm's ruling, 2026-11-29):
+1. Precedences keep their tag (engine-api), built from master starting from `rule-patterns.ts::precedenceEntryName`, which narrow through a supertype extracts from evaluate's sink. Red-first: typescript's `precedenceRankedNames` equal in both runtimes and excluding `declaration` and `object`. The equality test then compares tags.
+2. Mint fix part 2 (engine-api), which the tag unblocks: on typescript, sittir's run mints 45→46 levels against tree-sitter's 45→84, because sittir's entries are bare strings.
+3. The builders return tree-sitter's shapes (design): `optional`, `token.immediate`, and the evaluate-phase rule types. Independent of 1 and 2. The equality test is its gate, and every other layer site then sees one representation.
+   - **The first PR: the builders** (brainstorm's ruling, 2026-11-29). A parity test runs tree-sitter's CLI `generate` once on a fixture grammar that calls every builder, and compares the `src/grammar.json` it writes with sittir's evaluation of the same file. `token.immediate` already matches: sittir's evaluate phase builds `IMMEDIATE_TOKEN`, and `TOKEN` with `immediate` is the canonical form only. The test finds three differences, and this PR closes all three:
+     - `optional(x)` and `choice(…, blank())` build `CHOICE(…, BLANK)`, as planned.
+     - A `SYMBOL` is `{ type, name }`. Its `inline` is link's stamp alone (`stampParserVisibility`), not a guess from a leading `_` at construction.
+     - A RegExp keeps its flags on its `PATTERN`, and the canonical IR carries them. A compiler reader that builds a matcher from a pattern doesn't honour flags yet, so a flagged pattern is refused with a diagnostic rather than read as unflagged. No grammar on master uses flags. The readers learn flags, and the refusal goes, when a grammar first needs one.
+     - `OptionalRule` stays in `Rule<'evaluate'>`, because the canonical IR (`RawGrammar.rules`) is typed by the same phase and its fold writes `OPTIONAL`. The builders' declared types narrow instead (`optional` returns a `CHOICE`), and the layer's `OPTIONAL` readers are found by census and classified by reading. The parity and equality tests are the run-time gate. A canonical-IR phase type of its own, which would let the compiler prove no layer code reads `OPTIONAL`, is counted in the second PR's census, since that PR reshapes the same union. That type wouldn't prove the layer's `CHOICE` readers agree across an optional's forms; a property test does (each blank-bearing choice in every grammar is written in all three forms and placed as a rule, as a hidden helper and as a repeat element, and enrich must give equal rules).
+     - An edit path through an optional addresses `CHOICE(a, BLANK)`'s members as `grammar.json` writes them. A patch that annotates or wraps the blank in place (a field, a variant, a default, a group, a flatten, an alias, a refine, a regex, or a narrow through it) is refused by name, because the canonical fold keeps nothing of a blank arm. Only a replacement value or `rule()` applies there. No grammar annotates a blank today. A hoisted sibling variant on the blank arm is a different thing and stays allowed: it names the absent form as a whole-arm variant rule, as the automatic `bare` and `variant(name, { absent: true })` do. A choice hoists at its own member indexes, its blank member being the absent arm; only an `OPTIONAL` is laid out as content then blank.
+   - It also writes a blank as `BLANK` in the canonical IR. Today the canonical fold writes a blank as an empty `CHOICE`, which tree-sitter reads as matching nothing, so evaluate refuses an empty choice before the fold (`empty-choice`). Once a blank is `BLANK`, an empty `CHOICE` in the IR means only what tree-sitter means, and `isBlank` stops reading it as blank.
+   - **The second PR: a blank as `BLANK`.** It follows the first, and its census comes before any code. Design's first count is far above this estimate (74 switches on a rule's type, and the compile-phase union gains `BLANK`). Since `empty-choice` is refused, an IR `CHOICE []` can only be a blank today, so it is a representation change, not a fix. If the census confirms the size, the maintainer decides before it is built.
+
+Each PR's merge box lists the exported types whose shape changes (the evaluate-phase rule types, `EvaluatedGrammar` and `RawGrammar.precedences`) as API rows.
+
 ## Then
 
 - The wiring plan's 2b continues on Stage 1's state.

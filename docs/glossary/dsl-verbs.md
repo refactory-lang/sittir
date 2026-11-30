@@ -236,6 +236,10 @@ A refusal a verb throws: its `code`, its `reason`, and any `details` it names (n
 
 The grammar's `supertypes` and `inline` lists, copied for an edit that mints rules, and `enlist`, which lists a minted rule beside its origin.
 
+### `packages/codegen/src/dsl/verbs/copy.ts::enlistWholeCopies`
+
+Enlists each whole-rule copy (a copy of part `.`) in the lists its source is in (`MintLists::enlist`). The layer applies it to its lists after evaluation, and wire's inline callback applies it to the list it records (`WireContext::inlinedRules`), so both read one rule for which copies join the inline list.
+
 ### `packages/codegen/src/dsl/verbs/copy.ts::mintLists`
 
 Copies the grammar's `supertypes` and `inline` lists and returns them with `enlist(base, name)`: a rule minted from `base` joins each list `base` is in, spelled as the list spells its entries (a name, or a symbol record). `bind.ts::splitGrammar` and the verb context (`verbCtxOf`) mint through it.
@@ -364,9 +368,10 @@ Narrows one reference, or returns `undefined` when nothing of it is left.
 - A kind admitted with no restriction is kept whole, renamed to `as` when the match gives one (`renamedKind`), and goes under `except`.
 - A kind admitted with a restriction must have a rule to narrow; an alias of a literal is `narrow-invalid`.
 - A kind admitted with a restriction is narrowed by `narrowWithin`. `keep` always copies it, `_<rule>_<context>`, shown as `as` or else as `<kind>_<context>`, so a form never takes its kind's own name. `except` narrows a visible kind in place, losing its admitted forms wherever else the grammar uses it, but only when the site holds it at no other position (`SitePositions`): a second position would lose forms on both sides, so that is `narrow-invalid`. Every in-place narrowing goes through `narrowInPlace`. A hidden rule is narrowed in place only when `exclusiveTo` allows, and copied in the site's context otherwise.
-- A choice narrows each arm and keeps the arms left in their order; one arm left stands alone.
+- A choice narrows each arm and keeps the arms left in their order; one arm left stands alone, inside the precedence that wrapped the choice.
+- A supertype is placed at the site narrowed (`placedAtSite`): nothing is copied or narrowed in place, and inside it a hidden rule is placed the same way. This holds whatever the supertype's name, since tree-sitter hides every supertype, unless the admits name the supertype itself. Under a supertype, a kind admitted with a restriction is `narrow-invalid`, because narrowing it would copy it, and so is a placed body holding anything but choices, blanks, strings, symbols of rules that are not inline, and aliases of a string or such a symbol (`unplaceable`).
 - A hidden rule (`isDescended`) narrows its body. A body that narrows to one reference is that reference; any other narrowed body is narrowed in place or copied, as above.
-- Anything else stays under `except` and goes under `keep`, unless it holds an admitted kind (`admittedInside`): a sequence, a supertype or a field the walk cannot divide would put that kind on both sides, so it is `narrow-invalid`.
+- Anything else stays under `except` and goes under `keep`, unless it holds an admitted kind (`admittedInside`): a sequence or a field the walk cannot divide would put that kind on both sides, so it is `narrow-invalid`.
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::admittedInside`
 
@@ -817,6 +822,50 @@ The number of positions per site. The empty `NO_POSITIONS` value has no sites, s
 ### `packages/codegen/src/dsl/verbs/narrow.ts::SitePositions::holders`
 
 The rules holding each site's positions. The empty `NO_POSITIONS` value has no sites, so it is empty.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::placedAtSite`
+
+Narrows a supertype a site references, and puts the narrowed body at the site in place of the reference, inside any precedence around it. The supertype rule is left as it is and no rule is minted, as tree-sitter's `inline` would do at this one site.
+
+- **What stays a reference.** A supertype kept whole stays a reference. One that is fully excluded goes.
+- **What is placed.** Inside it, a nested supertype, or a hidden rule only partly admitted, is placed the same way. Its arms join the one choice (`flatChoice`), and the aliases in its body come with them.
+- **What it stamps.** The outermost placement stamps each string and alias it places with the entry and the supertype (`stampedPlacement`). Whether a token can tie a placed string, or a placed alias can move a default alias, depends on the rules tree-sitter finally receives, so the compiler judges those on the evaluated grammar (`compiler/diagnostics/placement.ts::placementRecords`).
+- **What it keeps.** The named tree is unchanged for every admitted text, since a supertype shows no node of its own and the placed body holds the same kinds and aliases.
+- **What it changes.** The site no longer reduces through the supertype, so the parser can meet in one state choices upstream met in separate states: a new conflict when no precedence ranks them, or a silent decision when the site sits inside its owner's precedence. The grammar proves these with its consumer's probe against upstream. Queries naming the supertype find nothing at the site, and the site's field is typed by the admitted kinds.
+- **Refusals.** A rule already being placed on this walk is refused (`'<rule>' holds itself`). So is a kind admitted with a restriction, since that would copy it. So is a narrowed body holding anything a placed body may not hold (`unplaceable`), named as its builder (`'_super' holds field('inner'), and a placed body holds only choices, strings, symbols and aliases of them`): a precedence would be compared in the site's production with precedences upstream never compares with it, a field would override the site's, a pattern or token would change its place in token order, and an inline rule's body would be copied into the site's production. Any refusal raised inside the supertype gains `through the supertype '<name>'`, which names the outermost supertype.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::flatChoice`
+
+A choice with each member that is itself a choice replaced by its members, one level deep. Placed supertypes nest as choices; flattening them gives the site one choice. A member wrapped in a precedence stays as it is. Anything other than a choice is returned unchanged.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::isSupertype`
+
+Whether a name is one of the grammar's supertypes and has a rule, so that `narrowRef` places it at the site (`placedAtSite`) rather than descending into it.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::unplaceable`
+
+The first node of a narrowed body that may not be placed at a site, described for the refusal (`heldNode`), or `undefined` when the whole body may be placed.
+- A placed body may hold only choices, blanks, strings, symbols, and aliases of a string or a symbol. Each keeps its effect where it is placed: an alias applies to one position of one production, and a string's place in token order decides nothing, each under a condition on the final rules that the compiler judges (`compiler/diagnostics/placement.ts::placementRecords`); a symbol keeps its rule's own production.
+- A symbol naming a rule in the grammar's `inline` list is refused (`the inline rule '<name>'`), since tree-sitter would copy that rule's body into the site's production. The list read is the one the layer emits (`VerbCtx::lists`), so a copy enlisted as inline before the narrowing counts.
+- Everything else is refused: a precedence, a field, a pattern, a token, a sequence, a repeat, a reserved context, and an alias of anything but a string or a symbol.
+
+`placedAtSite` refuses a body for which it returns a description.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::refersTo`
+
+Whether a reference is a plain symbol naming the rule, under any precedence. An alias of the rule is not, since it shows a node of its own.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::heldNode`
+
+Describes a rule node as the DSL builder that writes it, for a refusal: a precedence with its value (`prec(3)`, `prec.left('call')`), a field or reserved context with its name (`field('inner')`), a pattern as its regex (`/[a-z]+/`), an alias as its content and value (`alias(seq(…), 'x')`), and any other node as its builder with its content elided (`token(…)`, `seq(…)`, `repeat(…)`).
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::entryLabelOf`
+
+The kind a narrowing is reported on and the name its refusals begin with, from its origin: `narrow '<owner>' at '<path>'` on the owner, or `lead '<list>.<field>'` on the list. `applyNarrows` and `applyLeads` label their entries with it, and `placedAtSite` stamps it on what it places, so a refusal the compiler raises later names the entry the same way.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::stampedPlacement`
+
+Stamps each string and alias of a placed body with its `Placement` (the entry that placed it and the outermost supertype), through the choices and the precedence around the reference. It copies what it stamps, so the supertype's and hidden rules' own nodes stay unstamped, and returns a node unchanged, by identity, when nothing in it is stamped. `placedAtSite` calls it once, for the outermost supertype. The compiler judges the stamped nodes on the evaluated grammar (`compiler/diagnostics/placement.ts::placementRecords`).
 
 ### `packages/codegen/src/dsl/verbs/rename.ts::RenameEntry::from`
 

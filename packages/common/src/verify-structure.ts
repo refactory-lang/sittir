@@ -8,10 +8,10 @@ import { Source } from './source.ts';
 import { isNodeValue } from './utils.ts';
 import { isCoordinate } from './read.ts';
 import { sourceOf } from './source-stamp.ts';
-import { isBuiltNode } from './built-arena.ts';
+import { isArenaNode } from './built-arena.ts';
 
 export function verifyStructure(value: unknown, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
-	if (typeof value === 'object' && value !== null && !seen.has(value) && !isBuiltNode(value)) verifyNode(value as Record<string, unknown>, table, membership, seen);
+	if (typeof value === 'object' && value !== null && !seen.has(value) && !isArenaNode(value)) verifyNode(value as Record<string, unknown>, table, membership, seen);
 }
 
 function verifyNode(node: Record<string, unknown>, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
@@ -42,11 +42,8 @@ export function checkHoisted(row: StructureRow, property: string, values: readon
 
 export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: KindMembership): void {
 	const head = args[0];
-	if (declared !== undefined && isConfigInput(head)) {
-		for (const key of Object.keys(head)) {
-			if (!key.startsWith('$') && !declared.includes(key)) throw new Error(`${row.kind}: undeclared config key '${key}'`);
-		}
-	}
+	if (declared !== undefined && isConfigInput(head)) refuseUndeclared(row, head, declared, 'config key');
+	else if (row.lists !== undefined) checkSpreadKeys(row, args);
 	if (membership !== undefined) {
 		for (const [property] of row.hoisted ?? []) {
 			const arrival = row.lists?.find(([name]) => name === property)?.[2] ?? 'key';
@@ -59,6 +56,29 @@ export function checkInput(row: StructureRow, args: readonly unknown[], declared
 		const absent = listInput(args, slot, arrival).findIndex((item) => item === undefined || item === null);
 		if (absent >= 0) throw new Error(`${row.kind}.${slot}: absent item at index ${absent}`);
 	}
+}
+
+function refuseUndeclared(row: StructureRow, input: Record<string, unknown>, admissible: readonly string[], noun: 'config key' | 'option'): void {
+	for (const key of Object.keys(input)) {
+		if (!key.startsWith('$') && !admissible.includes(key)) throw new Error(`${row.kind}: undeclared ${noun} '${key}'`);
+	}
+}
+
+function plainObjectInput(value: unknown): value is Record<string, unknown> {
+	return isConfigInput(value) && !('$type' in value);
+}
+
+function checkSpreadKeys(row: StructureRow, args: readonly unknown[]): void {
+	const options = row.options ?? [];
+	const head = args[0];
+	const optionsFirst = plainObjectInput(head) && Object.keys(head).every((key) => options.includes(key));
+	if (plainObjectInput(head) && !optionsFirst && args.length > 1 && Object.keys(head).some((key) => options.includes(key))) {
+		refuseUndeclared(row, head, options, 'option');
+	}
+	const rest = optionsFirst ? args.slice(1) : args;
+	const [only] = rest;
+	const slots = (row.lists ?? []).map(([name]) => name);
+	if (rest.length === 1 && isConfigInput(only) && slots.some((slot) => slot in only)) refuseUndeclared(row, only, [...slots, ...options], 'config key');
 }
 
 function isConfigInput(value: unknown): value is Record<string, unknown> {

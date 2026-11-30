@@ -20275,8 +20275,8 @@
                   "trivia": {
                     "leading": [
                       {
-                        "$text": "// `new` and `make` can also be used as variable names",
-                        "$type": 109
+                        "$type": 109,
+                        "_content": " `new` and `make` can also be used as variable names"
                       }
                     ],
                     "trailing": [
@@ -20513,8 +20513,8 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$text": "// `new` and `make` can also be used as variable names",
-                      "$type": 109
+                      "$type": 109,
+                      "_content": " `new` and `make` can also be used as variable names"
                     }
                   ],
                   "trailing": [
@@ -20748,8 +20748,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "// `new` and `make` can also be used as variable names",
-                    "$type": 109
+                    "$type": 109,
+                    "_content": " `new` and `make` can also be used as variable names"
                   }
                 ],
                 "trailing": [
@@ -20973,8 +20973,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// `new` and `make` can also be used as variable names",
-                  "$type": 109
+                  "$type": 109,
+                  "_content": " `new` and `make` can also be used as variable names"
                 }
               ],
               "trailing": [
@@ -25930,8 +25930,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "// conversion to channel type",
-                        "$type": 109
+                        "$type": 109,
+                        "_content": " conversion to channel type"
                       }
                     ]
                   }
@@ -25976,8 +25976,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "// receive statement",
-                        "$type": 109
+                        "$type": 109,
+                        "_content": " receive statement"
                       }
                     ]
                   }
@@ -26014,8 +26014,8 @@
                   "trivia": {
                     "leading": [
                       {
-                        "$text": "// These type conversions cannot be distinguished from call expressions",
-                        "$type": 109
+                        "$type": 109,
+                        "_content": " These type conversions cannot be distinguished from call expressions"
                       }
                     ]
                   }
@@ -26310,8 +26310,8 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$text": "// conversion to channel type",
-                      "$type": 109
+                      "$type": 109,
+                      "_content": " conversion to channel type"
                     }
                   ]
                 }
@@ -26356,8 +26356,8 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$text": "// receive statement",
-                      "$type": 109
+                      "$type": 109,
+                      "_content": " receive statement"
                     }
                   ]
                 }
@@ -26394,8 +26394,8 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$text": "// These type conversions cannot be distinguished from call expressions",
-                      "$type": 109
+                      "$type": 109,
+                      "_content": " These type conversions cannot be distinguished from call expressions"
                     }
                   ]
                 }
@@ -26687,8 +26687,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "// conversion to channel type",
-                    "$type": 109
+                    "$type": 109,
+                    "_content": " conversion to channel type"
                   }
                 ]
               }
@@ -26733,8 +26733,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "// receive statement",
-                    "$type": 109
+                    "$type": 109,
+                    "_content": " receive statement"
                   }
                 ]
               }
@@ -26771,8 +26771,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "// These type conversions cannot be distinguished from call expressions",
-                    "$type": 109
+                    "$type": 109,
+                    "_content": " These type conversions cannot be distinguished from call expressions"
                   }
                 ]
               }
@@ -27054,8 +27054,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "// conversion to channel type",
-                  "$type": 109
+                  "$type": 109,
+                  "_content": " conversion to channel type"
                 }
               ]
             }
@@ -27100,8 +27100,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "// receive statement",
-                  "$type": 109
+                  "$type": 109,
+                  "_content": " receive statement"
                 }
               ]
             }
@@ -27138,8 +27138,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// These type conversions cannot be distinguished from call expressions",
-                  "$type": 109
+                  "$type": 109,
+                  "_content": " These type conversions cannot be distinguished from call expressions"
                 }
               ]
             }
@@ -50835,8 +50835,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "/*\n * This is a great package\n */",
-                  "$type": 110
+                  "$type": 110,
+                  "_content": "\n * This is a great package\n *"
                 },
                 127
               ]
@@ -50992,8 +50992,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "/* a */",
-                  "$type": 110
+                  "$type": 110,
+                  "_content": " a *"
                 },
                 127
               ]
@@ -51022,8 +51022,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "/* b **/",
-                  "$type": 110
+                  "$type": 110,
+                  "_content": " b **"
                 },
                 127
               ]
@@ -51052,8 +51052,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "/* c ***/",
-                  "$type": 110
+                  "$type": 110,
+                  "_content": " c ***"
                 },
                 127
               ]
@@ -51082,8 +51082,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "/* d\n\n***/",
-                  "$type": 110
+                  "$type": 110,
+                  "_content": " d\n\n***"
                 },
                 127
               ]
@@ -51642,8 +51642,8 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$text": "// micro sign (not mu)",
-                          "$type": 109
+                          "$type": 109,
+                          "_content": " micro sign (not mu)"
                         }
                       ]
                     }
@@ -51838,8 +51838,8 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$text": "// micro sign (not mu)",
-                      "$type": 109
+                      "$type": 109,
+                      "_content": " micro sign (not mu)"
                     }
                   ]
                 }
@@ -51942,8 +51942,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "// micro sign (not mu)",
-                    "$type": 109
+                    "$type": 109,
+                    "_content": " micro sign (not mu)"
                   }
                 ]
               }
@@ -52039,8 +52039,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "// micro sign (not mu)",
-                  "$type": 109
+                  "$type": 109,
+                  "_content": " micro sign (not mu)"
                 }
               ]
             }
@@ -75167,8 +75167,8 @@
                   "trivia": {
                     "leading": [
                       {
-                        "$text": "// an embedded struct",
-                        "$type": 109
+                        "$type": 109,
+                        "_content": " an embedded struct"
                       }
                     ]
                   }
@@ -75213,8 +75213,8 @@
                         "trivia": {
                           "leading": [
                             {
-                              "$text": "// a tag",
-                              "$type": 109
+                              "$type": 109,
+                              "_content": " a tag"
                             }
                           ]
                         }
@@ -75620,8 +75620,8 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$text": "// an embedded struct",
-                      "$type": 109
+                      "$type": 109,
+                      "_content": " an embedded struct"
                     }
                   ]
                 }
@@ -75666,8 +75666,8 @@
                       "trivia": {
                         "leading": [
                           {
-                            "$text": "// a tag",
-                            "$type": 109
+                            "$type": 109,
+                            "_content": " a tag"
                           }
                         ]
                       }
@@ -76053,8 +76053,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "// an embedded struct",
-                    "$type": 109
+                    "$type": 109,
+                    "_content": " an embedded struct"
                   }
                 ]
               }
@@ -76099,8 +76099,8 @@
                     "trivia": {
                       "leading": [
                         {
-                          "$text": "// a tag",
-                          "$type": 109
+                          "$type": 109,
+                          "_content": " a tag"
                         }
                       ]
                     }
@@ -76928,8 +76928,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// an embedded struct",
-                  "$type": 109
+                  "$type": 109,
+                  "_content": " an embedded struct"
                 }
               ]
             }
@@ -76974,8 +76974,8 @@
                   "trivia": {
                     "leading": [
                       {
-                        "$text": "// a tag",
-                        "$type": 109
+                        "$type": 109,
+                        "_content": " a tag"
                       }
                     ]
                   }
@@ -77309,8 +77309,8 @@
           "trivia": {
             "leading": [
               {
-                "$text": "// an embedded struct",
-                "$type": 109
+                "$type": 109,
+                "_content": " an embedded struct"
               }
             ]
           }
@@ -77355,8 +77355,8 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$text": "// a tag",
-                      "$type": 109
+                      "$type": 109,
+                      "_content": " a tag"
                     }
                   ]
                 }
@@ -77703,8 +77703,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "// a tag",
-                    "$type": 109
+                    "$type": 109,
+                    "_content": " a tag"
                   }
                 ]
               }
@@ -78024,8 +78024,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// a tag",
-                  "$type": 109
+                  "$type": 109,
+                  "_content": " a tag"
                 }
               ]
             }

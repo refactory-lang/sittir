@@ -137,8 +137,6 @@ pub enum AnyNode {
     ArrayType(ArrayTypeNode),
     #[kind(kind::FOR_LIFETIMES)]
     ForLifetimes(ForLifetimesNode),
-    #[kind(kind::FUNCTION_TYPE)]
-    FunctionType(FunctionTypeNode),
     #[kind(kind::TUPLE_TYPE)]
     TupleType(TupleTypeNode),
     #[kind(kind::GENERIC_FUNCTION)]
@@ -920,7 +918,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Lifetime(t) => t.prepare(ctx),
             AnyNode::ArrayType(t) => t.prepare(ctx),
             AnyNode::ForLifetimes(t) => t.prepare(ctx),
-            AnyNode::FunctionType(t) => t.prepare(ctx),
             AnyNode::TupleType(t) => t.prepare(ctx),
             AnyNode::GenericFunction(t) => t.prepare(ctx),
             AnyNode::GenericType(t) => t.prepare(ctx),
@@ -1336,7 +1333,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Lifetime(t) => t.gap_edges(),
             AnyNode::ArrayType(t) => t.gap_edges(),
             AnyNode::ForLifetimes(t) => t.gap_edges(),
-            AnyNode::FunctionType(t) => t.gap_edges(),
             AnyNode::TupleType(t) => t.gap_edges(),
             AnyNode::GenericFunction(t) => t.gap_edges(),
             AnyNode::GenericType(t) => t.gap_edges(),
@@ -1752,7 +1748,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Lifetime(t) => t.snapshot_edge(),
             AnyNode::ArrayType(t) => t.snapshot_edge(),
             AnyNode::ForLifetimes(t) => t.snapshot_edge(),
-            AnyNode::FunctionType(t) => t.snapshot_edge(),
             AnyNode::TupleType(t) => t.snapshot_edge(),
             AnyNode::GenericFunction(t) => t.snapshot_edge(),
             AnyNode::GenericType(t) => t.snapshot_edge(),
@@ -2168,7 +2163,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Lifetime(t) => t.source_coordinate(),
             AnyNode::ArrayType(t) => t.source_coordinate(),
             AnyNode::ForLifetimes(t) => t.source_coordinate(),
-            AnyNode::FunctionType(t) => t.source_coordinate(),
             AnyNode::TupleType(t) => t.source_coordinate(),
             AnyNode::GenericFunction(t) => t.source_coordinate(),
             AnyNode::GenericType(t) => t.source_coordinate(),
@@ -3797,7 +3791,7 @@ pub enum TypeNode {
     UnitType(::sittir_core::options::Edges),
     #[kind(kind::ARRAY_TYPE)]
     ArrayType(ArrayTypeNode),
-    #[kind(kind::FUNCTION_TYPE)]
+    #[kind(kind::FUNCTION_TYPE_TRAIT_FORM, kind::FUNCTION_TYPE_FN_FORM, kind::FUNCTION_TYPE)]
     FunctionType(FunctionTypeNode),
     #[kind(kind::_TYPE_IDENTIFIER, display)]
     TypeIdentifier(TypeIdentifierNode),
@@ -3967,6 +3961,88 @@ impl ::sittir_core::view::KindOf for TypeNodeRecord<'_> {
 impl ::sittir_core::render::Render for TypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_type_record(self, w)
+    }
+}
+
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = stamp, view = FunctionTypeNodeRecord)]
+pub enum FunctionTypeNode {
+    #[kind(kind::FUNCTION_TYPE_TRAIT_FORM)]
+    FunctionTypeTraitForm(FunctionTypeTraitFormNode),
+    #[kind(kind::FUNCTION_TYPE_FN_FORM)]
+    FunctionTypeFnForm(FunctionTypeFnFormNode),
+}
+
+impl ::sittir_core::prepare::Prepare for FunctionTypeNode {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            FunctionTypeNode::FunctionTypeTraitForm(t) => t.prepare(ctx),
+            FunctionTypeNode::FunctionTypeFnForm(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            FunctionTypeNode::FunctionTypeTraitForm(t) => t.gap_edges(),
+            FunctionTypeNode::FunctionTypeFnForm(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            FunctionTypeNode::FunctionTypeTraitForm(t) => t.snapshot_edge(),
+            FunctionTypeNode::FunctionTypeFnForm(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            FunctionTypeNode::FunctionTypeTraitForm(t) => t.source_coordinate(),
+            FunctionTypeNode::FunctionTypeFnForm(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for FunctionTypeNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
+        }
+    }
+}
+
+fn function_type_node_to_any(t: FunctionTypeNode) -> AnyNode {
+    match t {
+        FunctionTypeNode::FunctionTypeTraitForm(inner) => AnyNode::FunctionTypeTraitForm(inner),
+        FunctionTypeNode::FunctionTypeFnForm(inner) => AnyNode::FunctionTypeFnForm(inner),
+    }
+}
+
+impl ::sittir_core::render::Render for FunctionTypeNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_function_type(self, w)
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for FunctionTypeNodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for FunctionTypeNodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_function_type_record(self, w)
     }
 }
 
@@ -7762,8 +7838,10 @@ pub enum TraitBoundsBoundsNodeSlot {
     TupleType(TupleTypeNode),
     #[kind(kind::ARRAY_TYPE)]
     ArrayType(ArrayTypeNode),
-    #[kind(kind::FUNCTION_TYPE)]
-    FunctionType(FunctionTypeNode),
+    #[kind(kind::FUNCTION_TYPE_TRAIT_FORM)]
+    FunctionTypeTraitForm(FunctionTypeTraitFormNode),
+    #[kind(kind::FUNCTION_TYPE_FN_FORM)]
+    FunctionTypeFnForm(FunctionTypeFnFormNode),
     #[kind(kind::_TYPE_IDENTIFIER, display)]
     TypeIdentifier(TypeIdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
@@ -7800,7 +7878,8 @@ impl ::sittir_core::prepare::Prepare for TraitBoundsBoundsNodeSlot {
             TraitBoundsBoundsNodeSlot::ScopedTypeIdentifier(t) => t.prepare(ctx),
             TraitBoundsBoundsNodeSlot::TupleType(t) => t.prepare(ctx),
             TraitBoundsBoundsNodeSlot::ArrayType(t) => t.prepare(ctx),
-            TraitBoundsBoundsNodeSlot::FunctionType(t) => t.prepare(ctx),
+            TraitBoundsBoundsNodeSlot::FunctionTypeTraitForm(t) => t.prepare(ctx),
+            TraitBoundsBoundsNodeSlot::FunctionTypeFnForm(t) => t.prepare(ctx),
             TraitBoundsBoundsNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
             TraitBoundsBoundsNodeSlot::MacroInvocation(t) => t.prepare(ctx),
             TraitBoundsBoundsNodeSlot::DynamicType(t) => t.prepare(ctx),
@@ -7824,7 +7903,8 @@ impl ::sittir_core::prepare::Prepare for TraitBoundsBoundsNodeSlot {
             TraitBoundsBoundsNodeSlot::ScopedTypeIdentifier(t) => t.gap_edges(),
             TraitBoundsBoundsNodeSlot::TupleType(t) => t.gap_edges(),
             TraitBoundsBoundsNodeSlot::ArrayType(t) => t.gap_edges(),
-            TraitBoundsBoundsNodeSlot::FunctionType(t) => t.gap_edges(),
+            TraitBoundsBoundsNodeSlot::FunctionTypeTraitForm(t) => t.gap_edges(),
+            TraitBoundsBoundsNodeSlot::FunctionTypeFnForm(t) => t.gap_edges(),
             TraitBoundsBoundsNodeSlot::TypeIdentifier(t) => t.gap_edges(),
             TraitBoundsBoundsNodeSlot::MacroInvocation(t) => t.gap_edges(),
             TraitBoundsBoundsNodeSlot::DynamicType(t) => t.gap_edges(),
@@ -7848,7 +7928,8 @@ impl ::sittir_core::prepare::Prepare for TraitBoundsBoundsNodeSlot {
             TraitBoundsBoundsNodeSlot::ScopedTypeIdentifier(t) => t.snapshot_edge(),
             TraitBoundsBoundsNodeSlot::TupleType(t) => t.snapshot_edge(),
             TraitBoundsBoundsNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            TraitBoundsBoundsNodeSlot::FunctionType(t) => t.snapshot_edge(),
+            TraitBoundsBoundsNodeSlot::FunctionTypeTraitForm(t) => t.snapshot_edge(),
+            TraitBoundsBoundsNodeSlot::FunctionTypeFnForm(t) => t.snapshot_edge(),
             TraitBoundsBoundsNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
             TraitBoundsBoundsNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
             TraitBoundsBoundsNodeSlot::DynamicType(t) => t.snapshot_edge(),
@@ -7872,7 +7953,8 @@ impl ::sittir_core::prepare::Prepare for TraitBoundsBoundsNodeSlot {
             TraitBoundsBoundsNodeSlot::ScopedTypeIdentifier(t) => t.source_coordinate(),
             TraitBoundsBoundsNodeSlot::TupleType(t) => t.source_coordinate(),
             TraitBoundsBoundsNodeSlot::ArrayType(t) => t.source_coordinate(),
-            TraitBoundsBoundsNodeSlot::FunctionType(t) => t.source_coordinate(),
+            TraitBoundsBoundsNodeSlot::FunctionTypeTraitForm(t) => t.source_coordinate(),
+            TraitBoundsBoundsNodeSlot::FunctionTypeFnForm(t) => t.source_coordinate(),
             TraitBoundsBoundsNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
             TraitBoundsBoundsNodeSlot::MacroInvocation(t) => t.source_coordinate(),
             TraitBoundsBoundsNodeSlot::DynamicType(t) => t.source_coordinate(),
@@ -7905,7 +7987,8 @@ impl ::sittir_core::view::KindOf for TraitBoundsBoundsNodeSlot {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroInvocation(inner) => inner.kind_in(kinds),
             Self::DynamicType(inner) => inner.kind_in(kinds),
@@ -7932,7 +8015,8 @@ impl ::sittir_core::render::Render for TraitBoundsBoundsNodeSlot {
             TraitBoundsBoundsNodeSlot::ScopedTypeIdentifier(inner) => inner.render(w),
             TraitBoundsBoundsNodeSlot::TupleType(inner) => inner.render(w),
             TraitBoundsBoundsNodeSlot::ArrayType(inner) => inner.render(w),
-            TraitBoundsBoundsNodeSlot::FunctionType(inner) => inner.render(w),
+            TraitBoundsBoundsNodeSlot::FunctionTypeTraitForm(inner) => inner.render(w),
+            TraitBoundsBoundsNodeSlot::FunctionTypeFnForm(inner) => inner.render(w),
             TraitBoundsBoundsNodeSlot::TypeIdentifier(inner) => inner.render(w),
             TraitBoundsBoundsNodeSlot::MacroInvocation(inner) => inner.render(w),
             TraitBoundsBoundsNodeSlot::DynamicType(inner) => inner.render(w),
@@ -7960,7 +8044,8 @@ impl ::sittir_core::view::KindOf for TraitBoundsBoundsNodeSlotRecord<'_> {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroInvocation(inner) => inner.kind_in(kinds),
             Self::DynamicType(inner) => inner.kind_in(kinds),
@@ -7987,7 +8072,8 @@ impl ::sittir_core::render::Render for TraitBoundsBoundsNodeSlotRecord<'_> {
             TraitBoundsBoundsNodeSlotRecord::ScopedTypeIdentifier(inner) => inner.render(w),
             TraitBoundsBoundsNodeSlotRecord::TupleType(inner) => inner.render(w),
             TraitBoundsBoundsNodeSlotRecord::ArrayType(inner) => inner.render(w),
-            TraitBoundsBoundsNodeSlotRecord::FunctionType(inner) => inner.render(w),
+            TraitBoundsBoundsNodeSlotRecord::FunctionTypeTraitForm(inner) => inner.render(w),
+            TraitBoundsBoundsNodeSlotRecord::FunctionTypeFnForm(inner) => inner.render(w),
             TraitBoundsBoundsNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
             TraitBoundsBoundsNodeSlotRecord::MacroInvocation(inner) => inner.render(w),
             TraitBoundsBoundsNodeSlotRecord::DynamicType(inner) => inner.render(w),
@@ -8596,8 +8682,10 @@ pub enum BracketedTypeTypeNodeSlot {
     TupleType(TupleTypeNode),
     #[kind(kind::ARRAY_TYPE)]
     ArrayType(ArrayTypeNode),
-    #[kind(kind::FUNCTION_TYPE)]
-    FunctionType(FunctionTypeNode),
+    #[kind(kind::FUNCTION_TYPE_TRAIT_FORM)]
+    FunctionTypeTraitForm(FunctionTypeTraitFormNode),
+    #[kind(kind::FUNCTION_TYPE_FN_FORM)]
+    FunctionTypeFnForm(FunctionTypeFnFormNode),
     #[kind(kind::_TYPE_IDENTIFIER, display)]
     TypeIdentifier(TypeIdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
@@ -8632,7 +8720,8 @@ impl ::sittir_core::prepare::Prepare for BracketedTypeTypeNodeSlot {
             BracketedTypeTypeNodeSlot::ScopedTypeIdentifier(t) => t.prepare(ctx),
             BracketedTypeTypeNodeSlot::TupleType(t) => t.prepare(ctx),
             BracketedTypeTypeNodeSlot::ArrayType(t) => t.prepare(ctx),
-            BracketedTypeTypeNodeSlot::FunctionType(t) => t.prepare(ctx),
+            BracketedTypeTypeNodeSlot::FunctionTypeTraitForm(t) => t.prepare(ctx),
+            BracketedTypeTypeNodeSlot::FunctionTypeFnForm(t) => t.prepare(ctx),
             BracketedTypeTypeNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
             BracketedTypeTypeNodeSlot::MacroInvocation(t) => t.prepare(ctx),
             BracketedTypeTypeNodeSlot::DynamicType(t) => t.prepare(ctx),
@@ -8655,7 +8744,8 @@ impl ::sittir_core::prepare::Prepare for BracketedTypeTypeNodeSlot {
             BracketedTypeTypeNodeSlot::ScopedTypeIdentifier(t) => t.gap_edges(),
             BracketedTypeTypeNodeSlot::TupleType(t) => t.gap_edges(),
             BracketedTypeTypeNodeSlot::ArrayType(t) => t.gap_edges(),
-            BracketedTypeTypeNodeSlot::FunctionType(t) => t.gap_edges(),
+            BracketedTypeTypeNodeSlot::FunctionTypeTraitForm(t) => t.gap_edges(),
+            BracketedTypeTypeNodeSlot::FunctionTypeFnForm(t) => t.gap_edges(),
             BracketedTypeTypeNodeSlot::TypeIdentifier(t) => t.gap_edges(),
             BracketedTypeTypeNodeSlot::MacroInvocation(t) => t.gap_edges(),
             BracketedTypeTypeNodeSlot::DynamicType(t) => t.gap_edges(),
@@ -8678,7 +8768,8 @@ impl ::sittir_core::prepare::Prepare for BracketedTypeTypeNodeSlot {
             BracketedTypeTypeNodeSlot::ScopedTypeIdentifier(t) => t.snapshot_edge(),
             BracketedTypeTypeNodeSlot::TupleType(t) => t.snapshot_edge(),
             BracketedTypeTypeNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            BracketedTypeTypeNodeSlot::FunctionType(t) => t.snapshot_edge(),
+            BracketedTypeTypeNodeSlot::FunctionTypeTraitForm(t) => t.snapshot_edge(),
+            BracketedTypeTypeNodeSlot::FunctionTypeFnForm(t) => t.snapshot_edge(),
             BracketedTypeTypeNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
             BracketedTypeTypeNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
             BracketedTypeTypeNodeSlot::DynamicType(t) => t.snapshot_edge(),
@@ -8701,7 +8792,8 @@ impl ::sittir_core::prepare::Prepare for BracketedTypeTypeNodeSlot {
             BracketedTypeTypeNodeSlot::ScopedTypeIdentifier(t) => t.source_coordinate(),
             BracketedTypeTypeNodeSlot::TupleType(t) => t.source_coordinate(),
             BracketedTypeTypeNodeSlot::ArrayType(t) => t.source_coordinate(),
-            BracketedTypeTypeNodeSlot::FunctionType(t) => t.source_coordinate(),
+            BracketedTypeTypeNodeSlot::FunctionTypeTraitForm(t) => t.source_coordinate(),
+            BracketedTypeTypeNodeSlot::FunctionTypeFnForm(t) => t.source_coordinate(),
             BracketedTypeTypeNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
             BracketedTypeTypeNodeSlot::MacroInvocation(t) => t.source_coordinate(),
             BracketedTypeTypeNodeSlot::DynamicType(t) => t.source_coordinate(),
@@ -8733,7 +8825,8 @@ impl ::sittir_core::view::KindOf for BracketedTypeTypeNodeSlot {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroInvocation(inner) => inner.kind_in(kinds),
             Self::DynamicType(inner) => inner.kind_in(kinds),
@@ -8759,7 +8852,8 @@ impl ::sittir_core::render::Render for BracketedTypeTypeNodeSlot {
             BracketedTypeTypeNodeSlot::ScopedTypeIdentifier(inner) => inner.render(w),
             BracketedTypeTypeNodeSlot::TupleType(inner) => inner.render(w),
             BracketedTypeTypeNodeSlot::ArrayType(inner) => inner.render(w),
-            BracketedTypeTypeNodeSlot::FunctionType(inner) => inner.render(w),
+            BracketedTypeTypeNodeSlot::FunctionTypeTraitForm(inner) => inner.render(w),
+            BracketedTypeTypeNodeSlot::FunctionTypeFnForm(inner) => inner.render(w),
             BracketedTypeTypeNodeSlot::TypeIdentifier(inner) => inner.render(w),
             BracketedTypeTypeNodeSlot::MacroInvocation(inner) => inner.render(w),
             BracketedTypeTypeNodeSlot::DynamicType(inner) => inner.render(w),
@@ -8786,7 +8880,8 @@ impl ::sittir_core::view::KindOf for BracketedTypeTypeNodeSlotRecord<'_> {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroInvocation(inner) => inner.kind_in(kinds),
             Self::DynamicType(inner) => inner.kind_in(kinds),
@@ -8812,7 +8907,8 @@ impl ::sittir_core::render::Render for BracketedTypeTypeNodeSlotRecord<'_> {
             BracketedTypeTypeNodeSlotRecord::ScopedTypeIdentifier(inner) => inner.render(w),
             BracketedTypeTypeNodeSlotRecord::TupleType(inner) => inner.render(w),
             BracketedTypeTypeNodeSlotRecord::ArrayType(inner) => inner.render(w),
-            BracketedTypeTypeNodeSlotRecord::FunctionType(inner) => inner.render(w),
+            BracketedTypeTypeNodeSlotRecord::FunctionTypeTraitForm(inner) => inner.render(w),
+            BracketedTypeTypeNodeSlotRecord::FunctionTypeFnForm(inner) => inner.render(w),
             BracketedTypeTypeNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
             BracketedTypeTypeNodeSlotRecord::MacroInvocation(inner) => inner.render(w),
             BracketedTypeTypeNodeSlotRecord::DynamicType(inner) => inner.render(w),
@@ -8822,86 +8918,6 @@ impl ::sittir_core::render::Render for BracketedTypeTypeNodeSlotRecord<'_> {
             BracketedTypeTypeNodeSlotRecord::QualifiedType(inner) => inner.render(w),
             BracketedTypeTypeNodeSlotRecord::UnitType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(244), edges, w, render_unit_type),
             BracketedTypeTypeNodeSlotRecord::NeverType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(254), edges, w, render_never_type),
-        }
-    }
-}
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = FunctionTypeContentNodeSlotRecord)]
-pub enum FunctionTypeContentNodeSlot {
-    #[kind(kind::FUNCTION_TYPE_TRAIT_FORM)]
-    FunctionTypeTraitForm(FunctionTypeTraitFormNode),
-    #[kind(kind::FUNCTION_TYPE_FN_FORM)]
-    FunctionTypeFnForm(FunctionTypeFnFormNode),
-}
-
-impl ::sittir_core::prepare::Prepare for FunctionTypeContentNodeSlot {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        match self {
-            FunctionTypeContentNodeSlot::FunctionTypeTraitForm(t) => t.prepare(ctx),
-            FunctionTypeContentNodeSlot::FunctionTypeFnForm(t) => t.prepare(ctx),
-        }
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        match self {
-            FunctionTypeContentNodeSlot::FunctionTypeTraitForm(t) => t.gap_edges(),
-            FunctionTypeContentNodeSlot::FunctionTypeFnForm(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            FunctionTypeContentNodeSlot::FunctionTypeTraitForm(t) => t.snapshot_edge(),
-            FunctionTypeContentNodeSlot::FunctionTypeFnForm(t) => t.snapshot_edge(),
-        }
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        match self {
-            FunctionTypeContentNodeSlot::FunctionTypeTraitForm(t) => t.source_coordinate(),
-            FunctionTypeContentNodeSlot::FunctionTypeFnForm(t) => t.source_coordinate(),
-        }
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-impl ::sittir_core::view::KindOf for FunctionTypeContentNodeSlot {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
-            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for FunctionTypeContentNodeSlot {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            FunctionTypeContentNodeSlot::FunctionTypeTraitForm(inner) => inner.render(w),
-            FunctionTypeContentNodeSlot::FunctionTypeFnForm(inner) => inner.render(w),
-        }
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for FunctionTypeContentNodeSlotRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
-            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for FunctionTypeContentNodeSlotRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            FunctionTypeContentNodeSlotRecord::FunctionTypeTraitForm(inner) => inner.render(w),
-            FunctionTypeContentNodeSlotRecord::FunctionTypeFnForm(inner) => inner.render(w),
         }
     }
 }
@@ -9210,8 +9226,10 @@ pub enum BoundedTypeLeftNodeSlot {
     TupleType(TupleTypeNode),
     #[kind(kind::ARRAY_TYPE)]
     ArrayType(ArrayTypeNode),
-    #[kind(kind::FUNCTION_TYPE)]
-    FunctionType(FunctionTypeNode),
+    #[kind(kind::FUNCTION_TYPE_TRAIT_FORM)]
+    FunctionTypeTraitForm(FunctionTypeTraitFormNode),
+    #[kind(kind::FUNCTION_TYPE_FN_FORM)]
+    FunctionTypeFnForm(FunctionTypeFnFormNode),
     #[kind(kind::_TYPE_IDENTIFIER, display)]
     TypeIdentifier(TypeIdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
@@ -9247,7 +9265,8 @@ impl ::sittir_core::prepare::Prepare for BoundedTypeLeftNodeSlot {
             BoundedTypeLeftNodeSlot::ScopedTypeIdentifier(t) => t.prepare(ctx),
             BoundedTypeLeftNodeSlot::TupleType(t) => t.prepare(ctx),
             BoundedTypeLeftNodeSlot::ArrayType(t) => t.prepare(ctx),
-            BoundedTypeLeftNodeSlot::FunctionType(t) => t.prepare(ctx),
+            BoundedTypeLeftNodeSlot::FunctionTypeTraitForm(t) => t.prepare(ctx),
+            BoundedTypeLeftNodeSlot::FunctionTypeFnForm(t) => t.prepare(ctx),
             BoundedTypeLeftNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
             BoundedTypeLeftNodeSlot::MacroInvocation(t) => t.prepare(ctx),
             BoundedTypeLeftNodeSlot::DynamicType(t) => t.prepare(ctx),
@@ -9271,7 +9290,8 @@ impl ::sittir_core::prepare::Prepare for BoundedTypeLeftNodeSlot {
             BoundedTypeLeftNodeSlot::ScopedTypeIdentifier(t) => t.gap_edges(),
             BoundedTypeLeftNodeSlot::TupleType(t) => t.gap_edges(),
             BoundedTypeLeftNodeSlot::ArrayType(t) => t.gap_edges(),
-            BoundedTypeLeftNodeSlot::FunctionType(t) => t.gap_edges(),
+            BoundedTypeLeftNodeSlot::FunctionTypeTraitForm(t) => t.gap_edges(),
+            BoundedTypeLeftNodeSlot::FunctionTypeFnForm(t) => t.gap_edges(),
             BoundedTypeLeftNodeSlot::TypeIdentifier(t) => t.gap_edges(),
             BoundedTypeLeftNodeSlot::MacroInvocation(t) => t.gap_edges(),
             BoundedTypeLeftNodeSlot::DynamicType(t) => t.gap_edges(),
@@ -9295,7 +9315,8 @@ impl ::sittir_core::prepare::Prepare for BoundedTypeLeftNodeSlot {
             BoundedTypeLeftNodeSlot::ScopedTypeIdentifier(t) => t.snapshot_edge(),
             BoundedTypeLeftNodeSlot::TupleType(t) => t.snapshot_edge(),
             BoundedTypeLeftNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            BoundedTypeLeftNodeSlot::FunctionType(t) => t.snapshot_edge(),
+            BoundedTypeLeftNodeSlot::FunctionTypeTraitForm(t) => t.snapshot_edge(),
+            BoundedTypeLeftNodeSlot::FunctionTypeFnForm(t) => t.snapshot_edge(),
             BoundedTypeLeftNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
             BoundedTypeLeftNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
             BoundedTypeLeftNodeSlot::DynamicType(t) => t.snapshot_edge(),
@@ -9319,7 +9340,8 @@ impl ::sittir_core::prepare::Prepare for BoundedTypeLeftNodeSlot {
             BoundedTypeLeftNodeSlot::ScopedTypeIdentifier(t) => t.source_coordinate(),
             BoundedTypeLeftNodeSlot::TupleType(t) => t.source_coordinate(),
             BoundedTypeLeftNodeSlot::ArrayType(t) => t.source_coordinate(),
-            BoundedTypeLeftNodeSlot::FunctionType(t) => t.source_coordinate(),
+            BoundedTypeLeftNodeSlot::FunctionTypeTraitForm(t) => t.source_coordinate(),
+            BoundedTypeLeftNodeSlot::FunctionTypeFnForm(t) => t.source_coordinate(),
             BoundedTypeLeftNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
             BoundedTypeLeftNodeSlot::MacroInvocation(t) => t.source_coordinate(),
             BoundedTypeLeftNodeSlot::DynamicType(t) => t.source_coordinate(),
@@ -9352,7 +9374,8 @@ impl ::sittir_core::view::KindOf for BoundedTypeLeftNodeSlot {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroInvocation(inner) => inner.kind_in(kinds),
             Self::DynamicType(inner) => inner.kind_in(kinds),
@@ -9379,7 +9402,8 @@ impl ::sittir_core::render::Render for BoundedTypeLeftNodeSlot {
             BoundedTypeLeftNodeSlot::ScopedTypeIdentifier(inner) => inner.render(w),
             BoundedTypeLeftNodeSlot::TupleType(inner) => inner.render(w),
             BoundedTypeLeftNodeSlot::ArrayType(inner) => inner.render(w),
-            BoundedTypeLeftNodeSlot::FunctionType(inner) => inner.render(w),
+            BoundedTypeLeftNodeSlot::FunctionTypeTraitForm(inner) => inner.render(w),
+            BoundedTypeLeftNodeSlot::FunctionTypeFnForm(inner) => inner.render(w),
             BoundedTypeLeftNodeSlot::TypeIdentifier(inner) => inner.render(w),
             BoundedTypeLeftNodeSlot::MacroInvocation(inner) => inner.render(w),
             BoundedTypeLeftNodeSlot::DynamicType(inner) => inner.render(w),
@@ -9407,7 +9431,8 @@ impl ::sittir_core::view::KindOf for BoundedTypeLeftNodeSlotRecord<'_> {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroInvocation(inner) => inner.kind_in(kinds),
             Self::DynamicType(inner) => inner.kind_in(kinds),
@@ -9434,7 +9459,8 @@ impl ::sittir_core::render::Render for BoundedTypeLeftNodeSlotRecord<'_> {
             BoundedTypeLeftNodeSlotRecord::ScopedTypeIdentifier(inner) => inner.render(w),
             BoundedTypeLeftNodeSlotRecord::TupleType(inner) => inner.render(w),
             BoundedTypeLeftNodeSlotRecord::ArrayType(inner) => inner.render(w),
-            BoundedTypeLeftNodeSlotRecord::FunctionType(inner) => inner.render(w),
+            BoundedTypeLeftNodeSlotRecord::FunctionTypeTraitForm(inner) => inner.render(w),
+            BoundedTypeLeftNodeSlotRecord::FunctionTypeFnForm(inner) => inner.render(w),
             BoundedTypeLeftNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
             BoundedTypeLeftNodeSlotRecord::MacroInvocation(inner) => inner.render(w),
             BoundedTypeLeftNodeSlotRecord::DynamicType(inner) => inner.render(w),
@@ -9460,8 +9486,10 @@ pub enum AbstractTypeTraitNodeSlot {
     RemovedTraitBound(RemovedTraitBoundNode),
     #[kind(kind::GENERIC_TYPE)]
     GenericType(GenericTypeNode),
-    #[kind(kind::FUNCTION_TYPE)]
-    FunctionType(FunctionTypeNode),
+    #[kind(kind::FUNCTION_TYPE_TRAIT_FORM)]
+    FunctionTypeTraitForm(FunctionTypeTraitFormNode),
+    #[kind(kind::FUNCTION_TYPE_FN_FORM)]
+    FunctionTypeFnForm(FunctionTypeFnFormNode),
     #[kind(kind::TUPLE_TYPE)]
     TupleType(TupleTypeNode),
     #[kind(kind::BOUNDED_TYPE)]
@@ -9475,7 +9503,8 @@ impl ::sittir_core::prepare::Prepare for AbstractTypeTraitNodeSlot {
             AbstractTypeTraitNodeSlot::ScopedTypeIdentifier(t) => t.prepare(ctx),
             AbstractTypeTraitNodeSlot::RemovedTraitBound(t) => t.prepare(ctx),
             AbstractTypeTraitNodeSlot::GenericType(t) => t.prepare(ctx),
-            AbstractTypeTraitNodeSlot::FunctionType(t) => t.prepare(ctx),
+            AbstractTypeTraitNodeSlot::FunctionTypeTraitForm(t) => t.prepare(ctx),
+            AbstractTypeTraitNodeSlot::FunctionTypeFnForm(t) => t.prepare(ctx),
             AbstractTypeTraitNodeSlot::TupleType(t) => t.prepare(ctx),
             AbstractTypeTraitNodeSlot::BoundedType(t) => t.prepare(ctx),
         }
@@ -9486,7 +9515,8 @@ impl ::sittir_core::prepare::Prepare for AbstractTypeTraitNodeSlot {
             AbstractTypeTraitNodeSlot::ScopedTypeIdentifier(t) => t.gap_edges(),
             AbstractTypeTraitNodeSlot::RemovedTraitBound(t) => t.gap_edges(),
             AbstractTypeTraitNodeSlot::GenericType(t) => t.gap_edges(),
-            AbstractTypeTraitNodeSlot::FunctionType(t) => t.gap_edges(),
+            AbstractTypeTraitNodeSlot::FunctionTypeTraitForm(t) => t.gap_edges(),
+            AbstractTypeTraitNodeSlot::FunctionTypeFnForm(t) => t.gap_edges(),
             AbstractTypeTraitNodeSlot::TupleType(t) => t.gap_edges(),
             AbstractTypeTraitNodeSlot::BoundedType(t) => t.gap_edges(),
         }
@@ -9497,7 +9527,8 @@ impl ::sittir_core::prepare::Prepare for AbstractTypeTraitNodeSlot {
             AbstractTypeTraitNodeSlot::ScopedTypeIdentifier(t) => t.snapshot_edge(),
             AbstractTypeTraitNodeSlot::RemovedTraitBound(t) => t.snapshot_edge(),
             AbstractTypeTraitNodeSlot::GenericType(t) => t.snapshot_edge(),
-            AbstractTypeTraitNodeSlot::FunctionType(t) => t.snapshot_edge(),
+            AbstractTypeTraitNodeSlot::FunctionTypeTraitForm(t) => t.snapshot_edge(),
+            AbstractTypeTraitNodeSlot::FunctionTypeFnForm(t) => t.snapshot_edge(),
             AbstractTypeTraitNodeSlot::TupleType(t) => t.snapshot_edge(),
             AbstractTypeTraitNodeSlot::BoundedType(t) => t.snapshot_edge(),
         }
@@ -9508,7 +9539,8 @@ impl ::sittir_core::prepare::Prepare for AbstractTypeTraitNodeSlot {
             AbstractTypeTraitNodeSlot::ScopedTypeIdentifier(t) => t.source_coordinate(),
             AbstractTypeTraitNodeSlot::RemovedTraitBound(t) => t.source_coordinate(),
             AbstractTypeTraitNodeSlot::GenericType(t) => t.source_coordinate(),
-            AbstractTypeTraitNodeSlot::FunctionType(t) => t.source_coordinate(),
+            AbstractTypeTraitNodeSlot::FunctionTypeTraitForm(t) => t.source_coordinate(),
+            AbstractTypeTraitNodeSlot::FunctionTypeFnForm(t) => t.source_coordinate(),
             AbstractTypeTraitNodeSlot::TupleType(t) => t.source_coordinate(),
             AbstractTypeTraitNodeSlot::BoundedType(t) => t.source_coordinate(),
         }
@@ -9528,7 +9560,8 @@ impl ::sittir_core::view::KindOf for AbstractTypeTraitNodeSlot {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::RemovedTraitBound(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::BoundedType(inner) => inner.kind_in(kinds),
         }
@@ -9542,7 +9575,8 @@ impl ::sittir_core::render::Render for AbstractTypeTraitNodeSlot {
             AbstractTypeTraitNodeSlot::ScopedTypeIdentifier(inner) => inner.render(w),
             AbstractTypeTraitNodeSlot::RemovedTraitBound(inner) => inner.render(w),
             AbstractTypeTraitNodeSlot::GenericType(inner) => inner.render(w),
-            AbstractTypeTraitNodeSlot::FunctionType(inner) => inner.render(w),
+            AbstractTypeTraitNodeSlot::FunctionTypeTraitForm(inner) => inner.render(w),
+            AbstractTypeTraitNodeSlot::FunctionTypeFnForm(inner) => inner.render(w),
             AbstractTypeTraitNodeSlot::TupleType(inner) => inner.render(w),
             AbstractTypeTraitNodeSlot::BoundedType(inner) => inner.render(w),
         }
@@ -9557,7 +9591,8 @@ impl ::sittir_core::view::KindOf for AbstractTypeTraitNodeSlotRecord<'_> {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::RemovedTraitBound(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::BoundedType(inner) => inner.kind_in(kinds),
         }
@@ -9571,7 +9606,8 @@ impl ::sittir_core::render::Render for AbstractTypeTraitNodeSlotRecord<'_> {
             AbstractTypeTraitNodeSlotRecord::ScopedTypeIdentifier(inner) => inner.render(w),
             AbstractTypeTraitNodeSlotRecord::RemovedTraitBound(inner) => inner.render(w),
             AbstractTypeTraitNodeSlotRecord::GenericType(inner) => inner.render(w),
-            AbstractTypeTraitNodeSlotRecord::FunctionType(inner) => inner.render(w),
+            AbstractTypeTraitNodeSlotRecord::FunctionTypeTraitForm(inner) => inner.render(w),
+            AbstractTypeTraitNodeSlotRecord::FunctionTypeFnForm(inner) => inner.render(w),
             AbstractTypeTraitNodeSlotRecord::TupleType(inner) => inner.render(w),
             AbstractTypeTraitNodeSlotRecord::BoundedType(inner) => inner.render(w),
         }
@@ -9590,8 +9626,10 @@ pub enum DynamicTypeTraitNodeSlot {
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
     #[kind(kind::GENERIC_TYPE)]
     GenericType(GenericTypeNode),
-    #[kind(kind::FUNCTION_TYPE)]
-    FunctionType(FunctionTypeNode),
+    #[kind(kind::FUNCTION_TYPE_TRAIT_FORM)]
+    FunctionTypeTraitForm(FunctionTypeTraitFormNode),
+    #[kind(kind::FUNCTION_TYPE_FN_FORM)]
+    FunctionTypeFnForm(FunctionTypeFnFormNode),
     #[kind(kind::TUPLE_TYPE)]
     TupleType(TupleTypeNode),
 }
@@ -9603,7 +9641,8 @@ impl ::sittir_core::prepare::Prepare for DynamicTypeTraitNodeSlot {
             DynamicTypeTraitNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
             DynamicTypeTraitNodeSlot::ScopedTypeIdentifier(t) => t.prepare(ctx),
             DynamicTypeTraitNodeSlot::GenericType(t) => t.prepare(ctx),
-            DynamicTypeTraitNodeSlot::FunctionType(t) => t.prepare(ctx),
+            DynamicTypeTraitNodeSlot::FunctionTypeTraitForm(t) => t.prepare(ctx),
+            DynamicTypeTraitNodeSlot::FunctionTypeFnForm(t) => t.prepare(ctx),
             DynamicTypeTraitNodeSlot::TupleType(t) => t.prepare(ctx),
         }
     }
@@ -9613,7 +9652,8 @@ impl ::sittir_core::prepare::Prepare for DynamicTypeTraitNodeSlot {
             DynamicTypeTraitNodeSlot::TypeIdentifier(t) => t.gap_edges(),
             DynamicTypeTraitNodeSlot::ScopedTypeIdentifier(t) => t.gap_edges(),
             DynamicTypeTraitNodeSlot::GenericType(t) => t.gap_edges(),
-            DynamicTypeTraitNodeSlot::FunctionType(t) => t.gap_edges(),
+            DynamicTypeTraitNodeSlot::FunctionTypeTraitForm(t) => t.gap_edges(),
+            DynamicTypeTraitNodeSlot::FunctionTypeFnForm(t) => t.gap_edges(),
             DynamicTypeTraitNodeSlot::TupleType(t) => t.gap_edges(),
         }
     }
@@ -9623,7 +9663,8 @@ impl ::sittir_core::prepare::Prepare for DynamicTypeTraitNodeSlot {
             DynamicTypeTraitNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
             DynamicTypeTraitNodeSlot::ScopedTypeIdentifier(t) => t.snapshot_edge(),
             DynamicTypeTraitNodeSlot::GenericType(t) => t.snapshot_edge(),
-            DynamicTypeTraitNodeSlot::FunctionType(t) => t.snapshot_edge(),
+            DynamicTypeTraitNodeSlot::FunctionTypeTraitForm(t) => t.snapshot_edge(),
+            DynamicTypeTraitNodeSlot::FunctionTypeFnForm(t) => t.snapshot_edge(),
             DynamicTypeTraitNodeSlot::TupleType(t) => t.snapshot_edge(),
         }
     }
@@ -9633,7 +9674,8 @@ impl ::sittir_core::prepare::Prepare for DynamicTypeTraitNodeSlot {
             DynamicTypeTraitNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
             DynamicTypeTraitNodeSlot::ScopedTypeIdentifier(t) => t.source_coordinate(),
             DynamicTypeTraitNodeSlot::GenericType(t) => t.source_coordinate(),
-            DynamicTypeTraitNodeSlot::FunctionType(t) => t.source_coordinate(),
+            DynamicTypeTraitNodeSlot::FunctionTypeTraitForm(t) => t.source_coordinate(),
+            DynamicTypeTraitNodeSlot::FunctionTypeFnForm(t) => t.source_coordinate(),
             DynamicTypeTraitNodeSlot::TupleType(t) => t.source_coordinate(),
         }
     }
@@ -9652,7 +9694,8 @@ impl ::sittir_core::view::KindOf for DynamicTypeTraitNodeSlot {
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
         }
     }
@@ -9665,7 +9708,8 @@ impl ::sittir_core::render::Render for DynamicTypeTraitNodeSlot {
             DynamicTypeTraitNodeSlot::TypeIdentifier(inner) => inner.render(w),
             DynamicTypeTraitNodeSlot::ScopedTypeIdentifier(inner) => inner.render(w),
             DynamicTypeTraitNodeSlot::GenericType(inner) => inner.render(w),
-            DynamicTypeTraitNodeSlot::FunctionType(inner) => inner.render(w),
+            DynamicTypeTraitNodeSlot::FunctionTypeTraitForm(inner) => inner.render(w),
+            DynamicTypeTraitNodeSlot::FunctionTypeFnForm(inner) => inner.render(w),
             DynamicTypeTraitNodeSlot::TupleType(inner) => inner.render(w),
         }
     }
@@ -9679,7 +9723,8 @@ impl ::sittir_core::view::KindOf for DynamicTypeTraitNodeSlotRecord<'_> {
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
         }
     }
@@ -9692,7 +9737,8 @@ impl ::sittir_core::render::Render for DynamicTypeTraitNodeSlotRecord<'_> {
             DynamicTypeTraitNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
             DynamicTypeTraitNodeSlotRecord::ScopedTypeIdentifier(inner) => inner.render(w),
             DynamicTypeTraitNodeSlotRecord::GenericType(inner) => inner.render(w),
-            DynamicTypeTraitNodeSlotRecord::FunctionType(inner) => inner.render(w),
+            DynamicTypeTraitNodeSlotRecord::FunctionTypeTraitForm(inner) => inner.render(w),
+            DynamicTypeTraitNodeSlotRecord::FunctionTypeFnForm(inner) => inner.render(w),
             DynamicTypeTraitNodeSlotRecord::TupleType(inner) => inner.render(w),
         }
     }
@@ -17609,8 +17655,10 @@ pub enum AttributedParameterContentNodeSlot {
     TupleType(TupleTypeNode),
     #[kind(kind::ARRAY_TYPE)]
     ArrayType(ArrayTypeNode),
-    #[kind(kind::FUNCTION_TYPE)]
-    FunctionType(FunctionTypeNode),
+    #[kind(kind::FUNCTION_TYPE_TRAIT_FORM)]
+    FunctionTypeTraitForm(FunctionTypeTraitFormNode),
+    #[kind(kind::FUNCTION_TYPE_FN_FORM)]
+    FunctionTypeFnForm(FunctionTypeFnFormNode),
     #[kind(kind::_TYPE_IDENTIFIER, display)]
     TypeIdentifier(TypeIdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
@@ -17647,7 +17695,8 @@ impl ::sittir_core::prepare::Prepare for AttributedParameterContentNodeSlot {
             AttributedParameterContentNodeSlot::ScopedTypeIdentifier(t) => t.prepare(ctx),
             AttributedParameterContentNodeSlot::TupleType(t) => t.prepare(ctx),
             AttributedParameterContentNodeSlot::ArrayType(t) => t.prepare(ctx),
-            AttributedParameterContentNodeSlot::FunctionType(t) => t.prepare(ctx),
+            AttributedParameterContentNodeSlot::FunctionTypeTraitForm(t) => t.prepare(ctx),
+            AttributedParameterContentNodeSlot::FunctionTypeFnForm(t) => t.prepare(ctx),
             AttributedParameterContentNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
             AttributedParameterContentNodeSlot::MacroInvocation(t) => t.prepare(ctx),
             AttributedParameterContentNodeSlot::DynamicType(t) => t.prepare(ctx),
@@ -17672,7 +17721,8 @@ impl ::sittir_core::prepare::Prepare for AttributedParameterContentNodeSlot {
             AttributedParameterContentNodeSlot::ScopedTypeIdentifier(t) => t.gap_edges(),
             AttributedParameterContentNodeSlot::TupleType(t) => t.gap_edges(),
             AttributedParameterContentNodeSlot::ArrayType(t) => t.gap_edges(),
-            AttributedParameterContentNodeSlot::FunctionType(t) => t.gap_edges(),
+            AttributedParameterContentNodeSlot::FunctionTypeTraitForm(t) => t.gap_edges(),
+            AttributedParameterContentNodeSlot::FunctionTypeFnForm(t) => t.gap_edges(),
             AttributedParameterContentNodeSlot::TypeIdentifier(t) => t.gap_edges(),
             AttributedParameterContentNodeSlot::MacroInvocation(t) => t.gap_edges(),
             AttributedParameterContentNodeSlot::DynamicType(t) => t.gap_edges(),
@@ -17697,7 +17747,8 @@ impl ::sittir_core::prepare::Prepare for AttributedParameterContentNodeSlot {
             AttributedParameterContentNodeSlot::ScopedTypeIdentifier(t) => t.snapshot_edge(),
             AttributedParameterContentNodeSlot::TupleType(t) => t.snapshot_edge(),
             AttributedParameterContentNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            AttributedParameterContentNodeSlot::FunctionType(t) => t.snapshot_edge(),
+            AttributedParameterContentNodeSlot::FunctionTypeTraitForm(t) => t.snapshot_edge(),
+            AttributedParameterContentNodeSlot::FunctionTypeFnForm(t) => t.snapshot_edge(),
             AttributedParameterContentNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
             AttributedParameterContentNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
             AttributedParameterContentNodeSlot::DynamicType(t) => t.snapshot_edge(),
@@ -17722,7 +17773,8 @@ impl ::sittir_core::prepare::Prepare for AttributedParameterContentNodeSlot {
             AttributedParameterContentNodeSlot::ScopedTypeIdentifier(t) => t.source_coordinate(),
             AttributedParameterContentNodeSlot::TupleType(t) => t.source_coordinate(),
             AttributedParameterContentNodeSlot::ArrayType(t) => t.source_coordinate(),
-            AttributedParameterContentNodeSlot::FunctionType(t) => t.source_coordinate(),
+            AttributedParameterContentNodeSlot::FunctionTypeTraitForm(t) => t.source_coordinate(),
+            AttributedParameterContentNodeSlot::FunctionTypeFnForm(t) => t.source_coordinate(),
             AttributedParameterContentNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
             AttributedParameterContentNodeSlot::MacroInvocation(t) => t.source_coordinate(),
             AttributedParameterContentNodeSlot::DynamicType(t) => t.source_coordinate(),
@@ -17756,7 +17808,8 @@ impl ::sittir_core::view::KindOf for AttributedParameterContentNodeSlot {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroInvocation(inner) => inner.kind_in(kinds),
             Self::DynamicType(inner) => inner.kind_in(kinds),
@@ -17784,7 +17837,8 @@ impl ::sittir_core::render::Render for AttributedParameterContentNodeSlot {
             AttributedParameterContentNodeSlot::ScopedTypeIdentifier(inner) => inner.render(w),
             AttributedParameterContentNodeSlot::TupleType(inner) => inner.render(w),
             AttributedParameterContentNodeSlot::ArrayType(inner) => inner.render(w),
-            AttributedParameterContentNodeSlot::FunctionType(inner) => inner.render(w),
+            AttributedParameterContentNodeSlot::FunctionTypeTraitForm(inner) => inner.render(w),
+            AttributedParameterContentNodeSlot::FunctionTypeFnForm(inner) => inner.render(w),
             AttributedParameterContentNodeSlot::TypeIdentifier(inner) => inner.render(w),
             AttributedParameterContentNodeSlot::MacroInvocation(inner) => inner.render(w),
             AttributedParameterContentNodeSlot::DynamicType(inner) => inner.render(w),
@@ -17813,7 +17867,8 @@ impl ::sittir_core::view::KindOf for AttributedParameterContentNodeSlotRecord<'_
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroInvocation(inner) => inner.kind_in(kinds),
             Self::DynamicType(inner) => inner.kind_in(kinds),
@@ -17841,7 +17896,8 @@ impl ::sittir_core::render::Render for AttributedParameterContentNodeSlotRecord<
             AttributedParameterContentNodeSlotRecord::ScopedTypeIdentifier(inner) => inner.render(w),
             AttributedParameterContentNodeSlotRecord::TupleType(inner) => inner.render(w),
             AttributedParameterContentNodeSlotRecord::ArrayType(inner) => inner.render(w),
-            AttributedParameterContentNodeSlotRecord::FunctionType(inner) => inner.render(w),
+            AttributedParameterContentNodeSlotRecord::FunctionTypeTraitForm(inner) => inner.render(w),
+            AttributedParameterContentNodeSlotRecord::FunctionTypeFnForm(inner) => inner.render(w),
             AttributedParameterContentNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
             AttributedParameterContentNodeSlotRecord::MacroInvocation(inner) => inner.render(w),
             AttributedParameterContentNodeSlotRecord::DynamicType(inner) => inner.render(w),
@@ -17977,8 +18033,10 @@ pub enum TypeArgumentContentNodeSlot {
     TupleType(TupleTypeNode),
     #[kind(kind::ARRAY_TYPE)]
     ArrayType(ArrayTypeNode),
-    #[kind(kind::FUNCTION_TYPE)]
-    FunctionType(FunctionTypeNode),
+    #[kind(kind::FUNCTION_TYPE_TRAIT_FORM)]
+    FunctionTypeTraitForm(FunctionTypeTraitFormNode),
+    #[kind(kind::FUNCTION_TYPE_FN_FORM)]
+    FunctionTypeFnForm(FunctionTypeFnFormNode),
     #[kind(kind::_TYPE_IDENTIFIER, display)]
     TypeIdentifier(TypeIdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
@@ -18047,7 +18105,8 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentContentNodeSlot {
             TypeArgumentContentNodeSlot::ScopedTypeIdentifier(t) => t.prepare(ctx),
             TypeArgumentContentNodeSlot::TupleType(t) => t.prepare(ctx),
             TypeArgumentContentNodeSlot::ArrayType(t) => t.prepare(ctx),
-            TypeArgumentContentNodeSlot::FunctionType(t) => t.prepare(ctx),
+            TypeArgumentContentNodeSlot::FunctionTypeTraitForm(t) => t.prepare(ctx),
+            TypeArgumentContentNodeSlot::FunctionTypeFnForm(t) => t.prepare(ctx),
             TypeArgumentContentNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
             TypeArgumentContentNodeSlot::MacroInvocation(t) => t.prepare(ctx),
             TypeArgumentContentNodeSlot::DynamicType(t) => t.prepare(ctx),
@@ -18087,7 +18146,8 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentContentNodeSlot {
             TypeArgumentContentNodeSlot::ScopedTypeIdentifier(t) => t.gap_edges(),
             TypeArgumentContentNodeSlot::TupleType(t) => t.gap_edges(),
             TypeArgumentContentNodeSlot::ArrayType(t) => t.gap_edges(),
-            TypeArgumentContentNodeSlot::FunctionType(t) => t.gap_edges(),
+            TypeArgumentContentNodeSlot::FunctionTypeTraitForm(t) => t.gap_edges(),
+            TypeArgumentContentNodeSlot::FunctionTypeFnForm(t) => t.gap_edges(),
             TypeArgumentContentNodeSlot::TypeIdentifier(t) => t.gap_edges(),
             TypeArgumentContentNodeSlot::MacroInvocation(t) => t.gap_edges(),
             TypeArgumentContentNodeSlot::DynamicType(t) => t.gap_edges(),
@@ -18127,7 +18187,8 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentContentNodeSlot {
             TypeArgumentContentNodeSlot::ScopedTypeIdentifier(t) => t.snapshot_edge(),
             TypeArgumentContentNodeSlot::TupleType(t) => t.snapshot_edge(),
             TypeArgumentContentNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            TypeArgumentContentNodeSlot::FunctionType(t) => t.snapshot_edge(),
+            TypeArgumentContentNodeSlot::FunctionTypeTraitForm(t) => t.snapshot_edge(),
+            TypeArgumentContentNodeSlot::FunctionTypeFnForm(t) => t.snapshot_edge(),
             TypeArgumentContentNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
             TypeArgumentContentNodeSlot::MacroInvocation(t) => t.snapshot_edge(),
             TypeArgumentContentNodeSlot::DynamicType(t) => t.snapshot_edge(),
@@ -18167,7 +18228,8 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentContentNodeSlot {
             TypeArgumentContentNodeSlot::ScopedTypeIdentifier(t) => t.source_coordinate(),
             TypeArgumentContentNodeSlot::TupleType(t) => t.source_coordinate(),
             TypeArgumentContentNodeSlot::ArrayType(t) => t.source_coordinate(),
-            TypeArgumentContentNodeSlot::FunctionType(t) => t.source_coordinate(),
+            TypeArgumentContentNodeSlot::FunctionTypeTraitForm(t) => t.source_coordinate(),
+            TypeArgumentContentNodeSlot::FunctionTypeFnForm(t) => t.source_coordinate(),
             TypeArgumentContentNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
             TypeArgumentContentNodeSlot::MacroInvocation(t) => t.source_coordinate(),
             TypeArgumentContentNodeSlot::DynamicType(t) => t.source_coordinate(),
@@ -18216,7 +18278,8 @@ impl ::sittir_core::view::KindOf for TypeArgumentContentNodeSlot {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroInvocation(inner) => inner.kind_in(kinds),
             Self::DynamicType(inner) => inner.kind_in(kinds),
@@ -18259,7 +18322,8 @@ impl ::sittir_core::render::Render for TypeArgumentContentNodeSlot {
             TypeArgumentContentNodeSlot::ScopedTypeIdentifier(inner) => inner.render(w),
             TypeArgumentContentNodeSlot::TupleType(inner) => inner.render(w),
             TypeArgumentContentNodeSlot::ArrayType(inner) => inner.render(w),
-            TypeArgumentContentNodeSlot::FunctionType(inner) => inner.render(w),
+            TypeArgumentContentNodeSlot::FunctionTypeTraitForm(inner) => inner.render(w),
+            TypeArgumentContentNodeSlot::FunctionTypeFnForm(inner) => inner.render(w),
             TypeArgumentContentNodeSlot::TypeIdentifier(inner) => inner.render(w),
             TypeArgumentContentNodeSlot::MacroInvocation(inner) => inner.render(w),
             TypeArgumentContentNodeSlot::DynamicType(inner) => inner.render(w),
@@ -18303,7 +18367,8 @@ impl ::sittir_core::view::KindOf for TypeArgumentContentNodeSlotRecord<'_> {
             Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeTraitForm(inner) => inner.kind_in(kinds),
+            Self::FunctionTypeFnForm(inner) => inner.kind_in(kinds),
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroInvocation(inner) => inner.kind_in(kinds),
             Self::DynamicType(inner) => inner.kind_in(kinds),
@@ -18346,7 +18411,8 @@ impl ::sittir_core::render::Render for TypeArgumentContentNodeSlotRecord<'_> {
             TypeArgumentContentNodeSlotRecord::ScopedTypeIdentifier(inner) => inner.render(w),
             TypeArgumentContentNodeSlotRecord::TupleType(inner) => inner.render(w),
             TypeArgumentContentNodeSlotRecord::ArrayType(inner) => inner.render(w),
-            TypeArgumentContentNodeSlotRecord::FunctionType(inner) => inner.render(w),
+            TypeArgumentContentNodeSlotRecord::FunctionTypeTraitForm(inner) => inner.render(w),
+            TypeArgumentContentNodeSlotRecord::FunctionTypeFnForm(inner) => inner.render(w),
             TypeArgumentContentNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
             TypeArgumentContentNodeSlotRecord::MacroInvocation(inner) => inner.render(w),
             TypeArgumentContentNodeSlotRecord::DynamicType(inner) => inner.render(w),
@@ -23089,93 +23155,6 @@ fn prepare_for_lifetimes<N: ForLifetimesPrepare + ?Sized>(node: &mut N, overlay:
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(241), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.lifetimes, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FUNCTION_TYPE, layout = [kind::DASH_GT], words = 15, built_words = 6, order = [for_lifetimes, content, parameters, return_type], edges = ([slot(for_lifetimes), slot(content)], [slot(return_type), slot(parameters)]), fields = FunctionTypeFields, prepare = FunctionTypePrepare, view = FunctionTypeNodeRecord, prepare_fn = prepare_function_type)]
-pub struct FunctionTypeNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_for_lifetimes")]
-    #[slot(field = field::FOR_LIFETIMES, word = 2, width = 3, forms = 1, built = 2)]
-    pub for_lifetimes: Option<::sittir_core::SlotValue<ForLifetimesNode>>,
-    #[wire(key = "_content")]
-    #[slot(word = 5, width = 3, forms = 1, built = 3)]
-    pub content: ::sittir_core::SlotValue<Box<FunctionTypeContentNodeSlot>>,
-    #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 8, width = 3, forms = 1, built = 4)]
-    pub parameters: ::sittir_core::SlotValue<Box<ParametersNode>>,
-    #[wire(key = "_return_type")]
-    #[slot(field = field::RETURN_TYPE, word = 11, width = 4, forms = 3, built = 5)]
-    pub return_type: Option<::sittir_core::SlotValue<Box<TypeNode>>>,
-}
-
-impl ::sittir_core::view::KindOf for FunctionTypeNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(242)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for FunctionTypeNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(242) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for FunctionTypeNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(242)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_function_type(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for FunctionTypeNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(242)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for FunctionTypeNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(FunctionTypeFields::layout(self), Some(::sittir_core::types::KindId(242)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_function_type(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for FunctionTypeNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_function_type(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_function_type<N: FunctionTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(242), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.for_lifetimes, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.return_type, overlay, ctx)?;
     Ok(())
 }
 
@@ -34033,16 +34012,25 @@ fn prepare_visibility_modifier_pub<N: VisibilityModifierPubPrepare + ?Sized>(nod
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FUNCTION_TYPE_TRAIT_FORM, words = 5, built_words = 3, order = [trait_], edges = ([slot(trait_)], [slot(trait_)]), fields = FunctionTypeTraitFormFields, prepare = FunctionTypeTraitFormPrepare, view = FunctionTypeTraitFormNodeRecord, prepare_fn = prepare_function_type_trait_form)]
+#[node(kind = kind::FUNCTION_TYPE_TRAIT_FORM, layout = [kind::DASH_GT], words = 15, built_words = 6, order = [for_lifetimes, trait_, parameters, return_type], edges = ([slot(for_lifetimes), slot(trait_)], [slot(return_type), slot(parameters)]), fields = FunctionTypeTraitFormFields, prepare = FunctionTypeTraitFormPrepare, view = FunctionTypeTraitFormNodeRecord, prepare_fn = prepare_function_type_trait_form)]
 pub struct FunctionTypeTraitFormNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
+    #[wire(key = "_for_lifetimes")]
+    #[slot(field = field::FOR_LIFETIMES, word = 2, width = 3, forms = 1, built = 2)]
+    pub for_lifetimes: Option<::sittir_core::SlotValue<ForLifetimesNode>>,
     #[wire(key = "_trait")]
-    #[slot(field = field::TRAIT, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TRAIT, word = 5, width = 3, forms = 1, built = 3)]
     pub trait_: ::sittir_core::SlotValue<Box<StructPatternTypeNodeSlot>>,
+    #[wire(key = "_parameters")]
+    #[slot(field = field::PARAMETERS, word = 8, width = 3, forms = 1, built = 4)]
+    pub parameters: ::sittir_core::SlotValue<Box<ParametersNode>>,
+    #[wire(key = "_return_type")]
+    #[slot(field = field::RETURN_TYPE, word = 11, width = 4, forms = 3, built = 5)]
+    pub return_type: Option<::sittir_core::SlotValue<Box<TypeNode>>>,
 }
 
 impl ::sittir_core::view::KindOf for FunctionTypeTraitFormNode {
@@ -34102,21 +34090,34 @@ impl ::sittir_core::prepare::Prepare for FunctionTypeTraitFormNode {
 fn prepare_function_type_trait_form<N: FunctionTypeTraitFormPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
+    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(383), (None, None), ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.for_lifetimes, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.trait_, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.return_type, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FUNCTION_TYPE_FN_FORM, layout = [kind::FN_KEYWORD], words = 5, built_words = 3, order = [function_modifiers], edges = ([slot(function_modifiers), token(kind::FN_KEYWORD)], [token(kind::FN_KEYWORD)]), fields = FunctionTypeFnFormFields, prepare = FunctionTypeFnFormPrepare, view = FunctionTypeFnFormNodeRecord, prepare_fn = prepare_function_type_fn_form)]
+#[node(kind = kind::FUNCTION_TYPE_FN_FORM, layout = [kind::FN_KEYWORD, kind::DASH_GT], words = 15, built_words = 6, order = [for_lifetimes, function_modifiers, parameters, return_type], edges = ([slot(for_lifetimes), slot(function_modifiers), token(kind::FN_KEYWORD)], [slot(return_type), slot(parameters)]), fields = FunctionTypeFnFormFields, prepare = FunctionTypeFnFormPrepare, view = FunctionTypeFnFormNodeRecord, prepare_fn = prepare_function_type_fn_form)]
 pub struct FunctionTypeFnFormNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
+    #[wire(key = "_for_lifetimes")]
+    #[slot(field = field::FOR_LIFETIMES, word = 2, width = 3, forms = 1, built = 2)]
+    pub for_lifetimes: Option<::sittir_core::SlotValue<ForLifetimesNode>>,
     #[wire(key = "_function_modifiers")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 5, width = 3, forms = 1, built = 3)]
     pub function_modifiers: Option<::sittir_core::SlotValue<FunctionModifiersNode>>,
+    #[wire(key = "_parameters")]
+    #[slot(field = field::PARAMETERS, word = 8, width = 3, forms = 1, built = 4)]
+    pub parameters: ::sittir_core::SlotValue<Box<ParametersNode>>,
+    #[wire(key = "_return_type")]
+    #[slot(field = field::RETURN_TYPE, word = 11, width = 4, forms = 3, built = 5)]
+    pub return_type: Option<::sittir_core::SlotValue<Box<TypeNode>>>,
 }
 
 impl ::sittir_core::view::KindOf for FunctionTypeFnFormNode {
@@ -34177,7 +34178,10 @@ fn prepare_function_type_fn_form<N: FunctionTypeFnFormPrepare + ?Sized>(node: &m
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(384), (None, None), ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.for_lifetimes, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.function_modifiers, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.return_type, overlay, ctx)?;
     Ok(())
 }
 
@@ -44400,15 +44404,6 @@ impl ::sittir_core::prepare::SeatTarget for ArrayTypeNode {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for FunctionTypeNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(242)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
 impl ::sittir_core::prepare::SeatTarget for TupleTypeNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(243)) {
@@ -45086,6 +45081,24 @@ impl ::sittir_core::prepare::SeatTarget for VisibilityModifierPubScopeNode {
     }
 }
 
+impl ::sittir_core::prepare::SeatTarget for FunctionTypeTraitFormNode {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(383)) {
+            return Some((self.layout.edges_mut(), site));
+        }
+        None
+    }
+}
+
+impl ::sittir_core::prepare::SeatTarget for FunctionTypeFnFormNode {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(384)) {
+            return Some((self.layout.edges_mut(), site));
+        }
+        None
+    }
+}
+
 impl ::sittir_core::prepare::SeatTarget for ModItemExternalNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(385)) {
@@ -45628,6 +45641,15 @@ impl ::sittir_core::prepare::SeatTarget for TypeNode {
     }
 }
 
+impl ::sittir_core::prepare::SeatTarget for FunctionTypeNode {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        match self {
+            Self::FunctionTypeTraitForm(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeFnForm(t) => t.seat_target(table, ctx),
+        }
+    }
+}
+
 impl ::sittir_core::prepare::SeatTarget for PointerTypeNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
@@ -45970,7 +45992,8 @@ impl ::sittir_core::prepare::SeatTarget for TraitBoundsBoundsNodeSlot {
             Self::TupleType(t) => t.seat_target(table, ctx),
             Self::UnitType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(244)).map(|site| (edges, site)),
             Self::ArrayType(t) => t.seat_target(table, ctx),
-            Self::FunctionType(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeTraitForm(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeFnForm(t) => t.seat_target(table, ctx),
             Self::MacroInvocation(t) => t.seat_target(table, ctx),
             Self::NeverType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(254)).map(|site| (edges, site)),
             Self::DynamicType(t) => t.seat_target(table, ctx),
@@ -46022,7 +46045,8 @@ impl ::sittir_core::prepare::SeatTarget for BracketedTypeTypeNodeSlot {
             Self::TupleType(t) => t.seat_target(table, ctx),
             Self::UnitType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(244)).map(|site| (edges, site)),
             Self::ArrayType(t) => t.seat_target(table, ctx),
-            Self::FunctionType(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeTraitForm(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeFnForm(t) => t.seat_target(table, ctx),
             Self::MacroInvocation(t) => t.seat_target(table, ctx),
             Self::NeverType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(254)).map(|site| (edges, site)),
             Self::DynamicType(t) => t.seat_target(table, ctx),
@@ -46074,7 +46098,8 @@ impl ::sittir_core::prepare::SeatTarget for BoundedTypeLeftNodeSlot {
             Self::TupleType(t) => t.seat_target(table, ctx),
             Self::UnitType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(244)).map(|site| (edges, site)),
             Self::ArrayType(t) => t.seat_target(table, ctx),
-            Self::FunctionType(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeTraitForm(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeFnForm(t) => t.seat_target(table, ctx),
             Self::MacroInvocation(t) => t.seat_target(table, ctx),
             Self::NeverType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(254)).map(|site| (edges, site)),
             Self::DynamicType(t) => t.seat_target(table, ctx),
@@ -46091,7 +46116,8 @@ impl ::sittir_core::prepare::SeatTarget for AbstractTypeTraitNodeSlot {
             Self::ScopedTypeIdentifier(t) => t.seat_target(table, ctx),
             Self::RemovedTraitBound(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
-            Self::FunctionType(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeTraitForm(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeFnForm(t) => t.seat_target(table, ctx),
             Self::TupleType(t) => t.seat_target(table, ctx),
             Self::BoundedType(t) => t.seat_target(table, ctx),
             Self::TypeIdentifier { .. } => None,
@@ -46105,7 +46131,8 @@ impl ::sittir_core::prepare::SeatTarget for DynamicTypeTraitNodeSlot {
             Self::HigherRankedTraitBound(t) => t.seat_target(table, ctx),
             Self::ScopedTypeIdentifier(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
-            Self::FunctionType(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeTraitForm(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeFnForm(t) => t.seat_target(table, ctx),
             Self::TupleType(t) => t.seat_target(table, ctx),
             Self::TypeIdentifier { .. } => None,
         }
@@ -46682,7 +46709,8 @@ impl ::sittir_core::prepare::SeatTarget for AttributedParameterContentNodeSlot {
             Self::TupleType(t) => t.seat_target(table, ctx),
             Self::UnitType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(244)).map(|site| (edges, site)),
             Self::ArrayType(t) => t.seat_target(table, ctx),
-            Self::FunctionType(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeTraitForm(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeFnForm(t) => t.seat_target(table, ctx),
             Self::MacroInvocation(t) => t.seat_target(table, ctx),
             Self::NeverType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(254)).map(|site| (edges, site)),
             Self::DynamicType(t) => t.seat_target(table, ctx),
@@ -46705,7 +46733,8 @@ impl ::sittir_core::prepare::SeatTarget for TypeArgumentContentNodeSlot {
             Self::TupleType(t) => t.seat_target(table, ctx),
             Self::UnitType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(244)).map(|site| (edges, site)),
             Self::ArrayType(t) => t.seat_target(table, ctx),
-            Self::FunctionType(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeTraitForm(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeFnForm(t) => t.seat_target(table, ctx),
             Self::MacroInvocation(t) => t.seat_target(table, ctx),
             Self::NeverType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(254)).map(|site| (edges, site)),
             Self::DynamicType(t) => t.seat_target(table, ctx),
@@ -46765,7 +46794,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::ExternModifier(t) => t.seat_target(table, ctx),
             Self::Lifetime(t) => t.seat_target(table, ctx),
             Self::ArrayType(t) => t.seat_target(table, ctx),
-            Self::FunctionType(t) => t.seat_target(table, ctx),
             Self::TupleType(t) => t.seat_target(table, ctx),
             Self::UnitType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(244)).map(|site| (edges, site)),
             Self::GenericFunction(t) => t.seat_target(table, ctx),
@@ -46840,6 +46868,8 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::ImplItemSemi(t) => t.seat_target(table, ctx),
             Self::VisibilityModifierPubScopeInPath(t) => t.seat_target(table, ctx),
             Self::VisibilityModifierPubScope(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeTraitForm(t) => t.seat_target(table, ctx),
+            Self::FunctionTypeFnForm(t) => t.seat_target(table, ctx),
             Self::ModItemExternal(t) => t.seat_target(table, ctx),
             Self::ModItemInline(t) => t.seat_target(table, ctx),
             Self::OrPatternBinary(t) => t.seat_target(table, ctx),
@@ -46884,7 +46914,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::WildcardPattern(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(435)).map(|site| (edges, site)),
             Self::ArrayExpressionSemi(t) => t.seat_target(table, ctx),
             Self::ArrayExpressionList(t) => t.seat_target(table, ctx),
-            Self::SourceFile { .. } | Self::TokenRepetitionPatternText { .. } | Self::FragmentSpecifier { .. } | Self::Attribute { .. } | Self::DeclarationList { .. } | Self::EnumVariantList { .. } | Self::EnumVariant { .. } | Self::FieldDeclarationList { .. } | Self::FieldDeclaration { .. } | Self::OrderedFieldDeclarationList { .. } | Self::FunctionModifiers { .. } | Self::WhereClause { .. } | Self::TraitBounds { .. } | Self::TypeParameters { .. } | Self::ConstParameter { .. } | Self::TypeParameter { .. } | Self::LifetimeParameter { .. } | Self::Parameters { .. } | Self::SelfParameter { .. } | Self::VariadicParameter { .. } | Self::VisibilityModifier { .. } | Self::BracketedType { .. } | Self::QualifiedType { .. } | Self::ForLifetimes { .. } | Self::GenericTypeWithTurbofish { .. } | Self::UseBounds { .. } | Self::TypeArguments { .. } | Self::TypeBinding { .. } | Self::ScopedTypeIdentifierInExpressionPosition { .. } | Self::Arguments { .. } | Self::FieldInitializerList { .. } | Self::LetChain { .. } | Self::ElseClause { .. } | Self::MatchBlock { .. } | Self::MatchPattern { .. } | Self::ClosureParameters { .. } | Self::Label { .. } | Self::StringOpen { .. } | Self::BooleanLiteral { .. } | Self::LineComment { .. } | Self::BlockComment { .. } | Self::Identifier { .. } | Self::Shebang { .. } | Self::Metavariable { .. } | Self::PrimitiveType { .. } | Self::MacroRules { .. } | Self::EnumVariantListElements { .. } | Self::FieldDeclarationListElements { .. } | Self::OrderedFieldDeclarationListElements { .. } | Self::WherePredicates { .. } | Self::TypeParametersElements { .. } | Self::UseClauses { .. } | Self::ParametersElements { .. } | Self::Lifetimes { .. } | Self::Types { .. } | Self::UseBoundsElements { .. } | Self::TypeArgumentsElements { .. } | Self::ArgumentsElements { .. } | Self::FieldInitializerListElements { .. } | Self::TuplePatternElements { .. } | Self::Patterns { .. } | Self::StructPatternElements { .. } | Self::UseWildcardGroup { .. } | Self::TokenTreePunctuation { .. } | Self::TokenKeywords { .. } | Self::ArrayExpressionListElements { .. } | Self::TupleExpressionElements { .. } | Self::IntegerLiteralDecimal { .. } | Self::IntegerLiteralHex { .. } | Self::IntegerLiteralBinary { .. } | Self::IntegerLiteralOctal { .. } | Self::CharLiteralPlain { .. } | Self::CharLiteralEmpty { .. } | Self::CharLiteralEscapedSimple { .. } | Self::CharLiteralEscapedUnicodeFixed { .. } | Self::CharLiteralEscapedUnicodeBraced { .. } | Self::CharLiteralEscapedHex { .. } | Self::EscapeSequenceSimple { .. } | Self::EscapeSequenceUnicodeFixed { .. } | Self::EscapeSequenceUnicodeBraced { .. } | Self::EscapeSequenceHex { .. } | Self::ImplItemPositiveClause { .. } | Self::ImplItemNegativeClause { .. } | Self::VisibilityModifierPub { .. } | Self::FunctionTypeTraitForm { .. } | Self::FunctionTypeFnForm { .. } | Self::RangeExpressionUnbounded { .. } | Self::LineCommentExtraSlashes { .. } | Self::LineCommentDocOuter { .. } | Self::LineCommentDocInner { .. } | Self::LineCommentRegular { .. } | Self::BlockCommentDocOuter { .. } | Self::BlockCommentDocInner { .. } | Self::BlockCommentRegular { .. } | Self::MatchBlockArms { .. } | Self::FloatLiteral { .. } | Self::StringContent { .. } | Self::RawStringLiteralContent { .. } | Self::RawStringLiteralStart { .. } | Self::RawStringLiteralEnd { .. } | Self::DocComment { .. } | Self::BlockCommentContent { .. } | Self::TraitInterfaceDeclarationBody { .. } | Self::ExtensionDeclarationBody { .. } | Self::ReceiverParameterDeclaration { .. } | Self::AttributedParameterReceiver { .. } | Self::ParametersElementsReceiver { .. } | Self::ParametersElementsReceiverGroup { .. } | Self::ErrorSentinel { .. } | Self::TypeIdentifier { .. } | Self::FieldIdentifier { .. } | Self::ClosureParameter { .. } | Self::ShorthandFieldIdentifier { .. } | Self::MethodDeclaration { .. } | Self::SignatureMethodDeclaration { .. } | Self::MutableSpecifier { .. } | Self::InnerLineDocCommentMarker { .. } | Self::OuterLineDocCommentMarker { .. } | Self::_RangeExpressionUnbounded { .. } | Self::ImplItemUnsafeMarker { .. } | Self::OuterDocCommentMarker { .. } | Self::InnerDocCommentMarker { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::SelfModule { .. } | Self::CrateVisibilityModifier { .. } | Self::Semi { .. } | Self::EqGt { .. } | Self::Colon { .. } | Self::Dollar { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::Plus { .. } | Self::Star { .. } | Self::Qmark { .. } | Self::BlockKeyword { .. } | Self::ExprKeyword { .. } | Self::Expr2021Keyword { .. } | Self::IdentKeyword { .. } | Self::ItemKeyword { .. } | Self::LifetimeKeyword { .. } | Self::LiteralKeyword { .. } | Self::MetaKeyword { .. } | Self::PatKeyword { .. } | Self::PatParamKeyword { .. } | Self::PathKeyword { .. } | Self::StmtKeyword { .. } | Self::TtKeyword { .. } | Self::TyKeyword { .. } | Self::VisKeyword { .. } | Self::Pound { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Bang { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::UnionKeyword { .. } | Self::EnumKeyword { .. } | Self::Eq { .. } | Self::ExternKeyword { .. } | Self::AsKeyword { .. } | Self::ConstKeyword { .. } | Self::StaticKeyword { .. } | Self::RefKeyword { .. } | Self::TypeKeyword { .. } | Self::FnKeyword { .. } | Self::DashGt { .. } | Self::AsyncKeyword { .. } | Self::DefaultKeyword { .. } | Self::UnsafeKeyword { .. } | Self::WhereKeyword { .. } | Self::TraitKeyword { .. } | Self::ForKeyword { .. } | Self::Lt { .. } | Self::Gt { .. } | Self::LetKeyword { .. } | Self::ElseKeyword { .. } | Self::UseKeyword { .. } | Self::ColonColon { .. } | Self::Amp { .. } | Self::DotDotDot { .. } | Self::Squote { .. } | Self::ImplKeyword { .. } | Self::DynKeyword { .. } | Self::Dash { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Pipe { .. } | Self::Caret { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::LtEq { .. } | Self::GtEq { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::Slash { .. } | Self::Percent { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::PercentEq { .. } | Self::AmpEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::ReturnKeyword { .. } | Self::YieldKeyword { .. } | Self::DotDot { .. } | Self::IfKeyword { .. } | Self::MatchKeyword { .. } | Self::Comma { .. } | Self::WhileKeyword { .. } | Self::LoopKeyword { .. } | Self::InKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::Dot { .. } | Self::AwaitKeyword { .. } | Self::MoveKeyword { .. } | Self::GenKeyword { .. } | Self::TryKeyword { .. } | Self::At { .. } | Self::StringClose { .. } | Self::TrueKeyword { .. } | Self::FalseKeyword { .. } | Self::SlashSlash { .. } | Self::SlashStar { .. } | Self::StarSlash { .. } | Self::U8Keyword { .. } | Self::I8Keyword { .. } | Self::U16Keyword { .. } | Self::I16Keyword { .. } | Self::U32Keyword { .. } | Self::I32Keyword { .. } | Self::U64Keyword { .. } | Self::I64Keyword { .. } | Self::U128Keyword { .. } | Self::I128Keyword { .. } | Self::IsizeKeyword { .. } | Self::UsizeKeyword { .. } | Self::F32Keyword { .. } | Self::F64Keyword { .. } | Self::BoolKeyword { .. } | Self::StrKeyword { .. } | Self::CharKeyword { .. } | Self::Underscore { .. } | Self::DotDotEq { .. } | Self::ModKeyword { .. } | Self::PubKeyword { .. } | Self::StructKeyword { .. } | Self::RawKeyword { .. } | Self::MacroRulesBang { .. } | Self::Verbatim { .. } => None,
+            Self::SourceFile { .. } | Self::TokenRepetitionPatternText { .. } | Self::FragmentSpecifier { .. } | Self::Attribute { .. } | Self::DeclarationList { .. } | Self::EnumVariantList { .. } | Self::EnumVariant { .. } | Self::FieldDeclarationList { .. } | Self::FieldDeclaration { .. } | Self::OrderedFieldDeclarationList { .. } | Self::FunctionModifiers { .. } | Self::WhereClause { .. } | Self::TraitBounds { .. } | Self::TypeParameters { .. } | Self::ConstParameter { .. } | Self::TypeParameter { .. } | Self::LifetimeParameter { .. } | Self::Parameters { .. } | Self::SelfParameter { .. } | Self::VariadicParameter { .. } | Self::VisibilityModifier { .. } | Self::BracketedType { .. } | Self::QualifiedType { .. } | Self::ForLifetimes { .. } | Self::GenericTypeWithTurbofish { .. } | Self::UseBounds { .. } | Self::TypeArguments { .. } | Self::TypeBinding { .. } | Self::ScopedTypeIdentifierInExpressionPosition { .. } | Self::Arguments { .. } | Self::FieldInitializerList { .. } | Self::LetChain { .. } | Self::ElseClause { .. } | Self::MatchBlock { .. } | Self::MatchPattern { .. } | Self::ClosureParameters { .. } | Self::Label { .. } | Self::StringOpen { .. } | Self::BooleanLiteral { .. } | Self::LineComment { .. } | Self::BlockComment { .. } | Self::Identifier { .. } | Self::Shebang { .. } | Self::Metavariable { .. } | Self::PrimitiveType { .. } | Self::MacroRules { .. } | Self::EnumVariantListElements { .. } | Self::FieldDeclarationListElements { .. } | Self::OrderedFieldDeclarationListElements { .. } | Self::WherePredicates { .. } | Self::TypeParametersElements { .. } | Self::UseClauses { .. } | Self::ParametersElements { .. } | Self::Lifetimes { .. } | Self::Types { .. } | Self::UseBoundsElements { .. } | Self::TypeArgumentsElements { .. } | Self::ArgumentsElements { .. } | Self::FieldInitializerListElements { .. } | Self::TuplePatternElements { .. } | Self::Patterns { .. } | Self::StructPatternElements { .. } | Self::UseWildcardGroup { .. } | Self::TokenTreePunctuation { .. } | Self::TokenKeywords { .. } | Self::ArrayExpressionListElements { .. } | Self::TupleExpressionElements { .. } | Self::IntegerLiteralDecimal { .. } | Self::IntegerLiteralHex { .. } | Self::IntegerLiteralBinary { .. } | Self::IntegerLiteralOctal { .. } | Self::CharLiteralPlain { .. } | Self::CharLiteralEmpty { .. } | Self::CharLiteralEscapedSimple { .. } | Self::CharLiteralEscapedUnicodeFixed { .. } | Self::CharLiteralEscapedUnicodeBraced { .. } | Self::CharLiteralEscapedHex { .. } | Self::EscapeSequenceSimple { .. } | Self::EscapeSequenceUnicodeFixed { .. } | Self::EscapeSequenceUnicodeBraced { .. } | Self::EscapeSequenceHex { .. } | Self::ImplItemPositiveClause { .. } | Self::ImplItemNegativeClause { .. } | Self::VisibilityModifierPub { .. } | Self::RangeExpressionUnbounded { .. } | Self::LineCommentExtraSlashes { .. } | Self::LineCommentDocOuter { .. } | Self::LineCommentDocInner { .. } | Self::LineCommentRegular { .. } | Self::BlockCommentDocOuter { .. } | Self::BlockCommentDocInner { .. } | Self::BlockCommentRegular { .. } | Self::MatchBlockArms { .. } | Self::FloatLiteral { .. } | Self::StringContent { .. } | Self::RawStringLiteralContent { .. } | Self::RawStringLiteralStart { .. } | Self::RawStringLiteralEnd { .. } | Self::DocComment { .. } | Self::BlockCommentContent { .. } | Self::TraitInterfaceDeclarationBody { .. } | Self::ExtensionDeclarationBody { .. } | Self::ReceiverParameterDeclaration { .. } | Self::AttributedParameterReceiver { .. } | Self::ParametersElementsReceiver { .. } | Self::ParametersElementsReceiverGroup { .. } | Self::ErrorSentinel { .. } | Self::TypeIdentifier { .. } | Self::FieldIdentifier { .. } | Self::ClosureParameter { .. } | Self::ShorthandFieldIdentifier { .. } | Self::MethodDeclaration { .. } | Self::SignatureMethodDeclaration { .. } | Self::MutableSpecifier { .. } | Self::InnerLineDocCommentMarker { .. } | Self::OuterLineDocCommentMarker { .. } | Self::_RangeExpressionUnbounded { .. } | Self::ImplItemUnsafeMarker { .. } | Self::OuterDocCommentMarker { .. } | Self::InnerDocCommentMarker { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::SelfModule { .. } | Self::CrateVisibilityModifier { .. } | Self::Semi { .. } | Self::EqGt { .. } | Self::Colon { .. } | Self::Dollar { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::Plus { .. } | Self::Star { .. } | Self::Qmark { .. } | Self::BlockKeyword { .. } | Self::ExprKeyword { .. } | Self::Expr2021Keyword { .. } | Self::IdentKeyword { .. } | Self::ItemKeyword { .. } | Self::LifetimeKeyword { .. } | Self::LiteralKeyword { .. } | Self::MetaKeyword { .. } | Self::PatKeyword { .. } | Self::PatParamKeyword { .. } | Self::PathKeyword { .. } | Self::StmtKeyword { .. } | Self::TtKeyword { .. } | Self::TyKeyword { .. } | Self::VisKeyword { .. } | Self::Pound { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Bang { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::UnionKeyword { .. } | Self::EnumKeyword { .. } | Self::Eq { .. } | Self::ExternKeyword { .. } | Self::AsKeyword { .. } | Self::ConstKeyword { .. } | Self::StaticKeyword { .. } | Self::RefKeyword { .. } | Self::TypeKeyword { .. } | Self::FnKeyword { .. } | Self::DashGt { .. } | Self::AsyncKeyword { .. } | Self::DefaultKeyword { .. } | Self::UnsafeKeyword { .. } | Self::WhereKeyword { .. } | Self::TraitKeyword { .. } | Self::ForKeyword { .. } | Self::Lt { .. } | Self::Gt { .. } | Self::LetKeyword { .. } | Self::ElseKeyword { .. } | Self::UseKeyword { .. } | Self::ColonColon { .. } | Self::Amp { .. } | Self::DotDotDot { .. } | Self::Squote { .. } | Self::ImplKeyword { .. } | Self::DynKeyword { .. } | Self::Dash { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Pipe { .. } | Self::Caret { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::LtEq { .. } | Self::GtEq { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::Slash { .. } | Self::Percent { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::PercentEq { .. } | Self::AmpEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::ReturnKeyword { .. } | Self::YieldKeyword { .. } | Self::DotDot { .. } | Self::IfKeyword { .. } | Self::MatchKeyword { .. } | Self::Comma { .. } | Self::WhileKeyword { .. } | Self::LoopKeyword { .. } | Self::InKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::Dot { .. } | Self::AwaitKeyword { .. } | Self::MoveKeyword { .. } | Self::GenKeyword { .. } | Self::TryKeyword { .. } | Self::At { .. } | Self::StringClose { .. } | Self::TrueKeyword { .. } | Self::FalseKeyword { .. } | Self::SlashSlash { .. } | Self::SlashStar { .. } | Self::StarSlash { .. } | Self::U8Keyword { .. } | Self::I8Keyword { .. } | Self::U16Keyword { .. } | Self::I16Keyword { .. } | Self::U32Keyword { .. } | Self::I32Keyword { .. } | Self::U64Keyword { .. } | Self::I64Keyword { .. } | Self::U128Keyword { .. } | Self::I128Keyword { .. } | Self::IsizeKeyword { .. } | Self::UsizeKeyword { .. } | Self::F32Keyword { .. } | Self::F64Keyword { .. } | Self::BoolKeyword { .. } | Self::StrKeyword { .. } | Self::CharKeyword { .. } | Self::Underscore { .. } | Self::DotDotEq { .. } | Self::ModKeyword { .. } | Self::PubKeyword { .. } | Self::StructKeyword { .. } | Self::RawKeyword { .. } | Self::MacroRulesBang { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -47867,25 +47897,6 @@ fn render_for_lifetimes<N: ForLifetimesFields + ?Sized>(node: &N, w: &mut dyn ::
     w.site_at(options::SITE_FOR_LIFETIMES_GT_BEFORE);
     w.text(">")?;
     w.edge(::sittir_core::types::KindId(241), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_function_type<N: FunctionTypeFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let content = node.content();
-    let for_lifetimes = View::new(node.for_lifetimes(), "{}");
-    let parameters = node.parameters();
-    let return_type = View::new(node.return_type(), "{}");
-    w.edge(::sittir_core::types::KindId(242), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_for_lifetimes", ::sittir_core::types::ItemIndex(0), w, |w| for_lifetimes.render(w))?;
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::sittir_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
-    if return_type.is_present() {
-        w.site_at(options::SITE_FUNCTION_TYPE_DASH_GT_BEFORE);
-        w.text("->")?;
-        w.site_at(options::SITE_FUNCTION_TYPE_DASH_GT_AFTER);
-        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_return_type", ::sittir_core::types::ItemIndex(0), w, |w| return_type.render(w))?;
-    }
-    w.edge(::sittir_core::types::KindId(242), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -49763,17 +49774,42 @@ fn render_visibility_modifier_pub<N: VisibilityModifierPubFields + ?Sized>(node:
 }
 
 fn render_function_type_trait_form<N: FunctionTypeTraitFormFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let for_lifetimes = View::new(node.for_lifetimes(), "{}");
+    let parameters = node.parameters();
+    let return_type = View::new(node.return_type(), "{}");
     let trait_ = node.trait_();
+    w.edge(::sittir_core::types::KindId(383), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_for_lifetimes", ::sittir_core::types::ItemIndex(0), w, |w| for_lifetimes.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_trait", ::sittir_core::types::ItemIndex(0), w, |w| trait_.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::sittir_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
+    if return_type.is_present() {
+        w.site_at(options::SITE_FUNCTION_TYPE_TRAIT_FORM_DASH_GT_BEFORE);
+        w.text("->")?;
+        w.site_at(options::SITE_FUNCTION_TYPE_TRAIT_FORM_DASH_GT_AFTER);
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_return_type", ::sittir_core::types::ItemIndex(0), w, |w| return_type.render(w))?;
+    }
+    w.edge(::sittir_core::types::KindId(383), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_function_type_fn_form<N: FunctionTypeFnFormFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let for_lifetimes = View::new(node.for_lifetimes(), "{}");
     let function_modifiers = View::new(node.function_modifiers(), "{}");
+    let parameters = node.parameters();
+    let return_type = View::new(node.return_type(), "{}");
     w.edge(::sittir_core::types::KindId(384), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_for_lifetimes", ::sittir_core::types::ItemIndex(0), w, |w| for_lifetimes.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_function_modifiers", ::sittir_core::types::ItemIndex(0), w, |w| function_modifiers.render(w))?;
     w.site_at(options::SITE_FUNCTION_TYPE_FN_FORM_FN_KEYWORD_BEFORE);
     w.text("fn")?;
+    w.site_at(options::SITE_FUNCTION_TYPE_FN_FORM_FN_KEYWORD_AFTER);
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::sittir_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
+    if return_type.is_present() {
+        w.site_at(options::SITE_FUNCTION_TYPE_FN_FORM_DASH_GT_BEFORE);
+        w.text("->")?;
+        w.site_at(options::SITE_FUNCTION_TYPE_FN_FORM_DASH_GT_AFTER);
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_return_type", ::sittir_core::types::ItemIndex(0), w, |w| return_type.render(w))?;
+    }
     w.edge(::sittir_core::types::KindId(384), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
@@ -51746,6 +51782,23 @@ fn render_type_record(t: &TypeNodeRecord<'_>, w: &mut dyn ::sittir_core::render:
 
 }
 
+fn render_function_type(t: &FunctionTypeNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        FunctionTypeNode::FunctionTypeTraitForm(inner) => inner.render(w),
+        FunctionTypeNode::FunctionTypeFnForm(inner) => inner.render(w),
+    }
+}
+
+::sittir_core::records_codec! {
+fn render_function_type_record(t: &FunctionTypeNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        FunctionTypeNodeRecord::FunctionTypeTraitForm(inner) => inner.render(w),
+        FunctionTypeNodeRecord::FunctionTypeFnForm(inner) => inner.render(w),
+    }
+}
+
+}
+
 fn render_pointer_type(t: &PointerTypeNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
         PointerTypeNode::PointerTypeConst(inner) => inner.render(w),
@@ -52439,7 +52492,6 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::Lifetime(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
             Self::ForLifetimes(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::GenericFunction(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
@@ -52858,7 +52910,6 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::Lifetime(t) => t.render(w),
             AnyNode::ArrayType(t) => t.render(w),
             AnyNode::ForLifetimes(t) => t.render(w),
-            AnyNode::FunctionType(t) => t.render(w),
             AnyNode::TupleType(t) => t.render(w),
             AnyNode::GenericFunction(t) => t.render(w),
             AnyNode::GenericType(t) => t.render(w),
@@ -53278,7 +53329,6 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::Lifetime(inner) => inner.kind_in(kinds),
             Self::ArrayType(inner) => inner.kind_in(kinds),
             Self::ForLifetimes(inner) => inner.kind_in(kinds),
-            Self::FunctionType(inner) => inner.kind_in(kinds),
             Self::TupleType(inner) => inner.kind_in(kinds),
             Self::GenericFunction(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
@@ -53697,7 +53747,6 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::Lifetime(t) => t.render(w),
             AnyNodeRecord::ArrayType(t) => t.render(w),
             AnyNodeRecord::ForLifetimes(t) => t.render(w),
-            AnyNodeRecord::FunctionType(t) => t.render(w),
             AnyNodeRecord::TupleType(t) => t.render(w),
             AnyNodeRecord::GenericFunction(t) => t.render(w),
             AnyNodeRecord::GenericType(t) => t.render(w),
@@ -54355,11 +54404,11 @@ const _: () = assert!(::core::mem::size_of::<WherePredicatesNode>() <= 256, "Whe
 const _: () = assert!(::core::mem::size_of::<WhileExpressionNode>() <= 256, "WhileExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, ForeignModItemNode, StructItemNode, ImplItemNode, TypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemBodyNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokenPatternsNodeSlot, TokenRepetitionPatternOperatorNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, FunctionItemNameNodeSlot, FunctionModifiersModifierNodeSlot, WherePredicateLeftNodeSlot, TraitBoundsBoundsNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, BracketedTypeTypeNodeSlot, FunctionTypeContentNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeTypeNodeSlot, GenericTypeWithTurbofishTypeNodeSlot, BoundedTypeLeftNodeSlot, AbstractTypeTraitNodeSlot, DynamicTypeTraitNodeSlot, MacroInvocationFunctionNodeSlot, ScopedIdentifierQualifierNodeSlot, ScopedIdentifierNameNodeSlot, ScopedTypeIdentifierInExpressionPositionQualifierNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionNameNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, ClosureParametersParametersNodeSlot, GenericPatternNameNodeSlot, TupleStructPatternTypeNodeSlot, StructPatternTypeNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, TuplePatternElementsItemNodeSlot, StructPatternElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, ImplItemBodyTraitClauseNodeSlot, VisibilityModifierPubScopeContentNodeSlot, RangeExpressionBoundedOperatorNodeSlot, MatchArmBlockEndingBodyNodeSlot, DelimTokenTreeParenDelimTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, AttributedParameterContentNodeSlot, AttributedTypeParameterContentNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, AttributedParameterReceiverContentNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, FunctionModifiersNode, WhereClauseNode, WherePredicateNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, QualifiedTypeNode, LifetimeNode, ArrayTypeNode, ForLifetimesNode, FunctionTypeNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, ScopedIdentifierNode, ScopedTypeIdentifierInExpressionPositionNode, ScopedTypeIdentifierNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, LifetimesNode, TypesNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, TuplePatternElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, TokenTreePunctuationEnum, TokenKeywordsEnum, _RangeExpressionUnboundedNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawConstNode, ReferenceExpressionRawMutNode, ReferenceExpressionMutNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, ImplItemBodyNode, ImplItemSemiNode, VisibilityModifierPubScopeInPathNode, VisibilityModifierPubScopeNode, VisibilityModifierPubNode, FunctionTypeTraitFormNode, FunctionTypeFnFormNode, ModItemExternalNode, ModItemInlineNode, OrPatternBinaryNode, OrPatternPrefixNode, PointerTypeConstNode, PointerTypeMutNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementWithSemiNode, ForeignModItemSemiNode, ForeignModItemBodyNode, MatchArmWithCommaNode, MatchArmBlockEndingNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, TokenTreePatternParenNode, TokenTreePatternBracketNode, TokenTreePatternBraceNode, TokenTreeParenNode, TokenTreeBracketNode, TokenTreeBraceNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, StructItemBraceNode, StructItemTupleNode, StructItemUnitNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, AttributedParameterNode, AttributedTypeParameterNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, WildcardPatternNode, ArrayExpressionSemiNode, ArrayExpressionListNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, SelfModuleNode, TypeIdentifierNode, FieldIdentifierNode, CrateVisibilityModifierNode, ClosureParameterNode, ShorthandFieldIdentifierNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, FnKeywordNode, DashGtNode, AsyncKeywordNode, DefaultKeywordNode, UnsafeKeywordNode, WhereKeywordNode, TraitKeywordNode, ForKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, ImplKeywordNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, ForeignModItemNode, StructItemNode, ImplItemNode, TypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemBodyNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokenPatternsNodeSlot, TokenRepetitionPatternOperatorNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, FunctionItemNameNodeSlot, FunctionModifiersModifierNodeSlot, WherePredicateLeftNodeSlot, TraitBoundsBoundsNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, BracketedTypeTypeNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeTypeNodeSlot, GenericTypeWithTurbofishTypeNodeSlot, BoundedTypeLeftNodeSlot, AbstractTypeTraitNodeSlot, DynamicTypeTraitNodeSlot, MacroInvocationFunctionNodeSlot, ScopedIdentifierQualifierNodeSlot, ScopedIdentifierNameNodeSlot, ScopedTypeIdentifierInExpressionPositionQualifierNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionNameNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, ClosureParametersParametersNodeSlot, GenericPatternNameNodeSlot, TupleStructPatternTypeNodeSlot, StructPatternTypeNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, TuplePatternElementsItemNodeSlot, StructPatternElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, ImplItemBodyTraitClauseNodeSlot, VisibilityModifierPubScopeContentNodeSlot, RangeExpressionBoundedOperatorNodeSlot, MatchArmBlockEndingBodyNodeSlot, DelimTokenTreeParenDelimTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, AttributedParameterContentNodeSlot, AttributedTypeParameterContentNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, AttributedParameterReceiverContentNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, FunctionModifiersNode, WhereClauseNode, WherePredicateNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, QualifiedTypeNode, LifetimeNode, ArrayTypeNode, ForLifetimesNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, ScopedIdentifierNode, ScopedTypeIdentifierInExpressionPositionNode, ScopedTypeIdentifierNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, LifetimesNode, TypesNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, TuplePatternElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, TokenTreePunctuationEnum, TokenKeywordsEnum, _RangeExpressionUnboundedNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawConstNode, ReferenceExpressionRawMutNode, ReferenceExpressionMutNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, ImplItemBodyNode, ImplItemSemiNode, VisibilityModifierPubScopeInPathNode, VisibilityModifierPubScopeNode, VisibilityModifierPubNode, FunctionTypeTraitFormNode, FunctionTypeFnFormNode, ModItemExternalNode, ModItemInlineNode, OrPatternBinaryNode, OrPatternPrefixNode, PointerTypeConstNode, PointerTypeMutNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementWithSemiNode, ForeignModItemSemiNode, ForeignModItemBodyNode, MatchArmWithCommaNode, MatchArmBlockEndingNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, TokenTreePatternParenNode, TokenTreePatternBracketNode, TokenTreePatternBraceNode, TokenTreeParenNode, TokenTreeBracketNode, TokenTreeBraceNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, StructItemBraceNode, StructItemTupleNode, StructItemUnitNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, AttributedParameterNode, AttributedTypeParameterNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, WildcardPatternNode, ArrayExpressionSemiNode, ArrayExpressionListNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, SelfModuleNode, TypeIdentifierNode, FieldIdentifierNode, CrateVisibilityModifierNode, ClosureParameterNode, ShorthandFieldIdentifierNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, FnKeywordNode, DashGtNode, AsyncKeywordNode, DefaultKeywordNode, UnsafeKeywordNode, WhereKeywordNode, TraitKeywordNode, ForKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, ImplKeywordNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractTypeNode>() == 120, "AbstractTypeNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AbstractTypeTraitNodeSlot>() == 200, "AbstractTypeTraitNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AbstractTypeTraitNodeSlot>() == 208, "AbstractTypeTraitNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AmpAmpNode>() == 0, "AmpAmpNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54411,13 +54460,13 @@ const _: () = assert!(::core::mem::size_of::<AttributedElementNode>() == 240, "A
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AttributedEnumVariantNode>() == 536, "AttributedEnumVariantNode is not the 536 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AttributedFieldDeclarationNode>() == 480, "AttributedFieldDeclarationNode is not the 480 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AttributedFieldDeclarationNode>() == 488, "AttributedFieldDeclarationNode is not the 488 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AttributedOrderedFieldNode>() == 408, "AttributedOrderedFieldNode is not the 408 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AttributedOrderedFieldNode>() == 416, "AttributedOrderedFieldNode is not the 416 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AttributedParameterContentNodeSlot>() == 208, "AttributedParameterContentNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AttributedParameterContentNodeSlot>() == 216, "AttributedParameterContentNodeSlot is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AttributedParameterNode>() == 280, "AttributedParameterNode is not the 280 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AttributedParameterNode>() == 288, "AttributedParameterNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AttributedParameterReceiverContentNodeSlot>() == 80, "AttributedParameterReceiverContentNodeSlot is not the 80 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54463,13 +54512,13 @@ const _: () = assert!(::core::mem::size_of::<BoolKeywordNode>() == 0, "BoolKeywo
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BooleanLiteralEnum>() == 1, "BooleanLiteralEnum is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<BoundedTypeLeftNodeSlot>() == 200, "BoundedTypeLeftNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<BoundedTypeLeftNodeSlot>() == 208, "BoundedTypeLeftNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BoundedTypeNode>() == 96, "BoundedTypeNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BracketedTypeNode>() == 56, "BracketedTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<BracketedTypeTypeNodeSlot>() == 200, "BracketedTypeTypeNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<BracketedTypeTypeNodeSlot>() == 208, "BracketedTypeTypeNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BreakExpressionNode>() == 112, "BreakExpressionNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54529,13 +54578,13 @@ const _: () = assert!(::core::mem::size_of::<CompoundAssignmentExprOperatorNodeS
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstBlockNode>() == 56, "ConstBlockNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ConstItemNode>() == 624, "ConstItemNode is not the 624 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ConstItemNode>() == 632, "ConstItemNode is not the 632 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstKeywordNode>() == 0, "ConstKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstParameterDefaultNodeSlot>() == 192, "ConstParameterDefaultNodeSlot is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ConstParameterNode>() == 448, "ConstParameterNode is not the 448 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ConstParameterNode>() == 456, "ConstParameterNode is not the 456 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ContinueExpressionNode>() == 72, "ContinueExpressionNode is not the 72 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54591,7 +54640,7 @@ const _: () = assert!(::core::mem::size_of::<DynKeywordNode>() == 0, "DynKeyword
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DynamicTypeNode>() == 56, "DynamicTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<DynamicTypeTraitNodeSlot>() == 200, "DynamicTypeTraitNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<DynamicTypeTraitNodeSlot>() == 208, "DynamicTypeTraitNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ElseClauseBodyNodeSlot>() == 144, "ElseClauseBodyNodeSlot is not the 144 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54659,7 +54708,7 @@ const _: () = assert!(::core::mem::size_of::<FieldDeclarationListElementsNode>()
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationListNode>() == 64, "FieldDeclarationListNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldDeclarationNode>() == 440, "FieldDeclarationNode is not the 440 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldDeclarationNode>() == 448, "FieldDeclarationNode is not the 448 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldExpressionNode>() == 144, "FieldExpressionNode is not the 144 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54699,21 +54748,19 @@ const _: () = assert!(::core::mem::size_of::<FragmentSpecifierEnum>() == 1, "Fra
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FunctionItemNameNodeSlot>() == 56, "FunctionItemNameNodeSlot is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FunctionItemNode>() == 808, "FunctionItemNode is not the 808 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FunctionItemNode>() == 816, "FunctionItemNode is not the 816 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FunctionModifiersModifierNodeSlot>() == 96, "FunctionModifiersModifierNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FunctionModifiersNode>() == 40, "FunctionModifiersNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FunctionSignatureItemNode>() == 672, "FunctionSignatureItemNode is not the 672 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FunctionSignatureItemNode>() == 680, "FunctionSignatureItemNode is not the 680 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FunctionTypeContentNodeSlot>() == 64, "FunctionTypeContentNodeSlot is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FunctionTypeFnFormNode>() == 208, "FunctionTypeFnFormNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FunctionTypeFnFormNode>() == 64, "FunctionTypeFnFormNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FunctionTypeNode>() == 208, "FunctionTypeNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FunctionTypeNode>() == 200, "FunctionTypeNode is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FunctionTypeTraitFormNode>() == 56, "FunctionTypeTraitFormNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FunctionTypeTraitFormNode>() == 200, "FunctionTypeTraitFormNode is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GenBlockNode>() == 56, "GenBlockNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54765,7 +54812,7 @@ const _: () = assert!(::core::mem::size_of::<IfExpressionNode>() == 136, "IfExpr
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<IfKeywordNode>() == 0, "IfKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImplItemBodyNode>() == 536, "ImplItemBodyNode is not the 536 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImplItemBodyNode>() == 544, "ImplItemBodyNode is not the 544 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImplItemBodyTraitClauseNodeSlot>() == 144, "ImplItemBodyTraitClauseNodeSlot is not the 144 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54777,7 +54824,7 @@ const _: () = assert!(::core::mem::size_of::<ImplItemPositiveClauseNode>() == 13
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImplItemPositiveClauseTraitNodeSlot>() == 120, "ImplItemPositiveClauseTraitNodeSlot is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImplItemSemiNode>() == 488, "ImplItemSemiNode is not the 488 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImplItemSemiNode>() == 496, "ImplItemSemiNode is not the 496 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImplItemUnsafeMarkerNode>() == 0, "ImplItemUnsafeMarkerNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54829,7 +54876,7 @@ const _: () = assert!(::core::mem::size_of::<LetChainRightNodeSlot>() == 200, "L
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<LetConditionNode>() == 96, "LetConditionNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<LetDeclarationNode>() == 744, "LetDeclarationNode is not the 744 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<LetDeclarationNode>() == 752, "LetDeclarationNode is not the 752 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<LetKeywordNode>() == 0, "LetKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -54951,7 +54998,7 @@ const _: () = assert!(::core::mem::size_of::<OuterDocCommentMarkerNode>() == 0, 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<OuterLineDocCommentMarkerNode>() == 0, "OuterLineDocCommentMarkerNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ParameterNode>() == 408, "ParameterNode is not the 408 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ParameterNode>() == 416, "ParameterNode is not the 416 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ParametersElementsNode>() == 48, "ParametersElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -55133,7 +55180,7 @@ const _: () = assert!(::core::mem::size_of::<StarSlashNode>() == 0, "StarSlashNo
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StatementNode>() == 256, "StatementNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<StaticItemNode>() == 624, "StaticItemNode is not the 624 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<StaticItemNode>() == 632, "StaticItemNode is not the 632 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StaticKeywordNode>() == 0, "StaticKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -55213,7 +55260,7 @@ const _: () = assert!(::core::mem::size_of::<TokenTreePatternParenNode>() == 40,
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TokenTreePunctuationEnum>() == 1, "TokenTreePunctuationEnum is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TraitBoundsBoundsNodeSlot>() == 200, "TraitBoundsBoundsNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TraitBoundsBoundsNodeSlot>() == 208, "TraitBoundsBoundsNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TraitBoundsNode>() == 48, "TraitBoundsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -55253,27 +55300,27 @@ const _: () = assert!(::core::mem::size_of::<TupleTypeNode>() == 64, "TupleTypeN
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TyKeywordNode>() == 0, "TyKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeArgumentContentNodeSlot>() == 200, "TypeArgumentContentNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeArgumentContentNodeSlot>() == 208, "TypeArgumentContentNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeArgumentNode>() == 264, "TypeArgumentNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeArgumentNode>() == 272, "TypeArgumentNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeArgumentsElementsNode>() == 48, "TypeArgumentsElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeArgumentsNode>() == 64, "TypeArgumentsNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeBindingNode>() == 336, "TypeBindingNode is not the 336 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeBindingNode>() == 344, "TypeBindingNode is not the 344 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeCastExpressionNode>() == 96, "TypeCastExpressionNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeIdentifierNode>() == 56, "TypeIdentifierNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeItemNode>() == 632, "TypeItemNode is not the 632 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeItemNode>() == 640, "TypeItemNode is not the 640 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeKeywordNode>() == 0, "TypeKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeNode>() == 200, "TypeNode is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeNode>() == 208, "TypeNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeParameterNode>() == 320, "TypeParameterNode is not the 320 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeParameterNode>() == 328, "TypeParameterNode is not the 328 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeParametersElementsNode>() == 48, "TypeParametersElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

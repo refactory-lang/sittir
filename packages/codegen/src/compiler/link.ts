@@ -881,7 +881,7 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 		factoryInline: raw.factoryInline.map(rename),
 		inline: raw.inline.map(rename),
 		conflicts: raw.conflicts.map((group) => group.map(rename)),
-		precedences: raw.precedences.map((group) => group.map(rename)),
+		precedences: raw.precedences.map((group) => group.map((entry) => (entry.type === SYMBOL ? { ...entry, name: rename(entry.name) } : entry))),
 		word: raw.word === null ? null : rename(raw.word),
 		reserved:
 			raw.reserved === undefined

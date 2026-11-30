@@ -4,12 +4,19 @@ import { ALIAS, CHOICE, SYMBOL } from '../types/rule-types.ts'; // @rule-type-co
 
 export const GLOBAL_WORDSET = 'global';
 
+export interface Placement {
+	readonly ownerKind: string;
+	readonly entry: string;
+	readonly supertype: string;
+}
+
 export interface RuleMetadataShape {
 	fieldSource?: 'grammar' | 'override' | 'enriched';
 	symbolSource?: 'grammar' | 'link' | 'group-lift';
 	aliasSource?: 'visible-group';
 	reservedWordsets?: readonly string[];
 	aliasStorage?: string;
+	placement?: Placement;
 }
 
 export function makeRuleMetadata(shape: RuleMetadataShape): RuleMetadata {
@@ -50,6 +57,14 @@ export function groupLiftNames(rules: Readonly<Record<string, unknown>>): Readon
 	};
 	Object.values(rules).forEach(visit);
 	return names;
+}
+
+export function withPlacement(meta: unknown, placement: Placement): RuleMetadata {
+	return makeRuleMetadata({ ...readRuleMetadata(meta), placement });
+}
+
+export function placementOf(meta: unknown): Placement | undefined {
+	return readRuleMetadata(meta)?.placement;
 }
 
 export function aliasStorageOf(meta: unknown): string | undefined {

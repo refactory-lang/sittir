@@ -14,6 +14,11 @@ use crate::slot::{CoordinateEdges, NodeCoordinate, SeamArm, SlotValue};
 pub struct RenderContext<'a> {
     pub options: &'a ResolvedOptions,
     pub sources: &'a dyn SourceTable,
+    /// The derived facet the render's root renders in, which a holder the
+    /// root has no site in chose for it (`delimiters::fill`); none for a
+    /// root no holder gave one.
+    #[cfg(feature = "arena")]
+    pub(crate) root_facet: Option<&'a str>,
 }
 
 impl<'a> RenderContext<'a> {
@@ -21,7 +26,12 @@ impl<'a> RenderContext<'a> {
     /// no arena.
     #[must_use]
     pub fn new(options: &'a ResolvedOptions, sources: &'a dyn SourceTable) -> Self {
-        Self { options, sources }
+        Self {
+            options,
+            sources,
+            #[cfg(feature = "arena")]
+            root_facet: None,
+        }
     }
 }
 
@@ -512,7 +522,8 @@ pub trait Prepare {
 impl<T: Prepare, const ADJACENT: bool> Prepare for SlotValue<T, ADJACENT> {
     /// A coordinate is checked here and its slice discarded: the render is
     /// refused before a byte is written rather than part way through, and
-    /// the sink re-resolves at write time against the same table. A
+    /// the sink re-resolves at write time against the same table; a built
+    /// record has no slice, and renders through its record. A
     /// coordinate whose range holds a write is read one level into its
     /// node (`read_coordinate`), which renders from its template, and
     /// prepared as one. Otherwise it takes its kind's edges: its stamped
@@ -530,7 +541,9 @@ impl<T: Prepare, const ADJACENT: bool> Prepare for SlotValue<T, ADJACENT> {
             }
             match self {
                 SlotValue::Coord(coord) => {
-                    coord.resolve(ctx.sources)?;
+                    if !ctx.sources.is_built((&*coord).into()) {
+                        coord.resolve(ctx.sources)?;
+                    }
                     if let Some(mut node) = read_edited::<T>(coord, ctx)? {
                         if let (Some(seated), Some(edges)) = (coord.edges, node.gap_edges()) {
                             seat_read_node(edges, seated);
@@ -594,7 +607,7 @@ fn edges_seated(mut edges: Option<CoordinateEdges>, seated: Option<CoordinateEdg
 pub fn prepared_source<'c>(at: crate::slot::NodeIdOrCoordinate<'c>, ctx: &RenderContext<'_>) -> Result<crate::slot::NodeIdOrCoordinate<'c>, RenderError> {
     at.resolve(ctx.sources)?;
     Ok(match at {
-        crate::slot::NodeIdOrCoordinate::NodeId { id, edges, changed } => crate::slot::NodeIdOrCoordinate::NodeId { id, edges: coordinate_edges(at, edges, ctx), changed },
+        crate::slot::NodeIdOrCoordinate::NodeId { id, edges, changed, facet } => crate::slot::NodeIdOrCoordinate::NodeId { id, edges: coordinate_edges(at, edges, ctx), changed, facet },
         coordinate @ crate::slot::NodeIdOrCoordinate::Coordinate(_) => coordinate,
     })
 }
@@ -621,27 +634,56 @@ pub fn seat_read_node(edges: &mut Edges, seated: CoordinateEdges) {
     }
 }
 
-/// The node a coordinate names, read one level into `T` when a write lies in
-/// its range (`SourceTable::edited_within`), or when the render reads
-/// templates (`SourceTable::reads_templates`) and `T` reads the node as one
-/// with a record (`Prepare::reads_record`), its changed edges carried into
-/// the read (`ReadCtx::with_changed`); `None` for any other, or when `T`
-/// reads nothing.
+/// The node a coordinate names, read one level into `T` when it renders
+/// through its template (`SourceTable::renders_through_template`), or when
+/// the render reads templates (`SourceTable::reads_templates`) and `T` reads
+/// the node as one with a record (`Prepare::reads_record`), its changed
+/// edges carried into the read (`ReadCtx::with_changed`); `None` for any
+/// other, or when `T` reads nothing.
 pub(crate) fn read_edited<T: Prepare>(coord: &NodeCoordinate, ctx: &RenderContext<'_>) -> Result<Option<T>, CoordinateError> {
-    let edited = ctx.sources.edited_within(coord.into());
-    if !edited && !ctx.sources.reads_templates() {
+    let through = ctx.sources.renders_through_template(coord.into());
+    if !through && !ctx.sources.reads_templates() {
         return Ok(None);
     }
+    read_one_level::<T>(coord, ctx, |grammar, display| through || T::reads_record(grammar, display))
+}
+
+/// The node `coord` names, read one level into `T` when `admits` takes its
+/// grammar and display ids, its changed edges carried into the read
+/// (`ReadCtx::with_changed`); `None` when `admits` refuses it or `T` reads
+/// nothing.
+fn read_one_level<T: Prepare>(coord: &NodeCoordinate, ctx: &RenderContext<'_>, admits: impl Fn(KindId, KindId) -> bool) -> Result<Option<T>, CoordinateError> {
     let mut node = None;
     ctx.sources.read_node(coord, &mut |cursor, read| {
         let at = cursor.node();
-        if !edited && !T::reads_record(crate::read::grammar_id(&at), crate::read::display_id(&at)) {
+        if !admits(crate::read::grammar_id(&at), crate::read::display_id(&at)) {
             return;
         }
         read.changed = Some((coord.index, coord.changed()));
         node = T::read_coordinate(cursor, read);
     });
     node.transpose().map_err(|error| unread(coord, &error))
+}
+
+/// The parsed node `at` names, written into `w` as a render writes a node
+/// whose own inner side a write replaced: read one level into `T`, prepared, and rendered from its
+/// template, each node under it as the render's table decides; as its
+/// source bytes when the table says it renders as them
+/// (`SourceTable::renders_as_source`), as a record's render writes it
+/// (`RecordGrammar::render_entry`).
+///
+/// # Errors
+///
+/// A node no tree of the table reads, and what its read, prepare or render
+/// refuses.
+pub fn render_read_node<T: Prepare + crate::render::Render>(at: crate::slot::NodeIdOrCoordinate<'_>, ctx: &RenderContext<'_>, w: &mut dyn crate::render::RenderSink) -> Result<(), RenderError> {
+    if ctx.sources.renders_as_source(at) {
+        return crate::slot::write_coordinate(at, false, w);
+    }
+    let crate::slot::NodeIdOrCoordinate::Coordinate(coord) = at else { return Err(at.unknown().into()) };
+    let mut node = read_one_level::<T>(coord, ctx, |_, _| true)?.ok_or_else(|| at.unknown())?;
+    node.prepare(ctx)?;
+    node.render(w)
 }
 
 /// The refusal of a render whose edited coordinate `coord` its read refused.

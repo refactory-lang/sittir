@@ -15,6 +15,7 @@ import {
 	coordinateOf,
 	hydrateTriviaEntry,
 	listSeparatorOf,
+	readStored,
 	slotValuesOf as readSlotValues,
 	storedSlotValues as readStoredSlotValues,
 	spelledMember,
@@ -24,7 +25,7 @@ import {
 } from '@sittir/common/utils';
 import { scopeBuilders } from '@sittir/common/engine';
 import {
-	carryRead,
+	carryParsed,
 	carryPlace,
 	detachCoordinate,
 	holdsSlots,
@@ -907,7 +908,7 @@ export function materializeDetached(
 	onAccessorThrow?: (rec: AccessorThrowRecord) => void
 ): AnyUntypedNode {
 	const token = root !== null && typeof root === 'object' ? treeTokenOf(root) : undefined;
-	return materializeValue(root, accessorOf, onAccessorThrow, undefined, token, true) as AnyUntypedNode;
+	return readStored(() => materializeValue(root, accessorOf, onAccessorThrow, undefined, token, true)) as AnyUntypedNode;
 }
 
 export function materializeShallow(
@@ -1009,7 +1010,7 @@ function materializeValue(
 	if (source !== undefined) (materialized as { [SOURCE]?: Source })[SOURCE] = source;
 	if (detached && holdsSlots(materialized)) detachCoordinate(materialized);
 	if (token !== undefined) holdTreeOn(materialized, token);
-	return carryRead(value, materialized);
+	return carryParsed(value, materialized);
 }
 
 export function slotValuesOf(

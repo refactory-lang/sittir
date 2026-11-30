@@ -3253,10 +3253,10 @@
 			"field": "function_signature_item_after"
 		}
 	],
-	"function_type": [
+	"function_type_fn_form": [
 		{
 			"kind": "seam",
-			"field": "function_type_before"
+			"field": "function_type_fn_form_before"
 		},
 		{
 			"kind": "if",
@@ -3273,8 +3273,30 @@
 			]
 		},
 		{
-			"kind": "slot",
-			"name": "content"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "function_modifiers",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "function_modifiers"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "fn_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "fn"
+		},
+		{
+			"kind": "seam",
+			"field": "fn_keyword_after"
 		},
 		{
 			"kind": "slot",
@@ -3318,23 +3340,67 @@
 		},
 		{
 			"kind": "seam",
-			"field": "function_type_after"
+			"field": "function_type_fn_form_after"
 		}
 	],
-	"function_type_fn_form": [
+	"function_type_trait_form": [
 		{
 			"kind": "seam",
-			"field": "function_type_fn_form_before"
+			"field": "function_type_trait_form_before"
 		},
 		{
 			"kind": "if",
 			"arms": [
 				{
-					"test": "function_modifiers",
+					"test": "for_lifetimes",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "function_modifiers"
+							"name": "for_lifetimes"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "slot",
+			"name": "trait"
+		},
+		{
+			"kind": "slot",
+			"name": "parameters"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "return_type",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "dash_gt_before"
+						},
+						{
+							"kind": "text",
+							"text": "->"
+						},
+						{
+							"kind": "seam",
+							"field": "dash_gt_after"
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "return_type",
+									"body": [
+										{
+											"kind": "slot",
+											"name": "return_type"
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -3342,21 +3408,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "fn_keyword_before"
-		},
-		{
-			"kind": "text",
-			"text": "fn"
-		},
-		{
-			"kind": "seam",
-			"field": "function_type_fn_form_after"
-		}
-	],
-	"function_type_trait_form": [
-		{
-			"kind": "slot",
-			"name": "trait"
+			"field": "function_type_trait_form_after"
 		}
 	],
 	"gen_block": [

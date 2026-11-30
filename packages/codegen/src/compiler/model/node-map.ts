@@ -2508,7 +2508,7 @@ export function enumValuesOf(rule: ChoiceRule): string[] {
 }
 
 export interface EnumArmsCtx {
-	readonly arms: readonly { readonly text: string }[];
+	readonly arms: readonly { readonly text: string | undefined }[];
 }
 
 export function unresolvedEnumTexts(texts: readonly string[], ctx: EnumArmsCtx): string[] {

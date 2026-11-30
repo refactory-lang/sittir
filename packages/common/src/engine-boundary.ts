@@ -15,9 +15,9 @@ export {
 	stdLibrariesLinkedBy,
 	targetSuffix
 } from './native-binding.ts';
-export { addressOf, cellFormatOf, chunkOf, decodeListCell, decodeParsedCell, decodeSideDelimiter, decodeSideRow, isTagged, wordOf } from './record-cell.ts';
+export { addressOf, cellFormatOf, chunkOf, decodeListCell, decodeParsedCell, decodeSideDelimiter, decodeSideRow, decodeSideSource, isTagged, wordOf } from './record-cell.ts';
 export type { CellFormat, CellForms, RecordCell, RecordCodecConstants, RecordListCell, SideField, SideRow } from './record-cell.ts';
-export { BuiltArena, builtCell, decodeBuiltCell, unitCell } from './built-arena.ts';
+export { Arena, builtCell, decodeBuiltCell, unitCell } from './built-arena.ts';
 export type { HostPlatform, NativeBindingSpec } from './native-binding.ts';
 export type {
 	BackerParity,
@@ -38,7 +38,7 @@ export type {
 	SittirEngine,
 	ParsedRoot
 } from './engine.ts';
-export { builtFlags, builtSlots, buildsOnlyItem, containerSetFlags, nullaryBuilt, portablePathHasFacts, portableRowHasFacts, readableEntries, readableFlags, takesTextValue, textBuilt } from './portable/facts.ts';
+export { builtFlags, builtSlots, builtSteps, buildsOnlyItem, containerSetFlags, nullaryBuilt, portablePathHasFacts, portableRowHasFacts, readableEntries, readableFlags, takesTextValue, textBuilt } from './portable/facts.ts';
 export { holds } from './query-holds.ts';
 export { portableRuntime, portableRuntimeTree, type PortableRuntime } from './portable/runtime.ts';
 export type { PortableCarry, PortableCarried } from './portable/read.ts';

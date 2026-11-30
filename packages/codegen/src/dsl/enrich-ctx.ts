@@ -33,11 +33,34 @@ export function enrichSymbolSource(init: EnrichCtxInit, rules: Readonly<Record<s
 
 export type EnrichMintKind = 'keyword' | 'hidden-subsequence' | 'visible-subsequence' | 'literal-alias-storage' | 'field-enum' | 'whitespace';
 
+export type OwnedMintKind = 'hidden-subsequence' | 'visible-subsequence' | 'field-enum';
+
 export type EnrichRuleOrigin =
-	| { readonly kind: EnrichMintKind }
+	| { readonly kind: Exclude<EnrichMintKind, OwnedMintKind> }
+	| { readonly kind: OwnedMintKind; readonly owners: readonly string[] }
 	| { readonly kind: 'promoted-group'; readonly visibleName: string }
 	| { readonly kind: 'element-supertype'; readonly slot: string; readonly authoredSlot: boolean }
 	| { readonly kind: 'text'; readonly owners: readonly string[] };
+
+export function recordMintOwner(origins: Map<string, EnrichRuleOrigin>, name: string, kind: OwnedMintKind, owner: string): void {
+	const prior = origins.get(name);
+	origins.set(name, { kind, owners: withOwner(prior?.kind === kind ? prior.owners : [], owner) });
+}
+
+export function withOwner(owners: readonly string[], owner: string): readonly string[] {
+	return owners.includes(owner) ? owners : [...owners, owner];
+}
+
+export function mintOwnersOf(origin: EnrichRuleOrigin): readonly string[] {
+	switch (origin.kind) {
+		case 'hidden-subsequence':
+		case 'visible-subsequence':
+		case 'field-enum':
+			return origin.owners;
+		default:
+			return [];
+	}
+}
 
 export function isMintOrigin(origin: EnrichRuleOrigin): boolean {
 	return origin.kind !== 'promoted-group';

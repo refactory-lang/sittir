@@ -51,9 +51,7 @@ it.each(['read', 'factory', 'ir'] as const)(
 		expect(sample.phases[bucket === 'read' ? 'read' : 'build'].calls).toBeGreaterThan(0);
 		expect(sample.phases.render.calls).toBe(sample.render.calls);
 		expect(sample.phases.parse.calls).toBeGreaterThan(0);
-	},
-	30_000
-);
+	});
 
 it.each(['factory', 'ir'] as const)('the %s validator times its copy of each candidate as copy, and reads no tree under read', async (bucket) => {
 	const profile = new RoundtripProfile();
@@ -61,13 +59,13 @@ it.each(['factory', 'ir'] as const)('the %s validator times its copy of each can
 	const sample = profile.finish();
 	expect(sample.phases.read.calls).toBe(0);
 	expect(sample.phases.copy.calls).toBe(sample.work.cases);
-}, 30_000);
+});
 
 it('read-render-parse times its deep reads as read', async () => {
 	const profile = new RoundtripProfile();
 	const result = await validateReadRenderParse('scm', { recursive: true, profile });
 	expect(profile.finish().phases.read.calls).toBe(result.pass);
-}, 30_000);
+});
 
 it('fingerprints ordered candidates and rendered output independently of timings', () => {
 	const record = (source: string) => {

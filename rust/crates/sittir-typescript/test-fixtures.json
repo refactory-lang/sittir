@@ -8653,8 +8653,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// a comment",
-                  "$type": 137
+                  "$type": 137,
+                  "_content": " a comment"
                 },
                 185
               ],
@@ -65919,8 +65919,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// above is a signature",
-                  "$type": 137
+                  "$type": 137,
+                  "_content": " above is a signature"
                 }
               ],
               "trailing": [
@@ -65957,8 +65957,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "// above is a function declaration",
-                    "$type": 137
+                    "$type": 137,
+                    "_content": " above is a function declaration"
                   }
                 ]
               }
@@ -66231,8 +66231,8 @@
           "trivia": {
             "leading": [
               {
-                "$text": "// above is a function declaration",
-                "$type": 137
+                "$type": 137,
+                "_content": " above is a function declaration"
               }
             ]
           }
@@ -106743,8 +106743,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// special optional and rest type syntax",
-                  "$type": 137
+                  "$type": 137,
+                  "_content": " special optional and rest type syntax"
                 }
               ],
               "trailing": [
@@ -106790,8 +106790,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// labeled elements",
-                  "$type": 137
+                  "$type": 137,
+                  "_content": " labeled elements"
                 }
               ]
             }
@@ -127924,8 +127924,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// These should generate the same AST aside from the parenthesized_type node",
-                  "$type": 137
+                  "$type": 137,
+                  "_content": " These should generate the same AST aside from the parenthesized_type node"
                 }
               ]
             }
@@ -128437,12 +128437,12 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "// This is a special construct, different from both \"typeof (f<T>)\" and",
-                  "$type": 137
+                  "$type": 137,
+                  "_content": " This is a special construct, different from both \"typeof (f<T>)\" and"
                 },
                 {
-                  "$text": "// \"(typeof f)<T>\" (which are both invalid)",
-                  "$type": 137
+                  "$type": 137,
+                  "_content": " \"(typeof f)<T>\" (which are both invalid)"
                 }
               ]
             }

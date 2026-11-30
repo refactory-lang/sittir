@@ -39,6 +39,7 @@ import {
 	simplifyArmStage,
 	unionRoutingGateB
 } from '../dsl/choice-arm-partition.ts';
+import { codegenSwitch } from './codegen-switches.ts';
 
 function findNestedSeparator(rule: AnyRule): RuleBase<'normalize'>['separator'] {
 	const sep = (rule as { separator?: RuleBase<'normalize'>['separator'] }).separator;
@@ -98,7 +99,7 @@ export function isStructuralChoice(rule: ChoiceRule<'simplify'>): boolean {
 	return rule.members.some((m) => (m.type === SEQ && m.members.length > 1) || carriesNamedField(m, simplifyArmStage));
 }
 
-let unionSlotRouting = process.env['SITTIR_UNION_SLOT_ROUTING'] !== '0';
+let unionSlotRouting = codegenSwitch('SITTIR_UNION_SLOT_ROUTING') !== '0';
 
 export function setUnionSlotRouting(on: boolean): boolean {
 	const prev = unionSlotRouting;

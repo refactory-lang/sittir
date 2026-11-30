@@ -40,7 +40,7 @@ fn slot_words(words: &[u32], cell: CellShape) -> Result<&[u32], ArenaError> {
 
 /// The cell at `site` of the read's record at `holder`, the record's shape
 /// found by `shape`; none for an item past the end of the list there.
-fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<Option<Cell>, ArenaError> {
+pub(crate) fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<Option<Cell>, ArenaError> {
     let (shape, words) = shape_of(arena, holder, shape, bits)?;
     let cell = *shape.cells.iter().find(|cell| cell.word == site.word).ok_or(malformed("cell site word", site.word))?;
     match cell.run {
@@ -75,7 +75,7 @@ pub fn site_row(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Opt
 /// What reading the record refuses, and `ArenaError::Malformed` for a site
 /// no cell of the record is at.
 pub fn holds_unit(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<bool, ArenaError> {
-    if arena.read_chunk(holder.chunk()) {
+    if arena.parsed_chunk(holder.chunk()) {
         return Ok(matches!(parsed_cell(arena, holder, shape, bits, site)?, Some(Cell::Unit { .. })));
     }
     let (record, _) = shape_of(arena, holder, shape, bits)?;

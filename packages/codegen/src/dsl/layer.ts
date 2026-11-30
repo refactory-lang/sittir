@@ -25,13 +25,13 @@ import { spellingFieldsOf } from './primitives/spellings.ts';
 import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
-import { verbCtxOf, type VerbCtx } from './verbs/copy.ts';
+import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
 import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect } from './verbs/effects.ts';
 import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
 import { applyRenames, renamedLists, vacatedNames, type ListRename } from './verbs/rename.ts';
 import { applyNarrows } from './verbs/narrow.ts';
-import { deadEnrichMints, withoutDeadNames } from './wire/dead-mints.ts';
+import { deadEnrichMints, reachableRuleNames, withoutDeadNames, type ReachableGrammar } from './wire/dead-mints.ts';
 import { derivationRecordsOf } from './wire/derivation-records.ts';
 import type { LiftName } from './wire/lift-names.ts';
 import type { OptionsConfig } from './wire/options-block.ts';
@@ -497,7 +497,7 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 		stageBases: inherited?.stageBases ?? (departsFromBase(wire, config) ? { name, raw: source, enriched: enrichedUpstream, inherited } : undefined),
 		enrichedUpstream
 	};
-	for (const copy of wire.copies.values()) if (copy.part === '.') ctx.lists.enlist(copy.source, copy.copy);
+	enlistWholeCopies(ctx.lists, wire.copies.values());
 	applyNarrows(layer.narrows, ctx);
 	applyLeads(layer.leads, ctx);
 	refuseChangedBaseCopyMints(wire, ctx.rules);
@@ -585,10 +585,15 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	const view = { grammar: { ...ctx.grammar, rules, supertypes: renamed.supertypes, inline: renamed.inline } };
 	const unaliased = dropFlattenedParentAliases(view.grammar, { __wireContext__: wire });
 	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf((projections ?? provenanceHere).splitFrom));
-	const dead = deadEnrichMints(view.grammar, { mints: getEnrichMints(ctx.base), protectedNames: ctx.protectedNames });
+	const given: ReachableGrammar = view.grammar;
+	const reachable = reachableRuleNames(
+		{ ...given, extras: renamed.extras ?? given.extras, externals: renamed.externals ?? given.externals, word: renamed.word ?? given.word },
+		{ protectedNames: ctx.protectedNames }
+	);
+	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
 	const blank = nativeRuleFn<() => Rule>('blank');
 	for (const name of dead) rules[name] = blank();
-	const deadMints = new Set([...(ctx.inherited?.deadMints ?? []), ...dead]);
+	const deadMints = new Set([...[...(ctx.inherited?.deadMints ?? [])].filter((name) => !reachable.has(name)), ...dead]);
 	const liftNames = new Map<string, LiftName>([...(ctx.inherited?.liftNames ?? []), ...wire.liftNames]);
 	const sections = resolutionSections(ctx.resolutions);
 	const supertypes = withoutDeadNames(renamed.supertypes, dead) as readonly unknown[];

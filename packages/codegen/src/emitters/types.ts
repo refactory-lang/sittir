@@ -4,6 +4,7 @@ import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '../dsl/symbol-ta
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isWordOrBuilderTextLeaf, isBuilderlessPunctuationLeaf } from '../compiler/model/node-map.ts';
+import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
 import { AbstractAssembledCompound, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { assertNever } from '../polymorph-variant.ts';
@@ -292,10 +293,14 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		const node = nodeMap.nodes.get(kind)!;
 		return isFixedTextLeaf(node) && generatedTypes.has(node.typeName) && hasKindId(kind, kindEntries);
 	});
+	const layoutKinds = layoutTokenKindsOf(nodeMap);
 	for (const kind of keywordNamespaceKinds) {
 		const node = nodeMap.nodes.get(kind)!;
+		const id = kindDiscriminantExpr(kind, nodeMap, kindEntries);
 		lines.push(
-			`export interface ${node.typeName}Ns extends KeywordNs<${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${JSON.stringify(fixedTextOfKind(node))}, ${kindDiscriminantExpr(kind, nodeMap, kindEntries)}> {}`
+			layoutKinds.has(kind)
+				? `export interface ${node.typeName}Ns extends LayoutNs<${id}, ${id}> {}`
+				: `export interface ${node.typeName}Ns extends KeywordNs<${id}, ${JSON.stringify(fixedTextOfKind(node))}, ${id}> {}`
 		);
 	}
 	const leafNamespaceKinds = leafKinds.filter((kind) => {
@@ -472,12 +477,14 @@ function internalModule(internalLines: readonly string[], publicTypeNames: reado
 }
 
 const VOCABULARY_IMPORTS = [
+	'AnyUntypedNode',
 	'ConfigOf',
 	'LooseConfigOf',
 	'WidenSlots',
 	'LooseValue',
 	'NodeNs',
 	'KeywordNs',
+	'LayoutNs',
 	'LeafNs',
 	'Terminal',
 	'TriviaFlanks',
@@ -559,6 +566,7 @@ interface NodeCategories {
 }
 
 function collectNodesByCategory(nodeMap: NodeMap): NodeCategories {
+	const layout = layoutTokenKindsOf(nodeMap);
 	const structNodes: StructuralNode[] = [];
 	const leafKinds: string[] = [];
 	const supertypes: { kind: string; subtypes: string[] }[] = [];
@@ -585,7 +593,7 @@ function collectNodesByCategory(nodeMap: NodeMap): NodeCategories {
 				break;
 			case 'keyword':
 			case 'punctuation':
-				tokenTexts.set(kind, node.text);
+				if (!layout.has(kind)) tokenTexts.set(kind, node.text);
 				if (isWordOrBuilderTextLeaf(node)) leafKinds.push(kind);
 				break;
 			case 'enum':

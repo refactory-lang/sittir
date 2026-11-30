@@ -290,7 +290,7 @@ describe('render pipeline optimization — views built as locals in the kind ren
 		expect(emitted.nodeRs.contents).toContain('let kw_j = node.kw_j();');
 		expect(emitted.nodeRs.contents).not.toContain('let kw_j = ListView {');
 		assertRustRenderRuntimeBehavior();
-	}, 20_000);
+	});
 
 	it('keeps choice-parent singular unnamed children on direct node views', () => {
 		// mergeChoiceBranches (PR-A) arm-lifts a choice-parent's unnamed

@@ -27,6 +27,7 @@ import type {
 	NodeValueStorage,
 	TextValueStorage
 } from '../compiler/model/node-map.ts';
+import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
 import {
 	isAuthoredCompound,
 	AssembledKeyword,
@@ -447,7 +448,7 @@ export function classifyPrimitiveField(
 export interface EnumArm {
 	readonly kind: string;
 	readonly id: number | undefined;
-	readonly text: string;
+	readonly text: string | undefined;
 }
 
 export interface EnumArms {
@@ -456,6 +457,22 @@ export interface EnumArms {
 	readonly sawNodeArm: boolean;
 	readonly verbatim: boolean;
 	readonly ownSymbolIds: readonly number[];
+}
+
+const layoutKindsCache = new WeakMap<NodeMap, ReadonlySet<string>>();
+
+function layoutKindsOf(nodeMap: NodeMap): ReadonlySet<string> {
+	let layout = layoutKindsCache.get(nodeMap);
+	if (layout === undefined) {
+		layout = layoutTokenKindsOf(nodeMap);
+		layoutKindsCache.set(nodeMap, layout);
+	}
+	return layout;
+}
+
+function isLayoutArm(nodeMap: NodeMap, kind: string | undefined, id: number | undefined): boolean {
+	const layout = layoutKindsOf(nodeMap);
+	return (kind !== undefined && layout.has(kind)) || (id !== undefined && layout.has(nodeMap.nodeByKindId?.get(id)?.kind ?? ''));
 }
 
 export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumArms {
@@ -468,11 +485,12 @@ export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumA
 	let sawNodeArm = false;
 	let verbatim = false;
 	const push = (kind: string, id: number | undefined, text: string): void => {
+		const spelled = isLayoutArm(nodeMap, kind, id) ? undefined : text;
 		if (!seenKinds.has(kind)) {
 			seenKinds.add(kind);
-			arms.push({ kind, id, text });
+			arms.push({ kind, id, text: spelled });
 		}
-		if (!seenTexts.has(text)) {
+		if (spelled !== undefined && !seenTexts.has(text)) {
 			seenTexts.add(text);
 			texts.push(text);
 		}
@@ -665,7 +683,7 @@ export function kindEnumTextIdPairs(
 	const seen = new Set<string>();
 	for (const arm of enumArmsOf(field, nodeMap).arms) {
 		const id = arm.id ?? (kindEntries !== undefined ? findOwnKindEntry(kindEntries, arm.kind)?.id : undefined);
-		if (id === undefined || seen.has(arm.text)) continue;
+		if (id === undefined || arm.text === undefined || seen.has(arm.text)) continue;
 		seen.add(arm.text);
 		out.push([arm.text, id]);
 	}
@@ -843,6 +861,14 @@ export function forwardsTargetArguments(node: AssembledNode, nodeMap: NodeMap): 
 	return forwardedTargetKind(node, nodeMap) !== null && registeredSlots(node).length === 0;
 }
 
+export function forwardedOptionsTarget(node: AssembledNode, nodeMap: NodeMap): AssembledNode | undefined {
+	if (!forwardsTargetArguments(node, nodeMap)) return undefined;
+	const target = nodeMap.nodes.get(forwardedTargetKind(node, nodeMap)!)!;
+	if (registeredSlots(target).length === 0) return undefined;
+	const shape = classifyFactoryShape(target, nodeMap);
+	return shape === 'spread' || shape === 'elements' ? undefined : target;
+}
+
 export function resolveFactoryFieldNames(node: AssembledNode): readonly string[] | undefined {
 	if (node instanceof AbstractAssembledCompound) {
 		if (node.slots.length === 0) return undefined;
@@ -985,6 +1011,7 @@ export interface KindEnumTextEntry {
 	readonly text: string;
 	readonly discriminant: string;
 	readonly keyword: boolean;
+	readonly layout?: true;
 }
 
 function isKeywordKindIn(nodeMap: NodeMap, kind: string | undefined): boolean {
@@ -1008,7 +1035,9 @@ export function fixedTextEntryOf(
 				: findKindEntryForLiteral(kindEntries, text) !== undefined
 					? kindDiscriminantExprForLiteral(text, kindEntries)
 					: undefined);
-		return discriminant === undefined ? undefined : { text, discriminant, keyword: resolved.modelType === 'keyword' };
+		return discriminant === undefined
+			? undefined
+			: { text, discriminant, keyword: resolved.modelType === 'keyword', ...(isLayoutArm(nodeMap, kindName, kindId) ? { layout: true as const } : {}) };
 	}
 	if (!isTerminalValue(value)) return undefined;
 	const discriminant =
@@ -1018,7 +1047,12 @@ export function fixedTextEntryOf(
 			: undefined);
 	return discriminant === undefined
 		? undefined
-		: { text: value.value, discriminant, keyword: isKeywordKindIn(nodeMap, findKindEntryForLiteral(kindEntries, value.value)?.kind) };
+		: {
+				text: value.value,
+				discriminant,
+				keyword: isKeywordKindIn(nodeMap, findKindEntryForLiteral(kindEntries, value.value)?.kind),
+				...(isLayoutArm(nodeMap, value.resolvedKind, value.resolvedKindId) ? { layout: true as const } : {})
+			};
 }
 
 export function kindEnumTextEntries(
@@ -1049,10 +1083,23 @@ export function kindEnumTextEntries(
 							? kindDiscriminantExpr(resolved.kind, nodeMap, kindEntries)
 							: `kindIdFromName(${JSON.stringify(resolved.kind)})`;
 			const keywordKind = rec !== undefined ? rec.kind : findKindEntryForLiteral(kindEntries, text)?.kind;
-			byText.push({ text, discriminant, keyword: isKeywordKindIn(nodeMap, keywordKind) });
+			byText.push({
+				text,
+				discriminant,
+				keyword: isKeywordKindIn(nodeMap, keywordKind),
+				...(keywordKind !== undefined && isLayoutArm(nodeMap, keywordKind, rec?.id) ? { layout: true as const } : {})
+			});
 		}
 	}
 	return byText;
+}
+
+export function kindEnumSpelledEntries(
+	f: AssembledNonterminal,
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[]
+): KindEnumTextEntry[] {
+	return kindEnumTextEntries(f, nodeMap, kindEntries).filter((entry) => !entry.layout);
 }
 
 export function emptyDefaultOf(
@@ -1090,6 +1137,13 @@ export function registeredSlots(node: {
 	if (node.configSlots === undefined) return node.slots.filter((slot) => slot.registeredOption !== undefined);
 	const config = new Set(node.configSlots);
 	return node.slots.filter((slot) => !config.has(slot));
+}
+
+export function optionKeysOf(node: {
+	readonly slots: readonly AssembledNonterminal[];
+	readonly configSlots?: readonly AssembledNonterminal[];
+}): readonly string[] {
+	return registeredSlots(node).map((slot) => slot.propertyName);
 }
 
 export function blankArmImports(nodeMap: NodeMap): readonly string[] {
@@ -1419,7 +1473,9 @@ export type SeatGeneric = 'Seat' | 'ConfigSeat' | 'OptionalConfigSeat';
 export interface RefusingParams {
 	readonly typeParams: string;
 	readonly params: string;
-	readonly seat?: { readonly generic: SeatGeneric; readonly declared: string; readonly signed: boolean; readonly numeric?: string };
+	readonly optionsParam?: true;
+	readonly valueForm?: true;
+	readonly seat?: { readonly generic: SeatGeneric; readonly declared: string; readonly signed: boolean; readonly numeric?: string; readonly branch?: string };
 }
 
 export function plainParams(params: string): RefusingParams {
@@ -1448,11 +1504,23 @@ export function refusingParam(
 const OPTIONAL_REFUSING = /^\.\.\.(\w+): \[(.*)\] & (RefuseUndeclared<\w+(?:, .+)?>)$/;
 const REQUIRED_REFUSING = /^(\w+): (\w+) & (RefuseUndeclared<\w+(?:, [^,]+(?:, true)?)?>)((?:, .*)?)$/;
 
+export function appendParam(params: string, param: string): string {
+	return params === '' ? param : `${params}, ${param}`;
+}
+
 export function withTrailingParam(refusing: RefusingParams, trailing: string): RefusingParams {
 	const optional = OPTIONAL_REFUSING.exec(refusing.params);
 	return {
 		typeParams: refusing.typeParams,
-		params: optional === null ? `${refusing.params}, ${trailing}` : `...${optional[1]}: [${optional[2]}, ${trailing}] & ${optional[3]}`
+		params: optional === null ? appendParam(refusing.params, trailing) : `...${optional[1]}: [${optional[2]}, ${trailing}] & ${optional[3]}`,
+		optionsParam: true
+	};
+}
+
+function carriedFlagsOf(refusing: RefusingParams): { readonly optionsParam?: true; readonly valueForm?: true } {
+	return {
+		...(refusing.optionsParam === true ? { optionsParam: true as const } : {}),
+		...(refusing.valueForm === true ? { valueForm: true as const } : {})
 	};
 }
 
@@ -1460,12 +1528,12 @@ export function optionalRefusing(refusing: RefusingParams): RefusingParams {
 	const required = REQUIRED_REFUSING.exec(refusing.params);
 	if (required === null) {
 		const params = refusing.params.replace(/^(\w+): /, '$1?: ');
-		return params === refusing.params ? refusing : { typeParams: refusing.typeParams, params };
+		return params === refusing.params ? refusing : { typeParams: refusing.typeParams, params, ...carriedFlagsOf(refusing) };
 	}
 	const params = `...${required[1]}: [${required[1]}?: ${required[2]}${required[4]}] & ${required[3]}`;
 	return refusing.seat?.generic === 'ConfigSeat' && required[4] === ''
-		? { typeParams: refusing.typeParams, params, seat: { ...refusing.seat, generic: 'OptionalConfigSeat' } }
-		: { typeParams: refusing.typeParams, params };
+		? { typeParams: refusing.typeParams, params, seat: { ...refusing.seat, generic: 'OptionalConfigSeat' }, ...carriedFlagsOf(refusing) }
+		: { typeParams: refusing.typeParams, params, ...carriedFlagsOf(refusing) };
 }
 
 type ParamSeat = NonNullable<RefusingParams['seat']>;

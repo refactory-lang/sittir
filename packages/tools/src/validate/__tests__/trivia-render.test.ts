@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import type { AnyUntypedNode } from '@sittir/types';
-import { carryReadTree, isCoordinate, sidesOf } from '@sittir/common/utils';
+import { carryParsedTree, isCoordinate, sidesOf } from '@sittir/common/utils';
 import { loadNativeEngine, loadSlotAccessorOf, readNodeOf, materializeDetached, parseNativeTree, fixtureReplayOf } from '../common.ts';
 import { detachedRenderer } from './helpers/detached-renderer.ts';
 import { createEngine } from '@sittir/common';
@@ -57,7 +57,7 @@ describe('read trivia layout, rendered detached', () => {
 		const at = source.indexOf('+');
 		const comment = sidesOf(binary._right)?.leading?.find(isCoordinate);
 		if (comment === undefined) throw new Error('expected the comment as a coordinate');
-		binary._operator = carryReadTree(comment, { $type: binary._operator, $treeHandle: comment.$treeHandle, $end: comment.$end, $span: { start: at, end: at + 1 } });
+		binary._operator = carryParsedTree(comment, { $type: binary._operator, $treeHandle: comment.$treeHandle, $end: comment.$end, $span: { start: at, end: at + 1 } });
 		expect((await fixtureReplayOf('rust'))(data as never as AnyUntypedNode, source)).toBe('fn f() {\n    x = a + /* x */ b;\n}');
 	});
 

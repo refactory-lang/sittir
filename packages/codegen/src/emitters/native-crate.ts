@@ -251,9 +251,8 @@ impl EngineGrammar for ${v.Name}Grammar {
 
     type Trivia = render::node::${TRIVIA_NODE};
 
-    fn whitespace(self) -> (&'static sittir_core::render::WhitespaceTable, &'static [sittir_core::types::KindId]) {
-        (&render::options::WHITESPACE, render::options::LAYOUT_KINDS)
-    }
+    const WHITESPACE: &'static sittir_core::render::WhitespaceTable = &render::options::WHITESPACE;
+    const LAYOUT_KINDS: &'static [sittir_core::types::KindId] = render::options::LAYOUT_KINDS;
 
     fn surface_kinds(self) -> sittir_core::trivia_table::SurfaceKinds {
         render::kind_ids::SURFACE_KINDS
@@ -273,6 +272,10 @@ impl EngineGrammar for ${v.Name}Grammar {
 
     fn admits(self, grammar: sittir_core::types::KindId, display: sittir_core::types::KindId) -> bool {
         <AnyNode as sittir_core::read::ReadNode>::admits(grammar, display)
+    }
+
+    fn render_read_node(self, at: sittir_core::slot::NodeIdOrCoordinate<'_>, ctx: &sittir_core::prepare::RenderContext<'_>, w: &mut dyn sittir_core::render::RenderSink) -> sittir_core::render::RenderResult {
+        sittir_core::prepare::render_read_node::<AnyNode>(at, ctx, w)
     }
 
     fn unit_id(self, nodes: &mut dyn sittir_core::nodes::Nodes<'_>, at: &sittir_core::nodes::Kid) -> Option<sittir_core::types::KindId> {

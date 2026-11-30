@@ -2,7 +2,8 @@
 # The protocol of docs/reviews/2026-10-29-paired-backends.md over any number of
 # versions, each a built tree read with one node storage (object unless named):
 # five rounds of every grammar's corpus worker and of the Rust construction
-# timing worker, then three rounds of the retained-memory worker. Each round
+# timing worker, five rounds of the parsed long list alone in its own worker,
+# then three rounds of the retained-memory worker. Each round
 # runs every version once in a fresh process; the order rotates by round and
 # reverses on odd rounds. Each receipt records the one-minute load beside the
 # process.
@@ -60,6 +61,9 @@ for index in range(5):
             worker(name, 'corpus', index, grammar)
     for name in order:
         worker(name, 'timing', index)
+for index in range(5):
+    for name in orderOf(index):
+        worker(name, 'list', index)
 for index in range(3):
     for name in orderOf(index):
         worker(name, 'memory', index)

@@ -438,7 +438,7 @@ describe('factories emitter — per-form factory emission', () => {
 
 	it('types the per-form factory parameter with the narrowed Config', () => {
 		const { factoriesSrc } = runPipeline([{ name: 'curly', selections: { 'opening:': '{', 'closing:': '}' } }]);
-		expect(factoriesSrc).toMatch(/export function buildIfaceBodyCurly\(config\??: T\.IfaceBody\.Curly\.Config\)[^\n]*\n\s*currentHandle\(\)\?\.admit\(TSKindId\.IfaceBody, \[config\], \[\]\);/);
+		expect(factoriesSrc).toMatch(/export function buildIfaceBodyCurly\(config\??: T\.IfaceBody\.Curly\.Config\)[^\n]*\n\s*currentHandle\(\)\?\.admit\?\.\(TSKindId\.IfaceBody, \[config\], \[\]\);/);
 	});
 
 	it('emitAll keeps refine form factories in the real generation path', async () => {

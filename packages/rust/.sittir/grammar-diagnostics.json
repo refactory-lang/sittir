@@ -52,6 +52,48 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
+    "message": "conflict between _attributed_parameter, _wildcard_pattern on ')' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_attributed_parameter",
+          "_wildcard_pattern"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_attributed_parameter"
+        ],
+        [
+          "_wildcard_pattern",
+          "_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'fn'",
+          "identifier",
+          "'('",
+          "identifier",
+          "'('",
+          "'_'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_attributed_parameter",
+          "_wildcard_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
     "message": "conflict between _primitive_type, _pattern_without_range on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -209,6 +251,48 @@
           "foreign_mod_item_semi",
           "foreign_mod_item_body",
           "function_modifiers_repeat1"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between parameters, tuple_struct_pattern on ')' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "parameters",
+          "tuple_struct_pattern"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "parameters"
+        ],
+        [
+          "tuple_struct_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'fn'",
+          "identifier",
+          "'('",
+          "'('",
+          "identifier",
+          "'('",
+          "')'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "parameters",
+          "tuple_struct_pattern"
         ]
       }
     }
@@ -426,20 +510,6 @@
       "symbols": [
         "parameters",
         "_pattern"
-      ]
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-unnecessary-upstream",
-    "severity": "info",
-    "grammar": "rust",
-    "message": "upstream declares the conflict parameters, tuple_struct_pattern, which the reshaped grammar never reports",
-    "canProceed": true,
-    "details": {
-      "symbols": [
-        "parameters",
-        "tuple_struct_pattern"
       ]
     }
   },
@@ -1749,30 +1819,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "literal.character: arm 146's builder takes its text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.string.bytes.raw: a preset at rawStringLiteralStart.prefix below a holder with no builder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.string.c.raw: a preset at rawStringLiteralStart.prefix below a holder with no builder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.string.raw: a preset at rawStringLiteralStart.prefix below a holder with no builder"
   },
   {
     "scope": "grammar",

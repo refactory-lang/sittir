@@ -107,6 +107,13 @@ describe('the portable build through the strict table', () => {
 		expect(() => runtime.build({ $path: 'type.function', trait: 'Fn', extern: 'x', parameters: [] })).toThrow(/no rust form of type\.function/);
 	});
 
+	it("writes a fn form's `fn` tight to its parameters whatever precedes it, and leaves a trait form's spacing as it was", () => {
+		for (const type of ["for<'a> fn(&'a u8)", 'extern "C" fn(u8)', 'unsafe fn(u8) -> u8', 'fn()', 'impl Fn(u8)', "dyn for<'a> Fn(&'a u8) -> u8"]) {
+			const source = `type T = ${type};`;
+			expect(render(runtime.build(runtime.read(runtime.engine.parse(source)) as never)).trim()).toBe(source);
+		}
+	});
+
 	it("builds parent visibility as `pub(super)`, and a restricted visibility's scope through the scope's path form, a keyword scope included", () => {
 		expect(render(runtime.build({ $path: 'modifier.visibility.public.parent' }))).toBe('pub(super)');
 		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', scope: 'super' }))).toBe('pub(in super)');

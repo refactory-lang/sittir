@@ -267,14 +267,6 @@ export const records = {
 		length: { word: 6, width: 4, forms: 3, built: 3 }
 	},
 	ForLifetimesNode: { words: 5, builtWords: 3, lifetimes: { word: 2, width: 3, forms: 1, built: 2 } },
-	FunctionTypeNode: {
-		words: 15,
-		builtWords: 6,
-		for_lifetimes: { word: 2, width: 3, forms: 1, built: 2 },
-		content: { word: 5, width: 3, forms: 1, built: 3 },
-		parameters: { word: 8, width: 3, forms: 1, built: 4 },
-		return_type: { word: 11, width: 4, forms: 3, built: 5 }
-	},
 	TupleTypeNode: { words: 5, builtWords: 3, types: { word: 2, width: 3, forms: 1, built: 2 } },
 	GenericFunctionNode: {
 		words: 8,
@@ -765,8 +757,22 @@ export const records = {
 		builtWords: 3,
 		visibility_modifier_pub_scope: { word: 2, width: 3, forms: 1, built: 2 }
 	},
-	FunctionTypeTraitFormNode: { words: 5, builtWords: 3, trait_: { word: 2, width: 3, forms: 1, built: 2 } },
-	FunctionTypeFnFormNode: { words: 5, builtWords: 3, function_modifiers: { word: 2, width: 3, forms: 1, built: 2 } },
+	FunctionTypeTraitFormNode: {
+		words: 15,
+		builtWords: 6,
+		for_lifetimes: { word: 2, width: 3, forms: 1, built: 2 },
+		trait_: { word: 5, width: 3, forms: 1, built: 3 },
+		parameters: { word: 8, width: 3, forms: 1, built: 4 },
+		return_type: { word: 11, width: 4, forms: 3, built: 5 }
+	},
+	FunctionTypeFnFormNode: {
+		words: 15,
+		builtWords: 6,
+		for_lifetimes: { word: 2, width: 3, forms: 1, built: 2 },
+		function_modifiers: { word: 5, width: 3, forms: 1, built: 3 },
+		parameters: { word: 8, width: 3, forms: 1, built: 4 },
+		return_type: { word: 11, width: 4, forms: 3, built: 5 }
+	},
 	ModItemExternalNode: {
 		words: 8,
 		builtWords: 4,

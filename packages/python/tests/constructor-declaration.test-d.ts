@@ -9,7 +9,7 @@ import { ir } from '../src/ir.ts';
 
 export function constructorNameIsNotAnInput(): void {
 	const parameters = ir.parameters({});
-	const body = ir.suiteEmpty({ newline: '\n' });
+	const body = ir.suiteEmpty();
 
 	ir.constructorDeclaration({ parameters, body });
 

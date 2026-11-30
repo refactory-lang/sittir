@@ -166,6 +166,12 @@ export function isBlank(rule: unknown): boolean {
 	return (r.type === CHOICE || r.type === SEQ) && Array.isArray(r.members) && r.members.length === 0;
 }
 
+export function isEmptyChoice(rule: unknown): boolean {
+	if (!rule || typeof rule !== 'object') return false;
+	const r = rule as { type?: unknown; members?: unknown };
+	return r.type === CHOICE && Array.isArray(r.members) && r.members.length === 0;
+}
+
 export function withoutBlankMembers<R extends RuleLike & { readonly members: readonly unknown[] }>(seq: R): R {
 	return seq.members.some(isBlank) ? { ...seq, members: seq.members.filter((member) => !isBlank(member)) } : seq;
 }
@@ -851,6 +857,13 @@ export function ruleListEntryOf(value: unknown): RuleListEntry | undefined {
 	if (rule.type === STRING && typeof rule.value === 'string') return { type: STRING, value: rule.value };
 	if (rule.type === PATTERN && typeof rule.value === 'string') return { type: PATTERN, value: rule.value };
 	return undefined;
+}
+
+export type PrecedenceEntry = Extract<RuleListEntry, { readonly type: typeof SYMBOL | typeof STRING }>;
+
+export function precedenceEntryOf(entry: unknown): PrecedenceEntry | undefined {
+	const listed = ruleListEntryOf(entry);
+	return listed?.type === PATTERN ? undefined : listed;
 }
 
 export interface RuleListParts {

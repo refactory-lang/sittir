@@ -5,7 +5,7 @@ import {
 	admitSlot,
 	markEdited as $edited,
 	RECEIVER,
-	carryReadTree,
+	carryParsedTree,
 	indexOf,
 	hydrateWith,
 	hydrateSlotWith,
@@ -3403,7 +3403,7 @@ export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown {
 	}
 	const fn = _wrapTable[data.$type as unknown as number];
 	if (fn === undefined) throw new Error(`no wrap reads a node of kind ${data.$type}`);
-	return carryReadTree(
+	return carryParsedTree(
 		data,
 		inTreeEngine(tree, () => fn(data, tree))
 	);

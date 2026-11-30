@@ -5,7 +5,7 @@ import {
 	admitSlot,
 	markEdited as $edited,
 	RECEIVER,
-	carryReadTree,
+	carryParsedTree,
 	indexOf,
 	hydrateWith,
 	hydrateSlotWith,
@@ -5787,196 +5787,6 @@ function wrapForLifetimes$with$lifetimes(this: Received<Held>, ...args: unknown[
 function wrapForLifetimes$lifetimes$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.Lifetimes>(this, '_lifetimes', tree);
-}
-
-export function wrapFunctionType(data: T.FunctionType, tree: TreeHandle): T.FunctionType.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FunctionType as const,
-		forLifetimes() {
-			return hoistRead(
-				hydrateSlot<T.ForLifetimes | undefined>(this, '_for_lifetimes', tree),
-				[listElementsHop('lifetimes', 'items')],
-				true
-			);
-		},
-		content() {
-			return hydrateSlot<T.FunctionTypeTraitForm | T.FunctionTypeFnForm>(this, '_content', tree);
-		},
-		parameters() {
-			return hoistRead(
-				hydrateSlot<T.Parameters>(this, '_parameters', tree),
-				[
-					function (this: object) {
-						return hydrateSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(
-							this,
-							'_elements',
-							tree
-						);
-					}
-				],
-				true
-			);
-		},
-		returnType() {
-			return hydrateSlot<T.Type | undefined>(this, '_return_type', tree);
-		},
-		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[READ_TREE]: tree,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		forLifetimes: wrapFunctionType$with$forLifetimes,
-		content: wrapFunctionType$with$content,
-		parameters: wrapFunctionType$with$parameters,
-		returnType: wrapFunctionType$with$returnType,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FunctionType.Parsed;
-}
-function wrapFunctionType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FunctionType;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'forLifetimes':
-			return hoistedWith(
-				node,
-				'forLifetimes',
-				'_for_lifetimes',
-				'lifetimes',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.ForLifetimes as const, optional: true, make: RAW.buildForLifetimes },
-								(v: NonNullable<T.FunctionType['_for_lifetimes']>) =>
-									wrapFunctionType(
-										{ ...$edited(data), _for_lifetimes: admitSlot(handle, 'function_type', 'forLifetimes', v) },
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: RAW.buildForLifetimes(
-									(RAW.buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.ForLifetimes
-			);
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.FunctionType['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapFunctionType({ ...$edited(data), _content: admitSlot(handle, 'function_type', 'content', v) }, tree)
-				)
-			);
-		case 'parameters':
-			return hoistedWith(
-				node,
-				'parameters',
-				'_parameters',
-				'elements',
-				false,
-				{
-					kind: TSKindId.ParametersElements as const,
-					optional: false,
-					make: RAW.buildParametersElements,
-					element: {
-						keys: ['attributeItem', 'content'],
-						make: RAW.buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
-					},
-					forms: [TSKindId.ParametersElementsReceiver]
-				},
-				handle,
-				args,
-				(args) =>
-					args.length === 0
-						? applySetter(args, (v: NonNullable<T.FunctionType['_parameters']>) =>
-								rebuilt(node, handle, () =>
-									wrapFunctionType(
-										{ ...$edited(data), _parameters: admitSlot(handle, 'function_type', 'parameters', v) },
-										tree
-									)
-								)
-							)
-						: applySetter(args, (list: never) =>
-								rebuilt(node, handle, () =>
-									((v: NonNullable<T.FunctionType['_parameters']>) =>
-										wrapFunctionType(
-											{ ...$edited(data), _parameters: admitSlot(handle, 'function_type', 'parameters', v) },
-											tree
-										))((list === undefined ? undefined : RAW.buildParameters(list)) as never)
-								)
-							),
-				(value) =>
-					applySetter([value], (v: NonNullable<T.FunctionType['_parameters']>) =>
-						rebuilt(node, handle, () =>
-							wrapFunctionType(
-								{ ...$edited(data), _parameters: admitSlot(handle, 'function_type', 'parameters', v) },
-								tree
-							)
-						)
-					),
-				undefined,
-				TSKindId.Parameters
-			);
-		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.FunctionType['_return_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapFunctionType(
-						{ ...$edited(data), _return_type: admitSlot(handle, 'function_type', 'returnType', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`function_type has no $with.${setter}`);
-}
-function wrapFunctionType$with$forLifetimes(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapFunctionType$with(receiverOf(this, '$with.forLifetimes'), 'forLifetimes', args);
-}
-function wrapFunctionType$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapFunctionType$with(receiverOf(this, '$with.content'), 'content', args);
-}
-function wrapFunctionType$with$parameters(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapFunctionType$with(receiverOf(this, '$with.parameters'), 'parameters', args);
-}
-function wrapFunctionType$with$returnType(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapFunctionType$with(receiverOf(this, '$with.returnType'), 'returnType', args);
-}
-
-function wrapFunctionType$forLifetimes$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ForLifetimes | undefined>(this, '_for_lifetimes', tree);
-}
-
-function wrapFunctionType$parameters$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.Parameters>(this, '_parameters', tree);
 }
 
 function wrapTupleType$listRead(this: { readonly types: () => unknown }): readonly unknown[] {
@@ -15899,8 +15709,33 @@ export function wrapFunctionTypeTraitForm(
 	const node = {
 		...data,
 		$type: TSKindId.FunctionTypeTraitForm as const,
+		forLifetimes() {
+			return hoistRead(
+				hydrateSlot<T.ForLifetimes | undefined>(this, '_for_lifetimes', tree),
+				[listElementsHop('lifetimes', 'items')],
+				true
+			);
+		},
 		trait() {
 			return hydrateSlot<T.TypeIdentifier | T.ScopedTypeIdentifier>(this, '_trait', tree);
+		},
+		parameters() {
+			return hoistRead(
+				hydrateSlot<T.Parameters>(this, '_parameters', tree),
+				[
+					function (this: object) {
+						return hydrateSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(
+							this,
+							'_elements',
+							tree
+						);
+					}
+				],
+				true
+			);
+		},
+		returnType() {
+			return hydrateSlot<T.Type | undefined>(this, '_return_type', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -15917,7 +15752,13 @@ export function wrapFunctionTypeTraitForm(
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { trait: wrapFunctionTypeTraitForm$with$trait, [RECEIVER]: node };
+	node.$with = {
+		forLifetimes: wrapFunctionTypeTraitForm$with$forLifetimes,
+		trait: wrapFunctionTypeTraitForm$with$trait,
+		parameters: wrapFunctionTypeTraitForm$with$parameters,
+		returnType: wrapFunctionTypeTraitForm$with$returnType,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FunctionTypeTraitForm.Parsed;
 }
@@ -15926,6 +15767,44 @@ function wrapFunctionTypeTraitForm$with(node: Held, setter: string, args: readon
 	const data = node[INPUT] as T.FunctionTypeTraitForm;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'forLifetimes':
+			return hoistedWith(
+				node,
+				'forLifetimes',
+				'_for_lifetimes',
+				'lifetimes',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ForLifetimes as const, optional: true, make: RAW.buildForLifetimes },
+								(v: NonNullable<T.FunctionTypeTraitForm['_for_lifetimes']>) =>
+									wrapFunctionTypeTraitForm(
+										{
+											...$edited(data),
+											_for_lifetimes: admitSlot(handle, 'function_type_trait_form', 'forLifetimes', v)
+										},
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: RAW.buildForLifetimes(
+									(RAW.buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.ForLifetimes
+			);
 		case 'trait':
 			return applySetter(args, (v: NonNullable<T.FunctionTypeTraitForm['_trait']>) =>
 				rebuilt(node, handle, () =>
@@ -15935,11 +15814,90 @@ function wrapFunctionTypeTraitForm$with(node: Held, setter: string, args: readon
 					)
 				)
 			);
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				{
+					kind: TSKindId.ParametersElements as const,
+					optional: false,
+					make: RAW.buildParametersElements,
+					element: {
+						keys: ['attributeItem', 'content'],
+						make: RAW.buildAttributedParameter,
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+					},
+					forms: [TSKindId.ParametersElementsReceiver]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (v: NonNullable<T.FunctionTypeTraitForm['_parameters']>) =>
+								rebuilt(node, handle, () =>
+									wrapFunctionTypeTraitForm(
+										{ ...$edited(data), _parameters: admitSlot(handle, 'function_type_trait_form', 'parameters', v) },
+										tree
+									)
+								)
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((v: NonNullable<T.FunctionTypeTraitForm['_parameters']>) =>
+										wrapFunctionTypeTraitForm(
+											{ ...$edited(data), _parameters: admitSlot(handle, 'function_type_trait_form', 'parameters', v) },
+											tree
+										))((list === undefined ? undefined : RAW.buildParameters(list)) as never)
+								)
+							),
+				(value) =>
+					applySetter([value], (v: NonNullable<T.FunctionTypeTraitForm['_parameters']>) =>
+						rebuilt(node, handle, () =>
+							wrapFunctionTypeTraitForm(
+								{ ...$edited(data), _parameters: admitSlot(handle, 'function_type_trait_form', 'parameters', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				TSKindId.Parameters
+			);
+		case 'returnType':
+			return applySetter(args, (v: NonNullable<T.FunctionTypeTraitForm['_return_type']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionTypeTraitForm(
+						{ ...$edited(data), _return_type: admitSlot(handle, 'function_type_trait_form', 'returnType', v) },
+						tree
+					)
+				)
+			);
 	}
 	throw new Error(`function_type_trait_form has no $with.${setter}`);
 }
+function wrapFunctionTypeTraitForm$with$forLifetimes(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapFunctionTypeTraitForm$with(receiverOf(this, '$with.forLifetimes'), 'forLifetimes', args);
+}
 function wrapFunctionTypeTraitForm$with$trait(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapFunctionTypeTraitForm$with(receiverOf(this, '$with.trait'), 'trait', args);
+}
+function wrapFunctionTypeTraitForm$with$parameters(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapFunctionTypeTraitForm$with(receiverOf(this, '$with.parameters'), 'parameters', args);
+}
+function wrapFunctionTypeTraitForm$with$returnType(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapFunctionTypeTraitForm$with(receiverOf(this, '$with.returnType'), 'returnType', args);
+}
+
+function wrapFunctionTypeTraitForm$forLifetimes$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ForLifetimes | undefined>(this, '_for_lifetimes', tree);
+}
+
+function wrapFunctionTypeTraitForm$parameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.Parameters>(this, '_parameters', tree);
 }
 
 export function wrapFunctionTypeFnForm(data: T.FunctionTypeFnForm, tree: TreeHandle): T.FunctionTypeFnForm.Parsed {
@@ -15947,8 +15905,33 @@ export function wrapFunctionTypeFnForm(data: T.FunctionTypeFnForm, tree: TreeHan
 	const node = {
 		...data,
 		$type: TSKindId.FunctionTypeFnForm as const,
+		forLifetimes() {
+			return hoistRead(
+				hydrateSlot<T.ForLifetimes | undefined>(this, '_for_lifetimes', tree),
+				[listElementsHop('lifetimes', 'items')],
+				true
+			);
+		},
 		functionModifiers() {
 			return hydrateSlot<T.FunctionModifiers | undefined>(this, '_function_modifiers', tree);
+		},
+		parameters() {
+			return hoistRead(
+				hydrateSlot<T.Parameters>(this, '_parameters', tree),
+				[
+					function (this: object) {
+						return hydrateSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(
+							this,
+							'_elements',
+							tree
+						);
+					}
+				],
+				true
+			);
+		},
+		returnType() {
+			return hydrateSlot<T.Type | undefined>(this, '_return_type', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -15965,7 +15948,13 @@ export function wrapFunctionTypeFnForm(data: T.FunctionTypeFnForm, tree: TreeHan
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { functionModifiers: wrapFunctionTypeFnForm$with$functionModifiers, [RECEIVER]: node };
+	node.$with = {
+		forLifetimes: wrapFunctionTypeFnForm$with$forLifetimes,
+		functionModifiers: wrapFunctionTypeFnForm$with$functionModifiers,
+		parameters: wrapFunctionTypeFnForm$with$parameters,
+		returnType: wrapFunctionTypeFnForm$with$returnType,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FunctionTypeFnForm.Parsed;
 }
@@ -15974,6 +15963,41 @@ function wrapFunctionTypeFnForm$with(node: Held, setter: string, args: readonly 
 	const data = node[INPUT] as T.FunctionTypeFnForm;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'forLifetimes':
+			return hoistedWith(
+				node,
+				'forLifetimes',
+				'_for_lifetimes',
+				'lifetimes',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ForLifetimes as const, optional: true, make: RAW.buildForLifetimes },
+								(v: NonNullable<T.FunctionTypeFnForm['_for_lifetimes']>) =>
+									wrapFunctionTypeFnForm(
+										{ ...$edited(data), _for_lifetimes: admitSlot(handle, 'function_type_fn_form', 'forLifetimes', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: RAW.buildForLifetimes(
+									(RAW.buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.ForLifetimes
+			);
 		case 'functionModifiers':
 			return applySetter(args, (v: NonNullable<T.FunctionTypeFnForm['_function_modifiers']>) =>
 				rebuilt(node, handle, () =>
@@ -15986,11 +16010,90 @@ function wrapFunctionTypeFnForm$with(node: Held, setter: string, args: readonly 
 					)
 				)
 			);
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				{
+					kind: TSKindId.ParametersElements as const,
+					optional: false,
+					make: RAW.buildParametersElements,
+					element: {
+						keys: ['attributeItem', 'content'],
+						make: RAW.buildAttributedParameter,
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+					},
+					forms: [TSKindId.ParametersElementsReceiver]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (v: NonNullable<T.FunctionTypeFnForm['_parameters']>) =>
+								rebuilt(node, handle, () =>
+									wrapFunctionTypeFnForm(
+										{ ...$edited(data), _parameters: admitSlot(handle, 'function_type_fn_form', 'parameters', v) },
+										tree
+									)
+								)
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((v: NonNullable<T.FunctionTypeFnForm['_parameters']>) =>
+										wrapFunctionTypeFnForm(
+											{ ...$edited(data), _parameters: admitSlot(handle, 'function_type_fn_form', 'parameters', v) },
+											tree
+										))((list === undefined ? undefined : RAW.buildParameters(list)) as never)
+								)
+							),
+				(value) =>
+					applySetter([value], (v: NonNullable<T.FunctionTypeFnForm['_parameters']>) =>
+						rebuilt(node, handle, () =>
+							wrapFunctionTypeFnForm(
+								{ ...$edited(data), _parameters: admitSlot(handle, 'function_type_fn_form', 'parameters', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				TSKindId.Parameters
+			);
+		case 'returnType':
+			return applySetter(args, (v: NonNullable<T.FunctionTypeFnForm['_return_type']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionTypeFnForm(
+						{ ...$edited(data), _return_type: admitSlot(handle, 'function_type_fn_form', 'returnType', v) },
+						tree
+					)
+				)
+			);
 	}
 	throw new Error(`function_type_fn_form has no $with.${setter}`);
 }
+function wrapFunctionTypeFnForm$with$forLifetimes(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapFunctionTypeFnForm$with(receiverOf(this, '$with.forLifetimes'), 'forLifetimes', args);
+}
 function wrapFunctionTypeFnForm$with$functionModifiers(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapFunctionTypeFnForm$with(receiverOf(this, '$with.functionModifiers'), 'functionModifiers', args);
+}
+function wrapFunctionTypeFnForm$with$parameters(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapFunctionTypeFnForm$with(receiverOf(this, '$with.parameters'), 'parameters', args);
+}
+function wrapFunctionTypeFnForm$with$returnType(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapFunctionTypeFnForm$with(receiverOf(this, '$with.returnType'), 'returnType', args);
+}
+
+function wrapFunctionTypeFnForm$forLifetimes$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ForLifetimes | undefined>(this, '_for_lifetimes', tree);
+}
+
+function wrapFunctionTypeFnForm$parameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.Parameters>(this, '_parameters', tree);
 }
 
 export function wrapModItemExternal(data: T.ModItemExternal, tree: TreeHandle): T.ModItemExternal.Parsed {
@@ -24434,69 +24537,6 @@ function viewForLifetimes(data: RecordPosition, tree: TreeHandle): T.ForLifetime
 	return node as unknown as T.ForLifetimes.Parsed;
 }
 
-function viewFunctionType$forLifetimes(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ForLifetimes | undefined>(this, 2, 3, 1, 2),
-		[listElementsHop('lifetimes', 'items')],
-		true
-	);
-}
-function viewFunctionType$content(this: RecordHandle) {
-	return viewSlot<T.FunctionTypeTraitForm | T.FunctionTypeFnForm>(this, 5, 3, 1, 3);
-}
-function viewFunctionType$parameters(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.Parameters>(this, 8, 3, 1, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 3, 1, 2);
-			}
-		],
-		true
-	);
-}
-function viewFunctionType$returnType(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 11, 4, 3, 5);
-}
-function viewFunctionType$forLifetimes$native(this: RecordHandle) {
-	return viewSlot<T.ForLifetimes | undefined>(this, 2, 3, 1, 2);
-}
-function viewFunctionType$parameters$native(this: RecordHandle) {
-	return viewSlot<T.Parameters>(this, 8, 3, 1, 4);
-}
-function viewFunctionType(data: RecordPosition, tree: TreeHandle): T.FunctionType.Parsed {
-	const node = {
-		$type: TSKindId.FunctionType as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		forLifetimes: viewFunctionType$forLifetimes,
-		content: viewFunctionType$content,
-		parameters: viewFunctionType$parameters,
-		returnType: viewFunctionType$returnType,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = {
-		forLifetimes: $with$forLifetimes,
-		content: $with$content,
-		parameters: $with$parameters,
-		returnType: $with$returnType,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FunctionType.Parsed;
-}
-
 function viewTupleType$types(this: RecordHandle) {
 	return hoistRead(viewSlot<T.Types>(this, 2, 3, 1, 2), [listElementsHop(undefined, 'items')], true);
 }
@@ -29670,8 +29710,35 @@ function viewVisibilityModifierPub(data: RecordPosition, tree: TreeHandle): T.Vi
 	return node as unknown as T.VisibilityModifierPub.Parsed;
 }
 
+function viewFunctionTypeTraitForm$forLifetimes(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ForLifetimes | undefined>(this, 2, 3, 1, 2),
+		[listElementsHop('lifetimes', 'items')],
+		true
+	);
+}
 function viewFunctionTypeTraitForm$trait(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifier>(this, 5, 3, 1, 3);
+}
+function viewFunctionTypeTraitForm$parameters(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.Parameters>(this, 8, 3, 1, 4),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 3, 1, 2);
+			}
+		],
+		true
+	);
+}
+function viewFunctionTypeTraitForm$returnType(this: RecordHandle) {
+	return viewSlot<T.Type | undefined>(this, 11, 4, 3, 5);
+}
+function viewFunctionTypeTraitForm$forLifetimes$native(this: RecordHandle) {
+	return viewSlot<T.ForLifetimes | undefined>(this, 2, 3, 1, 2);
+}
+function viewFunctionTypeTraitForm$parameters$native(this: RecordHandle) {
+	return viewSlot<T.Parameters>(this, 8, 3, 1, 4);
 }
 function viewFunctionTypeTraitForm(data: RecordPosition, tree: TreeHandle): T.FunctionTypeTraitForm.Parsed {
 	const node = {
@@ -29681,7 +29748,10 @@ function viewFunctionTypeTraitForm(data: RecordPosition, tree: TreeHandle): T.Fu
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		forLifetimes: viewFunctionTypeTraitForm$forLifetimes,
 		trait: viewFunctionTypeTraitForm$trait,
+		parameters: viewFunctionTypeTraitForm$parameters,
+		returnType: viewFunctionTypeTraitForm$returnType,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -29692,13 +29762,46 @@ function viewFunctionTypeTraitForm(data: RecordPosition, tree: TreeHandle): T.Fu
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { trait: $with$trait, [RECEIVER]: node };
+	node.$with = {
+		forLifetimes: $with$forLifetimes,
+		trait: $with$trait,
+		parameters: $with$parameters,
+		returnType: $with$returnType,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FunctionTypeTraitForm.Parsed;
 }
 
+function viewFunctionTypeFnForm$forLifetimes(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ForLifetimes | undefined>(this, 2, 3, 1, 2),
+		[listElementsHop('lifetimes', 'items')],
+		true
+	);
+}
 function viewFunctionTypeFnForm$functionModifiers(this: RecordHandle) {
-	return viewSlot<T.FunctionModifiers | undefined>(this, 2, 3, 1, 2);
+	return viewSlot<T.FunctionModifiers | undefined>(this, 5, 3, 1, 3);
+}
+function viewFunctionTypeFnForm$parameters(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.Parameters>(this, 8, 3, 1, 4),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 3, 1, 2);
+			}
+		],
+		true
+	);
+}
+function viewFunctionTypeFnForm$returnType(this: RecordHandle) {
+	return viewSlot<T.Type | undefined>(this, 11, 4, 3, 5);
+}
+function viewFunctionTypeFnForm$forLifetimes$native(this: RecordHandle) {
+	return viewSlot<T.ForLifetimes | undefined>(this, 2, 3, 1, 2);
+}
+function viewFunctionTypeFnForm$parameters$native(this: RecordHandle) {
+	return viewSlot<T.Parameters>(this, 8, 3, 1, 4);
 }
 function viewFunctionTypeFnForm(data: RecordPosition, tree: TreeHandle): T.FunctionTypeFnForm.Parsed {
 	const node = {
@@ -29708,7 +29811,10 @@ function viewFunctionTypeFnForm(data: RecordPosition, tree: TreeHandle): T.Funct
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		forLifetimes: viewFunctionTypeFnForm$forLifetimes,
 		functionModifiers: viewFunctionTypeFnForm$functionModifiers,
+		parameters: viewFunctionTypeFnForm$parameters,
+		returnType: viewFunctionTypeFnForm$returnType,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -29719,7 +29825,13 @@ function viewFunctionTypeFnForm(data: RecordPosition, tree: TreeHandle): T.Funct
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { functionModifiers: $with$functionModifiers, [RECEIVER]: node };
+	node.$with = {
+		forLifetimes: $with$forLifetimes,
+		functionModifiers: $with$functionModifiers,
+		parameters: $with$parameters,
+		returnType: $with$returnType,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FunctionTypeFnForm.Parsed;
 }
@@ -32620,7 +32732,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Lifetime]: (d, t) => wrapLifetime(d as unknown as T.Lifetime, t),
 	[TSKindId.ArrayType]: (d, t) => wrapArrayType(d as unknown as T.ArrayType, t),
 	[TSKindId.ForLifetimes]: (d, t) => wrapForLifetimes(d as unknown as T.ForLifetimes, t),
-	[TSKindId.FunctionType]: (d, t) => wrapFunctionType(d as unknown as T.FunctionType, t),
 	[TSKindId.TupleType]: (d, t) => wrapTupleType(d as unknown as T.TupleType, t),
 	[TSKindId.GenericFunction]: (d, t) => wrapGenericFunction(d as unknown as T.GenericFunction, t),
 	[TSKindId.GenericType]: (d, t) => wrapGenericType(d as unknown as T.GenericType, t),
@@ -32912,7 +33023,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.Lifetime]: viewLifetime,
 	[TSKindId.ArrayType]: viewArrayType,
 	[TSKindId.ForLifetimes]: viewForLifetimes,
-	[TSKindId.FunctionType]: viewFunctionType,
 	[TSKindId.TupleType]: viewTupleType,
 	[TSKindId.GenericFunction]: viewGenericFunction,
 	[TSKindId.GenericType]: viewGenericType,
@@ -33341,18 +33451,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapForLifetimes$lifetimes$native.call(this);
 		}
 	}),
-	[TSKindId.FunctionType]: Object.freeze({
-		forLifetimes(this: object) {
-			return isRecordPosition(this)
-				? viewFunctionType$forLifetimes$native.call(this as unknown as RecordHandle)
-				: wrapFunctionType$forLifetimes$native.call(this);
-		},
-		parameters(this: object) {
-			return isRecordPosition(this)
-				? viewFunctionType$parameters$native.call(this as unknown as RecordHandle)
-				: wrapFunctionType$parameters$native.call(this);
-		}
-	}),
 	[TSKindId.TupleType]: Object.freeze({
 		types(this: object) {
 			return isRecordPosition(this)
@@ -33552,6 +33650,30 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewVisibilityModifierPub$visibilityModifierPubScope$native.call(this as unknown as RecordHandle)
 				: wrapVisibilityModifierPub$visibilityModifierPubScope$native.call(this);
+		}
+	}),
+	[TSKindId.FunctionTypeTraitForm]: Object.freeze({
+		forLifetimes(this: object) {
+			return isRecordPosition(this)
+				? viewFunctionTypeTraitForm$forLifetimes$native.call(this as unknown as RecordHandle)
+				: wrapFunctionTypeTraitForm$forLifetimes$native.call(this);
+		},
+		parameters(this: object) {
+			return isRecordPosition(this)
+				? viewFunctionTypeTraitForm$parameters$native.call(this as unknown as RecordHandle)
+				: wrapFunctionTypeTraitForm$parameters$native.call(this);
+		}
+	}),
+	[TSKindId.FunctionTypeFnForm]: Object.freeze({
+		forLifetimes(this: object) {
+			return isRecordPosition(this)
+				? viewFunctionTypeFnForm$forLifetimes$native.call(this as unknown as RecordHandle)
+				: wrapFunctionTypeFnForm$forLifetimes$native.call(this);
+		},
+		parameters(this: object) {
+			return isRecordPosition(this)
+				? viewFunctionTypeFnForm$parameters$native.call(this as unknown as RecordHandle)
+				: wrapFunctionTypeFnForm$parameters$native.call(this);
 		}
 	}),
 	[TSKindId.ModItemExternal]: Object.freeze({
@@ -33791,7 +33913,7 @@ export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown {
 	}
 	const fn = _wrapTable[data.$type as unknown as number];
 	if (fn === undefined) throw new Error(`no wrap reads a node of kind ${data.$type}`);
-	return carryReadTree(
+	return carryParsedTree(
 		data,
 		inTreeEngine(tree, () => fn(data, tree))
 	);

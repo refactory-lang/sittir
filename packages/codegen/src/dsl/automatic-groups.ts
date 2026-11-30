@@ -1,6 +1,6 @@
 import type { Rule } from '../types/rule.ts';
 import { isChoiceType, isPrecWrapper, isSymbolType, type RuntimeRule } from '../types/runtime-shapes.ts';
-import type { EnrichCtx, EnrichRuleOrigin } from './enrich-ctx.ts';
+import { recordMintOwner, type EnrichCtx, type EnrichRuleOrigin } from './enrich-ctx.ts';
 import { ruleKey, rulesEqual, separatedListBodyInfo, unwrapPrec, type SeparatedListBodyInfo } from './rule-patterns.ts';
 
 type AutomaticGroupContext = Pick<
@@ -108,17 +108,15 @@ export function visibleGroupSynthName(
 	const key = ruleKey(registeredBody as RuntimeRule);
 	const existing = groupDedupeMap[key];
 	if (existing !== undefined) {
-		if (!(existing in clauseGroupRules)) {
-			clauseGroupRules[existing] = registeredBody;
-			ruleOrigins.set(existing, { kind: 'visible-subsequence' });
-		}
+		if (!(existing in clauseGroupRules)) clauseGroupRules[existing] = registeredBody;
+		recordMintOwner(ruleOrigins, existing, 'visible-subsequence', parentKind);
 		return existing;
 	}
 	const base = parentKind.replace(/^_+/, '');
 	const register = (name: string, body: Rule = registeredBody): string => {
 		groupDedupeMap[key] = name;
 		clauseGroupRules[name] = body;
-		ruleOrigins.set(name, { kind: 'visible-subsequence' });
+		recordMintOwner(ruleOrigins, name, 'visible-subsequence', parentKind);
 		return name;
 	};
 	const listInfo = separatedListNameCounts !== undefined ? separatedListBodyInfo(content, ctx.sourceSymbols) : null;
