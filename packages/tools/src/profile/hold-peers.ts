@@ -152,11 +152,12 @@ export function claim(
 	const marked = new Set([...holding.held, ...holding.kept, ...holding.bystanders].map(([pid, started]) => `${pid} ${started}`));
 	const unmarked = (row: ProcessRow) => !marked.has(`${row.pid} ${row.started}`);
 	const fresh = peerWork(scope, self, name).filter(unmarked);
-	const taken = fresh.filter((row) => !row.background || inherited.has(row.pid) || shared.has(row.pid));
+	const adopted = table.filter((row) => shared.has(row.pid) && unmarked(row) && !fresh.includes(row));
+	const taken = [...fresh.filter((row) => !row.background || inherited.has(row.pid) || shared.has(row.pid)), ...adopted];
 	const passed = fresh.filter((row) => !taken.includes(row));
 	const owned = new Set(holding.held.map(([, , group]) => group));
 	const claimed = new Set(taken.map((row) => row.group).filter((group) => !owned.has(group)));
-	const others = table.filter((row) => claimed.has(row.group) && unmarked(row) && !fresh.includes(row));
+	const others = table.filter((row) => claimed.has(row.group) && unmarked(row) && !fresh.includes(row) && !adopted.includes(row));
 	return { taken, kept: [...passed, ...others.filter((row) => row.background)], bystanders: others.filter((row) => !row.background) };
 }
 

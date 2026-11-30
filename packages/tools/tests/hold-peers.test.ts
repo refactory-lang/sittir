@@ -244,6 +244,18 @@ it('joins a process another hold demoted, and keeps one nothing held', () => {
 	expect([pids(found.taken), pids(found.kept)]).toEqual([[11], [12]]);
 });
 
+it('joins a process another hold demoted that has since been orphaned out of every session', () => {
+	const rows = parseProcessTable(
+		[
+			'   10     1    10   31 Mon Nov  9 09:00:00 2026 claude',
+			'   11    10    10   31 Mon Nov  9 09:00:01 2026 node',
+			'   12     1    10    4 Mon Nov  9 09:00:02 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	expect(pids(claim(rows, undefined, undefined, none, undefined, new Set([12])).taken)).toEqual([11, 12]);
+});
+
 it('gives back, of what a hold took, only what no other hold still holds', () => {
 	const processes = new Map([
 		[11, true],
