@@ -570,6 +570,10 @@ Whether the owner's model node holds a child kind in a slot that holds other kin
 
 The grammar's word matcher, passed in with the other inputs. It is `undefined` when the grammar declares no `word`.
 
+### `packages/codegen/src/bindings/grammar-bindings.ts::relaxSitesOf`
+
+The choices where a relaxed literal's display joins: for each rule, each choice whose named aliases of strings to one display hold the whole family but not every text, with the path to it. A choice nested directly in a choice belongs to the outer one's site, since the patch adds its arm to the choice the whole alternation reads as. An optional of one member, `CHOICE(x, BLANK)` as both runtimes build it (`optionalContentOf`), is a boundary: the walk steps to `x` by its index and starts a new site there, as it does through any single-content wrapper. So a choice of arms under an optional is its own site, and the patch path reaches it in both runtimes.
+
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
 Where `bindings-inventory --write` writes a grammar's generated layer: `grammars.ts::BINDINGS_MODULE` in the grammar's package, beside its `grammar.sittir.ts`.

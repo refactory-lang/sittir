@@ -4,7 +4,6 @@ import {
 	FIELD,
 	IMMEDIATE_TOKEN,
 	NEWLINE,
-	OPTIONAL,
 	PATTERN,
 	REPEAT,
 	REPEAT1,
@@ -23,7 +22,6 @@ import type {
 	FieldRule,
 	ImmediateTokenRule,
 	NewlineRule,
-	OptionalRule,
 	PatternRule,
 	PrecDynamicRule,
 	PrecLeftRule,
@@ -95,7 +93,7 @@ export interface StructuralBuilder extends RuleBuilder<'evaluate'> {
 	blank(): BlankRule<'evaluate'>;
 	seq(...members: Rule<'evaluate'>[]): SeqRule<'evaluate'>;
 	choice(...members: Rule<'evaluate'>[]): ChoiceRule<'evaluate'>;
-	optional(content: Rule<'evaluate'>): OptionalRule<'evaluate'>;
+	optional(content: Rule<'evaluate'>): ChoiceRule<'evaluate'>;
 	repeat(content: Rule<'evaluate'>): RepeatRule<'evaluate'>;
 	repeat1(content: Rule<'evaluate'>): Repeat1Rule<'evaluate'>;
 	field(name: string, content: Rule<'evaluate'>): FieldRule<'evaluate'>;
@@ -171,7 +169,7 @@ const structuralPrec: StructuralPrec = Object.assign(
 export const structuralBuilder: StructuralBuilder = {
 	seq: (...members) => ({ type: SEQ, members }),
 	choice: (...members) => ({ type: CHOICE, members }),
-	optional: (content) => ({ type: OPTIONAL, content }),
+	optional: (content) => ({ type: CHOICE, members: [content, { type: 'BLANK' }] }),
 	repeat: (content) => ({ type: REPEAT, content }),
 	repeat1: (content) => ({ type: REPEAT1, content }),
 	field: (name, content) => ({ type: FIELD, name, content }),
@@ -190,10 +188,9 @@ export const structuralBuilder: StructuralBuilder = {
 };
 
 function structuralAlias(content: Structural, target: string | SymbolRule<'evaluate'>): AliasRule<'evaluate'> {
-	const inner = content.type === SYMBOL ? { ...content, inline: false } : content;
 	return {
 		type: ALIAS,
-		content: inner,
+		content,
 		named: typeof target !== 'string',
 		value: typeof target === 'string' ? target : target.name
 	};

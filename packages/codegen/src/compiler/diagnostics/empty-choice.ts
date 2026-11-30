@@ -1,27 +1,10 @@
 import { isEmptyChoice } from '../../dsl/rule-patterns.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import type { EmptyChoice, RawGrammar } from '../types.ts';
-
-interface RuleNode {
-	readonly type?: unknown;
-	readonly members?: unknown;
-	readonly content?: unknown;
-}
-
-const isNode = (value: unknown): value is RuleNode => typeof value === 'object' && value !== null && !Array.isArray(value);
-const within = (path: string, step: string): string => (path === '' ? step : `${path}/${step}`);
+import { rulePositionsOf } from './rule-positions.ts';
 
 export function emptyChoicesOf(rules: Readonly<Record<string, unknown>>): EmptyChoice[] {
-	const found: EmptyChoice[] = [];
-	const visit = (rule: unknown, ownerKind: string, path: string): void => {
-		if (!isNode(rule)) return;
-		const members: readonly unknown[] = Array.isArray(rule.members) ? rule.members : [];
-		if (isEmptyChoice(rule)) found.push({ ownerKind, path });
-		members.forEach((member, index) => visit(member, ownerKind, within(path, `members.${index}`)));
-		if (rule.content !== undefined) visit(rule.content, ownerKind, within(path, 'content'));
-	};
-	for (const [ownerKind, rule] of Object.entries(rules)) visit(rule, ownerKind, '');
-	return found;
+	return rulePositionsOf(rules, (node) => (isEmptyChoice(node) ? true : undefined)).map(({ ownerKind, path }) => ({ ownerKind, path }));
 }
 
 export function emptyChoiceRecords(raw: Pick<RawGrammar, 'name' | 'emptyChoices'>): GrammarDiagnostic[] {

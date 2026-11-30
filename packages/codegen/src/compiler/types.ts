@@ -116,6 +116,12 @@ export interface EmptyChoice {
 	readonly path: string;
 }
 
+export interface FlaggedPattern {
+	readonly ownerKind?: string;
+	readonly path: string;
+	readonly flags: string;
+}
+
 export interface RawGrammar {
 	readonly name: string;
 	readonly rules: Record<string, Rule<'evaluate'>>;
@@ -163,6 +169,7 @@ export interface RawGrammar {
 	readonly bodyPatternZeroMatches?: readonly string[];
 	readonly desugarDivergences?: readonly DesugarDivergenceEvent[];
 	readonly emptyChoices?: readonly EmptyChoice[];
+	readonly flaggedPatterns?: readonly FlaggedPattern[];
 	readonly layerDiagnostics?: readonly GrammarDiagnostic[];
 	readonly derivationRecords?: DerivationRecords;
 	readonly renamedFrom?: Readonly<Record<string, string>>;

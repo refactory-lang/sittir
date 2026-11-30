@@ -38,7 +38,7 @@ import {
 	SYMBOL,
 	TOKEN,
 } from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, ChoiceRule, PhaseName, RenderRule, Rule, SeqRule } from '../types/rule.ts';
+import type { AnyRule, ChoiceRule, PatternRule, PhaseName, RenderRule, Rule, SeqRule, StringRule } from '../types/rule.ts';
 import type {
 	PatternRule as GrammarPatternRule,
 	StringRule as GrammarStringRule,
@@ -676,6 +676,17 @@ export type GrammarRecord = Record<string, unknown>;
 
 export const isRecord = (value: unknown): value is GrammarRecord => typeof value === 'object' && value !== null && !Array.isArray(value);
 
+export function ruleOf(body: string | RegExp): StringRule<'evaluate'> | PatternRule<'evaluate'>;
+export function ruleOf(body: unknown, name?: string): Rule<'evaluate'>;
+export function ruleOf(body: unknown, name?: string): Rule<'evaluate'> {
+	if (body === undefined || body === null) throw new Error(name === undefined ? 'Undefined symbol' : `Rule '${name}' returned undefined.`);
+	if (body instanceof ReferenceError) throw body;
+	if (typeof body === 'string') return { type: STRING, value: body };
+	if (body instanceof RegExp) return body.flags ? { type: PATTERN, value: body.source, flags: body.flags } : { type: PATTERN, value: body.source };
+	if (isRecord(body) && typeof body.type === 'string') return body as unknown as Rule<'evaluate'>;
+	throw new TypeError(`Invalid rule: ${String(body)}`);
+}
+
 export function symbolNames(rule: unknown, out: Set<string> = new Set()): Set<string> {
 	if (Array.isArray(rule)) for (const r of rule) symbolNames(r, out);
 	else if (isRecord(rule)) {
@@ -841,13 +852,14 @@ export interface SymbolFacts {
 export type RuleListEntry = GrammarSymbolRule | GrammarStringRule | GrammarPatternRule;
 
 export function ruleListEntryOf(value: unknown): RuleListEntry | undefined {
-	if (typeof value === 'string') return { type: STRING, value };
-	if (value instanceof RegExp) return { type: PATTERN, value: value.source };
+	if (typeof value === 'string' || value instanceof RegExp) return ruleListEntryOf(ruleOf(value));
 	if (value === null || typeof value !== 'object') return undefined;
-	const rule = value as { readonly type?: unknown; readonly name?: unknown; readonly value?: unknown };
+	const rule = value as { readonly type?: unknown; readonly name?: unknown; readonly value?: unknown; readonly flags?: unknown };
 	if (rule.type === SYMBOL && typeof rule.name === 'string') return { type: SYMBOL, name: rule.name };
 	if (rule.type === STRING && typeof rule.value === 'string') return { type: STRING, value: rule.value };
-	if (rule.type === PATTERN && typeof rule.value === 'string') return { type: PATTERN, value: rule.value };
+	if (rule.type === PATTERN && typeof rule.value === 'string') {
+		return typeof rule.flags === 'string' && rule.flags !== '' ? { type: PATTERN, value: rule.value, flags: rule.flags } : { type: PATTERN, value: rule.value };
+	}
 	return undefined;
 }
 
@@ -1075,8 +1087,7 @@ export function normalizeMember(m: unknown): {
 	members?: unknown[];
 	name?: string;
 } {
-	if (typeof m === 'string') return { type: 'STRING', value: m };
-	if (m instanceof RegExp) return { type: 'PATTERN', value: m.source };
+	if (typeof m === 'string' || m instanceof RegExp) return ruleOf(m);
 	return (m as { type: string }) ?? { type: 'UNKNOWN' };
 }
 

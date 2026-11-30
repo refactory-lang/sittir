@@ -28,6 +28,7 @@ import {
 import type { CompilerDiagnostic, GrammarDiagnostic } from '../../types/diagnostics.ts';
 import { diagnoseDistributedAliases, diagnoseInlineTokenAliases, diagnoseMixedDisplayUnions } from './alias-distributed.ts';
 import { emptyChoiceRecords } from './empty-choice.ts';
+import { flaggedPatternRecords } from './flagged-pattern.ts';
 import { isParserHiddenName, isTerminalRootRule, ruleListParts, symbolFactsOf } from '../../dsl/rule-patterns.ts';
 import { ALIAS, SYMBOL } from '../../types/rule-types.ts';
 import { eofPlacements } from '../../dsl/eof-placement.ts';
@@ -517,6 +518,7 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'eof-not-last',
 	'eof-in-token',
 	'empty-choice',
+	'flagged-pattern',
 	'compile-phase-failed',
 	...Object.keys(ENRICH_SHAPES)
 ]);
@@ -761,6 +763,7 @@ export function evaluateRecords(raw: RawGrammar): GrammarDiagnostic[] {
 		...(raw.bodyPatternZeroMatches ?? []).map((name) => fromBodyPatternZeroMatch(raw.name, name)),
 		...(raw.desugarDivergences ?? []).map((event) => fromDesugarDivergence(raw.name, event)),
 		...emptyChoiceRecords(raw),
+		...flaggedPatternRecords(raw),
 		...(raw.layerDiagnostics ?? [])
 	]);
 }

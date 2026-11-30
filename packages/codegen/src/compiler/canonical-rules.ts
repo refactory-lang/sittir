@@ -7,6 +7,7 @@ import { optionalContentOf, withoutBlankMembers } from '../dsl/rule-patterns.ts'
 import { grammarRootNames, pruneOrphanedRules } from '../util/reachable-rules.ts';
 import { buildRuleCatalog, collectReferences } from './rule-catalog.ts';
 import { emptyChoicesOf } from './diagnostics/empty-choice.ts';
+import { flaggedPatternsOf } from './diagnostics/flagged-pattern.ts';
 import type { EvaluatedGrammar, EvaluationStages, RawGrammar, StageEvaluation } from './types.ts';
 import { predictedKindsOf, type PredictedKinds } from '../dsl/symbol-table.ts';
 
@@ -142,6 +143,7 @@ function canonicalStages(
 export function canonicalGrammar(evaluated: EvaluatedGrammar, fileTypes: readonly string[]): RawGrammar {
 	const { protectedRuleNames, stages, renderAs, ...rest } = evaluated;
 	const emptyChoices = emptyChoicesOf(evaluated.rules);
+	const flaggedPatterns = flaggedPatternsOf(evaluated);
 	const canonical ={ rules: canonicalRuleBodies(evaluated.rules), inline: rest.inline, conflicts: rest.conflicts };
 	const roots = [...grammarRootNames(evaluated), ...evaluated.supertypes, ...(protectedRuleNames ?? [])];
 	const { rules, inline, conflicts } = protectedRuleNames === undefined ? canonical : pruneOrphanedRules(canonical, new Set(roots));
@@ -157,7 +159,8 @@ export function canonicalGrammar(evaluated: EvaluatedGrammar, fileTypes: readonl
 		fileTypes,
 		stages: canonicalStages(stages, fileTypes),
 		predictedKinds: predictKinds(evaluated),
-		...(emptyChoices.length === 0 ? {} : { emptyChoices })
+		...(emptyChoices.length === 0 ? {} : { emptyChoices }),
+		...(flaggedPatterns.length === 0 ? {} : { flaggedPatterns })
 	};
 }
 

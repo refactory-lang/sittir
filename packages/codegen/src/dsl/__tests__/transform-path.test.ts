@@ -19,6 +19,7 @@ const str = (value: string): any => ({ type: 'STRING', value });
 const seq = (...members: any[]): any => ({ type: 'SEQ', members });
 const choice = (...members: any[]): any => ({ type: 'CHOICE', members });
 const optional = (content: any): any => ({ type: 'OPTIONAL', content });
+const blankChoice = (content: any): any => choice(content, { type: 'BLANK' });
 const fld = (name: string, content: any): any => ({
 	type: 'FIELD',
 	name,
@@ -173,8 +174,8 @@ describe('applyPath()', () => {
 		expect(inner.members[2]).toMatchObject({ type: 'SYMBOL', name: 'c' });
 	});
 
-	it('descends into optional wrapper at index 0', () => {
-		const rule = seq(optional(sym('inner')), sym('after'));
+	it('descends into an optional, a choice with a blank, at index 0', () => {
+		const rule = seq(blankChoice(sym('inner')), sym('after'));
 		const result = applyPath(
 			rule,
 			[
@@ -184,8 +185,9 @@ describe('applyPath()', () => {
 			fld('opt', sym('inner'))
 		);
 		const opt = (result as any).members[0];
-		expect(opt).toMatchObject({ type: 'OPTIONAL' });
-		expect(opt.content).toMatchObject({ type: 'FIELD', name: 'opt' });
+		expect(opt).toMatchObject({ type: 'CHOICE' });
+		expect(opt.members[0]).toMatchObject({ type: 'FIELD', name: 'opt' });
+		expect(opt.members[1]).toEqual({ type: 'BLANK' });
 	});
 
 	it('throws on out-of-bounds index', () => {
@@ -548,7 +550,7 @@ describe('applyPath() — kind-match + negative index', () => {
 	it('a kind-match or a field name searches an enrich group lift as part of its owner, as positional descent does', () => {
 		const lift = { type: 'SYMBOL', name: '_list_optional1', metadata: { symbolSource: 'group-lift' } };
 		const element = choice(sym('_pattern'), sym('parameter'));
-		const rule = seq(str('|'), optional(lift), str('|'));
+		const rule = seq(str('|'), blankChoice(lift), str('|'));
 		const beside = (member: any): any => choice(member, sym('marked'));
 		const at = (path: string, body: any) =>
 			withWireContext('list', () => applyPath(rule, parsePath(path), beside), { grammar: { rules: { _list_optional1: body } } });
@@ -620,25 +622,25 @@ describe('applyPath() — a patch preserves the wrappers it descends through', (
 		// A kind-match never descends into a named field (see
 		// `applyKindMatchToSymbol`), so the walk reaches a wrapper
 		// rebuild through the unnamed wrappers only.
-		const rule = seq(optional(sym('target')), sym('tail'));
+		const rule = seq(blankChoice(sym('target')), sym('tail'));
 		rule.members[0].metadata = overrideMeta();
 
 		const result = applyPath(rule, parsePath('(target)'), sym('patched')) as any;
 
 		const wrapper = result.members[0];
-		expect(wrapper.type).toBe('OPTIONAL');
-		expect(wrapper.content).toEqual({ type: 'SYMBOL', name: 'patched' });
+		expect(wrapper.type).toBe('CHOICE');
+		expect(wrapper.members).toEqual([{ type: 'SYMBOL', name: 'patched' }, { type: 'BLANK' }]);
 		expect(readRuleMetadata(wrapper.metadata)?.fieldSource).toBe('override');
 	});
 
-	it('keeps an optional wrapper properties when descending through it', () => {
-		const rule = optional(seq(sym('a'), sym('b')));
+	it('keeps an optional properties when descending through it', () => {
+		const rule = blankChoice(seq(sym('a'), sym('b')));
 		rule.metadata = overrideMeta();
 
 		const result = applyPath(rule, parsePath('0/0'), sym('patched')) as any;
 
-		expect(result.type).toBe('OPTIONAL');
-		expect(result.content.members[0]).toEqual({ type: 'SYMBOL', name: 'patched' });
+		expect(result.type).toBe('CHOICE');
+		expect(result.members[0].members[0]).toEqual({ type: 'SYMBOL', name: 'patched' });
 		expect(readRuleMetadata(result.metadata)?.fieldSource).toBe('override');
 	});
 

@@ -16,8 +16,7 @@ const PIN_S1 = {
   "rules": {
     "owner": {
       "type": "SYMBOL",
-      "name": "context_body",
-      "inline": false
+      "name": "context_body"
     },
     "context_body": {
       "type": "SEQ",
@@ -30,8 +29,7 @@ const PIN_S1 = {
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "item",
-            "inline": false
+            "name": "item"
           }
         },
         {
@@ -82,8 +80,7 @@ const PIN_S2 = {
         },
         {
           "type": "SYMBOL",
-          "name": "_items_owner",
-          "inline": true
+          "name": "_items_owner"
         },
         {
           "type": "STRING",
@@ -101,13 +98,11 @@ const PIN_S2 = {
           "members": [
             {
               "type": "SYMBOL",
-              "name": "owner_a",
-              "inline": false
+              "name": "owner_a"
             },
             {
               "type": "SYMBOL",
-              "name": "word",
-              "inline": false
+              "name": "word"
             }
           ]
         }
@@ -137,8 +132,7 @@ const PIN_S2_CHOICE = {
         },
         {
           "type": "SYMBOL",
-          "name": "_items_owner",
-          "inline": true
+          "name": "_items_owner"
         },
         {
           "type": "STRING",
@@ -152,7 +146,6 @@ const PIN_S2_CHOICE = {
         {
           "type": "SYMBOL",
           "name": "owner_a",
-          "inline": false,
           "annotations": {
             "variant": "a",
             "variantOf": "_items"
@@ -161,7 +154,6 @@ const PIN_S2_CHOICE = {
         {
           "type": "SYMBOL",
           "name": "word",
-          "inline": false,
           "annotations": {
             "variant": "word",
             "variantOf": "_items"
@@ -193,8 +185,7 @@ const PIN_S3 = {
           "name": "body",
           "content": {
             "type": "SYMBOL",
-            "name": "outer_list",
-            "inline": false
+            "name": "outer_list"
           }
         }
       ]
@@ -213,8 +204,7 @@ const PIN_S3 = {
             "type": "REPEAT",
             "content": {
               "type": "SYMBOL",
-              "name": "_stmt_outer",
-              "inline": true
+              "name": "_stmt_outer"
             }
           },
           "metadata": {
@@ -233,7 +223,6 @@ const PIN_S3 = {
         {
           "type": "SYMBOL",
           "name": "method",
-          "inline": false,
           "annotations": {
             "variant": "fn",
             "variantOf": "_stmt"
@@ -242,7 +231,6 @@ const PIN_S3 = {
         {
           "type": "SYMBOL",
           "name": "konst",
-          "inline": false,
           "annotations": {
             "variant": "konst",
             "variantOf": "_stmt"
@@ -262,8 +250,7 @@ const PIN_S3 = {
           "name": "word",
           "content": {
             "type": "SYMBOL",
-            "name": "word",
-            "inline": false
+            "name": "word"
           },
           "metadata": {
             "fieldSource": "enriched"
@@ -292,8 +279,7 @@ const PIN_S4 = {
           "name": "body",
           "content": {
             "type": "SYMBOL",
-            "name": "outer_list",
-            "inline": false
+            "name": "outer_list"
           }
         }
       ]
@@ -312,8 +298,7 @@ const PIN_S4 = {
             "type": "REPEAT",
             "content": {
               "type": "SYMBOL",
-              "name": "_stmt_outer",
-              "inline": true
+              "name": "_stmt_outer"
             }
           },
           "metadata": {
@@ -332,7 +317,6 @@ const PIN_S4 = {
         {
           "type": "SYMBOL",
           "name": "method",
-          "inline": false,
           "annotations": {
             "variant": "fn",
             "variantOf": "_stmt"
@@ -341,7 +325,6 @@ const PIN_S4 = {
         {
           "type": "SYMBOL",
           "name": "assoc",
-          "inline": false,
           "annotations": {
             "variant": "konst",
             "variantOf": "_stmt"
@@ -361,8 +344,7 @@ const PIN_S4 = {
           "name": "word",
           "content": {
             "type": "SYMBOL",
-            "name": "word",
-            "inline": false
+            "name": "word"
           },
           "metadata": {
             "fieldSource": "enriched"
@@ -382,8 +364,7 @@ const PIN_S4 = {
           "name": "word",
           "content": {
             "type": "SYMBOL",
-            "name": "word",
-            "inline": false
+            "name": "word"
           },
           "metadata": {
             "fieldSource": "enriched"

@@ -7969,6 +7969,10 @@ The spelling groups the raw grammar declares, by kind and field.
 
 One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) and its path from that rule's root, as `members.<index>` and `content` steps joined by `/`, the root being the empty path. `canonicalGrammar` stamps them as `RawGrammar.emptyChoices` before its fold, which writes a blank as the empty choice; `emptyChoiceRecords` refuses each.
 
+### `packages/codegen/src/compiler/types.ts::FlaggedPattern`
+
+One pattern with flags in the evaluated grammar: the rule that holds it (`ownerKind`, absent for a pattern in the extras or a reserved word set), its path, and its flags. `canonicalGrammar` stamps them as `RawGrammar.flaggedPatterns`; `flaggedPatternRecords` refuses each.
+
 ### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::tableFiles`
 
 The generated builder table files, by path, for the grammar.

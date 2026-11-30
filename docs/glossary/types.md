@@ -84,20 +84,7 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 ### `packages/codegen/src/types/rule.ts::sym`
 
-```text
-/**
- * The one symbol reference constructor: `{ type: SYMBOL, name, inline:
- * name.startsWith('_') }`. A reference never carries `hidden` — that fact
- * is rule-level only, stamped on top-level rules by link's
- * `stampParserVisibility`, never on a SYMBOL. `inline` here is the
- * name's leading-underscore convention alone; `stampParserVisibility`
- * later restamps it from the parser catalog, the inline array and the
- * supertype names, and forces `inline:false` on a symbol wrapped by an alias. Used wherever a
- * rule needs a plain reference built from a name rather than through the
- * DSL proxy: `createProxy`, `structuralBuilder.symbol`, pattern/external-ref
- * rewriting.
- */
-```
+The one symbol reference constructor: `{ type: SYMBOL, name }`, as tree-sitter's `dsl.js` builds a reference. A reference carries neither `hidden` nor `inline` when it is built: both are link's stamps (`stampParserVisibility`), `hidden` on top-level rules from the parser catalog, `inline` on each reference from the parser catalog, the inline array and the supertype names, forced false under an alias. So layer code reads a reference the same in both runtimes. Used wherever a rule needs a plain reference built from a name rather than through the DSL proxy: `createProxy`, `structuralBuilder.symbol`, pattern and external-reference rewriting.
 
 ### `packages/codegen/src/types/rule.ts::isIdentifierLike`
 
@@ -506,9 +493,8 @@ every phase from link on; both are set by the token-interior pass, not by the DS
 	 * Per-ref inline decision. Stamped once, at link, by
 	 * `stampParserVisibility` (compiler/link.ts):
 	 * `inline = !boundary && (parser-hidden || name in the grammar's inline array)`,
-	 * with one override — a symbol wrapped by `structuralAlias`
-	 * (`dsl/builders.ts`) or found under an ALIAS by `stampParserVisibility` is
-	 * forced `inline:false`, because an alias confers a real visible CST kind
+	 * with one override — a symbol found under an ALIAS by
+	 * `stampParserVisibility` is forced `inline:false`, because an alias confers a real visible CST kind
 	 * that must materialize, not flatten. Link only ever CONSUMES this stamp
 	 * (`resolveSymbolRoleOrPass`, `canonicalizeRuleLiterals`'s SYMBOL/SUPERTYPE
 	 * cases, `rewriteRuleForStamp`) — it never re-derives inline-ness from the

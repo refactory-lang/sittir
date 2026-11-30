@@ -1110,13 +1110,8 @@ The one derivation of names, literals and patterns from an `extras` rule list. A
 // `isClauseHoistVisibleGroupAlias`.
 // Route through the runtime-injected symbol constructor (`symbol` under
 // sittir, `sym` under tree-sitter's CLI — see `nativeRuleFn`) so the ref
-// carries the SAME construction stamps (`hidden`, `inline =
-// name.startsWith('_')`) as every other ref under sittir's runtime —
-// these `_<parent>_<kind>N` helpers are `_`-prefixed → inline=true.
-// Keeping one constructor (revised at push-down / link) makes `inline`
-// authoritative on the normalizedRules path, so normalize's fold can read it.
-// Under tree-sitter's CLI runtime the injected constructor is the raw
-// SYMBOL form (parser-side, never reaches the IR inline gate).
+// is built as every other ref is, `{ type: SYMBOL, name }` in both
+// runtimes. Whether it inlines is link's stamp (`stampParserVisibility`).
 ```
 
 ### `packages/codegen/src/dsl/enrich.ts::makeVisibleGroupAlias`
@@ -3069,8 +3064,8 @@ optional(x): the core formula, with no empty-match folding. `flatten` (`compiler
  *  before the fold and must see the same tag in both pipelines), the
  *  `prec` family its four PREC nodes. Where recognition can change the
  *  node the return is the honest union: `choice` is a ChoiceRule or the
- *  FieldRule an all-same-name-field choice collapses to; `optional` is an
- *  OptionalRule or the RepeatRule that `optional(repeat…)` becomes. Unions
+ *  FieldRule an all-same-name-field choice collapses to; `optional` is the
+ *  ChoiceRule of its content and a blank, as tree-sitter builds it. Unions
  *  rather than input-conditional overloads: a wide `Rule<'evaluate'>`
  *  argument would pick the catch-all overload and lie about the result. */
 ```
@@ -3159,16 +3154,15 @@ optional(x): the core formula, with no empty-match folding. `flatten` (`compiler
 ### `packages/codegen/src/dsl/builders.ts::structuralBuilder`
 
 Each method builds the node tree-sitter's own DSL builds for the same call:
-`seq` and `choice` keep every member, a single one included; `optional`,
-`repeat`, `repeat1` and `field` wrap their content as given; `token` carries
+`seq` and `choice` keep every member, a single one included; `optional`
+builds a choice of its content and a blank; `repeat`, `repeat1` and `field`
+wrap their content as given; `token` carries
 no `immediate` flag and `token.immediate` builds its own `IMMEDIATE_TOKEN`
 node; `blank` builds `BLANK`, not an empty choice. Nothing collapses at construction, so enrich and wire — which run
 under both runtimes — read the same shape tree-sitter reads. The canonical
 shape the compiler phases read is produced once, at the compile boundary,
 by `compiler/canonical-rules.ts::canonicalRuleTree`. Evaluate's DSL wrappers
-only coerce their inputs before delegating here; the one exception is
-`choice(x, blank())`, which builds `optional(x)` (the same language, and the
-one representation difference `rulesEqual` treats as equal).
+only coerce their inputs before delegating here.
 
 ### `packages/codegen/src/dsl/builders.ts::structuralBuilder.prec`
 
@@ -3488,7 +3482,7 @@ One entry of a grammar's `extras` or `externals` list, in grammar.json's own sha
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::ruleListEntryOf`
 
-The `RuleListEntry` a grammar's list value stands for: a string is a STRING, a RegExp a PATTERN (its source), and a SYMBOL, STRING or PATTERN rule object is copied to grammar.json's shape without any other property. Anything else is `undefined`, for the caller to reject with its own list's name. The one reader of list entries, shared by evaluate's list callbacks and enrich's list harvest.
+The `RuleListEntry` a grammar's list value stands for: a string or a RegExp is read as `ruleOf` reads it (so a RegExp keeps its flags), and a SYMBOL, STRING or PATTERN rule object is copied to grammar.json's shape without any other property but a pattern's flags. Anything else is `undefined`, for the caller to reject with its own list's name. The one reader of list entries, shared by evaluate's list callbacks and enrich's list harvest.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::RuleListParts`
 
@@ -6027,11 +6021,9 @@ Each enum rule it adds is recorded in `ruleOrigins` as a `field-enum` mint.
 #### body
 
 ```text
-// Route through the shared `makeSymbol` constructor so the ref carries
-// the SAME construction stamps (`hidden`, `inline = name.startsWith('_')`)
-// as every other ref under sittir's runtime — hand-building
-// `{ type: 'SYMBOL', ... }` here skipped `inline`, which normalize's fold
-// treats as authoritative.
+// Route through the shared `makeSymbol` constructor so the ref is built
+// as every other ref is, `{ type: SYMBOL, name }` in both runtimes.
+// Whether it inlines is link's stamp (`stampParserVisibility`).
 ```
 
 ### `packages/codegen/src/dsl/enrich.ts::resolveToEnumMembers`
@@ -6318,6 +6310,10 @@ A wrapper that collapses into its one survivor: a sequence of one member, or a c
 ### `packages/codegen/src/dsl/builders.ts::withWrapperMultiplicity`
 
 `result` with the wrapper's multiplicity composed onto the inner rule's (`combineMultiplicity`), when the wrapper carries one; otherwise `result` unchanged, so a wrapper with no multiplicity of its own never stamps one. A composition that comes out single leaves `result` as it is. `collapsedInto` uses it for a survivor, and `compiler/simplify.ts::simplifyChoiceRule` for a choice that survives with its blank arms folded.
+
+### `packages/codegen/src/dsl/builders.ts::StructuralBuilder::optional`
+
+Builds `CHOICE(content, BLANK)`, as tree-sitter's `optional` does, so layer code sees one representation of an optional in both runtimes. The canonical fold (`canonicalGrammar`) still writes it as `OPTIONAL` for the compile phases.
 
 ### `packages/codegen/src/dsl/enrich-ctx.ts::EnrichMintKind`
 
@@ -6944,7 +6940,7 @@ Adds metadata to an interned rule: merged into an existing non-token `META`, oth
 
 ### `packages/codegen/src/dsl/symbol-table.ts::internRule`
 
-Interns one evaluated rule the way tree-sitter's grammar preparation does, resolving each reference to its symbol key. A sittir-only rule type (`SUPERTYPE`, `INDENT`, `DEDENT`, `NEWLINE`) has no parser symbol and throws.
+Interns one evaluated rule the way tree-sitter's grammar preparation does, resolving each reference to its symbol key. A sittir-only rule type (`SUPERTYPE`, `INDENT`, `DEDENT`, `NEWLINE`) has no parser symbol and throws. An `OPTIONAL` is interned as a choice with a blank. The evaluated grammar it reads holds none, since `optional` builds that choice; the case stays because the switch is exhaustive over the evaluate phase, which keeps `OPTIONAL` for the canonical IR.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::TokenExtractor`
 
@@ -7347,10 +7343,6 @@ What `evaluatedLists` reads: the completed base, the layer's `$` and the evaluat
 
 The layer's field (segment) and alias effects, resolved per owner (`verbs/effects.ts::effectsForOwners`) over the layer's grammar view: the rules as its edits leave them, with the layer's supertypes, where a field effect's reach stops. The copies wire made follow them (`wire/wire.ts::wireCopy`).
 
-### `packages/codegen/src/dsl/layer.ts::normalizedBody`
-
-A rule callback's value as a rule, as tree-sitter's `normalize` makes it: a string is a `STRING`, a RegExp a `PATTERN` with its flags, an object with a `type` a rule as is. An undefined-symbol `ReferenceError` is thrown; `undefined` and any other value are refused.
-
 ### `packages/codegen/src/dsl/layer.ts::evaluatedLists`
 
 Calls wire's list callbacks once, with the layer's `$` and the completed base's lists. Wire returns the `extras`, `supertypes` and `precedences` its entry evaluated, and evaluates `inline`, `word` and each reserved word set here. The externals are the entry's.
@@ -7373,7 +7365,7 @@ Each other body is returned as its callback returned it unless the pass replaced
 
 The records one wire run makes on its own (`layer-record.ts::LayerRecords`), from its context and the facts its
 caller holds (`OwnRecordFacts`): the options, the render bodies its config
-evaluated to (`renderAs`, and `visibleExternals` with enrich's whitespace bodies, each normalized by `normalizedBody`),
+evaluated to (`renderAs`, and `visibleExternals` with enrich's whitespace bodies, each normalized by `rule-patterns.ts::ruleOf`),
 the reparse hosts, refine forms, rule causes, the undeclared rules (sorted), the patch sites (sorted by key, each with
 the lifts it claimed as `lifts`), the external roles, the expectations, the names wire protects
 (`wire/wire.ts::protectedWireRuleNames`) with the supertypes, the whitespace collisions and the unmatched `groups:`
@@ -7395,7 +7387,7 @@ A record's entries that hold a value, or undefined when none does.
 
 ### `packages/codegen/src/dsl/layer.ts::normalizedBodies`
 
-Each render body normalized as a rule callback's value is (`normalizedBody`), or undefined when there is none.
+Each render body normalized as a rule callback's value is (`rule-patterns.ts::ruleOf`), or undefined when there is none.
 
 ### `packages/codegen/src/dsl/layer.ts::LAYER_LIST_RENAMES`
 
@@ -7748,21 +7740,11 @@ The minimal existing automatic-group context: rule and group bags, canonical ded
 
 ### `packages/codegen/src/dsl/evaluate.ts::choice`
 
-Coerces its members and builds tree-sitter's CHOICE as is — a single member
-stays wrapped and same-name FIELD members are not factored (both happen at
-the compile boundary, `canonicalRuleTree`). The one rewrite is
-a choice with a blank arm, which builds `optional` over its other arms
-(`optionalContentOf`): `choice(x, blank())` builds `optional(x)` and
-`choice(a, b, blank())` builds `optional(choice(a, b))`. It is the same
-language, and the representation pair `optionalContentOf` and `rulesEqual`
-read as one shape. A member that is an empty choice stops the rewrite: tree-sitter keeps `choice(choice(), b)` whole, where `b` stays required, so the choice is built as is and `canonicalGrammar` stamps the empty choice for refusal (`isEmptyChoice`). `eof()` is not blank: `choice(x, eof())` matches `x` or
-the end of the input, and stays a choice.
+Coerces its members (`rule-patterns.ts::ruleOf`) and builds tree-sitter's CHOICE as is, with no rewrite: a single member stays wrapped, same-name FIELD members are not factored, and a choice with a blank arm stays a choice, as tree-sitter's `choice` leaves it. The compile boundary (`canonicalRuleTree`) does all three: it folds a blank-bearing choice into `OPTIONAL` (`optionalContentOf`). A member that is an empty choice is kept too, and `canonicalGrammar` stamps it for refusal (`isEmptyChoice`). `eof()` is not blank: `choice(x, eof())` matches `x` or the end of the input, and stays a choice.
 
 ### `packages/codegen/src/dsl/evaluate.ts::optional`
 
-Coerces `content` and delegates to `structuralBuilder.optional`, which wraps
-it as given; `optional(optional(x))`, `optional(repeat(x))` and
-`optional(repeat1(x))` collapse at the compile boundary (`canonicalRuleTree`).
+Coerces `content` and delegates to `structuralBuilder.optional`, which builds `CHOICE(content, BLANK)` as tree-sitter does; `optional(optional(x))`, `optional(repeat(x))` and `optional(repeat1(x))` collapse at the compile boundary (`canonicalRuleTree`), which folds the choice into `OPTIONAL`.
 
 ### `packages/codegen/src/dsl/evaluate.ts::repeat`
 
@@ -8173,7 +8155,7 @@ Appends the rules an `extras` callback returns to the list's sink, in order, eac
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::ruleListEntryOf`
 
-The grammar.json shape of a SYMBOL, STRING or PATTERN rule — its type and its name or value, without evaluate's ids — or `undefined` for any other rule type.
+The grammar.json shape of a SYMBOL, STRING or PATTERN rule — its type and its name or value, and a pattern's flags when it has any, without evaluate's ids — or `undefined` for any other rule type.
 
 ### `packages/codegen/src/dsl/evaluate.ts::ruleListEntryKey`
 
@@ -8479,13 +8461,6 @@ The context of one `grammarFn` call: the options, the base's rules and grammar, 
 // ---------------------------------------------------------------------------
 ```
 
-### `packages/codegen/src/dsl/evaluate.ts::coerceToRule`
-
-Converts a callback's result to a `Rule<'evaluate'>`: a string is a `STRING`, a RegExp a `PATTERN`, an object with
-a `type` a rule as is; anything else throws. It takes `unknown` because rule callbacks return `unknown` under the
-shared `grammar()` contract, and it is the runtime check that contract relies on. An undefined-symbol `ReferenceError`,
-which `$` gives for a name the grammar lacks, is thrown, as tree-sitter's `normalize` throws it.
-
 ### `packages/codegen/src/dsl/evaluate.ts::undefinedSymbolOf`
 
 The symbol an undefined-symbol `ReferenceError` carries as `.symbol`, which `alias()` takes as a new kind's name.
@@ -8584,7 +8559,7 @@ The producer check of a generated top layer: the diagnostics of its fixpoint che
 
 The options `grammar()` receives: `WiredOpts`, the one contract the DSL and evaluate share for the global
 `grammar(base, options)`. Rule and metadata callbacks return `unknown`; evaluate coerces each result
-(`coerceToRule`), so no callback's return is trusted by type.
+(`rule-patterns.ts::ruleOf`), so no callback's return is trusted by type.
 
 ### `packages/codegen/src/dsl/evaluate.ts::grammarFn`
 
@@ -8608,7 +8583,7 @@ adds.
 // each accepts a mixed array of bare names and `$.foo` references (which
 // coerce to `{ type: 'SYMBOL', name: 'foo' }`). `factoryInline`'s `previous`
 // still carries bare STRING names from the base grammar; without the string
-// branch those names would silently drop (coerceToRule() turns a bare string
+// branch those names would silently drop (ruleOf() turns a bare string
 // into a STRING rule, never SYMBOL).
 ```
 
@@ -9250,7 +9225,11 @@ The name a `precedences` entry stands for, read through `ruleListEntryOf` so eve
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isEmptyChoice`
 
-Whether a rule is a `CHOICE` with no members. tree-sitter reads one as matching nothing and drops every production that holds it, while `isBlank` reads it as blank, as the canonical fold writes a blank. Before that fold it marks what the two runtimes read apart: evaluate's `choice` does not rewrite a choice that holds one, and `emptyChoicesOf` stamps each for refusal.
+Whether a rule is a `CHOICE` with no members. tree-sitter reads one as matching nothing and drops every production that holds it, while `isBlank` reads it as blank, as the canonical fold writes a blank. Before that fold it marks what the two runtimes read apart: evaluate's `choice` rewrites no choice, as tree-sitter's does not, and `emptyChoicesOf` stamps each for refusal.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::ruleOf`
+
+The rule a rule-body value stands for, as tree-sitter's `dsl.js` normalizes it: a string is a `STRING`, a RegExp a `PATTERN` with its source as the value and its flags kept when it has any, a rule object passes through, and a `ReferenceError` (a reference to a name the grammar lacks) is thrown again. `undefined` or `null` throws, naming the rule when `name` is given, and anything else throws `Invalid rule`. Every place sittir turns an authored value into a rule goes through it: evaluate's builders and metadata lists, the layer's rule bodies, `ruleListEntryOf` and `normalizeMember`. So a RegExp reads the same in both runtimes, flags included.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

@@ -279,6 +279,7 @@ export type StringRule<T extends PhaseName = 'normalize'> = RuleBase<T> & {
 export type PatternRule<T extends PhaseName = 'normalize'> = RuleBase<T> & {
 	readonly type: typeof PATTERN;
 	readonly value: string;
+	readonly flags?: string;
 	readonly resolvedKindId?: number;
 };
 
@@ -440,7 +441,7 @@ function replaceAtPathRec(rule: AnyRule, segments: readonly string[], depth: num
 }
 
 export function sym(name: string): SymbolRule<'evaluate'> {
-	return { type: SYMBOL, name, inline: name.startsWith('_') };
+	return { type: SYMBOL, name };
 }
 
 export function isIdentifierLike(value: string): boolean {

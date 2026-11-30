@@ -15,7 +15,7 @@ import {
 import { wordDisplaysOf } from '../dsl/rule-transforms.ts';
 import { matchesWordShape } from '../util/word-matcher.ts';
 import type { Lead } from '../dsl/verbs/effects.ts';
-import { fieldRules, fieldThrough, isEnrichedField, isRecord, OPAQUE_RULES, supertypesOf, symbolNames, unwrapPrec, type GrammarRecord } from '../dsl/rule-patterns.ts';
+import { fieldRules, fieldThrough, isEnrichedField, isRecord, OPAQUE_RULES, optionalContentOf, supertypesOf, symbolNames, unwrapPrec, type GrammarRecord } from '../dsl/rule-patterns.ts';
 import type { GrammarDiagnostic } from '../types/diagnostics.ts';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
 import type { EvaluatedGrammar, RawGrammar } from '../compiler/types.ts';
@@ -117,6 +117,8 @@ function relaxSitesOf(rules: Readonly<Record<string, unknown>>, word: string, fa
 			if (SINGLE.has(rule.type as string)) return walk(rule.content, [...path, '0']);
 			if (rule.type !== 'SEQ' && rule.type !== 'CHOICE') return;
 			const members = Array.isArray(rule.members) ? (rule.members as unknown[]) : [];
+			const optional = optionalContentOf(rule as { readonly type: string });
+			if (optional !== undefined && members.includes(optional)) return walk(optional, [...path, String(members.indexOf(optional))]);
 			if (rule.type === 'CHOICE') {
 				const site = within ?? { path, rule };
 				const byDisplay = new Map<string, Set<string>>();

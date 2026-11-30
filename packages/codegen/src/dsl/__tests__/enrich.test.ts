@@ -851,13 +851,7 @@ describe('enrich()', () => {
 				(m) => (m as { type: string; name?: string }).type === 'FIELD' && (m as { name?: string }).name === 'operator'
 			) as { type: 'FIELD'; name: string; content: Rule } | undefined;
 			// Field content is now a SymbolRule pointing to the synthesized kind.
-			expect(operatorField!.content).toEqual(
-				expect.objectContaining({
-					type: 'SYMBOL',
-					name: '_binary_expression_operator',
-					hidden: true
-				})
-			);
+			expect(operatorField!.content).toEqual({ type: 'SYMBOL', name: '_binary_expression_operator' });
 			// The synthesized enum rule exists in the enriched rules bag as the plain
 			// choice: wire inlines it, so no precedence ranks it against other uses
 			// of the same literal.
@@ -899,15 +893,7 @@ describe('enrich()', () => {
 			// Reuses the pre-existing VISIBLE rule directly -- no new
 			// `_public_field_definition_modifier` (or similarly prefixed)
 			// duplicate gets minted alongside it.
-			// Full `sym()` output, not a partial match: `inline` must be stamped
-			// too (see `tryExtractFieldEnum`'s doc comment) — a partial-object
-			// assertion here would silently accept a symbol ref missing it.
-			expect(field.content).toEqual({
-				type: 'SYMBOL',
-				name: 'accessibility_modifier',
-				hidden: false,
-				inline: false
-			});
+			expect(field.content).toEqual({ type: 'SYMBOL', name: 'accessibility_modifier' });
 			expect(Object.keys(out.grammar.rules)).not.toContain('_public_field_definition_modifier');
 		});
 	});
