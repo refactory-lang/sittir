@@ -24,6 +24,7 @@ export interface HoldOptions {
 	readonly intervalMs?: number;
 	readonly within?: number;
 	readonly state?: string;
+	readonly sessionName?: string;
 }
 
 interface Owner {
@@ -59,9 +60,10 @@ const MAX_DEPTH = 64;
 const LAUNCHD = 1;
 const GIVE_BACK_PASSES = 5;
 const WATCH = '--watch';
+const SESSION = 'claude';
 const DEFAULT_STATE = join(homedir(), 'Library', 'Caches', 'sittir', 'hold-peers.json');
 
-const isSession = (command: string) => /(^|\/)claude$/.test(command);
+const isSession = (command: string, name: string) => command === name || command.endsWith(`/${name}`);
 const isCompilerCache = (command: string) => /(^|\/)sccache$/.test(command);
 
 export function parseProcessTable(text: string): ProcessRow[] {
@@ -91,22 +93,22 @@ function* ancestors(byPid: ReadonlyMap<number, ProcessRow>, row: ProcessRow): Ge
 
 const index = (rows: readonly ProcessRow[]) => new Map(rows.map((row) => [row.pid, row]));
 
-export function sessionOf(rows: readonly ProcessRow[], pid: number): number | undefined {
+export function sessionOf(rows: readonly ProcessRow[], pid: number, name: string = SESSION): number | undefined {
 	const byPid = index(rows);
 	const row = byPid.get(pid);
 	if (row === undefined) return undefined;
-	for (const up of ancestors(byPid, row)) if (isSession(up.command)) return up.pid;
+	for (const up of ancestors(byPid, row)) if (isSession(up.command, name)) return up.pid;
 	return undefined;
 }
 
-export function peerWork(rows: readonly ProcessRow[], self: number | undefined): ProcessRow[] {
+export function peerWork(rows: readonly ProcessRow[], self: number | undefined, name: string = SESSION): ProcessRow[] {
 	const byPid = index(rows);
 	return rows.filter((row) => {
-		if (isSession(row.command)) return false;
+		if (isSession(row.command, name)) return false;
 		if (isCompilerCache(row.command)) return true;
 		for (const up of ancestors(byPid, row)) {
 			if (up.pid === self) return false;
-			if (isSession(up.command) || isCompilerCache(up.command)) return true;
+			if (isSession(up.command, name) || isCompilerCache(up.command)) return true;
 		}
 		return false;
 	});
@@ -132,12 +134,12 @@ export function stillHeld(rows: readonly ProcessRow[], { held, kept, bystanders 
 		.sort((a, b) => a - b);
 }
 
-export function claim(table: readonly ProcessRow[], self: number | undefined, root: number | undefined, holding: Holding): Claim {
+export function claim(table: readonly ProcessRow[], self: number | undefined, root: number | undefined, holding: Holding, name: string = SESSION): Claim {
 	const scope = within(table, root);
 	const inherited = new Set(stillHeld(scope, holding));
 	const marked = new Set([...holding.held, ...holding.kept, ...holding.bystanders].map(([pid, started]) => `${pid} ${started}`));
 	const unmarked = (row: ProcessRow) => !marked.has(`${row.pid} ${row.started}`);
-	const fresh = peerWork(scope, self).filter(unmarked);
+	const fresh = peerWork(scope, self, name).filter(unmarked);
 	const taken = fresh.filter((row) => !row.background || inherited.has(row.pid));
 	const passed = fresh.filter((row) => !taken.includes(row));
 	const owned = new Set(holding.held.map(([, , group]) => group));
@@ -235,7 +237,8 @@ export async function holdPeers(options: HoldOptions = {}): Promise<PeerHold> {
 	const path = options.state ?? DEFAULT_STATE;
 	const rows = processTable();
 	const owner: Owner = { pid: process.pid, started: rows.find((row) => row.pid === process.pid)!.started };
-	const self = sessionOf(rows, process.pid);
+	const name = options.sessionName ?? SESSION;
+	const self = sessionOf(rows, process.pid, name);
 	const lock = await acquire(path, intervalMs);
 	const left = readState(path);
 	if (left !== undefined) giveBack(left);
@@ -257,7 +260,7 @@ export async function holdPeers(options: HoldOptions = {}): Promise<PeerHold> {
 	const sweep = async () => {
 		const table = parseProcessTable((await execute('ps', TABLE, { maxBuffer: 16 << 20 })).stdout);
 		if (released) return;
-		const found = claim(table, self, options.within, holding());
+		const found = claim(table, self, options.within, holding(), name);
 		if (found.taken.length + found.kept.length + found.bystanders.length === 0) return;
 		for (const [marks, rows] of [
 			[held, found.taken],

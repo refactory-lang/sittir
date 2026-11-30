@@ -123,3 +123,7 @@ The non-timing identity of a bucket: complete validator-result digest, counts, o
 ### `packages/tools/src/profile/validation-storage.ts::summarizeValidationStorage`
 
 Requires all canonical buckets, identical ordered work, complete validation results and call/throw counts across modes, and exactly paired distinct rounds. Rendered bytes must be stable within each storage mode; factory and IR bytes must also agree across modes. Deep read byte fingerprints are retained for both modes because their production render paths can format whitespace differently. Medians summarize iterations within workers, then medians and ranges across rounds; no expected winner is encoded.
+
+### `packages/tools/src/profile/hold-peers.ts::HoldOptions`
+
+How a hold runs: the seconds between looks (`intervalMs`), the process whose descendants alone it may take (`within`), the state file that names it and serialises it against other holds (`state`), and the program name that marks a process as a Claude session whose work it takes (`sessionName`, `claude` unless given). A process whose program is named otherwise is no session to this hold: its work is never taken and never given back, so a fixture session named differently stays out of every other hold on the machine, including a real one.
