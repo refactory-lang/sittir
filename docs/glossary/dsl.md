@@ -4904,6 +4904,11 @@ minted group.
  * kind name; underscore-prefixed ones are eligible when either a real
  * declared supertype OR (new) `isAnonymousLiteralShapedRule`.
  *
+ * A choice of arms only (`rule-patterns.ts::isArmChoice`): an optional,
+ * a choice with a blank arm as both runtimes build one, is not one, so
+ * `optional(seq($.item, repeat($.item)))` keeps its items unfielded and
+ * its list one slot.
+ *
  * Deliberately ONE level of choice-arm descent (arms that are themselves
  * a nested CHOICE, rather than a SEQ, are left alone) — matches the
  * concrete need (`export_statement`'s arms are each a flat seq) without

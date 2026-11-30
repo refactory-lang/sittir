@@ -22,6 +22,7 @@ import { flaggedPatternRecords } from '../../compiler/diagnostics/flagged-patter
 import { diagnoseStage, unexpectableExpectEntries } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import { diagnoseGrammar } from '../../compiler/compile.ts';
 import { predictedIdTablesOf } from '../symbol-table.ts';
+import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 
 beforeAll(() => installFakeDsl());
@@ -332,6 +333,23 @@ describe('Evaluate — edge cases', () => {
 		it('cannot be expected away, since blank() writes what it means', () => {
 			expect(unexpectableExpectEntries('g', { 'empty-choice': ['plain'] })).toHaveLength(1);
 		});
+	});
+
+	it.each([
+		['the blank last', 'optional(seq($.item, repeat($.item)))'],
+		['the blank first', 'choice(blank(), seq($.item, repeat($.item)))'],
+		['under a precedence', 'prec(1, optional(seq($.item, repeat($.item))))']
+	])('fields no arm of an optional list with %s, as it fielded none of an OPTIONAL, so the list keeps one slot', async (_, body) => {
+		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+		const base = resolve(dir, 'base.js');
+		writeFileSync(base, `module.exports = grammar({ name: "optional_list", rules: { source_file: ($) => ${body}, item: () => /[a-z]+/ } });\n`, 'utf8');
+		try {
+			const raw = await evaluateSittirGrammar(base, 'optional_list');
+			expect(JSON.stringify(raw.rules.source_file)).not.toContain('"FIELD"');
+			expect(diagnoseGrammar({ grammar: raw.name, evaluated: raw, generatedIdTables: predictedIdTablesOf(raw) }).passed).toBe(true);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
 	});
 
 	describe('a flagged pattern', () => {

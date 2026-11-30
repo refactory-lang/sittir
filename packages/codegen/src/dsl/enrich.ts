@@ -680,7 +680,7 @@ function applyChoiceArmFieldWrap(ruleName: string, rule: Rule, ctx: EnrichCtx): 
 	const { supertypeNames, rulesBag } = ctx;
 	if (ruleName.startsWith('_')) return rule;
 	const { precs: precStack, core: cursor } = peelPrecs(rule);
-	if (!isChoiceType(cursor.type)) return rule;
+	if (!isArmChoice(cursor)) return rule;
 	const armMembers = (cursor as unknown as { members: Rule[] }).members;
 	let anyArmChanged = false;
 	const newArms = armMembers.map((arm) => {
