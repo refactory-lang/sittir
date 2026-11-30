@@ -4,12 +4,13 @@ import { performance } from 'node:perf_hooks';
 import path from 'node:path';
 import os from 'node:os';
 import { cpuModel } from '../arena-benchmark-cpu.mjs';
-import { corpusBatch, hash } from './corpus-batch.mjs';
+import { corpusBatch, hash, nonAsciiSources } from './corpus-batch.mjs';
 const [root, grammar, out, nodeStorage = 'object'] = process.argv.slice(2);
 const language = (await import(root + '/packages/' + grammar + '/dist/index.js')).default;
 const engine = await language.createEngine({ nodeStorage });
 const entries = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'corpus-' + grammar + '.json'), 'utf8'));
 const sources = entries.map(entry => entry.source);
+const nonAscii = nonAsciiSources(grammar, sources);
 let signature;
 let byEntry;
 let sink = 0;
@@ -17,8 +18,8 @@ const samples = [];
 const samplesMatched = [];
 let peakRss = 0;
 function batch(record) {
-  const { times, roots, renders, editedRenders, editLabels, wholes } = corpusBatch(engine, sources);
-  const current = { rendered: hash(renders), edits: hash(editedRenders), entries: roots.length, editCount: editedRenders.length };
+  const { times, roots, renders, editedRenders, editLabels, wholes, texts } = corpusBatch(engine, sources, nonAscii);
+  const current = { rendered: hash(renders), edits: hash(editedRenders), texts: hash(texts), entries: roots.length, editCount: editedRenders.length, leaves: texts.length };
   if (signature === undefined) {
     signature = current;
     byEntry = entries.map((entry, at) => ({ name: entry.name, rendered: hash(renders[at]), edits: {} }));
