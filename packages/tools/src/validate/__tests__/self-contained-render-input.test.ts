@@ -8,7 +8,7 @@ import { selfContainedRenderInput } from '../read-render-parse.ts';
 
 afterAll(disposeNativeEngines);
 
-const K = (await sharedEngine(() => createEngine(python))).kinds as Record<string, number>;
+const K = (await sharedEngine(() => createEngine(python))).kinds;
 const engine = await loadNativeEngine('python');
 const accessorOf = await loadSlotAccessorOf('python');
 const readNode = await readNodeOf('python');
