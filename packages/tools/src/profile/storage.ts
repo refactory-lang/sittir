@@ -153,7 +153,7 @@ export async function run(options: StorageBenchOptions): Promise<number> {
 	const validationSamples: Record<Revision, (ValidationStorageRun & { round: number; idle: string | null })[]> = { branch: [], baseline: [] };
 	const memorySamples: (LibraryMemoryRun & { grammar: GrammarName; revision: Revision; round: number; idle: string | null })[] = [];
 	const startedAt = new Date().toISOString();
-	const hold = options.holdPeers ? await holdPeers() : undefined;
+	const hold = options.holdPeers ? await holdPeers({ exclusive: true }) : undefined;
 	let peersHeld: number | null = null;
 	try {
 		for (const grammar of grammars) {
