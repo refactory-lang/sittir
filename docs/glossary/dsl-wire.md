@@ -1601,7 +1601,7 @@ Replaces every rule callback with one that returns the body the entry evaluated,
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluateWireLists`
 
-Evaluates the config's `extras`, `supertypes` and `precedences` callbacks once, each with the entry's `$` and the base's list (empty when the base has none), takes the base's list where the config gives no callback, and stores the three on `WireContext.lists`. From them it fills the names the rule wrappers read: the extra rule names (`extraRuleNamesOf`) and the precedence-ranked names, the symbol names in the `precedences` groups. Named (string) precedences carry no symbol and are skipped.
+Evaluates the config's `extras`, `supertypes` and `precedences` callbacks once, each with the entry's `$` and the base's list (empty when the base has none), takes the base's list where the config gives no callback, and stores the three on `WireContext.lists`. It stores `precedences` with each entry read through `precedenceEntryOf`, the form tree-sitter's `grammar()` gives them. That way both runtimes rank and rename the same entries: a base list of sittir's run and a layer's bare string are named levels, as they are in tree-sitter's run. From the lists it fills the names the rule wrappers read: the extra rule names (`extraRuleNamesOf`), and the precedence-ranked names, which are the `SYMBOL` entries of the `precedences` groups. A named level is never a ranked rule, even when a rule shares its name.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluatedList`
 
@@ -2320,3 +2320,7 @@ An upstream body with each kind reference under the name its upstream rule bears
 ### `packages/codegen/src/dsl/wire/wire.ts::unrenamed`
 
 Every rule under its own name: the `WireContext::upstreamNames` of a wire outside a layer pass, or of a layer that inherits no renames.
+
+### `packages/codegen/src/dsl/wire/wire.ts::normalizedPrecedences`
+
+The evaluated `precedences` groups with each entry read through `precedenceEntryOf`, the form tree-sitter's `grammar()` gives them. Every entry becomes a `STRING` level or a `SYMBOL` rule, and anything else is left as it is, for tree-sitter to refuse. A value that is not an array, or a group that is not one, is returned as it is. `evaluateWireLists` stores the list in this form, so the precedence-ranked names and the renaming callback read the same entries in both runtimes.

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isTerminalRootRule, precedenceEntryName, terminalContentOf, hiddenChoiceClass, mapTerminatedListElements, separatedListBodyInfo, separatorOf, rulesEqual, throughEnrichedField, transparentReach } from '../rule-patterns.ts';
+import { isTerminalRootRule, precedenceEntryOf, terminalContentOf, hiddenChoiceClass, mapTerminatedListElements, separatedListBodyInfo, separatorOf, rulesEqual, throughEnrichedField, transparentReach } from '../rule-patterns.ts';
 import { childFields } from '../bind.ts';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 
@@ -395,12 +395,16 @@ describe('terminalContentOf and isTerminalRootRule are one predicate for a lexic
 	});
 });
 
-describe('precedenceEntryName', () => {
-	it('names a precedences entry in every form a runtime hands it: a bare name, a named level and a rule', () => {
-		expect(['level', { type: 'STRING', value: 'level' }, { type: 'SYMBOL', name: 'rule' }].map(precedenceEntryName)).toEqual(['level', 'level', 'rule']);
+describe('precedenceEntryOf', () => {
+	it("reads a precedences entry in every form a runtime hands it as tree-sitter does: a bare string and a STRING are a named level, a SYMBOL is a rule, with nothing else kept", () => {
+		expect(['level', { type: 'STRING', value: 'level' }, { type: 'SYMBOL', name: 'rule', inline: false }].map(precedenceEntryOf)).toEqual([
+			{ type: 'STRING', value: 'level' },
+			{ type: 'STRING', value: 'level' },
+			{ type: 'SYMBOL', name: 'rule' }
+		]);
 	});
 
-	it('names nothing for an entry that is neither a level nor a rule', () => {
-		expect([{ type: 'PATTERN', value: 'x' }, { type: 'SEQ', members: [] }, 7].map(precedenceEntryName)).toEqual([undefined, undefined, undefined]);
+	it('reads nothing from an entry that is neither a level nor a rule', () => {
+		expect([{ type: 'PATTERN', value: 'x' }, /x/, { type: 'SEQ', members: [] }, 7].map(precedenceEntryOf)).toEqual([undefined, undefined, undefined, undefined]);
 	});
 });

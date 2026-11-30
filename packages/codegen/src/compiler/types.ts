@@ -2,7 +2,7 @@ import type { AutomaticVariants } from '../dsl/automatic-variants.ts';
 import type { IrSurface } from './model/ir-surface.ts';
 import type { WhitespaceCollision } from '../dsl/whitespace.ts';
 import type { AuthoredExternalAlias, ExternalAliasSite, RenderAsAliasProblem } from '../dsl/wire/render-as-visibility.ts';
-import type { RuleListEntry } from '../dsl/rule-patterns.ts';
+import type { PrecedenceEntry, RuleListEntry } from '../dsl/rule-patterns.ts';
 import type { GeneratedIdTables, PredictedKinds } from '../dsl/symbol-table.ts';
 import type { AnyRule, PhaseName, Rule, RenderRule, SimplifiedRule, RuleId, SymbolRef } from '../types/rule.ts';
 import type { AssembledNode, AssembledNonterminal } from './model/node-map.ts';
@@ -133,7 +133,7 @@ export interface RawGrammar {
 	readonly factoryInline: string[];
 	readonly inline: string[];
 	readonly conflicts: string[][];
-	readonly precedences: string[][];
+	readonly precedences: PrecedenceEntry[][];
 	readonly word: string | null;
 	readonly reserved?: ReservedWordsets;
 	readonly relaxedLiterals?: readonly string[];
