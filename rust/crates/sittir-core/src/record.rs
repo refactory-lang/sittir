@@ -7,7 +7,8 @@
 //! A derived interior node accepts a two-word text cell for each capture and
 //! for the verbatim text a spelling outside its interior reads as:
 //!
-//! ```
+#![cfg_attr(not(feature = "napi-bindings"), doc = "```")]
+#![cfg_attr(feature = "napi-bindings", doc = "```ignore")]
 //! # const KIND: sittir_core::types::KindId = sittir_core::types::KindId(1);
 //! #[derive(sittir_core::Node)]
 //! #[node(kind = KIND, interior = "(?<value>.*)", words = 6, built_words = 4)]
@@ -26,7 +27,8 @@
 //!
 //! The same derive refuses the field one word short of its form:
 //!
-//! ```compile_fail
+#![cfg_attr(not(feature = "napi-bindings"), doc = "```compile_fail")]
+#![cfg_attr(feature = "napi-bindings", doc = "```ignore")]
 //! # const KIND: sittir_core::types::KindId = sittir_core::types::KindId(1);
 //! #[derive(sittir_core::Node)]
 //! #[node(kind = KIND, interior = "(?<value>.*)", words = 6, built_words = 4)]
@@ -45,7 +47,8 @@
 //!
 //! A slot cannot occupy either word of the record's header:
 //!
-//! ```compile_fail
+#![cfg_attr(not(feature = "napi-bindings"), doc = "```compile_fail")]
+#![cfg_attr(feature = "napi-bindings", doc = "```ignore")]
 //! # const KIND: sittir_core::types::KindId = sittir_core::types::KindId(1);
 //! #[derive(sittir_core::Node)]
 //! #[node(kind = KIND, interior = "(?<value>.*)", words = 6, built_words = 4)]
