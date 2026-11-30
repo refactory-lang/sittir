@@ -11,7 +11,7 @@
 import { writeSync } from 'node:fs';
 
 import type { AnyUntypedNode, NodeTrivia } from '@sittir/types';
-import { sourceSpans, spanSlicer, type TriviaSides } from '@sittir/common';
+import { sourceSpans, type TriviaSides } from '@sittir/common';
 import {
 	nodeText,
 	carryPlace,
@@ -53,7 +53,6 @@ import {
 	loadSlotAccessorOf,
 	emitValidatorMetrics,
 	loadNodeModel,
-	loadIsLeafKind,
 	dedupeMismatchesByContainment,
 	findSpanNode,
 	type TSNode,
@@ -525,36 +524,19 @@ function commonPrefixLength(a: string, b: string): number {
 /**
  * A render fixture's input, detached from the engine that read it: the
  * node the render itself sends, unfolded (`toDetachedNodeData`,
- * through `view`, the view the render read), with everything that names a tree turned into the
- * text it names. A coordinate names the tree its engine still holds, so it
- * means nothing in another process: every handle and `$childIndex` is
- * dropped. A storage-less leaf kind (`isLeafKind`) keeps its identity with
- * its own bytes as `$text` (sliced from `source` when the reader captured
- * none); a storage-less compound keeps only its identity and rebuilds from
- * its empty slots, and a storage-less trivia entry becomes its text with the
- * kind the reader stamped on it, `{ $type, $text }`, an ERROR's in-line
- * adjacency (`$before`, `$after`) kept beside it. A node's list slots'
- * stored layout (`$_layout.slots`) names no tree and travels as it is.
+ * through `view`, the view the render read), which names no tree. A
+ * storage-less trivia entry keeps only its text and its kind,
+ * `{ $type, $text }`, an ERROR's in-line adjacency (`$before`, `$after`)
+ * kept beside it. A node's list slots' stored layout (`$_layout.slots`)
+ * travels as it is.
  */
-export function selfContainedRenderInput(
-	data: unknown,
-	source: string,
-	isLeafKind: (kindId: number) => boolean,
-	view: KindView
-): unknown {
-	const slice = spanSlicer(source);
-	const textOf = (record: Record<string, unknown>): string | undefined => {
-		const own = nodeText(record);
-		if (own !== undefined) return own;
-		const span = spanOf(record);
-		return span === undefined ? undefined : slice(span);
-	};
+export function selfContainedRenderInput(data: unknown, view: KindView): unknown {
 	const hasStorage = (record: Record<string, unknown>): boolean => Object.keys(record).some(isStorageKey);
 	const walkTrivia = (entries: readonly unknown[]): unknown[] =>
 		entries.map((entry) => {
 			if (entry === null || typeof entry !== 'object' || hasStorage(entry as Record<string, unknown>)) return walk(entry);
 			const record = entry as Record<string, unknown>;
-			const text = textOf(record);
+			const text = nodeText(record);
 			if (text === undefined) return walk(entry);
 			return {
 				...(typeof record.$type === 'number' ? { $type: record.$type } : {}),
@@ -572,16 +554,10 @@ export function selfContainedRenderInput(
 	const walk = (value: unknown): unknown => {
 		if (Array.isArray(value)) return value.map(walk);
 		if (value === null || typeof value !== 'object') return value;
-		const record = value as Record<string, unknown>;
 		const out: Record<string, unknown> = {};
-		for (const [key, raw] of Object.entries(record)) {
-			if (key === '$treeHandle') continue;
+		for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
 			if (key === '$_layout') out.$_layout = layoutOf(raw as NodeDataLayout);
 			else out[key] = isStorageKey(key) ? walk(raw) : raw;
-		}
-		if (!hasStorage(out) && typeof out.$type === 'number' && isLeafKind(out.$type) && out.$text === undefined) {
-			const text = textOf(record);
-			if (text !== undefined) out.$text = text;
 		}
 		return out;
 	};
@@ -1023,7 +999,6 @@ export async function validateReadRenderParse(
 	const readNode = await readNodeOf(grammar).catch((e: unknown) => new Error(`[validate-read-render-parse] ${(e as Error).message}`));
 	if (readNode instanceof Error)
 		return { grammar, ...FAILED_RUN, astMatchPass: 0, errors: [{ name: '(wrap-module-load)', message: readNode.message }], astMismatches: [], foldedMismatches: [], skips: [], excluded: [], trivia: [], spellingNormalized: [], flagReordered: [] };
-	const isLeafKind = await loadIsLeafKind(grammar);
 	const canonicalKindNameFromId = await loadStorageKindNameFromId(grammar);
 	const { recursive } = options;
 	const entries = loadCorpusEntries(grammar);
@@ -1285,7 +1260,7 @@ export async function validateReadRenderParse(
 									kind: 'render',
 									grammar,
 									pattern: renderedKind,
-									input: selfContainedRenderInput(candidateData(data, renderReparseContext.triviaOf), entry.source, isLeafKind, view),
+									input: selfContainedRenderInput(candidateData(data, renderReparseContext.triviaOf), view),
 									expectedOutput: rendered,
 									source: entry.source
 								});

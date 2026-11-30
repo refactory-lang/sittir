@@ -44976,8 +44976,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# no escape sequences in these",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " no escape sequences in these"
                 }
               ]
             }
@@ -45065,8 +45065,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# raw f-string",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " raw f-string"
                 }
               ],
               "trailing": [
@@ -47432,8 +47432,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# nested!",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " nested!"
                 }
               ]
             }
@@ -48193,8 +48193,8 @@
                                           "trivia": {
                                             "trailing": [
                                               {
-                                                "$text": "# two",
-                                                "$type": 72
+                                                "$type": 72,
+                                                "_content": " two"
                                               }
                                             ]
                                           }
@@ -49229,8 +49229,8 @@
                               "trivia": {
                                 "trailing": [
                                   {
-                                    "$text": "# two",
-                                    "$type": 72
+                                    "$type": 72,
+                                    "_content": " two"
                                   }
                                 ]
                               }
@@ -50204,8 +50204,8 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$text": "# two",
-                                  "$type": 72
+                                  "$type": 72,
+                                  "_content": " two"
                                 }
                               ]
                             }
@@ -51003,8 +51003,8 @@
                         "trivia": {
                           "trailing": [
                             {
-                              "$text": "# two",
-                              "$type": 72
+                              "$type": 72,
+                              "_content": " two"
                             }
                           ]
                         }
@@ -51994,8 +51994,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# two",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " two"
                   }
                 ]
               }
@@ -52486,8 +52486,8 @@
           "trivia": {
             "trailing": [
               {
-                "$text": "# two",
-                "$type": 72
+                "$type": 72,
+                "_content": " two"
               }
             ]
           }
@@ -52617,8 +52617,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# two",
-                            "$type": 72
+                            "$type": 72,
+                            "_content": " two"
                           }
                         ]
                       }
@@ -52789,8 +52789,8 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$text": "# two",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " two"
                         }
                       ]
                     }
@@ -52944,8 +52944,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# two",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " two"
                       }
                     ]
                   }
@@ -53289,8 +53289,8 @@
                                       "trivia": {
                                         "trailing": [
                                           {
-                                            "$text": "# two",
-                                            "$type": 72
+                                            "$type": 72,
+                                            "_content": " two"
                                           }
                                         ]
                                       }
@@ -53601,8 +53601,8 @@
                                     "trivia": {
                                       "trailing": [
                                         {
-                                          "$text": "# two",
-                                          "$type": 72
+                                          "$type": 72,
+                                          "_content": " two"
                                         }
                                       ]
                                     }
@@ -53838,8 +53838,8 @@
                                   "trivia": {
                                     "trailing": [
                                       {
-                                        "$text": "# two",
-                                        "$type": 72
+                                        "$type": 72,
+                                        "_content": " two"
                                       }
                                     ]
                                   }
@@ -75776,8 +75776,8 @@
                     "trailing": [
                       121,
                       {
-                        "$text": "# The rest of your commands go here",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " The rest of your commands go here"
                       }
                     ]
                   }
@@ -76271,8 +76271,8 @@
                 "trailing": [
                   121,
                   {
-                    "$text": "# The rest of your commands go here",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " The rest of your commands go here"
                   }
                 ]
               }
@@ -77240,8 +77240,8 @@
               "trailing": [
                 121,
                 {
-                  "$text": "# The rest of your commands go here",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " The rest of your commands go here"
                 }
               ]
             }
@@ -83259,8 +83259,8 @@
                   "trivia": {
                     "leading": [
                       {
-                        "$text": "# ^ conditional",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " ^ conditional"
                       }
                     ]
                   }
@@ -83277,8 +83277,8 @@
                           "trivia": {
                             "trailing": [
                               {
-                                "$text": "# Code omitted for brevity",
-                                "$type": 72
+                                "$type": 72,
+                                "_content": " Code omitted for brevity"
                               }
                             ]
                           }
@@ -83608,8 +83608,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "# ^ conditional",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " ^ conditional"
                   }
                 ]
               }
@@ -83626,8 +83626,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# Code omitted for brevity",
-                            "$type": 72
+                            "$type": 72,
+                            "_content": " Code omitted for brevity"
                           }
                         ]
                       }
@@ -84079,8 +84079,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# ^ conditional",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " ^ conditional"
                 }
               ]
             }
@@ -84097,8 +84097,8 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$text": "# Code omitted for brevity",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " Code omitted for brevity"
                         }
                       ]
                     }
@@ -84405,8 +84405,8 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$text": "# Code omitted for brevity",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " Code omitted for brevity"
                     }
                   ]
                 }
@@ -86172,8 +86172,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# Code omitted for brevity",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " Code omitted for brevity"
                   }
                 ]
               }
@@ -86267,8 +86267,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# Code omitted for brevity",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " Code omitted for brevity"
                 }
               ]
             }
@@ -111287,8 +111287,8 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$text": "# Ignore other keystrokes",
-                                  "$type": 72
+                                  "$type": 72,
+                                  "_content": " Ignore other keystrokes"
                                 }
                               ]
                             }
@@ -111799,8 +111799,8 @@
                         "trivia": {
                           "trailing": [
                             {
-                              "$text": "# Ignore other keystrokes",
-                              "$type": 72
+                              "$type": 72,
+                              "_content": " Ignore other keystrokes"
                             }
                           ]
                         }
@@ -112805,8 +112805,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# Ignore other keystrokes",
-                            "$type": 72
+                            "$type": 72,
+                            "_content": " Ignore other keystrokes"
                           }
                         ]
                       }
@@ -113340,8 +113340,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# Ignore other keystrokes",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " Ignore other keystrokes"
                       }
                     ]
                   }
@@ -115487,8 +115487,8 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$text": "# Ignore other keystrokes",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " Ignore other keystrokes"
                     }
                   ]
                 }
@@ -115793,8 +115793,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# Ignore other keystrokes",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " Ignore other keystrokes"
                   }
                 ]
               }
@@ -116095,8 +116095,8 @@
           "trivia": {
             "trailing": [
               {
-                "$text": "# Ignore other keystrokes",
-                "$type": 72
+                "$type": 72,
+                "_content": " Ignore other keystrokes"
               }
             ]
           }
@@ -118827,8 +118827,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# This is a left click",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " This is a left click"
                         }
                       ]
                     }
@@ -118978,8 +118978,8 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$text": "# ignore other clicks",
-                                  "$type": 72
+                                  "$type": 72,
+                                  "_content": " ignore other clicks"
                                 }
                               ]
                             }
@@ -119070,8 +119070,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# This is a left click",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " This is a left click"
                     }
                   ]
                 }
@@ -119221,8 +119221,8 @@
                         "trivia": {
                           "trailing": [
                             {
-                              "$text": "# ignore other clicks",
-                              "$type": 72
+                              "$type": 72,
+                              "_content": " ignore other clicks"
                             }
                           ]
                         }
@@ -119512,8 +119512,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# This is a left click",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " This is a left click"
                   }
                 ]
               }
@@ -119663,8 +119663,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# ignore other clicks",
-                            "$type": 72
+                            "$type": 72,
+                            "_content": " ignore other clicks"
                           }
                         ]
                       }
@@ -119724,8 +119724,8 @@
             "leading": [
               129,
               {
-                "$text": "# This is a left click",
-                "$type": 72
+                "$type": 72,
+                "_content": " This is a left click"
               }
             ]
           }
@@ -119893,8 +119893,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# ignore other clicks",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " ignore other clicks"
                       }
                     ]
                   }
@@ -121080,8 +121080,8 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$text": "# ignore other clicks",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " ignore other clicks"
                     }
                   ]
                 }
@@ -121183,8 +121183,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# ignore other clicks",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " ignore other clicks"
                   }
                 ]
               }
@@ -121277,8 +121277,8 @@
           "trivia": {
             "trailing": [
               {
-                "$text": "# ignore other clicks",
-                "$type": 72
+                "$type": 72,
+                "_content": " ignore other clicks"
               }
             ]
           }
@@ -143543,8 +143543,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# no args",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " no args"
                         }
                       ]
                     }
@@ -143603,8 +143603,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# more complex class name",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " more complex class name"
                         }
                       ]
                     }
@@ -143670,8 +143670,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# three args",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " three args"
                         }
                       ]
                     }
@@ -143766,8 +143766,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# kw args",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " kw args"
                         }
                       ]
                     }
@@ -143874,8 +143874,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# positional + kw args",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " positional + kw args"
                         }
                       ]
                     }
@@ -143992,8 +143992,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# three args + trail comma",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " three args + trail comma"
                         }
                       ]
                     }
@@ -144088,8 +144088,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# kw args + trail comma",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " kw args + trail comma"
                         }
                       ]
                     }
@@ -144196,8 +144196,8 @@
                       "leading": [
                         129,
                         {
-                          "$text": "# positional + kw args + trail comma",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " positional + kw args + trail comma"
                         }
                       ]
                     }
@@ -144352,8 +144352,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# no args",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " no args"
                     }
                   ]
                 }
@@ -144412,8 +144412,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# more complex class name",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " more complex class name"
                     }
                   ]
                 }
@@ -144479,8 +144479,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# three args",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " three args"
                     }
                   ]
                 }
@@ -144575,8 +144575,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# kw args",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " kw args"
                     }
                   ]
                 }
@@ -144683,8 +144683,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# positional + kw args",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " positional + kw args"
                     }
                   ]
                 }
@@ -144801,8 +144801,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# three args + trail comma",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " three args + trail comma"
                     }
                   ]
                 }
@@ -144897,8 +144897,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# kw args + trail comma",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " kw args + trail comma"
                     }
                   ]
                 }
@@ -145005,8 +145005,8 @@
                   "leading": [
                     129,
                     {
-                      "$text": "# positional + kw args + trail comma",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " positional + kw args + trail comma"
                     }
                   ]
                 }
@@ -145185,8 +145185,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# no args",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " no args"
                   }
                 ]
               }
@@ -145245,8 +145245,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# more complex class name",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " more complex class name"
                   }
                 ]
               }
@@ -145312,8 +145312,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# three args",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " three args"
                   }
                 ]
               }
@@ -145408,8 +145408,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# kw args",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " kw args"
                   }
                 ]
               }
@@ -145516,8 +145516,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# positional + kw args",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " positional + kw args"
                   }
                 ]
               }
@@ -145634,8 +145634,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# three args + trail comma",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " three args + trail comma"
                   }
                 ]
               }
@@ -145730,8 +145730,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# kw args + trail comma",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " kw args + trail comma"
                   }
                 ]
               }
@@ -145838,8 +145838,8 @@
                 "leading": [
                   129,
                   {
-                    "$text": "# positional + kw args + trail comma",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " positional + kw args + trail comma"
                   }
                 ]
               }
@@ -145976,8 +145976,8 @@
             "leading": [
               129,
               {
-                "$text": "# no args",
-                "$type": 72
+                "$type": 72,
+                "_content": " no args"
               }
             ]
           }
@@ -146054,8 +146054,8 @@
             "leading": [
               129,
               {
-                "$text": "# more complex class name",
-                "$type": 72
+                "$type": 72,
+                "_content": " more complex class name"
               }
             ]
           }
@@ -146139,8 +146139,8 @@
             "leading": [
               129,
               {
-                "$text": "# three args",
-                "$type": 72
+                "$type": 72,
+                "_content": " three args"
               }
             ]
           }
@@ -146253,8 +146253,8 @@
             "leading": [
               129,
               {
-                "$text": "# kw args",
-                "$type": 72
+                "$type": 72,
+                "_content": " kw args"
               }
             ]
           }
@@ -146379,8 +146379,8 @@
             "leading": [
               129,
               {
-                "$text": "# positional + kw args",
-                "$type": 72
+                "$type": 72,
+                "_content": " positional + kw args"
               }
             ]
           }
@@ -146515,8 +146515,8 @@
             "leading": [
               129,
               {
-                "$text": "# three args + trail comma",
-                "$type": 72
+                "$type": 72,
+                "_content": " three args + trail comma"
               }
             ]
           }
@@ -146629,8 +146629,8 @@
             "leading": [
               129,
               {
-                "$text": "# kw args + trail comma",
-                "$type": 72
+                "$type": 72,
+                "_content": " kw args + trail comma"
               }
             ]
           }
@@ -146755,8 +146755,8 @@
             "leading": [
               129,
               {
-                "$text": "# positional + kw args + trail comma",
-                "$type": 72
+                "$type": 72,
+                "_content": " positional + kw args + trail comma"
               }
             ]
           }
@@ -186205,20 +186205,20 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# These are not actually valid python; blocks",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " These are not actually valid python; blocks"
                 },
                 {
-                  "$text": "# must contain at least one statement. But we",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " must contain at least one statement. But we"
                 },
                 {
-                  "$text": "# allow them because error recovery for empty",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " allow them because error recovery for empty"
                 },
                 {
-                  "$text": "# blocks doesn't work very well otherwise.",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " blocks doesn't work very well otherwise."
                 }
               ],
               "trailing": [
@@ -193552,8 +193552,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# hi",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " hi"
                 }
               ]
             }
@@ -193568,8 +193568,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# bye",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " bye"
                       }
                     ]
                   }
@@ -193691,8 +193691,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# bye",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " bye"
                   }
                 ]
               }
@@ -193825,8 +193825,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# bye",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " bye"
                 }
               ]
             }
@@ -194203,16 +194203,16 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$text": "# one",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " one"
                     },
                     {
-                      "$text": "# two",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " two"
                     },
                     {
-                      "$text": "# three",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " three"
                     }
                   ]
                 }
@@ -194240,8 +194240,8 @@
                     "trivia": {
                       "leading": [
                         {
-                          "$text": "# four",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " four"
                         }
                       ]
                     }
@@ -194299,16 +194299,16 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# one",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " one"
                 },
                 {
-                  "$text": "# two",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " two"
                 },
                 {
-                  "$text": "# three",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " three"
                 }
               ]
             }
@@ -194336,8 +194336,8 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$text": "# four",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " four"
                     }
                   ]
                 }
@@ -194386,16 +194386,16 @@
           "trivia": {
             "leading": [
               {
-                "$text": "# one",
-                "$type": 72
+                "$type": 72,
+                "_content": " one"
               },
               {
-                "$text": "# two",
-                "$type": 72
+                "$type": 72,
+                "_content": " two"
               },
               {
-                "$text": "# three",
-                "$type": 72
+                "$type": 72,
+                "_content": " three"
               }
             ]
           }
@@ -194423,8 +194423,8 @@
               "trivia": {
                 "leading": [
                   {
-                    "$text": "# four",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " four"
                   }
                 ]
               }
@@ -194489,8 +194489,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# four",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " four"
                 }
               ]
             }
@@ -194758,8 +194758,8 @@
             "trivia": {
               "leading": [
                 {
-                  "$text": "# one",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " one"
                 }
               ]
             }
@@ -195139,12 +195139,12 @@
                       "trailing": [
                         121,
                         {
-                          "$text": "# one",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " one"
                         },
                         {
-                          "$text": "# two",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " two"
                         }
                       ]
                     }
@@ -195193,12 +195193,12 @@
                       "trailing": [
                         121,
                         {
-                          "$text": "# three",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " three"
                         },
                         {
-                          "$text": "# four",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " four"
                         }
                       ]
                     }
@@ -195228,8 +195228,8 @@
               "trailing": [
                 131,
                 {
-                  "$text": "# five",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " five"
                 }
               ]
             }
@@ -195264,8 +195264,8 @@
                                   "trivia": {
                                     "trailing": [
                                       {
-                                        "$text": "# comment",
-                                        "$type": 72
+                                        "$type": 72,
+                                        "_content": " comment"
                                       }
                                     ]
                                   }
@@ -195294,8 +195294,8 @@
                           "trivia": {
                             "trailing": [
                               {
-                                "$text": "# comment",
-                                "$type": 72
+                                "$type": 72,
+                                "_content": " comment"
                               }
                             ]
                           }
@@ -195358,12 +195358,12 @@
                   "trailing": [
                     121,
                     {
-                      "$text": "# one",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " one"
                     },
                     {
-                      "$text": "# two",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " two"
                     }
                   ]
                 }
@@ -195423,12 +195423,12 @@
                   "trailing": [
                     121,
                     {
-                      "$text": "# three",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " three"
                     },
                     {
-                      "$text": "# four",
-                      "$type": 72
+                      "$type": 72,
+                      "_content": " four"
                     }
                   ]
                 }
@@ -195493,8 +195493,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# comment",
-                            "$type": 72
+                            "$type": 72,
+                            "_content": " comment"
                           }
                         ]
                       }
@@ -195541,12 +195541,12 @@
                 "trailing": [
                   121,
                   {
-                    "$text": "# one",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " one"
                   },
                   {
-                    "$text": "# two",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " two"
                   }
                 ]
               }
@@ -195598,12 +195598,12 @@
                 "trailing": [
                   121,
                   {
-                    "$text": "# three",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " three"
                   },
                   {
-                    "$text": "# four",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " four"
                   }
                 ]
               }
@@ -195672,8 +195672,8 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$text": "# comment",
-                                  "$type": 72
+                                  "$type": 72,
+                                  "_content": " comment"
                                 }
                               ]
                             }
@@ -195702,8 +195702,8 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$text": "# comment",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " comment"
                         }
                       ]
                     }
@@ -195754,8 +195754,8 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$text": "# comment",
-                          "$type": 72
+                          "$type": 72,
+                          "_content": " comment"
                         }
                       ]
                     }
@@ -195799,12 +195799,12 @@
               "trailing": [
                 121,
                 {
-                  "$text": "# one",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " one"
                 },
                 {
-                  "$text": "# two",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " two"
                 }
               ]
             }
@@ -195853,12 +195853,12 @@
               "trailing": [
                 121,
                 {
-                  "$text": "# three",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " three"
                 },
                 {
-                  "$text": "# four",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " four"
                 }
               ]
             }
@@ -195924,8 +195924,8 @@
                           "trivia": {
                             "trailing": [
                               {
-                                "$text": "# comment",
-                                "$type": 72
+                                "$type": 72,
+                                "_content": " comment"
                               }
                             ]
                           }
@@ -195954,8 +195954,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# comment",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " comment"
                       }
                     ]
                   }
@@ -196003,8 +196003,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# comment",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " comment"
                       }
                     ]
                   }
@@ -196117,8 +196117,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# comment",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " comment"
                   }
                 ]
               }
@@ -196161,8 +196161,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# comment",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " comment"
                   }
                 ]
               }
@@ -196265,8 +196265,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# comment",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " comment"
                 }
               ]
             }
@@ -196306,8 +196306,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# comment",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " comment"
                 }
               ]
             }
@@ -196469,8 +196469,8 @@
                               "trivia": {
                                 "trailing": [
                                   {
-                                    "$text": "# comment",
-                                    "$type": 72
+                                    "$type": 72,
+                                    "_content": " comment"
                                   }
                                 ]
                               }
@@ -196499,8 +196499,8 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$text": "# comment",
-                            "$type": 72
+                            "$type": 72,
+                            "_content": " comment"
                           }
                         ]
                       }
@@ -196574,8 +196574,8 @@
               "trailing": [
                 121,
                 {
-                  "$text": "# We need to recognize the newline *preceding* this comment, because there's no newline after it",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " We need to recognize the newline *preceding* this comment, because there's no newline after it"
                 }
               ]
             }
@@ -201399,8 +201399,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# ParamSpec",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " ParamSpec"
                       }
                     ]
                   }
@@ -201474,8 +201474,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# TypeVarTuple",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " TypeVarTuple"
                       }
                     ]
                   }
@@ -201552,8 +201552,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# TypeVar with bound",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " TypeVar with bound"
                       }
                     ]
                   }
@@ -201627,8 +201627,8 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$text": "# TypeVar with constraints",
-                        "$type": 72
+                        "$type": 72,
+                        "_content": " TypeVar with constraints"
                       }
                     ]
                   }
@@ -201885,8 +201885,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# ParamSpec",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " ParamSpec"
                   }
                 ]
               }
@@ -201978,8 +201978,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# TypeVarTuple",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " TypeVarTuple"
                   }
                 ]
               }
@@ -202074,8 +202074,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# TypeVar with bound",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " TypeVar with bound"
                   }
                 ]
               }
@@ -202167,8 +202167,8 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$text": "# TypeVar with constraints",
-                    "$type": 72
+                    "$type": 72,
+                    "_content": " TypeVar with constraints"
                   }
                 ]
               }
@@ -202415,8 +202415,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# ParamSpec",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " ParamSpec"
                 }
               ]
             }
@@ -202505,8 +202505,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# TypeVarTuple",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " TypeVarTuple"
                 }
               ]
             }
@@ -202598,8 +202598,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# TypeVar with bound",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " TypeVar with bound"
                 }
               ]
             }
@@ -202688,8 +202688,8 @@
             "trivia": {
               "trailing": [
                 {
-                  "$text": "# TypeVar with constraints",
-                  "$type": 72
+                  "$type": 72,
+                  "_content": " TypeVar with constraints"
                 }
               ]
             }
