@@ -99,6 +99,8 @@ function relaxedFamilyOf(rules: Readonly<Record<string, unknown>>, kind: string,
 function admitsDisplay(rules: Readonly<Record<string, unknown>>, rule: unknown, display: string, word: string, entered: Set<string>): boolean {
 	if (!isRecord(rule)) return false;
 	if (isPrecWrapper(rule as { type: string })) return admitsDisplay(rules, rule.content, display, word, entered);
+	const optional = optionalContentOf(rule as { readonly type: string });
+	if (optional !== undefined) return admitsDisplay(rules, optional, display, word, entered);
 	if (rule.type === 'CHOICE') return Array.isArray(rule.members) && rule.members.some((m) => admitsDisplay(rules, m, display, word, entered));
 	if (rule.type === 'ALIAS') return rule.named === true && rule.value === display && admitsDisplay(rules, rule.content, word, word, entered);
 	if (rule.type !== 'SYMBOL' || typeof rule.name !== 'string') return false;

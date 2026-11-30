@@ -683,6 +683,30 @@ describe('deriveGrammarBindings', () => {
 			]);
 		});
 
+		it.each([
+			['OPTIONAL', { type: 'OPTIONAL', content: symbol('identifier') }],
+			['a choice of its content and a blank', { type: 'CHOICE', members: [symbol('identifier'), { type: 'BLANK' }] }],
+			['a choice of its arms and a blank', { type: 'CHOICE', members: [symbol('identifier'), symbol('string_m'), { type: 'BLANK' }] }]
+		])('admits the display through a hidden optional helper written as %s', (_, optional) => {
+			const relaxed = (leaf: string, text: string) => ({ type: 'ALIAS', named: true, value: leaf, content: { type: 'STRING', value: text } });
+			const word = (leaf: string) => ({ type: 'ALIAS', named: true, value: leaf, content: symbol('identifier') });
+			const grammar = literalGrammar();
+			const rules = {
+				...grammar.rules,
+				meth_plain: { type: 'SEQ', members: [optionalField('static', 'static'), { type: 'FIELD', name: 'name', content: { type: 'CHOICE', members: [word('prop_id'), relaxed('prop_id', 'get')] } }, symbol('_sig')] },
+				_maybe: optional,
+				expr_m: { type: 'CHOICE', members: [symbol('_maybe'), relaxed('identifier', 'get')] }
+			};
+			const { bindings, diagnostics } = bind({ file: FILE, facts: { ...FACTS, claims: [literalClaim('meth_plain', ['member_m'], 'prop_id', 'constructor')], slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL } as never);
+			expect(diagnostics).toEqual([]);
+			expect(bindings.splits.map((split) => split.literal?.relax)).toEqual([
+				[
+					{ kind: 'meth_plain', path: '1/name:', display: 'prop_id' },
+					{ kind: 'expr_m', path: '.', display: 'identifier' }
+				]
+			]);
+		});
+
 		it('refuses a placement whose container reaches a kind on its path through several fields', () => {
 			const grammar = literalGrammar();
 			const both = (child: string) => ({ type: 'SEQ', members: [{ type: 'FIELD', name: 'left', content: symbol(child) }, { type: 'STRING', value: '=' }, { type: 'FIELD', name: 'right', content: symbol(child) }] });

@@ -1024,9 +1024,11 @@ function rewritesText(patch: PatchValue): boolean {
 }
 
 function assertElementSlotName(fieldName: string, member: RuntimeRule): void {
-	let node = member as { type?: string; name?: string; content?: RuntimeRule };
-	while (node.content !== undefined && node.type !== 'ALIAS' && node.type !== 'TOKEN' && node.type !== 'IMMEDIATE_TOKEN') {
-		node = node.content as typeof node;
+	let node = member as { type: string; name?: string; content?: RuntimeRule };
+	for (;;) {
+		const inner = optionalContentOf(node as RuntimeRule) ?? (node.type !== 'ALIAS' && node.type !== 'TOKEN' && node.type !== 'IMMEDIATE_TOKEN' ? node.content : undefined);
+		if (inner === undefined) break;
+		node = inner as typeof node;
 	}
 	const slot = node.type === 'SYMBOL' && node.name !== undefined ? wireElementSlotOf(node.name) : undefined;
 	if (slot !== undefined && slot !== fieldName) {

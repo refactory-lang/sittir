@@ -336,6 +336,21 @@ describe('Evaluate — edge cases', () => {
 	});
 
 	it.each([
+		['OPTIONAL', "{ type: 'OPTIONAL', content: choice(field('x', $.a), $.b) }"],
+		['a choice of its content and a blank', "choice(choice(field('x', $.a), $.b), blank())"],
+		['a choice of its arms and a blank', "choice(field('x', $.a), $.b, blank())"]
+	])('refuses a field edit naming the element choice of a repeat by another slot, through an optional written as %s', async (_, optional) => {
+		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+		const base = resolve(dir, 'base.js');
+		writeFileSync(base, `module.exports = grammar({ name: "element_slot", rules: { root: ($) => repeat(seq('!', ${optional})), a: () => seq('a', '!'), b: () => seq('b', '!') } });\n`, 'utf8');
+		try {
+			await expect(evaluateSittirGrammar(base, 'element_slot', "edits: { root: { '0/1': field('authored') } }")).rejects.toThrow(/'_root_element', minted for the slot 'element'/);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	it.each([
 		['the blank last', 'optional(seq($.item, repeat($.item)))'],
 		['the blank first', 'choice(blank(), seq($.item, repeat($.item)))'],
 		['under a precedence', 'prec(1, optional(seq($.item, repeat($.item))))']

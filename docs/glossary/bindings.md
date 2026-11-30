@@ -574,6 +574,10 @@ The grammar's word matcher, passed in with the other inputs. It is `undefined` w
 
 The choices where a relaxed literal's display joins: for each rule, each choice whose named aliases of strings to one display hold the whole family but not every text, with the path to it. A choice nested directly in a choice belongs to the outer one's site, since the patch adds its arm to the choice the whole alternation reads as. An optional (a choice with a blank arm, as both runtimes build one; `optionalContentOf`) is a boundary, as any single-content wrapper is. An optional of one member steps to that member by its index and starts a new site there. An optional of several arms is a site of its own, so an arm outside it never admits a display for it. So the patch path reaches the same choice in both runtimes.
 
+### `packages/codegen/src/bindings/grammar-bindings.ts::admitsDisplay`
+
+Whether a rule can produce a node shown as `display`: a symbol of that name, a named alias to it over content that admits the word, or a choice with an arm that does. It reads through precedence, through an optional in either form (`optionalContentOf`), since an optional produces what its content does, and through hidden rules, each entered once.
+
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
 Where `bindings-inventory --write` writes a grammar's generated layer: `grammars.ts::BINDINGS_MODULE` in the grammar's package, beside its `grammar.sittir.ts`.

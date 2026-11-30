@@ -712,7 +712,7 @@ Whether a referenced name is a terminal the parser hides (`SymbolSource.isTermin
 
 ### `packages/codegen/src/dsl/transform/transform.ts::assertElementSlotName`
 
-Throws when a `field()` patch lands on a repeat whose elements are an element supertype minted for a different slot name. Enrich takes the slot name from the authored site, so the two can only differ when the patch addresses the repeat by a path enrich does not read as a site; that is an error and not a rename.
+Throws when a `field()` patch lands on a repeat whose elements are an element supertype minted for a different slot name. It reads the patched member through every wrapper short of an alias or a token, and through an optional in either form (`optionalContentOf`), to the symbol it holds. Enrich takes the slot name from the authored site, so the two can only differ when the patch addresses the repeat by a path enrich does not read as a site; that is an error and not a rename.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::enrichLiftArmOf`
 
