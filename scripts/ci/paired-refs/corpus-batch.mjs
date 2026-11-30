@@ -53,7 +53,7 @@ export function editRenders(engine, sources, changed, labels) {
   });
 }
 
-const NON_ASCII = /[^\x00-\x7f]/;
+const NON_ASCII = /[\u0080-￿]/;
 const REPEAT = 400;
 const REREADS = 10;
 const SYNTHETIC = {
