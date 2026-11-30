@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fieldContentsOf, judgeFields } from '../../__tests__/helpers/reauthored-fields.ts';
+import { fieldContentsOf, judgeFields, recordedRenames, type FieldEditSite } from '../../__tests__/helpers/reauthored-fields.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });
 const field = (name: string, content: object, id = name) => ({ type: 'FIELD', name, content, id });
@@ -30,5 +30,26 @@ describe('the reauthored-field guard', () => {
 	it('does not read a field the upstream rule already had as the replacement', () => {
 		const upstream = { type: 'SEQ', members: [field('a', sym('x')), field('b', sym('x'))] };
 		expect(judge(upstream, field('b', sym('x'))).dropped).toEqual(['a']);
+	});
+
+	describe('a field an edit renames at its position', () => {
+		const upstream = { type: 'SEQ', members: [sym('mutable_specifier'), field('pattern', { type: 'CHOICE', members: [sym('_pattern'), sym('self')] })] };
+		const judgeRenamed = (kept: unknown, sites: readonly FieldEditSite[]) =>
+			judgeFields(fieldContentsOf(upstream), fieldContentsOf(kept), new Set(), recordedRenames(upstream, sites));
+
+		it('is a rename when a cause narrows its content', () => {
+			const kept = { type: 'SEQ', members: [sym('mutable_specifier'), field('name', sym('_pattern_no_top_alt'))] };
+			expect(judgeRenamed(kept, [{ path: '1', form: 'field', name: 'name' }])).toEqual({ renamed: ['pattern -> name'], dropped: [], unfielded: [] });
+		});
+
+		it('is dropped when the reauthored rule holds no field of the new name', () => {
+			const kept = { type: 'SEQ', members: [sym('mutable_specifier'), sym('_pattern_no_top_alt')] };
+			expect(judgeRenamed(kept, [{ path: '1', form: 'field', name: 'name' }]).dropped).toEqual(['pattern']);
+		});
+
+		it('counts only a rename recorded at the field’s own position', () => {
+			const kept = { type: 'SEQ', members: [field('name', sym('mutable_specifier')), sym('_pattern_no_top_alt')] };
+			expect(judgeRenamed(kept, [{ path: '0', form: 'field', name: 'name' }]).dropped).toEqual(['pattern']);
+		});
 	});
 });

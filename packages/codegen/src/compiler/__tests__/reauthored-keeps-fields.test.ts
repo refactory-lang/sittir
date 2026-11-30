@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
-import { contentKeysOf, fieldContentsOf, judgeFields, type FieldContents } from '../../__tests__/helpers/reauthored-fields.ts';
+import { contentKeysOf, fieldContentsOf, judgeFields, recordedRenames, type FieldContents } from '../../__tests__/helpers/reauthored-fields.ts';
 
 const symbolsOf = (rule: unknown, out = new Set<string>()): Set<string> => {
 	if (Array.isArray(rule)) rule.forEach((r) => symbolsOf(r, out));
@@ -37,7 +37,8 @@ describe('a reauthored rule', () => {
 				);
 				const unfielded = new Set<string>();
 				if ([...seen].some((rule) => literalPatched.has(rule))) for (const rule of seen) contentKeysOf(raw.rules[rule], unfielded);
-				return judgeFields(fieldContentsOf(upstream[name]), kept, unfielded).dropped.map((field) => `${name}.${field}`);
+				const renames = recordedRenames(upstream[name], (raw.patchSites ?? []).filter((site) => site.ownerKind === name));
+				return judgeFields(fieldContentsOf(upstream[name]), kept, unfielded, renames).dropped.map((field) => `${name}.${field}`);
 			});
 			expect(dropped).toEqual([]);
 		}, FULL_PIPELINE_TIMEOUT);
