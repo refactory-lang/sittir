@@ -159,9 +159,13 @@ export function claim(
 	const byPid = index(table);
 	const scopeGroups = new Set(scope.map((row) => row.group));
 	const inScope = new Set(scope.map((row) => row.pid));
+	const orphanedInto = (row: ProcessRow) => {
+		const top = [row, ...ancestors(byPid, row)].find((up) => up.ppid === LAUNCHD);
+		return top?.group === row.group && scopeGroups.has(row.group);
+	};
 	const eligible = (row: ProcessRow) =>
 		(self === undefined || ![...ancestors(byPid, row)].some((up) => up.pid === self)) &&
-		(root === undefined || inScope.has(row.pid) || (row.ppid === LAUNCHD && scopeGroups.has(row.group)));
+		(root === undefined || inScope.has(row.pid) || orphanedInto(row));
 	const adopted = table.filter((row) => shared.has(row.pid) && unmarked(row) && !fresh.includes(row) && eligible(row));
 	const taken = [...fresh.filter((row) => !row.background || inherited.has(row.pid) || shared.has(row.pid)), ...adopted];
 	const passed = fresh.filter((row) => !taken.includes(row));

@@ -287,6 +287,20 @@ it('does not adopt a live process that only shares a process group with the scop
 	expect(pids(claim(rows, undefined, 41, none, undefined, new Set([42, 43])).taken)).toEqual([43]);
 });
 
+it('adopts the children of an orphan it adopts, and still not a live sibling', () => {
+	const rows = parseProcessTable(
+		[
+			'   40     1    40   31 Mon Nov  9 09:00:00 2026 claude',
+			'   41    40    41   31 Mon Nov  9 09:00:01 2026 node',
+			'   42    40    41    4 Mon Nov  9 09:00:02 2026 node',
+			'   44     1    41    4 Mon Nov  9 09:00:03 2026 node',
+			'   45    44    41    4 Mon Nov  9 09:00:04 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	expect(pids(claim(rows, undefined, 41, none, undefined, new Set([42, 44, 45])).taken)).toEqual([44, 45]);
+});
+
 it('gives back, of what a hold took, only what no other hold still holds', () => {
 	const processes = new Map([
 		[11, true],
