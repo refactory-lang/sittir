@@ -1006,7 +1006,7 @@ function narrowedStorageExpr(
 	const kind = resolveFieldStorageInfo(f, nodeMap).kind;
 	if (kind === 'boolean') return 'true as const';
 	if (kind === 'kindEnum' || kind === 'mixedEnum') {
-		const entry = kindEnumSpelledEntries(f, nodeMap, kindEntries).find((candidate) => candidate.text === literal);
+		const entry = kindEnumTextEntries(f, nodeMap, kindEntries).find((candidate) => candidate.text === literal);
 		if (entry === undefined)
 			throw emitShapeFailure({
 				code: 'refine-literal-unknown',

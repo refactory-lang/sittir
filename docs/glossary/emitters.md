@@ -9770,7 +9770,7 @@ The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keywo
 
 ### `packages/codegen/src/emitters/shared.ts::kindEnumSpelledEntries`
 
-`kindEnumTextEntries` without the layout rows: the rows that carry a text a caller may spell. The loose text table, the keyword table and the literal lookup read it, so no layout text survives in a slot's own enum; the slot's empty default still names the layout kind's id.
+`kindEnumTextEntries` without the layout rows: the rows that carry a text a caller may spell. The loose text table and the keyword table read it, so no layout text survives in a slot's own enum; a refine form's pinned literal reads the complete rows, because it selects a stored kind rather than a caller's spelling; the slot's empty default still names the layout kind's id.
 
 ### `packages/codegen/src/emitters/shared.ts::fixedTextEntryOf`
 
