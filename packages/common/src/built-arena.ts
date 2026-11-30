@@ -1691,9 +1691,9 @@ export class Arena {
 		return text;
 	}
 
-	/** The address of the source entry the read's record at `at` was read from. */
-	sourceOf(at: number): number {
-		const side = sideUnderRows(this, this.words(at, 2)[wordOf(at, this.format) + 1]!);
+	/** The address of the source entry the read's record at `at` was read from, `words` the chunk that holds the record when its caller already has it. */
+	sourceOf(at: number, words: ArrayLike<number> = this.words(at, 2)): number {
+		const side = sideUnderRows(this, words[wordOf(at, this.format) + 1]!);
 		const source = side === 0 ? undefined : decodeSideSource(this.words(side, 1), wordOf(side, this.format), this.format);
 		if (source === undefined) throw new Error(`the record at ${at} names no source, so no read wrote it`);
 		return source;

@@ -1315,7 +1315,7 @@ Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`)
 
 ### `packages/common/src/built-arena.ts::Arena::sourceOf`
 
-The address of the entry a read's record names as its source, read from the record's side record (`source`). Every record a read writes names it, so `errorsOf` and `readText` find a node's source from the node alone; a builder's record names none and is refused.
+The address of the entry a read's record names as its source, read from the record's side record (`source`). Every record a read writes names it, so `errorsOf` and `readText` find a node's source from the node alone; a builder's record names none and is refused. A caller that already holds the record's chunk passes it as `words`, as a read leaf's first text read does after `liveWords`, so the chunk is looked up once.
 
 ### `packages/common/src/built-arena.ts::Arena::readSide`
 

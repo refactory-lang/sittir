@@ -166,7 +166,7 @@ export function parsedLeaf(arena: Arena, holder: number, kind: number, span: Byt
 	const text = (): string => {
 		if (source === undefined) {
 			words = arena.liveWords(holder);
-			source = arena.sourceText(arena.sourceOf(holder), holder);
+			source = arena.sourceText(arena.sourceOf(holder, words), holder);
 		}
 		return arena.spanText(source, words, holder, span);
 	};
