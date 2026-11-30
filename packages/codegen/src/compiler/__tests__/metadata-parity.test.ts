@@ -59,13 +59,6 @@ describe('rulesBeyond', () => {
 	});
 });
 
-const withoutInlineFlags = (rule: unknown): unknown => {
-	if (Array.isArray(rule)) return rule.map(withoutInlineFlags);
-	if (rule === null || typeof rule !== 'object') return rule;
-	const node = rule as Record<string, unknown>;
-	return Object.fromEntries(Object.entries(node).flatMap(([key, value]) => (key === 'inline' && node.type === 'SYMBOL' ? [] : [[key, withoutInlineFlags(value)]])));
-};
-
 describe.each(allGrammars())('%s evaluated IR equals the IR of the grammar tree-sitter compiled', (grammar) => {
 	let raw: Awaited<ReturnType<typeof evaluatePackage>>;
 	let compiled: CompiledGrammarJson;
@@ -83,9 +76,9 @@ describe.each(allGrammars())('%s evaluated IR equals the IR of the grammar tree-
 		expect(rulesBeyond(read.rules, raw.rules)).toEqual([]);
 	});
 
-	it("equals grammar.json's rules, but for each reference's inline flag, a splice decision grammar.json does not carry", () => {
-		const evaluated = Object.fromEntries(Object.keys(read.rules).map((name) => [name, withoutInlineFlags(raw.rules[name])]));
-		expect(evaluated).toEqual(withoutInlineFlags(read.rules));
+	it("equals grammar.json's rules", () => {
+		const evaluated = Object.fromEntries(Object.keys(read.rules).map((name) => [name, raw.rules[name]]));
+		expect(evaluated).toEqual(read.rules);
 	});
 
 	it("equals grammar.json's extras, externals, supertypes and word, where grammar.json omits an absent word", () => {

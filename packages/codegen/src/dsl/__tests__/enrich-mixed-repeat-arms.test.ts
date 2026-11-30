@@ -187,3 +187,19 @@ describe('a list group whose element choice became a supertype', () => {
 		expect(slot?.content?.annotations?.variant).toBeUndefined();
 	});
 });
+
+describe('the element choice of a repeat under an optional', () => {
+	const repeat1 = (content: unknown) => ({ type: 'REPEAT1', content });
+	const pattern = (value: string) => ({ type: 'PATTERN', value });
+	const items = () => repeat1(choice(sym('a'), sym('b')));
+	const shapes = { 'a choice with a blank arm': choice(items(), { type: 'BLANK' }), 'an OPTIONAL': { type: 'OPTIONAL', content: items() } };
+	it.each(Object.entries(shapes))('is fielded as elements when the optional is %s', (_, optional) => {
+		const { rules } = run({
+			source_file: seq(str('['), optional, str(']')),
+			a: seq(str('a'), sym('identifier')),
+			b: seq(str('b'), sym('identifier')),
+			identifier: pattern('[a-z]+')
+		});
+		expect(fieldNames(rules['source_file'])).toEqual(['elements']);
+	});
+});

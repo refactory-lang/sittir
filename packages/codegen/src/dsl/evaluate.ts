@@ -1,10 +1,10 @@
 import { EOF, FIELD, PATTERN, STRING, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
 import { sym } from '../types/rule.ts';
-import type { AliasRule, FieldRule, PatternRule, Rule, StringRule, SymbolRule, TokenRule } from '../types/rule.ts';
+import type { AliasRule, FieldRule, Rule, StringRule, SymbolRule, TokenRule } from '../types/rule.ts';
 import { structuralBuilder } from './builders.ts';
 import type { RawGrammar, EvaluatedGrammar, EvaluationStages, StageEvaluation } from '../compiler/types.ts';
 import { canonicalGrammar } from '../compiler/canonical-rules.ts';
-import { isEmptyChoice, isRecord, optionalContentOf, precedenceEntryOf, ruleListEntryOf, type PrecedenceEntry, type RuleListEntry } from './rule-patterns.ts';
+import { isRecord, precedenceEntryOf, ruleKey, ruleListEntryOf, ruleOf, type PrecedenceEntry, type RuleListEntry } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
 import { wireWithoutConfig, type WiredOpts } from './wire/wire.ts';
 import { ownRecordsOf } from './layer.ts';
@@ -17,49 +17,24 @@ import type { ProjectedGrammar } from './verbs/effects.ts';
 
 type Input = string | RegExp | Rule<'evaluate'>;
 
-function coerceToRule(input: unknown): Rule<'evaluate'> {
-	if (input === undefined || input === null) {
-		throw new Error('Undefined symbol');
-	}
-
-	if (input instanceof ReferenceError) throw input;
-
-	if (typeof input === 'string') {
-		return { type: STRING, value: input } satisfies StringRule<'evaluate'>;
-	}
-
-	if (input instanceof RegExp) {
-		return { type: PATTERN, value: input.source } satisfies PatternRule<'evaluate'>;
-	}
-
-	if (typeof input === 'object' && 'type' in input) {
-		return input as Rule<'evaluate'>;
-	}
-
-	throw new TypeError(`Invalid rule: ${input}`);
-}
-
 function seq(...members: Input[]): Rule<'evaluate'> {
-	return structuralBuilder.seq(...members.map(coerceToRule));
+	return structuralBuilder.seq(...members.map((member) => ruleOf(member)));
 }
 
 function choice(...members: Input[]): Rule<'evaluate'> {
-	const normalized = members.map(coerceToRule);
-	const built = structuralBuilder.choice(...normalized);
-	const optionalContent = normalized.some(isEmptyChoice) ? undefined : optionalContentOf(built);
-	return optionalContent !== undefined ? optional(optionalContent) : built;
+	return structuralBuilder.choice(...members.map((member) => ruleOf(member)));
 }
 
 function optional(content: Input): Rule<'evaluate'> {
-	return structuralBuilder.optional(coerceToRule(content));
+	return structuralBuilder.optional(ruleOf(content));
 }
 
 function repeat(content: Input): Rule<'evaluate'> {
-	return structuralBuilder.repeat(coerceToRule(content));
+	return structuralBuilder.repeat(ruleOf(content));
 }
 
 function repeat1(content: Input): Rule<'evaluate'> {
-	return structuralBuilder.repeat1(coerceToRule(content));
+	return structuralBuilder.repeat1(ruleOf(content));
 }
 
 function createProxy(): Record<string, SymbolRule<'evaluate'>> {
@@ -79,7 +54,7 @@ function field(name: string, content?: Input): FieldRule<'evaluate'> {
 			_needsContent: true
 		};
 	}
-	return structuralBuilder.field(name, coerceToRule(content));
+	return structuralBuilder.field(name, ruleOf(content));
 }
 
 interface TokenFn {
@@ -89,11 +64,11 @@ interface TokenFn {
 
 const token: TokenFn = Object.assign(
 	function token(content: Input): TokenRule<'evaluate'> {
-		return structuralBuilder.token(coerceToRule(content));
+		return structuralBuilder.token(ruleOf(content));
 	},
 	{
 		immediate(content: Input): Rule<'evaluate'> {
-			return structuralBuilder.token.immediate(coerceToRule(content));
+			return structuralBuilder.token.immediate(ruleOf(content));
 		}
 	}
 );
@@ -107,19 +82,19 @@ interface PrecFn {
 
 const prec: PrecFn = Object.assign(
 	function prec(precedence: number | string, content: Input): Rule<'evaluate'> {
-		return structuralBuilder.prec(precedence, coerceToRule(content));
+		return structuralBuilder.prec(precedence, ruleOf(content));
 	},
 	{
 		left(precedenceOrContent: number | Input, content?: Input): Rule<'evaluate'> {
-			if (content == null) return structuralBuilder.prec.left(0, coerceToRule(precedenceOrContent as Input));
-			return structuralBuilder.prec.left(precedenceOrContent as number, coerceToRule(content));
+			if (content == null) return structuralBuilder.prec.left(0, ruleOf(precedenceOrContent as Input));
+			return structuralBuilder.prec.left(precedenceOrContent as number, ruleOf(content));
 		},
 		right(precedenceOrContent: number | Input, content?: Input): Rule<'evaluate'> {
-			if (content == null) return structuralBuilder.prec.right(0, coerceToRule(precedenceOrContent as Input));
-			return structuralBuilder.prec.right(precedenceOrContent as number, coerceToRule(content));
+			if (content == null) return structuralBuilder.prec.right(0, ruleOf(precedenceOrContent as Input));
+			return structuralBuilder.prec.right(precedenceOrContent as number, ruleOf(content));
 		},
 		dynamic(precedence: number, content: Input): Rule<'evaluate'> {
-			return structuralBuilder.prec.dynamic(precedence, coerceToRule(content));
+			return structuralBuilder.prec.dynamic(precedence, ruleOf(content));
 		}
 	}
 );
@@ -129,7 +104,7 @@ function undefinedSymbolOf(value: ReferenceError): unknown {
 }
 
 function alias(rule: Input, value: string | Rule<'evaluate'> | ReferenceError): AliasRule<'evaluate'> {
-	const content = coerceToRule(rule);
+	const content = ruleOf(rule);
 	const target = value instanceof ReferenceError ? undefinedSymbolOf(value) : value;
 	if (typeof target === 'string' || (isRecord(target) && target.type === SYMBOL)) {
 		return structuralBuilder.alias(content, target as string | SymbolRule<'evaluate'>);
@@ -283,7 +258,7 @@ function evaluateRuleFunctions(rules: Record<string, Rule<'evaluate'>>, ctx: Eva
 		const $ = createProxy();
 		const baseRule = baseRules[name];
 		const result = ruleFn.call($, $, baseRule);
-		rules[name] = coerceToRule(result);
+		rules[name] = ruleOf(result);
 	}
 }
 
@@ -324,17 +299,13 @@ interface MetadataRuleListCtx {
 function appendMetadataRules(result: unknown, ctx: MetadataRuleListCtx): void {
 	if (!Array.isArray(result)) return;
 	for (const entry of result) {
-		const accepted = ruleListEntryOf(coerceToRule(entry));
+		const accepted = ruleListEntryOf(ruleOf(entry));
 		if (accepted === undefined || !ctx.accepts.includes(accepted.type)) {
-			throw new Error(`evaluate: an entry of ${ctx.list} is a ${ctx.accepts.join(', ')}, not a ${coerceToRule(entry).type}`);
+			throw new Error(`evaluate: an entry of ${ctx.list} is a ${ctx.accepts.join(', ')}, not a ${ruleOf(entry).type}`);
 		}
-		const key = ruleListEntryKey(accepted);
-		if (!ctx.sink.some((existing) => ruleListEntryKey(existing) === key)) ctx.sink.push(accepted);
+		const key = ruleKey(accepted);
+		if (!ctx.sink.some((existing) => ruleKey(existing) === key)) ctx.sink.push(accepted);
 	}
-}
-
-function ruleListEntryKey(rule: RuleListEntry): string {
-	return rule.type === SYMBOL ? `${rule.type}:${rule.name}` : `${rule.type}:${rule.value}`;
 }
 
 function appendDedup(sink: string[], value: string): void {
@@ -352,7 +323,7 @@ function appendCallbackMetadataNames(sink: string[], result: unknown): void {
 			appendDedup(sink, item);
 			continue;
 		}
-		const n = coerceToRule(item);
+		const n = ruleOf(item);
 		if (n.type === SYMBOL) appendDedup(sink, n.name);
 	}
 }
@@ -418,7 +389,7 @@ function evaluateMetadataCallbacks(opts: GrammarOptions, ctx: EvaluateCtx): void
 					sinks.conflicts.push(
 						c
 							.map((r) => {
-								const n = coerceToRule(r);
+								const n = ruleOf(r);
 								return n.type === SYMBOL ? n.name : '';
 							})
 							.filter(Boolean)
@@ -432,7 +403,7 @@ function evaluateMetadataCallbacks(opts: GrammarOptions, ctx: EvaluateCtx): void
 		for (const [wordset, members] of Object.entries(opts.reserved)) {
 			const $ = createProxy();
 			const result = members.call($, $, baseGrammar?.reserved?.[wordset] ?? []);
-			sinks.reserved[wordset] = Array.isArray(result) ? result.map(coerceToRule) : [];
+			sinks.reserved[wordset] = Array.isArray(result) ? result.map((entry) => ruleOf(entry)) : [];
 		}
 	}
 
@@ -443,14 +414,14 @@ function evaluateMetadataCallbacks(opts: GrammarOptions, ctx: EvaluateCtx): void
 		if (Array.isArray(result)) {
 			for (const group of result) {
 				if (!Array.isArray(group)) continue;
-				sinks.precedences.push(group.flatMap((entry) => precedenceEntryOf(coerceToRule(entry)) ?? []));
+				sinks.precedences.push(group.flatMap((entry) => precedenceEntryOf(ruleOf(entry)) ?? []));
 			}
 		}
 	}
 
 	if (opts.word) {
 		const $ = createProxy();
-		const w = coerceToRule(opts.word.call($, $));
+		const w = ruleOf(opts.word.call($, $));
 		if (w.type !== SYMBOL) throw new Error(`grammar '${opts.name}': word is a ${w.type}, not a symbol`);
 		setWord(w.name);
 	}
@@ -508,7 +479,7 @@ function saveAndInjectDslGlobals(g: Record<string, unknown>): Record<string, unk
 		field,
 		token,
 		prec,
-		reserved: (contextName: string, content: Input) => structuralBuilder.reserved(contextName, coerceToRule(content)),
+		reserved: (contextName: string, content: Input) => structuralBuilder.reserved(contextName, ruleOf(content)),
 		alias,
 		blank,
 		eof,

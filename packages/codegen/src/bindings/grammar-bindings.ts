@@ -15,7 +15,7 @@ import {
 import { wordDisplaysOf } from '../dsl/rule-transforms.ts';
 import { matchesWordShape } from '../util/word-matcher.ts';
 import type { Lead } from '../dsl/verbs/effects.ts';
-import { fieldRules, fieldThrough, isEnrichedField, isRecord, OPAQUE_RULES, supertypesOf, symbolNames, unwrapPrec, type GrammarRecord } from '../dsl/rule-patterns.ts';
+import { fieldRules, fieldThrough, isEnrichedField, isRecord, OPAQUE_RULES, optionalContentOf, supertypesOf, symbolNames, unwrapPrec, type GrammarRecord } from '../dsl/rule-patterns.ts';
 import type { GrammarDiagnostic } from '../types/diagnostics.ts';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
 import type { EvaluatedGrammar, RawGrammar } from '../compiler/types.ts';
@@ -99,6 +99,8 @@ function relaxedFamilyOf(rules: Readonly<Record<string, unknown>>, kind: string,
 function admitsDisplay(rules: Readonly<Record<string, unknown>>, rule: unknown, display: string, word: string, entered: Set<string>): boolean {
 	if (!isRecord(rule)) return false;
 	if (isPrecWrapper(rule as { type: string })) return admitsDisplay(rules, rule.content, display, word, entered);
+	const optional = optionalContentOf(rule as { readonly type: string });
+	if (optional !== undefined) return admitsDisplay(rules, optional, display, word, entered);
 	if (rule.type === 'CHOICE') return Array.isArray(rule.members) && rule.members.some((m) => admitsDisplay(rules, m, display, word, entered));
 	if (rule.type === 'ALIAS') return rule.named === true && rule.value === display && admitsDisplay(rules, rule.content, word, word, entered);
 	if (rule.type !== 'SYMBOL' || typeof rule.name !== 'string') return false;
@@ -117,8 +119,10 @@ function relaxSitesOf(rules: Readonly<Record<string, unknown>>, word: string, fa
 			if (SINGLE.has(rule.type as string)) return walk(rule.content, [...path, '0']);
 			if (rule.type !== 'SEQ' && rule.type !== 'CHOICE') return;
 			const members = Array.isArray(rule.members) ? (rule.members as unknown[]) : [];
+			const optional = optionalContentOf(rule as { readonly type: string });
+			if (optional !== undefined && members.includes(optional)) return walk(optional, [...path, String(members.indexOf(optional))]);
 			if (rule.type === 'CHOICE') {
-				const site = within ?? { path, rule };
+				const site = (optional === undefined ? within : undefined) ?? { path, rule };
 				const byDisplay = new Map<string, Set<string>>();
 				for (const m of members) {
 					if (isRecord(m) && m.type === 'ALIAS' && m.named === true && typeof m.value === 'string' && isRecord(m.content) && m.content.type === 'STRING' && typeof m.content.value === 'string') {

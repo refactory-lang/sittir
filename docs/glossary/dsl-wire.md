@@ -864,7 +864,7 @@ Partitions the config's `rules:` functions into `ruleCauses` and
 
 One `edits:` entry: the owner kind it patches, its path key, and the form
 of its placeholder (`PatchForm`: `field`, `variant`, `alias`, `rule`,
-`default`, `group`, `flatten`, `regex`, `preference`, `narrow`, `lead`, or `literal` for a raw
+`default`, `group`, `flatten`, `regex`, `refine`, `preference`, `narrow`, `lead`, or `literal` for a raw
 rule value), with the placeholder's name where it has one. `lifts` names the enrich lifts the entry rewrote or
 renamed while it applied (`WireContext.liftClaims`), so the diagnostic records credit it with the records those
 lifts own.

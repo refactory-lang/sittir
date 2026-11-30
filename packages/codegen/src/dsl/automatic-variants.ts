@@ -5,6 +5,7 @@ import { collectSymbolRefs } from '../util/reachable-rules.ts';
 import { isChoiceType } from '../types/runtime-shapes.ts';
 import {
 	hiddenChoiceClass,
+	isArmChoice,
 	isBlank,
 	isNamedArmChoice,
 	isParserHiddenName,
@@ -135,7 +136,8 @@ function splicedHostOf(
 	seen: ReadonlySet<string> = new Set()
 ): string {
 	if (!isParserHiddenName(owner) || supertypeOwners.has(owner) || seen.has(owner)) return owner;
-	if (isChoiceType((unwrapPrec(rules[owner]) as ArmShape | undefined)?.type ?? '')) return owner;
+	const body = unwrapPrec(rules[owner]) as ArmShape | undefined;
+	if (body !== undefined && isArmChoice(body as Rule)) return owner;
 	const hosts = hostsOf.get(owner) ?? [];
 	return hosts.length === 1 ? splicedHostOf(hosts[0]!, rules, hostsOf, supertypeOwners, new Set([...seen, owner])) : owner;
 }

@@ -10,7 +10,7 @@ const RULES = "src: ($) => seq('(', $.word, ')'), owner: ($) => seq('a', $.word)
 describe('a copy reference is bare or aliased by what it copies', () => {
 	it('references a part copy of a visible source bare, not aliased to the source', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: RULES }, '', { bindings: "rules: { cp: ($) => seq(copy('src', '0'), 'z') }" });
-		expect(raw.rules.cp).toMatchObject({ type: 'SEQ', members: [{ type: 'SYMBOL', name: '_src_0_cp', inline: true }, { type: 'STRING', value: 'z' }] });
+		expect(raw.rules.cp).toMatchObject({ type: 'SEQ', members: [{ type: 'SYMBOL', name: '_src_0_cp' }, { type: 'STRING', value: 'z' }] });
 	}, 60_000);
 
 	it('aliases a whole copy of a visible non-supertype back to its source', async () => {

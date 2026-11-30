@@ -216,7 +216,7 @@ Instead, a completed layer's result carries one non-enumerable **layer record**.
 
 **Where it rides.**
 - The runtime's result is a fresh object, and nothing runs after the runtime builds it.
-- Both runtimes keep a rule callback's return value by identity: tree-sitter's `normalize` and sittir's `coerceToRule` return a rule object unchanged.
+- Both runtimes keep a rule callback's return value by identity: tree-sitter's `normalize` and sittir's `ruleOf` return a rule object unchanged.
 - So the layer's callback for its start rule, the grammar's first rule, returns a fresh copy of that rule's body that carries the record under a symbol key. `layerRecordOf(result)` reads it there.
 - JSON serialization skips symbol keys, so `grammar.json` never sees the record. An upstream grammar has none.
 - **The pass owns the start rule's callback.**

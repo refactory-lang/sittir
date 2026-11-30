@@ -323,6 +323,7 @@ Applies one `narrow` entry at the member its path names in its kind's rule (`tra
 - Whether a hidden rule is the site's own is read from every rule's references (`rule-patterns.ts::countSymbols`), counted once for the entry, before it applies.
 - The site's positions are counted on each member before it narrows (`sitePositions`), expanding the kinds the admits restrict (`withinKinds`); the expression itself is `the site`.
 - A narrowing that leaves the member nothing is `narrow-invalid`. Each rule the site holds is then marked reached by the entry (`holdReached`).
+- A member that is a `BLANK` is not a site (`transform/transform-path.ts::blankSiteSkip`): an index naming one is `edit-site-missing`, and a wildcard leaves it.
 - A path that names no member is `edit-site-missing`: the path model reports one as `transform/transform-path.ts::ApplyPathSkip`. A field segment that names another field stays the path model's hard error, as it is for every entry.
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::withinKinds`
@@ -400,7 +401,7 @@ Applies one lead to the context:
 - The head: `keep` narrows the item to what the lead admits, in the context of the lead's field (`verbs/narrow.ts::applyNarrow`). The rest: `except` narrows it to everything else, in the context of the item field, after the item's positions are counted on the grammar as the head left it (`verbs/narrow.ts::sitePositions`, the expression named `the list item`), with each rule's references (`referenceSites`). Every item of the plain list holds the rest (`replaceItems`). A lead that admits no item, or leaves the list none, is `narrow-invalid`.
 - The owners are the rules other than the list and the lead copies made so far. They must hold the list only as a field's whole content (`listSites`), all under one field name; otherwise the lead is `edit-entry-invalid`.
 - The group is `seq(SEP, optional(field(F, <list>)))`, where `SEP` is the list's separator and `F` the owners' field, the field required when the list takes no trailing separator, named as enrich's automatic-group primitive names it, `<list>_<field>_group` (`automatic-groups.ts::visibleGroupSynthName`). A group it cannot name is `edit-entry-invalid`.
-- The receiver form is a copy of the list in the context of the lead's field, `_<list>_<field>`, shown as `<list>_<field>`, with the body `seq(field(<field>, HEAD), optional(group))`, its optionals in the list's own spelling (`optionalSpelling`).
+- The receiver form is a copy of the list in the context of the lead's field, `_<list>_<field>`, shown as `<list>_<field>`, with the body `seq(field(<field>, HEAD), optional(group))`, its optionals written as choices with a blank (`optional`).
 - Every owner field that held the list then holds a choice of the plain list and the receiver form (`withReceiverForm`), so the parser takes the receiver only first.
 - Each rule the item holds is marked reached by this lead (`verbs/narrow.ts::holdReached`), so a later narrowing cannot narrow it in place.
 
@@ -418,9 +419,9 @@ The automatic-group context a lead names its group in: the context's rules, the 
 
 The symbol source the list detector reads the grammar with (`predictedSymbolSourceOf`), over the rules as the earlier leads left them, with the grammar's lists read by name.
 
-### `packages/codegen/src/dsl/verbs/lead.ts::optionalSpelling`
+### `packages/codegen/src/dsl/verbs/lead.ts::optional`
 
-How the edit writes an optional: as the list itself spells one (`OPTIONAL`, or a choice with a blank), or as a choice with a blank when the list holds none. Both executions of the grammar read a choice with a blank, and tree-sitter's DSL writes nothing else.
+How the edit writes an optional: a choice with a blank, as tree-sitter's DSL writes one. Both executions of the grammar build every optional that way, so the list the edit reads holds no other spelling.
 
 ### `packages/codegen/src/dsl/verbs/lead.ts::replaceItems`
 

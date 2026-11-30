@@ -222,7 +222,8 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		const hoisted = hoistTokenForms(name, rule, ctx, counter, unhoistableNames, tokenFormParents, sites);
 		if (hoisted !== rule) enrichedRules[name] = hoisted;
 	}
-	const hoistCtx = ctx.withHoist({
+	const formCtx = ctx.withSupertypes(tokenFormParents);
+	const hoistCtx = formCtx.withHoist({
 		separatedListNameCounts: collectSeparatedListNameProposals(enrichedRules, ctx.sourceSymbols),
 		hiddenListPromotionNames: new Map(),
 		ownerPrefixedListSlots: new Map()
@@ -234,7 +235,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 			opt: 0,
 			grp: 0,
 			arm: 0,
-			supertypeNames,
+			supertypeNames: formCtx.supertypeNames,
 			elementChoices: elementChoiceSlots(rule, authored.fieldSites?.get(name) ?? [], ruleOrigins)
 		});
 	}
@@ -257,10 +258,10 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	}
 	const mergedRules = { ...enrichedRules, ...kwRules, ...clauseGroupRules };
 	collapseSingletonMintOrdinals(mergedRules, clauseGroupRules, ruleOrigins);
-	for (const parent of tokenFormParents) annotateTokenFormArms(parent, mergedRules, isSupertypeOwner(parent, mergedRules, supertypeNames, inlineNames));
+	for (const parent of tokenFormParents) annotateTokenFormArms(parent, mergedRules, isSupertypeOwner(parent, mergedRules, formCtx.supertypeNames, inlineNames));
 	for (const name of Object.keys(mergedRules)) {
 		const rule = mergedRules[name];
-		if (rule) mergedRules[name] = applyNodeChoiceFieldWrap(name, rule, mergedRules, ctx);
+		if (rule) mergedRules[name] = applyNodeChoiceFieldWrap(name, rule, mergedRules, formCtx);
 	}
 	synthesizeFieldEnumRules(mergedRules, ruleOrigins);
 	const elementSupertypes = [...ruleOrigins].flatMap(([name, origin]) =>
@@ -268,7 +269,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	);
 	const automaticVariants = stampAutomaticVariants(
 		mergedRules,
-		new Set([...supertypeNames, ...elementSupertypes]),
+		new Set([...formCtx.supertypeNames, ...elementSupertypes]),
 		inlineNames,
 		new Set(elementSupertypes),
 		ctx.sourceSymbols,
@@ -565,6 +566,8 @@ function defaultTokenFormArm(members: readonly Rule[], rules: Record<string, Rul
 		const t = (rule as { type?: string }).type ?? '';
 		if (t === 'PATTERN') return { leaves: 1, patterns: 1, enums: 0 };
 		if (t === 'STRING') return { leaves: 1, patterns: 0, enums: 0 };
+		const optional = optionalContentOf(rule);
+		if (optional !== undefined) return measure(optional);
 		const kids = (rule as unknown as { members?: RuntimeRule[] }).members ?? [(rule as unknown as { content?: RuntimeRule }).content];
 		const own = t === 'CHOICE' && kids.every((kid) => (kid as { type?: string } | undefined)?.type === 'STRING') ? 1 : 0;
 		return kids.reduce<Measure>(
@@ -680,7 +683,7 @@ function applyChoiceArmFieldWrap(ruleName: string, rule: Rule, ctx: EnrichCtx): 
 	const { supertypeNames, rulesBag } = ctx;
 	if (ruleName.startsWith('_')) return rule;
 	const { precs: precStack, core: cursor } = peelPrecs(rule);
-	if (!isChoiceType(cursor.type)) return rule;
+	if (!isArmChoice(cursor)) return rule;
 	const armMembers = (cursor as unknown as { members: Rule[] }).members;
 	let anyArmChanged = false;
 	const newArms = armMembers.map((arm) => {
@@ -1025,6 +1028,11 @@ function applyNodeChoiceFieldWrap(ruleName: string, rule: Rule, mergedRules: Rec
 			}
 		}
 
+		const optional = optionalContentOf(r);
+		if (optional !== undefined) {
+			const visited = visit(optional, suppressed, scope);
+			return visited === optional ? r : withOptionalContent(r, visited);
+		}
 		const bag = r as unknown as { members?: readonly Rule[]; content?: Rule };
 		if (Array.isArray(bag.members)) {
 			const isChoice = isChoiceType((r as { type: string }).type);
@@ -2283,11 +2291,13 @@ function elementChoiceSlots(
 			return;
 		}
 		switch (node.type) {
-			case CHOICE:
-				if (repeat !== undefined && isTopologyMixed(partitionChoiceArms(node, dslArmStage))) {
+			case CHOICE: {
+				const optional = optionalContentOf(node);
+				const dispatch = optional === undefined ? node : optional.type === CHOICE && !node.members.includes(optional) ? optional : undefined;
+				if (dispatch !== undefined && repeat !== undefined && isTopologyMixed(partitionChoiceArms(dispatch, dslArmStage))) {
 					const authored = authoredAt(repeat.path) ?? authoredAt([...repeat.path, 0]);
-					const found: ElementSlot = { slot: authored ?? elementSlotName(node as Rule, repeat.separated ? 'separated' : 'repeat', ruleOrigins), authoredSlot: authored !== undefined };
-					const key = ruleKey(node as RuntimeRule);
+					const found: ElementSlot = { slot: authored ?? elementSlotName(dispatch as Rule, repeat.separated ? 'separated' : 'repeat', ruleOrigins), authoredSlot: authored !== undefined };
+					const key = ruleKey(dispatch as RuntimeRule);
 					const known = slots.get(key);
 					if (known !== undefined && known.slot !== found.slot) {
 						throw new Error(`enrich: one element choice sits in two slots, '${known.slot}' and '${found.slot}'`);
@@ -2296,6 +2306,7 @@ function elementChoiceSlots(
 				}
 				node.members.forEach((m, i) => walk(m, [...path, i], repeat));
 				return;
+			}
 			case SEQ:
 				node.members.forEach((m, i) => walk(m, [...path, i], repeat === undefined ? undefined : { path: repeat.path, separated: true }));
 				return;

@@ -2,6 +2,7 @@ import type { RuntimeRule } from '../../types/runtime-shapes.ts';
 import {
 	aliasOf,
 	countSymbols,
+	isBlank,
 	isParserHiddenName,
 	isRecord,
 	listedNames,
@@ -15,7 +16,7 @@ import {
 	type GrammarRecord
 } from '../rule-patterns.ts';
 import { withPlacement } from '../rule-metadata.ts';
-import { applyPathInRules, ApplyPathSkip, parsePath } from '../transform/transform-path.ts';
+import { applyPathInRules, ApplyPathSkip, blankSiteSkip, parsePath } from '../transform/transform-path.ts';
 import { applyCopy, applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
 import type { LeadMatch, LeadWithin, NarrowingOrigin } from './effects.ts';
 
@@ -66,6 +67,7 @@ function applyNarrowEntry({ owner, path, direction, admits }: NarrowEntry, ctx: 
 	let sited = false;
 	try {
 		applyPathInRules(ctx.rules, owner, parsePath(path), (member) => {
+			if (isBlank(member)) throw blankSiteSkip('narrow');
 			sited = true;
 			const positions = sitePositions(member, ctx, reach, 'the site');
 			const narrowed = applyNarrow({ ref: member, context: owner, origin, reach: new Set(), sites, positions }, admits, direction, ctx);

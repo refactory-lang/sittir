@@ -69,6 +69,7 @@ export type PatchForm =
 	| 'group'
 	| 'flatten'
 	| 'regex'
+	| 'refine'
 	| 'preference'
 	| 'lead'
 	| 'narrow'

@@ -841,6 +841,8 @@ Ruled (maintainer): the TypeScript grammar authors ECMAScript's productions for 
 
 ## The two runtimes build one representation
 
+**Status:** the first PR, the builders, is open from `feat/builders-dsl-shapes`, unarmed; the merge is the maintainer's. The second PR's census follows its merge.
+
 A task of its own, after narrow through a supertype lands (brainstorm's ruling, 2026-11-29). **Option B is chosen** (below): it closes the class instead of keeping it open site by site, its cost is bounded, and its predicted IR change is none. Option A stays here as the costed alternative.
 
 **Why.** The layer runs in tree-sitter's runtime and in sittir's, and sittir's builders return shapes tree-sitter's `dsl.js` doesn't:
@@ -869,7 +871,7 @@ Layer code that branches on the shape can therefore decide differently in the tw
 1. Precedences keep their tag (engine-api), built from master starting from `rule-patterns.ts::precedenceEntryName`, which narrow through a supertype extracts from evaluate's sink. Red-first: typescript's `precedenceRankedNames` equal in both runtimes and excluding `declaration` and `object`. The equality test then compares tags.
 2. Mint fix part 2 (engine-api), which the tag unblocks: on typescript, sittir's run mints 45→46 levels against tree-sitter's 45→84, because sittir's entries are bare strings.
 3. The builders return tree-sitter's shapes (design): `optional`, `token.immediate`, and the evaluate-phase rule types. Independent of 1 and 2. The equality test is its gate, and every other layer site then sees one representation.
-   - **The first PR: the builders** (brainstorm's ruling, 2026-11-29). A parity test runs tree-sitter's CLI `generate` once on a fixture grammar that calls every builder, and compares the `src/grammar.json` it writes with sittir's evaluation of the same file. `token.immediate` already matches: sittir's evaluate phase builds `IMMEDIATE_TOKEN`, and `TOKEN` with `immediate` is the canonical form only. The test finds three differences, and this PR closes all three:
+   - [x] **The first PR: the builders** (brainstorm's ruling, 2026-11-29). A parity test runs tree-sitter's CLI `generate` once on a fixture grammar that calls every builder, and compares the `src/grammar.json` it writes with sittir's evaluation of the same file. `token.immediate` already matches: sittir's evaluate phase builds `IMMEDIATE_TOKEN`, and `TOKEN` with `immediate` is the canonical form only. The test finds three differences, and this PR closes all three:
      - `optional(x)` and `choice(…, blank())` build `CHOICE(…, BLANK)`, as planned.
      - A `SYMBOL` is `{ type, name }`. Its `inline` is link's stamp alone (`stampParserVisibility`), not a guess from a leading `_` at construction.
      - A RegExp keeps its flags on its `PATTERN`, and the canonical IR carries them. A compiler reader that builds a matcher from a pattern doesn't honour flags yet, so a flagged pattern is refused with a diagnostic rather than read as unflagged. No grammar on master uses flags. The readers learn flags, and the refusal goes, when a grammar first needs one.

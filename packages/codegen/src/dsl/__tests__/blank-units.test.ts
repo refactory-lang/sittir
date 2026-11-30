@@ -62,8 +62,11 @@ describe('optionalContentOf and withOptionalContent (item 4)', () => {
 		expect(optionalContentOf(CHOICE(SYM('a'), STRUCTURAL_BLANK, SYM('b'), STRUCTURAL_BLANK) as never)).toEqual(CHOICE(SYM('a'), SYM('b')));
 	});
 
-	it('CHOICE(BLANK, BLANK), CHOICE(a, b) and CHOICE[] give undefined', () => {
-		expect(optionalContentOf(CHOICE(STRUCTURAL_BLANK, STRUCTURAL_BLANK) as never)).toBeUndefined();
+	it('CHOICE(BLANK, BLANK) is optional(blank()) and gives BLANK', () => {
+		expect(optionalContentOf(CHOICE(STRUCTURAL_BLANK, STRUCTURAL_BLANK) as never)).toEqual(STRUCTURAL_BLANK);
+	});
+
+	it('CHOICE(a, b) and CHOICE[] give undefined', () => {
 		expect(optionalContentOf(CHOICE(SYM('a'), SYM('b')) as never)).toBeUndefined();
 		expect(optionalContentOf(CHOICE() as never)).toBeUndefined();
 	});
