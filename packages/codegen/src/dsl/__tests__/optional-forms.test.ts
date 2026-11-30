@@ -86,6 +86,20 @@ describe('the layer reads an authored optional alike in the three forms', () => 
 	}, 60_000);
 
 	it.each([
+		['OPTIONAL', 'optional(choice($.a, $.b))', "'1/0/0'", "'1/0/1'"],
+		['a choice of the content and a blank', 'choice(choice($.a, $.b), blank())', "'1/0/0'", "'1/0/1'"],
+		['a choice of the arms and a blank', 'choice($.a, $.b, blank())', "'1/0'", "'1/1'"],
+		['a choice of a blank and the arms', 'choice(blank(), $.a, $.b)', "'1/1'", "'1/2'"]
+	])('names the absent form from variant(name, { absent: true }) beside its siblings, unnested, as %s', async (_, optional, a, b) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `root: ($) => seq('(', ${optional}, ')'), a: () => 'a', b: () => 'b'` }, '', {
+			bindings: `edits: { root: { ${a}: variant('a'), ${b}: variant('b', { default: true }), '1': variant('none', { absent: true }) } }`
+		});
+		expect(raw.layerDiagnostics ?? []).toEqual([]);
+		expect(Object.keys(raw.rules).filter((name) => name.startsWith('root_')).sort()).toEqual(['root_a', 'root_b', 'root_none']);
+		expect(Object.fromEntries(['root_a', 'root_b', 'root_none'].map((name) => [name, symbolsOf(raw.rules[name]).map(([n]) => n)]))).toEqual({ root_a: ['a'], root_b: ['b'], root_none: [] });
+	}, 60_000);
+
+	it.each([
 		['OPTIONAL', 'optional(choice(optional($.a), optional($.c)))'],
 		['a choice of the content and a blank', 'choice(choice(optional($.a), optional($.c)), blank())'],
 		['a choice of the arms and a blank', 'choice(optional($.a), optional($.c), blank())']
