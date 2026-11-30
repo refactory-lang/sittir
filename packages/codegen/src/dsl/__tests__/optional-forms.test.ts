@@ -6,6 +6,7 @@ import { canonicalRuleTree } from '../../compiler/canonical-rules.ts';
 import { grammarPackage, stableGrammars, upstreamGrammarEntry } from '../../grammars.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { enrich } from '../enrich.ts';
+import { factorSharedOptional } from '../transform/token-forms.ts';
 import { isComplexBody } from '../rule-patterns.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
@@ -93,6 +94,23 @@ describe('the layer reads an authored optional alike in the three forms', () => 
 			['a', 'a'],
 			['c', 'c']
 		]);
+	}, 60_000);
+});
+
+describe('shared optionals factor to a fixed point in the three forms', () => {
+	const doubled = (name: string): Node => choice(choice(sym(name), blank), blank);
+
+	it.each([0, 1, 2] as const)('factors an optional of doubled optionals once, as form %s', (form) => {
+		const once = factorSharedOptional(writtenAs(choice(doubled('a'), doubled('b'), blank), form) as never);
+		expect(factorSharedOptional(once)).toBe(once);
+	});
+
+	it.each([
+		['OPTIONAL', 'optional(choice(optional(optional($.a)), optional(optional($.b))))'],
+		['a choice of the arms and a blank', 'choice(optional(optional($.a)), optional(optional($.b)), blank())']
+	])('raises no layer diagnostic for an optional of doubled optionals as %s', async (_, optional) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `root: ($) => seq('(', ${optional}, ')'), a: () => 'a', b: () => 'b'` }, '', {});
+		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
 	}, 60_000);
 });
 

@@ -119,7 +119,7 @@ export function factorSharedOptional(rule: RuntimeRule): RuntimeRule {
 	const arms = membersOf(out).filter((member) => !isBlank(member));
 	const contents = arms.map((member) => optionalContentOf(member));
 	if (arms.length < 2 || contents.some((content) => content === undefined)) return out;
-	const shared = { type: 'CHOICE', members: contents } as unknown as RuntimeRule;
+	const shared = factorSharedOptional({ type: 'CHOICE', members: contents } as unknown as RuntimeRule);
 	return rebuilt(out, { members: [shared, BLANK] });
 }
 
