@@ -704,8 +704,8 @@ export class Arena {
 		return { counts: table.counts, index: ordinal };
 	}
 
-	/** Holds the entry at `at` once more for a holder that takes the handle naming it, a builder's or a read's: moves the count that handle holds, else takes one more. */
-	adopt(at: number): void {
+	/** Holds the entry at `at` once more for a holder that takes the handle naming it, a builder's or a read's: moves the count that handle holds, else takes one more. Answers whether it moved the handle's count. */
+	adopt(at: number): boolean {
 		this.#crossReleases();
 		const { counts, index } = this.#countAt(at);
 		const byte = counts[index]!;
@@ -713,9 +713,17 @@ export class Arena {
 		if ((byte & countOwned) !== 0 && !this.#kept(at)) {
 			counts[index] = byte & ~countOwned;
 			if (this.#scopes > 0) this.#moved[this.#movedCount++] = at;
-			return;
+			return true;
 		}
 		this.#countOneMore(at, counts, index);
+		return false;
+	}
+
+	/** Gives the handle of the entry at `at` back the count `adopt` moved from it, the last move this scope made. */
+	#unmove(at: number): void {
+		const { counts, index } = this.#countAt(at);
+		counts[index] = counts[index]! | this.format.countOwned;
+		if (this.#scopes > 0 && this.#moved[this.#movedCount - 1] === at) this.#movedCount--;
 	}
 
 	/** Takes one more count of the entry at `at`, a builder's or a read's, for a holder that only names it: a count the handle naming it holds stays with that handle. */
@@ -1191,18 +1199,34 @@ export class Arena {
 		this.#setRow(holder, siteKey(word, item, side, this.format)!, this.#keptEntries(entries).map((entry) => entry.cell));
 	}
 
-	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, and a kind with text as a leaf entry, which holds its string chunk once more. Refuses any other entry, and a node named by no record a read left, before any is written. */
-	#keptEntries(entries: readonly WireNode[], take: (at: number) => void = (at) => this.adopt(at)): KeptEntry[] {
+	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, held once more, and a kind with text as a leaf entry, which holds its string chunk once more. Refuses any other entry, and a node named by no record a read left, before it takes any count; an entry refused while it takes them (a record already released, a text no leaf entry's length holds) gives back every count taken before it. */
+	#keptEntries(entries: readonly WireNode[], take: (at: number) => boolean = (at) => this.adopt(at)): KeptEntry[] {
 		const forms = entries.map((entry) => keptForm(entry, this));
-		const kept = forms.map((form): KeptEntry => {
-			if (form.form === 'layout') return { cell: unitCell(form.kind, this.format), layout: form.kind, counted: false };
-			if (form.form === 'record') return { cell: builtCell(form.at), counted: form.adopt };
-			const entry = this.entry(form.kind === BLANK_KIND_ID ? 0 : form.kind, form.text);
-			this.holdText(entry.at);
-			return { cell: builtCell(entry.at), counted: true };
-		});
-		for (const form of forms) if (form.form === 'record' && form.adopt) take(form.at);
+		const kept: KeptEntry[] = [];
+		try {
+			for (const form of forms) kept.push(this.#keptEntry(form, take));
+		} catch (error) {
+			for (let n = kept.length - 1; n >= 0; n--) this.#giveBackKept(kept[n]!);
+			throw error;
+		}
 		return kept;
+	}
+
+	#keptEntry(form: KeptForm, take: (at: number) => boolean): KeptEntry {
+		if (form.form === 'layout') return { cell: unitCell(form.kind, this.format), layout: form.kind, counted: false };
+		if (form.form === 'record') {
+			if (form.adopt) return { cell: builtCell(form.at), counted: true, moved: take(form.at) };
+			this.hold(form.at);
+			return { cell: builtCell(form.at), counted: true };
+		}
+		const entry = this.entry(form.kind === BLANK_KIND_ID ? 0 : form.kind, form.text);
+		this.holdText(entry.at);
+		return { cell: builtCell(entry.at), counted: true };
+	}
+
+	#giveBackKept(entry: KeptEntry): void {
+		if (entry.moved === true) this.#unmove(entry.cell >>> 2);
+		else if (entry.counted) this.dropCell(entry.cell, false);
 	}
 
 	/** `use`'s answer, given `sides` kept as a side keeps its entries (`#keptEntries`), each side as its entries' cells, or `null` for no sides: a record a handle names is held once more rather than taken from its handle, and every count the cells hold is given back once `use` returns. */
@@ -1210,7 +1234,10 @@ export class Arena {
 		if (sides === undefined) return use(null);
 		const counted: number[] = [];
 		const keep = (entries: readonly WireNode[]): number[] =>
-			this.#keptEntries(entries, (at) => this.hold(at)).map((entry) => {
+			this.#keptEntries(entries, (at) => {
+				this.hold(at);
+				return false;
+			}).map((entry) => {
 				if (entry.counted) counted.push(entry.cell);
 				return entry.cell;
 			});
@@ -1879,6 +1906,7 @@ interface KeptEntry {
 	readonly cell: number;
 	readonly layout?: number;
 	readonly counted: boolean;
+	readonly moved?: boolean;
 }
 
 type KeptForm = { readonly form: 'layout'; readonly kind: number } | { readonly form: 'record'; readonly at: number; readonly adopt: boolean } | { readonly form: 'text'; readonly kind: number; readonly text: string };
@@ -2092,7 +2120,10 @@ function parsedCell(arena: Arena, value: object): number {
 	if (coordinate !== undefined && named?.$node !== undefined) {
 		if (treeOf(value)?.arena !== arena) throw new Error(otherEngineRefusal(BUILT_RECORD, value, 'parsed'));
 		const kind = (value as { readonly $type?: unknown }).$type;
-		if (named.$site === undefined && (typeof kind !== 'number' || kind === arena.kindAt(named.$node))) return builtCell(named.$node);
+		if (named.$site === undefined && (typeof kind !== 'number' || kind === arena.kindAt(named.$node))) {
+			arena.hold(named.$node);
+			return builtCell(named.$node);
+		}
 		return builtCell(arena.linkRow(typeof kind === 'number' ? kind : named.$type!, named.$node, named.$site, coordinate.$span));
 	}
 	throw new Error(`a built record holds only nodes its own engine built or parsed, not ${foreignValue(value)}`);
