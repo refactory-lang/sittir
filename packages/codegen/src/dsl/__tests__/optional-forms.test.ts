@@ -1,4 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { canonicalRuleTree } from '../../compiler/canonical-rules.ts';
+import { grammarPackage, stableGrammars, upstreamGrammarEntry } from '../../grammars.ts';
 import { enrich } from '../enrich.ts';
 import { isComplexBody } from '../rule-patterns.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
@@ -61,4 +66,68 @@ describe('an optional reads alike in either form', () => {
 		const arms = (rules['text']!.members ?? []).map((arm) => arm.annotations?.default === true);
 		expect(arms).toEqual([false, true]);
 	});
+});
+
+type Form = 0 | 1 | 2;
+
+function writtenAs(node: Node, form: Form): Node {
+	if (!node || typeof node !== 'object') return node;
+	const visited: Node = { ...node };
+	if (node.members) visited.members = node.members.map((m) => writtenAs(m, form));
+	if (node.content) visited.content = writtenAs(node.content, form);
+	if (visited.type !== 'CHOICE' || !visited.members!.some((m) => m.type === 'BLANK')) return visited;
+	const arms = visited.members!.filter((m) => m.type !== 'BLANK');
+	if (arms.length === 0) return visited;
+	const { members: _, ...attributes } = visited;
+	const present = arms.length === 1 ? arms[0]! : choice(...arms);
+	if (form === 0) return { ...attributes, type: 'OPTIONAL', content: present };
+	return { ...attributes, members: form === 1 ? [present, blank] : [...arms, blank] };
+}
+
+function optionalsOf(node: Node, out: Map<string, Node>): Map<string, Node> {
+	if (!node || typeof node !== 'object') return out;
+	if (node.type === 'CHOICE' && node.members!.some((m) => m.type === 'BLANK') && node.members!.some((m) => m.type !== 'BLANK')) out.set(JSON.stringify(node), node);
+	for (const m of node.members ?? []) optionalsOf(m, out);
+	if (node.content) optionalsOf(node.content, out);
+	return out;
+}
+
+type Seat = 'a rule' | 'a hidden helper' | 'a repeat element';
+
+const SEATS: Readonly<Record<Seat, (optional: Node, i: number) => [string, Node][]>> = {
+	'a rule': (optional, i) => [[`seated_${i}`, optional]],
+	'a hidden helper': (optional, i) => [
+		[`_seated_${i}`, optional],
+		[`seated_host_${i}`, seq(str('('), sym(`_seated_${i}`), str(')'))]
+	],
+	'a repeat element': (optional, i) => [[`seated_${i}`, repeat(seq(str('!'), optional))]]
+};
+
+function upstreamGrammarOf(name: string): { rules: Record<string, Node> } {
+	const { entry, configPath } = upstreamGrammarEntry(grammarPackage(name));
+	const path = (entry as { readonly path?: string }).path ?? '.';
+	return JSON.parse(readFileSync(join(dirname(configPath), path, 'src', 'grammar.json'), 'utf8')) as { rules: Record<string, Node> };
+}
+
+function seated(grammar: { rules: Record<string, Node> }, seat: Seat | undefined): { rules: Record<string, Node> } {
+	if (seat === undefined) return grammar;
+	const optionals = [...Object.values(grammar.rules).reduce((out, rule) => optionalsOf(rule, out), new Map<string, Node>()).values()];
+	return { ...grammar, rules: { ...grammar.rules, ...Object.fromEntries(optionals.flatMap((optional, i) => SEATS[seat](optional, i))) } };
+}
+
+function canonicalEnrich(grammar: { rules: Record<string, Node> }, form: Form): Record<string, unknown> {
+	const rules = Object.fromEntries(Object.entries(grammar.rules).map(([name, rule]) => [name, writtenAs(rule, form)]));
+	const out = enrich({ grammar: { ...structuredClone(grammar), rules } } as never) as unknown as { grammar: { rules: Record<string, Node> } };
+	return Object.fromEntries(Object.entries(out.grammar.rules).map(([name, rule]) => [name, canonicalRuleTree(rule as never)]));
+}
+
+describe('enrich reads every optional of a stable grammar alike in the three forms', () => {
+	const seats: (Seat | undefined)[] = [undefined, ...(Object.keys(SEATS) as Seat[])];
+	it.each(stableGrammars().flatMap((name) => seats.map((seat) => [name, seat ?? 'where the grammar has it'])))('%s, seated %s', (name, seat) => {
+		const grammar = seated(upstreamGrammarOf(name), seat === 'where the grammar has it' ? undefined : (seat as Seat));
+		const [optional, contentChoice, armsChoice] = ([0, 1, 2] as const).map((form) => canonicalEnrich(grammar, form));
+		const differing = (other: Record<string, unknown>) =>
+			[...new Set([...Object.keys(optional!), ...Object.keys(other)])].filter((rule) => !isDeepStrictEqual(optional![rule], other[rule])).sort();
+		expect({ contentChoice: differing(contentChoice!), armsChoice: differing(armsChoice!) }).toEqual({ contentChoice: [], armsChoice: [] });
+	}, 120_000);
 });

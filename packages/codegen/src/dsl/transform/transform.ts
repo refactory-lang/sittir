@@ -1337,6 +1337,7 @@ function resolveFieldPlaceholder(
 	originalMember: RuntimeRule,
 	enclosing?: readonly RuntimeRule[]
 ): RuntimeRule {
+	if (originalMember.type === 'BLANK') throw new ApplyPathSkip(`transform: field('${patch.name}') names a BLANK, which holds no content to field`);
 	let content: unknown = originalMember;
 	let carried: RuleAnnotations | undefined;
 	if (isFieldLike(content)) {

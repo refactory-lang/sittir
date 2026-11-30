@@ -1,8 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { transform as transformRule } from '../transform/transform.ts';
 import { arm } from '../primitives/arm.ts';
 import { withWireContext } from '../wire/wire.ts';
+import { structuralBuilder } from '../builders.ts';
+import { field } from '../primitives/field.ts';
+import { variant } from '../primitives/variant.ts';
+import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 const BASE = "cls: ($) => seq('{', repeat($.meth), '}'), meth: ($) => seq(field('name', $.prop), '(', ')'), prop: () => /[a-z]+/, wrap: ($) => $.prop, wrap2: ($) => choice('a', 'b'), kw: ($) => choice('a', 'b')";
 
@@ -61,5 +65,57 @@ describe('arm.default whose parent path is missing, outside the evaluator', () =
 		expect((ctx.layer as unknown as { diagnostics: unknown[] }).diagnostics).toEqual([
 			expect.objectContaining({ code: 'edit-site-missing', details: expect.objectContaining({ path: '(zzz)/0' }), message: expect.stringMatching(/matched zero occurrences/) })
 		]);
+	});
+});
+
+describe('a field on the blank arm of an optional is edit-site-missing, and a wildcard leaves the blank', () => {
+	const OPTIONAL = "opt: ($) => optional($.prop), prop: () => /[a-z]+/";
+	const runOptional = (bindings: string) => evaluateTempGrammar({ extras: '', rules: OPTIONAL }, '', { bindings });
+
+	it('reports an index naming the blank in a layer', async () => {
+		const raw = await runOptional("edits: { opt: { '-1': field('payload') } }");
+		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-site-missing', details: expect.objectContaining({ path: '-1' }), message: expect.stringMatching(/BLANK/) })]);
+		expect(JSON.stringify(raw.rules.opt)).not.toContain('payload');
+	}, 60_000);
+
+	it('fields the content under a wildcard and leaves the blank unchanged in a layer', async () => {
+		const raw = await runOptional("edits: { opt: { '_': field('payload') } }");
+		expect(raw.layerDiagnostics ?? []).toEqual([]);
+		expect(raw.rules.opt).toEqual(expect.objectContaining({ type: 'OPTIONAL', content: expect.objectContaining({ type: 'FIELD', name: 'payload', content: expect.objectContaining({ type: 'SYMBOL', name: 'prop' }) }) }));
+	}, 60_000);
+
+	it('keeps a variant on the blank arm in a layer', async () => {
+		const raw = await runOptional("edits: { opt: { '0': variant('present'), '-1': variant('absent') } }");
+		expect(raw.layerDiagnostics ?? []).toEqual([]);
+		expect(raw.rules.opt).toEqual(expect.objectContaining({ type: 'OPTIONAL', content: expect.objectContaining({ annotations: expect.objectContaining({ variant: 'present' }) }) }));
+	}, 60_000);
+
+	describe('over the shape tree-sitter builds', () => {
+		beforeAll(() => installFakeDsl());
+		afterAll(() => restoreFakeDsl());
+		const optional = () => structuralBuilder.optional(structuralBuilder.symbol('a'));
+		const inLayer = (patches: Record<string, unknown>) =>
+			withWireContext('opt', (context) => {
+				Object.assign(context, { layer: { name: 'top', depth: 1, diagnostics: [], narrows: [], leads: [], renames: [] } });
+				return transformRule(optional() as never, patches as never);
+			});
+
+		it('reports an index naming the blank', () => {
+			const { ctx } = inLayer({ '-1': field('payload') });
+			expect((ctx.layer as unknown as { diagnostics: unknown[] }).diagnostics).toEqual([
+				expect.objectContaining({ code: 'edit-site-missing', details: expect.objectContaining({ path: '-1' }), message: expect.stringMatching(/BLANK/) })
+			]);
+		});
+
+		it('fields the content under a wildcard and leaves the blank unchanged', () => {
+			const { result, ctx } = inLayer({ _: field('payload') });
+			expect((ctx.layer as unknown as { diagnostics: unknown[] }).diagnostics).toEqual([]);
+			expect(result).toEqual(expect.objectContaining({ members: [expect.objectContaining({ type: 'FIELD', name: 'payload' }), { type: 'BLANK' }] }));
+		});
+
+		it('keeps a variant on the blank arm', () => {
+			const { ctx } = inLayer({ '0': variant('present'), '-1': variant('absent') });
+			expect((ctx.layer as unknown as { diagnostics: unknown[] }).diagnostics).toEqual([]);
+		});
 	});
 });
