@@ -439,7 +439,7 @@ export interface EnumArms {
 }
 
 function isLayoutArm(layout: ReadonlySet<string>, nodeMap: NodeMap, kind: string, id: number | undefined): boolean {
-	return layout.has(kind) || (id !== undefined && layout.has(nodeMap.nodeByKindId.get(id)?.kind ?? ''));
+	return layout.has(kind) || (id !== undefined && layout.has(nodeMap.nodeByKindId?.get(id)?.kind ?? ''));
 }
 
 export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumArms {
@@ -979,7 +979,7 @@ export interface KindEnumTextEntry {
 	readonly text: string;
 	readonly discriminant: string;
 	readonly keyword: boolean;
-	readonly layout: boolean;
+	readonly layout?: true;
 }
 
 function isKeywordKindIn(nodeMap: NodeMap, kind: string | undefined): boolean {
@@ -1029,7 +1029,7 @@ export function kindEnumTextEntries(
 		const fixed = fixedTextEntryOf(value, nodeMap, kindEntries);
 		if (fixed !== undefined) {
 			const own = isNodeRef(value) ? { kind: storageKindOfRef(value.node), id: value.storageKindId } : isTerminalValue(value) ? { kind: value.resolvedKind, id: value.resolvedKindId } : undefined;
-			byText.push({ ...fixed, layout: own?.kind !== undefined && isLayoutArm(layout, nodeMap, own.kind, own.id) });
+			byText.push({ ...fixed, ...(own?.kind !== undefined && isLayoutArm(layout, nodeMap, own.kind, own.id) ? { layout: true as const } : {}) });
 			continue;
 		}
 		if (!isNodeRef(value)) continue;
@@ -1046,7 +1046,7 @@ export function kindEnumTextEntries(
 							? kindDiscriminantExpr(resolved.kind, nodeMap, kindEntries)
 							: `kindIdFromName(${JSON.stringify(resolved.kind)})`;
 			const keywordKind = rec !== undefined ? rec.kind : findKindEntryForLiteral(kindEntries, text)?.kind;
-			byText.push({ text, discriminant, keyword: isKeywordKindIn(nodeMap, keywordKind), layout: false });
+			byText.push({ text, discriminant, keyword: isKeywordKindIn(nodeMap, keywordKind) });
 		}
 	}
 	return byText;
