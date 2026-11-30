@@ -1,5 +1,5 @@
 import { isChoiceType, isRepeatType, isSeqType, isTokenWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
-import { isBlank, isEmptyChoice, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
+import { isBlank, isBlankArm, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
 
 export type TokenChoiceClass = 'presence' | 'spelling' | 'forms';
 
@@ -121,7 +121,7 @@ export function factorSharedOptional(rule: RuntimeRule): RuntimeRule {
 function factorChoiceRoot(rule: RuntimeRule): RuntimeRule {
 	if (!isChoiceType(typeOf(rule))) return rule;
 	const members = membersOf(rule);
-	const arms = members.filter((member) => !isBlank(member) || isEmptyChoice(member));
+	const arms = members.filter((member) => !isBlankArm(member));
 	if (arms.length < members.length) {
 		if (arms.length < 2) return rule;
 		const content = { type: 'CHOICE', members: arms } as unknown as RuntimeRule;

@@ -160,7 +160,7 @@ Registers the hidden rule `_kw_<keyword>` (`wire/keyword-names.ts::keywordRuleNa
 True for every spelling of an empty rule: `BLANK`, which `blank()` builds under both runtimes, and the empty
 `CHOICE` or `SEQ` the compile phases use (the boundary lowers a bare `BLANK` to the empty `CHOICE`, and normalize lowers `EOF` to it). The one blank test; nothing else
 compares a rule type against `'BLANK'` or checks for zero members to mean
-"empty".
+"empty". A choice member read as the blank arm of an optional is `isBlankArm`: this test minus an authored empty `choice()`.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::optionalContentOf`
 
@@ -9249,6 +9249,10 @@ An optional's content and the step that reaches it: the member index when the co
 ### `packages/codegen/src/dsl/rule-patterns.ts::mapRuleAt`
 
 Applies `fn` to the rule a path of steps reaches and rebuilds every rule on the way. A member index rebuilds the members; a `content` step rebuilds a wrapper's content, or, on a choice with a blank arm, its optional content (`optionalContentOf`), put back through `withOptionalContent` so the blanks stay where they were.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::isBlankArm`
+
+Whether a choice member is a blank arm in the sense of the fold an optional is: a blank (`isBlank`: `BLANK`, or an empty `seq()`) other than an authored empty `choice()` (`isEmptyChoice`). An empty choice is not a blank arm: tree-sitter reads it as matching nothing, the `empty-choice` diagnostic reports it, and a choice that holds one is not read as an optional. `transform/token-forms.ts::factorChoiceRoot` reads blank arms through it, so a choice with blank arms factors as the optional over its other arms by the one rule.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

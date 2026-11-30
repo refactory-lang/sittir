@@ -171,6 +171,8 @@ export function isEmptyChoice(rule: unknown): boolean {
 	return r.type === CHOICE && Array.isArray(r.members) && r.members.length === 0;
 }
 
+export const isBlankArm = (rule: unknown): boolean => isBlank(rule) && !isEmptyChoice(rule);
+
 export function withoutBlankMembers<R extends RuleLike & { readonly members: readonly unknown[] }>(seq: R): R {
 	return seq.members.some(isBlank) ? { ...seq, members: seq.members.filter((member) => !isBlank(member)) } : seq;
 }

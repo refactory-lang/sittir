@@ -1749,7 +1749,7 @@ Rewrites `choice(optional(x), optional(y), …, optional(n))` to `optional(choic
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::factorChoiceRoot`
 
-The factoring step of `factorSharedOptional` at one choice whose members are already factored. A choice with blank arms factors its other arms as one choice, the blank kept outside; a choice whose every arm is optional becomes the optional over the choice of their contents. The choice it builds is factored at its root again, never by descending into the members, so nested blank-bearing choices cost one pass each.
+The factoring step of `factorSharedOptional` at one choice whose members are already factored. A choice with blank arms (`rule-patterns.ts::isBlankArm`) factors its other arms as one choice, the blank kept outside; a choice whose every arm is optional becomes the optional over the choice of their contents. The choice it builds is factored at its root again, never by descending into the members, so nested blank-bearing choices cost one pass each.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`
