@@ -74,6 +74,8 @@ async function fakeSession(dir: string, work = ['sleep 60', 'sleep 60'], forkWin
 	const launcher = spawn('/bin/bash', ['-c', 'set -m; "$0" -c "$1" & echo "root $!"', shell, script], { stdio: ['ignore', 'pipe', 'ignore'] });
 	const read = pidLines(launcher.stdout!);
 	const [root] = await read('root');
+	await new Promise((resolve) => (launcher.exitCode === null ? launcher.once('exit', resolve) : resolve(undefined)));
+	await eventually(() => processTable().find((row) => row.pid === root)?.ppid === 1);
 	cleanups.push(() => {
 		try {
 			execFileSync('pkill', ['-P', String(root)]);
