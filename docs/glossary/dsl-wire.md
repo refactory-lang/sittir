@@ -2320,3 +2320,7 @@ An upstream body with each kind reference under the name its upstream rule bears
 ### `packages/codegen/src/dsl/wire/wire.ts::unrenamed`
 
 Every rule under its own name: the `WireContext::upstreamNames` of a wire outside a layer pass, or of a layer that inherits no renames.
+
+### `packages/codegen/src/dsl/wire/wire.ts::normalizedPrecedences`
+
+The evaluated `precedences` groups with each entry read through `precedenceEntryOf`, the form tree-sitter's `grammar()` gives them. Every entry becomes a `STRING` level or a `SYMBOL` rule, and anything else is left as it is, for tree-sitter to refuse. A value that is not an array, or a group that is not one, is returned as it is. `evaluateWireLists` stores the list in this form, so the precedence-ranked names and the renaming callback read the same entries in both runtimes.
