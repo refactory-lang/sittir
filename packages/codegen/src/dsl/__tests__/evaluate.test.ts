@@ -420,7 +420,7 @@ describe('Evaluate — edge cases', () => {
 		});
 	});
 
-	describe('coerceToRule — invalid input (private helper, exercised through evaluate())', () => {
+	describe('ruleOf — invalid input, exercised through evaluate()', () => {
 		it('rejects a grammar body that resolves to an undefined rule', async () => {
 			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
 			const entry = resolve(dir, 'grammar.js');
