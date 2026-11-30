@@ -3,7 +3,10 @@
 // after the timed edit, releaseMs), then a whole-tree read (depth: Infinity),
 // then each leaf's $text over the whole trees read once and then read
 // again ten times over (textReadMs, textRereadMs), and the same over the grammar's non-ASCII
-// sources (nonAsciiTextReadMs, nonAsciiTextRereadMs).
+// sources (nonAsciiTextReadMs, nonAsciiTextRereadMs), and, given the built side
+// (built-text.mjs), the same four over the trees rebuilt from both
+// (builtTextReadMs, builtTextRereadMs, builtNonAsciiTextReadMs,
+// builtNonAsciiTextRereadMs).
 // Every parse adopts its source's style (adoptStyle), as a version that infers
 // the style per tree does on its own, so the versions parse and edit alike; a
 // version whose parse takes no such option ignores it. Adopting sets the
@@ -83,7 +86,7 @@ export function textPhase(roots) {
   return { readMs, rereadMs, texts };
 }
 
-export function corpusBatch(engine, sources, nonAscii = []) {
+export function corpusBatch(engine, sources, nonAscii = [], built = undefined) {
   let start = performance.now();
   const roots = parsePhase(engine, sources);
   const parseMs = performance.now() - start;
@@ -104,7 +107,12 @@ export function corpusBatch(engine, sources, nonAscii = []) {
   const text = textPhase(wholes);
   const foreign = nonAscii.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
   const nonAsciiText = textPhase(foreign);
+  const builtAscii = built?.phase(wholes);
+  const builtForeign = built?.phase(foreign);
   for (const node of foreign) node[Symbol.dispose]?.();
   const times = { parseMs, renderMs, editMs, releaseMs, wholeReadMs, pipelineMs: parseMs + renderMs, textReadMs: text.readMs, textRereadMs: text.rereadMs, nonAsciiTextReadMs: nonAsciiText.readMs, nonAsciiTextRereadMs: nonAsciiText.rereadMs };
-  return { times, roots, renders, editedRenders, editLabels, wholes, texts: [...text.texts, ...nonAsciiText.texts] };
+  if (built) Object.assign(times, { builtTextReadMs: builtAscii.readMs, builtTextRereadMs: builtAscii.rereadMs, builtNonAsciiTextReadMs: builtForeign.readMs, builtNonAsciiTextRereadMs: builtForeign.rereadMs });
+  const texts = [...text.texts, ...nonAsciiText.texts, ...(builtAscii?.texts ?? []), ...(builtForeign?.texts ?? [])];
+  const builtCounts = built && { ascii: builtAscii.counts, nonAscii: builtForeign.counts };
+  return { times, roots, renders, editedRenders, editLabels, wholes, texts, builtCounts };
 }

@@ -36,8 +36,6 @@ export interface ExerciseOptions {
 	grammar: string;
 	kinds: string[];
 }
-
-const COMMON_MODULE_PATH = '../validate/common.ts';
 const BUILTIN_CASES: Partial<Record<GrammarName, readonly ExerciseCase[]>> = {
 	rust: [
 		{ kind: 'identifier', find: 'identifier', source: 'fn foo() {}' },
@@ -74,8 +72,7 @@ const BUILTIN_CASES: Partial<Record<GrammarName, readonly ExerciseCase[]>> = {
 };
 
 async function loadCommon(): Promise<CommonModule> {
-	const mod: CommonModule = await import(new URL(COMMON_MODULE_PATH, import.meta.url).pathname);
-	return mod;
+	return await import('../validate/common.ts');
 }
 
 export async function loadFactoryArtifacts(grammar: GrammarName): Promise<FactoryArtifacts> {
