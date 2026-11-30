@@ -8151,15 +8151,11 @@ What `appendMetadataRules` needs for one list: its name for the error, the rule 
 
 ### `packages/codegen/src/dsl/evaluate.ts::appendMetadataRules`
 
-Appends the rules an `extras` callback returns to the list's sink, in order, each once (`ruleListEntryKey`). Every entry is stored in grammar.json's shape (`ruleListEntryOf`); an entry of a type the list does not accept throws, naming the list and the types it accepts.
+Appends the rules an `extras` callback returns to the list's sink, in order, each once by its rule key (`rule-patterns.ts::ruleKey`, so a pattern's flags make it a different entry). Every entry is stored in grammar.json's shape (`ruleListEntryOf`); an entry of a type the list does not accept throws, naming the list and the types it accepts.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::ruleListEntryOf`
 
 The grammar.json shape of a SYMBOL, STRING or PATTERN rule — its type and its name or value, and a pattern's flags when it has any, without evaluate's ids — or `undefined` for any other rule type.
-
-### `packages/codegen/src/dsl/evaluate.ts::ruleListEntryKey`
-
-The identity two rule-list entries share when they are the same entry: the type plus the name or value. A `$.name` reference is a fresh object on each proxy access, so entries dedupe by this key, never by reference.
 
 ### `packages/codegen/src/dsl/evaluate.ts::appendDedup`
 
@@ -8185,11 +8181,7 @@ What `appendMetadataRules` needs for one list: its name for the error, the rule 
 
 ### `packages/codegen/src/dsl/evaluate.ts::appendMetadataRules`
 
-Appends the rules an `extras` or `externals` callback returns to the list's sink, in order, each once (`ruleListEntryKey`). Every entry is stored in grammar.json's shape (`dsl/rule-patterns.ts::ruleListEntryOf`); an entry of a type the list does not accept throws, naming the list and the types it accepts.
-
-### `packages/codegen/src/dsl/evaluate.ts::ruleListEntryKey`
-
-The identity two rule-list entries share when they are the same entry: the type plus the name or value. A `$.name` reference is a fresh object on each proxy access, so entries dedupe by this key, never by reference.
+Appends the rules an `extras` or `externals` callback returns to the list's sink, in order, each once by its rule key (`rule-patterns.ts::ruleKey`, so a pattern's flags make it a different entry). Every entry is stored in grammar.json's shape (`dsl/rule-patterns.ts::ruleListEntryOf`); an entry of a type the list does not accept throws, naming the list and the types it accepts.
 
 ### `packages/codegen/src/dsl/evaluate.ts::evaluateMetadataCallbacks`
 

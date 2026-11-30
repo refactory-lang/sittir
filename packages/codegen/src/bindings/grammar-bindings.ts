@@ -120,7 +120,7 @@ function relaxSitesOf(rules: Readonly<Record<string, unknown>>, word: string, fa
 			const optional = optionalContentOf(rule as { readonly type: string });
 			if (optional !== undefined && members.includes(optional)) return walk(optional, [...path, String(members.indexOf(optional))]);
 			if (rule.type === 'CHOICE') {
-				const site = within ?? { path, rule };
+				const site = (optional === undefined ? within : undefined) ?? { path, rule };
 				const byDisplay = new Map<string, Set<string>>();
 				for (const m of members) {
 					if (isRecord(m) && m.type === 'ALIAS' && m.named === true && typeof m.value === 'string' && isRecord(m.content) && m.content.type === 'STRING' && typeof m.content.value === 'string') {

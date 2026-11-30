@@ -4,7 +4,7 @@ import type { AliasRule, FieldRule, Rule, StringRule, SymbolRule, TokenRule } fr
 import { structuralBuilder } from './builders.ts';
 import type { RawGrammar, EvaluatedGrammar, EvaluationStages, StageEvaluation } from '../compiler/types.ts';
 import { canonicalGrammar } from '../compiler/canonical-rules.ts';
-import { isRecord, precedenceEntryName, ruleListEntryOf, ruleOf, type RuleListEntry } from './rule-patterns.ts';
+import { isRecord, precedenceEntryName, ruleKey, ruleListEntryOf, ruleOf, type RuleListEntry } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
 import { wireWithoutConfig, type WiredOpts } from './wire/wire.ts';
 import { ownRecordsOf } from './layer.ts';
@@ -303,13 +303,9 @@ function appendMetadataRules(result: unknown, ctx: MetadataRuleListCtx): void {
 		if (accepted === undefined || !ctx.accepts.includes(accepted.type)) {
 			throw new Error(`evaluate: an entry of ${ctx.list} is a ${ctx.accepts.join(', ')}, not a ${ruleOf(entry).type}`);
 		}
-		const key = ruleListEntryKey(accepted);
-		if (!ctx.sink.some((existing) => ruleListEntryKey(existing) === key)) ctx.sink.push(accepted);
+		const key = ruleKey(accepted);
+		if (!ctx.sink.some((existing) => ruleKey(existing) === key)) ctx.sink.push(accepted);
 	}
-}
-
-function ruleListEntryKey(rule: RuleListEntry): string {
-	return rule.type === SYMBOL ? `${rule.type}:${rule.name}` : `${rule.type}:${rule.value}`;
 }
 
 function appendDedup(sink: string[], value: string): void {

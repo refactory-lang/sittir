@@ -572,7 +572,7 @@ The grammar's word matcher, passed in with the other inputs. It is `undefined` w
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::relaxSitesOf`
 
-The choices where a relaxed literal's display joins: for each rule, each choice whose named aliases of strings to one display hold the whole family but not every text, with the path to it. A choice nested directly in a choice belongs to the outer one's site, since the patch adds its arm to the choice the whole alternation reads as. An optional of one member, `CHOICE(x, BLANK)` as both runtimes build it (`optionalContentOf`), is a boundary: the walk steps to `x` by its index and starts a new site there, as it does through any single-content wrapper. So a choice of arms under an optional is its own site, and the patch path reaches it in both runtimes.
+The choices where a relaxed literal's display joins: for each rule, each choice whose named aliases of strings to one display hold the whole family but not every text, with the path to it. A choice nested directly in a choice belongs to the outer one's site, since the patch adds its arm to the choice the whole alternation reads as. An optional (a choice with a blank arm, as both runtimes build one; `optionalContentOf`) is a boundary, as any single-content wrapper is. An optional of one member steps to that member by its index and starts a new site there. An optional of several arms is a site of its own, so an arm outside it never admits a display for it. So the patch path reaches the same choice in both runtimes.
 
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 

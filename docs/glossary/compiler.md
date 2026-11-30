@@ -7809,7 +7809,7 @@ The raw symbols a parser folds onto another public symbol: the entries of `ts_sy
 
 ### `packages/codegen/src/compiler/canonical-rules.ts::canonicalChoiceRule`
 
-Canonicalizes a choice. A choice with a blank arm becomes `OPTIONAL` over its other arms, carrying the choice's own facts (`dsl/rule-patterns.ts::optionalContentOf`, which takes every blank arm wherever it sits), so `choice(a, b, blank())` canonicalizes as `optional(choice(a, b))`; a choice of nothing but blanks is blank, the empty choice (`dsl/rule-patterns.ts::withoutBlankMembers`); a singleton is peeled; and common fields are factored when safe. A tree-sitter `CHOICE` with `BLANK` is accepted at the compiler boundary without adding blank to the compiler Rule union.
+Canonicalizes a choice. A choice with a blank arm becomes `OPTIONAL` over its other arms, carrying the choice's own facts (`dsl/rule-patterns.ts::optionalContentOf`, which takes every blank arm wherever it sits), so `choice(a, b, blank())` canonicalizes as `optional(choice(a, b))`, the choice of the other arms canonicalized as any choice is (its same-name fields factored), since the walk reached only the arms; a choice of nothing but blanks is blank, the empty choice (`dsl/rule-patterns.ts::withoutBlankMembers`); a singleton is peeled; and common fields are factored when safe. A tree-sitter `CHOICE` with `BLANK` is accepted at the compiler boundary without adding blank to the compiler Rule union.
 
 ### `packages/codegen/src/compiler/canonical-rules.ts::canonicalRule`
 

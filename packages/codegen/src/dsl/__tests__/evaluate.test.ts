@@ -107,6 +107,13 @@ describe('canonicalRuleTree — the compile-boundary canonical shape', () => {
 		expect(canonicalRuleTree(structuralBuilder.repeat1(repeat1))).toEqual(repeat1);
 	});
 
+	it('folds same-name fields of an optional with several arms into one field, as it folds them in any choice, and folding again changes nothing', () => {
+		const field = (name: string) => structuralBuilder.field('value', { type: SYMBOL, name });
+		const folded = canonicalRuleTree(structuralBuilder.choice(field('a'), field('b'), structuralBuilder.blank()));
+		expect(folded).toMatchObject({ type: 'OPTIONAL', content: { type: 'FIELD', name: 'value', content: { type: 'CHOICE', members: [{ name: 'a' }, { name: 'b' }] } } });
+		expect(canonicalRuleTree(folded)).toEqual(folded);
+	});
+
 	it('keeps a separated inner REPEAT under repeat', () => {
 		const inner = { type: REPEAT, content: str('x'), separator: ',' } as const;
 		expect(canonicalRuleTree(structuralBuilder.repeat(inner))).toEqual({ type: 'REPEAT', content: inner });
@@ -369,6 +376,22 @@ describe('Evaluate — edge cases', () => {
 					['word', { path: 'members.1', flags: 'i' }],
 					[undefined, { path: 'extras.1', flags: 'i' }]
 				]);
+			} finally {
+				rmSync(dir, { recursive: true, force: true });
+			}
+		});
+
+		it.each([
+			['after', '[/x/, /x/i]'],
+			['before', '[/x/i, /x/]']
+		])('is refused in the extras whether its unflagged twin comes %s it, since flags make a different pattern', async (_, extras) => {
+			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const entry = resolve(dir, 'grammar.js');
+			writeFileSync(entry, `module.exports = grammar({ name: "flagged_twin", extras: ($) => ${extras}, rules: { ${flagged} } });\n`, 'utf8');
+			try {
+				const raw = await evaluate(entry, NO_FILE_TYPES);
+				expect(raw.extras).toHaveLength(2);
+				expect(refused(flaggedPatternRecords(raw)).map(([, details]) => details)).toContainEqual(expect.objectContaining({ flags: 'i' }));
 			} finally {
 				rmSync(dir, { recursive: true, force: true });
 			}

@@ -57,8 +57,8 @@ function canonicalRepeat1Rule(rule: EvalRule & { type: typeof REPEAT1 }): EvalRu
 function canonicalChoiceRule(rule: EvalRule & { type: typeof CHOICE }): EvalRule {
 	const optional = optionalContentOf(rule);
 	if (optional !== undefined) {
-		const { members: _members, ...attributes } = rule;
-		return canonicalOptionalRule({ ...attributes, type: OPTIONAL, content: optional });
+		const { members, ...attributes } = rule;
+		return canonicalOptionalRule({ ...attributes, type: OPTIONAL, content: members.includes(optional) ? optional : canonicalRule(optional) });
 	}
 	const arms = withoutBlankMembers(rule);
 	if (arms.members.length === 0) return arms;
