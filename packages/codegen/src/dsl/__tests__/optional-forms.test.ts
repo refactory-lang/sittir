@@ -106,6 +106,17 @@ describe('shared optionals factor to a fixed point in the three forms', () => {
 	});
 
 	it.each([
+		['with no outer optional', "choice(optional('x'), optional(seq('y', 'z')))"],
+		['OPTIONAL', "optional(choice(optional('x'), optional(seq('y', 'z'))))"],
+		['a choice of the content and a blank', "choice(choice(optional('x'), optional(seq('y', 'z'))), blank())"],
+		['a choice of the arms and a blank', "choice(optional('x'), optional(seq('y', 'z')), blank())"]
+	])('splits a token whose optional arms factor into the same token forms, with no layer diagnostic, %s', async (_, optional) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `root: ($) => repeat($.text), text: () => token(seq('[', ${optional}, ']'))` }, '', {});
+		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+		expect(Object.keys(raw.rules).filter((name) => name.startsWith('text')).sort()).toEqual(['text', 'text_arm1', 'text_arm2', 'text_arm3']);
+	}, 60_000);
+
+	it.each([
 		['OPTIONAL', 'optional(choice(optional(optional($.a)), optional(optional($.b))))'],
 		['a choice of the arms and a blank', 'choice(optional(optional($.a)), optional(optional($.b)), blank())']
 	])('raises no layer diagnostic for an optional of doubled optionals as %s', async (_, optional) => {

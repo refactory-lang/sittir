@@ -6389,6 +6389,10 @@ The grammar-level inputs of an `enrich()` call: the base rules, the supertype an
 
 The predicted `SymbolSource` of an `enrich()` call over a given rule set: the kind catalog tree-sitter would build from those rules and the ctx's lists (`symbol-table.ts::predictedSymbolSourceOf`). Wire, which runs after enrich, declares the visible externals, so enrich stands in for that declaration: an external with a visible name and no rule body is a visible external. Both of enrich's sources (`sourceSymbols` over the base rules, `enrichedSymbols` over the enriched ones) are built by it.
 
+### `packages/codegen/src/dsl/enrich-ctx.ts::EnrichCtx::withSupertypes`
+
+The context with the given names added to its supertypes. Enrich takes it once the token forms are hoisted, so every later pass (clause hoist, the node-choice field wrap, the token-form arm annotation, automatic variants) reads the token-form parents as the supertypes the output grammar declares; a second enrich reads them so from the start, and the two passes agree.
+
 ### `packages/codegen/src/dsl/symbol-table.ts::GeneratedIdEntry::parseId`
 
 ```text

@@ -222,7 +222,8 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		const hoisted = hoistTokenForms(name, rule, ctx, counter, unhoistableNames, tokenFormParents, sites);
 		if (hoisted !== rule) enrichedRules[name] = hoisted;
 	}
-	const hoistCtx = ctx.withHoist({
+	const formCtx = ctx.withSupertypes(tokenFormParents);
+	const hoistCtx = formCtx.withHoist({
 		separatedListNameCounts: collectSeparatedListNameProposals(enrichedRules, ctx.sourceSymbols),
 		hiddenListPromotionNames: new Map(),
 		ownerPrefixedListSlots: new Map()
@@ -234,7 +235,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 			opt: 0,
 			grp: 0,
 			arm: 0,
-			supertypeNames,
+			supertypeNames: formCtx.supertypeNames,
 			elementChoices: elementChoiceSlots(rule, authored.fieldSites?.get(name) ?? [], ruleOrigins)
 		});
 	}
@@ -257,10 +258,10 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	}
 	const mergedRules = { ...enrichedRules, ...kwRules, ...clauseGroupRules };
 	collapseSingletonMintOrdinals(mergedRules, clauseGroupRules, ruleOrigins);
-	for (const parent of tokenFormParents) annotateTokenFormArms(parent, mergedRules, isSupertypeOwner(parent, mergedRules, supertypeNames, inlineNames));
+	for (const parent of tokenFormParents) annotateTokenFormArms(parent, mergedRules, isSupertypeOwner(parent, mergedRules, formCtx.supertypeNames, inlineNames));
 	for (const name of Object.keys(mergedRules)) {
 		const rule = mergedRules[name];
-		if (rule) mergedRules[name] = applyNodeChoiceFieldWrap(name, rule, mergedRules, ctx);
+		if (rule) mergedRules[name] = applyNodeChoiceFieldWrap(name, rule, mergedRules, formCtx);
 	}
 	synthesizeFieldEnumRules(mergedRules, ruleOrigins);
 	const elementSupertypes = [...ruleOrigins].flatMap(([name, origin]) =>
@@ -268,7 +269,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	);
 	const automaticVariants = stampAutomaticVariants(
 		mergedRules,
-		new Set([...supertypeNames, ...elementSupertypes]),
+		new Set([...formCtx.supertypeNames, ...elementSupertypes]),
 		inlineNames,
 		new Set(elementSupertypes),
 		ctx.sourceSymbols,
