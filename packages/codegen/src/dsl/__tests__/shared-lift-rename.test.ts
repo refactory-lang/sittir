@@ -25,7 +25,7 @@ function enrichedBase(mints: readonly string[], externals: readonly Rule[] = [],
 			...(word === undefined ? {} : { word })
 		}
 	};
-	const origins = new Map<string, EnrichRuleOrigin>(mints.map((name) => [name, { kind: 'visible-subsequence' }]));
+	const origins = new Map<string, EnrichRuleOrigin>(mints.map((name) => [name, { kind: 'visible-subsequence', owners: [] }]));
 	return Object.defineProperty(base, ENRICH_RULE_ORIGINS_KEY, { value: origins, enumerable: false }) as unknown as GrammarJson;
 }
 

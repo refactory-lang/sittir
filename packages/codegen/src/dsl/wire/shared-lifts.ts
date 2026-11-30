@@ -8,7 +8,7 @@ export function divergeSharedLifts(
 	editors: ReadonlyMap<string, ReadonlySet<string>>,
 	originals: Readonly<Record<string, unknown>>,
 	symbols: SymbolSource | undefined,
-	declare: (name: string) => void
+	declare: (name: string, holder: string) => void
 ): void {
 	for (const [lift, by] of editors) {
 		const original = originals[lift];
@@ -22,7 +22,7 @@ export function divergeSharedLifts(
 			const name = visibleGroupSynthName(original as Rule, holder, groupContextOf(bodies, symbols), { grp: 0, arm: 0 }, undefined, site ?? undefined);
 			if (name === null) throw new Error(`wire: '${holder}' shares the lift '${lift}' an edit changes, and the copy it keeps has no name`);
 			bodies.set(name, original);
-			declare(name);
+			declare(name, holder);
 			bodies.set(holder, repointed(body, lift, name));
 		}
 	}

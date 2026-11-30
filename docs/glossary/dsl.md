@@ -797,6 +797,8 @@ the list would be split across two nodes.
 
 ### `packages/codegen/src/dsl/enrich.ts::clauseHoistSynthName`
 
+Records the parent as an owner of the name, whether the name is minted or reused (`recordMintOwner`).
+
 ```text
 /**
  * @internal — get or create the synthesized hidden-rule name for a given
@@ -833,6 +835,8 @@ the list would be split across two nodes.
 ```
 
 ### `packages/codegen/src/dsl/automatic-groups.ts::visibleGroupSynthName`
+
+Records the parent as an owner of the name, whether the name is minted or reused (`recordMintOwner`).
 
 ```text
 /**
@@ -5877,7 +5881,7 @@ promotion is a mint, and the seat it declares is what link collects.
 
 ### `packages/codegen/src/dsl/enrich.ts::synthesizeFieldEnumRules`
 
-Each enum rule it adds is recorded in `ruleOrigins` as a `field-enum` mint.
+Each enum rule it adds is recorded in `ruleOrigins` as a `field-enum` mint, owned by the rules whose fields it replaced (`recordMintOwner`).
 
 ```text
 // ---------------------------------------------------------------------------
@@ -6333,7 +6337,23 @@ A mint is a rule enrich adds, so a name the base grammar already has is never on
 
 ### `packages/codegen/src/dsl/enrich-ctx.ts::EnrichRuleOrigin`
 
-Why enrich records a rule name: either a mint (`kind` is an `EnrichMintKind`), or `promoted-group`, an upstream hidden rule enrich exposes through an alias; the rule itself is unchanged. A `promoted-group` entry carries `visibleName`, the name the parent's arm aliases the rule to, so no reader re-derives the pairing from the underscore convention. It is the only origin that is not a mint. A `text` entry is a text token `mintInlineTextTokens` minted, and it carries `owners`, the rules that reference it. An `element-supertype` entry is the hidden supertype minted for the element choice of a list (`registerElementSupertype`); it carries `slot`, the name of the slot its elements fill, and `authoredSlot`, whether an authored `field()` patch gave that name.
+Why enrich records a rule name: either a mint (`kind` is an `EnrichMintKind`), or `promoted-group`, an upstream hidden rule enrich exposes through an alias; the rule itself is unchanged. A `promoted-group` entry carries `visibleName`, the name the parent's arm aliases the rule to, so no reader re-derives the pairing from the underscore convention. It is the only origin that is not a mint. A `hidden-subsequence`, `visible-subsequence` or `field-enum` mint (`OwnedMintKind`) carries `owners`, the rules it was minted from (`recordMintOwner`). A `text` entry is a text token `mintInlineTextTokens` minted, and it carries `owners`, the rules that reference it. An `element-supertype` entry is the hidden supertype minted for the element choice of a list (`registerElementSupertype`); it carries `slot`, the name of the slot its elements fill, and `authoredSlot`, whether an authored `field()` patch gave that name.
+
+### `packages/codegen/src/dsl/enrich-ctx.ts::OwnedMintKind`
+
+The mint kinds that record the rules they were minted from: `hidden-subsequence`, `visible-subsequence` and `field-enum`. Each moves productions out of an owner, so its origin carries `owners`, and wire ranks it by its owners' precedences levels (`mintRankedLevels`).
+
+### `packages/codegen/src/dsl/enrich-ctx.ts::recordMintOwner`
+
+Records `owner` as a rule `name` was minted from, under `kind`. A name minted again for another owner (enrich reuses one rule for equal bodies across parents) keeps every owner, once each; an origin of another kind is replaced.
+
+### `packages/codegen/src/dsl/enrich-ctx.ts::withOwner`
+
+`owners` with `owner` appended unless already there: the one way an owner list grows, for enrich's mint origins (`recordMintOwner`) and wire's deposits (`WireContext::depositOwners`).
+
+### `packages/codegen/src/dsl/enrich-ctx.ts::mintOwnersOf`
+
+The rules a mint was minted from: the `owners` of an `OwnedMintKind` origin, and none for any other origin.
 
 ### `packages/codegen/src/dsl/enrich-ctx.ts::isMintOrigin`
 
@@ -8441,6 +8461,8 @@ The context of one `grammarFn` call: the options, the base's rules and grammar, 
 
 ### `packages/codegen/src/dsl/enrich.ts::FieldEnumSweepState`
 
+`owners` holds, per enum rule, the rules whose fields `rewriteFieldEnums` rewrote to it.
+
 ```text
 /** Pass-local state for one synthesizeFieldEnumRules sweep (an explicit param, not ctx). */
 ```
@@ -9252,7 +9274,7 @@ One entry of a grammar's `precedences` groups, in the form grammar.json writes: 
 
 A `precedences` entry as tree-sitter's `grammar()` normalizes it, read through `ruleListEntryOf` so every form a runtime hands it reads alike. A bare string and a `STRING` are a named level, a `SYMBOL` is a rule, and an entry keeps only its `type` and its value or name. Any other entry, a `PATTERN` among them, reads as nothing. Every reader of `precedences` goes through it, so a level that shares a rule's name stays a level:
 - `evaluateMetadataCallbacks` stores the IR's precedences through it;
-- wire's `evaluateWireLists` normalizes the evaluated lists through it before it ranks or renames;
+- wire's `evaluateWireLists` normalizes the evaluated lists through it, and `rankedRuleOf` reads a level's rules through it, before levels are copied for mints or renamed;
 - link's `renameRules` renames only the rule entries it gives.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isEmptyChoice`
