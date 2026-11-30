@@ -112,7 +112,7 @@ impl<T: Render + 'static> Render for TriviaEntry<T> {
             Self::Value(value) => value.render(w),
             #[cfg(feature = "arena")]
             Self::Record(RecordEntry { record, as_source: Some(source), .. }) => {
-                crate::slot::write_coordinate(crate::slot::NodeIdOrCoordinate::NodeId { id: crate::types::NodeId::record(record.at.0), edges: source.edges, changed: crate::slot::ChangedEdges::default() }, false, w)
+                crate::slot::write_coordinate(crate::slot::NodeIdOrCoordinate::NodeId { id: crate::types::NodeId::record(record.at.0), edges: source.edges, changed: crate::slot::ChangedEdges::default(), facet: None }, false, w)
             }
             #[cfg(feature = "arena")]
             Self::Record(entry) => {
@@ -155,7 +155,7 @@ impl<T> TriviaEntry<T> {
     #[must_use]
     pub fn source_bytes(&self) -> Option<(crate::slot::NodeIdOrOwnedCoordinate, (bool, u32), crate::types::Span)> {
         match self {
-            Self::Value(SlotValue::Coord(coord)) => Some((crate::slot::NodeIdOrOwnedCoordinate::Coordinate(coord.clone()), (false, coord.tree.0), coord.span)),
+            Self::Value(SlotValue::Coord(coord)) if coord.name().is_none() => Some((crate::slot::NodeIdOrOwnedCoordinate::Coordinate(coord.clone()), (false, coord.tree.0), coord.span)),
             #[cfg(feature = "arena")]
             Self::Record(RecordEntry { record, as_source: Some(source), .. }) => Some((crate::slot::NodeIdOrOwnedCoordinate::NodeId(crate::types::NodeId::record(record.at.0)), (true, source.source.0), source.span)),
             _ => None,

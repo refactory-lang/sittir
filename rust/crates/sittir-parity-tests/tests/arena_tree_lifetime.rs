@@ -118,7 +118,7 @@ fn unnamed(text: &str) -> String {
         out.push_str(&rest[..at]);
         rest = rest[at..].trim_start_matches(|c: char| c.is_ascii_digit());
     }
-    let named = "carried: Some(CoordinateCarried { changed: ChangedEdges { leading: false, trailing: false }, name: Some(NodeId()) })";
+    let named = "carried: Some(CoordinateCarried { changed: ChangedEdges { leading: false, trailing: false }, name: Some(NodeId()), facet: None })";
     (out + rest).replace(named, "carried: None")
 }
 

@@ -10,7 +10,7 @@ import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
 import { addressOf, chunkOf, decodeListCell, decodeParsedCell, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { builtLeafOf, arenaRefOf, handleArenaOf, leafSitesOf, liveRecordAt, moveLeafSite, packSite, placeLeaf, type ArenaRecordRef, type ArenaRef } from './built-ref.ts';
+import { builtLeafOf, arenaRefOf, handleArenaOf, leafSitesOf, liveRecordAt, moveLeafSite, packSite, placeLeaf, type ArenaRecordRef } from './built-ref.ts';
 import { cacheOf, freedRecord, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, parsedLeaf, parsedPosition } from './record-view.ts';
 import { isParsedPosition, isRecordPosition, type LeafMaker, type RecordHandle, type RecordPosition } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
@@ -2061,10 +2061,10 @@ function cellOf(arena: Arena, value: unknown, record: BuiltDraft, word: number, 
 		arena.holdText(entry.at);
 		return builtCell(entry.at);
 	}
+	if (typeof value === 'object') refuseOtherEngine(BUILT_RECORD, value, arena.owner);
 	const ref = arenaRefOf(value);
 	if (ref === undefined && typeof value === 'object') return parsedCell(arena, value);
-	if (ref !== undefined && ref.arena !== arena && isParsed(value as object)) throw new Error(otherEngineParsed((value as { readonly $type?: unknown }).$type));
-	if (ref === undefined || ref.arena !== arena) throw new Error(`a built record holds only nodes its own engine built, not ${foreignValue(value, ref)}`);
+	if (ref === undefined) throw new Error(`a built record holds only nodes its own engine built, not ${foreignValue(value)}`);
 	if (ref.at !== undefined) {
 		arena.adopt(ref.at);
 		return builtCell(ref.at);
@@ -2090,20 +2090,28 @@ function parsedCell(arena: Arena, value: object): number {
 	const coordinate = isCoordinate(value) ? value : coordinateOf(value);
 	const named = coordinate as { readonly $node?: number; readonly $site?: CellSite; readonly $type?: number } | undefined;
 	if (coordinate !== undefined && named?.$node !== undefined) {
-		if (treeOf(value)?.arena !== arena) throw new Error(otherEngineParsed((value as { readonly $type?: unknown }).$type ?? named.$type));
+		if (treeOf(value)?.arena !== arena) throw new Error(otherEngineRefusal(BUILT_RECORD, value, 'parsed'));
 		const kind = (value as { readonly $type?: unknown }).$type;
 		if (named.$site === undefined && (typeof kind !== 'number' || kind === arena.kindAt(named.$node))) return builtCell(named.$node);
 		return builtCell(arena.linkRow(typeof kind === 'number' ? kind : named.$type!, named.$node, named.$site, coordinate.$span));
 	}
-	throw new Error(`a built record holds only nodes its own engine built or parsed, not ${foreignValue(value, undefined)}`);
+	throw new Error(`a built record holds only nodes its own engine built or parsed, not ${foreignValue(value)}`);
 }
 
-function otherEngineParsed(kind: unknown): string {
-	return `a built record holds only nodes its own engine built or parsed, not a node of kind ${String(kind)} another engine parsed`;
+const BUILT_RECORD = 'a built record';
+
+export function refuseOtherEngine(holder: string, value: object, owner: object): void {
+	const built = arenaRefOf(value)?.arena;
+	const arena = built ?? treeOf(value)?.arena;
+	if (arena !== undefined && arena.owner !== owner) throw new Error(otherEngineRefusal(holder, value, built !== undefined && !isParsed(value) ? 'built' : 'parsed'));
 }
 
-function foreignValue(value: unknown, ref: ArenaRef | undefined): string {
-	if (ref !== undefined) return `a node of kind ${(value as { readonly $type?: unknown }).$type} another engine built`;
+function otherEngineRefusal(holder: string, value: object, made: 'parsed' | 'built'): string {
+	const kind = (value as { readonly $type?: unknown }).$type ?? coordinateOf(value)?.$type;
+	return `${holder} holds only nodes its own engine built or parsed, not a node of kind ${String(kind)} another engine ${made}`;
+}
+
+function foreignValue(value: unknown): string {
 	if (typeof value !== 'object' || value === null) return `a ${typeof value}`;
 	const kind = (value as { readonly $type?: unknown }).$type;
 	if (typeof kind !== 'number') return `an object with keys ${Object.keys(value).slice(0, 6).join(', ')}`;

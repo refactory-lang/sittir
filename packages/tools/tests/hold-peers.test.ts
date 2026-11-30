@@ -1,14 +1,15 @@
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, constants, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import type { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, expect, it } from 'vitest';
 import { THROTTLED_PRIORITY, claim, giveBack, holdPeers, parseProcessTable, peerWork, processTable, sessionOf, stillHeld, type Mark } from '../src/profile/hold-peers.ts';
 
 const darwin = process.platform === 'darwin';
+const FAKE_SESSION = 'fake-session';
 const cleanups: (() => void)[] = [];
 afterEach(() => {
 	for (const cleanup of cleanups.splice(0)) cleanup();
@@ -51,38 +52,53 @@ function scratch(): string {
 interface FakeSession {
 	readonly root: number;
 	readonly work: number[];
-	readonly session: ChildProcess;
+	readonly ended: () => Promise<void>;
 	readonly read: (label: string, count?: number) => Promise<number[]>;
 }
 
+const alive = (pid: number) => {
+	try {
+		process.kill(pid, 0);
+		return true;
+	} catch {
+		return false;
+	}
+};
+
 async function fakeSession(dir: string, work = ['sleep 60', 'sleep 60'], forkWindowSeconds = 0): Promise<FakeSession> {
-	const shell = join(dir, 'claude');
+	const shell = join(dir, FAKE_SESSION);
 	copyFileSync('/bin/bash', shell);
 	execFileSync('codesign', ['-s', '-', '-f', shell], { stdio: 'ignore' });
 	const started = (command: string) => (forkWindowSeconds === 0 ? command : `( sleep ${forkWindowSeconds}; exec ${command} )`);
-	const session = spawn(shell, ['-c', `${work.map((command) => `${started(command)} & echo "work $!";`).join(' ')} wait`], {
-		stdio: ['ignore', 'pipe', 'ignore'],
-		detached: true
-	});
+	const script = `${work.map((command) => `${started(command)} & echo "work $!";`).join(' ')} wait`;
+	const launcher = spawn('/bin/bash', ['-c', 'set -m; "$0" -c "$1" & echo "root $!"', shell, script], { stdio: ['ignore', 'pipe', 'ignore'] });
+	const read = pidLines(launcher.stdout!);
+	const [root] = await read('root');
+	await new Promise((resolve) => (launcher.exitCode === null ? launcher.once('exit', resolve) : resolve(undefined)));
+	await eventually(() => processTable().find((row) => row.pid === root)?.ppid === 1);
 	cleanups.push(() => {
 		try {
-			execFileSync('pkill', ['-P', String(session.pid)]);
+			execFileSync('pkill', ['-P', String(root)]);
 		} catch {}
-		session.kill('SIGKILL');
+		try {
+			process.kill(root!, 'SIGKILL');
+		} catch {}
 	});
-	const read = pidLines(session.stdout!);
 	const pids = await read('work', work.length);
 	await eventually(() => {
-		const taken = new Set(peerWork(processTable(), undefined).map((row) => row.pid));
+		const taken = new Set(peerWork(processTable(), undefined, FAKE_SESSION).map((row) => row.pid));
 		return pids.every((pid) => taken.has(pid));
 	});
-	return { root: session.pid!, work: pids, session, read };
+	const ended = async () => {
+		while (alive(root!)) await pause(20);
+	};
+	return { root: root!, work: pids, ended, read };
 }
 
 function holderProcess(root: number, state: string, env: NodeJS.ProcessEnv = process.env): Promise<ChildProcess> {
 	const module = fileURLToPath(new URL('../src/profile/hold-peers.ts', import.meta.url));
 	const script = `import { holdPeers } from ${JSON.stringify(module)};
-await holdPeers({ within: ${root}, state: ${JSON.stringify(state)}, intervalMs: 200 });
+await holdPeers({ sessionName: ${JSON.stringify(FAKE_SESSION)}, within: ${root}, state: ${JSON.stringify(state)}, intervalMs: 200 });
 console.log('held');
 setInterval(() => {}, 1000);`;
 	const holder = spawn(process.execPath, ['--input-type=module', '-e', script], { stdio: ['ignore', 'pipe', 'inherit'], env });
@@ -109,6 +125,8 @@ const table = parseProcessTable(
 		'   41     1    41   31 Mon Nov  9 08:06:00 2026 /Applications/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)'
 	].join('\n')
 );
+
+const demote = (pid: number) => execFileSync('taskpolicy', ['-b', '-p', String(pid)]);
 
 const pids = (rows: readonly { pid: number }[]) => rows.map(({ pid }) => pid).sort((a, b) => a - b);
 
@@ -213,6 +231,113 @@ it('never gives back a process that shared a held group before the hold and was 
 	expect(stillHeld(after, holding)).toEqual([61]);
 });
 
+it('joins a process another hold demoted, and keeps one nothing held', () => {
+	const rows = parseProcessTable(
+		[
+			'   10     1    10   31 Mon Nov  9 09:00:00 2026 claude',
+			'   11    10    10    4 Mon Nov  9 09:00:01 2026 node',
+			'   12    10    10    4 Mon Nov  9 09:00:02 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	const found = claim(rows, undefined, undefined, none, undefined, new Set([11]));
+	expect([pids(found.taken), pids(found.kept)]).toEqual([[11], [12]]);
+});
+
+it('joins a process another hold demoted that has since been orphaned out of every session', () => {
+	const rows = parseProcessTable(
+		[
+			'   10     1    10   31 Mon Nov  9 09:00:00 2026 claude',
+			'   11    10    10   31 Mon Nov  9 09:00:01 2026 node',
+			'   12     1    10    4 Mon Nov  9 09:00:02 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	expect(pids(claim(rows, undefined, undefined, none, undefined, new Set([12])).taken)).toEqual([11, 12]);
+});
+
+it('adopts a process another hold demoted only when this hold could have taken it', () => {
+	const rows = parseProcessTable(
+		[
+			'   10     1    10   31 Mon Nov  9 09:00:00 2026 claude',
+			'   11    10    10    4 Mon Nov  9 09:00:01 2026 node',
+			'   20     1    20   31 Mon Nov  9 09:00:00 2026 claude',
+			'   21    20    20    4 Mon Nov  9 09:00:01 2026 node',
+			'   22     1    20    4 Mon Nov  9 09:00:02 2026 node',
+			'   30     1    30   31 Mon Nov  9 09:00:00 2026 claude',
+			'   31    30    30    4 Mon Nov  9 09:00:01 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	const shared = new Set([11, 21, 22, 31]);
+	expect(pids(claim(rows, 30, 10, none, undefined, shared).taken)).toEqual([11]);
+	expect(pids(claim(rows, 30, undefined, none, undefined, shared).taken)).toEqual([11, 21, 22]);
+});
+
+it('does not adopt a live process that only shares a process group with the scope', () => {
+	const rows = parseProcessTable(
+		[
+			'   40     1    40   31 Mon Nov  9 09:00:00 2026 claude',
+			'   41    40    41   31 Mon Nov  9 09:00:01 2026 claude',
+			'   42    40    41    4 Mon Nov  9 09:00:02 2026 node',
+			'   43    41    41    4 Mon Nov  9 09:00:03 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	expect(pids(claim(rows, undefined, 41, none, undefined, new Set([42, 43])).taken)).toEqual([43]);
+});
+
+it('adopts the children of an orphan it adopts, and still not a live sibling', () => {
+	const rows = parseProcessTable(
+		[
+			'   40     1    40   31 Mon Nov  9 09:00:00 2026 claude',
+			'   41    40    41   31 Mon Nov  9 09:00:01 2026 node',
+			'   42    40    41    4 Mon Nov  9 09:00:02 2026 node',
+			'   44     1    41    4 Mon Nov  9 09:00:03 2026 node',
+			'   45    44    41    4 Mon Nov  9 09:00:04 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	expect(pids(claim(rows, undefined, 41, none, undefined, new Set([42, 44, 45])).taken)).toEqual([44, 45]);
+});
+
+it('adopts no session root and no live worker of a session the hold does not name', () => {
+	const rows = parseProcessTable(
+		[
+			'   50     1    50   31 Mon Nov  9 09:00:00 2026 claude',
+			'   51    50    50    4 Mon Nov  9 09:00:01 2026 node',
+			'   60     1    60   31 Mon Nov  9 09:00:00 2026 fake-session',
+			'   61    60    60    4 Mon Nov  9 09:00:01 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	expect(pids(claim(rows, undefined, undefined, none, 'fake-session', new Set([50, 51, 60, 61])).taken)).toEqual([61]);
+	expect(pids(claim(rows, 60, undefined, none, 'fake-session', new Set([61])).taken)).toEqual([]);
+});
+
+it('gives back, of what a hold took, only what no other hold still holds', () => {
+	const processes = new Map([
+		[11, true],
+		[12, true]
+	]);
+	const control = {
+		table: () =>
+			[...processes].map(([pid, background]) => ({ pid, ppid: 1, group: pid, started: `Mon Nov 9 09:00:0${pid - 10} 2026`, command: 'node', background })),
+		setClass: (pid: number, background: boolean) => {
+			processes.set(pid, background);
+			return true;
+		}
+	};
+	const mark = (pid: number): Mark => [pid, `Mon Nov 9 09:00:0${pid - 10} 2026`, pid];
+	const mine = { held: [mark(11), mark(12)], kept: [], bystanders: [] };
+	const theirs = { held: [mark(11)], kept: [], bystanders: [] };
+	expect(giveBack(mine, control, [theirs])).toBe(1);
+	expect([...processes]).toEqual([
+		[11, true],
+		[12, false]
+	]);
+});
+
 it('gives back by process group only what was orphaned inside the held group', () => {
 	const rows = parseProcessTable(
 		[
@@ -239,31 +364,138 @@ it.runIf(darwin)('gives back what it held when its process is killed outright', 
 	expect(work.map(throttled)).toEqual([false, false]);
 });
 
-it.runIf(darwin)('waits for another hold to end before it holds anything', async () => {
+const within = <T>(promise: Promise<T>, ms: number) => Promise.race([promise, pause(ms).then(() => undefined)]);
+
+const stop = (holder: ChildProcess) => {
+	const exited = new Promise((resolve) => holder.once('exit', resolve));
+	holder.kill('SIGTERM');
+	return exited;
+};
+
+it.runIf(darwin)('keeps what two holds took held until the last of them releases, and leaves what neither took', async () => {
 	const dir = scratch();
 	const state = join(dir, 'hold.json');
 	const { root, work } = await fakeSession(dir);
-	const first = await holdPeers({ within: root, state, intervalMs: 200 });
-	const write = process.stderr.write.bind(process.stderr);
-	const waiting = new Promise<void>((resolve) => {
-		const spy = vi.spyOn(process.stderr, 'write').mockImplementation((chunk: string | Uint8Array, encoding?: BufferEncoding, done?: (error?: Error | null) => void) => {
-			if (String(chunk).includes(`waiting for the hold of pid ${process.pid}`)) resolve();
-			return write(chunk, encoding, done);
-		});
-		cleanups.push(() => spy.mockRestore());
-	});
-	let secondHeld = false;
-	const second = holdPeers({ within: root, state, intervalMs: 200 }).then((hold) => {
-		secondHeld = true;
-		return hold;
-	});
-	await waiting;
-	expect(secondHeld).toBe(false);
+	const [plain, deliberate] = work;
+	demote(deliberate!);
+	const first = await holderProcess(root, state);
+	const second = await within(holderProcess(root, state), 3000);
+	expect(second).toBeDefined();
+	if (second === undefined) return;
+	expect([throttled(plain!), throttled(deliberate!)]).toEqual([true, true]);
+	await stop(first);
+	expect([throttled(plain!), throttled(deliberate!)]).toEqual([true, true]);
+	await stop(second);
+	expect([throttled(plain!), throttled(deliberate!)]).toEqual([false, true]);
+});
+
+it.runIf(darwin)('keeps what two holds of one process took held until the last of them releases', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root, work } = await fakeSession(dir);
+	const first = await holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 200 });
+	const second = await holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 200 });
 	first.release();
-	const hold = await second;
+	expect(work.map(throttled)).toEqual([true, true]);
+	second.release();
+	expect(work.map(throttled)).toEqual([false, false]);
+});
+
+it.runIf(darwin)('releases again after a release could not take the lock', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root, work } = await fakeSession(dir);
+	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 60_000, lockWaitMs: 200 });
+	const O_EXLOCK = 0x20;
+	const lock = openSync(`${state}.lock`, constants.O_RDWR | constants.O_CREAT | constants.O_NONBLOCK | O_EXLOCK);
+	expect(() => hold.release()).toThrow(`${state}.lock`);
+	closeSync(lock);
+	expect(work.map(throttled)).toEqual([true, true]);
+	expect(hold.release().restored).toBe(work.length);
+	expect(work.map(throttled)).toEqual([false, false]);
+});
+
+const sweepingHold = (root: number, state: string, extra: { exclusive?: boolean; holdWaitMs?: number } = {}) =>
+	holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 100, ...extra });
+
+it.runIf(darwin)('holds nothing for a plain hold that starts while an exclusive hold is live, until that hold ends', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root, work } = await fakeSession(dir);
+	const bench = await sweepingHold(root, state, { exclusive: true });
+	const suite = sweepingHold(root, state);
+	expect(await within(suite, 1000)).toBeUndefined();
+	bench.release();
+	expect(work.map(throttled)).toEqual([false, false]);
+	const hold = await suite;
 	expect(work.map(throttled)).toEqual([true, true]);
 	hold.release();
+});
+
+it.runIf(darwin)('holds nothing for an exclusive hold that starts while any hold is live, until it ends', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root, work } = await fakeSession(dir);
+	const suite = await sweepingHold(root, state);
+	const bench = sweepingHold(root, state, { exclusive: true });
+	expect(await within(bench, 1000)).toBeUndefined();
+	suite.release();
+	const hold = await bench;
+	expect(work.map(throttled)).toEqual([true, true]);
+	hold.release();
+});
+
+it.runIf(darwin)('serialises two exclusive holds', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root } = await fakeSession(dir);
+	const first = await sweepingHold(root, state, { exclusive: true });
+	const second = sweepingHold(root, state, { exclusive: true });
+	expect(await within(second, 1000)).toBeUndefined();
+	first.release();
+	(await second).release();
+});
+
+it.runIf(darwin)('stops waiting for a hold that does not end, naming it', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root } = await fakeSession(dir);
+	const bench = await sweepingHold(root, state, { exclusive: true });
+	cleanups.push(() => bench.release());
+	const outcome = await sweepingHold(root, state, { holdWaitMs: 400 }).then(
+		() => 'held',
+		(error: Error) => error.message
+	);
+	expect(outcome).toContain(`the hold of pid ${process.pid}`);
+});
+
+it.runIf(darwin)('keeps what a killed hold took held while another hold still holds it', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root, work } = await fakeSession(dir);
+	const holder = await holderProcess(root, state);
+	const second = await within(holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 200 }), 3000);
+	expect(second).toBeDefined();
+	if (second === undefined) return;
+	const owners = () => (JSON.parse(readFileSync(state, 'utf8')).holds as { owner: { pid: number } }[]).map(({ owner }) => owner.pid);
+	holder.kill('SIGKILL');
+	await eventually(() => !owners().includes(holder.pid!));
+	expect(work.map(throttled)).toEqual([true, true]);
+	second.release();
 	expect(work.map(throttled)).toEqual([false, false]);
+});
+
+it.runIf(darwin)('fails by name when another hold keeps the lock past the wait', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root } = await fakeSession(dir);
+	const O_EXLOCK = 0x20;
+	const lock = openSync(`${state}.lock`, constants.O_RDWR | constants.O_CREAT | constants.O_NONBLOCK | O_EXLOCK);
+	cleanups.push(() => closeSync(lock));
+	const attempt = holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 200, lockWaitMs: 300 });
+	attempt.then((hold) => hold.release()).catch(() => {});
+	const outcome = await within(attempt.then(() => 'held', (error: Error) => error.message), 3000);
+	expect(outcome).toContain(`${state}.lock`);
 });
 
 it.runIf(darwin)('gives back what a hold whose owner died left held before it holds anything', async () => {
@@ -279,7 +511,7 @@ it.runIf(darwin)('gives back what a hold whose owner died left held before it ho
 	writeFileSync(state, JSON.stringify({ owner: { pid: gone.pid, started: 'Thu Jan 1 00:00:00 1970' }, held: work.map((pid) => [pid, started(pid), group(pid)]), kept: [], bystanders: [] }));
 	expect(work.map(throttled)).toEqual([true, true]);
 	const { root: elsewhere } = await fakeSession(scratch());
-	const hold = await holdPeers({ within: elsewhere, state, intervalMs: 200 });
+	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: elsewhere, state, intervalMs: 200 });
 	expect(work.map(throttled)).toEqual([false, false]);
 	hold.release();
 });
@@ -312,7 +544,6 @@ it('leaves nothing held that a held process starts while it is being given back'
 	expect([...processes].filter(([, { background }]) => background).map(([pid]) => pid)).toEqual([]);
 });
 
-const demote = (pid: number) => execFileSync('taskpolicy', ['-b', '-p', String(pid)]);
 
 it.runIf(darwin)('neither holds nor gives back a process already in the background class when the hold starts', async () => {
 	const dir = scratch();
@@ -320,7 +551,7 @@ it.runIf(darwin)('neither holds nor gives back a process already in the backgrou
 	const [plain, deliberate] = work;
 	demote(deliberate!);
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([false, true]);
-	const hold = await holdPeers({ within: root, state: join(dir, 'hold.json'), intervalMs: 200 });
+	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state: join(dir, 'hold.json'), intervalMs: 200 });
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([true, true]);
 	expect(hold.release().held).toBe(1);
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([false, true]);
@@ -345,12 +576,12 @@ it.runIf(darwin)('gives back what a held process started and left behind before 
 	const dir = scratch();
 	const go = join(dir, 'go');
 	execFileSync('mkfifo', [go]);
-	const { root, work, session, read } = await fakeSession(dir, [`bash -c 'read _ < ${go}; sleep 60 & taskpolicy -b -p $!; echo "left $!"; exit'`]);
+	const { root, work, ended: sessionEnded, read } = await fakeSession(dir, [`bash -c 'read _ < ${go}; sleep 60 & taskpolicy -b -p $!; echo "left $!"; exit'`]);
 	const [shell] = work;
-	const hold = await holdPeers({ within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
+	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
 	expect(throttled(shell!)).toBe(true);
 	execFileSync('taskpolicy', ['-B', '-p', String(shell)]);
-	const ended = new Promise((resolve) => session.once('exit', resolve));
+	const ended = sessionEnded();
 	writeFileSync(go, '\n');
 	const [left] = await read('left');
 	cleanups.push(() => {
@@ -367,7 +598,7 @@ it.runIf(darwin)('gives back what a held process started and left behind before 
 it.runIf(darwin)('holds a work process that has left the session name by the time the session is handed over', async () => {
 	const dir = scratch();
 	const { root, work } = await fakeSession(dir, ['sleep 60'], 1);
-	const hold = await holdPeers({ within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
+	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
 	expect(work.map(throttled)).toEqual([true]);
 	hold.release();
 });
@@ -377,7 +608,7 @@ it.runIf(darwin)('holds after a holder that died while it wrote its state', asyn
 	const state = join(dir, 'hold.json');
 	writeFileSync(state, '');
 	const { root, work } = await fakeSession(dir);
-	const hold = await holdPeers({ within: root, state, intervalMs: 100 });
+	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 100 });
 	expect(work.map(throttled)).toEqual([true, true]);
 	hold.release();
 	expect(work.map(throttled)).toEqual([false, false]);
@@ -394,8 +625,40 @@ it.runIf(darwin)('starts no hold while a killed holder’s peers are still being
 	expect(work.map(throttled)).toEqual(work.map(() => true));
 	holder.kill('SIGKILL');
 	while (priorities(work).every((pri) => pri === THROTTLED_PRIORITY)) await pause(0);
-	const hold = await holdPeers({ within: root, state, intervalMs: 20 });
+	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 20 });
 	expect(work.map(throttled)).toEqual(work.map(() => true));
 	expect(hold.release().held).toBe(work.length);
 	expect(work.map(throttled)).toEqual(work.map(() => false));
+});
+
+it.runIf(darwin)('leaves a session that is not named like the hold’s sessions to the holds that name it', async () => {
+	const dir = scratch();
+	const go = join(dir, 'go');
+	execFileSync('mkfifo', [go]);
+	const { root, work, ended: sessionEnded, read } = await fakeSession(dir, [`bash -c 'read _ < ${go}; sleep 60 & taskpolicy -b -p $!; echo "left $!"; exit'`]);
+	const [shell] = work;
+	const foreign = await holdPeers({ within: root, state: join(dir, 'foreign.json'), intervalMs: 60_000 });
+	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
+	expect(throttled(shell!)).toBe(true);
+	execFileSync('taskpolicy', ['-B', '-p', String(shell)]);
+	const ended = sessionEnded();
+	writeFileSync(go, '\n');
+	const [left] = await read('left');
+	cleanups.push(() => {
+		try {
+			process.kill(left!, 'SIGKILL');
+		} catch {}
+	});
+	await ended;
+	expect(foreign.release().held).toBe(0);
+	expect(throttled(left!)).toBe(true);
+	hold.release();
+	expect(throttled(left!)).toBe(false);
+});
+
+it.runIf(darwin)('runs its fixture sessions outside the ancestry of any real session', async () => {
+	const { root, work } = await fakeSession(scratch());
+	const rows = processTable();
+	expect([root, ...work].map((pid) => sessionOf(rows, pid))).toEqual([root, ...work].map(() => undefined));
+	expect(peerWork(rows, undefined).filter((row) => [root, ...work].includes(row.pid))).toEqual([]);
 });

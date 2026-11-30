@@ -44,6 +44,7 @@ fn malformed(what: &'static str, word: u32) -> ArenaError {
 /// What the root's prepare refuses.
 pub fn prepare_root<T, N: PrepareRecord<T> + super::RecordCells>(reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<T>, root: CellAt, ctx: &RenderContext<'_>, bits: u32) -> Result<Prepared<T>, RenderError> {
     let mut prepared = Prepared::new();
+    prepared.set_root_facet(ctx.root_facet);
     N::prepare_record(&mut RecordPrep::new(&mut prepared, reads, built, ctx.sources, store, bits), root, ctx)?;
     Ok(prepared)
 }

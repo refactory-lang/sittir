@@ -119,11 +119,14 @@ pub struct Prepared<T> {
     /// its composite (`delimiters::fill`): the token renders it in place of
     /// the facet it holds.
     facets: SmallMap<Site<PrepPlace>, String>,
+    /// The derived facet the render's root takes, which its holder, a node
+    /// the root has no site in, gave it (`RenderContext::root_facet`).
+    root_facet: Option<String>,
 }
 
 impl<T> Default for Prepared<T> {
     fn default() -> Self {
-        Self { nodes: SmallMap::new(), sites: SmallMap::new(), coordinates: SmallMap::new(), facets: SmallMap::new() }
+        Self { nodes: SmallMap::new(), sites: SmallMap::new(), coordinates: SmallMap::new(), facets: SmallMap::new(), root_facet: None }
     }
 }
 
@@ -168,6 +171,18 @@ impl<T> Prepared<T> {
     /// The delimiter token at `site` takes the derived facet `facet`.
     pub fn set_facet(&mut self, site: Site<PrepPlace>, facet: String) {
         *self.facets.entry(site).or_default() = facet;
+    }
+
+    /// The derived facet the render's root takes
+    /// (`RenderContext::root_facet`).
+    #[must_use]
+    pub fn root_facet(&self) -> Option<&str> {
+        self.root_facet.as_deref()
+    }
+
+    /// The render's root takes the derived facet `facet`.
+    pub(crate) fn set_root_facet(&mut self, facet: Option<&str>) {
+        self.root_facet = facet.map(str::to_owned);
     }
 
     /// The seams prepare resolved for the untouched parsed child at `site`.

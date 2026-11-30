@@ -288,18 +288,51 @@ pub fn render_entry_at<G: RecordGrammar>(grammar: G, built: &super::ArenaChunks,
     G::render_entry(grammar, root, Some(built), built, store, ctx, w)
 }
 
-/// The record at `at` of the engine's built arena `built`, a node a read
-/// left, written into `w` as a render writes a node whose own inner side a
-/// write replaced, under `ctx`, from the arena alone (`root_at`): through its template, as the
-/// record its grammar renders where `w` stands (`RecordGrammar::render_entry`),
-/// its sides from `store`.
+/// The node `id` names in the engine's built arena `built`, a record a read
+/// left, a parsed leaf in one, or a built record, written into `w` as a
+/// render writes a node whose own inner side a write replaced, under `ctx`,
+/// from the arena alone (`named_root`): through its template, as the record
+/// its grammar renders where `w` stands (`RecordGrammar::render_entry`), its
+/// sides from `store`. Given the facet `facet` its holder chose, it renders
+/// through its record in that facet (`RenderContext::root_facet`), through
+/// templates (`ThroughTemplates`), since its source bytes hold another.
 ///
 /// # Errors
 ///
-/// `RenderError::Record` for an address naming no record, else what the
-/// record's render refuses.
-pub fn render_arena_at<G: RecordGrammar>(grammar: G, built: &super::ArenaChunks, at: Address, store: &TriviaStore<G::Trivia>, ctx: &RenderContext<'_>, w: &mut dyn RenderSink) -> RenderResult {
-    G::render_entry(grammar, root_at::<G>(built, at, ChangedEdges::default())?, Some(built), built, store, ctx, w)
+/// `RenderError::Record` for a name naming no node, else what the node's
+/// render refuses.
+pub(crate) fn render_named_at<G: RecordGrammar>(grammar: G, built: &super::ArenaChunks, id: crate::types::NodeId, facet: Option<&str>, store: &TriviaStore<G::Trivia>, ctx: &RenderContext<'_>, w: &mut dyn RenderSink) -> RenderResult {
+    let root = named_root::<G>(built, id)?;
+    let Some(facet) = facet else { return G::render_entry(grammar, root, Some(built), built, store, ctx, w) };
+    let through = crate::render::ThroughTemplates(ctx.sources);
+    G::render_entry(grammar, root, Some(built), built, store, &RenderContext { sources: &through, root_facet: Some(facet), ..*ctx }, w)
+}
+
+/// A node of an arena as the root of a render of its own, and what reads
+/// it: the arena, the store of its written sides, and the arena's kind
+/// bits.
+#[derive(Clone, Copy)]
+pub struct RecordRoot<'a> {
+    pub(crate) root: CellAt,
+    pub(crate) arena: &'a dyn ArenaRead,
+    pub(crate) store: &'a dyn std::any::Any,
+    pub(crate) bits: u32,
+}
+
+/// The node `id` names in `built` as a render root: a record (`root_at`),
+/// or a parsed leaf, the cell at its site of the record a read left that
+/// holds it.
+///
+/// # Errors
+///
+/// `RenderError::Record` for a name naming no node.
+pub(crate) fn named_root<G: RecordGrammar>(built: &super::ArenaChunks, id: crate::types::NodeId) -> Result<CellAt, RenderError> {
+    let holder = Address(id.address());
+    let Some([word, item]) = id.site() else { return root_at::<G>(built, holder, ChangedEdges::default()) };
+    let cell = super::site::parsed_cell(built, holder, G::shape, G::KIND_BITS, super::site::CellSite { word, item })
+        .map_err(RenderError::Record)?
+        .ok_or(RenderError::Record(ArenaError::Malformed { what: "named leaf item", word: item }))?;
+    Ok(CellAt { cell, node: Some(crate::types::NodeId::record(holder.0)), site: None })
 }
 
 /// The record at `at` of the engine's built arena `built` as a render root

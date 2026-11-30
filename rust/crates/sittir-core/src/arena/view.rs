@@ -325,7 +325,7 @@ impl ParsedRow {
     /// The node, between the seams `edges`.
     #[must_use]
     pub fn at(self, edges: Option<CoordinateEdges>) -> NodeIdOrCoordinate<'static> {
-        NodeIdOrCoordinate::NodeId { id: self.id, edges, changed: self.changed }
+        NodeIdOrCoordinate::NodeId { id: self.id, edges, changed: self.changed, facet: None }
     }
 }
 

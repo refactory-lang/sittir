@@ -318,6 +318,10 @@ A slot's setter: `ValueSetter`, and for a list slot also `ListItems`.
 
 `$with` for a node: the slot setters of `WithOf`, whose results read a replaced slot through the `.Bound` map. Each emitted `.Bound` and `.Parsed` interface declares it over `this`.
 
+### `packages/types/src/index.ts::LayoutNs`
+
+The namespace family of a layout kind: a member of the grammar's `_layout` supertype or a depth mover (tight, space, tab, newline, blankline, double blankline, indent, dedent, whichever the grammar declares; `layoutTokenKindsOf` is the one classifier). Like a keyword its storage is its id, so `Node` and `Bound` are the id and the builder takes no arguments. Unlike a keyword it has no text of its own, because the bytes a layout kind renders come from the render options (the newline arm, the indent unit): `Loose` is the kind id alone, and a text such as `' '` or `'\n'` is not accepted for a layout kind. It has the member set of `NodeNs` and `KeywordNs`, so `ConfigFor`, `LooseFor` and `WidenValue` index it the same way.
+
 ### `packages/types/src/index.ts::NodeNs`
 
 The single computed namespace of a kind. `Bound`, `Parsed` and `Empty` are the kind's engine-bound surface, its tree-bound surface and its empty form (`never` when the kind cannot be empty). `Loose` and `LooseArgs` admit a node of the kind through `Admit`.

@@ -9766,7 +9766,11 @@ The kind discriminant of each literal member of a kind-enum or mixed-enum slot: 
 
 ### `packages/codegen/src/emitters/shared.ts::kindEnumTextEntries`
 
-The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keyword` when its text is a keyword: a fixed-text leaf whose model type is `keyword`, an enum member whose kind (or literal's catalog kind) is a keyword kind, or a terminal whose literal's catalog kind is one. Fixed-text values resolve through `fixedTextEntryOf`, the same derivation `emptyDefaultOf` uses for a default.
+The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keyword` when its text is a keyword: a fixed-text leaf whose model type is `keyword`, an enum member whose kind (or literal's catalog kind) is a keyword kind, or a terminal whose literal's catalog kind is one. Fixed-text values resolve through `fixedTextEntryOf`, the same derivation `emptyDefaultOf` uses for a default. A row whose kind is a layout kind (`layoutTokenKindsOf`) is flagged `layout`: the member list keeps it, because the slot still stores that kind's id.
+
+### `packages/codegen/src/emitters/shared.ts::kindEnumSpelledEntries`
+
+`kindEnumTextEntries` without the layout rows: the rows that carry a text a caller may spell. The loose text table and the keyword table read it, so no layout text survives in a slot's own enum; a refine form's pinned literal reads the complete rows, because it selects a stored kind rather than a caller's spelling; the slot's empty default still names the layout kind's id.
 
 ### `packages/codegen/src/emitters/shared.ts::fixedTextEntryOf`
 
@@ -14517,7 +14521,7 @@ The record module's import of the constants both builder modules use: the leaf a
 
 ### `packages/codegen/src/emitters/built-from-text.ts::builtFromText`
 
-The kinds a builder can make from text, each with the form its text takes. This is the one place the fact is decided; the coercer's `_leafRegistry`, its `_AFFIXED_KINDS` and `_SLOTLESS_TEXT_KINDS`, the wraps' `wrapLeaf` rows and the grammar's `jsonFacts.leaves` all read it.
+The kinds a builder can make from text, each with the form its text takes. This is the one place the fact is decided; the coercer's `_leafRegistry`, its `_AFFIXED_KINDS` and `_SLOTLESS_TEXT_KINDS`, the wraps' `wrapLeaf` rows and the grammar's `jsonFacts.leaves` all read it. A layout kind (`layoutTokenKindsOf`) is not built from text: its bytes come from the render options, so it is left out and the loose text table never matches a layout text.
 
 - `fixed`: a visible keyword or punctuation leaf (`isBuilderTextLeaf`), whose one spelling is its text; a slot holds it as a kind id.
 - `affixed`: a token whose text differs from its content by a required fixed member (`isAffixedLeaf`); its text input is the content.
@@ -14619,7 +14623,7 @@ A slot of a kind's native node struct: the model slot, the node that owns it (th
 
 ### `packages/codegen/src/emitters/shared.ts::EnumArm`
 
-One arm of an enum: its kind and its name.
+One arm of an enum: its kind and its name. The name is absent for a layout kind, which has no text of its own.
 
 ### `packages/codegen/src/emitters/shared.ts::EnumArms`
 

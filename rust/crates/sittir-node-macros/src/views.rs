@@ -187,7 +187,7 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
                 }
             };
             let read = if facet == Some(name) {
-                quote!(match site.and_then(|site| ctx.prepared().facet(site)) {
+                quote!(match site.map_or_else(|| ctx.prepared().root_facet(), |site| ctx.prepared().facet(site)) {
                     ::core::option::Option::Some(filled) => ::core::option::Option::Some(filled),
                     ::core::option::Option::None => #stored,
                 })

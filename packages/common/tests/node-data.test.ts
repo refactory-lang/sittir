@@ -44,10 +44,15 @@ describe('toNodeData', () => {
 		expect(out._body).toEqual(rebuilt);
 	});
 
-	it('refuses a coordinate that names no tree by its handle, naming its kind and slot, rather than crossing as its span alone', () => {
+	it('refuses a coordinate that names neither a tree by its handle nor a node by its id, naming its kind and slot, rather than crossing as its span alone', () => {
 		const span = { start: 0, end: 1 };
 		expect(() => project({ $type: 3, _content: [{ $treeHandle: null, $span: span, $type: 7 }] } as never)).toThrow(/kind 7 .*slot _content/);
-		expect(() => project({ $type: 3, _code: { $node: 5, $span: span, $type: 8 } } as never)).toThrow(/kind 8 .*slot _code/);
+	});
+
+	it('crosses a coordinate that names its node by its id as that name', () => {
+		const span = { start: 0, end: 1 };
+		const out = project({ $type: 3, _code: { $node: 5, $site: [2, 0], $span: span, $type: 8 } } as never) as unknown as Record<string, unknown>;
+		expect(out._code).toEqual({ $node: 5, $site: [2, 0], $span: span, $type: 8 });
 	});
 
 	it('crosses a child past the read\'s depth inside an edited parent as its coordinate', () => {
