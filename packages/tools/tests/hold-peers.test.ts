@@ -278,7 +278,7 @@ it('does not adopt a live process that only shares a process group with the scop
 	const rows = parseProcessTable(
 		[
 			'   40     1    40   31 Mon Nov  9 09:00:00 2026 claude',
-			'   41    40    41   31 Mon Nov  9 09:00:01 2026 node',
+			'   41    40    41   31 Mon Nov  9 09:00:01 2026 claude',
 			'   42    40    41    4 Mon Nov  9 09:00:02 2026 node',
 			'   43    41    41    4 Mon Nov  9 09:00:03 2026 node'
 		].join('\n')
@@ -299,6 +299,20 @@ it('adopts the children of an orphan it adopts, and still not a live sibling', (
 	);
 	const none = { held: [], kept: [], bystanders: [] };
 	expect(pids(claim(rows, undefined, 41, none, undefined, new Set([42, 44, 45])).taken)).toEqual([44, 45]);
+});
+
+it('adopts no session root and no live worker of a session the hold does not name', () => {
+	const rows = parseProcessTable(
+		[
+			'   50     1    50   31 Mon Nov  9 09:00:00 2026 claude',
+			'   51    50    50    4 Mon Nov  9 09:00:01 2026 node',
+			'   60     1    60   31 Mon Nov  9 09:00:00 2026 fake-session',
+			'   61    60    60    4 Mon Nov  9 09:00:01 2026 node'
+		].join('\n')
+	);
+	const none = { held: [], kept: [], bystanders: [] };
+	expect(pids(claim(rows, undefined, undefined, none, 'fake-session', new Set([50, 51, 60, 61])).taken)).toEqual([61]);
+	expect(pids(claim(rows, 60, undefined, none, 'fake-session', new Set([61])).taken)).toEqual([]);
 });
 
 it('gives back, of what a hold took, only what no other hold still holds', () => {
