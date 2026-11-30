@@ -1025,6 +1025,11 @@ function applyNodeChoiceFieldWrap(ruleName: string, rule: Rule, mergedRules: Rec
 			}
 		}
 
+		const optional = optionalContentOf(r);
+		if (optional !== undefined) {
+			const visited = visit(optional, suppressed, scope);
+			return visited === optional ? r : withOptionalContent(r, visited);
+		}
 		const bag = r as unknown as { members?: readonly Rule[]; content?: Rule };
 		if (Array.isArray(bag.members)) {
 			const isChoice = isChoiceType((r as { type: string }).type);

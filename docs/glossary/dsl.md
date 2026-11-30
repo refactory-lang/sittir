@@ -5214,7 +5214,10 @@ field labels instead of taking the minted `element` field.
 // `suppressed` is true exactly when case 2 must not fire at `r`'s own
 // top position because an established convention already owns it:
 // either `r` is a direct member of a CHOICE (an alternative in a
-// dispatch decision — see the function doc comment), or `r` is the
+// dispatch decision — see the function doc comment; an optional is
+// no dispatch, so its content keeps the suppression it inherits in
+// either form, `OPTIONAL` or a choice with a blank arm, read through
+// `optionalContentOf`), or `r` is the
 // DIRECT content of a REPEAT (case 1's own territory — a bare
 // supertype symbol there is the standard `field(name, repeat($.super))`
 // shape, e.g. `program`'s `field('statements', repeat($.statement))`;
