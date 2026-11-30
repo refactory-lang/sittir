@@ -1482,7 +1482,7 @@ Only a HIDDEN group lift (`isHiddenKind`) is looked through. A visible lift is a
 
 ### `packages/codegen/src/dsl/transform/transform.ts::resolveFieldPlaceholder`
 
-A one-arg `field(name)` patch at its site. A site that is a `BLANK` holds no content to field, so it is an `ApplyPathSkip`: an index naming the blank arm of an optional is `edit-site-missing`, and a wildcard leaves the blank as it is and fields the other arms. A variant on a blank arm is not this patch and stays allowed. Content that is a keyword string (or an optional one) is indirected through a hidden keyword rule so the field survives tree-sitter's normalizer (`primitives/field.ts::maybeKeywordSymbol`), except inside a token (`transform-path.ts::insideLexicalToken`): there the field names an interior part of the lexeme, which the parser ignores, and the string stays, since a token cannot reference a symbol.
+A one-arg `field(name)` patch at its site. A `BLANK` site never reaches it (`refuseBlankSite`). Content that is a keyword string (or an optional one) is indirected through a hidden keyword rule so the field survives tree-sitter's normalizer (`primitives/field.ts::maybeKeywordSymbol`), except inside a token (`transform-path.ts::insideLexicalToken`): there the field names an interior part of the lexeme, which the parser ignores, and the string stays, since a token cannot reference a symbol.
 
 #### body
 
@@ -1797,6 +1797,10 @@ A copy of a rule with every `variantOf` annotation naming `owner` removed. A lif
 ### `packages/codegen/src/dsl/transform/transform.ts::transformBeside`
 
 `transform`, told which paths inline `variant()` labels already name. `withDirectVariants` strips those labels and applies them after the edit sets, so without their paths a hoist would take a labelled arm for one with no variant of its own (`entriesInUnnamedArms`).
+
+### `packages/codegen/src/dsl/transform/transform.ts::refuseBlankSite`
+
+Refuses every patch on a `BLANK` site except one that puts something in its place: a replacement value (`literal`, or a full `field(name, content)`) or a `rule()` placeholder. A blank holds nothing for a field, a variant, an alias, a refine or a regex to read, and the canonical rules fold a blank arm away with its annotations (`compiler/canonical-rules.ts::canonicalChoiceRule`), so such a patch would name nothing. The refusal is an `ApplyPathSkip` naming the patch's form (`patchFormOf`): an index naming the blank arm of an optional is `edit-site-missing`, and a wildcard leaves the blank as it is and applies to the other arms. A refine never reaches a blank arm: it applies only at the rule itself, and any other path is `edit-entry-invalid`.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 

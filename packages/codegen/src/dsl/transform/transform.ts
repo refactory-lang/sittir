@@ -226,6 +226,13 @@ function patchSitesOf(entries: ReadonlyArray<readonly [string, PatchValue]>): Pa
 	return ownerKind === null ? [] : entries.flatMap(([path, value]) => (isRefinePlaceholder(value) ? [] : [{ ownerKind, path, ...patchFormOf(value) }]));
 }
 
+function refuseBlankSite(patch: PatchValue, member: RuntimeRule): void {
+	if (member.type !== 'BLANK') return;
+	const { form, name } = patchFormOf(patch);
+	if (form === 'literal' || form === 'rule' || (isFieldLike(patch) && !isFieldPlaceholder(patch))) return;
+	throw new ApplyPathSkip(`transform: ${form}(${name === undefined ? '' : `'${name}'`}) names a BLANK, which holds nothing for it to read; only a replacement or rule() goes in its place`);
+}
+
 function patchFormOf(value: PatchValue): Pick<PatchSite, 'form' | 'name'> {
 	if (isRulePlaceholder(value)) return { form: 'rule', name: value.name };
 	if (isFieldPlaceholder(value)) return { form: 'field', name: value.name };
@@ -235,6 +242,7 @@ function patchFormOf(value: PatchValue): Pick<PatchSite, 'form' | 'name'> {
 	if (isGroupPlaceholder(value)) return { form: 'group' };
 	if (isFlattenPlaceholder(value)) return { form: 'flatten' };
 	if (isRegexPlaceholder(value)) return { form: 'regex' };
+	if (isRefinePlaceholder(value)) return { form: 'refine' };
 	if (isNarrowPlaceholder(value)) return { form: 'narrow' };
 	if (isLeadPlaceholder(value)) return { form: 'lead' };
 	if (isRenamePlaceholder(value)) return { form: 'rename', name: value.to };
@@ -1145,6 +1153,7 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 		return originalMember;
 	}
 	if (typeof patch === 'function') return resolvePatch(patch(replacingDollar(key), originalMember), originalMember, key, enclosing);
+	refuseBlankSite(patch, originalMember);
 	if (isRefinePlaceholder(patch)) return refine(originalMember, patch.forms, patch.default === undefined ? undefined : { default: patch.default });
 	if (isRulePlaceholder(patch)) {
 		return resolveRulePlaceholder(patch, key);
@@ -1337,7 +1346,6 @@ function resolveFieldPlaceholder(
 	originalMember: RuntimeRule,
 	enclosing?: readonly RuntimeRule[]
 ): RuntimeRule {
-	if (originalMember.type === 'BLANK') throw new ApplyPathSkip(`transform: field('${patch.name}') names a BLANK, which holds no content to field`);
 	let content: unknown = originalMember;
 	let carried: RuleAnnotations | undefined;
 	if (isFieldLike(content)) {

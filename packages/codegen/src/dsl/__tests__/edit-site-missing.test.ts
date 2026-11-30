@@ -6,6 +6,11 @@ import { withWireContext } from '../wire/wire.ts';
 import { structuralBuilder } from '../builders.ts';
 import { field } from '../primitives/field.ts';
 import { variant } from '../primitives/variant.ts';
+import { group } from '../primitives/group.ts';
+import { flatten } from '../primitives/flatten.ts';
+import { alias } from '../primitives/alias.ts';
+import { refine } from '../primitives/refine.ts';
+import { regex } from '../primitives/regex.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 const BASE = "cls: ($) => seq('{', repeat($.meth), '}'), meth: ($) => seq(field('name', $.prop), '(', ')'), prop: () => /[a-z]+/, wrap: ($) => $.prop, wrap2: ($) => choice('a', 'b'), kw: ($) => choice('a', 'b')";
@@ -68,7 +73,7 @@ describe('arm.default whose parent path is missing, outside the evaluator', () =
 	});
 });
 
-describe('a field on the blank arm of an optional is edit-site-missing, and a wildcard leaves the blank', () => {
+describe('a field or an annotation on the blank arm of an optional is edit-site-missing, and a wildcard leaves the blank', () => {
 	const OPTIONAL = "opt: ($) => optional($.prop), prop: () => /[a-z]+/";
 	const runOptional = (bindings: string) => evaluateTempGrammar({ extras: '', rules: OPTIONAL }, '', { bindings });
 
@@ -84,9 +89,9 @@ describe('a field on the blank arm of an optional is edit-site-missing, and a wi
 		expect(raw.rules.opt).toEqual(expect.objectContaining({ type: 'OPTIONAL', content: expect.objectContaining({ type: 'FIELD', name: 'payload', content: expect.objectContaining({ type: 'SYMBOL', name: 'prop' }) }) }));
 	}, 60_000);
 
-	it('keeps a variant on the blank arm in a layer', async () => {
-		const raw = await runOptional("edits: { opt: { '0': variant('present'), '-1': variant('absent') } }");
-		expect(raw.layerDiagnostics ?? []).toEqual([]);
+	it('reports a variant naming the blank in a layer, and keeps the variant on the content', async () => {
+		const raw = await runOptional("edits: { opt: [{ '0': variant('present') }, { '-1': variant('absent') }] }");
+		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-site-missing', details: expect.objectContaining({ path: '-1' }), message: expect.stringMatching(/variant\('absent'\) names a BLANK/) })]);
 		expect(raw.rules.opt).toEqual(expect.objectContaining({ type: 'OPTIONAL', content: expect.objectContaining({ annotations: expect.objectContaining({ variant: 'present' }) }) }));
 	}, 60_000);
 
@@ -107,15 +112,35 @@ describe('a field on the blank arm of an optional is edit-site-missing, and a wi
 			]);
 		});
 
+		it('refuses a refine at the blank arm as an entry that applies only at the rule itself', () => {
+			const { ctx } = inLayer({ '-1': refine({ bare: { '.': 'x' } }) });
+			expect((ctx.layer as unknown as { diagnostics: unknown[] }).diagnostics).toEqual([expect.objectContaining({ code: 'edit-entry-invalid', details: expect.objectContaining({ path: '-1' }) })]);
+		});
+
+		it('puts a replacement value in the blank', () => {
+			const { result, ctx } = inLayer({ '-1': { type: 'STRING', value: ';' } });
+			expect((ctx.layer as unknown as { diagnostics: unknown[] }).diagnostics).toEqual([]);
+			expect(result).toEqual(expect.objectContaining({ members: [expect.objectContaining({ type: 'SYMBOL', name: 'a' }), { type: 'STRING', value: ';' }] }));
+		});
+
 		it('fields the content under a wildcard and leaves the blank unchanged', () => {
 			const { result, ctx } = inLayer({ _: field('payload') });
 			expect((ctx.layer as unknown as { diagnostics: unknown[] }).diagnostics).toEqual([]);
 			expect(result).toEqual(expect.objectContaining({ members: [expect.objectContaining({ type: 'FIELD', name: 'payload' }), { type: 'BLANK' }] }));
 		});
 
-		it('keeps a variant on the blank arm', () => {
-			const { ctx } = inLayer({ '0': variant('present'), '-1': variant('absent') });
-			expect((ctx.layer as unknown as { diagnostics: unknown[] }).diagnostics).toEqual([]);
+		it.each([
+			['variant', variant('absent'), /variant\('absent'\) names a BLANK/],
+			['arm.default', arm.default, /default\(\) names a BLANK/],
+			['group', group(), /group\(\) names a BLANK/],
+			['flatten', flatten(), /flatten\(\) names a BLANK/],
+			['alias', alias('absent'), /alias\('absent'\) names a BLANK/],
+			['regex', regex(/x/), /regex\(\) names a BLANK/]
+		])('reports %s naming the blank', (_, patch, message) => {
+			const { ctx } = inLayer({ '-1': patch });
+			expect((ctx.layer as unknown as { diagnostics: unknown[] }).diagnostics).toEqual([
+				expect.objectContaining({ code: 'edit-site-missing', details: expect.objectContaining({ path: '-1' }), message: expect.stringMatching(message) })
+			]);
 		});
 	});
 });
