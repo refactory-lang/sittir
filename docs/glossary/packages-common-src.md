@@ -1211,7 +1211,7 @@ Notes one more hold of the built entry at `address`, whose count byte has satura
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaRelease`
 
-Queues one release of the built entry at `address` in form `held`, without crossing to native. `held` carries the format's `dropped` tag when the arena already dropped the entry's count to zero in its count view: native then releases what the entry holds without dropping its count again. Any other entry gives back one count natively. The queued releases cross in one addon call, a `Float64Array` of address and form pairs, after the holds `holdSaturated` gathered. They cross before the next engine function runs, at the end of the microtask, or when `crossReleases` asks, whichever comes first. A refusal the native release meets is thrown by the engine function that crossed it; one met at the end of the microtask is kept and thrown by the next engine function. Disposing the engine crosses the releases still waiting before it disposes, and throws a refusal that crossing met or that one at the end of the microtask kept; holds told by `holdSaturated` with no release behind them go with the engine. Present only when the addon carries `arenaRelease`.
+Queues one release of the built entry at `address` in form `held`, without crossing to native. `held` carries the format's `dropped` tag when the arena already dropped the entry's count to zero in its count view: native then releases what the entry holds without dropping its count again. Any other entry gives back one count natively. The queued releases cross in one addon call, a `Float64Array` of address and form pairs, after the holds `holdSaturated` gathered. They cross before the next engine function runs, at the end of the microtask, or when `crossReleases` asks, whichever comes first. The addon call answers the chunks native freed since JavaScript was last told, a read's or a builder's, and the crossing hands them to the function `onFreed` named, so the arena forgets each one whatever freed it; a refused batch answers none and leaves them to the next crossing or the next built chunk. A refusal the native release meets is thrown by the engine function that crossed it; one met at the end of the microtask is kept and thrown by the next engine function. Disposing the engine crosses the releases still waiting before it disposes, and throws a refusal that crossing met or that one at the end of the microtask kept; holds told by `holdSaturated` with no release behind them go with the engine. Present only when the addon carries `arenaRelease`.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::crossReleases`
 
@@ -1220,6 +1220,10 @@ Crosses the holds and releases waiting in JavaScript to native now, as the next 
 ### `packages/common/src/engine.ts::NativeEngineLike::readUnitSpan`
 
 Bound as `ArenaRecords.unitSpan`. A unit a parse kept as its kind alone has no row, so its cell names no bytes. Native parses the source again for the call, finds the unit's holder, and answers the bytes the child at the unit's site spans (`unit_span`, the one place that span is computed). `Arena.writeSide` asks for it only when it writes a side of a unit, to place the side's range in the parsed node's list of replaced ranges.
+
+### `packages/common/src/engine.ts::NativeEngineLike::onFreed`
+
+Names the function each crossing of releases hands the chunks it freed to. The built arena names its sweep through `ArenaRecords.onFreed` when it is made, one per engine. A crossing that frees nothing calls nothing, and a release that waits calls nothing until it crosses, so a read pays nothing for it. Present only when the addon carries `arenaRelease`.
 
 ### `packages/common/src/built-arena.ts::Arena::node`
 
@@ -1382,6 +1386,10 @@ The `SourceText` of the source entry `source`, the one a parse recorded or a new
 ### `packages/common/src/built-arena.ts::Arena::spanText`
 
 The text `span` covers in `source`, a slice of its one string through its table. Refuses when the source is dead or the holder's kept words view is detached, and when the span is not within the source. Its first call on a source makes the source's string and table; every later one only slices.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::onFreed`
+
+Names the arena's sweep as the function the engine hands each chunk a crossing of releases freed (`NativeEngineLike.onFreed`). A new built chunk hands its own freed chunks to the same sweep, so the arena forgets a chunk once, whichever call told it. The sweep drops the chunk's count table, its built views and leaf entries, and its sources' texts (each `SourceText` marked dead), and leaves a read chunk's slot holding an empty view of its kind, as `Chunks.forget` does for a built one: a record of a freed read still reads as a read's and refuses as released, and no view over the freed memory stays.
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
