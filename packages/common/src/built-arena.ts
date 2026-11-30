@@ -1489,13 +1489,18 @@ export class Arena {
 		return read instanceof Uint8Array ? read : undefined;
 	}
 
+	#sweepIfFreed(chunk: number): void {
+		const held = this.#parsedChunks[chunk];
+		if (held !== undefined && held.length === 0 && held !== RELEASED_WORDS && held !== RELEASED_BYTES) this.#sweep([chunk]);
+	}
+
 	#parsedChunk(chunk: number): WritableWords | Uint8Array | undefined {
 		const held = this.#parsedChunks[chunk];
 		if (held !== undefined && held.length !== 0) return held;
 		if (chunk === 0 || this.#words.has(chunk) || this.#bytes.has(chunk)) return undefined;
 		const read = this.#read(chunk);
 		if (read === undefined) return held;
-		if (held !== undefined) this.#sweep([chunk]);
+		this.#sweepIfFreed(chunk);
 		this.#words.vacate(chunk);
 		this.#bytes.vacate(chunk);
 		if ('bytes' in read) return (this.#parsedChunks[chunk] = read.bytes);
@@ -1709,7 +1714,9 @@ export class Arena {
 		const { root, errors, source: entry } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
 		this.#roots.set(root, entry);
-		(this.#sourceTexts[chunkOf(entry, this.format)] ??= new Map()).set(entry, { at: entry, raw: source, text: undefined, table: undefined, length: 0, live: true });
+		const sources = chunkOf(entry, this.format);
+		this.#sweepIfFreed(sources);
+		(this.#sourceTexts[sources] ??= new Map()).set(entry, { at: entry, raw: source, text: undefined, table: undefined, length: 0, live: true });
 		if (this.#commits.length > 0) this.#recordMinted(root, this.#chunk(root, 1));
 		const regions = Object.freeze(errors);
 		if (regions.length > 0) this.#errors.set(entry, regions);
