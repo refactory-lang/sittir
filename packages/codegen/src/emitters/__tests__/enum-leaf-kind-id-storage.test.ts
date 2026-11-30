@@ -212,4 +212,8 @@ describe('an enum member that is a layout kind spells no text', () => {
 		]);
 		expect(kindEnumSpelledEntries(slot, nodeMap, entries).map((entry) => entry.text)).toEqual(['bool']);
 	});
+
+	it('agrees with the slot input hint on which texts are spelled', () => {
+		expect(enumArmsOf(slot, nodeMap).texts).toEqual(kindEnumSpelledEntries(slot, nodeMap, entries).map((entry) => entry.text));
+	});
 });
