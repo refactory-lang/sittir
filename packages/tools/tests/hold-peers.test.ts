@@ -318,6 +318,32 @@ it.runIf(darwin)('keeps what two holds took held until the last of them releases
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([false, true]);
 });
 
+it.runIf(darwin)('keeps what two holds of one process took held until the last of them releases', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root, work } = await fakeSession(dir);
+	const first = await holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 200 });
+	const second = await holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 200 });
+	first.release();
+	expect(work.map(throttled)).toEqual([true, true]);
+	second.release();
+	expect(work.map(throttled)).toEqual([false, false]);
+});
+
+it.runIf(darwin)('releases again after a release could not take the lock', async () => {
+	const dir = scratch();
+	const state = join(dir, 'hold.json');
+	const { root, work } = await fakeSession(dir);
+	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state, intervalMs: 60_000, lockWaitMs: 200 });
+	const O_EXLOCK = 0x20;
+	const lock = openSync(`${state}.lock`, constants.O_RDWR | constants.O_CREAT | constants.O_NONBLOCK | O_EXLOCK);
+	expect(() => hold.release()).toThrow(`${state}.lock`);
+	closeSync(lock);
+	expect(work.map(throttled)).toEqual([true, true]);
+	expect(hold.release().restored).toBe(work.length);
+	expect(work.map(throttled)).toEqual([false, false]);
+});
+
 it.runIf(darwin)('keeps what a killed hold took held while another hold still holds it', async () => {
 	const dir = scratch();
 	const state = join(dir, 'hold.json');
