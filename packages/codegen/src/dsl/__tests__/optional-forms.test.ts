@@ -132,6 +132,18 @@ describe('shared optionals factor to a fixed point in the three forms', () => {
 		expect(strip(flat.rules)).toEqual(strip(wrapped.rules));
 	}, 60_000);
 
+	it('factors deeply nested blank-bearing choices in time linear in their depth', () => {
+		let nested: Node = sym('a');
+		for (let depth = 0; depth < 30; depth++) nested = choice(sym('a'), nested, blank);
+		const once = factorSharedOptional(seq(str('('), nested, str(')')) as never);
+		expect(factorSharedOptional(once)).toBe(once);
+	}, 5_000);
+
+	it('reads an empty seq() arm as the blank, as the base builder did, so the token stays one token', async () => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: "root: ($) => repeat($.text), text: () => token(seq('[', choice(optional('x'), optional(seq('y', 'z')), seq()), ']'))" }, '', {});
+		expect(Object.keys(raw.rules).filter((name) => name.startsWith('text'))).toEqual(['text']);
+	}, 60_000);
+
 	it('leaves a doubled optional around a symbol as written, so the layer is its own fixed point', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: "root: ($) => seq('(', optional(optional($.id)), ')'), id: () => /[a-z]+/" }, '', {});
 		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);

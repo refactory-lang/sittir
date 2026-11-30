@@ -1,5 +1,5 @@
 import { isChoiceType, isRepeatType, isSeqType, isTokenWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
-import { isBlank, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
+import { isBlank, isEmptyChoice, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
 
 export type TokenChoiceClass = 'presence' | 'spelling' | 'forms';
 
@@ -115,19 +115,22 @@ export function factorSharedOptional(rule: RuntimeRule): RuntimeRule {
 		const content = factorSharedOptional(typed.content);
 		if (content !== typed.content) out = rebuilt(rule, { content });
 	}
-	if (!isChoiceType(typeOf(out))) return out;
-	const members = membersOf(out);
-	const arms = members.filter((member) => typeOf(member) !== 'BLANK');
+	return factorChoiceRoot(out);
+}
+
+function factorChoiceRoot(rule: RuntimeRule): RuntimeRule {
+	if (!isChoiceType(typeOf(rule))) return rule;
+	const members = membersOf(rule);
+	const arms = members.filter((member) => !isBlank(member) || isEmptyChoice(member));
 	if (arms.length < members.length) {
-		if (arms.length < 2) return out;
+		if (arms.length < 2) return rule;
 		const content = { type: 'CHOICE', members: arms } as unknown as RuntimeRule;
-		const factored = factorSharedOptional(content);
-		return factored === content ? out : rebuilt(out, { members: [factored, BLANK] });
+		const factored = factorChoiceRoot(content);
+		return factored === content ? rule : rebuilt(rule, { members: [factored, BLANK] });
 	}
 	const contents = members.map((member) => optionalContentOf(member));
-	if (members.length < 2 || contents.some((content) => content === undefined)) return out;
-	const shared = factorSharedOptional({ type: 'CHOICE', members: contents } as unknown as RuntimeRule);
-	return rebuilt(out, { members: [shared, BLANK] });
+	if (members.length < 2 || contents.some((content) => content === undefined)) return rule;
+	return rebuilt(rule, { members: [factorChoiceRoot({ type: 'CHOICE', members: contents } as unknown as RuntimeRule), BLANK] });
 }
 
 export const canonicalRuleText = (rule: RuntimeRule): string =>
