@@ -118,6 +118,12 @@ const REFERENCE_OPERAND_WITNESSES = [
 	{ text: 'fn f(x: &i32) { match x { &..=2 => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION }
 ] as const;
 
+const BREAK_OPERAND_MISREAD = [
+	{ text: 'fn f() { loop { break -1; } }\n', form: ['-', { symbol: 'integer_literal' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { loop { break |x| x; } }\n', form: [{ symbol: 'closure_parameters' }, { symbol: 'identifier' }], kind: 'closure_expression', read: 'binary_expression' },
+	{ text: 'fn f() { loop { break (1); } }\n', form: ['(', { symbol: 'integer_literal' }, ')'], kind: 'parenthesized_expression', read: 'call_expression' }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'rust',
@@ -785,6 +791,8 @@ export default grammar(enrich(base), wire({
 				'while'
 			)
 		),
+
+		break_expression: reauthored('misreads-valid-syntax', BREAK_OPERAND_MISREAD, ($) => prec.right(seq('break', optional(field('label', $.label)), optional($._expression)))),
 
 		_range_expression_unbounded: vocabulary(($) => '..'),
 

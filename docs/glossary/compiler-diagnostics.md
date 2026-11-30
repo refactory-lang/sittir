@@ -669,8 +669,14 @@ The `whitespace-mint-collision` message for each collision site: a `visibleExter
 The judgement of one cause of a `reauthored` entry (`diagnoseRuleCauses` judges each on its own): the cause must be a `PROVOKING_CODES` key (grammar files are unchecked, so an unknown cause reaches here and is `rule-cause-mismatch` naming the valid causes), the name must be an upstream rule, some
 `PROVOKING_CODES` code must fire on it upstream, and one of those codes must
 belong to the declared cause. A witnessed cause is judged by its witnesses
-instead: `judgeOtherKindWitnesses`, `judgeRejectedWitnesses` or
-`judgeNarrowingWitnesses`.
+instead: `judgeOtherKindWitnesses`, `judgeValidSyntaxWitnesses` or
+`judgeNarrowingWitnesses`. `judgeValidSyntaxWitnesses` judges the two causes
+about valid syntax: a `'rejects-valid-syntax'` witness's form must be one the
+upstream rule does not derive, and a `'misreads-valid-syntax'` witness must name
+`read`, a rule upstream declares other than `kind`. A misread's form may be one
+upstream derives, as it is when precedence alone picks the other tree, so the
+gate does not judge it; the witness test checks the text against both parsers
+(upstream reads `read` and not `kind`, the grammar's own parser reads `kind`).
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::NARROWING_JUSTIFICATIONS`
 

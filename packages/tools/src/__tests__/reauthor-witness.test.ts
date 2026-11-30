@@ -71,6 +71,21 @@ async function upstreamParse(grammar: string, text: string, symbols: readonly st
 	return { kinds, hasError: tree.root.hasError, holds };
 }
 
+async function branchHolds(grammar: string, text: string, kind: string): Promise<boolean> {
+	const language = await loadLanguageForGrammar(grammar);
+	using parser = treeParser(language);
+	using tree = parser.parse(text);
+	const kinds = new Set(nodesOf(tree.root).map((node) => node.type));
+	return kinds.has(kind) || [...subtypesOf(language, kind)].some((sub) => kinds.has(sub));
+}
+
+const MISREAD_HOLDS = { hasError: false, read: true, kind: false, branch: true } as const;
+
+async function misreadFacts(grammar: string, text: string, kind: string, read: string, symbols: readonly string[]) {
+	const { kinds, hasError, holds } = await upstreamParse(grammar, text, symbols);
+	return { hasError, read: kinds.has(read), kind: holds(kind), branch: await branchHolds(grammar, text, kind) };
+}
+
 async function sittirRejection(grammar: string, text: string): Promise<{ hasError: boolean; confined: boolean }> {
 	const sentinels = SENTINELS[grammar];
 	if (sentinels === undefined) throw new Error(`no sentinel statements for ${grammar}: add a valid statement pair to SENTINELS`);
@@ -103,14 +118,18 @@ describe('reauthoring grammar witnesses', () => {
 		expect(cases.map(({ grammar, rule }) => `${grammar}:${rule}`)).toContain('python:tuple');
 	});
 
+	it('fails a misread witness whose text upstream already reads as the witness kind', async () => {
+		expect(await misreadFacts('rust', 'fn f() { return |x| x; }\n', 'closure_expression', 'binary_expression', [])).not.toEqual(MISREAD_HOLDS);
+	});
+
 	it.each(cases)('$grammar $rule: upstream accepts or rejects $text as its cause says ($kind)', async ({ grammar, rule, text, kind, symbols, cause, read }) => {
+		if (cause === 'misreads-valid-syntax') {
+			expect(await misreadFacts(grammar, text, kind, read!, symbols)).toEqual(MISREAD_HOLDS);
+			return;
+		}
 		const { kinds, hasError, holds } = await upstreamParse(grammar, text, symbols);
 		if (cause === 'rejects-valid-syntax') {
 			expect(hasError).toBe(true);
-			return;
-		}
-		if (cause === 'misreads-valid-syntax') {
-			expect({ hasError, read: kinds.has(read!), kind: holds(kind) }).toEqual({ hasError: false, read: true, kind: false });
 			return;
 		}
 		expect(hasError).toBe(false);

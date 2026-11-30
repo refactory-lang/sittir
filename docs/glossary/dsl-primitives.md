@@ -237,6 +237,14 @@ and a test checks the text against upstream's own parser (it must error).
 TypeScript's `export type * from` is the case: upstream allows `type` only
 before an export clause.
 
+`reauthored('misreads-valid-syntax', witnesses, body)` names valid source the
+upstream parser reads as the wrong tree (`MisreadWitness`): `kind` is the rule
+the text must read as, and `read` the other rule upstream reads it as. The form
+may be one upstream derives, when precedence alone picks the other tree: rust's
+`break -1` reads upstream as `(break) - 1`, where the language reads
+`break (-1)`. Python's `*tuple[int]` in a subscript is the case of a form
+upstream does not derive.
+
 `reauthored('accepts-invalid-syntax', witnesses, body)` is the fifth cause, the
 mirror of the fourth: the upstream parser accepts a form the language's grammar
 productions exclude, and the body drops it (`InvalidSyntaxWitness`). Only
