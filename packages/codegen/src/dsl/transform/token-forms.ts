@@ -116,7 +116,7 @@ export function factorSharedOptional(rule: RuntimeRule): RuntimeRule {
 		if (content !== typed.content) out = rebuilt(rule, { content });
 	}
 	if (!isChoiceType(typeOf(out))) return out;
-	const arms = membersOf(out).filter((member) => !isBlank(member));
+	const arms = membersOf(out).filter((member) => typeOf(member) !== 'BLANK');
 	const contents = arms.map((member) => optionalContentOf(member));
 	if (arms.length < 2 || contents.some((content) => content === undefined)) return out;
 	const shared = factorSharedOptional({ type: 'CHOICE', members: contents } as unknown as RuntimeRule);

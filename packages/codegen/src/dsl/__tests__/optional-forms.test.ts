@@ -116,6 +116,14 @@ describe('shared optionals factor to a fixed point in the three forms', () => {
 		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
 	}, 60_000);
 
+	it.each([
+		['beside a blank', "choice(optional($.a), optional($.b), choice(), blank())"],
+		['as the only other arm', "choice(optional($.a), optional($.b), choice())"]
+	])('keeps an empty choice among optional arms for its diagnostic, %s', async (_, optional) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `root: ($) => seq('(', ${optional}, ')'), a: () => /[a-z]+/, b: () => /[0-9]+/` }, '', {});
+		expect((raw.emptyChoices ?? []).map((site) => site.ownerKind)).toEqual(['root']);
+	}, 60_000);
+
 	it('leaves a doubled optional around a symbol as written, so the layer is its own fixed point', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: "root: ($) => seq('(', optional(optional($.id)), ')'), id: () => /[a-z]+/" }, '', {});
 		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
