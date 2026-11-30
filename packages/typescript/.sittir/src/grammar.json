@@ -20725,16 +20725,6 @@
     ],
     [
       {
-        "type": "SYMBOL",
-        "name": "_kind"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
         "type": "STRING",
         "value": "call"
       },
@@ -20829,16 +20819,6 @@
       {
         "type": "SYMBOL",
         "name": "mapped_type_clause"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "_mapped_type_clause_optional1"
       },
       {
         "type": "SYMBOL",

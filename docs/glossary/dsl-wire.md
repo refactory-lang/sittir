@@ -34,7 +34,8 @@ Register a hidden-rule body against the active wire context. Returns
 active context (caller falls back to the legacy accumulator). Stores the
 body unlabelled (`automatic-variants.ts`'s `withoutLabel`): a minted rule's
 own label, if any, belongs on the reference site that names it, not on the
-body the mint deposits.
+body the mint deposits. It adds the rule being evaluated to the
+deposit's owners (`WireContext::depositOwners`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireDeclareRuleBody`
 
@@ -474,6 +475,8 @@ The callback's `$` is installed and restored the same way (`WireContext.currentD
  * evaluate.ts: every `$._kw_x` lookup produces a fresh symbol object.
  */
 ```
+
+The callback records the names of the list it returns, renamed and with the layer's whole-rule copies enlisted as the layer does it (`enlistWholeCopies`), in `WireContext::inlinedRules`, which `mintRankedLevels` reads. The list it returns is unchanged: the layer enlists those copies itself.
 
 #### body
 
@@ -2305,6 +2308,18 @@ The upstream mints a copied body reaches, in upstream's names, or the first evic
 
 Each enriched upstream rule's name now (`EnrichedUpstream::names`), read-only; outside a layer pass every rule keeps its own name. A `copy.base` source is looked up by its name now (`upstreamBodyNamed`), its body is walked in upstream's names, and the copied body takes the names now (`underCurrentNames`).
 
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::inlinedRules`
+
+The names of the grammar's inline list as final as wire's list evaluation makes it: what `buildWiredInlineFn`'s callback returns, after the authored or inherited list, the removals and the appended synthetic names, renamed through `liftRenames` and with the whole-rule copies the layer enlists after evaluation (`enlistWholeCopies`), in the order the layer applies them, so it names what the layer emits. The layer's `narrow` and `lead` verbs run after it, so a narrowed or lead copy the layer enlists later is not in it, and its mints get no precedences level copies. The callback records it each time it runs; `mintRankedLevels` reads it, since both runtimes call `inline` before `precedences`.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::depositOwners`
+
+The rules each wire deposit was minted from, written through `recordDepositOwner`: `wireRegisterSyntheticRule` adds the rule being evaluated (`currentRuleKind`), and a shared lift an edit diverges adds the holder that keeps the original body, so two deposits of one rule from two owners keep both (`withOwner`). `mintOwnerEdges` reads it so a deposit is ranked by its owner's precedences levels.
+
+### `packages/codegen/src/dsl/wire/wire.ts::recordDepositOwner`
+
+Adds `owner` to a wire deposit's owners (`WireContext::depositOwners`) unless the deposit is the owner itself: the one writer for every rule wire mints outside enrich.
+
 ### `packages/codegen/src/dsl/wire/wire.ts::upstreamBodyNamed`
 
 The upstream body of the rule that bears a name now (`WireContext::upstreamNames`), in upstream's names, or undefined when no upstream rule bears it. The renames keep names now distinct, so at most one rule bears a name.
@@ -2323,11 +2338,12 @@ The evaluated `precedences` groups with each entry read through `precedenceEntry
 
 ### `packages/codegen/src/dsl/wire/wire.ts::mintRankedLevels`
 
-Wraps wire's `precedences` list callback so a minted rule is ranked as its owner was.
+Wraps wire's `precedences` list callback so a minted rule that reduces is ranked as its owner was.
 
-A level ranks a rule by naming it as a `SYMBOL` (`rankedRuleOf`). When a mint moves some of that rule's productions into new rules, the entry no longer reaches them. typescript ranks `update_expression` by name, so after the mint `void a++` read as `(void a)++`.
+A level ranks a rule by naming it as a `SYMBOL` (`rankedRuleOf`). When a mint moves some of that rule's productions into a new rule, the entry no longer reaches them. typescript ranks `update_expression` by name, so after the mint `void a++` read as `(void a)++`.
 
-For each level, the wrapper therefore emits every combination of {owner} ∪ its mints (`mintsOf`) across the level's ranked entries:
+For each level, the wrapper emits every combination of {owner} ∪ its mints across the level's ranked entries:
+- an owner's mints are `mintsOf` it over `mintOwnerEdges`, an inlined owner's mints counted as its callers' (`splicedMintOwnerEdges`), as far as each body still reaches them (`reachedMintOwnerEdges`), kept only when they reduce: the rule is live (its body is not blank) and the grammar's final inline list does not name it (`WireContext::inlinedRules`), whether wire appended it, the layer authored it or the base inherited it. An inlined mint reduces as part of its holder, so a level naming it would be inert;
 - it keeps only combinations whose rule names are distinct, and drops a level already emitted;
 - the original level comes first, so a level with no minted owner stays as it was;
 - a level with mints adds ∏(1+mᵢ)−1 copies.
@@ -2336,15 +2352,44 @@ One copy per combination, rather than the mints written into the original level,
 - a level is an ordered list, so writing the mints into it would rank an owner against its own mints, which upstream never did;
 - copies per mint alone would leave two mints of different owners in the same level unranked against each other.
 
-The mints come from `mintedProductionRules`, under their lift-renamed names. The wrapper runs inside the `precedences` callback both runtimes call after the rules, so the parser and the IR get the same levels. That is never a compile-time post-pass. The renaming callback then applies the remaining renames.
+A level that names a mint with no live body is dropped: a base layer copied it for a lift the top layer has since renamed to a variant and blanked, and the live mint gets its own copy.
 
-### `packages/codegen/src/dsl/wire/wire.ts::mintedProductionRules`
+Three shapes stop codegen with a blocking diagnostic. Each leaves the level as it was:
+- `precedence-mint-shared-by-owners`: one reducing mint holds productions of two owners that the precedences rank differently. An owner's rank is every (level, position) that names it or, in turn, one of its owners, so two owners at different positions of one level rank differently too, and so do owners in different levels that order them alike: the key compares where the owners stand, not the order tree-sitter would derive from it. One reduction cannot be ranked as both, so the mint gets no copies.
+- `precedence-level-mixed-mint`: the level ranks an owner by name and also holds a named level that the owner or one of its mints carries in a `prec` wrapper (`precedenceNamesIn`), its own or one in a rule of its inline closure. The owner's productions then match both entries, so upstream ties them; copies would rank them strictly.
+- `precedence-level-copies-over-budget`: the level would need more than `MAX_LEVEL_COPIES` copies.
 
-The rules that hold productions moved out of another rule, which `mintRankedLevels` ranks in their owner's place. It takes enrich's minted subsequences and field enums, by their rule origins (`MINTED_PRODUCTION_ORIGINS`: `hidden-subsequence`, `visible-subsequence`, `field-enum`). It also takes wire's deposits that are not keyword mints, `copy()` bodies or inlined rules. A keyword mint and a copy are rules of their own rather than moved productions, and an inlined rule reduces as part of its holder.
+Without a layer (a historical stage `evaluate` rebuilds through `wireWithoutConfig`) the wrapper records nothing and leaves each such level as a refusal would; the final layer is the one that reports.
+
+The wrapper runs inside the `precedences` callback both runtimes call after the rules and after `inline`, so the parser and the IR get the same levels from the same inline list. That is never a compile-time post-pass. The renaming callback then applies the remaining renames.
+
+### `packages/codegen/src/dsl/wire/wire.ts::mintOwnerEdges`
+
+Each owner's mints, from the provenance recorded when each was minted: enrich's subsequence and field-enum mints by the `owners` of their rule origins (`mintOwnersOf`), and wire's deposits by `WireContext::depositOwners`. A whole-rule copy (`WireContext::copies`, part `.`) is the same rule under another name, so it holds its source's mints too. A rule that only references another owner's mint is not one of its owners, so it confers none of its levels on the mint. Owner and mint are both named as the layer shows them (a lift by its final name, through `liftRenames`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::InlineClosure`
+
+A rule's inline closure, as `inlineClosures` builds it.
+
+### `packages/codegen/src/dsl/wire/wire.ts::inlineClosures`
+
+Builds the inline closure of a rule, memoized: the rule itself and the rules in the final inline list (`WireContext::inlinedRules`) its evaluated body reaches, in turn. Tree-sitter splices an inlined rule's productions into its caller, so the closure is everything whose productions are the rule's own. Owner reach, the owner set and the named-precedence check all read it, so they cannot disagree about what an inlined rule contributes.
+
+### `packages/codegen/src/dsl/wire/wire.ts::splicedMintOwnerEdges`
+
+Replaces a recorded owner in the final inline list by its callers: every rule outside the list whose inline closure holds it. An inlined rule has no reduction of its own, so its callers' levels rank its mints, and it is never an owner itself. Two callers the precedences rank differently then make the mint shared.
+
+### `packages/codegen/src/dsl/wire/wire.ts::reachedMintOwnerEdges`
+
+The owner edges an owner's evaluated body still reaches, through its other mints and through the inline closure of each rule on the way (`inlineClosures`). A rule outside the final inline list reduces as its own node, so the walk does not pass through it: the mints it reaches reduce in its productions, not the owner's. An owner's edges go to every mint it reaches, a mint of one of its mints included, so a layer that bypasses the mint between them leaves the owner holding the one it reaches. A mint counts as an owner only once an owner that counts reaches it; an owner no recorded edge mints always counts. A recorded owner whose body the layer reauthored away from a mint no longer owns it, so it neither confers levels on the mint nor makes the mint shared.
+
+### `packages/codegen/src/dsl/wire/wire.ts::MAX_LEVEL_COPIES`
+
+The most copies `mintRankedLevels` makes of one precedences level: 256. tree-sitter tries the `precedences` lists in turn for every pair of conflicting productions, so each copy adds to parse-table generation, and a level whose owners have many mints multiplies (∏(1+mᵢ)−1). The stable grammars need 32 copies across all their levels. A level over the bound stops codegen with `precedence-level-copies-over-budget` instead of growing unseen.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::mintsOf`
 
-The minted rules an owner's evaluated body reaches, directly or through other mints, sorted, and never the owner itself. A mint of a mint holds productions that were the owner's, so it is ranked by the owner's levels too.
+The minted rules an owner reaches over `mintOwnerEdges`, directly or through other mints, sorted, and never the owner itself. A mint of a mint holds productions that were the owner's, so it is ranked by the owner's levels too. A rule that only references another owner's mint does not reach it.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::levelCombinations`
 
@@ -2353,3 +2398,11 @@ Every way to take one option from each position's choices, in position order, wi
 ### `packages/codegen/src/dsl/wire/wire.ts::rankedRuleOf`
 
 The rule a precedences entry ranks, read through `precedenceEntryOf`: the name of a `SYMBOL` entry, and nothing for a named level or any other entry.
+### `packages/codegen/src/dsl/wire/wire.ts::namedLevelOf`
+
+The named level a precedences entry stands for, read through `precedenceEntryOf`: the value of a `STRING` entry, and nothing for a rule or any other entry.
+
+### `packages/codegen/src/dsl/wire/wire.ts::precedenceNamesIn`
+
+Every named precedence a rule body carries: the string value of each `prec` wrapper (`isPrecWrapperType`) anywhere in it. `mintRankedLevels` reads it to find a level that ranks an owner by name beside a named level the owner's productions also match.
+

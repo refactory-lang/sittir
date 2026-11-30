@@ -25,7 +25,7 @@ import { spellingFieldsOf } from './primitives/spellings.ts';
 import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
-import { verbCtxOf, type VerbCtx } from './verbs/copy.ts';
+import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
 import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect } from './verbs/effects.ts';
 import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
@@ -497,7 +497,7 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 		stageBases: inherited?.stageBases ?? (departsFromBase(wire, config) ? { name, raw: source, enriched: enrichedUpstream, inherited } : undefined),
 		enrichedUpstream
 	};
-	for (const copy of wire.copies.values()) if (copy.part === '.') ctx.lists.enlist(copy.source, copy.copy);
+	enlistWholeCopies(ctx.lists, wire.copies.values());
 	applyNarrows(layer.narrows, ctx);
 	applyLeads(layer.leads, ctx);
 	refuseChangedBaseCopyMints(wire, ctx.rules);

@@ -1,5 +1,5 @@
 import { renameRefs, type AliasSite, type CopyEffect, type Lead, type RecordedAlias, type RecordedBindingEffect } from '../verbs/effects.ts';
-import { copyNameOf, VerbRefusal } from '../verbs/copy.ts';
+import { copyNameOf, enlistWholeCopies, mintLists, VerbRefusal } from '../verbs/copy.ts';
 import { withHoistedAnnotation } from '../annotations.ts';
 import { isPrecWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
 import type { AnyRule } from '../../types/rule.ts';
@@ -37,6 +37,7 @@ import { aliasOf, isBlank, isComplexBody, isParserHiddenName, onlyAliasedSymbols
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import { getEnrichElementSupertypes, getEnrichFieldBackings, getEnrichHiddenSubsequences, getEnrichMints, getEnrichRuleOrigins, getEnrichTextTokens, getEnrichVisibleSubsequenceSources, getEnrichWhitespace, nativeRuleFn, type AuthoredFieldSite, type GrammarResult } from '../enrich.ts';
 import type { WhitespaceCollision } from '../whitespace.ts';
+import { mintOwnersOf, withOwner } from '../enrich-ctx.ts';
 import {
 	externalAliasKey,
 	externalAliasSitesOf,
@@ -55,7 +56,7 @@ import type { GrammarJson, GrammarRule, SymbolRule, AuthoringRule } from '../../
 import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
-import { SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 
 export type RenderAsConfig = ($: Record<string, AuthoringRule>) => Record<string, unknown>;
 
@@ -89,7 +90,9 @@ export interface WireContext {
 	readonly ruleBodies: Map<string, { readonly text: string; readonly site: string }>;
 	readonly syntheticInline: Set<string>;
 	readonly keywordMints: Map<string, string>;
+	readonly depositOwners: Map<string, readonly string[]>;
 	readonly inlineRemovals: Set<string>;
+	readonly inlinedRules: Set<string>;
 	readonly liftNames: Map<string, LiftName>;
 	readonly refineForms: Map<string, RefineForm[]>;
 	readonly refineDefaults: Map<string, string>;
@@ -163,7 +166,9 @@ export const WIRE_ENTRY_ROLES = {
 	ruleBodies: 'undone',
 	syntheticInline: 'undone',
 	keywordMints: 'undone',
+	depositOwners: 'undone',
 	inlineRemovals: 'outside',
+	inlinedRules: 'outside',
 	liftNames: 'undone',
 	refineForms: 'undone',
 	refineDefaults: 'undone',
@@ -280,7 +285,13 @@ export function wireMintKeyword(fieldName: string, text: string, body: RuntimeRu
 export function wireRegisterSyntheticRule(name: string, content: RuntimeRule): boolean {
 	if (!currentContext) return false;
 	currentContext.deposits.set(name, withoutLabel(content) as RuntimeRule);
+	const owner = currentContext.currentRuleKind;
+	if (owner !== null) recordDepositOwner(currentContext, name, owner);
 	return true;
+}
+
+function recordDepositOwner(context: WireContext, name: string, owner: string): void {
+	if (owner !== name) context.depositOwners.set(name, withOwner(context.depositOwners.get(name) ?? [], owner));
 }
 
 export function wireDeclareRuleBody(name: string, text: string, site: string): string | undefined {
@@ -910,10 +921,12 @@ export function withWireContext<T>(
 ): { result: T; ctx: WireContext } {
 	const ctx: WireContext = {
 		deposits: new Map(),
+		depositOwners: new Map(),
 		ruleBodies: new Map(),
 		syntheticInline: new Set(),
 		keywordMints: new Map(),
 		inlineRemovals: new Set(),
+		inlinedRules: new Set(),
 		liftNames: new Map(),
 		refineForms: new Map(),
 		refineDefaults: new Map(),
@@ -1159,10 +1172,12 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 	assertNoDeclaredGroupPatches(cfg.edits ?? {}, cfg.groups);
 	const context: WireContext = {
 		deposits: new Map(),
+		depositOwners: new Map(),
 		ruleBodies: new Map(),
 		syntheticInline: new Set(),
 		keywordMints: new Map(),
 		inlineRemovals: new Set(),
+		inlinedRules: new Set(),
 		liftNames: new Map(),
 		refineForms: new Map(),
 		refineDefaults: new Map(),
@@ -1248,7 +1263,11 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 	}
 	recordAliasTargets(outRules, context);
 	const externals = evaluatingExternals(cfg, outRules, { base: baseArg, context }, [
-		(bodies) => divergeSharedLifts(bodies, context.liftEditors, context.baseRuleBodies, context.symbols(), (name) => (outRules[name] = evaluatedRuleOf(name, context))),
+		(bodies) =>
+			divergeSharedLifts(bodies, context.liftEditors, context.baseRuleBodies, context.symbols(), (name, holder) => {
+				recordDepositOwner(context, name, holder);
+				outRules[name] = evaluatedRuleOf(name, context);
+			}),
 		(bodies) => resolveLiftNames(bodies, context.liftNames, getEnrichMints(base), context.evaluatedExternals),
 		(bodies) => resolveKeywordNames(bodies, context),
 		(bodies) => refuseFoldedDisplays(bodies, context)
@@ -1518,21 +1537,96 @@ function renamingCallback<F extends (...args: never[]) => unknown>(
 	} as unknown as DollarFn<unknown>;
 }
 
-const MINTED_PRODUCTION_ORIGINS: ReadonlySet<string> = new Set(['hidden-subsequence', 'visible-subsequence', 'field-enum']);
+const MAX_LEVEL_COPIES = 256;
 
-function mintedProductionRules(context: WireContext, base: BaseArg | undefined): ReadonlySet<string> {
-	const enriched = [...getEnrichRuleOrigins(base)].flatMap(([name, origin]) => (MINTED_PRODUCTION_ORIGINS.has(origin.kind) ? [name] : []));
-	const deposited = [...context.deposits.keys()].filter((name) => !context.keywordMints.has(name) && !context.copies.has(name) && !context.syntheticInline.has(name));
-	return new Set([...enriched, ...deposited]);
+function mintOwnerEdges(context: WireContext, base: BaseArg | undefined, shown: (name: string) => string): ReadonlyMap<string, readonly string[]> {
+	const edges = new Map<string, string[]>();
+	const add = (owner: string, mint: string): void => {
+		if (shown(owner) === shown(mint)) return;
+		const mints = edges.get(shown(owner)) ?? [];
+		if (!mints.includes(shown(mint))) edges.set(shown(owner), [...mints, shown(mint)]);
+	};
+	for (const [mint, origin] of getEnrichRuleOrigins(base)) for (const owner of mintOwnersOf(origin)) add(owner, mint);
+	for (const [mint, owners] of context.depositOwners) for (const owner of owners) add(owner, mint);
+	for (const copy of context.copies.values()) if (copy.part === '.') for (const mint of edges.get(shown(copy.source)) ?? []) add(copy.copy, mint);
+	return edges;
 }
 
-function mintsOf(owner: string, minted: ReadonlySet<string>, bodies: ReadonlyMap<string, unknown>): readonly string[] {
+type InlineClosure = (rule: string) => ReadonlySet<string>;
+
+function inlineClosures(bodies: ReadonlyMap<string, unknown>, inlined: ReadonlySet<string>): InlineClosure {
+	const closures = new Map<string, ReadonlySet<string>>();
+	return function inlineClosureOf(rule: string): ReadonlySet<string> {
+		const known = closures.get(rule);
+		if (known !== undefined) return known;
+		const closure = new Set([rule]);
+		const visit = (name: string): void => {
+			const refs = new Set<string>();
+			collectSymbolRefs(bodies.get(name), refs);
+			for (const ref of refs)
+				if (inlined.has(ref) && !closure.has(ref)) {
+					closure.add(ref);
+					visit(ref);
+				}
+		};
+		visit(rule);
+		closures.set(rule, closure);
+		return closure;
+	};
+}
+
+function splicedMintOwnerEdges(
+	edges: ReadonlyMap<string, readonly string[]>,
+	rules: readonly string[],
+	inlined: ReadonlySet<string>,
+	inlineClosureOf: InlineClosure
+): ReadonlyMap<string, readonly string[]> {
+	const spliced = new Map<string, readonly string[]>();
+	const add = (owner: string, mints: readonly string[]): void => {
+		const held = spliced.get(owner) ?? [];
+		spliced.set(owner, [...held, ...mints.filter((mint) => mint !== owner && !held.includes(mint))]);
+	};
+	for (const [owner, mints] of edges)
+		if (!inlined.has(owner)) add(owner, mints);
+		else for (const caller of rules) if (!inlined.has(caller) && inlineClosureOf(caller).has(owner)) add(caller, mints);
+	return spliced;
+}
+
+function reachedMintOwnerEdges(
+	edges: ReadonlyMap<string, readonly string[]>,
+	bodies: ReadonlyMap<string, unknown>,
+	inlineClosureOf: InlineClosure
+): ReadonlyMap<string, readonly string[]> {
+	const reachedBy = new Map(
+		[...edges.keys()].map((owner) => {
+			const own = new Set(mintsOf(owner, edges));
+			const reached = new Set<string>();
+			const visit = (rule: string): void => {
+				const refs = new Set<string>();
+				for (const spliced of inlineClosureOf(rule)) collectSymbolRefs(bodies.get(spliced), refs);
+				for (const ref of refs)
+					if (own.has(ref) && !reached.has(ref)) {
+						reached.add(ref);
+						visit(ref);
+					}
+			};
+			visit(owner);
+			return [owner, [...reached]] as const;
+		})
+	);
+	const minted = new Set([...edges.values()].flat());
+	const anchored = new Set([...edges.keys()].filter((owner) => !minted.has(owner)));
+	for (const owner of anchored) for (const mint of reachedBy.get(owner) ?? []) if (edges.has(mint)) anchored.add(mint);
+	return new Map([...anchored].map((owner) => [owner, reachedBy.get(owner) ?? []]));
+}
+
+function mintsOf(owner: string, edges: ReadonlyMap<string, readonly string[]>): readonly string[] {
 	const found = new Set<string>();
 	const visit = (name: string): void => {
-		for (const reached of symbolNames(bodies.get(name)))
-			if (minted.has(reached) && reached !== owner && !found.has(reached)) {
-				found.add(reached);
-				visit(reached);
+		for (const mint of edges.get(name) ?? [])
+			if (mint !== owner && !found.has(mint)) {
+				found.add(mint);
+				visit(mint);
 			}
 	};
 	visit(owner);
@@ -1548,13 +1642,72 @@ function rankedRuleOf(entry: unknown): string | undefined {
 	return listed?.type === SYMBOL ? listed.name : undefined;
 }
 
+function namedLevelOf(entry: unknown): string | undefined {
+	const listed = precedenceEntryOf(entry);
+	return listed?.type === STRING ? listed.value : undefined;
+}
+
+function precedenceNamesIn(rule: unknown, names: Set<string> = new Set()): Set<string> {
+	if (rule === null || typeof rule !== 'object') return names;
+	const { type, value, content, members } = rule as { type?: unknown; value?: unknown; content?: unknown; members?: unknown };
+	if (typeof type === 'string' && isPrecWrapperType(type) && typeof value === 'string') names.add(value);
+	precedenceNamesIn(content, names);
+	if (Array.isArray(members)) for (const member of members) precedenceNamesIn(member, names);
+	return names;
+}
+
 function mintRankedLevels(list: DollarFn<unknown>, context: WireContext, base: BaseArg | undefined): DollarFn<unknown> {
 	return function ranked(this: unknown, $: unknown, previous?: unknown) {
 		const levels = (list as unknown as (d: unknown, p?: unknown) => unknown).call(this, $, previous);
 		const bodies = context.evaluatedBodies;
 		if (!Array.isArray(levels) || bodies === undefined) return levels;
-		const minted = mintedProductionRules(context, base);
 		const renames = liftRenames(context.liftNames);
+		const shown = (name: string): string => renames.get(name) ?? name;
+		const rankedName = (entry: unknown): string | undefined => {
+			const rule = rankedRuleOf(entry);
+			return rule === undefined ? undefined : shown(rule);
+		};
+		const inlined = new Set([...context.inlinedRules].map(shown));
+		const inlineClosureOf = inlineClosures(bodies, inlined);
+		const recorded = mintOwnerEdges(context, base, shown);
+		const edges = reachedMintOwnerEdges(splicedMintOwnerEdges(recorded, [...bodies.keys()], inlined, inlineClosureOf), bodies, inlineClosureOf);
+		const live = (rule: string): boolean => {
+			const body = bodies.get(rule);
+			return body !== undefined && !isBlank(body);
+		};
+		const reduces = (mint: string): boolean => live(mint) && !inlined.has(mint);
+		const mints = new Set([...recorded.values()].flat());
+		const staleCopy = (level: unknown): boolean =>
+			Array.isArray(level) && level.some((entry: unknown) => {
+				const rule = rankedName(entry);
+				return rule !== undefined && mints.has(rule) && !live(rule);
+			});
+		const refuse = (code: string, owner: string, message: string, details: Record<string, unknown>): void => {
+			if (context.layer !== undefined) recordRefusal(context, context.layer.name, { code, ownerKind: owner, message, details });
+		};
+		const ownersOf = new Map<string, string[]>();
+		for (const [owner, owned] of edges) for (const mint of owned) ownersOf.set(mint, [...(ownersOf.get(mint) ?? []), owner]);
+		const rankOf = (rule: string, seen: ReadonlySet<string> = new Set()): ReadonlySet<string> => {
+			const ranks = new Set<string>(
+				levels.flatMap((level: unknown, index: number) =>
+					Array.isArray(level) ? level.flatMap((entry: unknown, position: number) => (rankedName(entry) === rule ? [`${index}:${position}`] : [])) : []
+				)
+			);
+			for (const owner of ownersOf.get(rule) ?? []) if (!seen.has(owner)) for (const rank of rankOf(owner, new Set([...seen, rule]))) ranks.add(rank);
+			return ranks;
+		};
+		const rankKey = (rule: string): string => [...rankOf(rule)].sort().join(',');
+		const refused = new Set<string>();
+		for (const [mint, owners] of ownersOf) {
+			if (owners.length < 2 || !reduces(mint) || new Set(owners.map(rankKey)).size < 2) continue;
+			refused.add(mint);
+			refuse(
+				'precedence-mint-shared-by-owners',
+				owners[0]!,
+				`'${mint}' holds productions of ${owners.map((owner) => `'${owner}'`).join(' and ')}, which the precedences rank differently: one reduction cannot be ranked as each of them`,
+				{ mint, owners, ranks: owners.map(rankKey) }
+			);
+		}
 		const seen = new Set<string>();
 		const once = (level: unknown): boolean => {
 			const key = JSON.stringify(level);
@@ -1562,18 +1715,45 @@ function mintRankedLevels(list: DollarFn<unknown>, context: WireContext, base: B
 			seen.add(key);
 			return true;
 		};
-		return levels.flatMap((level: unknown): unknown[] => {
+		return levels.filter((level: unknown) => !staleCopy(level)).flatMap((level: unknown): unknown[] => {
 			if (!Array.isArray(level)) return [level];
-			const choices = level.map((entry: unknown) => {
-				const owner = rankedRuleOf(entry);
-				if (owner === undefined) return [entry];
-				const shown = new Set(mintsOf(owner, minted, bodies).map((mint) => renames.get(mint) ?? mint));
-				shown.delete(renames.get(owner) ?? owner);
-				return [entry, ...[...shown].map((name) => ({ type: SYMBOL, name }))];
+			const minted = level.map((entry: unknown) => {
+				const owner = rankedName(entry);
+				return owner === undefined ? [] : mintsOf(owner, edges).filter((mint) => reduces(mint) && !refused.has(mint));
 			});
+			const copies = minted.reduce((product, mints) => product * (1 + mints.length), 1) - 1;
+			if (copies === 0) return [level];
+			const names = level.map((entry: unknown) => rankedName(entry) ?? namedLevelOf(entry) ?? '?');
+			const named = new Set(level.flatMap((entry: unknown) => namedLevelOf(entry) ?? []));
+			for (const [index, mints] of minted.entries()) {
+				const owner = rankedName(level[index])!;
+				if (mints.length === 0) continue;
+				const carried = [owner, ...mints].flatMap((rule) => [...inlineClosureOf(rule)].flatMap((spliced) => [...precedenceNamesIn(bodies.get(spliced))]));
+				const clash = carried.find((name) => named.has(name));
+				if (clash !== undefined) {
+					refuse(
+						'precedence-level-mixed-mint',
+						owner,
+						`the precedences level [${names.join(', ')}] ranks '${owner}' by name and also holds the named level '${clash}' that '${owner}' or its mints carry: a copy per mint would rank two of them strictly where upstream ties them`,
+						{ level: names, owner, named: clash, mints }
+					);
+					return [level];
+				}
+			}
+			if (copies > MAX_LEVEL_COPIES) {
+				const owner = minted.findIndex((mints) => mints.length > 0);
+				refuse(
+					'precedence-level-copies-over-budget',
+					rankedName(level[owner])!,
+					`the precedences level [${names.join(', ')}] would need ${copies} copies to rank its owners' mints, over the ${MAX_LEVEL_COPIES} a level may take`,
+					{ level: names, copies, budget: MAX_LEVEL_COPIES }
+				);
+				return [level];
+			}
+			const choices = level.map((entry: unknown, index: number) => [entry, ...minted[index]!.map((mint) => ({ type: SYMBOL, name: mint }))]);
 			return levelCombinations(choices).filter((combination) => {
-				const names = combination.flatMap((entry) => rankedRuleOf(entry) ?? []);
-				return new Set(names).size === names.length;
+				const ranks = combination.flatMap((entry) => rankedName(entry) ?? []);
+				return new Set(ranks).size === ranks.length;
 			});
 		}).filter(once);
 	} as unknown as DollarFn<unknown>;
@@ -1975,7 +2155,6 @@ function buildWiredInlineFn(userInline: DollarFn<unknown[]> | undefined, context
 				);
 			});
 		}
-		if (context.syntheticInline.size === 0) return base as unknown[];
 		const existingNames = collectInlineNames(base as unknown[]);
 		const appended: unknown[] = [];
 		for (const name of context.syntheticInline) {
@@ -1983,7 +2162,12 @@ function buildWiredInlineFn(userInline: DollarFn<unknown[]> | undefined, context
 			if (context.inlineRemovals.has(name)) continue;
 			appended.push(nativeInlineRef($, name));
 		}
-		return appended.length === 0 ? (base as unknown[]) : [...(base as unknown[]), ...appended];
+		const inlined = appended.length === 0 ? (base as unknown[]) : [...(base as unknown[]), ...appended];
+		const listed = mintLists({ inline: renameNameList(inlined, liftRenames(context.liftNames)) });
+		enlistWholeCopies(listed, context.copies.values());
+		context.inlinedRules.clear();
+		for (const name of collectInlineNames(listed.inline)) context.inlinedRules.add(name);
+		return inlined;
 	};
 }
 
