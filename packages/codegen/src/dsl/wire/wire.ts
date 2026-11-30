@@ -33,7 +33,7 @@ import { assertNoRenamedExternal, liftRenames, resolveLiftNames, type LiftName }
 import { divergeSharedLifts } from './shared-lifts.ts';
 import { foldedDisplays } from './hidden-displays.ts';
 import { keywordRuleName, resolveKeywordNames, spelledKeywordRuleName } from './keyword-names.ts';
-import { aliasOf, isBlank, isComplexBody, isParserHiddenName, onlyAliasedSymbols, rulesEqual, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
+import { aliasOf, isBlank, isComplexBody, isParserHiddenName, onlyAliasedSymbols, rulesEqual, precedenceEntryOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import { getEnrichElementSupertypes, getEnrichFieldBackings, getEnrichHiddenSubsequences, getEnrichMints, getEnrichTextTokens, getEnrichVisibleSubsequenceSources, getEnrichWhitespace, nativeRuleFn, type AuthoredFieldSite, type GrammarResult } from '../enrich.ts';
 import type { WhitespaceCollision } from '../whitespace.ts';
@@ -1469,13 +1469,19 @@ function evaluateWireLists(cfg: WireConfig<any>, ctx: WireEntryCtx & { readonly 
 	const lists: WireLists = {
 		extras: evaluated('extras', baseListOf(base, 'extras')),
 		supertypes: evaluated('supertypes', namedSymbols(baseListOf(base, 'supertypes'))),
-		precedences: evaluated('precedences', baseListOf(base, 'precedences'))
+		precedences: normalizedPrecedences(evaluated('precedences', baseListOf(base, 'precedences')))
 	};
 	context.lists = lists;
 	context.extraRuleNames = extraRuleNamesOf(lists, base);
 	context.precedenceRankedNames = new Set(
 		(Array.isArray(lists.precedences) ? lists.precedences : []).flatMap((group: unknown) => [...symbolNamesOf(group)])
 	);
+}
+
+function normalizedPrecedences(groups: unknown): unknown {
+	return Array.isArray(groups)
+		? groups.map((group: unknown) => (Array.isArray(group) ? group.map((entry: unknown) => precedenceEntryOf(entry) ?? entry) : group))
+		: groups;
 }
 
 function evaluatedList(key: keyof WireLists, context: WireContext): DollarFn<unknown> {
