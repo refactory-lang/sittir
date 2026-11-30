@@ -132,12 +132,13 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     return { readMs, rereadMs, texts, counts: { trees: built.length, placed: placed.length, slots: slots.length, lone: lone.length } };
   }
 
-  /** Each rebuilt tree's placed leaf texts against the leaf texts of the read node it was built from, as multisets by kind: the kinds that differ. Not timed and not gating. */
+  /** Each rebuilt tree's placed leaf texts against the leaf texts of the read node it was built from, as multisets by kind: the kinds that differ. A leaf the walk reaches as stored data (object storage's read children) holds its text as a string, not a reader. Not timed and not gating. */
   function check(roots) {
     const { pairs, built } = readers(roots);
-    const tally = (leaves, into) => {
-      for (const leaf of leaves) {
-        const key = `${kindNameFromId(leaf.$type)}\0${leaf.$text()}`;
+    const tally = (nodes, into) => {
+      for (const node of nodes) {
+        if (node.$text === undefined) continue;
+        const key = `${kindNameFromId(node.$type)}\0${typeof node.$text === 'function' ? node.$text() : node.$text}`;
         into.set(key, (into.get(key) ?? 0) + 1);
       }
       return into;
@@ -145,8 +146,8 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     const read = new Map();
     const made = new Map();
     for (const { from, built: tree } of pairs) {
-      tally(leavesOf(walk([from], false)), read);
-      tally(leavesOf(walk([tree], false)), made);
+      tally(walk([from], false), read);
+      tally(walk([tree], false), made);
     }
     release(built);
     const kinds = new Set();
