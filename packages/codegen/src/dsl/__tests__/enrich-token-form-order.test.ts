@@ -18,6 +18,30 @@ describe('the passes before the token-form hoist read its parents as supertypes'
 	}, 60_000);
 });
 
+describe('the token-form hoist sees what the alias passes expose', () => {
+	it.each([
+		['a hidden rule aliasing a token', "source: ($) => repeat($._text), _text: ($) => alias(token(choice(seq('a', 'b'), seq('c', 'd'))), $.text)"],
+		['an inline alias of a token', "source: ($) => repeat(alias(token(choice(seq('a', 'b'), seq('c', 'd'))), $.text))"]
+	])('%s leaves the layer enrich fixpoint', async (_, rules) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules }, '', {});
+		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+	}, 60_000);
+});
+
+describe('an authored field inside a doubled optional in a token stops the read-through', () => {
+	it.each([
+		['on the inner optional', "'0/1/0'"],
+		['on the inner optional\'s choice', "'0/1/0/0'"]
+	])('%s', async (_, path) => {
+		const raw = await evaluateTempGrammar(
+			{ extras: '', rules: "source: ($) => repeat($.text), text: () => token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']'))" },
+			`edits: { text: { ${path}: field('v') } }`
+		);
+		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+		expect(Object.keys(raw.rules).filter((name) => name.startsWith('text'))).toEqual(['text']);
+	}, 60_000);
+});
+
 describe('a token mints the same forms whichever spelling writes its optional choice', () => {
 	it.each([
 		['choice(optional(x), optional(yz))', "choice(optional('x'), optional(seq('y', 'z')))"],

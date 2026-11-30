@@ -1753,7 +1753,11 @@ The factoring step of `factorSharedOptional` at one choice whose members are alr
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::innerOptionalContentOf`
 
-The content of an optional (`rule-patterns.ts::optionalContentOf`), read through every optional directly inside it, or `undefined` when the rule is no optional. An optional of an optional matches the same text as the inner one, so `outermostChoices` classifies `optional(optional(choice(x, yz)))` by `choice(x, yz)`, as it does `optional(choice(x, yz))`: every spelling of one token language splits into the same forms, and the hoist, which replaces or drops the outer site, removes both layers. Only a token body's choices are read through it.
+The content of an optional (`rule-patterns.ts::optionalContentOf`), read through every optional directly inside it, or `undefined` when the rule is no optional. It takes the optional's index path in the token body and the authored field sites (`isFieldedAt`), and stops at an optional whose content, or that content's own content, is a field site, so an authored `field()` inside a doubled optional keeps the site it names and the token stays whole. An optional of an optional matches the same text as the inner one, so `outermostChoices` classifies `optional(optional(choice(x, yz)))` by `choice(x, yz)`, as it does `optional(choice(x, yz))`: every spelling of one token language splits into the same forms, and the hoist, which replaces or drops the outer site, removes both layers. Only a token body's choices are read through it.
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::contentIndex`
+
+The index of an optional's content in its holder's index path: the content's position among the members when the optional is written as a choice with a blank arm, and `0` when it is an `OPTIONAL` node, whose content is its only child. `innerOptionalContentOf` extends the path by it at each optional it reads through, so the path it checks against the authored field sites is the one an edit key addresses.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`

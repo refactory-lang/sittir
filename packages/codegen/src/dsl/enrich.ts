@@ -166,6 +166,22 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const enrichedRules: Record<string, Rule> = { ...rulesBag };
 	const wordName = extractWordName(grammarMeta?.word);
 	const unhoistableNames = new Set([...ruleListParts(ctx.externals).names, ...(wordName === null ? [] : [wordName])]);
+	const literalAliasStorage = mintInlineLiteralAliasStorage(enrichedRules, { word: ctx.word ?? undefined });
+	Object.assign(enrichedRules, literalAliasStorage.rules);
+	for (const name of literalAliasStorage.storageNames) ruleOrigins.set(name, { kind: 'literal-alias-storage' });
+	Object.assign(enrichedRules, liftAliasedHiddenRuleBodies(enrichedRules));
+	for (const name of Object.keys(enrichedRules)) {
+		const rule = enrichedRules[name];
+		if (!rule) continue;
+		enrichedRules[name] = ctx.shapes.noted(
+			'alias-over-choice',
+			name,
+			rule,
+			distributeInlineAliasChoices(rule, {
+				inlineBodyOf: (target) => (inlineNames.has(target) ? (enrichedRules[target] ?? rulesBag[target]) : undefined)
+			})
+		);
+	}
 	for (const name of Object.keys(enrichedRules)) {
 		const rule = enrichedRules[name];
 		if (!rule) continue;
@@ -194,22 +210,6 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		const rule = enrichedRules[name];
 		if (!rule) continue;
 		enrichedRules[name] = flattenedListBody(applyFieldWrapPasses(name, rule, formCtx), ctx.sourceSymbols);
-	}
-	const literalAliasStorage = mintInlineLiteralAliasStorage(enrichedRules, { word: ctx.word ?? undefined });
-	Object.assign(enrichedRules, literalAliasStorage.rules);
-	for (const name of literalAliasStorage.storageNames) ruleOrigins.set(name, { kind: 'literal-alias-storage' });
-	Object.assign(enrichedRules, liftAliasedHiddenRuleBodies(enrichedRules));
-	for (const name of Object.keys(enrichedRules)) {
-		const rule = enrichedRules[name];
-		if (!rule) continue;
-		enrichedRules[name] = ctx.shapes.noted(
-			'alias-over-choice',
-			name,
-			rule,
-			distributeInlineAliasChoices(rule, {
-				inlineBodyOf: (target) => (inlineNames.has(target) ? (enrichedRules[target] ?? rulesBag[target]) : undefined)
-			})
-		);
 	}
 	const enrichedSymbols = enrichSymbolSource(formCtx, { ...enrichedRules, ...ctx.kwRules, ...ctx.clauseGroupRules });
 	const unaliased = unaliasOverloadedDisplays(enrichedRules, { symbols: enrichedSymbols, families: authored.displayFamilies ?? new Map() });
