@@ -225,10 +225,43 @@ fn read_token<T: Prepare, const ADJACENT: bool>(slot: &SlotValue<T, ADJACENT>, c
     node?.ok()
 }
 
-impl<T: SetFacet, const ADJACENT: bool> DelimiterSlot<()> for SlotValue<T, ADJACENT> {
+/// A token a coordinate names by its id (`NodeCoordinate::name`), read
+/// through its type's record view over the arena that holds it.
+pub trait NamedToken {
+    /// The token `coord` names, as its record's view reads it; none when no
+    /// arena the render reaches holds it.
+    fn named_token(coord: &crate::slot::NodeCoordinate, ctx: &RenderContext<'_>) -> Option<TokenFacts>;
+}
+
+#[cfg(feature = "arena")]
+impl<T> NamedToken for T
+where
+    T: crate::arena::HasRecord + crate::trivia::HasTrivia,
+    for<'a> T::Record<'a>: crate::arena::RecordView<'a, <T as crate::trivia::HasTrivia>::Trivia> + DelimiterToken,
+{
+    fn named_token(coord: &crate::slot::NodeCoordinate, ctx: &RenderContext<'_>) -> Option<TokenFacts> {
+        use crate::arena::RecordView as _;
+        let found = ctx.sources.record_root(coord.name()?)?;
+        let store = found.store.downcast_ref::<crate::trivia_store::TriviaStore<<T as crate::trivia::HasTrivia>::Trivia>>()?;
+        let prepared = crate::arena::Prepared::new();
+        let view = crate::arena::RecordCtx::of(found.root.node, found.arena, Some(found.arena), ctx.sources, store, &prepared, found.bits).ok()?;
+        let token = T::Record::from_cell(view, found.root.cell, None).ok()?;
+        Some(TokenFacts { read: true, ..TokenFacts::of(&token) })
+    }
+}
+
+#[cfg(not(feature = "arena"))]
+impl<T> NamedToken for T {
+    fn named_token(_: &crate::slot::NodeCoordinate, _: &RenderContext<'_>) -> Option<TokenFacts> {
+        None
+    }
+}
+
+impl<T: SetFacet + NamedToken, const ADJACENT: bool> DelimiterSlot<()> for SlotValue<T, ADJACENT> {
     fn token(&self, (): &(), ctx: &RenderContext<'_>) -> Option<TokenFacts> {
         match self {
             SlotValue::Node(node) => Some(TokenFacts::of(node)),
+            SlotValue::Coord(coord) if coord.name().is_some() => T::named_token(coord, ctx),
             SlotValue::Coord(_) => read_token(self, ctx).map(|node| TokenFacts { read: true, ..TokenFacts::of(&node) }),
         }
     }
@@ -238,6 +271,11 @@ impl<T: SetFacet, const ADJACENT: bool> DelimiterSlot<()> for SlotValue<T, ADJAC
             SlotValue::Node(node) => {
                 if node.facet() != Some(facet) {
                     node.set_facet(facet.to_owned());
+                }
+            }
+            SlotValue::Coord(coord) if coord.name().is_some() => {
+                if T::named_token(coord, ctx).is_some_and(|token| token.facet.as_deref() != Some(facet)) {
+                    coord.set_facet(Some(facet.to_owned()));
                 }
             }
             SlotValue::Coord(_) => {

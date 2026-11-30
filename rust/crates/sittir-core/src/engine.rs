@@ -3291,6 +3291,22 @@ pub trait Trees<G: EngineGrammar, B: Backing<G> = ParsedTree<G>> {
         let tree = self.holding(at).ok_or_else(|| at.unknown())?;
         tree.grammar().render_read_node(at, &crate::prepare::RenderContext::new(options, table), w)
     }
+
+    /// The kind of the built record `at` names, from its header
+    /// (`SourceTable::is_built`); none for a node a read left, and from
+    /// trees that hold no arena.
+    fn built_kind(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<KindId> {
+        let _ = at;
+        None
+    }
+
+    /// The node `id` names as the root of a render of its own
+    /// (`SourceTable::record_root`); trees that hold no arena hold none.
+    #[cfg(feature = "arena")]
+    fn record_root(&self, id: crate::types::NodeId) -> Option<crate::arena::RecordRoot<'_>> {
+        let _ = id;
+        None
+    }
 }
 
 impl<G: EngineGrammar, H: std::hash::BuildHasher> Trees<G, ParsedTree<G>> for HashMap<TreeId, ParsedTree<G>, H> {
@@ -3399,9 +3415,23 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
     }
 
     fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
-        let records = self.holding(at).ok_or_else(|| at.unknown())?;
-        let record = at.key().ok().and_then(crate::types::NodeId::as_record).ok_or_else(|| at.unknown())?;
-        crate::arena::render_arena_at(self.engine.grammar(), self.built, crate::arena::Address(record), records.store(), &crate::prepare::RenderContext::new(options, table), w)
+        let crate::slot::NodeIdOrCoordinate::NodeId { id, facet, .. } = at else { return Err(at.unknown().into()) };
+        crate::arena::render_named_at(self.engine.grammar(), self.built, id, facet, self.engine.written(), &crate::prepare::RenderContext::new(options, table), w)
+    }
+
+    fn built_kind(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<KindId> {
+        use crate::arena::ArenaRead;
+        let crate::slot::NodeIdOrCoordinate::NodeId { id, .. } = at else { return None };
+        let record = crate::arena::Address(id.address());
+        if id.site().is_some() || self.built.read_record(record) {
+            return None;
+        }
+        self.built.header_kind(record, G::KIND_BITS).ok()
+    }
+
+    fn record_root(&self, id: crate::types::NodeId) -> Option<crate::arena::RecordRoot<'_>> {
+        let root = crate::arena::named_root::<G>(self.built, id).ok()?;
+        Some(crate::arena::RecordRoot { root, arena: self.built, store: self.engine.written(), bits: G::KIND_BITS })
     }
 
     fn tree(&self, _: TreeId) -> Option<&Records<'a, G>> {
@@ -3507,6 +3537,15 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
         self.trees.render_through_template(at, options, table, w)
     }
 
+    fn is_built(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        self.trees.built_kind(at).is_some()
+    }
+
+    #[cfg(feature = "arena")]
+    fn record_root(&self, id: crate::types::NodeId) -> Option<crate::arena::RecordRoot<'_>> {
+        self.trees.record_root(id)
+    }
+
     fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
         Some(self.holding(at)?.source())
     }
@@ -3516,7 +3555,7 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
     }
 
     fn kind_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<KindId> {
-        self.seating(at)?.kind_of(at)
+        self.seating(at).and_then(|seating| seating.kind_of(at)).or_else(|| self.trees.built_kind(at))
     }
 
     fn for_each_descendant(&self, at: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &str) -> bool) {

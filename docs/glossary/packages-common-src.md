@@ -1345,6 +1345,12 @@ The bytes in its source of the unit a key names (`NativeEngineLike.readUnitSpan`
 
 The sides of a lone built leaf rendered as a root, which has no holder and so no site to keep them at, kept for the one render that reads them. Each entry is kept as `writeSide` keeps it (`#keptEntries`): a layout member as its unit, a text entry as a leaf entry holding its string chunk, and a record as itself. Unlike a side write, a record a handle names is held once more instead of taking the handle's count, because the sides last only for the render. Every count the cells hold is given back once the callback returns, even when it throws. The engine passes the cells to `renderBuiltLeaf`, so native reads the entries in chunks JavaScript opened and never writes one itself.
 
+### `packages/common/src/built-arena.ts::refuseOtherEngine`
+
+The one check that a node belongs to the engine at hand: `value` is refused when the arena that holds it — the arena a builder wrote it into (`arenaRefOf`), else the arena its parsed tree was read into (`treeOf`) — is owned by an engine other than `owner`. The refusal names the holder (`holder`), the node's kind and whether the other engine parsed or built it, in one text for every caller: "… holds only nodes its own engine built or parsed, not a node of kind N another engine parsed|built". A value no arena holds (an object-storage node, a string, a plain object) passes; what such a value may be is the caller's to decide.
+
+Two callers share it, so a tree never mixes arena engines whichever way it was built: the record writer (`cellOf`), for a child a builder in an engine's scope writes into a built record, and the crossing to native (`toNodeData`), for a child of a node a factory outside any engine built, which no admission saw. A whole node another live engine read or built still renders through `render`, which names its owning engine; only a child is refused.
+
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
 The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's. Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isArenaNode`).
