@@ -116,9 +116,16 @@ export function factorSharedOptional(rule: RuntimeRule): RuntimeRule {
 		if (content !== typed.content) out = rebuilt(rule, { content });
 	}
 	if (!isChoiceType(typeOf(out))) return out;
-	const arms = membersOf(out).filter((member) => typeOf(member) !== 'BLANK');
-	const contents = arms.map((member) => optionalContentOf(member));
-	if (arms.length < 2 || contents.some((content) => content === undefined)) return out;
+	const members = membersOf(out);
+	const arms = members.filter((member) => typeOf(member) !== 'BLANK');
+	if (arms.length < members.length) {
+		if (arms.length < 2) return out;
+		const content = { type: 'CHOICE', members: arms } as unknown as RuntimeRule;
+		const factored = factorSharedOptional(content);
+		return factored === content ? out : rebuilt(out, { members: [factored, BLANK] });
+	}
+	const contents = members.map((member) => optionalContentOf(member));
+	if (members.length < 2 || contents.some((content) => content === undefined)) return out;
 	const shared = factorSharedOptional({ type: 'CHOICE', members: contents } as unknown as RuntimeRule);
 	return rebuilt(out, { members: [shared, BLANK] });
 }

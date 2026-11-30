@@ -124,6 +124,14 @@ describe('shared optionals factor to a fixed point in the three forms', () => {
 		expect((raw.emptyChoices ?? []).map((site) => site.ownerKind)).toEqual(['root']);
 	}, 60_000);
 
+	it('factors a nested optional of optionals alike written flat or wrapped', async () => {
+		const evaluated = (inner: string) =>
+			evaluateTempGrammar({ extras: '', rules: `root: ($) => seq('(', choice(optional($.a), ${inner}), ')'), a: () => 'a', b: () => 'b', c: () => 'c'` }, '', {});
+		const strip = (rules: Record<string, unknown>) => JSON.parse(JSON.stringify(rules, (key, value: unknown) => (key === 'id' || key === 'metadata' ? undefined : value)));
+		const [flat, wrapped] = await Promise.all([evaluated('choice(optional($.b), optional($.c), blank())'), evaluated('optional(choice(optional($.b), optional($.c)))')]);
+		expect(strip(flat.rules)).toEqual(strip(wrapped.rules));
+	}, 60_000);
+
 	it('leaves a doubled optional around a symbol as written, so the layer is its own fixed point', async () => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: "root: ($) => seq('(', optional(optional($.id)), ')'), id: () => /[a-z]+/" }, '', {});
 		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
