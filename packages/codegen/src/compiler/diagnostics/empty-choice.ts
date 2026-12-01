@@ -20,8 +20,10 @@ export function lostEmptyChoices(
 	if (positions.length === 0) return [];
 	const deficit = positions.length - emptyChoicePositionsOf(output).length;
 	if (deficit <= 0) return [];
+	const held = emptyChoicePositionsOf(rules);
+	if (positions.length - held.length !== deficit) return [];
 	const given = occurrences(positions);
-	const kept = occurrences(emptyChoicePositionsOf(rules));
+	const kept = occurrences(held);
 	if ([...kept].some(([node, count]) => count < (given.get(node) ?? 0))) return [];
 	const lost = positions.filter((position) => !kept.has(position.found));
 	return lost.length === deficit ? lost.map(({ ownerKind, path }) => ({ ownerKind, path })) : [];

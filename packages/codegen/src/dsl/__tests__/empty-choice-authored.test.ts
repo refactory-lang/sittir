@@ -120,6 +120,26 @@ describe('an empty choice is refused where the grammar writes it, whatever a lay
 		expect(await emptyChoices(rules, layers)).toEqual(expected);
 	});
 
+	it.each([
+		['a rule that held only a token enrich rebuilds', "source: ($) => seq('(', $.t, ')'), t: () => token(choice())", "edits: { t: { '.': () => /x/ } }", []],
+		[
+			'a sibling beside a token enrich rebuilds',
+			"source: ($) => seq('(', $.t, choice(), ')'), t: () => token(choice())",
+			"edits: { source: { 2: token('y') } }",
+			[['t', '']]
+		]
+	])('is refused only where the final rules hold it when an edit replaces %s', async (_label, rules, config, expected) => {
+		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+		const base = resolve(dir, 'base.js');
+		writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { ${rules} } });\n`, 'utf8');
+		try {
+			const raw = await evaluateSittirGrammar(base, 'probe', config);
+			expect((raw.emptyChoices ?? []).map(({ ownerKind, path }) => [ownerKind, path])).toEqual(expected);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
 	it('is refused once where a copy of a mint the layer blanks holds it', async () => {
 		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
 		const base = resolve(dir, 'base.js');
