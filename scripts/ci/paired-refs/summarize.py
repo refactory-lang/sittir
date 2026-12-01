@@ -2,6 +2,8 @@
 # Reads <out-dir>/refs.json (resolve-refs.sh), the workers' results under
 # <out-dir>/runs, each tree's fingerprint (<out-dir>/before-<tree>.json) and
 # the build path every tree was built on (build-path.mjs place and check).
+# Each grammar's built-text rows come from its built worker (built-worker.mjs),
+# its other corpus rows from its corpus worker.
 # The versions are base, master, feature and each candidate in object storage
 # and, when they ran, <tree>-arena (that tree in arena storage). A candidate
 # is compared with base and with feature in the same storage, and the headline
@@ -84,7 +86,8 @@ def phase(sample, ph):
     return sample[ph]
 
 
-CORPUS_PHASES = ['pipelineMs', 'matchedPipelineMs', 'parseMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs', 'wholeReadMs', 'textReadMs', 'textRereadMs', 'nonAsciiTextReadMs', 'nonAsciiTextRereadMs', 'builtTextReadMs', 'builtTextRereadMs', 'builtNonAsciiTextReadMs', 'builtNonAsciiTextRereadMs']
+BUILT_PHASES = ['builtTextReadMs', 'builtTextRereadMs', 'builtNonAsciiTextReadMs', 'builtNonAsciiTextRereadMs']
+CORPUS_PHASES = ['pipelineMs', 'matchedPipelineMs', 'parseMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs', 'wholeReadMs', 'textReadMs', 'textRereadMs', 'nonAsciiTextReadMs', 'nonAsciiTextRereadMs'] + BUILT_PHASES
 samplesOf = lambda x, ph: x['samplesMatched'] if ph == 'matchedPipelineMs' else x['samples']
 CONSTRUCTION_PHASES = ['pipelineMs', 'buildMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs']
 LONG_LIST_PHASES = ['editMs', 'renderMs', 'releaseMs', 'editReleaseMs']
@@ -129,12 +132,13 @@ hashes = {v: [{} for _ in range(ROUNDS)] for v in VERSIONS}
 corpus = []
 for g in GRAMMARS:
     results = {v: [read(f'corpus-{g}-{v}-{r}.json') for r in range(ROUNDS)] for v in VERSIONS}
+    builtResults = {v: [read(f'built-{g}-{v}-{r}.json') for r in range(ROUNDS)] for v in VERSIONS}
     signature = results[IDENTITY][0]['signature']
     for v, xs in results.items():
         for r, x in enumerate(xs):
             hashes[v][r].update(entryHashes(g, x))
-    profiles.update(x['buildProfile'] for xs in results.values() for x in xs)
-    med = {v: {ph: [median(phase(s, ph) for s in samplesOf(x, ph)) for x in results[v]] for ph in CORPUS_PHASES} for v in VERSIONS}
+    profiles.update(x['buildProfile'] for xs in [*results.values(), *builtResults.values()] for x in xs)
+    med = {v: {ph: [median(phase(s, ph) for s in samplesOf(x, ph)) for x in (builtResults if ph in BUILT_PHASES else results)[v]] for ph in CORPUS_PHASES} for v in VERSIONS}
     peakRss = {v: median(x['peakRssMB'] for x in results[v]) for v in VERSIONS}
     corpus.append({'grammar': g, 'signature': signature, 'ms': {v: {ph: median(xs) for ph, xs in med[v].items()} for v in VERSIONS}, 'peakRssMB': peakRss, 'pairs': pairs(med)})
 construction = []

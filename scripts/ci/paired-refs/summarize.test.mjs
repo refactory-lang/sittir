@@ -14,7 +14,8 @@ const GRAMMARS = ['python', 'rust', 'typescript', 'regex', 'scm'];
 const TREES = ['base', 'master', 'feature', 'prefold'];
 const VERSIONS = TREES.flatMap((tree) => [tree, `${tree}-arena`]);
 const CHANGED = new Set(['python 0 body', 'python 1 body', 'rust 2 items']);
-const SAMPLE = { pipelineMs: 2, parseMs: 1, renderMs: 1, editMs: 0.5, releaseMs: 0.1, wholeReadMs: 1.5, textReadMs: 0.4, textRereadMs: 0.2, nonAsciiTextReadMs: 0.3, nonAsciiTextRereadMs: 0.1, builtTextReadMs: 0.3, builtTextRereadMs: 0.2, builtNonAsciiTextReadMs: 0.2, builtNonAsciiTextRereadMs: 0.1 };
+const SAMPLE = { pipelineMs: 2, parseMs: 1, renderMs: 1, editMs: 0.5, releaseMs: 0.1, wholeReadMs: 1.5, textReadMs: 0.4, textRereadMs: 0.2, nonAsciiTextReadMs: 0.3, nonAsciiTextRereadMs: 0.1 };
+const BUILT_SAMPLE = { builtTextReadMs: 0.3, builtTextRereadMs: 0.2, builtNonAsciiTextReadMs: 0.2, builtNonAsciiTextRereadMs: 0.1 };
 const SECTION = { files: 1, sha256: 'a'.repeat(64) };
 const NAMINGS = [
 	[false, false, false, 'distinct name'],
@@ -23,7 +24,7 @@ const NAMINGS = [
 	[false, false, true, 'commented']
 ];
 
-function measured(dir, held, sampleOf) {
+function measured(dir, held, sampleOf, builtOf) {
 	const runs = join(dir, 'runs');
 	mkdirSync(runs, { recursive: true });
 	const json = (name, value) => writeFileSync(join(dir, name), JSON.stringify(value));
@@ -44,6 +45,13 @@ function measured(dir, held, sampleOf) {
 					samplesMatched: [sampleOf(version)],
 					peakRssMB: 100,
 					byEntry
+				});
+				json(`runs/built-${grammar}-${version}-${round}.json`, {
+					signature: { leaves: 4 },
+					buildProfile: 'release',
+					samples: [builtOf(version)],
+					samplesMatched: [builtOf(version)],
+					peakRssMB: 100
 				});
 			}
 			const samples = [2000, 8000].flatMap((n) =>
@@ -120,10 +128,10 @@ const outputOf = (version, grammar, at, key) =>
 			? 'changed'
 			: 'kept';
 
-function summarize(held, identity, sampleOf = () => SAMPLE) {
+function summarize(held, identity, sampleOf = () => SAMPLE, builtOf = () => BUILT_SAMPLE) {
 	const dir = mkdtempSync(join(tmpdir(), 'paired-refs-summary-'));
 	try {
-		measured(dir, held, sampleOf);
+		measured(dir, held, sampleOf, builtOf);
 		const { GITHUB_STEP_SUMMARY: _, ...env } = process.env;
 		const run = spawnSync('python3', [SUMMARIZE, dir, EARLIER, '--identity', identity], { encoding: 'utf8', env });
 		const written = join(dir, 'summary.json');
@@ -297,4 +305,15 @@ test('an identity that names no tree is refused', () => {
 	const { status, stderr } = summarize(outputOf, 'nightly');
 	assert.notEqual(status, 0);
 	assert.match(stderr, /identity nightly is none of base, master, feature, prefold/);
+});
+
+test("the built-text rows are read from the built worker's own results, and the corpus worker's carry none", () => {
+	const slower = { ...BUILT_SAMPLE, builtTextReadMs: 0.7 };
+	const { status, summary } = summarize(outputOf, 'feature', () => SAMPLE, (version) => (version === 'feature-arena' ? slower : BUILT_SAMPLE));
+	assert.equal(status, 0);
+	for (const row of summary.corpus) {
+		assert.equal(row.ms['feature-arena'].builtTextReadMs, 0.7, row.grammar);
+		assert.equal(row.ms['base-arena'].builtTextReadMs, 0.3, row.grammar);
+		assert.equal(row.ms['feature-arena'].textReadMs, 0.4, row.grammar);
+	}
 });
