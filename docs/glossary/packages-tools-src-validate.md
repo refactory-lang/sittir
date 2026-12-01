@@ -1503,6 +1503,18 @@ A validator's case counter, per kind. `add` counts a case (or several) of a kind
 
 Cases counted per kind, as a validator result and the baseline record them.
 
+### `packages/tools/src/validate/leaf-text.ts::LeafTexts`
+
+The leaf texts of a tree, counted by kind and text: each key is a node's kind name and the text it holds, each value how many such leaves the tree has.
+
+### `packages/tools/src/validate/leaf-text.ts::leafTextsOf`
+
+Counts the leaf texts under a root, the read tree and a rebuilt tree alike: it visits every node through its stored slot values and counts each leaf under the kind name `kindNameFromId` gives its `$type`.
+
+### `packages/tools/src/validate/leaf-text.ts::leafTextDiff`
+
+Compares a read tree's leaf texts with a rebuilt tree's and names the first kind and text whose counts differ, read against rebuilt, or `null` when they agree. A rebuild that loses or adds text under any kind fails; a rebuild that keeps every leaf passes even if it reorders them.
+
 ### `packages/tools/src/validate/surface-label.ts::surfaceLabel`
 
 A failure's kind labeled with the surface whose run produced it, `<surface>: <kind>` (`factory: block`, `ir: block`). `combineBuiltRender` labels every built-render failure this way, so the built-render-parse row's `failingKinds` and the validation report name the surface; `kindOfLabel` reads the kind back.
