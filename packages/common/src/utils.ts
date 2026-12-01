@@ -1,13 +1,12 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, EngineIdentity, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { carryParsed, carryPlace, coordinateIndex, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
+import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { admitSlot, engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, treeArena, treeEngineHandle, type EngineHandle } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
-import { decodeIndex, decodeTree, isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
-import { registered, wrapRegistered, type Role } from './identity.ts';
+import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { hydrateSlotBy, hydrateSlotsBy, storedSlotRead } from './stored-slot.ts';
 import { treeOf, treeOfToken, treeTokenOf } from './tree-token.ts';
@@ -881,43 +880,31 @@ export function hasKind(v: object): v is { kind: string } & Record<string, unkno
 export type WrapNode = (data: object, tree: TreeHandle) => unknown;
 
 /**
- * One stored value as an accessor returns it: the node the registry holds at its index and `role`, else a
- * coordinate read `depth` levels down (one when absent) and hydrated as the node it reads as, a
- * native node wrapped and registered (`wrapRegistered`), and anything else (a wrapped node, a kind id such as
- * a unit variant's, a boolean, text) as it is.
+ * One stored value as an accessor returns it: a coordinate read `depth` levels down (one when absent) and
+ * hydrated as the node it reads as, a native node wrapped, and anything else (a wrapped node, a kind id such
+ * as a unit variant's, a boolean, text) as it is.
  */
-export function hydrateWith(value: unknown, tree: TreeHandle, wrap: WrapNode, depth?: number, role: Role = 'node'): unknown {
+export function hydrateWith(value: unknown, tree: TreeHandle, wrap: WrapNode, depth?: number): unknown {
 	if (value === null || typeof value !== 'object' || Array.isArray(value)) return value;
 	if (isCoordinate(value)) {
-		if (tree.arena !== undefined && '$node' in value) return registered(tree, coordinateIndex(value, tree.arena.format.nodeId), role) ?? hydrateWith(tree.arena.named(value as never), tree, wrap, undefined, role);
-		const known = decodeTree(value.$treeHandle) === tree.id ? registered(tree, decodeIndex(value.$treeHandle), role) : undefined;
-		return known ?? hydrateWith(readNode(tree, value, depth), tree, wrap, undefined, role);
+		if (tree.arena !== undefined && '$node' in value) return hydrateWith(tree.arena.named(value as never), tree, wrap);
+		return hydrateWith(readNode(tree, value, depth), tree, wrap);
 	}
 	if (isTypedNode(value) || typeof (value as { readonly $type?: unknown }).$type !== 'number') return value;
-	return wrapRegistered(value, tree, wrap, role);
+	return wrap(value, tree);
 }
 
-
-/** The role an envelope's content is reached in: `aliasContent` when it shares the envelope's parser node (both stamp one index), else `node`. */
-export function contentRole(envelope: object, content: () => unknown): Role {
-	const own = indexOf(envelope);
-	if (own === undefined) return 'node';
-	const value = content();
-	return value !== null && typeof value === 'object' && own === indexOf(value) ? 'aliasContent' : 'node';
+/** The value of slot `key` of a wrapped node, hydrated by `hydrateWith` and written back into the slot. */
+export function hydrateSlotWith(node: object, key: string, tree: TreeHandle, wrap: WrapNode): unknown {
+	return hydrateSlotBy(node, key, (value) => hydrateWith(value, tree, wrap));
 }
 
-/** The value of slot `key` of a wrapped node, hydrated by `hydrateWith` in `role` and written back into the slot. */
-export function hydrateSlotWith(node: object, key: string, tree: TreeHandle, wrap: WrapNode, role: Role = 'node'): unknown {
-	return hydrateSlotBy(node, key, (value) => hydrateWith(value, tree, wrap, undefined, role));
-}
-
-export function childSlot(node: RecordHandle, word: number, width: number, forms: number, built: number, wrap?: WrapNode, aliasContent = false, spellings?: Readonly<Record<string, string>>): unknown {
+export function childSlot(node: RecordHandle, word: number, width: number, forms: number, built: number, wrap?: WrapNode, spellings?: Readonly<Record<string, string>>): unknown {
 	const cache = cacheOf(node);
 	const uncached = spellings !== undefined && readingStored();
 	if (!uncached && word in cache) return cache[word];
 	const value = recordSlot(node, word, width, forms, built);
-	const role = aliasContent ? contentRole(node, () => value) : 'node';
-	const child = wrap === undefined ? value : hydrateWith(value, node.$tree, wrap, undefined, role);
+	const child = wrap === undefined ? value : hydrateWith(value, node.$tree, wrap);
 	if (uncached) return child;
 	undoIfFillFails(cache, word, undefined);
 	return (cache[word] = spelledMember(child, spellings));
@@ -1011,7 +998,6 @@ export {
 	type TreeHandle,
 	type TriviaSideName
 } from './read.ts';
-export type { Role } from './identity.ts';
 export { admitChildren, admitSlot, engineArenaOf, currentHandle, dispatched, inEngine, hydrateStored, recordBuilders, type EngineHandle } from './engine-scope.ts';
 export { checkDelimited, type DelimitedSpec } from './delimited-check.ts';
 export { inTreeEngine } from './engine-scope.ts';
@@ -1032,7 +1018,8 @@ export {
 	type InteriorSlot,
 	type ProjectedInterior
 } from './interior.ts';
-export { mapTriviaEntries, wrapRegistered };
+export { mapTriviaEntries };
+export { nodeEquals } from './equals.ts';
 export * from './runtime.ts';
 export {
 	positionWords,

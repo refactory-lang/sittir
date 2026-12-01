@@ -1,7 +1,7 @@
 // A built node read through its holder is the node its builder was given,
 // and a built node a side holds by address reads back as its builder's node.
 import { describe, expect, it } from 'vitest';
-import { constructions, expectGiven, heldCoordinate } from './constructions.mts';
+import { asNode, constructions, expectGiven, heldCoordinate } from './constructions.mts';
 
 const SOURCE = 'fn a() {}\nfn b(x: u8) { let x = 1; }\n';
 
@@ -20,7 +20,7 @@ describe.each(constructions)('a built node read through its holder (%s)', (_, rs
 		expect(fn.body().statements()).toBe(fn.body().statements());
 	});
 
-	it("is the parsed holder's node for a coordinate its builder was given, in a slot and in a list", () => {
+	it("is $equals the parsed holder's node for a coordinate its builder was given, in a slot and in a list", () => {
 		const parsed = rs.parse(SOURCE, { depth: 1 });
 		const fn = parsed.statements()[1];
 		if (fn === undefined || !rs.is.functionItem(fn)) throw new Error('expected a function');
@@ -31,11 +31,11 @@ describe.each(constructions)('a built node read through its holder (%s)', (_, rs
 			parameters: heldCoordinate(held) as never,
 			body: heldCoordinate(fn.body()) as never
 		});
-		expect(built.parameters()).toBe(fn.parameters());
+		expect(asNode(built.parameters()).$equals(fn.parameters())).toBe(true);
 		expect(built.parameters()).toHaveLength(1);
-		expect(built.body()).toBe(fn.body());
+		expect(built.body().$equals(fn.body())).toBe(true);
 		const file = b.sourceFile({ statements: parsed.statements().map((statement) => heldCoordinate(statement as object)) as never });
-		expect(file.statements()[1]).toBe(fn);
+		expect(asNode(file.statements()[1]).$equals(fn)).toBe(true);
 		expect(file.statements()).toBe(file.statements());
 		expect(rs.render(file).toString()).toBe('fn a() {}\n\nfn b(x: u8) { let x = 1; }\n');
 	});

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Arena, type NativeModuleLike } from '@sittir/common/engine';
 import { recordOf } from '@sittir/common/utils';
 import rust from '../src/index.ts';
-import { expectGiven } from './constructions.mts';
+import { asNode, expectGiven } from './constructions.mts';
 
 const objects = await rust.createEngine({ nodeStorage: 'object' });
 const records = await rust.createEngine();
@@ -227,14 +227,14 @@ describe('record construction', () => {
 		expect(recordOf(records.build.useWildcard(records.build.identifier('a')))).toBeTypeOf('number');
 	});
 
-	it('holds untouched parsed children by link, returning the parsed nodes', () => {
+	it('holds untouched parsed children by link, returning nodes $equals the parsed ones', () => {
 		const parsed = records.parse('fn f() { g(); }').statements()[0] as unknown as Built;
 		const name = (parsed.name as () => unknown)();
 		const body = (parsed.body as () => unknown)();
 		const fn = records.build.functionItem({ name: name as never, parameters: records.build.parameters(), body: body as never }) as unknown as Built;
 		expect(recordOf(fn)).toBeTypeOf('number');
-		expect((fn.name as () => unknown)()).toBe(name);
-		expect((fn.body as () => unknown)()).toBe(body);
+		expect(asNode((fn.name as () => unknown)()).$equals(name)).toBe(true);
+		expect(asNode((fn.body as () => unknown)()).$equals(body)).toBe(true);
 	});
 
 	it('renders a built record natively, as the object builders render the same tree', () => {

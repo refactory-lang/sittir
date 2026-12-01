@@ -5,10 +5,13 @@ import { createEngine } from '@sittir/common';
 import { isCoordinate } from '../../common/src/read.ts';
 import { treeOf } from '../../common/src/tree-token.ts';
 import rust from '../src/index.ts';
+import { asNode } from './constructions.mts';
 
 const engine = await createEngine(rust);
 const objects = await createEngine(rust, { nodeStorage: 'object' });
 const SOURCE = 'fn a() {}\nfn b() { let x = 1; }\n';
+
+const dispose = (node: unknown): void => (node as Disposable)[Symbol.dispose]();
 
 function viaAccessors(root: ReturnType<typeof engine.parse>) {
 	const second = root.statements()[1]!;
@@ -36,24 +39,24 @@ function countingReads(root: object): number[] {
 describe.each([
 	['a shallow read', 1],
 	['a deep read', Infinity]
-])('one wrapper per node, on %s', (_, depth) => {
-	it('a query returns the object the accessors return', () => {
+])('one node by address across routes, on %s', (_, depth) => {
+	it('a query returns a node $equals the one the accessors return', () => {
 		const root = engine.parse(SOURCE, { depth });
-		expect(viaQuery(root)).toBe(viaAccessors(root));
+		expect(viaQuery(root).$equals(viaAccessors(root))).toBe(true);
 	});
 
 	it('query first, accessor second', () => {
 		const root = engine.parse(SOURCE, { depth });
 		const queried = viaQuery(root);
-		expect(viaAccessors(root)).toBe(queried);
+		expect(viaAccessors(root).$equals(queried)).toBe(true);
 	});
 
-	it('the same object across two queries', () => {
+	it('$equals across two queries', () => {
 		const root = engine.parse(SOURCE, { depth });
-		expect(viaQuery(root)).toBe(viaQuery(root));
+		expect(viaQuery(root).$equals(viaQuery(root))).toBe(true);
 	});
 
-	it('includes is identity', () => {
+	it('includes compares by address', () => {
 		const root = engine.parse(SOURCE, { depth });
 		expect(root.$query().$descendants.includes(viaAccessors(root))).toBe(true);
 	});
@@ -63,7 +66,7 @@ describe.each([
 	['a let declaration', 'fn b() { let x = 1; let y = 2; }\n', engine.kinds.LetDeclaration],
 	['a variant arm', 'fn b() { let r = 0..1; let s = 2..3; }\n', engine.kinds.RangeExpressionBounded]
 ] as const)('a descendants query over %s', (_, source, kind) => {
-	it('reads only the matches not already registered, and no ancestor', () => {
+	it('reads only the matches, and no ancestor, each time it runs', () => {
 		const root = objects.parse(source, { depth: 1 });
 		const reads = countingReads(root);
 		const first = Array.from(root.$query().$descendants.ofType(kind));
@@ -71,8 +74,8 @@ describe.each([
 		expect(reads.length).toBe(first.length);
 		reads.length = 0;
 		const again = Array.from(root.$query().$descendants.ofType(kind));
-		expect(again).toEqual(first);
-		expect(reads).toEqual([]);
+		expect(again.map((node, at) => node.$equals(first[at]))).toEqual([true, true]);
+		expect(reads.length).toBe(first.length);
 	});
 });
 
@@ -95,39 +98,24 @@ describe.each([
 		const fn = root.$query().$descendants.ofType(engine.kinds.FunctionItem).at(1);
 		if (fn === undefined || !engine.is.functionItem(fn)) throw new Error('expected a function');
 		const statement = fn.body().statements()[0];
-		expect(viaAccessors(root)).toBe(statement);
+		expect(viaAccessors(root).$equals(statement)).toBe(true);
 		viaAccessors(root).$trivia.leading(engine.build.lineComment(' x'));
 		expect(root.$render()).toContain('// x\n');
 	});
 });
 
 describe('a variant arm a query reached', () => {
-	it('is returned by its accessor with no native read of its own', () => {
+	it('is $equals the node its accessor returns', () => {
 		const root = objects.parse('fn b() { let r = 0..1; }\n', { depth: 1 });
 		const reads = countingReads(root);
 		const [arm] = root.$query().$descendants.ofType(objects.kinds.RangeExpressionBounded);
-		const armReads = [...reads];
-		expect(armReads.length).toBe(1);
-		reads.length = 0;
+		expect(reads.length).toBe(1);
 		const fn = root.statements()[0];
 		if (fn === undefined || !objects.is.functionItem(fn)) throw new Error('expected a function');
 		const statement = fn.body().statements()[0];
 		if (statement === undefined || !objects.is.letDeclaration(statement)) throw new Error('expected a let declaration');
-		expect(statement.value()).toBe(arm);
-		expect(reads.filter((index) => armReads.includes(index))).toEqual([]);
+		expect(asNode(statement.value()).$equals(arm)).toBe(true);
 	});
-});
-
-describe('a collected wrapper', () => {
-	it('is wrapped again, and the new wrapper is the one every route returns', () => {
-		const fixture = fileURLToPath(new URL('../../common/tests/fixtures/registry-collect.mts', import.meta.url));
-		const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
-			cwd: fileURLToPath(new URL('..', import.meta.url)),
-			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' }
-		});
-		expect(JSON.parse(out.trim().split('\n').at(-1) ?? '')).toEqual({ collected: true, sameAfter: true });
-	}, 60_000);
 });
 
 describe('an alias envelope and its content', () => {
@@ -163,7 +151,7 @@ describe('an alias envelope and its content', () => {
 		expect(access.property()).toBe(envelope);
 		expect(envelope.content()).toBe(content);
 		expect(content).not.toBe(envelope);
-		expect(Array.from(root.$query().$descendants).find((node) => engine.is.fieldIdentifier(node))).toBe(envelope);
+		expect(Array.from(root.$query().$descendants).find((node) => engine.is.fieldIdentifier(node))?.$equals(envelope)).toBe(true);
 	});
 });
 
@@ -179,9 +167,9 @@ describe('ofType at an alias envelope', () => {
 		const root = engine.parse(SOURCE_FIELDS, { depth: 1 });
 		const fields = [...accessed(root)];
 		expect(fields.length).toBe(2);
-		expect([...root.$query().$descendants.ofType(engine.kinds.FieldIdentifier)]).toEqual(fields);
+		expect([...root.$query().$descendants.ofType(engine.kinds.FieldIdentifier)].map((node, at) => node.$equals(fields[at]))).toEqual([true, true]);
 		const [first] = root.$query().$descendants.ofType(engine.kinds.FieldIdentifier);
-		expect(first).toBe(fields[0]);
+		expect(first?.$equals(fields[0])).toBe(true);
 	});
 
 	it('does not select an aliased node by its content kind', () => {
@@ -252,24 +240,24 @@ function storageOf(node: object): Storage {
 }
 
 describe('a built node over parsed storage', () => {
-	it("hydrates a list item it stores into the parsed holder's object", () => {
+	it("reads a list item it stores as a node $equals the parsed holder's", () => {
 		const parsed = objects.parse(SOURCE, { depth: 1 });
 		const built = objects.build.sourceFile({ statements: storageOf(parsed)._statements });
 		const rendered = 'fn a() {}\n\nfn b() { let x = 1; }\n';
 		expect(built.$render()).toBe(rendered);
-		expect(built.statements()[0]).toBe(parsed.statements()[0]);
+		expect(asNode(built.statements()[0]).$equals(parsed.statements()[0])).toBe(true);
 		expect(built.statements()).toBe(built.statements());
 		expect(built.$render()).toBe(rendered);
 	});
 
-	it("hydrates a single slot it stores into the parsed holder's object", () => {
+	it("reads a single slot it stores as a node $equals the parsed holder's", () => {
 		const parsed = objects.parse(SOURCE, { depth: 1 });
 		const fn = parsed.statements()[1];
 		if (fn === undefined || !objects.is.functionItem(fn)) throw new Error('expected a function');
 		const stored = storageOf(fn);
 		expect(isCoordinate(stored._body)).toBe(true);
 		const built = objects.build.functionItem({ name: objects.build.identifier('c'), parameters: stored._parameters, body: stored._body });
-		expect(built.body()).toBe(fn.body());
+		expect(built.body().$equals(fn.body())).toBe(true);
 		expect(built.$render()).toBe('fn c() { let x = 1; }');
 	});
 
@@ -299,7 +287,7 @@ describe('a built node over parsed storage', () => {
 		expect(built.at(0)).toBe(items[0]);
 		expect(built[1]).toBe(items[1]);
 		expect([...built]).toEqual(items);
-		expect(built.at(0)).toBe(parsed.items()[0]);
+		expect(asNode(built.at(0)).$equals(parsed.items()[0])).toBe(true);
 	});
 
 	it('renders a write inside a coordinate it never read, as a holder built from the written node does', () => {
@@ -328,4 +316,130 @@ describe('a built node over parsed storage', () => {
 		scoped.dispose();
 		expect(() => built.statements()[0]).toThrow(/tree \d+/);
 	});
+});
+
+const arenas = await createEngine(rust, { nodeStorage: 'arena' });
+
+describe.each([
+	['object', objects],
+	['arena', arenas]
+] as const)('equality by address (%s storage)', (storage, rs) => {
+	const parse = () => rs.parse(SOURCE, { depth: 1 });
+	const statement = () => rs.build.expressionStatement.withSemi(rs.build.awaitExpression(rs.build.identifier('futures')));
+
+	it('a query result and an accessor read of one node are $equals, not necessarily ===', () => {
+		const root = parse();
+		const viaQuery = [...root.$query().$descendants.ofType(rs.kinds.FunctionItem)][0]!;
+		const viaAccessor = asNode(root.statements()[0]);
+		expect(viaQuery.$equals(viaAccessor)).toBe(true);
+		expect(viaAccessor.$equals(viaQuery)).toBe(true);
+		expect(viaQuery.$equals(root.statements()[1])).toBe(false);
+	});
+
+	it('a node of another tree, or no node, is not $equals', () => {
+		const node = asNode(parse().statements()[0]);
+		expect(node.$equals(parse().statements()[0])).toBe(false);
+		expect(node.$equals(undefined)).toBe(false);
+		expect(node.$equals({})).toBe(false);
+		expect(node.$equals(node)).toBe(true);
+	});
+
+	it('a slot read twice through one holder is one object, parsed and built', () => {
+		const root = parse();
+		const fn = root.statements()[1];
+		if (fn === undefined || !rs.is.functionItem(fn)) throw new Error('expected a function');
+		expect(root.statements()[1]).toBe(fn);
+		expect(fn.body()).toBe(fn.body());
+		const built = rs.build.sourceFile({ statements: [statement()] });
+		expect(built.statements()[0]).toBe(built.statements()[0]);
+	});
+
+	it('a built child read through its root is $equals the node its builder returned', () => {
+		const child = statement();
+		const root = rs.build.sourceFile({ statements: [child] });
+		const read = asNode(root.statements()[0]);
+		expect(read.$equals(child)).toBe(true);
+		expect(child.$equals(read)).toBe(true);
+		if (storage === 'object') expect(read).toBe(child);
+	});
+
+	it('one built node in two built roots reads $equals through each root', () => {
+		const child = statement();
+		const first = asNode(rs.build.sourceFile({ statements: [child] }).statements()[0]);
+		const second = asNode(rs.build.sourceFile({ statements: [child] }).statements()[0]);
+		expect(first.$equals(second)).toBe(true);
+		expect(first.$equals(child)).toBe(true);
+		expect(first.$equals(statement())).toBe(false);
+	});
+
+	it('an alias envelope and its own content are not $equals', () => {
+		const root = rs.parse('fn f() { a.b; }\n', { depth: 1 });
+		const access = [...root.$query().$descendants.ofType(rs.kinds.FieldExpression)][0];
+		if (access === undefined || !rs.is.fieldExpression(access)) throw new Error('expected a field expression');
+		const envelope = access.property();
+		if (!rs.is.fieldIdentifier(envelope)) throw new Error('expected a field identifier');
+		const content = envelope.content();
+		expect(envelope.$equals(content)).toBe(false);
+		expect(content.$equals(envelope)).toBe(false);
+		const queried = [...root.$query().$descendants].find((node) => rs.is.fieldIdentifier(node));
+		expect(queried?.$equals(envelope)).toBe(true);
+	});
+
+	it('a $with draft of a parsed node is not $equals that node', () => {
+		const fn = parse().statements()[1];
+		if (fn === undefined || !rs.is.functionItem(fn)) throw new Error('expected a function');
+		const draft = fn.$with.name(rs.build.identifier('z'));
+		expect(draft.$equals(fn)).toBe(false);
+		expect(fn.$equals(draft)).toBe(false);
+	});
+
+	it('a parsed root keeps its $errors with no registration', () => {
+		expect(rs.parse('fn (\n').$errors.length).toBeGreaterThan(0);
+		expect(parse().$errors).toEqual([]);
+	});
+
+	it('$query on a built node is undefined, and engine.query refuses it as today', () => {
+		const built = rs.build.sourceFile({ statements: [statement()] });
+		expect((built as { readonly $query?: unknown }).$query).toBeUndefined();
+		expect(() => rs.query(built)).toThrow();
+	});
+
+	if (storage === 'arena') {
+		it('$equals answers for a released node without reading it', () => {
+			const child = statement();
+			const root = rs.build.sourceFile({ statements: [child] });
+			const read = asNode(root.statements()[0]);
+			rs.release(root);
+			rs.release(child);
+			expect(read.$equals(child)).toBe(true);
+			expect(read.$equals(root)).toBe(false);
+			const tree = parse();
+			const viaQuery = [...tree.$query().$descendants.ofType(rs.kinds.FunctionItem)][0]!;
+			const viaAccessor = tree.statements()[0]!;
+			dispose(tree);
+			expect(viaQuery.$equals(viaAccessor)).toBe(true);
+		});
+	}
+
+	it(storage === 'arena' ? 'a render through a view after its tree is released refuses' : 'a read after its tree is disposed works', () => {
+		const root = parse();
+		const fn = root.statements()[1];
+		if (fn === undefined || !rs.is.functionItem(fn)) throw new Error('expected a function');
+		dispose(root);
+		if (storage === 'arena') expect(() => fn.$render()).toThrow(/released/);
+		else expect(fn.body().$render()).toContain('let x = 1;');
+	});
+});
+
+describe('a view only a query reached', () => {
+	it('is collected while its tree lives, every later route is $equals it, a dropped tree keeps no view, and a released root keeps no child', () => {
+		const fixture = fileURLToPath(new URL('../../common/tests/fixtures/view-collect.mts', import.meta.url));
+		const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
+			cwd: fileURLToPath(new URL('..', import.meta.url)),
+			encoding: 'utf8',
+			env: { ...process.env, SITTIR_BACKEND: 'native' }
+		});
+		const each = { queryViewCollected: true, equalAfter: true, droppedTreeViewsCollected: true };
+		expect(JSON.parse(out.trim().split('\n').at(-1) ?? '')).toEqual({ object: each, arena: { ...each, releasedRootKeepsNoChild: true } });
+	}, 120_000);
 });

@@ -232,7 +232,7 @@ export interface View<T, Ids = {}, Members = {}> extends Iterable<T> {
 	some(predicate: (node: T, index: number) => unknown): boolean;
 	/** Whether every element satisfies `predicate`. */
 	every(predicate: (node: T, index: number) => unknown): boolean;
-	/** Whether `node` is one of the elements: the same occurrence in the same tree for a parsed node, the same object otherwise. */
+	/** Whether `node` is one of the elements, compared by `$equals`: the same occurrence in the same tree for a parsed node, the same object for a node of object construction. */
 	includes(node: T): boolean;
 	/** The elements folded by `fn`, from the first element. @throws On an empty view. */
 	reduce(fn: (accumulated: T, node: T, index: number) => T): T;

@@ -1,6 +1,7 @@
 // The engines the side tests render through, one per construction.
 import { expect } from 'vitest';
 import { createEngine } from '@sittir/common';
+import type { NodeMethods } from '@sittir/types';
 import { coordinateOf, recordOf } from '@sittir/common/utils';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { carryTree } from '../../common/src/tree-token.ts';
@@ -31,4 +32,9 @@ export function expectGiven(read: unknown, given: object): void {
 }
 
 // A parsed node's coordinate as a lazy caller holds it: a copy that still holds its tree.
+export function asNode(value: unknown): NodeMethods {
+	if (typeof value !== 'object' || value === null) throw new Error('expected a node');
+	return value as NodeMethods;
+}
+
 export const heldCoordinate = (node: object): object => carryTree(node, { ...coordinateOf(node)! });

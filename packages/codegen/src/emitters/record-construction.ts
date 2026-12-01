@@ -177,6 +177,7 @@ function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions 
 		'    $render: handleRender,',
 		'    toString: handleToString,',
 		'    toJSON: refuseJSON,',
+		'    $equals: nodeEquals,',
 		...(trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
 		'    $engine: handleEngine,',
 		'    [LEAF_SITES]: null,',

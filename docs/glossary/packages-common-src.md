@@ -94,7 +94,7 @@ The handle a parsed tree is bound to: an `EngineHandle` that also carries the en
 
 ### `packages/common/src/engine-scope.ts::hydrateStored`
 
-A coordinate a built node stores, as the node every route returns: the coordinate's tree token selects the engine that read it, and that engine's generated `hydrate` reads and wraps it through the registry, so a built holder, a parsed holder and a query reach one object. Any other value passes through unchanged. A coordinate is refused rather than returned raw: one that holds no token (a copy, `assertHoldsTree`), one whose engine was disposed or whose tree was released (the message names the tree), and one read through an engine of another language. A factory resolves a list owner's read stub through it before sizing the list, the builder accessors through `hydrateStoredSlot` and `hydrateStoredSlots`, and a trivia reader through `hydrateTriviaEntry`.
+A coordinate a built node stores, as the parsed node it names: the coordinate's tree token selects the engine that read it, and that engine's generated `hydrate` reads and wraps it, so what a built holder, a parsed holder and a query return are `$equals` one another. Any other value passes through unchanged. A coordinate is refused rather than returned raw: one that holds no token (a copy, `assertHoldsTree`), one whose engine was disposed or whose tree was released (the message names the tree), and one read through an engine of another language. A factory resolves a list owner's read stub through it before sizing the list, the builder accessors through `hydrateStoredSlot` and `hydrateStoredSlots`, and a trivia reader through `hydrateTriviaEntry`.
 
 ### `packages/common/src/utils.ts::isNodeValue`
 
@@ -118,7 +118,7 @@ The one write-back for a single slot: the slot's value hydrated by `hydrateOne`,
 
 ### `packages/common/src/utils.ts::hydrateSlotWith`
 
-A wrapped node's single-slot accessor: `hydrateSlotBy` with `hydrateWith` in `role`.
+A wrapped node's single-slot accessor: `hydrateSlotBy` with `hydrateWith`.
 
 ### `packages/common/src/utils.ts::hydrateSlotsWith`
 
@@ -759,7 +759,7 @@ Refuses a delimited composite whose content would not read back inside its own d
 
 ### `packages/common/src/query.ts::entryOfCoordinate`
 
-A query result the native matcher returned as a coordinate, as a query entry: its kind and handle, and a `hydrate` that resolves the coordinate through `hydrateWith` under that tree's engine (`inTreeEngine`), so a match is read only when the caller asks for the node, and a match the registry already holds is the object its parent's accessor returns. It passes no role: a query yields each parser node once, as its alias envelope where an envelope and its content share one node.
+A query result the native matcher returned as a coordinate, as a query entry: its kind and handle, and a `hydrate` that resolves the coordinate through `hydrateWith` under that tree's engine (`inTreeEngine`), so a match is read only when the caller asks for the node. Each call makes a new view, `$equals` the one its parent's accessor returns. A query yields each parser node once, as its alias envelope where an envelope and its content share one node.
 
 ### `packages/common/src/query.ts::portablePathArgument`
 
@@ -853,33 +853,9 @@ The `Ids` of every query view a bound grammar's parsed nodes return (`View<T, Id
 
 The guard of a vocabulary path in one language's view. A bare kind id reads through the rows recorded for the language's `load` (`rowsByLoad`) by `readsAs`. If no engine of the language, or of a copy sharing its `load`, has loaded them yet, it throws, naming the language and asking for an engine first: answering false there would read as a classification. A node must carry a kind and pass the language check (`ofLanguage`, the `inLanguage` check `portableGuardsOf` builds once per view, the same one the language's kind test makes), and its engine must carry portable rows; it then reads by those rows. A node of another language, or one no engine stamped, answers false.
 
-### `packages/common/src/identity.ts::Role`
-
-How a route reaches a parsed node, the second half of its registry key. `aliasContent` is the content of an alias envelope that shares the envelope's parser node, and so its descendant index; every other route, an alias content that is its own parser node included, reaches a node as `node`. The role comes from the route, never from what the registry already holds.
-
-### `packages/common/src/identity.ts::keyOf`
-
-The registry key of an index and a role: twice the index, plus one for `aliasContent`. An index is below 2^32, so the key stays inside a double's exact range.
-
-### `packages/common/src/identity.ts::registered`
-
-The wrapper registered for a node of a tree, by index and role, while it lives: one map per `TreeHandle` object (a tree handle is bound to one engine surface), each entry a `WeakRef`, so the registry never keeps a wrapper, its token or its tree alive. Every route that hydrates (a parent's accessor, a query, the parse root) asks here first, which makes a node one object on its surface.
-
-### `packages/common/src/identity.ts::register`
-
-Records a wrapper for a node of a tree, by index and role, weakly. A finalization registry drops the entry when the wrapper is collected, unless a newer wrapper took the key since; the next route then wraps the node afresh and registers that.
-
 ### `packages/common/src/node-data.ts::indexOf`
 
 The descendant index a read node or a coordinate names itself by: `decodeIndex` of `treeHandleOf`. `undefined` for a node with no coordinate (a built node, a draft).
-
-### `packages/common/src/identity.ts::wrapRegistered`
-
-The one seat that wraps and registers: the wrapper the registry holds at the value's index and role, or the value wrapped and registered there. A value that names no index of `tree` (none at all, or one of another tree) is wrapped and not registered. The registry stores wrappers as `object` because one registry serves every kind; that what is registered at a tree, an index and a role is always the wrapper of one storage kind (measured over every corpus entry of rust, typescript and python, across the nested read, the read at the index and the query yield) is what makes returning it as `T` sound.
-
-### `packages/common/src/utils.ts::contentRole`
-
-The role an alias envelope's content accessor hydrates in: `aliasContent` when the content stamps the envelope's own index (the alias renamed one parser node), `node` when the content is its own parser node, which a query may also reach and which must then be one object. It compares the two values' stamped indexes, so it re-derives nothing the reader did not stamp.
 
 ### `packages/common/src/utils.ts::writeTrivia`
 
@@ -1427,6 +1403,14 @@ Records how an engine stores its nodes, for the live engine and its identity ali
 
 What a built node names: its arena, its record's address, and a leaf's interned text; `undefined` for any other value, a copy of a built node included. The map lives in a module that imports nothing at run time, so the arena (`adoptBuilt`) and the node data that finds a built record's trivia table (`tableAt`) share it without importing each other.
 
+### `packages/common/src/built-ref.ts::sameLeafSite`
+
+Whether two leaf sites name one place: the same holder, word and item, whether each is packed into a number (`packSite`) or kept as a triple because a part was too large to pack.
+
+### `packages/common/src/built-ref.ts::placedAt`
+
+Whether a built leaf is placed at `site`: one of the sites its `[LEAF_SITES]` lists (`placeLeaf`), compared part by part. It counts every listed site, a pruned-away one included until the next prune, and reads no record, so a site whose holder was released still answers.
+
 ### `packages/common/src/node-data.ts::SideEntries`
 
 One side of a node (its leading, trailing or inner comments) and the tree whose trivia table holds it. `tree` is `undefined` when the node holds the side as its own data. `sideEntries` returns it, so each side is read from the place it lives rather than from one choice made per node: a rebuilt node that wrote one side and inherited the other reads each one from its own source.
@@ -1760,3 +1744,7 @@ Checks one object node: its row (`checkRow`) when its `$type` has one, then each
 ### `packages/common/src/verify-structure.ts::verifyBuilt`
 
 Walks one slot value. An array is walked item by item. An object is verified only when its source stamp is `Source.Factory` (`sourceOf`); a read node, a coordinate or an object already in `seen` is skipped, and a non-object passes.
+
+### `packages/common/src/equals.ts::nodeEquals`
+
+Every node literal names it as `$equals`, the one test of whether two views are one node: each route makes a new view, and only a holder's cache keeps one. It compares what each view already carries, and reads nothing: the tree (the token every read object holds, `treeTokenOf`, which for arena storage is the engine's arena token; else a built arena node's `$tree`) and the kind first, then the address: a record view's `$at`; a built leaf's site (`$site` on a placed copy, the sites `[LEAF_SITES]` lists on the builder's own leaf, `placedAt`); a read node's coordinate (`$node`, with `$site` for a node a cell names, or the tree handle for an object read). An alias envelope and its content differ by kind, so they are never equal. A node with no tree (an object built node) or no address (a `$with` draft, which drops its coordinate) equals only itself, and no node equals a value of another engine. Because nothing is read, it answers for a released node as it did before the release.

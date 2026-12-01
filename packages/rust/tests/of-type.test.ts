@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import type { NodeMethods } from '@sittir/types';
 import { treeOf } from '../../common/src/tree-token.ts';
 import rust from '../src/index.ts';
 
@@ -24,7 +25,7 @@ describe('ofType and is.* share one membership test', () => {
 		const selected = [...root.$query().$descendants.ofType(kind as never)];
 		expect(selected.length).toBeGreaterThan(0);
 		expect(selected.length).toBe(accepted.length);
-		expect(selected.every((node, index) => node === accepted[index])).toBe(true);
+		expect(selected.every((node, index) => (node as NodeMethods).$equals(accepted[index]))).toBe(true);
 		expect(selected.every((node) => engine.is.kind(node as never, kind as never))).toBe(true);
 	});
 
