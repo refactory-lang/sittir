@@ -754,15 +754,15 @@ Run on Task 6's branch before its PR is opened. Tasks 2–5 carry the standard C
   Anything over the bar is reported before the PR, with its cause.
 - [x] **Step 2: Open Task 6's PR to master.** The body carries the table and checks the spec's memory claim against it. Merge waits for the user's word. Opened as #1227.
 
-**A tree parsed and held unread is a planned trade-off** (the maintainer, 2026-12-01: "Planned trade-off"). Hydrating at parse writes every node's record, while object storage keeps tree-sitter's tree until something reads it. Measured on master's paths at `b12c587b8`, one file per grammar, 50 trees, unread, native memory per tree:
+**A tree parsed and held unread costs less in arena storage than in object storage.** Resident memory per tree, measured at `b12c587b8`: one process per storage and grammar, 200 trees of one file kept unread, the difference after a forced collection, two rounds.
 
-| grammar, file | arena: records + source + counts | object: tree-sitter's tree | arena ÷ object |
+| grammar, file | object storage | arena storage | arena ÷ object |
 | --- | --- | --- | --- |
-| rust, `engine.rs` (24,766 B) | 207,758 + 24,780 + 34,225 = 267,409 | 32,598 | 8.2 |
-| python, `_pylong.py` (28,356 B) | 184,334 + 28,368 + 30,351 = 243,531 | 33,804 | 7.2 |
-| typescript, `query.ts` (27,652 B) | 389,730 + 27,664 + 64,138 = 482,396 | 35,079 | 13.8 |
+| rust, `engine.rs` (24,766 B) | 581,798 / 581,143 | 217,744 / 236,012 | 0.37–0.41 |
+| python, `_pylong.py` (28,356 B) | 590,808 / 591,628 | 213,320 / 215,368 | 0.36 |
+| typescript, `query.ts` (27,652 B) | 1,312,690 / 1,304,743 | 443,597 / 442,778 | 0.34 |
 
-A record takes 58–67 B per node against tree-sitter's 5–12 B. The chunks are 99.7% full, and small sources share one chunk, so none of it is rounding. Once a tree is read, arena keeps far less than object storage, which then holds every node as JavaScript objects. A paired-run row for a tree parsed and held unread watches the ratio; it is reported, not gated.
+An earlier comparison of each storage's own counter read the other way, 7–14 times object storage, and was ruled a planned trade-off the same day. Object storage's counter (`treeMemory().counted`, from `ParsedTree::native_bytes`) leaves tree-sitter's tree out, so that comparison set arena's whole footprint against a fraction of object storage's. The ruling had no gap to rule on. A paired-run row for a tree parsed and held unread checks the ratio from now on; it is reported, not gated.
 
 ### Task 7b: How a caller bounds what it keeps, specified before more is built on it
 
