@@ -171,16 +171,22 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 	nameSites(rules);
 	const out: Record<string, R> = { ...rules };
 	const bodies = new Map<string, R>();
+	const keyOf = new Map<string, string>();
 	const ownersOf: Record<string, string[]> = {};
 	for (const [owner, rule] of nonTerminal(rules)) {
 		let holds = false;
 		const rewritten = mapTextTokenSites(rule, {
 			visit: (site) => {
-				if (selects !== undefined && !selected.has(bodyKey(site))) return site;
+				const key = bodyKey(site);
+				if (selects !== undefined && !selected.has(key)) return site;
 				holds = true;
 				const { annotations } = site as R & { annotations?: unknown };
-				const name = nameOf.get(bodyKey(site))!;
-				if (!bodies.has(name)) bodies.set(name, bodyOf(site));
+				const name = nameOf.get(key)!;
+				const claimed = keyOf.get(name);
+				if (claimed === undefined) {
+					keyOf.set(name, key);
+					bodies.set(name, bodyOf(site));
+				} else if (claimed !== key) throw new Error(`mintInlineTextTokens: '${owner}' and '${ownersOf[name]![0]}' mint '${name}' for different tokens`);
 				if (!(ownersOf[name] ??= []).includes(owner)) ownersOf[name].push(owner);
 				const reference = ctx.symbol(name);
 				return annotations === undefined ? reference : ({ ...reference, annotations } as R);

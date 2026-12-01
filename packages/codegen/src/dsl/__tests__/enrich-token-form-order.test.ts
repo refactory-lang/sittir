@@ -119,3 +119,14 @@ describe('an unsplit text token that would take the split token\'s name is refus
 		await expect(evaluateTempGrammar({ extras: '', rules }, '', {})).rejects.toThrow("mintInlineTextTokens: 'source' mints 'source_text1', which the grammar already names");
 	}, 60_000);
 });
+
+describe('two different text tokens that would share one minted name are refused', () => {
+	it.each([
+		['unsplit', "/[0-9]+/", "/[a-z]+/"],
+		['split', "token(choice('x', seq('y', 'z')))", "token(choice('a', seq('b', 'c')))"]
+	])('%s', async (_, first, second) => {
+		await expect(
+			evaluateTempGrammar({ extras: '', rules: `source: ($) => seq($.a, $._a), a: () => seq('(', ${first}, ')'), _a: () => seq('[', ${second}, ']')` }, '', {})
+		).rejects.toThrow("mintInlineTextTokens: '_a' and 'a' mint 'a_text' for different tokens");
+	}, 60_000);
+});
