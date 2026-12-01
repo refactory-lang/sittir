@@ -2740,7 +2740,8 @@ export const coerceToVariableDeclaration: Seat<
 		_tail[0] !== null &&
 		!Array.isArray(_tail[0]) &&
 		!isNodeValue(_tail[0]) &&
-		'declarators' in (_tail[0] as object)
+		('declarators' in (_tail[0] as object) ||
+			('$options' in (_tail[0] as object) && Object.keys(_tail[0] as object).length === 1))
 			? _readOptions('variable_declaration', _tail[0] as _LooseFieldInput)
 			: undefined;
 	const options = (
@@ -2750,7 +2751,11 @@ export const coerceToVariableDeclaration: Seat<
 				: _combineOptions('variable_declaration', input[0] as object, _keyed.given)
 			: (_keyed?.given ?? {})
 	) as T.VariableDeclaration.Options;
-	const _rest = (_keyed === undefined ? _tail : [_keyed.slots]) as unknown as readonly unknown[];
+	const _rest = (_keyed === undefined
+		? _tail
+		: 'declarators' in (_keyed.slots as object)
+			? [_keyed.slots]
+			: []) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.VariableDeclaration))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildVariableDeclaration>;
 	const _elems: readonly unknown[] = (() => {
@@ -2868,7 +2873,8 @@ export const coerceToStatementBlock: EmptyForm<
 		_tail[0] !== null &&
 		!Array.isArray(_tail[0]) &&
 		!isNodeValue(_tail[0]) &&
-		'statements' in (_tail[0] as object)
+		('statements' in (_tail[0] as object) ||
+			('$options' in (_tail[0] as object) && Object.keys(_tail[0] as object).length === 1))
 			? _readOptions('statement_block', _tail[0] as _LooseFieldInput)
 			: undefined;
 	const options = (
@@ -2878,7 +2884,11 @@ export const coerceToStatementBlock: EmptyForm<
 				: _combineOptions('statement_block', input[0] as object, _keyed.given)
 			: (_keyed?.given ?? {})
 	) as T.StatementBlock.Options;
-	const _rest = (_keyed === undefined ? _tail : [_keyed.slots]) as unknown as readonly unknown[];
+	const _rest = (_keyed === undefined
+		? _tail
+		: 'statements' in (_keyed.slots as object)
+			? [_keyed.slots]
+			: []) as unknown as readonly unknown[];
 	const _elems: readonly unknown[] = (() => {
 		if (_rest.length !== 1) return _rest;
 		const head: unknown = _rest[0];

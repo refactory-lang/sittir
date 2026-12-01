@@ -3496,9 +3496,9 @@ export function leadingOptionsSplit(options: LeadingOptions, restName: string, r
 	return [
 		optsFirst,
 		`  const ${tail} = (_optsFirst ? ${source}.slice(1) : ${source}) as readonly unknown[];`,
-		`  const _keyed = ${tail}.length === 1 && typeof ${tail}[0] === 'object' && ${tail}[0] !== null && !Array.isArray(${tail}[0]) && !isNodeValue(${tail}[0]) && ${JSON.stringify(keyed.listKey)} in (${tail}[0] as object) ? _readOptions(${JSON.stringify(keyed.kind)}, ${tail}[0] as _LooseFieldInput) : undefined;`,
+		`  const _keyed = ${tail}.length === 1 && typeof ${tail}[0] === 'object' && ${tail}[0] !== null && !Array.isArray(${tail}[0]) && !isNodeValue(${tail}[0]) && (${JSON.stringify(keyed.listKey)} in (${tail}[0] as object) || ('$options' in (${tail}[0] as object) && Object.keys(${tail}[0] as object).length === 1)) ? _readOptions(${JSON.stringify(keyed.kind)}, ${tail}[0] as _LooseFieldInput) : undefined;`,
 		`  const options = (_optsFirst ? (_keyed === undefined ? ${head} : _combineOptions(${JSON.stringify(keyed.kind)}, ${head} as object, _keyed.given)) : _keyed?.given ?? {}) as ${options.type};`,
-		`  const ${restName} = (_keyed === undefined ? ${tail} : [_keyed.slots]) as unknown as ${restType};`
+		`  const ${restName} = (_keyed === undefined ? ${tail} : ${JSON.stringify(keyed.listKey)} in (_keyed.slots as object) ? [_keyed.slots] : []) as unknown as ${restType};`
 	];
 }
 

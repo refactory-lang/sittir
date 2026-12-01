@@ -122,3 +122,23 @@ describe.each(['object', 'arena'] as const)('a frozen options parameter merges w
 		expect(build({ content: 'ff', $options: { radixPrefix: '0X' } }, Object.freeze({ radixPrefix: undefined })).$render()).toBe('0Xff');
 	});
 });
+
+describe.each(['object', 'arena'] as const)('a list config holding only $options is an empty list, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it('takes the terminator of a statement block whose whole config is its block', async () => {
+		const ts = await engine;
+		const built = ts.build.statementBlock({ $options: { terminator: ts.kinds.AutomaticSemicolon } } as never);
+		expect(built.$render()).toBe(ts.build.statementBlock({ terminator: ts.kinds.AutomaticSemicolon } as never).$render());
+		expect((built as unknown as { terminator(): unknown }).terminator()).toBe(ts.kinds.AutomaticSemicolon);
+	});
+
+	it('still reads a config with its list key beside the block', async () => {
+		const ts = await engine;
+		const built = ts.build.statementBlock({ statements: [], $options: { terminator: ts.kinds.AutomaticSemicolon } } as never);
+		expect((built as unknown as { terminator(): unknown }).terminator()).toBe(ts.kinds.AutomaticSemicolon);
+	});
+});
