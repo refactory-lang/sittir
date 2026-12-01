@@ -1,9 +1,11 @@
 # Shared arena: one typed node across the native boundary
 
-**Status:** Draft for review. Written 2026-10-01; revised 2026-10-04 against master `106475358`
-for the maintainer's read-side direction, then for the maintainer's rulings on its ten open choices
-and the one they raised (**Rulings (2026-10-04)**, at the end). The rest follows from the direction,
-the measurements below, or rulings already made.
+**Status:** ruled by the maintainer, 2026-10-04: the direction below and the ten open choices plus
+the one they raised (**Rulings (2026-10-04)**, at the end). Written 2026-10-01 and revised
+2026-10-04 against master `106475358`; later rulings amend it where they change a section. The rest
+follows from the direction, the measurements below, or rulings already made. Where the arena work
+stands and in what order it goes: the arena plan's "Order across the arena work"
+(`docs/superpowers/plans/2026-11-06-arena-trees-from-records.md`).
 
 ## Direction (ruled by the maintainer, 2026-10-04)
 
