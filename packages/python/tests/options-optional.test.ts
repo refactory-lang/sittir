@@ -4,7 +4,7 @@ import python from '../src/index.ts';
 
 type Build = Record<string, (...args: unknown[]) => { $render(): string }>;
 
-describe.each(['object', 'arena'] as const)('a config with no $options builds as it always did, %s storage', (nodeStorage) => {
+describe.each(['object', 'arena'] as const)('a config with no options builds as it always did, %s storage', (nodeStorage) => {
 	const engine = createEngine(python, { nodeStorage });
 	afterAll(async () => {
 		(await engine).dispose();
