@@ -260,9 +260,9 @@ Its spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-des
 
 A slot that can hold captured text is two words. Every other slot, and every list item, is one. A kind's parsed slot offsets then equal its built ones up to its first slot that can hold text.
 
-**Decided in this plan, for the maintainer's review:**
-- A leaf's kind is read from its row, as a child's is from its header and a built leaf's from its entry, so the kind is stored once. The spec says a leaf cell "names its row, which holds the span" and leaves the kind open. Keeping the kind in the cell instead leaves a row 30 bits less the kind bits.
-- Captured text keeps its start in a word of its own, so a start keeps all 32 bits and the length takes 30.
+**Ruled by the maintainer, 2026-12-01:**
+- A leaf cell is as close to a built cell as one word allows ("Whatever makes it identical to a built cell"). It holds no kind, as a built leaf cell holds none, and names what holds its kind and span, as a built leaf cell names its entry. A child or a unit cell is the built cell's word bit for bit. A leaf cell cannot be: the built form that names a parsed leaf is a link record (`Cell::ReadLeaf`), which adds words to every leaf, and fewer words per node comes first. Its low two bits name its form where a built cell's mark changed edges.
+- Captured text is `[len << 2 | 3, start]`: a start keeps all 32 bits, and the length takes 30.
 - A row and a record address each take 30 bits, as a built cell's address does (`CellWord::of`). A larger one is refused by name when the read writes it, as a row past its field is today (`CellShape::pack`).
 
 **Files:**
@@ -282,7 +282,8 @@ A slot that can hold captured text is two words. Every other slot, and every lis
 - [ ] **Step 1: Propose, before code.** The census (`read_census.rs` and `analyze.mjs`, kept) gains four columns per grammar and corpus: the largest row, the largest record address, the longest captured string, and the leaf and `MISSING` unit cells whose kind differs from their row's (name which kind the cell holds: `NodeFacts::kind` or `display()`). `CENSUS` on every census corpus, then report to brainstorm:
   - each bound against its 30 bits, with the grammar's kind bits beside it;
   - the kind column, which must be 0 everywhere;
-  - per call site above, whether it already holds the holder's run, and the work each read adds: a child's header word, a leaf's side-record `RUN` word and row words, and in JavaScript whether `parsedLeaf` reads its span eagerly (its coordinate's `$span`) or only for `$text`.
+  - per call site above, whether it already holds the holder's run, and the work each read adds: a child's header word, a leaf's side-record `RUN` word and row words, and in JavaScript whether `parsedLeaf` reads its span eagerly (its coordinate's `$span`) or only for `$text`;
+  - how a leaf cell names its row: by its arena address, as a built cell names its entry, so the row is read without the holder's side record and its `RUN` word; or by the word it starts at in the holder's run plus 2, as today. Propose the arena address unless a reader needs the holder-relative number (a link record's row, a `NodeId`, the census), and name each one found. It comes to the maintainer, since the arena spec rules that a cell names its row by the word it starts at.
 
   A bound a corpus exceeds, or a kind that differs, stops the task. Code starts when brainstorm relays the ruling.
 - [ ] **Step 2: Write the failing tests.**
