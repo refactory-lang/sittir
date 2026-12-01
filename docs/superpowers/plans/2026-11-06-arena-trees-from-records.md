@@ -29,7 +29,7 @@
 The maintainer, 2026-12-01: the one-view work first, then the record-dedup cleanup. This plan is the arena plan; `docs/superpowers/plans/2026-12-01-one-view-per-kind.md` is the view plan. A task number always names its plan.
 
 1. View plan Tasks 1–4. Task 1 is #1342.
-2. The record-dedup spec, then its plan.
+2. The record dedup. The maintainer, 2026-12-01: fewer words per node first, then one source per fact. Its first piece is token-rows plan Task 11, the one-word parsed cell (`docs/superpowers/plans/2026-11-17-read-without-fixed-token-rows.md`). The record-dedup spec is written from what that task measures, then its plan.
 3. Arena plan Task 7b: how a caller bounds what it keeps.
 4. Arena plan Tasks 9–13: the lock-free state.
 
