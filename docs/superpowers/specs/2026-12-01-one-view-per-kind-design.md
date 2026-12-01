@@ -1,6 +1,6 @@
 # A parsed node is the same view as a built one: design
 
-**Status:** draft for the maintainer, 2026-12-01.
+**Status:** approved by the maintainer, 2026-12-01. Plan: `docs/superpowers/plans/2026-12-01-one-view-per-kind.md`.
 
 ## Intent
 
