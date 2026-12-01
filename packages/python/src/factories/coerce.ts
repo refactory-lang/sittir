@@ -292,69 +292,46 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _splitOptions(kind, rest, options);
-	return _buildWithOptions(kind, split.slots, split.given ?? {});
+	return _buildWithOptions(kind, rest, options ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: _slotsOf(v) };
 }
 
 function _defined(options: object): Record<string, unknown> {
 	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
 }
 
-function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
-	const found = _defined(options);
-	for (const k of keys) {
-		const v = (options as Record<string, unknown>)[k];
-		if (v !== undefined) found[k] = v;
-	}
-	return found;
-}
-
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
-	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
-	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
-		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
-		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
-		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
-		getOwnPropertyDescriptor: (_target, key) => {
-			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
-			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
-		}
-	}) as _LooseFieldInput;
+function _isConfigBag(v: unknown): v is Record<string, unknown> {
+	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _splitOptions(
-	kind: string,
-	rest: _LooseFieldInput,
-	options?: object
-): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const keys = _optionKeys[kind];
-	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
-	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
-	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
-		return { slots: rest, given: explicit };
-	const own: Record<string, unknown> = {};
-	for (const k of keys) {
-		const v = (rest as Record<string, unknown>)[k];
-		if (v !== undefined) own[k] = v;
+function _slotsOf(rest: object): _LooseFieldInput {
+	const slots = Object.create(Object.getPrototypeOf(rest)) as object;
+	for (const key of Reflect.ownKeys(rest)) {
+		if (key === '$type') continue;
+		Object.defineProperty(slots, key, {
+			value: (rest as Record<PropertyKey, unknown>)[key],
+			enumerable: Object.prototype.propertyIsEnumerable.call(rest, key),
+			writable: true,
+			configurable: true
+		});
 	}
-	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+	return slots;
 }
 
-function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {
 	const optioned = _fromOptioned[kind];
-	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
-	return optioned(slots, given);
+	if (optioned === undefined)
+		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
+	return optioned(rest, options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -365,8 +342,8 @@ function _resolveByKind<K extends keyof _FromMap>(
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	const split = _splitOptions(kind, rest, options);
-	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
+	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
+		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
 	if (!(kind in _leafRegistry) || !config) return fn(rest);
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
@@ -1365,9 +1342,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _splitOptions(kind, v, options);
-		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
-			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
+		if (_fromOptioned[kind] !== undefined) return _buildWithOptions(kind, v, options ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -5395,6 +5370,14 @@ export function coerceToForInClause(
 	input: T.ForInClause.Loose,
 	options?: T.ForInClause.Options
 ): ReturnType<typeof F.buildForInClause> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['trailingComma'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['trailingComma'] !== undefined)
+				throw new TypeError('for_in_clause: trailingComma given twice, in the options and in the config');
+			options = { ...(options as object | undefined), trailingComma: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.ForInClause.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildForInClause>;
 	currentHandle()?.admit?.(TSKindId.ForInClause, [input]);
@@ -6744,6 +6727,20 @@ export function coerceToIntegerHexLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong)) {
+		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
+				throw new TypeError('integer_hex_long: radixPrefix given twice, in the options and in the config');
+			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+		}
+		const _own1 = (input as Record<string, unknown>)['marker'];
+		if (_own1 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('integer_hex_long: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own1 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -6832,6 +6829,14 @@ export function coerceToIntegerHexPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain)) {
+		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
+				throw new TypeError('integer_hex_plain: radixPrefix given twice, in the options and in the config');
+			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerHexPlain>,
@@ -6925,6 +6930,20 @@ export function coerceToIntegerOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong)) {
+		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
+				throw new TypeError('integer_octal_long: radixPrefix given twice, in the options and in the config');
+			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+		}
+		const _own1 = (input as Record<string, unknown>)['marker'];
+		if (_own1 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('integer_octal_long: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own1 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -7013,6 +7032,14 @@ export function coerceToIntegerOctalPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain)) {
+		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
+				throw new TypeError('integer_octal_plain: radixPrefix given twice, in the options and in the config');
+			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerOctalPlain>,
@@ -7106,6 +7133,20 @@ export function coerceToIntegerBinaryLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong)) {
+		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
+				throw new TypeError('integer_binary_long: radixPrefix given twice, in the options and in the config');
+			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+		}
+		const _own1 = (input as Record<string, unknown>)['marker'];
+		if (_own1 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('integer_binary_long: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own1 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -7194,6 +7235,14 @@ export function coerceToIntegerBinaryPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain)) {
+		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
+				throw new TypeError('integer_binary_plain: radixPrefix given twice, in the options and in the config');
+			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerBinaryPlain>,
@@ -7271,6 +7320,14 @@ export function coerceToIntegerLegacyOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong)) {
+		const _own0 = (input as Record<string, unknown>)['marker'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('integer_legacy_octal_long: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerLegacyOctalLong>,
@@ -7379,6 +7436,14 @@ export function coerceToIntegerDecimalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong)) {
+		const _own0 = (input as Record<string, unknown>)['marker'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('integer_decimal_long: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerDecimalLong>,
@@ -7465,6 +7530,14 @@ export function coerceToFloatPoint(
 	input: T.FloatPoint.Loose,
 	options?: T.FloatPoint.Options
 ): ReturnType<typeof F.buildFloatPoint> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['marker'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('float_point: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.FloatPoint.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatPoint>;
 	currentHandle()?.admit?.(TSKindId.FloatPoint, [input]);
@@ -7531,6 +7604,14 @@ export function coerceToFloatLeadingPoint(
 	input: T.FloatLeadingPoint.Loose,
 	options?: T.FloatLeadingPoint.Options
 ): ReturnType<typeof F.buildFloatLeadingPoint> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['marker'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('float_leading_point: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.FloatLeadingPoint.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatLeadingPoint>;
 	currentHandle()?.admit?.(TSKindId.FloatLeadingPoint, [input]);
@@ -7587,6 +7668,14 @@ export function coerceToFloatScientific(
 	input: T.FloatScientific.Loose,
 	options?: T.FloatScientific.Options
 ): ReturnType<typeof F.buildFloatScientific> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['marker'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('float_scientific: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.FloatScientific.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatScientific>;
 	currentHandle()?.admit?.(TSKindId.FloatScientific, [input]);
@@ -9277,213 +9366,222 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 	float_point: (rest, options) => coerceToFloatPoint(rest as never, options as never),
 	float_leading_point: (rest, options) => coerceToFloatLeadingPoint(rest as never, options as never),
 	float_scientific: (rest, options) => coerceToFloatScientific(rest as never, options as never),
-	string_start: (rest, options) =>
-		F.buildStringStart(
+	string_start: (rest, options) => {
+		let _options: object | undefined = options;
+		if (_isConfigBag(rest)) {
+			const _own0 = (rest as Record<string, unknown>)['quote'];
+			if (_own0 !== undefined) {
+				if ((_options as Record<string, unknown> | undefined)?.['quote'] !== undefined)
+					throw new TypeError('string_start: quote given twice, in the options and in the config');
+				_options = { ...(_options as object | undefined), quote: _own0 } as typeof _options;
+			}
+		}
+		return F.buildStringStart(
 			(typeof rest === 'object' && rest !== null ? (rest as Record<string, unknown>)['prefix'] : rest) as never,
-			options as never
-		),
-	string_end: (rest, options) =>
-		F.buildStringEnd((typeof rest === 'object' && rest !== null ? rest : {}) as never, options as never)
+			_options as never
+		);
+	},
+	string_end: (rest, options) => {
+		let _options: object | undefined = options;
+		if (_isConfigBag(rest)) {
+			const _own0 = (rest as Record<string, unknown>)['content'];
+			if (_own0 !== undefined) {
+				if ((_options as Record<string, unknown> | undefined)?.['content'] !== undefined)
+					throw new TypeError('string_end: content given twice, in the options and in the config');
+				_options = { ...(_options as object | undefined), content: _own0 } as typeof _options;
+			}
+			const _own1 = (rest as Record<string, unknown>)['quote'];
+			if (_own1 !== undefined) {
+				if ((_options as Record<string, unknown> | undefined)?.['quote'] !== undefined)
+					throw new TypeError('string_end: quote given twice, in the options and in the config');
+				_options = { ...(_options as object | undefined), quote: _own1 } as typeof _options;
+			}
+		}
+		return F.buildStringEnd((typeof rest === 'object' && rest !== null ? rest : {}) as never, _options as never);
+	}
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
 	Object.create(null),
 	{
-		for_in_clause: ['trailingComma'],
-		string: [],
-		integer_hex_long: ['radixPrefix', 'marker'],
-		integer_hex_plain: ['radixPrefix'],
-		integer_octal_long: ['radixPrefix', 'marker'],
-		integer_octal_plain: ['radixPrefix'],
-		integer_binary_long: ['radixPrefix', 'marker'],
-		integer_binary_plain: ['radixPrefix'],
-		integer_legacy_octal_long: ['marker'],
-		integer_decimal_long: ['marker'],
-		float_point: ['marker'],
-		float_leading_point: ['marker'],
-		float_scientific: ['marker'],
-		string_start: ['quote'],
-		string_end: ['content', 'quote']
+		module: ['statements'],
+		_simple_statements: ['statements'],
+		import_statement: ['names'],
+		relative_import: ['dots', 'name'],
+		future_import_statement: ['content'],
+		import_from_statement: ['moduleName', 'content'],
+		import_list: ['names'],
+		aliased_import: ['name', 'rename'],
+		print_statement: ['content'],
+		chevron: ['expression'],
+		assert_statement: ['expressions'],
+		expression_statement: ['content'],
+		named_expression: ['left', 'right'],
+		return_statement: ['expressions'],
+		delete_statement: ['expressions'],
+		raise_statement: ['expressions', 'cause'],
+		if_statement: ['condition', 'consequence', 'alternatives'],
+		elif_clause: ['condition', 'consequence'],
+		else_clause: ['body'],
+		match_statement: ['subject', 'body'],
+		match_block: ['alternatives'],
+		case_clause: ['pattern', 'guard', 'body'],
+		for_statement: ['async', 'left', 'right', 'body', 'alternative'],
+		while_statement: ['condition', 'body', 'alternative'],
+		try_statement: ['body', 'handlers', 'alternative', 'finalizer'],
+		except_clause: ['group', 'exception', 'body'],
+		finally_clause: ['body'],
+		with_statement: ['async', 'withClause', 'body'],
+		with_item: ['value'],
+		function_definition: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
+		parameters: ['elements'],
+		lambda_parameters: ['parametersElements'],
+		list_splat: ['expression'],
+		dictionary_splat: ['expression'],
+		global_statement: ['names'],
+		nonlocal_statement: ['names'],
+		exec_statement: ['code', 'inClauses'],
+		type_alias_statement: ['name', 'typeParameters', 'value'],
+		class_definition: ['name', 'typeParameters', 'bases', 'body'],
+		type_parameter: ['types'],
+		parenthesized_list_splat: ['expression'],
+		argument_list: ['arguments'],
+		decorated_definition: ['decorators', 'definition'],
+		decorator: ['expression'],
+		block: ['statements'],
+		expression_list: ['elements'],
+		dotted_name: ['qualifier', 'name'],
+		case_pattern: ['content'],
+		_simple_pattern: ['content'],
+		case_as_pattern: ['casePattern', 'identifier'],
+		union_pattern: ['left', 'right'],
+		dict_pattern: ['elements'],
+		key_value_pattern: ['key', 'value'],
+		keyword_pattern: ['name', 'pattern'],
+		class_pattern: ['type', 'fields'],
+		complex_pattern: ['sign', 'real', 'operator', 'imaginary'],
+		parameters_elements: ['items'],
+		patterns: ['items'],
+		tuple_pattern: ['elements'],
+		list_pattern: ['elements'],
+		default_parameter: ['name', 'default'],
+		typed_default_parameter: ['name', 'type', 'default'],
+		list_splat_pattern: ['pattern'],
+		dictionary_splat_pattern: ['pattern'],
+		as_pattern: ['expression', 'alias'],
+		not_operator: ['argument'],
+		boolean_operator: ['left', 'operator', 'right'],
+		binary_operator: ['left', 'operator', 'right'],
+		unary_operator: ['operator', 'argument'],
+		comparison_operator: ['left', 'comparators'],
+		lambda: ['parameters', 'body'],
+		lambda_within_for_in_clause: ['parameters', 'body'],
+		augmented_assignment: ['left', 'operator', 'right'],
+		pattern_list: ['elements'],
+		yield: ['content'],
+		attribute: ['object', 'property'],
+		subscript: ['object', 'index'],
+		slice: ['start', 'stop', 'step'],
+		call: ['function', 'arguments'],
+		typed_parameter: ['name', 'type'],
+		type: ['content'],
+		splat_type: ['type'],
+		generic_type: ['name', 'typeParameter'],
+		union_type: ['left', 'right'],
+		constrained_type: ['baseType', 'constraint'],
+		member_type: ['qualifier', 'name'],
+		keyword_argument: ['name', 'value'],
+		list: ['elements'],
+		set: ['elements'],
+		tuple: ['elements'],
+		dictionary: ['elements'],
+		pair: ['key', 'value'],
+		list_comprehension: ['body', 'clauses'],
+		dictionary_comprehension: ['body', 'clauses'],
+		set_comprehension: ['body', 'clauses'],
+		generator_expression: ['body', 'clauses'],
+		parenthesized_expression: ['expression'],
+		collection_elements: ['items'],
+		for_in_clause: ['async', 'left', 'rights', 'trailingComma', 'trailingComma'],
+		if_clause: ['condition'],
+		conditional_expression: ['consequence', 'condition', 'alternative'],
+		concatenated_string: ['strings'],
+		string: ['stringStart', 'contents', 'stringEnd'],
+		string_content: ['elements'],
+		interpolation: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
+		format_specifier: ['elements'],
+		await: ['expression'],
+		comment: ['content'],
+		simple_statements_elements: ['items'],
+		subjects: ['elements'],
+		with_clause_with_items: ['items'],
+		types: ['items'],
+		argument_list_elements: ['items'],
+		list_pattern_case_patterns: ['items'],
+		dict_pattern_elements: ['items'],
+		subscripts: ['elements'],
+		dictionary_elements: ['items'],
+		slice_group: ['expression'],
+		type_params: ['items'],
+		type_params_items: ['items'],
+		tuple_pattern_elements: ['items'],
+		case_pattern_list: ['elements'],
+		tuple_elements: ['items'],
+		except_clause_exception_as: ['value', 'alias'],
+		case_tuple_pattern: ['elements'],
+		case_list_pattern: ['elements'],
+		print_arguments: ['items'],
+		print_chevron_arguments: ['items'],
+		print_statement_chevron: ['chevron', 'arguments'],
+		print_statement_plain: ['arguments'],
+		comprehension_clauses: ['contents'],
+		integer_hex_long: ['radixPrefix', 'content', 'marker', 'radixPrefix', 'marker'],
+		integer_hex_plain: ['radixPrefix', 'content', 'radixPrefix'],
+		integer_octal_long: ['radixPrefix', 'content', 'marker', 'radixPrefix', 'marker'],
+		integer_octal_plain: ['radixPrefix', 'content', 'radixPrefix'],
+		integer_binary_long: ['radixPrefix', 'content', 'marker', 'radixPrefix', 'marker'],
+		integer_binary_plain: ['radixPrefix', 'content', 'radixPrefix'],
+		integer_legacy_octal_long: ['content', 'marker', 'marker'],
+		integer_legacy_octal_plain: ['content'],
+		integer_decimal_long: ['content', 'marker', 'marker'],
+		float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary', 'marker'],
+		float_leading_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary', 'marker'],
+		float_scientific: ['integer', 'marker', 'exponentSign', 'exponent', 'imaginary', 'marker'],
+		escape_sequence_unicode_fixed: ['content'],
+		escape_sequence_unicode_wide: ['content'],
+		escape_sequence_hex: ['content'],
+		escape_sequence_octal: ['content'],
+		escape_sequence_line_break: ['content'],
+		escape_sequence_simple: ['content'],
+		escape_sequence_named: ['content'],
+		simple_pattern_negative: ['value'],
+		except_clause_exception_list: ['values'],
+		except_clause_exception: ['content'],
+		parenthesized_import_list: ['importList'],
+		splat_pattern_list: ['pattern'],
+		splat_pattern_dictionary: ['pattern'],
+		assignment_eq: ['name', 'value'],
+		assignment_type: ['name', 'type'],
+		assignment_typed: ['name', 'type', 'value'],
+		expression_statement_tuple: ['elements'],
+		with_clause_bare: ['items'],
+		with_clause_paren: ['items'],
+		suite_inline: ['statements'],
+		suite_block: ['block'],
+		suite_empty: ['newline'],
+		comparison_operator_comparator: ['operators', 'primaryExpression'],
+		yield_from_clause: ['expression'],
+		type_param_type_var: ['name', 'bounds'],
+		type_param_type_var_tuple: ['name'],
+		type_param_param_spec: ['name'],
+		constructor_declaration: ['async', 'typeParameters', 'parameters', 'returnType', 'body'],
+		block_class_declaration: ['statements'],
+		suite_block_class_declaration: ['blockClassDeclaration'],
+		decorated_definition_class_declaration: ['decorators', 'definition'],
+		names: ['names'],
+		as_pattern_target: ['content'],
+		format_expression: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
+		method_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
 	}
 );
-const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
-	module: ['statements'],
-	_simple_statements: ['statements'],
-	import_statement: ['names'],
-	relative_import: ['dots', 'name'],
-	future_import_statement: ['content'],
-	import_from_statement: ['moduleName', 'content'],
-	import_list: ['names'],
-	aliased_import: ['name', 'rename'],
-	print_statement: ['content'],
-	chevron: ['expression'],
-	assert_statement: ['expressions'],
-	expression_statement: ['content'],
-	named_expression: ['left', 'right'],
-	return_statement: ['expressions'],
-	delete_statement: ['expressions'],
-	raise_statement: ['expressions', 'cause'],
-	if_statement: ['condition', 'consequence', 'alternatives'],
-	elif_clause: ['condition', 'consequence'],
-	else_clause: ['body'],
-	match_statement: ['subject', 'body'],
-	match_block: ['alternatives'],
-	case_clause: ['pattern', 'guard', 'body'],
-	for_statement: ['async', 'left', 'right', 'body', 'alternative'],
-	while_statement: ['condition', 'body', 'alternative'],
-	try_statement: ['body', 'handlers', 'alternative', 'finalizer'],
-	except_clause: ['group', 'exception', 'body'],
-	finally_clause: ['body'],
-	with_statement: ['async', 'withClause', 'body'],
-	with_item: ['value'],
-	function_definition: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
-	parameters: ['elements'],
-	lambda_parameters: ['parametersElements'],
-	list_splat: ['expression'],
-	dictionary_splat: ['expression'],
-	global_statement: ['names'],
-	nonlocal_statement: ['names'],
-	exec_statement: ['code', 'inClauses'],
-	type_alias_statement: ['name', 'typeParameters', 'value'],
-	class_definition: ['name', 'typeParameters', 'bases', 'body'],
-	type_parameter: ['types'],
-	parenthesized_list_splat: ['expression'],
-	argument_list: ['arguments'],
-	decorated_definition: ['decorators', 'definition'],
-	decorator: ['expression'],
-	block: ['statements'],
-	expression_list: ['elements'],
-	dotted_name: ['qualifier', 'name'],
-	case_pattern: ['content'],
-	_simple_pattern: ['content'],
-	case_as_pattern: ['casePattern', 'identifier'],
-	union_pattern: ['left', 'right'],
-	dict_pattern: ['elements'],
-	key_value_pattern: ['key', 'value'],
-	keyword_pattern: ['name', 'pattern'],
-	class_pattern: ['type', 'fields'],
-	complex_pattern: ['sign', 'real', 'operator', 'imaginary'],
-	parameters_elements: ['items'],
-	patterns: ['items'],
-	tuple_pattern: ['elements'],
-	list_pattern: ['elements'],
-	default_parameter: ['name', 'default'],
-	typed_default_parameter: ['name', 'type', 'default'],
-	list_splat_pattern: ['pattern'],
-	dictionary_splat_pattern: ['pattern'],
-	as_pattern: ['expression', 'alias'],
-	not_operator: ['argument'],
-	boolean_operator: ['left', 'operator', 'right'],
-	binary_operator: ['left', 'operator', 'right'],
-	unary_operator: ['operator', 'argument'],
-	comparison_operator: ['left', 'comparators'],
-	lambda: ['parameters', 'body'],
-	lambda_within_for_in_clause: ['parameters', 'body'],
-	augmented_assignment: ['left', 'operator', 'right'],
-	pattern_list: ['elements'],
-	yield: ['content'],
-	attribute: ['object', 'property'],
-	subscript: ['object', 'index'],
-	slice: ['start', 'stop', 'step'],
-	call: ['function', 'arguments'],
-	typed_parameter: ['name', 'type'],
-	type: ['content'],
-	splat_type: ['type'],
-	generic_type: ['name', 'typeParameter'],
-	union_type: ['left', 'right'],
-	constrained_type: ['baseType', 'constraint'],
-	member_type: ['qualifier', 'name'],
-	keyword_argument: ['name', 'value'],
-	list: ['elements'],
-	set: ['elements'],
-	tuple: ['elements'],
-	dictionary: ['elements'],
-	pair: ['key', 'value'],
-	list_comprehension: ['body', 'clauses'],
-	dictionary_comprehension: ['body', 'clauses'],
-	set_comprehension: ['body', 'clauses'],
-	generator_expression: ['body', 'clauses'],
-	parenthesized_expression: ['expression'],
-	collection_elements: ['items'],
-	for_in_clause: ['async', 'left', 'rights', 'trailingComma'],
-	if_clause: ['condition'],
-	conditional_expression: ['consequence', 'condition', 'alternative'],
-	concatenated_string: ['strings'],
-	string: ['stringStart', 'contents', 'stringEnd'],
-	string_content: ['elements'],
-	interpolation: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
-	format_specifier: ['elements'],
-	await: ['expression'],
-	comment: ['content'],
-	simple_statements_elements: ['items'],
-	subjects: ['elements'],
-	with_clause_with_items: ['items'],
-	types: ['items'],
-	argument_list_elements: ['items'],
-	list_pattern_case_patterns: ['items'],
-	dict_pattern_elements: ['items'],
-	subscripts: ['elements'],
-	dictionary_elements: ['items'],
-	slice_group: ['expression'],
-	type_params: ['items'],
-	type_params_items: ['items'],
-	tuple_pattern_elements: ['items'],
-	case_pattern_list: ['elements'],
-	tuple_elements: ['items'],
-	except_clause_exception_as: ['value', 'alias'],
-	case_tuple_pattern: ['elements'],
-	case_list_pattern: ['elements'],
-	print_arguments: ['items'],
-	print_chevron_arguments: ['items'],
-	print_statement_chevron: ['chevron', 'arguments'],
-	print_statement_plain: ['arguments'],
-	comprehension_clauses: ['contents'],
-	integer_hex_long: ['radixPrefix', 'content', 'marker'],
-	integer_hex_plain: ['radixPrefix', 'content'],
-	integer_octal_long: ['radixPrefix', 'content', 'marker'],
-	integer_octal_plain: ['radixPrefix', 'content'],
-	integer_binary_long: ['radixPrefix', 'content', 'marker'],
-	integer_binary_plain: ['radixPrefix', 'content'],
-	integer_legacy_octal_long: ['content', 'marker'],
-	integer_legacy_octal_plain: ['content'],
-	integer_decimal_long: ['content', 'marker'],
-	float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
-	float_leading_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
-	float_scientific: ['integer', 'marker', 'exponentSign', 'exponent', 'imaginary'],
-	escape_sequence_unicode_fixed: ['content'],
-	escape_sequence_unicode_wide: ['content'],
-	escape_sequence_hex: ['content'],
-	escape_sequence_octal: ['content'],
-	escape_sequence_line_break: ['content'],
-	escape_sequence_simple: ['content'],
-	escape_sequence_named: ['content'],
-	simple_pattern_negative: ['value'],
-	except_clause_exception_list: ['values'],
-	except_clause_exception: ['content'],
-	parenthesized_import_list: ['importList'],
-	splat_pattern_list: ['pattern'],
-	splat_pattern_dictionary: ['pattern'],
-	assignment_eq: ['name', 'value'],
-	assignment_type: ['name', 'type'],
-	assignment_typed: ['name', 'type', 'value'],
-	expression_statement_tuple: ['elements'],
-	with_clause_bare: ['items'],
-	with_clause_paren: ['items'],
-	suite_inline: ['statements'],
-	suite_block: ['block'],
-	suite_empty: ['newline'],
-	comparison_operator_comparator: ['operators', 'primaryExpression'],
-	yield_from_clause: ['expression'],
-	type_param_type_var: ['name', 'bounds'],
-	type_param_type_var_tuple: ['name'],
-	type_param_param_spec: ['name'],
-	constructor_declaration: ['async', 'typeParameters', 'parameters', 'returnType', 'body'],
-	block_class_declaration: ['statements'],
-	suite_block_class_declaration: ['blockClassDeclaration'],
-	decorated_definition_class_declaration: ['decorators', 'definition'],
-	names: ['names'],
-	as_pattern_target: ['content'],
-	format_expression: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
-	method_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
-});

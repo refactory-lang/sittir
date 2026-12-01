@@ -2113,7 +2113,7 @@ export function compoundStructureRow(
 		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
-	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? configKeysOf(node) : [], lists, options });
+	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? [...new Set([...configKeysOf(node), ...options])] : [], lists, options });
 }
 
 function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undefined {
@@ -3491,11 +3491,20 @@ export function leadingOptionsSplit(options: LeadingOptions, restName: string, r
 			`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
 		];
 	}
+	const reads = options.keys.flatMap((key, at) => [
+		`  const _own${at} = _keyed === undefined ? undefined : (${head} as Record<string, unknown>)[${JSON.stringify(key)}];`,
+		`  if (_own${at} !== undefined) {`,
+		`    if (_options[${JSON.stringify(key)}] !== undefined) throw new TypeError(${JSON.stringify(`${keyed.kind}: ${key} given twice, in the options and in the config`)});`,
+		`    _options = { ..._options, ${JSON.stringify(key)}: _own${at} };`,
+		'  }'
+	]);
 	return [
 		optsFirst,
-		`  const _keyed = !_optsFirst && ${source}.length === 1 && typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !isNodeValue(${head}) && ${JSON.stringify(keyed.listKey)} in (${head} as object) ? _splitOptions(${JSON.stringify(keyed.kind)}, ${head} as _LooseFieldInput) : undefined;`,
-		`  const options = (_optsFirst ? (${head} as unknown) : _keyed?.given ?? {}) as ${options.type};`,
-		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : _keyed === undefined ? ${source} : [_keyed.slots]) as unknown as ${restType};`
+		`  const _keyed = !_optsFirst && ${source}.length === 1 && typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !isNodeValue(${head}) && ${JSON.stringify(keyed.listKey)} in (${head} as object) ? ${head} : undefined;`,
+		`  let _options = (_optsFirst ? ${head} : {}) as Record<string, unknown>;`,
+		...reads,
+		`  const options = _options as ${options.type};`,
+		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
 	];
 }
 

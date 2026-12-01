@@ -294,69 +294,46 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _splitOptions(kind, rest, options);
-	return _buildWithOptions(kind, split.slots, split.given ?? {});
+	return _buildWithOptions(kind, rest, options ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: _slotsOf(v) };
 }
 
 function _defined(options: object): Record<string, unknown> {
 	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
 }
 
-function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
-	const found = _defined(options);
-	for (const k of keys) {
-		const v = (options as Record<string, unknown>)[k];
-		if (v !== undefined) found[k] = v;
-	}
-	return found;
-}
-
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
-	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
-	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
-		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
-		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
-		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
-		getOwnPropertyDescriptor: (_target, key) => {
-			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
-			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
-		}
-	}) as _LooseFieldInput;
+function _isConfigBag(v: unknown): v is Record<string, unknown> {
+	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _splitOptions(
-	kind: string,
-	rest: _LooseFieldInput,
-	options?: object
-): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const keys = _optionKeys[kind];
-	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
-	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
-	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
-		return { slots: rest, given: explicit };
-	const own: Record<string, unknown> = {};
-	for (const k of keys) {
-		const v = (rest as Record<string, unknown>)[k];
-		if (v !== undefined) own[k] = v;
+function _slotsOf(rest: object): _LooseFieldInput {
+	const slots = Object.create(Object.getPrototypeOf(rest)) as object;
+	for (const key of Reflect.ownKeys(rest)) {
+		if (key === '$type') continue;
+		Object.defineProperty(slots, key, {
+			value: (rest as Record<PropertyKey, unknown>)[key],
+			enumerable: Object.prototype.propertyIsEnumerable.call(rest, key),
+			writable: true,
+			configurable: true
+		});
 	}
-	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+	return slots;
 }
 
-function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {
 	const optioned = _fromOptioned[kind];
-	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
-	return optioned(slots, given);
+	if (optioned === undefined)
+		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
+	return optioned(rest, options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -367,8 +344,8 @@ function _resolveByKind<K extends keyof _FromMap>(
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	const split = _splitOptions(kind, rest, options);
-	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
+	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
+		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
 	if (!(kind in _leafRegistry) || !config) return fn(rest);
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
@@ -1402,9 +1379,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _splitOptions(kind, v, options);
-		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
-			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
+		if (_fromOptioned[kind] !== undefined) return _buildWithOptions(kind, v, options ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -2545,6 +2520,14 @@ export function coerceToImportStatement(
 	input: T.ImportStatement.Loose,
 	options?: T.ImportStatement.Options
 ): ReturnType<typeof F.buildImportStatement> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('import_statement: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.ImportStatement.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildImportStatement>;
 	currentHandle()?.admit?.(TSKindId.ImportStatement, [input]);
@@ -2685,6 +2668,14 @@ export function coerceToExpressionStatement(
 	input: T.ExpressionStatement.Loose,
 	options?: T.ExpressionStatement.Options
 ): ReturnType<typeof F.buildExpressionStatement> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'expression', TSKindId.ExpressionStatement)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('expression_statement: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement) && options !== undefined)
 		throw new TypeError('ExpressionStatement: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement))
@@ -2728,14 +2719,17 @@ export const coerceToVariableDeclaration: Seat<
 		!Array.isArray(input[0]) &&
 		!isNodeValue(input[0]) &&
 		'declarators' in (input[0] as object)
-			? _splitOptions('variable_declaration', input[0] as _LooseFieldInput)
+			? input[0]
 			: undefined;
-	const options = (_optsFirst ? (input[0] as unknown) : (_keyed?.given ?? {})) as T.VariableDeclaration.Options;
-	const _rest = (_optsFirst
-		? input.slice(1)
-		: _keyed === undefined
-			? input
-			: [_keyed.slots]) as unknown as readonly unknown[];
+	let _options = (_optsFirst ? input[0] : {}) as Record<string, unknown>;
+	const _own0 = _keyed === undefined ? undefined : (input[0] as Record<string, unknown>)['terminator'];
+	if (_own0 !== undefined) {
+		if (_options['terminator'] !== undefined)
+			throw new TypeError('variable_declaration: terminator given twice, in the options and in the config');
+		_options = { ..._options, terminator: _own0 };
+	}
+	const options = _options as T.VariableDeclaration.Options;
+	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.VariableDeclaration))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildVariableDeclaration>;
 	const _elems: readonly unknown[] = (() => {
@@ -2781,6 +2775,14 @@ export function coerceToLexicalDeclaration(
 	input: T.LexicalDeclaration.Loose,
 	options?: T.LexicalDeclaration.Options
 ): ReturnType<typeof F.buildLexicalDeclaration> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('lexical_declaration: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.LexicalDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildLexicalDeclaration>;
 	currentHandle()?.admit?.(TSKindId.LexicalDeclaration, [input]);
@@ -2820,6 +2822,14 @@ export function coerceToUsingDeclaration(
 	input: T.UsingDeclaration.Loose,
 	options?: T.UsingDeclaration.Options
 ): ReturnType<typeof F.buildUsingDeclaration> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['automaticSemicolon'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['automaticSemicolon'] !== undefined)
+				throw new TypeError('using_declaration: automaticSemicolon given twice, in the options and in the config');
+			options = { ...(options as object | undefined), automaticSemicolon: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.UsingDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildUsingDeclaration>;
 	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [input]);
@@ -2850,14 +2860,17 @@ export const coerceToStatementBlock: EmptyForm<
 		!Array.isArray(input[0]) &&
 		!isNodeValue(input[0]) &&
 		'statements' in (input[0] as object)
-			? _splitOptions('statement_block', input[0] as _LooseFieldInput)
+			? input[0]
 			: undefined;
-	const options = (_optsFirst ? (input[0] as unknown) : (_keyed?.given ?? {})) as T.StatementBlock.Options;
-	const _rest = (_optsFirst
-		? input.slice(1)
-		: _keyed === undefined
-			? input
-			: [_keyed.slots]) as unknown as readonly unknown[];
+	let _options = (_optsFirst ? input[0] : {}) as Record<string, unknown>;
+	const _own0 = _keyed === undefined ? undefined : (input[0] as Record<string, unknown>)['terminator'];
+	if (_own0 !== undefined) {
+		if (_options['terminator'] !== undefined)
+			throw new TypeError('statement_block: terminator given twice, in the options and in the config');
+		_options = { ..._options, terminator: _own0 };
+	}
+	const options = _options as T.StatementBlock.Options;
+	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	const _elems: readonly unknown[] = (() => {
 		if (_rest.length !== 1) return _rest;
 		const head: unknown = _rest[0];
@@ -3102,6 +3115,14 @@ export function coerceToDoStatement(
 	input: T.DoStatement.Loose,
 	options?: T.DoStatement.Options
 ): ReturnType<typeof F.buildDoStatement> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('do_statement: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.DoStatement.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildDoStatement>;
 	currentHandle()?.admit?.(TSKindId.DoStatement, [input]);
@@ -3188,6 +3209,14 @@ export function coerceToBreakStatement(
 	input?: T.BreakStatement.Loose,
 	options?: T.BreakStatement.Options
 ): ReturnType<typeof F.buildBreakStatement> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'label', TSKindId.BreakStatement)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('break_statement: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BreakStatement) && options !== undefined)
 		throw new TypeError('BreakStatement: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BreakStatement))
@@ -3218,6 +3247,14 @@ export function coerceToContinueStatement(
 	input?: T.ContinueStatement.Loose,
 	options?: T.ContinueStatement.Options
 ): ReturnType<typeof F.buildContinueStatement> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'label', TSKindId.ContinueStatement)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('continue_statement: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ContinueStatement) && options !== undefined)
 		throw new TypeError('ContinueStatement: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ContinueStatement))
@@ -3242,6 +3279,14 @@ export function coerceToDebuggerStatement(
 	input?: T.DebuggerStatement.Loose,
 	options?: T.DebuggerStatement.Options
 ): ReturnType<typeof F.buildDebuggerStatement> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('debugger_statement: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.DebuggerStatement.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildDebuggerStatement>;
 	return F.buildDebuggerStatement(input as Parameters<typeof F.buildDebuggerStatement>[0], options);
@@ -3263,6 +3308,14 @@ export function coerceToReturnStatement(
 	input?: T.ReturnStatement.Loose,
 	options?: T.ReturnStatement.Options
 ): ReturnType<typeof F.buildReturnStatement> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'expression', TSKindId.ReturnStatement)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('return_statement: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement) && options !== undefined)
 		throw new TypeError('ReturnStatement: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement))
@@ -3304,6 +3357,14 @@ export function coerceToThrowStatement(
 	input: T.ThrowStatement.Loose,
 	options?: T.ThrowStatement.Options
 ): ReturnType<typeof F.buildThrowStatement> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'expression', TSKindId.ThrowStatement)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('throw_statement: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (isNodeOfKind(input, TSKindId.ThrowStatement) && options !== undefined)
 		throw new TypeError('ThrowStatement: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.ThrowStatement)) return input as unknown as ReturnType<typeof F.buildThrowStatement>;
@@ -3787,6 +3848,14 @@ export function coerceToClassDeclaration(
 	input: T.ClassDeclaration.Loose,
 	options?: T.ClassDeclaration.Options
 ): ReturnType<typeof F.buildClassDeclaration> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('class_declaration: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.ClassDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildClassDeclaration>;
 	currentHandle()?.admit?.(TSKindId.ClassDeclaration, [input]);
@@ -3952,6 +4021,14 @@ export function coerceToFunctionDeclaration(
 	input: T.FunctionDeclaration.Loose,
 	options?: T.FunctionDeclaration.Options
 ): ReturnType<typeof F.buildFunctionDeclaration> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('function_declaration: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.FunctionDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildFunctionDeclaration>;
 	currentHandle()?.admit?.(TSKindId.FunctionDeclaration, [input]);
@@ -4097,6 +4174,14 @@ export function coerceToGeneratorFunctionDeclaration(
 	input: T.GeneratorFunctionDeclaration.Loose,
 	options?: T.GeneratorFunctionDeclaration.Options
 ): ReturnType<typeof F.buildGeneratorFunctionDeclaration> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('generator_function_declaration: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.GeneratorFunctionDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildGeneratorFunctionDeclaration>;
 	currentHandle()?.admit?.(TSKindId.GeneratorFunctionDeclaration, [input]);
@@ -4988,6 +5073,14 @@ export function coerceToClassStaticBlock(
 	input?: T.ClassStaticBlock.Loose,
 	options?: T.ClassStaticBlock.Options
 ): ReturnType<typeof F.buildClassStaticBlock> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'body', TSKindId.ClassStaticBlock)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('class_static_block: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock) && options !== undefined)
 		throw new TypeError('ClassStaticBlock: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock))
@@ -5232,6 +5325,14 @@ export function coerceToFunctionSignature(
 	input: T.FunctionSignature.Loose,
 	options?: T.FunctionSignature.Options
 ): ReturnType<typeof F.buildFunctionSignature> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('function_signature: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.FunctionSignature.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildFunctionSignature>;
 	currentHandle()?.admit?.(TSKindId.FunctionSignature, [input]);
@@ -5648,6 +5749,14 @@ export function coerceToImportAlias(
 	input: T.ImportAlias.Loose,
 	options?: T.ImportAlias.Options
 ): ReturnType<typeof F.buildImportAlias> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('import_alias: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.ImportAlias.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildImportAlias>;
 	currentHandle()?.admit?.(TSKindId.ImportAlias, [input]);
@@ -5898,6 +6007,14 @@ export function coerceToTypeAliasDeclaration(
 	input: T.TypeAliasDeclaration.Loose,
 	options?: T.TypeAliasDeclaration.Options
 ): ReturnType<typeof F.buildTypeAliasDeclaration> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('type_alias_declaration: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.TypeAliasDeclaration.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildTypeAliasDeclaration>;
 	currentHandle()?.admit?.(TSKindId.TypeAliasDeclaration, [input]);
@@ -7607,6 +7724,14 @@ export function coerceToConstraint(
 	input: T.Constraint.Loose,
 	options?: T.Constraint.Options
 ): ReturnType<typeof F.buildConstraint> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'type', TSKindId.Constraint)) {
+		const _own0 = (input as Record<string, unknown>)['operator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['operator'] !== undefined)
+				throw new TypeError('constraint: operator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), operator: _own0 } as typeof options;
+		}
+	}
 	if (isNodeOfKind(input, TSKindId.Constraint) && options !== undefined)
 		throw new TypeError('Constraint: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.Constraint)) return input as unknown as ReturnType<typeof F.buildConstraint>;
@@ -8283,6 +8408,14 @@ export function coerceToAmbientDeclarationModule(
 	input: T.AmbientDeclarationModule.Loose,
 	options?: T.AmbientDeclarationModule.Options
 ): ReturnType<typeof F.buildAmbientDeclarationModule> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('ambient_declaration_module: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.AmbientDeclarationModule.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildAmbientDeclarationModule>;
 	currentHandle()?.admit?.(TSKindId.AmbientDeclarationModule, [input]);
@@ -8481,6 +8614,14 @@ export function coerceToNumberHex<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.NumberHex)) {
+		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
+				throw new TypeError('number_hex: radixPrefix given twice, in the options and in the config');
+			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildNumberHex>,
@@ -8546,6 +8687,14 @@ export function coerceToNumberFloatPoint(
 	input: T.NumberFloatPoint.Loose,
 	options?: T.NumberFloatPoint.Options
 ): ReturnType<typeof F.buildNumberFloatPoint> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['marker'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('number_float_point: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.NumberFloatPoint.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildNumberFloatPoint>;
 	currentHandle()?.admit?.(TSKindId.NumberFloatPoint, [input]);
@@ -8597,6 +8746,14 @@ export function coerceToNumberFloatLeadingPoint(
 	input: T.NumberFloatLeadingPoint.Loose,
 	options?: T.NumberFloatLeadingPoint.Options
 ): ReturnType<typeof F.buildNumberFloatLeadingPoint> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['marker'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('number_float_leading_point: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.NumberFloatLeadingPoint.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildNumberFloatLeadingPoint>;
 	currentHandle()?.admit?.(TSKindId.NumberFloatLeadingPoint, [input]);
@@ -8651,6 +8808,14 @@ export function coerceToNumberFloatScientific(
 	input: T.NumberFloatScientific.Loose,
 	options?: T.NumberFloatScientific.Options
 ): ReturnType<typeof F.buildNumberFloatScientific> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['marker'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
+				throw new TypeError('number_float_scientific: marker given twice, in the options and in the config');
+			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.NumberFloatScientific.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildNumberFloatScientific>;
 	currentHandle()?.admit?.(TSKindId.NumberFloatScientific, [input]);
@@ -8762,6 +8927,14 @@ export function coerceToNumberBinary<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.NumberBinary)) {
+		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
+				throw new TypeError('number_binary: radixPrefix given twice, in the options and in the config');
+			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildNumberBinary>,
@@ -8839,6 +9012,14 @@ export function coerceToNumberOctal<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.NumberOctal)) {
+		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
+				throw new TypeError('number_octal: radixPrefix given twice, in the options and in the config');
+			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+		}
+	}
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildNumberOctal>,
@@ -9154,6 +9335,14 @@ export function coerceToClassBodyMemberMethod(
 	input: T.ClassBodyMemberMethod.Loose,
 	options?: T.ClassBodyMemberMethod.Options
 ): ReturnType<typeof F.buildClassBodyMemberMethod> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('class_body_member_method: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.ClassBodyMemberMethod.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildClassBodyMemberMethod>;
 	currentHandle()?.admit?.(TSKindId.ClassBodyMemberMethod, [input]);
@@ -9180,6 +9369,14 @@ export function coerceToClassBodyMemberMethodSig(
 	input: T.ClassBodyMemberMethodSig.Loose,
 	options?: T.ClassBodyMemberMethodSig.Options
 ): ReturnType<typeof F.buildClassBodyMemberMethodSig> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'methodSignature', TSKindId.ClassBodyMemberMethodSig)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('class_body_member_method_sig: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberMethodSig) && options !== undefined)
 		throw new TypeError(
 			'ClassBodyMemberMethodSig: a built node carries its own options; pass them when the node is built'
@@ -9219,6 +9416,14 @@ export function coerceToClassBodyMemberDeclaration(
 	input: T.ClassBodyMemberDeclaration.Loose,
 	options?: T.ClassBodyMemberDeclaration.Options
 ): ReturnType<typeof F.buildClassBodyMemberDeclaration> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'member', TSKindId.ClassBodyMemberDeclaration)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('class_body_member_declaration: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberDeclaration) && options !== undefined)
 		throw new TypeError(
 			'ClassBodyMemberDeclaration: a built node carries its own options; pass them when the node is built'
@@ -9561,6 +9766,14 @@ export function coerceToExportStatementEqualsExport(
 	input: T.ExportStatementEqualsExport.Loose,
 	options?: T.ExportStatementEqualsExport.Options
 ): ReturnType<typeof F.buildExportStatementEqualsExport> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'value', TSKindId.ExportStatementEqualsExport)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('export_statement_equals_export: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (isNodeOfKind(input, TSKindId.ExportStatementEqualsExport) && options !== undefined)
 		throw new TypeError(
 			'ExportStatementEqualsExport: a built node carries its own options; pass them when the node is built'
@@ -9601,6 +9814,16 @@ export function coerceToExportStatementNamespaceExport(
 	input: T.ExportStatementNamespaceExport.Loose,
 	options?: T.ExportStatementNamespaceExport.Options
 ): ReturnType<typeof F.buildExportStatementNamespaceExport> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'name', TSKindId.ExportStatementNamespaceExport)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError(
+					'export_statement_namespace_export: terminator given twice, in the options and in the config'
+				);
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (isNodeOfKind(input, TSKindId.ExportStatementNamespaceExport) && options !== undefined)
 		throw new TypeError(
 			'ExportStatementNamespaceExport: a built node carries its own options; pass them when the node is built'
@@ -9948,6 +10171,14 @@ export function coerceToExportStatementDefaultFrom(
 	input: T.ExportStatementDefaultFrom.Loose,
 	options?: T.ExportStatementDefaultFrom.Options
 ): ReturnType<typeof F.buildExportStatementDefaultFrom> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('export_statement_default_from: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.ExportStatementDefaultFrom.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultFrom>;
 	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFrom, [input]);
@@ -10123,6 +10354,19 @@ export function coerceToExportStatementDefaultDeclarationDefaultKwValue(
 	input: T.ExportStatementDefaultDeclarationDefaultKwValue.Loose,
 	options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
 ): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKwValue> {
+	if (
+		_isConfigBag(input) &&
+		isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultKwValue)
+	) {
+		const _own0 = (input as Record<string, unknown>)['automaticSemicolon'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['automaticSemicolon'] !== undefined)
+				throw new TypeError(
+					'export_statement_default_declaration_default_kw_value: automaticSemicolon given twice, in the options and in the config'
+				);
+			options = { ...(options as object | undefined), automaticSemicolon: _own0 } as typeof options;
+		}
+	}
 	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue) && options !== undefined)
 		throw new TypeError(
 			'ExportStatementDefaultDeclarationDefaultKwValue: a built node carries its own options; pass them when the node is built'
@@ -10354,6 +10598,14 @@ export function coerceToForHeaderLetConstKind(
 	input: T.ForHeaderLetConstKind.Loose,
 	options?: T.ForHeaderLetConstKind.Options
 ): ReturnType<typeof F.buildForHeaderLetConstKind> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('for_header_let_const_kind: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.ForHeaderLetConstKind.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildForHeaderLetConstKind>;
 	currentHandle()?.admit?.(TSKindId.ForHeaderLetConstKind, [input]);
@@ -10411,6 +10663,14 @@ export function coerceToForHeaderUsingKind(
 	input: T.ForHeaderUsingKind.Loose,
 	options?: T.ForHeaderUsingKind.Options
 ): ReturnType<typeof F.buildForHeaderUsingKind> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['terminator'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
+				throw new TypeError('for_header_using_kind: terminator given twice, in the options and in the config');
+			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.ForHeaderUsingKind.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildForHeaderUsingKind>;
 	currentHandle()?.admit?.(TSKindId.ForHeaderUsingKind, [input]);
@@ -10545,24 +10805,6 @@ export function coerceToFormalParametersSetAccessorSignature(
 	)
 		currentHandle()?.admit?.(TSKindId.FormalParametersSetAccessorSignature, [input], undefined, true);
 	const _child = configFieldOr(input, 'elements', () => input, TSKindId.FormalParametersSetAccessorSignature);
-	const _ownOptions = _optionsOf((options[0] ?? {}) as object, ['trailingComma']);
-	const _nestedOptions: Record<string, unknown> = {};
-	for (const _key of ['trailingComma']) {
-		const _nested =
-			_child !== undefined && _child !== null && typeof _child === 'object' && !isNodeValue(_child)
-				? (_child as Record<string, unknown>)[_key]
-				: undefined;
-		if (_nested === undefined) continue;
-		if (_ownOptions[_key] !== undefined)
-			throw new TypeError(
-				`FormalParametersSetAccessorSignature: ${_key} given twice, in the options and in the nested elements config`
-			);
-		_nestedOptions[_key] = _nested;
-	}
-	const _forwardedOptions =
-		Object.keys(_nestedOptions).length === 0 && options[0] === undefined
-			? undefined
-			: { ..._nestedOptions, ..._ownOptions };
 	if (
 		_child !== undefined &&
 		isNodeOfKind(_child, TSKindId.FormalParametersElementsSetAccessorSignature) &&
@@ -10572,7 +10814,7 @@ export function coerceToFormalParametersSetAccessorSignature(
 			'FormalParametersSetAccessorSignature: a built node carries its own options; pass them when the node is built'
 		);
 	return F.buildFormalParametersSetAccessorSignature(
-		_resolveByKind('_formal_parameters_elements_set_accessor_signature', _child as _LooseFieldInput, _forwardedOptions)
+		_resolveByKind('_formal_parameters_elements_set_accessor_signature', _child as _LooseFieldInput, options[0])
 	);
 }
 
@@ -10592,6 +10834,16 @@ export function coerceToFormalParametersElementsSetAccessorSignature(
 	input: T.FormalParametersElementsSetAccessorSignature.Loose,
 	options?: T.FormalParametersElementsSetAccessorSignature.Options
 ): ReturnType<typeof F.buildFormalParametersElementsSetAccessorSignature> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'item', TSKindId.FormalParametersElementsSetAccessorSignature)) {
+		const _own0 = (input as Record<string, unknown>)['trailingComma'];
+		if (_own0 !== undefined) {
+			if ((options as Record<string, unknown> | undefined)?.['trailingComma'] !== undefined)
+				throw new TypeError(
+					'_formal_parameters_elements_set_accessor_signature: trailingComma given twice, in the options and in the config'
+				);
+			options = { ...(options as object | undefined), trailingComma: _own0 } as typeof options;
+		}
+	}
 	if (isNodeOfKind(input, TSKindId.FormalParametersElementsSetAccessorSignature) && options !== undefined)
 		throw new TypeError(
 			'FormalParametersElementsSetAccessorSignature: a built node carries its own options; pass them when the node is built'
@@ -12683,344 +12935,322 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
 	Object.create(null),
 	{
-		import_statement: ['terminator'],
-		expression_statement: ['terminator'],
-		variable_declaration: ['terminator'],
-		lexical_declaration: ['terminator'],
-		using_declaration: ['automaticSemicolon'],
-		statement_block: ['terminator'],
-		do_statement: ['terminator'],
-		break_statement: ['terminator'],
-		continue_statement: ['terminator'],
-		debugger_statement: ['terminator'],
-		return_statement: ['terminator'],
-		throw_statement: ['terminator'],
-		class_declaration: ['terminator'],
-		function_declaration: ['terminator'],
-		generator_function_declaration: ['terminator'],
-		class_static_block: ['terminator'],
-		function_signature: ['terminator'],
-		import_alias: ['terminator'],
-		type_alias_declaration: ['terminator'],
-		constraint: ['operator'],
-		ambient_declaration_module: ['terminator'],
-		number_hex: ['radixPrefix'],
-		number_float_point: ['marker'],
-		number_float_leading_point: ['marker'],
-		number_float_scientific: ['marker'],
-		number_binary: ['radixPrefix'],
-		number_octal: ['radixPrefix'],
-		class_body_member_method: ['terminator'],
-		class_body_member_method_sig: ['terminator'],
-		class_body_member_declaration: ['terminator'],
-		export_statement_equals_export: ['terminator'],
-		export_statement_namespace_export: ['terminator'],
-		export_statement_default_from: ['terminator'],
-		export_statement_default_declaration_default_kw_value: ['automaticSemicolon'],
-		for_header_let_const_kind: ['terminator'],
-		for_header_using_kind: ['terminator'],
-		_formal_parameters_set_accessor_signature: [],
-		_formal_parameters_elements_set_accessor_signature: ['trailingComma']
+		program: ['shebang', 'statements'],
+		hash_bang_line: ['content'],
+		namespace_export: ['moduleExportName'],
+		export_clause: ['exportSpecifiers'],
+		export_specifier: ['typeKeyword', 'name', 'alias'],
+		import_statement: ['typeKeyword', 'fromClause', 'importAttribute', 'terminator', 'terminator'],
+		import_clause: ['content'],
+		namespace_import: ['name'],
+		named_imports: ['importSpecifiers'],
+		import_attribute: ['attributeKind', 'object'],
+		expression_statement: ['expression', 'terminator', 'terminator'],
+		variable_declaration: ['declarators', 'terminator', 'terminator'],
+		lexical_declaration: ['kind', 'declarators', 'terminator', 'terminator'],
+		using_declaration: ['kind', 'variableDeclarators', 'automaticSemicolon', 'automaticSemicolon'],
+		statement_block: ['statements', 'terminator', 'terminator'],
+		else_clause: ['body'],
+		if_statement: ['condition', 'consequence', 'alternative'],
+		switch_statement: ['value', 'body'],
+		for_statement: ['initializer', 'condition', 'increment', 'body'],
+		for_in_statement: ['async', 'header', 'body'],
+		while_statement: ['condition', 'body'],
+		do_statement: ['body', 'condition', 'terminator', 'terminator'],
+		try_statement: ['body', 'handlers', 'finalizer'],
+		with_statement: ['object', 'body'],
+		break_statement: ['label', 'terminator', 'terminator'],
+		continue_statement: ['label', 'terminator', 'terminator'],
+		debugger_statement: ['terminator', 'terminator'],
+		return_statement: ['expression', 'terminator', 'terminator'],
+		throw_statement: ['expression', 'terminator', 'terminator'],
+		labeled_statement: ['label', 'body'],
+		switch_body: ['cases'],
+		switch_case: ['value', 'statements'],
+		switch_default: ['statements'],
+		catch_clause: ['catchClauseGroup', 'body'],
+		finally_clause: ['body'],
+		yield_expression: ['expression'],
+		object: ['properties'],
+		object_pattern: ['properties'],
+		assignment_pattern: ['left', 'right'],
+		object_assignment_pattern: ['left', 'right'],
+		array: ['elements'],
+		array_pattern: ['elements'],
+		nested_identifier: ['qualifier', 'name'],
+		class: ['decorators', 'name', 'typeParameters', 'heritage', 'body'],
+		class_declaration: ['decorators', 'name', 'typeParameters', 'heritage', 'body', 'terminator', 'terminator'],
+		class_heritage: ['content'],
+		function_expression: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
+		function_declaration: [
+			'async',
+			'name',
+			'typeParameters',
+			'parameters',
+			'returnType',
+			'body',
+			'terminator',
+			'terminator'
+		],
+		generator_function: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
+		generator_function_declaration: [
+			'async',
+			'name',
+			'typeParameters',
+			'parameters',
+			'returnType',
+			'body',
+			'terminator',
+			'terminator'
+		],
+		arrow_function: ['async', 'content', 'body'],
+		new_expression: ['function', 'typeArguments', 'arguments'],
+		await_expression: ['expression'],
+		member_expression: ['object', 'operator', 'property'],
+		subscript_expression: ['object', 'optionalChain', 'index'],
+		_lhs_expression: ['content'],
+		assignment_expression: ['left', 'right'],
+		augmented_assignment_expression: ['left', 'operator', 'right'],
+		spread_element: ['expression'],
+		ternary_expression: ['condition', 'consequence', 'alternative'],
+		unary_expression: ['operator', 'argument'],
+		sequence_expression: ['expressions'],
+		escape_sequence: ['content'],
+		template_string: ['elements'],
+		template_substitution: ['expression'],
+		regex: ['pattern', 'flags'],
+		private_property_identifier: ['content'],
+		arguments: ['elements'],
+		decorator: ['expression'],
+		decorator_member_expression: ['object', 'property'],
+		decorator_call_expression: ['function', 'typeArguments', 'arguments'],
+		class_body: ['members'],
+		formal_parameters: ['elements'],
+		class_static_block: ['terminator', 'body', 'terminator'],
+		rest_pattern: ['lhsExpression'],
+		pair: ['key', 'value'],
+		pair_pattern: ['key', 'value'],
+		computed_property_name: ['expression'],
+		non_null_expression: ['expression'],
+		function_signature: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'terminator', 'terminator'],
+		decorator_parenthesized_expression: ['expression'],
+		type_assertion: ['typeArguments', 'expression'],
+		as_expression: ['expression', 'type'],
+		satisfies_expression: ['expression', 'type'],
+		instantiation_expression: ['function', 'typeArguments'],
+		import_require_clause: ['name', 'source'],
+		extends_clause: ['types'],
+		extends_clause_single: ['value', 'typeArguments'],
+		implements_clause: ['types'],
+		ambient_declaration: ['content'],
+		abstract_class_declaration: ['decorators', 'name', 'typeParameters', 'heritage', 'body'],
+		module: ['name', 'body'],
+		internal_module: ['name', 'body'],
+		import_alias: ['name', 'value', 'terminator', 'terminator'],
+		nested_type_identifier: ['qualifier', 'name'],
+		interface_declaration: ['name', 'typeParameters', 'extendsTypeClause', 'body'],
+		extends_type_clause: ['types'],
+		enum_declaration: ['const', 'name', 'body'],
+		enum_body: ['elements'],
+		enum_assignment: ['name', 'value'],
+		type_alias_declaration: ['name', 'typeParameters', 'value', 'terminator', 'terminator'],
+		required_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'name', 'type', 'value'],
+		optional_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'name', 'type', 'value'],
+		omitting_type_annotation: ['type'],
+		adding_type_annotation: ['type'],
+		opting_type_annotation: ['type'],
+		type_annotation: ['type'],
+		type_query_member_expression_in_type_annotation: ['object', 'property'],
+		type_query_call_expression_in_type_annotation: ['function', 'arguments'],
+		asserts: ['value'],
+		asserts_annotation: ['asserts'],
+		tuple_parameter: ['name', 'type'],
+		optional_tuple_parameter: ['name', 'type'],
+		optional_type: ['type'],
+		rest_type: ['type'],
+		constructor_type: ['abstract', 'typeParameters', 'parameters', 'type'],
+		template_type: ['type'],
+		template_literal_type: ['elements'],
+		infer_type: ['name', 'type'],
+		conditional_type: ['left', 'right', 'consequence', 'alternative'],
+		generic_type: ['name', 'typeArguments'],
+		type_predicate: ['name', 'type'],
+		type_predicate_annotation: ['typePredicate'],
+		type_query_member_expression: ['object', 'operator', 'property'],
+		type_query_subscript_expression: ['object', 'optionalChain', 'index'],
+		type_query_call_expression: ['arguments'],
+		type_query_instantiation_expression: ['function', 'typeArguments'],
+		type_query: ['expression'],
+		index_type_query: ['type'],
+		lookup_type: ['type', 'indexType'],
+		mapped_type_clause: ['name', 'type', 'alias'],
+		literal_type: ['content'],
+		flow_maybe_type: ['type'],
+		parenthesized_type: ['type'],
+		type_arguments: ['types'],
+		object_type: ['opening', 'members', 'closing'],
+		call_signature: ['typeParameters', 'parameters', 'returnType'],
+		property_signature: ['accessibilityModifier', 'static', 'override', 'readonly', 'name', 'optional', 'type'],
+		type_parameters: ['elements'],
+		type_parameter: ['const', 'name', 'constraint', 'default'],
+		default_type: ['type'],
+		constraint: ['operator', 'type', 'operator'],
+		construct_signature: ['abstract', 'typeParameters', 'parameters', 'type'],
+		array_type: ['type'],
+		tuple_type: ['tupleTypeMembers'],
+		readonly_type: ['type'],
+		union_type: ['left', 'right'],
+		intersection_type: ['left', 'right'],
+		function_type: ['typeParameters', 'parameters', 'returnType'],
+		export_specifiers: ['items'],
+		import_specifiers: ['items'],
+		formal_parameters_elements: ['items'],
+		enum_body_element_name: ['name'],
+		enum_body_elements: ['items'],
+		types: ['items'],
+		type_parameters_elements: ['items'],
+		tuple_type_members: ['items'],
+		import_clause_group: ['content'],
+		catch_clause_group: ['parameter', 'type'],
+		ambient_declaration_global: ['body'],
+		ambient_declaration_module: ['name', 'type', 'terminator', 'terminator'],
+		object_type_content: ['items'],
+		comment_line: ['content'],
+		comment_block: ['content'],
+		literal_type_negative_number: ['value'],
+		number_hex: ['radixPrefix', 'content', 'radixPrefix'],
+		number_float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'marker'],
+		number_float_leading_point: ['fraction', 'marker', 'exponentSign', 'exponent', 'marker'],
+		number_float_scientific: ['integer', 'marker', 'exponentSign', 'exponent', 'marker'],
+		number_legacy_octal: ['content'],
+		number_binary: ['radixPrefix', 'content', 'radixPrefix'],
+		number_octal: ['radixPrefix', 'content', 'radixPrefix'],
+		number_bigint_hex: ['content'],
+		number_bigint_binary: ['content'],
+		number_bigint_octal: ['content'],
+		number_bigint_decimal: ['content'],
+		binary_expression_in: ['left', 'right'],
+		binary_expression_default: ['left', 'operator', 'right'],
+		class_body_member_method: ['decorators', 'methodDefinition', 'terminator', 'terminator'],
+		class_body_member_method_sig: ['methodSignature', 'terminator', 'terminator'],
+		class_body_member_declaration: ['member', 'terminator', 'terminator'],
+		index_signature_colon: ['sign', 'readonly', 'name', 'indexType', 'type'],
+		index_signature_mapped_type_clause: ['sign', 'readonly', 'mappedTypeClause', 'type'],
+		import_statement_clause_from: ['importClause', 'source'],
+		yield_expression_delegate: ['expression'],
+		import_specifier_name: ['typeKeyword', 'name'],
+		import_specifier_as: ['typeKeyword', 'name', 'alias'],
+		parenthesized_expression_typed: ['expression', 'type'],
+		parenthesized_expression_sequence: ['sequenceExpression'],
+		export_statement_equals_export: ['value', 'terminator', 'terminator'],
+		export_statement_namespace_export: ['name', 'terminator', 'terminator'],
+		call_expression_call: ['function', 'typeArguments', 'arguments'],
+		call_expression_template_call: ['function', 'arguments'],
+		call_expression_member: ['function', 'typeArguments', 'arguments'],
+		string_double: ['elements'],
+		string_single: ['elements'],
+		update_expression_postfix: ['argument', 'operator'],
+		update_expression_prefix: ['operator', 'argument'],
+		arrow_function_parameter: ['parameter'],
+		class_heritage_extends_clause: ['extendsClause', 'implementsClause'],
+		import_clause_default_import: ['identifier', 'importClauseGroup'],
+		export_statement_default_from: ['typeOnly', 'content', 'terminator', 'terminator'],
+		export_statement_default_declaration: ['decorators', 'content'],
+		export_statement_default_from_star_from: ['source'],
+		export_statement_default_from_ns_from: ['namespaceExport', 'source'],
+		export_statement_default_from_clause_from: ['exportClause', 'source'],
+		export_statement_default_declaration_default_kw: ['content'],
+		export_statement_default_declaration_default_kw_value: ['value', 'automaticSemicolon', 'automaticSemicolon'],
+		variable_declarator_plain: ['name', 'type', 'value'],
+		variable_declarator_definite: ['name', 'type'],
+		for_header_lhs: ['left', 'operator', 'right'],
+		for_header_var_kind: ['left', 'value', 'operator', 'right'],
+		for_header_let_const_kind: ['kind', 'left', 'terminator', 'operator', 'right', 'terminator'],
+		for_header_using_kind: ['kind', 'left', 'terminator', 'operator', 'right', 'terminator'],
+		for_initializer_let_const_kind: ['kind', 'declarators'],
+		for_initializer_var_kind: ['declarators'],
+		for_initializer_using_kind: ['kind', 'declarators'],
+		_formal_parameters_set_accessor_signature: ['elements'],
+		_formal_parameters_elements_set_accessor_signature: ['item', 'trailingComma', 'trailingComma'],
+		setter_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'pattern', 'type'],
+		method_definition_plain: [
+			'accessibilityModifier',
+			'static',
+			'override',
+			'readonly',
+			'async',
+			'generator',
+			'name',
+			'optional',
+			'typeParameters',
+			'parameters',
+			'returnType',
+			'body'
+		],
+		method_definition_getter: ['accessibilityModifier', 'static', 'override', 'name', 'type', 'body'],
+		method_definition_setter: ['accessibilityModifier', 'static', 'override', 'name', 'parameters', 'body'],
+		method_signature_plain: [
+			'accessibilityModifier',
+			'static',
+			'override',
+			'readonly',
+			'async',
+			'generator',
+			'name',
+			'optional',
+			'typeParameters',
+			'parameters',
+			'returnType'
+		],
+		method_signature_getter: ['accessibilityModifier', 'static', 'override', 'name', 'type'],
+		method_signature_setter: ['accessibilityModifier', 'static', 'override', 'name', 'parameters'],
+		abstract_method_signature_plain: [
+			'accessibilityModifier',
+			'override',
+			'generator',
+			'name',
+			'optional',
+			'typeParameters',
+			'parameters',
+			'returnType'
+		],
+		abstract_method_signature_getter: ['accessibilityModifier', 'override', 'name', 'type'],
+		abstract_method_signature_setter: ['accessibilityModifier', 'override', 'name', 'parameters'],
+		public_field_definition_plain: [
+			'decorators',
+			'declare',
+			'accessibilityModifier',
+			'static',
+			'abstract',
+			'override',
+			'readonly',
+			'name',
+			'optionality',
+			'type',
+			'value'
+		],
+		public_field_definition_accessor: [
+			'decorators',
+			'accessibilityModifier',
+			'static',
+			'abstract',
+			'override',
+			'name',
+			'type',
+			'value'
+		],
+		constructor_declaration: ['accessibilityModifier', 'parameters', 'body'],
+		receiver_parameter_declaration: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'type', 'value'],
+		formal_parameters_elements_receiver: ['receiver', 'formalParametersElementsReceiverGroup'],
+		formal_parameters_elements_receiver_group: ['elements'],
+		statement_identifier: ['content'],
+		shorthand_property_identifier: ['content'],
+		shorthand_property_identifier_pattern: ['content'],
+		property_identifier: ['content'],
+		type_identifier: ['content'],
+		interface_body: ['opening', 'members', 'closing']
 	}
 );
-const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
-	program: ['shebang', 'statements'],
-	hash_bang_line: ['content'],
-	namespace_export: ['moduleExportName'],
-	export_clause: ['exportSpecifiers'],
-	export_specifier: ['typeKeyword', 'name', 'alias'],
-	import_statement: ['typeKeyword', 'fromClause', 'importAttribute', 'terminator'],
-	import_clause: ['content'],
-	namespace_import: ['name'],
-	named_imports: ['importSpecifiers'],
-	import_attribute: ['attributeKind', 'object'],
-	expression_statement: ['expression', 'terminator'],
-	variable_declaration: ['declarators', 'terminator'],
-	lexical_declaration: ['kind', 'declarators', 'terminator'],
-	using_declaration: ['kind', 'variableDeclarators', 'automaticSemicolon'],
-	statement_block: ['statements', 'terminator'],
-	else_clause: ['body'],
-	if_statement: ['condition', 'consequence', 'alternative'],
-	switch_statement: ['value', 'body'],
-	for_statement: ['initializer', 'condition', 'increment', 'body'],
-	for_in_statement: ['async', 'header', 'body'],
-	while_statement: ['condition', 'body'],
-	do_statement: ['body', 'condition', 'terminator'],
-	try_statement: ['body', 'handlers', 'finalizer'],
-	with_statement: ['object', 'body'],
-	break_statement: ['label', 'terminator'],
-	continue_statement: ['label', 'terminator'],
-	debugger_statement: ['terminator'],
-	return_statement: ['expression', 'terminator'],
-	throw_statement: ['expression', 'terminator'],
-	labeled_statement: ['label', 'body'],
-	switch_body: ['cases'],
-	switch_case: ['value', 'statements'],
-	switch_default: ['statements'],
-	catch_clause: ['catchClauseGroup', 'body'],
-	finally_clause: ['body'],
-	yield_expression: ['expression'],
-	object: ['properties'],
-	object_pattern: ['properties'],
-	assignment_pattern: ['left', 'right'],
-	object_assignment_pattern: ['left', 'right'],
-	array: ['elements'],
-	array_pattern: ['elements'],
-	nested_identifier: ['qualifier', 'name'],
-	class: ['decorators', 'name', 'typeParameters', 'heritage', 'body'],
-	class_declaration: ['decorators', 'name', 'typeParameters', 'heritage', 'body', 'terminator'],
-	class_heritage: ['content'],
-	function_expression: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
-	function_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body', 'terminator'],
-	generator_function: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
-	generator_function_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body', 'terminator'],
-	arrow_function: ['async', 'content', 'body'],
-	new_expression: ['function', 'typeArguments', 'arguments'],
-	await_expression: ['expression'],
-	member_expression: ['object', 'operator', 'property'],
-	subscript_expression: ['object', 'optionalChain', 'index'],
-	_lhs_expression: ['content'],
-	assignment_expression: ['left', 'right'],
-	augmented_assignment_expression: ['left', 'operator', 'right'],
-	spread_element: ['expression'],
-	ternary_expression: ['condition', 'consequence', 'alternative'],
-	unary_expression: ['operator', 'argument'],
-	sequence_expression: ['expressions'],
-	escape_sequence: ['content'],
-	template_string: ['elements'],
-	template_substitution: ['expression'],
-	regex: ['pattern', 'flags'],
-	private_property_identifier: ['content'],
-	arguments: ['elements'],
-	decorator: ['expression'],
-	decorator_member_expression: ['object', 'property'],
-	decorator_call_expression: ['function', 'typeArguments', 'arguments'],
-	class_body: ['members'],
-	formal_parameters: ['elements'],
-	class_static_block: ['terminator', 'body'],
-	rest_pattern: ['lhsExpression'],
-	pair: ['key', 'value'],
-	pair_pattern: ['key', 'value'],
-	computed_property_name: ['expression'],
-	non_null_expression: ['expression'],
-	function_signature: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'terminator'],
-	decorator_parenthesized_expression: ['expression'],
-	type_assertion: ['typeArguments', 'expression'],
-	as_expression: ['expression', 'type'],
-	satisfies_expression: ['expression', 'type'],
-	instantiation_expression: ['function', 'typeArguments'],
-	import_require_clause: ['name', 'source'],
-	extends_clause: ['types'],
-	extends_clause_single: ['value', 'typeArguments'],
-	implements_clause: ['types'],
-	ambient_declaration: ['content'],
-	abstract_class_declaration: ['decorators', 'name', 'typeParameters', 'heritage', 'body'],
-	module: ['name', 'body'],
-	internal_module: ['name', 'body'],
-	import_alias: ['name', 'value', 'terminator'],
-	nested_type_identifier: ['qualifier', 'name'],
-	interface_declaration: ['name', 'typeParameters', 'extendsTypeClause', 'body'],
-	extends_type_clause: ['types'],
-	enum_declaration: ['const', 'name', 'body'],
-	enum_body: ['elements'],
-	enum_assignment: ['name', 'value'],
-	type_alias_declaration: ['name', 'typeParameters', 'value', 'terminator'],
-	required_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'name', 'type', 'value'],
-	optional_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'name', 'type', 'value'],
-	omitting_type_annotation: ['type'],
-	adding_type_annotation: ['type'],
-	opting_type_annotation: ['type'],
-	type_annotation: ['type'],
-	type_query_member_expression_in_type_annotation: ['object', 'property'],
-	type_query_call_expression_in_type_annotation: ['function', 'arguments'],
-	asserts: ['value'],
-	asserts_annotation: ['asserts'],
-	tuple_parameter: ['name', 'type'],
-	optional_tuple_parameter: ['name', 'type'],
-	optional_type: ['type'],
-	rest_type: ['type'],
-	constructor_type: ['abstract', 'typeParameters', 'parameters', 'type'],
-	template_type: ['type'],
-	template_literal_type: ['elements'],
-	infer_type: ['name', 'type'],
-	conditional_type: ['left', 'right', 'consequence', 'alternative'],
-	generic_type: ['name', 'typeArguments'],
-	type_predicate: ['name', 'type'],
-	type_predicate_annotation: ['typePredicate'],
-	type_query_member_expression: ['object', 'operator', 'property'],
-	type_query_subscript_expression: ['object', 'optionalChain', 'index'],
-	type_query_call_expression: ['arguments'],
-	type_query_instantiation_expression: ['function', 'typeArguments'],
-	type_query: ['expression'],
-	index_type_query: ['type'],
-	lookup_type: ['type', 'indexType'],
-	mapped_type_clause: ['name', 'type', 'alias'],
-	literal_type: ['content'],
-	flow_maybe_type: ['type'],
-	parenthesized_type: ['type'],
-	type_arguments: ['types'],
-	object_type: ['opening', 'members', 'closing'],
-	call_signature: ['typeParameters', 'parameters', 'returnType'],
-	property_signature: ['accessibilityModifier', 'static', 'override', 'readonly', 'name', 'optional', 'type'],
-	type_parameters: ['elements'],
-	type_parameter: ['const', 'name', 'constraint', 'default'],
-	default_type: ['type'],
-	constraint: ['operator', 'type'],
-	construct_signature: ['abstract', 'typeParameters', 'parameters', 'type'],
-	array_type: ['type'],
-	tuple_type: ['tupleTypeMembers'],
-	readonly_type: ['type'],
-	union_type: ['left', 'right'],
-	intersection_type: ['left', 'right'],
-	function_type: ['typeParameters', 'parameters', 'returnType'],
-	export_specifiers: ['items'],
-	import_specifiers: ['items'],
-	formal_parameters_elements: ['items'],
-	enum_body_element_name: ['name'],
-	enum_body_elements: ['items'],
-	types: ['items'],
-	type_parameters_elements: ['items'],
-	tuple_type_members: ['items'],
-	import_clause_group: ['content'],
-	catch_clause_group: ['parameter', 'type'],
-	ambient_declaration_global: ['body'],
-	ambient_declaration_module: ['name', 'type', 'terminator'],
-	object_type_content: ['items'],
-	comment_line: ['content'],
-	comment_block: ['content'],
-	literal_type_negative_number: ['value'],
-	number_hex: ['radixPrefix', 'content'],
-	number_float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent'],
-	number_float_leading_point: ['fraction', 'marker', 'exponentSign', 'exponent'],
-	number_float_scientific: ['integer', 'marker', 'exponentSign', 'exponent'],
-	number_legacy_octal: ['content'],
-	number_binary: ['radixPrefix', 'content'],
-	number_octal: ['radixPrefix', 'content'],
-	number_bigint_hex: ['content'],
-	number_bigint_binary: ['content'],
-	number_bigint_octal: ['content'],
-	number_bigint_decimal: ['content'],
-	binary_expression_in: ['left', 'right'],
-	binary_expression_default: ['left', 'operator', 'right'],
-	class_body_member_method: ['decorators', 'methodDefinition', 'terminator'],
-	class_body_member_method_sig: ['methodSignature', 'terminator'],
-	class_body_member_declaration: ['member', 'terminator'],
-	index_signature_colon: ['sign', 'readonly', 'name', 'indexType', 'type'],
-	index_signature_mapped_type_clause: ['sign', 'readonly', 'mappedTypeClause', 'type'],
-	import_statement_clause_from: ['importClause', 'source'],
-	yield_expression_delegate: ['expression'],
-	import_specifier_name: ['typeKeyword', 'name'],
-	import_specifier_as: ['typeKeyword', 'name', 'alias'],
-	parenthesized_expression_typed: ['expression', 'type'],
-	parenthesized_expression_sequence: ['sequenceExpression'],
-	export_statement_equals_export: ['value', 'terminator'],
-	export_statement_namespace_export: ['name', 'terminator'],
-	call_expression_call: ['function', 'typeArguments', 'arguments'],
-	call_expression_template_call: ['function', 'arguments'],
-	call_expression_member: ['function', 'typeArguments', 'arguments'],
-	string_double: ['elements'],
-	string_single: ['elements'],
-	update_expression_postfix: ['argument', 'operator'],
-	update_expression_prefix: ['operator', 'argument'],
-	arrow_function_parameter: ['parameter'],
-	class_heritage_extends_clause: ['extendsClause', 'implementsClause'],
-	import_clause_default_import: ['identifier', 'importClauseGroup'],
-	export_statement_default_from: ['typeOnly', 'content', 'terminator'],
-	export_statement_default_declaration: ['decorators', 'content'],
-	export_statement_default_from_star_from: ['source'],
-	export_statement_default_from_ns_from: ['namespaceExport', 'source'],
-	export_statement_default_from_clause_from: ['exportClause', 'source'],
-	export_statement_default_declaration_default_kw: ['content'],
-	export_statement_default_declaration_default_kw_value: ['value', 'automaticSemicolon'],
-	variable_declarator_plain: ['name', 'type', 'value'],
-	variable_declarator_definite: ['name', 'type'],
-	for_header_lhs: ['left', 'operator', 'right'],
-	for_header_var_kind: ['left', 'value', 'operator', 'right'],
-	for_header_let_const_kind: ['kind', 'left', 'terminator', 'operator', 'right'],
-	for_header_using_kind: ['kind', 'left', 'terminator', 'operator', 'right'],
-	for_initializer_let_const_kind: ['kind', 'declarators'],
-	for_initializer_var_kind: ['declarators'],
-	for_initializer_using_kind: ['kind', 'declarators'],
-	_formal_parameters_set_accessor_signature: ['elements'],
-	_formal_parameters_elements_set_accessor_signature: ['item', 'trailingComma'],
-	setter_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'pattern', 'type'],
-	method_definition_plain: [
-		'accessibilityModifier',
-		'static',
-		'override',
-		'readonly',
-		'async',
-		'generator',
-		'name',
-		'optional',
-		'typeParameters',
-		'parameters',
-		'returnType',
-		'body'
-	],
-	method_definition_getter: ['accessibilityModifier', 'static', 'override', 'name', 'type', 'body'],
-	method_definition_setter: ['accessibilityModifier', 'static', 'override', 'name', 'parameters', 'body'],
-	method_signature_plain: [
-		'accessibilityModifier',
-		'static',
-		'override',
-		'readonly',
-		'async',
-		'generator',
-		'name',
-		'optional',
-		'typeParameters',
-		'parameters',
-		'returnType'
-	],
-	method_signature_getter: ['accessibilityModifier', 'static', 'override', 'name', 'type'],
-	method_signature_setter: ['accessibilityModifier', 'static', 'override', 'name', 'parameters'],
-	abstract_method_signature_plain: [
-		'accessibilityModifier',
-		'override',
-		'generator',
-		'name',
-		'optional',
-		'typeParameters',
-		'parameters',
-		'returnType'
-	],
-	abstract_method_signature_getter: ['accessibilityModifier', 'override', 'name', 'type'],
-	abstract_method_signature_setter: ['accessibilityModifier', 'override', 'name', 'parameters'],
-	public_field_definition_plain: [
-		'decorators',
-		'declare',
-		'accessibilityModifier',
-		'static',
-		'abstract',
-		'override',
-		'readonly',
-		'name',
-		'optionality',
-		'type',
-		'value'
-	],
-	public_field_definition_accessor: [
-		'decorators',
-		'accessibilityModifier',
-		'static',
-		'abstract',
-		'override',
-		'name',
-		'type',
-		'value'
-	],
-	constructor_declaration: ['accessibilityModifier', 'parameters', 'body'],
-	receiver_parameter_declaration: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'type', 'value'],
-	formal_parameters_elements_receiver: ['receiver', 'formalParametersElementsReceiverGroup'],
-	formal_parameters_elements_receiver_group: ['elements'],
-	statement_identifier: ['content'],
-	shorthand_property_identifier: ['content'],
-	shorthand_property_identifier_pattern: ['content'],
-	property_identifier: ['content'],
-	type_identifier: ['content'],
-	interface_body: ['opening', 'members', 'closing']
-});

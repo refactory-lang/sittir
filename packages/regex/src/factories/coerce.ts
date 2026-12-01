@@ -158,69 +158,46 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _splitOptions(kind, rest, options);
-	return _buildWithOptions(kind, split.slots, split.given ?? {});
+	return _buildWithOptions(kind, rest, options ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: _slotsOf(v) };
 }
 
 function _defined(options: object): Record<string, unknown> {
 	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
 }
 
-function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
-	const found = _defined(options);
-	for (const k of keys) {
-		const v = (options as Record<string, unknown>)[k];
-		if (v !== undefined) found[k] = v;
-	}
-	return found;
-}
-
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
-	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
-	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
-		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
-		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
-		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
-		getOwnPropertyDescriptor: (_target, key) => {
-			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
-			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
-		}
-	}) as _LooseFieldInput;
+function _isConfigBag(v: unknown): v is Record<string, unknown> {
+	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _splitOptions(
-	kind: string,
-	rest: _LooseFieldInput,
-	options?: object
-): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const keys = _optionKeys[kind];
-	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
-	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
-	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
-		return { slots: rest, given: explicit };
-	const own: Record<string, unknown> = {};
-	for (const k of keys) {
-		const v = (rest as Record<string, unknown>)[k];
-		if (v !== undefined) own[k] = v;
+function _slotsOf(rest: object): _LooseFieldInput {
+	const slots = Object.create(Object.getPrototypeOf(rest)) as object;
+	for (const key of Reflect.ownKeys(rest)) {
+		if (key === '$type') continue;
+		Object.defineProperty(slots, key, {
+			value: (rest as Record<PropertyKey, unknown>)[key],
+			enumerable: Object.prototype.propertyIsEnumerable.call(rest, key),
+			writable: true,
+			configurable: true
+		});
 	}
-	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+	return slots;
 }
 
-function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {
 	const optioned = _fromOptioned[kind];
-	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
-	return optioned(slots, given);
+	if (optioned === undefined)
+		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
+	return optioned(rest, options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -231,8 +208,8 @@ function _resolveByKind<K extends keyof _FromMap>(
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	const split = _splitOptions(kind, rest, options);
-	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
+	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
+		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
 	if (!(kind in _leafRegistry) || !config) return fn(rest);
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
@@ -586,9 +563,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _splitOptions(kind, v, options);
-		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
-			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
+		if (_fromOptioned[kind] !== undefined) return _buildWithOptions(kind, v, options ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -1745,38 +1720,37 @@ export const _fromMap: _FromMap = {
 const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
 	Object.create(null),
-	{}
+	{
+		pattern: ['content'],
+		alternation: ['terms'],
+		term: ['termGroups'],
+		lookaround_assertion: ['content'],
+		lookahead_assertion: ['operator', 'pattern'],
+		lookbehind_assertion: ['operator', 'pattern'],
+		character_class: ['negation', 'leading', 'classAtoms', 'trailing'],
+		posix_character_class: ['posixClassName'],
+		class_range: ['start', 'end'],
+		anonymous_capturing_group: ['pattern'],
+		named_capturing_group: ['operator', 'groupName', 'pattern'],
+		non_capturing_group: ['pattern'],
+		zero_or_more: ['lazy'],
+		one_or_more: ['lazy'],
+		optional: ['lazy'],
+		count_quantifier: ['content', 'lazy'],
+		backreference_escape: ['groupName'],
+		named_group_backreference: ['groupName'],
+		character_class_escape: ['content'],
+		unicode_property_value_expression: ['unicodePropertyValueExpressionGroup', 'unicodePropertyValue'],
+		identity_escape: ['content'],
+		term_group: ['content', 'quantifier'],
+		count_quantifier_group: ['decimalDigits'],
+		count_quantifier_arm: ['decimalDigits', 'countQuantifierGroup'],
+		character_class_escape_arm: ['characterClassEscapeText2', 'unicodePropertyValueExpression'],
+		unicode_property_value_expression_group: ['unicodePropertyName'],
+		inline_flags_group_enable: ['enabled', 'pattern'],
+		inline_flags_group_toggle: ['enabled', 'disabled', 'pattern'],
+		inline_flags_group_disable: ['disabled', 'pattern']
+	}
 );
-const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
-	pattern: ['content'],
-	alternation: ['terms'],
-	term: ['termGroups'],
-	lookaround_assertion: ['content'],
-	lookahead_assertion: ['operator', 'pattern'],
-	lookbehind_assertion: ['operator', 'pattern'],
-	character_class: ['negation', 'leading', 'classAtoms', 'trailing'],
-	posix_character_class: ['posixClassName'],
-	class_range: ['start', 'end'],
-	anonymous_capturing_group: ['pattern'],
-	named_capturing_group: ['operator', 'groupName', 'pattern'],
-	non_capturing_group: ['pattern'],
-	zero_or_more: ['lazy'],
-	one_or_more: ['lazy'],
-	optional: ['lazy'],
-	count_quantifier: ['content', 'lazy'],
-	backreference_escape: ['groupName'],
-	named_group_backreference: ['groupName'],
-	character_class_escape: ['content'],
-	unicode_property_value_expression: ['unicodePropertyValueExpressionGroup', 'unicodePropertyValue'],
-	identity_escape: ['content'],
-	term_group: ['content', 'quantifier'],
-	count_quantifier_group: ['decimalDigits'],
-	count_quantifier_arm: ['decimalDigits', 'countQuantifierGroup'],
-	character_class_escape_arm: ['characterClassEscapeText2', 'unicodePropertyValueExpression'],
-	unicode_property_value_expression_group: ['unicodePropertyName'],
-	inline_flags_group_enable: ['enabled', 'pattern'],
-	inline_flags_group_toggle: ['enabled', 'disabled', 'pattern'],
-	inline_flags_group_disable: ['disabled', 'pattern']
-});
