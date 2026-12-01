@@ -1,17 +1,21 @@
 import { isEmptyChoice } from '../../dsl/rule-patterns.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import type { EmptyChoice, RawGrammar } from '../types.ts';
-import { rulePositionsOf } from './rule-positions.ts';
+import { rulePositionsOf, type RuleNode, type RulePosition } from './rule-positions.ts';
 
-export function emptyChoicesOf(rules: Readonly<Record<string, unknown>>, authored: readonly EmptyChoice[] = []): EmptyChoice[] {
-	const found = rulePositionsOf(rules, (node) => (isEmptyChoice(node) ? true : undefined)).map(({ ownerKind, path }) => ({ ownerKind, path }));
-	const seen = new Set<string>();
-	return [...authored, ...found].filter(({ ownerKind, path }) => {
-		const key = `${ownerKind}\0${path}`;
-		if (seen.has(key)) return false;
-		seen.add(key);
-		return true;
-	});
+export function emptyChoicePositionsOf(rules: Readonly<Record<string, unknown>>): RulePosition<RuleNode>[] {
+	return rulePositionsOf(rules, (node) => (isEmptyChoice(node) ? node : undefined));
+}
+
+export function emptyChoicesOf(rules: Readonly<Record<string, unknown>>, lost: readonly EmptyChoice[] = []): EmptyChoice[] {
+	const sites = [...lost, ...emptyChoicePositionsOf(rules).map(({ ownerKind, path }) => ({ ownerKind, path }))];
+	return sites.filter(({ ownerKind, path }, i) => sites.findIndex((site) => site.ownerKind === ownerKind && site.path === path) === i);
+}
+
+export function lostEmptyChoices(positions: readonly RulePosition<RuleNode>[], rules: Readonly<Record<string, unknown>>): EmptyChoice[] {
+	if (positions.length === 0) return [];
+	const kept = new Set(emptyChoicePositionsOf(rules).map((position) => position.found));
+	return positions.filter((position) => !kept.has(position.found)).map(({ ownerKind, path }) => ({ ownerKind, path }));
 }
 
 export function emptyChoiceRecords(raw: Pick<RawGrammar, 'name' | 'emptyChoices'>): GrammarDiagnostic[] {

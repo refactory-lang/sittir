@@ -8895,7 +8895,7 @@ The `wire/wire.ts::EnrichedUpstream` a layer hands wire: the snapshot's rule bod
 
 ### `packages/codegen/src/dsl/layer.ts::LayerCtx::emptyChoices`
 
-The empty choices in the rules the layer was given, read before its intake enrich (`compiler/diagnostics/empty-choice.ts::emptyChoicesOf`): the upstream as written, with the tokens the first layer redefines, or the layer below's output. The inherited record's empty choices come first. The layer's record carries them on (`LayerRecord::emptyChoices`).
+The empty choices in the rules the layer was given, with their nodes (`compiler/diagnostics/empty-choice.ts::emptyChoicePositionsOf`), read before its intake enrich: the upstream as written, with the tokens the first layer redefines, or the layer below's output. `completeLayer` keeps the ones enrich lost (`lostEmptyChoices`) on the layer's record (`LayerRecord::emptyChoices`).
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 
@@ -8999,7 +8999,7 @@ The enriched upstream the first layer took (`layer.ts::enrichedUpstreamOf`), car
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerRecord::emptyChoices`
 
-The empty choices found in this layer's input and every inherited layer's input before enrich (`layer.ts::LayerCtx::emptyChoices`), each owner under the name this layer's renames give it. `evaluate.ts::evaluatedGrammarOf` stamps them as the evaluated grammar's `emptyChoices`, which `canonicalGrammar` merges with the empty choices of the final rules.
+The empty choices this layer's intake enrich and every inherited layer's lost (`compiler/diagnostics/empty-choice.ts::lostEmptyChoices`), at the positions their layer's input held them, each owner under the name this layer's renames give it. `evaluate.ts::evaluatedGrammarOf` stamps them as the evaluated grammar's `emptyChoices`, which `canonicalGrammar` reports with the empty choices of the final rules.
 
 ### `packages/codegen/src/dsl/enrich-shapes.ts::ENRICH_SHAPES_KEY`
 

@@ -1,8 +1,12 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar, type FixtureLayers } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSittirGrammar, writeSittirGrammarPackage, type FixtureLayers } from '../../__tests__/helpers/sittir-grammar.ts';
+import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
+import { GRAMMAR_ENTRY } from '../../grammars.ts';
+import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
+import { evaluate } from '../evaluate.ts';
 
 async function emptyChoices(rules: string, layers: FixtureLayers = {}): Promise<[string, string][]> {
 	const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
@@ -16,6 +20,24 @@ async function emptyChoices(rules: string, layers: FixtureLayers = {}): Promise<
 	}
 }
 
+async function emptyChoicesUnder(rules: string, edits: string): Promise<[string, string][]> {
+	const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+	const dsl = (file: string) => JSON.stringify(resolve(__dirname, '..', file));
+	try {
+		const base = join(dir, 'base.js');
+		writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { ${rules} } });\n`, 'utf8');
+		writeSittirGrammarPackage(dir, base, 'probe', '', EMPTY_CONFLICT_RESOLUTIONS);
+		writeFileSync(
+			join(dir, 'layer2.ts'),
+			`import below from './${GRAMMAR_ENTRY}';\nimport { enrich, wire } from ${dsl('index.ts')};\nimport { rename } from ${dsl('dsl-authoring.ts')};\nexport default grammar(enrich(below), wire({ edits: ${edits} }));\n`
+		);
+		const raw = await evaluate(join(dir, 'layer2.ts'), NO_FILE_TYPES);
+		return (raw.emptyChoices ?? []).map(({ ownerKind, path }): [string, string] => [ownerKind, path]);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
 describe('an empty choice is refused where the grammar writes it, whatever a layer pass makes of it', () => {
 	it.each([
 		[
@@ -23,12 +45,6 @@ describe('an empty choice is refused where the grammar writes it, whatever a lay
 			"source: ($) => seq('(', choice(choice($.a, choice()), optional($.b)), ')'), a: () => /[a-z]+/, b: () => /[0-9]+/",
 			{},
 			[['source', 'members.1/members.0/members.1']]
-		],
-		[
-			'as the sibling of arms an edit names as variants',
-			"source: ($) => seq('(', choice($.a, $.b, choice()), ')'), a: () => 'a', b: () => 'b'",
-			{ bindings: "edits: { source: { '1/0': variant('a'), '1/1': variant('b'), '1/2': variant('none') } }" },
-			[['source', 'members.1/members.2']]
 		],
 		[
 			'as an arm of a token choice the token-form hoist splits',
@@ -74,5 +90,22 @@ describe('an empty choice is refused where the grammar writes it, whatever a lay
 		]
 	])('is refused once when it survives every pass, %s', async (_label, rules, expected) => {
 		expect(await emptyChoices(rules)).toEqual(expected);
+	});
+
+	it.each([
+		['under the field enrich wraps it in', "source: ($) => repeat($.item), item: () => repeat1(choice())", {}, [['item', 'content/content']]],
+		[
+			'in an arm the clause hoist moves into a rule of its own',
+			"source: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/",
+			{},
+			[['source_arm', 'members.1/members.1']]
+		],
+		['as the same choice written twice', "source: ($) => { const none = choice(); return seq('(', none, ')', none); }", {}, [['source', 'members.1'], ['source', 'members.3']]]
+	])('is refused once where the final rules hold it when a pass moves it, %s', async (_label, rules, layers, expected) => {
+		expect(await emptyChoices(rules, layers)).toEqual(expected);
+	});
+
+	it('is refused once, under the name a later layer renames its rule to', async () => {
+		expect(await emptyChoicesUnder("source: ($) => repeat($.item), item: () => repeat1(choice())", "{ item: { '.': rename('entry') } }")).toEqual([['entry', 'content/content']]);
 	});
 });

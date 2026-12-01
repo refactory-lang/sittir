@@ -922,13 +922,19 @@ What `tokenTies` found: whether any pattern token sits under two or more `token.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoicesOf`
 
-Every empty choice (`dsl/rule-patterns.ts::isEmptyChoice`) in a set of rules, as `EmptyChoice`s in rule order and walk order (`rule-positions.ts::rulePositionsOf`), after the `authored` ones it is given, with each owner and path listed once. `canonicalGrammar` runs it on the rules it is handed, before its fold, given the empty choices the layer passes found where the grammar wrote them (`LayerRecord::emptyChoices`). There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
-
-A layer pass runs it on its input before enrich, since a layer rewrite that reads an empty choice as blank (the shared-optional factoring, the token-form hoist, a sibling hoist that takes it as the absent arm) or blanks an unreachable rule's lift would leave nothing for the final collection to find. Such a site is reported at the path the grammar wrote it at; one that survives every pass is reported once.
+Every empty choice (`dsl/rule-patterns.ts::isEmptyChoice`) in a set of rules, as `EmptyChoice`s in rule order and walk order (`emptyChoicePositionsOf`), after the `lost` ones it is given, with each owner and path listed once. `canonicalGrammar` runs it on the rules it is handed, before its fold, given the empty choices the layer passes lost (`LayerRecord::emptyChoices`). There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoiceRecords`
 
 One blocking `empty-choice` diagnostic per stamped `EmptyChoice` (`RawGrammar.emptyChoices`), naming the rule and the path, with the path in `details`. The two runtimes read an empty choice differently: tree-sitter as matching nothing (a production that holds one is dropped), sittir's `isBlank` as matching the empty string. Refusing it keeps every reader of the IR, the placement check's alias count included, on one reading. `evaluateRecords` raises it, so a grammar's diagnosis and each stage's diagnosis both refuse it. The proposal is `blank()` for an alternative that matches the empty string.
+
+### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoicePositionsOf`
+
+Every empty choice in a set of rules as a `rule-positions.ts::RulePosition` whose `found` is the node itself, so a caller can ask whether a later set of rules still holds that node. One node written at two positions gives two positions.
+
+### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::lostEmptyChoices`
+
+The empty choices among `positions` whose node no rule of `rules` still holds, as `EmptyChoice`s at the positions they were found at. A layer pass gives it the empty choices of its input and the rules enrich made of that input, less the enrich mints it blanks as unreachable (`layer.ts::completeLayer`). Enrich keeps the node of a choice it moves (a field wrap, a clause hoist), so a moved choice is not lost and the final collection reports it where the final rules hold it. One that a rewrite reads as blank (the shared-optional factoring, the token-form hoist) or that sits in a blanked mint is lost, and is reported at the path it was found at. Wire rebuilds every node, so the check stops at enrich's output.
 
 ### `packages/codegen/src/compiler/diagnostics/flagged-pattern.ts::flaggedPatternsOf`
 
