@@ -165,8 +165,11 @@ export declare function arenaPlanHolds(engine: object, addresses: string, plan: 
  * r" unknown form before releasing any entry; otherwise releases
  * r" every entry and refuses with the first of a count below zero,
  * r" an address no entry starts at, and an engine already disposed.
+ * r" Answers the chunks freed since JavaScript was last told, a
+ * r" read's or a builder's, or null when there are none; a refused
+ * r" batch answers none and leaves them to be told next.
  */
-export declare function arenaRelease(engine: object, batch: Float64Array): void
+export declare function arenaRelease(engine: object, batch: Float64Array): Array<number> | null
 
 /**
  * r" The record at `address` of the built arena `owner` holds, a

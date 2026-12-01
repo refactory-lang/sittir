@@ -210,6 +210,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaRelease?(address: number, held: number): void;
 	/** Crosses the releases and the holds past a saturated count waiting in JavaScript to native now, as the next engine function would, throwing a refusal one of them met. Present when the addon carries the record codec. */
 	crossReleases?(): void;
+	/** Names the function each crossing of releases hands the chunks it freed to. Present when the addon carries the record codec. */
+	onFreed?(freed: (chunks: readonly number[]) => void): void;
 	/** Parses `source` and keeps no tree, adopting its style as the engine's options under `options.adoptStyle`: as JSON `{ root, source, errors }`, the address of the root's record in the built arena, null when its reader writes none, the address of the source's entry, and its error regions. Present when the addon carries the record codec. */
 	parseRecords?(source: string, options?: ParseOptions): string;
 	/** Chunk `chunk` of the built arena, which a read wrote, over its native memory with no copy, with its meta: `data` for a chunk of its records, `bytes` for a chunk of its sources; null for a chunk no read wrote. Present when the addon carries the record codec. */
@@ -381,8 +383,8 @@ export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstan
 	/** The engine image this process mapped: its stamp and the file it was loaded from. Diagnostics only. */
 	engineStamp(): { readonly stamp: string; readonly path?: string };
 } & Pick<NativeEngineLike<TNode>, TreeFunction> & { readonly [F in EngineFunction]?: OnHandle<NonNullable<NativeEngineLike<TNode>[F]>> } & {
-	/** Releases each entry `batch` names, as pairs of its address and its form, the form carrying the format's `dropped` tag for an entry whose count the caller already dropped to zero. Every entry is released and the first refusal is thrown. Present when the addon carries the record codec. */
-	readonly arenaRelease?: (handle: EngineHandle, batch: Float64Array) => void;
+	/** Releases each entry `batch` names, as pairs of its address and its form, the form carrying the format's `dropped` tag for an entry whose count the caller already dropped to zero. Every entry is released and the first refusal is thrown. Answers the chunks freed since JavaScript was last told, null when there are none; a refused batch leaves them to be told next. Present when the addon carries the record codec. */
+	readonly arenaRelease?: (handle: EngineHandle, batch: Float64Array) => number[] | null;
 };
 
 /**
@@ -398,6 +400,7 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 	let released = 0;
 	let crossing = false;
 	let refused: { readonly error: unknown } | undefined;
+	let onFreed: ((chunks: readonly number[]) => void) | undefined;
 	const cross = (): void => {
 		for (const [address, more] of heldPast) {
 			heldPast.delete(address);
@@ -406,7 +409,8 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 		if (released === 0) return;
 		const batch = releases.subarray(0, released);
 		released = 0;
-		arenaRelease!(handle, batch);
+		const freed = arenaRelease!(handle, batch);
+		if (freed !== null) onFreed?.(freed);
 	};
 	const crossAtTheEnd = (): void => {
 		crossing = false;
@@ -455,7 +459,12 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 		},
 		holdSaturated: arenaBump && ((address: number) => void heldPast.set(address, (heldPast.get(address) ?? 0) + 1)),
 		arenaRelease: arenaRelease && release,
-		crossReleases: arenaRelease && settled
+		crossReleases: arenaRelease && settled,
+		onFreed:
+			arenaRelease &&
+			((freed: (chunks: readonly number[]) => void) => {
+				onFreed = freed;
+			})
 	};
 	for (const name of TREE_FUNCTIONS) engine[name] = native[name];
 	for (const name of ENGINE_FUNCTIONS) {
@@ -804,11 +813,12 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaBytes, holdSaturated, arenaRelease, crossReleases, parseRecords, readWords, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
+	const { arenaWords, arenaBytes, holdSaturated, arenaRelease, crossReleases, onFreed, parseRecords, readWords, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
 	if (
 		holdSaturated === undefined ||
 		arenaRelease === undefined ||
 		crossReleases === undefined ||
+		onFreed === undefined ||
 		arenaWords === undefined ||
 		arenaBytes === undefined ||
 		parseRecords === undefined ||
@@ -831,6 +841,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		bump: (at) => holdSaturated.call(engine, at),
 		release: (at, held) => arenaRelease.call(engine, at, held),
 		cross: () => crossReleases.call(engine),
+		onFreed: (freed) => onFreed.call(engine, freed),
 		read: (chunk) => readWords.call(engine, chunk) ?? undefined,
 		parse: (source, options) => JSON.parse(parseRecords.call(engine, source, options)) as ParsedRecords,
 		query: queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)),

@@ -1,6 +1,12 @@
 // One timed pass of the corpus phases over every source: parse, render, a
 // same-value edit of each root's settable members (each edit result released
-// after the timed edit, releaseMs), then a whole-tree read (depth: Infinity).
+// after the timed edit, releaseMs), then a whole-tree read (depth: Infinity),
+// then each leaf's $text over the whole trees read once and then read
+// again ten times over (textReadMs, textRereadMs), and the same over the grammar's non-ASCII
+// sources (nonAsciiTextReadMs, nonAsciiTextRereadMs), and, given the built side
+// (built-text.mjs), the same four over the trees rebuilt from both
+// (builtTextReadMs, builtTextRereadMs, builtNonAsciiTextReadMs,
+// builtNonAsciiTextRereadMs).
 // Every parse adopts its source's style (adoptStyle), as a version that infers
 // the style per tree does on its own, so the versions parse and edit alike; a
 // version whose parse takes no such option ignores it. Adopting sets the
@@ -47,7 +53,40 @@ export function editRenders(engine, sources, changed, labels) {
   });
 }
 
-export function corpusBatch(engine, sources) {
+const NON_ASCII = /[\u0080-￿]/;
+const REPEAT = 400;
+const REREADS = 10;
+const SYNTHETIC = {
+  rust: (i) => `fn é${i}() { let s = "日本🎉 pöop"; }\n`,
+  python: (i) => `def é${i}():\n    s = "日本🎉 pöop"\n`,
+  typescript: (i) => `function é${i}() { const s = "日本🎉 pöop"; }\n`,
+  regex: (i) => `${i ? '|' : ''}日本🎉é${i}pöop`,
+  scm: (i) => `; 日本🎉 pöop ${i}\n(identifier) @name\n`
+};
+
+// The sources the non-ASCII text phases read: the corpus entries holding a
+// non-ASCII byte, then one synthetic source of the grammar, REPEAT units of
+// non-ASCII identifiers or text.
+export const nonAsciiSources = (grammar, sources) => [...sources.filter((source) => NON_ASCII.test(source)), Array.from({ length: REPEAT }, (_, i) => SYNTHETIC[grammar](i)).join('')];
+
+const leavesOf = (roots) => roots.flatMap((root) => Array.from(root.$query().$descendants).filter((node) => typeof node.$text === 'function'));
+
+// Every leaf's `$text` under `roots`, read once, then read again REREADS
+// times over, each timed; the texts of the first read.
+export function textPhase(roots) {
+  const leaves = leavesOf(roots);
+  let start = performance.now();
+  const texts = leaves.map((leaf) => leaf.$text());
+  const readMs = performance.now() - start;
+  start = performance.now();
+  let length = 0;
+  for (let pass = 0; pass < REREADS; pass++) for (const leaf of leaves) length += leaf.$text().length;
+  const rereadMs = performance.now() - start;
+  if (length !== REREADS * texts.reduce((sum, text) => sum + text.length, 0)) throw new Error('a leaf read again gave other text');
+  return { readMs, rereadMs, texts };
+}
+
+export function corpusBatch(engine, sources, nonAscii = [], built = undefined) {
   let start = performance.now();
   const roots = parsePhase(engine, sources);
   const parseMs = performance.now() - start;
@@ -65,5 +104,15 @@ export function corpusBatch(engine, sources) {
   start = performance.now();
   const wholes = sources.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
   const wholeReadMs = performance.now() - start;
-  return { times: { parseMs, renderMs, editMs, releaseMs, wholeReadMs, pipelineMs: parseMs + renderMs }, roots, renders, editedRenders, editLabels, wholes };
+  const text = textPhase(wholes);
+  const foreign = nonAscii.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
+  const nonAsciiText = textPhase(foreign);
+  const builtAscii = built?.phase(wholes);
+  const builtForeign = built?.phase(foreign);
+  for (const node of foreign) node[Symbol.dispose]?.();
+  const times = { parseMs, renderMs, editMs, releaseMs, wholeReadMs, pipelineMs: parseMs + renderMs, textReadMs: text.readMs, textRereadMs: text.rereadMs, nonAsciiTextReadMs: nonAsciiText.readMs, nonAsciiTextRereadMs: nonAsciiText.rereadMs };
+  if (built) Object.assign(times, { builtTextReadMs: builtAscii.readMs, builtTextRereadMs: builtAscii.rereadMs, builtNonAsciiTextReadMs: builtForeign.readMs, builtNonAsciiTextRereadMs: builtForeign.rereadMs });
+  const texts = [...text.texts, ...nonAsciiText.texts, ...(builtAscii?.texts ?? []), ...(builtForeign?.texts ?? [])];
+  const builtCounts = built && { ascii: builtAscii.counts, nonAscii: builtForeign.counts };
+  return { times, roots, renders, editedRenders, editLabels, wholes, texts, builtCounts };
 }

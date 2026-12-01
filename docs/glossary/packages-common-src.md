@@ -581,7 +581,23 @@ The one spelling of a platform in a binary's file name. It must agree with what 
 
 ### `packages/common/src/span.ts::sourceSpans`
 
-The wire unit of a position is tree-sitter's: UTF-8 bytes. Converting every span to string indices at the boundary would need a table per tree, so the conversion happens only where text is wanted, and in one place. A consumer that holds a span and wants text calls `slice`; one that must meet a parser node's `startIndex` / `endIndex` (string indices, in the node binding the validators use) converts with `toIndices` or `toSpan`. An ASCII source needs no conversion and takes the identity path, which is every corpus entry but a handful. On a non-ASCII source `toIndices` and `toSpan` re-scan the prefix on every call (decode the bytes up to the offset, or encode the text up to the index), so each call is linear in the offset and a loop over n positions is quadratic; that is fine for the validators and probes that call it per candidate on corpus-sized sources, and a caller converting many positions of a large source should walk them in order with its own running count instead. Byte windows are decoded with `ignoreBOM`, because the default decoder drops a leading byte order mark: a source that starts with one would otherwise lose it from the first slice and have every index off by one. `packages/tools/tests/span-unit-census.test.ts` fails when a hand-written source slices by a span's fields or compares them with a node index directly; it reads names, so a span copied into a differently named variable escapes it.
+The wire unit of a position is tree-sitter's: UTF-8 bytes. Converting every span to string indices at the boundary would need a table per tree, so the conversion happens only where text is wanted, and in one place. A consumer that holds a span and wants text calls `slice`; one that must meet a parser node's `startIndex` / `endIndex` (string indices, in the node binding the validators use) converts with `toIndices` or `toSpan`. It reads the source's well-formed form (`toWellFormed()`), which is what its UTF-8 holds, so a lone surrogate slices as U+FFFD, and converts through the source's `ByteIndexTable`, built once: an ASCII source has none and takes the identity path, and any other converts each offset or index by a binary search over its multibyte code points, so a loop over n positions is n log k. `byteLength` is the string's length plus the table's last delta, with no encoding. `packages/tools/tests/span-unit-census.test.ts` fails when a hand-written source slices by a span's fields or compares them with a node index directly; it reads names, so a span copied into a differently named variable escapes it.
+
+### `packages/common/src/span.ts::ByteIndexTable`
+
+A well-formed source's byte offsets related to its string indices, sparsely: one entry per code point that takes more than one UTF-8 byte, holding the byte offset just past it (`ends`) and how many more UTF-8 bytes than UTF-16 code units the source has used up to there (`deltas`). An ASCII source has no table. It is the only byte-to-index conversion: `sourceSpans` and the arena's leaf text both read through it. Its arrays are plain number arrays, two small integers per entry.
+
+### `packages/common/src/span.ts::byteIndexTable`
+
+The `ByteIndexTable` of `text`, in one pass over its code units, or `null` when every unit is ASCII. `text` must be well-formed (`toWellFormed()`): a lone surrogate would count as the three-byte U+FFFD that UTF-8 holds in its place, while slicing the string would still return the surrogate.
+
+### `packages/common/src/span.ts::indexAt`
+
+The string index of the byte offset `byte`, by a binary search over the table's `ends`: the offset less the delta of the last multibyte code point ending at or before it. `byte` must fall on a code point boundary; the arena's spans come from reads, which always do.
+
+### `packages/common/src/span.ts::byteAt`
+
+The byte offset of the string index `index`, the inverse of `indexAt`, by the same binary search over each multibyte code point's end index (its `ends` entry less its delta).
 
 ### `packages/common/src/utils.ts::restItems`
 
@@ -1098,7 +1114,7 @@ Reads the emitted presence word and bit directly after checking the word slice. 
 
 ### `packages/common/src/record-view.ts::parsedLeaf`
 
-A node a read left with no record of its own, as read data. Its text comes from the arena each time it is asked (`Arena.readText`), with the holder's source entry found on the first ask and kept by its text reader after, as no write repoints a read record's source; each ask still refuses once the holder's chunk is freed. Its coordinate names it by holder and site, so a write to it finds it again. The content that shares its record's own row has no site and takes the record's stamped kind.
+A node a read left with no record of its own, as read data. Its text comes from the arena each time it is asked: the first ask finds the holder's source entry (`sourceOf`), its source's `SourceText` and the holder's words view (`liveWords`), and the leaf's text reader keeps the two after, as no write repoints a read record's source, so every later ask is a `spanText` slice with no lookup; each ask still refuses once the holder's chunk or the source's chunk is freed. Its coordinate names it by holder and site, so a write to it finds it again. The content that shares its record's own row has no site and takes the record's stamped kind.
 
 ### `packages/common/src/record-view.ts::parsedPosition`
 
@@ -1195,7 +1211,7 @@ Notes one more hold of the built entry at `address`, whose count byte has satura
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaRelease`
 
-Queues one release of the built entry at `address` in form `held`, without crossing to native. `held` carries the format's `dropped` tag when the arena already dropped the entry's count to zero in its count view: native then releases what the entry holds without dropping its count again. Any other entry gives back one count natively. The queued releases cross in one addon call, a `Float64Array` of address and form pairs, after the holds `holdSaturated` gathered. They cross before the next engine function runs, at the end of the microtask, or when `crossReleases` asks, whichever comes first. A refusal the native release meets is thrown by the engine function that crossed it; one met at the end of the microtask is kept and thrown by the next engine function. Disposing the engine crosses the releases still waiting before it disposes, and throws a refusal that crossing met or that one at the end of the microtask kept; holds told by `holdSaturated` with no release behind them go with the engine. Present only when the addon carries `arenaRelease`.
+Queues one release of the built entry at `address` in form `held`, without crossing to native. `held` carries the format's `dropped` tag when the arena already dropped the entry's count to zero in its count view: native then releases what the entry holds without dropping its count again. Any other entry gives back one count natively. The queued releases cross in one addon call, a `Float64Array` of address and form pairs, after the holds `holdSaturated` gathered. They cross before the next engine function runs, at the end of the microtask, or when `crossReleases` asks, whichever comes first. The addon call answers the chunks native freed since JavaScript was last told, a read's or a builder's, and the crossing hands them to the function `onFreed` named, so the arena forgets each one whatever freed it; a refused batch answers none and leaves them to the next crossing or the next built chunk. A refusal the native release meets is thrown by the engine function that crossed it; one met at the end of the microtask is kept and thrown by the next engine function. Disposing the engine crosses the releases still waiting before it disposes, and throws a refusal that crossing met or that one at the end of the microtask kept; holds told by `holdSaturated` with no release behind them go with the engine. Present only when the addon carries `arenaRelease`.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::crossReleases`
 
@@ -1204,6 +1220,10 @@ Crosses the holds and releases waiting in JavaScript to native now, as the next 
 ### `packages/common/src/engine.ts::NativeEngineLike::readUnitSpan`
 
 Bound as `ArenaRecords.unitSpan`. A unit a parse kept as its kind alone has no row, so its cell names no bytes. Native parses the source again for the call, finds the unit's holder, and answers the bytes the child at the unit's site spans (`unit_span`, the one place that span is computed). `Arena.writeSide` asks for it only when it writes a side of a unit, to place the side's range in the parsed node's list of replaced ranges.
+
+### `packages/common/src/engine.ts::NativeEngineLike::onFreed`
+
+Names the function each crossing of releases hands the chunks it freed to. The built arena names its sweep through `ArenaRecords.onFreed` when it is made, one per engine. A crossing that frees nothing calls nothing, and a release that waits calls nothing until it crosses, so a read pays nothing for it. Present only when the addon carries `arenaRelease`.
 
 ### `packages/common/src/built-arena.ts::Arena::node`
 
@@ -1251,7 +1271,7 @@ Arena storage's parse. The native side writes the source's records into the buil
 
 ### `packages/common/src/built-arena.ts::Arena::readText`
 
-A read node's text, from its source's entry (`sourceOf`, or the entry its caller passes as `known`, with the record's chunk still checked live) through the view of the string chunk the read put the source in (`ArenaRecords.read`), with no native call. A node with no record of its own (`parsedLeaf`) and a text cell read their text through it each time they are asked. The first read of a source decodes it whole and keeps it beside its chunk's view, by source entry, until `#sweep` drops the chunk; when the decoded text is as long as its bytes the source is ASCII, every byte offset is a character offset, and a span is a slice of that text. Any other source decodes each span from its bytes. A span past the source's end, reversed, or splitting a character is refused, and so is a read whose chunk is freed.
+A read node's text, from its source's entry (`sourceOf`, or the entry its caller passes as `known`) through the source's `SourceText` (`sourceText`) and `spanText`, with the record's chunk checked live (`liveWords`) and no native call. A text cell and an `ERROR` placed on a side read their text through it each time they are asked; a node with no record of its own (`parsedLeaf`) keeps the source's record and its holder's words view after its first read and calls `spanText` itself. The text is the source's one string, sliced through its `ByteIndexTable` when it is not ASCII. Its span lies on character boundaries, as every span a parse's records give does: a span that splits a character is not refused and reads a wrong slice. A span past the source's end or reversed is refused, and so is a read whose record's chunk or source's chunk is freed.
 
 ### `packages/common/src/built-arena.ts::Arena::parsed`
 
@@ -1295,7 +1315,7 @@ Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`)
 
 ### `packages/common/src/built-arena.ts::Arena::sourceOf`
 
-The address of the entry a read's record names as its source, read from the record's side record (`source`). Every record a read writes names it, so `errorsOf` and `readText` find a node's source from the node alone; a builder's record names none and is refused.
+The address of the entry a read's record names as its source, read from the record's side record (`source`). Every record a read writes names it, so `errorsOf` and `readText` find a node's source from the node alone; a builder's record names none and is refused. A caller that already holds the record's chunk passes it as `words`, as a read leaf's first text read does after `liveWords`, so the chunk is looked up once.
 
 ### `packages/common/src/built-arena.ts::Arena::readSide`
 
@@ -1350,6 +1370,26 @@ The sides of a lone built leaf rendered as a root, which has no holder and so no
 The one check that a node belongs to the engine at hand: `value` is refused when the arena that holds it — the arena a builder wrote it into (`arenaRefOf`), else the arena its parsed tree was read into (`treeOf`) — is owned by an engine other than `owner`. The refusal names the holder (`holder`), the node's kind and whether the other engine parsed or built it, in one text for every caller: "… holds only nodes its own engine built or parsed, not a node of kind N another engine parsed|built". A value no arena holds (an object-storage node, a string, a plain object) passes; what such a value may be is the caller's to decide.
 
 Two callers share it, so a tree never mixes arena engines whichever way it was built: the record writer (`cellOf`), for a child a builder in an engine's scope writes into a built record, and the crossing to native (`toNodeData`), for a child of a node a factory outside any engine built, which no admission saw. A whole node another live engine read or built still renders through `render`, which names its owning engine; only a child is refused.
+
+### `packages/common/src/built-arena.ts::SourceText`
+
+One read source's text as JavaScript reads it, one per source entry, kept by the arena by that entry. A parse records the caller's own string (`raw`) and nothing else. The first text read takes the string's well-formed form, which is what the source's UTF-8 holds, or decodes the entry's bytes once for a source read with no string, and builds the source's `ByteIndexTable` when it is not ASCII. A leaf keeps its source's record after its first read, so a reread does no arena lookup. When the arena frees the chunk holding the entry, it marks the record dead (`live`) and drops its strings and table, so a leaf a caller still holds refuses its text and pins nothing.
+
+### `packages/common/src/built-arena.ts::Arena::liveWords`
+
+The words view of the chunk holding the read's record at `node`, refusing a record whose chunk was freed. A leaf keeps the view after its first read: freeing the chunk detaches it, so its length falling to zero is how a later read learns its holder is gone, with no lookup.
+
+### `packages/common/src/built-arena.ts::Arena::sourceText`
+
+The `SourceText` of the source entry `source`, the one a parse recorded or a new one for a source read with no string; refuses, naming `node`, when the chunk holding the entry was freed.
+
+### `packages/common/src/built-arena.ts::Arena::spanText`
+
+The text `span` covers in `source`, a slice of its one string through its table. Refuses when the source is dead or the holder's kept words view is detached, and when the span is not within the source. Its first call on a source makes the source's string and table; every later one only slices.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::onFreed`
+
+Names the arena's sweep as the function the engine hands each chunk a crossing of releases freed (`NativeEngineLike.onFreed`). A new built chunk hands its own freed chunks to the same sweep, so the arena forgets a chunk once, whichever call told it. The sweep drops the chunk's count table, its built views and leaf entries, and its sources' texts (each `SourceText` marked dead), and leaves a read chunk's slot holding an empty view of its kind, as `Chunks.forget` does for a built one: a record of a freed read still reads as a read's and refuses as released, and no view over the freed memory stays.
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
