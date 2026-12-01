@@ -207,11 +207,13 @@ and is never re-interpreted.
 | --- | --- | --- | --- |
 | 1 | string | a text leaf | the slot admits leaf kinds; matched by the leaf's own pattern |
 | ~~2~~ | ~~string / number / boolean~~ | ~~a keyword or enum member~~ | **retired** — a bare scalar is never guessed into a keyword or enum member; name the kind (rule 3) instead |
-| 3 | plain object | a kind's config; its options, if any, are its `$options` block | the kind is `$type:` (a kind id), else the slot's only kind, else an error |
+| 3 | plain object | a kind's config; its options, if any, are keys of that config beside its slots, each optional | the kind is `$type:` (a kind id), else the slot's only kind, else an error |
 | 4 | array, or one bare element | a list envelope, one entry per array item (a non-array value is one entry), each coerced recursively | the slot admits one list kind, or `arm.default` names one; a `repeat` slot coerces per element. An empty array (or empty spread) at an **optional** list slot is the slot absent: no elements node is built and the presence gate renders nothing (`ir.arguments([])` and `f()` render `()`); at a **required** list slot the list factory's non-empty guard throws, naming the slot |
 | 5 | kind-identified value (node data, a `$type:` object, or a bare kind id) | wrapped by a single-slot wrapper | the slot's kind is a wrapper whose sole required slot admits the value — the same `forwarded` classification the strict factory's target overload uses; a wrapper's admitted set includes the members of any enum its slot reaches, so `returnType: TSKindId.StringKeyword` builds the `type_annotation` |
 | 6 | bare non-object (string / number / boolean / array) | the field's declared `arm.default` | the slot has one candidate or declares a default; else an error |
 | 7 | omission | nothing | whatever strict lets you omit; all slots omittable ⇒ callable with no argument |
+
+A kind's options sit flat in its own config, beside its slots, at every depth, and every option is optional (`ConfigOf<K> & OptionsOf<K>`, in the ruling's words): `{ $type: 'expression_statement', expression: e, terminator: ';' }`. A list element's config carries its own options, as a built node carries its own, and on a union slot each kind's arm takes that kind's options. Each kind's generated coercer reads its option keys by name; nothing looks an option up at run time. The strict builder keeps its trailing options parameter, `expressionStatement(e, { terminator: ';' })`, and a choice given both in the config and in that parameter is refused as given twice. The builder stores each choice on the node as it always has, in an object node's field or an arena record's cell, and render reads the stored choice. A list wrapper's rest form keeps its flat leading options object, `args({ delimiter: Delimiter.Trailing }, a, b)`, where `delimiter` is the flank bitflag. A config with no options builds as it did before, on the default and strict surfaces alike (the user, 2026-12-01, replacing the reserved `$options` block of 2026-11-30).
 
 Deliberately outside the contract:
 
@@ -234,18 +236,6 @@ Deliberately outside the contract:
   bare call, and nothing else does.
 - Argument conventions shared with strict (the options object's position on a
   list wrapper). Those are fixed or documented on both surfaces together.
-- Option keys mixed in with a config's slots. A config carries its options
-  in one reserved block, `$options`, read with one property access, as `$type`
-  names its kind: `{ $type: 'expression_statement', expression: e, $options: {
-  terminator: ';' } }`. A key beside the slots is a slot or an error, never
-  sorted into options. The resolver hands the block to the strict builder as
-  its options parameter (`expressionStatement(e, { terminator: ';' })`). The
-  builder stores each choice on the node as it always has, in an object
-  node's field or an arena record's cell, and render reads the stored choice.
-  A list wrapper's rest form keeps its flat leading options object,
-  `args({ delimiter: Delimiter.Trailing }, a, b)`, where `delimiter` is the
-  flank bitflag. A list's keyed config is a config like any other, so its
-  options are its `$options` block (the user, 2026-11-30).
 
 Each open row below names the rule it falls under.
 

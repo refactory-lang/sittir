@@ -2,15 +2,15 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A parsed node is the same view as a built one: no registry, equality by address through `$equals`, `$with()` and `$trivia()` as methods, and object storage's members written once per kind.
+**Goal:** A parsed node is the same view as a built one: no registry, equality by address through `$equals`, a built leaf that is plain data until it is placed, object storage's members written once per kind, and every parsed cell one word, as a built cell is.
 
-**Architecture:** Arena storage's record views are already a plain literal of the record's position and shared per-kind functions; what still sets a parsed view apart is the registry (`packages/common/src/identity.ts`), which Task 1 removes in both storages, with `$equals` in its place. Task 2 turns `$with` and `$trivia`, the only members still made per node, into methods that make their object on first call. Task 3 moves object storage's wraps and builders from per-node closures to per-kind shared functions.
+**Architecture:** Arena storage's record views are already a plain literal of the record's position and shared per-kind functions; what still sets a parsed view apart is the registry (`packages/common/src/identity.ts`), which Task 1 removes in both storages, with `$equals` in its place. Task 2 makes a leaf builder return its kind, text, `$render` and `$engine` only, with a view and its members made when the placed leaf is read; `$with` and `$trivia` stay objects. Task 3 moves object storage's wraps and builders from per-node closures to per-kind shared functions. Task 5 makes every parsed cell one word: a child or a unit is the built cell's word, and a leaf names its row.
 
-**Tech Stack:** TypeScript (ESM, `.ts` imports), the codegen emitters, vitest, `tsrs`, oxlint, the paired-refs CI run.
+**Tech Stack:** TypeScript (ESM, `.ts` imports), Rust (`sittir-core`) and cargo for Task 5, the codegen emitters, vitest, `tsrs`, oxlint, the paired-refs CI run.
 
-**Spec:** `docs/superpowers/specs/2026-12-01-one-view-per-kind-design.md` (approved by the maintainer 2026-12-01).
+**Spec:** `docs/superpowers/specs/2026-12-01-one-view-per-kind-design.md` (approved by the maintainer 2026-12-01). Task 5's spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell.
 
-**Status:** Task 1 done, in review; Tasks 2, 3 and 4 not started. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), one branch per task cut from master after the previous task merges. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. The record-dedup cleanup follows this plan, under its own spec.
+**Status:** Task 1 is #1342, done and in review; Tasks 2–5 are not started. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), one branch per task cut from master after the previous task merges. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
 
 ## Global Constraints
 
@@ -18,8 +18,8 @@
 - Three-way verification before every commit that changes what is read, rendered or validated: targeted probes of each case; `pnpm run validate:native` then `pnpm run validate:history`, numbers compared across every grammar; `pnpm test`, with any new failure isolated by a WIP commit and `git switch --detach <base>`, never a stash.
 - Gates before each PR: `pnpm run type-check`, `pnpm run lint`, `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`, `pnpm test`, the validation rows unchanged, rendered bytes unchanged.
 - Performance: no arena row of the paired-refs run slower than master's on any CI CPU; arena memory below object storage's on every row. Every review finding's fix names the path it touches and what it adds there; a success-path addition comes to brainstorm before it is taken.
-- Public API changes are API rows in the PR body, with before and after: `$equals`, `===` across routes no longer holding for parsed nodes, and an arena built child read through its root no longer `===` its builder's node (Task 1); `$with()` and `$trivia()` (Task 2).
-- Hand-written source under `packages/common/src`, `packages/codegen/src`, `packages/tools/src` and `packages/types/src` carries no explanatory comments; each new or moved exported declaration gets its glossary entry in `docs/glossary/` in the same PR. A declaration reachable through the engine (`$equals`, `$with()`, `$trivia()`) carries JSDoc with its usage contract.
+- Public API changes are API rows in the PR body, with before and after: `$equals`, `===` across routes no longer holding for parsed nodes, and an arena built child read through its root no longer `===` its builder's node (Task 1); a leaf builder's result having no `$trivia`, and trivia written only through a placed leaf (Task 2).
+- Hand-written source under `packages/common/src`, `packages/codegen/src`, `packages/tools/src` and `packages/types/src` carries no explanatory comments; each new or moved exported declaration gets its glossary entry in `docs/glossary/` in the same PR. A declaration reachable through the engine (`$equals`, a leaf builder's result) carries JSDoc with its usage contract.
 - No spec, plan, PR or task numbers in docs or comments; no new jargon. A `$`-prefixed key is public; a field the literal declares for a member's own use is a symbol key.
 - Each PR: a Codex adversarial review under the end condition before it opens, opened unarmed with the Owner line, merged only on the maintainer's word.
 
@@ -29,7 +29,12 @@
 2. An alias envelope and its own content: not `$equals` in either storage, and each one object along its own route. Test: Task 1, Step 1.
 3. A `$with` draft of a parsed object-storage node: built, so not `$equals` its source, whatever coordinate fields it copied. Test: Task 1, Step 1.
 4. One built node placed into two built roots (arena storage shares the record): a read through each root is `$equals` the other and the builder's node, and a read through one holder twice is one object. Test: Task 1, Step 1.
-5. `$with()` called twice on one node, and a `$with().slot(...)` chain on a draft: one object per node across calls, and a node that never calls it holds none. Test: Task 2, Step 1.
+5. One leaf literal placed in two holders, then trivia written through the leaf read from one of them: the other placement's render is unchanged. Test: Task 2, Step 1.
+6. A parsed child cell naming a record of kind `ERROR` or blank: refused as today, although the built decoder it now shares accepts any named kind. Test: Task 5, Step 2 (`a_parsed_child_naming_an_error_record_is_refused`).
+7. A leaf the parser shows as an alias: the kind read from its row is the kind its cell held. Task 5 Step 1 counts the leaves where the two differ, and a count above 0 stops the task.
+8. A row, record address or captured-string length past 30 bits: refused by name when the read writes it, never wrapped. Test: Task 5, Step 2 (`a_row_or_address_past_thirty_bits_is_refused`, `captured_text_keeps_its_start_whole`).
+9. A `MISSING` unit inside a list, for example rust `fn f( {`: its kind comes from its row. The parity fixtures' `with_errors` cover it.
+10. A leaf at row 1, sharing its holder's own node: its kind and span come from the holder's side record `AT`. Test: Task 5, Step 2 (the shared fixture `cell-forms.json` holds one).
 
 ---
 
@@ -70,7 +75,8 @@ it('a $with draft of a parsed node is not $equals that node', ...);
 it('$equals answers for a released node without reading it', ...);                          // arena: release, then compare
 it('a tree never released keeps no view after its caller drops it', ...);                   // --expose-gc; a guard: green on master too
 it('a parsed root keeps its $errors with no registration', ...);                            // and a root whose kind is not the grammar's root, if one occurs
-it('a read through an arena view after its record is released refuses; an object read after dispose works', ...);
+it('after an arena root is released its renders refuse; an object read after dispose works', ...);
+it('QueryView.includes finds a node reached by another route', ...);                         // compares by $equals, not ===
 it('$query on a built node is undefined and engine.query refuses it as today', ...);
 ```
 
@@ -107,57 +113,55 @@ git commit -m "feat(identity): a parsed node is held by its holder like a built 
 
 The PR body carries the API rows, Step 3's census, Step 4's fields and the paired-run table.
 
-### Task 2: `$with()` and `$trivia()` are methods
+### Task 2: A built leaf is plain data until it is placed
 
 **Files:**
-- Modify: `packages/codegen/src/emitters/node-members.ts` (`withLines`, `builtWithLines`, `OBJECT_TRIVIA`, `receivedMembers`), `packages/codegen/src/emitters/wrap.ts` (`emitRecordHandle`'s `$with` and `$trivia` objects), `packages/codegen/src/emitters/record-construction.ts` (`BuiltViewTable.with`, `leafMakerLines`), `packages/codegen/src/emitters/factories.ts`
-- Modify: `packages/common/src` (where `RECEIVER` lives: the symbol keys `WITH` and `TRIVIA`)
-- Modify: `packages/types/src/node-surface.ts` (`$with` and `$trivia` become methods returning today's object types)
-- Modify: every hand-written `.$with.`, `.$with[` and `.$trivia.` site in `packages/*/src` that is not generated, `packages/*/tests`, `tests/`, `examples/`, and the docs that show the API
-- Test: `packages/rust/tests/with-trivia-methods.test.ts` (new)
+- Modify: `packages/codegen/src/emitters/record-construction.ts` (`leafMakerLines`, `BuiltViewTable.leaf`) and `packages/codegen/src/emitters/factories.ts` (object leaf builders): a leaf builder returns a frozen literal of `$type`, `$text`, `$render` and `$engine` in both storages, with no `$trivia`. The view a read makes (arena: the cell's read; object storage: the accessor's first read of the slot, kept by the holder) carries the kind's members and its `$trivia` positions.
+- Modify: `packages/common/src/built-arena.ts` (`leaf`, `#site`, `leafSites`, the parked trivia of an unplaced leaf) and `packages/common/src/utils.ts` (`writeTrivia`'s write to every site of an unsited leaf): the leaf's site list and its held trivia go.
+- Modify: `packages/types/src/node-surface.ts` and the generated leaf types: a leaf builder's result type is its kind and text; the read type keeps today's members.
+- Test: `packages/rust/tests/plain-leaves.test.ts` (new); the existing leaf trivia tests that write on an unplaced or a re-placed leaf, listed by Step 3
 
 **Interfaces:**
-- Consumes: Task 1's literals (no registry).
-- Produces: `export const WITH: unique symbol` and `export const TRIVIA: unique symbol`. Every literal declares `[WITH]: undefined` and `[TRIVIA]: undefined`. `$with` names one generated function per kind, which makes the kind's setter object on first call, stores it at `this[WITH]` and returns the stored object after. `$trivia` does the same at `this[TRIVIA]`, with one function shared by the kinds whose trivia positions match. Neither closes over anything.
+- Consumes: Task 1's `nodeEquals` (a leaf literal has no address and is never `$equals` a view).
+- Produces: a leaf builder's result with `$type`, `$text`, `$render` and `$engine` only, frozen; nothing reads a leaf's sites.
 
 - [ ] **Step 1: Write the failing tests, both storages**
 
 ```ts
-it('$with() returns one object per node across calls', () => {
-	expect(node.$with()).toBe(node.$with());
+it('a leaf builder returns only $type, $text, $render and $engine, frozen', () => {
+	const id = build.identifier('futures');
+	expect(Object.keys(id).sort()).toEqual(['$engine', '$render', '$text', '$type']);
+	expect(Object.isFrozen(id)).toBe(true);
 });
-it('a node that never calls $with() or $trivia() holds neither', () => {
-	expect(node[WITH]).toBeUndefined();
-	expect(node[TRIVIA]).toBeUndefined();
-});
-it('a $with() draft chains as $with did', ...);            // node.$with().left(x).$with().bounds(y) renders as today's chain
-it('$trivia().leading reads what $trivia.leading read', ...);
+it('a placed leaf read back has the kind members and $trivia positions', ...);
+it('trivia written through a leaf read from one holder stays at that site', ...);   // the same literal in a second holder renders unchanged
+it('a builder places a leaf literal as it places the text', ...);                    // awaitExpression(id) renders as awaitExpression('futures')
 ```
 
 - [ ] **Step 2: Run them to verify they fail**
 
-Run: `pnpm exec vitest run packages/rust/tests/with-trivia-methods.test.ts`
-Expected: FAIL: `node.$with is not a function`.
+Run: `pnpm exec vitest run packages/rust/tests/plain-leaves.test.ts`
+Expected: FAIL: the builder's result has `$trivia` and a site list.
 
-- [ ] **Step 3: Census of call sites**
+- [ ] **Step 3: Census of the tests and call sites that write trivia on a built leaf before placement, or rely on a write reaching every placement**
 
-Count every hand-written `.$with.`, `.$with[` and `.$trivia.` site, by file, and put the counts in the commit message. Generated sites change with the emitters.
+List each by file. Each is rewritten to write through the placed leaf, read from its holder. Cite the spec's rulings 4 and 5 in the commit message.
 
-- [ ] **Step 4: Implement, regenerate, convert the call sites**
+- [ ] **Step 4: Implement and regenerate**
 
-Run: `pnpm run regen:all`, then convert the census's sites.
+Run: `pnpm run regen:all`.
 
 - [ ] **Step 5: Run the tests, the gates and the paired-refs run**
 
-Expected: PASS; rows and bytes unchanged; heap per node read untouched below Task 1's, reported per grammar.
+Expected: PASS; rows and bytes unchanged; build rows no slower in arena (the per-placement site list and its pruning go), heap per built leaf reported.
 
 - [ ] **Step 6: Commit, Codex, PR**
 
 ```bash
-git commit -m "feat(node): \$with() and \$trivia() make their object on first call"
+git commit -m "feat(leaf): a built leaf is its kind and text until it is placed"
 ```
 
-The PR body carries the API rows (`$with.` → `$with().`, `$trivia.` → `$trivia().`) with before and after.
+The PR body carries the API rows: a leaf builder's result has `$text`, `$render` and `$engine` only; trivia is written through a placed leaf.
 
 ### Task 3: Object storage's members are written once per kind
 
@@ -167,7 +171,7 @@ The PR body carries the API rows (`$with.` → `$with().`, `$trivia.` → `$triv
 - Test: `packages/rust/tests/one-member-set.test.ts` (new); `packages/codegen/src/emitters/__tests__/no-attached-members.test.ts` (extended: no closure in a node literal of `wrap.ts` or `factories/objects.ts`)
 
 **Interfaces:**
-- Consumes: Task 1's `nodeEquals`, Task 2's `WITH` and `TRIVIA` and per-kind `$with`.
+- Consumes: Task 1's `nodeEquals`; Task 2's plain leaf literals.
 - Produces: for each kind, one set of member functions shared by its object wrap and its object builder.
 
 - [ ] **Step 1: Write the failing tests**
@@ -195,10 +199,109 @@ Run: `pnpm run regen:all`.
 
 - [ ] **Step 4: Run the tests, the gates and the paired-refs run**
 
-Expected: PASS; rows and bytes unchanged; arena rows unchanged; object storage's heap per node read, and its accessor read time, reported against Task 2's.
+Expected: PASS; rows and bytes unchanged; arena rows unchanged; object storage's heap per node read, and its accessor read time, reported against Task 2's head.
 
 - [ ] **Step 5: Commit, Codex, PR**
 
 ```bash
 git commit -m "feat(objects): an object node names its kind's members, parsed and built alike"
 ```
+
+### Task 4: A view after its record's release or its chunk's free
+
+The maintainer, 2026-12-01: "Tombstone + flag check". Its own PR, after Task 1 merges, independent of Tasks 2 and 3.
+
+This task owns what an arena view does once what it names is gone (the maintainer, 2026-12-01, approving one owner), in three cases:
+- **Released, chunk live:** the released bit in the record header; every read refuses.
+- **Chunk freed:** the chunk's words view is detached before its memory goes, so a read through a view of it refuses and never reads freed memory. The arena plan's review item 7 points here. Arena plan Task 12 still makes the engine the one owner of chunk memory, and its `freeing_a_chunk_detaches_every_view_first` test pins the detach.
+- **Chunk number reused:** the native writer hands a freed chunk's number out again once every number has been used (`ArenaChunks::number`, `count.rs` `seal_check`, and the native test `a_sealed_chunk_left_with_nothing_live_is_freed_and_its_number_comes_back_last`). `nodeEquals` compares the view's chunk words object (`$words`) as well as its address, so a view kept past its chunk's free is never `$equals` the record now at that address. The cost is one load, on the `$equals` path only.
+
+**Files:**
+- Modify: the native release (`release_held`, where a record's count reaches zero and its header word is already loaded): set the released bit in that word.
+- Modify: the record header layouts (built and parsed) and their JS readers (`headerKind` and its peers), which mask the bit out of the kind.
+- Modify: `packages/codegen/src/emitters/wrap.ts` (`emitRecordHandle`) and `packages/codegen/src/emitters/record-construction.ts`, and `packages/common/src/record-view.ts` (`parsedLeaf`): every arena accessor and leaf text read refuses when the arena's waiting-release flag is set (crossing first) or its record's header word has the bit, with the released-arena message.
+- Modify: `packages/common/src/equals.ts` (`nodeEquals`): two arena views are equal only when their `$words` are the same object as well as their addresses.
+- Test: `packages/rust/tests/released-reads.test.ts` (new)
+
+**Interfaces:**
+- Produces: one bit of each record header, above the kind, flag and layout fields, meaning released. The kind readers never return it.
+
+- [ ] **Step 1: Find the bit, and check the `$words` premise.** Name the free bit in the built header (above kind, flag and layout codes) and in the parsed header (above `PARSED_KIND_BITS`), and what the parsed header's upper bits hold today. Confirm that nothing reuses a released record's words inside a live chunk. Confirm that every arena view, parsed and built, carries its chunk's words object (`RecordHandle.$words` is typed `ChunkWords | undefined`), and that a reused chunk number gets a new one. Stop and report if any of these fails. If the `$words` premise fails, cost a generation per chunk for the maintainer before any code.
+- [ ] **Step 2: Write the failing tests, arena storage, with a second tree holding the chunk live**
+
+```ts
+it('a child accessor of a released root refuses', ...);          // fn.body() after root[Symbol.dispose]()
+it('a leaf text read of a released root refuses', ...);           // fn.name().$text()
+it('a read in the same job as the release refuses', ...);         // no await between dispose and read
+it('a record still held elsewhere keeps answering', ...);         // a built root holding the child
+it('a view kept past its chunk\'s free refuses', ...);              // the last holder released, the chunk freed
+it('a stale view is not $equals the record at its reused address', ...); // how to force the reuse is the builder's call
+```
+
+- [ ] **Step 3: Run them to verify they fail** (`fn.body()` and `$text()` answer today).
+- [ ] **Step 4: Implement and regenerate** (`pnpm run regen:all`).
+- [ ] **Step 5: Gates, `cargo test` for the release, and the paired-refs run.** The per-accessor cost (one header-word load, the flag load, a mask and a branch) is reported per arena row against master; any row slower on any CPU stops for brainstorm.
+- [ ] **Step 6: Commit, Codex, PR.**
+
+### Task 5: A parsed cell is one word
+
+**Status:** planned 2026-12-01, not started. Its own PR, after Task 4 merges, since both change `record-view.ts`'s `parsedLeaf`.
+
+Its spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell, that spec's stage two ("Two stages, rows first", 2026-11-17); stage one is the token-rows plan (`docs/superpowers/plans/2026-11-17-read-without-fixed-token-rows.md`), merged as #1227. `PARITY` and `CENSUS` below are the commands that plan's File map defines. The maintainer, 2026-12-01, choosing it as the record dedup's first piece: fewer words per node first, then one source per fact. The rest of the dedup is specified after this lands and is measured.
+
+**The cell word.** The low two bits of every parsed cell name its form. A child or a unit is the built cell's word, bit for bit ("it would be whatever matches built nodes"), so `Cell::decode_built` and `decodeBuiltCell` read it. A parsed cell never marks changed edges, so the two bits a built cell keeps for them are free.
+
+| low bits | form | the bits above them | what it reads from what it names | the built cell |
+|---|---|---|---|---|
+| 0 | absent, a unit, or a child | a built cell's address: 0 for absent; in chunk 0 a unit's kind, `BLANK_UNIT` for the blank arm; else a record | a child's kind, from its header | the same word (`CellWord::of`, `CellWord::unit`) |
+| 1 | a leaf | its row: 1 for its holder's own node, else two past the word its entry starts at in the holder's run | its kind and span, from that row; row 1's from the holder's side record `AT` | names its leaf entry, which holds its kind and text |
+| 2 | a unit that is or holds `MISSING` | its row | its kind, from that row | none: a built unit has no row |
+| 3 | captured text | its length; the slot's second word holds its start | nothing | names its leaf entry |
+
+A slot that can hold captured text is two words. Every other slot, and every list item, is one. A kind's parsed slot offsets then equal its built ones up to its first slot that can hold text.
+
+**Decided in this plan, for the maintainer's review:**
+- A leaf's kind is read from its row, as a child's is from its header and a built leaf's from its entry, so the kind is stored once. The spec says a leaf cell "names its row, which holds the span" and leaves the kind open. Keeping the kind in the cell instead leaves a row 30 bits less the kind bits.
+- Captured text keeps its start in a word of its own, so a start keeps all 32 bits and the length takes 30.
+- A row and a record address each take 30 bits, as a built cell's address does (`CellWord::of`). A larger one is refused by name when the read writes it, as a row past its field is today (`CellShape::pack`).
+
+**Files:**
+- Modify `rust/crates/sittir-core/src/arena/cell.rs`: `Cell::encode_parsed`, `Cell::decode_parsed`, `CellShape::{pack, unpack, payload_start}`, `parsed_tag`, `PARSED_FORMS`, `parsed_record`, `parsed_cell_walk`; and the shared fixture `arena/cell-forms.json`.
+- Modify the callers of `Cell::decode_parsed` and `Cell::encode_parsed` (Infigraph, master `0874ccef3`): `arena/hydrate.rs` (`Hydration::cell`, `Hydration::list`), `arena/run_nodes.rs` (`Walk::holds_unit`, `Walk::listed_into`, `Walk::slot_edge`), `arena/view.rs` (`RecordCtx::slot_cell`, `RecordCtx::item_cell`), `arena/site.rs` (`parsed_cell`, `visit_row_sites`).
+- Modify `packages/common/src/record-cell.ts` (`decodeParsedCell`, `parsedRecord`, `packed`), `record-view.ts` (`slotCell`, `recordSlots`, `parsedLeaf`), `built-arena.ts` (`Arena::#parsedCellAt`).
+- Modify `packages/codegen/src/emitters/record-layout.ts`: `FORM_WORDS.node` goes from 3 to 1, and `parsedWidth` adds no tag word.
+- Regenerate every grammar package and native crate (`gen --all`); nothing generated is edited by hand.
+- Test: `cell.rs`'s tests, `packages/rust/tests/record-cell.test.ts`, new `rust/crates/sittir-parity-tests/tests/one_word_cell.rs`, and the parity tests that decode cells: `stage_one_parity.rs` (`cells_of`, `holder_of`), `named_render.rs` (`leaf_of`, `spliced_string`), `render_table.rs` (`rebuilt_record`, `lists_of`), `read_census.rs` (`count_cell`).
+
+**Interfaces:**
+- Consumes: stage one's run, where a row names the word its entry starts at (token-rows plan Task 10); `RunEntry::Row { facts, span, inner }` (`side.rs`); `CellWord` and `Cell::decode_built` (`cell.rs`); `decodeBuiltCell` (`built-arena.ts`).
+- Produces: `Cell` keeps its variants and their fields. The decoders take what a header or row read needs, as `decode_built` and `decodeBuiltCell` take the arena: `Cell::decode_parsed(words: &[u32], shape: CellShape, holder: Address, arena: &dyn ArenaRead, bits: u32) -> Result<Cell, ArenaError>` and `decodeParsedCell(records: RecordWords, holder: number, words: ArrayLike<number>, at: number, forms: number): RecordCell`. Step 1 can replace this with a decoder that leaves the span to a caller holding the run; the ruled form is the one built.
+- `parsedWidth(forms)` is 2 for a slot whose forms hold text, else 1.
+- No public item changes. If `CellFormat` (`cellFormatOf`) changes shape, Step 1 names it; it is not reachable through `createEngine` (not checked).
+
+- [ ] **Step 1: Propose, before code.** The census (`read_census.rs` and `analyze.mjs`, kept) gains four columns per grammar and corpus: the largest row, the largest record address, the longest captured string, and the leaf and `MISSING` unit cells whose kind differs from their row's (name which kind the cell holds: `NodeFacts::kind` or `display()`). `CENSUS` on every census corpus, then report to brainstorm:
+  - each bound against its 30 bits, with the grammar's kind bits beside it;
+  - the kind column, which must be 0 everywhere;
+  - per call site above, whether it already holds the holder's run, and the work each read adds: a child's header word, a leaf's side-record `RUN` word and row words, and in JavaScript whether `parsedLeaf` reads its span eagerly (its coordinate's `$span`) or only for `$text`.
+
+  A bound a corpus exceeds, or a kind that differs, stops the task. Code starts when brainstorm relays the ruling.
+- [ ] **Step 2: Write the failing tests.**
+  - `cell-forms.json`'s parsed section is rewritten in the new words. It gains the arena those words name: a record's header, and a holder whose side record's run holds a row. It holds one entry of each form: absent (`0`), child (`at << 2`), unit (`kind << 2`), blank arm (`BLANK_UNIT << 2`), leaf at row 1, leaf at row `r` (`r << 2 | 1`), `MISSING` unit (`r << 2 | 2`), and text (`[len << 2 | 3, start]`). Both `every_parsed_form_is_written_and_read_as_the_shared_fixture_holds_it` and `record-cell.test.ts` read it, and each asserts the decoded `Cell` and the re-encoded words.
+  - `a_parsed_child_or_unit_cell_is_the_built_cell`: each child and unit entry's word equals `CellWord::of(at, ChangedEdges::default())` or `CellWord::unit(kind)`, and `Cell::decode_built` of it equals `Cell::decode_parsed` of it.
+  - `a_parsed_child_naming_an_error_record_is_refused`: a child cell naming a record whose header kind is `ERROR` or blank decodes to `Err`, as `parsed_record` refuses it today.
+  - `a_row_or_address_past_thirty_bits_is_refused`: row `1 << 30` encodes to `Err(ArenaError::Unwritable(..))` naming the row, and `(1 << 30) - 1` round-trips. This replaces `a_parsed_cell_packs_its_kind_beside_a_row_and_refuses_one_past_the_bits_left`.
+  - `captured_text_keeps_its_start_whole`: a span of length 3 starting at `u32::MAX - 4` round-trips.
+  - `one_word_cell.rs`, `every_parsed_cell_is_one_word`: over `read_fixtures`, every record's slot widths are 1, or 2 for a slot whose forms hold text, and every list run's item width is 1.
+  - Tests that pin three-word cells change by design: `a_value_its_slot_does_not_hold_is_refused` ("a node takes three words") and `a_list_reads_its_run_of_item_cells_back` (width 3). Each is shown to pin the old width before its expectation changes (working standard 4).
+- [ ] **Step 3: Run them.** Run `cargo test -p sittir-core --no-default-features --features arena arena::cell`, then `cargo test -p sittir-parity-tests --no-default-features --features arena --test one_word_cell`, then `pnpm vitest run packages/rust/tests/record-cell.test.ts`. Expected: FAIL, since cells are three words and a tagged slot opens with a word of its own.
+- [ ] **Step 4: Implement** the ruled form: the encoder, both decoders, the callers, `parsedWidth`, then regenerate.
+- [ ] **Step 5: Run and commit.** Run Step 3's commands, then `PARITY`. Expected: PASS, with no stage-one parity expectation changed. Commit: `feat(core): a parsed cell is one word`.
+- [ ] **Step 6: Run the gates** once on the final head, as token-rows plan Task 10 Step 5 lists them, each result reported as numbers:
+  - the three-way verification (working standard 5): every validation row unchanged;
+  - read words, from `CENSUS` on every corpus as a share of today beside the spec's "stage two" column, each row's lowest in bold. Expected: at or under that column, plus each read's own side record as token-rows plan Task 10's Status measured it;
+  - ratchets: the `deep_read_words` pins lowered to the new counts, and the lock-free census at or under its ceilings;
+  - timings, from CI's paired run on the arm and x64 runners, per grammar, feature over master's arena for parse, render and edit and the leaf-text reread row, and arena over object. An arena row slower than master's on either CPU holds the landing unless it is fixed or ruled a planned trade-off. Such a row comes to brainstorm as words saved against time;
+  - for the record-dedup spec: per grammar, the number of kinds whose parsed slot offsets equal their built ones (`recordLayoutOf`'s `word` and `built`), in the PR body.
+
+  A failed gate stops the task and is reported with its numbers. Nothing is reverted to pass a gate.
+- [ ] **Step 7: Mark the plan.** Tick this task and set its Status line and the plan's.
