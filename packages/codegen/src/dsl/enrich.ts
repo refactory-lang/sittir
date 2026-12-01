@@ -22,7 +22,7 @@ import {
 	type DisplayFamilies
 } from './rule-transforms.ts';
 import { makeRuleMetadata, normalizeEnumMembers } from './rule-metadata.ts';
-import { isLexedBoundary, SyntacticRuleWalker } from './rule-walker.ts';
+import { isLexedBoundary, RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
 import type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
 import type { EnrichRule } from '../grammar-shapes/enrich-type.ts';
 import {
@@ -94,7 +94,8 @@ import {
 	ruleListParts,
 	type RuleListEntry,
 	peelPrecs,
-	unwrapPrec
+	unwrapPrec,
+	isEmptyChoice
 } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
 import { enrichWhitespace, type EnrichedWhitespace } from './whitespace.ts';
@@ -162,6 +163,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		sameForms: (name, first, other) =>
 			authored.fieldSites?.has(name) !== true &&
 			authored.variantSites?.has(name) !== true &&
+			[first, other].every((body) => new RuleWalker<Rule>().find(body, isEmptyChoice) === undefined) &&
 			canonicalRuleText(distributeTokenForms(first as unknown as RuntimeRule, name)) === canonicalRuleText(distributeTokenForms(other as unknown as RuntimeRule, name))
 	});
 	const rulesBag: Record<string, Rule> = { ...formTokens.rules };
