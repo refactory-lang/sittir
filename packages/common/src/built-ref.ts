@@ -77,6 +77,32 @@ export function packSite(holder: number, word: number, item: number): LeafSite {
 	return word < WORD_RADIX && item < ITEM_RADIX ? holder * HOLDER_RADIX + word * ITEM_RADIX + item : [holder, word, item];
 }
 
+function holderAt(site: LeafSite): number {
+	return typeof site === 'number' ? Math.floor(site / HOLDER_RADIX) : site[0]!;
+}
+
+function wordAt(site: LeafSite): number {
+	return typeof site === 'number' ? Math.floor(site / ITEM_RADIX) % WORD_RADIX : site[1]!;
+}
+
+function itemAt(site: LeafSite): number {
+	return typeof site === 'number' ? site % ITEM_RADIX : site[2]!;
+}
+
+export function sameLeafSite(site: LeafSite, other: LeafSite): boolean {
+	return holderAt(site) === holderAt(other) && wordAt(site) === wordAt(other) && itemAt(site) === itemAt(other);
+}
+
+export function placedAt(leaf: object, site: LeafSite): boolean {
+	const sites = (leaf as PlacedLeaf)[LEAF_SITES];
+	if (sites == null) return false;
+	if (typeof sites === 'number' || !('data' in sites)) return sameLeafSite(sites, site);
+	for (let n = 0; n < sites.length; n += 3) {
+		if (sites.data[n] === holderAt(site) && sites.data[n + 1] === wordAt(site) && sites.data[n + 2] === itemAt(site)) return true;
+	}
+	return false;
+}
+
 export function siteOf(site: LeafSite): readonly number[] {
 	return typeof site === 'number' ? [Math.floor(site / HOLDER_RADIX), Math.floor(site / ITEM_RADIX) % WORD_RADIX, site % ITEM_RADIX] : site;
 }

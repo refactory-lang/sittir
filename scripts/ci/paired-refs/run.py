@@ -3,7 +3,9 @@
 # versions, each a built tree read with one node storage (object unless named):
 # five rounds of every grammar's corpus worker and of the Rust construction
 # timing worker, five rounds of the parsed long list alone in its own worker,
-# then three rounds of the retained-memory worker. Each round
+# then three rounds of the retained-memory worker, then three rounds of every
+# grammar's held-tree worker (held-worker.mjs) in each of its modes: kept and
+# fully read, kept unread, and read then dropped without a release. Each round
 # runs every version once in a fresh process; the order rotates by round and
 # reverses on odd rounds. Each receipt records the one-minute load beside the
 # process.
@@ -37,16 +39,19 @@ def orderOf(index):
     return order[::-1] if index % 2 else order
 
 
-def worker(name, phase, index, grammar=None):
-    label = f'{phase}-{grammar or "rust"}-{name}-{index}'
+HELD_MODES = ['read', 'unread', 'dropped']
+
+
+def worker(name, phase, index, grammar=None, mode=None):
+    label = f'{phase}-{grammar or "rust"}-{name}-{index}' if mode is None else f'{phase}-{mode}-{grammar}-{name}-{index}'
     tree, storage = versions[name]
-    script = here / ('corpus-worker.mjs' if grammar else 'construction-worker.mjs')
-    cmd = ['node', '--expose-gc', str(script), str(tree), grammar or phase, str(out / (label + '.json')), storage]
+    script = here / ('held-worker.mjs' if phase == 'held' else 'corpus-worker.mjs' if grammar else 'construction-worker.mjs')
+    cmd = ['node', '--expose-gc', str(script), str(tree), grammar or phase, str(out / (label + '.json')), storage] + ([mode] if mode else [])
     load1 = os.getloadavg()[0]
     began = now()
     with (out / (label + '.stdout.txt')).open('w') as so, (out / (label + '.stderr.txt')).open('w') as se:
         run = subprocess.run(cmd, cwd=tree, env=dict(os.environ, NODE_ENV='production'), stdout=so, stderr=se)
-    receipts.append({'version': name, 'nodeStorage': storage, 'phase': phase, 'round': index, 'grammar': grammar, 'load1': load1, 'start': began, 'end': now(), 'command': cmd, 'exitCode': run.returncode, 'result': label + '.json'})
+    receipts.append({'version': name, 'nodeStorage': storage, 'phase': phase, 'mode': mode, 'round': index, 'grammar': grammar, 'load1': load1, 'start': began, 'end': now(), 'command': cmd, 'exitCode': run.returncode, 'result': label + '.json'})
     (out / 'receipts.json').write_text(json.dumps(receipts, indent=2) + '\n')
     print(label, run.returncode, f'load1={load1:.2f}', flush=True)
     if run.returncode:
@@ -67,4 +72,9 @@ for index in range(5):
 for index in range(3):
     for name in orderOf(index):
         worker(name, 'memory', index)
+for index in range(3):
+    for mode in HELD_MODES:
+        for grammar in GRAMMARS:
+            for name in orderOf(index):
+                worker(name, 'held', index, grammar, mode)
 (out / 'complete.json').write_text(json.dumps({'start': start, 'end': now(), 'workers': len(receipts), 'versions': {k: {'tree': str(t), 'nodeStorage': s} for k, (t, s) in versions.items()}}, indent=2) + '\n')

@@ -87,6 +87,8 @@ function measured(dir, held, sampleOf) {
 				samples: [{ delta: { heapUsed: 1, external: 1, arrayBuffers: 1, rss: 1 } }],
 				arenaMemory: null
 			});
+			for (const mode of ['read', 'unread', 'dropped'])
+				for (const grammar of GRAMMARS) json(`runs/held-${mode}-${grammar}-${version}-${round}.json`, { buildProfile: 'release', entries: 2, nodes: 4, delta: { heapUsed: 1, external: 1, rss: 1 } });
 		}
 	}
 	json('runs/receipts.json', receipts);

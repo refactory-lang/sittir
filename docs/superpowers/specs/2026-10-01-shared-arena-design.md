@@ -511,9 +511,10 @@ module and its `count` module.
 - **A chunk is freed when it holds nothing live.** A sealed chunk left with no live entry is freed.
   Native code detaches its buffers and reports its number, and JavaScript forgets it
   (`Chunks.forget`), so no view reaches its memory.
-- **A read handle holds nothing.** A node view is an uncounted borrow, held weakly by its record's
-  address. A read of a child cell returns the node its builder returned while anything holds it,
-  else a fresh view of the record.
+- **A read handle holds nothing.** A node view is an uncounted borrow, and nothing holds it by its
+  record's address. Its holder's cache returns one view for each slot it read; another route makes
+  a new view, `$equals` the first. A read of a child cell returns a view of the record, `$equals`
+  the node its builder returned but not that object.
 - **Chunk numbers.** Word and string chunks take their numbers from one count, so a cell's chunk
   tells its form, and chunk 0 is none. A freed chunk's number comes back only once every number
   has been handed out.

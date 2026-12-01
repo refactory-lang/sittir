@@ -62,6 +62,29 @@ describe("a trivia write on a content that shares its envelope's parser node", (
 	});
 });
 
+describe.each(['object', 'arena'] as const)('an alias envelope and its own content (%s storage)', (nodeStorage) => {
+	it('are not $equals, and each is one object along its own route and $equals along another', async () => {
+		const engine = await createEngine(typescript, { nodeStorage });
+		try {
+			const root = engine.parse('type T = A;\n');
+			const declaration = root.statements()[0];
+			if (declaration === undefined || !engine.is.typeAliasDeclaration(declaration)) throw new Error('expected a type alias');
+			const envelope = declaration.value();
+			if (!engine.is.typeIdentifier(envelope)) throw new Error('expected a type identifier');
+			const content = envelope.content();
+			expect(envelope.$equals(content)).toBe(false);
+			expect(content.$equals(envelope)).toBe(false);
+			expect(declaration.value()).toBe(envelope);
+			expect(envelope.content()).toBe(content);
+			const queried = [...root.$query().$descendants.ofType(engine.kinds.TypeIdentifier)];
+			expect(queried.filter((node) => node.$equals(envelope))).toHaveLength(1);
+			expect(queried.some((node) => node.$equals(content))).toBe(false);
+		} finally {
+			engine.dispose();
+		}
+	});
+});
+
 describe('edits on a flat alias display', () => {
 	it.each(['object', 'arena'] as const)('%s: edits the display through its own setters and keeps the id it shows', async (nodeStorage) => {
 		const engine = await createEngine(typescript, { nodeStorage });
