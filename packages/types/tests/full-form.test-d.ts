@@ -46,5 +46,10 @@ const patternOption: Same<Long<'7L', Record<`suf${string}`, 'l'>>, 'L' | 'l'> = 
 const namedBesideIndex: Same<Long<'7L', { readonly [key: string]: 'l'; readonly suffix: 'l' }>, 'l'> = true;
 const unionOfOptions: Same<Long<'7L', { readonly suffix: 'l' } | {}>, 'L' | 'l'> = true;
 
+const blockOption: Same<Long<{ readonly content: '7L'; readonly $options: { readonly suffix: 'l' } }, undefined>, 'l'> = true;
+const blockBesideOption: Same<Long<{ readonly content: '7L'; readonly $options: { readonly other: 1 } }, { readonly suffix: 'l' }>, 'l'> = true;
+const blockWithoutKey: Same<Long<{ readonly content: '7l'; readonly $options: { readonly other: 1 } }, undefined>, 'L'> = true;
+
+export const blocked = [blockOption, blockBesideOption, blockWithoutKey];
 export const coerced = [fromText, fromDefault, givenOption, optionalOption, optionalOptionNarrow, undefinedOption, otherOption, numberWithOption, nodeOverOption, nodeWithoutStored, nodeOrText, indexedOption, indexedOptionNumber, patternOption, namedBesideIndex, unionOfOptions];
 export const spellings = [opened, openDefault, closed, closeDefault, closeFromNumber, closeUnknown, closeNotOpen, openNotClose];

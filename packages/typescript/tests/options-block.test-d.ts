@@ -5,6 +5,7 @@
  * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
  */
 
+import { coerceToNumberHex } from '../src/factories/coerce.ts';
 import type { StatementBlock } from '../src/types.ts';
 
 declare const statements: StatementBlock.LooseConfig['statements'];
@@ -18,3 +19,7 @@ export const undeclared: StatementBlock.LooseConfig = { statements, $options: { 
 
 // @ts-expect-error an option key beside the slots of a config is not admitted
 export const beside: StatementBlock.LooseConfig = { statements, terminator: 0 as never };
+
+const hex = coerceToNumberHex({ content: 'ff', $options: { radixPrefix: '0X' } });
+
+export const spelledByBlock: '0X' = hex._radixPrefix;

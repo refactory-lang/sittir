@@ -29,7 +29,9 @@ export type CoercedSpelling<
 			: Alts
 		: 0 extends 1 & O
 			? Alts
-			: OptionedSpelling<O, K, SpelledAffix<I, Alts, Default, Side>>;
+			: OptionedSpelling<EffectiveOptions<I, O>, K, SpelledAffix<I, Alts, Default, Side>>;
+
+type EffectiveOptions<I, O> = I extends { readonly $options: infer B extends object } ? (O extends object ? O & B : B) : O;
 
 type OptionedSpelling<O, K extends string, Fallback> = O extends unknown
 	? K extends keyof O
