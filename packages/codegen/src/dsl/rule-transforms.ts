@@ -100,6 +100,7 @@ export interface TextTokenMintCtx<R> {
 	readonly symbol: (name: string) => R;
 	readonly namingRules?: Readonly<Record<string, AnyRule>>;
 	readonly selects?: (site: AnyRule) => R | undefined;
+	readonly unhoistable?: ReadonlySet<string>;
 }
 
 interface TextSiteCtx<T> {
@@ -170,6 +171,10 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 	};
 	nameSites(ctx.namingRules ?? rules);
 	nameSites(rules);
+	if (selects !== undefined) {
+		for (const key of selected.keys()) if (ctx.unhoistable?.has(nameOf.get(key)!) === true) selected.delete(key);
+		if (selected.size === 0) return { rules, mintedNames: [], owners: {} };
+	}
 	const out: Record<string, R> = { ...rules };
 	const bodies = new Map<string, R>();
 	const identities = new Map<string, string>();

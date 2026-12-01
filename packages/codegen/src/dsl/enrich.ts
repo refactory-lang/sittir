@@ -142,29 +142,33 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const hasWrapper = 'grammar' in base;
 	const baseRules = baseRulesOf<Rule>(base);
 	if (!baseRules) return base as unknown as EnrichedGrammar<B>;
+	const grammarMeta = (hasWrapper ? base.grammar : base) as
+		| { word?: string | null | ((dollar: unknown) => unknown) }
+		| undefined;
+	const wordName = extractWordName(grammarMeta?.word);
+	const externals = extractGrammarRuleList(base, hasWrapper, 'externals');
+	const unhoistableNames = new Set([...ruleListParts(externals).names, ...(wordName === null ? [] : [wordName])]);
 	const textTokenSymbol = nativeRuleFn<(name: string) => Rule>('sym');
 	const formTokens = mintInlineTextTokens(baseRules, {
 		symbol: textTokenSymbol,
+		unhoistable: unhoistableNames,
 		selects: (site) => {
 			const body = factorSharedOptional(site as unknown as RuntimeRule);
 			return splitsIntoForms(body) ? (body as unknown as Rule) : undefined;
 		}
 	});
 	const rulesBag: Record<string, Rule> = { ...formTokens.rules };
-	const grammarMeta = (hasWrapper ? base.grammar : base) as
-		| { word?: string | null | ((dollar: unknown) => unknown) }
-		| undefined;
 	const supertypeNames = extractGrammarSymbolNames(base, hasWrapper, 'supertypes');
 	const inlineNames = extractGrammarSymbolNames(base, hasWrapper, 'inline');
 	const authoredExtras = authoredExtrasOf(base, hasWrapper, authored.extras);
 	const ctx = EnrichCtx.create({
 		rulesBag,
 		supertypeNames,
-		externals: extractGrammarRuleList(base, hasWrapper, 'externals'),
+		externals,
 		inline: inlineNames,
 		extras: ruleListEntries(authoredExtras ?? grammarListOf(base, hasWrapper, 'extras'), 'extras'),
-		word: extractWordName(grammarMeta?.word),
-		wordMatcher: compileWordMatcher(extractWordName(grammarMeta?.word), rulesBag),
+		word: wordName,
+		wordMatcher: compileWordMatcher(wordName, rulesBag),
 		authoredGroupBodies: authored.groupBodies ?? [],
 		priorOrigins: getEnrichRuleOrigins(baseInput)
 	});
@@ -172,8 +176,6 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const priorLayout = ctx.priorOrigins.get(LAYOUT_SUPERTYPE)?.kind === 'whitespace' ? rulesBag[LAYOUT_SUPERTYPE] : undefined;
 	if (priorLayout !== undefined) delete rulesBag[LAYOUT_SUPERTYPE];
 	const enrichedRules: Record<string, Rule> = { ...rulesBag };
-	const wordName = extractWordName(grammarMeta?.word);
-	const unhoistableNames = new Set([...ruleListParts(ctx.externals).names, ...(wordName === null ? [] : [wordName])]);
 	const literalAliasStorage = mintInlineLiteralAliasStorage(enrichedRules, { word: ctx.word ?? undefined });
 	Object.assign(enrichedRules, literalAliasStorage.rules);
 	for (const name of literalAliasStorage.storageNames) ruleOrigins.set(name, { kind: 'literal-alias-storage' });

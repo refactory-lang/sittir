@@ -138,3 +138,14 @@ describe('two spellings of one token under one minted name are one token', () =>
 		expect(JSON.stringify(raw.rules._a)).toContain('"name":"a_text"');
 	}, 60_000);
 });
+
+describe('an inline token whose name the hoist leaves alone is not minted early', () => {
+	it('a name an external declares', async () => {
+		const raw = await evaluateTempGrammar(
+			{ extras: '', externals: '$.a_text', rules: `source: ($) => seq($.a, $._a), a: () => seq('(', ${T}, ')'), _a: () => seq('[', token(choice('p', seq('q', 'r'))), ']')` },
+			'',
+			{}
+		);
+		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+	}, 60_000);
+});
