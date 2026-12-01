@@ -18,7 +18,6 @@ import {
 	liftAliasedHiddenRuleBodies,
 	mintInlineLiteralAliasStorage,
 	mintInlineTextTokens,
-	tokenBodyKey,
 	unaliasOverloadedDisplays,
 	type DisplayFamilies
 } from './rule-transforms.ts';
@@ -279,8 +278,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	);
 	const textTokens = mintInlineTextTokens(mergedRules, {
 		symbol: textTokenSymbol,
-		namingRules: baseRules,
-		minted: new Map(formTokens.mintedNames.map((name) => [name, tokenBodyKey(formTokens.rules[name]!)]))
+		namingRules: formTokens.rules
 	});
 	Object.assign(mergedRules, textTokens.rules);
 	for (const name of textTokens.mintedNames) ruleOrigins.set(name, { kind: 'text', owners: textTokens.owners[name]! });

@@ -92,6 +92,7 @@ describe('an inline token the hoist splits reads as the same token authored as a
 		['an edit on one owner of a shared token', `source: ($) => choice($.a, $.b), a: () => repeat1(${T}), b: () => seq('(', ${T}, ')')`, "source: ($) => choice($.a, $.b), a: ($) => repeat1($.a_text), b: ($) => seq('(', $.a_text, ')')", 'a_text', "edits: { a: { 0: () => token('NEW') } }"],
 		['an edit on its only owner', `source: ($) => seq('(', ${T}, ')')`, "source: ($) => seq('(', $.source_text, ')')", 'source_text', "edits: { source: { 1: () => token('NEW') } }"],
 		['a field-named group over it', `source: ($) => field('text', optional(seq('(', ${T}, ')')))`, "source: ($) => field('text', optional(seq('(', $.source_text, ')')))", 'source_text', ''],
+		['an owner that also holds an unsplit text token', `source: ($) => seq(${T}, /[a-z]+/)`, "source: ($) => seq($.source_text1, /[a-z]+/)", 'source_text1', ''],
 		['an edit on one owner after the clause hoist moved the other', `source: ($) => seq(${T}, field('tail', optional(seq(${T}, $.word))))`, "source: ($) => seq($.source_text, field('tail', optional(seq($.source_text, $.word))))", 'source_text', "edits: { source: { 0: () => token('NEW') } }"]
 	])('%s', async (_, inline, named, name, config) => {
 		const inlined = await evaluateTempGrammar({ extras: '', rules: inline }, config, {});
@@ -107,5 +108,14 @@ describe('another body that would take the split token\'s name is refused, as fo
 		['named', `source: ($) => seq($.a, $._a), a: ($) => repeat1($.a_text), _a: () => seq('(', /[a-z]+/, ')'), a_text: () => ${T}`]
 	])('%s', async (_, rules) => {
 		await expect(evaluateTempGrammar({ extras: '', rules }, '', {})).rejects.toThrow("mintInlineTextTokens: '_a' mints 'a_text', which the grammar already names");
+	}, 60_000);
+});
+
+describe('an unsplit text token that would take the split token\'s name is refused, as for a named rule', () => {
+	it.each([
+		['inline', `source: ($) => seq(${T}, /[a-z]+/, /[0-9]+/)`],
+		['named', `source: ($) => seq($.source_text1, /[a-z]+/, /[0-9]+/), source_text1: () => ${T}`]
+	])('%s', async (_, rules) => {
+		await expect(evaluateTempGrammar({ extras: '', rules }, '', {})).rejects.toThrow("mintInlineTextTokens: 'source' mints 'source_text1', which the grammar already names");
 	}, 60_000);
 });
