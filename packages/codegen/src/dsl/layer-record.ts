@@ -1,4 +1,4 @@
-import type { EmptyChoice, EvaluatedGrammar } from '../compiler/types.ts';
+import type { EvaluatedGrammar } from '../compiler/types.ts';
 import type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
 import type { GrammarDiagnostic } from '../types/diagnostics.ts';
 import type { AutomaticVariants } from './automatic-variants.ts';
@@ -58,7 +58,6 @@ export interface LayerRecord {
 	readonly resolutions: ConflictResolutionsInput;
 	readonly deadMints: ReadonlySet<string>;
 	readonly textTokens: readonly string[];
-	readonly emptyChoices: readonly EmptyChoice[];
 	readonly liftNames: ReadonlyMap<string, LiftName>;
 	readonly effects: readonly Effect[];
 	readonly records: LayerRecords;

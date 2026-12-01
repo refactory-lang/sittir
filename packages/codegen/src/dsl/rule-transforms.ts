@@ -1,3 +1,4 @@
+import { emptyChoicesOf } from '../compiler/diagnostics/empty-choice.ts';
 import {
 	ALIAS,
 	CHOICE,
@@ -190,12 +191,17 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 				const { annotations } = site as R & { annotations?: unknown };
 				const name = nameOf.get(key)!;
 				const chosen = selected.get(key);
-				if (!bodies.has(name)) bodies.set(name, chosen ?? bodyOf(site));
+				const kept = bodies.get(name);
+				if (kept === undefined) bodies.set(name, chosen ?? bodyOf(site));
 				if (chosen !== undefined) {
 					const identity = tokenBodyKey(chosen);
 					const claimed = identities.get(name);
 					if (claimed === undefined) identities.set(name, identity);
 					else if (claimed !== identity && ctx.sameForms?.(name, bodies.get(name)!, chosen) !== true) throw new Error(`mintInlineTextTokens: '${owner}' and '${ownersOf[name]![0]}' mint '${name}' for different tokens`);
+					if (kept !== undefined && emptyChoicesOf({ [name]: kept }).length === 0 && emptyChoicesOf({ [name]: chosen }).length > 0) {
+						bodies.set(name, chosen);
+						identities.set(name, identity);
+					}
 				}
 				if (!(ownersOf[name] ??= []).includes(owner)) ownersOf[name].push(owner);
 				const reference = ctx.symbol(name);

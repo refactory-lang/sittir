@@ -1,5 +1,5 @@
 import { emptyChoicesOf } from '../compiler/diagnostics/empty-choice.ts';
-import type { EmptyChoice } from '../compiler/types.ts';
+import { withEmptyChoices } from './annotations.ts';
 import { enrichShapeDiagnostics, enrichShapesOf } from './enrich-shapes.ts';
 import type { GrammarJson, SymbolRule } from '../grammar-shapes/grammar-json.ts';
 import type { GrammarDiagnostic } from '../types/diagnostics.ts';
@@ -8,7 +8,6 @@ import { FIELD } from '../types/rule-types.ts'; // @rule-type-consts
 import { EMPTY_CONFLICT_RESOLUTIONS, sameConflictSet, type ConflictResolutionsInput, type ResolutionSectionInput } from './conflict-resolutions.ts';
 import {
 	enrich,
-	getEnrichErasedEmptyChoices,
 	getEnrichMints,
 	getEnrichTextTokens,
 	nativeRuleFn,
@@ -29,7 +28,7 @@ import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
-import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type CopyEffect, type Effect } from './verbs/effects.ts';
+import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect } from './verbs/effects.ts';
 import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
 import { applyRenames, renamedLists, vacatedNames, type ListRename } from './verbs/rename.ts';
@@ -586,7 +585,8 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	);
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
 	const blank = nativeRuleFn<() => Rule<'evaluate'>>('blank');
-	for (const name of dead) rules[name] = blank();
+	const copied = new Set([...wire.copies.values()].map((copy) => copy.source));
+	for (const name of dead) rules[name] = copied.has(name) ? blank() : withEmptyChoices(blank(), emptyChoicesOf({ [name]: rules[name] }).map(({ path }) => path));
 	const deadMints = new Set([...[...(ctx.inherited?.deadMints ?? [])].filter((name) => !reachable.has(name)), ...dead]);
 	const liftNames = new Map<string, LiftName>([...(ctx.inherited?.liftNames ?? []), ...wire.liftNames]);
 	const sections = resolutionSections(ctx.resolutions);
@@ -619,12 +619,6 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		resolutions: ctx.resolutions,
 		deadMints,
 		textTokens: [...getEnrichTextTokens(ctx.base).keys()].filter((name) => !deadMints.has(name)).map((name) => renames.get(name) ?? name),
-		emptyChoices: [
-			...(ctx.inherited?.emptyChoices ?? []),
-			...getEnrichErasedEmptyChoices(ctx.base),
-			...wire.erasedEmptyChoices,
-			...blankedEmptyChoices(baseRules, dead, wire.copies.values())
-		].map((site) => ({ ...site, ownerKind: renames.get(site.ownerKind) ?? site.ownerKind })),
 		liftNames,
 		effects,
 		records: mergedRecords(ctx.inherited === undefined ? undefined : rewriteInherited(ctx.inherited.records, { effects: ctx.effects, rules }), own),
@@ -646,12 +640,6 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	};
 	if (start !== undefined) bodies.set(start, withLayerRecord(rules[start]!, record));
 	return { name: ctx.name, bodies, lists, record, wire };
-}
-
-function blankedEmptyChoices(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>, copies: Iterable<CopyEffect>): EmptyChoice[] {
-	if (dead.size === 0) return [];
-	const copied = new Set([...copies].map((copy) => copy.source));
-	return [...dead].filter((name) => !copied.has(name) && rules[name] !== undefined).flatMap((name) => emptyChoicesOf({ [name]: rules[name] }));
 }
 
 export interface OwnRecordFacts {

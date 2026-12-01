@@ -4,7 +4,6 @@ import { withHoistedAnnotation } from '../annotations.ts';
 import { isPrecWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
 import type { AnyRule } from '../../types/rule.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
-import type { EmptyChoice } from '../../compiler/types.ts';
 import { RuleWalker } from '../rule-walker.ts';
 import { transform as transformFn, withDirectVariants } from '../transform/transform.ts';
 import { isPreference, type PreferencePlaceholder } from '../primitives/preference.ts';
@@ -121,7 +120,6 @@ export interface WireContext {
 	readonly undeclaredRules: ReadonlySet<string>;
 	readonly patchSites: Map<string, PatchSite>;
 	readonly bindingEffects: RecordedBindingEffect[];
-	readonly erasedEmptyChoices: EmptyChoice[];
 	extraRuleNames: ReadonlySet<string>;
 	lists?: WireLists;
 	readonly flattenedParents: Set<string>;
@@ -198,7 +196,6 @@ export const WIRE_ENTRY_ROLES = {
 	undeclaredRules: 'outside',
 	patchSites: 'undone',
 	bindingEffects: 'undone',
-	erasedEmptyChoices: 'undone',
 	extraRuleNames: 'outside',
 	lists: 'outside',
 	flattenedParents: 'undone',
@@ -353,10 +350,6 @@ export function wireRenameLift(liftName: string, newName: string, hoisted: boole
 	currentContext.liftNames.set(liftName, { name: newName, hoisted: hoisted || named?.hoisted === true });
 	if (hoisted) recordLiftEditor(currentContext, liftName);
 	recordLiftClaim(liftName);
-}
-
-export function wireRecordErasedEmptyChoice(ownerKind: string, path: string): void {
-	currentContext?.erasedEmptyChoices.push({ ownerKind, path });
 }
 
 export function wireHasAuthoredRule(name: string): boolean {
@@ -955,7 +948,6 @@ export function withWireContext<T>(
 		undeclaredRules: new Set(),
 		patchSites: new Map(),
 		bindingEffects: [],
-		erasedEmptyChoices: [],
 		extraRuleNames: new Set(),
 		flattenedParents: new Set(),
 		aliasTargets: new Set(),
@@ -1212,7 +1204,6 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		...declaredRuleCauses(cfg.rules ?? {}),
 		patchSites: new Map(),
 		bindingEffects: [],
-		erasedEmptyChoices: [],
 		extraRuleNames: new Set(),
 		flattenedParents: new Set(),
 		aliasTargets: new Set(),

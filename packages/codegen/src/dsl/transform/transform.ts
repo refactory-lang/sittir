@@ -36,7 +36,7 @@ import { isNarrowPlaceholder, type NarrowPlaceholder } from '../primitives/narro
 import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/rename.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
-import { withAnnotations, withHoistedAnnotation } from '../annotations.ts';
+import { withAnnotations, withEmptyChoices, withHoistedAnnotation } from '../annotations.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
 import {
 	wireRenameLift,
@@ -46,7 +46,6 @@ import {
 	wireIsBaseSupertype,
 	wireSymbols,
 	wireRegisterSyntheticRule,
-	wireRecordErasedEmptyChoice,
 	wireGetCurrentRuleKind,
 	wireGetFieldOwner,
 	wireGetCurrentDollar,
@@ -804,8 +803,8 @@ function tryHoistSiblingVariants(
 	if (wireIsExtraRule(parentKind)) return bail(`'${parentKind}' is an extra; a non-token rule may not appear inside an extra`);
 	const authored = plan.parsed.map((p) => polymorphVisibleName(parentKind, variantMintName(p.v))).find((name) => wireHasAuthoredRule(name));
 	if (authored !== undefined) return bail(`'${authored}' is an authored rule and would not carry the hoisted scaffolding`);
-	for (const path of plan.erased) wireRecordErasedEmptyChoice(parentKind, path);
-	return buildHoistedVariants(plan, parentKind);
+	const hoisted = buildHoistedVariants(plan, parentKind);
+	return { ...hoisted, rule: withEmptyChoices(hoisted.rule, plan.erased) };
 }
 
 function peelPrecWrappersFromRule(rule: RuntimeRule): {
@@ -1491,8 +1490,7 @@ export function registerAliasedVariant(
 				`Tree-sitter rejects syntactic rules that match empty. Restructure the parent rule (e.g. lift the empty case outside the choice) before splitting.`
 		);
 	}
-	const carved = factored ? factored.nonEmpty : originalMember;
-	for (const path of factored?.erased ?? []) wireRecordErasedEmptyChoice(ruleName, path);
+	const carved = factored ? withEmptyChoices(factored.nonEmpty, factored.erased) : originalMember;
 	const symbols = wireSymbols();
 	const body = symbols === undefined ? carved : flattenedListBody(carved, symbols);
 	if (!wireRegisterSyntheticRule(ruleName, bodyWrapper(hoistedUnlessToken(body as RuntimeRule)))) {
@@ -1530,9 +1528,10 @@ function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown; erased: readon
 		};
 		return { nonEmpty, erased: [] };
 	}
+	const own = (rule as { annotations?: RuleAnnotations }).annotations?.emptyChoices ?? [];
 	const optional = optionalContentOf(rule);
 	if (optional !== undefined) {
-		const dropped = droppedEmptyChoices(rule).map((i) => `members.${i}`);
+		const dropped = [...own, ...droppedEmptyChoices(rule).map((i) => `members.${i}`)];
 		if (!matchesEmpty(optional)) return { nonEmpty: optional, erased: dropped };
 		const inner = extractNonEmpty(optional);
 		const at = rule.type === 'OPTIONAL' ? 'content' : membersOf(rule).includes(optional) ? `members.${membersOf(rule).indexOf(optional)}` : undefined;
@@ -1542,7 +1541,7 @@ function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown; erased: readon
 		const members = membersOf(rule);
 		const nonEmpty = members.filter((m) => !matchesEmpty(m));
 		if (nonEmpty.length === 0) return null;
-		const erased = members.flatMap((m, i) => (matchesEmpty(m) ? emptyChoicesOf({ m }).map(({ path }) => joinedPath(`members.${i}`, path)) : []));
+		const erased = [...own, ...members.flatMap((m, i) => (matchesEmpty(m) ? emptyChoicesOf({ m }).map(({ path }) => joinedPath(`members.${i}`, path)) : []))];
 		if (nonEmpty.length === 1) return { nonEmpty: nonEmpty[0], erased };
 		return { nonEmpty: { type: t, members: nonEmpty }, erased };
 	}
@@ -1552,7 +1551,7 @@ function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown; erased: readon
 			const factored = extractNonEmpty(members[i]!);
 			if (factored) {
 				members[i] = factored.nonEmpty as RuntimeRule;
-				return { nonEmpty: { type: t, members }, erased: factored.erased.map((path) => joinedPath(`members.${i}`, path)) };
+				return { nonEmpty: { type: t, members }, erased: [...own, ...factored.erased.map((path) => joinedPath(`members.${i}`, path))] };
 			}
 		}
 		return null;

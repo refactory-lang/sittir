@@ -1,4 +1,6 @@
 import { isChoiceType, isPrecWrapper, isRepeatType, isSeqType, isTokenWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuleAnnotations } from '../../types/rule.ts';
+import { withEmptyChoices } from '../annotations.ts';
 import { droppedEmptyChoices, isBlank, isBlankArm, isEmptyChoice, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
 
 export type TokenChoiceClass = 'presence' | 'spelling' | 'forms';
@@ -40,8 +42,13 @@ function pathOf(steps: Steps): string {
 	return out.join('/');
 }
 
+function annotatedAt(node: RuntimeRule, at: Steps): string[] {
+	const within = pathOf(at);
+	return ((node as { annotations?: RuleAnnotations }).annotations?.emptyChoices ?? []).map((path) => (within === '' ? path : path === '' ? within : `${within}/${path}`));
+}
+
 function erasedAt(choice: RuntimeRule, at: Steps): string[] {
-	return droppedEmptyChoices(choice).map((i) => pathOf(stepped(at, `members.${i}`)));
+	return [...droppedEmptyChoices(choice).map((i) => pathOf(stepped(at, `members.${i}`))), ...annotatedAt(choice, at)];
 }
 
 function stepInto(holder: RuntimeRule, content: RuntimeRule): string | undefined {
@@ -102,7 +109,10 @@ function outermostChoices(rule: RuntimeRule, path: readonly number[], at: readon
 	}
 	if (isChoiceType(t)) {
 		const kind = classifyTokenChoice(rule);
-		const erased = kind === 'presence' ? membersOf(rule).flatMap((member, i) => (isEmptyChoice(member) ? [pathOf(stepped(steps, `members.${i}`))] : [])) : [];
+		const erased = [
+			...(kind === 'presence' ? membersOf(rule).flatMap((member, i) => (isEmptyChoice(member) ? [pathOf(stepped(steps, `members.${i}`))] : [])) : []),
+			...annotatedAt(rule, steps)
+		];
 		return [{ path, class: kind, arms: flattenFormArms(membersOf(rule)), erased }];
 	}
 	if (isSeqType(t)) return membersOf(rule).flatMap((member, i) => outermostChoices(member, [...path, i], [...at, i], stepped(steps, `members.${i}`), fielded));
@@ -164,52 +174,60 @@ export function distributeLeafEnum(rule: RuntimeRule): RuntimeRule {
 	return tokenOverArms(precs, core, membersOf(body));
 }
 
-export function factorSharedOptional(rule: RuntimeRule, onErase?: (path: string) => void, steps: Steps = null): RuntimeRule {
+export function factorSharedOptional(rule: RuntimeRule): RuntimeRule {
 	const typed = rule as Typed;
 	let out = rule;
 	if (Array.isArray(typed.members)) {
-		const members = typed.members.map((member, i) => factorSharedOptional(member, onErase, onErase && stepped(steps, `members.${i}`)));
+		const members = typed.members.map(factorSharedOptional);
 		if (members.some((member, i) => member !== typed.members![i])) out = rebuilt(rule, { members });
 	} else if (typed.content !== undefined) {
-		const content = factorSharedOptional(typed.content, onErase, onErase && stepped(steps, 'content'));
+		const content = factorSharedOptional(typed.content);
 		if (content !== typed.content) out = rebuilt(rule, { content });
 	}
-	return factorChoiceRoot(out, onErase && ((i) => stepped(steps, `members.${i}`)), onErase);
+	const erased: string[] = [];
+	return withEmptyChoices(
+		factorChoiceRoot(out, (i) => stepped(null, `members.${i}`), (path) => erased.push(path)),
+		erased
+	);
 }
 
-function factorChoiceRoot(rule: RuntimeRule, memberAt?: (index: number) => Steps | undefined, onErase?: (path: string) => void): RuntimeRule {
+function factorChoiceRoot(rule: RuntimeRule, memberAt: (index: number) => Steps | undefined, onErase: (path: string) => void): RuntimeRule {
 	if (!isChoiceType(typeOf(rule))) return rule;
 	const members = membersOf(rule);
 	const kept = members.flatMap((member, i) => (isBlankArm(member) ? [] : [i]));
 	if (kept.length < members.length) {
 		if (kept.length < 2) return rule;
 		const content = { type: 'CHOICE', members: kept.map((i) => members[i]!) } as unknown as RuntimeRule;
-		const factored = factorChoiceRoot(content, memberAt && ((k) => memberAt(kept[k]!)), onErase);
+		const factored = factorChoiceRoot(content, (k) => memberAt(kept[k]!), onErase);
 		return factored === content ? rule : rebuilt(rule, { members: [factored, BLANK] });
 	}
 	const contents = members.map((member) => optionalContentOf(member));
 	if (members.length < 2 || contents.some((content) => content === undefined)) return rule;
-	if (onErase !== undefined && memberAt !== undefined)
-		members.forEach((member, i) => {
-			const at = memberAt(i);
-			if (at !== undefined) for (const path of erasedAt(member, at)) onErase(path);
-		});
-	const contentAt =
-		memberAt &&
-		((k: number): Steps | undefined => {
-			const at = memberAt(k);
-			const step = stepInto(members[k]!, contents[k]!);
-			return at === undefined || step === undefined ? undefined : stepped(at, step);
-		});
+	members.forEach((member, i) => {
+		const at = memberAt(i);
+		if (at !== undefined) for (const path of erasedAt(member, at)) onErase(path);
+	});
+	const contentAt = (k: number): Steps | undefined => {
+		const at = memberAt(k);
+		const step = stepInto(members[k]!, contents[k]!);
+		return at === undefined || step === undefined ? undefined : stepped(at, step);
+	};
 	return rebuilt(rule, { members: [factorChoiceRoot({ type: 'CHOICE', members: contents } as unknown as RuntimeRule, contentAt, onErase), BLANK] });
 }
 
+const withoutEmptyChoices = (annotations: RuleAnnotations): RuleAnnotations | undefined => {
+	const { emptyChoices: _emptyChoices, ...rest } = annotations;
+	return Object.keys(rest).length === 0 ? undefined : rest;
+};
+
 export const canonicalRuleText = (rule: RuntimeRule): string =>
-	JSON.stringify(rule, (key, value: unknown) => (key === 'id' || key === 'metadata' ? undefined : value));
+	JSON.stringify(rule, (key, value: unknown) =>
+		key === 'id' || key === 'metadata' ? undefined : key === 'annotations' ? withoutEmptyChoices(value as RuleAnnotations) : value
+	);
 
 const underWrapper = (fielded: SitePaths): SitePaths => fielded.flatMap((site) => (site[0] === 0 ? [site.slice(1)] : []));
 
-export function distributeTokenForms(rule: RuntimeRule, kind: string, sites: AuthoredSitePaths = NO_SITES, onErase?: (path: string) => void): RuntimeRule {
+export function distributeTokenForms(rule: RuntimeRule, kind: string, sites: AuthoredSitePaths = NO_SITES): RuntimeRule {
 	const { precs: precStack, core } = peelPrecs(rule);
 	if (!isTokenWrapper(core)) return rule;
 	const armed = sites.variants.some((site) => site.length === 1);
@@ -228,6 +246,5 @@ export function distributeTokenForms(rule: RuntimeRule, kind: string, sites: Aut
 		if (prior !== undefined) throw new Error(`token forms: arms ${prior} and ${i} of '${kind}' are identical`);
 		seen.set(key, i);
 	});
-	if (onErase !== undefined) for (const path of site.erased) onErase(path);
-	return tokenOverArms(precStack, core, arms);
+	return withEmptyChoices(tokenOverArms(precStack, core, arms), site.erased);
 }

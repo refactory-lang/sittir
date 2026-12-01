@@ -8,6 +8,9 @@ import { GRAMMAR_ENTRY } from '../../grammars.ts';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
 import { evaluate } from '../evaluate.ts';
 
+const FACTORED = "source: () => choice(choice('a', choice()), optional('b'))";
+const FACTORED_IN_SEQ = "source: ($) => seq('(', choice(choice($.a, choice()), optional($.b)), ')'), a: () => /[a-z]+/, b: () => /[0-9]+/";
+
 async function emptyChoices(rules: string, layers: FixtureLayers = {}): Promise<[string, string][]> {
 	const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
 	const base = resolve(dir, 'base.js');
@@ -29,7 +32,7 @@ async function emptyChoicesUnder(rules: string, edits: string): Promise<[string,
 		writeSittirGrammarPackage(dir, base, 'probe', '', EMPTY_CONFLICT_RESOLUTIONS);
 		writeFileSync(
 			join(dir, 'layer2.ts'),
-			`import below from './${GRAMMAR_ENTRY}';\nimport { enrich, wire } from ${dsl('index.ts')};\nimport { rename } from ${dsl('dsl-authoring.ts')};\nexport default grammar(enrich(below), wire({ edits: ${edits} }));\n`
+			`import below from './${GRAMMAR_ENTRY}';\nimport { enrich, wire } from ${dsl('index.ts')};\nimport { rename, variant } from ${dsl('dsl-authoring.ts')};\nexport default grammar(enrich(below), wire({ edits: ${edits} }));\n`
 		);
 		const raw = await evaluate(join(dir, 'layer2.ts'), NO_FILE_TYPES);
 		return (raw.emptyChoices ?? []).map(({ ownerKind, path }): [string, string] => [ownerKind, path]);
@@ -70,6 +73,15 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		[
 			'inside an inline token whose owner shares its name with a rule spelling the same token another way',
 			"source: ($) => seq($.a, $._a), a: () => seq('(', token(seq('[', choice(choice('x', choice()), choice(seq('y', 'z'), choice())), ']')), ')'), _a: () => seq('{', token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']')), '}')",
+			{},
+			[
+				['a_text', 'content/members.1/members.0/members.1'],
+				['a_text', 'content/members.1/members.1/members.1']
+			]
+		],
+		[
+			'inside an inline token whose owner shares its name with a rule spelling the same token another way, minted second',
+			"source: ($) => seq($._a, $.a), _a: () => seq('{', token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']')), '}'), a: () => seq('(', token(seq('[', choice(choice('x', choice()), choice(seq('y', 'z'), choice())), ']')), ')')",
 			{},
 			[
 				['a_text', 'content/members.1/members.0/members.1'],
@@ -133,7 +145,12 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			"source: ($) => seq('(', $.t, choice(), ')'), t: () => token(choice())",
 			"edits: { source: { 2: token('y') } }",
 			[['t', '']]
-		]
+		],
+		['the whole rule whose factoring erased it', FACTORED, "edits: { source: { '.': () => /x/ } }", []],
+		['by redefinition the rule whose factoring erased it', FACTORED, "rules: { source: reauthored('alias-shape', () => /x/) }", []],
+		['the factored choice that held it', FACTORED_IN_SEQ, "edits: { source: { 1: () => 'z' } }", []],
+		['the content of the optional the factoring made, which keeps the optional', FACTORED_IN_SEQ, "edits: { source: { '1/0': () => 'z' } }", [['source', 'members.1/members.0/members.1']]],
+		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '', [['source', 'members.1/members.0/members.1']]]
 	])('is refused only where the final rules hold it when an edit replaces %s', async (_label, rules, config, expected) => {
 		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
 		const base = resolve(dir, 'base.js');
@@ -156,6 +173,15 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}
+	});
+
+	it.each([
+		['the whole rule whose factoring erased it', FACTORED, "{ source: { '.': () => /x/ } }", []],
+		['the factored choice that held it', FACTORED_IN_SEQ, "{ source: { 1: () => 'z' } }", []],
+		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '{}', [['source', 'members.1/members.0/members.1']]],
+		['nothing, and carves the optional the factoring made into a variant', FACTORED_IN_SEQ, "{ source: { 1: variant('x') } }", [['source_x', 'members.0/members.1']]]
+	])('is refused only where the final rules hold it when a later layer replaces %s', async (_label, rules, edits, expected) => {
+		expect(await emptyChoicesUnder(rules, edits)).toEqual(expected);
 	});
 
 	it('is refused once, under the name a later layer renames its rule to', async () => {

@@ -142,7 +142,7 @@ function canonicalStages(
 
 export function canonicalGrammar(evaluated: EvaluatedGrammar, fileTypes: readonly string[]): RawGrammar {
 	const { protectedRuleNames, stages, renderAs, ...rest } = evaluated;
-	const emptyChoices = emptyChoicesOf(evaluated.rules, evaluated.emptyChoices);
+	const emptyChoices = emptyChoicesOf(evaluated.rules);
 	const flaggedPatterns = flaggedPatternsOf(evaluated);
 	const canonical ={ rules: canonicalRuleBodies(evaluated.rules), inline: rest.inline, conflicts: rest.conflicts };
 	const roots = [...grammarRootNames(evaluated), ...evaluated.supertypes, ...(protectedRuleNames ?? [])];

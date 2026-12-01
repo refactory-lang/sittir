@@ -2,7 +2,6 @@ import type { Rule } from '../types/rule.ts';
 import type { RuntimeRule } from '../types/runtime-shapes.ts';
 import { isParserHiddenName, ruleListParts, type RuleListEntry, type SymbolSource } from './rule-patterns.ts';
 import { predictedSymbolSourceOf } from './symbol-table.ts';
-import type { EmptyChoice } from '../compiler/types.ts';
 import { EnrichShapeLog } from './enrich-shapes.ts';
 
 export interface EnrichCtxInit {
@@ -84,7 +83,6 @@ interface EnrichCtxFields extends EnrichCtxInit {
 	readonly isPriorMint: (name: string) => boolean;
 	readonly hoist: ClauseHoistState | undefined;
 	readonly shapes: EnrichShapeLog;
-	readonly erasedEmptyChoices: EmptyChoice[];
 }
 
 export class EnrichCtx implements EnrichCtxFields {
@@ -107,7 +105,6 @@ export class EnrichCtx implements EnrichCtxFields {
 	readonly isPriorMint: (name: string) => boolean;
 	readonly hoist: ClauseHoistState | undefined;
 	readonly shapes: EnrichShapeLog;
-	readonly erasedEmptyChoices: EmptyChoice[];
 
 	private constructor(fields: EnrichCtxFields) {
 		this.rulesBag = fields.rulesBag;
@@ -129,7 +126,6 @@ export class EnrichCtx implements EnrichCtxFields {
 		this.isPriorMint = fields.isPriorMint;
 		this.hoist = fields.hoist;
 		this.shapes = fields.shapes;
-		this.erasedEmptyChoices = fields.erasedEmptyChoices;
 	}
 
 	static create(init: EnrichCtxInit): EnrichCtx {
@@ -147,8 +143,7 @@ export class EnrichCtx implements EnrichCtxFields {
 				return origin !== undefined && isMintOrigin(origin);
 			},
 			hoist: undefined,
-			shapes: new EnrichShapeLog(),
-			erasedEmptyChoices: []
+			shapes: new EnrichShapeLog()
 		});
 	}
 

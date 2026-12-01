@@ -515,7 +515,7 @@ export function evaluatedGrammarOf(result: unknown): ProjectedGrammar<EvaluatedG
 	const grammarObj = ((result as { grammar?: unknown }).grammar ?? result) as EvaluatedGrammar;
 	const record = layerRecordOf(result);
 	if (record === undefined) return { ...grammarObj };
-	const { deadMints, derivationRecords, textTokens, emptyChoices, diagnostics } = record;
+	const { deadMints, derivationRecords, textTokens, diagnostics } = record;
 	return {
 		...withRecords(grammarObj, record.records, record.synthesized),
 		automaticVariants: record.automaticVariants,
@@ -524,7 +524,6 @@ export function evaluatedGrammarOf(result: unknown): ProjectedGrammar<EvaluatedG
 		...(deadMints.size === 0 ? {} : { orphanedSyntheticGroups: [...deadMints] }),
 		derivationRecords,
 		...(textTokens.length === 0 ? {} : { textTokens }),
-		...(emptyChoices.length === 0 ? {} : { emptyChoices }),
 		...(diagnostics.length === 0 ? {} : { layerDiagnostics: diagnostics })
 	};
 }
