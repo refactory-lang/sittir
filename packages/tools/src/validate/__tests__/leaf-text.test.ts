@@ -21,12 +21,12 @@ describe('leaf texts of a tree', () => {
 	it('names the kind and text a rebuild lost', () => {
 		const read = leafTextsOf(tree(leaf('std'), leaf('Result')), accessorOf, name);
 		const built = leafTextsOf(tree(leaf('std')), accessorOf, name);
-		expect(leafTextDiff(read, built)).toBe('leaf text of kind2 "Result": 1 read, 0 rebuilt');
+		expect(leafTextDiff(read, built)).toBe('leaf text of kind2: read ["Result"], rebuilt []');
 	});
 
 	it('names text a rebuild added', () => {
 		const read = leafTextsOf(tree(leaf('a')), accessorOf, name);
 		const built = leafTextsOf(tree(leaf('a'), leaf('a')), accessorOf, name);
-		expect(leafTextDiff(read, built)).toBe('leaf text of kind2 "a": 1 read, 2 rebuilt');
+		expect(leafTextDiff(read, built)).toBe('leaf text of kind2: read [], rebuilt ["a"]');
 	});
 });

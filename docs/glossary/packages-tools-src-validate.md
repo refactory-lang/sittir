@@ -1513,7 +1513,7 @@ Counts the leaf texts under a root, the read tree and a rebuilt tree alike: it v
 
 ### `packages/tools/src/validate/leaf-text.ts::leafTextDiff`
 
-Compares a read tree's leaf texts with a rebuilt tree's and names the first kind and text whose counts differ, read against rebuilt, or `null` when they agree. A rebuild that loses or adds text under any kind fails; a rebuild that keeps every leaf passes even if it reorders them.
+Compares a read tree's leaf texts with a rebuilt tree's and names the first kind (in name order) whose texts differ, with the texts the read tree holds and the rebuilt one lacks and the texts the rebuilt one holds and the read lacks, or `null` when they agree. A rebuild that loses or adds text under any kind fails; a rebuild that keeps every leaf passes even if it reorders them.
 
 ### `packages/tools/src/validate/surface-label.ts::surfaceLabel`
 

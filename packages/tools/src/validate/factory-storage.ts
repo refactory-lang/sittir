@@ -380,7 +380,7 @@ async function loadFactoryModuleForGrammar(grammar: string): Promise<FactoryArti
 		return {
 			rebuildNameFromId: (id: number) => {
 				const display = displayNameFromId(id);
-				return scopedMap[display] !== undefined || folds.has(display) ? display : storageNameFromId(id);
+				return folds.has(display) ? display : storageNameFromId(id);
 			},
 			factoryMap: scopedMap,
 			factoryShapes,

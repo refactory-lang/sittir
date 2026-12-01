@@ -22,13 +22,16 @@ export function leafTextsOf(root: unknown, accessorOf: SlotAccessorOf, kindNameF
 }
 
 export function leafTextDiff(read: LeafTexts, built: LeafTexts): string | null {
-	const keys = [...new Set([...read.keys(), ...built.keys()])].sort();
-	for (const key of keys) {
-		const was = read.get(key) ?? 0;
-		const now = built.get(key) ?? 0;
-		if (was === now) continue;
+	const lost = new Map<string, string[]>();
+	const gained = new Map<string, string[]>();
+	for (const key of [...new Set([...read.keys(), ...built.keys()])].sort()) {
+		const change = (read.get(key) ?? 0) - (built.get(key) ?? 0);
+		if (change === 0) continue;
 		const [kind, text] = key.split('\0') as [string, string];
-		return `leaf text of ${kind} ${JSON.stringify(text)}: ${was} read, ${now} rebuilt`;
+		const into = change > 0 ? lost : gained;
+		into.set(kind, [...(into.get(kind) ?? []), ...Array<string>(Math.abs(change)).fill(text)]);
 	}
-	return null;
+	const kind = [...new Set([...lost.keys(), ...gained.keys()])].sort()[0];
+	if (kind === undefined) return null;
+	return `leaf text of ${kind}: read ${JSON.stringify(lost.get(kind) ?? [])}, rebuilt ${JSON.stringify(gained.get(kind) ?? [])}`;
 }
