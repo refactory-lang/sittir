@@ -1,5 +1,4 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
 import os from 'node:os';
 import { cpuModel } from '../arena-benchmark-cpu.mjs';
 const [root, grammar, out, nodeStorage = 'object', mode = 'read'] = process.argv.slice(2);
@@ -11,7 +10,7 @@ const PROTOCOLS = {
 if (!(mode in PROTOCOLS)) throw new Error(`unknown mode ${mode}: ${Object.keys(PROTOCOLS).join(', ')}`);
 const language = (await import(root + '/packages/' + grammar + '/dist/index.js')).default;
 const engine = await language.createEngine({ nodeStorage });
-const entries = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'corpus-' + grammar + '.json'), 'utf8'));
+const entries = JSON.parse(readFileSync(new URL('corpus-' + grammar + '.json', import.meta.url), 'utf8'));
 const settle = async () => {
   for (let n = 0; n < 2; n++) { globalThis.gc(); await new Promise((resolve) => setTimeout(resolve, 50)); }
 };

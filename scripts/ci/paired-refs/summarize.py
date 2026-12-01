@@ -126,6 +126,7 @@ def apartLines(found, reference):
 profiles = set()
 mismatches = []
 hashes = {v: [{} for _ in range(ROUNDS)] for v in VERSIONS}
+queriedBy = {}
 corpus = []
 for g in GRAMMARS:
     results = {v: [read(f'corpus-{g}-{v}-{r}.json') for r in range(ROUNDS)] for v in VERSIONS}
@@ -133,6 +134,7 @@ for g in GRAMMARS:
     for v, xs in results.items():
         for r, x in enumerate(xs):
             hashes[v][r].update(entryHashes(g, x))
+    queriedBy[g] = {v: [x['signature'].get('queried') for x in xs] for v, xs in results.items()}
     profiles.update(x['buildProfile'] for xs in results.values() for x in xs)
     med = {v: {ph: [median(phase(s, ph) for s in samplesOf(x, ph)) for x in results[v]] for ph in CORPUS_PHASES} for v in VERSIONS}
     peakRss = {v: median(x['peakRssMB'] for x in results[v]) for v in VERSIONS}
@@ -202,6 +204,23 @@ apartFromIdentity = [(v, r, sorted(k for k in everyKey | held.keys() if held.get
 mismatches += apartLines([x for x in apartFromIdentity if x[2]], lambda v: IDENTITY)
 apartFromObject = [(v, r, sorted(k for k in held.keys() | hashes[treeOf(v)][r].keys() if held.get(k) != hashes[treeOf(v)][r].get(k))) for v in VERSIONS if storageOf(v) == 'arena' for r, held in enumerate(hashes[v])]
 mismatches += apartLines([x for x in apartFromObject if x[2]], treeOf)
+
+
+def queriedApart():
+    for g, counts in queriedBy.items():
+        ident, base = counts[IDENTITY][0], counts['base'][0]
+        for v in VERSIONS:
+            for r, n in enumerate(counts[v]):
+                if n not in (ident, base):
+                    yield v, r, f'{g} queried {n} descendants, {IDENTITY} {ident} and base {base}'
+                if storageOf(v) == 'arena' and n != counts[treeOf(v)][r]:
+                    yield v, r, f'{g} queried {n} descendants, {treeOf(v)} {counts[treeOf(v)][r]}'
+
+
+queriedRounds = {}
+for v, r, line in queriedApart():
+    queriedRounds.setdefault((v, line), []).append(r)
+mismatches += [f'{v} {roundsOf(rounds)}: {line}' for (v, line), rounds in queriedRounds.items()]
 heldOnFromBase = {v: {'atIdentity': sum(hashes[v][0].get(k) == identity.get(k) for k in fromBase), 'atBase': sum(hashes[v][0].get(k) == base.get(k) for k in fromBase)} for v in VERSIONS}
 trees = {t: json.loads((out / f'before-{t}.json').read_text()) for t in TREES}
 commitOf = lambda t: refs['candidates'][t]['commit'] if t in CANDIDATES else refs[t]

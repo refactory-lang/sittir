@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
-import path from 'node:path';
 import os from 'node:os';
 import { cpuModel } from '../arena-benchmark-cpu.mjs';
 import { corpusBatch, hash, nonAsciiSources } from './corpus-batch.mjs';
@@ -9,7 +8,7 @@ import { builtText } from './built-text.mjs';
 const [root, grammar, out, nodeStorage = 'object'] = process.argv.slice(2);
 const language = (await import(root + '/packages/' + grammar + '/dist/index.js')).default;
 const engine = await language.createEngine({ nodeStorage });
-const entries = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'corpus-' + grammar + '.json'), 'utf8'));
+const entries = JSON.parse(readFileSync(new URL('corpus-' + grammar + '.json', import.meta.url), 'utf8'));
 const sources = entries.map(entry => entry.source);
 const nonAscii = nonAsciiSources(grammar, sources);
 const built = await builtText(root, grammar, engine, nodeStorage);

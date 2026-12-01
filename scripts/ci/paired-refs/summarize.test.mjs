@@ -23,7 +23,7 @@ const NAMINGS = [
 	[false, false, true, 'commented']
 ];
 
-function measured(dir, held, sampleOf) {
+function measured(dir, held, sampleOf, queriedOf) {
 	const runs = join(dir, 'runs');
 	mkdirSync(runs, { recursive: true });
 	const json = (name, value) => writeFileSync(join(dir, name), JSON.stringify(value));
@@ -38,7 +38,7 @@ function measured(dir, held, sampleOf) {
 					edits: Object.fromEntries(['body', 'items'].map((key) => [key, held(version, grammar, at, key, round)]))
 				}));
 				json(`runs/corpus-${grammar}-${version}-${round}.json`, {
-					signature: { entries: 4 },
+					signature: { entries: 4, queried: queriedOf(version, grammar) },
 					buildProfile: 'release',
 					samples: [sampleOf(version)],
 					samplesMatched: [sampleOf(version)],
@@ -122,10 +122,10 @@ const outputOf = (version, grammar, at, key) =>
 			? 'changed'
 			: 'kept';
 
-function summarize(held, identity, sampleOf = () => SAMPLE) {
+function summarize(held, identity, sampleOf = () => SAMPLE, queriedOf = () => 10) {
 	const dir = mkdtempSync(join(tmpdir(), 'paired-refs-summary-'));
 	try {
-		measured(dir, held, sampleOf);
+		measured(dir, held, sampleOf, queriedOf);
 		const { GITHUB_STEP_SUMMARY: _, ...env } = process.env;
 		const run = spawnSync('python3', [SUMMARIZE, dir, EARLIER, '--identity', identity], { encoding: 'utf8', env });
 		const written = join(dir, 'summary.json');
@@ -299,4 +299,21 @@ test('an identity that names no tree is refused', () => {
 	const { status, stderr } = summarize(outputOf, 'nightly');
 	assert.notEqual(status, 0);
 	assert.match(stderr, /identity nightly is none of base, master, feature, prefold/);
+});
+
+test('a version whose query visits another count of descendants than the identity tree and base fails and names it', () => {
+	const queriedOf = (version, grammar) => (version === 'master-arena' && grammar === 'python' ? 9 : 10);
+	const { status, summary } = summarize(outputOf, 'feature', () => SAMPLE, queriedOf);
+	assert.equal(status, 1);
+	assert.deepEqual(summary.mismatches, [
+		'master-arena rounds 0, 1, 2, 3, 4: python queried 9 descendants, feature 10 and base 10',
+		'master-arena rounds 0, 1, 2, 3, 4: python queried 9 descendants, master 10'
+	]);
+});
+
+test('an arena read whose query visits another count than the same tree in object storage fails', () => {
+	const queriedOf = (version, grammar) => (featureLike(version) && grammar === 'rust' ? (version.endsWith('-arena') ? 12 : 11) : 10);
+	const { status, summary } = summarize(outputOf, 'feature', () => SAMPLE, queriedOf);
+	assert.equal(status, 1);
+	assert.ok(summary.mismatches.includes('feature-arena rounds 0, 1, 2, 3, 4: rust queried 12 descendants, feature 11'), summary.mismatches.join('\n'));
 });
