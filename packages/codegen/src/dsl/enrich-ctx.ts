@@ -129,7 +129,6 @@ export class EnrichCtx implements EnrichCtxFields {
 	}
 
 	static create(init: EnrichCtxInit): EnrichCtx {
-		const ruleOrigins = new Map(init.priorOrigins);
 		return new EnrichCtx({
 			...init,
 			sourceSymbols: enrichSymbolSource(init, init.rulesBag),
@@ -137,8 +136,8 @@ export class EnrichCtx implements EnrichCtxFields {
 			clauseGroupRules: {},
 			clauseDedupeMap: {},
 			groupDedupeMap: {},
-			ruleOrigins,
-			isTextToken: (name) => ruleOrigins.get(name)?.kind === 'text',
+			ruleOrigins: new Map(init.priorOrigins),
+			isTextToken: (name) => init.priorOrigins.get(name)?.kind === 'text',
 			isPriorMint: (name) => {
 				const origin = init.priorOrigins.get(name);
 				return origin !== undefined && isMintOrigin(origin);

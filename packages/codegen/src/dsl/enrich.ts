@@ -18,7 +18,6 @@ import {
 	liftAliasedHiddenRuleBodies,
 	mintInlineLiteralAliasStorage,
 	mintInlineTextTokens,
-	TextMintCollision,
 	unaliasOverloadedDisplays,
 	type DisplayFamilies
 } from './rule-transforms.ts';
@@ -143,7 +142,12 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const hasWrapper = 'grammar' in base;
 	const baseRules = baseRulesOf<Rule>(base);
 	if (!baseRules) return base as unknown as EnrichedGrammar<B>;
-	const rulesBag: Record<string, Rule> = { ...baseRules };
+	const textTokenSymbol = nativeRuleFn<(name: string) => Rule>('sym');
+	const formTokens = mintInlineTextTokens(baseRules, {
+		symbol: textTokenSymbol,
+		selects: (site) => splitsIntoForms(factorSharedOptional(site as unknown as RuntimeRule))
+	});
+	const rulesBag: Record<string, Rule> = { ...formTokens.rules };
 	const grammarMeta = (hasWrapper ? base.grammar : base) as
 		| { word?: string | null | ((dollar: unknown) => unknown) }
 		| undefined;
@@ -194,14 +198,6 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 			enrichedRules[name] = factored;
 		}
 	}
-	const textTokenSymbol = nativeRuleFn<(name: string) => Rule>('sym');
-	const formTokens = mintInlineTextTokens(enrichedRules, {
-		symbol: textTokenSymbol,
-		namingRules: baseRules,
-		selects: (site) => splitsIntoForms(site as unknown as RuntimeRule)
-	});
-	Object.assign(enrichedRules, formTokens.rules);
-	for (const name of formTokens.mintedNames) ruleOrigins.set(name, { kind: 'text', owners: formTokens.owners[name]! });
 	const tokenFormParents: string[] = [];
 	const fieldPaths = new Map([...(authored.fieldSites ?? [])].map(([name, own]) => [name, own.map((site) => site.path)]));
 	const fielded = tokenFormSites(enrichedRules, fieldPaths);
@@ -261,7 +257,6 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		const groupBody = clauseGroupRules[groupName];
 		if (groupBody) clauseGroupRules[groupName] = applyFieldWrapPasses(groupName, groupBody, hoistCtx);
 	}
-	for (const name of formTokens.mintedNames) if (name in kwRules || name in clauseGroupRules) throw new TextMintCollision(formTokens.owners[name]![0]!, name);
 	const mergedRules = { ...enrichedRules, ...kwRules, ...clauseGroupRules };
 	collapseSingletonMintOrdinals(mergedRules, clauseGroupRules, ruleOrigins);
 	for (const parent of tokenFormParents) annotateTokenFormArms(parent, mergedRules, isSupertypeOwner(parent, mergedRules, formCtx.supertypeNames, inlineNames));
@@ -287,7 +282,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		minted: new Set(formTokens.mintedNames)
 	});
 	Object.assign(mergedRules, textTokens.rules);
-	for (const name of [...formTokens.mintedNames, ...textTokens.mintedNames]) ruleOrigins.set(name, { kind: 'text', owners: textTokens.owners[name] ?? [] });
+	for (const name of textTokens.mintedNames) ruleOrigins.set(name, { kind: 'text', owners: textTokens.owners[name]! });
 	const priorWhitespaceExternals = new Set(getEnrichWhitespace(baseInput).addedExternals);
 	const upstreamExternals = ctx.externals.filter((entry) => !ruleListParts([entry]).names.some((name) => priorWhitespaceExternals.has(name)));
 	const whitespace = enrichWhitespace(upstreamExternals, ctx.extras, mergedRules);

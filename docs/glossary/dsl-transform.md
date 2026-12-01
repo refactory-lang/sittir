@@ -1761,7 +1761,7 @@ The index of an optional's content in its holder's index path: the content's pos
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::splitsIntoForms`
 
-Whether the token-form hoist would split a rule with no authored sites: its prec-peeled core is a token wrapper whose body holds a form alternation (`outermostChoices` finds a `forms` site). Unlike `distributeTokenForms` it builds no arms and raises no diagnostic. Enrich passes it to `mintInlineTextTokens` as `selects`, so the inline tokens the hoist would split are named before the hoist runs.
+Whether the token-form hoist would split a rule with no authored sites: its prec-peeled core is a token wrapper whose body holds a form alternation (`outermostChoices` finds a `forms` site). Unlike `distributeTokenForms` it builds no arms and raises no diagnostic. Enrich passes it to `mintInlineTextTokens` as `selects`, over each site as `factorSharedOptional` leaves it, so the inline tokens the hoist would split are named before any pass runs.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`

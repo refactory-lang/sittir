@@ -82,20 +82,21 @@ describe('a field site under a prec wrapper keeps its token whole', () => {
 	}, 60_000);
 });
 
-describe('a text token minted before the hoist keeps the refusals the late mint gives', () => {
-	it('a group mint that takes its name is refused', async () => {
-		await expect(
-			evaluateTempGrammar({ extras: '', rules: "source: ($) => field('text', optional(seq('(', token(choice('x', seq('y', 'z'))), ')')))" }, '', {})
-		).rejects.toThrow("mintInlineTextTokens: 'source' mints 'source_text', which the grammar already names");
-	}, 60_000);
+const T = "token(choice('x', seq('y', 'z')))";
+const withoutIds = (raw: { rules: object; supertypes?: unknown }): string =>
+	JSON.stringify({ rules: raw.rules, supertypes: raw.supertypes }, (key, value: unknown) => (key === 'id' ? undefined : value));
 
-	it('an edit through it sees every owner the clause hoist moved a reference into', async () => {
-		await expect(
-			evaluateTempGrammar(
-				{ extras: '', rules: "source: ($) => seq(token(choice('x', seq('y', 'z'))), field('tail', optional(seq(token(choice('x', seq('y', 'z'))), $.word))))" },
-				"edits: { source: { 0: () => token('NEW') } }",
-				{}
-			)
-		).rejects.toThrow('would rewrite the text token source, _source_optional1 share');
+describe('an inline token the hoist splits reads as the same token authored as a named rule', () => {
+	it.each([
+		['no edit', `source: ($) => seq('(', ${T}, ')')`, "source: ($) => seq('(', $.source_text, ')')", 'source_text', ''],
+		['an edit on one owner of a shared token', `source: ($) => choice($.a, $.b), a: () => repeat1(${T}), b: () => seq('(', ${T}, ')')`, "source: ($) => choice($.a, $.b), a: ($) => repeat1($.a_text), b: ($) => seq('(', $.a_text, ')')", 'a_text', "edits: { a: { 0: () => token('NEW') } }"],
+		['an edit on its only owner', `source: ($) => seq('(', ${T}, ')')`, "source: ($) => seq('(', $.source_text, ')')", 'source_text', "edits: { source: { 1: () => token('NEW') } }"],
+		['a field-named group over it', `source: ($) => field('text', optional(seq('(', ${T}, ')')))`, "source: ($) => field('text', optional(seq('(', $.source_text, ')')))", 'source_text', ''],
+		['an edit on one owner after the clause hoist moved the other', `source: ($) => seq(${T}, field('tail', optional(seq(${T}, $.word))))`, "source: ($) => seq($.source_text, field('tail', optional(seq($.source_text, $.word))))", 'source_text', "edits: { source: { 0: () => token('NEW') } }"]
+	])('%s', async (_, inline, named, name, config) => {
+		const inlined = await evaluateTempGrammar({ extras: '', rules: inline }, config, {});
+		const authored = await evaluateTempGrammar({ extras: '', rules: `${named}, ${name}: () => ${T}` }, config, {});
+		expect((inlined.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+		expect(withoutIds(inlined)).toEqual(withoutIds(authored));
 	}, 60_000);
 });

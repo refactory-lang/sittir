@@ -129,12 +129,6 @@ function mapTextTokenSites<T extends AnyRule>(rule: T, ctx: TextSiteCtx<T>): T {
 	return rule;
 }
 
-export class TextMintCollision extends Error {
-	constructor(owner: string, name: string) {
-		super(`mintInlineTextTokens: '${owner}' mints '${name}', which the grammar already names`);
-	}
-}
-
 export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>, ctx: TextTokenMintCtx<R>): InlineTextTokens<R> {
 	const bodyOf = <T extends AnyRule>(site: T): T => {
 		const { annotations: _annotations, ...body } = site as T & { annotations?: unknown };
@@ -162,7 +156,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 			const base = `${owner.replace(/^_+/, '')}_text`;
 			fresh.forEach((key, i) => {
 				const name = fresh.length === 1 ? base : `${base}${i + 1}`;
-				if (Object.hasOwn(rules, name) && ctx.minted?.has(name) !== true) throw new TextMintCollision(owner, name);
+				if (Object.hasOwn(rules, name) && ctx.minted?.has(name) !== true) throw new Error(`mintInlineTextTokens: '${owner}' mints '${name}', which the grammar already names`);
 				nameOf.set(key, name);
 			});
 		}
@@ -172,15 +166,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 	const out: Record<string, R> = { ...rules };
 	const bodies = new Map<string, R>();
 	const ownersOf: Record<string, string[]> = {};
-	const minted = ctx.minted ?? new Set<string>();
-	const references = new RuleWalker<R>();
 	for (const [owner, rule] of nonTerminal(rules)) {
-		if (minted.size > 0)
-			references.fold(rule, ownersOf, (owners, node) => {
-				const { name } = node as R & { name?: string };
-				if (node.type === SYMBOL && name !== undefined && minted.has(name) && !(owners[name] ??= []).includes(owner)) owners[name].push(owner);
-				return owners;
-			});
 		let holds = false;
 		const rewritten = mapTextTokenSites(rule, {
 			visit: (site) => {
