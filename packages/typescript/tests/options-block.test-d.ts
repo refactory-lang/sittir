@@ -6,7 +6,9 @@
  */
 
 import { coerceToNumberHex } from '../src/factories/coerce.ts';
-import type { StatementBlock } from '../src/types.ts';
+import { buildDebuggerStatement, buildNumberHex } from '../src/factories/objects.ts';
+import { coerceToFinallyClause, coerceToStatementBlock, coerceToTryStatement } from '../src/factories/coerce.ts';
+import type { FinallyClause, StatementBlock } from '../src/types.ts';
 
 declare const statements: StatementBlock.LooseConfig['statements'];
 
@@ -27,3 +29,25 @@ export const spelledByBlock: '0X' = hex._radixPrefix;
 const undefinedBlock = coerceToNumberHex({ content: 'ff', $options: { radixPrefix: undefined } }, { radixPrefix: '0X' });
 
 export const keepsExplicit: '0X' | '0x' = undefinedBlock._radixPrefix;
+
+const built = buildDebuggerStatement();
+
+export const listArray = coerceToStatementBlock([built]);
+
+export const listSpread = coerceToStatementBlock(built, built);
+
+export const listConfig = coerceToStatementBlock({ statements: [built] });
+
+export const wrapperArray = coerceToFinallyClause([built]);
+
+export const wrapperConfig = coerceToFinallyClause({ statements: [built] });
+
+export const wrapperBody: FinallyClause.LooseConfig = { body: [built] };
+
+export const shorthandChild = coerceToTryStatement({ body: [built] });
+
+export const hexText = coerceToNumberHex('0xff');
+
+export const hexConfig = coerceToNumberHex({ content: 'ff' });
+
+export const strictWithoutOptions = buildNumberHex('ff');

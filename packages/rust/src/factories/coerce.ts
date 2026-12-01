@@ -335,10 +335,6 @@ function _readOptions(
 		return { slots: rest, given: explicit };
 	const block = (rest as { readonly $options?: object }).$options;
 	_optionGuards[kind]?.(rest, block);
-	if (block !== undefined) {
-		const forward = _optionForwards[kind];
-		if (forward !== undefined && !(forward in rest)) return { slots: rest, given: explicit };
-	}
 	if (block === undefined && !('$type' in rest)) return { slots: rest, given: explicit };
 	return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };
 }
@@ -13150,4 +13146,3 @@ const _optionGuards: { readonly [kind: string]: ((rest: object, block: object | 
 					if (key !== 'hashes') throw new TypeError(`raw_string_literal_end: undeclared option '${key}'`);
 		}
 	});
-const _optionForwards: { readonly [kind: string]: string | undefined } = Object.assign(Object.create(null), {});

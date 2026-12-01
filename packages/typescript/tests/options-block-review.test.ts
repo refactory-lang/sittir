@@ -77,6 +77,12 @@ describe.each(['object', 'arena'] as const)('a $options block on a nested config
 		);
 	});
 
+	it('a wrapper without options refuses a $options block beside its own slot', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		expect(() => build['tryStatement']!({ body: { statements: [] }, finalizer: { body: { statements: [] }, $options: { terminator: ts.kinds.AutomaticSemicolon } } })).toThrow(/takes no options/);
+	});
+
 	it('a leaf that takes no options still refuses a $options block', async () => {
 		const ts = await engine;
 		const build = ts.build as unknown as Build;

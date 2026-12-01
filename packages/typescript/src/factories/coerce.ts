@@ -356,10 +356,6 @@ function _readOptions(
 		return { slots: rest, given: explicit };
 	const block = (rest as { readonly $options?: object }).$options;
 	_optionGuards[kind]?.(rest, block);
-	if (block !== undefined) {
-		const forward = _optionForwards[kind];
-		if (forward !== undefined && !(forward in rest)) return { slots: rest, given: explicit };
-	}
 	if (block === undefined && !('$type' in rest)) return { slots: rest, given: explicit };
 	return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };
 }
@@ -12817,7 +12813,17 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 	_formal_parameters_set_accessor_signature: (rest, options) =>
 		coerceToFormalParametersSetAccessorSignature(rest as never, options as never),
 	_formal_parameters_elements_set_accessor_signature: (rest, options) =>
-		coerceToFormalParametersElementsSetAccessorSignature(rest as never, options as never)
+		coerceToFormalParametersElementsSetAccessorSignature(rest as never, options as never),
+	finally_clause: (rest, options) => {
+		if (typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest) || 'body' in rest)
+			throw new TypeError(`finally_clause takes no options: ${Object.keys(options).join(', ')}`);
+		return coerceToFinallyClause({ ...rest, $options: options } as never);
+	},
+	ambient_declaration_global: (rest, options) => {
+		if (typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest) || 'body' in rest)
+			throw new TypeError(`ambient_declaration_global takes no options: ${Object.keys(options).join(', ')}`);
+		return coerceToAmbientDeclarationGlobal({ ...rest, $options: options } as never);
+	}
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
@@ -13415,7 +13421,3 @@ const _optionGuards: { readonly [kind: string]: ((rest: object, block: object | 
 						throw new TypeError(`_formal_parameters_elements_set_accessor_signature: undeclared option '${key}'`);
 		}
 	});
-const _optionForwards: { readonly [kind: string]: string | undefined } = Object.assign(Object.create(null), {
-	finally_clause: 'body',
-	ambient_declaration_global: 'body'
-});

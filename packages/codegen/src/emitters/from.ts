@@ -231,6 +231,18 @@ function emitFromMapDeclaration(
 				? `  ${key}: (rest, options) => ${fn}(options as never, ...((Object.keys(rest as object).length === 0 ? [] : [rest]) as never[])),`
 				: `  ${key}: (rest, options) => ${fn}(rest as never, options as never),`
 		),
+		...rows.flatMap(([key, fn]) => {
+			const kind = JSON.parse(key) as string;
+			const forwardKey = coercerOptionsForm(kind, nodeMap, kindEntries) === undefined ? optionForwardKeyOf(nodeMap.nodes.get(kind)!, nodeMap) : undefined;
+			return forwardKey === undefined
+				? []
+				: [
+						`  ${key}: (rest, options) => {`,
+						`    if (typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest) || ${JSON.stringify(forwardKey)} in rest) throw new TypeError(\`${kind} takes no options: \${Object.keys(options).join(', ')}\`);`,
+						`    return ${fn}({ ...rest, $options: options } as never);`,
+						'  },'
+					];
+		}),
 		...builtOptioned.map(([key, factory, valueKey]) =>
 			valueKey === 'config'
 				? `  ${key}: (rest, options) => ${factory}((typeof rest === 'object' && rest !== null ? rest : {}) as never, options as never),`
@@ -267,16 +279,6 @@ function emitFromMapDeclaration(
 			`    if (block !== undefined) for (const key of Object.keys(block)) if (${keys.map((key) => `key !== ${JSON.stringify(key)}`).join(' && ')}) throw new TypeError(\`${kind}: undeclared option '\${key}'\`);`,
 			'  },'
 		]),
-		'});'
-	);
-	const forwards = rows.flatMap(([key]) => {
-		const kind = JSON.parse(key) as string;
-		const forwardKey = coercerOptionsForm(kind, nodeMap, kindEntries) === undefined ? optionForwardKeyOf(nodeMap.nodes.get(kind)!, nodeMap) : undefined;
-		return forwardKey === undefined ? [] : [`  ${key}: ${JSON.stringify(forwardKey)},`];
-	});
-	lines.push(
-		'const _optionForwards: { readonly [kind: string]: string | undefined } = Object.assign(Object.create(null), {',
-		...forwards,
 		'});'
 	);
 	lines.push('');
@@ -1379,7 +1381,6 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  if (typeof rest !== "object" || rest === null || Array.isArray(rest) || isNodeValue(rest)) return { slots: rest, given: explicit };');
 	lines.push('  const block = (rest as { readonly $options?: object }).$options;');
 	lines.push('  _optionGuards[kind]?.(rest, block);');
-	lines.push('  if (block !== undefined) { const forward = _optionForwards[kind]; if (forward !== undefined && !(forward in rest)) return { slots: rest, given: explicit }; }');
 	lines.push('  if (block === undefined && !("$type" in rest)) return { slots: rest, given: explicit };');
 	lines.push('  return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };');
 	lines.push('}');
