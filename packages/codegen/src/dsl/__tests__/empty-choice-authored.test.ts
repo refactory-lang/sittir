@@ -100,6 +100,15 @@ describe('an empty choice is refused where the grammar writes it, whatever a lay
 			{},
 			[['source_arm', 'members.1/members.1']]
 		],
+		['as the whole body of a token', "source: ($) => token(choice())", {}, [['source', '']]],
+		['as the whole body of a named token', "source: ($) => seq('(', $.t, ')'), t: () => token(choice())", {}, [['t', '']]],
+		['under a named alias', "source: ($) => seq('(', alias(choice(), $.empty), ')')", {}, [['_empty', '']]],
+		[
+			'under a named alias written twice over one choice',
+			"source: ($) => { const none = choice(); return seq('(', alias(none, $.empty), ')', alias(none, $.empty)); }",
+			{},
+			[['_empty', '']]
+		],
 		['as the same choice written twice', "source: ($) => { const none = choice(); return seq('(', none, ')', none); }", {}, [['source', 'members.1'], ['source', 'members.3']]]
 	])('is refused once where the final rules hold it when a pass moves it, %s', async (_label, rules, layers, expected) => {
 		expect(await emptyChoices(rules, layers)).toEqual(expected);

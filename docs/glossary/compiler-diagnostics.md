@@ -934,7 +934,9 @@ Every empty choice in a set of rules as a `rule-positions.ts::RulePosition` whos
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::lostEmptyChoices`
 
-The empty choices among `positions` whose node no rule of `rules` still holds, as `EmptyChoice`s at the positions they were found at. A layer pass gives it the empty choices of its input and the rules enrich made of that input, less the enrich mints it blanks as unreachable (`layer.ts::completeLayer`). Enrich keeps the node of a choice it moves (a field wrap, a clause hoist), so a moved choice is not lost and the final collection reports it where the final rules hold it. One that a rewrite reads as blank (the shared-optional factoring, the token-form hoist) or that sits in a blanked mint is lost, and is reported at the path it was found at. Wire rebuilds every node, so the check stops at enrich's output.
+The empty choices among `positions` that `rules` no longer hold, as `EmptyChoice`s at the positions they were found at. A layer pass gives it the empty choices of its input and the rules enrich made of that input, less the enrich mints it blanks as unreachable (`layer.ts::completeLayer`).
+
+Two readings must agree. By count, `rules` hold fewer empty choices than `positions` name. By node, the positions whose node no rule of `rules` still holds are exactly that many. Enrich keeps the node of a choice it only moves (a field wrap, a clause hoist), and a moved choice is no loss: the final collection reports it where the final rules hold it. A rewrite that reads one as blank (the shared-optional factoring, the token-form hoist) or a blanked mint drops it, and both readings see the drop. A pass that rebuilds one as a new node (a token's leaf-enum distribution, a literal alias's storage) keeps the count, so when the readings disagree none is reported lost and the final collection alone reports them. Wire rebuilds every node, so the check stops at enrich's output.
 
 ### `packages/codegen/src/compiler/diagnostics/flagged-pattern.ts::flaggedPatternsOf`
 
