@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-01-one-view-per-kind-design.md` (approved by the maintainer 2026-12-01).
 
-**Status:** not started. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), one branch per task cut from master after the previous task merges. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. The record-dedup cleanup follows this plan, under its own spec.
+**Status:** Task 1 done, in review; Tasks 2, 3 and 4 not started. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), one branch per task cut from master after the previous task merges. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. The record-dedup cleanup follows this plan, under its own spec.
 
 ## Global Constraints
 

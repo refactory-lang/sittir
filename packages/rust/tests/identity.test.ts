@@ -372,6 +372,19 @@ describe.each([
 		expect(first.$equals(statement())).toBe(false);
 	});
 
+	it('one built leaf placed twice is one address in object storage and two in arena storage, where its site is its address', () => {
+		const leaf = rs.build.identifier('futures');
+		const first = asNode(rs.build.awaitExpression(leaf).expression());
+		const second = asNode(rs.build.awaitExpression(leaf).expression());
+		const placedAgain = asNode(rs.build.awaitExpression(first as never).expression());
+		expect(first.$equals(leaf)).toBe(true);
+		expect(leaf.$equals(first)).toBe(true);
+		expect(first.$equals(second)).toBe(storage === 'object');
+		expect(placedAgain.$equals(first)).toBe(storage === 'object');
+		expect(placedAgain.$equals(leaf)).toBe(storage === 'object');
+		expect(asNode(rs.build.identifier('futures')).$equals(leaf)).toBe(false);
+	});
+
 	it('an alias envelope and its own content are not $equals', () => {
 		const root = rs.parse('fn f() { a.b; }\n', { depth: 1 });
 		const access = [...root.$query().$descendants.ofType(rs.kinds.FieldExpression)][0];
