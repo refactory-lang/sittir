@@ -8895,7 +8895,7 @@ The `wire/wire.ts::EnrichedUpstream` a layer hands wire: the snapshot's rule bod
 
 ### `packages/codegen/src/dsl/layer.ts::LayerCtx::emptyChoices`
 
-The empty choices in the rules the layer was given, with their nodes (`compiler/diagnostics/empty-choice.ts::emptyChoicePositionsOf`), read before its intake enrich: the upstream as written, with the tokens the first layer redefines, or the layer below's output. `completeLayer` keeps the ones enrich lost (`lostEmptyChoices`) on the layer's record (`LayerRecord::emptyChoices`).
+The empty choices in the rules the layer was given, with their nodes (`compiler/diagnostics/empty-choice.ts::emptyChoicePositionsOf`), read before its intake enrich: the upstream as written, with the tokens the first layer redefines, or the layer below's output. `completeLayer` keeps the ones the pass lost (`lostEmptyChoices`) on the layer's record (`LayerRecord::emptyChoices`).
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 

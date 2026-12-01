@@ -12,15 +12,19 @@ export function emptyChoicesOf(rules: Readonly<Record<string, unknown>>, lost: r
 	return sites.filter(({ ownerKind, path }, i) => sites.findIndex((site) => site.ownerKind === ownerKind && site.path === path) === i);
 }
 
-export function lostEmptyChoices(positions: readonly RulePosition<RuleNode>[], rules: Readonly<Record<string, unknown>>): EmptyChoice[] {
+export function lostEmptyChoices(
+	positions: readonly RulePosition<RuleNode>[],
+	rules: Readonly<Record<string, unknown>>,
+	output: Readonly<Record<string, unknown>>
+): EmptyChoice[] {
 	if (positions.length === 0) return [];
-	const held = emptyChoicePositionsOf(rules);
-	if (held.length >= positions.length) return [];
+	const deficit = positions.length - emptyChoicePositionsOf(output).length;
+	if (deficit <= 0) return [];
 	const given = occurrences(positions);
-	const kept = occurrences(held);
+	const kept = occurrences(emptyChoicePositionsOf(rules));
 	if ([...kept].some(([node, count]) => count < (given.get(node) ?? 0))) return [];
 	const lost = positions.filter((position) => !kept.has(position.found));
-	return lost.length === positions.length - held.length ? lost.map(({ ownerKind, path }) => ({ ownerKind, path })) : [];
+	return lost.length === deficit ? lost.map(({ ownerKind, path }) => ({ ownerKind, path })) : [];
 }
 
 function occurrences(positions: readonly RulePosition<RuleNode>[]): Map<RuleNode, number> {

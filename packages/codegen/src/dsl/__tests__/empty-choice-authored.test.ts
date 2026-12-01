@@ -120,6 +120,18 @@ describe('an empty choice is refused where the grammar writes it, whatever a lay
 		expect(await emptyChoices(rules, layers)).toEqual(expected);
 	});
 
+	it('is refused once where a copy of a mint the layer blanks holds it', async () => {
+		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+		const base = resolve(dir, 'base.js');
+		writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { source: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/ } });\n`, 'utf8');
+		try {
+			const raw = await evaluateSittirGrammar(base, 'probe', "rules: { source: reauthored('alias-shape', ($) => copy.base('source_arm')) }");
+			expect((raw.emptyChoices ?? []).map(({ ownerKind, path }) => [ownerKind, path])).toEqual([['_source_arm_source', 'members.1/members.1']]);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
 	it('is refused once, under the name a later layer renames its rule to', async () => {
 		expect(await emptyChoicesUnder("source: ($) => repeat($.item), item: () => repeat1(choice())", "{ item: { '.': rename('entry') } }")).toEqual([['entry', 'content/content']]);
 	});

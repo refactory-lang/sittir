@@ -620,7 +620,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		resolutions: ctx.resolutions,
 		deadMints,
 		textTokens: [...getEnrichTextTokens(ctx.base).keys()].filter((name) => !deadMints.has(name)).map((name) => renames.get(name) ?? name),
-		emptyChoices: [...(ctx.inherited?.emptyChoices ?? []), ...lostEmptyChoices(ctx.emptyChoices, liveRules(baseRules, dead))].map((site) => ({
+		emptyChoices: [...(ctx.inherited?.emptyChoices ?? []), ...lostEmptyChoices(ctx.emptyChoices, liveRules(baseRules, dead), rules)].map((site) => ({
 			...site,
 			ownerKind: renames.get(site.ownerKind) ?? site.ownerKind
 		})),
