@@ -12,6 +12,7 @@ const record = (depth: number): LayerRecord => ({
 	resolutions: EMPTY_CONFLICT_RESOLUTIONS,
 	deadMints: new Set([SENTINEL]),
 	textTokens: [SENTINEL],
+	emptyChoices: [{ ownerKind: SENTINEL, path: '' }],
 	liftNames: new Map(),
 	effects: [{ kind: 'alias', from: SENTINEL, to: `${SENTINEL}_to` }],
 	records: { options: { [SENTINEL]: {} } },

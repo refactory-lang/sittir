@@ -1,3 +1,5 @@
+import { emptyChoicesOf } from '../compiler/diagnostics/empty-choice.ts';
+import type { EmptyChoice } from '../compiler/types.ts';
 import { enrichShapeDiagnostics, enrichShapesOf } from './enrich-shapes.ts';
 import type { GrammarJson, SymbolRule } from '../grammar-shapes/grammar-json.ts';
 import type { GrammarDiagnostic } from '../types/diagnostics.ts';
@@ -167,6 +169,7 @@ export interface LayerCtx extends VerbCtx {
 	readonly symbols: Record<string, unknown>;
 	readonly stageBases: StageBases | undefined;
 	readonly enrichedUpstream: GrammarResult;
+	readonly emptyChoices: readonly EmptyChoice[];
 }
 
 interface LayerHandle {
@@ -495,7 +498,8 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 		protectedNames: protectedWireRuleNames(wire),
 		symbols,
 		stageBases: inherited?.stageBases ?? (departsFromBase(wire, config) ? { name, raw: source, enriched: enrichedUpstream, inherited } : undefined),
-		enrichedUpstream
+		enrichedUpstream,
+		emptyChoices: emptyChoicesOf(baseRulesOf(withRefinedTokens(source, refined)) ?? {}, inherited?.emptyChoices)
 	};
 	enlistWholeCopies(ctx.lists, wire.copies.values());
 	applyNarrows(layer.narrows, ctx);
@@ -616,6 +620,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		resolutions: ctx.resolutions,
 		deadMints,
 		textTokens: [...getEnrichTextTokens(ctx.base).keys()].filter((name) => !deadMints.has(name)).map((name) => renames.get(name) ?? name),
+		emptyChoices: ctx.emptyChoices.map((site) => ({ ...site, ownerKind: renames.get(site.ownerKind) ?? site.ownerKind })),
 		liftNames,
 		effects,
 		records: mergedRecords(ctx.inherited === undefined ? undefined : rewriteInherited(ctx.inherited.records, { effects: ctx.effects, rules }), own),

@@ -922,7 +922,9 @@ What `tokenTies` found: whether any pattern token sits under two or more `token.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoicesOf`
 
-Every empty choice (`dsl/rule-patterns.ts::isEmptyChoice`) in a set of rules, as `EmptyChoice`s in rule order and walk order (`rule-positions.ts::rulePositionsOf`). `canonicalGrammar` runs it on the rules it is handed, before its fold. There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
+Every empty choice (`dsl/rule-patterns.ts::isEmptyChoice`) in a set of rules, as `EmptyChoice`s in rule order and walk order (`rule-positions.ts::rulePositionsOf`), after the `authored` ones it is given, with each owner and path listed once. `canonicalGrammar` runs it on the rules it is handed, before its fold, given the empty choices the layer passes found where the grammar wrote them (`LayerRecord::emptyChoices`). There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
+
+A layer pass runs it on its input before enrich, since a layer rewrite that reads an empty choice as blank (the shared-optional factoring, the token-form hoist, a sibling hoist that takes it as the absent arm) or blanks an unreachable rule's lift would leave nothing for the final collection to find. Such a site is reported at the path the grammar wrote it at; one that survives every pass is reported once.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoiceRecords`
 

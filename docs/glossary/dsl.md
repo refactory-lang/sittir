@@ -8893,6 +8893,10 @@ The layer's enriched upstream (`enrichedUpstreamOf`), which the layer's record c
 
 The `wire/wire.ts::EnrichedUpstream` a layer hands wire: the snapshot's rule bodies and enrich mints as the snapshot has them, and each upstream rule's name now. The names replay every rename the inherited layers made, in order, over the upstream rules: a rename first evicts the rule that bears its target name (a rename onto a name the live grammar holds is refused, so that rule is one the grammar dropped, most often a mint a redefinition removed), then gives its target name to the rule that bears its source name. An evicted rule stays evicted, so a later rename of the same name moves only the rule that took it. A first layer inherits no renames, so every rule keeps its name. The snapshot the record and `stages.enriched` keep is not rewritten.
 
+### `packages/codegen/src/dsl/layer.ts::LayerCtx::emptyChoices`
+
+The empty choices in the rules the layer was given, read before its intake enrich (`compiler/diagnostics/empty-choice.ts::emptyChoicesOf`): the upstream as written, with the tokens the first layer redefines, or the layer below's output. The inherited record's empty choices come first. The layer's record carries them on (`LayerRecord::emptyChoices`).
+
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 
 The grammar after the fixpoint, checked against enrich.
@@ -8992,6 +8996,10 @@ The synthesized rule names.
 ### `packages/codegen/src/dsl/layer-record.ts::LayerRecord::enrichedUpstream`
 
 The enriched upstream the first layer took (`layer.ts::enrichedUpstreamOf`), carried unchanged by every layer above it. Unlike `stageBases`, which a layer records only when it reauthors a rule or gives edits, it is always present, so a later layer's `copy.base` reads upstream's body whatever the first layer declared. When `stageBases` is recorded, its enriched stage is this same snapshot.
+
+### `packages/codegen/src/dsl/layer-record.ts::LayerRecord::emptyChoices`
+
+The empty choices found in this layer's input and every inherited layer's input before enrich (`layer.ts::LayerCtx::emptyChoices`), each owner under the name this layer's renames give it. `evaluate.ts::evaluatedGrammarOf` stamps them as the evaluated grammar's `emptyChoices`, which `canonicalGrammar` merges with the empty choices of the final rules.
 
 ### `packages/codegen/src/dsl/enrich-shapes.ts::ENRICH_SHAPES_KEY`
 
