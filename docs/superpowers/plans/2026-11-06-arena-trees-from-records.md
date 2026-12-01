@@ -754,6 +754,16 @@ Run on Task 6's branch before its PR is opened. Tasks 2–5 carry the standard C
   Anything over the bar is reported before the PR, with its cause.
 - [x] **Step 2: Open Task 6's PR to master.** The body carries the table and checks the spec's memory claim against it. Merge waits for the user's word. Opened as #1227.
 
+**A tree parsed and held unread is a planned trade-off** (the maintainer, 2026-12-01: "Planned trade-off"). Hydrating at parse writes every node's record, while object storage keeps tree-sitter's tree until something reads it. Measured on master's paths at `b12c587b8`, one file per grammar, 50 trees, unread, native memory per tree:
+
+| grammar, file | arena: records + source + counts | object: tree-sitter's tree | arena ÷ object |
+| --- | --- | --- | --- |
+| rust, `engine.rs` (24,766 B) | 207,758 + 24,780 + 34,225 = 267,409 | 32,598 | 8.2 |
+| python, `_pylong.py` (28,356 B) | 184,334 + 28,368 + 30,351 = 243,531 | 33,804 | 7.2 |
+| typescript, `query.ts` (27,652 B) | 389,730 + 27,664 + 64,138 = 482,396 | 35,079 | 13.8 |
+
+A record takes 58–67 B per node against tree-sitter's 5–12 B. The chunks are 99.7% full, and small sources share one chunk, so none of it is rounding. Once a tree is read, arena keeps far less than object storage, which then holds every node as JavaScript objects. A paired-run row for a tree parsed and held unread watches the ratio; it is reported, not gated.
+
 ### Task 7b: How a caller bounds what it keeps, specified before more is built on it
 
 **Status:** added 2026-11-21, after #1227 lands and before Task 9. Step 1's spec is written by brainstorm and goes to the maintainer as options with examples before any code. On 2026-12-01 the maintainer first put it in one PR with the wrapper work ("Both, this PR"), then took it back out once a parsed node became the same view as a built one (`specs/2026-12-01-one-view-per-kind-design.md`): "The scope problem isn't an issue for built nodes so after the fix, it shouldn't be a problem for parsed". Answers already given, 2026-12-01:
