@@ -1920,11 +1920,12 @@ const _K37: readonly string[] = [
 ];
 const _K38: readonly string[] = ['trailingComma'];
 const _K39: readonly string[] = ['interpolation', 'string_content'];
-const _K40: readonly string[] = ['escape_interpolation', 'not_escape_sequence', 'string_fragment'];
-const _K41: readonly string[] = ['format_specifier_text'];
-const _K42: readonly string[] = ['format_expression'];
-const _K43: readonly string[] = ['pass_statement', 'break_statement', 'continue_statement'];
-const _K44: readonly string[] = [
+const _K40: readonly string[] = ['quote'];
+const _K41: readonly string[] = ['escape_interpolation', 'not_escape_sequence', 'string_fragment'];
+const _K42: readonly string[] = ['format_specifier_text'];
+const _K43: readonly string[] = ['format_expression'];
+const _K44: readonly string[] = ['pass_statement', 'break_statement', 'continue_statement'];
+const _K45: readonly string[] = [
 	'future_import_statement',
 	'import_statement',
 	'import_from_statement',
@@ -1939,7 +1940,7 @@ const _K44: readonly string[] = [
 	'exec_statement',
 	'type_alias_statement'
 ];
-const _K45: readonly string[] = [
+const _K46: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -1982,8 +1983,8 @@ const _K45: readonly string[] = [
 	'parenthesized_list_splat',
 	'keyword_argument'
 ];
-const _K46: readonly string[] = ['key_value_pattern', 'splat_pattern_list', 'splat_pattern_dictionary'];
-const _K47: readonly string[] = [
+const _K47: readonly string[] = ['key_value_pattern', 'splat_pattern_list', 'splat_pattern_dictionary'];
+const _K48: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -2023,13 +2024,13 @@ const _K47: readonly string[] = [
 	'as_pattern',
 	'slice'
 ];
-const _K48: readonly string[] = ['pair', 'dictionary_splat'];
-const _K49: readonly string[] = ['for_in_clause', 'if_clause'];
-const _K50: readonly string[] = ['radixPrefix', 'marker'];
-const _K51: readonly string[] = ['radixPrefix'];
-const _K52: readonly string[] = ['marker'];
-const _K53: readonly string[] = ['except_clause_exception_as', 'except_clause_exception_list'];
-const _K54: readonly string[] = [
+const _K49: readonly string[] = ['pair', 'dictionary_splat'];
+const _K50: readonly string[] = ['for_in_clause', 'if_clause'];
+const _K51: readonly string[] = ['radixPrefix', 'marker'];
+const _K52: readonly string[] = ['radixPrefix'];
+const _K53: readonly string[] = ['marker'];
+const _K54: readonly string[] = ['except_clause_exception_as', 'except_clause_exception_list'];
+const _K55: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -2074,7 +2075,7 @@ const _K54: readonly string[] = [
 	'assignment_type',
 	'assignment_typed'
 ];
-const _K55: readonly string[] = [
+const _K56: readonly string[] = [
 	'_simple_statements',
 	'if_statement',
 	'for_statement',
@@ -2087,7 +2088,7 @@ const _K55: readonly string[] = [
 	'decorated_definition_class_declaration',
 	'match_statement'
 ];
-const _K56: readonly string[] = ['class_definition', 'method_declaration', 'constructor_declaration'];
+const _K57: readonly string[] = ['class_definition', 'method_declaration', 'constructor_declaration'];
 
 export const coerceToModule: EmptyForm<
 	T.EmptyModule,
@@ -5369,10 +5370,13 @@ export function coerceToForInClause(
 ): ReturnType<typeof F.buildForInClause> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['trailingComma'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['trailingComma'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('for_in_clause: trailingComma given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['trailingComma'] !== undefined)
-				throw new TypeError('for_in_clause: trailingComma given twice, in the options and in the config');
-			options = { ...(options as object | undefined), trailingComma: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['trailingComma'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.ForInClause.LooseConfig>(input))
@@ -5499,6 +5503,17 @@ export function coerceToString<const I extends T.String.Loose>(
 	...input: [input?: I, options?: T.String.Options] & RefuseUndeclared<I, T.String.Loose>
 ): ReturnType<typeof F.buildString>;
 export function coerceToString(input?: T.String.Loose, options?: T.String.Options): ReturnType<typeof F.buildString> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['quote'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['quote'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('string: quote given twice, in the options and in the config');
+		if (_own0 !== undefined) {
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['quote'] = _own0 ?? _held0;
+			options = _merged as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.String.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildString>;
 	currentHandle()?.admit?.(TSKindId.String, [input]);
@@ -5531,7 +5546,7 @@ export const coerceToStringContent: Seat<T.StringContent.LooseArgs, ReturnType<t
 			_resolveKindEnumItems(_elems, [TSKindId.NotEscapeSequence], (_v) =>
 				_resolveMany<T.EscapeInterpolation | T.EscapeSequence | TSKindId.NotEscapeSequence | T.StringFragment>(
 					_v,
-					_K40,
+					_K41,
 					_super_escape_sequence
 				)
 			),
@@ -5602,7 +5617,7 @@ export const coerceToFormatSpecifier: Seat<T.FormatSpecifier.LooseArgs, ReturnTy
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildFormatSpecifier(
-		...(_resolveMany<T.FormatSpecifierText | T.FormatExpression>(_elems, _K41, _K42) as unknown as Parameters<
+		...(_resolveMany<T.FormatSpecifierText | T.FormatExpression>(_elems, _K42, _K43) as unknown as Parameters<
 			typeof F.buildFormatSpecifier
 		>)
 	);
@@ -5719,7 +5734,7 @@ export const coerceToSimpleStatementsElements: Seat<
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.SimpleStatement>(_v, _K43, _K44)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.SimpleStatement>(_v, _K44, _K45)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -5889,7 +5904,7 @@ export const coerceToArgumentListElements: Seat<
 						_resolveMany<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>(
 							_v,
 							_K7,
-							_K45
+							_K46
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
@@ -5990,7 +6005,7 @@ export const coerceToDictPatternElements: Seat<
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildDictPatternElements>;
 	return (F.buildDictPatternElements as (...args: unknown[]) => ReturnType<typeof F.buildDictPatternElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.KeyValuePattern | T.SplatPattern>(els, _K0, _K46), [
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.KeyValuePattern | T.SplatPattern>(els, _K0, _K47), [
 			'key_value_pattern',
 			'splat_pattern_list',
 			'splat_pattern_dictionary'
@@ -6019,7 +6034,7 @@ export const coerceToSubscripts: Seat<T.Subscripts.LooseArgs, ReturnType<typeof 
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.Slice>(_v, _K7, _K47)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.Slice>(_v, _K7, _K48)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -6090,7 +6105,7 @@ export const coerceToDictionaryElements: Seat<
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildDictionaryElements>;
 	return (F.buildDictionaryElements as (...args: unknown[]) => ReturnType<typeof F.buildDictionaryElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Pair | T.DictionarySplat>(els, _K0, _K48), [
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Pair | T.DictionarySplat>(els, _K0, _K49), [
 			'pair',
 			'dictionary_splat'
 		]) as unknown as NonEmptyArray<Admit<T.Pair | T.DictionarySplat>>)
@@ -6650,7 +6665,7 @@ export const coerceToComprehensionClauses: Seat<
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildComprehensionClauses(
-		...(_resolveMany<T.ForInClause | T.IfClause>(_elems, _K0, _K49) as unknown as Parameters<
+		...(_resolveMany<T.ForInClause | T.IfClause>(_elems, _K0, _K50) as unknown as Parameters<
 			typeof F.buildComprehensionClauses
 		>)
 	);
@@ -6724,18 +6739,20 @@ export function coerceToIntegerHexLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, _K50)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, _K51)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
-		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
-				throw new TypeError('integer_hex_long: radixPrefix given twice, in the options and in the config');
-			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
-		}
+		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('integer_hex_long: radixPrefix given twice, in the options and in the config');
 		const _own1 = (input as Record<string, unknown>)['marker'];
-		if (_own1 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('integer_hex_long: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own1 } as typeof options;
+		const _held1 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own1 !== undefined && _held1 !== undefined)
+			throw new TypeError('integer_hex_long: marker given twice, in the options and in the config');
+		if (_own0 !== undefined || _own1 !== undefined) {
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['radixPrefix'] = _own0 ?? _held0;
+			if ((_own1 ?? _held1) !== undefined) _merged['marker'] = _own1 ?? _held1;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -6750,14 +6767,14 @@ export function coerceToIntegerHexLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, _K50))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, _K51))
 		currentHandle()?.admit?.(TSKindId.IntegerHexLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerHexLong,
-		_K50
+		_K51
 	);
 	return F.buildIntegerHexLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -6827,12 +6844,15 @@ export function coerceToIntegerHexPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, _K51)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, _K52)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('integer_hex_plain: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
-				throw new TypeError('integer_hex_plain: radixPrefix given twice, in the options and in the config');
-			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['radixPrefix'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -6842,14 +6862,14 @@ export function coerceToIntegerHexPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, _K51))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, _K52))
 		currentHandle()?.admit?.(TSKindId.IntegerHexPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerHexPlain,
-		_K51
+		_K52
 	);
 	return F.buildIntegerHexPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -6929,18 +6949,20 @@ export function coerceToIntegerOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, _K50)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, _K51)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
-		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
-				throw new TypeError('integer_octal_long: radixPrefix given twice, in the options and in the config');
-			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
-		}
+		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('integer_octal_long: radixPrefix given twice, in the options and in the config');
 		const _own1 = (input as Record<string, unknown>)['marker'];
-		if (_own1 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('integer_octal_long: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own1 } as typeof options;
+		const _held1 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own1 !== undefined && _held1 !== undefined)
+			throw new TypeError('integer_octal_long: marker given twice, in the options and in the config');
+		if (_own0 !== undefined || _own1 !== undefined) {
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['radixPrefix'] = _own0 ?? _held0;
+			if ((_own1 ?? _held1) !== undefined) _merged['marker'] = _own1 ?? _held1;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -6955,14 +6977,14 @@ export function coerceToIntegerOctalLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, _K50))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, _K51))
 		currentHandle()?.admit?.(TSKindId.IntegerOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerOctalLong,
-		_K50
+		_K51
 	);
 	return F.buildIntegerOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7032,12 +7054,15 @@ export function coerceToIntegerOctalPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, _K51)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, _K52)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('integer_octal_plain: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
-				throw new TypeError('integer_octal_plain: radixPrefix given twice, in the options and in the config');
-			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['radixPrefix'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -7047,14 +7072,14 @@ export function coerceToIntegerOctalPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, _K51))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, _K52))
 		currentHandle()?.admit?.(TSKindId.IntegerOctalPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerOctalPlain,
-		_K51
+		_K52
 	);
 	return F.buildIntegerOctalPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7134,18 +7159,20 @@ export function coerceToIntegerBinaryLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, _K50)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, _K51)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
-		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
-				throw new TypeError('integer_binary_long: radixPrefix given twice, in the options and in the config');
-			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
-		}
+		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('integer_binary_long: radixPrefix given twice, in the options and in the config');
 		const _own1 = (input as Record<string, unknown>)['marker'];
-		if (_own1 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('integer_binary_long: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own1 } as typeof options;
+		const _held1 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own1 !== undefined && _held1 !== undefined)
+			throw new TypeError('integer_binary_long: marker given twice, in the options and in the config');
+		if (_own0 !== undefined || _own1 !== undefined) {
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['radixPrefix'] = _own0 ?? _held0;
+			if ((_own1 ?? _held1) !== undefined) _merged['marker'] = _own1 ?? _held1;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -7160,14 +7187,14 @@ export function coerceToIntegerBinaryLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, _K50))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, _K51))
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerBinaryLong,
-		_K50
+		_K51
 	);
 	return F.buildIntegerBinaryLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7237,12 +7264,15 @@ export function coerceToIntegerBinaryPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, _K51)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, _K52)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('integer_binary_plain: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
-				throw new TypeError('integer_binary_plain: radixPrefix given twice, in the options and in the config');
-			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['radixPrefix'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -7252,14 +7282,14 @@ export function coerceToIntegerBinaryPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, _K51))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, _K52))
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerBinaryPlain,
-		_K51
+		_K52
 	);
 	return F.buildIntegerBinaryPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7323,12 +7353,15 @@ export function coerceToIntegerLegacyOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, _K52)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, _K53)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('integer_legacy_octal_long: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('integer_legacy_octal_long: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['marker'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -7338,14 +7371,14 @@ export function coerceToIntegerLegacyOctalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, _K52))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, _K53))
 		currentHandle()?.admit?.(TSKindId.IntegerLegacyOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerLegacyOctalLong,
-		_K52
+		_K53
 	);
 	return F.buildIntegerLegacyOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7440,12 +7473,15 @@ export function coerceToIntegerDecimalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, _K52)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, _K53)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('integer_decimal_long: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('integer_decimal_long: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['marker'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -7455,14 +7491,14 @@ export function coerceToIntegerDecimalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, [''] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, _K52))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, _K53))
 		currentHandle()?.admit?.(TSKindId.IntegerDecimalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerDecimalLong,
-		_K52
+		_K53
 	);
 	return F.buildIntegerDecimalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7537,10 +7573,13 @@ export function coerceToFloatPoint(
 ): ReturnType<typeof F.buildFloatPoint> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('float_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('float_point: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['marker'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.FloatPoint.LooseConfig | string | number>(input))
@@ -7611,10 +7650,13 @@ export function coerceToFloatLeadingPoint(
 ): ReturnType<typeof F.buildFloatLeadingPoint> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('float_leading_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('float_leading_point: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['marker'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.FloatLeadingPoint.LooseConfig | string | number>(input))
@@ -7675,10 +7717,13 @@ export function coerceToFloatScientific(
 ): ReturnType<typeof F.buildFloatScientific> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('float_scientific: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('float_scientific: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['marker'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.FloatScientific.LooseConfig | string | number>(input))
@@ -7966,7 +8011,7 @@ export const coerceToExceptClauseExceptionList: Seat<
 export function resolveExceptClauseException_content(
 	value: T.ExceptClauseException.LooseConfig['content']
 ): Admit<T.ExceptClauseException['_content']> {
-	return _resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(value, _K0, _K53);
+	return _resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(value, _K0, _K54);
 }
 
 export const coerceToExceptClauseException: ConfigSeat<
@@ -7981,7 +8026,7 @@ export const coerceToExceptClauseException: ConfigSeat<
 		_resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(
 			configFieldOr(input, 'content', () => input, TSKindId.ExceptClauseException),
 			_K0,
-			_K53
+			_K54
 		)
 	);
 };
@@ -8110,7 +8155,7 @@ export function resolveAssignmentEq_name(value: T.AssignmentEq.LooseConfig['name
 export function resolveAssignmentEq_value(value: T.AssignmentEq.LooseConfig['value']): Admit<T.AssignmentEq['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(value, _K7, _K54)
+			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(value, _K7, _K55)
 		),
 		[]
 	);
@@ -8697,7 +8742,7 @@ export const coerceToBlockClassDeclaration: Seat<
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildBlockClassDeclaration(
-		...(_resolveMany<T.StatementClassDefinition>(_elems, _K0, _K55) as unknown as Parameters<
+		...(_resolveMany<T.StatementClassDefinition>(_elems, _K0, _K56) as unknown as Parameters<
 			typeof F.buildBlockClassDeclaration
 		>)
 	);
@@ -8751,7 +8796,7 @@ export function resolveDecoratedDefinitionClassDeclaration_decorators(
 export function resolveDecoratedDefinitionClassDeclaration_definition(
 	value: T.DecoratedDefinitionClassDeclaration.LooseConfig['definition']
 ): Admit<T.DecoratedDefinitionClassDeclaration['_definition']> {
-	return _resolveOne<T.ClassDefinition | T.MethodDeclaration | T.ConstructorDeclaration>(value, _K0, _K56);
+	return _resolveOne<T.ClassDefinition | T.MethodDeclaration | T.ConstructorDeclaration>(value, _K0, _K57);
 }
 
 export const coerceToDecoratedDefinitionClassDeclaration: ConfigSeat<
@@ -9375,10 +9420,13 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 		let _options: object | undefined = options;
 		if (_isConfigBag(rest)) {
 			const _own0 = (rest as Record<string, unknown>)['quote'];
+			const _held0 = (_options as Record<string, unknown> | undefined)?.['quote'];
+			if (_own0 !== undefined && _held0 !== undefined)
+				throw new TypeError('string_start: quote given twice, in the options and in the config');
 			if (_own0 !== undefined) {
-				if ((_options as Record<string, unknown> | undefined)?.['quote'] !== undefined)
-					throw new TypeError('string_start: quote given twice, in the options and in the config');
-				_options = { ...(_options as object | undefined), quote: _own0 } as typeof _options;
+				const _merged: Record<string, unknown> = {};
+				if ((_own0 ?? _held0) !== undefined) _merged['quote'] = _own0 ?? _held0;
+				_options = _merged as typeof _options;
 			}
 		}
 		return F.buildStringStart(
@@ -9390,16 +9438,18 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 		let _options: object | undefined = options;
 		if (_isConfigBag(rest)) {
 			const _own0 = (rest as Record<string, unknown>)['content'];
-			if (_own0 !== undefined) {
-				if ((_options as Record<string, unknown> | undefined)?.['content'] !== undefined)
-					throw new TypeError('string_end: content given twice, in the options and in the config');
-				_options = { ...(_options as object | undefined), content: _own0 } as typeof _options;
-			}
+			const _held0 = (_options as Record<string, unknown> | undefined)?.['content'];
+			if (_own0 !== undefined && _held0 !== undefined)
+				throw new TypeError('string_end: content given twice, in the options and in the config');
 			const _own1 = (rest as Record<string, unknown>)['quote'];
-			if (_own1 !== undefined) {
-				if ((_options as Record<string, unknown> | undefined)?.['quote'] !== undefined)
-					throw new TypeError('string_end: quote given twice, in the options and in the config');
-				_options = { ...(_options as object | undefined), quote: _own1 } as typeof _options;
+			const _held1 = (_options as Record<string, unknown> | undefined)?.['quote'];
+			if (_own1 !== undefined && _held1 !== undefined)
+				throw new TypeError('string_end: quote given twice, in the options and in the config');
+			if (_own0 !== undefined || _own1 !== undefined) {
+				const _merged: Record<string, unknown> = {};
+				if ((_own0 ?? _held0) !== undefined) _merged['content'] = _own0 ?? _held0;
+				if ((_own1 ?? _held1) !== undefined) _merged['quote'] = _own1 ?? _held1;
+				_options = _merged as typeof _options;
 			}
 		}
 		return F.buildStringEnd((typeof rest === 'object' && rest !== null ? rest : {}) as never, _options as never);
@@ -9512,7 +9562,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		if_clause: ['condition'],
 		conditional_expression: ['consequence', 'condition', 'alternative'],
 		concatenated_string: ['strings'],
-		string: ['stringStart', 'contents', 'stringEnd'],
+		string: ['stringStart', 'contents', 'stringEnd', 'quote'],
 		string_content: ['elements'],
 		interpolation: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
 		format_specifier: ['elements'],

@@ -36,6 +36,17 @@ describe.each(['object', 'arena'] as const)('a kind takes its options in its own
 		expect(build['arguments']!([new Hex()]).$render()).toBe('(0Xff)');
 	});
 
+	it('reads the options of a keyed config that follows a leading options object', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		const options = { terminator: ts.kinds.AutomaticSemicolon };
+		const statement = build['debuggerStatement']!({});
+		const expected = build['statementBlock']!(options, { statements: [statement] }).$render();
+		expect(build['statementBlock']!({}, { statements: [statement], ...options }).$render()).toBe(expected);
+		expect(build['statementBlock']!({ statements: [statement], ...options }).$render()).toBe(expected);
+		expect(() => build['statementBlock']!(options, { statements: [statement], ...options })).toThrow(/given twice/);
+	});
+
 	it('refuses an option given in the config and in the options parameter', async () => {
 		const ts = await engine;
 		const build = ts.build as unknown as Build;

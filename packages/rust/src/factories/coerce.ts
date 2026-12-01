@@ -6750,10 +6750,13 @@ export function coerceToLastMatchArm(
 ): ReturnType<typeof F.buildLastMatchArm> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['trailingComma'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['trailingComma'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('last_match_arm: trailingComma given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['trailingComma'] !== undefined)
-				throw new TypeError('last_match_arm: trailingComma given twice, in the options and in the config');
-			options = { ...(options as object | undefined), trailingComma: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['trailingComma'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.LastMatchArm.LooseConfig>(input))
@@ -12807,10 +12810,13 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 		let _options: object | undefined = options;
 		if (_isConfigBag(rest)) {
 			const _own0 = (rest as Record<string, unknown>)['hashes'];
+			const _held0 = (_options as Record<string, unknown> | undefined)?.['hashes'];
+			if (_own0 !== undefined && _held0 !== undefined)
+				throw new TypeError('raw_string_literal_start: hashes given twice, in the options and in the config');
 			if (_own0 !== undefined) {
-				if ((_options as Record<string, unknown> | undefined)?.['hashes'] !== undefined)
-					throw new TypeError('raw_string_literal_start: hashes given twice, in the options and in the config');
-				_options = { ...(_options as object | undefined), hashes: _own0 } as typeof _options;
+				const _merged: Record<string, unknown> = {};
+				if ((_own0 ?? _held0) !== undefined) _merged['hashes'] = _own0 ?? _held0;
+				_options = _merged as typeof _options;
 			}
 		}
 		return F.buildRawStringLiteralStart(
@@ -12822,10 +12828,13 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 		let _options: object | undefined = options;
 		if (_isConfigBag(rest)) {
 			const _own0 = (rest as Record<string, unknown>)['hashes'];
+			const _held0 = (_options as Record<string, unknown> | undefined)?.['hashes'];
+			if (_own0 !== undefined && _held0 !== undefined)
+				throw new TypeError('raw_string_literal_end: hashes given twice, in the options and in the config');
 			if (_own0 !== undefined) {
-				if ((_options as Record<string, unknown> | undefined)?.['hashes'] !== undefined)
-					throw new TypeError('raw_string_literal_end: hashes given twice, in the options and in the config');
-				_options = { ...(_options as object | undefined), hashes: _own0 } as typeof _options;
+				const _merged: Record<string, unknown> = {};
+				if ((_own0 ?? _held0) !== undefined) _merged['hashes'] = _own0 ?? _held0;
+				_options = _merged as typeof _options;
 			}
 		}
 		return F.buildRawStringLiteralEnd(

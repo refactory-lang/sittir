@@ -2521,10 +2521,13 @@ export function coerceToImportStatement(
 ): ReturnType<typeof F.buildImportStatement> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('import_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('import_statement: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.ImportStatement.LooseConfig>(input))
@@ -2669,10 +2672,13 @@ export function coerceToExpressionStatement(
 ): ReturnType<typeof F.buildExpressionStatement> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'expression', TSKindId.ExpressionStatement, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('expression_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('expression_statement: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement) && options !== undefined)
@@ -2710,25 +2716,25 @@ export const coerceToVariableDeclaration: Seat<
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['terminator'].includes(k));
+	const _tail = (_optsFirst ? input.slice(1) : input) as readonly unknown[];
 	const _keyed =
-		!_optsFirst &&
-		input.length === 1 &&
-		typeof input[0] === 'object' &&
-		input[0] !== null &&
-		!Array.isArray(input[0]) &&
-		!isNodeValue(input[0]) &&
-		'declarators' in (input[0] as object)
-			? input[0]
+		_tail.length === 1 &&
+		typeof _tail[0] === 'object' &&
+		_tail[0] !== null &&
+		!Array.isArray(_tail[0]) &&
+		!isNodeValue(_tail[0]) &&
+		'declarators' in (_tail[0] as object)
+			? _tail[0]
 			: undefined;
-	let _options = (_optsFirst ? input[0] : {}) as Record<string, unknown>;
-	const _own0 = _keyed === undefined ? undefined : (input[0] as Record<string, unknown>)['terminator'];
-	if (_own0 !== undefined) {
-		if (_options['terminator'] !== undefined)
-			throw new TypeError('variable_declaration: terminator given twice, in the options and in the config');
-		_options = { ..._options, terminator: _own0 };
-	}
-	const options = _options as T.VariableDeclaration.Options;
-	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
+	const _options = _optsFirst ? input[0] : undefined;
+	const _own0 = _keyed === undefined ? undefined : (_keyed as Record<string, unknown>)['terminator'];
+	const _held0 = (_options as Record<string, unknown> | undefined)?.['terminator'];
+	if (_own0 !== undefined && _held0 !== undefined)
+		throw new TypeError('variable_declaration: terminator given twice, in the options and in the config');
+	const _merged: Record<string, unknown> = {};
+	if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+	const options = (_keyed === undefined ? (_optsFirst ? input[0] : {}) : _merged) as T.VariableDeclaration.Options;
+	const _rest = _tail as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.VariableDeclaration))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildVariableDeclaration>;
 	const _elems: readonly unknown[] = (() => {
@@ -2776,10 +2782,13 @@ export function coerceToLexicalDeclaration(
 ): ReturnType<typeof F.buildLexicalDeclaration> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('lexical_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('lexical_declaration: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.LexicalDeclaration.LooseConfig>(input))
@@ -2823,10 +2832,13 @@ export function coerceToUsingDeclaration(
 ): ReturnType<typeof F.buildUsingDeclaration> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['automaticSemicolon'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['automaticSemicolon'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('using_declaration: automaticSemicolon given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['automaticSemicolon'] !== undefined)
-				throw new TypeError('using_declaration: automaticSemicolon given twice, in the options and in the config');
-			options = { ...(options as object | undefined), automaticSemicolon: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['automaticSemicolon'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.UsingDeclaration.LooseConfig>(input))
@@ -2851,25 +2863,25 @@ export const coerceToStatementBlock: EmptyForm<
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['terminator'].includes(k));
+	const _tail = (_optsFirst ? input.slice(1) : input) as readonly unknown[];
 	const _keyed =
-		!_optsFirst &&
-		input.length === 1 &&
-		typeof input[0] === 'object' &&
-		input[0] !== null &&
-		!Array.isArray(input[0]) &&
-		!isNodeValue(input[0]) &&
-		'statements' in (input[0] as object)
-			? input[0]
+		_tail.length === 1 &&
+		typeof _tail[0] === 'object' &&
+		_tail[0] !== null &&
+		!Array.isArray(_tail[0]) &&
+		!isNodeValue(_tail[0]) &&
+		'statements' in (_tail[0] as object)
+			? _tail[0]
 			: undefined;
-	let _options = (_optsFirst ? input[0] : {}) as Record<string, unknown>;
-	const _own0 = _keyed === undefined ? undefined : (input[0] as Record<string, unknown>)['terminator'];
-	if (_own0 !== undefined) {
-		if (_options['terminator'] !== undefined)
-			throw new TypeError('statement_block: terminator given twice, in the options and in the config');
-		_options = { ..._options, terminator: _own0 };
-	}
-	const options = _options as T.StatementBlock.Options;
-	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
+	const _options = _optsFirst ? input[0] : undefined;
+	const _own0 = _keyed === undefined ? undefined : (_keyed as Record<string, unknown>)['terminator'];
+	const _held0 = (_options as Record<string, unknown> | undefined)?.['terminator'];
+	if (_own0 !== undefined && _held0 !== undefined)
+		throw new TypeError('statement_block: terminator given twice, in the options and in the config');
+	const _merged: Record<string, unknown> = {};
+	if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+	const options = (_keyed === undefined ? (_optsFirst ? input[0] : {}) : _merged) as T.StatementBlock.Options;
+	const _rest = _tail as unknown as readonly unknown[];
 	const _elems: readonly unknown[] = (() => {
 		if (_rest.length !== 1) return _rest;
 		const head: unknown = _rest[0];
@@ -3116,10 +3128,13 @@ export function coerceToDoStatement(
 ): ReturnType<typeof F.buildDoStatement> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('do_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('do_statement: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.DoStatement.LooseConfig>(input))
@@ -3210,10 +3225,13 @@ export function coerceToBreakStatement(
 ): ReturnType<typeof F.buildBreakStatement> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'label', TSKindId.BreakStatement, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('break_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('break_statement: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BreakStatement) && options !== undefined)
@@ -3248,10 +3266,13 @@ export function coerceToContinueStatement(
 ): ReturnType<typeof F.buildContinueStatement> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'label', TSKindId.ContinueStatement, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('continue_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('continue_statement: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ContinueStatement) && options !== undefined)
@@ -3280,10 +3301,13 @@ export function coerceToDebuggerStatement(
 ): ReturnType<typeof F.buildDebuggerStatement> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('debugger_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('debugger_statement: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.DebuggerStatement.LooseConfig | undefined>(input))
@@ -3309,10 +3333,13 @@ export function coerceToReturnStatement(
 ): ReturnType<typeof F.buildReturnStatement> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'expression', TSKindId.ReturnStatement, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('return_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('return_statement: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement) && options !== undefined)
@@ -3358,10 +3385,13 @@ export function coerceToThrowStatement(
 ): ReturnType<typeof F.buildThrowStatement> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'expression', TSKindId.ThrowStatement, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('throw_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('throw_statement: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeOfKind(input, TSKindId.ThrowStatement) && options !== undefined)
@@ -3849,10 +3879,13 @@ export function coerceToClassDeclaration(
 ): ReturnType<typeof F.buildClassDeclaration> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('class_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('class_declaration: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.ClassDeclaration.LooseConfig>(input))
@@ -4022,10 +4055,13 @@ export function coerceToFunctionDeclaration(
 ): ReturnType<typeof F.buildFunctionDeclaration> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('function_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('function_declaration: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.FunctionDeclaration.LooseConfig>(input))
@@ -4175,10 +4211,13 @@ export function coerceToGeneratorFunctionDeclaration(
 ): ReturnType<typeof F.buildGeneratorFunctionDeclaration> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('generator_function_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('generator_function_declaration: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.GeneratorFunctionDeclaration.LooseConfig>(input))
@@ -5074,10 +5113,13 @@ export function coerceToClassStaticBlock(
 ): ReturnType<typeof F.buildClassStaticBlock> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'body', TSKindId.ClassStaticBlock, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('class_static_block: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('class_static_block: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock) && options !== undefined)
@@ -5326,10 +5368,13 @@ export function coerceToFunctionSignature(
 ): ReturnType<typeof F.buildFunctionSignature> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('function_signature: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('function_signature: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.FunctionSignature.LooseConfig>(input))
@@ -5750,10 +5795,13 @@ export function coerceToImportAlias(
 ): ReturnType<typeof F.buildImportAlias> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('import_alias: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('import_alias: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.ImportAlias.LooseConfig>(input))
@@ -6008,10 +6056,13 @@ export function coerceToTypeAliasDeclaration(
 ): ReturnType<typeof F.buildTypeAliasDeclaration> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('type_alias_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('type_alias_declaration: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.TypeAliasDeclaration.LooseConfig>(input))
@@ -7725,10 +7776,13 @@ export function coerceToConstraint(
 ): ReturnType<typeof F.buildConstraint> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'type', TSKindId.Constraint, _K68)) {
 		const _own0 = (input as Record<string, unknown>)['operator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['operator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('constraint: operator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['operator'] !== undefined)
-				throw new TypeError('constraint: operator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), operator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['operator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeOfKind(input, TSKindId.Constraint) && options !== undefined)
@@ -8409,10 +8463,13 @@ export function coerceToAmbientDeclarationModule(
 ): ReturnType<typeof F.buildAmbientDeclarationModule> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('ambient_declaration_module: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('ambient_declaration_module: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.AmbientDeclarationModule.LooseConfig>(input))
@@ -8615,10 +8672,13 @@ export function coerceToNumberHex<
 > {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.NumberHex, _K74)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('number_hex: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
-				throw new TypeError('number_hex: radixPrefix given twice, in the options and in the config');
-			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['radixPrefix'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -8689,10 +8749,13 @@ export function coerceToNumberFloatPoint(
 ): ReturnType<typeof F.buildNumberFloatPoint> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('number_float_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('number_float_point: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['marker'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.NumberFloatPoint.LooseConfig | string | number>(input))
@@ -8748,10 +8811,13 @@ export function coerceToNumberFloatLeadingPoint(
 ): ReturnType<typeof F.buildNumberFloatLeadingPoint> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('number_float_leading_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('number_float_leading_point: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['marker'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.NumberFloatLeadingPoint.LooseConfig | string | number>(input))
@@ -8810,10 +8876,13 @@ export function coerceToNumberFloatScientific(
 ): ReturnType<typeof F.buildNumberFloatScientific> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('number_float_scientific: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
-				throw new TypeError('number_float_scientific: marker given twice, in the options and in the config');
-			options = { ...(options as object | undefined), marker: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['marker'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.NumberFloatScientific.LooseConfig | string | number>(input))
@@ -8929,10 +8998,13 @@ export function coerceToNumberBinary<
 > {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.NumberBinary, _K74)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('number_binary: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
-				throw new TypeError('number_binary: radixPrefix given twice, in the options and in the config');
-			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['radixPrefix'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -9015,10 +9087,13 @@ export function coerceToNumberOctal<
 > {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.NumberOctal, _K74)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('number_octal: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
-				throw new TypeError('number_octal: radixPrefix given twice, in the options and in the config');
-			options = { ...(options as object | undefined), radixPrefix: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['radixPrefix'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeValue(input))
@@ -9339,10 +9414,13 @@ export function coerceToClassBodyMemberMethod(
 ): ReturnType<typeof F.buildClassBodyMemberMethod> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('class_body_member_method: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('class_body_member_method: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.ClassBodyMemberMethod.LooseConfig>(input))
@@ -9373,10 +9451,13 @@ export function coerceToClassBodyMemberMethodSig(
 ): ReturnType<typeof F.buildClassBodyMemberMethodSig> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'methodSignature', TSKindId.ClassBodyMemberMethodSig, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('class_body_member_method_sig: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('class_body_member_method_sig: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberMethodSig) && options !== undefined)
@@ -9420,10 +9501,13 @@ export function coerceToClassBodyMemberDeclaration(
 ): ReturnType<typeof F.buildClassBodyMemberDeclaration> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'member', TSKindId.ClassBodyMemberDeclaration, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('class_body_member_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('class_body_member_declaration: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberDeclaration) && options !== undefined)
@@ -9773,10 +9857,13 @@ export function coerceToExportStatementEqualsExport(
 ): ReturnType<typeof F.buildExportStatementEqualsExport> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'value', TSKindId.ExportStatementEqualsExport, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('export_statement_equals_export: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('export_statement_equals_export: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeOfKind(input, TSKindId.ExportStatementEqualsExport) && options !== undefined)
@@ -9824,12 +9911,15 @@ export function coerceToExportStatementNamespaceExport(
 ): ReturnType<typeof F.buildExportStatementNamespaceExport> {
 	if (_isConfigBag(input) && isWrapperConfig(input, 'name', TSKindId.ExportStatementNamespaceExport, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError(
+				'export_statement_namespace_export: terminator given twice, in the options and in the config'
+			);
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError(
-					'export_statement_namespace_export: terminator given twice, in the options and in the config'
-				);
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeOfKind(input, TSKindId.ExportStatementNamespaceExport) && options !== undefined)
@@ -10184,10 +10274,13 @@ export function coerceToExportStatementDefaultFrom(
 ): ReturnType<typeof F.buildExportStatementDefaultFrom> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('export_statement_default_from: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('export_statement_default_from: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.ExportStatementDefaultFrom.LooseConfig>(input))
@@ -10370,12 +10463,15 @@ export function coerceToExportStatementDefaultDeclarationDefaultKwValue(
 		isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, _K9)
 	) {
 		const _own0 = (input as Record<string, unknown>)['automaticSemicolon'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['automaticSemicolon'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError(
+				'export_statement_default_declaration_default_kw_value: automaticSemicolon given twice, in the options and in the config'
+			);
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['automaticSemicolon'] !== undefined)
-				throw new TypeError(
-					'export_statement_default_declaration_default_kw_value: automaticSemicolon given twice, in the options and in the config'
-				);
-			options = { ...(options as object | undefined), automaticSemicolon: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['automaticSemicolon'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue) && options !== undefined)
@@ -10611,10 +10707,13 @@ export function coerceToForHeaderLetConstKind(
 ): ReturnType<typeof F.buildForHeaderLetConstKind> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('for_header_let_const_kind: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('for_header_let_const_kind: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.ForHeaderLetConstKind.LooseConfig>(input))
@@ -10676,10 +10775,13 @@ export function coerceToForHeaderUsingKind(
 ): ReturnType<typeof F.buildForHeaderUsingKind> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('for_header_using_kind: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['terminator'] !== undefined)
-				throw new TypeError('for_header_using_kind: terminator given twice, in the options and in the config');
-			options = { ...(options as object | undefined), terminator: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['terminator'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (!_isLooseConfig<T.ForHeaderUsingKind.LooseConfig>(input))
@@ -10850,12 +10952,15 @@ export function coerceToFormalParametersElementsSetAccessorSignature(
 		isWrapperConfig(input, 'item', TSKindId.FormalParametersElementsSetAccessorSignature, _K87)
 	) {
 		const _own0 = (input as Record<string, unknown>)['trailingComma'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['trailingComma'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError(
+				'_formal_parameters_elements_set_accessor_signature: trailingComma given twice, in the options and in the config'
+			);
 		if (_own0 !== undefined) {
-			if ((options as Record<string, unknown> | undefined)?.['trailingComma'] !== undefined)
-				throw new TypeError(
-					'_formal_parameters_elements_set_accessor_signature: trailingComma given twice, in the options and in the config'
-				);
-			options = { ...(options as object | undefined), trailingComma: _own0 } as typeof options;
+			const _merged: Record<string, unknown> = {};
+			if ((_own0 ?? _held0) !== undefined) _merged['trailingComma'] = _own0 ?? _held0;
+			options = _merged as typeof options;
 		}
 	}
 	if (isNodeOfKind(input, TSKindId.FormalParametersElementsSetAccessorSignature) && options !== undefined)

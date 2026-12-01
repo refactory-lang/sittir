@@ -63,7 +63,6 @@ import {
 	transparentContentKindNames,
 	transparentWrapperContentSlot,
 	registeredSlots,
-	optionKeysOf,
 	pruneUnusedImports,
 	classifyKindsForResolver,
 	resolvesLooseInput,
@@ -86,6 +85,7 @@ import {
 	listOptionKeys,
 	listSpreadTarget,
 	leadingOptionsSplit,
+	spellingKeysOf,
 	slotStorageCoercion,
 	splicedEnvelopeKindExprs,
 	storageCallExpr,
@@ -159,14 +159,22 @@ function buildKindInterner(
 const RAW_IMPORT = `import * as RawBuilders from './raw.js';`;
 
 function ownOptionReads(owner: string, keys: readonly string[], config: string, options: string, indent = '  ', guard = `_isConfigBag(${config})`): string[] {
-	const reads = keys.flatMap((key, at) => [
-		`${indent}  const _own${at} = (${config} as Record<string, unknown>)[${JSON.stringify(key)}];`,
-		`${indent}  if (_own${at} !== undefined) {`,
-		`${indent}    if ((${options} as Record<string, unknown> | undefined)?.[${JSON.stringify(key)}] !== undefined) throw new TypeError(${JSON.stringify(`${owner}: ${key} given twice, in the options and in the config`)});`,
-		`${indent}    ${options} = { ...(${options} as object | undefined), ${JSON.stringify(key)}: _own${at} } as typeof ${options};`,
-		`${indent}  }`
-	]);
-	return keys.length === 0 ? [] : [`${indent}if (${guard}) {`, ...reads, `${indent}}`];
+	if (keys.length === 0) return [];
+	const key = (name: string): string => JSON.stringify(name);
+	return [
+		`${indent}if (${guard}) {`,
+		...keys.flatMap((name, at) => [
+			`${indent}  const _own${at} = (${config} as Record<string, unknown>)[${key(name)}];`,
+			`${indent}  const _held${at} = (${options} as Record<string, unknown> | undefined)?.[${key(name)}];`,
+			`${indent}  if (_own${at} !== undefined && _held${at} !== undefined) throw new TypeError(${JSON.stringify(`${owner}: ${name} given twice, in the options and in the config`)});`
+		]),
+		`${indent}  if (${keys.map((_, at) => `_own${at} !== undefined`).join(' || ')}) {`,
+		`${indent}    const _merged: Record<string, unknown> = {};`,
+		...keys.map((name, at) => `${indent}    if ((_own${at} ?? _held${at}) !== undefined) _merged[${key(name)}] = _own${at} ?? _held${at};`),
+		`${indent}    ${options} = _merged as typeof ${options};`,
+		`${indent}  }`,
+		`${indent}}`
+	];
 }
 
 function emptyOptionalListTest(value: string): string {
@@ -232,7 +240,7 @@ function emitFromMapDeclaration(
 		if (registered.size === 0) return [];
 		const valueSlots = node.slots.filter((slot) => !registered.has(slot));
 		const takesConfig = valueSlots.length > 1 || classifyFactoryShape(node, nodeMap) === 'config';
-		return [[JSON.stringify(kind), `F.${factory}`, takesConfig ? ('config' as const) : valueSlots[0]?.propertyName, optionKeysOf(node as never)] as const];
+		return [[JSON.stringify(kind), `F.${factory}`, takesConfig ? ('config' as const) : valueSlots[0]?.propertyName, spellingKeysOf(node as never)] as const];
 	});
 	lines.push(
 		'const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {',
@@ -266,7 +274,7 @@ function emitFromMapDeclaration(
 		'export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {',
 		...[...rows.map(([key]) => key), ...builtOptioned.map(([key]) => key)].flatMap((key) => {
 			const node = nodeMap.nodes.get(JSON.parse(key) as string)!;
-			const keys = [...new Set([...configKeysOf(node), ...optionKeysOf(node as never)])];
+			const keys = [...new Set([...configKeysOf(node), ...spellingKeysOf(node as never)])];
 			return keys.length === 0 ? [] : [`  ${key}: ${JSON.stringify(keys)},`];
 		}),
 		'});'
@@ -608,13 +616,13 @@ function emitBranchFrom(
 					];
 	}
 	const body: string[] = [];
-	const ownKeys = optionKeysOf(node);
+	const ownKeys = spellingKeysOf(node);
 	const ownKeysArg = ownKeys.length === 0 ? '' : `, ${intern(ownKeys)}`;
 	if (spellingType !== undefined) {
 		const ownGuard = canDirectFactoryCall
 			? `_isConfigBag(input) && isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)}${ownKeysArg})`
 			: '_isConfigBag(input)';
-		body.push(...ownOptionReads(node.kind, optionKeysOf(node), 'input', 'options', '  ', ownGuard));
+		body.push(...ownOptionReads(node.kind, ownKeys, 'input', 'options', '  ', ownGuard));
 	}
 	const bareContent = canDirectFactoryCall ? undefined : lexedContentSlot(node);
 	const bareInterior = canDirectFactoryCall || slots.length === 0 ? undefined : bareInteriorText(node.kind, node);
