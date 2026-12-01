@@ -605,6 +605,12 @@ function emitBranchFrom(
 					];
 	}
 	const body: string[] = [];
+	if (spellingType !== undefined) {
+		body.push(
+			'  const _block = (input as { readonly $options?: object } | undefined)?.$options;',
+			`  if (_block !== undefined) options = _combineOptions(${JSON.stringify(node.kind)}, options, _block) as typeof options;`
+		);
+	}
 	const bareContent = canDirectFactoryCall ? undefined : lexedContentSlot(node);
 	const bareInterior = canDirectFactoryCall || slots.length === 0 ? undefined : bareInteriorText(node.kind, node);
 	const cfg = bareContent === undefined && bareInterior === undefined ? 'input' : '_cfg';
@@ -1341,13 +1347,15 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  return slots;');
 	lines.push('}');
 	lines.push('');
-	lines.push('function _combineOptions(owner: string, own: object | undefined, block: Record<string, unknown> | undefined): object | undefined {');
+	lines.push('function _combineOptions(owner: string, own: object | undefined, block: object | undefined): object | undefined {');
 	lines.push('  if (block === undefined) return own;');
-	lines.push('  if (own === undefined) return block;');
-	lines.push('  for (const key of Object.keys(block)) {');
+	lines.push('  const given = _defined(block);');
+	lines.push('  if (given === undefined) return own;');
+	lines.push('  if (own === undefined) return given;');
+	lines.push('  for (const key of Object.keys(given)) {');
 	lines.push('    if ((own as Record<string, unknown>)[key] !== undefined) throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);');
 	lines.push('  }');
-	lines.push('  return Object.assign(Object.create(own) as object, block);');
+	lines.push('  return Object.assign(Object.create(own) as object, given);');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _readOptions(kind: string, rest: _LooseFieldInput, options?: object): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {');
@@ -1356,7 +1364,7 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  const block = (rest as { readonly $options?: object }).$options;');
 	lines.push('  _optionGuards[kind]?.(rest, block);');
 	lines.push('  if (block === undefined && !("$type" in rest)) return { slots: rest, given: explicit };');
-	lines.push('  return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block === undefined ? undefined : _defined(block)) };');
+	lines.push('  return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {');

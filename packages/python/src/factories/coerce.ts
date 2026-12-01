@@ -325,18 +325,16 @@ function _slotsOf(rest: object): _LooseFieldInput {
 	return slots;
 }
 
-function _combineOptions(
-	owner: string,
-	own: object | undefined,
-	block: Record<string, unknown> | undefined
-): object | undefined {
+function _combineOptions(owner: string, own: object | undefined, block: object | undefined): object | undefined {
 	if (block === undefined) return own;
-	if (own === undefined) return block;
-	for (const key of Object.keys(block)) {
+	const given = _defined(block);
+	if (given === undefined) return own;
+	if (own === undefined) return given;
+	for (const key of Object.keys(given)) {
 		if ((own as Record<string, unknown>)[key] !== undefined)
 			throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);
 	}
-	return Object.assign(Object.create(own) as object, block);
+	return Object.assign(Object.create(own) as object, given);
 }
 
 function _readOptions(
@@ -350,10 +348,7 @@ function _readOptions(
 	const block = (rest as { readonly $options?: object }).$options;
 	_optionGuards[kind]?.(rest, block);
 	if (block === undefined && !('$type' in rest)) return { slots: rest, given: explicit };
-	return {
-		slots: _slotsOf(rest),
-		given: _combineOptions(kind, explicit, block === undefined ? undefined : _defined(block))
-	};
+	return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };
 }
 
 function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
@@ -5400,6 +5395,8 @@ export function coerceToForInClause(
 	input: T.ForInClause.Loose,
 	options?: T.ForInClause.Options
 ): ReturnType<typeof F.buildForInClause> {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('for_in_clause', options, _block) as typeof options;
 	if (!_isLooseConfig<T.ForInClause.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildForInClause>;
 	currentHandle()?.admit?.(TSKindId.ForInClause, [input]);
@@ -5524,6 +5521,8 @@ export function coerceToString<const I extends T.String.Loose>(
 	...input: [input?: I, options?: T.String.Options] & RefuseUndeclared<I, T.String.Loose>
 ): ReturnType<typeof F.buildString>;
 export function coerceToString(input?: T.String.Loose, options?: T.String.Options): ReturnType<typeof F.buildString> {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('string', options, _block) as typeof options;
 	if (!_isLooseConfig<T.String.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildString>;
 	currentHandle()?.admit?.(TSKindId.String, [input]);
@@ -6749,6 +6748,8 @@ export function coerceToIntegerHexLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('integer_hex_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -6837,6 +6838,8 @@ export function coerceToIntegerHexPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('integer_hex_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerHexPlain>,
@@ -6930,6 +6933,8 @@ export function coerceToIntegerOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('integer_octal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -7018,6 +7023,8 @@ export function coerceToIntegerOctalPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('integer_octal_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerOctalPlain>,
@@ -7111,6 +7118,8 @@ export function coerceToIntegerBinaryLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('integer_binary_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -7199,6 +7208,8 @@ export function coerceToIntegerBinaryPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('integer_binary_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerBinaryPlain>,
@@ -7276,6 +7287,8 @@ export function coerceToIntegerLegacyOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('integer_legacy_octal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerLegacyOctalLong>,
@@ -7384,6 +7397,8 @@ export function coerceToIntegerDecimalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('integer_decimal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerDecimalLong>,
@@ -7470,6 +7485,8 @@ export function coerceToFloatPoint(
 	input: T.FloatPoint.Loose,
 	options?: T.FloatPoint.Options
 ): ReturnType<typeof F.buildFloatPoint> {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('float_point', options, _block) as typeof options;
 	if (!_isLooseConfig<T.FloatPoint.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatPoint>;
 	currentHandle()?.admit?.(TSKindId.FloatPoint, [input]);
@@ -7536,6 +7553,8 @@ export function coerceToFloatLeadingPoint(
 	input: T.FloatLeadingPoint.Loose,
 	options?: T.FloatLeadingPoint.Options
 ): ReturnType<typeof F.buildFloatLeadingPoint> {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('float_leading_point', options, _block) as typeof options;
 	if (!_isLooseConfig<T.FloatLeadingPoint.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatLeadingPoint>;
 	currentHandle()?.admit?.(TSKindId.FloatLeadingPoint, [input]);
@@ -7592,6 +7611,8 @@ export function coerceToFloatScientific(
 	input: T.FloatScientific.Loose,
 	options?: T.FloatScientific.Options
 ): ReturnType<typeof F.buildFloatScientific> {
+	const _block = (input as { readonly $options?: object } | undefined)?.$options;
+	if (_block !== undefined) options = _combineOptions('float_scientific', options, _block) as typeof options;
 	if (!_isLooseConfig<T.FloatScientific.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatScientific>;
 	currentHandle()?.admit?.(TSKindId.FloatScientific, [input]);

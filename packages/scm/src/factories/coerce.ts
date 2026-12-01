@@ -129,18 +129,16 @@ function _slotsOf(rest: object): _LooseFieldInput {
 	return slots;
 }
 
-function _combineOptions(
-	owner: string,
-	own: object | undefined,
-	block: Record<string, unknown> | undefined
-): object | undefined {
+function _combineOptions(owner: string, own: object | undefined, block: object | undefined): object | undefined {
 	if (block === undefined) return own;
-	if (own === undefined) return block;
-	for (const key of Object.keys(block)) {
+	const given = _defined(block);
+	if (given === undefined) return own;
+	if (own === undefined) return given;
+	for (const key of Object.keys(given)) {
 		if ((own as Record<string, unknown>)[key] !== undefined)
 			throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);
 	}
-	return Object.assign(Object.create(own) as object, block);
+	return Object.assign(Object.create(own) as object, given);
 }
 
 function _readOptions(
@@ -154,10 +152,7 @@ function _readOptions(
 	const block = (rest as { readonly $options?: object }).$options;
 	_optionGuards[kind]?.(rest, block);
 	if (block === undefined && !('$type' in rest)) return { slots: rest, given: explicit };
-	return {
-		slots: _slotsOf(rest),
-		given: _combineOptions(kind, explicit, block === undefined ? undefined : _defined(block))
-	};
+	return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };
 }
 
 function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
