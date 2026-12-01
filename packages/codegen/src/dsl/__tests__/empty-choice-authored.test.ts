@@ -9,6 +9,7 @@ import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
 import { evaluate } from '../evaluate.ts';
 
 const FACTORED = "source: () => choice(choice('a', choice()), optional('b'))";
+const LIFTED = "source: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/";
 const FACTORED_IN_SEQ = "source: ($) => seq('(', choice(choice($.a, choice()), optional($.b)), ')'), a: () => /[a-z]+/, b: () => /[0-9]+/";
 
 async function emptyChoices(rules: string, layers: FixtureLayers = {}): Promise<[string, string][]> {
@@ -150,7 +151,9 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		['by redefinition the rule whose factoring erased it', FACTORED, "rules: { source: reauthored('alias-shape', () => /x/) }", []],
 		['the factored choice that held it', FACTORED_IN_SEQ, "edits: { source: { 1: () => 'z' } }", []],
 		['the content of the optional the factoring made, which keeps the optional', FACTORED_IN_SEQ, "edits: { source: { '1/0': () => 'z' } }", [['source', 'members.1/members.0/members.1']]],
-		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '', [['source', 'members.1/members.0/members.1']]]
+		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '', [['source', 'members.1/members.0/members.1']]],
+		['the whole rule whose arm enrich lifted', LIFTED, "edits: { source: { '.': () => /x/ } }", []],
+		['the arm enrich lifted', LIFTED, "edits: { source: { 0: () => 'z' } }", []]
 	])('is refused only where the final rules hold it when an edit replaces %s', async (_label, rules, config, expected) => {
 		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
 		const base = resolve(dir, 'base.js');
