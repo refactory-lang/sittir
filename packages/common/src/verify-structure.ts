@@ -42,9 +42,12 @@ export function checkHoisted(row: StructureRow, property: string, values: readon
 
 export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: KindMembership): void {
 	const head = args[0];
-	if (declared !== undefined && isConfigInput(head)) refuseUndeclared(row, head, declared, 'config key');
-	else if (row.lists !== undefined) checkSpreadKeys(row, args);
-	if (isConfigInput(head) && isConfigInput(head['$options'])) refuseUndeclared(row, head['$options'], row.options ?? [], 'option');
+	let own: Record<string, unknown> | undefined;
+	if (declared !== undefined && isConfigInput(head)) {
+		refuseUndeclared(row, head, declared, 'config key');
+		own = head;
+	} else if (row.lists !== undefined) own = checkSpreadKeys(row, args);
+	if (own !== undefined && isConfigInput(own['$options'])) refuseUndeclared(row, own['$options'], row.options ?? [], 'option');
 	if (membership !== undefined) {
 		for (const [property] of row.hoisted ?? []) {
 			const arrival = row.lists?.find(([name]) => name === property)?.[2] ?? 'key';
@@ -69,7 +72,7 @@ function plainObjectInput(value: unknown): value is Record<string, unknown> {
 	return isConfigInput(value) && !('$type' in value);
 }
 
-function checkSpreadKeys(row: StructureRow, args: readonly unknown[]): void {
+function checkSpreadKeys(row: StructureRow, args: readonly unknown[]): Record<string, unknown> | undefined {
 	const options = row.options ?? [];
 	const head = args[0];
 	const optionsFirst = plainObjectInput(head) && Object.keys(head).every((key) => options.includes(key));
@@ -79,7 +82,11 @@ function checkSpreadKeys(row: StructureRow, args: readonly unknown[]): void {
 	const rest = optionsFirst ? args.slice(1) : args;
 	const [only] = rest;
 	const slots = (row.lists ?? []).map(([name]) => name);
-	if (rest.length === 1 && isConfigInput(only) && (slots.some((slot) => slot in only) || '$options' in only)) refuseUndeclared(row, only, slots, 'config key');
+	if (rest.length !== 1 || !isConfigInput(only)) return undefined;
+	const optionsOnly = '$options' in only && Object.keys(only).every((key) => key === '$options' || key === '$type');
+	if (!slots.some((slot) => slot in only) && !optionsOnly) return undefined;
+	refuseUndeclared(row, only, slots, 'config key');
+	return only;
 }
 
 function isConfigInput(value: unknown): value is Record<string, unknown> {

@@ -336,15 +336,7 @@ function _combineOptions(owner: string, own: object | undefined, block: object |
 		if ((own as Record<string, unknown>)[key] !== undefined)
 			throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);
 	}
-	const merged = Object.create(own) as object;
-	for (const key of Object.keys(given))
-		Object.defineProperty(merged, key, {
-			value: (given as Record<string, unknown>)[key],
-			enumerable: true,
-			writable: true,
-			configurable: true
-		});
-	return merged;
+	return Object.assign({ ...own }, given);
 }
 
 function _readOptions(
@@ -2696,22 +2688,22 @@ export function coerceToExpressionStatement(
 	options?: T.ExpressionStatement.Options
 ): ReturnType<typeof F.buildExpressionStatement> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'expression', TSKindId.ExpressionStatement))
+	if (_block !== undefined && isWrapperConfig(input, 'expression', TSKindId.ExpressionStatement, true))
 		options = _combineOptions('expression_statement', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement) && options !== undefined)
 		throw new TypeError('ExpressionStatement: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement))
 		return input as unknown as ReturnType<typeof F.buildExpressionStatement>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.ExpressionStatement))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.ExpressionStatement, true))
 		currentHandle()?.admit?.(TSKindId.ExpressionStatement, [input], undefined, true);
 	return F.buildExpressionStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
-				configFieldOr(input, 'expression', () => input, TSKindId.ExpressionStatement),
+				configFieldOr(input, 'expression', () => input, TSKindId.ExpressionStatement, true),
 				[],
 				() =>
 					_resolveOne<T.Expression | T.SequenceExpression>(
-						configFieldOr(input, 'expression', () => input, TSKindId.ExpressionStatement),
+						configFieldOr(input, 'expression', () => input, TSKindId.ExpressionStatement, true),
 						_K6,
 						_K7
 					)
@@ -2741,7 +2733,12 @@ export const coerceToVariableDeclaration: Seat<
 		!Array.isArray(_tail[0]) &&
 		!isNodeValue(_tail[0]) &&
 		('declarators' in (_tail[0] as object) ||
-			('$options' in (_tail[0] as object) && Object.keys(_tail[0] as object).length === 1))
+			('$options' in (_tail[0] as object) &&
+				Object.keys(_tail[0] as object).every(
+					(k) =>
+						k === '$options' ||
+						(k === '$type' && (_tail[0] as { $type?: unknown }).$type === TSKindId.VariableDeclaration)
+				)))
 			? _readOptions('variable_declaration', _tail[0] as _LooseFieldInput)
 			: undefined;
 	const options = (
@@ -2874,7 +2871,11 @@ export const coerceToStatementBlock: EmptyForm<
 		!Array.isArray(_tail[0]) &&
 		!isNodeValue(_tail[0]) &&
 		('statements' in (_tail[0] as object) ||
-			('$options' in (_tail[0] as object) && Object.keys(_tail[0] as object).length === 1))
+			('$options' in (_tail[0] as object) &&
+				Object.keys(_tail[0] as object).every(
+					(k) =>
+						k === '$options' || (k === '$type' && (_tail[0] as { $type?: unknown }).$type === TSKindId.StatementBlock)
+				)))
 			? _readOptions('statement_block', _tail[0] as _LooseFieldInput)
 			: undefined;
 	const options = (
@@ -3222,17 +3223,17 @@ export function coerceToBreakStatement(
 	options?: T.BreakStatement.Options
 ): ReturnType<typeof F.buildBreakStatement> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'label', TSKindId.BreakStatement))
+	if (_block !== undefined && isWrapperConfig(input, 'label', TSKindId.BreakStatement, true))
 		options = _combineOptions('break_statement', options, _block) as typeof options;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BreakStatement) && options !== undefined)
 		throw new TypeError('BreakStatement: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BreakStatement))
 		return input as unknown as ReturnType<typeof F.buildBreakStatement>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'label', TSKindId.BreakStatement))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'label', TSKindId.BreakStatement, true))
 		currentHandle()?.admit?.(TSKindId.BreakStatement, [input], undefined, true);
 	return F.buildBreakStatement(
 		_resolveOneBranch<T.StatementIdentifier>(
-			configFieldOr(input, 'label', () => input, TSKindId.BreakStatement),
+			configFieldOr(input, 'label', () => input, TSKindId.BreakStatement, true),
 			'statement_identifier',
 			undefined,
 			true
@@ -3255,17 +3256,17 @@ export function coerceToContinueStatement(
 	options?: T.ContinueStatement.Options
 ): ReturnType<typeof F.buildContinueStatement> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'label', TSKindId.ContinueStatement))
+	if (_block !== undefined && isWrapperConfig(input, 'label', TSKindId.ContinueStatement, true))
 		options = _combineOptions('continue_statement', options, _block) as typeof options;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ContinueStatement) && options !== undefined)
 		throw new TypeError('ContinueStatement: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ContinueStatement))
 		return input as unknown as ReturnType<typeof F.buildContinueStatement>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'label', TSKindId.ContinueStatement))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'label', TSKindId.ContinueStatement, true))
 		currentHandle()?.admit?.(TSKindId.ContinueStatement, [input], undefined, true);
 	return F.buildContinueStatement(
 		_resolveOneBranch<T.StatementIdentifier>(
-			configFieldOr(input, 'label', () => input, TSKindId.ContinueStatement),
+			configFieldOr(input, 'label', () => input, TSKindId.ContinueStatement, true),
 			'statement_identifier',
 			undefined,
 			true
@@ -3305,22 +3306,22 @@ export function coerceToReturnStatement(
 	options?: T.ReturnStatement.Options
 ): ReturnType<typeof F.buildReturnStatement> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'expression', TSKindId.ReturnStatement))
+	if (_block !== undefined && isWrapperConfig(input, 'expression', TSKindId.ReturnStatement, true))
 		options = _combineOptions('return_statement', options, _block) as typeof options;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement) && options !== undefined)
 		throw new TypeError('ReturnStatement: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement))
 		return input as unknown as ReturnType<typeof F.buildReturnStatement>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.ReturnStatement))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.ReturnStatement, true))
 		currentHandle()?.admit?.(TSKindId.ReturnStatement, [input], undefined, true);
 	return F.buildReturnStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
-				configFieldOr(input, 'expression', () => input, TSKindId.ReturnStatement),
+				configFieldOr(input, 'expression', () => input, TSKindId.ReturnStatement, true),
 				[],
 				() =>
 					_resolveOne<T.Expression | T.SequenceExpression>(
-						configFieldOr(input, 'expression', () => input, TSKindId.ReturnStatement),
+						configFieldOr(input, 'expression', () => input, TSKindId.ReturnStatement, true),
 						_K6,
 						_K7
 					)
@@ -3349,21 +3350,21 @@ export function coerceToThrowStatement(
 	options?: T.ThrowStatement.Options
 ): ReturnType<typeof F.buildThrowStatement> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'expression', TSKindId.ThrowStatement))
+	if (_block !== undefined && isWrapperConfig(input, 'expression', TSKindId.ThrowStatement, true))
 		options = _combineOptions('throw_statement', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ThrowStatement) && options !== undefined)
 		throw new TypeError('ThrowStatement: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.ThrowStatement)) return input as unknown as ReturnType<typeof F.buildThrowStatement>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.ThrowStatement))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.ThrowStatement, true))
 		currentHandle()?.admit?.(TSKindId.ThrowStatement, [input], undefined, true);
 	return F.buildThrowStatement(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
-				configFieldOr(input, 'expression', () => input, TSKindId.ThrowStatement),
+				configFieldOr(input, 'expression', () => input, TSKindId.ThrowStatement, true),
 				[],
 				() =>
 					_resolveOne<T.Expression | T.SequenceExpression>(
-						configFieldOr(input, 'expression', () => input, TSKindId.ThrowStatement),
+						configFieldOr(input, 'expression', () => input, TSKindId.ThrowStatement, true),
 						_K6,
 						_K7
 					)
@@ -5043,17 +5044,17 @@ export function coerceToClassStaticBlock(
 	options?: T.ClassStaticBlock.Options
 ): ReturnType<typeof F.buildClassStaticBlock> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'body', TSKindId.ClassStaticBlock))
+	if (_block !== undefined && isWrapperConfig(input, 'body', TSKindId.ClassStaticBlock, true))
 		options = _combineOptions('class_static_block', options, _block) as typeof options;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock) && options !== undefined)
 		throw new TypeError('ClassStaticBlock: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock))
 		return input as unknown as ReturnType<typeof F.buildClassStaticBlock>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'body', TSKindId.ClassStaticBlock))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'body', TSKindId.ClassStaticBlock, true))
 		currentHandle()?.admit?.(TSKindId.ClassStaticBlock, [input], undefined, true);
 	return F.buildClassStaticBlock(
 		_resolveOneBranch<T.StatementBlock>(
-			configFieldOr(input, 'body', () => input, TSKindId.ClassStaticBlock),
+			configFieldOr(input, 'body', () => input, TSKindId.ClassStaticBlock, true),
 			'statement_block'
 		) ?? F.buildStatementBlock(),
 		options
@@ -7671,21 +7672,21 @@ export function coerceToConstraint(
 	options?: T.Constraint.Options
 ): ReturnType<typeof F.buildConstraint> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'type', TSKindId.Constraint))
+	if (_block !== undefined && isWrapperConfig(input, 'type', TSKindId.Constraint, true))
 		options = _combineOptions('constraint', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.Constraint) && options !== undefined)
 		throw new TypeError('Constraint: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.Constraint)) return input as unknown as ReturnType<typeof F.buildConstraint>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.Constraint))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.Constraint, true))
 		currentHandle()?.admit?.(TSKindId.Constraint, [input], undefined, true);
 	return F.buildConstraint(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
-				configFieldOr(input, 'type', () => input, TSKindId.Constraint),
+				configFieldOr(input, 'type', () => input, TSKindId.Constraint, true),
 				[],
 				() =>
 					_resolveOne<T.Type>(
-						configFieldOr(input, 'type', () => input, TSKindId.Constraint),
+						configFieldOr(input, 'type', () => input, TSKindId.Constraint, true),
 						_K41,
 						_K42
 					)
@@ -8550,7 +8551,7 @@ export function coerceToNumberHex<
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberHex))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberHex, true))
 		options = _combineOptions('number_hex', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -8559,13 +8560,14 @@ export function coerceToNumberHex<
 			CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberHex))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberHex, true))
 		currentHandle()?.admit?.(TSKindId.NumberHex, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.NumberHex
+		TSKindId.NumberHex,
+		true
 	);
 	return F.buildNumberHex(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2),
@@ -8840,7 +8842,7 @@ export function coerceToNumberBinary<
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberBinary))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberBinary, true))
 		options = _combineOptions('number_binary', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -8849,13 +8851,14 @@ export function coerceToNumberBinary<
 			CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberBinary))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberBinary, true))
 		currentHandle()?.admit?.(TSKindId.NumberBinary, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.NumberBinary
+		TSKindId.NumberBinary,
+		true
 	);
 	return F.buildNumberBinary(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2),
@@ -8920,7 +8923,7 @@ export function coerceToNumberOctal<
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberOctal))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberOctal, true))
 		options = _combineOptions('number_octal', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -8929,13 +8932,14 @@ export function coerceToNumberOctal<
 			CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberOctal))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberOctal, true))
 		currentHandle()?.admit?.(TSKindId.NumberOctal, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.NumberOctal
+		TSKindId.NumberOctal,
+		true
 	);
 	return F.buildNumberOctal(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2),
@@ -9266,7 +9270,7 @@ export function coerceToClassBodyMemberMethodSig(
 	options?: T.ClassBodyMemberMethodSig.Options
 ): ReturnType<typeof F.buildClassBodyMemberMethodSig> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'methodSignature', TSKindId.ClassBodyMemberMethodSig))
+	if (_block !== undefined && isWrapperConfig(input, 'methodSignature', TSKindId.ClassBodyMemberMethodSig, true))
 		options = _combineOptions('class_body_member_method_sig', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberMethodSig) && options !== undefined)
 		throw new TypeError(
@@ -9276,12 +9280,12 @@ export function coerceToClassBodyMemberMethodSig(
 		return input as unknown as ReturnType<typeof F.buildClassBodyMemberMethodSig>;
 	if (
 		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'methodSignature', TSKindId.ClassBodyMemberMethodSig)
+		isWrapperConfig(input, 'methodSignature', TSKindId.ClassBodyMemberMethodSig, true)
 	)
 		currentHandle()?.admit?.(TSKindId.ClassBodyMemberMethodSig, [input], undefined, true);
 	return F.buildClassBodyMemberMethodSig(
 		_resolveOne<T.MethodSignature>(
-			configFieldOr(input, 'methodSignature', () => input, TSKindId.ClassBodyMemberMethodSig),
+			configFieldOr(input, 'methodSignature', () => input, TSKindId.ClassBodyMemberMethodSig, true),
 			_K2,
 			_super_method_signature
 		),
@@ -9308,7 +9312,7 @@ export function coerceToClassBodyMemberDeclaration(
 	options?: T.ClassBodyMemberDeclaration.Options
 ): ReturnType<typeof F.buildClassBodyMemberDeclaration> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'member', TSKindId.ClassBodyMemberDeclaration))
+	if (_block !== undefined && isWrapperConfig(input, 'member', TSKindId.ClassBodyMemberDeclaration, true))
 		options = _combineOptions('class_body_member_declaration', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberDeclaration) && options !== undefined)
 		throw new TypeError(
@@ -9316,11 +9320,14 @@ export function coerceToClassBodyMemberDeclaration(
 		);
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberDeclaration))
 		return input as unknown as ReturnType<typeof F.buildClassBodyMemberDeclaration>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'member', TSKindId.ClassBodyMemberDeclaration))
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'member', TSKindId.ClassBodyMemberDeclaration, true)
+	)
 		currentHandle()?.admit?.(TSKindId.ClassBodyMemberDeclaration, [input], undefined, true);
 	return F.buildClassBodyMemberDeclaration(
 		_resolveOne<T.AbstractMethodSignature | T.IndexSignature | T.MethodSignature | T.PublicFieldDefinition>(
-			configFieldOr(input, 'member', () => input, TSKindId.ClassBodyMemberDeclaration),
+			configFieldOr(input, 'member', () => input, TSKindId.ClassBodyMemberDeclaration, true),
 			_K2,
 			_K72
 		),
@@ -9653,7 +9660,7 @@ export function coerceToExportStatementEqualsExport(
 	options?: T.ExportStatementEqualsExport.Options
 ): ReturnType<typeof F.buildExportStatementEqualsExport> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'value', TSKindId.ExportStatementEqualsExport))
+	if (_block !== undefined && isWrapperConfig(input, 'value', TSKindId.ExportStatementEqualsExport, true))
 		options = _combineOptions('export_statement_equals_export', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ExportStatementEqualsExport) && options !== undefined)
 		throw new TypeError(
@@ -9661,16 +9668,19 @@ export function coerceToExportStatementEqualsExport(
 		);
 	if (isNodeOfKind(input, TSKindId.ExportStatementEqualsExport))
 		return input as unknown as ReturnType<typeof F.buildExportStatementEqualsExport>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'value', TSKindId.ExportStatementEqualsExport))
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'value', TSKindId.ExportStatementEqualsExport, true)
+	)
 		currentHandle()?.admit?.(TSKindId.ExportStatementEqualsExport, [input], undefined, true);
 	return F.buildExportStatementEqualsExport(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
-				configFieldOr(input, 'value', () => input, TSKindId.ExportStatementEqualsExport),
+				configFieldOr(input, 'value', () => input, TSKindId.ExportStatementEqualsExport, true),
 				[],
 				() =>
 					_resolveOne<T.Expression>(
-						configFieldOr(input, 'value', () => input, TSKindId.ExportStatementEqualsExport),
+						configFieldOr(input, 'value', () => input, TSKindId.ExportStatementEqualsExport, true),
 						_K6,
 						_K14
 					)
@@ -9696,7 +9706,7 @@ export function coerceToExportStatementNamespaceExport(
 	options?: T.ExportStatementNamespaceExport.Options
 ): ReturnType<typeof F.buildExportStatementNamespaceExport> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'name', TSKindId.ExportStatementNamespaceExport))
+	if (_block !== undefined && isWrapperConfig(input, 'name', TSKindId.ExportStatementNamespaceExport, true))
 		options = _combineOptions('export_statement_namespace_export', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ExportStatementNamespaceExport) && options !== undefined)
 		throw new TypeError(
@@ -9704,11 +9714,14 @@ export function coerceToExportStatementNamespaceExport(
 		);
 	if (isNodeOfKind(input, TSKindId.ExportStatementNamespaceExport))
 		return input as unknown as ReturnType<typeof F.buildExportStatementNamespaceExport>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'name', TSKindId.ExportStatementNamespaceExport))
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'name', TSKindId.ExportStatementNamespaceExport, true)
+	)
 		currentHandle()?.admit?.(TSKindId.ExportStatementNamespaceExport, [input], undefined, true);
 	return F.buildExportStatementNamespaceExport(
 		_resolveOneLeaf<T.Identifier>(
-			configFieldOr(input, 'name', () => input, TSKindId.ExportStatementNamespaceExport),
+			configFieldOr(input, 'name', () => input, TSKindId.ExportStatementNamespaceExport, true),
 			'identifier'
 		),
 		options
@@ -10224,7 +10237,10 @@ export function coerceToExportStatementDefaultDeclarationDefaultKwValue(
 	options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
 ): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKwValue> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultKwValue))
+	if (
+		_block !== undefined &&
+		isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, true)
+	)
 		options = _combineOptions(
 			'export_statement_default_declaration_default_kw_value',
 			options,
@@ -10238,17 +10254,17 @@ export function coerceToExportStatementDefaultDeclarationDefaultKwValue(
 		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKwValue>;
 	if (
 		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultKwValue)
+		isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, true)
 	)
 		currentHandle()?.admit?.(TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, [input], undefined, true);
 	return F.buildExportStatementDefaultDeclarationDefaultKwValue(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
-				configFieldOr(input, 'value', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue),
+				configFieldOr(input, 'value', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, true),
 				[],
 				() =>
 					_resolveOne<T.Expression>(
-						configFieldOr(input, 'value', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue),
+						configFieldOr(input, 'value', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, true),
 						_K6,
 						_K14
 					)
@@ -10686,7 +10702,10 @@ export function coerceToFormalParametersElementsSetAccessorSignature(
 	options?: T.FormalParametersElementsSetAccessorSignature.Options
 ): ReturnType<typeof F.buildFormalParametersElementsSetAccessorSignature> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'item', TSKindId.FormalParametersElementsSetAccessorSignature))
+	if (
+		_block !== undefined &&
+		isWrapperConfig(input, 'item', TSKindId.FormalParametersElementsSetAccessorSignature, true)
+	)
 		options = _combineOptions('_formal_parameters_elements_set_accessor_signature', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.FormalParametersElementsSetAccessorSignature) && options !== undefined)
 		throw new TypeError(
@@ -10696,12 +10715,12 @@ export function coerceToFormalParametersElementsSetAccessorSignature(
 		return input as unknown as ReturnType<typeof F.buildFormalParametersElementsSetAccessorSignature>;
 	if (
 		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'item', TSKindId.FormalParametersElementsSetAccessorSignature)
+		isWrapperConfig(input, 'item', TSKindId.FormalParametersElementsSetAccessorSignature, true)
 	)
 		currentHandle()?.admit?.(TSKindId.FormalParametersElementsSetAccessorSignature, [input], undefined, true);
 	return F.buildFormalParametersElementsSetAccessorSignature(
 		_resolveOneBranch<T.SetterParameter>(
-			configFieldOr(input, 'item', () => input, TSKindId.FormalParametersElementsSetAccessorSignature),
+			configFieldOr(input, 'item', () => input, TSKindId.FormalParametersElementsSetAccessorSignature, true),
 			'setter_parameter'
 		),
 		options
@@ -13351,6 +13370,16 @@ const _optionGuards: { readonly [kind: string]: ((rest: object, block: object | 
 			if (block !== undefined)
 				for (const key of Object.keys(block))
 					if (key !== 'terminator') throw new TypeError(`for_header_using_kind: undeclared option '${key}'`);
+		},
+		_formal_parameters_set_accessor_signature: (rest: object, block: object | undefined) => {
+			if ('trailingComma' in rest)
+				throw new TypeError(
+					"_formal_parameters_set_accessor_signature: option 'trailingComma' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'trailingComma')
+						throw new TypeError(`_formal_parameters_set_accessor_signature: undeclared option '${key}'`);
 		},
 		_formal_parameters_elements_set_accessor_signature: (rest: object, block: object | undefined) => {
 			if ('trailingComma' in rest)

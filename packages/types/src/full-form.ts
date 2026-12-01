@@ -39,7 +39,7 @@ type EffectiveOptions<I, O> = I extends object
 		: O
 	: O;
 
-type WithBlock<O, B> = O extends object ? O & B : B;
+type WithBlock<O, B> = O extends object ? Omit<O, keyof B> & B : B;
 
 type OptionedSpelling<O, K extends string, Fallback> = O extends unknown
 	? K extends keyof O

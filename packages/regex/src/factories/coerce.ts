@@ -200,15 +200,7 @@ function _combineOptions(owner: string, own: object | undefined, block: object |
 		if ((own as Record<string, unknown>)[key] !== undefined)
 			throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);
 	}
-	const merged = Object.create(own) as object;
-	for (const key of Object.keys(given))
-		Object.defineProperty(merged, key, {
-			value: (given as Record<string, unknown>)[key],
-			enumerable: true,
-			writable: true,
-			configurable: true
-		});
-	return merged;
+	return Object.assign({ ...own }, given);
 }
 
 function _readOptions(

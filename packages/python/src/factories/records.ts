@@ -18165,9 +18165,10 @@ function leafEscapeInterpolation(tree: TreeHandle, entry: BuiltText, site: LeafS
 }
 
 export function buildStringEnd(
-	_config: Partial<T.StringEnd.Config> = {},
+	config: Partial<T.StringEnd.Config> = {},
 	options?: T.StringEnd.Options
 ): T.StringEnd.Bound {
+	currentHandle()?.admit?.(TSKindId.StringEnd, [config]);
 	const _content = options?.content;
 	if (_content !== undefined && typeof _content !== 'string')
 		throw new Error(`string_end.content: text must be a string: ${describeValue(_content)}`);
@@ -18193,9 +18194,10 @@ export function buildStringEnd(
 
 function buildStringEnd$patch(
 	source: object,
-	_config: Partial<T.StringEnd.Config> = {},
+	config: Partial<T.StringEnd.Config> = {},
 	options?: T.StringEnd.Options
 ): T.StringEnd.Bound {
+	currentHandle()?.admit?.(TSKindId.StringEnd, [config]);
 	const _content = options?.content;
 	if (_content !== undefined && typeof _content !== 'string')
 		throw new Error(`string_end.content: text must be a string: ${describeValue(_content)}`);

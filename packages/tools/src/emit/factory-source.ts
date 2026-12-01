@@ -181,7 +181,7 @@ export function printValue(value: unknown, ctx: PrintContext, depth: number): st
 			if (raw !== undefined) return raw;
 		}
 		const entries = Object.entries(value).filter(
-			([k, v]) => v !== undefined && (!k.startsWith('$') || isTagEntry(k, v)) && !(Array.isArray(v) && v.length === 0)
+			([k, v]) => v !== undefined && (!k.startsWith('$') || isTagEntry(k, v) || k === '$options') && !(Array.isArray(v) && v.length === 0)
 		);
 		if (entries.length === 0) return '{}';
 		const body = entries.map(([k, v]) => `${pad(depth + 1)}${k}: ${printValue(v, ctx, depth + 1)},`).join('\n');

@@ -1,0 +1,62 @@
+import { afterAll, describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import typescript from '../src/index.ts';
+
+type Build = Record<string, (...args: unknown[]) => { $render(): string }>;
+
+describe.each(['object', 'arena'] as const)('a config of a kind whose fields are all options, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage, verifyStructure: 'runtime' });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it('refuses a key beside nothing', async () => {
+		const ts = await engine;
+		expect(() => (ts.build as unknown as Build)['debuggerStatement']!({ bogus: 1 })).toThrow(/undeclared config key 'bogus'/);
+	});
+
+	it('refuses an undeclared key in $options', async () => {
+		const ts = await engine;
+		expect(() => (ts.build as unknown as Build)['debuggerStatement']!({ $options: { bogus: 1 } })).toThrow(/undeclared option 'bogus'/);
+	});
+
+	it('admits a declared key in $options', async () => {
+		const ts = await engine;
+		expect(() => (ts.build as unknown as Build)['debuggerStatement']!({ $options: { terminator: ts.kinds.AutomaticSemicolon } })).not.toThrow();
+	});
+
+	it('does not mistake a list item carrying $options for the list config', async () => {
+		const ts = await engine;
+		expect(() =>
+			(ts.build as unknown as Build)['arguments']!([{ $type: ts.kinds.NumberHex, content: 'ff', $options: { radixPrefix: '0X' } }])
+		).not.toThrow();
+	});
+});
+
+describe.each(['object', 'arena'] as const)('a config tagged with its own kind and holding only $options, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it('is an empty list config', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		const options = { terminator: ts.kinds.AutomaticSemicolon };
+		expect(build['statementBlock']!({ $type: ts.kinds.StatementBlock, $options: options }).$render()).toBe(build['statementBlock']!({ $options: options }).$render());
+	});
+
+	it('is an empty wrapper config', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		const options = { terminator: ts.kinds.AutomaticSemicolon };
+		expect(build['returnStatement']!({ $type: ts.kinds.ReturnStatement, $options: options }).$render()).toBe(build['returnStatement']!({ $options: options }).$render());
+	});
+
+	it('a wrapper without options hands $options to its child', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		const options = { terminator: ts.kinds.AutomaticSemicolon };
+		expect(build['finallyClause']!({ $options: options }).$render()).toBe(build['finallyClause']!({ body: { $options: options } }).$render());
+	});
+});

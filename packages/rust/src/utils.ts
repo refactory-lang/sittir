@@ -916,7 +916,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['prefix'],
 		options: ['hashes']
 	},
-	161: { kind: 'raw_string_literal_end', options: ['hashes'] },
+	161: { kind: 'raw_string_literal_end', options: ['hashes'], config: [] },
 	176: {
 		kind: 'source_file',
 		single: [['_shebang', 'SourceFile.shebang']],

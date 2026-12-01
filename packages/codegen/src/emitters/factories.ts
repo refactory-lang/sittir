@@ -2102,7 +2102,7 @@ export function compoundStructureRow(
 	const configFirst = shape === 'config';
 	const arrival = configFirst ? 'key' : leadingOptions === undefined ? 0 : 1;
 	const lists = stored.filter(isMultiple).map((f) => [f.propertyName, hasOptionalElements(f), arrival] as const);
-	const options = optionKeysOf(node);
+	const options = publicOptionKeysOf(node, nodeMap);
 	const final = stored.flatMap((f) => {
 		const seat = finalSeatOf(f);
 		if (seat === undefined) return [];
@@ -2114,7 +2114,14 @@ export function compoundStructureRow(
 		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
-	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? slotKeysOf(node) : [], lists, options });
+	const takesConfig = configFirst || isWrapperShape(shape);
+	const row = structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: takesConfig ? slotKeysOf(node) : [], lists, options });
+	return row !== undefined && takesConfig && options.length > 0 && row.config === undefined ? { ...row, config: [] } : row;
+}
+
+export function publicOptionKeysOf(node: Parameters<typeof optionKeysOf>[0] & Parameters<typeof forwardedOptionsTarget>[0], nodeMap: NodeMap): readonly string[] {
+	const forwarded = forwardedOptionsTarget(node, nodeMap);
+	return [...new Set([...optionKeysOf(node), ...(forwarded === undefined ? [] : optionKeysOf(forwarded))])];
 }
 
 function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undefined {
@@ -3478,6 +3485,7 @@ export function withLeadingOptions(optionsType: string, params: string): string 
 export interface KeyedConfigSplit {
 	readonly kind: string;
 	readonly listKey: string;
+	readonly own: string;
 }
 
 export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args', keyed?: KeyedConfigSplit): string[] {
@@ -3496,7 +3504,7 @@ export function leadingOptionsSplit(options: LeadingOptions, restName: string, r
 	return [
 		optsFirst,
 		`  const ${tail} = (_optsFirst ? ${source}.slice(1) : ${source}) as readonly unknown[];`,
-		`  const _keyed = ${tail}.length === 1 && typeof ${tail}[0] === 'object' && ${tail}[0] !== null && !Array.isArray(${tail}[0]) && !isNodeValue(${tail}[0]) && (${JSON.stringify(keyed.listKey)} in (${tail}[0] as object) || ('$options' in (${tail}[0] as object) && Object.keys(${tail}[0] as object).length === 1)) ? _readOptions(${JSON.stringify(keyed.kind)}, ${tail}[0] as _LooseFieldInput) : undefined;`,
+		`  const _keyed = ${tail}.length === 1 && typeof ${tail}[0] === 'object' && ${tail}[0] !== null && !Array.isArray(${tail}[0]) && !isNodeValue(${tail}[0]) && (${JSON.stringify(keyed.listKey)} in (${tail}[0] as object) || ('$options' in (${tail}[0] as object) && Object.keys(${tail}[0] as object).every((k) => k === '$options' || (k === '$type' && (${tail}[0] as { $type?: unknown }).$type === ${keyed.own})))) ? _readOptions(${JSON.stringify(keyed.kind)}, ${tail}[0] as _LooseFieldInput) : undefined;`,
 		`  const options = (_optsFirst ? (_keyed === undefined ? ${head} : _combineOptions(${JSON.stringify(keyed.kind)}, ${head} as object, _keyed.given)) : _keyed?.given ?? {}) as ${options.type};`,
 		`  const ${restName} = (_keyed === undefined ? ${tail} : ${JSON.stringify(keyed.listKey)} in (_keyed.slots as object) ? [_keyed.slots] : []) as unknown as ${restType};`
 	];

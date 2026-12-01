@@ -334,15 +334,7 @@ function _combineOptions(owner: string, own: object | undefined, block: object |
 		if ((own as Record<string, unknown>)[key] !== undefined)
 			throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);
 	}
-	const merged = Object.create(own) as object;
-	for (const key of Object.keys(given))
-		Object.defineProperty(merged, key, {
-			value: (given as Record<string, unknown>)[key],
-			enumerable: true,
-			writable: true,
-			configurable: true
-		});
-	return merged;
+	return Object.assign({ ...own }, given);
 }
 
 function _readOptions(
@@ -6757,7 +6749,7 @@ export function coerceToIntegerHexLong<
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, true))
 		options = _combineOptions('integer_hex_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -6771,13 +6763,14 @@ export function coerceToIntegerHexLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, true))
 		currentHandle()?.admit?.(TSKindId.IntegerHexLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerHexLong
+		TSKindId.IntegerHexLong,
+		true
 	);
 	return F.buildIntegerHexLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -6848,7 +6841,7 @@ export function coerceToIntegerHexPlain<
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, true))
 		options = _combineOptions('integer_hex_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -6857,13 +6850,14 @@ export function coerceToIntegerHexPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, true))
 		currentHandle()?.admit?.(TSKindId.IntegerHexPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerHexPlain
+		TSKindId.IntegerHexPlain,
+		true
 	);
 	return F.buildIntegerHexPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -6944,7 +6938,7 @@ export function coerceToIntegerOctalLong<
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, true))
 		options = _combineOptions('integer_octal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -6958,13 +6952,14 @@ export function coerceToIntegerOctalLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, true))
 		currentHandle()?.admit?.(TSKindId.IntegerOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerOctalLong
+		TSKindId.IntegerOctalLong,
+		true
 	);
 	return F.buildIntegerOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7035,7 +7030,7 @@ export function coerceToIntegerOctalPlain<
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, true))
 		options = _combineOptions('integer_octal_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -7044,13 +7039,14 @@ export function coerceToIntegerOctalPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, true))
 		currentHandle()?.admit?.(TSKindId.IntegerOctalPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerOctalPlain
+		TSKindId.IntegerOctalPlain,
+		true
 	);
 	return F.buildIntegerOctalPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7131,7 +7127,7 @@ export function coerceToIntegerBinaryLong<
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, true))
 		options = _combineOptions('integer_binary_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -7145,13 +7141,14 @@ export function coerceToIntegerBinaryLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, true))
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerBinaryLong
+		TSKindId.IntegerBinaryLong,
+		true
 	);
 	return F.buildIntegerBinaryLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7222,7 +7219,7 @@ export function coerceToIntegerBinaryPlain<
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, true))
 		options = _combineOptions('integer_binary_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -7231,13 +7228,14 @@ export function coerceToIntegerBinaryPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, true))
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerBinaryPlain
+		TSKindId.IntegerBinaryPlain,
+		true
 	);
 	return F.buildIntegerBinaryPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7302,7 +7300,7 @@ export function coerceToIntegerLegacyOctalLong<
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, true))
 		options = _combineOptions('integer_legacy_octal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -7311,13 +7309,14 @@ export function coerceToIntegerLegacyOctalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, true))
 		currentHandle()?.admit?.(TSKindId.IntegerLegacyOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerLegacyOctalLong
+		TSKindId.IntegerLegacyOctalLong,
+		true
 	);
 	return F.buildIntegerLegacyOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7413,7 +7412,7 @@ export function coerceToIntegerDecimalLong<
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong))
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, true))
 		options = _combineOptions('integer_decimal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
@@ -7422,13 +7421,14 @@ export function coerceToIntegerDecimalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, [''] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, true))
 		currentHandle()?.admit?.(TSKindId.IntegerDecimalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerDecimalLong
+		TSKindId.IntegerDecimalLong,
+		true
 	);
 	return F.buildIntegerDecimalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),

@@ -801,7 +801,8 @@ export const structure: StructureTable = Object.freeze({
 	127: {
 		kind: 'string_end',
 		texts: [['_quote', 'StringEnd.quote', ['"', "'", '"""', "'''", '`']]],
-		options: ['content', 'quote']
+		options: ['content', 'quote'],
+		config: []
 	},
 	133: {
 		kind: 'module',

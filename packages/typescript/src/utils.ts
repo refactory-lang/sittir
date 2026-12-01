@@ -1377,7 +1377,8 @@ export const structure: StructureTable = Object.freeze({
 	224: {
 		kind: 'debugger_statement',
 		kindIds: [['_terminator', 'DebuggerStatement.terminator', [22, 175]]],
-		options: ['terminator']
+		options: ['terminator'],
+		config: []
 	},
 	225: {
 		kind: 'return_statement',
@@ -3910,7 +3911,8 @@ export const structure: StructureTable = Object.freeze({
 				[454]
 			]
 		],
-		config: ['elements']
+		config: ['elements'],
+		options: ['trailingComma']
 	},
 	454: {
 		kind: '_formal_parameters_elements_set_accessor_signature',

@@ -3330,9 +3330,10 @@ function withContinueStatement(node: object, setter: string, args: readonly unkn
 }
 
 export function buildDebuggerStatement(
-	_config: Partial<T.DebuggerStatement.Config> = {},
+	config: Partial<T.DebuggerStatement.Config> = {},
 	options?: T.DebuggerStatement.Options
 ): T.DebuggerStatement.Bound {
+	currentHandle()?.admit?.(TSKindId.DebuggerStatement, [config]);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.DebuggerStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
@@ -3351,9 +3352,10 @@ export function buildDebuggerStatement(
 
 function buildDebuggerStatement$patch(
 	source: object,
-	_config: Partial<T.DebuggerStatement.Config> = {},
+	config: Partial<T.DebuggerStatement.Config> = {},
 	options?: T.DebuggerStatement.Options
 ): T.DebuggerStatement.Bound {
+	currentHandle()?.admit?.(TSKindId.DebuggerStatement, [config]);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.DebuggerStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const

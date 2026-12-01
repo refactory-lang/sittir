@@ -845,24 +845,23 @@ export function preferredFacet<V>(token: V, facet: string, preference: string | 
 	return faceted.$with[facet]!(preference);
 }
 
-function onlyOptionsBlock(input: object): boolean {
-	const keys = Object.keys(input);
-	return keys.length === 0 || (keys.length === 1 && keys[0] === '$options');
+function holdsNoSlots(input: object, takesOptions: boolean): boolean {
+	return Object.keys(input).every((key) => key === '$type' || (takesOptions && key === '$options'));
 }
 
-export function isWrapperConfig(input: unknown, key: string, own: unknown): input is Record<string, unknown> {
+export function isWrapperConfig(input: unknown, key: string, own: unknown, takesOptions = false): input is Record<string, unknown> {
 	return (
 		input !== null &&
 		typeof input === 'object' &&
 		!Array.isArray(input) &&
 		!isNodeValue(input) &&
 		(!('$type' in input) || input.$type === own) &&
-		(key in input || onlyOptionsBlock(input))
+		(key in input || holdsNoSlots(input, takesOptions))
 	);
 }
 
-export function configFieldOr(input: unknown, key: string, orElse: () => unknown, own: unknown): unknown {
-	return isWrapperConfig(input, key, own) ? input[key] : orElse();
+export function configFieldOr(input: unknown, key: string, orElse: () => unknown, own: unknown, takesOptions = false): unknown {
+	return isWrapperConfig(input, key, own, takesOptions) ? input[key] : orElse();
 }
 
 /** Whether a read produced `v`, or rebuilt it from a node a read produced. */

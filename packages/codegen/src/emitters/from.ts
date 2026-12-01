@@ -62,7 +62,6 @@ import {
 	transparentContentKindNames,
 	transparentWrapperContentSlot,
 	registeredSlots,
-	optionKeysOf,
 	slotKeysOf,
 	pruneUnusedImports,
 	classifyKindsForResolver,
@@ -90,7 +89,8 @@ import {
 	splicedEnvelopeKindExprs,
 	storageCallExpr,
 	hoistedListKind,
-	isListKind
+	isListKind,
+	publicOptionKeysOf
 } from './factories.ts';
 import { buildSeparatedListContentSlot } from './wrap.ts';
 import { refineDefaultOf } from './refine-emit.ts';
@@ -252,7 +252,7 @@ function emitFromMapDeclaration(
 	);
 	const guarded = [...optioned.map(([key]) => key), ...builtOptioned.map(([key]) => key)].flatMap((key) => {
 		const kind = JSON.parse(key) as string;
-		const keys = optionKeysOf(nodeMap.nodes.get(kind) as never);
+		const keys = publicOptionKeysOf(nodeMap.nodes.get(kind) as never, nodeMap);
 		return keys.length === 0 ? [] : [[kind, keys] as const];
 	});
 	lines.push(
@@ -607,7 +607,7 @@ function emitBranchFrom(
 	const body: string[] = [];
 	if (spellingType !== undefined) {
 		const ownConfig = canDirectFactoryCall
-			? ` && isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`
+			? ` && isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)}, true)`
 			: '';
 		body.push(
 			'  const _block = (input as { readonly $options?: object } | undefined)?.$options;',
@@ -673,9 +673,10 @@ function emitBranchFrom(
 				spelled.length === 0
 					? optionsArg
 					: `, _spelled === undefined ? options : { ...options, ${spelled.map(([side, slot]) => `${slot.propertyName}: options?.${slot.propertyName} ?? _spelled.${side}`).join(', ')} }`;
-			const wrapperGuard = `isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`;
+			const takesOptions = spellingType !== undefined ? ', true' : '';
+			const wrapperGuard = `isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)}${takesOptions})`;
 			body.push(...admitStatement(node.kind, nodeMap, kindEntries, '[input]', undefined, true).map((line) => `  if (currentHandle()?.admit !== undefined && ${wrapperGuard}) ${line.trimStart()}`));
-			const inputExpr = `configFieldOr(input, ${JSON.stringify(soleField.propertyName)}, () => ${bare}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`;
+			const inputExpr = `configFieldOr(input, ${JSON.stringify(soleField.propertyName)}, () => ${bare}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)}${takesOptions})`;
 			const soleShape = numericSlotShape(soleField);
 			const numeric = soleShape !== undefined;
 			if (numeric) body.push(`  const _value = ${inputExpr};`);
@@ -774,7 +775,7 @@ function emitRestParamFromResolver(
 ): string {
 	const typeCheck = kindDiscriminantCheck(kind, kindEntries, nodeMap);
 	const source = leadingOptions === undefined ? 'input' : '_rest';
-	const split = leadingOptions === undefined ? [] : leadingOptionsSplit(leadingOptions, source, 'readonly unknown[]', 'input', unwrapConfigKey === undefined ? undefined : { kind, listKey: unwrapConfigKey });
+	const split = leadingOptions === undefined ? [] : leadingOptionsSplit(leadingOptions, source, 'readonly unknown[]', 'input', unwrapConfigKey === undefined ? undefined : { kind, listKey: unwrapConfigKey, own: typeCheck });
 	const hasNumericDiscriminant = findOwnKindEntry(kindEntries, kind) !== undefined;
 	const unwrap =
 		unwrapConfigKey === undefined
@@ -1358,9 +1359,7 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  for (const key of Object.keys(given)) {');
 	lines.push('    if ((own as Record<string, unknown>)[key] !== undefined) throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);');
 	lines.push('  }');
-	lines.push('  const merged = Object.create(own) as object;');
-	lines.push('  for (const key of Object.keys(given)) Object.defineProperty(merged, key, { value: (given as Record<string, unknown>)[key], enumerable: true, writable: true, configurable: true });');
-	lines.push('  return merged;');
+	lines.push('  return Object.assign({ ...own }, given);');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _readOptions(kind: string, rest: _LooseFieldInput, options?: object): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {');
