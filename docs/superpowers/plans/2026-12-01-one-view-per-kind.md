@@ -70,7 +70,7 @@ it('a $with draft of a parsed node is not $equals that node', ...);
 it('$equals answers for a released node without reading it', ...);                          // arena: release, then compare
 it('a tree never released keeps no view after its caller drops it', ...);                   // --expose-gc; a guard: green on master too
 it('a parsed root keeps its $errors with no registration', ...);                            // and a root whose kind is not the grammar's root, if one occurs
-it('after an arena root is released its text reads and renders refuse; an object read after dispose works', ...);
+it('after an arena root is released its renders refuse; an object read after dispose works', ...);
 it('QueryView.includes finds a node reached by another route', ...);                         // compares by $equals, not ===
 it('$query on a built node is undefined and engine.query refuses it as today', ...);
 ```
@@ -203,3 +203,31 @@ Expected: PASS; rows and bytes unchanged; arena rows unchanged; object storage's
 ```bash
 git commit -m "feat(objects): an object node names its kind's members, parsed and built alike"
 ```
+
+### Task 4: A released record refuses every read
+
+The maintainer, 2026-12-01: "Tombstone + flag check". Its own PR, after Task 1 merges, independent of Tasks 2 and 3.
+
+**Files:**
+- Modify: the native release (`release_held`, where a record's count reaches zero and its header word is already loaded): set the released bit in that word.
+- Modify: the record header layouts (built and parsed) and their JS readers (`headerKind` and its peers), which mask the bit out of the kind.
+- Modify: `packages/codegen/src/emitters/wrap.ts` (`emitRecordHandle`) and `packages/codegen/src/emitters/record-construction.ts`, and `packages/common/src/record-view.ts` (`parsedLeaf`): every arena accessor and leaf text read refuses when the arena's waiting-release flag is set (crossing first) or its record's header word has the bit, with the released-arena message.
+- Test: `packages/rust/tests/released-reads.test.ts` (new)
+
+**Interfaces:**
+- Produces: one bit of each record header, above the kind, flag and layout fields, meaning released. The kind readers never return it.
+
+- [ ] **Step 1: Find the bit.** Name the free bit in the built header (above kind, flag and layout codes) and in the parsed header (above `PARSED_KIND_BITS`), and what the parsed header's upper bits hold today. Confirm that nothing reuses a released record's words inside a live chunk. Stop and report if either fails.
+- [ ] **Step 2: Write the failing tests, arena storage, with a second tree holding the chunk live**
+
+```ts
+it('a child accessor of a released root refuses', ...);          // fn.body() after root[Symbol.dispose]()
+it('a leaf text read of a released root refuses', ...);           // fn.name().$text()
+it('a read in the same job as the release refuses', ...);         // no await between dispose and read
+it('a record still held elsewhere keeps answering', ...);         // a built root holding the child
+```
+
+- [ ] **Step 3: Run them to verify they fail** (`fn.body()` and `$text()` answer today).
+- [ ] **Step 4: Implement and regenerate** (`pnpm run regen:all`).
+- [ ] **Step 5: Gates, `cargo test` for the release, and the paired-refs run.** The per-accessor cost (one header-word load, the flag load, a mask and a branch) is reported per arena row against master; any row slower on any CPU stops for brainstorm.
+- [ ] **Step 6: Commit, Codex, PR.**
