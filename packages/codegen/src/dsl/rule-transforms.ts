@@ -99,8 +99,9 @@ export function tokenBodyKey(rule: AnyRule): string {
 export interface TextTokenMintCtx<R> {
 	readonly symbol: (name: string) => R;
 	readonly namingRules?: Readonly<Record<string, AnyRule>>;
-	readonly selects?: (site: AnyRule) => R | undefined;
+	readonly selects?: (site: AnyRule, owner: string) => R | undefined;
 	readonly unhoistable?: ReadonlySet<string>;
+	readonly sameForms?: (name: string, first: R, other: R) => boolean;
 }
 
 interface TextSiteCtx<T> {
@@ -139,10 +140,10 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 	const { selects } = ctx;
 	const selected = new Map<string, R>();
 	if (selects !== undefined) {
-		for (const [, rule] of nonTerminal(rules))
+		for (const [owner, rule] of nonTerminal(rules))
 			mapTextTokenSites(rule, {
 				visit: (site) => {
-					const body = selects(site);
+					const body = selects(site, owner);
 					if (body !== undefined) selected.set(bodyKey(site), bodyOf(body));
 					return site;
 				}
@@ -194,7 +195,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 					const identity = tokenBodyKey(chosen);
 					const claimed = identities.get(name);
 					if (claimed === undefined) identities.set(name, identity);
-					else if (claimed !== identity) throw new Error(`mintInlineTextTokens: '${owner}' and '${ownersOf[name]![0]}' mint '${name}' for different tokens`);
+					else if (claimed !== identity && ctx.sameForms?.(name, bodies.get(name)!, chosen) !== true) throw new Error(`mintInlineTextTokens: '${owner}' and '${ownersOf[name]![0]}' mint '${name}' for different tokens`);
 				}
 				if (!(ownersOf[name] ??= []).includes(owner)) ownersOf[name].push(owner);
 				const reference = ctx.symbol(name);

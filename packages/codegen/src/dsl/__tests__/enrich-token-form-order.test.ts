@@ -131,7 +131,8 @@ describe('two different split tokens that would share one minted name are refuse
 describe('two spellings of one token under one minted name are one token', () => {
 	it.each([
 		['unsplit', "/[a-z]+/", "token(/[a-z]+/)"],
-		['split', "token(seq('[', choice(optional('x'), optional(seq('y', 'z'))), ']'))", "token(seq('[', optional(choice('x', seq('y', 'z'))), ']'))"]
+		['split', "token(seq('[', choice(optional('x'), optional(seq('y', 'z'))), ']'))", "token(seq('[', optional(choice('x', seq('y', 'z'))), ']'))"],
+		['split, one optional doubled', "token(seq('[', optional(choice('x', seq('y', 'z'))), ']'))", "token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']'))"]
 	])('%s', async (_, first, second) => {
 		const raw = await evaluateTempGrammar({ extras: '', rules: `source: ($) => seq($.a, $._a), a: () => seq('(', ${first}, ')'), _a: () => seq('[', ${second}, ']')` }, '', {});
 		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
@@ -147,5 +148,18 @@ describe('an inline token whose name the hoist leaves alone is not minted early'
 			{}
 		);
 		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+	}, 60_000);
+});
+
+describe('a later layer that writes a token\'s shape keeps its shape diagnostic', () => {
+	it.each([
+		['inline in its owner', "source: ($) => repeat($.item), item: () => seq('(', 'q', ')')", "edits: { item: { 1: token(seq('[', choice(optional('x'), optional(seq('y', 'z'))), ']')) } }", 'item'],
+		['as a named rule', "source: ($) => repeat($.item), item: ($) => seq('(', $.t, ')'), t: () => token(seq('[', 'q', ']'))", "edits: { t: { 0: seq('[', choice(optional('x'), optional(seq('y', 'z'))), ']') } }", 't']
+	])('%s', async (_, rules, config, owner) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules }, config);
+		expect((raw.layerDiagnostics ?? []).map((d) => [d.code, d.ownerKind ?? null])).toEqual([
+			['shared-optional-choice', owner],
+			['layer-not-enrich-fixpoint', null]
+		]);
 	}, 60_000);
 });
