@@ -110,6 +110,8 @@ def entryOf(key):
 
 def described(key):
     g, at, name, what = key
+    if name == 'leaf texts':
+        return f'{g} {at} leaf texts'
     return f'{g}, {entryOf(key)}' if g in ('construction', 'long list') else f'{g} {entryOf(key)}: {what}'
 
 
@@ -130,9 +132,20 @@ profiles = set()
 mismatches = []
 hashes = {v: [{} for _ in range(ROUNDS)] for v in VERSIONS}
 corpus = []
+
+
+def workerResult(kind, g, v, r):
+    name = f'{kind}-{g}-{v}-{r}.json'
+    x = read(name)
+    if (x['grammar'], x['nodeStorage']) != (g, storageOf(v)):
+        mismatches.append(f"{name} holds {x['grammar']} in {x['nodeStorage']} storage")
+    hashes[v][r][(g, kind, 'leaf texts', '')] = [x['signature']['texts'], x['signature']['leaves'], x['signature'].get('built')]
+    return x
+
+
 for g in GRAMMARS:
-    results = {v: [read(f'corpus-{g}-{v}-{r}.json') for r in range(ROUNDS)] for v in VERSIONS}
-    builtResults = {v: [read(f'built-{g}-{v}-{r}.json') for r in range(ROUNDS)] for v in VERSIONS}
+    results = {v: [workerResult('corpus', g, v, r) for r in range(ROUNDS)] for v in VERSIONS}
+    builtResults = {v: [workerResult('built', g, v, r) for r in range(ROUNDS)] for v in VERSIONS}
     signature = results[IDENTITY][0]['signature']
     for v, xs in results.items():
         for r, x in enumerate(xs):

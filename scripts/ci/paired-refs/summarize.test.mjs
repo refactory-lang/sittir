@@ -24,7 +24,9 @@ const NAMINGS = [
 	[false, false, true, 'commented']
 ];
 
-function measured(dir, held, sampleOf, builtOf) {
+const labelled = (kind, version, grammar) => ({ grammar, nodeStorage: version.endsWith('-arena') ? 'arena' : 'object' });
+
+function measured(dir, held, sampleOf, builtOf, labelOf) {
 	const runs = join(dir, 'runs');
 	mkdirSync(runs, { recursive: true });
 	const json = (name, value) => writeFileSync(join(dir, name), JSON.stringify(value));
@@ -39,7 +41,8 @@ function measured(dir, held, sampleOf, builtOf) {
 					edits: Object.fromEntries(['body', 'items'].map((key) => [key, held(version, grammar, at, key, round)]))
 				}));
 				json(`runs/corpus-${grammar}-${version}-${round}.json`, {
-					signature: { entries: 4 },
+					...labelOf('corpus', version, grammar),
+					signature: { texts: held(version, grammar, 'corpus', 'leaf texts', round), leaves: 4, entries: 4 },
 					buildProfile: 'release',
 					samples: [sampleOf(version)],
 					samplesMatched: [sampleOf(version)],
@@ -47,7 +50,8 @@ function measured(dir, held, sampleOf, builtOf) {
 					byEntry
 				});
 				json(`runs/built-${grammar}-${version}-${round}.json`, {
-					signature: { leaves: 4 },
+					...labelOf('built', version, grammar),
+					signature: { texts: held(version, grammar, 'built', 'leaf texts', round), leaves: 4 },
 					buildProfile: 'release',
 					samples: [builtOf(version)],
 					samplesMatched: [builtOf(version)],
@@ -128,10 +132,10 @@ const outputOf = (version, grammar, at, key) =>
 			? 'changed'
 			: 'kept';
 
-function summarize(held, identity, sampleOf = () => SAMPLE, builtOf = () => BUILT_SAMPLE) {
+function summarize(held, identity, sampleOf = () => SAMPLE, builtOf = () => BUILT_SAMPLE, labelOf = labelled) {
 	const dir = mkdtempSync(join(tmpdir(), 'paired-refs-summary-'));
 	try {
-		measured(dir, held, sampleOf, builtOf);
+		measured(dir, held, sampleOf, builtOf, labelOf);
 		const { GITHUB_STEP_SUMMARY: _, ...env } = process.env;
 		const run = spawnSync('python3', [SUMMARIZE, dir, EARLIER, '--identity', identity], { encoding: 'utf8', env });
 		const written = join(dir, 'summary.json');
@@ -317,3 +321,25 @@ test("the built-text rows are read from the built worker's own results, and the 
 		assert.equal(row.ms['feature-arena'].textReadMs, 0.4, row.grammar);
 	}
 });
+
+for (const kind of ['corpus', 'built']) {
+	test(`a ${kind} result whose leaf texts differ from the identity tree's is named`, () => {
+		const held = (version, grammar, entry, key, round) =>
+			version === 'prefold-arena' && grammar === 'regex' && entry === kind ? 'other' : outputOf(version, grammar, entry, key);
+		const { status, summary } = summarize(held, 'feature');
+		assert.equal(status, 1);
+		assert.deepEqual(summary.mismatches, [
+			'prefold-arena rounds 0, 1, 2, 3, 4: 1 apart from feature: regex ' + kind + ' leaf texts',
+			'prefold-arena rounds 0, 1, 2, 3, 4: 1 apart from prefold: regex ' + kind + ' leaf texts'
+		]);
+	});
+
+	test(`a ${kind} result read with another grammar or storage than its file names is named`, () => {
+		const labelOf = (at, version, grammar) =>
+			at === kind && version === 'master-arena' && grammar === 'python' ? { grammar: 'rust', nodeStorage: 'object' } : labelled(at, version, grammar);
+		const { status, summary } = summarize(outputOf, 'feature', () => SAMPLE, () => BUILT_SAMPLE, labelOf);
+		assert.equal(status, 1);
+		assert.deepEqual(summary.mismatches, [0, 1, 2, 3, 4].map((round) => `${kind}-python-master-arena-${round}.json holds rust in object storage`));
+	});
+}
+
