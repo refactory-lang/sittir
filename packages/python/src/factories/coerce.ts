@@ -1926,12 +1926,13 @@ const _K37: readonly string[] = [
 	'list_splat',
 	'parenthesized_list_splat'
 ];
-const _K38: readonly string[] = ['interpolation', 'string_content'];
-const _K39: readonly string[] = ['escape_interpolation', 'not_escape_sequence', 'string_fragment'];
-const _K40: readonly string[] = ['format_specifier_text'];
-const _K41: readonly string[] = ['format_expression'];
-const _K42: readonly string[] = ['pass_statement', 'break_statement', 'continue_statement'];
-const _K43: readonly string[] = [
+const _K38: readonly string[] = ['trailingComma'];
+const _K39: readonly string[] = ['interpolation', 'string_content'];
+const _K40: readonly string[] = ['escape_interpolation', 'not_escape_sequence', 'string_fragment'];
+const _K41: readonly string[] = ['format_specifier_text'];
+const _K42: readonly string[] = ['format_expression'];
+const _K43: readonly string[] = ['pass_statement', 'break_statement', 'continue_statement'];
+const _K44: readonly string[] = [
 	'future_import_statement',
 	'import_statement',
 	'import_from_statement',
@@ -1946,7 +1947,7 @@ const _K43: readonly string[] = [
 	'exec_statement',
 	'type_alias_statement'
 ];
-const _K44: readonly string[] = [
+const _K45: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -1989,8 +1990,8 @@ const _K44: readonly string[] = [
 	'parenthesized_list_splat',
 	'keyword_argument'
 ];
-const _K45: readonly string[] = ['key_value_pattern', 'splat_pattern_list', 'splat_pattern_dictionary'];
-const _K46: readonly string[] = [
+const _K46: readonly string[] = ['key_value_pattern', 'splat_pattern_list', 'splat_pattern_dictionary'];
+const _K47: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -2030,10 +2031,13 @@ const _K46: readonly string[] = [
 	'as_pattern',
 	'slice'
 ];
-const _K47: readonly string[] = ['pair', 'dictionary_splat'];
-const _K48: readonly string[] = ['for_in_clause', 'if_clause'];
-const _K49: readonly string[] = ['except_clause_exception_as', 'except_clause_exception_list'];
-const _K50: readonly string[] = [
+const _K48: readonly string[] = ['pair', 'dictionary_splat'];
+const _K49: readonly string[] = ['for_in_clause', 'if_clause'];
+const _K50: readonly string[] = ['radixPrefix', 'marker'];
+const _K51: readonly string[] = ['radixPrefix'];
+const _K52: readonly string[] = ['marker'];
+const _K53: readonly string[] = ['except_clause_exception_as', 'except_clause_exception_list'];
+const _K54: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -2078,7 +2082,7 @@ const _K50: readonly string[] = [
 	'assignment_type',
 	'assignment_typed'
 ];
-const _K51: readonly string[] = [
+const _K55: readonly string[] = [
 	'_simple_statements',
 	'if_statement',
 	'for_statement',
@@ -2091,7 +2095,7 @@ const _K51: readonly string[] = [
 	'decorated_definition_class_declaration',
 	'match_statement'
 ];
-const _K52: readonly string[] = ['class_definition', 'method_declaration', 'constructor_declaration'];
+const _K56: readonly string[] = ['class_definition', 'method_declaration', 'constructor_declaration'];
 
 export const coerceToModule: EmptyForm<
 	T.EmptyModule,
@@ -5490,7 +5494,7 @@ export function resolveString_stringStart(
 }
 
 export function resolveString_contents(value: T.String.LooseConfig['contents']): Admit<T.String['_content']> {
-	return _resolveMany<T.Interpolation | T.StringContent>(value, _K0, _K38);
+	return _resolveMany<T.Interpolation | T.StringContent>(value, _K0, _K39);
 }
 
 export function resolveString_stringEnd(
@@ -5535,7 +5539,7 @@ export const coerceToStringContent: Seat<T.StringContent.LooseArgs, ReturnType<t
 			_resolveKindEnumItems(_elems, [TSKindId.NotEscapeSequence], (_v) =>
 				_resolveMany<T.EscapeInterpolation | T.EscapeSequence | TSKindId.NotEscapeSequence | T.StringFragment>(
 					_v,
-					_K39,
+					_K40,
 					_super_escape_sequence
 				)
 			),
@@ -5606,7 +5610,7 @@ export const coerceToFormatSpecifier: Seat<T.FormatSpecifier.LooseArgs, ReturnTy
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildFormatSpecifier(
-		...(_resolveMany<T.FormatSpecifierText | T.FormatExpression>(_elems, _K40, _K41) as unknown as Parameters<
+		...(_resolveMany<T.FormatSpecifierText | T.FormatExpression>(_elems, _K41, _K42) as unknown as Parameters<
 			typeof F.buildFormatSpecifier
 		>)
 	);
@@ -5723,7 +5727,7 @@ export const coerceToSimpleStatementsElements: Seat<
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.SimpleStatement>(_v, _K42, _K43)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.SimpleStatement>(_v, _K43, _K44)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -5893,7 +5897,7 @@ export const coerceToArgumentListElements: Seat<
 						_resolveMany<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>(
 							_v,
 							_K7,
-							_K44
+							_K45
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
@@ -5994,7 +5998,7 @@ export const coerceToDictPatternElements: Seat<
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildDictPatternElements>;
 	return (F.buildDictPatternElements as (...args: unknown[]) => ReturnType<typeof F.buildDictPatternElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.KeyValuePattern | T.SplatPattern>(els, _K0, _K45), [
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.KeyValuePattern | T.SplatPattern>(els, _K0, _K46), [
 			'key_value_pattern',
 			'splat_pattern_list',
 			'splat_pattern_dictionary'
@@ -6023,7 +6027,7 @@ export const coerceToSubscripts: Seat<T.Subscripts.LooseArgs, ReturnType<typeof 
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.Slice>(_v, _K7, _K46)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.Slice>(_v, _K7, _K47)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -6094,7 +6098,7 @@ export const coerceToDictionaryElements: Seat<
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildDictionaryElements>;
 	return (F.buildDictionaryElements as (...args: unknown[]) => ReturnType<typeof F.buildDictionaryElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Pair | T.DictionarySplat>(els, _K0, _K47), [
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Pair | T.DictionarySplat>(els, _K0, _K48), [
 			'pair',
 			'dictionary_splat'
 		]) as unknown as NonEmptyArray<Admit<T.Pair | T.DictionarySplat>>)
@@ -6654,7 +6658,7 @@ export const coerceToComprehensionClauses: Seat<
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildComprehensionClauses(
-		...(_resolveMany<T.ForInClause | T.IfClause>(_elems, _K0, _K48) as unknown as Parameters<
+		...(_resolveMany<T.ForInClause | T.IfClause>(_elems, _K0, _K49) as unknown as Parameters<
 			typeof F.buildComprehensionClauses
 		>)
 	);
@@ -6728,7 +6732,7 @@ export function coerceToIntegerHexLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, _K50)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		if (_own0 !== undefined) {
 			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
@@ -6754,13 +6758,14 @@ export function coerceToIntegerHexLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, _K50))
 		currentHandle()?.admit?.(TSKindId.IntegerHexLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerHexLong
+		TSKindId.IntegerHexLong,
+		_K50
 	);
 	return F.buildIntegerHexLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -6830,7 +6835,7 @@ export function coerceToIntegerHexPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, _K51)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		if (_own0 !== undefined) {
 			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
@@ -6845,13 +6850,14 @@ export function coerceToIntegerHexPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, _K51))
 		currentHandle()?.admit?.(TSKindId.IntegerHexPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerHexPlain
+		TSKindId.IntegerHexPlain,
+		_K51
 	);
 	return F.buildIntegerHexPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -6931,7 +6937,7 @@ export function coerceToIntegerOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, _K50)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		if (_own0 !== undefined) {
 			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
@@ -6957,13 +6963,14 @@ export function coerceToIntegerOctalLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, _K50))
 		currentHandle()?.admit?.(TSKindId.IntegerOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerOctalLong
+		TSKindId.IntegerOctalLong,
+		_K50
 	);
 	return F.buildIntegerOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7033,7 +7040,7 @@ export function coerceToIntegerOctalPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, _K51)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		if (_own0 !== undefined) {
 			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
@@ -7048,13 +7055,14 @@ export function coerceToIntegerOctalPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, _K51))
 		currentHandle()?.admit?.(TSKindId.IntegerOctalPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerOctalPlain
+		TSKindId.IntegerOctalPlain,
+		_K51
 	);
 	return F.buildIntegerOctalPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7134,7 +7142,7 @@ export function coerceToIntegerBinaryLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, _K50)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		if (_own0 !== undefined) {
 			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
@@ -7160,13 +7168,14 @@ export function coerceToIntegerBinaryLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, _K50))
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerBinaryLong
+		TSKindId.IntegerBinaryLong,
+		_K50
 	);
 	return F.buildIntegerBinaryLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7236,7 +7245,7 @@ export function coerceToIntegerBinaryPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, _K51)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		if (_own0 !== undefined) {
 			if ((options as Record<string, unknown> | undefined)?.['radixPrefix'] !== undefined)
@@ -7251,13 +7260,14 @@ export function coerceToIntegerBinaryPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, _K51))
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerBinaryPlain
+		TSKindId.IntegerBinaryPlain,
+		_K51
 	);
 	return F.buildIntegerBinaryPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7321,7 +7331,7 @@ export function coerceToIntegerLegacyOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, _K52)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
 		if (_own0 !== undefined) {
 			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
@@ -7336,13 +7346,14 @@ export function coerceToIntegerLegacyOctalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, _K52))
 		currentHandle()?.admit?.(TSKindId.IntegerLegacyOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerLegacyOctalLong
+		TSKindId.IntegerLegacyOctalLong,
+		_K52
 	);
 	return F.buildIntegerLegacyOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7437,7 +7448,7 @@ export function coerceToIntegerDecimalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, _K52)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
 		if (_own0 !== undefined) {
 			if ((options as Record<string, unknown> | undefined)?.['marker'] !== undefined)
@@ -7452,13 +7463,14 @@ export function coerceToIntegerDecimalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, [''] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, _K52))
 		currentHandle()?.admit?.(TSKindId.IntegerDecimalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerDecimalLong
+		TSKindId.IntegerDecimalLong,
+		_K52
 	);
 	return F.buildIntegerDecimalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7962,7 +7974,7 @@ export const coerceToExceptClauseExceptionList: Seat<
 export function resolveExceptClauseException_content(
 	value: T.ExceptClauseException.LooseConfig['content']
 ): Admit<T.ExceptClauseException['_content']> {
-	return _resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(value, _K0, _K49);
+	return _resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(value, _K0, _K53);
 }
 
 export const coerceToExceptClauseException: ConfigSeat<
@@ -7977,7 +7989,7 @@ export const coerceToExceptClauseException: ConfigSeat<
 		_resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(
 			configFieldOr(input, 'content', () => input, TSKindId.ExceptClauseException),
 			_K0,
-			_K49
+			_K53
 		)
 	);
 };
@@ -8106,7 +8118,7 @@ export function resolveAssignmentEq_name(value: T.AssignmentEq.LooseConfig['name
 export function resolveAssignmentEq_value(value: T.AssignmentEq.LooseConfig['value']): Admit<T.AssignmentEq['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(value, _K7, _K50)
+			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(value, _K7, _K54)
 		),
 		[]
 	);
@@ -8693,7 +8705,7 @@ export const coerceToBlockClassDeclaration: Seat<
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildBlockClassDeclaration(
-		...(_resolveMany<T.StatementClassDefinition>(_elems, _K0, _K51) as unknown as Parameters<
+		...(_resolveMany<T.StatementClassDefinition>(_elems, _K0, _K55) as unknown as Parameters<
 			typeof F.buildBlockClassDeclaration
 		>)
 	);
@@ -8747,7 +8759,7 @@ export function resolveDecoratedDefinitionClassDeclaration_decorators(
 export function resolveDecoratedDefinitionClassDeclaration_definition(
 	value: T.DecoratedDefinitionClassDeclaration.LooseConfig['definition']
 ): Admit<T.DecoratedDefinitionClassDeclaration['_definition']> {
-	return _resolveOne<T.ClassDefinition | T.MethodDeclaration | T.ConstructorDeclaration>(value, _K0, _K52);
+	return _resolveOne<T.ClassDefinition | T.MethodDeclaration | T.ConstructorDeclaration>(value, _K0, _K56);
 }
 
 export const coerceToDecoratedDefinitionClassDeclaration: ConfigSeat<

@@ -608,9 +608,11 @@ function emitBranchFrom(
 					];
 	}
 	const body: string[] = [];
+	const ownKeys = optionKeysOf(node);
+	const ownKeysArg = ownKeys.length === 0 ? '' : `, ${intern(ownKeys)}`;
 	if (spellingType !== undefined) {
 		const ownGuard = canDirectFactoryCall
-			? `_isConfigBag(input) && isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`
+			? `_isConfigBag(input) && isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)}${ownKeysArg})`
 			: '_isConfigBag(input)';
 		body.push(...ownOptionReads(node.kind, optionKeysOf(node), 'input', 'options', '  ', ownGuard));
 	}
@@ -673,9 +675,9 @@ function emitBranchFrom(
 				spelled.length === 0
 					? optionsArg
 					: `, _spelled === undefined ? options : { ...options, ${spelled.map(([side, slot]) => `${slot.propertyName}: options?.${slot.propertyName} ?? _spelled.${side}`).join(', ')} }`;
-			const wrapperGuard = `isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`;
+			const wrapperGuard = `isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)}${ownKeysArg})`;
 			body.push(...admitStatement(node.kind, nodeMap, kindEntries, '[input]', undefined, true).map((line) => `  if (currentHandle()?.admit !== undefined && ${wrapperGuard}) ${line.trimStart()}`));
-			const inputExpr = `configFieldOr(input, ${JSON.stringify(soleField.propertyName)}, () => ${bare}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`;
+			const inputExpr = `configFieldOr(input, ${JSON.stringify(soleField.propertyName)}, () => ${bare}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)}${ownKeysArg})`;
 			const soleShape = numericSlotShape(soleField);
 			const numeric = soleShape !== undefined;
 			if (numeric) body.push(`  const _value = ${inputExpr};`);

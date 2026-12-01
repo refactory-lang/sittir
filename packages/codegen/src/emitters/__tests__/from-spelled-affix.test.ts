@@ -80,7 +80,7 @@ const PASSED = { passed: true };
 function runLong(emitted: string): (input: unknown, options?: unknown) => Built | typeof PASSED {
 	const source = stripTypeScriptTypes(coercerOf(emitted, 'coerceToLong').replace(/^export /gm, ''));
 	const F = { buildLong: (content: unknown, options: unknown): Built => ({ content, options }) };
-	return new Function('F', 'isNodeValue', 'spelledForm', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'TSKindId', '_resolveOne', '_K0', '_isConfigBag', `${source}\nreturn coerceToLong;`)(
+	return new Function('F', 'isNodeValue', 'spelledForm', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'TSKindId', '_resolveOne', '_K0', '_isConfigBag', '_K1', '_K2', '_K3', '_K4', `${source}\nreturn coerceToLong;`)(
 		F,
 		(value: unknown) => value === PASSED,
 		spelledForm,
@@ -90,7 +90,11 @@ function runLong(emitted: string): (input: unknown, options?: unknown) => Built 
 		{ Long: 1 },
 		(value: unknown) => value,
 		0,
-		(value: unknown) => typeof value === 'object' && value !== null && !Array.isArray(value) && value !== PASSED
+		(value: unknown) => typeof value === 'object' && value !== null && !Array.isArray(value) && value !== PASSED,
+		['suffix'],
+		['suffix'],
+		['suffix'],
+		['suffix']
 	) as (input: unknown, options?: unknown) => Built | typeof PASSED;
 }
 

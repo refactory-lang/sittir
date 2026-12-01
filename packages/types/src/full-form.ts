@@ -27,9 +27,11 @@ export type CoercedSpelling<
 		? I extends Record<`_${K}`, infer P extends Alts>
 			? P
 			: Alts
-		: 0 extends 1 & O
-			? Alts
-			: OptionedSpelling<O, K, SpelledAffix<I, Alts, Default, Side>>;
+		: I extends Record<K, infer P extends Alts>
+			? P
+			: 0 extends 1 & O
+				? Alts
+				: OptionedSpelling<O, K, SpelledAffix<I, Alts, Default, Side>>;
 
 type OptionedSpelling<O, K extends string, Fallback> = O extends unknown
 	? K extends keyof O

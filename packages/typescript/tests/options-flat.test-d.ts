@@ -6,7 +6,7 @@
  */
 
 import { buildDebuggerStatement } from '../src/factories/objects.ts';
-import { coerceToClassStaticBlock, coerceToExpressionStatement, coerceToTryStatement } from '../src/factories/coerce.ts';
+import { coerceToClassStaticBlock, coerceToExpressionStatement, coerceToNumberHex, coerceToTryStatement } from '../src/factories/coerce.ts';
 import { TSKindId } from '../src/kinds.ts';
 
 const built = buildDebuggerStatement();
@@ -26,3 +26,7 @@ export const nestedOwn = coerceToClassStaticBlock({ body: { statements: [built],
 
 // @ts-expect-error a hex number takes no option named terminator
 export const foreign = coerceToExpressionStatement({ $type: TSKindId.NumberHex, content: 'ff', terminator: TSKindId.Semi });
+
+const configured = coerceToNumberHex({ content: 'ff', radixPrefix: '0X' });
+
+export const configuredSpelling: '0X' = configured._radixPrefix;
