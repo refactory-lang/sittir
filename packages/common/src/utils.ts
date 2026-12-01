@@ -1033,6 +1033,7 @@ export {
 	type ProjectedInterior
 } from './interior.ts';
 export { mapTriviaEntries, wrapRegistered };
+export { nodeEquals } from './equals.ts';
 export * from './runtime.ts';
 export {
 	positionWords,

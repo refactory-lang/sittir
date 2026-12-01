@@ -20,6 +20,7 @@ import type { TreeHandle } from './read.ts';
 import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
+import { nodeEquals } from './equals.ts';
 import { refuse, slotItems } from './query-holds.ts';
 import { portablePathOf, readsAs } from './portable/classify.ts';
 import { kindOf, type KindTest } from './language.ts';
@@ -281,7 +282,7 @@ function view(context: Context, source: Source, steps: readonly Step[]): QueryVi
 		findIndex: (predicate) => findIndex(items(), predicate),
 		some: (predicate) => findIndex(items(), predicate) >= 0,
 		every: (predicate) => findIndex(items(), (node, index) => !predicate(node, index)) < 0,
-		includes: (node) => findIndex(items(), (candidate) => candidate === node) >= 0,
+		includes: (node) => findIndex(items(), (candidate) => candidate === node || (typeof candidate === 'object' && candidate !== null && nodeEquals.call(candidate, node))) >= 0,
 		reduce: (fn, ...initial) => reduce(items(), fn, initial),
 		forEach: (fn) => forEach(items(), fn),
 		at: (index) => at(items(), index),

@@ -124,6 +124,15 @@ export interface NodeMethods {
 	 * @throws Always, naming `toJSON`.
 	 */
 	toJSON(): never;
+	/**
+	 * Whether `other` is this node, by address: a node a query returns and the node an accessor returns for the same
+	 * position are `$equals` though they may be two objects. A built node of object construction, and a node built
+	 * but not yet placed, equal only themselves. Reads no record, so it answers after the node is released.
+	 *
+	 * @param other - Any value.
+	 * @returns `true` when `other` names the same node of the same engine, of the same kind.
+	 */
+	$equals(other: unknown): boolean;
 }
 
 /** What a node of the grammar's root kind carries, parsed, built or edited: a way to save itself to a file. */
