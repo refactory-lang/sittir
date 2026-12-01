@@ -35,7 +35,7 @@ The maintainer, 2026-12-01: the one-view work first, then the record-dedup clean
 
 Alongside, blocking none of these: arena plan Task 7 Step 1 (the measurements), and arena plan Task 6f Steps 3 and 4.
 
-Open, for the maintainer: one owner for what a view does after its record's release or its chunk's free. View plan Task 4 (the released bit), the reuse of a freed chunk's number (`ArenaChunks::number`) and arena plan Task 12's review item 7 each hold part of it.
+What a view does after its record's release or its chunk's free, including a freed chunk's number being reused, is owned by view plan Task 4 (the maintainer, 2026-12-01).
 
 ## Global Constraints
 
@@ -62,7 +62,7 @@ Open, for the maintainer: one owner for what a view does after its record's rele
 4. **A deeply nested source hydrated at parse.** 10,000 levels hydrate without overflow, with no napi call on a grown segment. Owned by Task 6.
 5. **A built node that links parsed nodes, rendered after the parsed root is released.** Expected: it renders byte-identical to its render before the release. Owned by Task 6.
 6. **A second call into the same engine while one is running,** for example from a finalizer or a callback that reaches the engine. Expected: refused by name, with no deadlock and no aliasing `&mut`. Owned by Task 9.
-7. **A JavaScript view of a built chunk kept past the chunk's free.** Expected: the view is detached (`byteLength` 0) before the memory goes, never a read of freed memory. Owned by Task 12.
+7. **A JavaScript view of a built chunk kept past the chunk's free.** Expected: the view is detached (`byteLength` 0) before the memory goes, never a read of freed memory. Owned by view plan Task 4, which holds what a view does after its record's release or its chunk's free (the maintainer, 2026-12-01). Arena plan Task 12 makes the engine the one owner of chunk memory, and its Step 1 test pins the detach.
 
 ---
 
@@ -477,7 +477,7 @@ ruled 2026-11-16 ("let's fix the 14 functions"); outline accepted 2026-11-16. **
 
 ### Task 6f: A built root's edit is no slower in arena storage than in object storage
 
-**Status:** merged as #1327 (`f5fdf31f7`), 2026-11-29: placement (B) and Step C, built-root edits at or under master's arena on every row (paired run 46275776854). The leaf-text reread it left open as work merged as #1339 (`f41e72f55`), 2026-12-01. Open: Step 3, arena against object storage on the built-root edit rows, not reported on the landing head (the last run that reported it, 46073808758, had 1.36–3.77); and Step 4.
+**Status:** merged as #1327 (`f5fdf31f7`), 2026-11-29: placement (B) and Step C, built-root edits at or under master's arena on every row (paired run 46275776854). The leaf-text reread it left open as work merged as #1339 (`f41e72f55`), 2026-12-01. Open: Step 3 is not met. On master after #1327 (paired runs 46645390310 on arm and 46645395648 on x64, master `bb09b87b4`), built-root edits run at arena over object 1.47–1.97 on arm for the plain and many-names rows, and 3.06–3.44 for the commented rows (x64: 1.11–1.59 and 2.54–2.73); edit plus release adds 0.1–0.3. Step 4 is also open.
 
 - [x] **Step 1:** find the cause, with numbers from both storages on the construction workload.
 - [x] **Step 2a:** count every place JavaScript touches side layout or side bookkeeping and propose the boundary the spec bullet "JS holds no side layout or side bookkeeping" draws (below). The maintainer chose placement (B) and approves its format before code; the commented case's bar and interning wait on it.

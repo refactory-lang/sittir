@@ -202,20 +202,26 @@ Expected: PASS; rows and bytes unchanged; arena rows unchanged; object storage's
 git commit -m "feat(objects): an object node names its kind's members, parsed and built alike"
 ```
 
-### Task 4: A released record refuses every read
+### Task 4: A view after its record's release or its chunk's free
 
 The maintainer, 2026-12-01: "Tombstone + flag check". Its own PR, after Task 1 merges, independent of Tasks 2 and 3.
+
+This task owns what an arena view does once what it names is gone (the maintainer, 2026-12-01, approving one owner), in three cases:
+- **Released, chunk live:** the released bit in the record header; every read refuses.
+- **Chunk freed:** the chunk's words view is detached before its memory goes, so a read through a view of it refuses and never reads freed memory. The arena plan's review item 7 points here. Arena plan Task 12 still makes the engine the one owner of chunk memory, and its `freeing_a_chunk_detaches_every_view_first` test pins the detach.
+- **Chunk number reused:** the native writer hands a freed chunk's number out again once every number has been used (`ArenaChunks::number`, `count.rs` `seal_check`, and the native test `a_sealed_chunk_left_with_nothing_live_is_freed_and_its_number_comes_back_last`). `nodeEquals` compares the view's chunk words object (`$words`) as well as its address, so a view kept past its chunk's free is never `$equals` the record now at that address. The cost is one load, on the `$equals` path only.
 
 **Files:**
 - Modify: the native release (`release_held`, where a record's count reaches zero and its header word is already loaded): set the released bit in that word.
 - Modify: the record header layouts (built and parsed) and their JS readers (`headerKind` and its peers), which mask the bit out of the kind.
 - Modify: `packages/codegen/src/emitters/wrap.ts` (`emitRecordHandle`) and `packages/codegen/src/emitters/record-construction.ts`, and `packages/common/src/record-view.ts` (`parsedLeaf`): every arena accessor and leaf text read refuses when the arena's waiting-release flag is set (crossing first) or its record's header word has the bit, with the released-arena message.
+- Modify: `packages/common/src/equals.ts` (`nodeEquals`): two arena views are equal only when their `$words` are the same object as well as their addresses.
 - Test: `packages/rust/tests/released-reads.test.ts` (new)
 
 **Interfaces:**
 - Produces: one bit of each record header, above the kind, flag and layout fields, meaning released. The kind readers never return it.
 
-- [ ] **Step 1: Find the bit.** Name the free bit in the built header (above kind, flag and layout codes) and in the parsed header (above `PARSED_KIND_BITS`), and what the parsed header's upper bits hold today. Confirm that nothing reuses a released record's words inside a live chunk. Stop and report if either fails.
+- [ ] **Step 1: Find the bit, and check the `$words` premise.** Name the free bit in the built header (above kind, flag and layout codes) and in the parsed header (above `PARSED_KIND_BITS`), and what the parsed header's upper bits hold today. Confirm that nothing reuses a released record's words inside a live chunk. Confirm that every arena view, parsed and built, carries its chunk's words object (`RecordHandle.$words` is typed `ChunkWords | undefined`), and that a reused chunk number gets a new one. Stop and report if any of these fails. If the `$words` premise fails, cost a generation per chunk for the maintainer before any code.
 - [ ] **Step 2: Write the failing tests, arena storage, with a second tree holding the chunk live**
 
 ```ts
@@ -223,6 +229,8 @@ it('a child accessor of a released root refuses', ...);          // fn.body() af
 it('a leaf text read of a released root refuses', ...);           // fn.name().$text()
 it('a read in the same job as the release refuses', ...);         // no await between dispose and read
 it('a record still held elsewhere keeps answering', ...);         // a built root holding the child
+it('a view kept past its chunk\'s free refuses', ...);              // the last holder released, the chunk freed
+it('a stale view is not $equals the record at its reused address', ...); // how to force the reuse is the builder's call
 ```
 
 - [ ] **Step 3: Run them to verify they fail** (`fn.body()` and `$text()` answer today).

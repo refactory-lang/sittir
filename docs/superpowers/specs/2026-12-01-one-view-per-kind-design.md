@@ -57,6 +57,7 @@ The maintainer, 2026-12-01:
 
 - **A view lives as long as what holds it.** Nothing engine-wide holds a view, so a view nothing references is collected, released or not. Records still follow the explicit-release contract: a tree never released keeps its records until its engine is disposed, and how a caller bounds them is the arena plan's Task 7b.
 - **After a release.** In arena storage today, rendering a released record refuses, but its accessors and its leaves' text still answer from its words until its chunk is freed (`fn.body()`, `fn.name().$text()` after its root's release), against the ruling that a node named only by a view stops answering at its root's release. That gap is older than this design. It closes with a released bit in the record's header (the maintainer, 2026-12-01: "Tombstone + flag check"): the release writes the bit into each record whose count reaches zero, and every accessor tests its record's header word, and the arena's waiting-release flag so that a read in the job of the `release()` call refuses too. Object storage's dispose drops nothing and cuts nothing, and reads after it keep working (the maintainer, 2026-12-01: "No cut; reads keep working").
+- **After a chunk's free.** A view nothing counts can outlive its chunk. The chunk's words view is detached before its memory goes, so a read through the view refuses. The native writer hands a freed chunk's number out again once every number has been used, so an address alone can name a different record later. `$equals` therefore compares the view's chunk words object as well as its address, and a view kept past its chunk's free is never equal to the record now at that address. The plan's Task 4 owns all three cases (the maintainer, 2026-12-01).
 
 ## Approaches considered
 
@@ -92,5 +93,6 @@ Each of these kept the registry and changed how it is held. The registry is the 
 - A leaf read from its holder has the kind's members and `$trivia`; trivia written through it reaches its own site and no other placement of the same literal.
 - A tree never released and dropped by the caller keeps no view after a forced collection, in both storages.
 - After an arena root's release, its nodes' renders refuse; once the released bit is built, their accessors and text reads refuse too, in the same job as the release and after it, while another tree keeps the chunk live. An object-storage read after dispose works.
+- A view kept past its chunk's free refuses a read, and is not `$equals` the record later written at its reused address.
 - `$query` on a built node refuses as it does today.
 - Rendered bytes and validation rows unchanged on every grammar.
