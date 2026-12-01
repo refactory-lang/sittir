@@ -23,3 +23,7 @@ export const beside: StatementBlock.LooseConfig = { statements, terminator: 0 as
 const hex = coerceToNumberHex({ content: 'ff', $options: { radixPrefix: '0X' } });
 
 export const spelledByBlock: '0X' = hex._radixPrefix;
+
+const undefinedBlock = coerceToNumberHex({ content: 'ff', $options: { radixPrefix: undefined } }, { radixPrefix: '0X' });
+
+export const keepsExplicit: '0X' | '0x' = undefinedBlock._radixPrefix;
