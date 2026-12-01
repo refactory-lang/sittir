@@ -35,13 +35,14 @@ The maintainer, 2026-12-01:
 - **Its position.** In arena storage, the kind, the tree, the record's address and the record's words: `RecordPosition`, which both origins already make. In object storage, the node's own fields, as today.
 - **Its members.** One own property per member, each naming a function written once for the kind. A member reads the node through its receiver (`this`), and finds its engine and tree from the position. It closes over nothing per node.
 - **One member set per storage.** Arena storage's parsed and built views already share their kind's members; what still differs between them is the registry. Object storage's parsed and built nodes take their kind's members the same way, as shared functions reading the node's own fields through `this`, by ruling 2. The per-node closures its wrap and builders write today go.
-- **What a parsed record adds.** Its ranges, rows and errors are read from the record by the same members. `$query` and `$snapshot` answer for a parsed record, and refuse a built one as `engine.query` does today ("$commit() it, then $query()").
+- **What a parsed record adds.** Its ranges, rows and errors are read from the record by the same members. `$query` and `$snapshot` are the kind's functions on a parsed node and `undefined` on a built one, as arena's views declare them today, and `engine.query` refuses a built node as today ("$commit() it, then $query()").
+- **One accessor for both origins.** In object storage a parsed node hydrates its slot lazily through its tree and a built node holds it stored, so the kind's one accessor tests which it is on each call, as arena's record views do today: a property load and a branch per object-storage accessor call. Arena's reads are unchanged.
 
 ### Identity and equality
 
 - **No registry.** `wrapRegistered`, the registry it keeps, and every lookup through it go. So does every place that exists only to keep it: the strong per-tree registry, the per-tree token, and the sweep's drop of a chunk's group.
-- **A holder keeps what it read.** A holder's cache returns the same view for a later read of one slot, as it does for built nodes today. A builder's child is the object the builder was given, as the shared-arena spec says: "A read of a child cell returns the node its builder returned while anything holds it."
-- **Two routes are equal by address.** A query result and an accessor read of one node may be two views. They compare equal by the node's address: a record's address in arena storage, with its holder and site for a leaf or a unit, and its tree and row for a parsed node in object storage. A built node in object storage is its own object, so its address is the object itself. An alias envelope and its content share a parser node, so their addresses also name the role, and they are not equal. This reverses the typed-reader identity ruling, that identity is `===` through the registry.
+- **A holder keeps what it read.** A holder's cache returns the same view for a later read of one slot, as it does for built nodes today. In arena storage, a built child read through its holder is a view of its record, `$equals` the node its builder returned but not `===` it. Keeping the builder's object would add a cache, and its children's lifetime, to every build. In object storage the holder's field holds the builder's object itself. The shared-arena spec's "A read of a child cell returns the node its builder returned while anything holds it" needed a weak map to keep, and goes with the registry.
+- **Two routes are equal by address.** A query result and an accessor read of one node may be two views. They compare equal by the node's address: a record's address in arena storage, with its holder and site for a leaf or a unit, and its tree and row for a parsed node in object storage. A built node in object storage is its own object, so its address is the object itself; a `$with` draft is built, so it is never `$equals` the parsed node it was made from. An alias envelope and its content are not equal. In arena storage they already have different addresses (the envelope's record, the content's holder and word). In object storage they share a tree row, and their kinds differ (the display against the storage), so equality there compares `$type` too, an own field read at no cost. This reverses the typed-reader identity ruling, that identity is `===` through the registry.
 - **What the registry did otherwise.** A root's `$errors` are read from its record (arena storage) or kept on the root (object storage), with no registration. A query result is a new view: in arena storage that is a position over words already read; in object storage it is a native read the registry used to skip, which the object rows measure.
 
 ### Lifetime
@@ -74,9 +75,10 @@ Each of these kept the registry and changed how it is held. The registry is the 
 
 ## Verification
 
-- A parsed and a built node of one kind have the same own property names, and each member is the same function object on both.
+- A parsed and a built node of one kind name the same function object for each of the kind's members, in both storages.
 - A slot read twice through one holder returns one view, parsed and built, in both storages.
-- A built child read through its root is the node its builder returned while it is held, in both storages.
+- A built child read through its root is `$equals` the node its builder returned, in both storages, and in object storage is that object.
+- A `$with` draft of a parsed node is not `$equals` that node.
 - A query result and an accessor read of one parsed node are `$equals` in both storages; a node from another tree, another node, and an alias envelope against its own content are not.
 - `$with()` and `$trivia()` return one object per node across calls, and a node that never calls them holds neither.
 - A tree never released and dropped by the caller keeps no view after a forced collection, in both storages.
