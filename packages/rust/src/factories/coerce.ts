@@ -42,7 +42,6 @@ type _LooseFieldInput = unknown;
 
 // --- Loose-input resolver helpers (see C6-prereq) ---
 interface _LeafEntry {
-	readonly options?: true;
 	readonly values?: readonly string[];
 	readonly pattern?: RegExp;
 	readonly factory: (text: string) => AnyUntypedNode | number;
@@ -280,63 +279,63 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _readOptions(kind, rest, options);
+	const split = _splitOptions(kind, rest, options);
 	return _buildWithOptions(kind, split.slots, split.given ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: v };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
 }
 
-function _defined(options: object): Record<string, unknown> | undefined {
-	const found = Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
-	return Object.keys(found).length === 0 ? undefined : found;
+function _defined(options: object): Record<string, unknown> {
+	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
+}
+
+function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
+	const found = _defined(options);
+	for (const k of keys) {
+		const v = (options as Record<string, unknown>)[k];
+		if (v !== undefined) found[k] = v;
+	}
+	return found;
 }
 
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
+	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _slotsOf(rest: object): _LooseFieldInput {
-	const slots = Object.create(Object.getPrototypeOf(rest)) as object;
-	for (const key of Reflect.ownKeys(rest)) {
-		if (key === '$type' || key === '$options') continue;
-		Object.defineProperty(slots, key, {
-			value: (rest as Record<PropertyKey, unknown>)[key],
-			enumerable: Object.prototype.propertyIsEnumerable.call(rest, key),
-			writable: true,
-			configurable: true
-		});
-	}
-	return slots;
+function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
+	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
+	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
+		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
+		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
+		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
+		getOwnPropertyDescriptor: (_target, key) => {
+			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
+			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
+		}
+	}) as _LooseFieldInput;
 }
 
-function _combineOptions(owner: string, own: object | undefined, block: object | undefined): object | undefined {
-	if (block === undefined) return own;
-	const given = _defined(block);
-	if (given === undefined) return own;
-	if (own === undefined) return given;
-	for (const key of Object.keys(given)) {
-		if ((own as Record<string, unknown>)[key] !== undefined)
-			throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);
-	}
-	return Object.assign({ ...own }, given);
-}
-
-function _readOptions(
+function _splitOptions(
 	kind: string,
 	rest: _LooseFieldInput,
 	options?: object
 ): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const explicit = options === undefined ? undefined : kind in _fromOptioned ? options : _defined(options);
-	if (typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
+	const keys = _optionKeys[kind];
+	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
+	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
+	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
 		return { slots: rest, given: explicit };
-	const block = (rest as { readonly $options?: object }).$options;
-	_optionGuards[kind]?.(rest, block);
-	if (block === undefined && !('$type' in rest)) return { slots: rest, given: explicit };
-	return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };
+	const own: Record<string, unknown> = {};
+	for (const k of keys) {
+		const v = (rest as Record<string, unknown>)[k];
+		if (v !== undefined) own[k] = v;
+	}
+	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
+	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
 }
 
 function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
@@ -345,33 +344,21 @@ function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object)
 	return optioned(slots, given);
 }
 
-function _refuseTextOptions(kind: string, rest: object): void {
-	const block = (rest as { readonly $options?: object }).$options;
-	_optionGuards[kind]?.(rest, block);
-	const given = block === undefined ? undefined : _defined(block);
-	if (given !== undefined)
-		throw new TypeError(`${kind}: option '${Object.keys(given)[0]}' given twice, in the text and in $options`);
-}
-
 function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object
 ): ReturnType<_FromMap[K]> {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
-	const entry = config ? _leafRegistry[kind] : undefined;
-	const text = entry !== undefined ? (rest as { text?: unknown }).text : undefined;
-	if (typeof text === 'string') {
-		if (entry!.options === true && '$options' in (rest as object)) _refuseTextOptions(kind, rest as object);
-		return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	}
-	const split = _readOptions(kind, rest, options);
+	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
+	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
+	const split = _splitOptions(kind, rest, options);
 	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(split.slots);
+	if (!(kind in _leafRegistry) || !config) return fn(rest);
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
-	return fn(split.slots);
+	return fn(rest);
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -1564,7 +1551,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _readOptions(kind, v, options);
+		const split = _splitOptions(kind, v, options);
 		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
 			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
 	}
@@ -6792,8 +6779,6 @@ export function coerceToLastMatchArm(
 	input: T.LastMatchArm.Loose,
 	options?: T.LastMatchArm.Options
 ): ReturnType<typeof F.buildLastMatchArm> {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('last_match_arm', options, _block) as typeof options;
 	if (!_isLooseConfig<T.LastMatchArm.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildLastMatchArm>;
 	currentHandle()?.admit?.(TSKindId.LastMatchArm, [input]);
@@ -12851,6 +12836,14 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
+export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+	Object.create(null),
+	{
+		last_match_arm: ['trailingComma'],
+		raw_string_literal_start: ['hashes'],
+		raw_string_literal_end: ['hashes']
+	}
+);
 const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
 	source_file: ['shebang', 'statements'],
 	expression_statement: ['content'],
@@ -12960,7 +12953,7 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	else_clause: ['body'],
 	match_expression: ['subject', 'body'],
 	match_block: ['matchBlockArms'],
-	last_match_arm: ['attributes', 'match', 'body'],
+	last_match_arm: ['attributes', 'match', 'body', 'trailingComma'],
 	match_pattern: ['pattern', 'condition'],
 	while_expression: ['label', 'condition', 'body'],
 	loop_expression: ['label', 'body'],
@@ -13122,27 +13115,3 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 		'whereClause'
 	]
 });
-const _optionGuards: { readonly [kind: string]: ((rest: object, block: object | undefined) => void) | undefined } =
-	Object.assign(Object.create(null), {
-		last_match_arm: (rest: object, block: object | undefined) => {
-			if ('trailingComma' in rest)
-				throw new TypeError("last_match_arm: option 'trailingComma' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'trailingComma') throw new TypeError(`last_match_arm: undeclared option '${key}'`);
-		},
-		raw_string_literal_start: (rest: object, block: object | undefined) => {
-			if ('hashes' in rest)
-				throw new TypeError("raw_string_literal_start: option 'hashes' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'hashes') throw new TypeError(`raw_string_literal_start: undeclared option '${key}'`);
-		},
-		raw_string_literal_end: (rest: object, block: object | undefined) => {
-			if ('hashes' in rest)
-				throw new TypeError("raw_string_literal_end: option 'hashes' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'hashes') throw new TypeError(`raw_string_literal_end: undeclared option '${key}'`);
-		}
-	});

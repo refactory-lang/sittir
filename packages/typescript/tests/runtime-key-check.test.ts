@@ -42,7 +42,7 @@ describe.each(['object', 'arena'] as const)('runtime structure check refuses unk
 		const ts = await engine;
 		expect(() =>
 			(ts.build as unknown as Build)['classStaticBlock']!({
-				body: { statements: [statement(ts)], $options: { terminator: ts.kinds.AutomaticSemicolon }, bogus: 1 }
+				body: { statements: [statement(ts)], terminator: ts.kinds.AutomaticSemicolon, bogus: 1 }
 			})
 		).toThrow("statement_block: undeclared config key 'bogus'");
 	});
@@ -115,7 +115,7 @@ describe.each(['object', 'arena'] as const)('runtime structure check refuses unk
 		const build = ts.build as unknown as Build;
 		expect(build['statementBlock']!({ terminator: ts.kinds.AutomaticSemicolon }, [statement(ts)]).$render()).toBe('{\n  a;\n}\n');
 		expect(
-			build['classStaticBlock']!({ body: { statements: [statement(ts)], $options: { terminator: ts.kinds.AutomaticSemicolon } } }).$render()
+			build['classStaticBlock']!({ body: { statements: [statement(ts)], terminator: ts.kinds.AutomaticSemicolon } }).$render()
 		).toContain('a;');
 	});
 
@@ -167,7 +167,7 @@ describe.each([undefined, 'runtime'] as const)('a keyed config passed directly h
 			const declarator = (ts.build as unknown as Record<string, Record<string, (...args: unknown[]) => unknown>>)['variableDeclarator']!['plain']!({
 				name: ts.build.identifier('x')
 			});
-			const keyed = build['variableDeclaration']!({ declarators: [declarator], $options: { terminator: ts.kinds.AutomaticSemicolon } });
+			const keyed = build['variableDeclaration']!({ declarators: [declarator], terminator: ts.kinds.AutomaticSemicolon });
 			const bag = build['variableDeclaration']!({ terminator: ts.kinds.AutomaticSemicolon }, [declarator]);
 			expect(keyed.$render()).toBe(bag.$render());
 			expect(keyed.$render()).not.toBe(build['variableDeclaration']!({ declarators: [declarator] }).$render());

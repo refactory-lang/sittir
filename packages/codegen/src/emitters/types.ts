@@ -1490,13 +1490,11 @@ function emitNamespaceSugarBlock(
 		declaredDefault === undefined
 			? looseFull
 			: omittableWithDefault(looseFull, declaredDefault.pinnedProperties);
-	const withOptionsBlock = (config: string): string =>
-		spelling === undefined ? config : `(${config}) & { readonly $options?: Options }`;
 	lines.push(
-		`  export type Loose = ${withOptionsBlock(`${looseHead}${looseWidened}`)}${bareText}${bareShape === undefined ? '' : ` | ${numberInputType(bareShape)}`}${bareEnvelope === undefined ? '' : ` | ${bareEnvelope}`};`
+		`  export type Loose = ${looseHead}${looseWidened}${bareText}${bareShape === undefined ? '' : ` | ${numberInputType(bareShape)}`}${bareEnvelope === undefined ? '' : ` | ${bareEnvelope}`};`
 	);
 	lines.push(
-		`  export type LooseConfig = ${withOptionsBlock(declaredDefault === undefined ? widenedLooseConfig : omittableWithDefault(widenedLooseConfig, declaredDefault.pinnedProperties))};`
+		`  export type LooseConfig = ${declaredDefault === undefined ? widenedLooseConfig : omittableWithDefault(widenedLooseConfig, declaredDefault.pinnedProperties)};`
 	);
 	if (surface !== undefined) {
 		const rows = seatedRowsOf(node, wires, surface) ?? surface;

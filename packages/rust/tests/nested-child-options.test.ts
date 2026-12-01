@@ -14,7 +14,7 @@ describe.each(['object', 'arena'] as const)('a nested config tagged with its kin
 			subject: rs.kinds.Expression,
 			body: {
 				matchBlockArms: {
-					arms: [{ $type: rs.kinds.LastMatchArm, match: rs.kinds.MatchPattern, body: rs.kinds.Expression, $options: { trailingComma: rs.kinds.Comma } }]
+					arms: [{ $type: rs.kinds.LastMatchArm, match: rs.kinds.MatchPattern, body: rs.kinds.Expression, trailingComma: rs.kinds.Comma }]
 				}
 			}
 		} as never) as unknown as { body(): readonly { trailingComma(): unknown }[] };

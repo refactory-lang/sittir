@@ -11,7 +11,7 @@ describe.each(['object', 'arena'] as const)('a forwarded child takes its registe
 	it('renders the nested trailing comma, the same as the bag form', async () => {
 		const ts = await engine;
 		const nested = ts.build.formalParametersSetAccessorSignature({
-			elements: { item: { pattern: ts.kinds.This }, $options: { trailingComma: ts.kinds.Comma } }
+			elements: { item: { pattern: ts.kinds.This }, trailingComma: ts.kinds.Comma }
 		} as never);
 		expect(nested.$render()).toBe('(this,)');
 		expect(ts.build.formalParametersSetAccessorSignature({ pattern: ts.kinds.This }, { trailingComma: ts.kinds.Comma }).$render()).toBe('(this,)');
@@ -21,7 +21,7 @@ describe.each(['object', 'arena'] as const)('a forwarded child takes its registe
 		const ts = await engine;
 		expect(() =>
 			ts.build.formalParametersSetAccessorSignature(
-				{ elements: { item: { pattern: ts.kinds.This }, $options: { trailingComma: ts.kinds.Comma } } } as never,
+				{ elements: { item: { pattern: ts.kinds.This }, trailingComma: ts.kinds.Comma } } as never,
 				{ trailingComma: ts.kinds.Comma }
 			)
 		).toThrow('given twice');
@@ -32,7 +32,7 @@ describe.each(['object', 'arena'] as const)('a forwarded child takes its registe
 		const stmt = () => ts.build.expressionStatement(ts.build.identifier('a'));
 		const plain = ts.build.classStaticBlock({ body: { statements: [stmt()] } } as never) as unknown as { terminator(): unknown };
 		const nested = ts.build.classStaticBlock({
-			body: { statements: [stmt()], $options: { terminator: ts.kinds.AutomaticSemicolon } }
+			body: { statements: [stmt()], terminator: ts.kinds.AutomaticSemicolon }
 		} as never) as unknown as { terminator(): unknown; body(): { terminator(): unknown } };
 		expect(nested.body().terminator()).toBe(ts.kinds.AutomaticSemicolon);
 		expect(nested.terminator()).toBe(plain.terminator());
@@ -42,7 +42,7 @@ describe.each(['object', 'arena'] as const)('a forwarded child takes its registe
 		const ts = await engine;
 		const stmt = () => ts.build.expressionStatement(ts.build.identifier('a'));
 		const both = ts.build.classStaticBlock(
-			{ body: { statements: [stmt()], $options: { terminator: ts.kinds.AutomaticSemicolon } } } as never,
+			{ body: { statements: [stmt()], terminator: ts.kinds.AutomaticSemicolon } } as never,
 			{ terminator: ts.kinds.AutomaticSemicolon } as never
 		) as unknown as { terminator(): unknown; body(): { terminator(): unknown } };
 		const ownOnly = ts.build.classStaticBlock({ body: { statements: [stmt()] } } as never, {

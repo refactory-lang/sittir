@@ -11,7 +11,7 @@ describe.each(['object', 'arena'] as const)('a nested string_start config takes 
 
 	it("renders '' for string_start: { quote: \"'\" }, the same as the bag form", async () => {
 		const py = await engine;
-		const nested = coerceToString({ stringStart: { $options: { quote: "'" } }, contents: [] } as never);
+		const nested = coerceToString({ stringStart: { quote: "'" }, contents: [] } as never);
 		const bag = coerceToString({ contents: [] } as never, { quote: "'" } as never);
 		expect(String(await py.render(nested))).toBe("''");
 		expect(String(await py.render(bag))).toBe("''");
@@ -27,7 +27,7 @@ describe.each(['object', 'arena'] as const)('a nested config tagged with its kin
 	it('accepts the stamped id of string_start as the tag, and renders its quote', async () => {
 		const py = await engine;
 		expect(py.kinds.StringStart).toBe(124);
-		const tagged = coerceToString({ stringStart: { $type: 124, $options: { quote: "'" } }, contents: [] } as never);
+		const tagged = coerceToString({ stringStart: { $type: 124, quote: "'" }, contents: [] } as never);
 		expect(String(await py.render(tagged))).toBe("''");
 	});
 
@@ -36,7 +36,7 @@ describe.each(['object', 'arena'] as const)('a nested config tagged with its kin
 		const built = py.build.listComprehension({
 			body: py.kinds.Expression,
 			clauses: {
-				contents: [{ $type: py.kinds.ForInClause, left: py.kinds.Pattern, rights: [py.kinds.Expression], $options: { trailingComma: py.kinds.Comma } }]
+				contents: [{ $type: py.kinds.ForInClause, left: py.kinds.Pattern, rights: [py.kinds.Expression], trailingComma: py.kinds.Comma }]
 			}
 		} as never) as unknown as { clauses(): readonly { trailingComma(): unknown }[] };
 		expect(built.clauses()[0]!.trailingComma()).toBe(py.kinds.Comma);
@@ -51,7 +51,7 @@ describe.each(['object', 'arena'] as const)('an option split keeps the slots the
 
 	it("renders r'' for a string_start whose prefix is a getter and whose quote is its own", async () => {
 		const py = await engine;
-		const start = Object.defineProperty({ $options: { quote: "'" } }, 'prefix', { get: () => 'r', enumerable: false });
+		const start = Object.defineProperty({ quote: "'" }, 'prefix', { get: () => 'r', enumerable: false });
 		const built = coerceToString({ stringStart: start, contents: [] } as never);
 		expect(String(await py.render(built))).toBe("r''");
 	});
@@ -65,7 +65,7 @@ describe.each(['object', 'arena'] as const)('a tag split keeps the slots the con
 
 	it("renders r'' for a tagged string_start whose prefix is a non-enumerable getter", async () => {
 		const py = await engine;
-		const start = Object.defineProperty({ $type: 124, $options: { quote: "'" } }, 'prefix', { get: () => 'r', enumerable: false });
+		const start = Object.defineProperty({ $type: 124, quote: "'" }, 'prefix', { get: () => 'r', enumerable: false });
 		const built = coerceToString({ stringStart: start, contents: [] } as never);
 		expect(String(await py.render(built))).toBe("r''");
 	});
@@ -120,7 +120,7 @@ describe.each(['object', 'arena'] as const)('a lexed config without its options 
 
 	it.each([
 		['the option omitted', { prefix: 'r' }],
-		['the option undefined', { prefix: 'r', $options: { quote: undefined } }],
+		['the option undefined', { prefix: 'r', quote: undefined }],
 		['no keys at all', {}]
 	] as const)('builds a string_start with %s', async (_label, stringStart) => {
 		const py = await engine;

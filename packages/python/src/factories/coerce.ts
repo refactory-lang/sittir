@@ -43,7 +43,6 @@ type _LooseFieldInput = unknown;
 
 // --- Loose-input resolver helpers (see C6-prereq) ---
 interface _LeafEntry {
-	readonly options?: true;
 	readonly values?: readonly string[];
 	readonly pattern?: RegExp;
 	readonly factory: (text: string) => AnyUntypedNode | number;
@@ -67,7 +66,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	format_specifier_text: { pattern: F._leafRe_buildFormatSpecifierText, factory: F.buildFormatSpecifierText },
 	wildcard_pattern: { values: ['_'], factory: () => F.buildWildcardPattern },
 	integer_hex_long: {
-		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_hex_long']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_hex_long'], 'integer_hex_long');
@@ -78,7 +76,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	integer_hex_plain: {
-		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_hex_plain']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_hex_plain'], 'integer_hex_plain');
@@ -86,7 +83,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	integer_octal_long: {
-		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_octal_long']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_octal_long'], 'integer_octal_long');
@@ -97,7 +93,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	integer_octal_plain: {
-		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_octal_plain']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_octal_plain'], 'integer_octal_plain');
@@ -105,7 +100,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	integer_binary_long: {
-		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_binary_long']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_binary_long'], 'integer_binary_long');
@@ -116,20 +110,15 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	integer_binary_plain: {
-		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_binary_plain']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_binary_plain'], 'integer_binary_plain');
 			return F.buildIntegerBinaryPlain(cfg['content'] as never, { radixPrefix: cfg['radixPrefix'] } as never);
 		}
 	},
-	integer_legacy_octal_long: {
-		options: true,
-		factory: (content: string) => _resolveByKind('integer_legacy_octal_long', content)
-	},
+	integer_legacy_octal_long: { factory: (content: string) => _resolveByKind('integer_legacy_octal_long', content) },
 	integer_legacy_octal_plain: { factory: (content: string) => _resolveByKind('integer_legacy_octal_plain', content) },
 	integer_decimal_long: {
-		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_decimal_long']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_decimal_long'], 'integer_decimal_long');
@@ -142,7 +131,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	},
 	integer_decimal_plain: { pattern: F._leafRe_buildIntegerDecimalPlain, factory: F.buildIntegerDecimalPlain },
 	float_point: {
-		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['float_point']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['float_point'], 'float_point');
@@ -150,7 +138,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	float_leading_point: {
-		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['float_leading_point']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['float_leading_point'], 'float_leading_point');
@@ -158,7 +145,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	float_scientific: {
-		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['float_scientific']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['float_scientific'], 'float_scientific');
@@ -306,63 +292,63 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _readOptions(kind, rest, options);
+	const split = _splitOptions(kind, rest, options);
 	return _buildWithOptions(kind, split.slots, split.given ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: v };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
 }
 
-function _defined(options: object): Record<string, unknown> | undefined {
-	const found = Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
-	return Object.keys(found).length === 0 ? undefined : found;
+function _defined(options: object): Record<string, unknown> {
+	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
+}
+
+function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
+	const found = _defined(options);
+	for (const k of keys) {
+		const v = (options as Record<string, unknown>)[k];
+		if (v !== undefined) found[k] = v;
+	}
+	return found;
 }
 
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
+	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _slotsOf(rest: object): _LooseFieldInput {
-	const slots = Object.create(Object.getPrototypeOf(rest)) as object;
-	for (const key of Reflect.ownKeys(rest)) {
-		if (key === '$type' || key === '$options') continue;
-		Object.defineProperty(slots, key, {
-			value: (rest as Record<PropertyKey, unknown>)[key],
-			enumerable: Object.prototype.propertyIsEnumerable.call(rest, key),
-			writable: true,
-			configurable: true
-		});
-	}
-	return slots;
+function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
+	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
+	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
+		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
+		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
+		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
+		getOwnPropertyDescriptor: (_target, key) => {
+			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
+			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
+		}
+	}) as _LooseFieldInput;
 }
 
-function _combineOptions(owner: string, own: object | undefined, block: object | undefined): object | undefined {
-	if (block === undefined) return own;
-	const given = _defined(block);
-	if (given === undefined) return own;
-	if (own === undefined) return given;
-	for (const key of Object.keys(given)) {
-		if ((own as Record<string, unknown>)[key] !== undefined)
-			throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);
-	}
-	return Object.assign({ ...own }, given);
-}
-
-function _readOptions(
+function _splitOptions(
 	kind: string,
 	rest: _LooseFieldInput,
 	options?: object
 ): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const explicit = options === undefined ? undefined : kind in _fromOptioned ? options : _defined(options);
-	if (typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
+	const keys = _optionKeys[kind];
+	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
+	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
+	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
 		return { slots: rest, given: explicit };
-	const block = (rest as { readonly $options?: object }).$options;
-	_optionGuards[kind]?.(rest, block);
-	if (block === undefined && !('$type' in rest)) return { slots: rest, given: explicit };
-	return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };
+	const own: Record<string, unknown> = {};
+	for (const k of keys) {
+		const v = (rest as Record<string, unknown>)[k];
+		if (v !== undefined) own[k] = v;
+	}
+	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
+	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
 }
 
 function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
@@ -371,33 +357,21 @@ function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object)
 	return optioned(slots, given);
 }
 
-function _refuseTextOptions(kind: string, rest: object): void {
-	const block = (rest as { readonly $options?: object }).$options;
-	_optionGuards[kind]?.(rest, block);
-	const given = block === undefined ? undefined : _defined(block);
-	if (given !== undefined)
-		throw new TypeError(`${kind}: option '${Object.keys(given)[0]}' given twice, in the text and in $options`);
-}
-
 function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object
 ): ReturnType<_FromMap[K]> {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
-	const entry = config ? _leafRegistry[kind] : undefined;
-	const text = entry !== undefined ? (rest as { text?: unknown }).text : undefined;
-	if (typeof text === 'string') {
-		if (entry!.options === true && '$options' in (rest as object)) _refuseTextOptions(kind, rest as object);
-		return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	}
-	const split = _readOptions(kind, rest, options);
+	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
+	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
+	const split = _splitOptions(kind, rest, options);
 	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(split.slots);
+	if (!(kind in _leafRegistry) || !config) return fn(rest);
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
-	return fn(split.slots);
+	return fn(rest);
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -1391,7 +1365,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _readOptions(kind, v, options);
+		const split = _splitOptions(kind, v, options);
 		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
 			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
 	}
@@ -5421,8 +5395,6 @@ export function coerceToForInClause(
 	input: T.ForInClause.Loose,
 	options?: T.ForInClause.Options
 ): ReturnType<typeof F.buildForInClause> {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('for_in_clause', options, _block) as typeof options;
 	if (!_isLooseConfig<T.ForInClause.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildForInClause>;
 	currentHandle()?.admit?.(TSKindId.ForInClause, [input]);
@@ -5547,8 +5519,6 @@ export function coerceToString<const I extends T.String.Loose>(
 	...input: [input?: I, options?: T.String.Options] & RefuseUndeclared<I, T.String.Loose>
 ): ReturnType<typeof F.buildString>;
 export function coerceToString(input?: T.String.Loose, options?: T.String.Options): ReturnType<typeof F.buildString> {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('string', options, _block) as typeof options;
 	if (!_isLooseConfig<T.String.LooseConfig | undefined>(input))
 		return input as unknown as ReturnType<typeof F.buildString>;
 	currentHandle()?.admit?.(TSKindId.String, [input]);
@@ -6774,9 +6744,6 @@ export function coerceToIntegerHexLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, true))
-		options = _combineOptions('integer_hex_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -6789,14 +6756,13 @@ export function coerceToIntegerHexLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, true))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong))
 		currentHandle()?.admit?.(TSKindId.IntegerHexLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerHexLong,
-		true
+		TSKindId.IntegerHexLong
 	);
 	return F.buildIntegerHexLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -6866,9 +6832,6 @@ export function coerceToIntegerHexPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, true))
-		options = _combineOptions('integer_hex_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerHexPlain>,
@@ -6876,14 +6839,13 @@ export function coerceToIntegerHexPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, true))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain))
 		currentHandle()?.admit?.(TSKindId.IntegerHexPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerHexPlain,
-		true
+		TSKindId.IntegerHexPlain
 	);
 	return F.buildIntegerHexPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -6963,9 +6925,6 @@ export function coerceToIntegerOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, true))
-		options = _combineOptions('integer_octal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -6978,14 +6937,13 @@ export function coerceToIntegerOctalLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, true))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong))
 		currentHandle()?.admit?.(TSKindId.IntegerOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerOctalLong,
-		true
+		TSKindId.IntegerOctalLong
 	);
 	return F.buildIntegerOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7055,9 +7013,6 @@ export function coerceToIntegerOctalPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, true))
-		options = _combineOptions('integer_octal_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerOctalPlain>,
@@ -7065,14 +7020,13 @@ export function coerceToIntegerOctalPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, true))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain))
 		currentHandle()?.admit?.(TSKindId.IntegerOctalPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerOctalPlain,
-		true
+		TSKindId.IntegerOctalPlain
 	);
 	return F.buildIntegerOctalPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7152,9 +7106,6 @@ export function coerceToIntegerBinaryLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, true))
-		options = _combineOptions('integer_binary_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -7167,14 +7118,13 @@ export function coerceToIntegerBinaryLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, true))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong))
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerBinaryLong,
-		true
+		TSKindId.IntegerBinaryLong
 	);
 	return F.buildIntegerBinaryLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7244,9 +7194,6 @@ export function coerceToIntegerBinaryPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, true))
-		options = _combineOptions('integer_binary_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerBinaryPlain>,
@@ -7254,14 +7201,13 @@ export function coerceToIntegerBinaryPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, true))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain))
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerBinaryPlain,
-		true
+		TSKindId.IntegerBinaryPlain
 	);
 	return F.buildIntegerBinaryPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7325,9 +7271,6 @@ export function coerceToIntegerLegacyOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, true))
-		options = _combineOptions('integer_legacy_octal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerLegacyOctalLong>,
@@ -7335,14 +7278,13 @@ export function coerceToIntegerLegacyOctalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, true))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong))
 		currentHandle()?.admit?.(TSKindId.IntegerLegacyOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerLegacyOctalLong,
-		true
+		TSKindId.IntegerLegacyOctalLong
 	);
 	return F.buildIntegerLegacyOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7437,9 +7379,6 @@ export function coerceToIntegerDecimalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, true))
-		options = _combineOptions('integer_decimal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerDecimalLong>,
@@ -7447,14 +7386,13 @@ export function coerceToIntegerDecimalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, [''] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, true))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong))
 		currentHandle()?.admit?.(TSKindId.IntegerDecimalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
-		TSKindId.IntegerDecimalLong,
-		true
+		TSKindId.IntegerDecimalLong
 	);
 	return F.buildIntegerDecimalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7527,8 +7465,6 @@ export function coerceToFloatPoint(
 	input: T.FloatPoint.Loose,
 	options?: T.FloatPoint.Options
 ): ReturnType<typeof F.buildFloatPoint> {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('float_point', options, _block) as typeof options;
 	if (!_isLooseConfig<T.FloatPoint.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatPoint>;
 	currentHandle()?.admit?.(TSKindId.FloatPoint, [input]);
@@ -7595,8 +7531,6 @@ export function coerceToFloatLeadingPoint(
 	input: T.FloatLeadingPoint.Loose,
 	options?: T.FloatLeadingPoint.Options
 ): ReturnType<typeof F.buildFloatLeadingPoint> {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('float_leading_point', options, _block) as typeof options;
 	if (!_isLooseConfig<T.FloatLeadingPoint.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatLeadingPoint>;
 	currentHandle()?.admit?.(TSKindId.FloatLeadingPoint, [input]);
@@ -7653,8 +7587,6 @@ export function coerceToFloatScientific(
 	input: T.FloatScientific.Loose,
 	options?: T.FloatScientific.Options
 ): ReturnType<typeof F.buildFloatScientific> {
-	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('float_scientific', options, _block) as typeof options;
 	if (!_isLooseConfig<T.FloatScientific.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatScientific>;
 	currentHandle()?.admit?.(TSKindId.FloatScientific, [input]);
@@ -9355,6 +9287,26 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
+export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+	Object.create(null),
+	{
+		for_in_clause: ['trailingComma'],
+		string: [],
+		integer_hex_long: ['radixPrefix', 'marker'],
+		integer_hex_plain: ['radixPrefix'],
+		integer_octal_long: ['radixPrefix', 'marker'],
+		integer_octal_plain: ['radixPrefix'],
+		integer_binary_long: ['radixPrefix', 'marker'],
+		integer_binary_plain: ['radixPrefix'],
+		integer_legacy_octal_long: ['marker'],
+		integer_decimal_long: ['marker'],
+		float_point: ['marker'],
+		float_leading_point: ['marker'],
+		float_scientific: ['marker'],
+		string_start: ['quote'],
+		string_end: ['content', 'quote']
+	}
+);
 const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
 	module: ['statements'],
 	_simple_statements: ['statements'],
@@ -9454,7 +9406,7 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	generator_expression: ['body', 'clauses'],
 	parenthesized_expression: ['expression'],
 	collection_elements: ['items'],
-	for_in_clause: ['async', 'left', 'rights'],
+	for_in_clause: ['async', 'left', 'rights', 'trailingComma'],
 	if_clause: ['condition'],
 	conditional_expression: ['consequence', 'condition', 'alternative'],
 	concatenated_string: ['strings'],
@@ -9487,18 +9439,18 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	print_statement_chevron: ['chevron', 'arguments'],
 	print_statement_plain: ['arguments'],
 	comprehension_clauses: ['contents'],
-	integer_hex_long: ['content'],
-	integer_hex_plain: ['content'],
-	integer_octal_long: ['content'],
-	integer_octal_plain: ['content'],
-	integer_binary_long: ['content'],
-	integer_binary_plain: ['content'],
-	integer_legacy_octal_long: ['content'],
+	integer_hex_long: ['radixPrefix', 'content', 'marker'],
+	integer_hex_plain: ['radixPrefix', 'content'],
+	integer_octal_long: ['radixPrefix', 'content', 'marker'],
+	integer_octal_plain: ['radixPrefix', 'content'],
+	integer_binary_long: ['radixPrefix', 'content', 'marker'],
+	integer_binary_plain: ['radixPrefix', 'content'],
+	integer_legacy_octal_long: ['content', 'marker'],
 	integer_legacy_octal_plain: ['content'],
-	integer_decimal_long: ['content'],
-	float_point: ['integer', 'fraction', 'exponentSign', 'exponent', 'imaginary'],
-	float_leading_point: ['integer', 'fraction', 'exponentSign', 'exponent', 'imaginary'],
-	float_scientific: ['integer', 'exponentSign', 'exponent', 'imaginary'],
+	integer_decimal_long: ['content', 'marker'],
+	float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
+	float_leading_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
+	float_scientific: ['integer', 'marker', 'exponentSign', 'exponent', 'imaginary'],
 	escape_sequence_unicode_fixed: ['content'],
 	escape_sequence_unicode_wide: ['content'],
 	escape_sequence_hex: ['content'],
@@ -9535,114 +9487,3 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	format_expression: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
 	method_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
 });
-const _optionGuards: { readonly [kind: string]: ((rest: object, block: object | undefined) => void) | undefined } =
-	Object.assign(Object.create(null), {
-		for_in_clause: (rest: object, block: object | undefined) => {
-			if ('trailingComma' in rest)
-				throw new TypeError("for_in_clause: option 'trailingComma' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'trailingComma') throw new TypeError(`for_in_clause: undeclared option '${key}'`);
-		},
-		integer_hex_long: (rest: object, block: object | undefined) => {
-			if ('radixPrefix' in rest)
-				throw new TypeError("integer_hex_long: option 'radixPrefix' given beside the slots; put it in $options");
-			if ('marker' in rest)
-				throw new TypeError("integer_hex_long: option 'marker' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'radixPrefix' && key !== 'marker')
-						throw new TypeError(`integer_hex_long: undeclared option '${key}'`);
-		},
-		integer_hex_plain: (rest: object, block: object | undefined) => {
-			if ('radixPrefix' in rest)
-				throw new TypeError("integer_hex_plain: option 'radixPrefix' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'radixPrefix') throw new TypeError(`integer_hex_plain: undeclared option '${key}'`);
-		},
-		integer_octal_long: (rest: object, block: object | undefined) => {
-			if ('radixPrefix' in rest)
-				throw new TypeError("integer_octal_long: option 'radixPrefix' given beside the slots; put it in $options");
-			if ('marker' in rest)
-				throw new TypeError("integer_octal_long: option 'marker' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'radixPrefix' && key !== 'marker')
-						throw new TypeError(`integer_octal_long: undeclared option '${key}'`);
-		},
-		integer_octal_plain: (rest: object, block: object | undefined) => {
-			if ('radixPrefix' in rest)
-				throw new TypeError("integer_octal_plain: option 'radixPrefix' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'radixPrefix') throw new TypeError(`integer_octal_plain: undeclared option '${key}'`);
-		},
-		integer_binary_long: (rest: object, block: object | undefined) => {
-			if ('radixPrefix' in rest)
-				throw new TypeError("integer_binary_long: option 'radixPrefix' given beside the slots; put it in $options");
-			if ('marker' in rest)
-				throw new TypeError("integer_binary_long: option 'marker' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'radixPrefix' && key !== 'marker')
-						throw new TypeError(`integer_binary_long: undeclared option '${key}'`);
-		},
-		integer_binary_plain: (rest: object, block: object | undefined) => {
-			if ('radixPrefix' in rest)
-				throw new TypeError("integer_binary_plain: option 'radixPrefix' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'radixPrefix') throw new TypeError(`integer_binary_plain: undeclared option '${key}'`);
-		},
-		integer_legacy_octal_long: (rest: object, block: object | undefined) => {
-			if ('marker' in rest)
-				throw new TypeError("integer_legacy_octal_long: option 'marker' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'marker') throw new TypeError(`integer_legacy_octal_long: undeclared option '${key}'`);
-		},
-		integer_decimal_long: (rest: object, block: object | undefined) => {
-			if ('marker' in rest)
-				throw new TypeError("integer_decimal_long: option 'marker' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'marker') throw new TypeError(`integer_decimal_long: undeclared option '${key}'`);
-		},
-		float_point: (rest: object, block: object | undefined) => {
-			if ('marker' in rest)
-				throw new TypeError("float_point: option 'marker' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'marker') throw new TypeError(`float_point: undeclared option '${key}'`);
-		},
-		float_leading_point: (rest: object, block: object | undefined) => {
-			if ('marker' in rest)
-				throw new TypeError("float_leading_point: option 'marker' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'marker') throw new TypeError(`float_leading_point: undeclared option '${key}'`);
-		},
-		float_scientific: (rest: object, block: object | undefined) => {
-			if ('marker' in rest)
-				throw new TypeError("float_scientific: option 'marker' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'marker') throw new TypeError(`float_scientific: undeclared option '${key}'`);
-		},
-		string_start: (rest: object, block: object | undefined) => {
-			if ('quote' in rest)
-				throw new TypeError("string_start: option 'quote' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'quote') throw new TypeError(`string_start: undeclared option '${key}'`);
-		},
-		string_end: (rest: object, block: object | undefined) => {
-			if ('content' in rest)
-				throw new TypeError("string_end: option 'content' given beside the slots; put it in $options");
-			if ('quote' in rest) throw new TypeError("string_end: option 'quote' given beside the slots; put it in $options");
-			if (block !== undefined)
-				for (const key of Object.keys(block))
-					if (key !== 'content' && key !== 'quote') throw new TypeError(`string_end: undeclared option '${key}'`);
-		}
-	});

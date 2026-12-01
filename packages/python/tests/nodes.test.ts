@@ -4335,7 +4335,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				async: true,
 				left: { $type: TSKindId.Identifier, text: 'test' } as never,
 				rights: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-				$options: { trailingComma: TSKindId.Comma }
+				trailingComma: TSKindId.Comma
 			} as never);
 			expect(node.$type).toBe(TSKindId.ComprehensionClauses);
 			expectBuiltNode(node);
@@ -4346,7 +4346,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				async: true,
 				left: { $type: TSKindId.Identifier, text: 'test' } as never,
 				rights: [{ $type: TSKindId.Identifier, text: 'test' } as never],
-				$options: { trailingComma: TSKindId.Comma }
+				trailingComma: TSKindId.Comma
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

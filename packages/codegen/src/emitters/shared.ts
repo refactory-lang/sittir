@@ -848,12 +848,6 @@ export function forwardedOptionsTarget(node: AssembledNode, nodeMap: NodeMap): A
 	return shape === 'spread' || shape === 'elements' ? undefined : target;
 }
 
-export function optionForwardKeyOf(node: AssembledNode, nodeMap: NodeMap): string | undefined {
-	if (!forwardsTargetArguments(node, nodeMap)) return undefined;
-	const target = nodeMap.nodes.get(forwardedTargetKind(node, nodeMap)!)!;
-	return registeredSlots(target).length === 0 ? undefined : resolveSingleFieldFactorySlot(node, nodeMap)?.propertyName;
-}
-
 export function resolveFactoryFieldNames(node: AssembledNode): readonly string[] | undefined {
 	if (node instanceof AbstractAssembledCompound) {
 		if (node.slots.length === 0) return undefined;
@@ -1129,12 +1123,6 @@ export function optionKeysOf(node: {
 	readonly configSlots?: readonly AssembledNonterminal[];
 }): readonly string[] {
 	return registeredSlots(node).map((slot) => slot.propertyName);
-}
-
-export function slotKeysOf(node: AssembledNode): readonly string[] {
-	if (!isSlotBearingCompound(node)) return [];
-	const options = new Set(optionKeysOf(node));
-	return node.slots.map((slot) => slot.propertyName).filter((key) => !options.has(key));
 }
 
 export function blankArmImports(nodeMap: NodeMap): readonly string[] {

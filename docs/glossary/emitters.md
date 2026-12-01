@@ -1103,7 +1103,7 @@ A parameter list with the options parameter put first, typed `ListOptions<option
 
 ### `packages/codegen/src/emitters/factories.ts::leadingOptionsSplit`
 
-The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list. The coercer also passes `keyed` (`KeyedConfigSplit`: the kind and its list key): when the sole argument is a keyed config, its `$options` block is read by `_readOptions` and becomes the options, as a nested config's is, so a keyed config passed directly honours its `$options`. A key beside the list key is a slot or an error, never an option.
+The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list. The coercer also passes `keyed` (`KeyedConfigSplit`: the kind and its list key): when the sole argument is a keyed config, the kind's option keys are lifted out of it with `_splitOptions` and become the options, as a nested config's are, so a keyed config passed directly honours its option keys.
 
 ### `packages/codegen/src/emitters/shared.ts::pruneUnusedImports`
 
@@ -4615,12 +4615,7 @@ The slots of a node that take their value from the options argument instead of t
 
 ### `packages/codegen/src/emitters/shared.ts::optionKeysOf`
 
-The property names of a node's registered slots: the keys its options argument takes. It is the one derivation of that fact. The structure row's `options` (`compoundStructureRow`), the coercer's inline `_optionGuards` entry and the `OmitEach` omission of the config type (`omitRegistered`) all read it. The row and the guard are two placements of one fact, because a loose coercer runs without an engine handle and cannot read the engine's structure table, and a lexed kind with options has no structure row. A guard test pins every `_optionGuards` entry's keys equal to its row's `options` in all five grammars.
-
-
-### `packages/codegen/src/emitters/shared.ts::slotKeysOf`
-
-The property names of a slot-bearing node's slots that are not registered options: the keys a loose config of the kind may carry beside `$type` and `$options`. It is `configKeysOf` less `optionKeysOf`. The structure row's `config` (`compoundStructureRow`) and the coercer's `_slotKeys` table (the names `_strayKeys` reports against) both read it. A node that is not slot-bearing has none.
+The property names of a node's registered slots: the keys its options argument takes. It is the one derivation of that fact. The structure row's `options` (`compoundStructureRow`), the coercer's stamped `_optionKeys` table and the `OmitEach` omission of the config type (`omitRegistered`) all read it. The row and the table are two placements of one fact, because a loose coercer runs without an engine handle and cannot read the engine's structure table, and a lexed kind with options has no structure row. A guard test pins every row's `options` equal to its coercer's `_optionKeys` entry in all five grammars.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyFactoryShape`
 
@@ -14646,10 +14641,6 @@ Whether a node's factory forwards its arguments to its target.
 
 The target a forwarding builder takes its options from: the immediate target of a kind whose factory forwards its arguments, when the target has registered slots and is neither a list nor a spread kind. The strict surface and the loose coercer both read it, so the options a forwarder admits are the target's options, passed on as received.
 
-### `packages/codegen/src/emitters/shared.ts::optionForwardKeyOf`
-
-The key a kind with no options of its own gives its sole child, when that child has options: the key under which a `$options` block beside the child's shorthand config belongs to the child. The coercer's forwards table is these rows; it is read only when a `$options` block reaches a kind that takes none, so a kind absent from it (a leaf, or a wrapper of a kind without options) still refuses the block.
-
 ### `packages/codegen/src/emitters/shared.ts::FromDispatchContext`
 
 The context a from-dispatch runs in.
@@ -15692,7 +15683,7 @@ For each slot of a kind that is a required choice of arms, the names of the slot
 
 ### `packages/codegen/src/emitters/factories.ts::KeyedConfigSplit`
 
-What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, is read by `_readOptions` for the kind: its `$options` block becomes the call's options, and its remaining keys become the one rest argument. Without it the split reads only a leading options bag.
+What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, is split by `_splitOptions` for the kind: its option keys become the call's options, and its slots become the one rest argument. Without it the split reads only a leading options bag.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
