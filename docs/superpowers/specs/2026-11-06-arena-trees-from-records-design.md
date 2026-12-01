@@ -1,6 +1,7 @@
 # Arena trees from records: design
 
 **Status:** approved by the maintainer, 2026-11-06. Tree lifetime settled 2026-11-12 (see Decided).
+**Plans:** the arena plan (`docs/superpowers/plans/2026-11-06-arena-trees-from-records.md`), and the view plan (`docs/superpowers/plans/2026-12-01-one-view-per-kind.md`), which carries the views over these records and the one-word parsed cell. The order across them is the arena plan's "Order across the arena work".
 **Scope:** arena storage's parse, read, render, query and edit paths in `sittir-core`, the engine's tree functions, and the arena tree holder. Object storage keeps its representation.
 **Evidence:** prototype's spike (single cursor pass, token spans, hydrate at parse, tree dropped) and its render profile, both on master 2948b9f1c, release build, local. The spike's machine was loaded, so its timings compare with each other, not as absolutes.
 

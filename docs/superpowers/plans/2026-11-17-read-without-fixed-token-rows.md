@@ -1,8 +1,8 @@
-# A parsed read stores no row for a fixed token or a unit (stage one), and a parsed cell is one word (stage two)
+# A parsed read stores no row for a fixed token or a unit: stage one
 
 > **Execution:** the prototype session executes this plan inline, task by task, with superpowers:executing-plans. This repository uses no subagents for code. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** stage one (Tasks 1–10) merged as #1227 (`d4d9caeae`), 2026-11-25. Stage two (Task 11) is planned, 2026-12-01, and not started; it starts after view plan Task 4 (the arena plan's "Order across the arena work"). Stage one's status as it was kept until the merge is under § History.
+**Status:** merged as #1227 (`d4d9caeae`), 2026-11-25. Stage two, the one-word parsed cell, is view plan Task 5 (`docs/superpowers/plans/2026-12-01-one-view-per-kind.md`). This plan's status as it was kept until the merge is under § History.
 
 How this line is kept:
 - Each finished task is ticked, and this line names the task in progress.
@@ -10,10 +10,9 @@ How this line is kept:
   - Task 4: a `validate history` row that moves, or a list whose stored delimiter or separators differ between object and arena storage;
   - Task 6: a dropped named fixed token that is not one of the pairs in the spec's "What navigation lists";
   - Task 8: a placement change that is not beside a named fixed token;
-  - Task 9: a failed gate;
-  - Task 11: a bound a census corpus exceeds, a leaf whose cell kind differs from its row's, or a failed gate.
+  - Task 9: a failed gate.
 
-**Goal:** A parsed read writes no run row for a fixed token or a unit, every reader answers as it does today on every fixture, and a render keeps no table of the nodes it visits (stage one); then every parsed cell is one word, as a built cell is (stage two).
+**Goal:** A parsed read writes no run row for a fixed token or a unit, every reader answers as it does today on every fixture, and a render keeps no table of the nodes it visits.
 
 **Architecture:**
 - The hydration walk keeps every token in its working list, for seating, and writes only slot content and trivia to the run.
@@ -21,8 +20,7 @@ How this line is kept:
   - the holder kind's render body, as facts generated per kind;
   - facts the walk stamps where it meets the tokens;
   - the record's cells.
-- Until Task 9, a read can still write every row (`ReadRows::All`). A parity test parses each fixture both ways and compares each reader's answer on the old tree with the new reader's answer on the new tree.
-- Stage two changes only how a parsed cell is written and read. A child or a unit takes the built cell's word, and a leaf names its row, which holds its kind and span.
+- Until the last task, a read can still write every row (`ReadRows::All`). A parity test parses each fixture both ways and compares each reader's answer on the old tree with the new reader's answer on the new tree.
 
 **Tech Stack:** Rust (`sittir-core`, `sittir-node-macros`, the generated grammar crates), TypeScript codegen (`packages/codegen`), vitest, cargo.
 
@@ -51,14 +49,6 @@ How this line is kept:
 4. **A MISSING fixed token inside a list**, for example rust `fn f( {` and typescript `if (a {`. The list's stamps and its edge levels match the old tree, and the holder keeps `HOLDS_ERROR`. Tasks 4 and 5 cover it through `with_errors`, which the parity fixtures include.
 5. **A variable-text leaf that ends in `\r\n`, followed at once by a fixed token.** The line-start bit is set on it, as the `\n` test today counts it. Task 7 pins it: `a_crlf_leaf_followed_by_a_fixed_token_keeps_its_line_start`.
 
-Stage two (Task 11):
-
-6. **A parsed child naming a record of kind `ERROR` or blank.** It is refused as today, although the built decoder it now shares accepts any named kind. Task 11 pins it: `a_parsed_child_naming_an_error_record_is_refused`.
-7. **A leaf the parser shows as an alias.** The kind read from its row is the kind its cell held. Task 11 Step 1 counts the leaves where the two differ, and a count above 0 stops the task.
-8. **A row, record address or captured-string length past 30 bits.** It is refused by name when the read writes it, never wrapped. Task 11 pins it: `a_row_or_address_past_thirty_bits_is_refused` and `captured_text_keeps_its_start_whole`.
-9. **A `MISSING` unit inside a list**, for example rust `fn f( {`. Its kind comes from its row. The parity fixtures' `with_errors` cover it.
-10. **A leaf at row 1, sharing its holder's own node.** Its kind and span come from the holder's side record `AT`. The shared fixture `cell-forms.json` holds one.
-
 ## Public surfaces this stage changes
 
 These rows are from the spec's § Public surfaces, approved by the maintainer. The rows marked *new* come from the 2026-11-17 rulings and are listed in the PR body with the rest, for the merge question.
@@ -73,8 +63,6 @@ These rows are from the spec's § Public surfaces, approved by the maintainer. T
 
 Internal, not public: `arena::side::FIELD_BITS` goes from 10 to 9 (Task 7), still guarded by `Engine::with_store` and `record_nodes.rs::field_fits`. `NodeSite` gains `Unit`, `RecordShape` gains `order` and `edges`, and `SourceTable::last_list_child_kind` and `engine::last_list_child` go, as second derivations of a list's delimiter.
 
-Stage two (Task 11) changes no public item.
-
 ## File map
 
 - `rust/crates/sittir-core/src/arena/hydrate.rs`: the walk. It keeps a working list, numbers the written entries, and stamps the separator choices and the line-start bit.
@@ -88,7 +76,6 @@ Stage two (Task 11) changes no public item.
 - `rust/crates/sittir-parity-tests/src/lib.rs`: `read_fixtures`, moved out of `record_nodes.rs`, plus `out_of_order_units`.
 - `rust/crates/sittir-parity-tests/tests/stage_one_parity.rs`: new; every parity test below.
 - `rust/crates/sittir-parity-tests/tests/read_census.rs`: new; the census probe, kept.
-- Stage two's files are listed in Task 11.
 
 **Commands.** `PARITY` stands for `cargo test -p sittir-parity-tests --no-default-features --features arena --test stage_one_parity`, run from the repository root. `CENSUS` stands for one run per grammar and corpus, with absolute paths, since the test runs in its crate's directory: `SITTIR_CENSUS_GRAMMAR=<lang> SITTIR_CENSUS_CORPUS=<label> SITTIR_CENSUS_SOURCES=<file | list:<file of paths> | json:<paired-run corpus>> SITTIR_CENSUS_OUT=<dir>/out.jsonl cargo test -p sittir-parity-tests --no-default-features --features arena --test read_census -- --ignored`. The runs append to one file. Then run `node docs/superpowers/probes/2026-11-17-read-coordinate-census/analyze.mjs <dir>`, which reads `<dir>/out.jsonl` and the role models in `<dir>/models/` (each grammar's `node-model.json5`, `render-bodies.json` and its `grammar.json` externals).
 
@@ -442,72 +429,9 @@ The arena spec's "A render keeps no table of the nodes it visits" (the maintaine
   - Any failure stops the task and is reported with its numbers; nothing is reverted to pass a gate.
 - [x] **Step 6: Mark the plan.** Tick this plan's tasks and set its Status line.
 
-### Task 11: A parsed cell is one word (stage two)
-
-**Status:** planned 2026-12-01, not started. It starts after view plan Task 4 (the arena plan's "Order across the arena work").
-
-The spec's § The one-word parsed cell, its stage two ("Two stages, rows first", 2026-11-17). The maintainer, 2026-12-01, choosing it as the record dedup's first piece: fewer words per node first, then one source per fact. The rest of the dedup is specified after this lands and is measured.
-
-**The cell word.** The low two bits of every parsed cell name its form. A child or a unit is the built cell's word, bit for bit ("it would be whatever matches built nodes"), so `Cell::decode_built` and `decodeBuiltCell` read it. A parsed cell never marks changed edges, so the two bits a built cell keeps for them are free.
-
-| low bits | form | the bits above them | what it reads from what it names | the built cell |
-|---|---|---|---|---|
-| 0 | absent, a unit, or a child | a built cell's address: 0 for absent; in chunk 0 a unit's kind, `BLANK_UNIT` for the blank arm; else a record | a child's kind, from its header | the same word (`CellWord::of`, `CellWord::unit`) |
-| 1 | a leaf | its row: 1 for its holder's own node, else two past the word its entry starts at in the holder's run | its kind and span, from that row; row 1's from the holder's side record `AT` | names its leaf entry, which holds its kind and text |
-| 2 | a unit that is or holds `MISSING` | its row | its kind, from that row | none: a built unit has no row |
-| 3 | captured text | its length; the slot's second word holds its start | nothing | names its leaf entry |
-
-A slot that can hold captured text is two words. Every other slot, and every list item, is one. A kind's parsed slot offsets then equal its built ones up to its first slot that can hold text.
-
-**Decided in this plan, for the maintainer's review:**
-- A leaf's kind is read from its row, as a child's is from its header and a built leaf's from its entry, so the kind is stored once. The spec says a leaf cell "names its row, which holds the span" and leaves the kind open. Keeping the kind in the cell instead leaves a row 30 bits less the kind bits.
-- Captured text keeps its start in a word of its own, so a start keeps all 32 bits and the length takes 30.
-- A row and a record address each take 30 bits, as a built cell's address does (`CellWord::of`). A larger one is refused by name when the read writes it, as a row past its field is today (`CellShape::pack`).
-
-**Files:**
-- Modify `rust/crates/sittir-core/src/arena/cell.rs`: `Cell::encode_parsed`, `Cell::decode_parsed`, `CellShape::{pack, unpack, payload_start}`, `parsed_tag`, `PARSED_FORMS`, `parsed_record`, `parsed_cell_walk`; and the shared fixture `arena/cell-forms.json`.
-- Modify the callers of `Cell::decode_parsed` and `Cell::encode_parsed` (Infigraph, master `0874ccef3`): `arena/hydrate.rs` (`Hydration::cell`, `Hydration::list`), `arena/run_nodes.rs` (`Walk::holds_unit`, `Walk::listed_into`, `Walk::slot_edge`), `arena/view.rs` (`RecordCtx::slot_cell`, `RecordCtx::item_cell`), `arena/site.rs` (`parsed_cell`, `visit_row_sites`).
-- Modify `packages/common/src/record-cell.ts` (`decodeParsedCell`, `parsedRecord`, `packed`), `record-view.ts` (`slotCell`, `recordSlots`, `parsedLeaf`), `built-arena.ts` (`Arena::#parsedCellAt`).
-- Modify `packages/codegen/src/emitters/record-layout.ts`: `FORM_WORDS.node` goes from 3 to 1, and `parsedWidth` adds no tag word.
-- Regenerate every grammar package and native crate (`gen --all`); nothing generated is edited by hand.
-- Test: `cell.rs`'s tests, `packages/rust/tests/record-cell.test.ts`, new `rust/crates/sittir-parity-tests/tests/one_word_cell.rs`, and the parity tests that decode cells: `stage_one_parity.rs` (`cells_of`, `holder_of`), `named_render.rs` (`leaf_of`, `spliced_string`), `render_table.rs` (`rebuilt_record`, `lists_of`), `read_census.rs` (`count_cell`).
-
-**Interfaces:**
-- Consumes: stage one's run, where a row names the word its entry starts at (Task 10); `RunEntry::Row { facts, span, inner }` (`side.rs`); `CellWord` and `Cell::decode_built` (`cell.rs`); `decodeBuiltCell` (`built-arena.ts`).
-- Produces: `Cell` keeps its variants and their fields. The decoders take what a header or row read needs, as `decode_built` and `decodeBuiltCell` take the arena: `Cell::decode_parsed(words: &[u32], shape: CellShape, holder: Address, arena: &dyn ArenaRead, bits: u32) -> Result<Cell, ArenaError>` and `decodeParsedCell(records: RecordWords, holder: number, words: ArrayLike<number>, at: number, forms: number): RecordCell`. Step 1 can replace this with a decoder that leaves the span to a caller holding the run; the ruled form is the one built.
-- `parsedWidth(forms)` is 2 for a slot whose forms hold text, else 1.
-- No public item changes. If `CellFormat` (`cellFormatOf`) changes shape, Step 1 names it; it is not reachable through `createEngine` (not checked).
-
-- [ ] **Step 1: Propose, before code.** The census (`read_census.rs` and `analyze.mjs`, kept) gains four columns per grammar and corpus: the largest row, the largest record address, the longest captured string, and the leaf and `MISSING` unit cells whose kind differs from their row's (name which kind the cell holds: `NodeFacts::kind` or `display()`). `CENSUS` on every census corpus, then report to brainstorm:
-  - each bound against its 30 bits, with the grammar's kind bits beside it;
-  - the kind column, which must be 0 everywhere;
-  - per call site above, whether it already holds the holder's run, and the work each read adds: a child's header word, a leaf's side-record `RUN` word and row words, and in JavaScript whether `parsedLeaf` reads its span eagerly (its coordinate's `$span`) or only for `$text`.
-
-  A bound a corpus exceeds, or a kind that differs, stops the task. Code starts when brainstorm relays the ruling.
-- [ ] **Step 2: Write the failing tests.**
-  - `cell-forms.json`'s parsed section is rewritten in the new words. It gains the arena those words name: a record's header, and a holder whose side record's run holds a row. It holds one entry of each form: absent (`0`), child (`at << 2`), unit (`kind << 2`), blank arm (`BLANK_UNIT << 2`), leaf at row 1, leaf at row `r` (`r << 2 | 1`), `MISSING` unit (`r << 2 | 2`), and text (`[len << 2 | 3, start]`). Both `every_parsed_form_is_written_and_read_as_the_shared_fixture_holds_it` and `record-cell.test.ts` read it, and each asserts the decoded `Cell` and the re-encoded words.
-  - `a_parsed_child_or_unit_cell_is_the_built_cell`: each child and unit entry's word equals `CellWord::of(at, ChangedEdges::default())` or `CellWord::unit(kind)`, and `Cell::decode_built` of it equals `Cell::decode_parsed` of it.
-  - `a_parsed_child_naming_an_error_record_is_refused`: a child cell naming a record whose header kind is `ERROR` or blank decodes to `Err`, as `parsed_record` refuses it today.
-  - `a_row_or_address_past_thirty_bits_is_refused`: row `1 << 30` encodes to `Err(ArenaError::Unwritable(..))` naming the row, and `(1 << 30) - 1` round-trips. This replaces `a_parsed_cell_packs_its_kind_beside_a_row_and_refuses_one_past_the_bits_left`.
-  - `captured_text_keeps_its_start_whole`: a span of length 3 starting at `u32::MAX - 4` round-trips.
-  - `one_word_cell.rs`, `every_parsed_cell_is_one_word`: over `read_fixtures`, every record's slot widths are 1, or 2 for a slot whose forms hold text, and every list run's item width is 1.
-  - Tests that pin three-word cells change by design: `a_value_its_slot_does_not_hold_is_refused` ("a node takes three words") and `a_list_reads_its_run_of_item_cells_back` (width 3). Each is shown to pin the old width before its expectation changes (working standard 4).
-- [ ] **Step 3: Run them.** Run `cargo test -p sittir-core --no-default-features --features arena arena::cell`, then `cargo test -p sittir-parity-tests --no-default-features --features arena --test one_word_cell`, then `pnpm vitest run packages/rust/tests/record-cell.test.ts`. Expected: FAIL, since cells are three words and a tagged slot opens with a word of its own.
-- [ ] **Step 4: Implement** the ruled form: the encoder, both decoders, the callers, `parsedWidth`, then regenerate.
-- [ ] **Step 5: Run and commit.** Run Step 3's commands, then `PARITY`. Expected: PASS, with no stage-one parity expectation changed. Commit: `feat(core): a parsed cell is one word`.
-- [ ] **Step 6: Run the gates** once on the final head, as Task 10's Step 5 lists them, each result reported as numbers:
-  - the three-way verification (working standard 5): every validation row unchanged;
-  - read words, from `CENSUS` on every corpus as a share of today beside the spec's "stage two" column, each row's lowest in bold. Expected: at or under that column, plus each read's own side record as Task 10's Status measured it;
-  - ratchets: the `deep_read_words` pins lowered to the new counts, and the lock-free census at or under its ceilings;
-  - timings, from CI's paired run on the arm and x64 runners, per grammar, feature over master's arena for parse, render and edit and the leaf-text reread row, and arena over object. An arena row slower than master's on either CPU holds the landing unless it is fixed or ruled a planned trade-off. Such a row comes to brainstorm as words saved against time;
-  - for the record-dedup spec: per grammar, the number of kinds whose parsed slot offsets equal their built ones (`recordLayoutOf`'s `word` and `built`), in the PR body.
-
-  A failed gate stops the task and is reported with its numbers. Nothing is reverted to pass a gate.
-- [ ] **Step 7: Mark the plan.** Tick this task and set its Status line and the plan's.
-
 ## History
 
-### Stage one's status, as it was kept until #1227 merged
+### The status, as it was kept until #1227 merged
 
 Written 2026-11-17, updated 2026-11-23. **It lands inside the hydrate-at-parse branch and its PR, and Task 10, the render's table, follows Task 9 there** (the maintainer, 2026-11-22: "2 and let's have prototype finish it in one shot"). Tasks 2–10 and 3a run straight through, by the rule in the arena plan's Task 6 status:
 - Each commit runs its own targeted tests, red then green, and each piece is pushed so CI runs its suite.
