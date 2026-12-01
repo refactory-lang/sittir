@@ -6247,7 +6247,7 @@ Enrich runs it after its hoists and automatic-variant stamping, so it does not c
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::TextTokenMintCtx`
 
-What `mintInlineTextTokens` needs beyond the rules it rewrites: `symbol`, the reference builder in the calling runtime's shape, `namingRules`, the rules whose sites name each body; `selects`, which limits the sites rewritten to those it accepts while every site still takes part in naming, so a site keeps the name it would get in a call without it; and `minted`, the names an earlier call in the same run minted, which the grammar may already hold without that being a collision.
+What `mintInlineTextTokens` needs beyond the rules it rewrites: `symbol`, the reference builder in the calling runtime's shape, `namingRules`, the rules whose sites name each body; `selects`, which limits the sites rewritten to those it accepts while every site still takes part in naming, so a site keeps the name it would get in a call without it; and `minted`, the names an earlier call in the same run minted, each with the body key (`tokenBodyKey`) it was minted for: a site with that body takes the name the grammar already holds, and any other body that would take it is refused, as for a name the grammar holds.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::TextSiteCtx`
 

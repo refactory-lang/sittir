@@ -100,3 +100,12 @@ describe('an inline token the hoist splits reads as the same token authored as a
 		expect(withoutIds(inlined)).toEqual(withoutIds(authored));
 	}, 60_000);
 });
+
+describe('another body that would take the split token\'s name is refused, as for a named rule', () => {
+	it.each([
+		['inline', `source: ($) => seq($.a, $._a), a: () => repeat1(${T}), _a: () => seq('(', /[a-z]+/, ')')`],
+		['named', `source: ($) => seq($.a, $._a), a: ($) => repeat1($.a_text), _a: () => seq('(', /[a-z]+/, ')'), a_text: () => ${T}`]
+	])('%s', async (_, rules) => {
+		await expect(evaluateTempGrammar({ extras: '', rules }, '', {})).rejects.toThrow("mintInlineTextTokens: '_a' mints 'a_text', which the grammar already names");
+	}, 60_000);
+});

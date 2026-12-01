@@ -100,7 +100,7 @@ export interface TextTokenMintCtx<R> {
 	readonly symbol: (name: string) => R;
 	readonly namingRules?: Readonly<Record<string, AnyRule>>;
 	readonly selects?: (site: AnyRule) => boolean;
-	readonly minted?: ReadonlySet<string>;
+	readonly minted?: ReadonlyMap<string, string>;
 }
 
 interface TextSiteCtx<T> {
@@ -156,7 +156,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 			const base = `${owner.replace(/^_+/, '')}_text`;
 			fresh.forEach((key, i) => {
 				const name = fresh.length === 1 ? base : `${base}${i + 1}`;
-				if (Object.hasOwn(rules, name) && ctx.minted?.has(name) !== true) throw new Error(`mintInlineTextTokens: '${owner}' mints '${name}', which the grammar already names`);
+				if (Object.hasOwn(rules, name) && ctx.minted?.get(name) !== key) throw new Error(`mintInlineTextTokens: '${owner}' mints '${name}', which the grammar already names`);
 				nameOf.set(key, name);
 			});
 		}
