@@ -10,6 +10,7 @@ import {
 } from './automatic-groups.ts';
 import { withAnnotations, withHoistedAnnotation } from './annotations.ts';
 import { EnrichCtx, enrichSymbolSource, isMintOrigin, recordMintOwner, type EnrichRuleOrigin } from './enrich-ctx.ts';
+import type { EmptyChoice } from '../compiler/types.ts';
 import { ENRICH_SHAPES_KEY } from './enrich-shapes.ts';
 import { keywordRuleName } from './wire/keyword-names.ts';
 import type { Rule, AnyRule } from '../types/rule.ts';
@@ -151,13 +152,20 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const unhoistableNames = new Set([...ruleListParts(externals).names, ...(wordName === null ? [] : [wordName])]);
 	const textTokenSymbol = nativeRuleFn<(name: string) => Rule>('sym');
 	const factoredOwners = new Set<string>();
+	const selectedErasures = new Map<string, string[]>();
+	const mintedBodyKey = (body: unknown): string => {
+		const { annotations: _annotations, ...minted } = body as { annotations?: unknown };
+		return canonicalRuleText(minted as unknown as RuntimeRule);
+	};
 	const formTokens = mintInlineTextTokens(baseRules, {
 		symbol: textTokenSymbol,
 		unhoistable: unhoistableNames,
 		selects: (site, owner) => {
-			const body = factorSharedOptional(site as unknown as RuntimeRule);
+			const erased: string[] = [];
+			const body = factorSharedOptional(site as unknown as RuntimeRule, (path) => erased.push(path));
 			if (!splitsIntoForms(body)) return undefined;
 			if (body !== (site as unknown as RuntimeRule)) factoredOwners.add(owner);
+			if (erased.length > 0) selectedErasures.set(mintedBodyKey(body), erased);
 			return body as unknown as Rule;
 		},
 		sameForms: (name, first, other) =>
@@ -183,6 +191,8 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	});
 	const { kwRules, clauseGroupRules, ruleOrigins } = ctx;
 	for (const owner of factoredOwners) ctx.shapes.record('shared-optional-choice', owner);
+	for (const name of formTokens.mintedNames)
+		for (const path of selectedErasures.get(mintedBodyKey(formTokens.rules[name])) ?? []) ctx.erasedEmptyChoices.push({ ownerKind: name, path });
 	const priorLayout = ctx.priorOrigins.get(LAYOUT_SUPERTYPE)?.kind === 'whitespace' ? rulesBag[LAYOUT_SUPERTYPE] : undefined;
 	if (priorLayout !== undefined) delete rulesBag[LAYOUT_SUPERTYPE];
 	const enrichedRules: Record<string, Rule> = { ...rulesBag };
@@ -206,10 +216,12 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		const rule = enrichedRules[name];
 		if (!rule) continue;
 		const leafEnumed = distributeLeafEnum(rule as unknown as RuntimeRule);
-		const factored = factorSharedOptional(leafEnumed) as unknown as Rule;
+		const erased: string[] = [];
+		const factored = factorSharedOptional(leafEnumed, (path) => erased.push(path)) as unknown as Rule;
 		if (leafEnumed !== (rule as unknown as RuntimeRule)) ctx.shapes.record('leaf-enum-token', name);
 		if (factored !== rule) {
 			if (factored !== (leafEnumed as unknown as Rule)) ctx.shapes.record('shared-optional-choice', name);
+			for (const path of erased) ctx.erasedEmptyChoices.push({ ownerKind: name, path });
 			enrichedRules[name] = factored;
 		}
 	}
@@ -335,6 +347,12 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		writable: false,
 		configurable: true
 	});
+	Object.defineProperty(result, ENRICH_ERASED_EMPTY_CHOICES_KEY, {
+		value: ctx.erasedEmptyChoices,
+		enumerable: false,
+		writable: false,
+		configurable: true
+	});
 	Object.defineProperty(result, ENRICH_WORD_MATCHER_KEY, {
 		value: ctx.wordMatcher,
 		enumerable: false,
@@ -390,6 +408,14 @@ export function getEnrichTextTokens(grammar: unknown): ReadonlyMap<string, reado
 			origin.kind === 'text' ? [[name, origin.owners] as const] : []
 		)
 	);
+}
+
+export const ENRICH_ERASED_EMPTY_CHOICES_KEY = '__enrichedErasedEmptyChoices__' as const;
+
+export function getEnrichErasedEmptyChoices(grammar: unknown): readonly EmptyChoice[] {
+	if (!grammar || typeof grammar !== 'object') return [];
+	const erased = (grammar as Record<string, unknown>)[ENRICH_ERASED_EMPTY_CHOICES_KEY];
+	return Array.isArray(erased) ? (erased as readonly EmptyChoice[]) : [];
 }
 
 export function getEnrichMints(grammar: unknown): ReadonlySet<string> {
@@ -472,8 +498,10 @@ function hoistTokenForms(
 	sites: AuthoredSitePaths
 ): Rule {
 	if (unhoistableNames.has(parentKind)) return rule;
-	const distributed = distributeTokenForms(rule as unknown as RuntimeRule, parentKind, sites) as unknown as Rule;
+	const erased: string[] = [];
+	const distributed = distributeTokenForms(rule as unknown as RuntimeRule, parentKind, sites, (path) => erased.push(path)) as unknown as Rule;
 	if (distributed === rule) return rule;
+	for (const path of erased) ctx.erasedEmptyChoices.push({ ownerKind: parentKind, path });
 	parents.push(parentKind);
 	const { precs: precStack, core } = peelPrecs(distributed);
 	const arms = (core as unknown as { members: Rule[] }).members;

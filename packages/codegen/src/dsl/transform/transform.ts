@@ -46,6 +46,7 @@ import {
 	wireIsBaseSupertype,
 	wireSymbols,
 	wireRegisterSyntheticRule,
+	wireRecordErasedEmptyChoice,
 	wireGetCurrentRuleKind,
 	wireGetFieldOwner,
 	wireGetCurrentDollar,
@@ -98,7 +99,8 @@ import {
 } from '../../types/runtime-shapes.ts';
 import type { RuntimeRule, FieldLike } from '../../types/runtime-shapes.ts';
 import { makeRuleMetadata } from '../rule-metadata.ts';
-import { flattenedListBody, isArmChoice, isBlank, isHiddenKind, lexesAsOneToken, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
+import { emptyChoicesOf } from '../../compiler/diagnostics/empty-choice.ts';
+import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, lexesAsOneToken, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
 
@@ -593,6 +595,7 @@ interface SiblingVariantHoistPlan {
 	readonly choiceMembers: RuntimeRule[];
 	readonly parsed: HoistVariantPath[];
 	readonly lifted: ReadonlyArray<{ altIdx: number; lift: NonNullable<ReturnType<typeof enrichLiftArmOf>> }>;
+	readonly erased: readonly string[];
 }
 
 function planSiblingVariantHoist(
@@ -667,8 +670,44 @@ function planSiblingVariantHoist(
 	if (emptyArm >= 0) return bail(`arm ${emptyArm} would hoist to a variant that matches the empty string`);
 	const bareArm = choiceMembers.findIndex((arm) => variantBranchIsUnmaterializable(body(arm)));
 	if (bareArm >= 0) return bail(`arm ${bareArm} would hoist to a variant with no token of its own and at most one named child`);
-	return { precStack, body, choice, choiceMembers, parsed, lifted };
+	const steps = armStepsOf(member!, through);
+	const erased = [
+		...(through === 'optional' ? droppedEmptyChoices(member!).map((i) => `members.${i}`) : []),
+		...choiceMembers.flatMap((arm, i) => (isEmptyChoice(arm) && steps[i] !== undefined ? [steps[i]!] : []))
+	].map((step) => joinedPath(memberPathOf(rule, at), step));
+	return { precStack, body, choice, choiceMembers, parsed, lifted, erased };
 }
+
+function armStepsOf(member: RuntimeRule, through: HoistPosition['through']): readonly (string | undefined)[] {
+	if (through === 'field') return membersOf(contentOf(member)).map((_, i) => `content/members.${i}`);
+	if (through === 'optional') {
+		const content = optionalContentOf(member)!;
+		const at = member.type === 'OPTIONAL' ? 0 : membersOf(member).indexOf(content);
+		const step = member.type === 'OPTIONAL' ? 'content' : at < 0 ? undefined : `members.${at}`;
+		return [...membersOf(content).map((_, i) => (step === undefined ? undefined : `${step}/members.${i}`)), undefined];
+	}
+	if (member.type === 'OPTIONAL') return ['content', undefined];
+	return membersOf(member).map((_, i) => `members.${i}`);
+}
+
+function memberPathOf(rule: RuntimeRule, at: readonly number[]): string {
+	const steps: string[] = [];
+	let node = rule;
+	const peel = (): void => {
+		const { precs, core } = peelPrecs(node);
+		steps.push(...precs.map(() => 'content'));
+		node = core;
+	};
+	peel();
+	at.forEach((i, k) => {
+		steps.push(`members.${i}`);
+		node = membersOf(node)[i]!;
+		if (k < at.length - 1) peel();
+	});
+	return steps.join('/');
+}
+
+const joinedPath = (...parts: readonly string[]): string => parts.filter((part) => part !== '').join('/');
 
 function hoistPositionOf(site: HoistSite, core: RuntimeRule): HoistPosition | undefined {
 	if (site.through === 'field') {
@@ -765,6 +804,7 @@ function tryHoistSiblingVariants(
 	if (wireIsExtraRule(parentKind)) return bail(`'${parentKind}' is an extra; a non-token rule may not appear inside an extra`);
 	const authored = plan.parsed.map((p) => polymorphVisibleName(parentKind, variantMintName(p.v))).find((name) => wireHasAuthoredRule(name));
 	if (authored !== undefined) return bail(`'${authored}' is an authored rule and would not carry the hoisted scaffolding`);
+	for (const path of plan.erased) wireRecordErasedEmptyChoice(parentKind, path);
 	return buildHoistedVariants(plan, parentKind);
 }
 
@@ -1452,6 +1492,7 @@ export function registerAliasedVariant(
 		);
 	}
 	const carved = factored ? factored.nonEmpty : originalMember;
+	for (const path of factored?.erased ?? []) wireRecordErasedEmptyChoice(ruleName, path);
 	const symbols = wireSymbols();
 	const body = symbols === undefined ? carved : flattenedListBody(carved, symbols);
 	if (!wireRegisterSyntheticRule(ruleName, bodyWrapper(hoistedUnlessToken(body as RuntimeRule)))) {
@@ -1474,12 +1515,12 @@ function hoistedUnlessToken(body: RuntimeRule): RuntimeRule {
 	return lexesAsOneToken(body) ? body : withHoistedAnnotation(body);
 }
 
-function factorOutEmptiness(rule: RuntimeRule): { nonEmpty: unknown } | null {
+function factorOutEmptiness(rule: RuntimeRule): { nonEmpty: unknown; erased: readonly string[] } | null {
 	if (!matchesEmpty(rule)) return null;
 	return extractNonEmpty(rule);
 }
 
-function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown } | null {
+function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown; erased: readonly string[] } | null {
 	const t = rule.type;
 	if (isPlainRepeatType(t)) {
 		const r = rule as unknown as Record<string, unknown>;
@@ -1487,16 +1528,23 @@ function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown } | null {
 			...r,
 			type: 'REPEAT1'
 		};
-		return { nonEmpty };
+		return { nonEmpty, erased: [] };
 	}
 	const optional = optionalContentOf(rule);
-	if (optional !== undefined) return matchesEmpty(optional) ? extractNonEmpty(optional) : { nonEmpty: optional };
+	if (optional !== undefined) {
+		const dropped = droppedEmptyChoices(rule).map((i) => `members.${i}`);
+		if (!matchesEmpty(optional)) return { nonEmpty: optional, erased: dropped };
+		const inner = extractNonEmpty(optional);
+		const at = rule.type === 'OPTIONAL' ? 'content' : membersOf(rule).includes(optional) ? `members.${membersOf(rule).indexOf(optional)}` : undefined;
+		return inner === null ? null : { nonEmpty: inner.nonEmpty, erased: [...dropped, ...(at === undefined ? [] : inner.erased.map((path) => joinedPath(at, path)))] };
+	}
 	if (isChoiceType(t)) {
 		const members = membersOf(rule);
 		const nonEmpty = members.filter((m) => !matchesEmpty(m));
 		if (nonEmpty.length === 0) return null;
-		if (nonEmpty.length === 1) return { nonEmpty: nonEmpty[0] };
-		return { nonEmpty: { type: t, members: nonEmpty } };
+		const erased = members.flatMap((m, i) => (matchesEmpty(m) ? emptyChoicesOf({ m }).map(({ path }) => joinedPath(`members.${i}`, path)) : []));
+		if (nonEmpty.length === 1) return { nonEmpty: nonEmpty[0], erased };
+		return { nonEmpty: { type: t, members: nonEmpty }, erased };
 	}
 	if (isSeqType(t)) {
 		const members = [...membersOf(rule)];
@@ -1504,7 +1552,7 @@ function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown } | null {
 			const factored = extractNonEmpty(members[i]!);
 			if (factored) {
 				members[i] = factored.nonEmpty as RuntimeRule;
-				return { nonEmpty: { type: t, members } };
+				return { nonEmpty: { type: t, members }, erased: factored.erased.map((path) => joinedPath(`members.${i}`, path)) };
 			}
 		}
 		return null;

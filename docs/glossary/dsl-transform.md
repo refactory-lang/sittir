@@ -527,7 +527,7 @@ Before anything applies, `admittedVariantEntries` refuses an entry with a blank 
 
 The analysis half of the whole-arm hoist: peels precedence, requires a top-level seq with every arm `variant()` at one choice position addressed the same way, and pairs each arm no `variant()` names with the enrich lift that already carries it (`enrichLiftArmOf`). Enrich mints; `variant()` labels. An unnamed arm enrich did not lift has no name to take, so the plan bails and the parent keeps its per-arm form: minting a name here would be too late for tree-sitter's rule map.
 
-A choice under `optional()` (arm paths `N/0/M`) has one more arm, the absent case, which takes the variant declared with `{ absent: true }` at path `N` or else `ABSENT_VARIANT_NAME`; its body is the scaffolding alone. At most one absent variant may be declared, and only on an optional. With `spliceSequences`, an arm that is a sequence places its members directly in the body rather than as one nested sequence, so an operator choice in the arm stays a slot of the variant. Returns the plan `tryHoistSiblingVariants` builds from, or `null` with the reason handed to `onBail`.
+A choice under `optional()` (arm paths `N/0/M`) has one more arm, the absent case, which takes the variant declared with `{ absent: true }` at path `N` or else `ABSENT_VARIANT_NAME`; its body is the scaffolding alone. At most one absent variant may be declared, and only on an optional. With `spliceSequences`, an arm that is a sequence places its members directly in the body rather than as one nested sequence, so an operator choice in the arm stays a slot of the variant. Returns the plan `tryHoistSiblingVariants` builds from, or `null` with the reason handed to `onBail`. An arm that is an empty `choice()` places nothing, as a blank does, and an optional read through drops its empty choices (`rule-patterns.ts::droppedEmptyChoices`): the plan lists their paths from the rule root as `erased` (`armStepsOf`, `memberPathOf`).
 
 ### `packages/codegen/src/dsl/transform/transform.ts::hoistChoiceOf`
 
@@ -570,6 +570,8 @@ applies.
  * nestings, the caller falls back to per-patch variant extraction.
  */
 ```
+
+Before building the variants it records the plan's `erased` paths under the parent kind (`wire/wire.ts::wireRecordErasedEmptyChoice`): the hoisted parent no longer holds those empty choices, and the empty-choice diagnostic names them where the grammar wrote them.
 
 ```text
 // variants at mixed or nested choice positions fall through to per-patch extraction — not an error, just not a hoist candidate
@@ -989,6 +991,8 @@ case the mint is a leaf subtype and carries none. It applies to `alias()` and
  */
 ```
 
+The empty choices the carve erases (`factorOutEmptiness`) are recorded under the minted rule's name (`wire/wire.ts::wireRecordErasedEmptyChoice`), so the empty-choice diagnostic still names them though the final rules no longer hold them.
+
 ```text
 // ---------------------------------------------------------------------------
 // Aliased-variant synthesis — shared between variant() and alias()
@@ -1018,26 +1022,11 @@ Every body a variant deposits is stamped `hoisted`, including the single hidden 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::factorOutEmptiness`
 
-```text
-/**
- * If `rule` matches the empty string but has a factorable non-empty
- * core, return `{ nonEmpty }` — the caller wraps the call site in
- * `optional()` so the language stays the same. Returns null when the
- * rule is either non-empty already or can't be factored.
- */
-```
+If `rule` matches the empty string but has a factorable non-empty core, returns `{ nonEmpty, erased }` (`extractNonEmpty`): the caller wraps the call site in `optional()` so the language stays the same, and records the erased empty choices under the rule it mints (`registerAliasedVariant`). Returns null when the rule is non-empty already or can't be factored.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::extractNonEmpty`
 
-```text
-/**
- * Recursively strip empty-matching branches from transparent
- * composition nodes (SEQ / CHOICE / OPTIONAL / REPEAT) until the
- * result is guaranteed non-empty. Returns null when the whole rule
- * is unconditionally empty or the shape is too pathological to
- * factor cleanly — caller surfaces the limitation upstream.
- */
-```
+Recursively strips empty-matching branches from transparent composition nodes (SEQ / CHOICE / OPTIONAL / REPEAT) until the result is guaranteed non-empty, with the paths, relative to the rule given, of the empty choices the stripping erases: those an optional drops (`rule-patterns.ts::droppedEmptyChoices`) and every empty choice inside a choice member it drops for matching empty. Returns null when the whole rule is unconditionally empty or the shape is too pathological to factor cleanly; the caller surfaces the limitation upstream.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::kind`
 
@@ -1725,7 +1714,7 @@ Removes `annotations.default` from a member, looking through an `ALIAS` to the a
 
 The rule algebra behind the token-form hoist. For a rule whose prec-peeled core is a `TOKEN` or `IMMEDIATE_TOKEN`, finds the outermost form alternation on any path from the token root (`findOutermostForms`) and distributes the whole token body over the arms: each arm becomes its own token of the same wrapper kind with the surrounding structure kept, and the result is a `CHOICE` of those tokens under the original prec stack. An arm that is itself an alternation is not descended into here; it stays one lexeme until the enrich hoist recurses into the minted arm. Two hazards are diagnostics: an arm that matches the empty string (a pattern is tested as an anchored regex against the empty string), and two arms with identical bodies. A presence choice is recognised in both spellings the two pipelines produce: a `CHOICE` with a blank arm (tree-sitter's) and an `OPTIONAL` node (sittir's evaluate), so both mint the same arms. Any other rule shape is returned as is.
 
-`fielded` holds the field sites as edit paths from the rule root, as `applyPath` reads an edit key: a prec wrapper consumes no segment and the token wrapper consumes one (`underWrapper`), so the sites handed to `outermostChoices` are relative to the token body. The walk carries two paths: the index path through every node, where a site's arms replace or drop the choice, and the edit path, which skips each prec wrapper, where it compares against the field sites.
+`fielded` holds the field sites as edit paths from the rule root, as `applyPath` reads an edit key: a prec wrapper consumes no segment and the token wrapper consumes one (`underWrapper`), so the sites handed to `outermostChoices` are relative to the token body. The walk carries two paths: the index path through every node, where a site's arms replace or drop the choice, and the edit path, which skips each prec wrapper, where it compares against the field sites. When it splits a site, the empty choices the split erases (`outermostChoices`) go to `onErase`, at their paths from the rule root; the enrich hoist records them under the rule it hoists.
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::isFieldedAt`
 
@@ -1745,15 +1734,15 @@ The choice of the token wrapper around each arm, under the precedence wrappers i
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::factorSharedOptional`
 
-Rewrites `choice(optional(x), optional(y), …, optional(n))` to `optional(choice(x, y, …, n))` wherever every non-blank arm of a choice (two or more) is optional, bottom-up, so a choice nested in a choice is factored first. A choice with blank arms (`BLANK`, or an empty `seq()`, as the builder has always read them) is the optional over its other arms, and it factors as that optional does: its other arms are factored as one choice and the blank kept outside, so `choice(optional(x), optional(y), blank())` gives what `optional(choice(optional(x), optional(y)))` gives, at the same nesting. An empty `choice()` arm is not a blank here: it blocks the factoring, so the arm stays where the `empty-choice` diagnostic finds it. Each node's children are factored once, bottom-up; a choice the rewrite builds is factored at its root only (`factorChoiceRoot`), so the work is linear in the rule's size. The two spellings match the same text; the factored one keeps the blank case in one place, so the token-form hoist splits the inner choice into disjoint arms plus one blank arm, instead of one arm per optional member that each also accepts the blank. A mixed choice is left alone. The inner choice it builds is factored in turn, so `optional(optional(x))` arms reach the fixed point in one pass; the result no longer matches (its members are the inner choice and a blank), so the rewrite is idempotent and a second enrich leaves it unchanged; an unchanged rule is returned as the same object. Enrich runs it on every rule, so the rewrite reaches both the parser and the IR, and the DSL builders stay faithful to what the grammar wrote.
+Rewrites `choice(optional(x), optional(y), …, optional(n))` to `optional(choice(x, y, …, n))` wherever every non-blank arm of a choice (two or more) is optional, bottom-up, so a choice nested in a choice is factored first. A choice with blank arms (`BLANK`, or an empty `seq()`, as the builder has always read them) is the optional over its other arms, and it factors as that optional does: its other arms are factored as one choice and the blank kept outside, so `choice(optional(x), optional(y), blank())` gives what `optional(choice(optional(x), optional(y)))` gives, at the same nesting. An empty `choice()` arm is not a blank here: it blocks the factoring, so the arm stays where the `empty-choice` diagnostic finds it. One inside a member that is read as an optional is dropped with that member's blanks; `onErase` is told its path from the root of the rule given, and a caller that keeps the result records it (`enrich-ctx.ts::EnrichCtx::erasedEmptyChoices`). Each node's children are factored once, bottom-up; a choice the rewrite builds is factored at its root only (`factorChoiceRoot`), so the work is linear in the rule's size. The two spellings match the same text; the factored one keeps the blank case in one place, so the token-form hoist splits the inner choice into disjoint arms plus one blank arm, instead of one arm per optional member that each also accepts the blank. A mixed choice is left alone. The inner choice it builds is factored in turn, so `optional(optional(x))` arms reach the fixed point in one pass; the result no longer matches (its members are the inner choice and a blank), so the rewrite is idempotent and a second enrich leaves it unchanged; an unchanged rule is returned as the same object. Enrich runs it on every rule, so the rewrite reaches both the parser and the IR, and the DSL builders stay faithful to what the grammar wrote.
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::factorChoiceRoot`
 
-The factoring step of `factorSharedOptional` at one choice whose members are already factored. A choice with blank arms (`rule-patterns.ts::isBlankArm`) factors its other arms as one choice, the blank kept outside; a choice whose every arm is optional becomes the optional over the choice of their contents. The choice it builds is factored at its root again, never by descending into the members, so nested blank-bearing choices cost one pass each.
+The factoring step of `factorSharedOptional` at one choice whose members are already factored. A choice with blank arms (`rule-patterns.ts::isBlankArm`) factors its other arms as one choice, the blank kept outside; a choice whose every arm is optional becomes the optional over the choice of their contents. The choice it builds is factored at its root again, never by descending into the members, so nested blank-bearing choices cost one pass each. When every arm is optional, the empty choices their contents drop (`rule-patterns.ts::droppedEmptyChoices`) go to `onErase` at their paths: `memberAt` gives each member's steps from the rule root, and a member of the choice it builds keeps the steps of the original node it is (`stepInto`); a fresh choice of several contents has none and holds no empty choice.
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::innerOptionalContentOf`
 
-The content of an optional (`rule-patterns.ts::optionalContentOf`), read through every optional directly inside it, or `undefined` when the rule is no optional. It takes the optional's edit path in the token body and the authored field sites (`isFieldedAt`), and stops at an optional whose content, or that content's own content, is a field site, so an authored `field()` inside a doubled optional keeps the site it names and the token stays whole. An optional of an optional matches the same text as the inner one, so `outermostChoices` classifies `optional(optional(choice(x, yz)))` by `choice(x, yz)`, as it does `optional(choice(x, yz))`: every spelling of one token language splits into the same forms, and the hoist, which replaces or drops the outer site, removes both layers. Only a token body's choices are read through it.
+The content of an optional (`rule-patterns.ts::optionalContentOf`), read through every optional directly inside it, with the paths of the empty choices each optional it reads drops (`erasedAt`), or `undefined` when the rule is no optional. It takes the optional's edit path in the token body and the authored field sites (`isFieldedAt`), and stops at an optional whose content, or that content's own content, is a field site, so an authored `field()` inside a doubled optional keeps the site it names and the token stays whole. An optional of an optional matches the same text as the inner one, so `outermostChoices` classifies `optional(optional(choice(x, yz)))` by `choice(x, yz)`, as it does `optional(choice(x, yz))`: every spelling of one token language splits into the same forms, and the hoist, which replaces or drops the outer site, removes both layers. Only a token body's choices are read through it.
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::contentIndex`
 
@@ -1762,6 +1751,22 @@ The index of an optional's content in its holder's index path: the content's pos
 ### `packages/codegen/src/dsl/transform/token-forms.ts::splitsIntoForms`
 
 Whether the token-form hoist would split a rule with no authored sites: its prec-peeled core is a token wrapper whose body holds a form alternation (`outermostChoices` finds a `forms` site). Unlike `distributeTokenForms` it builds no arms and raises no diagnostic. Enrich's `selects` for `mintInlineTextTokens` applies it to each site as `factorSharedOptional` leaves it and returns that body when it splits, so the inline tokens the hoist would split are named before any pass runs, and two spellings of one token are one minted body.
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::pathOf`
+
+The rule-position path (`compiler/diagnostics/rule-positions.ts`: `members.<i>` and `content` steps joined by `/`) of a chain of steps from a rule's root. The token-form walk and the shared-optional factoring build the chain one link per step as they descend, and join it only for an empty choice they erase, so a walk that erases nothing builds no string.
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::erasedAt`
+
+The paths of the empty choices `rule-patterns.ts::optionalContentOf` drops from a choice at the given steps (`rule-patterns.ts::droppedEmptyChoices`), from the root of the rule the steps start at (`pathOf`).
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::stepInto`
+
+The step from an optional to the content `rule-patterns.ts::optionalContentOf` read from it: `content` for an `OPTIONAL`, `members.<i>` for the member of a choice it returned, or `undefined` when the content is a fresh choice of several members, which is no node of the rule and holds no empty choice.
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::outermostChoices`
+
+The outermost choices of a token body on every path from its root, each as a site: its index path, its class (`classifyTokenChoice`), the arms a split gives it and the empty choices the split erases. A field or a repeat ends a path. An optional, read through the optionals directly inside it (`innerOptionalContentOf`), is a site whose arms are its content's form arms (or the content) plus a blank arm; the empty choices those optionals drop are its erased paths. A choice with no blank arm is a site of its own class; a presence choice erases the empty choices its blank arms drop. The walk carries three paths: the index path, where a split replaces or drops the site; the edit path, which skips each prec wrapper, where it compares against the authored field sites; and the rule-position steps from the rule root (`pathOf`), where an erased empty choice is reported.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`
@@ -1823,6 +1828,18 @@ Refuses every patch on a `BLANK` site except one that puts something in its plac
 ### `packages/codegen/src/dsl/transform/transform.ts::optionalContentAt`
 
 The content of an optional when the path step addresses it: index 0 of an `OPTIONAL`, or the member at that index of a choice whose one non-blank arm it is (`rule-patterns.ts::optionalContentOf` returning a member). A choice with several non-blank arms has no single content member, so a step into one of its arms is not a step through an optional.
+
+### `packages/codegen/src/dsl/transform/transform.ts::SiblingVariantHoistPlan`
+
+What `planSiblingVariantHoist` hands `buildHoistedVariants`: the prec stack, the body each arm takes, the choice and its arms, the variant paths, the arms an enrich lift carries, and the paths, from the rule root, of the empty choices the hoist erases (`erased`). `tryHoistSiblingVariants` records those once the hoist is going ahead.
+
+### `packages/codegen/src/dsl/transform/transform.ts::armStepsOf`
+
+The step from a hoist site's member to each arm the hoist places, in the order `hoistChoiceOf` lists them: through a field, the field content's members; through an optional, the members of the content it read, then `undefined` for the blank arm it adds; for an `OPTIONAL`, its content and the added blank; for a choice, its members. An arm with no step is no node of the rule.
+
+### `packages/codegen/src/dsl/transform/transform.ts::memberPathOf`
+
+The rule-position path from a rule's root to the member a hoist site's index path names, as `memberAt` reaches it: a `content` step for each prec wrapper peeled at the root and before each further index, and a `members.<i>` step per index. The member itself is not peeled.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 

@@ -2410,3 +2410,11 @@ The named level a precedences entry stands for, read through `precedenceEntryOf`
 
 Every named precedence a rule body carries: the string value of each `prec` wrapper (`isPrecWrapperType`) anywhere in it. `mintRankedLevels` reads it to find a level that ranks an owner by name beside a named level the owner's productions also match.
 
+### `packages/codegen/src/dsl/wire/wire.ts::wireRecordErasedEmptyChoice`
+
+Records, on the active wire context (`WireContext::erasedEmptyChoices`), an empty choice a wire rewrite erased: the rule and the path in the body the rewrite was handed. A no-op outside a wire run.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::erasedEmptyChoices`
+
+The empty choices wire's rewrites erased in this layer (`wireRecordErasedEmptyChoice`): a sibling variant hoist that drops an empty-choice arm (`transform/transform.ts::tryHoistSiblingVariants`), and the non-empty core an `alias()` or `variant()` carves out of content that can match empty (`transform/transform.ts::registerAliasedVariant`). Undone with an entry that fails, like `bindingEffects`. The layer's record carries them on (`layer.ts::completeLayer`).
+

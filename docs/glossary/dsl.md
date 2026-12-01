@@ -164,7 +164,7 @@ compares a rule type against `'BLANK'` or checks for zero members to mean
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::optionalContentOf`
 
-The content of an optional rule in either representation: `OPTIONAL(x)`, or a `CHOICE` with at least one blank member (`isBlank`) and at least one other, whose content is the one non-blank member or a fresh `CHOICE` of the non-blank members in their order. A choice whose members are all blank is the optional of a blank when one of them is a `BLANK`: its content is the other members without the last `BLANK` (`withoutLastBlank`), so `optional(seq())` and `optional(blank())`, which the builders build as `CHOICE(seq(), BLANK)` and `CHOICE(BLANK, BLANK)`, read back as their content, and `optionalContentOf(optional(x))` is `x` for every `x`. Returns `undefined` for anything else, including a choice with no blank member and an all-blank choice with no `BLANK`. Every site that treats a rule as "optional x" reads through it, so an `OPTIONAL` and a choice with blank arms, wherever they sit, always take the same path: the compile boundary (`compiler/canonical-rules.ts::canonicalChoiceRule`) and link's stamping (`compiler/link.ts::rewriteRuleForStamp`) build their `OPTIONAL` from it. The fresh choice carries none of the original's facts; they stay on the wrapper the caller builds.
+The content of an optional rule in either representation: `OPTIONAL(x)`, or a `CHOICE` with at least one blank member (`isBlank`) and at least one other, whose content is the one non-blank member or a fresh `CHOICE` of the non-blank members in their order. A choice whose members are all blank is the optional of a blank when one of them is a `BLANK`: its content is the other members without the last `BLANK` (`withoutLastBlank`), so `optional(seq())` and `optional(blank())`, which the builders build as `CHOICE(seq(), BLANK)` and `CHOICE(BLANK, BLANK)`, read back as their content, and `optionalContentOf(optional(x))` is `x` for every `x`. Returns `undefined` for anything else, including a choice with no blank member and an all-blank choice with no `BLANK`. Every site that treats a rule as "optional x" reads through it, so an `OPTIONAL` and a choice with blank arms, wherever they sit, always take the same path: the compile boundary (`compiler/canonical-rules.ts::canonicalChoiceRule`) and link's stamping (`compiler/link.ts::rewriteRuleForStamp`) build their `OPTIONAL` from it. The fresh choice carries none of the original's facts; they stay on the wrapper the caller builds. `blank` is the test for a blank member, `isBlank` by default; `canonicalRuleForm` passes `isBlankArm`, so an empty `choice()` member makes no optional there. Read by `isBlank`, an empty choice is dropped with the blank members, and a rewrite that builds from the content reports it (`droppedEmptyChoices`).
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isArmChoice`
 
@@ -6413,6 +6413,10 @@ The predicted `SymbolSource` of an `enrich()` call over a given rule set: the ki
 
 The context with the given names added to its supertypes. Enrich takes it once the token forms are hoisted, so every later pass (clause hoist, the node-choice field wrap, the token-form arm annotation, automatic variants) reads the token-form parents as the supertypes the output grammar declares; a second enrich reads them so from the start, and the two passes agree.
 
+### `packages/codegen/src/dsl/enrich-ctx.ts::EnrichCtx::erasedEmptyChoices`
+
+The empty choices the run's rewrites erased, as `EmptyChoice`s: the rule the pass rewrote and the path in the body it was handed. One array, shared by every context derived from the run's (`withHoist`, `withSupertypes`), like `shapes`. A pass pushes only once its rewrite is kept, and the result carries the list as a sidecar (`enrich.ts::getEnrichErasedEmptyChoices`).
+
 ### `packages/codegen/src/dsl/symbol-table.ts::GeneratedIdEntry::parseId`
 
 ```text
@@ -7724,7 +7728,7 @@ The symbols a set of rule bodies references under a named alias and never by nam
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::withoutBlankMembers`
 
-A sequence or choice without its blank members (`isBlank`), or the node itself when it has none. In a sequence a blank takes no slot, has no child and renders no text, so the sequence matches what it matched before: the compile boundary drops them (`compiler/canonical-rules.ts::canonicalRule`) before peeling a single remaining member, and normalize drops the ones made after it (`compiler/normalize.ts::blanksDropped`). In a choice the blank arms are what make it optional, so dropping them is half of the fold: `optionalContentOf` and `builders.ts::attributeChoice` make the remaining arms optional.
+A sequence or choice without its blank members (`blank`, `isBlank` by default), or the node itself when it has none. In a sequence a blank takes no slot, has no child and renders no text, so the sequence matches what it matched before: the compile boundary drops them (`compiler/canonical-rules.ts::canonicalRule`) before peeling a single remaining member, and normalize drops the ones made after it (`compiler/normalize.ts::blanksDropped`). In a choice the blank arms are what make it optional, so dropping them is half of the fold: `optionalContentOf` and `builders.ts::attributeChoice` make the remaining arms optional.
 
 ### `packages/codegen/src/dsl/bind.ts::lead`
 
@@ -8733,6 +8737,14 @@ Reads the word matcher an evaluated grammar carries under `ENRICH_WORD_MATCHER_K
 
 The key under which an evaluated grammar carries its word matcher: `'__enrichedWordMatcher__'`.
 
+### `packages/codegen/src/dsl/enrich.ts::getEnrichErasedEmptyChoices`
+
+The empty choices an enrich run erased (`EnrichCtx::erasedEmptyChoices`), read from the result's `ENRICH_ERASED_EMPTY_CHOICES_KEY` sidecar, or none for a grammar enrich did not make. Each is the rule the erasing pass rewrote and the path in the body it rewrote: the shared-optional factoring of a rule, of an inline token the early text mint names (under the minted token's name), and the token-form hoist. A layer pass reads it from its intake enrich only (`layer.ts::completeLayer`), never from the fixpoint check, the upstream snapshot or a stage.
+
+### `packages/codegen/src/dsl/enrich.ts::ENRICH_ERASED_EMPTY_CHOICES_KEY`
+
+The non-enumerable property an enrich result carries its erased empty choices under (`getEnrichErasedEmptyChoices`).
+
 ### `packages/codegen/src/dsl/layer.ts::LayerConfig::contexts`
 
 The contexts the layer declares (`ContextsConfig`).
@@ -8893,9 +8905,9 @@ The layer's enriched upstream (`enrichedUpstreamOf`), which the layer's record c
 
 The `wire/wire.ts::EnrichedUpstream` a layer hands wire: the snapshot's rule bodies and enrich mints as the snapshot has them, and each upstream rule's name now. The names replay every rename the inherited layers made, in order, over the upstream rules: a rename first evicts the rule that bears its target name (a rename onto a name the live grammar holds is refused, so that rule is one the grammar dropped, most often a mint a redefinition removed), then gives its target name to the rule that bears its source name. An evicted rule stays evicted, so a later rename of the same name moves only the rule that took it. A first layer inherits no renames, so every rule keeps its name. The snapshot the record and `stages.enriched` keep is not rewritten.
 
-### `packages/codegen/src/dsl/layer.ts::LayerCtx::emptyChoices`
+### `packages/codegen/src/dsl/layer.ts::blankedEmptyChoices`
 
-The empty choices in the rules the layer was given, with their nodes (`compiler/diagnostics/empty-choice.ts::emptyChoicePositionsOf`), read before its intake enrich: the upstream as written, with the tokens the first layer redefines, or the layer below's output. `completeLayer` keeps the ones the pass lost (`lostEmptyChoices`) on the layer's record (`LayerRecord::emptyChoices`).
+The empty choices in the enrich mints a layer blanks as unreachable (`dead`), each under the mint's name at its path in the mint's enriched body. A mint the layer's wire copies (`WireContext::copies`, by source) is left out: the copy keeps its choices live, and the final collection reports them where the copy holds them.
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 
@@ -8999,7 +9011,7 @@ The enriched upstream the first layer took (`layer.ts::enrichedUpstreamOf`), car
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerRecord::emptyChoices`
 
-The empty choices this layer's intake enrich and every inherited layer's lost (`compiler/diagnostics/empty-choice.ts::lostEmptyChoices`), at the positions their layer's input held them, each owner under the name this layer's renames give it. `evaluate.ts::evaluatedGrammarOf` stamps them as the evaluated grammar's `emptyChoices`, which `canonicalGrammar` reports with the empty choices of the final rules.
+The empty choices this layer pass and every inherited one erased, each where the erasing rewrite found it: those its intake enrich recorded (`enrich.ts::getEnrichErasedEmptyChoices`), those its wire recorded (`wire/wire.ts::WireContext::erasedEmptyChoices`), and those in the mints it blanks as unreachable (`layer.ts::blankedEmptyChoices`). Each owner is under the name this layer's renames give it. A pass that moves, copies or rebuilds an empty choice records nothing, since the final rules still hold it. `evaluate.ts::evaluatedGrammarOf` stamps them as the evaluated grammar's `emptyChoices`, which `canonicalGrammar` reports before the empty choices of the final rules.
 
 ### `packages/codegen/src/dsl/enrich-shapes.ts::ENRICH_SHAPES_KEY`
 
@@ -9287,6 +9299,14 @@ Whether a choice member is a blank arm in the sense of the fold an optional is: 
 ### `packages/codegen/src/dsl/rule-patterns.ts::withoutLastBlank`
 
 The members of an all-blank choice without its last `BLANK` member, or no members when it has none. `optionalContentOf` calls it only when every member is blank, to read `optional(x)` with a blank `x` back as `x`: an optional built by the builders puts its `BLANK` last, so the members before it are the content. It runs only on that branch, so a choice with a non-blank arm never reaches it.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::droppedEmptyChoices`
+
+The member indices of the empty choices (`isEmptyChoice`) that `optionalContentOf` drops when it reads a choice as an optional: every empty-choice member of a `CHOICE` that also holds a member that is not blank (`isBlank`). An all-blank choice keeps its empty choices as its content, and any other rule drops none, so both give no index. A layer rewrite that builds its result from `optionalContentOf` reports these as erased (`transform/token-forms.ts::factorChoiceRoot`, `transform/token-forms.ts::innerOptionalContentOf`, `transform/transform.ts::planSiblingVariantHoist`, `transform/transform.ts::extractNonEmpty`), so the `empty-choice` diagnostic still refuses an empty choice no rule holds any more.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::canonicalRuleForm`
+
+The nested form `ruleKey` serializes: type, name, value, named flag, separator fact and children, from the fields both runtimes agree on. A blank arm (`isBlankArm`: `BLANK` or an empty `seq()`) is one `BLANK` form, and a choice with a blank arm is the `OPTIONAL` form over its other arms (`optionalContentOf` with `isBlankArm`), so the two spellings of an optional key alike. An empty `choice()` is neither: it keys as the `CHOICE` it is, and a choice holding one is not read as an optional. Tree-sitter reads an empty choice as matching nothing, so a pass that shares or replaces a body by its key (a clause-hoist or group mint, a `groups:` pattern, a list fold, `lead`) never takes a body holding `choice()` for one holding `blank()`. After the compile boundary every blank is an empty `CHOICE`, so the compile side's keys do not change.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

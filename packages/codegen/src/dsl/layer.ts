@@ -1,5 +1,5 @@
-import { emptyChoicePositionsOf, lostEmptyChoices } from '../compiler/diagnostics/empty-choice.ts';
-import type { RuleNode, RulePosition } from '../compiler/diagnostics/rule-positions.ts';
+import { emptyChoicesOf } from '../compiler/diagnostics/empty-choice.ts';
+import type { EmptyChoice } from '../compiler/types.ts';
 import { enrichShapeDiagnostics, enrichShapesOf } from './enrich-shapes.ts';
 import type { GrammarJson, SymbolRule } from '../grammar-shapes/grammar-json.ts';
 import type { GrammarDiagnostic } from '../types/diagnostics.ts';
@@ -8,6 +8,7 @@ import { FIELD } from '../types/rule-types.ts'; // @rule-type-consts
 import { EMPTY_CONFLICT_RESOLUTIONS, sameConflictSet, type ConflictResolutionsInput, type ResolutionSectionInput } from './conflict-resolutions.ts';
 import {
 	enrich,
+	getEnrichErasedEmptyChoices,
 	getEnrichMints,
 	getEnrichTextTokens,
 	nativeRuleFn,
@@ -28,7 +29,7 @@ import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
-import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect } from './verbs/effects.ts';
+import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type CopyEffect, type Effect } from './verbs/effects.ts';
 import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
 import { applyRenames, renamedLists, vacatedNames, type ListRename } from './verbs/rename.ts';
@@ -169,7 +170,6 @@ export interface LayerCtx extends VerbCtx {
 	readonly symbols: Record<string, unknown>;
 	readonly stageBases: StageBases | undefined;
 	readonly enrichedUpstream: GrammarResult;
-	readonly emptyChoices: readonly RulePosition<RuleNode>[];
 }
 
 interface LayerHandle {
@@ -498,8 +498,7 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 		protectedNames: protectedWireRuleNames(wire),
 		symbols,
 		stageBases: inherited?.stageBases ?? (departsFromBase(wire, config) ? { name, raw: source, enriched: enrichedUpstream, inherited } : undefined),
-		enrichedUpstream,
-		emptyChoices: emptyChoicePositionsOf(baseRulesOf(withRefinedTokens(source, refined)) ?? {})
+		enrichedUpstream
 	};
 	enlistWholeCopies(ctx.lists, wire.copies.values());
 	applyNarrows(layer.narrows, ctx);
@@ -620,10 +619,12 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		resolutions: ctx.resolutions,
 		deadMints,
 		textTokens: [...getEnrichTextTokens(ctx.base).keys()].filter((name) => !deadMints.has(name)).map((name) => renames.get(name) ?? name),
-		emptyChoices: [...(ctx.inherited?.emptyChoices ?? []), ...lostEmptyChoices(ctx.emptyChoices, liveRules(baseRules, dead), rules)].map((site) => ({
-			...site,
-			ownerKind: renames.get(site.ownerKind) ?? site.ownerKind
-		})),
+		emptyChoices: [
+			...(ctx.inherited?.emptyChoices ?? []),
+			...getEnrichErasedEmptyChoices(ctx.base),
+			...wire.erasedEmptyChoices,
+			...blankedEmptyChoices(baseRules, dead, wire.copies.values())
+		].map((site) => ({ ...site, ownerKind: renames.get(site.ownerKind) ?? site.ownerKind })),
 		liftNames,
 		effects,
 		records: mergedRecords(ctx.inherited === undefined ? undefined : rewriteInherited(ctx.inherited.records, { effects: ctx.effects, rules }), own),
@@ -647,8 +648,10 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	return { name: ctx.name, bodies, lists, record, wire };
 }
 
-function liveRules(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>): Readonly<Record<string, unknown>> {
-	return dead.size === 0 ? rules : Object.fromEntries(Object.entries(rules).filter(([name]) => !dead.has(name)));
+function blankedEmptyChoices(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>, copies: Iterable<CopyEffect>): EmptyChoice[] {
+	if (dead.size === 0) return [];
+	const copied = new Set([...copies].map((copy) => copy.source));
+	return [...dead].filter((name) => !copied.has(name) && rules[name] !== undefined).flatMap((name) => emptyChoicesOf({ [name]: rules[name] }));
 }
 
 export interface OwnRecordFacts {

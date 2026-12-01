@@ -38,13 +38,19 @@ async function emptyChoicesUnder(rules: string, edits: string): Promise<[string,
 	}
 }
 
-describe('an empty choice is refused where the grammar writes it, whatever a layer pass makes of it', () => {
+describe('an empty choice is refused where the pass that drops it finds it, and otherwise where the final rules hold it', () => {
 	it.each([
 		[
 			'inside a choice arm the shared-optional factoring reads as an optional',
 			"source: ($) => seq('(', choice(choice($.a, choice()), optional($.b)), ')'), a: () => /[a-z]+/, b: () => /[0-9]+/",
 			{},
 			[['source', 'members.1/members.0/members.1']]
+		],
+		[
+			'as the sibling of arms an edit names as variants',
+			"source: ($) => seq('(', choice($.a, $.b, choice()), ')'), a: () => 'a', b: () => 'b'",
+			{ bindings: "edits: { source: { '1/0': variant('a'), '1/1': variant('b'), '1/2': variant('none') } }" },
+			[['source', 'members.1/members.2']]
 		],
 		[
 			'as an arm of a token choice the token-form hoist splits',
@@ -66,15 +72,15 @@ describe('an empty choice is refused where the grammar writes it, whatever a lay
 			"source: ($) => seq($.a, $._a), a: () => seq('(', token(seq('[', choice(choice('x', choice()), choice(seq('y', 'z'), choice())), ']')), ')'), _a: () => seq('{', token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']')), '}')",
 			{},
 			[
-				['a', 'members.1/content/members.1/members.0/members.1'],
-				['a', 'members.1/content/members.1/members.1/members.1']
+				['a_text', 'content/members.1/members.0/members.1'],
+				['a_text', 'content/members.1/members.1/members.1']
 			]
 		],
 		[
 			'in a rule the start rule does not reach',
 			"source: ($) => repeat($.id), root: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/",
 			{},
-			[['root', 'members.0/members.1/members.1']]
+			[['root_arm', 'members.1/members.1']]
 		]
 	])('%s', async (_label, rules, layers, expected) => {
 		expect(await emptyChoices(rules, layers)).toEqual(expected);
@@ -110,10 +116,10 @@ describe('an empty choice is refused where the grammar writes it, whatever a lay
 			[['_empty', '']]
 		],
 		[
-			'as one choice written twice, once where factoring drops it, beside a token enrich rebuilds',
+			'as one choice written twice, once where factoring drops it and once where it survives, beside a token enrich rebuilds',
 			"source: ($) => { const e = choice(); return seq('(', choice(choice($.a, e), optional($.b)), ')', e, $.t); }, a: () => /[a-z]+/, b: () => /[0-9]+/, t: () => token(choice())",
 			{},
-			[['source', 'members.3'], ['t', '']]
+			[['source', 'members.1/members.0/members.1'], ['source', 'members.3'], ['t', '']]
 		],
 		['as the same choice written twice', "source: ($) => { const none = choice(); return seq('(', none, ')', none); }", {}, [['source', 'members.1'], ['source', 'members.3']]]
 	])('is refused once where the final rules hold it when a pass moves it, %s', async (_label, rules, layers, expected) => {

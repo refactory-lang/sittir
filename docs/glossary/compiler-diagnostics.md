@@ -922,21 +922,11 @@ What `tokenTies` found: whether any pattern token sits under two or more `token.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoicesOf`
 
-Every empty choice (`dsl/rule-patterns.ts::isEmptyChoice`) in a set of rules, as `EmptyChoice`s in rule order and walk order (`emptyChoicePositionsOf`), after the `lost` ones it is given, with each owner and path listed once. `canonicalGrammar` runs it on the rules it is handed, before its fold, given the empty choices the layer passes lost (`LayerRecord::emptyChoices`). There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
+Every empty choice (`dsl/rule-patterns.ts::isEmptyChoice`) in a set of rules, as `EmptyChoice`s in rule order and walk order (`rule-positions.ts::rulePositionsOf`), after the `erased` ones it is given, with each owner and path listed once. `canonicalGrammar` runs it on the rules it is handed, before its fold, given the empty choices the layer passes erased (`LayerRecord::emptyChoices`). There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoiceRecords`
 
 One blocking `empty-choice` diagnostic per stamped `EmptyChoice` (`RawGrammar.emptyChoices`), naming the rule and the path, with the path in `details`. The two runtimes read an empty choice differently: tree-sitter as matching nothing (a production that holds one is dropped), sittir's `isBlank` as matching the empty string. Refusing it keeps every reader of the IR, the placement check's alias count included, on one reading. `evaluateRecords` raises it, so a grammar's diagnosis and each stage's diagnosis both refuse it. The proposal is `blank()` for an alternative that matches the empty string.
-
-### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoicePositionsOf`
-
-Every empty choice in a set of rules as a `rule-positions.ts::RulePosition` whose `found` is the node itself, so a caller can ask whether a later set of rules still holds that node. One node written at two positions gives two positions.
-
-### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::lostEmptyChoices`
-
-The empty choices among `positions` that a layer pass lost, as `EmptyChoice`s at the positions they were found at. A layer pass gives it the empty choices of its input, the rules enrich made of that input less the enrich mints it blanks as unreachable (`rules`), and the rules it hands on (`output`, after wire and the blanking) (`layer.ts::completeLayer`).
-
-Two readings must agree. By count, `output` holds fewer empty choices than `positions` name, and `rules` hold fewer by the same number: a choice a copy carries into a live rule keeps the output's count, one enrich rebuilds as a new node keeps the count of `rules`, and an edit that then replaces the rebuilt choice lowers only the output's. By node, the positions whose node no rule of `rules` still holds are exactly that many, and every node `rules` still hold keeps as many positions as `positions` give it: one node written at two positions and dropped at one of them leaves no way to say which position was lost. Enrich keeps the node of a choice it only moves (a field wrap, a clause hoist), so a moved choice is no loss and the final collection reports it where the final rules hold it. A rewrite that reads one as blank (the shared-optional factoring, the token-form hoist) or a blanked mint drops it, and both readings see the drop. When they disagree none is named lost, and the final collection alone reports the layer's empty choices. Wire rebuilds every node, so the node reading stops at enrich's output.
 
 ### `packages/codegen/src/compiler/diagnostics/flagged-pattern.ts::flaggedPatternsOf`
 
