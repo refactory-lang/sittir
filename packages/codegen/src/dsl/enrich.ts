@@ -22,7 +22,7 @@ import {
 	type DisplayFamilies
 } from './rule-transforms.ts';
 import { makeRuleMetadata, normalizeEnumMembers } from './rule-metadata.ts';
-import { isLexedBoundary, SyntacticRuleWalker } from './rule-walker.ts';
+import { isLexedBoundary, RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
 import type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
 import type { EnrichRule } from '../grammar-shapes/enrich-type.ts';
 import {
@@ -94,13 +94,14 @@ import {
 	ruleListParts,
 	type RuleListEntry,
 	peelPrecs,
-	unwrapPrec
+	unwrapPrec,
+	isEmptyChoice
 } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
 import { enrichWhitespace, type EnrichedWhitespace } from './whitespace.ts';
 import { LAYOUT_SUPERTYPE } from './primitives/spacing.ts';
 import { compileWordMatcher, matchesWordShape } from '../util/word-matcher.ts';
-import { distributeLeafEnum, distributeTokenForms, factorSharedOptional, type AuthoredSitePaths, type SitePaths } from './transform/token-forms.ts';
+import { canonicalRuleText, distributeLeafEnum, distributeTokenForms, factorSharedOptional, splitsIntoForms, type AuthoredSitePaths, type SitePaths } from './transform/token-forms.ts';
 import { ENRICH_AUTOMATIC_VARIANTS_KEY, isSupertypeOwner, seedAutomaticVariants, stampAutomaticVariants, type AutomaticVariants, type CopyBase } from './automatic-variants.ts';
 import { predictedSymbolSourceOf } from './symbol-table.ts';
 import { armNameOf, undisplayedKindAddress } from './arm-names.ts';
@@ -142,30 +143,49 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const hasWrapper = 'grammar' in base;
 	const baseRules = baseRulesOf<Rule>(base);
 	if (!baseRules) return base as unknown as EnrichedGrammar<B>;
-	const rulesBag: Record<string, Rule> = { ...baseRules };
 	const grammarMeta = (hasWrapper ? base.grammar : base) as
 		| { word?: string | null | ((dollar: unknown) => unknown) }
 		| undefined;
+	const wordName = extractWordName(grammarMeta?.word);
+	const externals = extractGrammarRuleList(base, hasWrapper, 'externals');
+	const unhoistableNames = new Set([...ruleListParts(externals).names, ...(wordName === null ? [] : [wordName])]);
+	const textTokenSymbol = nativeRuleFn<(name: string) => Rule>('sym');
+	const factoredOwners = new Set<string>();
+	const formTokens = mintInlineTextTokens(baseRules, {
+		symbol: textTokenSymbol,
+		unhoistable: unhoistableNames,
+		selects: (site, owner) => {
+			const body = factorSharedOptional(site as unknown as RuntimeRule);
+			if (!splitsIntoForms(body)) return undefined;
+			if (body !== (site as unknown as RuntimeRule)) factoredOwners.add(owner);
+			return body as unknown as Rule;
+		},
+		sameForms: (name, first, other) =>
+			authored.fieldSites?.has(name) !== true &&
+			authored.variantSites?.has(name) !== true &&
+			[first, other].every((body) => new RuleWalker<Rule>().find(body, isEmptyChoice) === undefined) &&
+			canonicalRuleText(distributeTokenForms(first as unknown as RuntimeRule, name)) === canonicalRuleText(distributeTokenForms(other as unknown as RuntimeRule, name))
+	});
+	const rulesBag: Record<string, Rule> = { ...formTokens.rules };
 	const supertypeNames = extractGrammarSymbolNames(base, hasWrapper, 'supertypes');
 	const inlineNames = extractGrammarSymbolNames(base, hasWrapper, 'inline');
 	const authoredExtras = authoredExtrasOf(base, hasWrapper, authored.extras);
 	const ctx = EnrichCtx.create({
 		rulesBag,
 		supertypeNames,
-		externals: extractGrammarRuleList(base, hasWrapper, 'externals'),
+		externals,
 		inline: inlineNames,
 		extras: ruleListEntries(authoredExtras ?? grammarListOf(base, hasWrapper, 'extras'), 'extras'),
-		word: extractWordName(grammarMeta?.word),
-		wordMatcher: compileWordMatcher(extractWordName(grammarMeta?.word), rulesBag),
+		word: wordName,
+		wordMatcher: compileWordMatcher(wordName, rulesBag),
 		authoredGroupBodies: authored.groupBodies ?? [],
 		priorOrigins: getEnrichRuleOrigins(baseInput)
 	});
 	const { kwRules, clauseGroupRules, ruleOrigins } = ctx;
+	for (const owner of factoredOwners) ctx.shapes.record('shared-optional-choice', owner);
 	const priorLayout = ctx.priorOrigins.get(LAYOUT_SUPERTYPE)?.kind === 'whitespace' ? rulesBag[LAYOUT_SUPERTYPE] : undefined;
 	if (priorLayout !== undefined) delete rulesBag[LAYOUT_SUPERTYPE];
 	const enrichedRules: Record<string, Rule> = { ...rulesBag };
-	const wordName = extractWordName(grammarMeta?.word);
-	const unhoistableNames = new Set([...ruleListParts(ctx.externals).names, ...(wordName === null ? [] : [wordName])]);
 	const literalAliasStorage = mintInlineLiteralAliasStorage(enrichedRules, { word: ctx.word ?? undefined });
 	Object.assign(enrichedRules, literalAliasStorage.rules);
 	for (const name of literalAliasStorage.storageNames) ruleOrigins.set(name, { kind: 'literal-alias-storage' });
@@ -272,8 +292,8 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		seedAutomaticVariants(baseInput)
 	);
 	const textTokens = mintInlineTextTokens(mergedRules, {
-		symbol: nativeRuleFn<(name: string) => Rule>('sym'),
-		namingRules: baseRules
+		symbol: textTokenSymbol,
+		namingRules: formTokens.rules
 	});
 	Object.assign(mergedRules, textTokens.rules);
 	for (const name of textTokens.mintedNames) ruleOrigins.set(name, { kind: 'text', owners: textTokens.owners[name]! });
