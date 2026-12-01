@@ -12,7 +12,11 @@ A node's view is its position and its kind's members. The members are written on
 
 - **One wrap, made per node.** The generated wrap of a kind (`wrapWherePredicate` in `packages/rust/src/wrap.ts`) returns an object literal over the node's data. It holds the data's fields, an accessor per slot, `$render`, `toString`, `$query`, `$snapshot` and `$engine`, and a `$with` and a `$trivia` object that point back at the node. Accessors close over `tree`, and `$render`, `toString`, `$query`, `$snapshot` and `$engine` close over the node and its handle, so every node gets its own function objects. In arena storage both origins reach this wrap: a built record through `Arena.#view`, a parsed one through `Arena.#readView`. Object storage's parsed nodes reach it too.
 - **Object storage's builders are per node too.** A generated object builder (`buildWherePredicate` in `packages/rust/src/factories/objects.ts`) writes the same members into its node's literal, with the same per-node closures and the same `$with` and `$trivia` objects.
-- **Parsed nodes alone go through a registry.** `Arena.#readView` and object storage's hydration call `wrapRegistered` (`packages/common/src/identity.ts`), which keeps one view per parsed node for each tree, so every route to the node returns that object. A built view is made afresh by each read. A holder keeps the views its reads made (its cache), so reading one slot twice through one holder returns one object, built or parsed.
+- **Parsed nodes alone go through a registry.** `Arena.#readView` and object storage's hydration call `wrapRegistered` (`packages/common/src/identity.ts`), which keeps one view per parsed node for each tree, so every route to the node returns that object. A built view is made afresh by each read. A holder keeps the views its reads made (its cache), so reading one slot twice through one holder returns one object, built or parsed. Object storage's accessors also write a hydrated child back into its holder's slot, so within one route the registry adds nothing there. The registry serves four other things:
+  - **a read it skips:** `hydrateWith` returns a registered view for a coordinate without reading it again (`arena.named` in arena storage, `readNode` in object storage);
+  - **query results:** a query looks the registry up first, so its result is `===` the accessor's node;
+  - **an alias envelope and its content,** which share one parser node, keep two views under one index by role (`aliasContent`);
+  - **a root's `$errors`,** attached when the root is registered. Only roots carry them.
 - **What the registry costs.** Under a weak registry, every wrapped node pays for a `WeakRef`, and each lookup pays for a `deref()`, which keeps its target alive until the job ends. Under a strong per-tree registry, a tree that is never released keeps every view read from it until the engine is disposed. With every corpus file parsed and fully read, then dropped without release, arena storage kept rust 5.02 MiB against object storage's 2.14, python 6.21 against 1.93, and typescript 3.65 against 1.83, about 1 KB a node read. The registry is also why a built child read through its root is not the node its builder returned in arena storage, while it is in object storage.
 
 ## Rulings
@@ -21,7 +25,8 @@ The maintainer, 2026-12-01:
 
 1. **A plain literal.** A view names its kind's member functions by own properties, as the thin-handle ruling of 2026-10-27 has it for built nodes: "a plain literal naming per-kind member functions over the record address", no ES prototypes.
 2. **Parsed follows built in each storage.** "If object storage built nodes are per kind, so should be parsed nodes."
-3. **Equality is by address.** "I guess it has to be address based."
+3. **Equality is by address, spelled `a.$equals(b)`.** "I guess it has to be address based", then "$equals". It is a member of every kind, like the rest, and compares the two nodes' addresses. JavaScript cannot give `===` or `==` between two objects another meaning, and making `===` hold again would need one view per address, which is the registry. An API row in the PR.
+4. **`$with()` and `$trivia()` are methods.** Each is a member of the kind that makes its object on first call and keeps it in a field the literal declares, so every node stays in fast mode. Every `$with.` and `$trivia.` call site, generated and hand-written, becomes `$with().` and `$trivia().`: an API row in the PR.
 
 ## Design
 
@@ -36,7 +41,8 @@ The maintainer, 2026-12-01:
 
 - **No registry.** `wrapRegistered`, the registry it keeps, and every lookup through it go. So does every place that exists only to keep it: the strong per-tree registry, the per-tree token, and the sweep's drop of a chunk's group.
 - **A holder keeps what it read.** A holder's cache returns the same view for a later read of one slot, as it does for built nodes today. A builder's child is the object the builder was given, as the shared-arena spec says: "A read of a child cell returns the node its builder returned while anything holds it."
-- **Two routes are equal by address.** A query result and an accessor read of one node may be two views. They compare equal by the node's address: a record's address in arena storage, with its holder and site for a leaf or a unit, and its tree and row for a parsed node in object storage. A built node in object storage is its own object, so its address is the object itself. This reverses the typed-reader identity ruling, that identity is `===` through the registry.
+- **Two routes are equal by address.** A query result and an accessor read of one node may be two views. They compare equal by the node's address: a record's address in arena storage, with its holder and site for a leaf or a unit, and its tree and row for a parsed node in object storage. A built node in object storage is its own object, so its address is the object itself. An alias envelope and its content share a parser node, so their addresses also name the role, and they are not equal. This reverses the typed-reader identity ruling, that identity is `===` through the registry.
+- **What the registry did otherwise.** A root's `$errors` are read from its record (arena storage) or kept on the root (object storage), with no registration. A query result is a new view: in arena storage that is a position over words already read; in object storage it is a native read the registry used to skip, which the object rows measure.
 
 ### Lifetime
 
@@ -61,15 +67,6 @@ Each of these kept the registry and changed how it is held. The registry is the 
 - **The gate.** No arena row slower than master's on any CI CPU. Arena memory below object storage's on every row, the never-released probe included.
 - **Earlier evidence.** The shared-arena transport probe (2026-10-12) built a `function_item` view's members as methods over its address in 5 184 B, against 5 637 B for the object form. Writing `$with` and `$trivia` on first access brought it to 1 929–2 057 B, depending on the form. Those forms wrote their methods in the literal, not as shared functions, and were not measured against this design.
 
-## Open for the maintainer
-
-1. **How `$with` and `$trivia` reach their node.** Today each is an object made per node with a pointer back to it. The probe's forms:
-   - per-node objects, made with the view (as today);
-   - methods, `$with()` and `$trivia()`, which make their object on first call (an API change; 2 057 B);
-   - getters on one object for the kind, which make their object on first read (1 929 B). This is an ES prototype, which ruling 1 rules out.
-   - Getters written into each node's literal were measured too, and leave every node in dictionary mode.
-2. **How equality by address is spelled**, for example `a.$same(b)` or `engine.same(a, b)`.
-
 ## Left to the builder
 
 - How a member finds the engine and the arena from the position.
@@ -80,7 +77,8 @@ Each of these kept the registry and changed how it is held. The registry is the 
 - A parsed and a built node of one kind have the same own property names, and each member is the same function object on both.
 - A slot read twice through one holder returns one view, parsed and built, in both storages.
 - A built child read through its root is the node its builder returned while it is held, in both storages.
-- A query result and an accessor read of one parsed node are equal by address in both storages, and a node from another tree, or another node, is not.
+- A query result and an accessor read of one parsed node are `$equals` in both storages; a node from another tree, another node, and an alias envelope against its own content are not.
+- `$with()` and `$trivia()` return one object per node across calls, and a node that never calls them holds neither.
 - A tree never released and dropped by the caller keeps no view after a forced collection, in both storages.
 - A read through an arena view after its record is released refuses. An object-storage read after dispose works.
 - `$query` on a built node refuses as it does today.
