@@ -57,7 +57,7 @@
 - Produces: `export function nodeEquals(this: object, other: unknown): boolean` in `packages/common/src/equals.ts`. True when `other` is a node of the same engine at the same address: in arena storage its `NodeId` (a record's address, or a leaf's holder, item and word); in object storage a parsed node's tree, row and `$type`, and a built node's own object (a `$with` draft is built). It reads no record and allocates nothing.
 - Produces: `readonly $equals: (other: unknown) => boolean` on every node surface type in `node-surface.ts`.
 
-- [ ] **Step 1: Write the tests, both storages (option values `'object'` and `'arena'`), in `packages/rust/tests/identity.test.ts`, and the alias case in `packages/typescript/tests/alias-envelope-identity.test.ts`**
+- [x] **Step 1: Write the tests, both storages (option values `'object'` and `'arena'`), in `packages/rust/tests/identity.test.ts`, and the alias case in `packages/typescript/tests/alias-envelope-identity.test.ts`**
 
 ```ts
 it('a query result and an accessor read of one node are $equals, not necessarily ===', () => {
@@ -80,24 +80,24 @@ it('QueryView.includes finds a node reached by another route', ...);            
 it('$query on a built node is undefined and engine.query refuses it as today', ...);
 ```
 
-- [ ] **Step 2: Run them to verify which fail**
+- [x] **Step 2: Run them to verify which fail**
 
 Run: `pnpm exec vitest run packages/rust/tests/identity.test.ts packages/typescript/tests/alias-envelope-identity.test.ts packages/common/tests/identity.test.ts`
 Expected: FAIL with `$equals is not a function` for every `$equals` test. The never-released, release-refusal, `$errors` and `$query` tests pass already: they are guards.
 
-- [ ] **Step 3: Census of the tests that assert `===` across routes**
+- [x] **Step 3: Census of the tests that assert `===` across routes**
 
 Search (Infigraph `search`, `regex=true`) the identity tests: `packages/{rust,python,typescript}/tests/*identity*.test.ts` (including `built-holder-identity`, `coordinate-engine-identity`, `tree-identity-and-verbatim`, each grammar's `leaf-alias-read-identity`, python's `accessor-identity`), `packages/tools/tests/cross-grammar-coordinate-identity.test.ts`, and `packages/common/tests/`. List each `toBe` that compares two routes to one node, or a built child against its builder's node in arena storage, and change it to `$equals`; a comparison within one route keeps `toBe`. Cite the spec's rulings in the commit message, since this reverses the typed-reader ruling that identity is `===`.
 
-- [ ] **Step 4: Find each arena leaf view's address fields**
+- [x] **Step 4: Find each arena leaf view's address fields**
 
 For `parsedLeaf` and `linkedLeaf` views, name the own fields that give the leaf's holder, item and word, so `nodeEquals` reads them without a record read. If a view lacks one, report it before adding a field: that is a per-leaf memory cost.
 
-- [ ] **Step 5: Implement and regenerate**
+- [x] **Step 5: Implement and regenerate**
 
 Remove every call to `wrapRegistered`, `registered` and `register`, and delete `identity.ts`. Nothing seeds a holder's cache at build. Carry `releaseHandle`'s `$cache` clear. Add `nodeEquals` and name it in every literal the emitters write. Run: `pnpm run regen:all`.
 
-- [ ] **Step 6: Run the tests and the gates**
+- [x] **Step 6: Run the tests and the gates**
 
 Expected: PASS; validation rows and rendered bytes unchanged.
 
@@ -105,7 +105,9 @@ Expected: PASS; validation rows and rendered bytes unchanged.
 
 Add two rows, reported and not gated: a tree parsed and held unread, and the never-released probe (every corpus file parsed and read, dropped without release, retained after a forced collection, both storages). Run the paired-refs run against master. Report every arena ÷ object ratio with its CPU, and object storage's query cost (a query result is now a native read the registry used to skip).
 
-- [ ] **Step 8: Commit, Codex, PR**
+The `$equals` slot's retained memory, 13.736 → 13.980 MiB for 32,000 built roots in arena storage on both runners (8 B on every view literal), is a ruled trade-off (the spec's Ruled trade-offs): the PR body reports it, and it is not gated. Object storage's query cost is reported and not gated. The run is repeated once the built-text phase runs in its own worker; the after-GC row and typescript's built-text read must then come back clean on both runners.
+
+- [x] **Step 8: Commit, Codex, PR**
 
 ```bash
 git commit -m "feat(identity): a parsed node is held by its holder like a built one; \$equals compares addresses"
