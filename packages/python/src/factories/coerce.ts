@@ -5375,8 +5375,7 @@ export function coerceToForInClause(
 			throw new TypeError('for_in_clause: trailingComma given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['trailingComma'] = _own0;
-			else if (_held0 !== undefined) _merged['trailingComma'] = _held0;
+			_merged['trailingComma'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -5511,8 +5510,7 @@ export function coerceToString(input?: T.String.Loose, options?: T.String.Option
 			throw new TypeError('string: quote given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['quote'] = _own0;
-			else if (_held0 !== undefined) _merged['quote'] = _held0;
+			_merged['quote'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -6855,8 +6853,7 @@ export function coerceToIntegerHexPlain<
 			throw new TypeError('integer_hex_plain: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['radixPrefix'] = _own0;
-			else if (_held0 !== undefined) _merged['radixPrefix'] = _held0;
+			_merged['radixPrefix'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -7068,8 +7065,7 @@ export function coerceToIntegerOctalPlain<
 			throw new TypeError('integer_octal_plain: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['radixPrefix'] = _own0;
-			else if (_held0 !== undefined) _merged['radixPrefix'] = _held0;
+			_merged['radixPrefix'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -7281,8 +7277,7 @@ export function coerceToIntegerBinaryPlain<
 			throw new TypeError('integer_binary_plain: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['radixPrefix'] = _own0;
-			else if (_held0 !== undefined) _merged['radixPrefix'] = _held0;
+			_merged['radixPrefix'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -7371,8 +7366,7 @@ export function coerceToIntegerLegacyOctalLong<
 			throw new TypeError('integer_legacy_octal_long: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['marker'] = _own0;
-			else if (_held0 !== undefined) _merged['marker'] = _held0;
+			_merged['marker'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -7492,8 +7486,7 @@ export function coerceToIntegerDecimalLong<
 			throw new TypeError('integer_decimal_long: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['marker'] = _own0;
-			else if (_held0 !== undefined) _merged['marker'] = _held0;
+			_merged['marker'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -7591,8 +7584,7 @@ export function coerceToFloatPoint(
 			throw new TypeError('float_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['marker'] = _own0;
-			else if (_held0 !== undefined) _merged['marker'] = _held0;
+			_merged['marker'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -7669,8 +7661,7 @@ export function coerceToFloatLeadingPoint(
 			throw new TypeError('float_leading_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['marker'] = _own0;
-			else if (_held0 !== undefined) _merged['marker'] = _held0;
+			_merged['marker'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -7737,8 +7728,7 @@ export function coerceToFloatScientific(
 			throw new TypeError('float_scientific: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['marker'] = _own0;
-			else if (_held0 !== undefined) _merged['marker'] = _held0;
+			_merged['marker'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -9441,8 +9431,7 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 				throw new TypeError('string_start: quote given twice, in the options and in the config');
 			if (_own0 !== undefined) {
 				const _merged: Record<string, unknown> = {};
-				if (_own0 !== undefined) _merged['quote'] = _own0;
-				else if (_held0 !== undefined) _merged['quote'] = _held0;
+				_merged['quote'] = _own0;
 				_options = _merged as typeof _options;
 			}
 		}

@@ -6755,8 +6755,7 @@ export function coerceToLastMatchArm(
 			throw new TypeError('last_match_arm: trailingComma given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['trailingComma'] = _own0;
-			else if (_held0 !== undefined) _merged['trailingComma'] = _held0;
+			_merged['trailingComma'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -12816,8 +12815,7 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 				throw new TypeError('raw_string_literal_start: hashes given twice, in the options and in the config');
 			if (_own0 !== undefined) {
 				const _merged: Record<string, unknown> = {};
-				if (_own0 !== undefined) _merged['hashes'] = _own0;
-				else if (_held0 !== undefined) _merged['hashes'] = _held0;
+				_merged['hashes'] = _own0;
 				_options = _merged as typeof _options;
 			}
 		}
@@ -12835,8 +12833,7 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 				throw new TypeError('raw_string_literal_end: hashes given twice, in the options and in the config');
 			if (_own0 !== undefined) {
 				const _merged: Record<string, unknown> = {};
-				if (_own0 !== undefined) _merged['hashes'] = _own0;
-				else if (_held0 !== undefined) _merged['hashes'] = _held0;
+				_merged['hashes'] = _own0;
 				_options = _merged as typeof _options;
 			}
 		}

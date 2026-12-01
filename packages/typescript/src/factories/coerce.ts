@@ -2526,8 +2526,7 @@ export function coerceToImportStatement(
 			throw new TypeError('import_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -2678,8 +2677,7 @@ export function coerceToExpressionStatement(
 			throw new TypeError('expression_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -2790,8 +2788,7 @@ export function coerceToLexicalDeclaration(
 			throw new TypeError('lexical_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -2841,8 +2838,7 @@ export function coerceToUsingDeclaration(
 			throw new TypeError('using_declaration: automaticSemicolon given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['automaticSemicolon'] = _own0;
-			else if (_held0 !== undefined) _merged['automaticSemicolon'] = _held0;
+			_merged['automaticSemicolon'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -3139,8 +3135,7 @@ export function coerceToDoStatement(
 			throw new TypeError('do_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -3237,8 +3232,7 @@ export function coerceToBreakStatement(
 			throw new TypeError('break_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -3279,8 +3273,7 @@ export function coerceToContinueStatement(
 			throw new TypeError('continue_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -3315,8 +3308,7 @@ export function coerceToDebuggerStatement(
 			throw new TypeError('debugger_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -3348,8 +3340,7 @@ export function coerceToReturnStatement(
 			throw new TypeError('return_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -3401,8 +3392,7 @@ export function coerceToThrowStatement(
 			throw new TypeError('throw_statement: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -3896,8 +3886,7 @@ export function coerceToClassDeclaration(
 			throw new TypeError('class_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -4073,8 +4062,7 @@ export function coerceToFunctionDeclaration(
 			throw new TypeError('function_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -4230,8 +4218,7 @@ export function coerceToGeneratorFunctionDeclaration(
 			throw new TypeError('generator_function_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -5133,8 +5120,7 @@ export function coerceToClassStaticBlock(
 			throw new TypeError('class_static_block: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -5389,8 +5375,7 @@ export function coerceToFunctionSignature(
 			throw new TypeError('function_signature: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -5817,8 +5802,7 @@ export function coerceToImportAlias(
 			throw new TypeError('import_alias: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -6079,8 +6063,7 @@ export function coerceToTypeAliasDeclaration(
 			throw new TypeError('type_alias_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -7800,8 +7783,7 @@ export function coerceToConstraint(
 			throw new TypeError('constraint: operator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['operator'] = _own0;
-			else if (_held0 !== undefined) _merged['operator'] = _held0;
+			_merged['operator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -8488,8 +8470,7 @@ export function coerceToAmbientDeclarationModule(
 			throw new TypeError('ambient_declaration_module: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -8698,8 +8679,7 @@ export function coerceToNumberHex<
 			throw new TypeError('number_hex: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['radixPrefix'] = _own0;
-			else if (_held0 !== undefined) _merged['radixPrefix'] = _held0;
+			_merged['radixPrefix'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -8776,8 +8756,7 @@ export function coerceToNumberFloatPoint(
 			throw new TypeError('number_float_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['marker'] = _own0;
-			else if (_held0 !== undefined) _merged['marker'] = _held0;
+			_merged['marker'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -8839,8 +8818,7 @@ export function coerceToNumberFloatLeadingPoint(
 			throw new TypeError('number_float_leading_point: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['marker'] = _own0;
-			else if (_held0 !== undefined) _merged['marker'] = _held0;
+			_merged['marker'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -8905,8 +8883,7 @@ export function coerceToNumberFloatScientific(
 			throw new TypeError('number_float_scientific: marker given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['marker'] = _own0;
-			else if (_held0 !== undefined) _merged['marker'] = _held0;
+			_merged['marker'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -9028,8 +9005,7 @@ export function coerceToNumberBinary<
 			throw new TypeError('number_binary: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['radixPrefix'] = _own0;
-			else if (_held0 !== undefined) _merged['radixPrefix'] = _held0;
+			_merged['radixPrefix'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -9118,8 +9094,7 @@ export function coerceToNumberOctal<
 			throw new TypeError('number_octal: radixPrefix given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['radixPrefix'] = _own0;
-			else if (_held0 !== undefined) _merged['radixPrefix'] = _held0;
+			_merged['radixPrefix'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -9446,8 +9421,7 @@ export function coerceToClassBodyMemberMethod(
 			throw new TypeError('class_body_member_method: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -9484,8 +9458,7 @@ export function coerceToClassBodyMemberMethodSig(
 			throw new TypeError('class_body_member_method_sig: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -9535,8 +9508,7 @@ export function coerceToClassBodyMemberDeclaration(
 			throw new TypeError('class_body_member_declaration: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -9892,8 +9864,7 @@ export function coerceToExportStatementEqualsExport(
 			throw new TypeError('export_statement_equals_export: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -9949,8 +9920,7 @@ export function coerceToExportStatementNamespaceExport(
 			);
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -10311,8 +10281,7 @@ export function coerceToExportStatementDefaultFrom(
 			throw new TypeError('export_statement_default_from: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -10503,8 +10472,7 @@ export function coerceToExportStatementDefaultDeclarationDefaultKwValue(
 			);
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['automaticSemicolon'] = _own0;
-			else if (_held0 !== undefined) _merged['automaticSemicolon'] = _held0;
+			_merged['automaticSemicolon'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -10746,8 +10714,7 @@ export function coerceToForHeaderLetConstKind(
 			throw new TypeError('for_header_let_const_kind: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -10815,8 +10782,7 @@ export function coerceToForHeaderUsingKind(
 			throw new TypeError('for_header_using_kind: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['terminator'] = _own0;
-			else if (_held0 !== undefined) _merged['terminator'] = _held0;
+			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
@@ -10995,8 +10961,7 @@ export function coerceToFormalParametersElementsSetAccessorSignature(
 			);
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
-			if (_own0 !== undefined) _merged['trailingComma'] = _own0;
-			else if (_held0 !== undefined) _merged['trailingComma'] = _held0;
+			_merged['trailingComma'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
