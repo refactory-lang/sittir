@@ -300,7 +300,7 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 
 ### Task 9: A fold is one kind with one builder
 
-**Status:** not started; its wait is over, since the loose-options work merged as #1341 (`a8e5c581a`), 2026-12-01. Executor: sittir-implement. The spec's "A fold is one kind with one builder" and its two rulings ("A fold is declared", "A fold's placement is checked at run time only in the `'runtime'` admit mode") are the authority. The census and the estimates below were read on master; each "not checked" is a question for the step that reaches it.
+**Status:** in progress on `feat/fold-one-kind-one-builder` (cut from master `d798ec0ba`, unpushed); Step 1 built (`ffd5d168e`, `8278be6b6`): the validator's one rebuild pass names each node by its display and takes the display's builder only for a fold, else the node's own grammar kind's builder; a fold with no builder, a throw, and a rebuild whose leaf texts differ by kind are failed rows. Rows are red until Step 6: rust 144 of 1690, typescript 34 of 1355, python 404 of 1384 fail, all on the folds and python's two unfolds, in both storages. Steps 2 to 7 are next. Executor: sittir-implement. The spec's "A fold is one kind with one builder" and its two rulings ("A fold is declared", "A fold's placement is checked at run time only in the `'runtime'` admit mode") are the authority. The census and the estimates below were read on master; each "not checked" is a question for the step that reaches it.
 
 **The folds** (the bindings derivation's `aliases`, with each kind's `render-bodies.json` compared and join stamps taken together):
 
@@ -333,7 +333,7 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 - Modify: `packages/tools/src/validate/factory-storage.ts`, or whichever validator owns the rebuild rows (Step 1)
 - Test: `packages/codegen/src/dsl/__tests__/merge.test.ts`, `packages/codegen/src/bindings/__tests__/grammar-bindings.test.ts`, a per-grammar rebuild test in `packages/{rust,typescript,python}/tests/`, a type test per grammar for the narrowed slot types, the validator's own tests
 
-- [ ] **Step 1: The validator fails a rebuild that drops text.** The three losses passed the factory-storage rows silently; prototype's bench caught them only by comparing read and rebuilt leaf text by kind.
+- [x] **Step 1: The validator fails a rebuild that drops text.** The three losses passed the factory-storage rows silently; prototype's bench caught them only by comparing read and rebuilt leaf text by kind.
   - Find out why the rows let them through. It is not checked whether the rows compare only the kinds a rebuild reaches, compare a rebuilt subtree against itself, or skip a node whose kind has no builder.
   - Add the check the validator lacks, whichever of these it is: the rebuilt tree's leaf text equals the read tree's, or the rebuilt subtree renders the source span it was read from. A kind with no builder is a failed row, never a skip.
   - Red first on master: the check fails on the three losses (rust `Result`, typescript `Iterable.Keyed`, python `*objects`) in both storages, and on no other corpus entry, or every other entry it fails is listed for brainstorm before Step 5. It turns green in Step 6. The row counts rise and fall within this task's PR, so no ceiling moves on master.
