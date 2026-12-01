@@ -297,7 +297,7 @@ function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object):
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _slotsOf(v) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: v };
 }
 
 function _defined(options: object): Record<string, unknown> {
@@ -313,26 +313,18 @@ function _isConfigBag(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _slotsOf(rest: object): _LooseFieldInput {
-	const { $type: _tag, ...slots } = rest as Record<string, unknown>;
-	for (const key of Object.getOwnPropertyNames(rest)) {
-		if (key !== '$type' && !Object.hasOwn(slots, key))
-			Object.defineProperty(slots, key, {
-				value: (rest as Record<string, unknown>)[key],
-				enumerable: false,
-				writable: true,
-				configurable: true
-			});
-	}
-	const proto = Object.getPrototypeOf(rest) as object | null;
-	return proto === Object.prototype || proto === null ? slots : Object.setPrototypeOf(slots, proto);
+function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
+	if (!_isConfigBag(rest) || !('$type' in rest)) return rest;
+	const { $type: _tag, ...slots } = rest;
+	for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];
+	return slots;
 }
 
 function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {
 	const optioned = _fromOptioned[kind];
 	if (optioned === undefined)
 		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
-	return optioned(rest, options);
+	return optioned(_untagged(kind, rest), options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -346,10 +338,10 @@ function _resolveByKind<K extends keyof _FromMap>(
 	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
 		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
-	return fn(rest);
+	return fn(_untagged(kind, rest));
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -9516,7 +9508,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		generator_expression: ['body', 'clauses'],
 		parenthesized_expression: ['expression'],
 		collection_elements: ['items'],
-		for_in_clause: ['async', 'left', 'rights', 'trailingComma', 'trailingComma'],
+		for_in_clause: ['async', 'left', 'rights', 'trailingComma'],
 		if_clause: ['condition'],
 		conditional_expression: ['consequence', 'condition', 'alternative'],
 		concatenated_string: ['strings'],
@@ -9549,18 +9541,18 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		print_statement_chevron: ['chevron', 'arguments'],
 		print_statement_plain: ['arguments'],
 		comprehension_clauses: ['contents'],
-		integer_hex_long: ['radixPrefix', 'content', 'marker', 'radixPrefix', 'marker'],
-		integer_hex_plain: ['radixPrefix', 'content', 'radixPrefix'],
-		integer_octal_long: ['radixPrefix', 'content', 'marker', 'radixPrefix', 'marker'],
-		integer_octal_plain: ['radixPrefix', 'content', 'radixPrefix'],
-		integer_binary_long: ['radixPrefix', 'content', 'marker', 'radixPrefix', 'marker'],
-		integer_binary_plain: ['radixPrefix', 'content', 'radixPrefix'],
-		integer_legacy_octal_long: ['content', 'marker', 'marker'],
+		integer_hex_long: ['radixPrefix', 'content', 'marker'],
+		integer_hex_plain: ['radixPrefix', 'content'],
+		integer_octal_long: ['radixPrefix', 'content', 'marker'],
+		integer_octal_plain: ['radixPrefix', 'content'],
+		integer_binary_long: ['radixPrefix', 'content', 'marker'],
+		integer_binary_plain: ['radixPrefix', 'content'],
+		integer_legacy_octal_long: ['content', 'marker'],
 		integer_legacy_octal_plain: ['content'],
-		integer_decimal_long: ['content', 'marker', 'marker'],
-		float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary', 'marker'],
-		float_leading_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary', 'marker'],
-		float_scientific: ['integer', 'marker', 'exponentSign', 'exponent', 'imaginary', 'marker'],
+		integer_decimal_long: ['content', 'marker'],
+		float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
+		float_leading_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
+		float_scientific: ['integer', 'marker', 'exponentSign', 'exponent', 'imaginary'],
 		escape_sequence_unicode_fixed: ['content'],
 		escape_sequence_unicode_wide: ['content'],
 		escape_sequence_hex: ['content'],
@@ -9595,6 +9587,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		names: ['names'],
 		as_pattern_target: ['content'],
 		format_expression: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
-		method_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
+		method_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
+		string_start: ['prefix', 'quote'],
+		string_end: ['content', 'quote']
 	}
 );

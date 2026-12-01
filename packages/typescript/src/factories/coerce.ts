@@ -299,7 +299,7 @@ function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object):
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _slotsOf(v) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: v };
 }
 
 function _defined(options: object): Record<string, unknown> {
@@ -315,26 +315,18 @@ function _isConfigBag(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _slotsOf(rest: object): _LooseFieldInput {
-	const { $type: _tag, ...slots } = rest as Record<string, unknown>;
-	for (const key of Object.getOwnPropertyNames(rest)) {
-		if (key !== '$type' && !Object.hasOwn(slots, key))
-			Object.defineProperty(slots, key, {
-				value: (rest as Record<string, unknown>)[key],
-				enumerable: false,
-				writable: true,
-				configurable: true
-			});
-	}
-	const proto = Object.getPrototypeOf(rest) as object | null;
-	return proto === Object.prototype || proto === null ? slots : Object.setPrototypeOf(slots, proto);
+function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
+	if (!_isConfigBag(rest) || !('$type' in rest)) return rest;
+	const { $type: _tag, ...slots } = rest;
+	for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];
+	return slots;
 }
 
 function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {
 	const optioned = _fromOptioned[kind];
 	if (optioned === undefined)
 		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
-	return optioned(rest, options);
+	return optioned(_untagged(kind, rest), options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -348,10 +340,10 @@ function _resolveByKind<K extends keyof _FromMap>(
 	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
 		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
-	return fn(rest);
+	return fn(_untagged(kind, rest));
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -12965,30 +12957,30 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		namespace_export: ['moduleExportName'],
 		export_clause: ['exportSpecifiers'],
 		export_specifier: ['typeKeyword', 'name', 'alias'],
-		import_statement: ['typeKeyword', 'fromClause', 'importAttribute', 'terminator', 'terminator'],
+		import_statement: ['typeKeyword', 'fromClause', 'importAttribute', 'terminator'],
 		import_clause: ['content'],
 		namespace_import: ['name'],
 		named_imports: ['importSpecifiers'],
 		import_attribute: ['attributeKind', 'object'],
-		expression_statement: ['expression', 'terminator', 'terminator'],
-		variable_declaration: ['declarators', 'terminator', 'terminator'],
-		lexical_declaration: ['kind', 'declarators', 'terminator', 'terminator'],
-		using_declaration: ['kind', 'variableDeclarators', 'automaticSemicolon', 'automaticSemicolon'],
-		statement_block: ['statements', 'terminator', 'terminator'],
+		expression_statement: ['expression', 'terminator'],
+		variable_declaration: ['declarators', 'terminator'],
+		lexical_declaration: ['kind', 'declarators', 'terminator'],
+		using_declaration: ['kind', 'variableDeclarators', 'automaticSemicolon'],
+		statement_block: ['statements', 'terminator'],
 		else_clause: ['body'],
 		if_statement: ['condition', 'consequence', 'alternative'],
 		switch_statement: ['value', 'body'],
 		for_statement: ['initializer', 'condition', 'increment', 'body'],
 		for_in_statement: ['async', 'header', 'body'],
 		while_statement: ['condition', 'body'],
-		do_statement: ['body', 'condition', 'terminator', 'terminator'],
+		do_statement: ['body', 'condition', 'terminator'],
 		try_statement: ['body', 'handlers', 'finalizer'],
 		with_statement: ['object', 'body'],
-		break_statement: ['label', 'terminator', 'terminator'],
-		continue_statement: ['label', 'terminator', 'terminator'],
-		debugger_statement: ['terminator', 'terminator'],
-		return_statement: ['expression', 'terminator', 'terminator'],
-		throw_statement: ['expression', 'terminator', 'terminator'],
+		break_statement: ['label', 'terminator'],
+		continue_statement: ['label', 'terminator'],
+		debugger_statement: ['terminator'],
+		return_statement: ['expression', 'terminator'],
+		throw_statement: ['expression', 'terminator'],
 		labeled_statement: ['label', 'body'],
 		switch_body: ['cases'],
 		switch_case: ['value', 'statements'],
@@ -13004,19 +12996,10 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		array_pattern: ['elements'],
 		nested_identifier: ['qualifier', 'name'],
 		class: ['decorators', 'name', 'typeParameters', 'heritage', 'body'],
-		class_declaration: ['decorators', 'name', 'typeParameters', 'heritage', 'body', 'terminator', 'terminator'],
+		class_declaration: ['decorators', 'name', 'typeParameters', 'heritage', 'body', 'terminator'],
 		class_heritage: ['content'],
 		function_expression: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
-		function_declaration: [
-			'async',
-			'name',
-			'typeParameters',
-			'parameters',
-			'returnType',
-			'body',
-			'terminator',
-			'terminator'
-		],
+		function_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body', 'terminator'],
 		generator_function: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
 		generator_function_declaration: [
 			'async',
@@ -13025,7 +13008,6 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 			'parameters',
 			'returnType',
 			'body',
-			'terminator',
 			'terminator'
 		],
 		arrow_function: ['async', 'content', 'body'],
@@ -13051,13 +13033,13 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		decorator_call_expression: ['function', 'typeArguments', 'arguments'],
 		class_body: ['members'],
 		formal_parameters: ['elements'],
-		class_static_block: ['terminator', 'body', 'terminator'],
+		class_static_block: ['terminator', 'body'],
 		rest_pattern: ['lhsExpression'],
 		pair: ['key', 'value'],
 		pair_pattern: ['key', 'value'],
 		computed_property_name: ['expression'],
 		non_null_expression: ['expression'],
-		function_signature: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'terminator', 'terminator'],
+		function_signature: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'terminator'],
 		decorator_parenthesized_expression: ['expression'],
 		type_assertion: ['typeArguments', 'expression'],
 		as_expression: ['expression', 'type'],
@@ -13071,14 +13053,14 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		abstract_class_declaration: ['decorators', 'name', 'typeParameters', 'heritage', 'body'],
 		module: ['name', 'body'],
 		internal_module: ['name', 'body'],
-		import_alias: ['name', 'value', 'terminator', 'terminator'],
+		import_alias: ['name', 'value', 'terminator'],
 		nested_type_identifier: ['qualifier', 'name'],
 		interface_declaration: ['name', 'typeParameters', 'extendsTypeClause', 'body'],
 		extends_type_clause: ['types'],
 		enum_declaration: ['const', 'name', 'body'],
 		enum_body: ['elements'],
 		enum_assignment: ['name', 'value'],
-		type_alias_declaration: ['name', 'typeParameters', 'value', 'terminator', 'terminator'],
+		type_alias_declaration: ['name', 'typeParameters', 'value', 'terminator'],
 		required_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'name', 'type', 'value'],
 		optional_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'name', 'type', 'value'],
 		omitting_type_annotation: ['type'],
@@ -13119,7 +13101,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		type_parameters: ['elements'],
 		type_parameter: ['const', 'name', 'constraint', 'default'],
 		default_type: ['type'],
-		constraint: ['operator', 'type', 'operator'],
+		constraint: ['operator', 'type'],
 		construct_signature: ['abstract', 'typeParameters', 'parameters', 'type'],
 		array_type: ['type'],
 		tuple_type: ['tupleTypeMembers'],
@@ -13138,27 +13120,27 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		import_clause_group: ['content'],
 		catch_clause_group: ['parameter', 'type'],
 		ambient_declaration_global: ['body'],
-		ambient_declaration_module: ['name', 'type', 'terminator', 'terminator'],
+		ambient_declaration_module: ['name', 'type', 'terminator'],
 		object_type_content: ['items'],
 		comment_line: ['content'],
 		comment_block: ['content'],
 		literal_type_negative_number: ['value'],
-		number_hex: ['radixPrefix', 'content', 'radixPrefix'],
-		number_float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'marker'],
-		number_float_leading_point: ['fraction', 'marker', 'exponentSign', 'exponent', 'marker'],
-		number_float_scientific: ['integer', 'marker', 'exponentSign', 'exponent', 'marker'],
+		number_hex: ['radixPrefix', 'content'],
+		number_float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent'],
+		number_float_leading_point: ['fraction', 'marker', 'exponentSign', 'exponent'],
+		number_float_scientific: ['integer', 'marker', 'exponentSign', 'exponent'],
 		number_legacy_octal: ['content'],
-		number_binary: ['radixPrefix', 'content', 'radixPrefix'],
-		number_octal: ['radixPrefix', 'content', 'radixPrefix'],
+		number_binary: ['radixPrefix', 'content'],
+		number_octal: ['radixPrefix', 'content'],
 		number_bigint_hex: ['content'],
 		number_bigint_binary: ['content'],
 		number_bigint_octal: ['content'],
 		number_bigint_decimal: ['content'],
 		binary_expression_in: ['left', 'right'],
 		binary_expression_default: ['left', 'operator', 'right'],
-		class_body_member_method: ['decorators', 'methodDefinition', 'terminator', 'terminator'],
-		class_body_member_method_sig: ['methodSignature', 'terminator', 'terminator'],
-		class_body_member_declaration: ['member', 'terminator', 'terminator'],
+		class_body_member_method: ['decorators', 'methodDefinition', 'terminator'],
+		class_body_member_method_sig: ['methodSignature', 'terminator'],
+		class_body_member_declaration: ['member', 'terminator'],
 		index_signature_colon: ['sign', 'readonly', 'name', 'indexType', 'type'],
 		index_signature_mapped_type_clause: ['sign', 'readonly', 'mappedTypeClause', 'type'],
 		import_statement_clause_from: ['importClause', 'source'],
@@ -13167,8 +13149,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		import_specifier_as: ['typeKeyword', 'name', 'alias'],
 		parenthesized_expression_typed: ['expression', 'type'],
 		parenthesized_expression_sequence: ['sequenceExpression'],
-		export_statement_equals_export: ['value', 'terminator', 'terminator'],
-		export_statement_namespace_export: ['name', 'terminator', 'terminator'],
+		export_statement_equals_export: ['value', 'terminator'],
+		export_statement_namespace_export: ['name', 'terminator'],
 		call_expression_call: ['function', 'typeArguments', 'arguments'],
 		call_expression_template_call: ['function', 'arguments'],
 		call_expression_member: ['function', 'typeArguments', 'arguments'],
@@ -13179,24 +13161,24 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		arrow_function_parameter: ['parameter'],
 		class_heritage_extends_clause: ['extendsClause', 'implementsClause'],
 		import_clause_default_import: ['identifier', 'importClauseGroup'],
-		export_statement_default_from: ['typeOnly', 'content', 'terminator', 'terminator'],
+		export_statement_default_from: ['typeOnly', 'content', 'terminator'],
 		export_statement_default_declaration: ['decorators', 'content'],
 		export_statement_default_from_star_from: ['source'],
 		export_statement_default_from_ns_from: ['namespaceExport', 'source'],
 		export_statement_default_from_clause_from: ['exportClause', 'source'],
 		export_statement_default_declaration_default_kw: ['content'],
-		export_statement_default_declaration_default_kw_value: ['value', 'automaticSemicolon', 'automaticSemicolon'],
+		export_statement_default_declaration_default_kw_value: ['value', 'automaticSemicolon'],
 		variable_declarator_plain: ['name', 'type', 'value'],
 		variable_declarator_definite: ['name', 'type'],
 		for_header_lhs: ['left', 'operator', 'right'],
 		for_header_var_kind: ['left', 'value', 'operator', 'right'],
-		for_header_let_const_kind: ['kind', 'left', 'terminator', 'operator', 'right', 'terminator'],
-		for_header_using_kind: ['kind', 'left', 'terminator', 'operator', 'right', 'terminator'],
+		for_header_let_const_kind: ['kind', 'left', 'terminator', 'operator', 'right'],
+		for_header_using_kind: ['kind', 'left', 'terminator', 'operator', 'right'],
 		for_initializer_let_const_kind: ['kind', 'declarators'],
 		for_initializer_var_kind: ['declarators'],
 		for_initializer_using_kind: ['kind', 'declarators'],
 		_formal_parameters_set_accessor_signature: ['elements'],
-		_formal_parameters_elements_set_accessor_signature: ['item', 'trailingComma', 'trailingComma'],
+		_formal_parameters_elements_set_accessor_signature: ['item', 'trailingComma'],
 		setter_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'pattern', 'type'],
 		method_definition_plain: [
 			'accessibilityModifier',

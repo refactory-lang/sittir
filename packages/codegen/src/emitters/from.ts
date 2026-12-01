@@ -264,9 +264,9 @@ function emitFromMapDeclaration(
 	);
 	lines.push(
 		'export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {',
-		...rows.flatMap(([key]) => {
+		...[...rows.map(([key]) => key), ...builtOptioned.map(([key]) => key)].flatMap((key) => {
 			const node = nodeMap.nodes.get(JSON.parse(key) as string)!;
-			const keys = [...configKeysOf(node), ...optionKeysOf(node as never)];
+			const keys = [...new Set([...configKeysOf(node), ...optionKeysOf(node as never)])];
 			return keys.length === 0 ? [] : [`  ${key}: ${JSON.stringify(keys)},`];
 		}),
 		'});'
@@ -1329,7 +1329,7 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('');
 	lines.push('function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {');
 	lines.push('  if (typeof v !== "object" || v === null || Array.isArray(v) || isNodeValue(v) || !("$type" in v)) return undefined;');
-	lines.push('  return { tag: (v as Record<string, unknown>)["$type"], rest: _slotsOf(v) };');
+	lines.push('  return { tag: (v as Record<string, unknown>)["$type"], rest: v };');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _defined(options: object): Record<string, unknown> {');
@@ -1345,19 +1345,17 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  return typeof v === "object" && v !== null && !Array.isArray(v) && !isNodeValue(v);');
 	lines.push('}');
 	lines.push('');
-	lines.push('function _slotsOf(rest: object): _LooseFieldInput {');
-	lines.push('  const { $type: _tag, ...slots } = rest as Record<string, unknown>;');
-	lines.push('  for (const key of Object.getOwnPropertyNames(rest)) {');
-	lines.push('    if (key !== "$type" && !Object.hasOwn(slots, key)) Object.defineProperty(slots, key, { value: (rest as Record<string, unknown>)[key], enumerable: false, writable: true, configurable: true });');
-	lines.push('  }');
-	lines.push('  const proto = Object.getPrototypeOf(rest) as object | null;');
-	lines.push('  return proto === Object.prototype || proto === null ? slots : Object.setPrototypeOf(slots, proto);');
+	lines.push('function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {');
+	lines.push('  if (!_isConfigBag(rest) || !("$type" in rest)) return rest;');
+	lines.push('  const { $type: _tag, ...slots } = rest;');
+	lines.push('  for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];');
+	lines.push('  return slots;');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {');
 	lines.push('  const optioned = _fromOptioned[kind];');
 	lines.push('  if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(", ")}`);');
-	lines.push('  return optioned(rest, options);');
+	lines.push('  return optioned(_untagged(kind, rest), options);');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _resolveByKind<K extends keyof _FromMap>(');
@@ -1370,9 +1368,9 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  if (typeof text === "string") return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;');
 	lines.push('  if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0)) return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;');
 	lines.push('  const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;');
-	lines.push('  if (!(kind in _leafRegistry) || !config) return fn(rest);');
+	lines.push('  if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));');
 	lines.push('  if (_SLOTLESS_TEXT_KINDS.has(kind) || "text" in (rest as object)) throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);');
-	lines.push('  return fn(rest);');
+	lines.push('  return fn(_untagged(kind, rest));');
 	lines.push('}');
 	lines.push('');
 }

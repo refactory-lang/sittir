@@ -22,6 +22,20 @@ describe.each(['object', 'arena'] as const)('a kind takes its options in its own
 		);
 	});
 
+	it('reads a tagged config whose slot getter keeps its state in a private field', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		class Hex {
+			readonly $type = ts.kinds.NumberHex;
+			readonly radixPrefix = '0X';
+			readonly #value = 'ff';
+			get content(): string {
+				return this.#value;
+			}
+		}
+		expect(build['arguments']!([new Hex()]).$render()).toBe('(0Xff)');
+	});
+
 	it('refuses an option given in the config and in the options parameter', async () => {
 		const ts = await engine;
 		const build = ts.build as unknown as Build;

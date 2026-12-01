@@ -30,3 +30,12 @@ export const foreign = coerceToExpressionStatement({ $type: TSKindId.NumberHex, 
 const configured = coerceToNumberHex({ content: 'ff', radixPrefix: '0X' });
 
 export const configuredSpelling: '0X' = configured._radixPrefix;
+
+declare const optional: { readonly content: string; readonly radixPrefix?: '0X' };
+
+const optionalConfigured = coerceToNumberHex(optional);
+
+export const optionalSpelling: '0x' | '0X' = optionalConfigured._radixPrefix;
+
+// @ts-expect-error an optional spelling may be given, so the node may spell it '0X'
+export const notOnlyDefault: '0x' = optionalConfigured._radixPrefix;
