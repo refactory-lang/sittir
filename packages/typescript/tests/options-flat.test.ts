@@ -47,6 +47,23 @@ describe.each(['object', 'arena'] as const)('a kind takes its options in its own
 		expect(() => build['statementBlock']!(options, { statements: [statement], ...options })).toThrow(/given twice/);
 	});
 
+	it('keeps a null option in a keyed config, as it does in the options parameter', async () => {
+		const plain = await engine;
+		const withDefault = await createEngine(typescript, {
+			nodeStorage,
+			render: { statementBlock: { terminator: plain.kinds.AutomaticSemicolon } }
+		} as never);
+		try {
+			const build = withDefault.build as unknown as Build;
+			const viaOptions = build['statementBlock']!({ terminator: null }, []).$render();
+			expect(build['statementBlock']!({}, []).$render()).not.toBe(viaOptions);
+			expect(build['statementBlock']!({ statements: [], terminator: null }).$render()).toBe(viaOptions);
+			expect(build['statementBlock']!({}, { statements: [], terminator: null }).$render()).toBe(viaOptions);
+		} finally {
+			withDefault.dispose();
+		}
+	});
+
 	it('refuses an option given in the config and in the options parameter', async () => {
 		const ts = await engine;
 		const build = ts.build as unknown as Build;

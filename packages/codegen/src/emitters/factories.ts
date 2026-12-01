@@ -3502,7 +3502,7 @@ export function leadingOptionsSplit(options: LeadingOptions, restName: string, r
 		`  const _held${at} = (_options as Record<string, unknown> | undefined)?.[${JSON.stringify(key)}];`,
 		`  if (_own${at} !== undefined && _held${at} !== undefined) throw new TypeError(${JSON.stringify(`${keyed.kind}: ${key} given twice, in the options and in the config`)});`
 	]);
-	const merged = options.keys.map((key, at) => `  if ((_own${at} ?? _held${at}) !== undefined) _merged[${JSON.stringify(key)}] = _own${at} ?? _held${at};`);
+	const merged = options.keys.map((key, at) => `  if (_own${at} !== undefined) _merged[${JSON.stringify(key)}] = _own${at}; else if (_held${at} !== undefined) _merged[${JSON.stringify(key)}] = _held${at};`);
 	return [
 		optsFirst,
 		`  const ${tail} = (_optsFirst ? ${source}.slice(1) : ${source}) as readonly unknown[];`,

@@ -170,7 +170,7 @@ function ownOptionReads(owner: string, keys: readonly string[], config: string, 
 		]),
 		`${indent}  if (${keys.map((_, at) => `_own${at} !== undefined`).join(' || ')}) {`,
 		`${indent}    const _merged: Record<string, unknown> = {};`,
-		...keys.map((name, at) => `${indent}    if ((_own${at} ?? _held${at}) !== undefined) _merged[${key(name)}] = _own${at} ?? _held${at};`),
+		...keys.map((name, at) => `${indent}    if (_own${at} !== undefined) _merged[${key(name)}] = _own${at}; else if (_held${at} !== undefined) _merged[${key(name)}] = _held${at};`),
 		`${indent}    ${options} = _merged as typeof ${options};`,
 		`${indent}  }`,
 		`${indent}}`
