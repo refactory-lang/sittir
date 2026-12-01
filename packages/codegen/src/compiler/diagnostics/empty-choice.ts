@@ -16,9 +16,17 @@ export function lostEmptyChoices(positions: readonly RulePosition<RuleNode>[], r
 	if (positions.length === 0) return [];
 	const held = emptyChoicePositionsOf(rules);
 	if (held.length >= positions.length) return [];
-	const kept = new Set(held.map((position) => position.found));
+	const given = occurrences(positions);
+	const kept = occurrences(held);
+	if ([...kept].some(([node, count]) => count < (given.get(node) ?? 0))) return [];
 	const lost = positions.filter((position) => !kept.has(position.found));
 	return lost.length === positions.length - held.length ? lost.map(({ ownerKind, path }) => ({ ownerKind, path })) : [];
+}
+
+function occurrences(positions: readonly RulePosition<RuleNode>[]): Map<RuleNode, number> {
+	const counts = new Map<RuleNode, number>();
+	for (const { found } of positions) counts.set(found, (counts.get(found) ?? 0) + 1);
+	return counts;
 }
 
 export function emptyChoiceRecords(raw: Pick<RawGrammar, 'name' | 'emptyChoices'>): GrammarDiagnostic[] {

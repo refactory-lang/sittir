@@ -109,6 +109,12 @@ describe('an empty choice is refused where the grammar writes it, whatever a lay
 			{},
 			[['_empty', '']]
 		],
+		[
+			'as one choice written twice, once where factoring drops it, beside a token enrich rebuilds',
+			"source: ($) => { const e = choice(); return seq('(', choice(choice($.a, e), optional($.b)), ')', e, $.t); }, a: () => /[a-z]+/, b: () => /[0-9]+/, t: () => token(choice())",
+			{},
+			[['source', 'members.3'], ['t', '']]
+		],
 		['as the same choice written twice', "source: ($) => { const none = choice(); return seq('(', none, ')', none); }", {}, [['source', 'members.1'], ['source', 'members.3']]]
 	])('is refused once where the final rules hold it when a pass moves it, %s', async (_label, rules, layers, expected) => {
 		expect(await emptyChoices(rules, layers)).toEqual(expected);
