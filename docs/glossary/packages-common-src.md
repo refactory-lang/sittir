@@ -505,7 +505,7 @@ Whether a value is a node of one kind id, a coordinate of that kind included (`i
 
 ### `packages/common/src/utils.ts::isWrapperConfig`
 
-Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. An object that fails it is the child's config, and the child's own admission checks it.
+Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. A config whose only key is its reserved `$options` block is empty too: it leaves the slot out and carries only options. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. An object that fails it is the child's config, and the child's own admission checks it.
 
 ### `packages/common/src/utils.ts::configFieldOr`
 

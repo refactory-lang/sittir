@@ -94,3 +94,18 @@ describe.each(['object', 'arena'] as const)('a list with a leading options argum
 		).toThrow(/terminator given twice/);
 	});
 });
+
+describe.each(['object', 'arena'] as const)('a config holding only $options is an empty config, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it.each(['returnStatement', 'breakStatement', 'continueStatement'])('%s takes the terminator of a block that is its whole config', async (name) => {
+		const ts = await engine;
+		const build = (ts.build as unknown as Build)[name]!;
+		const built = build({ $options: { terminator: ts.kinds.AutomaticSemicolon } });
+		const strict = build({}, { terminator: ts.kinds.AutomaticSemicolon });
+		expect(built.$render()).toBe(strict.$render());
+	});
+});

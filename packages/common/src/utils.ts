@@ -845,6 +845,11 @@ export function preferredFacet<V>(token: V, facet: string, preference: string | 
 	return faceted.$with[facet]!(preference);
 }
 
+function onlyOptionsBlock(input: object): boolean {
+	const keys = Object.keys(input);
+	return keys.length === 0 || (keys.length === 1 && keys[0] === '$options');
+}
+
 export function isWrapperConfig(input: unknown, key: string, own: unknown): input is Record<string, unknown> {
 	return (
 		input !== null &&
@@ -852,7 +857,7 @@ export function isWrapperConfig(input: unknown, key: string, own: unknown): inpu
 		!Array.isArray(input) &&
 		!isNodeValue(input) &&
 		(!('$type' in input) || input.$type === own) &&
-		(key in input || Object.keys(input).length === 0)
+		(key in input || onlyOptionsBlock(input))
 	);
 }
 
