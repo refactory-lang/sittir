@@ -1,6 +1,7 @@
 // One timed pass of the corpus phases over every source: parse, render, a
 // same-value edit of each root's settable members (each edit result released
-// after the timed edit, releaseMs), then a whole-tree read (depth: Infinity),
+// after the timed edit, releaseMs), then every descendant of each parsed root
+// through $query (queryMs), then a whole-tree read (depth: Infinity),
 // then each leaf's $text over the whole trees read once and then read
 // again ten times over (textReadMs, textRereadMs), and the same over the grammar's non-ASCII
 // sources (nonAsciiTextReadMs, nonAsciiTextRereadMs), and, given the built side
@@ -102,6 +103,9 @@ export function corpusBatch(engine, sources, nonAscii = [], built = undefined) {
   for (const node of changed) node[Symbol.dispose]?.();
   const releaseMs = performance.now() - start;
   start = performance.now();
+  const queried = roots.reduce((count, root) => count + Array.from(root.$query().$descendants).length, 0);
+  const queryMs = performance.now() - start;
+  start = performance.now();
   const wholes = sources.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
   const wholeReadMs = performance.now() - start;
   const text = textPhase(wholes);
@@ -110,9 +114,9 @@ export function corpusBatch(engine, sources, nonAscii = [], built = undefined) {
   const builtAscii = built?.phase(wholes);
   const builtForeign = built?.phase(foreign);
   for (const node of foreign) node[Symbol.dispose]?.();
-  const times = { parseMs, renderMs, editMs, releaseMs, wholeReadMs, pipelineMs: parseMs + renderMs, textReadMs: text.readMs, textRereadMs: text.rereadMs, nonAsciiTextReadMs: nonAsciiText.readMs, nonAsciiTextRereadMs: nonAsciiText.rereadMs };
+  const times = { parseMs, renderMs, editMs, releaseMs, queryMs, wholeReadMs, pipelineMs: parseMs + renderMs, textReadMs: text.readMs, textRereadMs: text.rereadMs, nonAsciiTextReadMs: nonAsciiText.readMs, nonAsciiTextRereadMs: nonAsciiText.rereadMs };
   if (built) Object.assign(times, { builtTextReadMs: builtAscii.readMs, builtTextRereadMs: builtAscii.rereadMs, builtNonAsciiTextReadMs: builtForeign.readMs, builtNonAsciiTextRereadMs: builtForeign.rereadMs });
   const texts = [...text.texts, ...nonAsciiText.texts, ...(builtAscii?.texts ?? []), ...(builtForeign?.texts ?? [])];
   const builtCounts = built && { ascii: builtAscii.counts, nonAscii: builtForeign.counts };
-  return { times, roots, renders, editedRenders, editLabels, wholes, texts, builtCounts };
+  return { times, queried, roots, renders, editedRenders, editLabels, wholes, texts, builtCounts };
 }
