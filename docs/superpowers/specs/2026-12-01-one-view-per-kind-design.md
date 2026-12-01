@@ -48,7 +48,7 @@ The maintainer, 2026-12-01:
 ### Lifetime
 
 - **A view lives as long as what holds it.** Nothing engine-wide holds a view, so a view nothing references is collected, released or not. Records still follow the explicit-release contract: a tree never released keeps its records until its engine is disposed, and how a caller bounds them is the arena plan's Task 7b.
-- **After a release.** An arena view reads its record on every access, so a read after its record is released refuses, as today. Object storage's dispose drops nothing and cuts nothing, and reads after it keep working (the maintainer, 2026-12-01: "No cut; reads keep working").
+- **After a release.** In arena storage, reading a released record's text, and rendering it, refuse, as today. A child view made from a released record's words can still answer until its chunk is freed (`fn.body()` after its root's release), against the ruling that a node named only by a view stops answering at its root's release. That gap is older than this design, which neither widens nor closes it. Object storage's dispose drops nothing and cuts nothing, and reads after it keep working (the maintainer, 2026-12-01: "No cut; reads keep working").
 
 ## Approaches considered
 
@@ -82,6 +82,6 @@ Each of these kept the registry and changed how it is held. The registry is the 
 - A query result and an accessor read of one parsed node are `$equals` in both storages; a node from another tree, another node, and an alias envelope against its own content are not.
 - `$with()` and `$trivia()` return one object per node across calls, and a node that never calls them holds neither.
 - A tree never released and dropped by the caller keeps no view after a forced collection, in both storages.
-- A read through an arena view after its record is released refuses. An object-storage read after dispose works.
+- After an arena root's release, its nodes' text reads and renders refuse. An object-storage read after dispose works.
 - `$query` on a built node refuses as it does today.
 - Rendered bytes and validation rows unchanged on every grammar.

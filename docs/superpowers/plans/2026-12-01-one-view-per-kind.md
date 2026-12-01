@@ -70,7 +70,8 @@ it('a $with draft of a parsed node is not $equals that node', ...);
 it('$equals answers for a released node without reading it', ...);                          // arena: release, then compare
 it('a tree never released keeps no view after its caller drops it', ...);                   // --expose-gc; a guard: green on master too
 it('a parsed root keeps its $errors with no registration', ...);                            // and a root whose kind is not the grammar's root, if one occurs
-it('a read through an arena view after its record is released refuses; an object read after dispose works', ...);
+it('after an arena root is released its text reads and renders refuse; an object read after dispose works', ...);
+it('QueryView.includes finds a node reached by another route', ...);                         // compares by $equals, not ===
 it('$query on a built node is undefined and engine.query refuses it as today', ...);
 ```
 
