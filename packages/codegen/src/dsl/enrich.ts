@@ -160,6 +160,8 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 			return body as unknown as Rule;
 		},
 		sameForms: (name, first, other) =>
+			authored.fieldSites?.has(name) !== true &&
+			authored.variantSites?.has(name) !== true &&
 			canonicalRuleText(distributeTokenForms(first as unknown as RuntimeRule, name)) === canonicalRuleText(distributeTokenForms(other as unknown as RuntimeRule, name))
 	});
 	const rulesBag: Record<string, Rule> = { ...formTokens.rules };

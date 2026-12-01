@@ -163,3 +163,17 @@ describe('a later layer that writes a token\'s shape keeps its shape diagnostic'
 		]);
 	}, 60_000);
 });
+
+describe('two spellings of one split token are not shared under a name an edit addresses', () => {
+	const C = "choice('x', seq('y', 'z'))";
+	const a = `a: () => seq('(', token(seq('[', optional(${C}), ']')), ')')`;
+	const _a = `_a: () => seq('{', token(seq('[', optional(optional(${C})), ']')), '}')`;
+	it.each([
+		['a declared first', `${a}, ${_a}`],
+		['_a declared first', `${_a}, ${a}`]
+	])('%s', async (_, owners) => {
+		await expect(
+			evaluateTempGrammar({ extras: '', rules: `source: ($) => seq($.a, $._a), ${owners}` }, "edits: { a_text: { '0/1/0': field('v') } }")
+		).rejects.toThrow(/mint 'a_text' for different tokens/);
+	}, 60_000);
+});
