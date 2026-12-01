@@ -109,3 +109,16 @@ describe.each(['object', 'arena'] as const)('a config holding only $options is a
 		expect(built.$render()).toBe(strict.$render());
 	});
 });
+
+describe.each(['object', 'arena'] as const)('a frozen options parameter merges with $options, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it('takes an undefined key of a frozen parameter as absent', async () => {
+		const ts = await engine;
+		const build = ts.build.numberHex as unknown as (...args: unknown[]) => { $render(): string };
+		expect(build({ content: 'ff', $options: { radixPrefix: '0X' } }, Object.freeze({ radixPrefix: undefined })).$render()).toBe('0Xff');
+	});
+});

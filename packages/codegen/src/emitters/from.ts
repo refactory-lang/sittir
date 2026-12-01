@@ -1358,7 +1358,9 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  for (const key of Object.keys(given)) {');
 	lines.push('    if ((own as Record<string, unknown>)[key] !== undefined) throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);');
 	lines.push('  }');
-	lines.push('  return Object.assign(Object.create(own) as object, given);');
+	lines.push('  const merged = Object.create(own) as object;');
+	lines.push('  for (const key of Object.keys(given)) Object.defineProperty(merged, key, { value: (given as Record<string, unknown>)[key], enumerable: true, writable: true, configurable: true });');
+	lines.push('  return merged;');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _readOptions(kind: string, rest: _LooseFieldInput, options?: object): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {');
