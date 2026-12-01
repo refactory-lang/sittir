@@ -60,3 +60,44 @@ describe.each(['object', 'arena'] as const)('a config tagged with its own kind a
 		expect(build['finallyClause']!({ $options: options }).$render()).toBe(build['finallyClause']!({ body: { $options: options } }).$render());
 	});
 });
+
+describe.each(['object', 'arena'] as const)('a $options block on a nested config, %s storage', (nodeStorage) => {
+	const engine = createEngine(typescript, { nodeStorage });
+	afterAll(async () => {
+		(await engine).dispose();
+	});
+
+	it('a wrapper without options hands a shorthand child its $options', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		const options = { terminator: ts.kinds.AutomaticSemicolon };
+		const body = { statements: [] };
+		expect(build['tryStatement']!({ body, finalizer: { ...body, $options: options } }).$render()).toBe(
+			build['tryStatement']!({ body, finalizer: { body: { ...body, $options: options } } }).$render()
+		);
+	});
+
+	it('a leaf that takes no options still refuses a $options block', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		expect(() => build['arguments']!([{ $type: ts.kinds.Identifier, $options: { bogus: 1 } }])).toThrow(/takes no options|undeclared/);
+	});
+
+	it('a tagged text config of a kind with options refuses an undeclared $options key', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		expect(() => build['arguments']!([{ $type: ts.kinds.NumberHex, text: '0xff', $options: { bogus: 1 } }])).toThrow(/undeclared option 'bogus'/);
+	});
+
+	it('a tagged text config of a kind with options refuses a declared $options key, the text spells it', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		expect(() => build['arguments']!([{ $type: ts.kinds.NumberHex, text: '0xff', $options: { radixPrefix: '0X' } }])).toThrow(/given twice, in the text and in \$options/);
+	});
+
+	it('a tagged text config of a kind with options and an empty $options builds', async () => {
+		const ts = await engine;
+		const build = ts.build as unknown as Build;
+		expect(build['arguments']!([{ $type: ts.kinds.NumberHex, text: '0xff', $options: {} }]).$render()).toBe('(0xff)');
+	});
+});

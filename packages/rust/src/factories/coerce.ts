@@ -42,6 +42,7 @@ type _LooseFieldInput = unknown;
 
 // --- Loose-input resolver helpers (see C6-prereq) ---
 interface _LeafEntry {
+	readonly options?: true;
 	readonly values?: readonly string[];
 	readonly pattern?: RegExp;
 	readonly factory: (text: string) => AnyUntypedNode | number;
@@ -334,6 +335,10 @@ function _readOptions(
 		return { slots: rest, given: explicit };
 	const block = (rest as { readonly $options?: object }).$options;
 	_optionGuards[kind]?.(rest, block);
+	if (block !== undefined) {
+		const forward = _optionForwards[kind];
+		if (forward !== undefined && !(forward in rest)) return { slots: rest, given: explicit };
+	}
 	if (block === undefined && !('$type' in rest)) return { slots: rest, given: explicit };
 	return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };
 }
@@ -344,14 +349,26 @@ function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object)
 	return optioned(slots, given);
 }
 
+function _refuseTextOptions(kind: string, rest: object): void {
+	const block = (rest as { readonly $options?: object }).$options;
+	_optionGuards[kind]?.(rest, block);
+	const given = block === undefined ? undefined : _defined(block);
+	if (given !== undefined)
+		throw new TypeError(`${kind}: option '${Object.keys(given)[0]}' given twice, in the text and in $options`);
+}
+
 function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object
 ): ReturnType<_FromMap[K]> {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
-	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
-	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
+	const entry = config ? _leafRegistry[kind] : undefined;
+	const text = entry !== undefined ? (rest as { text?: unknown }).text : undefined;
+	if (typeof text === 'string') {
+		if (entry!.options === true && '$options' in (rest as object)) _refuseTextOptions(kind, rest as object);
+		return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
+	}
 	const split = _readOptions(kind, rest, options);
 	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
@@ -13133,3 +13150,4 @@ const _optionGuards: { readonly [kind: string]: ((rest: object, block: object | 
 					if (key !== 'hashes') throw new TypeError(`raw_string_literal_end: undeclared option '${key}'`);
 		}
 	});
+const _optionForwards: { readonly [kind: string]: string | undefined } = Object.assign(Object.create(null), {});

@@ -72,6 +72,7 @@ import {
 	placedAlias,
 	keywordAliasContent,
 	fixedTextEntryOf,
+	optionForwardKeyOf,
 	type LeadingOptions
 } from './shared.ts';
 import {
@@ -266,6 +267,16 @@ function emitFromMapDeclaration(
 			`    if (block !== undefined) for (const key of Object.keys(block)) if (${keys.map((key) => `key !== ${JSON.stringify(key)}`).join(' && ')}) throw new TypeError(\`${kind}: undeclared option '\${key}'\`);`,
 			'  },'
 		]),
+		'});'
+	);
+	const forwards = rows.flatMap(([key]) => {
+		const kind = JSON.parse(key) as string;
+		const forwardKey = coercerOptionsForm(kind, nodeMap, kindEntries) === undefined ? optionForwardKeyOf(nodeMap.nodes.get(kind)!, nodeMap) : undefined;
+		return forwardKey === undefined ? [] : [`  ${key}: ${JSON.stringify(forwardKey)},`];
+	});
+	lines.push(
+		'const _optionForwards: { readonly [kind: string]: string | undefined } = Object.assign(Object.create(null), {',
+		...forwards,
 		'});'
 	);
 	lines.push('');
@@ -1263,13 +1274,14 @@ function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEn
 	for (const entry of builtFromText(nodeMap, kindEntries)) {
 		const { kind, node } = entry;
 		const factory = `F.${node.rawFactoryName}`;
+		const optioned = publicOptionKeysOf(node as never, nodeMap).length > 0 ? 'options: true, ' : '';
 		switch (entry.form) {
 			case 'fixed':
 				textChecks.push({ kind, values: [entry.node.text] });
-				registryEntries.push(`  ${JSON.stringify(kind)}: { values: [${JSON.stringify(entry.node.text)}], factory: () => ${factory} },`);
+				registryEntries.push(`  ${JSON.stringify(kind)}: { ${optioned}values: [${JSON.stringify(entry.node.text)}], factory: () => ${factory} },`);
 				break;
 			case 'affixed':
-				registryEntries.push(`  ${JSON.stringify(kind)}: { factory: (content: string) => _resolveByKind(${JSON.stringify(kind)}, content) },`);
+				registryEntries.push(`  ${JSON.stringify(kind)}: { ${optioned}factory: (content: string) => _resolveByKind(${JSON.stringify(kind)}, content) },`);
 				break;
 			case 'interior': {
 				const shape = classifyFactoryShape(node, nodeMap);
@@ -1280,20 +1292,20 @@ function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEn
 				const arg = shape === 'direct' ? `cfg[${JSON.stringify(configSlot!.propertyName)}] as never` : 'cfg as never';
 				textChecks.push({ kind, pattern: new RegExp(entry.interior.regex, 'su') });
 				registryEntries.push(
-					`  ${JSON.stringify(kind)}: { pattern: interiorPattern(TOKEN_INTERIORS[${JSON.stringify(kind)}]), factory: (text: string) => { const cfg = ${config}; return ${factory}(${arg}${spelling}); } },`
+					`  ${JSON.stringify(kind)}: { ${optioned}pattern: interiorPattern(TOKEN_INTERIORS[${JSON.stringify(kind)}]), factory: (text: string) => { const cfg = ${config}; return ${factory}(${arg}${spelling}); } },`
 				);
 				break;
 			}
 			case 'stored':
 				textChecks.push({ kind, pattern: entry.pattern });
-				registryEntries.push(`  ${JSON.stringify(kind)}: { pattern: F.${entry.guard.constName}, factory: ${factory} },`);
+				registryEntries.push(`  ${JSON.stringify(kind)}: { ${optioned}pattern: F.${entry.guard.constName}, factory: ${factory} },`);
 				break;
 			case 'alias':
 				textChecks.push({ kind, pattern: entry.pattern });
 				registryEntries.push(
 					placedAlias(entry.node, nodeMap)
-						? `  ${JSON.stringify(kind)}: { pattern: F.${entry.guard.constName}, factory: F.${entry.node.rawFactoryName} },`
-						: `  ${JSON.stringify(kind)}: { pattern: F.${entry.guard.constName}, factory: (text: string) => ${factory}(F.${entry.leaf.rawFactoryName}(text) as never) },`
+						? `  ${JSON.stringify(kind)}: { ${optioned}pattern: F.${entry.guard.constName}, factory: F.${entry.node.rawFactoryName} },`
+						: `  ${JSON.stringify(kind)}: { ${optioned}pattern: F.${entry.guard.constName}, factory: (text: string) => ${factory}(F.${entry.leaf.rawFactoryName}(text) as never) },`
 				);
 				break;
 		}
@@ -1367,6 +1379,7 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  if (typeof rest !== "object" || rest === null || Array.isArray(rest) || isNodeValue(rest)) return { slots: rest, given: explicit };');
 	lines.push('  const block = (rest as { readonly $options?: object }).$options;');
 	lines.push('  _optionGuards[kind]?.(rest, block);');
+	lines.push('  if (block !== undefined) { const forward = _optionForwards[kind]; if (forward !== undefined && !(forward in rest)) return { slots: rest, given: explicit }; }');
 	lines.push('  if (block === undefined && !("$type" in rest)) return { slots: rest, given: explicit };');
 	lines.push('  return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };');
 	lines.push('}');
@@ -1377,14 +1390,25 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  return optioned(slots, given);');
 	lines.push('}');
 	lines.push('');
+	lines.push('function _refuseTextOptions(kind: string, rest: object): void {');
+	lines.push('  const block = (rest as { readonly $options?: object }).$options;');
+	lines.push('  _optionGuards[kind]?.(rest, block);');
+	lines.push('  const given = block === undefined ? undefined : _defined(block);');
+	lines.push('  if (given !== undefined) throw new TypeError(`${kind}: option \'${Object.keys(given)[0]}\' given twice, in the text and in $options`);');
+	lines.push('}');
+	lines.push('');
 	lines.push('function _resolveByKind<K extends keyof _FromMap>(');
 	lines.push('  kind: K,');
 	lines.push('  rest: _LooseFieldInput,');
 	lines.push('  options?: object,');
 	lines.push('): ReturnType<_FromMap[K]> {');
 	lines.push('  const config = typeof rest === "object" && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);');
-	lines.push('  const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;');
-	lines.push('  if (typeof text === "string") return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;');
+	lines.push('  const entry = config ? _leafRegistry[kind] : undefined;');
+	lines.push('  const text = entry !== undefined ? (rest as { text?: unknown }).text : undefined;');
+	lines.push('  if (typeof text === "string") {');
+	lines.push('    if (entry!.options === true && "$options" in (rest as object)) _refuseTextOptions(kind, rest as object);');
+	lines.push('    return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;');
+	lines.push('  }');
 	lines.push('  const split = _readOptions(kind, rest, options);');
 	lines.push('  if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;');
 	lines.push('  const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;');
@@ -1785,6 +1809,7 @@ function emitResolverHelpers(
 
 	lines.push('// --- Loose-input resolver helpers (see C6-prereq) ---');
 	lines.push('interface _LeafEntry {');
+	lines.push('  readonly options?: true;');
 	lines.push('  readonly values?: readonly string[];');
 	lines.push('  readonly pattern?: RegExp;');
 	lines.push('  readonly factory: (text: string) => AnyUntypedNode | number;');

@@ -43,6 +43,7 @@ type _LooseFieldInput = unknown;
 
 // --- Loose-input resolver helpers (see C6-prereq) ---
 interface _LeafEntry {
+	readonly options?: true;
 	readonly values?: readonly string[];
 	readonly pattern?: RegExp;
 	readonly factory: (text: string) => AnyUntypedNode | number;
@@ -66,6 +67,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	format_specifier_text: { pattern: F._leafRe_buildFormatSpecifierText, factory: F.buildFormatSpecifierText },
 	wildcard_pattern: { values: ['_'], factory: () => F.buildWildcardPattern },
 	integer_hex_long: {
+		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_hex_long']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_hex_long'], 'integer_hex_long');
@@ -76,6 +78,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	integer_hex_plain: {
+		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_hex_plain']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_hex_plain'], 'integer_hex_plain');
@@ -83,6 +86,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	integer_octal_long: {
+		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_octal_long']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_octal_long'], 'integer_octal_long');
@@ -93,6 +97,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	integer_octal_plain: {
+		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_octal_plain']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_octal_plain'], 'integer_octal_plain');
@@ -100,6 +105,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	integer_binary_long: {
+		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_binary_long']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_binary_long'], 'integer_binary_long');
@@ -110,15 +116,20 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	integer_binary_plain: {
+		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_binary_plain']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_binary_plain'], 'integer_binary_plain');
 			return F.buildIntegerBinaryPlain(cfg['content'] as never, { radixPrefix: cfg['radixPrefix'] } as never);
 		}
 	},
-	integer_legacy_octal_long: { factory: (content: string) => _resolveByKind('integer_legacy_octal_long', content) },
+	integer_legacy_octal_long: {
+		options: true,
+		factory: (content: string) => _resolveByKind('integer_legacy_octal_long', content)
+	},
 	integer_legacy_octal_plain: { factory: (content: string) => _resolveByKind('integer_legacy_octal_plain', content) },
 	integer_decimal_long: {
+		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['integer_decimal_long']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['integer_decimal_long'], 'integer_decimal_long');
@@ -131,6 +142,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	},
 	integer_decimal_plain: { pattern: F._leafRe_buildIntegerDecimalPlain, factory: F.buildIntegerDecimalPlain },
 	float_point: {
+		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['float_point']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['float_point'], 'float_point');
@@ -138,6 +150,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	float_leading_point: {
+		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['float_leading_point']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['float_leading_point'], 'float_leading_point');
@@ -145,6 +158,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		}
 	},
 	float_scientific: {
+		options: true,
 		pattern: interiorPattern(TOKEN_INTERIORS['float_scientific']),
 		factory: (text: string) => {
 			const cfg = lexedConfig(text, TOKEN_INTERIORS['float_scientific'], 'float_scientific');
@@ -347,6 +361,10 @@ function _readOptions(
 		return { slots: rest, given: explicit };
 	const block = (rest as { readonly $options?: object }).$options;
 	_optionGuards[kind]?.(rest, block);
+	if (block !== undefined) {
+		const forward = _optionForwards[kind];
+		if (forward !== undefined && !(forward in rest)) return { slots: rest, given: explicit };
+	}
 	if (block === undefined && !('$type' in rest)) return { slots: rest, given: explicit };
 	return { slots: _slotsOf(rest), given: _combineOptions(kind, explicit, block) };
 }
@@ -357,14 +375,26 @@ function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object)
 	return optioned(slots, given);
 }
 
+function _refuseTextOptions(kind: string, rest: object): void {
+	const block = (rest as { readonly $options?: object }).$options;
+	_optionGuards[kind]?.(rest, block);
+	const given = block === undefined ? undefined : _defined(block);
+	if (given !== undefined)
+		throw new TypeError(`${kind}: option '${Object.keys(given)[0]}' given twice, in the text and in $options`);
+}
+
 function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object
 ): ReturnType<_FromMap[K]> {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
-	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
-	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
+	const entry = config ? _leafRegistry[kind] : undefined;
+	const text = entry !== undefined ? (rest as { text?: unknown }).text : undefined;
+	if (typeof text === 'string') {
+		if (entry!.options === true && '$options' in (rest as object)) _refuseTextOptions(kind, rest as object);
+		return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
+	}
 	const split = _readOptions(kind, rest, options);
 	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
@@ -9620,3 +9650,4 @@ const _optionGuards: { readonly [kind: string]: ((rest: object, block: object | 
 					if (key !== 'content' && key !== 'quote') throw new TypeError(`string_end: undeclared option '${key}'`);
 		}
 	});
+const _optionForwards: { readonly [kind: string]: string | undefined } = Object.assign(Object.create(null), {});
