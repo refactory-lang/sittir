@@ -120,13 +120,21 @@ describe('an unsplit text token that would take the split token\'s name is refus
 	}, 60_000);
 });
 
-describe('two different text tokens that would share one minted name are refused', () => {
-	it.each([
-		['unsplit', "/[0-9]+/", "/[a-z]+/"],
-		['split', "token(choice('x', seq('y', 'z')))", "token(choice('a', seq('b', 'c')))"]
-	])('%s', async (_, first, second) => {
+describe('two different split tokens that would share one minted name are refused', () => {
+	it('different languages', async () => {
 		await expect(
-			evaluateTempGrammar({ extras: '', rules: `source: ($) => seq($.a, $._a), a: () => seq('(', ${first}, ')'), _a: () => seq('[', ${second}, ']')` }, '', {})
+			evaluateTempGrammar({ extras: '', rules: `source: ($) => seq($.a, $._a), a: () => seq('(', ${T}, ')'), _a: () => seq('[', token(choice('a', seq('b', 'c'))), ']')` }, '', {})
 		).rejects.toThrow("mintInlineTextTokens: '_a' and 'a' mint 'a_text' for different tokens");
+	}, 60_000);
+});
+
+describe('two spellings of one token under one minted name are one token', () => {
+	it.each([
+		['unsplit', "/[a-z]+/", "token(/[a-z]+/)"],
+		['split', "token(seq('[', choice(optional('x'), optional(seq('y', 'z'))), ']'))", "token(seq('[', optional(choice('x', seq('y', 'z'))), ']'))"]
+	])('%s', async (_, first, second) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `source: ($) => seq($.a, $._a), a: () => seq('(', ${first}, ')'), _a: () => seq('[', ${second}, ']')` }, '', {});
+		expect((raw.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
+		expect(JSON.stringify(raw.rules._a)).toContain('"name":"a_text"');
 	}, 60_000);
 });

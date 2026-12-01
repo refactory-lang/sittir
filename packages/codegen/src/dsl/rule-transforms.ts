@@ -99,7 +99,7 @@ export function tokenBodyKey(rule: AnyRule): string {
 export interface TextTokenMintCtx<R> {
 	readonly symbol: (name: string) => R;
 	readonly namingRules?: Readonly<Record<string, AnyRule>>;
-	readonly selects?: (site: AnyRule) => boolean;
+	readonly selects?: (site: AnyRule) => R | undefined;
 }
 
 interface TextSiteCtx<T> {
@@ -136,12 +136,13 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 	const bodyKey = (site: AnyRule): string => tokenBodyKey(bodyOf(site));
 	const nonTerminal = <T extends AnyRule>(bag: Readonly<Record<string, T>>): [string, T][] => Object.entries(bag).filter(([, rule]) => !isTerminalRootRule(rule));
 	const { selects } = ctx;
-	const selected = new Set<string>();
+	const selected = new Map<string, R>();
 	if (selects !== undefined) {
 		for (const [, rule] of nonTerminal(rules))
 			mapTextTokenSites(rule, {
 				visit: (site) => {
-					if (selects(site)) selected.add(bodyKey(site));
+					const body = selects(site);
+					if (body !== undefined) selected.set(bodyKey(site), bodyOf(body));
 					return site;
 				}
 			});
@@ -171,7 +172,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 	nameSites(rules);
 	const out: Record<string, R> = { ...rules };
 	const bodies = new Map<string, R>();
-	const keyOf = new Map<string, string>();
+	const identities = new Map<string, string>();
 	const ownersOf: Record<string, string[]> = {};
 	for (const [owner, rule] of nonTerminal(rules)) {
 		let holds = false;
@@ -182,11 +183,14 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 				holds = true;
 				const { annotations } = site as R & { annotations?: unknown };
 				const name = nameOf.get(key)!;
-				const claimed = keyOf.get(name);
-				if (claimed === undefined) {
-					keyOf.set(name, key);
-					bodies.set(name, bodyOf(site));
-				} else if (claimed !== key) throw new Error(`mintInlineTextTokens: '${owner}' and '${ownersOf[name]![0]}' mint '${name}' for different tokens`);
+				const chosen = selected.get(key);
+				if (!bodies.has(name)) bodies.set(name, chosen ?? bodyOf(site));
+				if (chosen !== undefined) {
+					const identity = tokenBodyKey(chosen);
+					const claimed = identities.get(name);
+					if (claimed === undefined) identities.set(name, identity);
+					else if (claimed !== identity) throw new Error(`mintInlineTextTokens: '${owner}' and '${ownersOf[name]![0]}' mint '${name}' for different tokens`);
+				}
 				if (!(ownersOf[name] ??= []).includes(owner)) ownersOf[name].push(owner);
 				const reference = ctx.symbol(name);
 				return annotations === undefined ? reference : ({ ...reference, annotations } as R);

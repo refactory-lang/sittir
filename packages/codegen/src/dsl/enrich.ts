@@ -145,7 +145,10 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const textTokenSymbol = nativeRuleFn<(name: string) => Rule>('sym');
 	const formTokens = mintInlineTextTokens(baseRules, {
 		symbol: textTokenSymbol,
-		selects: (site) => splitsIntoForms(factorSharedOptional(site as unknown as RuntimeRule))
+		selects: (site) => {
+			const body = factorSharedOptional(site as unknown as RuntimeRule);
+			return splitsIntoForms(body) ? (body as unknown as Rule) : undefined;
+		}
 	});
 	const rulesBag: Record<string, Rule> = { ...formTokens.rules };
 	const grammarMeta = (hasWrapper ? base.grammar : base) as
