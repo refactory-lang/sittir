@@ -1125,6 +1125,12 @@ export function optionKeysOf(node: {
 	return registeredSlots(node).map((slot) => slot.propertyName);
 }
 
+export function slotKeysOf(node: AssembledNode): readonly string[] {
+	if (!isSlotBearingCompound(node)) return [];
+	const options = new Set(optionKeysOf(node));
+	return node.slots.map((slot) => slot.propertyName).filter((key) => !options.has(key));
+}
+
 export function blankArmImports(nodeMap: NodeMap): readonly string[] {
 	return [...nodeMap.nodes.values()].some((node) => node.slots.some(hasBlankArm)) ? ['blankArmRead', 'blankArmStored'] : [];
 }

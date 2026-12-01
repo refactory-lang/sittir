@@ -22869,8 +22869,10 @@ export namespace LastMatchArm {
 		readonly $snapshot: () => Snapshot<T.LastMatchArm['$type']>;
 	}
 	export type Parsed = ParsedSurface & FlatShapesOf<ParsedSurface, T.LastMatchArm, ParsedByKindId>;
-	export type Loose = OmitEach<LooseFor<TSKindId.LastMatchArm>, 'trailingComma'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.LastMatchArm>, 'trailingComma'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.LastMatchArm>, 'trailingComma'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.LastMatchArm>, 'trailingComma'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config:
 			| WithoutGroup<
@@ -27393,8 +27395,12 @@ export namespace RawStringLiteralStart {
 		>;
 		readonly $snapshot: () => Snapshot<T.RawStringLiteralStart['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.RawStringLiteralStart>, 'hashes'> | string;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.RawStringLiteralStart>, 'hashes'>;
+	export type Loose =
+		| (OmitEach<LooseFor<TSKindId.RawStringLiteralStart>, 'hashes'> & { readonly $options?: Options })
+		| string;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.RawStringLiteralStart>, 'hashes'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [value: Admit<'r' | 'br' | 'cr'>, options?: T.RawStringLiteralStart.Options];
 	export type LooseArgs = [value: T.RawStringLiteralStart.Loose, options?: T.RawStringLiteralStart.Options];
 	export type Kind = TSKindId.RawStringLiteralStart;
@@ -27419,8 +27425,12 @@ export namespace RawStringLiteralEnd {
 		>;
 		readonly $snapshot: () => Snapshot<T.RawStringLiteralEnd['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.RawStringLiteralEnd>, 'hashes'> | string;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.RawStringLiteralEnd>, 'hashes'>;
+	export type Loose =
+		| (OmitEach<LooseFor<TSKindId.RawStringLiteralEnd>, 'hashes'> & { readonly $options?: Options })
+		| string;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.RawStringLiteralEnd>, 'hashes'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config?: Partial<OmitRegistered<ConfigOf<T.RawStringLiteralEnd>, 'hashes'>>,
 		options?: T.RawStringLiteralEnd.Options

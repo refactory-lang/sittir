@@ -294,63 +294,68 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _splitOptions(kind, rest, options);
+	const split = _readOptions(kind, rest, options);
 	return _buildWithOptions(kind, split.slots, split.given ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: v };
 }
 
-function _defined(options: object): Record<string, unknown> {
-	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
-}
-
-function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
-	const found = _defined(options);
-	for (const k of keys) {
-		const v = (options as Record<string, unknown>)[k];
-		if (v !== undefined) found[k] = v;
-	}
-	return found;
+function _defined(options: object): Record<string, unknown> | undefined {
+	const found = Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
+	return Object.keys(found).length === 0 ? undefined : found;
 }
 
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
-	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
-	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
-		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
-		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
-		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
-		getOwnPropertyDescriptor: (_target, key) => {
-			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
-			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
-		}
-	}) as _LooseFieldInput;
+function _slotsOf(rest: object): _LooseFieldInput {
+	const slots = Object.create(Object.getPrototypeOf(rest)) as object;
+	for (const key of Reflect.ownKeys(rest)) {
+		if (key === '$type' || key === '$options') continue;
+		Object.defineProperty(slots, key, {
+			value: (rest as Record<PropertyKey, unknown>)[key],
+			enumerable: Object.prototype.propertyIsEnumerable.call(rest, key),
+			writable: true,
+			configurable: true
+		});
+	}
+	return slots;
 }
 
-function _splitOptions(
+function _combineOptions(
+	owner: string,
+	own: object | undefined,
+	block: Record<string, unknown> | undefined
+): object | undefined {
+	if (block === undefined) return own;
+	if (own === undefined) return block;
+	for (const key of Object.keys(block)) {
+		if ((own as Record<string, unknown>)[key] !== undefined)
+			throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);
+	}
+	return Object.assign(Object.create(own) as object, block);
+}
+
+function _readOptions(
 	kind: string,
 	rest: _LooseFieldInput,
 	options?: object
 ): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const keys = _optionKeys[kind];
-	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
-	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
-	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
+	const explicit = options === undefined ? undefined : kind in _fromOptioned ? options : _defined(options);
+	if (typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
 		return { slots: rest, given: explicit };
-	const own: Record<string, unknown> = {};
-	for (const k of keys) {
-		const v = (rest as Record<string, unknown>)[k];
-		if (v !== undefined) own[k] = v;
-	}
-	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+	const block = (rest as { readonly $options?: object }).$options;
+	_optionGuards[kind]?.(rest, block);
+	if (block === undefined && !('$type' in rest)) return { slots: rest, given: explicit };
+	return {
+		slots: _slotsOf(rest),
+		given: _combineOptions(kind, explicit, block === undefined ? undefined : _defined(block))
+	};
 }
 
 function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
@@ -367,13 +372,13 @@ function _resolveByKind<K extends keyof _FromMap>(
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	const split = _splitOptions(kind, rest, options);
+	const split = _readOptions(kind, rest, options);
 	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (!(kind in _leafRegistry) || !config) return fn(split.slots);
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
-	return fn(rest);
+	return fn(split.slots);
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -1402,7 +1407,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _splitOptions(kind, v, options);
+		const split = _readOptions(kind, v, options);
 		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
 			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
 	}
@@ -2728,7 +2733,7 @@ export const coerceToVariableDeclaration: Seat<
 		!Array.isArray(input[0]) &&
 		!isNodeValue(input[0]) &&
 		'declarators' in (input[0] as object)
-			? _splitOptions('variable_declaration', input[0] as _LooseFieldInput)
+			? _readOptions('variable_declaration', input[0] as _LooseFieldInput)
 			: undefined;
 	const options = (_optsFirst ? (input[0] as unknown) : (_keyed?.given ?? {})) as T.VariableDeclaration.Options;
 	const _rest = (_optsFirst
@@ -2850,7 +2855,7 @@ export const coerceToStatementBlock: EmptyForm<
 		!Array.isArray(input[0]) &&
 		!isNodeValue(input[0]) &&
 		'statements' in (input[0] as object)
-			? _splitOptions('statement_block', input[0] as _LooseFieldInput)
+			? _readOptions('statement_block', input[0] as _LooseFieldInput)
 			: undefined;
 	const options = (_optsFirst ? (input[0] as unknown) : (_keyed?.given ?? {})) as T.StatementBlock.Options;
 	const _rest = (_optsFirst
@@ -10545,24 +10550,6 @@ export function coerceToFormalParametersSetAccessorSignature(
 	)
 		currentHandle()?.admit?.(TSKindId.FormalParametersSetAccessorSignature, [input], undefined, true);
 	const _child = configFieldOr(input, 'elements', () => input, TSKindId.FormalParametersSetAccessorSignature);
-	const _ownOptions = _optionsOf((options[0] ?? {}) as object, ['trailingComma']);
-	const _nestedOptions: Record<string, unknown> = {};
-	for (const _key of ['trailingComma']) {
-		const _nested =
-			_child !== undefined && _child !== null && typeof _child === 'object' && !isNodeValue(_child)
-				? (_child as Record<string, unknown>)[_key]
-				: undefined;
-		if (_nested === undefined) continue;
-		if (_ownOptions[_key] !== undefined)
-			throw new TypeError(
-				`FormalParametersSetAccessorSignature: ${_key} given twice, in the options and in the nested elements config`
-			);
-		_nestedOptions[_key] = _nested;
-	}
-	const _forwardedOptions =
-		Object.keys(_nestedOptions).length === 0 && options[0] === undefined
-			? undefined
-			: { ..._nestedOptions, ..._ownOptions };
 	if (
 		_child !== undefined &&
 		isNodeOfKind(_child, TSKindId.FormalParametersElementsSetAccessorSignature) &&
@@ -10572,7 +10559,7 @@ export function coerceToFormalParametersSetAccessorSignature(
 			'FormalParametersSetAccessorSignature: a built node carries its own options; pass them when the node is built'
 		);
 	return F.buildFormalParametersSetAccessorSignature(
-		_resolveByKind('_formal_parameters_elements_set_accessor_signature', _child as _LooseFieldInput, _forwardedOptions)
+		_resolveByKind('_formal_parameters_elements_set_accessor_signature', _child as _LooseFieldInput, options[0])
 	);
 }
 
@@ -12683,79 +12670,35 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
-	Object.create(null),
-	{
-		import_statement: ['terminator'],
-		expression_statement: ['terminator'],
-		variable_declaration: ['terminator'],
-		lexical_declaration: ['terminator'],
-		using_declaration: ['automaticSemicolon'],
-		statement_block: ['terminator'],
-		do_statement: ['terminator'],
-		break_statement: ['terminator'],
-		continue_statement: ['terminator'],
-		debugger_statement: ['terminator'],
-		return_statement: ['terminator'],
-		throw_statement: ['terminator'],
-		class_declaration: ['terminator'],
-		function_declaration: ['terminator'],
-		generator_function_declaration: ['terminator'],
-		class_static_block: ['terminator'],
-		function_signature: ['terminator'],
-		import_alias: ['terminator'],
-		type_alias_declaration: ['terminator'],
-		constraint: ['operator'],
-		ambient_declaration_module: ['terminator'],
-		number_hex: ['radixPrefix'],
-		number_float_point: ['marker'],
-		number_float_leading_point: ['marker'],
-		number_float_scientific: ['marker'],
-		number_binary: ['radixPrefix'],
-		number_octal: ['radixPrefix'],
-		class_body_member_method: ['terminator'],
-		class_body_member_method_sig: ['terminator'],
-		class_body_member_declaration: ['terminator'],
-		export_statement_equals_export: ['terminator'],
-		export_statement_namespace_export: ['terminator'],
-		export_statement_default_from: ['terminator'],
-		export_statement_default_declaration_default_kw_value: ['automaticSemicolon'],
-		for_header_let_const_kind: ['terminator'],
-		for_header_using_kind: ['terminator'],
-		_formal_parameters_set_accessor_signature: [],
-		_formal_parameters_elements_set_accessor_signature: ['trailingComma']
-	}
-);
 const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
 	program: ['shebang', 'statements'],
 	hash_bang_line: ['content'],
 	namespace_export: ['moduleExportName'],
 	export_clause: ['exportSpecifiers'],
 	export_specifier: ['typeKeyword', 'name', 'alias'],
-	import_statement: ['typeKeyword', 'fromClause', 'importAttribute', 'terminator'],
+	import_statement: ['typeKeyword', 'fromClause', 'importAttribute'],
 	import_clause: ['content'],
 	namespace_import: ['name'],
 	named_imports: ['importSpecifiers'],
 	import_attribute: ['attributeKind', 'object'],
-	expression_statement: ['expression', 'terminator'],
-	variable_declaration: ['declarators', 'terminator'],
-	lexical_declaration: ['kind', 'declarators', 'terminator'],
-	using_declaration: ['kind', 'variableDeclarators', 'automaticSemicolon'],
-	statement_block: ['statements', 'terminator'],
+	expression_statement: ['expression'],
+	variable_declaration: ['declarators'],
+	lexical_declaration: ['kind', 'declarators'],
+	using_declaration: ['kind', 'variableDeclarators'],
+	statement_block: ['statements'],
 	else_clause: ['body'],
 	if_statement: ['condition', 'consequence', 'alternative'],
 	switch_statement: ['value', 'body'],
 	for_statement: ['initializer', 'condition', 'increment', 'body'],
 	for_in_statement: ['async', 'header', 'body'],
 	while_statement: ['condition', 'body'],
-	do_statement: ['body', 'condition', 'terminator'],
+	do_statement: ['body', 'condition'],
 	try_statement: ['body', 'handlers', 'finalizer'],
 	with_statement: ['object', 'body'],
-	break_statement: ['label', 'terminator'],
-	continue_statement: ['label', 'terminator'],
-	debugger_statement: ['terminator'],
-	return_statement: ['expression', 'terminator'],
-	throw_statement: ['expression', 'terminator'],
+	break_statement: ['label'],
+	continue_statement: ['label'],
+	return_statement: ['expression'],
+	throw_statement: ['expression'],
 	labeled_statement: ['label', 'body'],
 	switch_body: ['cases'],
 	switch_case: ['value', 'statements'],
@@ -12771,12 +12714,12 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	array_pattern: ['elements'],
 	nested_identifier: ['qualifier', 'name'],
 	class: ['decorators', 'name', 'typeParameters', 'heritage', 'body'],
-	class_declaration: ['decorators', 'name', 'typeParameters', 'heritage', 'body', 'terminator'],
+	class_declaration: ['decorators', 'name', 'typeParameters', 'heritage', 'body'],
 	class_heritage: ['content'],
 	function_expression: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
-	function_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body', 'terminator'],
+	function_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
 	generator_function: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
-	generator_function_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body', 'terminator'],
+	generator_function_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body'],
 	arrow_function: ['async', 'content', 'body'],
 	new_expression: ['function', 'typeArguments', 'arguments'],
 	await_expression: ['expression'],
@@ -12800,13 +12743,13 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	decorator_call_expression: ['function', 'typeArguments', 'arguments'],
 	class_body: ['members'],
 	formal_parameters: ['elements'],
-	class_static_block: ['terminator', 'body'],
+	class_static_block: ['body'],
 	rest_pattern: ['lhsExpression'],
 	pair: ['key', 'value'],
 	pair_pattern: ['key', 'value'],
 	computed_property_name: ['expression'],
 	non_null_expression: ['expression'],
-	function_signature: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'terminator'],
+	function_signature: ['async', 'name', 'typeParameters', 'parameters', 'returnType'],
 	decorator_parenthesized_expression: ['expression'],
 	type_assertion: ['typeArguments', 'expression'],
 	as_expression: ['expression', 'type'],
@@ -12820,14 +12763,14 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	abstract_class_declaration: ['decorators', 'name', 'typeParameters', 'heritage', 'body'],
 	module: ['name', 'body'],
 	internal_module: ['name', 'body'],
-	import_alias: ['name', 'value', 'terminator'],
+	import_alias: ['name', 'value'],
 	nested_type_identifier: ['qualifier', 'name'],
 	interface_declaration: ['name', 'typeParameters', 'extendsTypeClause', 'body'],
 	extends_type_clause: ['types'],
 	enum_declaration: ['const', 'name', 'body'],
 	enum_body: ['elements'],
 	enum_assignment: ['name', 'value'],
-	type_alias_declaration: ['name', 'typeParameters', 'value', 'terminator'],
+	type_alias_declaration: ['name', 'typeParameters', 'value'],
 	required_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'name', 'type', 'value'],
 	optional_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'name', 'type', 'value'],
 	omitting_type_annotation: ['type'],
@@ -12868,7 +12811,7 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	type_parameters: ['elements'],
 	type_parameter: ['const', 'name', 'constraint', 'default'],
 	default_type: ['type'],
-	constraint: ['operator', 'type'],
+	constraint: ['type'],
 	construct_signature: ['abstract', 'typeParameters', 'parameters', 'type'],
 	array_type: ['type'],
 	tuple_type: ['tupleTypeMembers'],
@@ -12887,27 +12830,27 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	import_clause_group: ['content'],
 	catch_clause_group: ['parameter', 'type'],
 	ambient_declaration_global: ['body'],
-	ambient_declaration_module: ['name', 'type', 'terminator'],
+	ambient_declaration_module: ['name', 'type'],
 	object_type_content: ['items'],
 	comment_line: ['content'],
 	comment_block: ['content'],
 	literal_type_negative_number: ['value'],
-	number_hex: ['radixPrefix', 'content'],
-	number_float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent'],
-	number_float_leading_point: ['fraction', 'marker', 'exponentSign', 'exponent'],
-	number_float_scientific: ['integer', 'marker', 'exponentSign', 'exponent'],
+	number_hex: ['content'],
+	number_float_point: ['integer', 'fraction', 'exponentSign', 'exponent'],
+	number_float_leading_point: ['fraction', 'exponentSign', 'exponent'],
+	number_float_scientific: ['integer', 'exponentSign', 'exponent'],
 	number_legacy_octal: ['content'],
-	number_binary: ['radixPrefix', 'content'],
-	number_octal: ['radixPrefix', 'content'],
+	number_binary: ['content'],
+	number_octal: ['content'],
 	number_bigint_hex: ['content'],
 	number_bigint_binary: ['content'],
 	number_bigint_octal: ['content'],
 	number_bigint_decimal: ['content'],
 	binary_expression_in: ['left', 'right'],
 	binary_expression_default: ['left', 'operator', 'right'],
-	class_body_member_method: ['decorators', 'methodDefinition', 'terminator'],
-	class_body_member_method_sig: ['methodSignature', 'terminator'],
-	class_body_member_declaration: ['member', 'terminator'],
+	class_body_member_method: ['decorators', 'methodDefinition'],
+	class_body_member_method_sig: ['methodSignature'],
+	class_body_member_declaration: ['member'],
 	index_signature_colon: ['sign', 'readonly', 'name', 'indexType', 'type'],
 	index_signature_mapped_type_clause: ['sign', 'readonly', 'mappedTypeClause', 'type'],
 	import_statement_clause_from: ['importClause', 'source'],
@@ -12916,8 +12859,8 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	import_specifier_as: ['typeKeyword', 'name', 'alias'],
 	parenthesized_expression_typed: ['expression', 'type'],
 	parenthesized_expression_sequence: ['sequenceExpression'],
-	export_statement_equals_export: ['value', 'terminator'],
-	export_statement_namespace_export: ['name', 'terminator'],
+	export_statement_equals_export: ['value'],
+	export_statement_namespace_export: ['name'],
 	call_expression_call: ['function', 'typeArguments', 'arguments'],
 	call_expression_template_call: ['function', 'arguments'],
 	call_expression_member: ['function', 'typeArguments', 'arguments'],
@@ -12928,24 +12871,24 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	arrow_function_parameter: ['parameter'],
 	class_heritage_extends_clause: ['extendsClause', 'implementsClause'],
 	import_clause_default_import: ['identifier', 'importClauseGroup'],
-	export_statement_default_from: ['typeOnly', 'content', 'terminator'],
+	export_statement_default_from: ['typeOnly', 'content'],
 	export_statement_default_declaration: ['decorators', 'content'],
 	export_statement_default_from_star_from: ['source'],
 	export_statement_default_from_ns_from: ['namespaceExport', 'source'],
 	export_statement_default_from_clause_from: ['exportClause', 'source'],
 	export_statement_default_declaration_default_kw: ['content'],
-	export_statement_default_declaration_default_kw_value: ['value', 'automaticSemicolon'],
+	export_statement_default_declaration_default_kw_value: ['value'],
 	variable_declarator_plain: ['name', 'type', 'value'],
 	variable_declarator_definite: ['name', 'type'],
 	for_header_lhs: ['left', 'operator', 'right'],
 	for_header_var_kind: ['left', 'value', 'operator', 'right'],
-	for_header_let_const_kind: ['kind', 'left', 'terminator', 'operator', 'right'],
-	for_header_using_kind: ['kind', 'left', 'terminator', 'operator', 'right'],
+	for_header_let_const_kind: ['kind', 'left', 'operator', 'right'],
+	for_header_using_kind: ['kind', 'left', 'operator', 'right'],
 	for_initializer_let_const_kind: ['kind', 'declarators'],
 	for_initializer_var_kind: ['declarators'],
 	for_initializer_using_kind: ['kind', 'declarators'],
 	_formal_parameters_set_accessor_signature: ['elements'],
-	_formal_parameters_elements_set_accessor_signature: ['item', 'trailingComma'],
+	_formal_parameters_elements_set_accessor_signature: ['item'],
 	setter_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'pattern', 'type'],
 	method_definition_plain: [
 		'accessibilityModifier',
@@ -13024,3 +12967,290 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	type_identifier: ['content'],
 	interface_body: ['opening', 'members', 'closing']
 });
+const _optionGuards: { readonly [kind: string]: ((rest: object, block: object | undefined) => void) | undefined } =
+	Object.assign(Object.create(null), {
+		import_statement: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("import_statement: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`import_statement: undeclared option '${key}'`);
+		},
+		expression_statement: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("expression_statement: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`expression_statement: undeclared option '${key}'`);
+		},
+		variable_declaration: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("variable_declaration: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`variable_declaration: undeclared option '${key}'`);
+		},
+		lexical_declaration: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("lexical_declaration: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`lexical_declaration: undeclared option '${key}'`);
+		},
+		using_declaration: (rest: object, block: object | undefined) => {
+			if ('automaticSemicolon' in rest)
+				throw new TypeError(
+					"using_declaration: option 'automaticSemicolon' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'automaticSemicolon') throw new TypeError(`using_declaration: undeclared option '${key}'`);
+		},
+		statement_block: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("statement_block: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`statement_block: undeclared option '${key}'`);
+		},
+		do_statement: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("do_statement: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`do_statement: undeclared option '${key}'`);
+		},
+		break_statement: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("break_statement: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`break_statement: undeclared option '${key}'`);
+		},
+		continue_statement: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("continue_statement: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`continue_statement: undeclared option '${key}'`);
+		},
+		debugger_statement: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("debugger_statement: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`debugger_statement: undeclared option '${key}'`);
+		},
+		return_statement: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("return_statement: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`return_statement: undeclared option '${key}'`);
+		},
+		throw_statement: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("throw_statement: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`throw_statement: undeclared option '${key}'`);
+		},
+		class_declaration: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("class_declaration: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`class_declaration: undeclared option '${key}'`);
+		},
+		function_declaration: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("function_declaration: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`function_declaration: undeclared option '${key}'`);
+		},
+		generator_function_declaration: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError(
+					"generator_function_declaration: option 'terminator' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`generator_function_declaration: undeclared option '${key}'`);
+		},
+		class_static_block: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("class_static_block: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`class_static_block: undeclared option '${key}'`);
+		},
+		function_signature: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("function_signature: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`function_signature: undeclared option '${key}'`);
+		},
+		import_alias: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("import_alias: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`import_alias: undeclared option '${key}'`);
+		},
+		type_alias_declaration: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("type_alias_declaration: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`type_alias_declaration: undeclared option '${key}'`);
+		},
+		constraint: (rest: object, block: object | undefined) => {
+			if ('operator' in rest)
+				throw new TypeError("constraint: option 'operator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'operator') throw new TypeError(`constraint: undeclared option '${key}'`);
+		},
+		ambient_declaration_module: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError(
+					"ambient_declaration_module: option 'terminator' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`ambient_declaration_module: undeclared option '${key}'`);
+		},
+		number_hex: (rest: object, block: object | undefined) => {
+			if ('radixPrefix' in rest)
+				throw new TypeError("number_hex: option 'radixPrefix' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'radixPrefix') throw new TypeError(`number_hex: undeclared option '${key}'`);
+		},
+		number_float_point: (rest: object, block: object | undefined) => {
+			if ('marker' in rest)
+				throw new TypeError("number_float_point: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'marker') throw new TypeError(`number_float_point: undeclared option '${key}'`);
+		},
+		number_float_leading_point: (rest: object, block: object | undefined) => {
+			if ('marker' in rest)
+				throw new TypeError("number_float_leading_point: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'marker') throw new TypeError(`number_float_leading_point: undeclared option '${key}'`);
+		},
+		number_float_scientific: (rest: object, block: object | undefined) => {
+			if ('marker' in rest)
+				throw new TypeError("number_float_scientific: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'marker') throw new TypeError(`number_float_scientific: undeclared option '${key}'`);
+		},
+		number_binary: (rest: object, block: object | undefined) => {
+			if ('radixPrefix' in rest)
+				throw new TypeError("number_binary: option 'radixPrefix' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'radixPrefix') throw new TypeError(`number_binary: undeclared option '${key}'`);
+		},
+		number_octal: (rest: object, block: object | undefined) => {
+			if ('radixPrefix' in rest)
+				throw new TypeError("number_octal: option 'radixPrefix' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'radixPrefix') throw new TypeError(`number_octal: undeclared option '${key}'`);
+		},
+		class_body_member_method: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("class_body_member_method: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`class_body_member_method: undeclared option '${key}'`);
+		},
+		class_body_member_method_sig: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError(
+					"class_body_member_method_sig: option 'terminator' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`class_body_member_method_sig: undeclared option '${key}'`);
+		},
+		class_body_member_declaration: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError(
+					"class_body_member_declaration: option 'terminator' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`class_body_member_declaration: undeclared option '${key}'`);
+		},
+		export_statement_equals_export: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError(
+					"export_statement_equals_export: option 'terminator' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`export_statement_equals_export: undeclared option '${key}'`);
+		},
+		export_statement_namespace_export: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError(
+					"export_statement_namespace_export: option 'terminator' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator')
+						throw new TypeError(`export_statement_namespace_export: undeclared option '${key}'`);
+		},
+		export_statement_default_from: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError(
+					"export_statement_default_from: option 'terminator' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`export_statement_default_from: undeclared option '${key}'`);
+		},
+		export_statement_default_declaration_default_kw_value: (rest: object, block: object | undefined) => {
+			if ('automaticSemicolon' in rest)
+				throw new TypeError(
+					"export_statement_default_declaration_default_kw_value: option 'automaticSemicolon' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'automaticSemicolon')
+						throw new TypeError(`export_statement_default_declaration_default_kw_value: undeclared option '${key}'`);
+		},
+		for_header_let_const_kind: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError(
+					"for_header_let_const_kind: option 'terminator' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`for_header_let_const_kind: undeclared option '${key}'`);
+		},
+		for_header_using_kind: (rest: object, block: object | undefined) => {
+			if ('terminator' in rest)
+				throw new TypeError("for_header_using_kind: option 'terminator' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'terminator') throw new TypeError(`for_header_using_kind: undeclared option '${key}'`);
+		},
+		_formal_parameters_elements_set_accessor_signature: (rest: object, block: object | undefined) => {
+			if ('trailingComma' in rest)
+				throw new TypeError(
+					"_formal_parameters_elements_set_accessor_signature: option 'trailingComma' given beside the slots; put it in $options"
+				);
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'trailingComma')
+						throw new TypeError(`_formal_parameters_elements_set_accessor_signature: undeclared option '${key}'`);
+		}
+	});

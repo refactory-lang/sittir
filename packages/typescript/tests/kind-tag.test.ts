@@ -9,9 +9,9 @@ describe('a bag tags its kind with $type, so a slot named kind stays data', () =
 		const declarator = { $type: ts.kinds.VariableDeclaratorPlain, name: 'x', value: '1' } as const;
 		const built = ts.build.statementBlock({
 			statements: [
-				{ $type: ts.kinds.LexicalDeclaration, kind: ts.kinds.ConstKeyword, terminator: ts.kinds.Semi, declarators: [declarator] },
-				{ $type: ts.kinds.LexicalDeclaration, kind: ts.kinds.LetKeyword, terminator: ts.kinds.Semi, declarators: [declarator] }
-			]
+				{ $type: ts.kinds.LexicalDeclaration, kind: ts.kinds.ConstKeyword, declarators: [declarator], $options: { terminator: ts.kinds.Semi } },
+				{ $type: ts.kinds.LexicalDeclaration, kind: ts.kinds.LetKeyword, declarators: [declarator], $options: { terminator: ts.kinds.Semi } }
+			] as never
 		});
 		expect(built.$render()).toMatch(/const x = 1;\s*let x = 1;/);
 	});

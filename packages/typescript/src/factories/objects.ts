@@ -2427,7 +2427,6 @@ export function buildDebuggerStatement(
 	config: Partial<T.DebuggerStatement.Config> = {},
 	options?: T.DebuggerStatement.Options
 ): T.DebuggerStatement.Bound {
-	currentHandle()?.admit?.(TSKindId.DebuggerStatement, [config]);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.DebuggerStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const

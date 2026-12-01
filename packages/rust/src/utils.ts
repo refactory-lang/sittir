@@ -913,10 +913,10 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'raw_string_literal_start',
 		required: [['_prefix', 'prefix']],
 		texts: [['_prefix', 'RawStringLiteralStart.prefix', ['r', 'br', 'cr']]],
-		config: ['prefix', 'hashes'],
+		config: ['prefix'],
 		options: ['hashes']
 	},
-	161: { kind: 'raw_string_literal_end', config: ['hashes'], options: ['hashes'] },
+	161: { kind: 'raw_string_literal_end', options: ['hashes'] },
 	176: {
 		kind: 'source_file',
 		single: [['_shebang', 'SourceFile.shebang']],
@@ -2332,7 +2332,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'LastMatchArm.body', 'a built Expression', [258]]
 		],
 		kindIds: [['_trailing_comma', 'LastMatchArm.trailingComma', [0, 130]]],
-		config: ['attributes', 'match', 'body', 'trailingComma'],
+		config: ['attributes', 'match', 'body'],
 		lists: [['attributes', false, 'key']],
 		options: ['trailingComma']
 	},

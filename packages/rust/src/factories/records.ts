@@ -28472,10 +28472,9 @@ function withRawStringLiteralStart(node: object, setter: string, args: readonly 
 }
 
 export function buildRawStringLiteralEnd(
-	config: Partial<T.RawStringLiteralEnd.Config> = {},
+	_config: Partial<T.RawStringLiteralEnd.Config> = {},
 	options?: T.RawStringLiteralEnd.Options
 ): T.RawStringLiteralEnd.Bound {
-	currentHandle()?.admit?.(TSKindId.RawStringLiteralEnd, [config]);
 	const _hashes = options?.hashes;
 	if (_hashes !== undefined && typeof _hashes !== 'string')
 		throw new Error(`raw_string_literal_end.hashes: text must be a string: ${describeValue(_hashes)}`);
@@ -28495,10 +28494,9 @@ export function buildRawStringLiteralEnd(
 
 function buildRawStringLiteralEnd$patch(
 	source: object,
-	config: Partial<T.RawStringLiteralEnd.Config> = {},
+	_config: Partial<T.RawStringLiteralEnd.Config> = {},
 	options?: T.RawStringLiteralEnd.Options
 ): T.RawStringLiteralEnd.Bound {
-	currentHandle()?.admit?.(TSKindId.RawStringLiteralEnd, [config]);
 	const _hashes = options?.hashes;
 	if (_hashes !== undefined && typeof _hashes !== 'string')
 		throw new Error(`raw_string_literal_end.hashes: text must be a string: ${describeValue(_hashes)}`);

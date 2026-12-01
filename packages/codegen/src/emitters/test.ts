@@ -880,11 +880,15 @@ function childInput(
 		return path?.length === 1 ? `ir.${path[0]}(${item})` : `[${item}]`;
 	}
 	const populateOptional = depth === 0 && options?.populateOptional === true;
-	const parts = node.slots.flatMap((f) => {
-		if (isRequired(f) || (populateOptional && !isMultiple(f))) return fieldDummyParts(f, nodeMap, kindEntries, false, at, inner);
-		return isMultiple(f) ? [`${f.propertyName}: []`] : [];
-	});
-	return `{ ${[`$type: ${type}`, ...parts].join(', ')} }`;
+	const registered = new Set(registeredSlots(node));
+	const partsOf = (slots: readonly AssembledNonterminal[]): string[] =>
+		slots.flatMap((f) => {
+			if (isRequired(f) || (populateOptional && !isMultiple(f))) return fieldDummyParts(f, nodeMap, kindEntries, false, at, inner);
+			return isMultiple(f) ? [`${f.propertyName}: []`] : [];
+		});
+	const optionParts = partsOf(node.slots.filter((f) => registered.has(f)));
+	const block = optionParts.length === 0 ? [] : [`$options: { ${optionParts.join(', ')} }`];
+	return `{ ${[`$type: ${type}`, ...partsOf(node.slots.filter((f) => !registered.has(f))), ...block].join(', ')} }`;
 }
 
 const textSamples = new WeakMap<NodeMap, ReadonlyMap<string, string | null>>();

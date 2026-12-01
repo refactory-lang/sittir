@@ -54,7 +54,7 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			],
 			booleans: [['_async', 'ForInClause.async']],
 			kindIds: [['_trailing_comma', 'ForInClause.trailingComma', [BLANK_KIND_ID, ...ids('comma')]]],
-			config: ['async', 'left', 'rights', 'trailingComma'],
+			config: ['async', 'left', 'rights'],
 			lists: [['rights', false, 'key']],
 			options: ['trailingComma']
 		});
@@ -64,7 +64,7 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		});
 		expect(compoundStructureRow(node('integer_hex_plain') as never, nodeMap, kindEntries)).toEqual({
 			kind: 'integer_hex_plain',
-			config: ['radixPrefix', 'content'],
+			config: ['content'],
 			required: [['_content', 'content']],
 			single: [['_content', 'IntegerHexPlain.content']],
 			texts: [['_radix_prefix', 'IntegerHexPlain.radixPrefix', ['0x', '0X']]],
@@ -72,7 +72,7 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		});
 		expect(compoundStructureRow(node('integer_hex_long') as never, nodeMap, kindEntries)).toEqual({
 			kind: 'integer_hex_long',
-			config: ['radixPrefix', 'content', 'marker'],
+			config: ['content'],
 			required: [['_content', 'content']],
 			single: [['_content', 'IntegerHexLong.content']],
 			texts: [

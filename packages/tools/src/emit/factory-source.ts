@@ -687,7 +687,9 @@ export function printingFactoryMap(
 					const source =
 						isLoose(ctx) && argSource === '{}' && optionsSource === undefined ? `${spelled()}()` : `${spelled()}(${argSource})`;
 					const emptyCall = argSource === '{}' ? `${spelled()}()` : undefined;
-					return new Printed(id, source, kind, argSource, { config: configSource, emptyCall });
+					const nestedConfig =
+						optionsSource === undefined ? configSource : printValue({ ...(wrapped as object), $options: args[1] }, ctx, 0);
+					return new Printed(id, source, kind, argSource, { config: nestedConfig, emptyCall });
 				}
 			}
 		};

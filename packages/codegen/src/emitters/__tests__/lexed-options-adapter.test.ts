@@ -37,9 +37,16 @@ describe('the emitted option lookup tables', () => {
 			return from.slice(start, from.indexOf('\n\n', start));
 		};
 		const source = stripTypeScriptTypes(
-			[slice('const _optionKeys'), slice('function _defined('), slice('function _optionsOf('), slice('function _withoutKeys('), slice('function _splitOptions(')].join('\n\n')
+			[
+				'const _optionGuards = Object.create(null);',
+				'const _fromOptioned = Object.create(null);',
+				slice('function _defined('),
+				slice('function _slotsOf('),
+				slice('function _combineOptions('),
+				slice('function _readOptions(')
+			].join('\n\n')
 		);
-		const split = new Function('isNodeValue', `${source}\nreturn _splitOptions;`)(isNodeValue) as (kind: string, rest: unknown) => { slots: unknown; given: unknown };
+		const split = new Function('isNodeValue', `${source}\nreturn _readOptions;`)(isNodeValue) as (kind: string, rest: unknown) => { slots: unknown; given: unknown };
 		for (const kind of ['constructor', 'toString', 'hasOwnProperty', '__proto__']) {
 			const config = { slot: 1 };
 			expect(split(kind, config)).toEqual({ slots: config, given: undefined });

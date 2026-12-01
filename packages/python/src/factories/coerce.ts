@@ -292,63 +292,68 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _splitOptions(kind, rest, options);
+	const split = _readOptions(kind, rest, options);
 	return _buildWithOptions(kind, split.slots, split.given ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: v };
 }
 
-function _defined(options: object): Record<string, unknown> {
-	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
-}
-
-function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
-	const found = _defined(options);
-	for (const k of keys) {
-		const v = (options as Record<string, unknown>)[k];
-		if (v !== undefined) found[k] = v;
-	}
-	return found;
+function _defined(options: object): Record<string, unknown> | undefined {
+	const found = Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
+	return Object.keys(found).length === 0 ? undefined : found;
 }
 
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
-	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
-	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
-		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
-		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
-		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
-		getOwnPropertyDescriptor: (_target, key) => {
-			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
-			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
-		}
-	}) as _LooseFieldInput;
+function _slotsOf(rest: object): _LooseFieldInput {
+	const slots = Object.create(Object.getPrototypeOf(rest)) as object;
+	for (const key of Reflect.ownKeys(rest)) {
+		if (key === '$type' || key === '$options') continue;
+		Object.defineProperty(slots, key, {
+			value: (rest as Record<PropertyKey, unknown>)[key],
+			enumerable: Object.prototype.propertyIsEnumerable.call(rest, key),
+			writable: true,
+			configurable: true
+		});
+	}
+	return slots;
 }
 
-function _splitOptions(
+function _combineOptions(
+	owner: string,
+	own: object | undefined,
+	block: Record<string, unknown> | undefined
+): object | undefined {
+	if (block === undefined) return own;
+	if (own === undefined) return block;
+	for (const key of Object.keys(block)) {
+		if ((own as Record<string, unknown>)[key] !== undefined)
+			throw new TypeError(`${owner}: ${key} given twice, in the options and in $options`);
+	}
+	return Object.assign(Object.create(own) as object, block);
+}
+
+function _readOptions(
 	kind: string,
 	rest: _LooseFieldInput,
 	options?: object
 ): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const keys = _optionKeys[kind];
-	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
-	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
-	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
+	const explicit = options === undefined ? undefined : kind in _fromOptioned ? options : _defined(options);
+	if (typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
 		return { slots: rest, given: explicit };
-	const own: Record<string, unknown> = {};
-	for (const k of keys) {
-		const v = (rest as Record<string, unknown>)[k];
-		if (v !== undefined) own[k] = v;
-	}
-	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+	const block = (rest as { readonly $options?: object }).$options;
+	_optionGuards[kind]?.(rest, block);
+	if (block === undefined && !('$type' in rest)) return { slots: rest, given: explicit };
+	return {
+		slots: _slotsOf(rest),
+		given: _combineOptions(kind, explicit, block === undefined ? undefined : _defined(block))
+	};
 }
 
 function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
@@ -365,13 +370,13 @@ function _resolveByKind<K extends keyof _FromMap>(
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	const split = _splitOptions(kind, rest, options);
+	const split = _readOptions(kind, rest, options);
 	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (!(kind in _leafRegistry) || !config) return fn(split.slots);
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
-	return fn(rest);
+	return fn(split.slots);
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -1365,7 +1370,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _splitOptions(kind, v, options);
+		const split = _readOptions(kind, v, options);
 		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
 			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
 	}
@@ -9287,26 +9292,6 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
-	Object.create(null),
-	{
-		for_in_clause: ['trailingComma'],
-		string: [],
-		integer_hex_long: ['radixPrefix', 'marker'],
-		integer_hex_plain: ['radixPrefix'],
-		integer_octal_long: ['radixPrefix', 'marker'],
-		integer_octal_plain: ['radixPrefix'],
-		integer_binary_long: ['radixPrefix', 'marker'],
-		integer_binary_plain: ['radixPrefix'],
-		integer_legacy_octal_long: ['marker'],
-		integer_decimal_long: ['marker'],
-		float_point: ['marker'],
-		float_leading_point: ['marker'],
-		float_scientific: ['marker'],
-		string_start: ['quote'],
-		string_end: ['content', 'quote']
-	}
-);
 const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
 	module: ['statements'],
 	_simple_statements: ['statements'],
@@ -9406,7 +9391,7 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	generator_expression: ['body', 'clauses'],
 	parenthesized_expression: ['expression'],
 	collection_elements: ['items'],
-	for_in_clause: ['async', 'left', 'rights', 'trailingComma'],
+	for_in_clause: ['async', 'left', 'rights'],
 	if_clause: ['condition'],
 	conditional_expression: ['consequence', 'condition', 'alternative'],
 	concatenated_string: ['strings'],
@@ -9439,18 +9424,18 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	print_statement_chevron: ['chevron', 'arguments'],
 	print_statement_plain: ['arguments'],
 	comprehension_clauses: ['contents'],
-	integer_hex_long: ['radixPrefix', 'content', 'marker'],
-	integer_hex_plain: ['radixPrefix', 'content'],
-	integer_octal_long: ['radixPrefix', 'content', 'marker'],
-	integer_octal_plain: ['radixPrefix', 'content'],
-	integer_binary_long: ['radixPrefix', 'content', 'marker'],
-	integer_binary_plain: ['radixPrefix', 'content'],
-	integer_legacy_octal_long: ['content', 'marker'],
+	integer_hex_long: ['content'],
+	integer_hex_plain: ['content'],
+	integer_octal_long: ['content'],
+	integer_octal_plain: ['content'],
+	integer_binary_long: ['content'],
+	integer_binary_plain: ['content'],
+	integer_legacy_octal_long: ['content'],
 	integer_legacy_octal_plain: ['content'],
-	integer_decimal_long: ['content', 'marker'],
-	float_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
-	float_leading_point: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'imaginary'],
-	float_scientific: ['integer', 'marker', 'exponentSign', 'exponent', 'imaginary'],
+	integer_decimal_long: ['content'],
+	float_point: ['integer', 'fraction', 'exponentSign', 'exponent', 'imaginary'],
+	float_leading_point: ['integer', 'fraction', 'exponentSign', 'exponent', 'imaginary'],
+	float_scientific: ['integer', 'exponentSign', 'exponent', 'imaginary'],
 	escape_sequence_unicode_fixed: ['content'],
 	escape_sequence_unicode_wide: ['content'],
 	escape_sequence_hex: ['content'],
@@ -9487,3 +9472,114 @@ const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Ob
 	format_expression: ['expression', 'debug', 'typeConversion', 'formatSpecifier'],
 	method_declaration: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
 });
+const _optionGuards: { readonly [kind: string]: ((rest: object, block: object | undefined) => void) | undefined } =
+	Object.assign(Object.create(null), {
+		for_in_clause: (rest: object, block: object | undefined) => {
+			if ('trailingComma' in rest)
+				throw new TypeError("for_in_clause: option 'trailingComma' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'trailingComma') throw new TypeError(`for_in_clause: undeclared option '${key}'`);
+		},
+		integer_hex_long: (rest: object, block: object | undefined) => {
+			if ('radixPrefix' in rest)
+				throw new TypeError("integer_hex_long: option 'radixPrefix' given beside the slots; put it in $options");
+			if ('marker' in rest)
+				throw new TypeError("integer_hex_long: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'radixPrefix' && key !== 'marker')
+						throw new TypeError(`integer_hex_long: undeclared option '${key}'`);
+		},
+		integer_hex_plain: (rest: object, block: object | undefined) => {
+			if ('radixPrefix' in rest)
+				throw new TypeError("integer_hex_plain: option 'radixPrefix' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'radixPrefix') throw new TypeError(`integer_hex_plain: undeclared option '${key}'`);
+		},
+		integer_octal_long: (rest: object, block: object | undefined) => {
+			if ('radixPrefix' in rest)
+				throw new TypeError("integer_octal_long: option 'radixPrefix' given beside the slots; put it in $options");
+			if ('marker' in rest)
+				throw new TypeError("integer_octal_long: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'radixPrefix' && key !== 'marker')
+						throw new TypeError(`integer_octal_long: undeclared option '${key}'`);
+		},
+		integer_octal_plain: (rest: object, block: object | undefined) => {
+			if ('radixPrefix' in rest)
+				throw new TypeError("integer_octal_plain: option 'radixPrefix' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'radixPrefix') throw new TypeError(`integer_octal_plain: undeclared option '${key}'`);
+		},
+		integer_binary_long: (rest: object, block: object | undefined) => {
+			if ('radixPrefix' in rest)
+				throw new TypeError("integer_binary_long: option 'radixPrefix' given beside the slots; put it in $options");
+			if ('marker' in rest)
+				throw new TypeError("integer_binary_long: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'radixPrefix' && key !== 'marker')
+						throw new TypeError(`integer_binary_long: undeclared option '${key}'`);
+		},
+		integer_binary_plain: (rest: object, block: object | undefined) => {
+			if ('radixPrefix' in rest)
+				throw new TypeError("integer_binary_plain: option 'radixPrefix' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'radixPrefix') throw new TypeError(`integer_binary_plain: undeclared option '${key}'`);
+		},
+		integer_legacy_octal_long: (rest: object, block: object | undefined) => {
+			if ('marker' in rest)
+				throw new TypeError("integer_legacy_octal_long: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'marker') throw new TypeError(`integer_legacy_octal_long: undeclared option '${key}'`);
+		},
+		integer_decimal_long: (rest: object, block: object | undefined) => {
+			if ('marker' in rest)
+				throw new TypeError("integer_decimal_long: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'marker') throw new TypeError(`integer_decimal_long: undeclared option '${key}'`);
+		},
+		float_point: (rest: object, block: object | undefined) => {
+			if ('marker' in rest)
+				throw new TypeError("float_point: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'marker') throw new TypeError(`float_point: undeclared option '${key}'`);
+		},
+		float_leading_point: (rest: object, block: object | undefined) => {
+			if ('marker' in rest)
+				throw new TypeError("float_leading_point: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'marker') throw new TypeError(`float_leading_point: undeclared option '${key}'`);
+		},
+		float_scientific: (rest: object, block: object | undefined) => {
+			if ('marker' in rest)
+				throw new TypeError("float_scientific: option 'marker' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'marker') throw new TypeError(`float_scientific: undeclared option '${key}'`);
+		},
+		string_start: (rest: object, block: object | undefined) => {
+			if ('quote' in rest)
+				throw new TypeError("string_start: option 'quote' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'quote') throw new TypeError(`string_start: undeclared option '${key}'`);
+		},
+		string_end: (rest: object, block: object | undefined) => {
+			if ('content' in rest)
+				throw new TypeError("string_end: option 'content' given beside the slots; put it in $options");
+			if ('quote' in rest) throw new TypeError("string_end: option 'quote' given beside the slots; put it in $options");
+			if (block !== undefined)
+				for (const key of Object.keys(block))
+					if (key !== 'content' && key !== 'quote') throw new TypeError(`string_end: undeclared option '${key}'`);
+		}
+	});

@@ -764,7 +764,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.finallyClause({
 				$type: TSKindId.StatementBlock,
 				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
+				$options: { terminator: TSKindId.AutomaticSemicolon }
 			} as never);
 			expect(node.$type).toBe(TSKindId.FinallyClause);
 			expectBuiltNode(node);
@@ -773,7 +773,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.finallyClause({
 				$type: TSKindId.StatementBlock,
 				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
+				$options: { terminator: TSKindId.AutomaticSemicolon }
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -1637,7 +1637,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.classStaticBlock({
 				$type: TSKindId.StatementBlock,
 				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
+				$options: { terminator: TSKindId.AutomaticSemicolon }
 			} as never);
 			expect(node.$type).toBe(TSKindId.ClassStaticBlock);
 			expectBuiltNode(node);
@@ -1646,7 +1646,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.classStaticBlock({
 				$type: TSKindId.StatementBlock,
 				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
+				$options: { terminator: TSKindId.AutomaticSemicolon }
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -3484,7 +3484,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.ambientDeclarationGlobal({
 				$type: TSKindId.StatementBlock,
 				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
+				$options: { terminator: TSKindId.AutomaticSemicolon }
 			} as never);
 			expect(node.$type).toBe(TSKindId.AmbientDeclarationGlobal);
 			expectBuiltNode(node);
@@ -3493,7 +3493,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.ambientDeclarationGlobal({
 				$type: TSKindId.StatementBlock,
 				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
+				$options: { terminator: TSKindId.AutomaticSemicolon }
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -4329,7 +4329,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					content: {
 						$type: TSKindId.ExportStatementDefaultDeclarationDefaultKwValue,
 						value: TSKindId.Undefined as never,
-						automaticSemicolon: TSKindId.AutomaticSemicolon
+						$options: { automaticSemicolon: TSKindId.AutomaticSemicolon }
 					} as never
 				} as never
 			});
@@ -4343,7 +4343,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					content: {
 						$type: TSKindId.ExportStatementDefaultDeclarationDefaultKwValue,
 						value: TSKindId.Undefined as never,
-						automaticSemicolon: TSKindId.AutomaticSemicolon
+						$options: { automaticSemicolon: TSKindId.AutomaticSemicolon }
 					} as never
 				} as never
 			});
@@ -4527,7 +4527,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: {
 					$type: TSKindId.ExportStatementDefaultDeclarationDefaultKwValue,
 					value: TSKindId.Undefined as never,
-					automaticSemicolon: TSKindId.AutomaticSemicolon
+					$options: { automaticSemicolon: TSKindId.AutomaticSemicolon }
 				} as never
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
@@ -5559,7 +5559,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.formalParametersSetAccessorSignature({
 				$type: TSKindId.FormalParametersElementsSetAccessorSignature,
 				item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never,
-				trailingComma: TSKindId.Comma
+				$options: { trailingComma: TSKindId.Comma }
 			} as never);
 			expect(node.$type).toBe(TSKindId.FormalParametersSetAccessorSignature);
 			expectBuiltNode(node);
@@ -5568,7 +5568,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.formalParametersSetAccessorSignature({
 				$type: TSKindId.FormalParametersElementsSetAccessorSignature,
 				item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never,
-				trailingComma: TSKindId.Comma
+				$options: { trailingComma: TSKindId.Comma }
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

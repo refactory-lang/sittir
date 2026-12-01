@@ -19949,8 +19949,10 @@ export namespace ImportStatement {
 		>;
 		readonly $snapshot: () => Snapshot<T.ImportStatement['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ImportStatement>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ImportStatement>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ImportStatement>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ImportStatement>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.ImportStatement>, 'terminator'>,
 		options?: T.ImportStatement.Options
@@ -20074,8 +20076,10 @@ export namespace ExpressionStatement {
 		>;
 		readonly $snapshot: () => Snapshot<T.ExpressionStatement['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ExpressionStatement>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ExpressionStatement>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ExpressionStatement>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ExpressionStatement>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [value: Admit<T.Expression | T.SequenceExpression>, options?: T.ExpressionStatement.Options];
 	export type LooseArgs = [value: T.ExpressionStatement.Loose, options?: T.ExpressionStatement.Options];
 	export type Kind = TSKindId.ExpressionStatement;
@@ -20100,8 +20104,10 @@ export namespace VariableDeclaration {
 		>;
 		readonly $snapshot: () => Snapshot<T.VariableDeclaration['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.VariableDeclaration>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.VariableDeclaration>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.VariableDeclaration>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.VariableDeclaration>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs =
 		| [...children: NonEmptyArray<Admit<T.VariableDeclarator>>]
 		| [options: ListOptions<T.VariableDeclaration.Options>, ...children: NonEmptyArray<Admit<T.VariableDeclarator>>];
@@ -20159,8 +20165,10 @@ export namespace LexicalDeclaration {
 		>;
 		readonly $snapshot: () => Snapshot<T.LexicalDeclaration['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.LexicalDeclaration>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.LexicalDeclaration>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.LexicalDeclaration>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.LexicalDeclaration>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.LexicalDeclaration>, 'terminator'>,
 		options?: T.LexicalDeclaration.Options
@@ -20245,16 +20253,18 @@ export namespace UsingDeclaration {
 		>;
 		readonly $snapshot: () => Snapshot<T.UsingDeclaration['$type']>;
 	}
-	export type Loose =
+	export type Loose = (
 		| (OmitEach<OmitEach<LooseFor<TSKindId.UsingDeclaration>, 'automaticSemicolon'>, 'kind'> & {
 				readonly kind?: never;
 		  })
-		| OmitEach<LooseFor<TSKindId.UsingDeclaration>, 'automaticSemicolon'>;
-	export type LooseConfig =
+		| OmitEach<LooseFor<TSKindId.UsingDeclaration>, 'automaticSemicolon'>
+	) & { readonly $options?: Options };
+	export type LooseConfig = (
 		| (OmitEach<OmitEach<LooseConfigFor<TSKindId.UsingDeclaration>, 'automaticSemicolon'>, 'kind'> & {
 				readonly kind?: never;
 		  })
-		| OmitEach<LooseConfigFor<TSKindId.UsingDeclaration>, 'automaticSemicolon'>;
+		| OmitEach<LooseConfigFor<TSKindId.UsingDeclaration>, 'automaticSemicolon'>
+	) & { readonly $options?: Options };
 	export type BuildArgs = [
 		config:
 			| (OmitEach<OmitRegistered<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>, 'kind'> & {
@@ -20292,8 +20302,10 @@ export namespace StatementBlock {
 		>;
 		readonly $snapshot: () => Snapshot<T.StatementBlock['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.StatementBlock>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.StatementBlock>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.StatementBlock>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.StatementBlock>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs =
 		| [...children: Admit<T.Statement[]>]
 		| [options: ListOptions<T.StatementBlock.Options>, ...children: Admit<T.Statement[]>];
@@ -20481,8 +20493,10 @@ export namespace DoStatement {
 		>;
 		readonly $snapshot: () => Snapshot<T.DoStatement['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.DoStatement>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.DoStatement>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.DoStatement>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.DoStatement>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.DoStatement>, 'terminator'>,
 		options?: T.DoStatement.Options
@@ -20557,8 +20571,10 @@ export namespace BreakStatement {
 		>;
 		readonly $snapshot: () => Snapshot<T.BreakStatement['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.BreakStatement>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.BreakStatement>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.BreakStatement>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.BreakStatement>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs =
 		| [value?: Admit<T.StatementIdentifier | T.StatementIdentifier.Types>, options?: T.BreakStatement.Options]
 		| [value: Admit<T.Identifier>]
@@ -20585,8 +20601,10 @@ export namespace ContinueStatement {
 		>;
 		readonly $snapshot: () => Snapshot<T.ContinueStatement['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ContinueStatement>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ContinueStatement>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ContinueStatement>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ContinueStatement>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs =
 		| [value?: Admit<T.StatementIdentifier | T.StatementIdentifier.Types>, options?: T.ContinueStatement.Options]
 		| [value: Admit<T.Identifier>]
@@ -20613,8 +20631,10 @@ export namespace DebuggerStatement {
 		>;
 		readonly $snapshot: () => Snapshot<T.DebuggerStatement['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.DebuggerStatement>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.DebuggerStatement>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.DebuggerStatement>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.DebuggerStatement>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config?: Partial<OmitRegistered<ConfigOf<T.DebuggerStatement>, 'terminator'>>,
 		options?: T.DebuggerStatement.Options
@@ -20641,8 +20661,10 @@ export namespace ReturnStatement {
 		>;
 		readonly $snapshot: () => Snapshot<T.ReturnStatement['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ReturnStatement>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ReturnStatement>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ReturnStatement>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ReturnStatement>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [value?: Admit<T.Expression | T.SequenceExpression>, options?: T.ReturnStatement.Options];
 	export type LooseArgs = [value?: T.ReturnStatement.Loose, options?: T.ReturnStatement.Options];
 	export type Kind = TSKindId.ReturnStatement;
@@ -20666,8 +20688,10 @@ export namespace ThrowStatement {
 		>;
 		readonly $snapshot: () => Snapshot<T.ThrowStatement['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ThrowStatement>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ThrowStatement>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ThrowStatement>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ThrowStatement>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [value: Admit<T.Expression | T.SequenceExpression>, options?: T.ThrowStatement.Options];
 	export type LooseArgs = [value: T.ThrowStatement.Loose, options?: T.ThrowStatement.Options];
 	export type Kind = TSKindId.ThrowStatement;
@@ -21169,8 +21193,10 @@ export namespace ClassDeclaration {
 		>;
 		readonly $snapshot: () => Snapshot<T.ClassDeclaration['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ClassDeclaration>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassDeclaration>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ClassDeclaration>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassDeclaration>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.ClassDeclaration>, 'terminator'>,
 		options?: T.ClassDeclaration.Options
@@ -21247,8 +21273,10 @@ export namespace FunctionDeclaration {
 		>;
 		readonly $snapshot: () => Snapshot<T.FunctionDeclaration['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.FunctionDeclaration>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.FunctionDeclaration>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.FunctionDeclaration>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.FunctionDeclaration>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.FunctionDeclaration>, 'terminator'>,
 		options?: T.FunctionDeclaration.Options
@@ -21300,8 +21328,12 @@ export namespace GeneratorFunctionDeclaration {
 		>;
 		readonly $snapshot: () => Snapshot<T.GeneratorFunctionDeclaration['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.GeneratorFunctionDeclaration>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.GeneratorFunctionDeclaration>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.GeneratorFunctionDeclaration>, 'terminator'> & {
+		readonly $options?: Options;
+	};
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.GeneratorFunctionDeclaration>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.GeneratorFunctionDeclaration>, 'terminator'>,
 		options?: T.GeneratorFunctionDeclaration.Options
@@ -22016,8 +22048,10 @@ export namespace ClassStaticBlock {
 		>;
 		readonly $snapshot: () => Snapshot<T.ClassStaticBlock['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ClassStaticBlock>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassStaticBlock>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ClassStaticBlock>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassStaticBlock>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [value?: Admit<T.StatementBlock>, options?: T.ClassStaticBlock.Options];
 	export type LooseArgs = [value?: T.ClassStaticBlock.Loose, options?: T.ClassStaticBlock.Options];
 	export type Kind = TSKindId.ClassStaticBlock;
@@ -22180,8 +22214,10 @@ export namespace FunctionSignature {
 		>;
 		readonly $snapshot: () => Snapshot<T.FunctionSignature['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.FunctionSignature>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.FunctionSignature>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.FunctionSignature>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.FunctionSignature>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.FunctionSignature>, 'terminator'>,
 		options?: T.FunctionSignature.Options
@@ -22550,8 +22586,10 @@ export namespace ImportAlias {
 		>;
 		readonly $snapshot: () => Snapshot<T.ImportAlias['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ImportAlias>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ImportAlias>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ImportAlias>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ImportAlias>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.ImportAlias>, 'terminator'>,
 		options?: T.ImportAlias.Options
@@ -22755,8 +22793,10 @@ export namespace TypeAliasDeclaration {
 		>;
 		readonly $snapshot: () => Snapshot<T.TypeAliasDeclaration['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.TypeAliasDeclaration>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.TypeAliasDeclaration>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.TypeAliasDeclaration>, 'terminator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.TypeAliasDeclaration>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.TypeAliasDeclaration>, 'terminator'>,
 		options?: T.TypeAliasDeclaration.Options
@@ -23857,8 +23897,8 @@ export namespace Constraint {
 		>;
 		readonly $snapshot: () => Snapshot<T.Constraint['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.Constraint>, 'operator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.Constraint>, 'operator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.Constraint>, 'operator'> & { readonly $options?: Options };
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.Constraint>, 'operator'> & { readonly $options?: Options };
 	export type BuildArgs = [value: Admit<T.Type | T.TypeIdentifier.Types>, options?: T.Constraint.Options];
 	export type LooseArgs = [value: T.Constraint.Loose, options?: T.Constraint.Options];
 	export type Kind = TSKindId.Constraint;
@@ -24596,8 +24636,12 @@ export namespace AmbientDeclarationModule {
 		>;
 		readonly $snapshot: () => Snapshot<T.AmbientDeclarationModule['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.AmbientDeclarationModule>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.AmbientDeclarationModule>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.AmbientDeclarationModule>, 'terminator'> & {
+		readonly $options?: Options;
+	};
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.AmbientDeclarationModule>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.AmbientDeclarationModule>, 'terminator'>,
 		options?: T.AmbientDeclarationModule.Options
@@ -24827,14 +24871,16 @@ export namespace NumberHex {
 		readonly $snapshot: () => Snapshot<T.NumberHex['$type']>;
 	}
 	export type Loose =
-		| OmitEach<LooseFor<TSKindId.NumberHex>, 'radixPrefix'>
-		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.NumberHex>, 'radixPrefix'>, { content: number | bigint }>
+		| ((
+				| OmitEach<LooseFor<TSKindId.NumberHex>, 'radixPrefix'>
+				| WidenSlots<OmitEach<LooseConfigFor<TSKindId.NumberHex>, 'radixPrefix'>, { content: number | bigint }>
+		  ) & { readonly $options?: Options })
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberHex>, 'radixPrefix'>,
 		{ content: number | bigint }
-	>;
+	> & { readonly $options?: Options };
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.NumberHex.Options];
 	export type LooseArgs = [value: T.NumberHex.Loose, options?: T.NumberHex.Options];
 	export type Kind = TSKindId.NumberHex;
@@ -24864,17 +24910,19 @@ export namespace NumberFloatPoint {
 	}
 	export type Parsed = ParsedSurface & BranchShapesOf<ParsedSurface, T.NumberFloatPoint, ParsedByKindId>;
 	export type Loose =
-		| OmitEach<LooseFor<TSKindId.NumberFloatPoint>, 'marker'>
-		| WidenSlots<
-				OmitEach<LooseConfigFor<TSKindId.NumberFloatPoint>, 'marker'>,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
-		  >
+		| ((
+				| OmitEach<LooseFor<TSKindId.NumberFloatPoint>, 'marker'>
+				| WidenSlots<
+						OmitEach<LooseConfigFor<TSKindId.NumberFloatPoint>, 'marker'>,
+						{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				  >
+		  ) & { readonly $options?: Options })
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberFloatPoint>, 'marker'>,
 		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
-	>;
+	> & { readonly $options?: Options };
 	export type BuildArgs = CoOptionalRows<
 		[
 			config: WidenSlots<
@@ -24921,17 +24969,19 @@ export namespace NumberFloatLeadingPoint {
 	}
 	export type Parsed = ParsedSurface & BranchShapesOf<ParsedSurface, T.NumberFloatLeadingPoint, ParsedByKindId>;
 	export type Loose =
-		| OmitEach<LooseFor<TSKindId.NumberFloatLeadingPoint>, 'marker'>
-		| WidenSlots<
-				OmitEach<LooseConfigFor<TSKindId.NumberFloatLeadingPoint>, 'marker'>,
-				{ fraction: number | bigint; exponent: number | bigint }
-		  >
+		| ((
+				| OmitEach<LooseFor<TSKindId.NumberFloatLeadingPoint>, 'marker'>
+				| WidenSlots<
+						OmitEach<LooseConfigFor<TSKindId.NumberFloatLeadingPoint>, 'marker'>,
+						{ fraction: number | bigint; exponent: number | bigint }
+				  >
+		  ) & { readonly $options?: Options })
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberFloatLeadingPoint>, 'marker'>,
 		{ fraction: number | bigint; exponent: number | bigint }
-	>;
+	> & { readonly $options?: Options };
 	export type BuildArgs = CoOptionalRows<
 		[
 			config: WidenSlots<
@@ -24976,17 +25026,19 @@ export namespace NumberFloatScientific {
 		readonly $snapshot: () => Snapshot<T.NumberFloatScientific['$type']>;
 	}
 	export type Loose =
-		| OmitEach<LooseFor<TSKindId.NumberFloatScientific>, 'marker'>
-		| WidenSlots<
-				OmitEach<LooseConfigFor<TSKindId.NumberFloatScientific>, 'marker'>,
-				{ integer: number | bigint; exponent: number | bigint }
-		  >
+		| ((
+				| OmitEach<LooseFor<TSKindId.NumberFloatScientific>, 'marker'>
+				| WidenSlots<
+						OmitEach<LooseConfigFor<TSKindId.NumberFloatScientific>, 'marker'>,
+						{ integer: number | bigint; exponent: number | bigint }
+				  >
+		  ) & { readonly $options?: Options })
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberFloatScientific>, 'marker'>,
 		{ integer: number | bigint; exponent: number | bigint }
-	>;
+	> & { readonly $options?: Options };
 	export type BuildArgs = [
 		config: WidenSlots<
 			OmitRegistered<ConfigOf<T.NumberFloatScientific>, 'marker'>,
@@ -25048,14 +25100,16 @@ export namespace NumberBinary {
 		readonly $snapshot: () => Snapshot<T.NumberBinary['$type']>;
 	}
 	export type Loose =
-		| OmitEach<LooseFor<TSKindId.NumberBinary>, 'radixPrefix'>
-		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.NumberBinary>, 'radixPrefix'>, { content: number | bigint }>
+		| ((
+				| OmitEach<LooseFor<TSKindId.NumberBinary>, 'radixPrefix'>
+				| WidenSlots<OmitEach<LooseConfigFor<TSKindId.NumberBinary>, 'radixPrefix'>, { content: number | bigint }>
+		  ) & { readonly $options?: Options })
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberBinary>, 'radixPrefix'>,
 		{ content: number | bigint }
-	>;
+	> & { readonly $options?: Options };
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.NumberBinary.Options];
 	export type LooseArgs = [value: T.NumberBinary.Loose, options?: T.NumberBinary.Options];
 	export type Kind = TSKindId.NumberBinary;
@@ -25083,14 +25137,16 @@ export namespace NumberOctal {
 		readonly $snapshot: () => Snapshot<T.NumberOctal['$type']>;
 	}
 	export type Loose =
-		| OmitEach<LooseFor<TSKindId.NumberOctal>, 'radixPrefix'>
-		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.NumberOctal>, 'radixPrefix'>, { content: number | bigint }>
+		| ((
+				| OmitEach<LooseFor<TSKindId.NumberOctal>, 'radixPrefix'>
+				| WidenSlots<OmitEach<LooseConfigFor<TSKindId.NumberOctal>, 'radixPrefix'>, { content: number | bigint }>
+		  ) & { readonly $options?: Options })
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberOctal>, 'radixPrefix'>,
 		{ content: number | bigint }
-	>;
+	> & { readonly $options?: Options };
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.NumberOctal.Options];
 	export type LooseArgs = [value: T.NumberOctal.Loose, options?: T.NumberOctal.Options];
 	export type Kind = TSKindId.NumberOctal;
@@ -25279,8 +25335,12 @@ export namespace ClassBodyMemberMethod {
 		>;
 		readonly $snapshot: () => Snapshot<T.ClassBodyMemberMethod['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ClassBodyMemberMethod>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassBodyMemberMethod>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ClassBodyMemberMethod>, 'terminator'> & {
+		readonly $options?: Options;
+	};
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassBodyMemberMethod>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.ClassBodyMemberMethod>, 'terminator'>,
 		options?: T.ClassBodyMemberMethod.Options
@@ -25308,8 +25368,12 @@ export namespace ClassBodyMemberMethodSig {
 		>;
 		readonly $snapshot: () => Snapshot<T.ClassBodyMemberMethodSig['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ClassBodyMemberMethodSig>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassBodyMemberMethodSig>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ClassBodyMemberMethodSig>, 'terminator'> & {
+		readonly $options?: Options;
+	};
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassBodyMemberMethodSig>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [value: Admit<T.MethodSignature>, options?: T.ClassBodyMemberMethodSig.Options];
 	export type LooseArgs = [value: T.ClassBodyMemberMethodSig.Loose, options?: T.ClassBodyMemberMethodSig.Options];
 	export type Kind = TSKindId.ClassBodyMemberMethodSig;
@@ -25334,8 +25398,12 @@ export namespace ClassBodyMemberDeclaration {
 		>;
 		readonly $snapshot: () => Snapshot<T.ClassBodyMemberDeclaration['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ClassBodyMemberDeclaration>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassBodyMemberDeclaration>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ClassBodyMemberDeclaration>, 'terminator'> & {
+		readonly $options?: Options;
+	};
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ClassBodyMemberDeclaration>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		value: Admit<T.AbstractMethodSignature | T.IndexSignature | T.MethodSignature | T.PublicFieldDefinition>,
 		options?: T.ClassBodyMemberDeclaration.Options
@@ -25562,8 +25630,12 @@ export namespace ExportStatementEqualsExport {
 		>;
 		readonly $snapshot: () => Snapshot<T.ExportStatementEqualsExport['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ExportStatementEqualsExport>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ExportStatementEqualsExport>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ExportStatementEqualsExport>, 'terminator'> & {
+		readonly $options?: Options;
+	};
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ExportStatementEqualsExport>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [value: Admit<T.Expression>, options?: T.ExportStatementEqualsExport.Options];
 	export type LooseArgs = [value: T.ExportStatementEqualsExport.Loose, options?: T.ExportStatementEqualsExport.Options];
 	export type Kind = TSKindId.ExportStatementEqualsExport;
@@ -25588,8 +25660,12 @@ export namespace ExportStatementNamespaceExport {
 		>;
 		readonly $snapshot: () => Snapshot<T.ExportStatementNamespaceExport['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ExportStatementNamespaceExport>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ExportStatementNamespaceExport>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ExportStatementNamespaceExport>, 'terminator'> & {
+		readonly $options?: Options;
+	};
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ExportStatementNamespaceExport>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [value: Admit<T.Identifier>, options?: T.ExportStatementNamespaceExport.Options];
 	export type LooseArgs = [
 		value: T.ExportStatementNamespaceExport.Loose,
@@ -25907,8 +25983,12 @@ export namespace ExportStatementDefaultFrom {
 		>;
 		readonly $snapshot: () => Snapshot<T.ExportStatementDefaultFrom['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ExportStatementDefaultFrom>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ExportStatementDefaultFrom>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ExportStatementDefaultFrom>, 'terminator'> & {
+		readonly $options?: Options;
+	};
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ExportStatementDefaultFrom>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.ExportStatementDefaultFrom>, 'terminator'>,
 		options?: T.ExportStatementDefaultFrom.Options
@@ -26081,11 +26161,11 @@ export namespace ExportStatementDefaultDeclarationDefaultKwValue {
 	export type Loose = OmitEach<
 		LooseFor<TSKindId.ExportStatementDefaultDeclarationDefaultKwValue>,
 		'automaticSemicolon'
-	>;
+	> & { readonly $options?: Options };
 	export type LooseConfig = OmitEach<
 		LooseConfigFor<TSKindId.ExportStatementDefaultDeclarationDefaultKwValue>,
 		'automaticSemicolon'
-	>;
+	> & { readonly $options?: Options };
 	export type BuildArgs = [
 		value: Admit<T.Expression>,
 		options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
@@ -26214,8 +26294,12 @@ export namespace ForHeaderLetConstKind {
 		>;
 		readonly $snapshot: () => Snapshot<T.ForHeaderLetConstKind['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ForHeaderLetConstKind>, 'terminator'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ForHeaderLetConstKind>, 'terminator'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ForHeaderLetConstKind>, 'terminator'> & {
+		readonly $options?: Options;
+	};
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ForHeaderLetConstKind>, 'terminator'> & {
+		readonly $options?: Options;
+	};
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.ForHeaderLetConstKind>, 'terminator'>,
 		options?: T.ForHeaderLetConstKind.Options
@@ -26292,14 +26376,16 @@ export namespace ForHeaderUsingKind {
 		>;
 		readonly $snapshot: () => Snapshot<T.ForHeaderUsingKind['$type']>;
 	}
-	export type Loose =
+	export type Loose = (
 		| (OmitEach<OmitEach<LooseFor<TSKindId.ForHeaderUsingKind>, 'terminator'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<LooseFor<TSKindId.ForHeaderUsingKind>, 'terminator'>;
-	export type LooseConfig =
+		| OmitEach<LooseFor<TSKindId.ForHeaderUsingKind>, 'terminator'>
+	) & { readonly $options?: Options };
+	export type LooseConfig = (
 		| (OmitEach<OmitEach<LooseConfigFor<TSKindId.ForHeaderUsingKind>, 'terminator'>, 'kind'> & {
 				readonly kind?: never;
 		  })
-		| OmitEach<LooseConfigFor<TSKindId.ForHeaderUsingKind>, 'terminator'>;
+		| OmitEach<LooseConfigFor<TSKindId.ForHeaderUsingKind>, 'terminator'>
+	) & { readonly $options?: Options };
 	export type BuildArgs = [
 		config:
 			| (OmitEach<OmitRegistered<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>, 'kind'> & { readonly kind?: never })
@@ -26473,11 +26559,13 @@ export namespace FormalParametersElementsSetAccessorSignature {
 		>;
 		readonly $snapshot: () => Snapshot<T.FormalParametersElementsSetAccessorSignature['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.FormalParametersElementsSetAccessorSignature>, 'trailingComma'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.FormalParametersElementsSetAccessorSignature>, 'trailingComma'> & {
+		readonly $options?: Options;
+	};
 	export type LooseConfig = OmitEach<
 		LooseConfigFor<TSKindId.FormalParametersElementsSetAccessorSignature>,
 		'trailingComma'
-	>;
+	> & { readonly $options?: Options };
 	export type BuildArgs =
 		| [value: Admit<T.SetterParameter>, options?: T.FormalParametersElementsSetAccessorSignature.Options]
 		| [config: T.SetterParameter.Config]
