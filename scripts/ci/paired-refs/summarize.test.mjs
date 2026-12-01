@@ -14,7 +14,7 @@ const GRAMMARS = ['python', 'rust', 'typescript', 'regex', 'scm'];
 const TREES = ['base', 'master', 'feature', 'prefold'];
 const VERSIONS = TREES.flatMap((tree) => [tree, `${tree}-arena`]);
 const CHANGED = new Set(['python 0 body', 'python 1 body', 'rust 2 items']);
-const SAMPLE = { pipelineMs: 2, parseMs: 1, renderMs: 1, editMs: 0.5, releaseMs: 0.1, wholeReadMs: 1.5, textReadMs: 0.4, textRereadMs: 0.2, nonAsciiTextReadMs: 0.3, nonAsciiTextRereadMs: 0.1, builtTextReadMs: 0.3, builtTextRereadMs: 0.2, builtNonAsciiTextReadMs: 0.2, builtNonAsciiTextRereadMs: 0.1 };
+const SAMPLE = { pipelineMs: 2, parseMs: 1, renderMs: 1, editMs: 0.5, releaseMs: 0.1, queryMs: 0.6, wholeReadMs: 1.5, textReadMs: 0.4, textRereadMs: 0.2, nonAsciiTextReadMs: 0.3, nonAsciiTextRereadMs: 0.1, builtTextReadMs: 0.3, builtTextRereadMs: 0.2, builtNonAsciiTextReadMs: 0.2, builtNonAsciiTextRereadMs: 0.1 };
 const SECTION = { files: 1, sha256: 'a'.repeat(64) };
 const NAMINGS = [
 	[false, false, false, 'distinct name'],
