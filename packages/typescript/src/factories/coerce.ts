@@ -2688,7 +2688,8 @@ export function coerceToExpressionStatement(
 	options?: T.ExpressionStatement.Options
 ): ReturnType<typeof F.buildExpressionStatement> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('expression_statement', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'expression', TSKindId.ExpressionStatement))
+		options = _combineOptions('expression_statement', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement) && options !== undefined)
 		throw new TypeError('ExpressionStatement: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement))
@@ -2724,22 +2725,24 @@ export const coerceToVariableDeclaration: Seat<
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['terminator'].includes(k));
+	const _tail = (_optsFirst ? input.slice(1) : input) as readonly unknown[];
 	const _keyed =
-		!_optsFirst &&
-		input.length === 1 &&
-		typeof input[0] === 'object' &&
-		input[0] !== null &&
-		!Array.isArray(input[0]) &&
-		!isNodeValue(input[0]) &&
-		'declarators' in (input[0] as object)
-			? _readOptions('variable_declaration', input[0] as _LooseFieldInput)
+		_tail.length === 1 &&
+		typeof _tail[0] === 'object' &&
+		_tail[0] !== null &&
+		!Array.isArray(_tail[0]) &&
+		!isNodeValue(_tail[0]) &&
+		'declarators' in (_tail[0] as object)
+			? _readOptions('variable_declaration', _tail[0] as _LooseFieldInput)
 			: undefined;
-	const options = (_optsFirst ? (input[0] as unknown) : (_keyed?.given ?? {})) as T.VariableDeclaration.Options;
-	const _rest = (_optsFirst
-		? input.slice(1)
-		: _keyed === undefined
-			? input
-			: [_keyed.slots]) as unknown as readonly unknown[];
+	const options = (
+		_optsFirst
+			? _keyed === undefined
+				? input[0]
+				: _combineOptions('variable_declaration', input[0] as object, _keyed.given)
+			: (_keyed?.given ?? {})
+	) as T.VariableDeclaration.Options;
+	const _rest = (_keyed === undefined ? _tail : [_keyed.slots]) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.VariableDeclaration))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildVariableDeclaration>;
 	const _elems: readonly unknown[] = (() => {
@@ -2850,22 +2853,24 @@ export const coerceToStatementBlock: EmptyForm<
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['terminator'].includes(k));
+	const _tail = (_optsFirst ? input.slice(1) : input) as readonly unknown[];
 	const _keyed =
-		!_optsFirst &&
-		input.length === 1 &&
-		typeof input[0] === 'object' &&
-		input[0] !== null &&
-		!Array.isArray(input[0]) &&
-		!isNodeValue(input[0]) &&
-		'statements' in (input[0] as object)
-			? _readOptions('statement_block', input[0] as _LooseFieldInput)
+		_tail.length === 1 &&
+		typeof _tail[0] === 'object' &&
+		_tail[0] !== null &&
+		!Array.isArray(_tail[0]) &&
+		!isNodeValue(_tail[0]) &&
+		'statements' in (_tail[0] as object)
+			? _readOptions('statement_block', _tail[0] as _LooseFieldInput)
 			: undefined;
-	const options = (_optsFirst ? (input[0] as unknown) : (_keyed?.given ?? {})) as T.StatementBlock.Options;
-	const _rest = (_optsFirst
-		? input.slice(1)
-		: _keyed === undefined
-			? input
-			: [_keyed.slots]) as unknown as readonly unknown[];
+	const options = (
+		_optsFirst
+			? _keyed === undefined
+				? input[0]
+				: _combineOptions('statement_block', input[0] as object, _keyed.given)
+			: (_keyed?.given ?? {})
+	) as T.StatementBlock.Options;
+	const _rest = (_keyed === undefined ? _tail : [_keyed.slots]) as unknown as readonly unknown[];
 	const _elems: readonly unknown[] = (() => {
 		if (_rest.length !== 1) return _rest;
 		const head: unknown = _rest[0];
@@ -3199,7 +3204,8 @@ export function coerceToBreakStatement(
 	options?: T.BreakStatement.Options
 ): ReturnType<typeof F.buildBreakStatement> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('break_statement', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'label', TSKindId.BreakStatement))
+		options = _combineOptions('break_statement', options, _block) as typeof options;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BreakStatement) && options !== undefined)
 		throw new TypeError('BreakStatement: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BreakStatement))
@@ -3231,7 +3237,8 @@ export function coerceToContinueStatement(
 	options?: T.ContinueStatement.Options
 ): ReturnType<typeof F.buildContinueStatement> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('continue_statement', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'label', TSKindId.ContinueStatement))
+		options = _combineOptions('continue_statement', options, _block) as typeof options;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ContinueStatement) && options !== undefined)
 		throw new TypeError('ContinueStatement: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ContinueStatement))
@@ -3280,7 +3287,8 @@ export function coerceToReturnStatement(
 	options?: T.ReturnStatement.Options
 ): ReturnType<typeof F.buildReturnStatement> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('return_statement', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'expression', TSKindId.ReturnStatement))
+		options = _combineOptions('return_statement', options, _block) as typeof options;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement) && options !== undefined)
 		throw new TypeError('ReturnStatement: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement))
@@ -3323,7 +3331,8 @@ export function coerceToThrowStatement(
 	options?: T.ThrowStatement.Options
 ): ReturnType<typeof F.buildThrowStatement> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('throw_statement', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'expression', TSKindId.ThrowStatement))
+		options = _combineOptions('throw_statement', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ThrowStatement) && options !== undefined)
 		throw new TypeError('ThrowStatement: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.ThrowStatement)) return input as unknown as ReturnType<typeof F.buildThrowStatement>;
@@ -5016,7 +5025,8 @@ export function coerceToClassStaticBlock(
 	options?: T.ClassStaticBlock.Options
 ): ReturnType<typeof F.buildClassStaticBlock> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('class_static_block', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'body', TSKindId.ClassStaticBlock))
+		options = _combineOptions('class_static_block', options, _block) as typeof options;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock) && options !== undefined)
 		throw new TypeError('ClassStaticBlock: a built node carries its own options; pass them when the node is built');
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock))
@@ -7643,7 +7653,8 @@ export function coerceToConstraint(
 	options?: T.Constraint.Options
 ): ReturnType<typeof F.buildConstraint> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('constraint', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'type', TSKindId.Constraint))
+		options = _combineOptions('constraint', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.Constraint) && options !== undefined)
 		throw new TypeError('Constraint: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.Constraint)) return input as unknown as ReturnType<typeof F.buildConstraint>;
@@ -8521,7 +8532,8 @@ export function coerceToNumberHex<
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('number_hex', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberHex))
+		options = _combineOptions('number_hex', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildNumberHex>,
@@ -8810,7 +8822,8 @@ export function coerceToNumberBinary<
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('number_binary', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberBinary))
+		options = _combineOptions('number_binary', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildNumberBinary>,
@@ -8889,7 +8902,8 @@ export function coerceToNumberOctal<
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('number_octal', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.NumberOctal))
+		options = _combineOptions('number_octal', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildNumberOctal>,
@@ -9234,7 +9248,7 @@ export function coerceToClassBodyMemberMethodSig(
 	options?: T.ClassBodyMemberMethodSig.Options
 ): ReturnType<typeof F.buildClassBodyMemberMethodSig> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined)
+	if (_block !== undefined && isWrapperConfig(input, 'methodSignature', TSKindId.ClassBodyMemberMethodSig))
 		options = _combineOptions('class_body_member_method_sig', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberMethodSig) && options !== undefined)
 		throw new TypeError(
@@ -9276,7 +9290,7 @@ export function coerceToClassBodyMemberDeclaration(
 	options?: T.ClassBodyMemberDeclaration.Options
 ): ReturnType<typeof F.buildClassBodyMemberDeclaration> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined)
+	if (_block !== undefined && isWrapperConfig(input, 'member', TSKindId.ClassBodyMemberDeclaration))
 		options = _combineOptions('class_body_member_declaration', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberDeclaration) && options !== undefined)
 		throw new TypeError(
@@ -9621,7 +9635,7 @@ export function coerceToExportStatementEqualsExport(
 	options?: T.ExportStatementEqualsExport.Options
 ): ReturnType<typeof F.buildExportStatementEqualsExport> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined)
+	if (_block !== undefined && isWrapperConfig(input, 'value', TSKindId.ExportStatementEqualsExport))
 		options = _combineOptions('export_statement_equals_export', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ExportStatementEqualsExport) && options !== undefined)
 		throw new TypeError(
@@ -9664,7 +9678,7 @@ export function coerceToExportStatementNamespaceExport(
 	options?: T.ExportStatementNamespaceExport.Options
 ): ReturnType<typeof F.buildExportStatementNamespaceExport> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined)
+	if (_block !== undefined && isWrapperConfig(input, 'name', TSKindId.ExportStatementNamespaceExport))
 		options = _combineOptions('export_statement_namespace_export', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.ExportStatementNamespaceExport) && options !== undefined)
 		throw new TypeError(
@@ -10192,7 +10206,7 @@ export function coerceToExportStatementDefaultDeclarationDefaultKwValue(
 	options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
 ): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKwValue> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined)
+	if (_block !== undefined && isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultKwValue))
 		options = _combineOptions(
 			'export_statement_default_declaration_default_kw_value',
 			options,
@@ -10654,7 +10668,7 @@ export function coerceToFormalParametersElementsSetAccessorSignature(
 	options?: T.FormalParametersElementsSetAccessorSignature.Options
 ): ReturnType<typeof F.buildFormalParametersElementsSetAccessorSignature> {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined)
+	if (_block !== undefined && isWrapperConfig(input, 'item', TSKindId.FormalParametersElementsSetAccessorSignature))
 		options = _combineOptions('_formal_parameters_elements_set_accessor_signature', options, _block) as typeof options;
 	if (isNodeOfKind(input, TSKindId.FormalParametersElementsSetAccessorSignature) && options !== undefined)
 		throw new TypeError(

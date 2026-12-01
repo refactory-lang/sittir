@@ -3492,11 +3492,13 @@ export function leadingOptionsSplit(options: LeadingOptions, restName: string, r
 			`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
 		];
 	}
+	const tail = '_tail';
 	return [
 		optsFirst,
-		`  const _keyed = !_optsFirst && ${source}.length === 1 && typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !isNodeValue(${head}) && ${JSON.stringify(keyed.listKey)} in (${head} as object) ? _readOptions(${JSON.stringify(keyed.kind)}, ${head} as _LooseFieldInput) : undefined;`,
-		`  const options = (_optsFirst ? (${head} as unknown) : _keyed?.given ?? {}) as ${options.type};`,
-		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : _keyed === undefined ? ${source} : [_keyed.slots]) as unknown as ${restType};`
+		`  const ${tail} = (_optsFirst ? ${source}.slice(1) : ${source}) as readonly unknown[];`,
+		`  const _keyed = ${tail}.length === 1 && typeof ${tail}[0] === 'object' && ${tail}[0] !== null && !Array.isArray(${tail}[0]) && !isNodeValue(${tail}[0]) && ${JSON.stringify(keyed.listKey)} in (${tail}[0] as object) ? _readOptions(${JSON.stringify(keyed.kind)}, ${tail}[0] as _LooseFieldInput) : undefined;`,
+		`  const options = (_optsFirst ? (_keyed === undefined ? ${head} : _combineOptions(${JSON.stringify(keyed.kind)}, ${head} as object, _keyed.given)) : _keyed?.given ?? {}) as ${options.type};`,
+		`  const ${restName} = (_keyed === undefined ? ${tail} : [_keyed.slots]) as unknown as ${restType};`
 	];
 }
 

@@ -50,6 +50,8 @@ const blockOption: Same<Long<{ readonly content: '7L'; readonly $options: { read
 const blockBesideOption: Same<Long<{ readonly content: '7L'; readonly $options: { readonly other: 1 } }, { readonly suffix: 'l' }>, 'l'> = true;
 const blockWithoutKey: Same<Long<{ readonly content: '7l'; readonly $options: { readonly other: 1 } }, undefined>, 'L'> = true;
 
-export const blocked = [blockOption, blockBesideOption, blockWithoutKey];
+const blockMaybeGiven: Same<Long<{ readonly content: '7L'; readonly $options?: { readonly suffix: 'l' } }, undefined>, 'L' | 'l'> = true;
+
+export const blocked = [blockOption, blockBesideOption, blockWithoutKey, blockMaybeGiven];
 export const coerced = [fromText, fromDefault, givenOption, optionalOption, optionalOptionNarrow, undefinedOption, otherOption, numberWithOption, nodeOverOption, nodeWithoutStored, nodeOrText, indexedOption, indexedOptionNumber, patternOption, namedBesideIndex, unionOfOptions];
 export const spellings = [opened, openDefault, closed, closeDefault, closeFromNumber, closeUnknown, closeNotOpen, openNotClose];

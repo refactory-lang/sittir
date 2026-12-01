@@ -6749,7 +6749,8 @@ export function coerceToIntegerHexLong<
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('integer_hex_long', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong))
+		options = _combineOptions('integer_hex_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -6839,7 +6840,8 @@ export function coerceToIntegerHexPlain<
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('integer_hex_plain', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain))
+		options = _combineOptions('integer_hex_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerHexPlain>,
@@ -6934,7 +6936,8 @@ export function coerceToIntegerOctalLong<
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('integer_octal_long', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong))
+		options = _combineOptions('integer_octal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -7024,7 +7027,8 @@ export function coerceToIntegerOctalPlain<
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('integer_octal_plain', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain))
+		options = _combineOptions('integer_octal_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerOctalPlain>,
@@ -7119,7 +7123,8 @@ export function coerceToIntegerBinaryLong<
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('integer_binary_long', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong))
+		options = _combineOptions('integer_binary_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			WithSpelling<
@@ -7209,7 +7214,8 @@ export function coerceToIntegerBinaryPlain<
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('integer_binary_plain', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain))
+		options = _combineOptions('integer_binary_plain', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerBinaryPlain>,
@@ -7288,7 +7294,8 @@ export function coerceToIntegerLegacyOctalLong<
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('integer_legacy_octal_long', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong))
+		options = _combineOptions('integer_legacy_octal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerLegacyOctalLong>,
@@ -7398,7 +7405,8 @@ export function coerceToIntegerDecimalLong<
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
 	const _block = (input as { readonly $options?: object } | undefined)?.$options;
-	if (_block !== undefined) options = _combineOptions('integer_decimal_long', options, _block) as typeof options;
+	if (_block !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong))
+		options = _combineOptions('integer_decimal_long', options, _block) as typeof options;
 	if (isNodeValue(input))
 		return input as unknown as WithSpelling<
 			ReturnType<typeof F.buildIntegerDecimalLong>,

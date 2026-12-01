@@ -606,9 +606,12 @@ function emitBranchFrom(
 	}
 	const body: string[] = [];
 	if (spellingType !== undefined) {
+		const ownConfig = canDirectFactoryCall
+			? ` && isWrapperConfig(input, ${JSON.stringify(soleField.propertyName)}, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`
+			: '';
 		body.push(
 			'  const _block = (input as { readonly $options?: object } | undefined)?.$options;',
-			`  if (_block !== undefined) options = _combineOptions(${JSON.stringify(node.kind)}, options, _block) as typeof options;`
+			`  if (_block !== undefined${ownConfig}) options = _combineOptions(${JSON.stringify(node.kind)}, options, _block) as typeof options;`
 		);
 	}
 	const bareContent = canDirectFactoryCall ? undefined : lexedContentSlot(node);
