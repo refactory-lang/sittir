@@ -279,69 +279,39 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _splitOptions(kind, rest, options);
-	return _buildWithOptions(kind, split.slots, split.given ?? {});
+	return _buildWithOptions(kind, rest, options ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: v };
 }
 
 function _defined(options: object): Record<string, unknown> {
 	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
 }
 
-function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
-	const found = _defined(options);
-	for (const k of keys) {
-		const v = (options as Record<string, unknown>)[k];
-		if (v !== undefined) found[k] = v;
-	}
-	return found;
-}
-
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
-	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
-	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
-		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
-		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
-		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
-		getOwnPropertyDescriptor: (_target, key) => {
-			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
-			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
-		}
-	}) as _LooseFieldInput;
+function _isConfigBag(v: unknown): v is Record<string, unknown> {
+	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _splitOptions(
-	kind: string,
-	rest: _LooseFieldInput,
-	options?: object
-): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const keys = _optionKeys[kind];
-	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
-	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
-	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
-		return { slots: rest, given: explicit };
-	const own: Record<string, unknown> = {};
-	for (const k of keys) {
-		const v = (rest as Record<string, unknown>)[k];
-		if (v !== undefined) own[k] = v;
-	}
-	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
+	if (!_isConfigBag(rest) || !('$type' in rest)) return rest;
+	const { $type: _tag, ...slots } = rest;
+	for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];
+	return slots;
 }
 
-function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {
 	const optioned = _fromOptioned[kind];
-	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
-	return optioned(slots, given);
+	if (optioned === undefined)
+		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
+	return optioned(_untagged(kind, rest), options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -352,13 +322,13 @@ function _resolveByKind<K extends keyof _FromMap>(
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	const split = _splitOptions(kind, rest, options);
-	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
+	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
+		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
-	return fn(rest);
+	return fn(_untagged(kind, rest));
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -1551,9 +1521,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _splitOptions(kind, v, options);
-		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
-			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
+		if (_fromOptioned[kind] !== undefined) return _buildWithOptions(kind, v, options ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -2249,17 +2217,18 @@ const _K46: readonly string[] = [
 ];
 const _K47: readonly string[] = ['block', 'if_expression'];
 const _K48: readonly string[] = ['attribute_item', 'inner_attribute_item'];
-const _K49: readonly string[] = ['closure_parameter', 'parameter'];
-const _K50: readonly string[] = ['scoped_identifier', 'generic_type_with_turbofish'];
-const _K51: readonly string[] = ['float_literal'];
-const _K52: readonly string[] = ['string_content'];
-const _K53: readonly string[] = ['line_comment_extra_slashes', 'line_comment_regular'];
-const _K54: readonly string[] = ['line_comment_doc_outer', 'line_comment_doc_inner'];
-const _K55: readonly string[] = ['block_comment_regular'];
-const _K56: readonly string[] = ['block_comment_doc_outer', 'block_comment_doc_inner'];
-const _K57: readonly string[] = ['metavariable', 'type_parameter', 'lifetime_parameter', 'const_parameter'];
-const _K58: readonly string[] = ['lifetime', 'type_identifier'];
-const _K59: readonly string[] = [
+const _K49: readonly string[] = ['trailingComma'];
+const _K50: readonly string[] = ['closure_parameter', 'parameter'];
+const _K51: readonly string[] = ['scoped_identifier', 'generic_type_with_turbofish'];
+const _K52: readonly string[] = ['float_literal'];
+const _K53: readonly string[] = ['string_content'];
+const _K54: readonly string[] = ['line_comment_extra_slashes', 'line_comment_regular'];
+const _K55: readonly string[] = ['line_comment_doc_outer', 'line_comment_doc_inner'];
+const _K56: readonly string[] = ['block_comment_regular'];
+const _K57: readonly string[] = ['block_comment_doc_outer', 'block_comment_doc_inner'];
+const _K58: readonly string[] = ['metavariable', 'type_parameter', 'lifetime_parameter', 'const_parameter'];
+const _K59: readonly string[] = ['lifetime', 'type_identifier'];
+const _K60: readonly string[] = [
 	'unit_type',
 	'never_type',
 	'primitive_type',
@@ -2267,7 +2236,7 @@ const _K59: readonly string[] = [
 	'boolean_literal',
 	'float_literal'
 ];
-const _K60: readonly string[] = [
+const _K61: readonly string[] = [
 	'abstract_type',
 	'reference_type',
 	'metavariable',
@@ -2299,8 +2268,8 @@ const _K60: readonly string[] = [
 	'integer_literal_octal',
 	'block'
 ];
-const _K61: readonly string[] = ['shorthand_field_initializer', 'field_initializer', 'base_field_initializer'];
-const _K62: readonly string[] = [
+const _K62: readonly string[] = ['shorthand_field_initializer', 'field_initializer', 'base_field_initializer'];
+const _K63: readonly string[] = [
 	'string_literal',
 	'raw_string_literal',
 	'char_literal_escaped_simple',
@@ -2333,8 +2302,8 @@ const _K62: readonly string[] = [
 	'closure_expression_block',
 	'closure_expression_expr'
 ];
-const _K63: readonly string[] = ['remaining_field_pattern'];
-const _K64: readonly string[] = [
+const _K64: readonly string[] = ['remaining_field_pattern'];
+const _K65: readonly string[] = [
 	'attributed_element',
 	'unary_expression',
 	'reference_expression_raw_const',
@@ -2392,11 +2361,11 @@ const _K64: readonly string[] = [
 	'range_expression_upper_bounded',
 	'range_expression_unbounded'
 ];
-const _K65: readonly string[] = ['type_identifier', 'scoped_type_identifier', 'generic_type'];
-const _K66: readonly string[] = ['impl_item_positive_clause', 'impl_item_negative_clause'];
-const _K67: readonly string[] = ['self_module', 'super', 'crate'];
-const _K68: readonly string[] = ['visibility_modifier_pub_scope_in_path'];
-const _K69: readonly string[] = [
+const _K66: readonly string[] = ['type_identifier', 'scoped_type_identifier', 'generic_type'];
+const _K67: readonly string[] = ['impl_item_positive_clause', 'impl_item_negative_clause'];
+const _K68: readonly string[] = ['self_module', 'super', 'crate'];
+const _K69: readonly string[] = ['visibility_modifier_pub_scope_in_path'];
+const _K70: readonly string[] = [
 	'unsafe_block',
 	'async_block',
 	'gen_block',
@@ -2409,13 +2378,13 @@ const _K69: readonly string[] = [
 	'for_expression',
 	'const_block'
 ];
-const _K70: readonly string[] = [
+const _K71: readonly string[] = [
 	'non_special_token',
 	'delim_token_tree_paren',
 	'delim_token_tree_bracket',
 	'delim_token_tree_brace'
 ];
-const _K71: readonly string[] = [
+const _K72: readonly string[] = [
 	'char_literal_empty',
 	'boolean_literal',
 	'float_literal',
@@ -2424,7 +2393,7 @@ const _K71: readonly string[] = [
 	'crate',
 	'identifier'
 ];
-const _K72: readonly string[] = [
+const _K73: readonly string[] = [
 	'string_literal',
 	'raw_string_literal',
 	'char_literal_escaped_simple',
@@ -2440,7 +2409,7 @@ const _K72: readonly string[] = [
 	'metavariable',
 	'scoped_identifier'
 ];
-const _K73: readonly string[] = [
+const _K74: readonly string[] = [
 	'parameter',
 	'variadic_parameter',
 	'abstract_type',
@@ -2460,8 +2429,8 @@ const _K73: readonly string[] = [
 	'bounded_type',
 	'removed_trait_bound'
 ];
-const _K74: readonly string[] = ['match_arm_with_comma', 'match_arm_block_ending', 'last_match_arm'];
-const _K75: readonly string[] = [
+const _K75: readonly string[] = ['match_arm_with_comma', 'match_arm_block_ending', 'last_match_arm'];
+const _K76: readonly string[] = [
 	'const_item',
 	'macro_invocation',
 	'macro_definition_paren',
@@ -2490,7 +2459,7 @@ const _K75: readonly string[] = [
 	'extern_crate_declaration',
 	'static_item'
 ];
-const _K76: readonly string[] = [
+const _K77: readonly string[] = [
 	'const_item',
 	'macro_invocation',
 	'macro_definition_paren',
@@ -2519,7 +2488,7 @@ const _K76: readonly string[] = [
 	'extern_crate_declaration',
 	'static_item'
 ];
-const _K77: readonly string[] = ['receiver_parameter_declaration', 'self_parameter'];
+const _K78: readonly string[] = ['receiver_parameter_declaration', 'self_parameter'];
 
 export function resolveSourceFile_shebang(value: T.SourceFile.LooseConfig['shebang']): Admit<T.SourceFile['_shebang']> {
 	return _resolveOneBranch<T.Shebang>(value, 'shebang', undefined, true);
@@ -6779,6 +6748,17 @@ export function coerceToLastMatchArm(
 	input: T.LastMatchArm.Loose,
 	options?: T.LastMatchArm.Options
 ): ReturnType<typeof F.buildLastMatchArm> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['trailingComma'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['trailingComma'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('last_match_arm: trailingComma given twice, in the options and in the config');
+		if (_own0 !== undefined) {
+			const _merged: Record<string, unknown> = {};
+			_merged['trailingComma'] = _own0;
+			options = _merged as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.LastMatchArm.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildLastMatchArm>;
 	currentHandle()?.admit?.(TSKindId.LastMatchArm, [input]);
@@ -6958,7 +6938,7 @@ export const coerceToClosureParameters: EmptyForm<
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildClosureParameters(
-		...(_resolveMany<T.ClosureParameter | T.Parameter>(_elems, _K2, _K49) as unknown as Parameters<
+		...(_resolveMany<T.ClosureParameter | T.Parameter>(_elems, _K2, _K50) as unknown as Parameters<
 			typeof F.buildClosureParameters
 		>)
 	);
@@ -7344,7 +7324,7 @@ export const coerceToSlicePattern: EmptyForm<
 export function resolveTupleStructPattern_type(
 	value: T.TupleStructPattern.LooseConfig['type']
 ): Admit<T.TupleStructPattern['_type']> {
-	return _resolveOne<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>(value, _K16, _K50);
+	return _resolveOne<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>(value, _K16, _K51);
 }
 
 export function resolveTupleStructPattern_fields(
@@ -7524,7 +7504,7 @@ export const coerceToReferencePattern: ConfigSeat<
 export function resolveNegativeLiteral_value(
 	value: T.NegativeLiteral.LooseConfig['value']
 ): Admit<T.NegativeLiteral['_value']> {
-	return _resolveOne<T.IntegerLiteral | T.FloatLiteral>(value, _K51, _super_integer_literal);
+	return _resolveOne<T.IntegerLiteral | T.FloatLiteral>(value, _K52, _super_integer_literal);
 }
 
 export const coerceToNegativeLiteral: ConfigSeat<T.NegativeLiteral.Loose, ReturnType<typeof F.buildNegativeLiteral>> = (
@@ -7537,7 +7517,7 @@ export const coerceToNegativeLiteral: ConfigSeat<T.NegativeLiteral.Loose, Return
 	return F.buildNegativeLiteral(
 		_resolveOne<T.IntegerLiteral | T.FloatLiteral>(
 			configFieldOr(input, 'value', () => input, TSKindId.NegativeLiteral),
-			_K51,
+			_K52,
 			_super_integer_literal
 		)
 	);
@@ -7552,7 +7532,7 @@ export function resolveStringLiteral_stringOpen(
 export function resolveStringLiteral_elements(
 	value: T.StringLiteral.LooseConfig['elements']
 ): Admit<T.StringLiteral['_elements']> {
-	return _resolveMany<T.EscapeSequence | T.StringContent>(value, _K52, _super_escape_sequence);
+	return _resolveMany<T.EscapeSequence | T.StringContent>(value, _K53, _super_escape_sequence);
 }
 
 export const coerceToStringLiteral: ConfigSeat<T.StringLiteral.Loose, ReturnType<typeof F.buildStringLiteral>> = (
@@ -7605,8 +7585,8 @@ export function resolveLineComment_content(
 ): Admit<T.LineComment['_content']> {
 	return _resolveOne<T.LineCommentExtraSlashes | T.LineCommentDocOuter | T.LineCommentDocInner | T.LineCommentRegular>(
 		value,
-		_K53,
 		_K54,
+		_K55,
 		'line_comment_regular'
 	);
 }
@@ -7632,8 +7612,8 @@ export const coerceToLineComment: ConfigSeat<T.LineComment.Loose, ReturnType<typ
 						: input,
 				TSKindId.LineComment
 			),
-			_K53,
 			_K54,
+			_K55,
 			'line_comment_regular'
 		)
 	);
@@ -7656,8 +7636,8 @@ export function resolveBlockComment_content(
 ): Admit<T.BlockComment['_content']> {
 	return _resolveOne<T.BlockCommentDocOuter | T.BlockCommentDocInner | T.BlockCommentRegular>(
 		value,
-		_K55,
 		_K56,
+		_K57,
 		'block_comment_regular'
 	);
 }
@@ -7690,8 +7670,8 @@ export function coerceToBlockComment<const I extends T.BlockComment.Loose>(
 						: input,
 				TSKindId.BlockComment
 			),
-			_K55,
 			_K56,
+			_K57,
 			'block_comment_regular'
 		)
 	);
@@ -7967,7 +7947,7 @@ export const coerceToTypeParametersElements: Seat<
 			(els) =>
 				_resolveMany<
 					T.AttributedTypeParameter | T.Metavariable | T.TypeParameter | T.LifetimeParameter | T.ConstParameter
-				>(els, _K2, _K57),
+				>(els, _K2, _K58),
 			['attributed_type_parameter', 'metavariable', 'type_parameter', 'lifetime_parameter', 'const_parameter'],
 			['attributed_type_parameter', 'metavariable', 'type_parameter', 'lifetime_parameter', 'const_parameter']
 		) as unknown as NonEmptyArray<
@@ -8226,7 +8206,7 @@ export const coerceToUseBoundsElements: Seat<
 		...(_listElements(
 			_rest,
 			undefined,
-			(els) => _resolveMany<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>(els, _K2, _K58),
+			(els) => _resolveMany<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>(els, _K2, _K59),
 			['lifetime', 'type_identifier']
 		) as unknown as NonEmptyArray<Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>>)
 	);
@@ -8257,7 +8237,7 @@ export const coerceToTypeArgumentsElements: Seat<
 					_resolveKindEnumItems(els, [], (_v) =>
 						_resolveMany<
 							T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types
-						>(_v, _K59, _K60)
+						>(_v, _K60, _K61)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -8514,7 +8494,7 @@ export const coerceToFieldInitializerListElements: Seat<
 		...(_listElements(
 			_rest,
 			undefined,
-			(els) => _resolveMany<T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer>(els, _K2, _K61),
+			(els) => _resolveMany<T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer>(els, _K2, _K62),
 			['shorthand_field_initializer', 'field_initializer', 'base_field_initializer']
 		) as unknown as NonEmptyArray<Admit<T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer>>)
 	);
@@ -8542,7 +8522,7 @@ export const coerceToTuplePatternElements: Seat<
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Pattern | T.ClosureExpression>(_v, _K23, _K62)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Pattern | T.ClosureExpression>(_v, _K23, _K63)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -8676,7 +8656,7 @@ export const coerceToStructPatternElements: Seat<
 			(els) =>
 				listStorage(
 					_resolveKindEnumItems(els, [TSKindId.RemainingFieldPattern], (_v) =>
-						_resolveMany<T.FieldPattern | TSKindId.RemainingFieldPattern>(_v, _K63, _super_field_pattern)
+						_resolveMany<T.FieldPattern | TSKindId.RemainingFieldPattern>(_v, _K64, _super_field_pattern)
 					),
 					(item) => coerceMixedEnumStorage(item, [['..', TSKindId.RemainingFieldPattern] as const])
 				),
@@ -8814,7 +8794,7 @@ export const coerceToArrayExpressionListElements: Seat<
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K64)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K65)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -8907,7 +8887,7 @@ export const coerceToTupleExpressionElements: Seat<
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K64)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K65)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -9648,7 +9628,7 @@ export const coerceToReferenceExpressionBare: ConfigSeat<
 export function resolveImplItemPositiveClause_trait(
 	value: T.ImplItemPositiveClause.LooseConfig['trait']
 ): Admit<T.ImplItemPositiveClause['_trait']> {
-	return _resolveOne<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K2, _K65);
+	return _resolveOne<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K2, _K66);
 }
 
 export const coerceToImplItemPositiveClause: ConfigSeat<
@@ -9663,7 +9643,7 @@ export const coerceToImplItemPositiveClause: ConfigSeat<
 		_resolveOne<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(
 			configFieldOr(input, 'trait', () => input, TSKindId.ImplItemPositiveClause),
 			_K2,
-			_K65
+			_K66
 		)
 	);
 };
@@ -9671,7 +9651,7 @@ export const coerceToImplItemPositiveClause: ConfigSeat<
 export function resolveImplItemNegativeClause_trait(
 	value: T.ImplItemNegativeClause.LooseConfig['trait']
 ): Admit<T.ImplItemNegativeClause['_trait']> {
-	return _resolveOne<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K2, _K65);
+	return _resolveOne<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K2, _K66);
 }
 
 export const coerceToImplItemNegativeClause: ConfigSeat<
@@ -9686,7 +9666,7 @@ export const coerceToImplItemNegativeClause: ConfigSeat<
 		_resolveOne<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(
 			configFieldOr(input, 'trait', () => input, TSKindId.ImplItemNegativeClause),
 			_K2,
-			_K65
+			_K66
 		)
 	);
 };
@@ -9718,7 +9698,7 @@ export function resolveImplItemBody_traitClause(
 	return _resolveOne<T.ImplItemPositiveClause | T.ImplItemNegativeClause>(
 		value,
 		_K2,
-		_K66,
+		_K67,
 		'impl_item_positive_clause'
 	);
 }
@@ -9786,7 +9766,7 @@ export function resolveImplItemSemi_traitClause(
 	return _resolveOne<T.ImplItemPositiveClause | T.ImplItemNegativeClause>(
 		value,
 		_K2,
-		_K66,
+		_K67,
 		'impl_item_positive_clause'
 	);
 }
@@ -9889,8 +9869,8 @@ export function resolveVisibilityModifierPubScope_content(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>(
 						value,
-						_K67,
-						_K68
+						_K68,
+						_K69
 					)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -9918,8 +9898,8 @@ export const coerceToVisibilityModifierPubScope: ConfigSeat<
 						() =>
 							_resolveOne<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>(
 								configFieldOr(input, 'content', () => input, TSKindId.VisibilityModifierPubScope),
-								_K67,
-								_K68
+								_K68,
+								_K69
 							)
 					),
 					[
@@ -10534,7 +10514,7 @@ export function resolveMatchArmBlockEnding_body(
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
-	>(value, _K2, _K69);
+	>(value, _K2, _K70);
 }
 
 export const coerceToMatchArmBlockEnding: ConfigSeat<
@@ -10827,7 +10807,7 @@ export const coerceToDelimTokenTreeParen: EmptyForm<
 	return F.buildDelimTokenTreeParen(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K70)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K71)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeParen>)
@@ -10850,7 +10830,7 @@ export const coerceToDelimTokenTreeBracket: EmptyForm<
 	return F.buildDelimTokenTreeBracket(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K70)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K71)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeBracket>)
@@ -10873,7 +10853,7 @@ export const coerceToDelimTokenTreeBrace: EmptyForm<
 	return F.buildDelimTokenTreeBrace(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K70)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K71)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeBrace>)
@@ -11076,7 +11056,7 @@ export function resolveRangePatternUpperBounded_end(
 						| TSKindId.Crate
 						| T.Identifier
 						| T.ScopedIdentifier
-					>(value, _K71, _K72)
+					>(value, _K72, _K73)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11113,7 +11093,7 @@ export function resolveRangePatternBounded_start(
 						| TSKindId.Crate
 						| T.Identifier
 						| T.ScopedIdentifier
-					>(value, _K71, _K72)
+					>(value, _K72, _K73)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11146,7 +11126,7 @@ export function resolveRangePatternBounded_end(
 						| TSKindId.Crate
 						| T.Identifier
 						| T.ScopedIdentifier
-					>(value, _K71, _K72)
+					>(value, _K72, _K73)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11184,7 +11164,7 @@ export function resolveRangePatternLowerBounded_start(
 						| TSKindId.Crate
 						| T.Identifier
 						| T.ScopedIdentifier
-					>(value, _K71, _K72)
+					>(value, _K72, _K73)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11219,8 +11199,8 @@ export const coerceToRangePatternLowerBounded: ConfigSeat<
 								| T.ScopedIdentifier
 							>(
 								configFieldOr(input, 'start', () => input, TSKindId.RangePatternLowerBounded),
-								_K71,
-								_K72
+								_K72,
+								_K73
 							)
 					),
 					[
@@ -11491,7 +11471,7 @@ export function resolveAttributedParameter_content(
 	return _keywordOr(value, [['_', TSKindId.Underscore] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Underscore], () =>
-				_resolveOne<T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>(value, _K14, _K73)
+				_resolveOne<T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>(value, _K14, _K74)
 			),
 			[['_', TSKindId.Underscore] as const]
 		)
@@ -11523,7 +11503,7 @@ export function resolveAttributedTypeParameter_attributeItems(
 export function resolveAttributedTypeParameter_content(
 	value: T.AttributedTypeParameter.LooseConfig['content']
 ): Admit<T.AttributedTypeParameter['_content']> {
-	return _resolveOne<T.Metavariable | T.TypeParameter | T.LifetimeParameter | T.ConstParameter>(value, _K2, _K57);
+	return _resolveOne<T.Metavariable | T.TypeParameter | T.LifetimeParameter | T.ConstParameter>(value, _K2, _K58);
 }
 
 export const coerceToAttributedTypeParameter: ConfigSeat<
@@ -11613,7 +11593,7 @@ export function resolveTypeArgument_content(
 ): Admit<T.TypeArgument['_content']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>(value, _K59, _K60)
+			_resolveOne<T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>(value, _K60, _K61)
 		),
 		[]
 	);
@@ -11657,7 +11637,7 @@ export const coerceToMatchBlockArms: Seat<T.MatchBlockArms.LooseArgs, ReturnType
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildMatchBlockArms(
-		...(_resolveMany<T.MatchArm | T.LastMatchArm>(_elems, _K2, _K74) as unknown as Parameters<
+		...(_resolveMany<T.MatchArm | T.LastMatchArm>(_elems, _K2, _K75) as unknown as Parameters<
 			typeof F.buildMatchBlockArms
 		>)
 	);
@@ -11831,7 +11811,7 @@ export const coerceToTraitInterfaceDeclarationBody: EmptyForm<
 		})();
 		return F.buildTraitInterfaceDeclarationBody(
 			...(listStorage(
-				_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.DeclarationStatementTraitItem>(_v, _K0, _K75)),
+				_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.DeclarationStatementTraitItem>(_v, _K0, _K76)),
 				(item) => coerceMixedEnumStorage(item, [])
 			) as unknown as Parameters<typeof F.buildTraitInterfaceDeclarationBody>)
 		);
@@ -11856,7 +11836,7 @@ export const coerceToExtensionDeclarationBody: EmptyForm<
 		})();
 		return F.buildExtensionDeclarationBody(
 			...(listStorage(
-				_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.DeclarationStatementImplItemBody>(_v, _K0, _K76)),
+				_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.DeclarationStatementImplItemBody>(_v, _K0, _K77)),
 				(item) => coerceMixedEnumStorage(item, [])
 			) as unknown as Parameters<typeof F.buildExtensionDeclarationBody>)
 		);
@@ -11905,7 +11885,7 @@ export function resolveAttributedParameterReceiver_attributeItem(
 export function resolveAttributedParameterReceiver_content(
 	value: T.AttributedParameterReceiver.LooseConfig['content']
 ): Admit<T.AttributedParameterReceiver['_content']> {
-	return _resolveOne<T.ReceiverParameterDeclaration | T.SelfParameter>(value, _K2, _K77);
+	return _resolveOne<T.ReceiverParameterDeclaration | T.SelfParameter>(value, _K2, _K78);
 }
 
 export const coerceToAttributedParameterReceiver: ConfigSeat<
@@ -12826,292 +12806,318 @@ export const _fromMap: _FromMap = {
 
 const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {
 	last_match_arm: (rest, options) => coerceToLastMatchArm(rest as never, options as never),
-	raw_string_literal_start: (rest, options) =>
-		F.buildRawStringLiteralStart(
+	raw_string_literal_start: (rest, options) => {
+		let _options: object | undefined = options;
+		if (_isConfigBag(rest)) {
+			const _own0 = (rest as Record<string, unknown>)['hashes'];
+			const _held0 = (_options as Record<string, unknown> | undefined)?.['hashes'];
+			if (_own0 !== undefined && _held0 !== undefined)
+				throw new TypeError('raw_string_literal_start: hashes given twice, in the options and in the config');
+			if (_own0 !== undefined) {
+				const _merged: Record<string, unknown> = {};
+				_merged['hashes'] = _own0;
+				_options = _merged as typeof _options;
+			}
+		}
+		return F.buildRawStringLiteralStart(
 			(typeof rest === 'object' && rest !== null ? (rest as Record<string, unknown>)['prefix'] : rest) as never,
-			options as never
-		),
-	raw_string_literal_end: (rest, options) =>
-		F.buildRawStringLiteralEnd((typeof rest === 'object' && rest !== null ? rest : {}) as never, options as never)
+			_options as never
+		);
+	},
+	raw_string_literal_end: (rest, options) => {
+		let _options: object | undefined = options;
+		if (_isConfigBag(rest)) {
+			const _own0 = (rest as Record<string, unknown>)['hashes'];
+			const _held0 = (_options as Record<string, unknown> | undefined)?.['hashes'];
+			if (_own0 !== undefined && _held0 !== undefined)
+				throw new TypeError('raw_string_literal_end: hashes given twice, in the options and in the config');
+			if (_own0 !== undefined) {
+				const _merged: Record<string, unknown> = {};
+				_merged['hashes'] = _own0;
+				_options = _merged as typeof _options;
+			}
+		}
+		return F.buildRawStringLiteralEnd(
+			(typeof rest === 'object' && rest !== null ? rest : {}) as never,
+			_options as never
+		);
+	}
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
 	Object.create(null),
 	{
-		last_match_arm: ['trailingComma'],
-		raw_string_literal_start: ['hashes'],
+		source_file: ['shebang', 'statements'],
+		expression_statement: ['content'],
+		macro_rule: ['left', 'right'],
+		token_binding_pattern: ['name', 'fragment'],
+		token_repetition_pattern: ['tokenPatterns', 'separator', 'operator'],
+		token_repetition: ['tokens', 'separator', 'operator'],
+		non_special_token: ['content'],
+		attribute_item: ['attribute'],
+		inner_attribute_item: ['attribute'],
+		attribute: ['path', 'input'],
+		declaration_list: ['declarations'],
+		union_item: ['visibilityModifier', 'name', 'typeParameters', 'whereClause', 'body'],
+		enum_item: ['visibilityModifier', 'name', 'typeParameters', 'whereClause', 'body'],
+		enum_variant_list: ['elements'],
+		enum_variant: ['visibilityModifier', 'name', 'body', 'value'],
+		field_declaration_list: ['elements'],
+		field_declaration: ['visibilityModifier', 'name', 'type'],
+		ordered_field_declaration_list: ['elements'],
+		extern_crate_declaration: ['visibilityModifier', 'name', 'alias'],
+		const_item: ['visibilityModifier', 'name', 'type', 'value'],
+		static_item: ['visibilityModifier', 'byReference', 'mutable', 'name', 'type', 'value'],
+		type_item: ['visibilityModifier', 'name', 'typeParameters', 'whereClause', 'value', 'trailingWhereClause'],
+		function_item: [
+			'visibilityModifier',
+			'functionModifiers',
+			'name',
+			'typeParameters',
+			'parameters',
+			'returnType',
+			'whereClause',
+			'body'
+		],
+		function_signature_item: [
+			'visibilityModifier',
+			'functionModifiers',
+			'name',
+			'typeParameters',
+			'parameters',
+			'returnType',
+			'whereClause'
+		],
+		function_modifiers: ['modifiers'],
+		where_clause: ['wherePredicates'],
+		where_predicate: ['left', 'bounds'],
+		trait_item: ['visibilityModifier', 'unsafe', 'name', 'typeParameters', 'bounds', 'whereClause', 'body'],
+		associated_type: ['name', 'typeParameters', 'bounds', 'whereClause'],
+		trait_bounds: ['bounds'],
+		higher_ranked_trait_bound: ['typeParameters', 'type'],
+		removed_trait_bound: ['type'],
+		type_parameters: ['elements'],
+		const_parameter: ['name', 'type', 'default'],
+		type_parameter: ['name', 'bounds', 'default'],
+		lifetime_parameter: ['name', 'bounds'],
+		let_declaration: ['mutable', 'name', 'type', 'value', 'alternative'],
+		use_declaration: ['visibilityModifier', 'argument'],
+		scoped_use_list: ['path', 'list'],
+		use_list: ['useClauses'],
+		use_as_clause: ['name', 'rename'],
+		use_wildcard: ['useWildcardGroup'],
+		parameters: ['elements'],
+		self_parameter: ['reference', 'lifetime', 'mutable'],
+		variadic_parameter: ['mutable', 'pattern'],
+		parameter: ['mutable', 'name', 'type'],
+		extern_modifier: ['abi'],
+		visibility_modifier: ['content'],
+		bracketed_type: ['type'],
+		qualified_type: ['type', 'alias'],
+		lifetime: ['name'],
+		array_type: ['element', 'length'],
+		for_lifetimes: ['lifetimes'],
+		tuple_type: ['types'],
+		generic_function: ['function', 'typeArguments'],
+		generic_type: ['type', 'typeArguments'],
+		generic_type_with_turbofish: ['type', 'typeArguments'],
+		bounded_type: ['left', 'right'],
+		use_bounds: ['bounds'],
+		type_arguments: ['elements'],
+		type_binding: ['name', 'typeArguments', 'type'],
+		reference_type: ['lifetime', 'exclusive', 'type'],
+		abstract_type: ['typeParameters', 'trait'],
+		dynamic_type: ['trait'],
+		macro_invocation: ['function', 'arguments'],
+		scoped_identifier: ['qualifier', 'name'],
+		scoped_type_identifier_in_expression_position: ['qualifier', 'name'],
+		scoped_type_identifier: ['qualifier', 'name'],
+		unary_expression: ['operator', 'argument'],
+		try_expression: ['argument'],
+		binary_expression: ['left', 'operator', 'right'],
+		assignment_expression: ['left', 'right'],
+		compound_assignment_expr: ['left', 'operator', 'right'],
+		type_cast_expression: ['expression', 'type'],
+		return_expression: ['expression'],
+		yield_expression: ['expression'],
+		call_expression: ['function', 'arguments'],
+		arguments: ['elements'],
+		parenthesized_expression: ['expression'],
+		tuple_expression: ['elements'],
+		struct_expression: ['name', 'body'],
+		field_initializer_list: ['initializers'],
+		shorthand_field_initializer: ['attributes', 'name'],
+		field_initializer: ['attributes', 'name', 'value'],
+		base_field_initializer: ['value'],
+		if_expression: ['condition', 'consequence', 'alternative'],
+		let_condition: ['pattern', 'value'],
+		_let_chain: ['left', 'rights'],
+		else_clause: ['body'],
+		match_expression: ['subject', 'body'],
+		match_block: ['matchBlockArms'],
+		last_match_arm: ['attributes', 'match', 'body', 'trailingComma'],
+		match_pattern: ['pattern', 'condition'],
+		while_expression: ['label', 'condition', 'body'],
+		loop_expression: ['label', 'body'],
+		for_expression: ['label', 'left', 'right', 'body'],
+		const_block: ['body'],
+		closure_parameters: ['parameters'],
+		label: ['name'],
+		break_expression: ['label', 'expression'],
+		continue_expression: ['label'],
+		index_expression: ['object', 'index'],
+		await_expression: ['expression'],
+		field_expression: ['object', 'property'],
+		unsafe_block: ['body'],
+		async_block: ['move', 'body'],
+		gen_block: ['move', 'body'],
+		try_block: ['body'],
+		block: ['label', 'statements', 'trailingExpression'],
+		generic_pattern: ['name', 'typeArguments'],
+		tuple_pattern: ['elements'],
+		slice_pattern: ['elements'],
+		tuple_struct_pattern: ['type', 'fields'],
+		struct_pattern: ['type', 'fields'],
+		mut_pattern: ['pattern'],
+		ref_pattern: ['pattern'],
+		captured_pattern: ['name', 'pattern'],
+		reference_pattern: ['exclusive', 'pattern'],
+		negative_literal: ['value'],
+		string_literal: ['stringOpen', 'elements'],
+		raw_string_literal: ['rawStringLiteralStart', 'stringContent', 'rawStringLiteralEnd'],
+		line_comment: ['content'],
+		block_comment: ['content'],
+		shebang: ['content'],
+		metavariable: ['name'],
+		macro_rules: ['items'],
+		enum_variant_list_elements: ['items'],
+		field_declaration_list_elements: ['items'],
+		ordered_field_declaration_list_elements: ['items'],
+		where_predicates: ['items'],
+		type_parameters_elements: ['items'],
+		use_clauses: ['items'],
+		parameters_elements: ['items'],
+		lifetimes: ['items'],
+		types: ['items'],
+		use_bounds_elements: ['items'],
+		type_arguments_elements: ['items'],
+		arguments_elements: ['items'],
+		field_initializer_list_elements: ['items'],
+		tuple_pattern_elements: ['items'],
+		patterns: ['items'],
+		struct_pattern_elements: ['items'],
+		use_wildcard_group: ['path'],
+		attributed_element: ['attributes', 'expression'],
+		array_expression_list_elements: ['items'],
+		tuple_expression_elements: ['items'],
+		integer_literal_decimal: ['content', 'suffix'],
+		integer_literal_hex: ['content', 'suffix'],
+		integer_literal_binary: ['content', 'suffix'],
+		integer_literal_octal: ['content', 'suffix'],
+		char_literal_plain: ['byte', 'content'],
+		char_literal_escaped_simple: ['byte', 'content'],
+		char_literal_escaped_unicode_fixed: ['byte', 'content'],
+		char_literal_escaped_unicode_braced: ['byte', 'content'],
+		char_literal_escaped_hex: ['byte', 'content'],
+		escape_sequence_simple: ['content'],
+		escape_sequence_unicode_fixed: ['content'],
+		escape_sequence_unicode_braced: ['content'],
+		escape_sequence_hex: ['content'],
+		attribute_input: ['value', 'arguments'],
+		closure_expression_block: ['static', 'async', 'move', 'parameters', 'returnType', 'body'],
+		closure_expression_expr: ['static', 'async', 'move', 'parameters', 'body'],
+		reference_expression_raw_const: ['argument'],
+		reference_expression_raw_mut: ['argument'],
+		reference_expression_mut: ['argument'],
+		reference_expression_bare: ['argument'],
+		impl_item_positive_clause: ['trait'],
+		impl_item_negative_clause: ['trait'],
+		impl_item_body: ['unsafe', 'typeParameters', 'traitClause', 'type', 'whereClause', 'body'],
+		impl_item_semi: ['unsafe', 'typeParameters', 'traitClause', 'type', 'whereClause'],
+		visibility_modifier_pub_scope_in_path: ['path'],
+		visibility_modifier_pub_scope: ['content'],
+		visibility_modifier_pub: ['visibilityModifierPubScope'],
+		function_type_trait_form: ['forLifetimes', 'trait', 'parameters', 'returnType'],
+		function_type_fn_form: ['forLifetimes', 'functionModifiers', 'parameters', 'returnType'],
+		mod_item_external: ['visibilityModifier', 'name'],
+		mod_item_inline: ['visibilityModifier', 'name', 'body'],
+		or_pattern_binary: ['left', 'right'],
+		or_pattern_prefix: ['right'],
+		pointer_type_const: ['type'],
+		pointer_type_mut: ['type'],
+		range_expression_bounded: ['start', 'operator', 'end'],
+		range_expression_lower_bounded: ['start'],
+		range_expression_upper_bounded: ['end'],
+		expression_statement_with_semi: ['expression'],
+		foreign_mod_item_semi: ['unsafe', 'externModifier'],
+		foreign_mod_item_body: ['unsafe', 'externModifier', 'body'],
+		match_arm_with_comma: ['attributes', 'match', 'body'],
+		match_arm_block_ending: ['attributes', 'match', 'body'],
+		line_comment_doc_outer: ['doc'],
+		line_comment_doc_inner: ['doc'],
+		block_comment_doc_outer: ['doc'],
+		block_comment_doc_inner: ['doc'],
+		token_tree_pattern_paren: ['tokenPatterns'],
+		token_tree_pattern_bracket: ['tokenPatterns'],
+		token_tree_pattern_brace: ['tokenPatterns'],
+		token_tree_paren: ['tokens'],
+		token_tree_bracket: ['tokens'],
+		token_tree_brace: ['tokens'],
+		delim_token_tree_paren: ['delimTokens'],
+		delim_token_tree_bracket: ['delimTokens'],
+		delim_token_tree_brace: ['delimTokens'],
+		field_pattern_shorthand: ['byReference', 'mutable', 'name'],
+		field_pattern_named: ['byReference', 'mutable', 'name', 'pattern'],
+		macro_definition_paren: ['name', 'macroRules'],
+		macro_definition_bracket: ['name', 'macroRules'],
+		macro_definition_brace: ['name', 'macroRules'],
+		range_pattern_upper_bounded: ['operator', 'end'],
+		range_pattern_bounded: ['start', 'operator', 'end'],
+		range_pattern_lower_bounded: ['start'],
+		struct_item_brace: ['visibilityModifier', 'name', 'typeParameters', 'whereClause', 'body'],
+		struct_item_tuple: ['visibilityModifier', 'name', 'typeParameters', 'body', 'whereClause'],
+		struct_item_unit: ['visibilityModifier', 'name', 'typeParameters'],
+		attributed_field_declaration: ['attributeItems', 'fieldDeclaration'],
+		attributed_enum_variant: ['attributeItems', 'enumVariant'],
+		attributed_parameter: ['attributeItem', 'content'],
+		attributed_type_parameter: ['attributeItems', 'content'],
+		argument: ['attributeItems', 'expression'],
+		attributed_ordered_field: ['attributeItems', 'visibilityModifier', 'type'],
+		type_argument: ['content', 'traitBounds'],
+		match_block_arms: ['arms'],
+		array_expression_semi: ['element', 'length'],
+		array_expression_list: ['elements'],
+		trait_interface_declaration_body: ['declarations'],
+		extension_declaration_body: ['declarations'],
+		receiver_parameter_declaration: ['mutable', 'type'],
+		attributed_parameter_receiver: ['attributeItem', 'content'],
+		parameters_elements_receiver: ['receiver', 'parametersElementsReceiverGroup'],
+		parameters_elements_receiver_group: ['elements'],
+		type_identifier: ['content'],
+		field_identifier: ['content'],
+		closure_parameter: ['content'],
+		shorthand_field_identifier: ['content'],
+		method_declaration: [
+			'visibilityModifier',
+			'functionModifiers',
+			'name',
+			'typeParameters',
+			'parameters',
+			'returnType',
+			'whereClause',
+			'body'
+		],
+		signature_method_declaration: [
+			'visibilityModifier',
+			'functionModifiers',
+			'name',
+			'typeParameters',
+			'parameters',
+			'returnType',
+			'whereClause'
+		],
+		raw_string_literal_start: ['prefix', 'hashes'],
 		raw_string_literal_end: ['hashes']
 	}
 );
-const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
-	source_file: ['shebang', 'statements'],
-	expression_statement: ['content'],
-	macro_rule: ['left', 'right'],
-	token_binding_pattern: ['name', 'fragment'],
-	token_repetition_pattern: ['tokenPatterns', 'separator', 'operator'],
-	token_repetition: ['tokens', 'separator', 'operator'],
-	non_special_token: ['content'],
-	attribute_item: ['attribute'],
-	inner_attribute_item: ['attribute'],
-	attribute: ['path', 'input'],
-	declaration_list: ['declarations'],
-	union_item: ['visibilityModifier', 'name', 'typeParameters', 'whereClause', 'body'],
-	enum_item: ['visibilityModifier', 'name', 'typeParameters', 'whereClause', 'body'],
-	enum_variant_list: ['elements'],
-	enum_variant: ['visibilityModifier', 'name', 'body', 'value'],
-	field_declaration_list: ['elements'],
-	field_declaration: ['visibilityModifier', 'name', 'type'],
-	ordered_field_declaration_list: ['elements'],
-	extern_crate_declaration: ['visibilityModifier', 'name', 'alias'],
-	const_item: ['visibilityModifier', 'name', 'type', 'value'],
-	static_item: ['visibilityModifier', 'byReference', 'mutable', 'name', 'type', 'value'],
-	type_item: ['visibilityModifier', 'name', 'typeParameters', 'whereClause', 'value', 'trailingWhereClause'],
-	function_item: [
-		'visibilityModifier',
-		'functionModifiers',
-		'name',
-		'typeParameters',
-		'parameters',
-		'returnType',
-		'whereClause',
-		'body'
-	],
-	function_signature_item: [
-		'visibilityModifier',
-		'functionModifiers',
-		'name',
-		'typeParameters',
-		'parameters',
-		'returnType',
-		'whereClause'
-	],
-	function_modifiers: ['modifiers'],
-	where_clause: ['wherePredicates'],
-	where_predicate: ['left', 'bounds'],
-	trait_item: ['visibilityModifier', 'unsafe', 'name', 'typeParameters', 'bounds', 'whereClause', 'body'],
-	associated_type: ['name', 'typeParameters', 'bounds', 'whereClause'],
-	trait_bounds: ['bounds'],
-	higher_ranked_trait_bound: ['typeParameters', 'type'],
-	removed_trait_bound: ['type'],
-	type_parameters: ['elements'],
-	const_parameter: ['name', 'type', 'default'],
-	type_parameter: ['name', 'bounds', 'default'],
-	lifetime_parameter: ['name', 'bounds'],
-	let_declaration: ['mutable', 'name', 'type', 'value', 'alternative'],
-	use_declaration: ['visibilityModifier', 'argument'],
-	scoped_use_list: ['path', 'list'],
-	use_list: ['useClauses'],
-	use_as_clause: ['name', 'rename'],
-	use_wildcard: ['useWildcardGroup'],
-	parameters: ['elements'],
-	self_parameter: ['reference', 'lifetime', 'mutable'],
-	variadic_parameter: ['mutable', 'pattern'],
-	parameter: ['mutable', 'name', 'type'],
-	extern_modifier: ['abi'],
-	visibility_modifier: ['content'],
-	bracketed_type: ['type'],
-	qualified_type: ['type', 'alias'],
-	lifetime: ['name'],
-	array_type: ['element', 'length'],
-	for_lifetimes: ['lifetimes'],
-	tuple_type: ['types'],
-	generic_function: ['function', 'typeArguments'],
-	generic_type: ['type', 'typeArguments'],
-	generic_type_with_turbofish: ['type', 'typeArguments'],
-	bounded_type: ['left', 'right'],
-	use_bounds: ['bounds'],
-	type_arguments: ['elements'],
-	type_binding: ['name', 'typeArguments', 'type'],
-	reference_type: ['lifetime', 'exclusive', 'type'],
-	abstract_type: ['typeParameters', 'trait'],
-	dynamic_type: ['trait'],
-	macro_invocation: ['function', 'arguments'],
-	scoped_identifier: ['qualifier', 'name'],
-	scoped_type_identifier_in_expression_position: ['qualifier', 'name'],
-	scoped_type_identifier: ['qualifier', 'name'],
-	unary_expression: ['operator', 'argument'],
-	try_expression: ['argument'],
-	binary_expression: ['left', 'operator', 'right'],
-	assignment_expression: ['left', 'right'],
-	compound_assignment_expr: ['left', 'operator', 'right'],
-	type_cast_expression: ['expression', 'type'],
-	return_expression: ['expression'],
-	yield_expression: ['expression'],
-	call_expression: ['function', 'arguments'],
-	arguments: ['elements'],
-	parenthesized_expression: ['expression'],
-	tuple_expression: ['elements'],
-	struct_expression: ['name', 'body'],
-	field_initializer_list: ['initializers'],
-	shorthand_field_initializer: ['attributes', 'name'],
-	field_initializer: ['attributes', 'name', 'value'],
-	base_field_initializer: ['value'],
-	if_expression: ['condition', 'consequence', 'alternative'],
-	let_condition: ['pattern', 'value'],
-	_let_chain: ['left', 'rights'],
-	else_clause: ['body'],
-	match_expression: ['subject', 'body'],
-	match_block: ['matchBlockArms'],
-	last_match_arm: ['attributes', 'match', 'body', 'trailingComma'],
-	match_pattern: ['pattern', 'condition'],
-	while_expression: ['label', 'condition', 'body'],
-	loop_expression: ['label', 'body'],
-	for_expression: ['label', 'left', 'right', 'body'],
-	const_block: ['body'],
-	closure_parameters: ['parameters'],
-	label: ['name'],
-	break_expression: ['label', 'expression'],
-	continue_expression: ['label'],
-	index_expression: ['object', 'index'],
-	await_expression: ['expression'],
-	field_expression: ['object', 'property'],
-	unsafe_block: ['body'],
-	async_block: ['move', 'body'],
-	gen_block: ['move', 'body'],
-	try_block: ['body'],
-	block: ['label', 'statements', 'trailingExpression'],
-	generic_pattern: ['name', 'typeArguments'],
-	tuple_pattern: ['elements'],
-	slice_pattern: ['elements'],
-	tuple_struct_pattern: ['type', 'fields'],
-	struct_pattern: ['type', 'fields'],
-	mut_pattern: ['pattern'],
-	ref_pattern: ['pattern'],
-	captured_pattern: ['name', 'pattern'],
-	reference_pattern: ['exclusive', 'pattern'],
-	negative_literal: ['value'],
-	string_literal: ['stringOpen', 'elements'],
-	raw_string_literal: ['rawStringLiteralStart', 'stringContent', 'rawStringLiteralEnd'],
-	line_comment: ['content'],
-	block_comment: ['content'],
-	shebang: ['content'],
-	metavariable: ['name'],
-	macro_rules: ['items'],
-	enum_variant_list_elements: ['items'],
-	field_declaration_list_elements: ['items'],
-	ordered_field_declaration_list_elements: ['items'],
-	where_predicates: ['items'],
-	type_parameters_elements: ['items'],
-	use_clauses: ['items'],
-	parameters_elements: ['items'],
-	lifetimes: ['items'],
-	types: ['items'],
-	use_bounds_elements: ['items'],
-	type_arguments_elements: ['items'],
-	arguments_elements: ['items'],
-	field_initializer_list_elements: ['items'],
-	tuple_pattern_elements: ['items'],
-	patterns: ['items'],
-	struct_pattern_elements: ['items'],
-	use_wildcard_group: ['path'],
-	attributed_element: ['attributes', 'expression'],
-	array_expression_list_elements: ['items'],
-	tuple_expression_elements: ['items'],
-	integer_literal_decimal: ['content', 'suffix'],
-	integer_literal_hex: ['content', 'suffix'],
-	integer_literal_binary: ['content', 'suffix'],
-	integer_literal_octal: ['content', 'suffix'],
-	char_literal_plain: ['byte', 'content'],
-	char_literal_escaped_simple: ['byte', 'content'],
-	char_literal_escaped_unicode_fixed: ['byte', 'content'],
-	char_literal_escaped_unicode_braced: ['byte', 'content'],
-	char_literal_escaped_hex: ['byte', 'content'],
-	escape_sequence_simple: ['content'],
-	escape_sequence_unicode_fixed: ['content'],
-	escape_sequence_unicode_braced: ['content'],
-	escape_sequence_hex: ['content'],
-	attribute_input: ['value', 'arguments'],
-	closure_expression_block: ['static', 'async', 'move', 'parameters', 'returnType', 'body'],
-	closure_expression_expr: ['static', 'async', 'move', 'parameters', 'body'],
-	reference_expression_raw_const: ['argument'],
-	reference_expression_raw_mut: ['argument'],
-	reference_expression_mut: ['argument'],
-	reference_expression_bare: ['argument'],
-	impl_item_positive_clause: ['trait'],
-	impl_item_negative_clause: ['trait'],
-	impl_item_body: ['unsafe', 'typeParameters', 'traitClause', 'type', 'whereClause', 'body'],
-	impl_item_semi: ['unsafe', 'typeParameters', 'traitClause', 'type', 'whereClause'],
-	visibility_modifier_pub_scope_in_path: ['path'],
-	visibility_modifier_pub_scope: ['content'],
-	visibility_modifier_pub: ['visibilityModifierPubScope'],
-	function_type_trait_form: ['forLifetimes', 'trait', 'parameters', 'returnType'],
-	function_type_fn_form: ['forLifetimes', 'functionModifiers', 'parameters', 'returnType'],
-	mod_item_external: ['visibilityModifier', 'name'],
-	mod_item_inline: ['visibilityModifier', 'name', 'body'],
-	or_pattern_binary: ['left', 'right'],
-	or_pattern_prefix: ['right'],
-	pointer_type_const: ['type'],
-	pointer_type_mut: ['type'],
-	range_expression_bounded: ['start', 'operator', 'end'],
-	range_expression_lower_bounded: ['start'],
-	range_expression_upper_bounded: ['end'],
-	expression_statement_with_semi: ['expression'],
-	foreign_mod_item_semi: ['unsafe', 'externModifier'],
-	foreign_mod_item_body: ['unsafe', 'externModifier', 'body'],
-	match_arm_with_comma: ['attributes', 'match', 'body'],
-	match_arm_block_ending: ['attributes', 'match', 'body'],
-	line_comment_doc_outer: ['doc'],
-	line_comment_doc_inner: ['doc'],
-	block_comment_doc_outer: ['doc'],
-	block_comment_doc_inner: ['doc'],
-	token_tree_pattern_paren: ['tokenPatterns'],
-	token_tree_pattern_bracket: ['tokenPatterns'],
-	token_tree_pattern_brace: ['tokenPatterns'],
-	token_tree_paren: ['tokens'],
-	token_tree_bracket: ['tokens'],
-	token_tree_brace: ['tokens'],
-	delim_token_tree_paren: ['delimTokens'],
-	delim_token_tree_bracket: ['delimTokens'],
-	delim_token_tree_brace: ['delimTokens'],
-	field_pattern_shorthand: ['byReference', 'mutable', 'name'],
-	field_pattern_named: ['byReference', 'mutable', 'name', 'pattern'],
-	macro_definition_paren: ['name', 'macroRules'],
-	macro_definition_bracket: ['name', 'macroRules'],
-	macro_definition_brace: ['name', 'macroRules'],
-	range_pattern_upper_bounded: ['operator', 'end'],
-	range_pattern_bounded: ['start', 'operator', 'end'],
-	range_pattern_lower_bounded: ['start'],
-	struct_item_brace: ['visibilityModifier', 'name', 'typeParameters', 'whereClause', 'body'],
-	struct_item_tuple: ['visibilityModifier', 'name', 'typeParameters', 'body', 'whereClause'],
-	struct_item_unit: ['visibilityModifier', 'name', 'typeParameters'],
-	attributed_field_declaration: ['attributeItems', 'fieldDeclaration'],
-	attributed_enum_variant: ['attributeItems', 'enumVariant'],
-	attributed_parameter: ['attributeItem', 'content'],
-	attributed_type_parameter: ['attributeItems', 'content'],
-	argument: ['attributeItems', 'expression'],
-	attributed_ordered_field: ['attributeItems', 'visibilityModifier', 'type'],
-	type_argument: ['content', 'traitBounds'],
-	match_block_arms: ['arms'],
-	array_expression_semi: ['element', 'length'],
-	array_expression_list: ['elements'],
-	trait_interface_declaration_body: ['declarations'],
-	extension_declaration_body: ['declarations'],
-	receiver_parameter_declaration: ['mutable', 'type'],
-	attributed_parameter_receiver: ['attributeItem', 'content'],
-	parameters_elements_receiver: ['receiver', 'parametersElementsReceiverGroup'],
-	parameters_elements_receiver_group: ['elements'],
-	type_identifier: ['content'],
-	field_identifier: ['content'],
-	closure_parameter: ['content'],
-	shorthand_field_identifier: ['content'],
-	method_declaration: [
-		'visibilityModifier',
-		'functionModifiers',
-		'name',
-		'typeParameters',
-		'parameters',
-		'returnType',
-		'whereClause',
-		'body'
-	],
-	signature_method_declaration: [
-		'visibilityModifier',
-		'functionModifiers',
-		'name',
-		'typeParameters',
-		'parameters',
-		'returnType',
-		'whereClause'
-	]
-});

@@ -15449,8 +15449,8 @@ export namespace ForInClause {
 		>;
 		readonly $snapshot: () => Snapshot<T.ForInClause['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.ForInClause>, 'trailingComma'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ForInClause>, 'trailingComma'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.ForInClause>, 'trailingComma'> | LooseConfig;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ForInClause>, 'trailingComma'> & Options;
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.ForInClause>, 'trailingComma'>,
 		options?: T.ForInClause.Options
@@ -15565,8 +15565,8 @@ export namespace String {
 		readonly $snapshot: () => Snapshot<T.String['$type']>;
 	}
 	export type Parsed = ParsedSurface & FlatShapesOf<ParsedSurface, T.String, ParsedByKindId>;
-	export type Loose = LooseFor<TSKindId.String>;
-	export type LooseConfig = LooseConfigFor<TSKindId.String>;
+	export type Loose = LooseFor<TSKindId.String> | LooseConfig;
+	export type LooseConfig = LooseConfigFor<TSKindId.String> & Options;
 	export type BuildArgs = [
 		config?: GatedList<
 			OmitEach<
@@ -16839,12 +16839,14 @@ export namespace IntegerHexLong {
 				OmitEach<LooseConfigFor<TSKindId.IntegerHexLong>, 'radixPrefix' | 'marker'>,
 				{ content: number | bigint }
 		  >
+		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.IntegerHexLong>, 'radixPrefix' | 'marker'>,
 		{ content: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerHexLong.Options];
 	export type LooseArgs = [value: T.IntegerHexLong.Loose, options?: T.IntegerHexLong.Options];
 	export type Kind = TSKindId.IntegerHexLong;
@@ -16874,12 +16876,14 @@ export namespace IntegerHexPlain {
 	export type Loose =
 		| OmitEach<LooseFor<TSKindId.IntegerHexPlain>, 'radixPrefix'>
 		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.IntegerHexPlain>, 'radixPrefix'>, { content: number | bigint }>
+		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.IntegerHexPlain>, 'radixPrefix'>,
 		{ content: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerHexPlain.Options];
 	export type LooseArgs = [value: T.IntegerHexPlain.Loose, options?: T.IntegerHexPlain.Options];
 	export type Kind = TSKindId.IntegerHexPlain;
@@ -16912,12 +16916,14 @@ export namespace IntegerOctalLong {
 				OmitEach<LooseConfigFor<TSKindId.IntegerOctalLong>, 'radixPrefix' | 'marker'>,
 				{ content: number | bigint }
 		  >
+		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.IntegerOctalLong>, 'radixPrefix' | 'marker'>,
 		{ content: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerOctalLong.Options];
 	export type LooseArgs = [value: T.IntegerOctalLong.Loose, options?: T.IntegerOctalLong.Options];
 	export type Kind = TSKindId.IntegerOctalLong;
@@ -16947,12 +16953,14 @@ export namespace IntegerOctalPlain {
 	export type Loose =
 		| OmitEach<LooseFor<TSKindId.IntegerOctalPlain>, 'radixPrefix'>
 		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.IntegerOctalPlain>, 'radixPrefix'>, { content: number | bigint }>
+		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.IntegerOctalPlain>, 'radixPrefix'>,
 		{ content: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerOctalPlain.Options];
 	export type LooseArgs = [value: T.IntegerOctalPlain.Loose, options?: T.IntegerOctalPlain.Options];
 	export type Kind = TSKindId.IntegerOctalPlain;
@@ -16985,12 +16993,14 @@ export namespace IntegerBinaryLong {
 				OmitEach<LooseConfigFor<TSKindId.IntegerBinaryLong>, 'radixPrefix' | 'marker'>,
 				{ content: number | bigint }
 		  >
+		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.IntegerBinaryLong>, 'radixPrefix' | 'marker'>,
 		{ content: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerBinaryLong.Options];
 	export type LooseArgs = [value: T.IntegerBinaryLong.Loose, options?: T.IntegerBinaryLong.Options];
 	export type Kind = TSKindId.IntegerBinaryLong;
@@ -17021,12 +17031,14 @@ export namespace IntegerBinaryPlain {
 	export type Loose =
 		| OmitEach<LooseFor<TSKindId.IntegerBinaryPlain>, 'radixPrefix'>
 		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.IntegerBinaryPlain>, 'radixPrefix'>, { content: number | bigint }>
+		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.IntegerBinaryPlain>, 'radixPrefix'>,
 		{ content: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerBinaryPlain.Options];
 	export type LooseArgs = [value: T.IntegerBinaryPlain.Loose, options?: T.IntegerBinaryPlain.Options];
 	export type Kind = TSKindId.IntegerBinaryPlain;
@@ -17057,12 +17069,14 @@ export namespace IntegerLegacyOctalLong {
 	export type Loose =
 		| OmitEach<LooseFor<TSKindId.IntegerLegacyOctalLong>, 'marker'>
 		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.IntegerLegacyOctalLong>, 'marker'>, { content: number | bigint }>
+		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.IntegerLegacyOctalLong>, 'marker'>,
 		{ content: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerLegacyOctalLong.Options];
 	export type LooseArgs = [value: T.IntegerLegacyOctalLong.Loose, options?: T.IntegerLegacyOctalLong.Options];
 	export type Kind = TSKindId.IntegerLegacyOctalLong;
@@ -17122,12 +17136,14 @@ export namespace IntegerDecimalLong {
 	export type Loose =
 		| OmitEach<LooseFor<TSKindId.IntegerDecimalLong>, 'marker'>
 		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.IntegerDecimalLong>, 'marker'>, { content: number | bigint }>
+		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.IntegerDecimalLong>, 'marker'>,
 		{ content: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.IntegerDecimalLong.Options];
 	export type LooseArgs = [value: T.IntegerDecimalLong.Loose, options?: T.IntegerDecimalLong.Options];
 	export type Kind = TSKindId.IntegerDecimalLong;
@@ -17162,12 +17178,14 @@ export namespace FloatPoint {
 				OmitEach<LooseConfigFor<TSKindId.FloatPoint>, 'marker'>,
 				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
 		  >
+		| LooseConfig
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.FloatPoint>, 'marker'>,
 		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = CoOptionalRows<
 		[
 			config: WidenSlots<
@@ -17218,12 +17236,14 @@ export namespace FloatLeadingPoint {
 				OmitEach<LooseConfigFor<TSKindId.FloatLeadingPoint>, 'marker'>,
 				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
 		  >
+		| LooseConfig
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.FloatLeadingPoint>, 'marker'>,
 		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = CoOptionalRows<
 		[
 			config: WidenSlots<
@@ -17272,12 +17292,14 @@ export namespace FloatScientific {
 				OmitEach<LooseConfigFor<TSKindId.FloatScientific>, 'marker'>,
 				{ integer: number | bigint; exponent: number | bigint }
 		  >
+		| LooseConfig
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.FloatScientific>, 'marker'>,
 		{ integer: number | bigint; exponent: number | bigint }
-	>;
+	> &
+		Options;
 	export type BuildArgs = [
 		config: WidenSlots<
 			OmitRegistered<ConfigOf<T.FloatScientific>, 'marker'>,
@@ -18044,8 +18066,8 @@ export namespace StringStart {
 		>;
 		readonly $snapshot: () => Snapshot<T.StringStart['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.StringStart>, 'quote'> | string;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.StringStart>, 'quote'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.StringStart>, 'quote'> | LooseConfig | string;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.StringStart>, 'quote'> & Options;
 	export type BuildArgs = [
 		value?: Admit<'r' | 'b' | 'f' | 't' | 'u' | 'rb' | 'rf' | 'rt'>,
 		options?: T.StringStart.Options
@@ -18072,8 +18094,8 @@ export namespace StringEnd {
 		>;
 		readonly $snapshot: () => Snapshot<T.StringEnd['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.StringEnd>, 'content' | 'quote'> | string;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.StringEnd>, 'content' | 'quote'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.StringEnd>, 'content' | 'quote'> | LooseConfig | string;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.StringEnd>, 'content' | 'quote'> & Options;
 	export type BuildArgs = [
 		config?: Partial<OmitRegistered<ConfigOf<T.StringEnd>, 'content' | 'quote'>>,
 		options?: T.StringEnd.Options

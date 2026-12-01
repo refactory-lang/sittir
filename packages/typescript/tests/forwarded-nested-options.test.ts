@@ -30,10 +30,10 @@ describe.each(['object', 'arena'] as const)('a forwarded child takes its registe
 	it('a class static block leaves its own terminator alone when the nested body config carries one', async () => {
 		const ts = await engine;
 		const stmt = () => ts.build.expressionStatement(ts.build.identifier('a'));
-		const plain = ts.build.classStaticBlock({ body: { statements: [stmt()] } } as never) as unknown as { terminator(): unknown };
+		const plain = ts.build.classStaticBlock({ body: { statements: [stmt()] } }) as unknown as { terminator(): unknown };
 		const nested = ts.build.classStaticBlock({
 			body: { statements: [stmt()], terminator: ts.kinds.AutomaticSemicolon }
-		} as never) as unknown as { terminator(): unknown; body(): { terminator(): unknown } };
+		}) as unknown as { terminator(): unknown; body(): { terminator(): unknown } };
 		expect(nested.body().terminator()).toBe(ts.kinds.AutomaticSemicolon);
 		expect(nested.terminator()).toBe(plain.terminator());
 	});
