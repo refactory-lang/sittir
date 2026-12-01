@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A parsed node is the same view as a built one: no registry, equality by address through `$equals`, `$with()` and `$trivia()` as methods, and object storage's members written once per kind.
+**Goal:** A parsed node is the same view as a built one: no registry, equality by address through `$equals`, a built leaf that is plain data until it is placed, and object storage's members written once per kind.
 
-**Architecture:** Arena storage's record views are already a plain literal of the record's position and shared per-kind functions; what still sets a parsed view apart is the registry (`packages/common/src/identity.ts`), which Task 1 removes in both storages, with `$equals` in its place. Task 2 turns `$with` and `$trivia`, the only members still made per node, into methods that make their object on first call. Task 3 moves object storage's wraps and builders from per-node closures to per-kind shared functions.
+**Architecture:** Arena storage's record views are already a plain literal of the record's position and shared per-kind functions; what still sets a parsed view apart is the registry (`packages/common/src/identity.ts`), which Task 1 removes in both storages, with `$equals` in its place. Task 2 makes a leaf builder return only its kind and text, with a view and its members made when the placed leaf is read; `$with` and `$trivia` stay objects. Task 3 moves object storage's wraps and builders from per-node closures to per-kind shared functions.
 
 **Tech Stack:** TypeScript (ESM, `.ts` imports), the codegen emitters, vitest, `tsrs`, oxlint, the paired-refs CI run.
 
@@ -18,8 +18,8 @@
 - Three-way verification before every commit that changes what is read, rendered or validated: targeted probes of each case; `pnpm run validate:native` then `pnpm run validate:history`, numbers compared across every grammar; `pnpm test`, with any new failure isolated by a WIP commit and `git switch --detach <base>`, never a stash.
 - Gates before each PR: `pnpm run type-check`, `pnpm run lint`, `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`, `pnpm test`, the validation rows unchanged, rendered bytes unchanged.
 - Performance: no arena row of the paired-refs run slower than master's on any CI CPU; arena memory below object storage's on every row. Every review finding's fix names the path it touches and what it adds there; a success-path addition comes to brainstorm before it is taken.
-- Public API changes are API rows in the PR body, with before and after: `$equals`, `===` across routes no longer holding for parsed nodes, and an arena built child read through its root no longer `===` its builder's node (Task 1); `$with()` and `$trivia()` (Task 2).
-- Hand-written source under `packages/common/src`, `packages/codegen/src`, `packages/tools/src` and `packages/types/src` carries no explanatory comments; each new or moved exported declaration gets its glossary entry in `docs/glossary/` in the same PR. A declaration reachable through the engine (`$equals`, `$with()`, `$trivia()`) carries JSDoc with its usage contract.
+- Public API changes are API rows in the PR body, with before and after: `$equals`, `===` across routes no longer holding for parsed nodes, and an arena built child read through its root no longer `===` its builder's node (Task 1); a leaf builder's result having no members, and trivia written only through a placed leaf (Task 2).
+- Hand-written source under `packages/common/src`, `packages/codegen/src`, `packages/tools/src` and `packages/types/src` carries no explanatory comments; each new or moved exported declaration gets its glossary entry in `docs/glossary/` in the same PR. A declaration reachable through the engine (`$equals`, a leaf builder's result) carries JSDoc with its usage contract.
 - No spec, plan, PR or task numbers in docs or comments; no new jargon. A `$`-prefixed key is public; a field the literal declares for a member's own use is a symbol key.
 - Each PR: a Codex adversarial review under the end condition before it opens, opened unarmed with the Owner line, merged only on the maintainer's word.
 
@@ -29,7 +29,7 @@
 2. An alias envelope and its own content: not `$equals` in either storage, and each one object along its own route. Test: Task 1, Step 1.
 3. A `$with` draft of a parsed object-storage node: built, so not `$equals` its source, whatever coordinate fields it copied. Test: Task 1, Step 1.
 4. One built node placed into two built roots (arena storage shares the record): a read through each root is `$equals` the other and the builder's node, and a read through one holder twice is one object. Test: Task 1, Step 1.
-5. `$with()` called twice on one node, and a `$with().slot(...)` chain on a draft: one object per node across calls, and a node that never calls it holds none. Test: Task 2, Step 1.
+5. One leaf literal placed in two holders, then trivia written through the leaf read from one of them: the other placement's render is unchanged. Test: Task 2, Step 1.
 
 ---
 
@@ -108,57 +108,55 @@ git commit -m "feat(identity): a parsed node is held by its holder like a built 
 
 The PR body carries the API rows, Step 3's census, Step 4's fields and the paired-run table.
 
-### Task 2: `$with()` and `$trivia()` are methods
+### Task 2: A built leaf is plain data until it is placed
 
 **Files:**
-- Modify: `packages/codegen/src/emitters/node-members.ts` (`withLines`, `builtWithLines`, `OBJECT_TRIVIA`, `receivedMembers`), `packages/codegen/src/emitters/wrap.ts` (`emitRecordHandle`'s `$with` and `$trivia` objects), `packages/codegen/src/emitters/record-construction.ts` (`BuiltViewTable.with`, `leafMakerLines`), `packages/codegen/src/emitters/factories.ts`
-- Modify: `packages/common/src` (where `RECEIVER` lives: the symbol keys `WITH` and `TRIVIA`)
-- Modify: `packages/types/src/node-surface.ts` (`$with` and `$trivia` become methods returning today's object types)
-- Modify: every hand-written `.$with.`, `.$with[` and `.$trivia.` site in `packages/*/src` that is not generated, `packages/*/tests`, `tests/`, `examples/`, and the docs that show the API
-- Test: `packages/rust/tests/with-trivia-methods.test.ts` (new)
+- Modify: `packages/codegen/src/emitters/record-construction.ts` (`leafMakerLines`, `BuiltViewTable.leaf`) and `packages/codegen/src/emitters/factories.ts` (object leaf builders): a leaf builder returns `Object.freeze({ $type, $text })` in both storages. The view a read makes (arena: the cell's read; object storage: the accessor's first read of the slot, kept by the holder) carries the kind's members and its `$trivia` positions.
+- Modify: `packages/common/src/built-arena.ts` (`leaf`, `#site`, `leafSites`, the parked trivia of an unplaced leaf) and `packages/common/src/utils.ts` (`writeTrivia`'s write to every site of an unsited leaf): the leaf's site list and its held trivia go.
+- Modify: `packages/types/src/node-surface.ts` and the generated leaf types: a leaf builder's result type is its kind and text; the read type keeps today's members.
+- Test: `packages/rust/tests/plain-leaves.test.ts` (new); the existing leaf trivia tests that write on an unplaced or a re-placed leaf, listed by Step 3
 
 **Interfaces:**
-- Consumes: Task 1's literals (no registry).
-- Produces: `export const WITH: unique symbol` and `export const TRIVIA: unique symbol`. Every literal declares `[WITH]: undefined` and `[TRIVIA]: undefined`. `$with` names one generated function per kind, which makes the kind's setter object on first call, stores it at `this[WITH]` and returns the stored object after. `$trivia` does the same at `this[TRIVIA]`, with one function shared by the kinds whose trivia positions match. Neither closes over anything.
+- Consumes: Task 1's `nodeEquals` (a leaf literal has no address and is never `$equals` a view).
+- Produces: a leaf builder's result `{ readonly $type; readonly $text: string }`, frozen; nothing reads a leaf's sites.
 
 - [ ] **Step 1: Write the failing tests, both storages**
 
 ```ts
-it('$with() returns one object per node across calls', () => {
-	expect(node.$with()).toBe(node.$with());
+it('a leaf builder returns only its kind and text, frozen', () => {
+	const id = build.identifier('futures');
+	expect(Object.keys(id).sort()).toEqual(['$text', '$type']);
+	expect(Object.isFrozen(id)).toBe(true);
 });
-it('a node that never calls $with() or $trivia() holds neither', () => {
-	expect(node[WITH]).toBeUndefined();
-	expect(node[TRIVIA]).toBeUndefined();
-});
-it('a $with() draft chains as $with did', ...);            // node.$with().left(x).$with().bounds(y) renders as today's chain
-it('$trivia().leading reads what $trivia.leading read', ...);
+it('a placed leaf read back has the kind members and $trivia positions', ...);
+it('trivia written through a leaf read from one holder stays at that site', ...);   // the same literal in a second holder renders unchanged
+it('a builder places a leaf literal as it places the text', ...);                    // awaitExpression(id) renders as awaitExpression('futures')
 ```
 
 - [ ] **Step 2: Run them to verify they fail**
 
-Run: `pnpm exec vitest run packages/rust/tests/with-trivia-methods.test.ts`
-Expected: FAIL: `node.$with is not a function`.
+Run: `pnpm exec vitest run packages/rust/tests/plain-leaves.test.ts`
+Expected: FAIL: the builder's result has members and `$trivia`.
 
-- [ ] **Step 3: Census of call sites**
+- [ ] **Step 3: Census of the tests and call sites that write trivia on a built leaf before placement, or rely on a write reaching every placement**
 
-Count every hand-written `.$with.`, `.$with[` and `.$trivia.` site, by file, and put the counts in the commit message. Generated sites change with the emitters.
+List each by file. Each is rewritten to write through the placed leaf, read from its holder. Cite the spec's rulings 4 and 5 in the commit message.
 
-- [ ] **Step 4: Implement, regenerate, convert the call sites**
+- [ ] **Step 4: Implement and regenerate**
 
-Run: `pnpm run regen:all`, then convert the census's sites.
+Run: `pnpm run regen:all`.
 
 - [ ] **Step 5: Run the tests, the gates and the paired-refs run**
 
-Expected: PASS; rows and bytes unchanged; heap per node read untouched below Task 1's, reported per grammar.
+Expected: PASS; rows and bytes unchanged; build rows no slower in arena (the per-placement site list and its pruning go), heap per built leaf reported.
 
 - [ ] **Step 6: Commit, Codex, PR**
 
 ```bash
-git commit -m "feat(node): \$with() and \$trivia() make their object on first call"
+git commit -m "feat(leaf): a built leaf is its kind and text until it is placed"
 ```
 
-The PR body carries the API rows (`$with.` → `$with().`, `$trivia.` → `$trivia().`) with before and after.
+The PR body carries the API rows: a leaf builder's result has no members; trivia is written through a placed leaf.
 
 ### Task 3: Object storage's members are written once per kind
 
@@ -168,7 +166,7 @@ The PR body carries the API rows (`$with.` → `$with().`, `$trivia.` → `$triv
 - Test: `packages/rust/tests/one-member-set.test.ts` (new); `packages/codegen/src/emitters/__tests__/no-attached-members.test.ts` (extended: no closure in a node literal of `wrap.ts` or `factories/objects.ts`)
 
 **Interfaces:**
-- Consumes: Task 1's `nodeEquals`, Task 2's `WITH` and `TRIVIA` and per-kind `$with`.
+- Consumes: Task 1's `nodeEquals`; Task 2's plain leaf literals.
 - Produces: for each kind, one set of member functions shared by its object wrap and its object builder.
 
 - [ ] **Step 1: Write the failing tests**
@@ -196,7 +194,7 @@ Run: `pnpm run regen:all`.
 
 - [ ] **Step 4: Run the tests, the gates and the paired-refs run**
 
-Expected: PASS; rows and bytes unchanged; arena rows unchanged; object storage's heap per node read, and its accessor read time, reported against Task 2's.
+Expected: PASS; rows and bytes unchanged; arena rows unchanged; object storage's heap per node read, and its accessor read time, reported against Task 2's head.
 
 - [ ] **Step 5: Commit, Codex, PR**
 
