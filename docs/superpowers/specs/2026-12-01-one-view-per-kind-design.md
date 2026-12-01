@@ -75,6 +75,7 @@ Each of these kept the registry and changed how it is held. The registry is the 
 
 - **What is measured.** Bytes per node, untouched and after reaching every member, for one kind in both storages; read, render, edit and build rows against master; the parse-and-dispose loop; and the never-released probe above.
 - **The gate.** No arena row slower than master's on any CI CPU. Arena memory below object storage's on every row, the never-released probe included.
+- **Ruled trade-offs.** The `$equals` member's slot, 8 B on every view literal, is a planned cost (the maintainer, 2026-12-01): retained arena memory for 32,000 built roots goes from 13.736 to 13.980 MiB on both runners. The paired run times the built-text phase, the validator's rebuild, in a worker of its own, apart from the timed corpus phases (the maintainer, 2026-12-01). Run in one process, the phase shaped the corpus rows' compiled code, and that, not the product, was the cause of the slowdown after a GC that the registry removal showed.
 - **Earlier evidence.** The shared-arena transport probe (2026-10-12) built a `function_item` view's members as methods over its address in 5 184 B, against 5 637 B for the object form. Writing `$with` and `$trivia` on first access brought it to 1 929–2 057 B, depending on the form. Those forms wrote their methods in the literal, not as shared functions, and were not measured against this design.
 
 ## Left to the builder
