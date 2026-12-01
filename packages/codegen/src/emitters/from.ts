@@ -1344,12 +1344,12 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('}');
 	lines.push('');
 	lines.push('function _slotsOf(rest: object): _LooseFieldInput {');
-	lines.push('  const slots = Object.create(Object.getPrototypeOf(rest)) as object;');
-	lines.push('  for (const key of Reflect.ownKeys(rest)) {');
-	lines.push('    if (key === "$type") continue;');
-	lines.push('    Object.defineProperty(slots, key, { value: (rest as Record<PropertyKey, unknown>)[key], enumerable: Object.prototype.propertyIsEnumerable.call(rest, key), writable: true, configurable: true });');
+	lines.push('  const { $type: _tag, ...slots } = rest as Record<string, unknown>;');
+	lines.push('  for (const key of Object.getOwnPropertyNames(rest)) {');
+	lines.push('    if (key !== "$type" && !Object.hasOwn(slots, key)) Object.defineProperty(slots, key, { value: (rest as Record<string, unknown>)[key], enumerable: false, writable: true, configurable: true });');
 	lines.push('  }');
-	lines.push('  return slots;');
+	lines.push('  const proto = Object.getPrototypeOf(rest) as object | null;');
+	lines.push('  return proto === Object.prototype || proto === null ? slots : Object.setPrototypeOf(slots, proto);');
 	lines.push('}');
 	lines.push('');
 	lines.push('function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {');

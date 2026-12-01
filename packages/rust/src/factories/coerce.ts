@@ -301,17 +301,18 @@ function _isConfigBag(v: unknown): v is Record<string, unknown> {
 }
 
 function _slotsOf(rest: object): _LooseFieldInput {
-	const slots = Object.create(Object.getPrototypeOf(rest)) as object;
-	for (const key of Reflect.ownKeys(rest)) {
-		if (key === '$type') continue;
-		Object.defineProperty(slots, key, {
-			value: (rest as Record<PropertyKey, unknown>)[key],
-			enumerable: Object.prototype.propertyIsEnumerable.call(rest, key),
-			writable: true,
-			configurable: true
-		});
+	const { $type: _tag, ...slots } = rest as Record<string, unknown>;
+	for (const key of Object.getOwnPropertyNames(rest)) {
+		if (key !== '$type' && !Object.hasOwn(slots, key))
+			Object.defineProperty(slots, key, {
+				value: (rest as Record<string, unknown>)[key],
+				enumerable: false,
+				writable: true,
+				configurable: true
+			});
 	}
-	return slots;
+	const proto = Object.getPrototypeOf(rest) as object | null;
+	return proto === Object.prototype || proto === null ? slots : Object.setPrototypeOf(slots, proto);
 }
 
 function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {
