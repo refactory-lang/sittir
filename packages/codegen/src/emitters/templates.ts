@@ -1417,23 +1417,42 @@ function leadGatedLiterals(arms: readonly KindGatedArm[], key: string, prefix: B
 	return concat(leads.length === 0 ? EMPTY : branches(leads, undefined), prefix.slice(-1), residuals.length === 0 ? EMPTY : branches(residuals, undefined));
 }
 
-function bodyOfPartition(tree: PartitionTree, bodies: readonly Body[], rule: RenderRule, ctx: EmitCtx): Body {
+function armRequires(partition: Extract<ChoicePartition, { form: 'chain' }>, indices: readonly number[], ctx: EmitCtx): readonly string[] | undefined {
+	const node = ctx.ownerKind === undefined ? undefined : ctx.nodeMap.nodes.get(ctx.ownerKind);
+	const slots = node !== undefined && 'slots' in node ? node.slots : [];
+	const own = (partition.required[indices[0]!] ?? []).filter((name) => {
+		const slot = slots.find((each) => slotNameInBody(each) === name);
+		return slot !== undefined && !isRequired(slot);
+	});
+	return own.length === 0 ? undefined : own;
+}
+
+function bodyOfPartition(
+	tree: PartitionTree,
+	bodies: readonly Body[],
+	rule: RenderRule,
+	partition: Extract<ChoicePartition, { form: 'chain' }>,
+	ctx: EmitCtx
+): { readonly body: Body; readonly requires?: readonly string[] } {
 	if ('group' in tree) {
 		const [first, ...rest] = tree.group.map((index) => bodies[index]!);
 		if (rest.some((body) => !equalBodies(first!, body))) throw new Error(`emitRule: arms ${tree.group.join(', ')} of a choice in kind '${ctx.ownerKind ?? '(unknown)'}' (${rule.id ?? 'no id'}) share a partition group but render differently.`);
-		return first!;
+		const requires = armRequires(partition, tree.group, ctx);
+		return requires === undefined ? { body: first! } : { body: first!, requires };
 	}
-	const present = bodyOfPartition(tree.present, bodies, rule, ctx);
-	const absent = bodyOfPartition(tree.absent, bodies, rule, ctx);
+	const present = bodyOfPartition(tree.present, bodies, rule, partition, ctx);
+	const absent = bodyOfPartition(tree.absent, bodies, rule, partition, ctx);
 	const [test, ...or] = tree.test.slots;
-	const arm: IfArm =
+	const tested: IfArm =
 		tree.test.kinds !== undefined
-			? { test: test!, kinds: tree.test.kinds, body: present }
+			? { test: test!, kinds: tree.test.kinds, body: present.body }
 			: or.length === 0
-				? { test: test!, body: present }
-				: { test: test!, or, body: present };
-	const only = absent.length === 1 && absent[0]!.kind === 'if' ? absent[0] : undefined;
-	return only === undefined ? branches([arm], absent) : branches([arm, ...only.arms], only.fallback);
+				? { test: test!, body: present.body }
+				: { test: test!, or, body: present.body };
+	const arm: IfArm = present.requires === undefined ? tested : { ...tested, requires: present.requires };
+	const only = absent.requires === undefined && absent.body.length === 1 && absent.body[0]!.kind === 'if' ? absent.body[0] : undefined;
+	const [arms, fallback, fallbackRequires] = only === undefined ? [[arm], absent.body, absent.requires] : [[arm, ...only.arms], only.fallback, only.fallbackRequires];
+	return { body: [{ kind: 'if', arms, fallback, ...(fallbackRequires === undefined ? {} : { fallbackRequires }) }] };
 }
 
 function emitPartitioned(rule: Extract<RenderRule, { type: 'CHOICE' }>, partition: ChoicePartition, ctx: EmitCtx): Body {
@@ -1452,7 +1471,7 @@ function emitPartitioned(rule: Extract<RenderRule, { type: 'CHOICE' }>, partitio
 		for (const name of flat.slots) ctx.emittedSlotNames.add(name);
 		return flat.body;
 	}
-	const lowered = bodyOfPartition(partition.tree, bodies, rule, ctx);
+	const lowered = bodyOfPartition(partition.tree, bodies, rule, partition, ctx).body;
 	for (const name of claimed) ctx.emittedSlotNames.add(name);
 	return lowered;
 }

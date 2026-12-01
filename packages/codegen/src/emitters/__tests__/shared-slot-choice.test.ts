@@ -73,6 +73,13 @@ describe('a choice whose arms share no slot tests each arm on a slot that arm re
 	it('renders an arm with its list', () => {
 		expect(rendered(body, new Set(['verbatim_start', 'verbatim_contents']))).toEqual(['verbatim_start', '"', 'verbatim_contents', '"']);
 	});
+
+	it('writes each arm its required start ungated, and names it on the arm', () => {
+		expect(body[0]).toMatchObject({ kind: 'if', arms: [{ test: 'regular_start', requires: ['regular_start'] }], fallbackRequires: ['verbatim_start'] });
+		const [arm] = (body[0] as { arms: readonly { body: Body }[] }).arms;
+		expect(arm!.body[0]).toEqual({ kind: 'slot', name: 'regular_start' });
+		expect((body[0] as { fallback: Body }).fallback[0]).toEqual({ kind: 'slot', name: 'verbatim_start' });
+	});
 });
 
 describe('a choice whose arms share a slot takes exactly one arm', () => {

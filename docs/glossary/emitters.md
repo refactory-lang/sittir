@@ -13493,6 +13493,14 @@ Every slot whose presence opens an `if` arm: its `test`, then the slots of its `
 
 Further slots whose presence also opens the arm, for a test on a choice of slots: the arm is taken when its `test` or any of these is present, printed as one `||` of `is_present()` calls. Absent unless set, and never set with `kinds`. An arm with `or` is not a bare slot gate, so the readers that fold or lift a single-slot gate (`isBareSlotGate`, `liftGates`, `selfGatedBody`, `selfGatedSlotUnits`) leave it as it is.
 
+### `packages/codegen/src/emitters/render-body.ts::IfArm::requires`
+
+The slots the arm's own form requires that the node holds only optionally, named where a choice's partition chain lowers it (`ChoicePartition`'s `required`, less the slots the node requires anyway). The arm writes them ungated, and the boundary walk takes them as present on the arm's path, so a coordinate at the node's edge reads the arm as the grammar derives it. Absent unless the chain names one; a built node that omits such a slot is malformed text and renders without it.
+
+### `packages/codegen/src/emitters/render-body.ts::IfNode::fallbackRequires`
+
+`IfArm::requires` for the arm a chain leaves as its fallback, which has no test of its own.
+
 ### `packages/codegen/src/emitters/render-body.ts::alternativesOf`
 
 The bodies an `if` node chooses among: each arm's, then its fallback's when it has one.

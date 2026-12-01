@@ -57,6 +57,7 @@ export interface IfArm {
 	 *  of a choice put beside the slot is printed under such a gate. */
 	readonly kinds?: readonly string[];
 	readonly or?: readonly string[];
+	readonly requires?: readonly string[];
 	readonly body: Body;
 }
 
@@ -70,6 +71,7 @@ export interface IfNode {
 	readonly padded?: true;
 	readonly arms: readonly IfArm[];
 	readonly fallback: Body | undefined;
+	readonly fallbackRequires?: readonly string[];
 }
 
 export type BodyNode =

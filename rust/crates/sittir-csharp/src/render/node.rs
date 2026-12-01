@@ -30973,7 +30973,7 @@ fn prepare_element_access_expression<N: ElementAccessExpressionPrepare + ?Sized>
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTERPOLATED_STRING_EXPRESSION, layout = [kind::DQUOTE | kind::INTERPOLATION_START_QUOTE | kind::INTERPOLATION_END_QUOTE], words = 20, built_words = 10, order = [interpolation_regular_start, interpolated_string_contents, interpolation_verbatim_start, interpolated_verbatim_string_contents, interpolation_raw_start, interpolation_start_quote, interpolated_raw_string_contents, interpolation_end_quote], edges = ([slot(interpolation_regular_start), guarded(interpolated_string_contents, kind::DQUOTE), slot(interpolation_verbatim_start), guarded(interpolated_verbatim_string_contents, kind::DQUOTE), slot(interpolation_raw_start), slot(interpolation_start_quote), slot(interpolated_raw_string_contents)], [slot(interpolation_end_quote), slot(interpolated_raw_string_contents), guarded(interpolated_verbatim_string_contents, kind::DQUOTE), guarded(interpolated_string_contents, kind::DQUOTE)]), fields = InterpolatedStringExpressionFields, prepare = InterpolatedStringExpressionPrepare, view = InterpolatedStringExpressionNodeRecord, prepare_fn = prepare_interpolated_string_expression)]
+#[node(kind = kind::INTERPOLATED_STRING_EXPRESSION, layout = [kind::DQUOTE | kind::INTERPOLATION_START_QUOTE | kind::INTERPOLATION_END_QUOTE], words = 20, built_words = 10, order = [interpolation_regular_start, interpolated_string_contents, interpolation_verbatim_start, interpolated_verbatim_string_contents, interpolation_raw_start, interpolation_start_quote, interpolated_raw_string_contents, interpolation_end_quote], edges = ([slot(interpolation_regular_start), slot(interpolation_verbatim_start), slot(interpolation_raw_start), slot(interpolation_start_quote), slot(interpolated_raw_string_contents), slot(interpolation_end_quote)], [guarded(interpolation_regular_start, kind::DQUOTE), guarded(interpolation_verbatim_start, kind::DQUOTE), slot(interpolation_end_quote), slot(interpolated_raw_string_contents), slot(interpolation_start_quote), slot(interpolation_raw_start)]), fields = InterpolatedStringExpressionFields, prepare = InterpolatedStringExpressionPrepare, view = InterpolatedStringExpressionNodeRecord, prepare_fn = prepare_interpolated_string_expression)]
 pub struct InterpolatedStringExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -54925,29 +54925,31 @@ fn render_interpolated_string_expression<N: InterpolatedStringExpressionFields +
     let interpolation_regular_start = View::new(node.interpolation_regular_start(), "{}");
     let interpolation_start_quote = View::new(node.interpolation_start_quote(), "{}");
     let interpolation_verbatim_start = View::new(node.interpolation_verbatim_start(), "{}");
-    if interpolated_string_contents.is_present() {
+    if interpolation_regular_start.is_present() {
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_regular_start", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_regular_start.render(w))?;
         w.text("\"")?;
         w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
         interpolated_string_contents.render(w)?;
         w.text("\"")?;
-    }
-    if interpolated_verbatim_string_contents.is_present() {
+    } else if interpolation_verbatim_start.is_present() {
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_verbatim_start", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_verbatim_start.render(w))?;
         w.text("\"")?;
         w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
         interpolated_verbatim_string_contents.render(w)?;
         w.text("\"")?;
-    }
-    if interpolated_raw_string_contents.is_present() {
+    } else {
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_raw_start", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_raw_start.render(w))?;
+        if interpolation_raw_start.is_present() {
+            w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+        }
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_start_quote", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_start_quote.render(w))?;
         if interpolation_start_quote.is_present() {
-            ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_start_quote", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_start_quote.render(w))?;
-            if interpolation_start_quote.is_present() {
-                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
-            }
+            w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
         }
         interpolated_raw_string_contents.render(w)?;
+        if interpolated_raw_string_contents.is_present() {
+            w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+        }
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_end_quote", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_end_quote.render(w))?;
     }
     Ok(())

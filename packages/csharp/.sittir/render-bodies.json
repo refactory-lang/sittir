@@ -32,37 +32,20 @@
 					],
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				},
 				{
 					"test": "body",
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						},
 						{
 							"kind": "seam",
@@ -72,6 +55,9 @@
 							"kind": "text",
 							"text": ";"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				}
 			],
@@ -1674,37 +1660,20 @@
 					],
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				},
 				{
 					"test": "body",
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						},
 						{
 							"kind": "seam",
@@ -1714,6 +1683,9 @@
 							"kind": "text",
 							"text": ";"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				}
 			],
@@ -1798,37 +1770,20 @@
 					],
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				},
 				{
 					"test": "body",
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						},
 						{
 							"kind": "seam",
@@ -1838,6 +1793,9 @@
 							"kind": "text",
 							"text": ";"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				}
 			],
@@ -2128,37 +2086,20 @@
 					],
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				},
 				{
 					"test": "body",
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						},
 						{
 							"kind": "seam",
@@ -2168,6 +2109,9 @@
 							"kind": "text",
 							"text": ";"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				}
 			],
@@ -3928,21 +3872,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "interpolated_string_contents",
+					"test": "interpolation_regular_start",
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "interpolation_regular_start",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "interpolation_regular_start"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "interpolation_regular_start"
 						},
 						{
 							"kind": "text",
@@ -3959,29 +3893,17 @@
 							"kind": "text",
 							"text": "\""
 						}
+					],
+					"requires": [
+						"interpolation_regular_start"
 					]
-				}
-			]
-		},
-		{
-			"kind": "if",
-			"arms": [
+				},
 				{
-					"test": "interpolated_verbatim_string_contents",
+					"test": "interpolation_verbatim_start",
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "interpolation_verbatim_start",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "interpolation_verbatim_start"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "interpolation_verbatim_start"
 						},
 						{
 							"kind": "text",
@@ -3998,67 +3920,43 @@
 							"kind": "text",
 							"text": "\""
 						}
+					],
+					"requires": [
+						"interpolation_verbatim_start"
 					]
 				}
-			]
-		},
-		{
-			"kind": "if",
-			"arms": [
+			],
+			"fallback": [
 				{
-					"test": "interpolated_raw_string_contents",
-					"body": [
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "interpolation_raw_start",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "interpolation_raw_start"
-										}
-									]
-								}
-							]
-						},
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "interpolation_start_quote",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "interpolation_start_quote"
-										},
-										{
-											"kind": "adjacent"
-										}
-									]
-								}
-							]
-						},
-						{
-							"kind": "slot",
-							"name": "interpolated_raw_string_contents"
-						},
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "interpolation_end_quote",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "interpolation_end_quote"
-										}
-									]
-								}
-							]
-						}
-					]
+					"kind": "slot",
+					"name": "interpolation_raw_start"
+				},
+				{
+					"kind": "adjacent"
+				},
+				{
+					"kind": "slot",
+					"name": "interpolation_start_quote"
+				},
+				{
+					"kind": "adjacent"
+				},
+				{
+					"kind": "slot",
+					"name": "interpolated_raw_string_contents"
+				},
+				{
+					"kind": "adjacent"
+				},
+				{
+					"kind": "slot",
+					"name": "interpolation_end_quote"
 				}
+			],
+			"fallbackRequires": [
+				"interpolation_raw_start",
+				"interpolation_start_quote",
+				"interpolation_end_quote"
 			]
 		}
 	],
@@ -4722,37 +4620,20 @@
 					],
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				},
 				{
 					"test": "body",
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						},
 						{
 							"kind": "seam",
@@ -4762,6 +4643,9 @@
 							"kind": "text",
 							"text": ";"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				}
 			],
@@ -4996,37 +4880,20 @@
 					],
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				},
 				{
 					"test": "body",
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						},
 						{
 							"kind": "seam",
@@ -5036,6 +4903,9 @@
 							"kind": "text",
 							"text": ";"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				}
 			],
@@ -5338,37 +5208,20 @@
 					],
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				},
 				{
 					"test": "body",
 					"body": [
 						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "body",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "body"
-										}
-									]
-								}
-							]
+							"kind": "slot",
+							"name": "body"
 						},
 						{
 							"kind": "seam",
@@ -5378,6 +5231,9 @@
 							"kind": "text",
 							"text": ";"
 						}
+					],
+					"requires": [
+						"body"
 					]
 				}
 			],

@@ -96,13 +96,14 @@ type Step =
 	| { readonly step: 'mark'; readonly mark: BoundaryMark; readonly follows?: string }
 	| { readonly step: 'token'; readonly text: string }
 	| { readonly step: 'slot'; readonly name: string }
-	| { readonly step: 'if'; readonly arms: readonly GateStep[]; readonly fallback: readonly Step[] }
+	| { readonly step: 'if'; readonly arms: readonly GateStep[]; readonly fallback: readonly Step[]; readonly fallbackRequires?: readonly string[] }
 	| { readonly step: 'unsupported'; readonly reason: string };
 
 interface GateStep {
 	readonly test: string;
 	readonly kinds?: readonly string[];
 	readonly or?: readonly string[];
+	readonly requires?: readonly string[];
 	readonly steps: readonly Step[];
 }
 
@@ -181,9 +182,11 @@ function stepOf(node: BodyNode, template: BoundaryTemplate, prior: BodyNode | un
 					test: arm.test,
 					...(arm.kinds === undefined ? {} : { kinds: arm.kinds }),
 					...(arm.or === undefined ? {} : { or: arm.or }),
+					...(arm.requires === undefined ? {} : { requires: arm.requires }),
 					steps: stepsOf(arm.body, template)
 				})),
-				fallback: node.fallback === undefined ? [] : stepsOf(node.fallback, template)
+				fallback: node.fallback === undefined ? [] : stepsOf(node.fallback, template),
+				...(node.fallbackRequires === undefined ? {} : { fallbackRequires: node.fallbackRequires })
 			};
 	}
 }
@@ -202,6 +205,10 @@ function reversed(steps: readonly Step[]): Step[] {
 
 function presence(path: Path, slot: string, present: boolean): Path {
 	return { ...path, present: new Map(path.present).set(slot, present) };
+}
+
+function holding(path: Path, slots: readonly string[] | undefined): Path {
+	return (slots ?? []).reduce((each, slot) => presence(each, slot, true), path);
 }
 
 function narrowed(path: Path, slot: string, kinds: ReadonlySet<string>): Path {
@@ -349,22 +356,22 @@ class BoundaryWalk {
 			if (gated.or !== undefined) {
 				const tests = [gated.test, ...gated.or];
 				const known = tests.map((test) => presentIn(open!, test, template.slot(test)));
-				if (!known.every((each) => each === false)) this.walk(template, gated.steps, 0, side, open, marks, rest, emit);
+				if (!known.every((each) => each === false)) this.walk(template, gated.steps, 0, side, holding(open, gated.requires), marks, rest, emit);
 				open = known.includes(true) ? undefined : tests.reduce((path, test) => presence(path, test, false), open);
 				continue;
 			}
 			const known = presentIn(open, gated.test, template.slot(gated.test));
 			if (gated.kinds === undefined) {
-				if (known !== false) this.walk(template, gated.steps, 0, side, presence(open, gated.test, true), marks, rest, emit);
+				if (known !== false) this.walk(template, gated.steps, 0, side, holding(presence(open, gated.test, true), gated.requires), marks, rest, emit);
 				open = known === true ? undefined : presence(open, gated.test, false);
 				continue;
 			}
 			const kinds = this.inputs.concrete(gated.kinds);
 			const taken = narrowed(presence(open, gated.test, true), gated.test, kinds);
-			if (known !== false && taken.only.get(gated.test)!.size > 0) this.walk(template, gated.steps, 0, side, taken, marks, rest, emit);
+			if (known !== false && taken.only.get(gated.test)!.size > 0) this.walk(template, gated.steps, 0, side, holding(taken, gated.requires), marks, rest, emit);
 			open = excluded(open, gated.test, kinds);
 		}
-		if (open !== undefined) this.walk(template, step.fallback, 0, side, open, marks, rest, emit);
+		if (open !== undefined) this.walk(template, step.fallback, 0, side, holding(open, step.fallbackRequires), marks, rest, emit);
 	}
 
 	private slot(
