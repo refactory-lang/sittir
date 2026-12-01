@@ -372,6 +372,17 @@ describe.each([
 		expect(first.$equals(statement())).toBe(false);
 	});
 
+	it('a plain object carrying a node address is not $equals the node', () => {
+		const addressOf = (node: object) => {
+			const { $tree, $type, $at, $_layout } = node as { $tree?: unknown; $type?: unknown; $at?: unknown; $_layout?: unknown };
+			return { $tree, $type, $at, $_layout };
+		};
+		const built = rs.build.sourceFile({ statements: [statement()] });
+		const parsed = asNode(parse().statements()[0]);
+		expect(built.$equals(addressOf(built))).toBe(false);
+		expect(parsed.$equals(addressOf(parsed))).toBe(false);
+	});
+
 	it('one built leaf placed twice is one address in object storage and two in arena storage, where its site is its address', () => {
 		const leaf = rs.build.identifier('futures');
 		const first = asNode(rs.build.awaitExpression(leaf).expression());

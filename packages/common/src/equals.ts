@@ -38,7 +38,7 @@ function sameBuiltLeaf(leaf: Addressed, other: Addressed): boolean {
  */
 export function nodeEquals(this: object, other: unknown): boolean {
 	if (other === this) return true;
-	if (other === null || typeof other !== 'object') return false;
+	if (other === null || typeof other !== 'object' || (other as { readonly $equals?: unknown }).$equals !== nodeEquals) return false;
 	const self = this as Addressed;
 	const node = other as Addressed;
 	const tree = treeTokenOf(self) ?? self.$tree;
