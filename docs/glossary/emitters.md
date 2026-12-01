@@ -1103,7 +1103,7 @@ A parameter list with the options parameter put first, typed `ListOptions<option
 
 ### `packages/codegen/src/emitters/factories.ts::leadingOptionsSplit`
 
-The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list. The coercer also passes `keyed` (`KeyedConfigSplit`: the kind and its list key): when the sole argument is a keyed config, the kind's option keys are lifted out of it with `_splitOptions` and become the options, as a nested config's are, so a keyed config passed directly honours its option keys.
+The lines that split a leading options object off a rest argument list: the first argument is the options when it is a plain object with no `$type` and only the permitted keys, and the rest are the items. A list builder, a spread builder with registered slots and the `from()` coercer of the latter emit it, each over its own argument list. The coercer also passes `keyed` (`KeyedConfigSplit`: the kind and its list key): when the sole argument is a keyed config, each of the kind's option keys is read from it by name and becomes an option, as a nested config's are, so a keyed config passed directly honours its option keys; one given there and in the leading options is refused as given twice.
 
 ### `packages/codegen/src/emitters/shared.ts::pruneUnusedImports`
 
@@ -4615,7 +4615,7 @@ The slots of a node that take their value from the options argument instead of t
 
 ### `packages/codegen/src/emitters/shared.ts::optionKeysOf`
 
-The property names of a node's registered slots: the keys its options argument takes. It is the one derivation of that fact. The structure row's `options` (`compoundStructureRow`), the coercer's stamped `_optionKeys` table and the `OmitEach` omission of the config type (`omitRegistered`) all read it. The row and the table are two placements of one fact, because a loose coercer runs without an engine handle and cannot read the engine's structure table, and a lexed kind with options has no structure row. A guard test pins every row's `options` equal to its coercer's `_optionKeys` entry in all five grammars.
+The property names of a node's registered slots: the keys its options argument takes. It is the one derivation of that fact. The structure row's `options` (`compoundStructureRow`), the option keys each coercer reads by name from its own config, the coercer's `_slotKeys` row (the slot keys and these) and the `OmitEach` omission of the config type (`omitRegistered`) all read it. The row and the coercer are two placements of one fact, because a loose coercer runs without an engine handle and cannot read the engine's structure table, and a lexed kind with options has no structure row. A guard test pins every row's `options` inside its coercer's `_slotKeys` entry in all five grammars.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyFactoryShape`
 
@@ -15683,7 +15683,7 @@ For each slot of a kind that is a required choice of arms, the names of the slot
 
 ### `packages/codegen/src/emitters/factories.ts::KeyedConfigSplit`
 
-What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, is split by `_splitOptions` for the kind: its option keys become the call's options, and its slots become the one rest argument. Without it the split reads only a leading options bag.
+What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, has its option keys read by name: they become the call's options, and the config stays the one rest argument. Without it the split reads only a leading options bag.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
