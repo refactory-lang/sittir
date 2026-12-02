@@ -11274,8 +11274,9 @@ Assembles the wrap module: the imports `pruneUnusedImports` leaves, `ParsedOfDat
 #### body
 
 ```text
-// Members resolve through findKindEntry's kind-name chain — an
-// exact-key find misses entries reached via parser-symbol/literal
+// Members resolve through each node's stamped catalog entry
+// (`kindEntry`, which the kind-name chain resolves at construction) —
+// an exact-key find misses entries reached via parser-symbol/literal
 // aliases (`)` → `Rparen`, `||` → `PipePipe`, hidden pairs →
 // `_PropertyIdentifier`) and emitted keys for nonexistent members.
 // The chain also lets TWO model kinds resolve to ONE catalog entry

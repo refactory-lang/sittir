@@ -33,7 +33,7 @@ import {
 import { formDefinedProperties } from './refine-emit.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
-import { collectKindEntries, errorKindEntry, findKindEntry, kindEnumEntryOf, type KindEnumEntry } from './kind-discriminant.ts';
+import { collectKindEntries, errorKindEntry, kindEnumEntryOf, type KindEnumEntry } from './kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
 import type { RecordPlace } from './record-layout.ts';
@@ -114,13 +114,8 @@ export interface EmitWrapConfig extends InnerSideCtx {
 	rootKind?: string;
 }
 
-function declaredParsedType(
-	node: { readonly kind: string; readonly typeName: string },
-	kindEntries: readonly KindEnumEntry[]
-): string | undefined {
-	return findKindEntry(kindEntries, node.kind) !== undefined
-		? `T.${node.typeName}.Parsed`
-		: undefined;
+function declaredParsedType(node: Pick<AssembledNode, 'typeName' | 'kindEntry'>): string | undefined {
+	return node.kindEntry !== undefined ? `T.${node.typeName}.Parsed` : undefined;
 }
 
 function castToParsed(expression: string, parsedType: string | undefined): string {
@@ -138,9 +133,8 @@ function renameUnusedTreeParam(source: string): string {
 	return source.replace(header, header.replace(', tree: TreeHandle)', ', _tree: TreeHandle)'));
 }
 
-function typeStampLines(node: { readonly kind: string }, kindEntries: readonly KindEnumEntry[]): string[] {
-	const entry = findKindEntry(kindEntries, node.kind);
-	return entry === undefined ? [] : [`    $type: TSKindId.${entry.member} as const,`];
+function typeStampLines(node: Pick<AssembledNode, 'kindEntry'>, kindEntries: readonly KindEnumEntry[]): string[] {
+	return node.kindEntry === undefined ? [] : [`    $type: TSKindId.${kindEnumEntryOf(node.kindEntry, kindEntries).member} as const,`];
 }
 
 export namespace wrap {
@@ -200,9 +194,9 @@ function viewPlaces(
 }
 
 function emitEnvelopeOverListHandle(envelope: AuthoredCompound, list: AssembledNode, kindEntries: readonly KindEnumEntry[]): string {
-	const entry = findKindEntry(kindEntries, list.kind);
-	if (entry === undefined) throw new Error(`emitWrap: the list '${list.kind}' under the envelope '${envelope.kind}' has no catalog entry`);
-	const parsed = declaredParsedType(envelope, kindEntries);
+	if (list.kindEntry === undefined) throw new Error(`emitWrap: the list '${list.kind}' under the envelope '${envelope.kind}' has no catalog entry`);
+	const entry = kindEnumEntryOf(list.kindEntry, kindEntries);
+	const parsed = declaredParsedType(envelope);
 	return [
 		`function view${envelope.typeName}(data: RecordPosition, tree: TreeHandle)${returnAnnotation(parsed)} {`,
 		`  const list = view${list.typeName}({ ...data, $type: TSKindId.${entry.member} }, tree);`,
@@ -373,7 +367,7 @@ function emitSeparatedListWrap(node: AssembledList, kindEntries: readonly KindEn
 	const { nodeMap } = ctx;
 	if (!node.rawFactoryName) return undefined;
 	const canonical = canonicalSeparatedListField(node);
-	const parsedType = declaredParsedType(node, kindEntries);
+	const parsedType = declaredParsedType(node);
 	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
 	const view = listSelfViewParts(listSelfViewPlan(node, nodeMap, kindEntries), { elements: dataAccessExpr('data', canonical.storageKey) }, canonical.propertyName, 'wrap', `wrap${node.typeName}`);
 	const members = nodeMemberParts({
@@ -406,7 +400,7 @@ function emitSeparatedListWrap(node: AssembledList, kindEntries: readonly KindEn
 
 function emitFieldCarryingWrap(node: AuthoredCompound, kindEntries: readonly KindEnumEntry[], ctx: InnerSideCtx): string {
 	const { nodeMap } = ctx;
-	const parsedType = declaredParsedType(node, kindEntries);
+	const parsedType = declaredParsedType(node);
 	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
 	const owner = plan.viewPlan?.owner;
 	const view = plan.viewPlan !== undefined && owner !== undefined ? ownerViewParts(plan.viewPlan, dataAccessExpr('data', owner.storage), owner.accessor, 'wrap', `wrap${node.typeName}`) : undefined;
@@ -551,7 +545,7 @@ function handleListParts(node: AuthoredCompound | AssembledList, plan: SeatPlan,
 
 function emitRecordHandle(node: AuthoredCompound | AssembledList, kindEntries: readonly KindEnumEntry[], ctx: InnerSideCtx, places: RecordPlaces, shared: HandleShared): string {
 	const { nodeMap } = ctx;
-	const parsedType = declaredParsedType(node, kindEntries);
+	const parsedType = declaredParsedType(node);
 	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
 	const prefix = `view${node.typeName}`;
 	const functions: string[] = [];
@@ -794,13 +788,13 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		const rows = new Map<string, { row: string; view: string | undefined; native: string | undefined; exact: boolean }>();
 		for (const [kind, node] of this.#ctx.nodeMap.nodes) {
 			if (!isSlotBearingCompound(node) || !this.#emittedStructuralKinds.has(kind)) continue;
-			const entry = findKindEntry(this.#kindEntries, kind);
-			if (entry === undefined) {
+			if (node.kindEntry === undefined) {
 				console.warn(
 					`[codegen] wrap dispatch: '${kind}' resolves to no catalog entry — no numeric dispatch row and no $with setters emitted (no parser-issued $type can reach it)`
 				);
 				continue;
 			}
+			const entry = kindEnumEntryOf(node.kindEntry, this.#kindEntries);
 			if (node instanceof AssembledAlias && (entry.parseId ?? entry.id) !== node.aliasTypeId) {
 				throw new Error(
 					`emitWrap: alias envelope '${kind}' has no catalog entry for its type id ${node.aliasTypeId} — the reader stamps that id and nothing could dispatch it`
@@ -819,12 +813,12 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		const natives = new Map([...rows].flatMap(([member, { native }]) => (native === undefined ? [] : [[member, native] as const])));
 		const unread = new Set([...whitespaceTriviaKinds(this.#ctx.nodeMap), ...depthTriviaKinds(this.#ctx.nodeMap)]);
 		const extras = [...triviaKinds(this.#ctx.nodeMap)].filter((kind) => !unread.has(kind));
-		for (const kind of [...storedTextKinds(this.#ctx.nodeMap, this.#kindEntries).map((stored) => stored.kind), ...extras]) {
-			const entry = findKindEntry(this.#kindEntries, kind);
-			if (entry === undefined) continue;
-			const memberName = entry.member;
+		const leafNodes = [...storedTextKinds(this.#ctx.nodeMap, this.#kindEntries).map((stored) => stored.node), ...extras.flatMap((kind) => this.#ctx.nodeMap.nodes.get(kind) ?? [])];
+		for (const leafNode of leafNodes) {
+			if (leafNode.kindEntry === undefined) continue;
+			const memberName = kindEnumEntryOf(leafNode.kindEntry, this.#kindEntries).member;
 			if (table.has(memberName)) continue;
-			const leaf = triviaPositionsOf(kind, this.#ctx) === undefined ? 'wrapInteriorLeaf' : 'wrapLeaf';
+			const leaf = triviaPositionsOf(leafNode.kind, this.#ctx) === undefined ? 'wrapInteriorLeaf' : 'wrapLeaf';
 			this.#leafWraps.add(leaf);
 			table.set(memberName, `  [TSKindId.${memberName}]: (d, t) => ${leaf}(d, t),`);
 		}
@@ -848,7 +842,8 @@ export class WrapEmitter implements CodegenEmitter<string> {
 
 	#rootTreeLines(rows: ReadonlyMap<string, string>): string[] {
 		if (this.#rootKind === undefined) return [];
-		const rootEntry = findKindEntry(this.#kindEntries, this.#rootKind);
+		const rootStamp = this.#ctx.nodeMap.nodes.get(this.#rootKind)?.kindEntry;
+		const rootEntry = rootStamp === undefined ? undefined : kindEnumEntryOf(rootStamp, this.#kindEntries);
 		if (rootEntry === undefined || !rows.has(rootEntry.member)) {
 			throw new Error(`emitWrap: root kind '${this.#rootKind}' has no wrap-table row — cannot name the wrapped root surface`);
 		}
