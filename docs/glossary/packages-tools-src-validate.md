@@ -602,7 +602,7 @@ The node's kind id (`TSKindId`); a reader resolves it to a kind name through the
 
 ### `packages/tools/src/validate/common.ts::resolveChild`
 
-One child of a node as the config takes it. A scalar passes through. Given no tree or no factory map, a child object passes through unchanged: it is the read node itself, which a builder admits. Given both, the child is hydrated (`hydrateForConfig`) and built through its kind's factory (`buildWithFactory`), and recorded on the caller's `_built` list, so a refused call can dispose it; a kind with no factory of its own is resolved through its single wrapped child. A builder is never handed a node it could not build: an anonymous token object, a kind with no factory and no single wrapped child, and a node nested more than 64 deep each throw, naming the kind and its slot path (`pathOf`).
+One child of a node as the config takes it. A scalar passes through. Given no tree or no factory map, a child object passes through unchanged: it is the read node itself, which a builder admits. Given both, the child is hydrated (`hydrateForConfig`) and built through its kind's factory (`buildWithFactory`), which records the node it built on the caller's `_built` list, so a refused call can dispose it; a kind with no factory of its own is resolved through its single wrapped child. A builder is never handed a node it could not build: an anonymous token object, a kind with no factory and no single wrapped child, and a node nested more than 64 deep each throw, naming the kind and its slot path (`pathOf`).
 
 #### body
 
@@ -838,7 +838,7 @@ otherwise.
 
 ### `packages/tools/src/validate/common.ts::buildWithFactory`
 
-Builds `referenceData` through `factory` by the calling convention its declared shape implies; on the `ir` surface the same convention is applied to the kind's `ir` binding (or its mount route) instead. A text-shaped kind takes the source span, since external-scanner delimiters can't be rebuilt from children. Otherwise its config is read with `nodeToConfig`, which builds each child through `resolveChild`. When the config, the factory or the side writes refuse, the children built for this call and the node, if it was built, are disposed (`disposeBuilt`) before the refusal is rethrown, so a refused build leaves no record in an arena. A child handed in already built is not this call's to dispose.
+Builds `referenceData` through `factory` by the calling convention its declared shape implies; on the `ir` surface the same convention is applied to the kind's `ir` binding (or its mount route) instead. A text-shaped kind takes the source span, since external-scanner delimiters can't be rebuilt from children. Otherwise its config is read with `nodeToConfig`, which builds each child through `resolveChild`. Every node built on the way, a config child or an entry of the node's sides (`writeSides`), goes on this call's own `_built` list. When the config, the factory or the side writes refuse, those nodes and the node itself, if it was built, are disposed (`disposeBuilt`) before the refusal is rethrown, so a refused build leaves no record in an arena. When the factory returns no node, nothing holds them, so they are disposed too. A node the call built goes on the caller's `_built` list. A constant kind's factory-map entry is returned as it is and recorded nowhere, because this call did not build it. A child handed in already built is not this call's to dispose.
 
 #### body
 
@@ -866,7 +866,7 @@ A read node's sides as the lanes build them: from its tree's table while it hold
 
 ### `packages/tools/src/validate/common.ts::writeSides`
 
-A factory rebuilds a node from its config alone, and trivia is not config, so the lanes copy a read node's sides onto the value built from it. It is a copy, not an edit: the sides are written where the built value holds them (`writeTrivia`: an object node's data, a built record's arena table), and none of the trivia writers' refusals apply (a parsed typescript block holds its zero-width automatic semicolon as a stored child, which a built block renders with width). A node read from a tree takes its sides from the tree's table (`tableSides`); a detached copy carries its sides as data, each entry resolved as a child: `rebuildChildren` takes them from the table, and the factory-source emitter seats them from the read.
+A factory rebuilds a node from its config alone, and trivia is not config, so the lanes copy a read node's sides onto the value built from it. It is a copy, not an edit: the sides are written where the built value holds them (`writeTrivia`: an object node's data, a built record's arena table), and none of the trivia writers' refusals apply (a parsed typescript block holds its zero-width automatic semicolon as a stored child, which a built block renders with width). A node read from a tree takes its sides from the tree's table (`tableSides`); a detached copy carries its sides as data, each entry resolved as a child: `rebuildChildren` takes them from the table, and the factory-source emitter seats them from the read. Each entry it builds goes on the `_built` list of the build it serves (`buildWithFactory`), so when a later entry is refused, the earlier ones are disposed with the node.
 
 ### `packages/tools/src/validate/common.ts::directFactoryValue`
 

@@ -1,0 +1,51 @@
+import { describe, expect, it, vi } from 'vitest';
+import { buildFactoryNodeFromReference, type FactoryDispatchArtifacts, type SlotAccessorOf } from '../validate/common.ts';
+
+const KINDS = ['holder', 'child', 'mark', 'word', 'shared'];
+const id = (kind: string): number => KINDS.indexOf(kind) + 1;
+const kindNameFromId = (kindId: number): string | undefined => KINDS[kindId - 1];
+const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false });
+const factorySlots = { holder: { name: { propertyName: 'name', unnamed: false, slotCount: 1, required: false, multiple: false, nonEmpty: false } } };
+
+function disposable(kind: string): { readonly $type: number; readonly [Symbol.dispose]: ReturnType<typeof vi.fn> } {
+	return { $type: id(kind), [Symbol.dispose]: vi.fn() };
+}
+
+function refused(): never {
+	throw new Error('refused');
+}
+
+const sides = (...kinds: string[]) => ({ $_layout: { trivia: { leading: kinds.map((kind) => ({ $type: id(kind) })) } } });
+
+function build(data: object, kind: string, factoryMap: Record<string, unknown>, shapes: Record<string, string> = {}): unknown {
+	const artifacts = { factoryMap, factoryShapes: { word: 'text', ...shapes }, fieldAliasMap: {}, factoryFields: {}, factorySlots } as unknown as FactoryDispatchArtifacts;
+	return buildFactoryNodeFromReference(data as never, kind, artifacts, { kindNameFromId, accessorOf, tree: {} as never });
+}
+
+describe('the validators release what a refused build built', () => {
+	it('releases the children of a factory that returns null', () => {
+		const child = disposable('child');
+		expect(build({ $type: id('holder'), _name: { $type: id('child') } }, 'holder', { holder: () => null, child: () => child })).toBeNull();
+		expect(child[Symbol.dispose]).toHaveBeenCalledOnce();
+	});
+
+	it('releases the sides already built when a later side is refused', () => {
+		const holder = disposable('holder');
+		const mark = disposable('mark');
+		expect(() => build({ $type: id('holder'), ...sides('mark', 'child') }, 'holder', { holder: () => holder, mark: () => mark, child: refused })).toThrow('refused');
+		expect(mark[Symbol.dispose]).toHaveBeenCalledOnce();
+		expect(holder[Symbol.dispose]).toHaveBeenCalledOnce();
+	});
+
+	it('releases a node built from text when its sides are refused', () => {
+		const word = disposable('word');
+		expect(() => build({ $type: id('word'), $text: 'w', ...sides('child') }, 'word', { word: () => word, child: refused })).toThrow('refused');
+		expect(word[Symbol.dispose]).toHaveBeenCalledOnce();
+	});
+
+	it('leaves a factory-map constant alone when the build that used it is refused', () => {
+		const shared = disposable('shared');
+		expect(() => build({ $type: id('holder'), _name: { $type: id('shared') } }, 'holder', { holder: refused, shared }, { shared: 'constant' })).toThrow('refused');
+		expect(shared[Symbol.dispose]).not.toHaveBeenCalled();
+	});
+});

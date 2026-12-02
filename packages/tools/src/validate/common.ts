@@ -1234,9 +1234,7 @@ function resolveChild(child: unknown, opts: NodeToConfigOpts): unknown {
 		if (inner === undefined) throw new Error(`nodeToConfig: ${kind} has no factory and no single wrapped child, at ${pathOf(opts)}`);
 		return resolveChild(inner, { ...opts, _depth: _depth + 1 });
 	}
-	const built = buildWithFactory(hydrated, kind, factory, { ...opts, _depth: _depth + 1 });
-	opts._built?.push(built);
-	return built;
+	return buildWithFactory(hydrated, kind, factory, { ...opts, _depth: _depth + 1 });
 }
 
 function wrappedValues(node: ReadNodeLike, opts: NodeToConfigOpts): unknown[] {
@@ -1589,19 +1587,23 @@ function buildWithFactory(
 	const shape = opts.factoryShapes?.[kind] ?? 'config';
 	if (shape === 'constant') return entry;
 	const factory = entry as (...args: unknown[]) => unknown;
-	if (shape === 'text') {
-		return writeSides(referenceData, (irStrictFor(kind, undefined, opts) ?? factory)(readNodeText(referenceData, opts)), opts);
-	}
 	const children: unknown[] = [];
+	const tracked = { ...opts, _built: children };
 	let built: unknown;
 	try {
-		const config = nodeToConfig(referenceData, { ...opts, _built: children });
-		built = (irStrictFor(kind, config, opts) ?? factory)(...factoryArgs(kind, shape, config, referenceData, opts));
-		return writeSides(referenceData, built, opts);
+		if (shape === 'text') built = (irStrictFor(kind, undefined, opts) ?? factory)(readNodeText(referenceData, opts));
+		else {
+			const config = nodeToConfig(referenceData, tracked);
+			built = (irStrictFor(kind, config, opts) ?? factory)(...factoryArgs(kind, shape, config, referenceData, opts));
+		}
+		writeSides(referenceData, built, tracked);
 	} catch (error) {
 		for (const node of [built, ...children]) disposeBuilt(node);
 		throw error;
 	}
+	if (built !== null && typeof built === 'object') opts._built?.push(built);
+	else for (const node of children) disposeBuilt(node);
+	return built;
 }
 
 export function disposeBuilt(node: unknown): void {
@@ -1629,11 +1631,10 @@ function groupSides(source: ReadNodeLike, opts: NodeToConfigOpts): NodeTrivia | 
 	return carried &&(mapTriviaEntries(carried, (entries) => entries.map((entry) => resolveChild(entry, childOpts(opts)))) as NodeTrivia);
 }
 
-function writeSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): unknown {
-	if (built === null || typeof built !== 'object') return built;
+function writeSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): void {
+	if (built === null || typeof built !== 'object') return;
 	const trivia = groupSides(source, opts);
 	if (trivia !== undefined) writeTrivia(built, trivia);
-	return built;
 }
 
 function directFactoryValue(
