@@ -4,7 +4,7 @@
 which assumed the native read stamps the alias target; it stamps the grammar
 symbol). Implementation plan to follow.
 
-**Amended 2026-12-02 (the maintainer):** an alias over a visible kind is not a node of its own, in storage or in types. On master, every alias of `identifier` was an envelope: a `$type` of the alias with a nested `content` slot holding an identifier. The parser issues one node there (the table below: terminal storage under an alias), so the slot isn't nested. The maintainer: "the slot shouldn't be nested.... from a storage PoV.... but also from a type PoV we should inventory all alias envelopes of this flavor.... they should be a different model kind with a different handling.... perhaps no node model at all". Such an alias is its storage kind under the alias's kind id and name. **The model type is `AssembledAlias`** (the maintainer, same day: "a separate model type for this circumstance instead of having a storage alias field and effectively duplicating everything from the alias source"), as the 2026-09-23 ruling first defined it, a display over a visible storage. The maintainer then fixed its form: "Make a new AssembledAlias class which is just a pointer to the storageTypeId". It holds the alias's own identity and its storage's kind id, and copies nothing. Whatever needs the storage's shape looks it up by that id, and every surface derives from the storage under the alias's id. One shared helper builds, once at link, each alias's resolved view (its identity over the storage found by that id), and the node map holds the view, so code that reads a kind's shape is unchanged (the maintainer: "Do A, we should get a compile time error for any non refactored spot"). `AssembledAlias` itself carries no shape and is not assignable to a shape class, so code that reads shape from a raw alias fails to compile. Its only route to shape is the helper. It replaces A.6's flat display, with its `aliasStorage` field and link's body copy, for all of them: the eight aliases of `identifier` and the ten A.6 flattened. Reserved words stay where they live, on the slot that holds the alias, each site checking its own set. The class that held aliases until now is renamed `AssembledSupertypeEnvelope` (the maintainer: "Rename the existing assembled alias"; not "wrapper", which the 2026-08-29 naming ruling rejected). It is an `AssembledEnvelope` for an alias over a supertype, which the parser does wrap (python `as_pattern_target`, rust `closure_parameter`). An alias over a hidden rule stays a plain `AssembledEnvelope` (typescript `lhs_expression`). sittir-design builds this in its own PR from master, before builders plan Task 9.
+**Amended 2026-12-02 (the maintainer):** an alias over a visible kind is not a node of its own, in storage or in types. On master, every alias of `identifier` was an envelope: a `$type` of the alias with a nested `content` slot holding an identifier. The parser issues one node there (the table below: terminal storage under an alias), so the slot isn't nested. The maintainer: "the slot shouldn't be nested.... from a storage PoV.... but also from a type PoV we should inventory all alias envelopes of this flavor.... they should be a different model kind with a different handling.... perhaps no node model at all". Such an alias is its storage kind under the alias's kind id and name. **The model type is `AssembledAlias`** (the maintainer, same day: "a separate model type for this circumstance instead of having a storage alias field and effectively duplicating everything from the alias source"), as the 2026-09-23 ruling first defined it, a display over a visible storage. The maintainer then fixed its form: "Make a new AssembledAlias class which is just a pointer to the storageTypeId". It holds the alias's own identity and its storage's kind id, and copies nothing. Whatever needs the storage's shape looks it up by that id, and every surface derives from the storage under the alias's id. One shared helper builds, once at link, each alias's resolved view (its identity over the storage found by that id), and the node map holds the view, so code that reads a kind's shape is unchanged (the maintainer: "Do A, we should get a compile time error for any non refactored spot"). `AssembledAlias` itself carries no shape and is not assignable to a shape class, so code that reads shape from a raw alias fails to compile. Its only route to shape is the helper. It replaces A.6's flat display, with its `aliasStorage` field and link's body copy, for all of them: the eight aliases of `identifier` and the ten A.6 flattened. Reserved words stay where they live, on the slot that holds the alias, each site checking its own set. The class that held aliases until now is renamed `AssembledSupertypeEnvelope` (the maintainer: "Rename the existing assembled alias"; not "wrapper", which the 2026-08-29 naming ruling rejected). It is an `AssembledEnvelope` for an alias over a supertype, which the parser does wrap (python `as_pattern_target`, rust `closure_parameter`). An alias over a hidden rule stays a plain `AssembledEnvelope` (typescript `lhs_expression`). sittir-design finalized it, and sittir-implement builds it from `plans/2026-12-02-alias-identity.md` as its own PR from master, before builders plan Task 9 (the maintainer: "After finalizing the change, sittir-design hands it to implement").
 
 **Goal:** close every open alias defect on the identity model the repo
 already has: a parsed node carries two parser-issued identities, the grammar
@@ -404,47 +404,47 @@ diagnostics in `2026-09-22-unsupported-shape-diagnostics-design.md`.
 - `display-union-mixed` fires on a unit fixture and is silent on all three
   grammars.
 
-## Amendment 2026-10-24 — an alias envelope is flat on the low-level surface
+## Amendment 2026-10-24 — an alias over a visible kind is flat on the low-level surface
 
 **Status:** approved ruling, 2026-10-24. Where this section and A.2
-disagree, this section wins.
+disagree, this section wins. Amended 2026-12-02 (the amendment at the top):
+the word displays are no longer kept apart, and nothing is copied.
 
-### A.6 An alias envelope is its storage's shape under its own kind id
+### A.6 An alias over a visible kind is its storage's shape under its own kind id
 
 The bindings spec's §9 says an alias kind's builder "builds the aliased
 rule's node under the alias's kind id"; A.2 gave every display one
 `content` slot instead. This section settles it for the low-level surface.
 Three classes of alias site are told apart by structure, never by a list,
-read from stamped facts: the link-pinned word rule and the model's
-supertype flag.
+read from stamped facts: the model's hidden and supertype flags.
 
 - **A hidden-nonterminal envelope** (`AssembledEnvelope`, a hidden
   nonterminal the parser materializes under an alias: typescript
   `lhs_expression`, rust `let_chain` and `block_comment_content`, python
   `simple_statements` and `simple_pattern`) is unchanged. Its slots are the
-  hidden rule's body. Python's `as_pattern_target`, which materializes the
-  hidden supertype `expression` (node-types: no fields, one required
-  child), is a wrapper in the parse tree and keeps its one slot too.
-- **A word display** is an alias whose storage is the grammar's `word`
+  hidden rule's body.
+- **A supertype envelope** (`AssembledSupertypeEnvelope`) is an alias over a
+  hidden supertype, which the parser wraps in the parse tree: python
+  `as_pattern_target` over `expression` (node-types: no fields, one
+  required child) and rust `closure_parameter` over `_pattern`. It keeps
+  its one `content` slot.
+- **An alias over a visible kind** (`AssembledAlias`) is every other alias:
+  its storage is neither hidden nor a supertype. It is flat. The word
+  displays are among them: an alias whose storage is the grammar's `word`
   rule, with any keyword tokens relaxed to it (the relaxed-keywords spec's
-  Recognition). It is the relaxed word, not an envelope, and this section
-  does not change it: it keeps today's spelling, with no `ir` key; the slot
-  that holds it takes `identifier`, built or text, and each slot checks its
-  own stamped word set. A built relaxed name is a plain identifier, and the
-  reader maps a relaxed keyword token at a relaxation site back to the
-  display, so built and read agree by stamped kind. The word displays are
-  rust `field_identifier`, `shorthand_field_identifier` and
+  Recognition), is the word under the display's kind id, and each slot that
+  holds one checks its own stamped word set. The reader maps a relaxed
+  keyword token at a relaxation site back to the display. The word displays
+  are rust `field_identifier`, `shorthand_field_identifier` and
   `type_identifier`, and typescript `property_identifier`,
   `shorthand_property_identifier`, `shorthand_property_identifier_pattern`,
   `statement_identifier` and `type_identifier`.
-- **An alias envelope** is every other alias: its storage is neither the
-  word nor a supertype. It is flat.
 
-**The rule.** On every low-level surface an alias envelope is its storage's
+**The rule.** On every low-level surface an alias over a visible kind is its storage's
 shape under the display's kind id. It has no `content` member, slot, wire
 key, record word or builder parameter. Its storage is a model fact link
 resolves once (a display → storage table) and the emitters consume at
-codegen. An alias envelope has exactly one storage: one with several is a
+codegen. Such an alias has exactly one storage: one with several is a
 compile-time diagnostic, so the table maps each display to one kind. A
 bindings fold is the one display over several storages: they render one
 template, and the fold is one kind with one builder (portable generated
@@ -456,7 +456,7 @@ the native node struct is the storage's, and spacing sites and options
 addresses stay keyed by the storage kind, reached through the table. The
 storage is internal: no public reader names it.
 
-**Building.** Every alias envelope has an `ir` key, and its builder takes
+**Building.** Every alias over a visible kind except a word display has an `ir` key (a word display has none, as before), and its builder takes
 its storage's parameters. A slot that holds the display admits only the
 display: a storage node is never re-kinded implicitly, since re-kinding a
 built node is a clone and a clone is explicit. This replaces "an alias has
@@ -481,9 +481,10 @@ repeated); rust `method_declaration` over `function_item` and
 | native | the storage's struct (`FunctionItemNode`), with the display id in its `#[node(kind = …)]` list; the read stamps the display id and reads the storage's slots from the same parser node |
 | record | the storage's layout, with the display id in the kind word: one record per parsed node instead of an envelope and its content |
 
-**2. One terminal that is not the word.** Rust `crate_visibility_modifier`
-over `crate`; typescript `this_type` over `this`; regex `lazy` over `?` and
-`unicode_property_name` over the `unicode_property` pattern leaf.
+**2. One terminal.** Rust `crate_visibility_modifier` over `crate`;
+typescript `this_type` over `this`; regex `lazy` over `?` and
+`unicode_property_name` over the `unicode_property` pattern leaf; and the
+word displays over the word.
 
 | surface | flat |
 | --- | --- |
@@ -500,39 +501,36 @@ word display's relaxed keywords, so no third shape is modelled.
 
 #### What stays internal, and what goes
 
-- Link gives the display a copy of its storage's body, taken after the last
-  pass that shapes the storage's rule, and keeps the display → storage
-  table. The copy adds nothing the parser sees: no kind id, no enrich
-  change. It carries the body only (slots, shape, list facts);
-  memberships, variant parents, supertype rows and claims come from the
-  sites where the parser issues the display, never from the storage.
-  Assemble then derives the display's members, readers, builder, `$with`,
-  types, JSON and guard from its own rule like any kind's, and a
-  compile-time check holds each display's assembled slots equal to its
-  storage's, slot by slot. `AssembledAlias` remains for word displays and
-  as_pattern_target.
+- Assemble makes an `AssembledAlias`, which holds the display's identity
+  and its storage's kind id, and link puts its resolved view in the node
+  map. Nothing is copied: the view is the storage node under the display's
+  identity, sharing the storage's slot objects. Memberships, variant
+  parents, supertype rows and claims come from the sites where the parser
+  issues the display, never from the storage. node-model.json5 writes the
+  alias as its identity and its storage's kind name under `aliasStorage`
+  (the file names kinds and holds no kind ids), and every reader of the
+  file resolves it through one helper.
 - The native side has one layout, the storage's: the native struct, the
   record layout, spacing sites, options addresses and every id that
   crosses the native boundary are the storage's, reached through the
-  table. Ids the copy re-roots stay inside the model. Bindings routes
-  through an alias envelope start at the storage's slots, with no content
+  table. Bindings routes
+  through an alias over a visible kind start at the storage's slots, with no content
   step.
-- For an alias envelope, the content step's surfaces go: the
+- For an alias over a visible kind, word displays included, the content step's surfaces go: the
   `__aliasContent__` brand and `<Alias>.Types`, `_content` and `content()`,
   admission of the storage's node at the display's slots
   (`aliasContentAdmission`, `admitAliasContent`), the content accessor's
   hydration role (`contentRole`), alias-content trivia ownership
   (`envelopeKindOf`), the `display, content = content` native node form,
-  and the validator's display → storage redirect. Word displays keep what
-  serves them.
+  and the validator's display → storage redirect.
 
 #### Acceptance
 
-- Each alias envelope's interface, builder, JSON, native struct and record
-  carry its storage's members and no `content`, and `ir` has a key for it.
-- A built alias envelope and a read one are byte-identical per validation
+- Each such alias's interface, builder, JSON, native struct and record
+  carry its storage's members and no `content`, and `ir` has a key for it unless it is a word display.
+- A built alias over a visible kind and a read one are byte-identical per validation
   entry.
-- Every word display's rows are unchanged, and a slot that holds one still
-  takes `identifier`.
-- Each alias envelope's assembled slots equal its storage's, checked at
-  compile time.
+- Each word display reads `$text`, builds from text and round-trips in
+  both storages, and each slot that holds one checks its own word set.
+- Each alias's view shares its storage's slot objects, and reading shape
+  from a raw `AssembledAlias` is a compile error.
