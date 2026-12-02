@@ -644,8 +644,8 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 function blankedEmptyChoices(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>): ReadonlyMap<string, readonly string[]> {
 	const erased = new Map(
 		[...dead].flatMap((name) => {
-			const paths = emptyChoicesWithin(rules[name]);
-			return paths.length === 0 ? [] : [[name, paths] as const];
+			const records = emptyChoicesWithin(rules[name]);
+			return records.length === 0 ? [] : [[name, records] as const];
 		})
 	);
 	if (erased.size === 0) return erased;

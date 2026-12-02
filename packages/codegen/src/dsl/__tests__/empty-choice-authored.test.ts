@@ -149,6 +149,18 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			"source: ($) => prec(1, choice(seq('a', choice($.id, choice())), seq('b', choice($.id, choice())), seq('c', choice($.id, choice())))), id: () => /[a-z]+/",
 			{ bindings: "edits: { source: { '0/1/0': variant('a_id'), '0/1/1': variant('a_none'), '2/1/0': variant('c_id'), '2/1/1': variant('c_none') } }" },
 			[['source', 'content/members.1'], ['source', 'content/members.2/members.1/members.1'], ['source', 'content/members.4']]
+		],
+		[
+			'once for each of two choices at one written path, one the factoring erased and one an edit writes there, under a choice an edit carves into a variant',
+			"source: () => seq('(', choice(choice('a', choice()), optional('b')), ')')",
+			{ bindings: "edits: { source: [{ '1/0': () => choice('x', choice()) }, { 1: variant('v') }, { 1: (_, old) => field('source_v', old) }] }" },
+			[['source_v', ''], ['source_v', '']]
+		],
+		[
+			'once for one choice written in two choice arms the shared-optional factoring reads as optionals, which copies its record twice onto the choice it builds',
+			"source: ($) => { const e = choice(); return seq('(', choice(choice($.a, e), choice($.b, e)), ')'); }, a: () => /[a-z]+/, b: () => /[0-9]+/",
+			{},
+			[['source', 'members.1']]
 		]
 	])('%s', async (_label, rules, layers, expected) => {
 		expect(await emptyChoices(rules, layers)).toEqual(expected);

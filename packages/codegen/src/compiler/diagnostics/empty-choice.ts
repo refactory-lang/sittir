@@ -1,11 +1,11 @@
-import { emptyChoicesAt } from '../../dsl/annotations.ts';
+import { emptyChoiceIdentity, emptyChoicesAt } from '../../dsl/annotations.ts';
 import { isEmptyChoice } from '../../dsl/rule-patterns.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import type { EmptyChoice, RawGrammar } from '../types.ts';
 import { rulePositionsOf } from './rule-positions.ts';
 
 export function emptyChoicesOf(rules: Readonly<Record<string, unknown>>): EmptyChoice[] {
-	const recordsOf = (node: unknown): readonly string[] => (isEmptyChoice(node) ? [''] : emptyChoicesAt(node, ''));
+	const recordsOf = (node: unknown): readonly string[] => (isEmptyChoice(node) ? [emptyChoiceIdentity(node as object)] : emptyChoicesAt(node));
 	const sites = rulePositionsOf(rules, (node) => (recordsOf(node).length > 0 ? node : undefined)).flatMap(({ ownerKind, path, found }) =>
 		recordsOf(found).map((record) => ({ ownerKind, path, record }))
 	);

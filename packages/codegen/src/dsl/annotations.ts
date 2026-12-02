@@ -20,9 +20,19 @@ export function annotationsOf(rule: unknown): RuleAnnotations | undefined {
 	return node?.annotations;
 }
 
-export function emptyChoicesAt(rule: unknown, at: string): string[] {
-	const paths = (rule as { annotations?: RuleAnnotations } | null | undefined)?.annotations?.emptyChoices ?? [];
-	return paths.map((path) => (at === '' ? path : path === '' ? at : `${at}/${path}`));
+const emptyChoiceIdentities = new WeakMap<object, string>();
+let mintedEmptyChoices = 0;
+
+export function emptyChoiceIdentity(choice: object): string {
+	const known = emptyChoiceIdentities.get(choice);
+	if (known !== undefined) return known;
+	const minted = `#${mintedEmptyChoices++}`;
+	emptyChoiceIdentities.set(choice, minted);
+	return minted;
+}
+
+export function emptyChoicesAt(rule: unknown): readonly string[] {
+	return (rule as { annotations?: RuleAnnotations } | null | undefined)?.annotations?.emptyChoices ?? [];
 }
 
 export function withoutEmptyChoices(annotations: RuleAnnotations | undefined): RuleAnnotations | undefined {
@@ -39,15 +49,15 @@ export function clearedEmptyChoices<T>(rule: T): T {
 }
 
 export function emptyChoicesWithin(rule: unknown): string[] {
-	return positionsWithin(rule, (node) => (isEmptyChoice(node) || emptyChoicesAt(node, '').length > 0 ? node : undefined)).flatMap(({ path, found }) =>
-		isEmptyChoice(found) ? [path] : emptyChoicesAt(found, path)
+	return positionsWithin(rule, (node) => (isEmptyChoice(node) || emptyChoicesAt(node).length > 0 ? node : undefined)).flatMap(({ found }) =>
+		isEmptyChoice(found) ? [emptyChoiceIdentity(found)] : emptyChoicesAt(found)
 	);
 }
 
-export function withEmptyChoices<T>(rule: T, paths: readonly string[]): T {
-	if (paths.length === 0) return rule;
+export function withEmptyChoices<T>(rule: T, records: readonly string[]): T {
+	if (records.length === 0) return rule;
 	const node = rule as { annotations?: RuleAnnotations };
-	return { ...(node as object), annotations: { ...node.annotations, emptyChoices: [...(node.annotations?.emptyChoices ?? []), ...paths] } } as T;
+	return { ...(node as object), annotations: { ...node.annotations, emptyChoices: [...(node.annotations?.emptyChoices ?? []), ...records] } } as T;
 }
 
 export function withHoistedAnnotation<T>(rule: T): T {

@@ -220,7 +220,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 				const kept = withoutEmptyChoices(annotations);
 				const reference = kept === undefined ? ctx.symbol(name) : ({ ...ctx.symbol(name), annotations: kept } as R);
 				const spelled = site === bodySites.get(name) ? [] : emptyChoicesWithin(selected.get(key) ?? bodyOf(site));
-				return withEmptyChoices(reference, [...emptyChoicesAt(site, ''), ...spelled]);
+				return withEmptyChoices(reference, [...emptyChoicesAt(site), ...spelled]);
 			}
 		});
 		if (holds) out[owner] = rewritten;

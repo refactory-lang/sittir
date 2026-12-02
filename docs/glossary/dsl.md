@@ -2886,11 +2886,11 @@ unwraps `prec` and a stamp on the wrapper is lost.
 
 ### `packages/codegen/src/dsl/annotations.ts::withEmptyChoices`
 
-The rule with the given paths appended to its own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`), or the same object when there are none, so a rewrite that erased nothing keeps its identity. Unlike `withAnnotations`, an ALIAS is not transparent here: the node returned is the records' carrier, and `emptyChoicesOf` reads each node's own annotations.
+The rule with the given records appended to its own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`), or the same object when there are none, so a rewrite that erased nothing keeps its identity. Unlike `withAnnotations`, an ALIAS is not transparent here: the node returned is the records' carrier, and `emptyChoicesOf` reads each node's own annotations.
 
 ### `packages/codegen/src/dsl/annotations.ts::emptyChoicesAt`
 
-A node's own `emptyChoices` entries (`types/rule.ts::RuleAnnotations`), each joined under `at`. A pass that consumes an annotated node joins its entries to the node's position in the rule it replaces and carries them to the node it builds, so entries from several consumed nodes stay distinct on that carrier (the token-form split's `erasedAt` and `outermostChoices`, `transform.ts::extractNonEmpty`, `transform.ts::planSiblingVariantHoist`, `emptyChoicesWithin`). `compiler/diagnostics/empty-choice.ts::emptyChoicesOf` reads the entries unjoined: a record is reported at its carrier.
+A node's own `emptyChoices` records (`types/rule.ts::RuleAnnotations`), each the identity of an empty choice a rewrite erased (`emptyChoiceIdentity`). A pass that consumes an annotated node carries its records unchanged to the node it builds (the token-form split's `erasedBy` and `outermostChoices`, `transform.ts::extractNonEmpty`, `transform.ts::planSiblingVariantHoist`, `emptyChoicesWithin`), and `compiler/diagnostics/empty-choice.ts::emptyChoicesOf` reports each at its carrier.
 
 ### `packages/codegen/src/dsl/annotations.ts::withoutEmptyChoices`
 
@@ -2898,11 +2898,15 @@ A rule's annotations without `emptyChoices`, or `undefined` when nothing else is
 
 ### `packages/codegen/src/dsl/annotations.ts::clearedEmptyChoices`
 
-The rule without its own `emptyChoices` annotation (`withoutEmptyChoices`), its other annotations kept, or the same object when it has none. A pass that rebuilds a node by spreading one it consumed, and carries that node's record re-anchored itself, clears the spread copy first, so the record is not reported twice (`transform/transform.ts::tryHoistSiblingVariants`).
+The rule without its own `emptyChoices` annotation (`withoutEmptyChoices`), its other annotations kept, or the same object when it has none. A pass that rebuilds a node by spreading one it consumed, and carries that node's records itself, clears the spread copy first, so the record is not reported twice (`transform/transform.ts::tryHoistSiblingVariants`).
 
 ### `packages/codegen/src/dsl/annotations.ts::emptyChoicesWithin`
 
-Every empty choice within a rule, one entry each: an empty `CHOICE` (`rule-patterns.ts::isEmptyChoice`) by its path from the rule, and each node's `emptyChoices` entries joined to that node's path (`emptyChoicesAt`), so entries from different nodes stay distinct. A rewrite that consumes the rule and stamps the node it builds takes them from here (`layer.ts::blankedEmptyChoices`, `transform/transform.ts::extractNonEmpty`, `rule-transforms.ts::mintInlineTextTokens`).
+Every empty choice within a rule: each empty `CHOICE` (`rule-patterns.ts::isEmptyChoice`) by its identity (`emptyChoiceIdentity`), and each node's own records (`emptyChoicesAt`). A rewrite that drops a member or consumes the rule, and stamps the node it builds, takes them from here (`layer.ts::blankedEmptyChoices`, `transform/transform.ts::extractNonEmpty`, `transform/transform.ts::planSiblingVariantHoist`, `transform/token-forms.ts::erasedBy`, `rule-transforms.ts::mintInlineTextTokens`).
+
+### `packages/codegen/src/dsl/annotations.ts::emptyChoiceIdentity`
+
+The identity of an empty `choice()` node, `#` and a number, stamped the first time a rewrite erases the node or `compiler/diagnostics/empty-choice.ts::emptyChoicesOf` reads it, and returned unchanged every time after. It is keyed on the node itself, so one node reached twice, as one `choice()` value written in two places that one rewrite erases, gives one record, and `emptyChoicesOf` reports the copy once; a `choice()` an edit writes is a node of its own and has an identity of its own, even where it replaces one at the same path. Identities are unique within the process, so no two erased choices of one evaluation share one.
 
 
 ### `packages/codegen/src/dsl/builders.ts::slotShaped`
