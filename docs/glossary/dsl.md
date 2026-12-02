@@ -6321,7 +6321,7 @@ Token rules grouped by body (`tokenBodyKey`), in the order given: for each body,
 
 ### `packages/codegen/src/dsl/builders.ts::collapsedInto`
 
-A wrapper that collapses into its one survivor: a sequence of one member, or a choice whose one non-blank arm became optional. The wrapper's attributes merge onto the survivor by the composition rules every collapse uses: `rule-attrs.ts::withAttrsFrom`'s absent-only transfer for the identity and flag attributes, and the multiplicity lattice for the composing one (`withWrapperMultiplicity`), so a survivor `optional` inside an `array` sequence is `array`. The one collapse for `buildSeq` and simplify's sequence and choice collapses (`compiler/simplify.ts::collapseSingleMemberSeq`, `simplifySeqRule`, `simplifyChoiceRule`).
+A wrapper that collapses into its one survivor: a sequence of one member, or a choice whose one non-blank arm became optional. The wrapper's attributes merge onto the survivor by the composition rules every collapse uses: `rule-attrs.ts::withAttrsFrom`'s absent-only transfer for the identity and flag attributes, and the multiplicity lattice for the composing one (`withWrapperMultiplicity`), so a survivor `optional` inside an `array` sequence is `array`. The wrapper's `fixedTokens` join the survivor's (`rule-attrs.ts::withFixedTokens`). The one collapse for `buildSeq` and simplify's sequence and choice collapses (`compiler/simplify.ts::collapseSingleMemberSeq`, `simplifySeqRule`, `simplifyChoiceRule`).
 
 ### `packages/codegen/src/dsl/builders.ts::withWrapperMultiplicity`
 
@@ -9256,6 +9256,14 @@ Runs a factoring over a kind's root so each root fact ends up on one node. `hidd
 ### `packages/codegen/src/dsl/rule-attrs.ts::ownRuleIds`
 
 A rule's own id followed by the ids it absorbed (`absorbedIds`): every id that names this rule, without looking into its content. `absorbIds` gives a host the own ids of the rules it replaces, and the render reads them to match a join fact keyed by an id the rule absorbed.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::fixedTokensWithin`
+
+The grammar kinds the fixed tokens in `rule` parse as: its own `fixedTokens`, a literal's `resolvedKindId`, and the same of each member of a sequence or choice. A literal has two ids. Its `resolvedKindId` is the kind it shows as, which is what the edge and layout readers take it for. The kind it parses as goes in `fixedTokens` only when the two differ, as for the literal an anonymous alias lowers to (`compiler/link.ts::resolveRule`). For a plain literal, or one a renderAs lowers, the two ids are the same, so it needs no `fixedTokens`. This is the one reader of the kinds a literal parses as. `compiler/collect-slots.ts::stampArms` matches each slot's stored kind against an arm's.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::withFixedTokens`
+
+`rule` with `kinds` added to its `fixedTokens`, sorted and without repeats, or `rule` itself when that leaves none. Link puts there the kind a literal parses as when it differs from the kind it shows as (`compiler/link.ts::resolveRule`). Simplify moves the kinds of the literals it strips from a sequence onto what survives (`compiler/simplify.ts::simplifySeqRule`, `builders.ts::collapsedInto`), so an arm's fixed tokens outlive the stripping. `fixedTokensWithin` reads them.
 
 ### `packages/codegen/src/dsl/rule-metadata.ts::aliasStorageOf`
 

@@ -1,4 +1,4 @@
-import { CHOICE, SEQ } from '../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, PhaseName, Rule, RuleBase, Multiplicity, RuleId, RuleAnnotations, SeqRule } from '../types/rule.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { separatorFactsEqual } from './rule-patterns.ts';
@@ -213,4 +213,16 @@ export function rebaseRuleIds<R extends AnyRule>(body: R, hostId: RuleId | undef
 	if (hostId === undefined) return body;
 	const rebase = (r: R): R => (r.id === undefined ? r : { ...r, id: rebasedRuleId(r.id, hostId) });
 	return rebase(new RuleWalker<R>().map(body, rebase));
+}
+
+export function fixedTokensWithin(rule: AnyRule): readonly number[] {
+	const own = rule.fixedTokens ?? [];
+	const literal = rule.type === STRING && rule.resolvedKindId !== undefined ? [rule.resolvedKindId] : [];
+	const members = rule.type === SEQ || rule.type === CHOICE ? rule.members.flatMap(fixedTokensWithin) : [];
+	return [...own, ...literal, ...members];
+}
+
+export function withFixedTokens<R extends AnyRule>(rule: R, kinds: readonly number[]): R {
+	const fixedTokens = [...new Set([...(rule.fixedTokens ?? []), ...kinds])].sort((a, b) => a - b);
+	return fixedTokens.length === 0 ? rule : { ...rule, fixedTokens };
 }

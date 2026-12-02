@@ -1749,3 +1749,7 @@ The escape text of the string, when it has one.
 ### `packages/codegen/src/types/rule.ts::StringRule::singleLine`
 
 `true` when the string is confined to one line.
+
+### `packages/codegen/src/types/rule.ts::RuleBase::fixedTokens`
+
+Grammar kind ids of fixed tokens the rule writes that its literal members do not show. That is the kind a literal parses as when it differs from the kind it shows as (its `resolvedKindId`), and the kinds of the literals simplify stripped from under the rule. It is read only through `dsl/rule-attrs.ts::fixedTokensWithin`, and set through `withFixedTokens`.

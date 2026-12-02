@@ -13026,23 +13026,19 @@ export interface InterpolatedStringExpression {
 		readonly interpolationRegularStart: SlotHint<NonNullable<T.InterpolationRegularStart>>;
 		readonly interpolationVerbatimStart: SlotHint<NonNullable<T.InterpolationVerbatimStart>>;
 		readonly interpolationRawStart: SlotHint<NonNullable<T.InterpolationRawStart>>;
-		readonly interpolationStartQuote: SlotHint<NonNullable<T.InterpolationStartQuote>>;
-		readonly interpolationEndQuote: SlotHint<NonNullable<T.InterpolationEndQuote>>;
+		readonly interpolationStartQuote: SlotHint<T.InterpolationStartQuote, true>;
+		readonly interpolationEndQuote: SlotHint<T.InterpolationEndQuote, true>;
 		readonly $clears: {
 			readonly interpolatedStringContents:
 				| 'interpolatedVerbatimStringContents'
 				| 'interpolatedRawStringContents'
 				| 'interpolationVerbatimStart'
-				| 'interpolationRawStart'
-				| 'interpolationStartQuote'
-				| 'interpolationEndQuote';
+				| 'interpolationRawStart';
 			readonly interpolatedVerbatimStringContents:
 				| 'interpolatedStringContents'
 				| 'interpolatedRawStringContents'
 				| 'interpolationRegularStart'
-				| 'interpolationRawStart'
-				| 'interpolationStartQuote'
-				| 'interpolationEndQuote';
+				| 'interpolationRawStart';
 			readonly interpolatedRawStringContents:
 				| 'interpolatedStringContents'
 				| 'interpolatedVerbatimStringContents'
@@ -13052,27 +13048,13 @@ export interface InterpolatedStringExpression {
 				| 'interpolatedVerbatimStringContents'
 				| 'interpolatedRawStringContents'
 				| 'interpolationVerbatimStart'
-				| 'interpolationRawStart'
-				| 'interpolationStartQuote'
-				| 'interpolationEndQuote';
+				| 'interpolationRawStart';
 			readonly interpolationVerbatimStart:
 				| 'interpolatedStringContents'
 				| 'interpolatedRawStringContents'
 				| 'interpolationRegularStart'
-				| 'interpolationRawStart'
-				| 'interpolationStartQuote'
-				| 'interpolationEndQuote';
+				| 'interpolationRawStart';
 			readonly interpolationRawStart:
-				| 'interpolatedStringContents'
-				| 'interpolatedVerbatimStringContents'
-				| 'interpolationRegularStart'
-				| 'interpolationVerbatimStart';
-			readonly interpolationStartQuote:
-				| 'interpolatedStringContents'
-				| 'interpolatedVerbatimStringContents'
-				| 'interpolationRegularStart'
-				| 'interpolationVerbatimStart';
-			readonly interpolationEndQuote:
 				| 'interpolatedStringContents'
 				| 'interpolatedVerbatimStringContents'
 				| 'interpolationRegularStart'
@@ -30961,8 +30943,24 @@ export namespace InterpolatedStringExpression {
 		| 'interpolationStartQuote'
 		| 'interpolationEndQuote',
 		[
-			['interpolatedStringContents' | 'interpolationRegularStart', 'interpolationRegularStart'],
-			['interpolatedVerbatimStringContents' | 'interpolationVerbatimStart', 'interpolationVerbatimStart'],
+			[
+				(
+					| 'interpolatedStringContents'
+					| 'interpolationRegularStart'
+					| 'interpolationStartQuote'
+					| 'interpolationEndQuote'
+				),
+				'interpolationRegularStart'
+			],
+			[
+				(
+					| 'interpolatedVerbatimStringContents'
+					| 'interpolationVerbatimStart'
+					| 'interpolationStartQuote'
+					| 'interpolationEndQuote'
+				),
+				'interpolationVerbatimStart'
+			],
 			[
 				'interpolatedRawStringContents' | 'interpolationRawStart' | 'interpolationStartQuote' | 'interpolationEndQuote',
 				'interpolationRawStart' | 'interpolationStartQuote' | 'interpolationEndQuote'
@@ -30980,8 +30978,24 @@ export namespace InterpolatedStringExpression {
 		| 'interpolationStartQuote'
 		| 'interpolationEndQuote',
 		[
-			['interpolatedStringContents' | 'interpolationRegularStart', 'interpolationRegularStart'],
-			['interpolatedVerbatimStringContents' | 'interpolationVerbatimStart', 'interpolationVerbatimStart'],
+			[
+				(
+					| 'interpolatedStringContents'
+					| 'interpolationRegularStart'
+					| 'interpolationStartQuote'
+					| 'interpolationEndQuote'
+				),
+				'interpolationRegularStart'
+			],
+			[
+				(
+					| 'interpolatedVerbatimStringContents'
+					| 'interpolationVerbatimStart'
+					| 'interpolationStartQuote'
+					| 'interpolationEndQuote'
+				),
+				'interpolationVerbatimStart'
+			],
 			[
 				'interpolatedRawStringContents' | 'interpolationRawStart' | 'interpolationStartQuote' | 'interpolationEndQuote',
 				'interpolationRawStart' | 'interpolationStartQuote' | 'interpolationEndQuote'

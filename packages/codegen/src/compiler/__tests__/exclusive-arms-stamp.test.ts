@@ -48,6 +48,13 @@ const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
 const repeat = (content: unknown) => ({ type: 'REPEAT', content });
 const repeat1 = (content: unknown) => ({ type: 'REPEAT1', content });
 const leaves = { digits: { type: 'PATTERN', value: '[0-9]+' }, word: { type: 'PATTERN', value: '[a-z]+' } };
+const alias = (content: unknown, value: string, named: boolean) => ({ type: 'ALIAS', content, value, named });
+
+function heldByName(nodeMap: NodeMap, kind: string): Record<string, readonly { arm: number; required: boolean }[] | undefined> {
+	const node = nodeMap.nodes.get(kind);
+	if (!node || !isSlotBearingCompound(node)) throw new Error(`expected '${kind}' to assemble as a compound`);
+	return Object.fromEntries(node.slots.map((slot) => [slot.name, slot.arms?.held]));
+}
 
 function slotOf(nodeMap: NodeMap, kind: string, field: string) {
 	const node = nodeMap.nodes.get(kind);
@@ -135,6 +142,30 @@ describe('arm-crossing setters', () => {
 });
 
 describe('arms stamp', () => {
+	it('holds a slot in an arm that writes its token as fixed text, not required there', () => {
+		const nodeMap = synthetic({
+			input: choice(
+				seq(alias(sym('regular_start'), 'start', true), alias(sym('start_quote'), '"', false), field('contents', repeat(sym('word'))), alias(sym('end_quote'), '"', false)),
+				seq(alias(sym('raw_start'), 'start', true), alias(sym('start_quote'), 'quote', true), field('raw', repeat(sym('word'))), alias(sym('end_quote'), 'quote', true))
+			),
+			regular_start: { type: 'PATTERN', value: '\\$' },
+			raw_start: { type: 'PATTERN', value: '\\$+' },
+			start_quote: { type: 'PATTERN', value: '"+' },
+			end_quote: { type: 'PATTERN', value: '"+' },
+			...leaves
+		});
+		const held = heldByName(nodeMap, 'input');
+		expect(held['start_quote']).toEqual([
+			{ arm: 1, required: true },
+			{ arm: 0, required: false }
+		]);
+		expect(held['end_quote']).toEqual([
+			{ arm: 1, required: true },
+			{ arm: 0, required: false }
+		]);
+		expect(held['regular_start']).toEqual([{ arm: 0, required: true }]);
+	});
+
 	it('records which arm holds each slot and whether the arm requires it', () => {
 		const nodeMap = synthetic({ input: choice(field('value', sym('digits')), field('arguments', sym('word'))), ...leaves });
 		expect(held(nodeMap, 'input')).toEqual({ value: [{ arm: 0, required: true }], arguments: [{ arm: 1, required: true }] });

@@ -8,11 +8,11 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 } from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, ChoiceRule, RuleBase, RuleId, Multiplicity, SeqRule, SimplifiedRule } from '../types/rule.ts';
+import type { AnyRule, ChoiceRule, RuleBase, Multiplicity, SeqRule, SimplifiedRule } from '../types/rule.ts';
 import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
 import type { RuleMetadata } from '../types/rule-metadata-brand.ts';
 import { reservedWordsetsOf, withReservedWordsets } from '../dsl/rule-metadata.ts';
-import { ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
+import { fixedTokensWithin, ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
 import {
 	AssembledNonterminal,
 	type AssembleDiagnosticsCollector,
@@ -183,19 +183,26 @@ function mergeChoiceArms(arms: AssembledNonterminal[][]): AssembledNonterminal[]
 
 function stampArms(
 	armSlots: AssembledNonterminal[][],
-	rule: SimplifiedRule,
+	rule: ChoiceRule,
 	kindForName: string | undefined,
 	diagnostics: AssembleDiagnosticsCollector | undefined
 ): AssembledNonterminal[][] {
-	const choice = (rule as { id?: RuleId }).id;
+	const choice = rule.id;
 	if (choice === undefined || armSlots.length < 2) return armSlots;
 	const names = new Set(armSlots.flat().map((slot) => slot.name));
 	if ([...names].every((name) => armSlots.every((arm) => arm.some((slot) => slot.name === name)))) return armSlots;
 	if (armSlots.some((arm) => arm.some((slot) => slot.arms !== undefined))) {
 		recordUnclassifiableShape(kindForName, rule, 'nested-arms', diagnostics);
 	}
+	const fixed = rule.members.map(fixedTokensWithin);
+	const writtenAsText = (slot: AssembledNonterminal, index: number): { arm: number; required: boolean }[] =>
+		fixed.flatMap((kinds, arm) =>
+			arm !== index && !armSlots[arm]!.some((other) => other.name === slot.name) && slot.values.some((value) => value.storageKindId !== undefined && kinds.includes(value.storageKindId))
+				? [{ arm, required: false }]
+				: []
+		);
 	return armSlots.map((arm, index) =>
-		arm.map((slot) => slot.with({ arms: { choice, armCount: armSlots.length, held: [{ arm: index, required: isRequired(slot) }] } }))
+		arm.map((slot) => slot.with({ arms: { choice, armCount: armSlots.length, held: [{ arm: index, required: isRequired(slot) }, ...writtenAsText(slot, index)] } }))
 	);
 }
 
