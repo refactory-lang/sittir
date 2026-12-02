@@ -11294,7 +11294,7 @@ Assembles the wrap module: the imports `pruneUnusedImports` leaves, `ParsedOfDat
 
 ### `packages/codegen/src/emitters/wrap.ts::admittedSlot`
 
-The value a parsed node's `$with` setter writes into its slot, through `admitSlot` under the wrap's engine handle, by the node's kind id (`kindDiscriminantExpr`) and the setter's name. The wrap's setters (`inlineSetters`) write every new value through it, so an edit of a parsed node refuses what a builder refuses: a list slot given an absent item under `verifyStructure: 'runtime'`, and a child of another language.
+The value a parsed node's `$with` setter writes into its slot, through `admitSlot` under the wrap's engine handle, by the node's kind id (`TSKindId.<member>` of its `findKindEntry` entry, as its `$type` stamp reads it) and the setter's name. A helper wrap kept for a kind the catalog has no entry for passes the kind's name instead. The wrap's setters (`inlineSetters`) write every new value through it, so an edit of a parsed node refuses what a builder refuses: a list slot given an absent item under `verifyStructure: 'runtime'`, and a child of another language.
 
 ### `packages/codegen/src/emitters/wrap.ts::cellArgs`
 

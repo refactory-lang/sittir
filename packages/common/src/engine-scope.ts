@@ -100,7 +100,7 @@ export function admitEngines(handle: EngineHandle | undefined, kind: string | nu
 	else for (const child of value) admitChild(current, own, kind, slot, child);
 }
 
-export function admitSlot<T>(handle: EngineHandle | undefined, kind: number, slot: string, value: T): T {
+export function admitSlot<T>(handle: EngineHandle | undefined, kind: number | string, slot: string, value: T): T {
 	if (handle === undefined) return value;
 	handle.admit?.(kind, [{ [slot]: value }], [slot], true);
 	admitEngines(handle, kind, slot, value);
