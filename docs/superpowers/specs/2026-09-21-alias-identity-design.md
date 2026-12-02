@@ -4,6 +4,8 @@
 which assumed the native read stamps the alias target; it stamps the grammar
 symbol). Implementation plan to follow.
 
+**Amended 2026-12-02 (the maintainer):** an alias over a visible kind is not a node of its own, in storage or in types. On master, every alias of `identifier` was an envelope: a `$type` of the alias with a nested `content` slot holding an identifier. The parser issues one node there (the table below: terminal storage under an alias), so the slot isn't nested. The maintainer: "the slot shouldn't be nested.... from a storage PoV.... but also from a type PoV we should inventory all alias envelopes of this flavor.... they should be a different model kind with a different handling.... perhaps no node model at all". Such an alias is its storage kind under the alias's kind id and name, with the alias's own reserved words (typescript's `properties`). Only an alias of a hidden rule, which the parser materializes as a node holding the rule's content, stays an envelope. sittir-design inventories every alias of this flavor and proposes the model in that PR, which lands before builders plan Task 9.
+
 **Goal:** close every open alias defect on the identity model the repo
 already has: a parsed node carries two parser-issued identities, the grammar
 symbol (`grammar_id()`, the rule that parsed it) and the display kind
