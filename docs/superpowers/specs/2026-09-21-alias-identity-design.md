@@ -452,7 +452,7 @@ read from stamped facts: the model's hidden and supertype flags.
   `property_identifier`, `shorthand_property_identifier`,
   `shorthand_property_identifier_pattern`, `statement_identifier` and
   `type_identifier`. A relaxed keyword at one of their sites reads as
-  `identifier` too. This is done once, at link (the maintainer: "we should just handle this at link time and inline.... Attach the word list to the symbol ref"): each alias of the word rule is inlined to a reference to the word rule, and that reference carries its site's relaxed and reserved word lists. Every later phase reads the lists from the reference, and none sees the display kind. The display's parser id survives only as an input to the read's generated decided-kind match, where it maps to `identifier`.
+  `identifier` too. The display dies at the grammar layer, so both runs agree (the maintainer chose "Grammar layer, in enrich" over sittir-only inlining at link, which would leave the parser issuing the display and sittir mapping it): an enrich step rewrites each alias whose target is a word display to the word itself, and a keyword aliased to a display becomes the word's own relaxation, keeping any `reserved(...)` at the site. The parser then issues `identifier` there, and the read needs no mapping. Link attaches each site's relaxed and reserved word lists to the word's symbol reference, once (the maintainer: "Attach the word list to the symbol ref"), and every later phase reads them from it.
 
 **The rule.** On every low-level surface an alias over a visible kind is its storage's
 shape under the display's kind id. It has no `content` member, slot, wire
