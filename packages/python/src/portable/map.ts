@@ -107,7 +107,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -216,7 +216,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -433,7 +433,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -546,7 +546,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -705,7 +705,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -815,7 +815,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -933,8 +933,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
-				| T.LambdaWithinForInClause.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -1043,7 +1042,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -1205,7 +1204,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -1317,7 +1316,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -1476,7 +1475,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -1642,7 +1641,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -1777,7 +1776,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -1883,7 +1882,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -2002,7 +2001,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -2117,7 +2116,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -2230,7 +2229,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -2374,7 +2373,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -2533,7 +2532,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -2650,7 +2649,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -2774,7 +2773,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -2933,7 +2932,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -3050,7 +3049,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -3194,7 +3193,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -3353,7 +3352,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -3470,7 +3469,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -3613,7 +3612,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -3772,7 +3771,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -3962,7 +3961,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -4078,7 +4077,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -4229,7 +4228,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -4388,7 +4387,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -4505,7 +4504,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -4625,7 +4624,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -4734,7 +4733,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -4847,7 +4846,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -4962,7 +4961,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.KeywordArgument.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.ListSplat.Parsed
 				| T.NamedExpression.Parsed
@@ -5069,7 +5068,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -5249,7 +5248,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -5378,7 +5377,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -5493,7 +5492,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -5627,7 +5626,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -5742,7 +5741,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -6862,7 +6861,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -6968,7 +6967,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -7077,7 +7076,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -7186,7 +7185,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -7303,7 +7302,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -7427,7 +7426,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -7551,7 +7550,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -7676,7 +7675,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -7801,7 +7800,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -7926,7 +7925,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -8051,7 +8050,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -8176,7 +8175,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -8301,7 +8300,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -8426,7 +8425,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -8551,7 +8550,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -8676,7 +8675,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -8801,7 +8800,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -8926,7 +8925,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -9051,7 +9050,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -12642,7 +12641,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -12748,7 +12747,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -12856,7 +12855,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -12962,7 +12961,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -13071,7 +13070,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -13177,7 +13176,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -14117,7 +14116,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.KeywordArgument.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.ListSplat.Parsed
 				| T.NamedExpression.Parsed
@@ -14314,7 +14313,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.KeywordArgument.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.ListSplat.Parsed
 				| T.NamedExpression.Parsed
@@ -14429,7 +14428,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.ListSplat.Parsed
 				| T.NamedExpression.Parsed
@@ -14550,7 +14549,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.ListSplat.Parsed
 				| T.NamedExpression.Parsed
@@ -14665,7 +14664,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.ListSplat.Parsed
 				| T.NamedExpression.Parsed
@@ -14776,7 +14775,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -14888,7 +14887,7 @@ export interface PythonMap extends V.GrammarMap {
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
 								| T.GeneratorExpression.Parsed
-								| T.Lambda.Parsed
+								| T.LambdaExpression.Parsed
 								| T.ListComprehension.Parsed
 								| T.NamedExpression.Parsed
 								| T.NotOperator.Parsed
@@ -15003,7 +15002,7 @@ export interface PythonMap extends V.GrammarMap {
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
 								| T.GeneratorExpression.Parsed
-								| T.Lambda.Parsed
+								| T.LambdaExpression.Parsed
 								| T.ListComprehension.Parsed
 								| T.NamedExpression.Parsed
 								| T.NotOperator.Parsed
@@ -15116,7 +15115,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -15230,7 +15229,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -15353,7 +15352,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -15467,7 +15466,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -15573,7 +15572,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -15679,7 +15678,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -15793,7 +15792,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -15917,8 +15916,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
-				| T.LambdaWithinForInClause.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -15939,232 +15937,7 @@ export interface PythonMap extends V.GrammarMap {
 				| '/'
 				| T.DefaultParameter.Parsed
 				| T.TypedDefaultParameter.Parsed;
-			readonly $forms:
-				| V.Form<
-						never,
-						never,
-						{
-							readonly body:
-								| V.Read<PythonMap, 'expression.assignment'>
-								| V.Read<PythonMap, 'expression.await'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.and'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.or'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
-								| V.Read<PythonMap, 'expression.binary.comparison.chain'>
-								| V.Read<PythonMap, 'expression.binary.comparison.equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.greater'>
-								| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.less'>
-								| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-								| V.Read<PythonMap, 'expression.binary.identity.is'>
-								| V.Read<PythonMap, 'expression.binary.identity.is_not'>
-								| V.Read<PythonMap, 'expression.binary.logical.and'>
-								| V.Read<PythonMap, 'expression.binary.logical.or'>
-								| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
-								| V.Read<PythonMap, 'expression.binary.membership.in'>
-								| V.Read<PythonMap, 'expression.binary.membership.not_in'>
-								| V.Read<PythonMap, 'expression.binary.shift.left'>
-								| V.Read<PythonMap, 'expression.binary.shift.right'>
-								| V.Read<PythonMap, 'expression.call'>
-								| V.Read<PythonMap, 'expression.call.member'>
-								| V.Read<PythonMap, 'expression.collection.list'>
-								| V.Read<PythonMap, 'expression.collection.map'>
-								| V.Read<PythonMap, 'expression.collection.set'>
-								| V.Read<PythonMap, 'expression.collection.tuple'>
-								| V.Read<PythonMap, 'expression.comprehension.generator'>
-								| V.Read<PythonMap, 'expression.comprehension.list'>
-								| V.Read<PythonMap, 'expression.comprehension.map'>
-								| V.Read<PythonMap, 'expression.comprehension.set'>
-								| V.Read<PythonMap, 'expression.conditional'>
-								| V.Read<PythonMap, 'expression.lambda'>
-								| V.Read<PythonMap, 'expression.member'>
-								| V.Read<PythonMap, 'expression.parenthesized'>
-								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'expression.unary.bitwise_not'>
-								| V.Read<PythonMap, 'expression.unary.negation'>
-								| V.Read<PythonMap, 'expression.unary.not'>
-								| V.Read<PythonMap, 'expression.unary.plus'>
-								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'literal.boolean.false'>
-								| V.Read<PythonMap, 'literal.boolean.true'>
-								| V.Read<PythonMap, 'literal.ellipsis'>
-								| V.Read<PythonMap, 'literal.null'>
-								| V.Read<PythonMap, 'literal.number.float'>
-								| V.Read<PythonMap, 'literal.number.float.leading_point'>
-								| V.Read<PythonMap, 'literal.number.float.scientific'>
-								| V.Read<PythonMap, 'literal.number.integer'>
-								| V.Read<PythonMap, 'literal.number.integer.big'>
-								| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-								| V.Read<PythonMap, 'literal.number.integer.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-								| V.Read<PythonMap, 'literal.number.integer.octal'>
-								| V.Read<PythonMap, 'literal.string'>
-								| V.Read<PythonMap, 'literal.string.bytes'>
-								| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.concatenated'>
-								| V.Read<PythonMap, 'literal.string.interpolated'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.multiline'>
-								| V.Read<PythonMap, 'literal.string.raw'>
-								| V.Read<PythonMap, 'literal.string.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.unicode'>
-								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Unmapped<'python:as_pattern'>
-								| T.Attribute.Parsed
-								| T.Await.Parsed
-								| T.BinaryOperator.Parsed
-								| T.BooleanOperator.Parsed
-								| T.Call.Parsed
-								| T.ComparisonOperator.Parsed
-								| T.ConditionalExpression.Parsed
-								| T.FloatLeadingPoint.Parsed
-								| T.FloatPoint.Parsed
-								| T.FloatScientific.Parsed
-								| T.GeneratorExpression.Parsed
-								| T.Lambda.Parsed
-								| T.ListComprehension.Parsed
-								| T.NamedExpression.Parsed
-								| T.NotOperator.Parsed
-								| T.ParenthesizedExpression.Parsed
-								| T.SetComprehension.Parsed
-								| T.String.Parsed
-								| T.Subscript.Parsed
-								| T.UnaryOperator.Parsed;
-						}
-				  >
-				| V.Form<
-						never,
-						never,
-						{
-							readonly body:
-								| V.Read<PythonMap, 'expression.assignment'>
-								| V.Read<PythonMap, 'expression.await'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.and'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.or'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
-								| V.Read<PythonMap, 'expression.binary.comparison.chain'>
-								| V.Read<PythonMap, 'expression.binary.comparison.equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.greater'>
-								| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.less'>
-								| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-								| V.Read<PythonMap, 'expression.binary.identity.is'>
-								| V.Read<PythonMap, 'expression.binary.identity.is_not'>
-								| V.Read<PythonMap, 'expression.binary.logical.and'>
-								| V.Read<PythonMap, 'expression.binary.logical.or'>
-								| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
-								| V.Read<PythonMap, 'expression.binary.membership.in'>
-								| V.Read<PythonMap, 'expression.binary.membership.not_in'>
-								| V.Read<PythonMap, 'expression.binary.shift.left'>
-								| V.Read<PythonMap, 'expression.binary.shift.right'>
-								| V.Read<PythonMap, 'expression.call'>
-								| V.Read<PythonMap, 'expression.call.member'>
-								| V.Read<PythonMap, 'expression.collection.list'>
-								| V.Read<PythonMap, 'expression.collection.map'>
-								| V.Read<PythonMap, 'expression.collection.set'>
-								| V.Read<PythonMap, 'expression.collection.tuple'>
-								| V.Read<PythonMap, 'expression.comprehension.generator'>
-								| V.Read<PythonMap, 'expression.comprehension.list'>
-								| V.Read<PythonMap, 'expression.comprehension.map'>
-								| V.Read<PythonMap, 'expression.comprehension.set'>
-								| V.Read<PythonMap, 'expression.conditional'>
-								| V.Read<PythonMap, 'expression.lambda'>
-								| V.Read<PythonMap, 'expression.member'>
-								| V.Read<PythonMap, 'expression.parenthesized'>
-								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'expression.unary.bitwise_not'>
-								| V.Read<PythonMap, 'expression.unary.negation'>
-								| V.Read<PythonMap, 'expression.unary.not'>
-								| V.Read<PythonMap, 'expression.unary.plus'>
-								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'literal.boolean.false'>
-								| V.Read<PythonMap, 'literal.boolean.true'>
-								| V.Read<PythonMap, 'literal.ellipsis'>
-								| V.Read<PythonMap, 'literal.null'>
-								| V.Read<PythonMap, 'literal.number.float'>
-								| V.Read<PythonMap, 'literal.number.float.leading_point'>
-								| V.Read<PythonMap, 'literal.number.float.scientific'>
-								| V.Read<PythonMap, 'literal.number.integer'>
-								| V.Read<PythonMap, 'literal.number.integer.big'>
-								| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-								| V.Read<PythonMap, 'literal.number.integer.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-								| V.Read<PythonMap, 'literal.number.integer.octal'>
-								| V.Read<PythonMap, 'literal.string'>
-								| V.Read<PythonMap, 'literal.string.bytes'>
-								| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.concatenated'>
-								| V.Read<PythonMap, 'literal.string.interpolated'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.multiline'>
-								| V.Read<PythonMap, 'literal.string.raw'>
-								| V.Read<PythonMap, 'literal.string.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.unicode'>
-								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Unmapped<'python:as_pattern'>
-								| T.Attribute.Parsed
-								| T.Await.Parsed
-								| T.BinaryOperator.Parsed
-								| T.BooleanOperator.Parsed
-								| T.Call.Parsed
-								| T.ComparisonOperator.Parsed
-								| T.ConditionalExpression.Parsed
-								| T.FloatLeadingPoint.Parsed
-								| T.FloatPoint.Parsed
-								| T.FloatScientific.Parsed
-								| T.GeneratorExpression.Parsed
-								| T.Lambda.Parsed
-								| T.LambdaWithinForInClause.Parsed
-								| T.ListComprehension.Parsed
-								| T.NamedExpression.Parsed
-								| T.NotOperator.Parsed
-								| T.ParenthesizedExpression.Parsed
-								| T.SetComprehension.Parsed
-								| T.String.Parsed
-								| T.Subscript.Parsed
-								| T.UnaryOperator.Parsed;
-						}
-				  >;
+			readonly $forms: V.Form<'body'>;
 		};
 		readonly 'expression.member': {
 			readonly object:
@@ -16351,7 +16124,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -16461,7 +16234,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -16567,7 +16340,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -16673,7 +16446,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -16783,7 +16556,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -17226,7 +16999,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -17421,7 +17194,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -17529,7 +17302,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -17691,7 +17464,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -17813,7 +17586,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -17931,7 +17704,7 @@ export interface PythonMap extends V.GrammarMap {
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
 								| T.GeneratorExpression.Parsed
-								| T.Lambda.Parsed
+								| T.LambdaExpression.Parsed
 								| T.ListComprehension.Parsed
 								| T.NamedExpression.Parsed
 								| T.NotOperator.Parsed
@@ -18339,86 +18112,6 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed
 				| T.Subscript.Parsed
 				| T.UnionPattern.Parsed;
-			readonly $forms:
-				| V.Form<
-						never,
-						never,
-						{
-							readonly elements?: readonly (
-								| V.Read<PythonMap, 'expression.member'>
-								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'pattern.list'>
-								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Read<PythonMap, 'pattern.tuple'>
-								| T.Attribute.Parsed
-								| T.Subscript.Parsed
-							)[];
-						}
-				  >
-				| V.Form<
-						never,
-						never,
-						{
-							readonly elements?: readonly (
-								| V.Read<PythonMap, 'identifier.qualified'>
-								| V.Read<PythonMap, 'literal.boolean.false'>
-								| V.Read<PythonMap, 'literal.boolean.true'>
-								| V.Read<PythonMap, 'literal.null'>
-								| V.Read<PythonMap, 'literal.number.float'>
-								| V.Read<PythonMap, 'literal.number.float.leading_point'>
-								| V.Read<PythonMap, 'literal.number.float.scientific'>
-								| V.Read<PythonMap, 'literal.number.integer'>
-								| V.Read<PythonMap, 'literal.number.integer.big'>
-								| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-								| V.Read<PythonMap, 'literal.number.integer.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-								| V.Read<PythonMap, 'literal.number.integer.octal'>
-								| V.Read<PythonMap, 'literal.number.negative'>
-								| V.Read<PythonMap, 'literal.string'>
-								| V.Read<PythonMap, 'literal.string.bytes'>
-								| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.concatenated'>
-								| V.Read<PythonMap, 'literal.string.interpolated'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.multiline'>
-								| V.Read<PythonMap, 'literal.string.raw'>
-								| V.Read<PythonMap, 'literal.string.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.unicode'>
-								| V.Read<PythonMap, 'pattern.as'>
-								| V.Read<PythonMap, 'pattern.complex.add'>
-								| V.Read<PythonMap, 'pattern.complex.subtract'>
-								| V.Read<PythonMap, 'pattern.list'>
-								| V.Read<PythonMap, 'pattern.map'>
-								| V.Read<PythonMap, 'pattern.or'>
-								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Read<PythonMap, 'pattern.rest.map'>
-								| V.Read<PythonMap, 'pattern.struct'>
-								| V.Read<PythonMap, 'pattern.struct.field'>
-								| V.Read<PythonMap, 'pattern.tuple'>
-								| V.Text<PythonMap, 'pattern.wildcard'>
-								| T.ComplexPattern.Parsed
-								| T.FloatLeadingPoint.Parsed
-								| T.FloatPoint.Parsed
-								| T.FloatScientific.Parsed
-								| T.KeywordPattern.Parsed
-								| T.SimplePatternNegative.Parsed
-								| T.String.Parsed
-								| T.UnionPattern.Parsed
-							)[];
-						}
-				  >;
 		};
 		readonly 'pattern.map': {
 			readonly elements:
@@ -18741,86 +18434,6 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed
 				| T.Subscript.Parsed
 				| T.UnionPattern.Parsed;
-			readonly $forms:
-				| V.Form<
-						never,
-						never,
-						{
-							readonly elements?: readonly (
-								| V.Read<PythonMap, 'expression.member'>
-								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'pattern.list'>
-								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Read<PythonMap, 'pattern.tuple'>
-								| T.Attribute.Parsed
-								| T.Subscript.Parsed
-							)[];
-						}
-				  >
-				| V.Form<
-						never,
-						never,
-						{
-							readonly elements?: readonly (
-								| V.Read<PythonMap, 'identifier.qualified'>
-								| V.Read<PythonMap, 'literal.boolean.false'>
-								| V.Read<PythonMap, 'literal.boolean.true'>
-								| V.Read<PythonMap, 'literal.null'>
-								| V.Read<PythonMap, 'literal.number.float'>
-								| V.Read<PythonMap, 'literal.number.float.leading_point'>
-								| V.Read<PythonMap, 'literal.number.float.scientific'>
-								| V.Read<PythonMap, 'literal.number.integer'>
-								| V.Read<PythonMap, 'literal.number.integer.big'>
-								| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-								| V.Read<PythonMap, 'literal.number.integer.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-								| V.Read<PythonMap, 'literal.number.integer.octal'>
-								| V.Read<PythonMap, 'literal.number.negative'>
-								| V.Read<PythonMap, 'literal.string'>
-								| V.Read<PythonMap, 'literal.string.bytes'>
-								| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.concatenated'>
-								| V.Read<PythonMap, 'literal.string.interpolated'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.multiline'>
-								| V.Read<PythonMap, 'literal.string.raw'>
-								| V.Read<PythonMap, 'literal.string.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.unicode'>
-								| V.Read<PythonMap, 'pattern.as'>
-								| V.Read<PythonMap, 'pattern.complex.add'>
-								| V.Read<PythonMap, 'pattern.complex.subtract'>
-								| V.Read<PythonMap, 'pattern.list'>
-								| V.Read<PythonMap, 'pattern.map'>
-								| V.Read<PythonMap, 'pattern.or'>
-								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Read<PythonMap, 'pattern.rest.map'>
-								| V.Read<PythonMap, 'pattern.struct'>
-								| V.Read<PythonMap, 'pattern.struct.field'>
-								| V.Read<PythonMap, 'pattern.tuple'>
-								| V.Text<PythonMap, 'pattern.wildcard'>
-								| T.ComplexPattern.Parsed
-								| T.FloatLeadingPoint.Parsed
-								| T.FloatPoint.Parsed
-								| T.FloatScientific.Parsed
-								| T.KeywordPattern.Parsed
-								| T.SimplePatternNegative.Parsed
-								| T.String.Parsed
-								| T.UnionPattern.Parsed
-							)[];
-						}
-				  >;
 		};
 		readonly 'pattern.tuple.bare': {
 			readonly elements:
@@ -18885,88 +18498,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed
 				| T.Subscript.Parsed
 				| T.UnionPattern.Parsed;
-			readonly $forms:
-				| V.Form<
-						never,
-						never,
-						{
-							readonly elements: readonly (
-								| V.Read<PythonMap, 'expression.member'>
-								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'pattern.list'>
-								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Read<PythonMap, 'pattern.tuple'>
-								| T.Attribute.Parsed
-								| T.Subscript.Parsed
-							)[];
-						},
-						'elements'
-				  >
-				| V.Form<
-						never,
-						never,
-						{
-							readonly elements: readonly (
-								| V.Read<PythonMap, 'identifier.qualified'>
-								| V.Read<PythonMap, 'literal.boolean.false'>
-								| V.Read<PythonMap, 'literal.boolean.true'>
-								| V.Read<PythonMap, 'literal.null'>
-								| V.Read<PythonMap, 'literal.number.float'>
-								| V.Read<PythonMap, 'literal.number.float.leading_point'>
-								| V.Read<PythonMap, 'literal.number.float.scientific'>
-								| V.Read<PythonMap, 'literal.number.integer'>
-								| V.Read<PythonMap, 'literal.number.integer.big'>
-								| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-								| V.Read<PythonMap, 'literal.number.integer.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-								| V.Read<PythonMap, 'literal.number.integer.octal'>
-								| V.Read<PythonMap, 'literal.number.negative'>
-								| V.Read<PythonMap, 'literal.string'>
-								| V.Read<PythonMap, 'literal.string.bytes'>
-								| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.concatenated'>
-								| V.Read<PythonMap, 'literal.string.interpolated'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.multiline'>
-								| V.Read<PythonMap, 'literal.string.raw'>
-								| V.Read<PythonMap, 'literal.string.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.unicode'>
-								| V.Read<PythonMap, 'pattern.as'>
-								| V.Read<PythonMap, 'pattern.complex.add'>
-								| V.Read<PythonMap, 'pattern.complex.subtract'>
-								| V.Read<PythonMap, 'pattern.list'>
-								| V.Read<PythonMap, 'pattern.map'>
-								| V.Read<PythonMap, 'pattern.or'>
-								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Read<PythonMap, 'pattern.rest.map'>
-								| V.Read<PythonMap, 'pattern.struct'>
-								| V.Read<PythonMap, 'pattern.struct.field'>
-								| V.Read<PythonMap, 'pattern.tuple'>
-								| V.Text<PythonMap, 'pattern.wildcard'>
-								| T.ComplexPattern.Parsed
-								| T.FloatLeadingPoint.Parsed
-								| T.FloatPoint.Parsed
-								| T.FloatScientific.Parsed
-								| T.KeywordPattern.Parsed
-								| T.SimplePatternNegative.Parsed
-								| T.String.Parsed
-								| T.UnionPattern.Parsed
-							)[];
-						},
-						'elements'
-				  >;
+			readonly $forms: V.Form<never, never, {}, 'elements'>;
 		};
 		readonly 'pattern.wildcard': {
 			readonly $text: PortableTexts['pattern.wildcard'];
@@ -19069,7 +18601,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -19234,7 +18766,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -19354,7 +18886,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -19486,7 +19018,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -19603,7 +19135,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -19762,7 +19294,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -19905,7 +19437,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -20064,7 +19596,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -20178,7 +19710,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -20337,7 +19869,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -20452,7 +19984,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -20566,7 +20098,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -20672,7 +20204,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -20834,7 +20366,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -20950,7 +20482,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -21058,7 +20590,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -21166,7 +20698,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -21330,7 +20862,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.ForStatement.Parsed
 				| T.GeneratorExpression.Parsed
 				| T.IfStatement.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -21448,7 +20980,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -21560,7 +21092,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -21676,7 +21208,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -21791,7 +21323,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -21913,7 +21445,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -22025,7 +21557,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
-				| T.Lambda.Parsed
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -22165,7 +21697,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'expression.interpolation': TSKindId.FormatExpression | TSKindId.Interpolation;
 			readonly 'expression.interpolation.conversion': TSKindId.TypeConversion;
 			readonly 'expression.interpolation.format': TSKindId.FormatSpecifier;
-			readonly 'expression.lambda': TSKindId.Lambda | TSKindId.LambdaWithinForInClause;
+			readonly 'expression.lambda': TSKindId.LambdaExpression;
 			readonly 'expression.member': TSKindId.Attribute;
 			readonly 'expression.parenthesized': TSKindId.ParenthesizedExpression;
 			readonly 'expression.slice': TSKindId.Slice;
@@ -22230,12 +21762,12 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'pattern.list': TSKindId.CaseListPattern | TSKindId.ListPattern;
 			readonly 'pattern.map': TSKindId.DictPattern;
 			readonly 'pattern.or': TSKindId.UnionPattern;
-			readonly 'pattern.rest': TSKindId.ListSplatPattern | TSKindId.SplatPatternList;
-			readonly 'pattern.rest.map': TSKindId.DictionarySplatPattern | TSKindId.SplatPatternDictionary;
+			readonly 'pattern.rest': TSKindId.RestPattern;
+			readonly 'pattern.rest.map': TSKindId.MapRestPattern;
 			readonly 'pattern.struct': TSKindId.ClassPattern;
 			readonly 'pattern.struct.field': TSKindId.KeywordPattern;
 			readonly 'pattern.tuple': TSKindId.CaseTuplePattern | TSKindId.TuplePattern;
-			readonly 'pattern.tuple.bare': TSKindId.CasePatternList | TSKindId.PatternList;
+			readonly 'pattern.tuple.bare': TSKindId.BareTuplePattern;
 			readonly 'pattern.wildcard': TSKindId.WildcardPattern;
 			readonly 'statement.assert': TSKindId.AssertStatement;
 			readonly 'statement.block':

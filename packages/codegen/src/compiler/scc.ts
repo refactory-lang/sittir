@@ -66,6 +66,11 @@ function buildSingularAdjacency(nodeMap: NodeMap): Map<string, Set<string>> {
 	for (const [kind, node] of nodeMap.nodes) {
 		if (!adjacency.has(kind)) adjacency.set(kind, new Set());
 
+		if (node.foldedInto !== undefined) {
+			addEdge(kind, node.foldedInto.kind);
+			addEdge(node.foldedInto.kind, kind);
+		}
+
 		if (node instanceof AssembledSupertype) {
 			const supertype = node as AssembledSupertype;
 			for (const subKind of supertype.subtypeNames) {

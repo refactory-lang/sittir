@@ -1534,18 +1534,18 @@ export const structure: StructureTable = Object.freeze({
 		lists: [['elements', true, 0]]
 	},
 	244: {
-		kind: 'nested_identifier',
+		kind: 'qualified_identifier',
 		required: [
 			['_qualifier', 'qualifier'],
 			['_name', 'name']
 		],
 		single: [
-			['_qualifier', 'NestedIdentifier.qualifier'],
-			['_name', 'NestedIdentifier.name']
+			['_qualifier', 'QualifiedIdentifier.qualifier'],
+			['_name', 'QualifiedIdentifier.name']
 		],
 		nodeOnly: [
-			['_qualifier', 'NestedIdentifier.qualifier', 'buildIdentifier(…)', [1, 244]],
-			['_name', 'NestedIdentifier.name', 'a built PropertyIdentifier', [505]]
+			['_qualifier', 'QualifiedIdentifier.qualifier', 'buildIdentifier(…)', [1, 244]],
+			['_name', 'QualifiedIdentifier.name', 'a built PropertyIdentifier / TypeIdentifier', [505, 510]]
 		],
 		config: ['qualifier', 'name']
 	},
@@ -2344,22 +2344,6 @@ export const structure: StructureTable = Object.freeze({
 		config: ['name', 'value', 'terminator'],
 		options: ['terminator']
 	},
-	319: {
-		kind: 'nested_type_identifier',
-		required: [
-			['_qualifier', 'qualifier'],
-			['_name', 'name']
-		],
-		single: [
-			['_qualifier', 'NestedTypeIdentifier.qualifier'],
-			['_name', 'NestedTypeIdentifier.name']
-		],
-		nodeOnly: [
-			['_qualifier', 'NestedTypeIdentifier.qualifier', 'buildIdentifier(…)', [1, 244]],
-			['_name', 'NestedTypeIdentifier.name', 'a built TypeIdentifier', [510]]
-		],
-		config: ['qualifier', 'name']
-	},
 	320: {
 		kind: 'interface_declaration',
 		required: [
@@ -2384,7 +2368,7 @@ export const structure: StructureTable = Object.freeze({
 				'extendsTypeClause',
 				'InterfaceDeclaration.extendsTypeClause',
 				'a built ExtendsTypeClause',
-				[1, 319, 321, 351, 510]
+				[1, 244, 321, 351, 510]
 			]
 		],
 		config: ['name', 'typeParameters', 'extendsTypeClause', 'body']
@@ -2396,8 +2380,8 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_type',
 				'ExtendsTypeClause.types',
-				'a built TypeIdentifier / NestedTypeIdentifier / GenericType',
-				[319, 351, 510]
+				'a built TypeIdentifier / QualifiedIdentifier / GenericType',
+				[244, 351, 510]
 			]
 		],
 		lists: [['types', false, 0]]
@@ -2743,7 +2727,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_arguments', 'GenericType.typeArguments']
 		],
 		nodeOnly: [
-			['_name', 'GenericType.name', 'a built TypeIdentifier / NestedTypeIdentifier', [319, 510]],
+			['_name', 'GenericType.name', 'a built TypeIdentifier / QualifiedIdentifier', [244, 510]],
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [368]]
 		],
 		hoisted: [['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [339, 368, 391]]],

@@ -1342,7 +1342,7 @@ export function isWrapChildrenKind(
 ): boolean {
 	const compound = node instanceof AbstractAssembledCompound;
 	if (!compound && !(node instanceof AssembledList)) return false;
-	if (!node.rawFactoryName) return false;
+	if (!node.rawFactoryName || node.foldedInto !== undefined) return false;
 	if (node.surfaceHidden && !node.userFacing) return false;
 	if (!hasCatalogEntry(kindEntries, kind)) return false;
 	return node instanceof AssembledList || classifyChildFactorySurface(node, nodeMap) !== null;

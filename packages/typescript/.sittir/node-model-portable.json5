@@ -5444,7 +5444,7 @@
         "slot": "type",
         "kinds": [
           "type_identifier",
-          "nested_type_identifier",
+          "qualified_identifier",
           "generic_type"
         ],
         "terminals": [],
@@ -10359,92 +10359,6 @@
         "list": false
       }
     },
-    "nested_identifier": {
-      "vocab": "identifier.qualified",
-      "read": [
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "qualifier",
-          "route": "slot",
-          "slot": "qualifier",
-          "path": [
-            {
-              "owner": "nested_identifier",
-              "slot": "qualifier"
-            }
-          ]
-        },
-        {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "nested_identifier",
-              "slot": "name"
-            }
-          ]
-        }
-      ]
-    },
-    "nested_type_identifier": {
-      "vocab": "identifier.qualified",
-      "read": [
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "qualifier",
-          "route": "slot",
-          "slot": "qualifier",
-          "path": [
-            {
-              "owner": "nested_type_identifier",
-              "slot": "qualifier"
-            }
-          ]
-        },
-        {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "nested_type_identifier",
-              "slot": "name"
-            }
-          ]
-        }
-      ]
-    },
     "never_keyword": {
       "vocab": "type.primitive",
       "read": [
@@ -12377,6 +12291,49 @@
         }
       ],
       "slots": []
+    },
+    "qualified_identifier": {
+      "vocab": "identifier.qualified",
+      "read": [
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "qualifier",
+          "route": "slot",
+          "slot": "qualifier",
+          "path": [
+            {
+              "owner": "qualified_identifier",
+              "slot": "qualifier"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "qualified_identifier",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
     },
     "readonly_type": {
       "vocab": "type.readonly",
@@ -15443,7 +15400,7 @@
       {
         "depth": 2,
         "paths": 102,
-        "kinds": 136,
+        "kinds": 135,
         "refinements": 4
       },
       {

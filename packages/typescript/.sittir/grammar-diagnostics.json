@@ -2916,14 +2916,6 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "identifier.qualified.qualifier: type.import is a path the slot's type admits that arm 244's seats don't place, though another arm of identifier.qualified does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.instantiation.function: expression.assignment is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
   },
   {

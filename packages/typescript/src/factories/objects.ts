@@ -3454,75 +3454,6 @@ function buildArrayPattern$with$elements(this: Received<Held>, ...args: unknown[
 	return buildArrayPattern$with(receiverOf(this, '$with.elements'), 'elements', args);
 }
 
-export function buildNestedIdentifier<
-	QualifierSlot extends T.NestedIdentifier.Config['qualifier'],
-	NameSlot extends T.NestedIdentifier.Config['name']
->(
-	config: RefusingConfig<T.NestedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
-): T.NestedIdentifier.Bound;
-export function buildNestedIdentifier(config: T.NestedIdentifier.Config): T.NestedIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.NestedIdentifier, [config]);
-	const _qualifier = rejectReservedText(
-		config.qualifier,
-		'NestedIdentifier.qualifier',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
-	const _name = admitAliasContent<NonNullable<T.NestedIdentifier['_name']>>(
-		rejectReservedText(config.name, 'NestedIdentifier.name', TSKindId.Identifier, _reservedWords_buildIdentifier),
-		[[[1], (v: unknown) => buildPropertyIdentifier(v as never)]]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'nested_identifier', { qualifier: _qualifier, name: _name });
-	const node = {
-		$type: TSKindId.NestedIdentifier as const,
-		_qualifier,
-		_name,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		qualifier: () => hydrateStoredSlot(node, '_qualifier'),
-		name: () => hydrateStoredSlot(node, '_name'),
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		qualifier: buildNestedIdentifier$with$qualifier,
-		name: buildNestedIdentifier$with$name,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.NestedIdentifier.Bound;
-}
-
-function buildNestedIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.NestedIdentifier.Config;
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (value: Admit<T.Identifier | T.NestedIdentifier>) =>
-				rebuilt(node, handle, () => buildNestedIdentifier({ ...config, qualifier: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.PropertyIdentifier | T.PropertyIdentifier.Types>) =>
-				rebuilt(node, handle, () => buildNestedIdentifier({ ...config, name: value }))
-			);
-	}
-	throw new Error(`nested_identifier has no $with.${setter}`);
-}
-function buildNestedIdentifier$with$qualifier(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildNestedIdentifier$with(receiverOf(this, '$with.qualifier'), 'qualifier', args);
-}
-function buildNestedIdentifier$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildNestedIdentifier$with(receiverOf(this, '$with.name'), 'name', args);
-}
-
 export function buildClass<
 	DecoratorsSlot extends T.Class.Config['decorators'],
 	NameSlot extends T.Class.Config['name'],
@@ -8398,7 +8329,7 @@ function buildModule$with(node: Held, setter: string, args: readonly unknown[]):
 	const config = node[INPUT] as T.Module.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.String | T.Identifier | T.NestedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.String | T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildModule({ ...config, name: value }))
 			);
 		case 'body':
@@ -8458,7 +8389,7 @@ function buildInternalModule$with(node: Held, setter: string, args: readonly unk
 	const config = node[INPUT] as T.InternalModule.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.String | T.Identifier | T.NestedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.String | T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildInternalModule({ ...config, name: value }))
 			);
 		case 'body':
@@ -8544,7 +8475,7 @@ function buildImportAlias$with(node: Held, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildImportAlias({ ...config, name: value }, options))
 			);
 		case 'value':
-			return applySetter(args, (value: Admit<T.Identifier | T.NestedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildImportAlias({ ...config, value: value }, options))
 			);
 		case 'terminator':
@@ -8562,75 +8493,6 @@ function buildImportAlias$with$value(this: Received<Held>, ...args: unknown[]): 
 }
 function buildImportAlias$with$terminator(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildImportAlias$with(receiverOf(this, '$with.terminator'), 'terminator', args);
-}
-
-export function buildNestedTypeIdentifier<
-	QualifierSlot extends T.NestedTypeIdentifier.Config['qualifier'],
-	NameSlot extends T.NestedTypeIdentifier.Config['name']
->(
-	config: RefusingConfig<T.NestedTypeIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
-): T.NestedTypeIdentifier.Bound;
-export function buildNestedTypeIdentifier(config: T.NestedTypeIdentifier.Config): T.NestedTypeIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.NestedTypeIdentifier, [config]);
-	const _qualifier = rejectReservedText(
-		config.qualifier,
-		'NestedTypeIdentifier.qualifier',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
-	const _name = admitAliasContent<NonNullable<T.NestedTypeIdentifier['_name']>>(
-		rejectReservedText(config.name, 'NestedTypeIdentifier.name', TSKindId.Identifier, _reservedWords_buildIdentifier),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'nested_type_identifier', { qualifier: _qualifier, name: _name });
-	const node = {
-		$type: TSKindId.NestedTypeIdentifier as const,
-		_qualifier,
-		_name,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		qualifier: () => hydrateStoredSlot(node, '_qualifier'),
-		name: () => hydrateStoredSlot(node, '_name'),
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		qualifier: buildNestedTypeIdentifier$with$qualifier,
-		name: buildNestedTypeIdentifier$with$name,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.NestedTypeIdentifier.Bound;
-}
-
-function buildNestedTypeIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.NestedTypeIdentifier.Config;
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (value: Admit<T.Identifier | T.NestedIdentifier>) =>
-				rebuilt(node, handle, () => buildNestedTypeIdentifier({ ...config, qualifier: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
-				rebuilt(node, handle, () => buildNestedTypeIdentifier({ ...config, name: value }))
-			);
-	}
-	throw new Error(`nested_type_identifier has no $with.${setter}`);
-}
-function buildNestedTypeIdentifier$with$qualifier(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildNestedTypeIdentifier$with(receiverOf(this, '$with.qualifier'), 'qualifier', args);
-}
-function buildNestedTypeIdentifier$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildNestedTypeIdentifier$with(receiverOf(this, '$with.name'), 'name', args);
 }
 
 export function buildInterfaceDeclaration<
@@ -8801,12 +8663,10 @@ function buildInterfaceDeclaration$with$body(this: Received<Held>, ...args: unkn
 }
 
 export function buildExtendsTypeClause<
-	A extends NonEmptyArray<Admit<(T.TypeIdentifier | T.NestedTypeIdentifier | T.GenericType) | T.TypeIdentifier.Types>>
+	A extends NonEmptyArray<Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>>
 >(...children: A & RefuseUndeclared<A>): T.ExtendsTypeClause.Bound;
 export function buildExtendsTypeClause(
-	...children: NonEmptyArray<
-		Admit<(T.TypeIdentifier | T.NestedTypeIdentifier | T.GenericType) | T.TypeIdentifier.Types>
-	>
+	...children: NonEmptyArray<Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>>
 ): T.ExtendsTypeClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtendsTypeClause, children);
 	const _type = admitAliasContent<NonNullable<T.ExtendsTypeClause['_type']>>(
@@ -8843,7 +8703,7 @@ function buildExtendsTypeClause$with(node: Held, setter: string, args: readonly 
 				args,
 				(
 					...vs: NonEmptyArray<
-						Admit<(T.TypeIdentifier | T.NestedTypeIdentifier | T.GenericType) | T.TypeIdentifier.Types>
+						Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>
 					>
 				) => rebuilt(node, handle, () => buildExtendsTypeClause(...restItems('types', vs)))
 			);
@@ -10994,7 +10854,7 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	const config = node[INPUT] as T.GenericType.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.NestedTypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.TypeIdentifier | T.QualifiedIdentifier | T.TypeIdentifier.Types>) =>
 				rebuilt(node, handle, () => buildGenericType({ ...config, name: value }))
 			);
 		case 'typeArguments':
@@ -23449,6 +23309,80 @@ function buildShorthandPropertyIdentifierPattern$with$content(this: Received<Hel
 	return buildShorthandPropertyIdentifierPattern$with(receiverOf(this, '$with.content'), 'content', args);
 }
 
+export function buildQualifiedIdentifier<
+	QualifierSlot extends T.QualifiedIdentifier.Config['qualifier'],
+	NameSlot extends T.QualifiedIdentifier.Config['name']
+>(
+	config: RefusingConfig<T.QualifiedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
+): T.QualifiedIdentifier.Bound;
+export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
+	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
+	const _qualifier = rejectReservedText(
+		config.qualifier,
+		'QualifiedIdentifier.qualifier',
+		TSKindId.Identifier,
+		_reservedWords_buildIdentifier
+	);
+	const _name = admitAliasContent<NonNullable<T.QualifiedIdentifier['_name']>>(
+		rejectReservedText(config.name, 'QualifiedIdentifier.name', TSKindId.Identifier, _reservedWords_buildIdentifier),
+		[
+			[[1], (v: unknown) => buildPropertyIdentifier(v as never)],
+			[[1], (v: unknown) => buildTypeIdentifier(v as never)]
+		]
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_identifier', { qualifier: _qualifier, name: _name });
+	const node = {
+		$type: TSKindId.QualifiedIdentifier as const,
+		_qualifier,
+		_name,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		qualifier: () => hydrateStoredSlot(node, '_qualifier'),
+		name: () => hydrateStoredSlot(node, '_name'),
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$trivia: undefined as unknown as object,
+		$engine: handle && (() => handle.current),
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		qualifier: buildQualifiedIdentifier$with$qualifier,
+		name: buildQualifiedIdentifier$with$name,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedIdentifier.Bound;
+}
+
+function buildQualifiedIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.QualifiedIdentifier.Config;
+	switch (setter) {
+		case 'qualifier':
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+				rebuilt(node, handle, () => buildQualifiedIdentifier({ ...config, qualifier: value }))
+			);
+		case 'name':
+			return applySetter(
+				args,
+				(value: Admit<T.PropertyIdentifier | T.TypeIdentifier | T.PropertyIdentifier.Types | T.TypeIdentifier.Types>) =>
+					rebuilt(node, handle, () => buildQualifiedIdentifier({ ...config, name: value }))
+			);
+	}
+	throw new Error(`qualified_identifier has no $with.${setter}`);
+}
+function buildQualifiedIdentifier$with$qualifier(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildQualifiedIdentifier$with(receiverOf(this, '$with.qualifier'), 'qualifier', args);
+}
+function buildQualifiedIdentifier$with$name(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildQualifiedIdentifier$with(receiverOf(this, '$with.name'), 'name', args);
+}
+
 export function buildPropertyIdentifierContent<V extends Admit<T.Identifier>>(
 	value: V & RefuseUndeclared<V>
 ): T.PropertyIdentifier.Bound;
@@ -23856,7 +23790,6 @@ export type FluentKindMap = {
 	object_assignment_pattern: T.ObjectAssignmentPattern.Bound;
 	array: T.Array.Bound;
 	array_pattern: T.ArrayPattern.Bound;
-	nested_identifier: T.NestedIdentifier.Bound;
 	class: T.Class.Bound;
 	class_declaration: T.ClassDeclaration.Bound;
 	class_heritage: T.ClassHeritage.Bound;
@@ -23920,7 +23853,6 @@ export type FluentKindMap = {
 	module: T.Module.Bound;
 	internal_module: T.InternalModule.Bound;
 	import_alias: T.ImportAlias.Bound;
-	nested_type_identifier: T.NestedTypeIdentifier.Bound;
 	interface_declaration: T.InterfaceDeclaration.Bound;
 	extends_type_clause: T.ExtendsTypeClause.Bound;
 	enum_declaration: T.EnumDeclaration.Bound;
@@ -24089,6 +24021,7 @@ export type FluentKindMap = {
 	statement_identifier: T.StatementIdentifier.Bound;
 	shorthand_property_identifier: T.ShorthandPropertyIdentifier.Bound;
 	shorthand_property_identifier_pattern: T.ShorthandPropertyIdentifierPattern.Bound;
+	qualified_identifier: T.QualifiedIdentifier.Bound;
 	property_identifier: T.PropertyIdentifier.Bound;
 	type_identifier: T.TypeIdentifier.Bound;
 	interface_body: T.InterfaceBody.Bound;
@@ -24140,7 +24073,6 @@ export const _factoryMap = {
 	object_assignment_pattern: buildObjectAssignmentPattern,
 	array: buildArray,
 	array_pattern: buildArrayPattern,
-	nested_identifier: buildNestedIdentifier,
 	class: buildClass,
 	class_declaration: buildClassDeclaration,
 	class_heritage: buildClassHeritage,
@@ -24204,7 +24136,6 @@ export const _factoryMap = {
 	module: buildModule,
 	internal_module: buildInternalModule,
 	import_alias: buildImportAlias,
-	nested_type_identifier: buildNestedTypeIdentifier,
 	interface_declaration: buildInterfaceDeclaration,
 	extends_type_clause: buildExtendsTypeClause,
 	enum_declaration: buildEnumDeclaration,
@@ -24373,6 +24304,7 @@ export const _factoryMap = {
 	statement_identifier: buildStatementIdentifier,
 	shorthand_property_identifier: buildShorthandPropertyIdentifier,
 	shorthand_property_identifier_pattern: buildShorthandPropertyIdentifierPattern,
+	qualified_identifier: buildQualifiedIdentifier,
 	property_identifier: buildPropertyIdentifier,
 	type_identifier: buildTypeIdentifier,
 	interface_body: buildInterfaceBody,

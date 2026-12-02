@@ -177,25 +177,25 @@ export interface Routes<Table extends AnyTable> {
 		readonly empty: Table['buildSuiteEmpty'];
 	};
 	readonly splatPattern: {
-		readonly list: Table['buildSplatPatternList'];
-		readonly dictionary: Table['buildSplatPatternDictionary'];
+		readonly list: Table['buildRestPattern'];
+		readonly dictionary: Table['buildMapRestPattern'];
 	};
 	readonly parameter: {
 		readonly identifier: typeof F.buildIdentifier;
 		readonly typed: Table['buildTypedParameter'];
 		readonly default: Table['buildDefaultParameter'];
 		readonly typedDefault: Table['buildTypedDefaultParameter'];
-		readonly listSplat: Table['buildListSplatPattern'];
+		readonly listSplat: Table['buildRestPattern'];
 		readonly tuple: Table['buildTuplePattern'];
 		readonly keywordSeparator: typeof F.buildKeywordSeparator;
 		readonly positionalSeparator: typeof F.buildPositionalSeparator;
-		readonly dictionarySplat: Table['buildDictionarySplatPattern'];
+		readonly dictionarySplat: Table['buildMapRestPattern'];
 	};
 	readonly pattern: {
 		readonly identifier: typeof F.buildIdentifier;
 		readonly subscript: Routes<Table>['subscript'];
 		readonly attribute: Table['buildAttribute'];
-		readonly listSplat: Table['buildListSplatPattern'];
+		readonly listSplat: Table['buildRestPattern'];
 		readonly tuple: Table['buildTuplePattern'];
 		readonly list: Table['buildListPattern'];
 	};
@@ -260,28 +260,26 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$list: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildSplatPatternList']>[0];
+			pattern: ArgsOf<Table['buildRestPattern']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildSplatPatternList']>[0];
-				}
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & { pattern: ArgsOf<Table['buildRestPattern']>[0] }
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$dictionary: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Table['buildSplatPatternDictionary']>[0];
+			pattern: ArgsOf<Table['buildMapRestPattern']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Table['buildSplatPatternDictionary']>[0];
+					pattern: ArgsOf<Table['buildMapRestPattern']>[0];
 				}
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
@@ -714,9 +712,9 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<Routes<Table>['classPattern']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
-	readonly simplePattern$list: Seat<ArgsOf<Table['buildSplatPatternList']>, ReturnType<typeof F.buildSimplePattern>>;
+	readonly simplePattern$list: Seat<ArgsOf<Table['buildRestPattern']>, ReturnType<typeof F.buildSimplePattern>>;
 	readonly simplePattern$dictionary: Seat<
-		ArgsOf<Table['buildSplatPatternDictionary']>,
+		ArgsOf<Table['buildMapRestPattern']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$unionPattern: Seat<
@@ -1298,27 +1296,25 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$list: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildSplatPatternList']>[0];
+			key: ArgsOf<Table['buildRestPattern']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildSplatPatternList']>[0] }
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildRestPattern']>[0] }
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$dictionary: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Table['buildSplatPatternDictionary']>[0];
+			key: ArgsOf<Table['buildMapRestPattern']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & {
-					key: ArgsOf<Table['buildSplatPatternDictionary']>[0];
-				}
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Table['buildMapRestPattern']>[0] }
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
@@ -1743,7 +1739,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly parenthesized: Table['buildParenthesizedExpression'];
 		readonly generator: Table['buildGeneratorExpression'];
 		readonly ellipsis: typeof F.buildEllipsis;
-		readonly listSplat: Table['buildListSplatPattern'];
+		readonly listSplat: Table['buildRestPattern'];
 	};
 	readonly yieldFromClause$comparison: Seat<
 		ArgsOf<Routes<Table>['comparisonOperator']>,
@@ -1754,7 +1750,10 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<Table['buildBooleanOperator']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildYieldFromClause>>;
+	readonly yieldFromClause$lambda: Seat<
+		ArgsOf<Table['buildLambdaExpression']>,
+		ReturnType<typeof F.buildYieldFromClause>
+	>;
 	readonly yieldFromClause$conditional: Seat<
 		ArgsOf<Table['buildConditionalExpression']>,
 		ReturnType<typeof F.buildYieldFromClause>
@@ -1830,7 +1829,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$primary$listSplat: Seat<
-		ArgsOf<Table['buildListSplatPattern']>,
+		ArgsOf<Table['buildRestPattern']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
 	readonly yieldFromClause$named$identifier: Seat<
@@ -1875,7 +1874,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly yield_$comparison: Seat<ArgsOf<Routes<Table>['comparisonOperator']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$boolean: Seat<ArgsOf<Table['buildBooleanOperator']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$lambda: Seat<ArgsOf<Table['buildLambdaExpression']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$conditional: Seat<ArgsOf<Table['buildConditionalExpression']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$named: Seat<ArgsOf<Table['buildNamedExpression']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$as: Seat<ArgsOf<Table['buildAsPattern']>, ReturnType<typeof F.buildYield>>;
@@ -2029,7 +2028,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildYield>
 	>;
 	readonly yield_$primary$generator: Seat<ArgsOf<Table['buildGeneratorExpression']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$primary$listSplat: Seat<ArgsOf<Table['buildListSplatPattern']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$primary$listSplat: Seat<ArgsOf<Table['buildRestPattern']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$named$identifier: Seat<
 		ArgsOf<Routes<Table>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildYield>
@@ -2114,7 +2113,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$lambda: Seat<
-		ArgsOf<Table['buildLambda']>,
+		ArgsOf<Table['buildLambdaExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$conditional: Seat<
@@ -2228,7 +2227,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$primary$listSplat: Seat<
-		ArgsOf<Table['buildListSplatPattern']>,
+		ArgsOf<Table['buildRestPattern']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$named$identifier: Seat<
@@ -2631,7 +2630,10 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<Table['buildBooleanOperator']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildReturnStatement>>;
+	readonly returnStatement$lambda: Seat<
+		ArgsOf<Table['buildLambdaExpression']>,
+		ReturnType<typeof F.buildReturnStatement>
+	>;
 	readonly returnStatement$conditional: Seat<
 		ArgsOf<Table['buildConditionalExpression']>,
 		ReturnType<typeof F.buildReturnStatement>
@@ -2711,7 +2713,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$primary$listSplat: Seat<
-		ArgsOf<Table['buildListSplatPattern']>,
+		ArgsOf<Table['buildRestPattern']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
 	readonly returnStatement$named$identifier: Seat<
@@ -2762,7 +2764,10 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<Table['buildBooleanOperator']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildDeleteStatement>>;
+	readonly deleteStatement$lambda: Seat<
+		ArgsOf<Table['buildLambdaExpression']>,
+		ReturnType<typeof F.buildDeleteStatement>
+	>;
 	readonly deleteStatement$conditional: Seat<
 		ArgsOf<Table['buildConditionalExpression']>,
 		ReturnType<typeof F.buildDeleteStatement>
@@ -2842,7 +2847,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$primary$listSplat: Seat<
-		ArgsOf<Table['buildListSplatPattern']>,
+		ArgsOf<Table['buildRestPattern']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
 	readonly deleteStatement$named$identifier: Seat<
@@ -2922,12 +2927,13 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildRaiseStatement']>
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement$lambda: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & ArgsOf<Table['buildLambda']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
+			ArgsOf<Table['buildLambdaExpression']>[0]
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & ArgsOf<Table['buildLambda']>[0]
+				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & ArgsOf<Table['buildLambdaExpression']>[0]
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
 	) => ReturnType<Table['buildRaiseStatement']>;
@@ -3251,14 +3257,14 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement$primary$listSplat: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Table['buildListSplatPattern']>;
+			expressions: ArgsOf<Table['buildRestPattern']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Table['buildListSplatPattern']>;
+					expressions: ArgsOf<Table['buildRestPattern']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
@@ -3315,7 +3321,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly type$comparison: Seat<ArgsOf<Routes<Table>['comparisonOperator']>, ReturnType<typeof F.buildType>>;
 	readonly type$not: Seat<ArgsOf<Table['buildNotOperator']>, ReturnType<typeof F.buildType>>;
 	readonly type$boolean: Seat<ArgsOf<Table['buildBooleanOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$lambda: Seat<ArgsOf<Table['buildLambda']>, ReturnType<typeof F.buildType>>;
+	readonly type$lambda: Seat<ArgsOf<Table['buildLambdaExpression']>, ReturnType<typeof F.buildType>>;
 	readonly type$conditional: Seat<ArgsOf<Table['buildConditionalExpression']>, ReturnType<typeof F.buildType>>;
 	readonly type$named: Seat<ArgsOf<Table['buildNamedExpression']>, ReturnType<typeof F.buildType>>;
 	readonly type$as: Seat<ArgsOf<Table['buildAsPattern']>, ReturnType<typeof F.buildType>>;
@@ -3356,7 +3362,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildType>
 	>;
 	readonly type$primary$generator: Seat<ArgsOf<Table['buildGeneratorExpression']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$listSplat: Seat<ArgsOf<Table['buildListSplatPattern']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$listSplat: Seat<ArgsOf<Table['buildRestPattern']>, ReturnType<typeof F.buildType>>;
 	readonly type$named$identifier: Seat<
 		ArgsOf<Routes<Table>['namedExpression$identifier']>,
 		ReturnType<typeof F.buildType>
@@ -3420,7 +3426,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly comparison: Routes<Table>['comparisonOperator'];
 		readonly not: Table['buildNotOperator'];
 		readonly boolean: Table['buildBooleanOperator'];
-		readonly lambda: Table['buildLambda'];
+		readonly lambda: Table['buildLambdaExpression'];
 		readonly primary: Routes<Table>['primaryExpression'];
 		readonly conditional: Table['buildConditionalExpression'];
 		readonly named: Routes<Table>['namedExpression'];
@@ -3491,18 +3497,13 @@ export interface Ir<Table extends AnyTable> {
 	readonly listPattern: Table['buildListPattern'];
 	readonly defaultParameter: Table['buildDefaultParameter'];
 	readonly typedDefaultParameter: Table['buildTypedDefaultParameter'];
-	readonly listSplatPattern: Table['buildListSplatPattern'];
-	readonly dictionarySplatPattern: Table['buildDictionarySplatPattern'];
 	readonly asPattern: Table['buildAsPattern'];
 	readonly notOperator: Table['buildNotOperator'];
 	readonly booleanOperator: Table['buildBooleanOperator'];
 	readonly binaryOperator: Table['buildBinaryOperator'];
 	readonly unaryOperator: Table['buildUnaryOperator'];
 	readonly comparisonOperator: Routes<Table>['comparisonOperator'];
-	readonly lambda: Table['buildLambda'];
-	readonly lambdaWithinForInClause: Table['buildLambdaWithinForInClause'];
 	readonly augmentedAssignment: Table['buildAugmentedAssignment'];
-	readonly patternList: Table['buildPatternList'];
 	readonly yield: Routes<Table>['yield_'];
 	readonly attribute: Table['buildAttribute'];
 	readonly subscript: Routes<Table>['subscript'];
@@ -3548,7 +3549,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly typeParams: Table['buildTypeParams'];
 	readonly typeParamsItems: Table['buildTypeParamsItems'];
 	readonly tuplePatternElements: Table['buildTuplePatternElements'];
-	readonly casePatternList: Table['buildCasePatternList'];
 	readonly tupleElements: Table['buildTupleElements'];
 	readonly exceptClauseExceptionAs: Table['buildExceptClauseExceptionAs'];
 	readonly caseTuplePattern: Table['buildCaseTuplePattern'];
@@ -3569,8 +3569,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly floatPoint: Routes<Table>['floatPoint'];
 	readonly floatLeadingPoint: Routes<Table>['floatLeadingPoint'];
 	readonly floatScientific: Table['buildFloatScientific'];
-	readonly splatPatternList: Table['buildSplatPatternList'];
-	readonly splatPatternDictionary: Table['buildSplatPatternDictionary'];
 	readonly assignmentEq: Table['buildAssignmentEq'];
 	readonly assignmentType: Table['buildAssignmentType'];
 	readonly assignmentTyped: Table['buildAssignmentTyped'];
@@ -3588,6 +3586,10 @@ export interface Ir<Table extends AnyTable> {
 	readonly suiteBlockClassDeclaration: Table['buildSuiteBlockClassDeclaration'];
 	readonly decoratedDefinitionClassDeclaration: Table['buildDecoratedDefinitionClassDeclaration'];
 	readonly names: Table['buildNames'];
+	readonly bareTuplePattern: Table['buildBareTuplePattern'];
+	readonly restPattern: Table['buildRestPattern'];
+	readonly mapRestPattern: Table['buildMapRestPattern'];
+	readonly lambdaExpression: Table['buildLambdaExpression'];
 	readonly formatExpression: Table['buildFormatExpression'];
 	readonly methodDeclaration: Table['buildMethodDeclaration'];
 	readonly simpleStatement: Routes<Table>['simpleStatement'];
@@ -3772,25 +3774,25 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		} as const)
 	);
 	const splatPattern: Routes<Table>['splatPattern'] = Object.freeze({
-		list: $at('buildSplatPatternList'),
-		dictionary: $at('buildSplatPatternDictionary')
+		list: $at('buildRestPattern'),
+		dictionary: $at('buildMapRestPattern')
 	} as const);
 	const parameter: Routes<Table>['parameter'] = Object.freeze({
 		identifier: F.buildIdentifier,
 		typed: $at('buildTypedParameter'),
 		default: $at('buildDefaultParameter'),
 		typedDefault: $at('buildTypedDefaultParameter'),
-		listSplat: $at('buildListSplatPattern'),
+		listSplat: $at('buildRestPattern'),
 		tuple: $at('buildTuplePattern'),
 		keywordSeparator: F.buildKeywordSeparator,
 		positionalSeparator: F.buildPositionalSeparator,
-		dictionarySplat: $at('buildDictionarySplatPattern')
+		dictionarySplat: $at('buildMapRestPattern')
 	} as const);
 	const pattern: Routes<Table>['pattern'] = Object.freeze({
 		identifier: F.buildIdentifier,
 		subscript: subscript,
 		attribute: $at('buildAttribute'),
-		listSplat: $at('buildListSplatPattern'),
+		listSplat: $at('buildRestPattern'),
 		tuple: $at('buildTuplePattern'),
 		list: $at('buildListPattern')
 	} as const);
@@ -3862,11 +3864,11 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	);
 	const keywordPattern$list: Routes<Table>['keywordPattern$list'] = K.keywordPattern$list(
 		$at('buildKeywordPattern'),
-		$at('buildSplatPatternList')
+		$at('buildRestPattern')
 	);
 	const keywordPattern$dictionary: Routes<Table>['keywordPattern$dictionary'] = K.keywordPattern$dictionary(
 		$at('buildKeywordPattern'),
-		$at('buildSplatPatternDictionary')
+		$at('buildMapRestPattern')
 	);
 	const keywordPattern$unionPattern: Routes<Table>['keywordPattern$unionPattern'] = K.keywordPattern$unionPattern(
 		$at('buildKeywordPattern'),
@@ -4039,11 +4041,11 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	);
 	const simplePattern$list: Routes<Table>['simplePattern$list'] = K.simplePattern$list(
 		F.buildSimplePattern,
-		$at('buildSplatPatternList')
+		$at('buildRestPattern')
 	);
 	const simplePattern$dictionary: Routes<Table>['simplePattern$dictionary'] = K.simplePattern$dictionary(
 		F.buildSimplePattern,
-		$at('buildSplatPatternDictionary')
+		$at('buildMapRestPattern')
 	);
 	const simplePattern$unionPattern: Routes<Table>['simplePattern$unionPattern'] = K.simplePattern$unionPattern(
 		F.buildSimplePattern,
@@ -4484,11 +4486,11 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	);
 	const keyValuePattern$list: Routes<Table>['keyValuePattern$list'] = K.keyValuePattern$list(
 		$at('buildKeyValuePattern'),
-		$at('buildSplatPatternList')
+		$at('buildRestPattern')
 	);
 	const keyValuePattern$dictionary: Routes<Table>['keyValuePattern$dictionary'] = K.keyValuePattern$dictionary(
 		$at('buildKeyValuePattern'),
-		$at('buildSplatPatternDictionary')
+		$at('buildMapRestPattern')
 	);
 	const keyValuePattern$unionPattern: Routes<Table>['keyValuePattern$unionPattern'] = K.keyValuePattern$unionPattern(
 		$at('buildKeyValuePattern'),
@@ -4690,7 +4692,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		parenthesized: $at('buildParenthesizedExpression'),
 		generator: $at('buildGeneratorExpression'),
 		ellipsis: F.buildEllipsis,
-		listSplat: $at('buildListSplatPattern')
+		listSplat: $at('buildRestPattern')
 	} as const);
 	const yieldFromClause$comparison: Routes<Table>['yieldFromClause$comparison'] = K.yieldFromClause$comparison(
 		F.buildYieldFromClause,
@@ -4706,7 +4708,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	);
 	const yieldFromClause$lambda: Routes<Table>['yieldFromClause$lambda'] = K.yieldFromClause$lambda(
 		F.buildYieldFromClause,
-		$at('buildLambda')
+		$at('buildLambdaExpression')
 	);
 	const yieldFromClause$conditional: Routes<Table>['yieldFromClause$conditional'] = K.yieldFromClause$conditional(
 		F.buildYieldFromClause,
@@ -4822,7 +4824,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	const yield_$comparison: Routes<Table>['yield_$comparison'] = K.yield_$comparison(F.buildYield, comparisonOperator);
 	const yield_$not: Routes<Table>['yield_$not'] = K.yield_$not(F.buildYield, $at('buildNotOperator'));
 	const yield_$boolean: Routes<Table>['yield_$boolean'] = K.yield_$boolean(F.buildYield, $at('buildBooleanOperator'));
-	const yield_$lambda: Routes<Table>['yield_$lambda'] = K.yield_$lambda(F.buildYield, $at('buildLambda'));
+	const yield_$lambda: Routes<Table>['yield_$lambda'] = K.yield_$lambda(F.buildYield, $at('buildLambdaExpression'));
 	const yield_$conditional: Routes<Table>['yield_$conditional'] = K.yield_$conditional(
 		F.buildYield,
 		$at('buildConditionalExpression')
@@ -5070,7 +5072,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	);
 	const expressionStatement$lambda: Routes<Table>['expressionStatement$lambda'] = K.expressionStatement$lambda(
 		F.buildExpressionStatement,
-		$at('buildLambda')
+		$at('buildLambdaExpression')
 	);
 	const expressionStatement$conditional: Routes<Table>['expressionStatement$conditional'] =
 		K.expressionStatement$conditional(F.buildExpressionStatement, $at('buildConditionalExpression'));
@@ -5452,7 +5454,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	);
 	const returnStatement$lambda: Routes<Table>['returnStatement$lambda'] = K.returnStatement$lambda(
 		F.buildReturnStatement,
-		$at('buildLambda')
+		$at('buildLambdaExpression')
 	);
 	const returnStatement$conditional: Routes<Table>['returnStatement$conditional'] = K.returnStatement$conditional(
 		F.buildReturnStatement,
@@ -5580,7 +5582,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	);
 	const deleteStatement$lambda: Routes<Table>['deleteStatement$lambda'] = K.deleteStatement$lambda(
 		F.buildDeleteStatement,
-		$at('buildLambda')
+		$at('buildLambdaExpression')
 	);
 	const deleteStatement$conditional: Routes<Table>['deleteStatement$conditional'] = K.deleteStatement$conditional(
 		F.buildDeleteStatement,
@@ -5708,7 +5710,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	);
 	const raiseStatement$lambda: Routes<Table>['raiseStatement$lambda'] = K.raiseStatement$lambda(
 		$at('buildRaiseStatement'),
-		$at('buildLambda')
+		$at('buildLambdaExpression')
 	);
 	const raiseStatement$conditional: Routes<Table>['raiseStatement$conditional'] = K.raiseStatement$conditional(
 		$at('buildRaiseStatement'),
@@ -5831,7 +5833,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	const type$comparison: Routes<Table>['type$comparison'] = K.type$comparison(F.buildType, comparisonOperator);
 	const type$not: Routes<Table>['type$not'] = K.type$not(F.buildType, $at('buildNotOperator'));
 	const type$boolean: Routes<Table>['type$boolean'] = K.type$boolean(F.buildType, $at('buildBooleanOperator'));
-	const type$lambda: Routes<Table>['type$lambda'] = K.type$lambda(F.buildType, $at('buildLambda'));
+	const type$lambda: Routes<Table>['type$lambda'] = K.type$lambda(F.buildType, $at('buildLambdaExpression'));
 	const type$conditional: Routes<Table>['type$conditional'] = K.type$conditional(
 		F.buildType,
 		$at('buildConditionalExpression')
@@ -5986,7 +5988,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		comparison: comparisonOperator,
 		not: $at('buildNotOperator'),
 		boolean: $at('buildBooleanOperator'),
-		lambda: $at('buildLambda'),
+		lambda: $at('buildLambdaExpression'),
 		primary: primaryExpression,
 		conditional: $at('buildConditionalExpression'),
 		named: namedExpression,
@@ -6055,18 +6057,13 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		listPattern: $at('buildListPattern'),
 		defaultParameter: $at('buildDefaultParameter'),
 		typedDefaultParameter: $at('buildTypedDefaultParameter'),
-		listSplatPattern: $at('buildListSplatPattern'),
-		dictionarySplatPattern: $at('buildDictionarySplatPattern'),
 		asPattern: $at('buildAsPattern'),
 		notOperator: $at('buildNotOperator'),
 		booleanOperator: $at('buildBooleanOperator'),
 		binaryOperator: $at('buildBinaryOperator'),
 		unaryOperator: $at('buildUnaryOperator'),
 		comparisonOperator: comparisonOperator,
-		lambda: $at('buildLambda'),
-		lambdaWithinForInClause: $at('buildLambdaWithinForInClause'),
 		augmentedAssignment: $at('buildAugmentedAssignment'),
-		patternList: $at('buildPatternList'),
 		yield: yield_,
 		attribute: $at('buildAttribute'),
 		subscript: subscript,
@@ -6112,7 +6109,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		typeParams: $at('buildTypeParams'),
 		typeParamsItems: $at('buildTypeParamsItems'),
 		tuplePatternElements: $at('buildTuplePatternElements'),
-		casePatternList: $at('buildCasePatternList'),
 		tupleElements: $at('buildTupleElements'),
 		exceptClauseExceptionAs: $at('buildExceptClauseExceptionAs'),
 		caseTuplePattern: $at('buildCaseTuplePattern'),
@@ -6133,8 +6129,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		floatPoint: floatPoint,
 		floatLeadingPoint: floatLeadingPoint,
 		floatScientific: $at('buildFloatScientific'),
-		splatPatternList: $at('buildSplatPatternList'),
-		splatPatternDictionary: $at('buildSplatPatternDictionary'),
 		assignmentEq: $at('buildAssignmentEq'),
 		assignmentType: $at('buildAssignmentType'),
 		assignmentTyped: $at('buildAssignmentTyped'),
@@ -6152,6 +6146,10 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		suiteBlockClassDeclaration: $at('buildSuiteBlockClassDeclaration'),
 		decoratedDefinitionClassDeclaration: $at('buildDecoratedDefinitionClassDeclaration'),
 		names: $at('buildNames'),
+		bareTuplePattern: $at('buildBareTuplePattern'),
+		restPattern: $at('buildRestPattern'),
+		mapRestPattern: $at('buildMapRestPattern'),
+		lambdaExpression: $at('buildLambdaExpression'),
 		formatExpression: $at('buildFormatExpression'),
 		methodDeclaration: $at('buildMethodDeclaration'),
 		simpleStatement: simpleStatement,

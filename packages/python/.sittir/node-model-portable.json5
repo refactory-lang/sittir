@@ -842,6 +842,58 @@
         "list": false
       }
     },
+    "bare_tuple_pattern": {
+      "vocab": "pattern.tuple.bare",
+      "read": [
+        {
+          "vocab": "pattern.tuple.bare",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "pattern.tuple.bare",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "elements",
+          "route": "slot",
+          "slot": "elements",
+          "path": [
+            {
+              "owner": "bare_tuple_pattern",
+              "slot": "elements"
+            }
+          ]
+        },
+        {
+          "name": "trailingComma",
+          "route": "delimiter",
+          "delimiter": 2,
+          "items": {
+            "owner": "bare_tuple_pattern",
+            "slot": "elements"
+          },
+          "path": null,
+          "flag": true
+        }
+      ],
+      "container": {
+        "slot": "elements",
+        "kinds": [
+          "pattern",
+          "case_pattern"
+        ],
+        "terminals": [],
+        "list": true
+      }
+    },
     "binary_operator": {
       "vocab": "expression.binary",
       "read": [
@@ -1670,47 +1722,6 @@
       }
     },
     "case_pattern_list": {
-      "vocab": "pattern.tuple.bare",
-      "read": [
-        {
-          "vocab": "pattern.tuple.bare",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "pattern.tuple.bare",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "elements",
-          "route": "slot",
-          "slot": "elements",
-          "path": [
-            {
-              "owner": "case_pattern_list",
-              "slot": "elements"
-            }
-          ]
-        },
-        {
-          "name": "trailingComma",
-          "route": "delimiter",
-          "delimiter": 2,
-          "items": {
-            "owner": "case_pattern_list",
-            "slot": "elements"
-          },
-          "path": null,
-          "flag": true
-        }
-      ],
       "container": {
         "slot": "elements",
         "kinds": [
@@ -3402,38 +3413,6 @@
         "terminals": [],
         "list": false
       }
-    },
-    "dictionary_splat_pattern": {
-      "vocab": "pattern.rest.map",
-      "read": [
-        {
-          "vocab": "pattern.rest.map",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "pattern.rest.map",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "pattern",
-          "route": "slot",
-          "slot": "pattern",
-          "path": [
-            {
-              "owner": "dictionary_splat_pattern",
-              "slot": "pattern"
-            }
-          ]
-        }
-      ]
     },
     "dotted_name": {
       "vocab": "identifier.qualified",
@@ -5500,7 +5479,7 @@
         }
       ]
     },
-    "lambda": {
+    "lambda_expression": {
       "vocab": "expression.lambda",
       "read": [
         {
@@ -5525,7 +5504,7 @@
           "slot": "parameters",
           "path": [
             {
-              "owner": "lambda",
+              "owner": "lambda_expression",
               "slot": "parameters"
             }
           ]
@@ -5536,7 +5515,7 @@
           "slot": "body",
           "path": [
             {
-              "owner": "lambda",
+              "owner": "lambda_expression",
               "slot": "body"
             }
           ]
@@ -5552,49 +5531,6 @@
         "terminals": [],
         "list": false
       }
-    },
-    "lambda_within_for_in_clause": {
-      "vocab": "expression.lambda",
-      "read": [
-        {
-          "vocab": "expression.lambda",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "expression.lambda",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "parameters",
-          "route": "slot",
-          "slot": "parameters",
-          "path": [
-            {
-              "owner": "lambda_within_for_in_clause",
-              "slot": "parameters"
-            }
-          ]
-        },
-        {
-          "name": "body",
-          "route": "slot",
-          "slot": "body",
-          "path": [
-            {
-              "owner": "lambda_within_for_in_clause",
-              "slot": "body"
-            }
-          ]
-        }
-      ]
     },
     "list": {
       "vocab": "expression.collection.list",
@@ -5741,18 +5677,18 @@
         "list": false
       }
     },
-    "list_splat_pattern": {
-      "vocab": "pattern.rest",
+    "map_rest_pattern": {
+      "vocab": "pattern.rest.map",
       "read": [
         {
-          "vocab": "pattern.rest",
+          "vocab": "pattern.rest.map",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "pattern.rest",
+          "vocab": "pattern.rest.map",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -5766,7 +5702,7 @@
           "slot": "pattern",
           "path": [
             {
-              "owner": "list_splat_pattern",
+              "owner": "map_rest_pattern",
               "slot": "pattern"
             }
           ]
@@ -6771,40 +6707,6 @@
       "slots": []
     },
     "pattern_list": {
-      "vocab": "pattern.tuple.bare",
-      "read": [
-        {
-          "vocab": "pattern.tuple.bare",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "elements",
-          "route": "slot",
-          "slot": "elements",
-          "path": [
-            {
-              "owner": "pattern_list",
-              "slot": "elements"
-            }
-          ]
-        },
-        {
-          "name": "trailingComma",
-          "route": "delimiter",
-          "delimiter": 2,
-          "items": {
-            "owner": "pattern_list",
-            "slot": "elements"
-          },
-          "path": null,
-          "flag": true
-        }
-      ],
       "container": {
         "slot": "elements",
         "kinds": [
@@ -7034,6 +6936,38 @@
         }
       ]
     },
+    "rest_pattern": {
+      "vocab": "pattern.rest",
+      "read": [
+        {
+          "vocab": "pattern.rest",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "pattern.rest",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "pattern",
+          "route": "slot",
+          "slot": "pattern",
+          "path": [
+            {
+              "owner": "rest_pattern",
+              "slot": "pattern"
+            }
+          ]
+        }
+      ]
+    },
     "return_statement": {
       "vocab": "statement.return",
       "read": [
@@ -7228,70 +7162,6 @@
         "terminals": [],
         "list": false
       }
-    },
-    "splat_pattern_dictionary": {
-      "vocab": "pattern.rest.map",
-      "read": [
-        {
-          "vocab": "pattern.rest.map",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "pattern.rest.map",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "pattern",
-          "route": "slot",
-          "slot": "pattern",
-          "path": [
-            {
-              "owner": "splat_pattern_dictionary",
-              "slot": "pattern"
-            }
-          ]
-        }
-      ]
-    },
-    "splat_pattern_list": {
-      "vocab": "pattern.rest",
-      "read": [
-        {
-          "vocab": "pattern.rest",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "pattern.rest",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "pattern",
-          "route": "slot",
-          "slot": "pattern",
-          "path": [
-            {
-              "owner": "splat_pattern_list",
-              "slot": "pattern"
-            }
-          ]
-        }
-      ]
     },
     "splat_type": {
       "vocab": "type.rest",
@@ -9215,13 +9085,13 @@
       {
         "depth": 2,
         "paths": 73,
-        "kinds": 74,
+        "kinds": 72,
         "refinements": 1
       },
       {
         "depth": 3,
         "paths": 69,
-        "kinds": 61,
+        "kinds": 59,
         "refinements": 40
       },
       {

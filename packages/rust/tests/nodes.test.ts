@@ -1412,49 +1412,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('scoped_identifier', () => {
-		it('factory produces correct type', () => {
-			const node = ir.scopedIdentifier({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			expect(node.$type).toBe(TSKindId.ScopedIdentifier);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.scopedIdentifier({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('scoped_type_identifier_in_expression_position', () => {
-		it('factory produces correct type', () => {
-			const node = ir.scopedTypeIdentifierInExpressionPosition({
-				name: { $type: TSKindId.TypeIdentifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ScopedTypeIdentifierInExpressionPosition);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.scopedTypeIdentifierInExpressionPosition({
-				name: { $type: TSKindId.TypeIdentifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('scoped_type_identifier', () => {
-		it('factory produces correct type', () => {
-			const node = ir.scopedTypeIdentifier({ name: { $type: TSKindId.TypeIdentifier, text: 'test' } as never });
-			expect(node.$type).toBe(TSKindId.ScopedTypeIdentifier);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.scopedTypeIdentifier({ name: { $type: TSKindId.TypeIdentifier, text: 'test' } as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('unary_expression', () => {
 		it('factory produces correct type', () => {
 			const node = ir.unaryExpression({
@@ -4085,6 +4042,19 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('self_module', () => {
 		it('is the kind id', () => {
 			expect(ir.selfModule).toBe(TSKindId.SelfModule);
+		});
+	});
+
+	describe('qualified_identifier', () => {
+		it('factory produces correct type', () => {
+			const node = ir.qualifiedIdentifier({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			expect(node.$type).toBe(TSKindId.QualifiedIdentifier);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.qualifiedIdentifier({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 

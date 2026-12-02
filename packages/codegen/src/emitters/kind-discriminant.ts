@@ -27,7 +27,9 @@ export function collectKindEntries(nodeMap: NodeMap, generatedIdTables: Generate
 	const rows = collectGeneratedKindEntries(generatedIdTables);
 	const entries: KindEnumEntry[] = [];
 	const seenMembers = new Map<string, string>();
-	for (const row of rows) {
+	for (const catalogRow of rows) {
+		const fold = nodeMap.nodes.get(catalogRow.kind)?.foldedInto;
+		const row = fold !== undefined && fold.kindId === catalogRow.id ? { ...catalogRow, kind: fold.kind, symbolName: fold.kind } : catalogRow;
 		const member = kindIdMemberName(nodeMap, modelKindOfEntry(row, rows));
 		const existing = seenMembers.get(member);
 		if (existing !== undefined && existing !== row.kind) {

@@ -2292,7 +2292,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly objectAssignmentPattern: Table['buildObjectAssignmentPattern'];
 	readonly array: Table['buildArray'];
 	readonly arrayPattern: Table['buildArrayPattern'];
-	readonly nestedIdentifier: Table['buildNestedIdentifier'];
 	readonly class: Table['buildClass'];
 	readonly classDeclaration: Table['buildClassDeclaration'];
 	readonly classHeritage: Routes<Table>['classHeritage'];
@@ -2342,7 +2341,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly module: Table['buildModule'];
 	readonly internalModule: Table['buildInternalModule'];
 	readonly importAlias: Table['buildImportAlias'];
-	readonly nestedTypeIdentifier: Table['buildNestedTypeIdentifier'];
 	readonly interfaceDeclaration: Table['buildInterfaceDeclaration'];
 	readonly extendsTypeClause: Table['buildExtendsTypeClause'];
 	readonly enumDeclaration: Table['buildEnumDeclaration'];
@@ -2461,6 +2459,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly constructorDeclaration: Table['buildConstructorDeclaration'];
 	readonly receiverParameterDeclaration: Table['buildReceiverParameterDeclaration'];
 	readonly formalParametersElementsReceiver: Routes<Table>['formalParametersElementsReceiver'];
+	readonly qualifiedIdentifier: Table['buildQualifiedIdentifier'];
 	readonly interfaceBody: Routes<Table>['interfaceBody'];
 	readonly declaration: Routes<Table>['declaration'];
 	readonly importSpecifier: Routes<Table>['importSpecifier'];
@@ -2575,7 +2574,7 @@ export interface Ir<Table extends AnyTable> {
 	};
 	readonly primaryType: {
 		readonly parenthesized: Table['buildParenthesizedType'];
-		readonly nestedIdentifier: Table['buildNestedTypeIdentifier'];
+		readonly qualifiedIdentifier: Table['buildQualifiedIdentifier'];
 		readonly generic: Table['buildGenericType'];
 		readonly object: Routes<Table>['objectType'];
 		readonly array: Table['buildArrayType'];
@@ -4138,7 +4137,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		objectAssignmentPattern: $at('buildObjectAssignmentPattern'),
 		array: $at('buildArray'),
 		arrayPattern: $at('buildArrayPattern'),
-		nestedIdentifier: $at('buildNestedIdentifier'),
 		class: $at('buildClass'),
 		classDeclaration: $at('buildClassDeclaration'),
 		classHeritage: classHeritage,
@@ -4188,7 +4186,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		module: $at('buildModule'),
 		internalModule: $at('buildInternalModule'),
 		importAlias: $at('buildImportAlias'),
-		nestedTypeIdentifier: $at('buildNestedTypeIdentifier'),
 		interfaceDeclaration: $at('buildInterfaceDeclaration'),
 		extendsTypeClause: $at('buildExtendsTypeClause'),
 		enumDeclaration: $at('buildEnumDeclaration'),
@@ -4307,6 +4304,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		constructorDeclaration: $at('buildConstructorDeclaration'),
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
 		formalParametersElementsReceiver: formalParametersElementsReceiver,
+		qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 		interfaceBody: interfaceBody,
 		declaration: declaration,
 		importSpecifier: importSpecifier,
@@ -4421,7 +4419,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		} as const),
 		primaryType: Object.freeze({
 			parenthesized: $at('buildParenthesizedType'),
-			nestedIdentifier: $at('buildNestedTypeIdentifier'),
+			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 			generic: $at('buildGenericType'),
 			object: objectType,
 			array: $at('buildArrayType'),

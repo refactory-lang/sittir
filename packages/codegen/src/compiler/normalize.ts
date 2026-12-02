@@ -282,6 +282,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		nodelessExtrasRun: linked.nodelessExtrasRun,
 		lineEndings: linked.lineEndings,
 		displayUnions: linked.displayUnions,
+		folds: linked.folds,
 		topLevelAliasBodies: linked.topLevelAliasBodies,
 		leafTextPatterns: linked.leafTextPatterns,
 		externalRoles: linked.externalRoles,
@@ -335,7 +336,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		}
 	}
 
-	const aliasStorages = aliasEnvelopeStorages(simplifiedRules, collectGeneratedKindEntries(linked.generatedIdTables), linked.word);
+	const aliasStorages = aliasEnvelopeStorages(simplifiedRules, collectGeneratedKindEntries(linked.generatedIdTables), linked.word, linked.folds);
 	copyAliasEnvelopeBodies(simplifiedRules, aliasStorages);
 	copyAliasEnvelopeBodies(normalizedRules, aliasStorages);
 
@@ -358,6 +359,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		nodelessExtrasRun: linked.nodelessExtrasRun,
 		lineEndings: linked.lineEndings,
 		displayUnions: linked.displayUnions,
+		folds: linked.folds,
 		topLevelAliasBodies: linked.topLevelAliasBodies,
 		leafTextPatterns: withAliasEnvelopeEntries(linked.leafTextPatterns, aliasStorages),
 		externalRoles: linked.externalRoles,

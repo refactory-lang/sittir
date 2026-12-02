@@ -236,6 +236,7 @@ export interface LinkedGrammar {
 	readonly provenance?: KindProvenance;
 	readonly references: SymbolRef[];
 	readonly displayUnions?: DisplayUnions;
+	readonly folds?: ReadonlyMap<string, readonly string[]>;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
 	readonly leafTextPatterns?: ReadonlyMap<string, string>;
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
@@ -269,6 +270,7 @@ export interface NormalizedGrammar {
 	readonly nodelessExtrasRun?: RegExp;
 	readonly lineEndings?: LineEndings;
 	readonly displayUnions?: DisplayUnions;
+	readonly folds?: ReadonlyMap<string, readonly string[]>;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
 	readonly leafTextPatterns?: ReadonlyMap<string, string>;
 	readonly parentAliasedKinds?: ReadonlySet<string>;
@@ -285,6 +287,7 @@ export interface SimplifiedGrammar {
 	readonly name: string;
 	readonly root?: string;
 	readonly displayUnions?: DisplayUnions;
+	readonly folds?: ReadonlyMap<string, readonly string[]>;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
 	readonly leafTextPatterns?: ReadonlyMap<string, string>;
 	readonly parentAliasedKinds?: ReadonlySet<string>;

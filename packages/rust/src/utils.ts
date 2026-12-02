@@ -1412,8 +1412,8 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_left',
 				'WherePredicate.left',
-				'a built Lifetime / TypeIdentifier / ScopedTypeIdentifier / GenericType / ReferenceType / PointerType / TupleType / ArrayType / HigherRankedTraitBound',
-				[217, 239, 240, 243, 246, 252, 253, 265, 341, 483]
+				'a built Lifetime / TypeIdentifier / QualifiedIdentifier / GenericType / ReferenceType / PointerType / TupleType / ArrayType / HigherRankedTraitBound',
+				[217, 239, 240, 243, 246, 252, 253, 263, 341, 483]
 			],
 			['_bounds', 'WherePredicate.bounds', 'a built TraitBounds', [216]]
 		],
@@ -1624,14 +1624,16 @@ export const structure: StructureTable = Object.freeze({
 			['_path', 'ScopedUseList.path', 'buildIdentifier(…)', [1, 125, 126, 127, 263, 480]],
 			['_list', 'ScopedUseList.list', 'a built UseList', [227]]
 		],
-		hoisted: [['list', 'ScopedUseList.list', 'a built UseList', [1, 125, 127, 226, 227, 228, 229, 263, 348]]],
+		hoisted: [['list', 'ScopedUseList.list', 'a built UseList', [1, 125, 127, 226, 227, 228, 229, 263, 348, 483]]],
 		config: ['path', 'list']
 	},
 	227: {
 		kind: 'use_list',
 		single: [['_use_clauses', 'UseList.useClauses']],
 		nodeOnly: [['_use_clauses', 'UseList.useClauses', 'a built UseClauses', [348]]],
-		hoisted: [['useClauses', 'UseList.useClauses', 'a built UseClauses', [1, 125, 127, 226, 227, 228, 229, 263, 348]]],
+		hoisted: [
+			['useClauses', 'UseList.useClauses', 'a built UseClauses', [1, 125, 127, 226, 227, 228, 229, 263, 348, 483]]
+		],
 		config: ['useClauses']
 	},
 	228: {
@@ -1805,7 +1807,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_arguments', 'GenericType.typeArguments']
 		],
 		nodeOnly: [
-			['_type', 'GenericType.type', 'buildIdentifier(…)', [1, 265, 483]],
+			['_type', 'GenericType.type', 'buildIdentifier(…)', [1, 263, 483]],
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [250]]
 		],
 		hoisted: [
@@ -1824,7 +1826,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_arguments', 'GenericTypeWithTurbofish.typeArguments']
 		],
 		nodeOnly: [
-			['_type', 'GenericTypeWithTurbofish.type', 'a built TypeIdentifier / ScopedIdentifier', [263, 483]],
+			['_type', 'GenericTypeWithTurbofish.type', 'a built TypeIdentifier / QualifiedIdentifier', [263, 483]],
 			['_type_arguments', 'GenericTypeWithTurbofish.typeArguments', 'a built TypeArguments', [250]]
 		],
 		hoisted: [
@@ -1917,8 +1919,8 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_trait',
 				'AbstractType.trait',
-				'a built TypeIdentifier / ScopedTypeIdentifier / RemovedTraitBound / GenericType / FunctionType / TupleType / BoundedType',
-				[218, 242, 243, 246, 248, 265, 483]
+				'a built TypeIdentifier / QualifiedIdentifier / RemovedTraitBound / GenericType / FunctionType / TupleType / BoundedType',
+				[218, 242, 243, 246, 248, 263, 483]
 			]
 		],
 		hoisted: [
@@ -1939,8 +1941,8 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_trait',
 				'DynamicType.trait',
-				'a built HigherRankedTraitBound / TypeIdentifier / ScopedTypeIdentifier / GenericType / FunctionType / TupleType',
-				[217, 242, 243, 246, 265, 483]
+				'a built HigherRankedTraitBound / TypeIdentifier / QualifiedIdentifier / GenericType / FunctionType / TupleType',
+				[217, 242, 243, 246, 263, 483]
 			]
 		],
 		config: ['trait']
@@ -1962,51 +1964,20 @@ export const structure: StructureTable = Object.freeze({
 		config: ['function', 'arguments']
 	},
 	263: {
-		kind: 'scoped_identifier',
+		kind: 'qualified_identifier',
 		required: [['_name', 'name']],
 		single: [
-			['_qualifier', 'ScopedIdentifier.qualifier'],
-			['_name', 'ScopedIdentifier.name']
-		],
-		nodeOnly: [
-			['_qualifier', 'ScopedIdentifier.qualifier', 'buildIdentifier(…)', [1, 125, 126, 127, 237, 247, 263, 480]],
-			['_name', 'ScopedIdentifier.name', 'buildIdentifier(…)', [1, 125]]
-		],
-		config: ['qualifier', 'name']
-	},
-	264: {
-		kind: 'scoped_type_identifier_in_expression_position',
-		required: [['_name', 'name']],
-		single: [
-			['_qualifier', 'ScopedTypeIdentifierInExpressionPosition.qualifier'],
-			['_name', 'ScopedTypeIdentifierInExpressionPosition.name']
+			['_qualifier', 'QualifiedIdentifier.qualifier'],
+			['_name', 'QualifiedIdentifier.name']
 		],
 		nodeOnly: [
 			[
 				'_qualifier',
-				'ScopedTypeIdentifierInExpressionPosition.qualifier',
-				'buildIdentifier(…)',
-				[1, 125, 126, 127, 247, 263, 480]
-			],
-			['_name', 'ScopedTypeIdentifierInExpressionPosition.name', 'a built TypeIdentifier', [483]]
-		],
-		config: ['qualifier', 'name']
-	},
-	265: {
-		kind: 'scoped_type_identifier',
-		required: [['_name', 'name']],
-		single: [
-			['_qualifier', 'ScopedTypeIdentifier.qualifier'],
-			['_name', 'ScopedTypeIdentifier.name']
-		],
-		nodeOnly: [
-			[
-				'_qualifier',
-				'ScopedTypeIdentifier.qualifier',
+				'QualifiedIdentifier.qualifier',
 				'buildIdentifier(…)',
 				[1, 125, 126, 127, 237, 246, 247, 263, 480]
 			],
-			['_name', 'ScopedTypeIdentifier.name', 'a built TypeIdentifier', [483]]
+			['_name', 'QualifiedIdentifier.name', 'buildIdentifier(…)', [1, 125, 483]]
 		],
 		config: ['qualifier', 'name']
 	},
@@ -2171,8 +2142,8 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_name',
 				'StructExpression.name',
-				'a built TypeIdentifier / ScopedTypeIdentifierInExpressionPosition / GenericTypeWithTurbofish',
-				[247, 264, 483]
+				'a built TypeIdentifier / QualifiedIdentifier / GenericTypeWithTurbofish',
+				[247, 263, 483]
 			],
 			['_body', 'StructExpression.body', 'a built FieldInitializerList', [283]]
 		],
@@ -2206,7 +2177,7 @@ export const structure: StructureTable = Object.freeze({
 				'attributes',
 				'ShorthandFieldInitializer.attributes',
 				'a built AttributeItem',
-				[1, 125, 126, 127, 190, 192, 263, 480]
+				[1, 125, 126, 127, 190, 192, 263, 480, 483]
 			]
 		],
 		config: ['attributes', 'name'],
@@ -2228,7 +2199,12 @@ export const structure: StructureTable = Object.freeze({
 			['_value', 'FieldInitializer.value', 'a built Expression', [258]]
 		],
 		hoisted: [
-			['attributes', 'FieldInitializer.attributes', 'a built AttributeItem', [1, 125, 126, 127, 190, 192, 263, 480]]
+			[
+				'attributes',
+				'FieldInitializer.attributes',
+				'a built AttributeItem',
+				[1, 125, 126, 127, 190, 192, 263, 480, 483]
+			]
 		],
 		config: ['attributes', 'name', 'value'],
 		lists: [['attributes', false, 'key']]
@@ -2581,7 +2557,7 @@ export const structure: StructureTable = Object.freeze({
 			['_fields', 'StructPattern.fields']
 		],
 		nodeOnly: [
-			['_type', 'StructPattern.type', 'a built TypeIdentifier / ScopedTypeIdentifier', [265, 483]],
+			['_type', 'StructPattern.type', 'a built TypeIdentifier / QualifiedIdentifier', [263, 483]],
 			['_fields', 'StructPattern.fields', 'a built StructPatternElements', [358]]
 		],
 		hoisted: [['fields', 'StructPattern.fields', 'a built StructPatternElements', [320, 358]]],
@@ -2807,7 +2783,12 @@ export const structure: StructureTable = Object.freeze({
 			['_expression', 'AttributedElement.expression', 'a built Expression', [258]]
 		],
 		hoisted: [
-			['attributes', 'AttributedElement.attributes', 'a built AttributeItem', [1, 125, 126, 127, 190, 192, 263, 480]]
+			[
+				'attributes',
+				'AttributedElement.attributes',
+				'a built AttributeItem',
+				[1, 125, 126, 127, 190, 192, 263, 480, 483]
+			]
 		],
 		config: ['attributes', 'expression'],
 		lists: [['attributes', false, 'key']]
@@ -2918,8 +2899,8 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_trait',
 				'ImplItemPositiveClause.trait',
-				'a built TypeIdentifier / ScopedTypeIdentifier / GenericType',
-				[246, 265, 483]
+				'a built TypeIdentifier / QualifiedIdentifier / GenericType',
+				[246, 263, 483]
 			]
 		],
 		config: ['trait']
@@ -2932,8 +2913,8 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_trait',
 				'ImplItemNegativeClause.trait',
-				'a built TypeIdentifier / ScopedTypeIdentifier / GenericType',
-				[246, 265, 483]
+				'a built TypeIdentifier / QualifiedIdentifier / GenericType',
+				[246, 263, 483]
 			]
 		],
 		config: ['trait']
@@ -3061,7 +3042,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_for_lifetimes', 'FunctionTypeTraitForm.forLifetimes', 'a built ForLifetimes', [241]],
-			['_trait', 'FunctionTypeTraitForm.trait', 'a built TypeIdentifier / ScopedTypeIdentifier', [265, 483]],
+			['_trait', 'FunctionTypeTraitForm.trait', 'a built TypeIdentifier / QualifiedIdentifier', [263, 483]],
 			['_parameters', 'FunctionTypeTraitForm.parameters', 'a built Parameters', [230]],
 			['_return_type', 'FunctionTypeTraitForm.returnType', 'a built Type', [236]]
 		],
@@ -3608,7 +3589,7 @@ export const structure: StructureTable = Object.freeze({
 				'attributeItems',
 				'AttributedFieldDeclaration.attributeItems',
 				'a built AttributeItem',
-				[1, 125, 126, 127, 190, 192, 263, 480]
+				[1, 125, 126, 127, 190, 192, 263, 480, 483]
 			]
 		],
 		config: ['attributeItems', 'fieldDeclaration'],
@@ -3627,7 +3608,7 @@ export const structure: StructureTable = Object.freeze({
 				'attributeItems',
 				'AttributedEnumVariant.attributeItems',
 				'a built AttributeItem',
-				[1, 125, 126, 127, 190, 192, 263, 480]
+				[1, 125, 126, 127, 190, 192, 263, 480, 483]
 			]
 		],
 		config: ['attributeItems', 'enumVariant'],
@@ -3649,7 +3630,7 @@ export const structure: StructureTable = Object.freeze({
 				'attributeItem',
 				'AttributedParameter.attributeItem',
 				'a built AttributeItem',
-				[1, 125, 126, 127, 190, 192, 263, 480]
+				[1, 125, 126, 127, 190, 192, 263, 480, 483]
 			]
 		],
 		config: ['attributeItem', 'content']
@@ -3672,7 +3653,7 @@ export const structure: StructureTable = Object.freeze({
 				'attributeItems',
 				'AttributedTypeParameter.attributeItems',
 				'a built AttributeItem',
-				[1, 125, 126, 127, 190, 192, 263, 480]
+				[1, 125, 126, 127, 190, 192, 263, 480, 483]
 			]
 		],
 		config: ['attributeItems', 'content'],
@@ -3687,7 +3668,12 @@ export const structure: StructureTable = Object.freeze({
 			['_expression', 'Argument.expression', 'a built Expression', [258]]
 		],
 		hoisted: [
-			['attributeItems', 'Argument.attributeItems', 'a built AttributeItem', [1, 125, 126, 127, 190, 192, 263, 480]]
+			[
+				'attributeItems',
+				'Argument.attributeItems',
+				'a built AttributeItem',
+				[1, 125, 126, 127, 190, 192, 263, 480, 483]
+			]
 		],
 		config: ['attributeItems', 'expression'],
 		lists: [['attributeItems', false, 'key']]
@@ -3709,7 +3695,7 @@ export const structure: StructureTable = Object.freeze({
 				'attributeItems',
 				'AttributedOrderedField.attributeItems',
 				'a built AttributeItem',
-				[1, 125, 126, 127, 190, 192, 263, 480]
+				[1, 125, 126, 127, 190, 192, 263, 480, 483]
 			],
 			['visibilityModifier', 'AttributedOrderedField.visibilityModifier', 'a built VisibilityModifier', [235, 381]]
 		],
@@ -3823,7 +3809,7 @@ export const structure: StructureTable = Object.freeze({
 				'attributeItem',
 				'AttributedParameterReceiver.attributeItem',
 				'a built AttributeItem',
-				[1, 125, 126, 127, 190, 192, 263, 480]
+				[1, 125, 126, 127, 190, 192, 263, 480, 483]
 			]
 		],
 		config: ['attributeItem', 'content']

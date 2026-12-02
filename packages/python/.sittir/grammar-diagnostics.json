@@ -568,6 +568,694 @@
   {
     "scope": "grammar",
     "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: identifier.qualified is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.boolean.false is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.boolean.true is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.null is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.float is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.float.leading_point is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.float.scientific is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.integer is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.integer.big is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.integer.big.binary is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.integer.big.hex is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.integer.big.octal is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.integer.binary is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.integer.hex is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.integer.imaginary is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.integer.octal is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.number.negative is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.bytes is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.bytes.multiline is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.bytes.raw is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.bytes.raw.multiline is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.concatenated is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.interpolated is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.interpolated.deferred is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.interpolated.deferred.multiline is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.interpolated.deferred.raw is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.interpolated.deferred.raw.multiline is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.interpolated.multiline is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.interpolated.raw is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.interpolated.raw.multiline is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.multiline is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.raw is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.raw.multiline is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: literal.string.unicode is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: pattern.as is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: pattern.complex.add is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: pattern.complex.subtract is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: identifier.qualified is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.boolean.false is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.boolean.true is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.null is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.float is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.float.leading_point is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.float.scientific is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.integer is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.integer.big is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.integer.big.binary is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.integer.big.hex is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.integer.big.octal is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.integer.binary is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.integer.hex is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.integer.imaginary is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.integer.octal is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.number.negative is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.bytes is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.bytes.multiline is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.bytes.raw is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.bytes.raw.multiline is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.concatenated is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.interpolated is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.interpolated.deferred is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.interpolated.deferred.multiline is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.interpolated.deferred.raw is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.interpolated.deferred.raw.multiline is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.interpolated.multiline is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.interpolated.raw is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.interpolated.raw.multiline is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.multiline is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.raw is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.raw.multiline is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: literal.string.unicode is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: pattern.as is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: pattern.complex.add is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: pattern.complex.subtract is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: pattern.map is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: pattern.or is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: pattern.rest.map is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: pattern.struct is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.list.elements: pattern.struct.field is a path the slot's type admits that arm 203's seats don't place, though another arm of pattern.list does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: pattern.map is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: pattern.or is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: pattern.rest.map is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: pattern.struct is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: pattern.struct.field is a path the slot's type admits that arm 202's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
     "code": "portable-emit-unplaced-path",
     "severity": "warning",
     "canProceed": true,
@@ -579,7 +1267,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.pattern: expression.member is a path the slot's type admits that arm 300's seats don't place, though another arm of pattern.rest does"
+    "message": "pattern.list.elements: expression.member is a path the slot's type admits that arm 284's seats don't place, though another arm of pattern.list does"
   },
   {
     "scope": "grammar",
@@ -587,7 +1275,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.pattern: expression.subscript is a path the slot's type admits that arm 300's seats don't place, though another arm of pattern.rest does"
+    "message": "pattern.list.elements: expression.subscript is a path the slot's type admits that arm 284's seats don't place, though another arm of pattern.list does"
   },
   {
     "scope": "grammar",
@@ -595,7 +1283,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.member is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest.map does"
+    "message": "pattern.list.elements: identifier is a path the slot's type admits that arm 284's seats don't place, though another arm of pattern.list does"
   },
   {
     "scope": "grammar",
@@ -603,7 +1291,23 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.subscript is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest.map does"
+    "message": "pattern.tuple.elements: expression.member is a path the slot's type admits that arm 283's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: expression.subscript is a path the slot's type admits that arm 283's seats don't place, though another arm of pattern.tuple does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.elements: identifier is a path the slot's type admits that arm 283's seats don't place, though another arm of pattern.tuple does"
   },
   {
     "scope": "grammar",
@@ -980,6 +1684,14 @@
     "severity": "warning",
     "canProceed": true,
     "message": "literal.string.raw.multiline: arm 253's content slot is a list or has more than one seat"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.tuple.bare: 2 arms of pattern.list fit elements's seats, and nothing picks arm 203 among them"
   },
   {
     "scope": "grammar",

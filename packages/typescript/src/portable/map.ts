@@ -38293,8 +38293,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| TSKindId.TypeIdentifier;
 			readonly 'identifier.label': TSKindId.StatementIdentifier;
 			readonly 'identifier.qualified':
-				| TSKindId.NestedIdentifier
-				| TSKindId.NestedTypeIdentifier
+				| TSKindId.QualifiedIdentifier
 				| TSKindId.TypeQueryMemberExpression
 				| TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
 			readonly 'identifier.receiver': TSKindId.This;

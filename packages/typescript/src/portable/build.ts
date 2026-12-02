@@ -905,7 +905,7 @@ const attribute_call$287_typeArguments$item = (value: attribute_call$287_typeArg
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -989,7 +989,7 @@ const attribute_call$287_typeArguments$item = (value: attribute_call$287_typeArg
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -3782,7 +3782,7 @@ const clause_default$374_type = (value: clause_default$374_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -3866,7 +3866,7 @@ const clause_default$374_type = (value: clause_default$374_type$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -5060,7 +5060,7 @@ const clause_extends_type$321_types = (value: clause_extends_type$321_types$Item
 		return unnumbered('clause.extends.type.types', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [319, 351, 510])) return value;
+		if (seated(value, [244, 351, 510])) return value;
 		return unseated('clause.extends.type.types', value);
 	}
 	switch (value.$path) {
@@ -5068,7 +5068,7 @@ const clause_extends_type$321_types = (value: clause_extends_type$321_types$Item
 			return unbuilt('clause.extends.type.types', value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$351(value);
@@ -6128,7 +6128,7 @@ const clause_implements$312_types = (value: clause_implements$312_types$Item) =>
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -6212,7 +6212,7 @@ const clause_implements$312_types = (value: clause_implements$312_types$Item) =>
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -6622,7 +6622,7 @@ const clause_mapped_type$361_alias = (value: clause_mapped_type$361_alias$Item) 
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -6706,7 +6706,7 @@ const clause_mapped_type$361_alias = (value: clause_mapped_type$361_alias$Item) 
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -6926,7 +6926,7 @@ const clause_mapped_type$361_type = (value: clause_mapped_type$361_type$Item) =>
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -7010,7 +7010,7 @@ const clause_mapped_type$361_type = (value: clause_mapped_type$361_type$Item) =>
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -13254,7 +13254,7 @@ const declaration_member_signature_construct$376_type = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -13338,7 +13338,7 @@ const declaration_member_signature_construct$376_type = (
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -13556,7 +13556,7 @@ const declaration_member_signature_index$411_indexType = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -13640,7 +13640,7 @@ const declaration_member_signature_index$411_indexType = (
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -13899,7 +13899,7 @@ const declaration_member_signature_index$411_type = (value: declaration_member_s
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -13983,7 +13983,7 @@ const declaration_member_signature_index$411_type = (value: declaration_member_s
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -14245,7 +14245,7 @@ const declaration_member_signature_index_mapped$412_type = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -14329,7 +14329,7 @@ const declaration_member_signature_index_mapped$412_type = (
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -17400,7 +17400,7 @@ const declaration_module_property$401_type = (value: declaration_module_property
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -17484,7 +17484,7 @@ const declaration_module_property$401_type = (value: declaration_module_property
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -18438,7 +18438,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -18522,7 +18522,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -19481,7 +19481,7 @@ const declaration_parameter$329_type = (value: declaration_parameter$329_type$It
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -19565,7 +19565,7 @@ const declaration_parameter$329_type = (value: declaration_parameter$329_type$It
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -20519,7 +20519,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -20603,7 +20603,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -21562,7 +21562,7 @@ const declaration_parameter_private$329_type = (value: declaration_parameter_pri
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -21646,7 +21646,7 @@ const declaration_parameter_private$329_type = (value: declaration_parameter_pri
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -22600,7 +22600,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -22684,7 +22684,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -23643,7 +23643,7 @@ const declaration_parameter_protected$329_type = (value: declaration_parameter_p
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -23727,7 +23727,7 @@ const declaration_parameter_protected$329_type = (value: declaration_parameter_p
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -24681,7 +24681,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -24765,7 +24765,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -25724,7 +25724,7 @@ const declaration_parameter_public$329_type = (value: declaration_parameter_publ
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -25808,7 +25808,7 @@ const declaration_parameter_public$329_type = (value: declaration_parameter_publ
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -26689,7 +26689,7 @@ const declaration_parameter_receiver$473_type = (value: declaration_parameter_re
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -26773,7 +26773,7 @@ const declaration_parameter_receiver$473_type = (value: declaration_parameter_re
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -27056,7 +27056,7 @@ const declaration_type_type_alias$325_value = (value: declaration_type_type_alia
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -27140,7 +27140,7 @@ const declaration_type_type_alias$325_value = (value: declaration_type_type_alia
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -27372,7 +27372,7 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -27456,7 +27456,7 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -28331,7 +28331,7 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -28415,7 +28415,7 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -28708,7 +28708,7 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -28792,7 +28792,7 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -30422,7 +30422,7 @@ const element_template_substitution$347_type = (value: element_template_substitu
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 349, 350, 351, 358, 359, 360, 362, 364, 365, 366,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 346, 348, 349, 350, 351, 358, 359, 360, 362, 364, 365, 366,
 					367, 369, 378, 379, 381, 382, 509, 510
 				]
 			)
@@ -30435,7 +30435,7 @@ const element_template_substitution$347_type = (value: element_template_substitu
 			return unbuilt('element.template.substitution.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -30650,7 +30650,7 @@ const element_tuple_member$340_type = (value: element_tuple_member$340_type$Item
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -30734,7 +30734,7 @@ const element_tuple_member$340_type = (value: element_tuple_member$340_type$Item
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -30954,7 +30954,7 @@ const element_tuple_member_optional$341_type = (value: element_tuple_member_opti
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -31038,7 +31038,7 @@ const element_tuple_member_optional$341_type = (value: element_tuple_member_opti
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -77329,7 +77329,7 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -77413,7 +77413,7 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -79546,7 +79546,7 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -79630,7 +79630,7 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -80753,7 +80753,7 @@ const expression_call_construct$257_typeArguments$item = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -80837,7 +80837,7 @@ const expression_call_construct$257_typeArguments$item = (
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -81313,7 +81313,7 @@ const expression_call_construct_bare$257_typeArguments$item = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -81397,7 +81397,7 @@ const expression_call_construct_bare$257_typeArguments$item = (
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -82542,7 +82542,7 @@ const expression_cast_assertion$306_type = (value: expression_cast_assertion$306
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 68, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359,
+					40, 41, 42, 43, 44, 46, 68, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359,
 					360, 362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -82626,7 +82626,7 @@ const expression_cast_assertion$306_type = (value: expression_cast_assertion$306
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -83468,7 +83468,7 @@ const expression_cast_assertion_angle_bracket$305_type = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -83552,7 +83552,7 @@ const expression_cast_assertion_angle_bracket$305_type = (
 				value.qualifier !== undefined
 			)
 				return b.typeArguments(b.types(identifier_qualified$335(value)));
-			return b.typeArguments(b.types(identifier_qualified$319(value)));
+			return b.typeArguments(b.types(identifier_qualified$244(value)));
 		case 'array':
 		case 'type.array':
 			return b.typeArguments(b.types(type_array$378(value)));
@@ -83749,7 +83749,7 @@ const expression_cast_assertion_angle_bracket$305_type$item = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -83833,7 +83833,7 @@ const expression_cast_assertion_angle_bracket$305_type$item = (
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -85311,7 +85311,7 @@ const expression_cast_satisfies$307_type = (value: expression_cast_satisfies$307
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -85395,7 +85395,7 @@ const expression_cast_satisfies$307_type = (value: expression_cast_satisfies$307
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -88931,7 +88931,7 @@ const expression_instantiation$308_typeArguments$item = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -89015,7 +89015,7 @@ const expression_instantiation$308_typeArguments$item = (
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -89804,7 +89804,7 @@ const expression_instantiation$357_typeArguments$item = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -89888,7 +89888,7 @@ const expression_instantiation$357_typeArguments$item = (
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -91378,7 +91378,7 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -91462,7 +91462,7 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 				value.qualifier !== undefined
 			)
 				return b.typeAnnotation(identifier_qualified$335(value));
-			return b.typeAnnotation(identifier_qualified$319(value));
+			return b.typeAnnotation(identifier_qualified$244(value));
 		case 'array':
 		case 'type.array':
 			return b.typeAnnotation(type_array$378(value));
@@ -102096,7 +102096,7 @@ const identifier_qualified$244_name = (value: identifier_qualified$244_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [505])) return value;
+		if (seated(value, [505, 510])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
@@ -102121,77 +102121,6 @@ type identifier_qualified$244_qualifier$Item =
 	| TypeScriptMap['nodes']['type.import']
 	| Unmapped<'typescript:type_query_subscript_expression'>;
 const identifier_qualified$244_qualifier = (value: identifier_qualified$244_qualifier$Item) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 244])) return value;
-		return unseated('identifier.qualified.qualifier', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$244(value);
-		case 'type.import':
-			return unbuilt('identifier.qualified.qualifier', value);
-		default:
-			return unbuilt('identifier.qualified.qualifier', value);
-	}
-};
-type identifier_qualified$319_name$Item =
-	| Text<TypeScriptMap, 'identifier'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier'];
-const identifier_qualified$319_name = (value: identifier_qualified$319_name$Item) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [510])) return value;
-		return unseated('identifier.qualified.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
-		default:
-			return unbuilt('identifier.qualified.name', value);
-	}
-};
-type identifier_qualified$319_qualifier$Item =
-	| 'import'
-	| 'this'
-	| Text<TypeScriptMap, 'expression.call.import'>
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'identifier.receiver'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'identifier.qualified'>
-	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
-	| BuildInput<TypeScriptMap, 'type.import'>
-	| TypeScriptMap['nodes']['type.import']
-	| Unmapped<'typescript:type_query_subscript_expression'>;
-const identifier_qualified$319_qualifier = (value: identifier_qualified$319_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -116240,7 +116169,7 @@ const type_array$378_type = (value: type_array$378_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
 					369, 378, 379, 381, 382, 509, 510
 				]
 			)
@@ -116253,7 +116182,7 @@ const type_array$378_type = (value: type_array$378_type$Item) => {
 			return unbuilt('type.array.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -116430,7 +116359,7 @@ const type_conditional$350_alternative = (value: type_conditional$350_alternativ
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -116514,7 +116443,7 @@ const type_conditional$350_alternative = (value: type_conditional$350_alternativ
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -116706,7 +116635,7 @@ const type_conditional$350_consequence = (value: type_conditional$350_consequenc
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -116790,7 +116719,7 @@ const type_conditional$350_consequence = (value: type_conditional$350_consequenc
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -116982,7 +116911,7 @@ const type_conditional$350_left = (value: type_conditional$350_left$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -117066,7 +116995,7 @@ const type_conditional$350_left = (value: type_conditional$350_left$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -117258,7 +117187,7 @@ const type_conditional$350_right = (value: type_conditional$350_right$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -117342,7 +117271,7 @@ const type_conditional$350_right = (value: type_conditional$350_right$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -117424,7 +117353,7 @@ const type_generic$351_name = (value: type_generic$351_name$Item) => {
 		return unnumbered('type.generic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [319, 510])) return value;
+		if (seated(value, [244, 510])) return value;
 		return unseated('type.generic.name', value);
 	}
 	switch (value.$path) {
@@ -117433,7 +117362,7 @@ const type_generic$351_name = (value: type_generic$351_name$Item) => {
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		default:
 			return unbuilt('type.generic.name', value);
 	}
@@ -117569,7 +117498,7 @@ const type_generic$351_typeArguments$item = (value: type_generic$351_typeArgumen
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -117653,7 +117582,7 @@ const type_generic$351_typeArguments$item = (value: type_generic$351_typeArgumen
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -117964,7 +117893,7 @@ const type_index_query$359_type = (value: type_index_query$359_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
 					369, 378, 379, 381, 382, 509, 510
 				]
 			)
@@ -117977,7 +117906,7 @@ const type_index_query$359_type = (value: type_index_query$359_type$Item) => {
 			return unbuilt('type.index_query.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -118182,7 +118111,7 @@ const type_infer$349_type = (value: type_infer$349_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -118266,7 +118195,7 @@ const type_infer$349_type = (value: type_infer$349_type$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -118458,7 +118387,7 @@ const type_intersection$382_left = (value: type_intersection$382_left$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -118542,7 +118471,7 @@ const type_intersection$382_left = (value: type_intersection$382_left$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -118734,7 +118663,7 @@ const type_intersection$382_right = (value: type_intersection$382_right$Item) =>
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -118818,7 +118747,7 @@ const type_intersection$382_right = (value: type_intersection$382_right$Item) =>
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -119167,7 +119096,7 @@ const type_lookup$360_indexType = (value: type_lookup$360_indexType$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -119251,7 +119180,7 @@ const type_lookup$360_indexType = (value: type_lookup$360_indexType$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -119428,7 +119357,7 @@ const type_lookup$360_type = (value: type_lookup$360_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
 					369, 378, 379, 381, 382, 509, 510
 				]
 			)
@@ -119441,7 +119370,7 @@ const type_lookup$360_type = (value: type_lookup$360_type$Item) => {
 			return unbuilt('type.lookup.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -119603,7 +119532,7 @@ const type_nullable$365_type = (value: type_nullable$365_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
 					369, 378, 379, 381, 382, 509, 510
 				]
 			)
@@ -119616,7 +119545,7 @@ const type_nullable$365_type = (value: type_nullable$365_type$Item) => {
 			return unbuilt('type.nullable.type', value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -120016,7 +119945,7 @@ const type_optional$342_type = (value: type_optional$342_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -120100,7 +120029,7 @@ const type_optional$342_type = (value: type_optional$342_type$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -120292,7 +120221,7 @@ const type_parenthesized$366_type = (value: type_parenthesized$366_type$Item) =>
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -120376,7 +120305,7 @@ const type_parenthesized$366_type = (value: type_parenthesized$366_type$Item) =>
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -120642,7 +120571,7 @@ const type_predicate$352_type = (value: type_predicate$352_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -120726,7 +120655,7 @@ const type_predicate$352_type = (value: type_predicate$352_type$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -121014,7 +120943,7 @@ const type_readonly$380_type = (value: type_readonly$380_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -121098,7 +121027,7 @@ const type_readonly$380_type = (value: type_readonly$380_type$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -121290,7 +121219,7 @@ const type_rest$343_type = (value: type_rest$343_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -121374,7 +121303,7 @@ const type_rest$343_type = (value: type_rest$343_type$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -121609,7 +121538,7 @@ const type_tuple$379_tupleTypeMembers$item = (value: type_tuple$379_tupleTypeMem
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 340, 341, 342, 343, 345, 346, 348, 349, 350,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 340, 341, 342, 343, 345, 346, 348, 349, 350,
 					351, 358, 359, 360, 362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -121699,7 +121628,7 @@ const type_tuple$379_tupleTypeMembers$item = (value: type_tuple$379_tupleTypeMem
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -121896,7 +121825,7 @@ const type_union$381_left = (value: type_union$381_left$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -121980,7 +121909,7 @@ const type_union$381_left = (value: type_union$381_left$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -122172,7 +122101,7 @@ const type_union$381_right = (value: type_union$381_right$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 244, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
 					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
 				]
 			)
@@ -122256,7 +122185,7 @@ const type_union$381_right = (value: type_union$381_right$Item) => {
 				value.qualifier !== undefined
 			)
 				return identifier_qualified$335(value);
-			return identifier_qualified$319(value);
+			return identifier_qualified$244(value);
 		case 'array':
 		case 'type.array':
 			return type_array$378(value);
@@ -124156,28 +124085,15 @@ const identifier$1 = (input: PathInput<TypeScriptMap, 'identifier'>): ReturnType
 };
 const identifier_qualified$244 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.nestedIdentifier> => {
+): ReturnType<typeof b.qualifiedIdentifier> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
-	return b.nestedIdentifier({
+	return b.qualifiedIdentifier({
 		qualifier:
 			input.qualifier === undefined
 				? missing('identifier.qualified.qualifier')
 				: identifier_qualified$244_qualifier(input.qualifier),
 		name: identifier_qualified$244_name(input.name)
-	});
-};
-const identifier_qualified$319 = (
-	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.nestedTypeIdentifier> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
-	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
-	return b.nestedTypeIdentifier({
-		qualifier:
-			input.qualifier === undefined
-				? missing('identifier.qualified.qualifier')
-				: identifier_qualified$319_qualifier(input.qualifier),
-		name: identifier_qualified$319_name(input.name)
 	});
 };
 const identifier_qualified$335 = (

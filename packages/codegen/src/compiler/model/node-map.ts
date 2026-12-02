@@ -28,7 +28,7 @@ import {
 import { isStringType, realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import type { RuleMetadata } from '../../types/rule-metadata-brand.ts';
-import { aliasStorageOf, GLOBAL_WORDSET, reservedWordsetsOf } from '../../dsl/rule-metadata.ts';
+import { aliasStorageOf, GLOBAL_WORDSET, readRuleMetadata, reservedWordsetsOf } from '../../dsl/rule-metadata.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { KindProvenance } from '../types.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
@@ -1161,6 +1161,10 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 
 	userFacing: boolean = true;
 
+	foldedInto?: AssembledNode;
+
+	foldedKinds?: readonly AssembledNode[];
+
 	factoryInline: boolean = false;
 
 	triviaInterior: boolean = false;
@@ -1482,7 +1486,7 @@ export function resolveSlotAliasPairs(
 	const readAsItself = ([parseKind, storage]: readonly [string, string]): boolean => {
 		const display = ctx.nodes.get(parseKind);
 		const stored = ctx.nodes.get(storage);
-		return (display instanceof AssembledAlias || display?.aliasStorageNode !== undefined) && stored !== undefined && !isTerminalNode(stored);
+		return (display instanceof AssembledAlias || display?.aliasStorageNode !== undefined || display?.foldedKinds !== undefined) && stored !== undefined && !isTerminalNode(stored);
 	};
 	const storagesByParseName = new Map<string, Set<string>>();
 	for (const [parseKind, storage] of candidates.filter((pair) => !readAsItself(pair))) {
@@ -1727,6 +1731,7 @@ export function isFixedTextLeaf(node: AssembledNode): node is AssembledKeyword |
 }
 
 export function layoutNodeOf(node: AssembledNode): AssembledNode {
+	if (node.foldedInto !== undefined) return node.foldedInto;
 	return node.aliasStorageNode === undefined || isFixedTextLeaf(node) ? node : node.aliasStorageNode;
 }
 
@@ -2242,6 +2247,7 @@ export interface CompoundModelTypeCtx {
 	readonly simplifiedRules: Readonly<Record<string, SimplifiedRule>>;
 	readonly kindEntries: readonly GeneratedKindEntry[];
 	readonly variantParents?: ReadonlySet<string>;
+	readonly folds?: ReadonlyMap<string, readonly string[]>;
 }
 
 export function compoundModelTypeFor(
@@ -2250,7 +2256,7 @@ export function compoundModelTypeFor(
 	ctx: CompoundModelTypeCtx
 ): CompoundModelType {
 	const body = simplifiedRule;
-	if (isAliasEnvelopeKind(kind, ctx)) return 'alias';
+	if (ctx.folds?.has(kind) !== true && isAliasEnvelopeKind(kind, ctx)) return 'alias';
 	if (body.type === SYMBOL) return 'envelope';
 	if (body.type === SEQ && body.members.length === 0) return 'envelope';
 	if (body.type === CHOICE && (body.multiplicity === 'array' || body.multiplicity === 'nonEmptyArray'))
@@ -2279,7 +2285,8 @@ export function aliasContentRefs(body: SimplifiedRule | undefined): readonly { r
 export function isAliasEnvelopeKind(display: string, ctx: CompoundModelTypeCtx): boolean {
 	const refs = aliasContentRefs(ctx.simplifiedRules[display]);
 	if (refs === undefined) return false;
-	if (findEntryForKindName(ctx.kindEntries, display)?.alias !== true) return false;
+	const folded = ctx.folds?.has(display) === true;
+	if (!folded && findEntryForKindName(ctx.kindEntries, display)?.alias !== true) return false;
 	return refs.every((ref) => {
 		const storage = findEntryForKindName(ctx.kindEntries, ref.name);
 		return storage === undefined || !surfaceHiddenOf(storage, ref.name);
@@ -2288,7 +2295,8 @@ export function isAliasEnvelopeKind(display: string, ctx: CompoundModelTypeCtx):
 export function aliasEnvelopeOf(ref: { readonly aliasedTo?: string }, ctx: CompoundModelTypeCtx): string | undefined {
 	const display = ref.aliasedTo;
 	if (display === undefined) return undefined;
-	return isAliasEnvelopeKind(display, ctx) || aliasStorageOf(ctx.simplifiedRules[display]?.metadata) !== undefined ? display : undefined;
+	const metadata = ctx.simplifiedRules[display]?.metadata;
+	return isAliasEnvelopeKind(display, ctx) || aliasStorageOf(metadata) !== undefined || readRuleMetadata(metadata)?.fold !== undefined ? display : undefined;
 }
 export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx: CompoundModelTypeCtx): CompoundClass {
 	return COMPOUND_CLASS_BY_MODEL_TYPE[compoundModelTypeFor(kind, simplifiedRule, ctx)];

@@ -251,7 +251,7 @@ pub const ASSIGNMENT_PATTERN: KindId = KindId(240);
 pub const OBJECT_ASSIGNMENT_PATTERN: KindId = KindId(241);
 pub const ARRAY: KindId = KindId(242);
 pub const ARRAY_PATTERN: KindId = KindId(243);
-pub const NESTED_IDENTIFIER: KindId = KindId(244);
+pub const QUALIFIED_IDENTIFIER: KindId = KindId(244);
 pub const CLASS: KindId = KindId(245);
 pub const CLASS_DECLARATION: KindId = KindId(246);
 pub const CLASS_HERITAGE: KindId = KindId(247);
@@ -799,7 +799,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         241 => "object_assignment_pattern", // "object_assignment_pattern"
         242 => "array", // "array"
         243 => "array_pattern", // "array_pattern"
-        244 => "qualified_identifier", // "nested_identifier"
+        244 => "qualified_identifier", // "qualified_identifier"
         245 => "class", // "class"
         246 => "class_declaration", // "class_declaration"
         247 => "class_heritage", // "class_heritage"

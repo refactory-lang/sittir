@@ -795,7 +795,7 @@ export function wrapAttribute(data: T.Attribute, tree: TreeHandle): T.Attribute.
 		$type: TSKindId.Attribute as const,
 		path() {
 			return hydrateSlot<
-				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 			>(this, '_path', tree);
 		},
 		input() {
@@ -3375,7 +3375,7 @@ export function wrapWherePredicate(data: T.WherePredicate, tree: TreeHandle): T.
 			return hydrateSlot<
 				| T.Lifetime
 				| T.TypeIdentifier
-				| T.ScopedTypeIdentifier
+				| T.QualifiedIdentifier
 				| T.GenericType
 				| T.ReferenceType
 				| T.PointerType
@@ -4673,7 +4673,7 @@ export function wrapUseDeclaration(data: T.UseDeclaration, tree: TreeHandle): T.
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -4768,7 +4768,7 @@ export function wrapScopedUseList(data: T.ScopedUseList, tree: TreeHandle): T.Sc
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| undefined
 			>(this, '_path', tree);
 		},
@@ -4979,7 +4979,7 @@ export function wrapUseAsClause(data: T.UseAsClause, tree: TreeHandle): T.UseAsC
 		$type: TSKindId.UseAsClause as const,
 		name() {
 			return hydrateSlot<
-				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 			>(this, '_name', tree);
 		},
 		rename() {
@@ -5910,7 +5910,7 @@ export function wrapGenericFunction(data: T.GenericFunction, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.GenericFunction as const,
 		function() {
-			return hydrateSlot<T.Identifier | T.ScopedIdentifier | T.FieldExpression>(this, '_function', tree);
+			return hydrateSlot<T.Identifier | T.QualifiedIdentifier | T.FieldExpression>(this, '_function', tree);
 		},
 		typeArguments() {
 			return hoistRead(
@@ -6019,7 +6019,7 @@ export function wrapGenericType(data: T.GenericType, tree: TreeHandle): T.Generi
 		...data,
 		$type: TSKindId.GenericType as const,
 		type() {
-			return hydrateSlot<T.TypeIdentifier | T.Identifier | T.ScopedTypeIdentifier>(this, '_type', tree);
+			return hydrateSlot<T.TypeIdentifier | T.Identifier | T.QualifiedIdentifier>(this, '_type', tree);
 		},
 		typeArguments() {
 			return hoistRead(
@@ -6124,7 +6124,7 @@ export function wrapGenericTypeWithTurbofish(
 		...data,
 		$type: TSKindId.GenericTypeWithTurbofish as const,
 		type() {
-			return hydrateSlot<T.TypeIdentifier | T.ScopedIdentifier>(this, '_type', tree);
+			return hydrateSlot<T.TypeIdentifier | T.QualifiedIdentifier>(this, '_type', tree);
 		},
 		typeArguments() {
 			return hoistRead(
@@ -6752,7 +6752,7 @@ export function wrapAbstractType(data: T.AbstractType, tree: TreeHandle): T.Abst
 		trait() {
 			return hydrateSlot<
 				| T.TypeIdentifier
-				| T.ScopedTypeIdentifier
+				| T.QualifiedIdentifier
 				| T.RemovedTraitBound
 				| T.GenericType
 				| T.FunctionType
@@ -6862,7 +6862,7 @@ export function wrapDynamicType(data: T.DynamicType, tree: TreeHandle): T.Dynami
 			return hydrateSlot<
 				| T.HigherRankedTraitBound
 				| T.TypeIdentifier
-				| T.ScopedTypeIdentifier
+				| T.QualifiedIdentifier
 				| T.GenericType
 				| T.FunctionType
 				| T.TupleType
@@ -6911,7 +6911,7 @@ export function wrapMacroInvocation(data: T.MacroInvocation, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.MacroInvocation as const,
 		function() {
-			return hydrateSlot<T.ScopedIdentifier | T.Identifier>(this, '_function', tree);
+			return hydrateSlot<T.QualifiedIdentifier | T.Identifier>(this, '_function', tree);
 		},
 		arguments() {
 			return hydrateSlot<T.DelimTokenTree>(this, '_arguments', tree);
@@ -6972,80 +6972,6 @@ function wrapMacroInvocation$with$arguments(this: Received<Held>, ...args: unkno
 	return wrapMacroInvocation$with(receiverOf(this, '$with.arguments'), 'arguments', args);
 }
 
-export function wrapScopedIdentifier(data: T.ScopedIdentifier, tree: TreeHandle): T.ScopedIdentifier.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ScopedIdentifier as const,
-		qualifier() {
-			return hydrateSlot<
-				| TSKindId.SelfModule
-				| T.Metavariable
-				| TSKindId.Super
-				| TSKindId.Crate
-				| T.Identifier
-				| T.ScopedIdentifier
-				| T.BracketedType
-				| T.GenericTypeWithTurbofish
-				| undefined
-			>(this, '_qualifier', tree);
-		},
-		name() {
-			return hydrateSlot<T.Identifier | TSKindId.Super>(this, '_name', tree);
-		},
-		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[READ_TREE]: tree,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		qualifier: wrapScopedIdentifier$with$qualifier,
-		name: wrapScopedIdentifier$with$name,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ScopedIdentifier.Parsed;
-}
-function wrapScopedIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ScopedIdentifier;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (v: NonNullable<T.ScopedIdentifier['_qualifier']>) =>
-				rebuilt(node, handle, () =>
-					wrapScopedIdentifier(
-						{ ...$edited(data), _qualifier: admitSlot(handle, 'scoped_identifier', 'qualifier', v) },
-						tree
-					)
-				)
-			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.ScopedIdentifier['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapScopedIdentifier({ ...$edited(data), _name: admitSlot(handle, 'scoped_identifier', 'name', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`scoped_identifier has no $with.${setter}`);
-}
-function wrapScopedIdentifier$with$qualifier(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapScopedIdentifier$with(receiverOf(this, '$with.qualifier'), 'qualifier', args);
-}
-function wrapScopedIdentifier$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapScopedIdentifier$with(receiverOf(this, '$with.name'), 'name', args);
-}
-
 export function wrapScopedTypeIdentifierInExpressionPosition(
 	data: T.ScopedTypeIdentifierInExpressionPosition,
 	tree: TreeHandle
@@ -7061,7 +6987,7 @@ export function wrapScopedTypeIdentifierInExpressionPosition(
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| T.GenericTypeWithTurbofish
 				| undefined
 			>(this, '_qualifier', tree);
@@ -7150,7 +7076,7 @@ export function wrapScopedTypeIdentifier(
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| T.GenericTypeWithTurbofish
 				| T.BracketedType
 				| T.GenericType
@@ -7744,7 +7670,7 @@ export function wrapCallExpression(data: T.CallExpression, tree: TreeHandle): T.
 				| T.Literal
 				| T.Identifier
 				| TSKindId.Self
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| T.GenericFunction
 				| T.AwaitExpression
 				| T.FieldExpression
@@ -8188,11 +8114,7 @@ export function wrapStructExpression(data: T.StructExpression, tree: TreeHandle)
 		...data,
 		$type: TSKindId.StructExpression as const,
 		name() {
-			return hydrateSlot<T.TypeIdentifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>(
-				this,
-				'_name',
-				tree
-			);
+			return hydrateSlot<T.TypeIdentifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish>(this, '_name', tree);
 		},
 		body() {
 			return hoistRead(
@@ -10241,7 +10163,7 @@ export function wrapGenericPattern(data: T.GenericPattern, tree: TreeHandle): T.
 		...data,
 		$type: TSKindId.GenericPattern as const,
 		name() {
-			return hydrateSlot<T.Identifier | T.ScopedIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.QualifiedIdentifier>(this, '_name', tree);
 		},
 		typeArguments() {
 			return hoistRead(
@@ -10593,7 +10515,7 @@ export function wrapTupleStructPattern(data: T.TupleStructPattern, tree: TreeHan
 		...data,
 		$type: TSKindId.TupleStructPattern as const,
 		type() {
-			return hydrateSlot<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>(this, '_type', tree);
+			return hydrateSlot<T.Identifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish>(this, '_type', tree);
 		},
 		fields() {
 			return hoistRead(
@@ -10689,7 +10611,7 @@ export function wrapStructPattern(data: T.StructPattern, tree: TreeHandle): T.St
 		...data,
 		$type: TSKindId.StructPattern as const,
 		type() {
-			return hydrateSlot<T.TypeIdentifier | T.ScopedTypeIdentifier>(this, '_type', tree);
+			return hydrateSlot<T.TypeIdentifier | T.QualifiedIdentifier>(this, '_type', tree);
 		},
 		fields() {
 			return hoistRead(
@@ -12099,7 +12021,7 @@ export function wrapUseClauses(data: T.UseClauses, tree: TreeHandle): T.UseClaus
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -13217,7 +13139,7 @@ export function wrapUseWildcardGroup(data: T.UseWildcardGroup, tree: TreeHandle)
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| undefined
 			>(this, '_path', tree);
 		},
@@ -15041,7 +14963,7 @@ export function wrapImplItemPositiveClause(
 		...data,
 		$type: TSKindId.ImplItemPositiveClause as const,
 		trait() {
-			return hydrateSlot<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(this, '_trait', tree);
+			return hydrateSlot<T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType>(this, '_trait', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -15092,7 +15014,7 @@ export function wrapImplItemNegativeClause(
 		...data,
 		$type: TSKindId.ImplItemNegativeClause as const,
 		trait() {
-			return hydrateSlot<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(this, '_trait', tree);
+			return hydrateSlot<T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType>(this, '_trait', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -15505,7 +15427,7 @@ export function wrapVisibilityModifierPubScopeInPath(
 		$type: TSKindId.VisibilityModifierPubScopeInPath as const,
 		path() {
 			return hydrateSlot<
-				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 			>(this, '_path', tree);
 		},
 		$with: undefined as unknown as object,
@@ -15717,7 +15639,7 @@ export function wrapFunctionTypeTraitForm(
 			);
 		},
 		trait() {
-			return hydrateSlot<T.TypeIdentifier | T.ScopedTypeIdentifier>(this, '_trait', tree);
+			return hydrateSlot<T.TypeIdentifier | T.QualifiedIdentifier>(this, '_trait', tree);
 		},
 		parameters() {
 			return hoistRead(
@@ -18522,7 +18444,7 @@ export function wrapRangePatternUpperBounded(
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 			>(this, '_end', tree);
 		},
 		$with: undefined as unknown as object,
@@ -18594,7 +18516,7 @@ export function wrapRangePatternBounded(data: T.RangePatternBounded, tree: TreeH
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 			>(this, '_start', tree);
 		},
 		operator() {
@@ -18608,7 +18530,7 @@ export function wrapRangePatternBounded(data: T.RangePatternBounded, tree: TreeH
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 			>(this, '_end', tree);
 		},
 		$with: undefined as unknown as object,
@@ -18696,7 +18618,7 @@ export function wrapRangePatternLowerBounded(
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 			>(this, '_start', tree);
 		},
 		$with: undefined as unknown as object,
@@ -21104,6 +21026,84 @@ function wrapParametersElementsReceiverGroup$elements$native(this: object) {
 	return hydrateSlot<T.ParametersElements | undefined>(this, '_elements', tree);
 }
 
+export function wrapQualifiedIdentifier(data: T.QualifiedIdentifier, tree: TreeHandle): T.QualifiedIdentifier.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.QualifiedIdentifier as const,
+		qualifier() {
+			return hydrateSlot<
+				| TSKindId.SelfModule
+				| T.Metavariable
+				| TSKindId.Super
+				| TSKindId.Crate
+				| T.Identifier
+				| T.QualifiedIdentifier
+				| T.BracketedType
+				| T.GenericTypeWithTurbofish
+				| T.GenericType
+				| undefined
+			>(this, '_qualifier', tree);
+		},
+		name() {
+			return hydrateSlot<T.Identifier | TSKindId.Super | T.TypeIdentifier>(this, '_name', tree);
+		},
+		$with: undefined as unknown as object,
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
+		$engine: handle && (() => handle.current),
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[READ_TREE]: tree,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		qualifier: wrapQualifiedIdentifier$with$qualifier,
+		name: wrapQualifiedIdentifier$with$name,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedIdentifier.Parsed;
+}
+function wrapQualifiedIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.QualifiedIdentifier;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'qualifier':
+			return applySetter(args, (v: NonNullable<T.QualifiedIdentifier['_qualifier']>) =>
+				rebuilt(node, handle, () =>
+					wrapQualifiedIdentifier(
+						{ ...$edited(data), _qualifier: admitSlot(handle, 'qualified_identifier', 'qualifier', v) },
+						tree
+					)
+				)
+			);
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.QualifiedIdentifier['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapQualifiedIdentifier(
+						{ ...$edited(data), _name: admitSlot(handle, 'qualified_identifier', 'name', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`qualified_identifier has no $with.${setter}`);
+}
+function wrapQualifiedIdentifier$with$qualifier(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapQualifiedIdentifier$with(receiverOf(this, '$with.qualifier'), 'qualifier', args);
+}
+function wrapQualifiedIdentifier$with$name(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapQualifiedIdentifier$with(receiverOf(this, '$with.name'), 'name', args);
+}
+
 export function wrapTypeIdentifier(data: T.TypeIdentifier, tree: TreeHandle): T.TypeIdentifier.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -22308,7 +22308,7 @@ function viewInnerAttributeItem(data: RecordPosition, tree: TreeHandle): T.Inner
 
 function viewAttribute$path(this: RecordHandle) {
 	return viewSlot<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>(this, 2, 4, 3, 2);
 }
 function viewAttribute$input(this: RecordHandle) {
@@ -23377,7 +23377,7 @@ function viewWherePredicate$left(this: RecordHandle) {
 	return viewSlot<
 		| T.Lifetime
 		| T.TypeIdentifier
-		| T.ScopedTypeIdentifier
+		| T.QualifiedIdentifier
 		| T.GenericType
 		| T.ReferenceType
 		| T.PointerType
@@ -23958,7 +23958,7 @@ function viewUseDeclaration$argument(this: RecordHandle) {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 		| T.UseAsClause
 		| T.UseList
 		| T.ScopedUseList
@@ -24000,7 +24000,7 @@ function viewScopedUseList$path(this: RecordHandle) {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 		| undefined
 	>(this, 2, 4, 3, 2);
 }
@@ -24106,7 +24106,7 @@ function viewUseList(data: RecordPosition, tree: TreeHandle): T.UseList.Parsed {
 
 function viewUseAsClause$name(this: RecordHandle) {
 	return viewSlot<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>(this, 2, 4, 3, 2);
 }
 function viewUseAsClause$rename(this: RecordHandle) {
@@ -24607,7 +24607,7 @@ function viewTupleType(data: RecordPosition, tree: TreeHandle): T.TupleType.Pars
 }
 
 function viewGenericFunction$function(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier | T.FieldExpression>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.QualifiedIdentifier | T.FieldExpression>(this, 2, 3, 1, 2);
 }
 function viewGenericFunction$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments>(this, 5, 3, 1, 3), [listElementsHop('elements', 'items')], true);
@@ -24641,7 +24641,7 @@ function viewGenericFunction(data: RecordPosition, tree: TreeHandle): T.GenericF
 }
 
 function viewGenericType$type(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.Identifier | T.ScopedTypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.TypeIdentifier | T.Identifier | T.QualifiedIdentifier>(this, 2, 3, 1, 2);
 }
 function viewGenericType$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments>(this, 5, 3, 1, 3), [listElementsHop('elements', 'items')], true);
@@ -24675,7 +24675,7 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 }
 
 function viewGenericTypeWithTurbofish$type(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.TypeIdentifier | T.QualifiedIdentifier>(this, 2, 3, 1, 2);
 }
 function viewGenericTypeWithTurbofish$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments>(this, 5, 3, 1, 3), [listElementsHop('elements', 'items')], true);
@@ -24973,7 +24973,7 @@ function viewAbstractType$typeParameters(this: RecordHandle) {
 function viewAbstractType$trait(this: RecordHandle) {
 	return viewSlot<
 		| T.TypeIdentifier
-		| T.ScopedTypeIdentifier
+		| T.QualifiedIdentifier
 		| T.RemovedTraitBound
 		| T.GenericType
 		| T.FunctionType
@@ -25011,7 +25011,7 @@ function viewAbstractType(data: RecordPosition, tree: TreeHandle): T.AbstractTyp
 
 function viewDynamicType$trait(this: RecordHandle) {
 	return viewSlot<
-		T.HigherRankedTraitBound | T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
+		T.HigherRankedTraitBound | T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>(this, 2, 3, 1, 2);
 }
 function viewDynamicType(data: RecordPosition, tree: TreeHandle): T.DynamicType.Parsed {
@@ -25039,7 +25039,7 @@ function viewDynamicType(data: RecordPosition, tree: TreeHandle): T.DynamicType.
 }
 
 function viewMacroInvocation$function(this: RecordHandle) {
-	return viewSlot<T.ScopedIdentifier | T.Identifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.QualifiedIdentifier | T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewMacroInvocation$arguments(this: RecordHandle) {
 	return viewSlot<T.DelimTokenTree>(this, 5, 3, 1, 3);
@@ -25069,47 +25069,6 @@ function viewMacroInvocation(data: RecordPosition, tree: TreeHandle): T.MacroInv
 	return node as unknown as T.MacroInvocation.Parsed;
 }
 
-function viewScopedIdentifier$qualifier(this: RecordHandle) {
-	return viewSlot<
-		| TSKindId.SelfModule
-		| T.Metavariable
-		| TSKindId.Super
-		| TSKindId.Crate
-		| T.Identifier
-		| T.ScopedIdentifier
-		| T.BracketedType
-		| T.GenericTypeWithTurbofish
-		| undefined
-	>(this, 2, 4, 3, 2);
-}
-function viewScopedIdentifier$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.Super>(this, 6, 4, 3, 3);
-}
-function viewScopedIdentifier(data: RecordPosition, tree: TreeHandle): T.ScopedIdentifier.Parsed {
-	const node = {
-		$type: TSKindId.ScopedIdentifier as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		qualifier: viewScopedIdentifier$qualifier,
-		name: viewScopedIdentifier$name,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { qualifier: $with$qualifier, name: $with$name, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ScopedIdentifier.Parsed;
-}
-
 function viewScopedTypeIdentifierInExpressionPosition$qualifier(this: RecordHandle) {
 	return viewSlot<
 		| TSKindId.SelfModule
@@ -25117,7 +25076,7 @@ function viewScopedTypeIdentifierInExpressionPosition$qualifier(this: RecordHand
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 		| T.GenericTypeWithTurbofish
 		| undefined
 	>(this, 2, 4, 3, 2);
@@ -25160,7 +25119,7 @@ function viewScopedTypeIdentifier$qualifier(this: RecordHandle) {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 		| T.GenericTypeWithTurbofish
 		| T.BracketedType
 		| T.GenericType
@@ -25454,7 +25413,7 @@ function viewCallExpression$function(this: RecordHandle) {
 		| T.Literal
 		| T.Identifier
 		| TSKindId.Self
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 		| T.GenericFunction
 		| T.AwaitExpression
 		| T.FieldExpression
@@ -25688,13 +25647,7 @@ function viewTupleExpression(data: RecordPosition, tree: TreeHandle): T.TupleExp
 }
 
 function viewStructExpression$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>(
-		this,
-		2,
-		3,
-		1,
-		2
-	);
+	return viewSlot<T.TypeIdentifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish>(this, 2, 3, 1, 2);
 }
 function viewStructExpression$body(this: RecordHandle) {
 	return hoistRead(
@@ -26710,7 +26663,7 @@ function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 }
 
 function viewGenericPattern$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.QualifiedIdentifier>(this, 2, 3, 1, 2);
 }
 function viewGenericPattern$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments>(this, 5, 3, 1, 3), [listElementsHop('elements', 'items')], true);
@@ -26886,7 +26839,7 @@ function viewSlicePattern(data: RecordPosition, tree: TreeHandle): T.SlicePatter
 }
 
 function viewTupleStructPattern$type(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish>(this, 2, 3, 1, 2);
 }
 function viewTupleStructPattern$fields(this: RecordHandle) {
 	return hoistRead(viewSlot<T.Patterns | undefined>(this, 5, 3, 1, 3), [listElementsHop(undefined, 'items')], true);
@@ -26920,7 +26873,7 @@ function viewTupleStructPattern(data: RecordPosition, tree: TreeHandle): T.Tuple
 }
 
 function viewStructPattern$type(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.TypeIdentifier | T.QualifiedIdentifier>(this, 2, 3, 1, 2);
 }
 function viewStructPattern$fields(this: RecordHandle) {
 	return hoistRead(
@@ -27724,7 +27677,7 @@ function viewUseClauses$items(this: RecordHandle) {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 		| T.UseAsClause
 		| T.UseList
 		| T.ScopedUseList
@@ -28468,7 +28421,7 @@ function viewUseWildcardGroup$path(this: RecordHandle) {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 		| undefined
 	>(this, 2, 4, 3, 2);
 }
@@ -29418,7 +29371,7 @@ function viewReferenceExpressionBare(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewImplItemPositiveClause$trait(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(this, 2, 3, 1, 2);
+	return viewSlot<T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType>(this, 2, 3, 1, 2);
 }
 function viewImplItemPositiveClause(data: RecordPosition, tree: TreeHandle): T.ImplItemPositiveClause.Parsed {
 	const node = {
@@ -29445,7 +29398,7 @@ function viewImplItemPositiveClause(data: RecordPosition, tree: TreeHandle): T.I
 }
 
 function viewImplItemNegativeClause$trait(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(this, 2, 3, 1, 2);
+	return viewSlot<T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType>(this, 2, 3, 1, 2);
 }
 function viewImplItemNegativeClause(data: RecordPosition, tree: TreeHandle): T.ImplItemNegativeClause.Parsed {
 	const node = {
@@ -29603,7 +29556,7 @@ function viewImplItemSemi(data: RecordPosition, tree: TreeHandle): T.ImplItemSem
 
 function viewVisibilityModifierPubScopeInPath$path(this: RecordHandle) {
 	return viewSlot<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>(this, 2, 4, 3, 2);
 }
 function viewVisibilityModifierPubScopeInPath(
@@ -29718,7 +29671,7 @@ function viewFunctionTypeTraitForm$forLifetimes(this: RecordHandle) {
 	);
 }
 function viewFunctionTypeTraitForm$trait(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.TypeIdentifier | T.QualifiedIdentifier>(this, 5, 3, 1, 3);
 }
 function viewFunctionTypeTraitForm$parameters(this: RecordHandle) {
 	return hoistRead(
@@ -30945,7 +30898,7 @@ function viewRangePatternUpperBounded$end(this: RecordHandle) {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 	>(this, 3, 4, 3, 3);
 }
 function viewRangePatternUpperBounded(data: RecordPosition, tree: TreeHandle): T.RangePatternUpperBounded.Parsed {
@@ -30981,7 +30934,7 @@ function viewRangePatternBounded$start(this: RecordHandle) {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 	>(this, 2, 4, 3, 2);
 }
 function viewRangePatternBounded$operator(this: RecordHandle) {
@@ -30995,7 +30948,7 @@ function viewRangePatternBounded$end(this: RecordHandle) {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 	>(this, 7, 4, 3, 4);
 }
 function viewRangePatternBounded(data: RecordPosition, tree: TreeHandle): T.RangePatternBounded.Parsed {
@@ -31032,7 +30985,7 @@ function viewRangePatternLowerBounded$start(this: RecordHandle) {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 	>(this, 2, 4, 3, 2);
 }
 function viewRangePatternLowerBounded(data: RecordPosition, tree: TreeHandle): T.RangePatternLowerBounded.Parsed {
@@ -32032,6 +31985,48 @@ function viewParametersElementsReceiverGroup(
 	return node as unknown as T.ParametersElementsReceiverGroup.Parsed;
 }
 
+function viewQualifiedIdentifier$qualifier(this: RecordHandle) {
+	return viewSlot<
+		| TSKindId.SelfModule
+		| T.Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| T.Identifier
+		| T.QualifiedIdentifier
+		| T.BracketedType
+		| T.GenericTypeWithTurbofish
+		| T.GenericType
+		| undefined
+	>(this, 2, 4, 3, 2);
+}
+function viewQualifiedIdentifier$name(this: RecordHandle) {
+	return viewSlot<T.Identifier | TSKindId.Super | T.TypeIdentifier>(this, 6, 4, 3, 3);
+}
+function viewQualifiedIdentifier(data: RecordPosition, tree: TreeHandle): T.QualifiedIdentifier.Parsed {
+	const node = {
+		$type: TSKindId.QualifiedIdentifier as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		qualifier: viewQualifiedIdentifier$qualifier,
+		name: viewQualifiedIdentifier$name,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { qualifier: $with$qualifier, name: $with$name, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedIdentifier.Parsed;
+}
+
 function viewTypeIdentifier$content(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 3, 1, 2, true);
 }
@@ -32745,7 +32740,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.AbstractType]: (d, t) => wrapAbstractType(d as unknown as T.AbstractType, t),
 	[TSKindId.DynamicType]: (d, t) => wrapDynamicType(d as unknown as T.DynamicType, t),
 	[TSKindId.MacroInvocation]: (d, t) => wrapMacroInvocation(d as unknown as T.MacroInvocation, t),
-	[TSKindId.ScopedIdentifier]: (d, t) => wrapScopedIdentifier(d as unknown as T.ScopedIdentifier, t),
 	[TSKindId.ScopedTypeIdentifierInExpressionPosition]: (d, t) =>
 		wrapScopedTypeIdentifierInExpressionPosition(d as unknown as T.ScopedTypeIdentifierInExpressionPosition, t),
 	[TSKindId.ScopedTypeIdentifier]: (d, t) => wrapScopedTypeIdentifier(d as unknown as T.ScopedTypeIdentifier, t),
@@ -32946,6 +32940,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapParametersElementsReceiver(d as unknown as T.ParametersElementsReceiver, t),
 	[TSKindId.ParametersElementsReceiverGroup]: (d, t) =>
 		wrapParametersElementsReceiverGroup(d as unknown as T.ParametersElementsReceiverGroup, t),
+	[TSKindId.QualifiedIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.TypeIdentifier]: (d, t) => wrapTypeIdentifier(d as unknown as T.TypeIdentifier, t),
 	[TSKindId.FieldIdentifier]: (d, t) => wrapFieldIdentifier(d as unknown as T.FieldIdentifier, t),
 	[TSKindId.ClosureParameter]: (d, t) => wrapClosureParameter(d as unknown as T.ClosureParameter, t),
@@ -33035,7 +33030,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.AbstractType]: viewAbstractType,
 	[TSKindId.DynamicType]: viewDynamicType,
 	[TSKindId.MacroInvocation]: viewMacroInvocation,
-	[TSKindId.ScopedIdentifier]: viewScopedIdentifier,
 	[TSKindId.ScopedTypeIdentifierInExpressionPosition]: viewScopedTypeIdentifierInExpressionPosition,
 	[TSKindId.ScopedTypeIdentifier]: viewScopedTypeIdentifier,
 	[TSKindId.UnaryExpression]: viewUnaryExpression,
@@ -33202,6 +33196,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.AttributedParameterReceiver]: viewAttributedParameterReceiver,
 	[TSKindId.ParametersElementsReceiver]: viewParametersElementsReceiver,
 	[TSKindId.ParametersElementsReceiverGroup]: viewParametersElementsReceiverGroup,
+	[TSKindId.QualifiedIdentifier]: viewQualifiedIdentifier,
 	[TSKindId.TypeIdentifier]: viewTypeIdentifier,
 	[TSKindId.FieldIdentifier]: viewFieldIdentifier,
 	[TSKindId.ClosureParameter]: viewClosureParameter,

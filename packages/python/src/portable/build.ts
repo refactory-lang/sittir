@@ -1403,14 +1403,14 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [280])) return value;
+		if (seated(value, [223])) return value;
 		if (seated(value, [190, 194])) return b.casePattern(value);
 		if (
 			seated(
 				value,
 				[
-					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 252,
-					253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 300, 301
+					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 206,
+					207, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296
 				]
 			)
 		)
@@ -1542,10 +1542,10 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		case 'rest':
 		case 'pattern.rest':
-			return b.casePattern(b.simplePattern(pattern_rest$300(value)));
+			return b.casePattern(b.simplePattern(pattern_rest$206(value)));
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return b.casePattern(b.simplePattern(pattern_rest_map$301(value)));
+			return b.casePattern(b.simplePattern(pattern_rest_map$207(value)));
 		case 'struct':
 		case 'pattern.struct':
 			return b.casePattern(b.simplePattern(pattern_struct$196(value)));
@@ -1557,7 +1557,7 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 			return b.casePattern(b.simplePattern(pattern_tuple$283(value)));
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$280(value);
+			return unbuilt('clause.case.match.pattern', value);
 		default:
 			return unbuilt('clause.case.match.pattern', value);
 	}
@@ -2558,7 +2558,7 @@ const clause_comprehension_for$249_left = (value: clause_comprehension_for$249_l
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('clause.comprehension.for.left', value);
 		default:
 			return unbuilt('clause.comprehension.for.left', value);
 	}
@@ -2846,8 +2846,8 @@ const clause_comprehension_for$249_rights = (value: clause_comprehension_for$249
 				value,
 				[
 					1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211, 212,
-					213, 214, 215, 218, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
-					261, 262, 291, 292, 293, 294, 295
+					213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261,
+					262, 291, 292, 293, 294, 295
 				]
 			)
 		)
@@ -2977,17 +2977,7 @@ const clause_comprehension_for$249_rights = (value: clause_comprehension_for$249
 			return expression_conditional$251(value);
 		case 'lambda':
 		case 'expression.lambda':
-			if (
-				(value.body === undefined ||
-					[
-						1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211, 212,
-						213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
-						261, 262, 291, 292, 293, 294, 295
-					].includes(expression_lambda$219_body$kind(value.body) ?? -1)) &&
-				value.body !== undefined
-			)
-				return expression_lambda$219(value);
-			return expression_lambda$220(value);
+			return expression_lambda$219(value);
 		case 'expression.member':
 			return unbuilt('clause.comprehension.for.rights', value);
 		case 'parenthesized':
@@ -21647,7 +21637,7 @@ const declaration_variable$302_name = (value: declaration_variable$302_name$Item
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('declaration.variable.name', value);
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -22231,7 +22221,7 @@ const declaration_variable$302_value = (value: declaration_variable$302_value$It
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('declaration.variable.value', value);
 		default:
 			return unbuilt('declaration.variable.value', value);
 	}
@@ -22290,7 +22280,7 @@ const declaration_variable$303_name = (value: declaration_variable$303_name$Item
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('declaration.variable.name', value);
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -22927,7 +22917,7 @@ const declaration_variable$304_name = (value: declaration_variable$304_name$Item
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('declaration.variable.name', value);
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -24085,7 +24075,7 @@ const declaration_variable$304_value = (value: declaration_variable$304_value$It
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('declaration.variable.value', value);
 		default:
 			return unbuilt('declaration.variable.value', value);
 	}
@@ -26926,7 +26916,7 @@ const expression_assignment_compound_add$222_left = (value: expression_assignmen
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.add.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.add.left', value);
 	}
@@ -27494,7 +27484,7 @@ const expression_assignment_compound_add$222_right = (value: expression_assignme
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.add.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.add.right', value);
 	}
@@ -27558,7 +27548,7 @@ const expression_assignment_compound_bitwise_and$222_left = (
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
 	}
@@ -28128,7 +28118,7 @@ const expression_assignment_compound_bitwise_and$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 	}
@@ -28192,7 +28182,7 @@ const expression_assignment_compound_bitwise_or$222_left = (
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
 	}
@@ -28762,7 +28752,7 @@ const expression_assignment_compound_bitwise_or$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 	}
@@ -28826,7 +28816,7 @@ const expression_assignment_compound_bitwise_xor$222_left = (
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
 	}
@@ -29396,7 +29386,7 @@ const expression_assignment_compound_bitwise_xor$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 	}
@@ -29455,7 +29445,7 @@ const expression_assignment_compound_divide$222_left = (value: expression_assign
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.divide.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.divide.left', value);
 	}
@@ -30025,7 +30015,7 @@ const expression_assignment_compound_divide$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.divide.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.divide.right', value);
 	}
@@ -30089,7 +30079,7 @@ const expression_assignment_compound_exponent$222_left = (
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.exponent.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.exponent.left', value);
 	}
@@ -30659,7 +30649,7 @@ const expression_assignment_compound_exponent$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.exponent.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.exponent.right', value);
 	}
@@ -30723,7 +30713,7 @@ const expression_assignment_compound_floor_divide$222_left = (
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.floor_divide.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.floor_divide.left', value);
 	}
@@ -31293,7 +31283,7 @@ const expression_assignment_compound_floor_divide$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.floor_divide.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.floor_divide.right', value);
 	}
@@ -31357,7 +31347,7 @@ const expression_assignment_compound_matrix_multiply$222_left = (
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.matrix_multiply.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.matrix_multiply.left', value);
 	}
@@ -31927,7 +31917,7 @@ const expression_assignment_compound_matrix_multiply$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.matrix_multiply.right', value);
 	}
@@ -31986,7 +31976,7 @@ const expression_assignment_compound_modulo$222_left = (value: expression_assign
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.modulo.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.modulo.left', value);
 	}
@@ -32556,7 +32546,7 @@ const expression_assignment_compound_modulo$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.modulo.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 	}
@@ -32620,7 +32610,7 @@ const expression_assignment_compound_multiply$222_left = (
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.multiply.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.multiply.left', value);
 	}
@@ -33190,7 +33180,7 @@ const expression_assignment_compound_multiply$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.multiply.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 	}
@@ -33254,7 +33244,7 @@ const expression_assignment_compound_shift_left$222_left = (
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.shift_left.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.shift_left.left', value);
 	}
@@ -33824,7 +33814,7 @@ const expression_assignment_compound_shift_left$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 	}
@@ -33888,7 +33878,7 @@ const expression_assignment_compound_shift_right$222_left = (
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.shift_right.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.shift_right.left', value);
 	}
@@ -34458,7 +34448,7 @@ const expression_assignment_compound_shift_right$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 	}
@@ -34522,7 +34512,7 @@ const expression_assignment_compound_subtract$222_left = (
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.subtract.left', value);
 		default:
 			return unbuilt('expression.assignment.compound.subtract.left', value);
 	}
@@ -35092,7 +35082,7 @@ const expression_assignment_compound_subtract$222_right = (
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.assignment.compound.subtract.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 	}
@@ -57431,7 +57421,7 @@ const expression_interpolation$255_expression = (value: expression_interpolation
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.interpolation.expression', value);
 		default:
 			return unbuilt('expression.interpolation.expression', value);
 	}
@@ -58038,7 +58028,7 @@ const expression_interpolation$360_expression = (value: expression_interpolation
 		case 'pattern.rest':
 			return pattern_rest$206(value);
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('expression.interpolation.expression', value);
 		default:
 			return unbuilt('expression.interpolation.expression', value);
 	}
@@ -58646,539 +58636,6 @@ const expression_lambda$219_body = (value: expression_lambda$219_body$Item) => {
 			return unbuilt('expression.lambda.body', value);
 	}
 };
-type expression_lambda$219_body$kind$Item =
-	| Text<PythonMap, 'identifier'>
-	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
-	| bigint
-	| false
-	| number
-	| true
-	| BuildInput<PythonMap, 'expression.assignment'>
-	| TailInput<PythonMap, 'expression.assignment', 'assignment'>
-	| PythonMap['nodes']['expression.assignment']
-	| BuildInput<PythonMap, 'expression.await'>
-	| TailInput<PythonMap, 'expression.await', 'await'>
-	| PythonMap['nodes']['expression.await']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.add'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.and'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.or'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.xor'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
-	| BuildInput<PythonMap, 'expression.binary.comparison.chain'>
-	| TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>
-	| PythonMap['nodes']['expression.binary.comparison.chain']
-	| BuildInput<PythonMap, 'expression.binary.comparison.equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>
-	| PythonMap['nodes']['expression.binary.comparison.equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.greater'>
-	| TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>
-	| PythonMap['nodes']['expression.binary.comparison.greater']
-	| BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.less'>
-	| TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>
-	| PythonMap['nodes']['expression.binary.comparison.less']
-	| BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-	| TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
-	| BuildInput<PythonMap, 'expression.binary.identity.is'>
-	| TailInput<PythonMap, 'expression.binary.identity.is', 'is'>
-	| PythonMap['nodes']['expression.binary.identity.is']
-	| BuildInput<PythonMap, 'expression.binary.identity.is_not'>
-	| TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>
-	| PythonMap['nodes']['expression.binary.identity.is_not']
-	| BuildInput<PythonMap, 'expression.binary.logical.and'>
-	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
-	| PythonMap['nodes']['expression.binary.logical.and']
-	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
-	| PythonMap['nodes']['expression.binary.logical.or']
-	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
-	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
-	| BuildInput<PythonMap, 'expression.binary.membership.in'>
-	| TailInput<PythonMap, 'expression.binary.membership.in', 'in'>
-	| PythonMap['nodes']['expression.binary.membership.in']
-	| BuildInput<PythonMap, 'expression.binary.membership.not_in'>
-	| TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>
-	| PythonMap['nodes']['expression.binary.membership.not_in']
-	| BuildInput<PythonMap, 'expression.binary.shift.left'>
-	| TailInput<PythonMap, 'expression.binary.shift.left', 'left'>
-	| PythonMap['nodes']['expression.binary.shift.left']
-	| BuildInput<PythonMap, 'expression.binary.shift.right'>
-	| TailInput<PythonMap, 'expression.binary.shift.right', 'right'>
-	| PythonMap['nodes']['expression.binary.shift.right']
-	| BuildInput<PythonMap, 'expression.call'>
-	| TailInput<PythonMap, 'expression.call', 'call'>
-	| PythonMap['nodes']['expression.call']
-	| BuildInput<PythonMap, 'expression.call.member'>
-	| TailInput<PythonMap, 'expression.call.member', 'call.member'>
-	| PythonMap['nodes']['expression.call.member']
-	| BuildInput<PythonMap, 'expression.collection.list'>
-	| TailInput<PythonMap, 'expression.collection.list', 'collection.list'>
-	| PythonMap['nodes']['expression.collection.list']
-	| BuildInput<PythonMap, 'expression.collection.map'>
-	| TailInput<PythonMap, 'expression.collection.map', 'collection.map'>
-	| PythonMap['nodes']['expression.collection.map']
-	| BuildInput<PythonMap, 'expression.collection.set'>
-	| TailInput<PythonMap, 'expression.collection.set', 'collection.set'>
-	| PythonMap['nodes']['expression.collection.set']
-	| BuildInput<PythonMap, 'expression.collection.tuple'>
-	| TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['expression.collection.tuple']
-	| BuildInput<PythonMap, 'expression.comprehension.generator'>
-	| TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>
-	| PythonMap['nodes']['expression.comprehension.generator']
-	| BuildInput<PythonMap, 'expression.comprehension.list'>
-	| TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>
-	| PythonMap['nodes']['expression.comprehension.list']
-	| BuildInput<PythonMap, 'expression.comprehension.map'>
-	| TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>
-	| PythonMap['nodes']['expression.comprehension.map']
-	| BuildInput<PythonMap, 'expression.comprehension.set'>
-	| TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>
-	| PythonMap['nodes']['expression.comprehension.set']
-	| BuildInput<PythonMap, 'expression.conditional'>
-	| TailInput<PythonMap, 'expression.conditional', 'conditional'>
-	| PythonMap['nodes']['expression.conditional']
-	| BuildInput<PythonMap, 'expression.lambda'>
-	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
-	| BuildInput<PythonMap, 'expression.member'>
-	| PythonMap['nodes']['expression.member']
-	| BuildInput<PythonMap, 'expression.parenthesized'>
-	| TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>
-	| PythonMap['nodes']['expression.parenthesized']
-	| BuildInput<PythonMap, 'expression.subscript'>
-	| TailInput<PythonMap, 'expression.subscript', 'subscript'>
-	| PythonMap['nodes']['expression.subscript']
-	| BuildInput<PythonMap, 'expression.unary.bitwise_not'>
-	| TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
-	| BuildInput<PythonMap, 'expression.unary.negation'>
-	| TailInput<PythonMap, 'expression.unary.negation', 'negation'>
-	| PythonMap['nodes']['expression.unary.negation']
-	| BuildInput<PythonMap, 'expression.unary.not'>
-	| TailInput<PythonMap, 'expression.unary.not', 'not'>
-	| PythonMap['nodes']['expression.unary.not']
-	| BuildInput<PythonMap, 'expression.unary.plus'>
-	| TailInput<PythonMap, 'expression.unary.plus', 'plus'>
-	| PythonMap['nodes']['expression.unary.plus']
-	| BuildInput<PythonMap, 'identifier'>
-	| PythonMap['nodes']['identifier']
-	| BuildInput<PythonMap, 'literal.boolean.false'>
-	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
-	| BuildInput<PythonMap, 'literal.boolean.true'>
-	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
-	| BuildInput<PythonMap, 'literal.ellipsis'>
-	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
-	| BuildInput<PythonMap, 'literal.null'>
-	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
-	| BuildInput<PythonMap, 'literal.number.float'>
-	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
-	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
-	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<PythonMap, 'literal.number.float.scientific'>
-	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
-	| BuildInput<PythonMap, 'literal.number.integer'>
-	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
-	| BuildInput<PythonMap, 'literal.number.integer.big'>
-	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
-	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<PythonMap, 'literal.number.integer.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
-	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
-	| BuildInput<PythonMap, 'literal.number.integer.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
-	| BuildInput<PythonMap, 'literal.string'>
-	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
-	| BuildInput<PythonMap, 'literal.string.bytes'>
-	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
-	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.concatenated'>
-	| TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
-	| PythonMap['nodes']['literal.string.concatenated']
-	| BuildInput<PythonMap, 'literal.string.interpolated'>
-	| TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
-	| PythonMap['nodes']['literal.string.interpolated']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.multiline'>
-	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
-	| BuildInput<PythonMap, 'literal.string.raw'>
-	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
-	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.unicode'>
-	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.rest'>
-	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
-const expression_lambda$219_body$kind = (value: expression_lambda$219_body$kind$Item): number | undefined => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value).$type;
-		return b.identifier(value).$type;
-	}
-	if (typeof value === 'bigint') {
-		return 98;
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return 100;
-		}
-		return 101;
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return 69;
-		if (value === false) return 70;
-	}
-	if (isNode(value)) return value.$type;
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return 148;
-		case 'await':
-		case 'expression.await':
-			return 262;
-		case 'add':
-		case 'expression.binary.arithmetic.add':
-			return 214;
-		case 'divide':
-		case 'expression.binary.arithmetic.divide':
-			return 214;
-		case 'exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return 214;
-		case 'floor_divide':
-		case 'expression.binary.arithmetic.floor_divide':
-			return 214;
-		case 'modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return 214;
-		case 'multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return 214;
-		case 'subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return 214;
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return 214;
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return 214;
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return 214;
-		case 'chain':
-		case 'expression.binary.comparison.chain':
-			return 218;
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return 218;
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return 218;
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return 218;
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return 218;
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return 218;
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return 218;
-		case 'legacy':
-		case 'expression.binary.comparison.not_equal.legacy':
-			return 218;
-		case 'is':
-		case 'expression.binary.identity.is':
-			return 218;
-		case 'is_not':
-		case 'expression.binary.identity.is_not':
-			return 218;
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return 213;
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return 213;
-		case 'matrix_multiply':
-		case 'expression.binary.matrix_multiply':
-			return 214;
-		case 'in':
-		case 'expression.binary.membership.in':
-			return 218;
-		case 'not_in':
-		case 'expression.binary.membership.not_in':
-			return 218;
-		case 'left':
-		case 'expression.binary.shift.left':
-			return 214;
-		case 'right':
-		case 'expression.binary.shift.right':
-			return 214;
-		case 'call':
-		case 'expression.call':
-			return 229;
-		case 'call.member':
-		case 'expression.call.member':
-			return 229;
-		case 'collection.list':
-		case 'expression.collection.list':
-			return 238;
-		case 'collection.map':
-		case 'expression.collection.map':
-			return 241;
-		case 'collection.set':
-		case 'expression.collection.set':
-			return 239;
-		case 'tuple':
-		case 'expression.collection.tuple':
-			return 240;
-		case 'generator':
-		case 'expression.comprehension.generator':
-			return 246;
-		case 'comprehension.list':
-		case 'expression.comprehension.list':
-			return 243;
-		case 'comprehension.map':
-		case 'expression.comprehension.map':
-			return 244;
-		case 'comprehension.set':
-		case 'expression.comprehension.set':
-			return 245;
-		case 'conditional':
-		case 'expression.conditional':
-			return 251;
-		case 'lambda':
-		case 'expression.lambda':
-			return 219;
-		case 'expression.member':
-			return 226;
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return 247;
-		case 'subscript':
-		case 'expression.subscript':
-			return 227;
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return 215;
-		case 'negation':
-		case 'expression.unary.negation':
-			return 215;
-		case 'not':
-		case 'expression.unary.not':
-			return 212;
-		case 'plus':
-		case 'expression.unary.plus':
-			return 215;
-		case 'identifier':
-			return 1;
-		case 'false':
-		case 'literal.boolean.false':
-			return 70;
-		case 'true':
-		case 'literal.boolean.true':
-			return 69;
-		case 'ellipsis':
-		case 'literal.ellipsis':
-			return 63;
-		case 'null':
-		case 'literal.null':
-			return 71;
-		case 'float':
-		case 'literal.number.float':
-			return 101;
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return 102;
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return 103;
-		case 'integer':
-		case 'literal.number.integer':
-			return 100;
-		case 'big':
-		case 'literal.number.integer.big':
-			return 98;
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return 94;
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return 90;
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return 92;
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return 95;
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return 91;
-		case 'imaginary':
-		case 'literal.number.integer.imaginary':
-			return 99;
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return 93;
-		case 'string':
-		case 'literal.string':
-			return 253;
-		case 'bytes':
-		case 'literal.string.bytes':
-			return 253;
-		case 'bytes.multiline':
-		case 'literal.string.bytes.multiline':
-			return 253;
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return 253;
-		case 'bytes.raw.multiline':
-		case 'literal.string.bytes.raw.multiline':
-			return 253;
-		case 'concatenated':
-		case 'literal.string.concatenated':
-			return 252;
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return 253;
-		case 'deferred':
-		case 'literal.string.interpolated.deferred':
-			return 253;
-		case 'deferred.multiline':
-		case 'literal.string.interpolated.deferred.multiline':
-			return 253;
-		case 'deferred.raw':
-		case 'literal.string.interpolated.deferred.raw':
-			return 253;
-		case 'deferred.raw.multiline':
-		case 'literal.string.interpolated.deferred.raw.multiline':
-			return 253;
-		case 'interpolated.multiline':
-		case 'literal.string.interpolated.multiline':
-			return 253;
-		case 'interpolated.raw':
-		case 'literal.string.interpolated.raw':
-			return 253;
-		case 'interpolated.raw.multiline':
-		case 'literal.string.interpolated.raw.multiline':
-			return 253;
-		case 'string.multiline':
-		case 'literal.string.multiline':
-			return 253;
-		case 'string.raw':
-		case 'literal.string.raw':
-			return 253;
-		case 'string.raw.multiline':
-		case 'literal.string.raw.multiline':
-			return 253;
-		case 'unicode':
-		case 'literal.string.unicode':
-			return 253;
-		case 'rest':
-		case 'pattern.rest':
-			return 206;
-		default:
-			return undefined;
-	}
-};
 type expression_lambda$219_parameters$Item =
 	| '*'
 	| '/'
@@ -59274,700 +58731,6 @@ type expression_lambda$219_parameters$item$Item =
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
 const expression_lambda$219_parameters$item = (value: expression_lambda$219_parameters$item$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '*':
-				return 264;
-			case '/':
-				return 263;
-			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 200, 202, 204, 205, 206, 207, 230, 263, 264])) return value;
-		return unseated('expression.lambda.parameters', value);
-	}
-	switch (value.$path) {
-		case 'defaulted':
-		case 'declaration.parameter.defaulted':
-			return declaration_parameter_defaulted$204(value);
-		case 'typed':
-		case 'declaration.parameter.typed':
-			return declaration_parameter_typed$230(value);
-		case 'typed_default':
-		case 'declaration.parameter.typed_default':
-			return declaration_parameter_typed_default$205(value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$206(value);
-		case 'map':
-		case 'pattern.rest.map':
-			return pattern_rest_map$207(value);
-		case 'tuple':
-		case 'pattern.tuple':
-			return pattern_tuple$202(value);
-		default:
-			return unbuilt('expression.lambda.parameters', value);
-	}
-};
-type expression_lambda$220_body$Item =
-	| Text<PythonMap, 'identifier'>
-	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
-	| bigint
-	| false
-	| number
-	| true
-	| BuildInput<PythonMap, 'expression.assignment'>
-	| TailInput<PythonMap, 'expression.assignment', 'assignment'>
-	| PythonMap['nodes']['expression.assignment']
-	| BuildInput<PythonMap, 'expression.await'>
-	| TailInput<PythonMap, 'expression.await', 'await'>
-	| PythonMap['nodes']['expression.await']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.add'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.and'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.or'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.xor'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
-	| BuildInput<PythonMap, 'expression.binary.comparison.chain'>
-	| TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>
-	| PythonMap['nodes']['expression.binary.comparison.chain']
-	| BuildInput<PythonMap, 'expression.binary.comparison.equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>
-	| PythonMap['nodes']['expression.binary.comparison.equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.greater'>
-	| TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>
-	| PythonMap['nodes']['expression.binary.comparison.greater']
-	| BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.less'>
-	| TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>
-	| PythonMap['nodes']['expression.binary.comparison.less']
-	| BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-	| TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
-	| BuildInput<PythonMap, 'expression.binary.identity.is'>
-	| TailInput<PythonMap, 'expression.binary.identity.is', 'is'>
-	| PythonMap['nodes']['expression.binary.identity.is']
-	| BuildInput<PythonMap, 'expression.binary.identity.is_not'>
-	| TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>
-	| PythonMap['nodes']['expression.binary.identity.is_not']
-	| BuildInput<PythonMap, 'expression.binary.logical.and'>
-	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
-	| PythonMap['nodes']['expression.binary.logical.and']
-	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
-	| PythonMap['nodes']['expression.binary.logical.or']
-	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
-	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
-	| BuildInput<PythonMap, 'expression.binary.membership.in'>
-	| TailInput<PythonMap, 'expression.binary.membership.in', 'in'>
-	| PythonMap['nodes']['expression.binary.membership.in']
-	| BuildInput<PythonMap, 'expression.binary.membership.not_in'>
-	| TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>
-	| PythonMap['nodes']['expression.binary.membership.not_in']
-	| BuildInput<PythonMap, 'expression.binary.shift.left'>
-	| TailInput<PythonMap, 'expression.binary.shift.left', 'left'>
-	| PythonMap['nodes']['expression.binary.shift.left']
-	| BuildInput<PythonMap, 'expression.binary.shift.right'>
-	| TailInput<PythonMap, 'expression.binary.shift.right', 'right'>
-	| PythonMap['nodes']['expression.binary.shift.right']
-	| BuildInput<PythonMap, 'expression.call'>
-	| TailInput<PythonMap, 'expression.call', 'call'>
-	| PythonMap['nodes']['expression.call']
-	| BuildInput<PythonMap, 'expression.call.member'>
-	| TailInput<PythonMap, 'expression.call.member', 'call.member'>
-	| PythonMap['nodes']['expression.call.member']
-	| BuildInput<PythonMap, 'expression.collection.list'>
-	| TailInput<PythonMap, 'expression.collection.list', 'collection.list'>
-	| PythonMap['nodes']['expression.collection.list']
-	| BuildInput<PythonMap, 'expression.collection.map'>
-	| TailInput<PythonMap, 'expression.collection.map', 'collection.map'>
-	| PythonMap['nodes']['expression.collection.map']
-	| BuildInput<PythonMap, 'expression.collection.set'>
-	| TailInput<PythonMap, 'expression.collection.set', 'collection.set'>
-	| PythonMap['nodes']['expression.collection.set']
-	| BuildInput<PythonMap, 'expression.collection.tuple'>
-	| TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['expression.collection.tuple']
-	| BuildInput<PythonMap, 'expression.comprehension.generator'>
-	| TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>
-	| PythonMap['nodes']['expression.comprehension.generator']
-	| BuildInput<PythonMap, 'expression.comprehension.list'>
-	| TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>
-	| PythonMap['nodes']['expression.comprehension.list']
-	| BuildInput<PythonMap, 'expression.comprehension.map'>
-	| TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>
-	| PythonMap['nodes']['expression.comprehension.map']
-	| BuildInput<PythonMap, 'expression.comprehension.set'>
-	| TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>
-	| PythonMap['nodes']['expression.comprehension.set']
-	| BuildInput<PythonMap, 'expression.conditional'>
-	| TailInput<PythonMap, 'expression.conditional', 'conditional'>
-	| PythonMap['nodes']['expression.conditional']
-	| BuildInput<PythonMap, 'expression.lambda'>
-	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
-	| BuildInput<PythonMap, 'expression.member'>
-	| PythonMap['nodes']['expression.member']
-	| BuildInput<PythonMap, 'expression.parenthesized'>
-	| TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>
-	| PythonMap['nodes']['expression.parenthesized']
-	| BuildInput<PythonMap, 'expression.subscript'>
-	| TailInput<PythonMap, 'expression.subscript', 'subscript'>
-	| PythonMap['nodes']['expression.subscript']
-	| BuildInput<PythonMap, 'expression.unary.bitwise_not'>
-	| TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
-	| BuildInput<PythonMap, 'expression.unary.negation'>
-	| TailInput<PythonMap, 'expression.unary.negation', 'negation'>
-	| PythonMap['nodes']['expression.unary.negation']
-	| BuildInput<PythonMap, 'expression.unary.not'>
-	| TailInput<PythonMap, 'expression.unary.not', 'not'>
-	| PythonMap['nodes']['expression.unary.not']
-	| BuildInput<PythonMap, 'expression.unary.plus'>
-	| TailInput<PythonMap, 'expression.unary.plus', 'plus'>
-	| PythonMap['nodes']['expression.unary.plus']
-	| BuildInput<PythonMap, 'identifier'>
-	| PythonMap['nodes']['identifier']
-	| BuildInput<PythonMap, 'literal.boolean.false'>
-	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
-	| BuildInput<PythonMap, 'literal.boolean.true'>
-	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
-	| BuildInput<PythonMap, 'literal.ellipsis'>
-	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
-	| BuildInput<PythonMap, 'literal.null'>
-	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
-	| BuildInput<PythonMap, 'literal.number.float'>
-	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
-	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
-	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<PythonMap, 'literal.number.float.scientific'>
-	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
-	| BuildInput<PythonMap, 'literal.number.integer'>
-	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
-	| BuildInput<PythonMap, 'literal.number.integer.big'>
-	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
-	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<PythonMap, 'literal.number.integer.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
-	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
-	| BuildInput<PythonMap, 'literal.number.integer.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
-	| BuildInput<PythonMap, 'literal.string'>
-	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
-	| BuildInput<PythonMap, 'literal.string.bytes'>
-	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
-	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.concatenated'>
-	| TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
-	| PythonMap['nodes']['literal.string.concatenated']
-	| BuildInput<PythonMap, 'literal.string.interpolated'>
-	| TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
-	| PythonMap['nodes']['literal.string.interpolated']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.multiline'>
-	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
-	| BuildInput<PythonMap, 'literal.string.raw'>
-	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
-	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.unicode'>
-	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.rest'>
-	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
-	| Unmapped<'python:as_pattern'>;
-const expression_lambda$220_body = (value: expression_lambda$220_body$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'bigint') {
-		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$100({ $path: 'literal.number.integer', $value: value });
-		}
-		return literal_number_float$101({ $path: 'literal.number.float', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211, 212,
-					213, 214, 215, 218, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
-					261, 262, 291, 292, 293, 294, 295
-				]
-			)
-		)
-			return value;
-		return unseated('expression.lambda.body', value);
-	}
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$148(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$262(value);
-		case 'add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$214(value);
-		case 'divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$214(value);
-		case 'exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return expression_binary_arithmetic_exponent$214(value);
-		case 'floor_divide':
-		case 'expression.binary.arithmetic.floor_divide':
-			return expression_binary_arithmetic_floor_divide$214(value);
-		case 'modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$214(value);
-		case 'multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$214(value);
-		case 'subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$214(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$214(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$214(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$214(value);
-		case 'chain':
-		case 'expression.binary.comparison.chain':
-			return expression_binary_comparison_chain$218(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return unbuilt('expression.lambda.body', value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return unbuilt('expression.lambda.body', value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return unbuilt('expression.lambda.body', value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return unbuilt('expression.lambda.body', value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return unbuilt('expression.lambda.body', value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return unbuilt('expression.lambda.body', value);
-		case 'legacy':
-		case 'expression.binary.comparison.not_equal.legacy':
-			return unbuilt('expression.lambda.body', value);
-		case 'is':
-		case 'expression.binary.identity.is':
-			return unbuilt('expression.lambda.body', value);
-		case 'is_not':
-		case 'expression.binary.identity.is_not':
-			return unbuilt('expression.lambda.body', value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$213(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$213(value);
-		case 'matrix_multiply':
-		case 'expression.binary.matrix_multiply':
-			return expression_binary_matrix_multiply$214(value);
-		case 'in':
-		case 'expression.binary.membership.in':
-			return unbuilt('expression.lambda.body', value);
-		case 'not_in':
-		case 'expression.binary.membership.not_in':
-			return unbuilt('expression.lambda.body', value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$214(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$214(value);
-		case 'call':
-		case 'expression.call':
-			return expression_call$229(value);
-		case 'call.member':
-		case 'expression.call.member':
-			return unbuilt('expression.lambda.body', value);
-		case 'collection.list':
-		case 'expression.collection.list':
-			return expression_collection_list$238(value);
-		case 'collection.map':
-		case 'expression.collection.map':
-			return expression_collection_map$241(value);
-		case 'collection.set':
-		case 'expression.collection.set':
-			return expression_collection_set$239(value);
-		case 'tuple':
-		case 'expression.collection.tuple':
-			return expression_collection_tuple$240(value);
-		case 'generator':
-		case 'expression.comprehension.generator':
-			return expression_comprehension_generator$246(value);
-		case 'comprehension.list':
-		case 'expression.comprehension.list':
-			return expression_comprehension_list$243(value);
-		case 'comprehension.map':
-		case 'expression.comprehension.map':
-			return expression_comprehension_map$244(value);
-		case 'comprehension.set':
-		case 'expression.comprehension.set':
-			return expression_comprehension_set$245(value);
-		case 'conditional':
-		case 'expression.conditional':
-			return expression_conditional$251(value);
-		case 'lambda':
-		case 'expression.lambda':
-			if (
-				(value.body === undefined ||
-					[
-						1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211, 212,
-						213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
-						261, 262, 291, 292, 293, 294, 295
-					].includes(expression_lambda$219_body$kind(value.body) ?? -1)) &&
-				value.body !== undefined
-			)
-				return expression_lambda$219(value);
-			return expression_lambda$220(value);
-		case 'expression.member':
-			return unbuilt('expression.lambda.body', value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return expression_parenthesized$247(value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$227(value);
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return expression_unary_bitwise_not$215(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$215(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$212(value);
-		case 'plus':
-		case 'expression.unary.plus':
-			return expression_unary_plus$215(value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
-		case 'ellipsis':
-		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
-		case 'null':
-		case 'literal.null':
-			return literal_null$71(value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$101(value);
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$102(value);
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$103(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$100(value);
-		case 'big':
-		case 'literal.number.integer.big':
-			return literal_number_integer_big$98(value);
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$94(value);
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$90(value);
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$92(value);
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$95(value);
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$91(value);
-		case 'imaginary':
-		case 'literal.number.integer.imaginary':
-			return unbuilt('expression.lambda.body', value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$93(value);
-		case 'string':
-		case 'literal.string':
-			return literal_string$253(value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return literal_string_bytes$253(value);
-		case 'bytes.multiline':
-		case 'literal.string.bytes.multiline':
-			return unbuilt('expression.lambda.body', value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return unbuilt('expression.lambda.body', value);
-		case 'bytes.raw.multiline':
-		case 'literal.string.bytes.raw.multiline':
-			return unbuilt('expression.lambda.body', value);
-		case 'concatenated':
-		case 'literal.string.concatenated':
-			return literal_string_concatenated$252(value);
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return literal_string_interpolated$253(value);
-		case 'deferred':
-		case 'literal.string.interpolated.deferred':
-			return literal_string_interpolated_deferred$253(value);
-		case 'deferred.multiline':
-		case 'literal.string.interpolated.deferred.multiline':
-			return unbuilt('expression.lambda.body', value);
-		case 'deferred.raw':
-		case 'literal.string.interpolated.deferred.raw':
-			return literal_string_interpolated_deferred_raw$253(value);
-		case 'deferred.raw.multiline':
-		case 'literal.string.interpolated.deferred.raw.multiline':
-			return unbuilt('expression.lambda.body', value);
-		case 'interpolated.multiline':
-		case 'literal.string.interpolated.multiline':
-			return unbuilt('expression.lambda.body', value);
-		case 'interpolated.raw':
-		case 'literal.string.interpolated.raw':
-			return literal_string_interpolated_raw$253(value);
-		case 'interpolated.raw.multiline':
-		case 'literal.string.interpolated.raw.multiline':
-			return unbuilt('expression.lambda.body', value);
-		case 'string.multiline':
-		case 'literal.string.multiline':
-			return unbuilt('expression.lambda.body', value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return unbuilt('expression.lambda.body', value);
-		case 'string.raw.multiline':
-		case 'literal.string.raw.multiline':
-			return unbuilt('expression.lambda.body', value);
-		case 'unicode':
-		case 'literal.string.unicode':
-			return literal_string_unicode$253(value);
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$206(value);
-		default:
-			return unbuilt('expression.lambda.body', value);
-	}
-};
-type expression_lambda$220_parameters$Item =
-	| '*'
-	| '/'
-	| Text<PythonMap, 'identifier'>
-	| BuildInput<PythonMap, 'declaration.parameter.defaulted'>
-	| TailInput<PythonMap, 'declaration.parameter.defaulted', 'defaulted'>
-	| PythonMap['nodes']['declaration.parameter.defaulted']
-	| BuildInput<PythonMap, 'declaration.parameter.typed'>
-	| TailInput<PythonMap, 'declaration.parameter.typed', 'typed'>
-	| PythonMap['nodes']['declaration.parameter.typed']
-	| BuildInput<PythonMap, 'declaration.parameter.typed_default'>
-	| TailInput<PythonMap, 'declaration.parameter.typed_default', 'typed_default'>
-	| PythonMap['nodes']['declaration.parameter.typed_default']
-	| BuildInput<PythonMap, 'identifier'>
-	| PythonMap['nodes']['identifier']
-	| BuildInput<PythonMap, 'pattern.rest'>
-	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
-	| BuildInput<PythonMap, 'pattern.rest.map'>
-	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.tuple'>
-	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.tuple'];
-const expression_lambda$220_parameters = (value: expression_lambda$220_parameters$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '*':
-				return b.lambdaParameters(b.parametersElements(264));
-			case '/':
-				return b.lambdaParameters(b.parametersElements(263));
-			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.lambdaParameters(b.parametersElements(b.identifier(value)));
-				return b.lambdaParameters(b.parametersElements(b.identifier(value)));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 200, 202, 204, 205, 206, 207, 230, 263, 264]))
-			return b.lambdaParameters(b.parametersElements(value));
-		return unseated('expression.lambda.parameters', value);
-	}
-	switch (value.$path) {
-		case 'defaulted':
-		case 'declaration.parameter.defaulted':
-			return b.lambdaParameters(b.parametersElements(declaration_parameter_defaulted$204(value)));
-		case 'typed':
-		case 'declaration.parameter.typed':
-			return b.lambdaParameters(b.parametersElements(declaration_parameter_typed$230(value)));
-		case 'typed_default':
-		case 'declaration.parameter.typed_default':
-			return b.lambdaParameters(b.parametersElements(declaration_parameter_typed_default$205(value)));
-		case 'identifier':
-			return b.lambdaParameters(b.parametersElements(identifier$1(value)));
-		case 'rest':
-		case 'pattern.rest':
-			return b.lambdaParameters(b.parametersElements(pattern_rest$206(value)));
-		case 'map':
-		case 'pattern.rest.map':
-			return b.lambdaParameters(b.parametersElements(pattern_rest_map$207(value)));
-		case 'tuple':
-		case 'pattern.tuple':
-			return b.lambdaParameters(b.parametersElements(pattern_tuple$202(value)));
-		default:
-			return unbuilt('expression.lambda.parameters', value);
-	}
-};
-type expression_lambda$220_parameters$item$Item =
-	| '*'
-	| '/'
-	| Text<PythonMap, 'identifier'>
-	| BuildInput<PythonMap, 'declaration.parameter.defaulted'>
-	| TailInput<PythonMap, 'declaration.parameter.defaulted', 'defaulted'>
-	| PythonMap['nodes']['declaration.parameter.defaulted']
-	| BuildInput<PythonMap, 'declaration.parameter.typed'>
-	| TailInput<PythonMap, 'declaration.parameter.typed', 'typed'>
-	| PythonMap['nodes']['declaration.parameter.typed']
-	| BuildInput<PythonMap, 'declaration.parameter.typed_default'>
-	| TailInput<PythonMap, 'declaration.parameter.typed_default', 'typed_default'>
-	| PythonMap['nodes']['declaration.parameter.typed_default']
-	| BuildInput<PythonMap, 'identifier'>
-	| PythonMap['nodes']['identifier']
-	| BuildInput<PythonMap, 'pattern.rest'>
-	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
-	| BuildInput<PythonMap, 'pattern.rest.map'>
-	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.tuple'>
-	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.tuple'];
-const expression_lambda$220_parameters$item = (value: expression_lambda$220_parameters$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '*':
@@ -67166,8 +65929,8 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			seated(
 				value,
 				[
-					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 252,
-					253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 300, 301
+					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 206,
+					207, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296
 				]
 			)
 		)
@@ -67299,10 +66062,10 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		case 'rest':
 		case 'pattern.rest':
-			return b.casePattern(b.simplePattern(pattern_rest$300(value)));
+			return b.casePattern(b.simplePattern(pattern_rest$206(value)));
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return b.casePattern(b.simplePattern(pattern_rest_map$301(value)));
+			return b.casePattern(b.simplePattern(pattern_rest_map$207(value)));
 		case 'struct':
 		case 'pattern.struct':
 			return b.casePattern(b.simplePattern(pattern_struct$196(value)));
@@ -68230,8 +66993,8 @@ const pattern_list$284_elements$item = (value: pattern_list$284_elements$item$It
 			seated(
 				value,
 				[
-					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 252,
-					253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 300, 301
+					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 206,
+					207, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296
 				]
 			)
 		)
@@ -68371,10 +67134,10 @@ const pattern_list$284_elements$item = (value: pattern_list$284_elements$item$It
 			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		case 'rest':
 		case 'pattern.rest':
-			return b.casePattern(b.simplePattern(pattern_rest$300(value)));
+			return b.casePattern(b.simplePattern(pattern_rest$206(value)));
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return b.casePattern(b.simplePattern(pattern_rest_map$301(value)));
+			return b.casePattern(b.simplePattern(pattern_rest_map$207(value)));
 		case 'struct':
 		case 'pattern.struct':
 			return b.casePattern(b.simplePattern(pattern_struct$196(value)));
@@ -68404,16 +67167,16 @@ const pattern_map$192_elements$item = (value: pattern_map$192_elements$item$Item
 		return unnumbered('pattern.map.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [193, 195, 300, 301])) return value;
+		if (seated(value, [193, 195, 206, 207])) return value;
 		return unseated('pattern.map.elements', value);
 	}
 	switch (value.$path) {
 		case 'rest':
 		case 'pattern.rest':
-			return pattern_rest$300(value);
+			return pattern_rest$206(value);
 		case 'map':
 		case 'pattern.rest.map':
-			return pattern_rest_map$301(value);
+			return pattern_rest_map$207(value);
 		default:
 			return unbuilt('pattern.map.elements', value);
 	}
@@ -68585,8 +67348,8 @@ const pattern_or$191_left = (value: pattern_or$191_left$Item) => {
 			seated(
 				value,
 				[
-					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 252,
-					253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 300, 301
+					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 206,
+					207, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296
 				]
 			)
 		)
@@ -68715,10 +67478,10 @@ const pattern_or$191_left = (value: pattern_or$191_left$Item) => {
 			return pattern_or$191(value);
 		case 'rest':
 		case 'pattern.rest':
-			return pattern_rest$300(value);
+			return pattern_rest$206(value);
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return pattern_rest_map$301(value);
+			return pattern_rest_map$207(value);
 		case 'struct':
 		case 'pattern.struct':
 			return pattern_struct$196(value);
@@ -68896,8 +67659,8 @@ const pattern_or$191_right = (value: pattern_or$191_right$Item) => {
 			seated(
 				value,
 				[
-					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 252,
-					253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 300, 301
+					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 206,
+					207, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296
 				]
 			)
 		)
@@ -69026,10 +67789,10 @@ const pattern_or$191_right = (value: pattern_or$191_right$Item) => {
 			return pattern_or$191(value);
 		case 'rest':
 		case 'pattern.rest':
-			return pattern_rest$300(value);
+			return pattern_rest$206(value);
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return pattern_rest_map$301(value);
+			return pattern_rest_map$207(value);
 		case 'struct':
 		case 'pattern.struct':
 			return pattern_struct$196(value);
@@ -69053,42 +67816,6 @@ type pattern_rest$206_pattern$Item =
 	| PythonMap['nodes']['identifier'];
 const pattern_rest$206_pattern = (value: pattern_rest$206_pattern$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('pattern.rest.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 226, 227])) return value;
-		return unseated('pattern.rest.pattern', value);
-	}
-	switch (value.$path) {
-		case 'member':
-		case 'expression.member':
-			return unbuilt('pattern.rest.pattern', value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$227(value);
-		case 'identifier':
-			return identifier$1(value);
-		default:
-			return unbuilt('pattern.rest.pattern', value);
-	}
-};
-type pattern_rest$300_pattern$Item =
-	| '_'
-	| Text<PythonMap, 'identifier'>
-	| BuildInput<PythonMap, 'expression.member'>
-	| TailInput<PythonMap, 'expression.member', 'member'>
-	| PythonMap['nodes']['expression.member']
-	| BuildInput<PythonMap, 'expression.subscript'>
-	| TailInput<PythonMap, 'expression.subscript', 'subscript'>
-	| PythonMap['nodes']['expression.subscript']
-	| BuildInput<PythonMap, 'identifier'>
-	| PythonMap['nodes']['identifier'];
-const pattern_rest$300_pattern = (value: pattern_rest$300_pattern$Item) => {
-	if (typeof value === 'string') {
 		switch (value) {
 			case '_':
 				return 89;
@@ -69101,7 +67828,7 @@ const pattern_rest$300_pattern = (value: pattern_rest$300_pattern$Item) => {
 		return unnumbered('pattern.rest.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 89])) return value;
+		if (seated(value, [1, 89, 226, 227])) return value;
 		return unseated('pattern.rest.pattern', value);
 	}
 	switch (value.$path) {
@@ -69110,7 +67837,7 @@ const pattern_rest$300_pattern = (value: pattern_rest$300_pattern$Item) => {
 			return unbuilt('pattern.rest.pattern', value);
 		case 'subscript':
 		case 'expression.subscript':
-			return unbuilt('pattern.rest.pattern', value);
+			return expression_subscript$227(value);
 		case 'identifier':
 			return identifier$1(value);
 		default:
@@ -69130,42 +67857,6 @@ type pattern_rest_map$207_pattern$Item =
 	| PythonMap['nodes']['identifier'];
 const pattern_rest_map$207_pattern = (value: pattern_rest_map$207_pattern$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('pattern.rest.map.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 226, 227])) return value;
-		return unseated('pattern.rest.map.pattern', value);
-	}
-	switch (value.$path) {
-		case 'member':
-		case 'expression.member':
-			return unbuilt('pattern.rest.map.pattern', value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$227(value);
-		case 'identifier':
-			return identifier$1(value);
-		default:
-			return unbuilt('pattern.rest.map.pattern', value);
-	}
-};
-type pattern_rest_map$301_pattern$Item =
-	| '_'
-	| Text<PythonMap, 'identifier'>
-	| BuildInput<PythonMap, 'expression.member'>
-	| TailInput<PythonMap, 'expression.member', 'member'>
-	| PythonMap['nodes']['expression.member']
-	| BuildInput<PythonMap, 'expression.subscript'>
-	| TailInput<PythonMap, 'expression.subscript', 'subscript'>
-	| PythonMap['nodes']['expression.subscript']
-	| BuildInput<PythonMap, 'identifier'>
-	| PythonMap['nodes']['identifier'];
-const pattern_rest_map$301_pattern = (value: pattern_rest_map$301_pattern$Item) => {
-	if (typeof value === 'string') {
 		switch (value) {
 			case '_':
 				return 89;
@@ -69178,7 +67869,7 @@ const pattern_rest_map$301_pattern = (value: pattern_rest_map$301_pattern$Item) 
 		return unnumbered('pattern.rest.map.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 89])) return value;
+		if (seated(value, [1, 89, 226, 227])) return value;
 		return unseated('pattern.rest.map.pattern', value);
 	}
 	switch (value.$path) {
@@ -69187,7 +67878,7 @@ const pattern_rest_map$301_pattern = (value: pattern_rest_map$301_pattern$Item) 
 			return unbuilt('pattern.rest.map.pattern', value);
 		case 'subscript':
 		case 'expression.subscript':
-			return unbuilt('pattern.rest.map.pattern', value);
+			return expression_subscript$227(value);
 		case 'identifier':
 			return identifier$1(value);
 		default:
@@ -69376,8 +68067,8 @@ const pattern_struct$196_fields$item = (value: pattern_struct$196_fields$item$It
 			seated(
 				value,
 				[
-					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 252,
-					253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 300, 301
+					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 206,
+					207, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296
 				]
 			)
 		)
@@ -69509,10 +68200,10 @@ const pattern_struct$196_fields$item = (value: pattern_struct$196_fields$item$It
 			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		case 'rest':
 		case 'pattern.rest':
-			return b.casePattern(b.simplePattern(pattern_rest$300(value)));
+			return b.casePattern(b.simplePattern(pattern_rest$206(value)));
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return b.casePattern(b.simplePattern(pattern_rest_map$301(value)));
+			return b.casePattern(b.simplePattern(pattern_rest_map$207(value)));
 		case 'struct':
 		case 'pattern.struct':
 			return b.casePattern(b.simplePattern(pattern_struct$196(value)));
@@ -69732,8 +68423,8 @@ const pattern_struct_field$194_pattern = (value: pattern_struct_field$194_patter
 			seated(
 				value,
 				[
-					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 252,
-					253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 300, 301
+					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 206,
+					207, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296
 				]
 			)
 		)
@@ -69862,10 +68553,10 @@ const pattern_struct_field$194_pattern = (value: pattern_struct_field$194_patter
 			return pattern_or$191(value);
 		case 'rest':
 		case 'pattern.rest':
-			return pattern_rest$300(value);
+			return pattern_rest$206(value);
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return pattern_rest_map$301(value);
+			return pattern_rest_map$207(value);
 		case 'struct':
 		case 'pattern.struct':
 			return pattern_struct$196(value);
@@ -70390,8 +69081,8 @@ const pattern_tuple$283_elements$item = (value: pattern_tuple$283_elements$item$
 			seated(
 				value,
 				[
-					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 252,
-					253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 300, 301
+					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 206,
+					207, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296
 				]
 			)
 		)
@@ -70531,10 +69222,10 @@ const pattern_tuple$283_elements$item = (value: pattern_tuple$283_elements$item$
 			return b.casePattern(b.simplePattern(pattern_or$191(value)));
 		case 'rest':
 		case 'pattern.rest':
-			return b.casePattern(b.simplePattern(pattern_rest$300(value)));
+			return b.casePattern(b.simplePattern(pattern_rest$206(value)));
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return b.casePattern(b.simplePattern(pattern_rest_map$301(value)));
+			return b.casePattern(b.simplePattern(pattern_rest_map$207(value)));
 		case 'struct':
 		case 'pattern.struct':
 			return b.casePattern(b.simplePattern(pattern_struct$196(value)));
@@ -70546,678 +69237,6 @@ const pattern_tuple$283_elements$item = (value: pattern_tuple$283_elements$item$
 			return b.casePattern(b.simplePattern(pattern_tuple$283(value)));
 		default:
 			return unbuilt('pattern.tuple.elements', value);
-	}
-};
-type pattern_tuple_bare$223_elements$Item =
-	| '_'
-	| Text<PythonMap, 'identifier'>
-	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
-	| Text<PythonMap, 'pattern.wildcard'>
-	| bigint
-	| false
-	| number
-	| true
-	| BuildInput<PythonMap, 'expression.member'>
-	| TailInput<PythonMap, 'expression.member', 'member'>
-	| PythonMap['nodes']['expression.member']
-	| BuildInput<PythonMap, 'expression.subscript'>
-	| TailInput<PythonMap, 'expression.subscript', 'subscript'>
-	| PythonMap['nodes']['expression.subscript']
-	| BuildInput<PythonMap, 'identifier'>
-	| PythonMap['nodes']['identifier']
-	| BuildInput<PythonMap, 'identifier.qualified'>
-	| TailInput<PythonMap, 'identifier.qualified', 'qualified'>
-	| PythonMap['nodes']['identifier.qualified']
-	| BuildInput<PythonMap, 'literal.boolean.false'>
-	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
-	| BuildInput<PythonMap, 'literal.boolean.true'>
-	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
-	| BuildInput<PythonMap, 'literal.null'>
-	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
-	| BuildInput<PythonMap, 'literal.number.float'>
-	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
-	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
-	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<PythonMap, 'literal.number.float.scientific'>
-	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
-	| BuildInput<PythonMap, 'literal.number.integer'>
-	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
-	| BuildInput<PythonMap, 'literal.number.integer.big'>
-	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
-	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<PythonMap, 'literal.number.integer.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
-	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
-	| BuildInput<PythonMap, 'literal.number.integer.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
-	| BuildInput<PythonMap, 'literal.number.negative'>
-	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
-	| BuildInput<PythonMap, 'literal.string'>
-	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
-	| BuildInput<PythonMap, 'literal.string.bytes'>
-	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
-	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.concatenated'>
-	| TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
-	| PythonMap['nodes']['literal.string.concatenated']
-	| BuildInput<PythonMap, 'literal.string.interpolated'>
-	| TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
-	| PythonMap['nodes']['literal.string.interpolated']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.multiline'>
-	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
-	| BuildInput<PythonMap, 'literal.string.raw'>
-	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
-	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.unicode'>
-	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
-	| BuildInput<PythonMap, 'pattern.complex.add'>
-	| TailInput<PythonMap, 'pattern.complex.add', 'add'>
-	| PythonMap['nodes']['pattern.complex.add']
-	| BuildInput<PythonMap, 'pattern.complex.subtract'>
-	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.complex.subtract']
-	| BuildInput<PythonMap, 'pattern.list'>
-	| TailInput<PythonMap, 'pattern.list', 'list'>
-	| PythonMap['nodes']['pattern.list']
-	| BuildInput<PythonMap, 'pattern.map'>
-	| PythonMap['nodes']['pattern.map']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or']
-	| BuildInput<PythonMap, 'pattern.rest'>
-	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
-	| BuildInput<PythonMap, 'pattern.rest.map'>
-	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
-	| BuildInput<PythonMap, 'pattern.struct.field'>
-	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
-	| PythonMap['nodes']['pattern.struct.field']
-	| BuildInput<PythonMap, 'pattern.tuple'>
-	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.tuple'];
-const pattern_tuple_bare$223_elements = (value: pattern_tuple_bare$223_elements$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'bigint') {
-		return unnumbered('pattern.tuple.bare.elements', 'bigint');
-	}
-	if (typeof value === 'number') {
-		return unnumbered('pattern.tuple.bare.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (typeof value === 'boolean') {
-		throw new Error('portable build: pattern.tuple.bare.elements builds no boolean');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 201, 202, 203, 206, 226, 227])) return value;
-		return unseated('pattern.tuple.bare.elements', value);
-	}
-	switch (value.$path) {
-		case 'member':
-		case 'expression.member':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$227(value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'false':
-		case 'literal.boolean.false':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'true':
-		case 'literal.boolean.true':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'null':
-		case 'literal.null':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'float':
-		case 'literal.number.float':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'integer':
-		case 'literal.number.integer':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'big':
-		case 'literal.number.integer.big':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'imaginary':
-		case 'literal.number.integer.imaginary':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'negative':
-		case 'literal.number.negative':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'string':
-		case 'literal.string':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'bytes.multiline':
-		case 'literal.string.bytes.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'bytes.raw.multiline':
-		case 'literal.string.bytes.raw.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'concatenated':
-		case 'literal.string.concatenated':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'deferred':
-		case 'literal.string.interpolated.deferred':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'deferred.multiline':
-		case 'literal.string.interpolated.deferred.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'deferred.raw':
-		case 'literal.string.interpolated.deferred.raw':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'deferred.raw.multiline':
-		case 'literal.string.interpolated.deferred.raw.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'interpolated.multiline':
-		case 'literal.string.interpolated.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'interpolated.raw':
-		case 'literal.string.interpolated.raw':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'interpolated.raw.multiline':
-		case 'literal.string.interpolated.raw.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'string.multiline':
-		case 'literal.string.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'string.raw.multiline':
-		case 'literal.string.raw.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'unicode':
-		case 'literal.string.unicode':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'as':
-		case 'pattern.as':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'add':
-		case 'pattern.complex.add':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'subtract':
-		case 'pattern.complex.subtract':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'list':
-		case 'pattern.list':
-			return pattern_list$203(value);
-		case 'pattern.map':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'or':
-		case 'pattern.or':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'rest':
-		case 'pattern.rest':
-			return pattern_rest$206(value);
-		case 'rest.map':
-		case 'pattern.rest.map':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'struct':
-		case 'pattern.struct':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'field':
-		case 'pattern.struct.field':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'tuple':
-		case 'pattern.tuple':
-			return pattern_tuple$202(value);
-		default:
-			return unbuilt('pattern.tuple.bare.elements', value);
-	}
-};
-type pattern_tuple_bare$280_elements$Item =
-	| '_'
-	| Text<PythonMap, 'identifier'>
-	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
-	| Text<PythonMap, 'pattern.wildcard'>
-	| bigint
-	| false
-	| number
-	| true
-	| BuildInput<PythonMap, 'expression.member'>
-	| TailInput<PythonMap, 'expression.member', 'member'>
-	| PythonMap['nodes']['expression.member']
-	| BuildInput<PythonMap, 'expression.subscript'>
-	| TailInput<PythonMap, 'expression.subscript', 'subscript'>
-	| PythonMap['nodes']['expression.subscript']
-	| BuildInput<PythonMap, 'identifier'>
-	| PythonMap['nodes']['identifier']
-	| BuildInput<PythonMap, 'identifier.qualified'>
-	| TailInput<PythonMap, 'identifier.qualified', 'qualified'>
-	| PythonMap['nodes']['identifier.qualified']
-	| BuildInput<PythonMap, 'literal.boolean.false'>
-	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
-	| BuildInput<PythonMap, 'literal.boolean.true'>
-	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
-	| BuildInput<PythonMap, 'literal.null'>
-	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
-	| BuildInput<PythonMap, 'literal.number.float'>
-	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
-	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
-	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<PythonMap, 'literal.number.float.scientific'>
-	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
-	| BuildInput<PythonMap, 'literal.number.integer'>
-	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
-	| BuildInput<PythonMap, 'literal.number.integer.big'>
-	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
-	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<PythonMap, 'literal.number.integer.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
-	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
-	| BuildInput<PythonMap, 'literal.number.integer.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
-	| BuildInput<PythonMap, 'literal.number.negative'>
-	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
-	| BuildInput<PythonMap, 'literal.string'>
-	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
-	| BuildInput<PythonMap, 'literal.string.bytes'>
-	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
-	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.concatenated'>
-	| TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
-	| PythonMap['nodes']['literal.string.concatenated']
-	| BuildInput<PythonMap, 'literal.string.interpolated'>
-	| TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
-	| PythonMap['nodes']['literal.string.interpolated']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.multiline'>
-	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
-	| BuildInput<PythonMap, 'literal.string.raw'>
-	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
-	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.unicode'>
-	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.as'>
-	| TailInput<PythonMap, 'pattern.as', 'as'>
-	| PythonMap['nodes']['pattern.as']
-	| BuildInput<PythonMap, 'pattern.complex.add'>
-	| TailInput<PythonMap, 'pattern.complex.add', 'add'>
-	| PythonMap['nodes']['pattern.complex.add']
-	| BuildInput<PythonMap, 'pattern.complex.subtract'>
-	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.complex.subtract']
-	| BuildInput<PythonMap, 'pattern.list'>
-	| TailInput<PythonMap, 'pattern.list', 'list'>
-	| PythonMap['nodes']['pattern.list']
-	| BuildInput<PythonMap, 'pattern.map'>
-	| PythonMap['nodes']['pattern.map']
-	| BuildInput<PythonMap, 'pattern.or'>
-	| TailInput<PythonMap, 'pattern.or', 'or'>
-	| PythonMap['nodes']['pattern.or']
-	| BuildInput<PythonMap, 'pattern.rest'>
-	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
-	| BuildInput<PythonMap, 'pattern.rest.map'>
-	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
-	| BuildInput<PythonMap, 'pattern.struct.field'>
-	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
-	| PythonMap['nodes']['pattern.struct.field']
-	| BuildInput<PythonMap, 'pattern.tuple'>
-	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
-	| PythonMap['nodes']['pattern.tuple'];
-const pattern_tuple_bare$280_elements = (value: pattern_tuple_bare$280_elements$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '_':
-				return b.casePattern(b.simplePattern(289));
-			default:
-				return untexted('pattern.tuple.bare.elements', value);
-		}
-	}
-	if (typeof value === 'bigint') {
-		return b.casePattern(
-			b.simplePattern(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }))
-		);
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.casePattern(
-				b.simplePattern(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }))
-			);
-		}
-		return b.casePattern(b.simplePattern(literal_number_float$101({ $path: 'literal.number.float', $value: value })));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.casePattern(b.simplePattern(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value })));
-		if (value === false)
-			return b.casePattern(
-				b.simplePattern(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
-			);
-	}
-	if (isNode(value)) {
-		if (seated(value, [190, 194])) return b.casePattern(value);
-		if (
-			seated(
-				value,
-				[
-					69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196, 197, 252,
-					253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 300, 301
-				]
-			)
-		)
-			return b.casePattern(b.simplePattern(value));
-		return unseated('pattern.tuple.bare.elements', value);
-	}
-	switch (value.$path) {
-		case 'member':
-		case 'expression.member':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'subscript':
-		case 'expression.subscript':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'identifier':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return b.casePattern(b.simplePattern(identifier_qualified$187(value)));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.casePattern(b.simplePattern(literal_boolean_false$70(value)));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.casePattern(b.simplePattern(literal_boolean_true$69(value)));
-		case 'null':
-		case 'literal.null':
-			return b.casePattern(b.simplePattern(literal_null$71(value)));
-		case 'float':
-		case 'literal.number.float':
-			return b.casePattern(b.simplePattern(literal_number_float$101(value)));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.casePattern(b.simplePattern(literal_number_float_leading_point$102(value)));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.casePattern(b.simplePattern(literal_number_float_scientific$103(value)));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.casePattern(b.simplePattern(literal_number_integer$100(value)));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.casePattern(b.simplePattern(literal_number_integer_big$98(value)));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.casePattern(b.simplePattern(literal_number_integer_big_binary$94(value)));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.casePattern(b.simplePattern(literal_number_integer_big_hex$90(value)));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.casePattern(b.simplePattern(literal_number_integer_big_octal$92(value)));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.casePattern(b.simplePattern(literal_number_integer_binary$95(value)));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.casePattern(b.simplePattern(literal_number_integer_hex$91(value)));
-		case 'imaginary':
-		case 'literal.number.integer.imaginary':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.casePattern(b.simplePattern(literal_number_integer_octal$93(value)));
-		case 'negative':
-		case 'literal.number.negative':
-			return b.casePattern(literal_number_negative$296$189(value));
-		case 'string':
-		case 'literal.string':
-			return b.casePattern(b.simplePattern(literal_string$253(value)));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.casePattern(b.simplePattern(literal_string_bytes$253(value)));
-		case 'bytes.multiline':
-		case 'literal.string.bytes.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'bytes.raw.multiline':
-		case 'literal.string.bytes.raw.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'concatenated':
-		case 'literal.string.concatenated':
-			return b.casePattern(b.simplePattern(literal_string_concatenated$252(value)));
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return b.casePattern(b.simplePattern(literal_string_interpolated$253(value)));
-		case 'deferred':
-		case 'literal.string.interpolated.deferred':
-			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred$253(value)));
-		case 'deferred.multiline':
-		case 'literal.string.interpolated.deferred.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'deferred.raw':
-		case 'literal.string.interpolated.deferred.raw':
-			return b.casePattern(b.simplePattern(literal_string_interpolated_deferred_raw$253(value)));
-		case 'deferred.raw.multiline':
-		case 'literal.string.interpolated.deferred.raw.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'interpolated.multiline':
-		case 'literal.string.interpolated.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'interpolated.raw':
-		case 'literal.string.interpolated.raw':
-			return b.casePattern(b.simplePattern(literal_string_interpolated_raw$253(value)));
-		case 'interpolated.raw.multiline':
-		case 'literal.string.interpolated.raw.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'string.multiline':
-		case 'literal.string.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'string.raw.multiline':
-		case 'literal.string.raw.multiline':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'unicode':
-		case 'literal.string.unicode':
-			return b.casePattern(b.simplePattern(literal_string_unicode$253(value)));
-		case 'as':
-		case 'pattern.as':
-			return b.casePattern(pattern_as$190(value));
-		case 'add':
-		case 'pattern.complex.add':
-			return b.casePattern(b.simplePattern(pattern_complex_add$197(value)));
-		case 'subtract':
-		case 'pattern.complex.subtract':
-			return b.casePattern(b.simplePattern(pattern_complex_subtract$197(value)));
-		case 'list':
-		case 'pattern.list':
-			return b.casePattern(b.simplePattern(pattern_list$284(value)));
-		case 'pattern.map':
-			return b.casePattern(b.simplePattern(pattern_map$192(value)));
-		case 'or':
-		case 'pattern.or':
-			return b.casePattern(b.simplePattern(pattern_or$191(value)));
-		case 'rest':
-		case 'pattern.rest':
-			return b.casePattern(b.simplePattern(pattern_rest$300(value)));
-		case 'rest.map':
-		case 'pattern.rest.map':
-			return b.casePattern(b.simplePattern(pattern_rest_map$301(value)));
-		case 'struct':
-		case 'pattern.struct':
-			return b.casePattern(b.simplePattern(pattern_struct$196(value)));
-		case 'field':
-		case 'pattern.struct.field':
-			return b.casePattern(pattern_struct_field$194(value));
-		case 'tuple':
-		case 'pattern.tuple':
-			return b.casePattern(b.simplePattern(pattern_tuple$283(value)));
-		default:
-			return unbuilt('pattern.tuple.bare.elements', value);
 	}
 };
 type statement_assert$146_expressions$Item =
@@ -74657,7 +72676,7 @@ const statement_loop_for_each$162_left = (value: statement_loop_for_each$162_lef
 			return pattern_tuple$202(value);
 		case 'bare':
 		case 'pattern.tuple.bare':
-			return pattern_tuple_bare$223(value);
+			return unbuilt('statement.loop.for_each.left', value);
 		default:
 			return unbuilt('statement.loop.for_each.left', value);
 	}
@@ -86095,12 +84114,12 @@ const expression_interpolation_format$259 = (
 };
 const expression_lambda$219 = (
 	input: PathInput<PythonMap, 'expression.lambda', 'lambda'>
-): ReturnType<typeof b.lambda> => {
+): ReturnType<typeof b.lambdaExpression> => {
 	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
 	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
-	return b.lambda({
+	return b.lambdaExpression({
 		parameters: listed(input.parameters)
 			? parameters$first === undefined
 				? undefined
@@ -86114,29 +84133,6 @@ const expression_lambda$219 = (
 				? undefined
 				: expression_lambda$219_parameters(input.parameters),
 		body: input.body === undefined ? missing('expression.lambda.body') : expression_lambda$219_body(input.body)
-	});
-};
-const expression_lambda$220 = (
-	input: PathInput<PythonMap, 'expression.lambda', 'lambda'>
-): ReturnType<typeof b.lambdaWithinForInClause> => {
-	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
-	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
-	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
-	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
-	return b.lambdaWithinForInClause({
-		parameters: listed(input.parameters)
-			? parameters$first === undefined
-				? undefined
-				: b.lambdaParameters(
-						b.parametersElements(
-							expression_lambda$220_parameters$item(parameters$first),
-							...parameters$rest.map(expression_lambda$220_parameters$item)
-						)
-					)
-			: input.parameters === undefined
-				? undefined
-				: expression_lambda$220_parameters(input.parameters),
-		body: input.body === undefined ? missing('expression.lambda.body') : expression_lambda$220_body(input.body)
 	});
 };
 const expression_parenthesized$247 = (
@@ -86600,33 +84596,17 @@ const pattern_or$191 = (input: PathInput<PythonMap, 'pattern.or', 'or'>): Return
 		right: pattern_or$191_right(input.right)
 	});
 };
-const pattern_rest$206 = (
-	input: PathInput<PythonMap, 'pattern.rest', 'rest'>
-): ReturnType<typeof b.listSplatPattern> => {
+const pattern_rest$206 = (input: PathInput<PythonMap, 'pattern.rest', 'rest'>): ReturnType<typeof b.restPattern> => {
 	const unroutedSlot = unroutedIn(input, ['pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.rest', unroutedSlot);
-	return b.listSplatPattern(pattern_rest$206_pattern(input.pattern));
-};
-const pattern_rest$300 = (
-	input: PathInput<PythonMap, 'pattern.rest', 'rest'>
-): ReturnType<typeof b.splatPatternList> => {
-	const unroutedSlot = unroutedIn(input, ['pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.rest', unroutedSlot);
-	return b.splatPatternList(pattern_rest$300_pattern(input.pattern));
+	return b.restPattern(pattern_rest$206_pattern(input.pattern));
 };
 const pattern_rest_map$207 = (
 	input: PathInput<PythonMap, 'pattern.rest.map', 'map' | 'rest.map'>
-): ReturnType<typeof b.dictionarySplatPattern> => {
+): ReturnType<typeof b.mapRestPattern> => {
 	const unroutedSlot = unroutedIn(input, ['pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.rest.map', unroutedSlot);
-	return b.dictionarySplatPattern(pattern_rest_map$207_pattern(input.pattern));
-};
-const pattern_rest_map$301 = (
-	input: PathInput<PythonMap, 'pattern.rest.map', 'map' | 'rest.map'>
-): ReturnType<typeof b.splatPatternDictionary> => {
-	const unroutedSlot = unroutedIn(input, ['pattern']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.rest.map', unroutedSlot);
-	return b.splatPatternDictionary(pattern_rest_map$301_pattern(input.pattern));
+	return b.mapRestPattern(pattern_rest_map$207_pattern(input.pattern));
 };
 const pattern_struct$196 = (
 	input: PathInput<PythonMap, 'pattern.struct', 'struct'>
@@ -86690,34 +84670,6 @@ const pattern_tuple$283 = (
 					...elements$rest.map(pattern_tuple$283_elements$item)
 				)
 	);
-};
-const pattern_tuple_bare$223 = (
-	input: PathInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-): ReturnType<typeof b.patternList> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.tuple.bare', unroutedSlot);
-	return ((input.$flags ?? []).includes('trailingComma') ? 2 : 0) === 0
-		? b.patternList(
-				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$223_elements))
-			)
-		: b.patternList(
-				{ delimiter: (input.$flags ?? []).includes('trailingComma') ? 2 : 0 },
-				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$223_elements))
-			);
-};
-const pattern_tuple_bare$280 = (
-	input: PathInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-): ReturnType<typeof b.casePatternList> => {
-	const unroutedSlot = unroutedIn(input, ['elements']);
-	if (unroutedSlot !== undefined) return unrouted('pattern.tuple.bare', unroutedSlot);
-	return ((input.$flags ?? []).includes('trailingComma') ? 2 : 0) === 0
-		? b.casePatternList(
-				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$280_elements))
-			)
-		: b.casePatternList(
-				{ delimiter: (input.$flags ?? []).includes('trailingComma') ? 2 : 0 },
-				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$280_elements))
-			);
 };
 const statement_assert$146 = (
 	input: PathInput<PythonMap, 'statement.assert', 'assert'>
@@ -87461,6 +85413,12 @@ const pattern_map = (input: PathInput<PythonMap, 'pattern.map'>) => {
 const pattern_or = (input: PathInput<PythonMap, 'pattern.or'>) => {
 	return pattern_or$191(input);
 };
+const pattern_rest = (input: PathInput<PythonMap, 'pattern.rest'>) => {
+	return pattern_rest$206(input);
+};
+const pattern_rest_map = (input: PathInput<PythonMap, 'pattern.rest.map'>) => {
+	return pattern_rest_map$207(input);
+};
 const pattern_struct = (input: PathInput<PythonMap, 'pattern.struct'>) => {
 	return pattern_struct$196(input);
 };
@@ -87664,6 +85622,7 @@ export const portableBuild = {
 		complex: { add: pattern_complex_add, subtract: pattern_complex_subtract },
 		map: pattern_map,
 		or: pattern_or,
+		rest: Object.assign(pattern_rest, { map: pattern_rest_map }),
 		struct: Object.assign(pattern_struct, { field: pattern_struct_field })
 	},
 	statement: {

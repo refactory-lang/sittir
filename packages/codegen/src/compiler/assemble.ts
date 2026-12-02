@@ -168,7 +168,8 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 			wordMatcher: wordMatcherRegex,
 			seated,
 			simplifiedRules: normalized.rules,
-			kindEntries
+			kindEntries,
+			folds: normalized.folds
 		});
 		const variantChildKinds = variantChildrenByParent.get(kind);
 		const dropCtx: DroppedKindCtx = { assembleDiagnostics, droppedKinds };
@@ -203,7 +204,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 			case 'envelope':
 			case 'polymorph':
 			case 'alias': {
-				const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: normalized.rules, kindEntries, variantParents };
+				const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: normalized.rules, kindEntries, variantParents, folds: normalized.folds };
 				const CompoundClass = modelType === 'lexedPattern' ? AssembledLexedPattern : branchClassFor(kind, simplifiedRule, compoundCtx);
 				const aliasEntry = CompoundClass === AssembledAlias ? findEntryForKindName(kindEntries, kind) : undefined;
 				const aliasTypeId = aliasEntry !== undefined ? (aliasEntry.parseId ?? aliasEntry.id) : undefined;
@@ -331,8 +332,9 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	const nodeByRuleId = new Map<RuleId, AssembledNode>();
 	const nodeByKindId = new Map<number, AssembledNode>();
 	const slotByRuleId = new Map<RuleId, AssembledNonterminal>();
+	linkAliasStorages(nodes, normalized.refineForms, normalized.generatedIdTables.folds);
 	for (const node of nodes.values()) {
-		if (node.kindId !== undefined) nodeByKindId.set(node.kindId, node);
+		if (node.kindId !== undefined) nodeByKindId.set(node.kindId, node.foldedInto ?? node);
 	}
 	for (const [kind, rule] of Object.entries(normalized.normalizedRules)) {
 		const node = nodes.get(kind);
@@ -345,7 +347,6 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		}
 	}
 
-	linkAliasStorages(nodes, normalized.refineForms);
 	const assembled: AssembledNodeMap = {
 		name: normalized.name,
 		root: normalized.root,
@@ -434,7 +435,7 @@ function resolveSupertypeSubtypes(
 	ctx: AssembleCtx,
 	kindEntries: readonly GeneratedKindEntry[]
 ): SubtypeRef[] {
-	const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries };
+	const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries, folds: ctx.grammar.folds };
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
 		const display = aliasEnvelopeOf(s, compoundCtx);
 		return display !== undefined
@@ -555,7 +556,7 @@ function resolveHiddenSubtypes(
 		if (rule.type === SUPERTYPE) {
 			out.push(ref);
 			const nestedParseNames = subtypeParseNamesOf(rule);
-			const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries };
+			const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries, folds: ctx.grammar.folds };
 			for (const subRef of rule.subtypes) {
 				const display = aliasEnvelopeOf(subRef, compoundCtx);
 				if (display !== undefined) {
@@ -1111,12 +1112,14 @@ export function classifyNode(
 		seated?: boolean;
 		simplifiedRules?: Readonly<Record<string, SimplifiedRule>>;
 		kindEntries: readonly GeneratedKindEntry[];
+		folds?: ReadonlyMap<string, readonly string[]>;
 	}
 ): ModelType | undefined {
 	const compoundCtx: CompoundModelTypeCtx = {
 		simplifiedRules: opts.simplifiedRules ?? {},
 		kindEntries: opts.kindEntries,
-		variantParents: opts.variantParents
+		variantParents: opts.variantParents,
+		folds: opts.folds
 	};
 	const compound = (): ModelType => (opts.renderRule !== undefined && isLexedRule(opts.renderRule) ? 'lexedPattern' : compoundModelTypeFor(kind, rule, compoundCtx));
 	if (opts.seated && !isAllTextShape(rule)) {

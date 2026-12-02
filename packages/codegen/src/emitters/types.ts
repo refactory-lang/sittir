@@ -573,6 +573,7 @@ function collectNodesByCategory(nodeMap: NodeMap): NodeCategories {
 	const leafValueMap = new Map<string, string[]>();
 
 	for (const [kind, node] of nodeMap.nodes) {
+		if (node.foldedInto !== undefined) continue;
 		switch (node.modelType) {
 			case 'envelope':
 			case 'branch':
@@ -764,6 +765,7 @@ function emitOptionsHints(
 	const kindRoots = new Map((hints?.roots ?? []).filter((root) => !root.label).map((root) => [root.name, root]));
 	const homes = new Map<string, { kind: string; typeName: string; root: HintRoot; internal: boolean }[]>();
 	for (const { kind, typeName, internal } of kinds) {
+		if (nodeMap.nodes.get(kind)?.foldedInto !== undefined) continue;
 		const root = kindRoots.get(displayNameOf(kind, nodeMap));
 		if (root === undefined || typeName === undefined || !generatedTypes.has(typeName)) continue;
 		const previous = homes.get(root.name) ?? [];

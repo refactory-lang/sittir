@@ -55,6 +55,7 @@ import {
 	loadNodeModel,
 	dedupeMismatchesByContainment,
 	findSpanNode,
+	type LoadedNodeModel,
 	type TSNode,
 	type TreeParser,
 	type TypedNode,
@@ -140,13 +141,13 @@ export function firstParseDefect(node: TSNode): string | null {
 	return null;
 }
 
-/** The id a node reads as: its display id where it is a relaxed keyword, else its grammar id. */
+/** The id a node reads as: its display id where it is a relaxed keyword or a fold's grammar kind, else its grammar id. */
 export type ReadIdentity = (node: TSNode) => number;
 
 const grammarIdentity: ReadIdentity = (node) => node.grammarId;
 
-export function readIdentityOf(relaxes: (grammar: number, display: number) => boolean): ReadIdentity {
-	return (node) => (relaxes(node.grammarId, node.typeId) ? node.typeId : node.grammarId);
+export function readIdentityOf(model: Pick<LoadedNodeModel, 'relaxes' | 'folds'>): ReadIdentity {
+	return (node) => (model.relaxes(node.grammarId, node.typeId) || model.folds.has(node.type) ? node.typeId : node.grammarId);
 }
 
 const isTarget = (node: TSNode, target: string | number, identity: ReadIdentity): boolean =>
@@ -922,7 +923,7 @@ function deriveHostsFor(grammar: string, parser: RenderReparseContext['parser'])
 		const kindIdsOf = (kind: string): readonly number[] => idsByName.get(kind) ?? [];
 		const admits = new Map(Object.entries(model.slotKinds).map(([kind, slots]) => [kind, new Set(Object.values(slots).flat())]));
 		for (const [kind, elements] of Object.entries(model.listElementKinds)) admits.set(kind, new Set([...(admits.get(kind) ?? []), ...elements]));
-		const identityOfNode = readIdentityOf(model.relaxes);
+		const identityOfNode = readIdentityOf(model);
 		const derived = deriveReparseHosts({
 			declared,
 			root: model.root,
@@ -964,7 +965,7 @@ export async function loadRenderReparseContext(
 		adoptedVariantKinds: await loadVariantAdoptedKinds(grammar),
 		root: model.root,
 		variantChildKinds: await loadVariantChildKindsByOwner(grammar),
-		readIdentity: readIdentityOf(model.relaxes),
+		readIdentity: readIdentityOf(model),
 		accessorOf: await loadSlotAccessorOf(grammar),
 		placements: placementsOf(grammar, parser, model.splitFrom)
 	};

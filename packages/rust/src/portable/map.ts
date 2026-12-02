@@ -127,6 +127,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -136,7 +137,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -266,6 +266,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -275,7 +276,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -290,7 +290,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly $forms: V.Form<'path'>;
 		};
 		readonly 'clause.bounds.higher_ranked': {
@@ -348,9 +348,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -415,9 +415,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'clause.bounds.use': {
@@ -545,6 +545,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -554,7 +555,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -682,6 +682,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetCondition.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -691,7 +692,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -752,13 +752,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms:
 				| V.Form<
@@ -905,6 +905,7 @@ export interface RustMap extends V.GrammarMap {
 								| T.IntegerLiteralOctal.Parsed
 								| T.MatchExpression.Parsed
 								| T.ParenthesizedExpression.Parsed
+								| T.QualifiedIdentifier.Parsed
 								| T.RangeExpressionBounded.Parsed
 								| T.RangeExpressionLowerBounded.Parsed
 								| T.RangeExpressionUpperBounded.Parsed
@@ -914,7 +915,6 @@ export interface RustMap extends V.GrammarMap {
 								| T.ReferenceExpressionRawConst.Parsed
 								| T.ReferenceExpressionRawMut.Parsed
 								| T.ReturnExpression.Parsed
-								| T.ScopedIdentifier.Parsed
 								| T.StringLiteral.Parsed
 								| T.TryExpression.Parsed
 								| T.TypeCastExpression.Parsed
@@ -1143,6 +1143,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -1152,7 +1153,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -1279,6 +1279,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -1288,7 +1289,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -1305,7 +1305,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly rename: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly $forms: V.Form<'name' | 'rename'>;
 		};
@@ -1322,7 +1322,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ScopedUseList.Parsed
 				| T.UseAsClause.Parsed;
 		};
@@ -1336,7 +1336,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly useClauses: never;
 			readonly $forms: V.Form<'list'>;
 		};
@@ -1398,13 +1398,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
@@ -1523,6 +1523,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -1532,7 +1533,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -1663,6 +1663,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetCondition.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -1672,7 +1673,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -1799,6 +1799,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetCondition.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -1808,7 +1809,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -1896,9 +1896,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly left:
 				| V.Read<RustMap, 'clause.bounds.higher_ranked'>
 				| V.Read<RustMap, 'identifier'>
@@ -1942,8 +1942,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
-				| T.ReferenceType.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed
+				| T.ReferenceType.Parsed;
 			readonly wherePredicates: never;
 			readonly $forms: V.Form<'left', never, {}, 'bounds'>;
 		};
@@ -2021,9 +2021,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -2141,6 +2141,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -2150,7 +2151,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -2215,9 +2215,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -2335,6 +2335,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -2344,7 +2345,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -2409,9 +2409,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -2529,6 +2529,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -2538,7 +2539,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -2603,9 +2603,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -2723,6 +2723,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -2732,7 +2733,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -2797,9 +2797,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -2917,6 +2917,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -2926,7 +2927,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -2945,7 +2945,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly type:
 				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'expression.call.macro'>
@@ -3000,9 +3000,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -3120,6 +3120,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -3129,7 +3130,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -3300,9 +3300,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -3319,7 +3319,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.generic'>
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -3481,9 +3481,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -3559,9 +3559,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -3618,9 +3618,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -3839,6 +3839,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -3848,7 +3849,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -3975,6 +3975,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -3984,7 +3985,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -4066,9 +4066,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -4125,9 +4125,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -4346,6 +4346,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -4355,7 +4356,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -4482,6 +4482,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -4491,7 +4492,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -4573,9 +4573,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -4632,9 +4632,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -4853,6 +4853,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -4862,7 +4863,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -4989,6 +4989,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -4998,7 +4999,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -5080,9 +5080,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -5139,9 +5139,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -5360,6 +5360,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -5369,7 +5370,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -5496,6 +5496,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -5505,7 +5506,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -5587,9 +5587,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -5646,9 +5646,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -5867,6 +5867,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -5876,7 +5877,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -6003,6 +6003,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -6012,7 +6013,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -6094,9 +6094,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -6153,9 +6153,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly scope:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -6164,7 +6164,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -6383,6 +6383,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -6392,7 +6393,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -6519,6 +6519,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -6528,7 +6529,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -6610,9 +6610,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -6669,9 +6669,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -6749,9 +6749,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -6808,9 +6808,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -6888,9 +6888,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -6947,9 +6947,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -7027,9 +7027,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -7086,9 +7086,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -7166,9 +7166,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -7225,9 +7225,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -7305,9 +7305,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -7364,9 +7364,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly scope:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -7375,7 +7375,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -7537,6 +7537,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -7546,7 +7547,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -7684,6 +7684,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -7693,7 +7694,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -7831,6 +7831,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -7840,7 +7841,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -7978,6 +7978,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -7987,7 +7988,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -8125,6 +8125,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -8134,7 +8135,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -8163,7 +8163,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -8281,6 +8281,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -8290,7 +8291,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -8428,6 +8428,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -8437,7 +8438,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -8575,6 +8575,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -8584,7 +8585,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -8722,6 +8722,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -8731,7 +8732,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -8869,6 +8869,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -8878,7 +8879,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -9016,6 +9016,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -9025,7 +9026,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -9054,7 +9054,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -9172,6 +9172,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -9181,7 +9182,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -9319,6 +9319,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -9328,7 +9329,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -9466,6 +9466,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -9475,7 +9476,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -9613,6 +9613,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -9622,7 +9623,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -9760,6 +9760,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -9769,7 +9770,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -9907,6 +9907,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -9916,7 +9917,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -9945,7 +9945,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -10063,6 +10063,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -10072,7 +10073,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -10138,9 +10138,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'name' | 'type', 'attributes'> | V.Form<'type', 'name'>;
 		};
 		readonly 'declaration.member.field.private': {
@@ -10200,9 +10200,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'name' | 'type', 'attributes'> | V.Form<'type', 'name'>;
 		};
 		readonly 'declaration.member.field.public': {
@@ -10262,9 +10262,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'name' | 'type', 'attributes'> | V.Form<'type', 'name'>;
 		};
 		readonly 'declaration.member.field.public.internal': {
@@ -10324,9 +10324,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'name' | 'type', 'attributes'> | V.Form<'type', 'name'>;
 		};
 		readonly 'declaration.member.field.public.parent': {
@@ -10386,9 +10386,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'name' | 'type', 'attributes'> | V.Form<'type', 'name'>;
 		};
 		readonly 'declaration.member.field.public.restricted': {
@@ -10402,7 +10402,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly type:
 				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'expression.call.macro'>
@@ -10457,9 +10457,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'name' | 'scope' | 'type', 'attributes'> | V.Form<'scope' | 'type', 'name'>;
 		};
 		readonly 'declaration.member.method': {
@@ -10527,9 +10527,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -10586,9 +10586,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -10807,6 +10807,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -10816,7 +10817,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -10943,6 +10943,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -10952,7 +10953,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -11034,9 +11034,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -11093,9 +11093,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -11314,6 +11314,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -11323,7 +11324,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -11450,6 +11450,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -11459,7 +11460,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -11541,9 +11541,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -11600,9 +11600,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -11821,6 +11821,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -11830,7 +11831,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -11957,6 +11957,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -11966,7 +11967,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -12048,9 +12048,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -12107,9 +12107,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -12328,6 +12328,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -12337,7 +12338,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -12464,6 +12464,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -12473,7 +12474,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -12555,9 +12555,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -12614,9 +12614,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -12835,6 +12835,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -12844,7 +12845,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -12971,6 +12971,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -12980,7 +12981,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -13062,9 +13062,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -13121,9 +13121,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly scope:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -13132,7 +13132,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -13351,6 +13351,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -13360,7 +13361,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -13487,6 +13487,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -13496,7 +13497,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -13578,9 +13578,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -13637,9 +13637,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -13717,9 +13717,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -13776,9 +13776,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -13856,9 +13856,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -13915,9 +13915,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -13995,9 +13995,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -14054,9 +14054,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -14134,9 +14134,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -14193,9 +14193,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -14273,9 +14273,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly receiver: V.Read<RustMap, 'declaration.parameter.receiver'> | T.ReceiverParameterDeclaration.Parsed;
 			readonly returnType:
@@ -14332,9 +14332,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly scope:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -14343,7 +14343,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -15027,7 +15027,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -15192,13 +15192,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly type:
 				| V.Read<RustMap, 'clause.bounds.removed'>
@@ -15254,9 +15254,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'type', 'name'> | V.Form<'name', 'type'> | V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.parameter.receiver': {
@@ -15316,9 +15316,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'type', 'lifetime'> | V.Form<never, 'type'>;
 		};
 		readonly 'declaration.parameter.variadic': {
@@ -15378,13 +15378,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly type: never;
 		};
@@ -15578,7 +15578,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -15647,9 +15647,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -15825,9 +15825,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -16003,9 +16003,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -16181,9 +16181,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -16359,9 +16359,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -16537,9 +16537,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly members:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -16655,7 +16655,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -16815,7 +16815,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -16944,7 +16944,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -17031,7 +17031,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -17106,9 +17106,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
@@ -17170,9 +17170,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly trailingWhereClause: never;
 			readonly typeParameters:
@@ -17250,9 +17250,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
@@ -17320,9 +17320,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
@@ -17390,9 +17390,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
@@ -17460,9 +17460,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
@@ -17476,7 +17476,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly trailingWhereClause: V.Read<RustMap, 'clause.where'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -17539,9 +17539,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
 			readonly $forms: V.Form<'name' | 'scope' | 'value'>;
 		};
@@ -17663,7 +17663,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -17733,9 +17733,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly default:
 				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'expression.call.macro'>
@@ -17790,9 +17790,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -17855,9 +17855,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly name: V.Read<RustMap, 'identifier.lifetime'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -17952,9 +17952,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.variable': {
@@ -18013,13 +18013,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly type:
 				| V.Read<RustMap, 'clause.bounds.removed'>
@@ -18075,9 +18075,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -18195,6 +18195,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -18204,7 +18205,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -18270,9 +18270,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -18390,6 +18390,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -18399,7 +18400,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -18465,9 +18465,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -18585,6 +18585,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -18594,7 +18595,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -18660,9 +18660,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -18780,6 +18780,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -18789,7 +18790,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -18855,9 +18855,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -18975,6 +18975,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -18984,7 +18985,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -19004,7 +19004,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly type:
 				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'expression.call.macro'>
@@ -19059,9 +19059,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -19179,6 +19179,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -19188,7 +19189,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -19316,6 +19316,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -19325,7 +19326,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -21531,6 +21531,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -21540,7 +21541,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -21678,6 +21678,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -21687,7 +21688,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -21780,10 +21780,10 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TypeBinding.Parsed;
 			readonly bounds:
@@ -21843,9 +21843,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.HigherRankedTraitBound.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'element.type_binding': {
@@ -21904,9 +21904,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
@@ -22028,6 +22028,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -22037,7 +22038,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -22161,6 +22161,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -22170,7 +22171,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -22297,6 +22297,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -22306,7 +22307,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -22430,6 +22430,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -22439,7 +22440,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -22565,6 +22565,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -22574,7 +22575,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -22698,6 +22698,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -22707,7 +22708,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -22834,6 +22834,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -22843,7 +22844,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -22967,6 +22967,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -22976,7 +22977,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -23103,6 +23103,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -23112,7 +23113,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -23236,6 +23236,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -23245,7 +23246,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -23372,6 +23372,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -23381,7 +23382,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -23505,6 +23505,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -23514,7 +23515,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -23641,6 +23641,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -23650,7 +23651,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -23774,6 +23774,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -23783,7 +23784,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -23910,6 +23910,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -23919,7 +23920,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -24043,6 +24043,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -24052,7 +24053,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -24179,6 +24179,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -24188,7 +24189,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -24312,6 +24312,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -24321,7 +24322,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -24448,6 +24448,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -24457,7 +24458,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -24581,6 +24581,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -24590,7 +24591,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -24717,6 +24717,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -24726,7 +24727,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -24850,6 +24850,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -24859,7 +24860,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -24986,6 +24986,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -24995,7 +24996,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -25119,6 +25119,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -25128,7 +25129,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -25255,6 +25255,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -25264,7 +25265,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -25391,6 +25391,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -25400,7 +25401,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -25524,6 +25524,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -25533,7 +25534,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -25659,6 +25659,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -25668,7 +25669,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -25792,6 +25792,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -25801,7 +25802,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -25928,6 +25928,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -25937,7 +25938,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -26061,6 +26061,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -26070,7 +26071,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -26197,6 +26197,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -26206,7 +26207,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -26330,6 +26330,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -26339,7 +26340,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -26466,6 +26466,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -26475,7 +26476,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -26599,6 +26599,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -26608,7 +26609,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -26735,6 +26735,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -26744,7 +26745,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -26868,6 +26868,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -26877,7 +26878,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -27004,6 +27004,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -27013,7 +27014,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -27137,6 +27137,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -27146,7 +27147,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -27273,6 +27273,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -27282,7 +27283,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -27406,6 +27406,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -27415,7 +27416,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -27542,6 +27542,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -27551,7 +27552,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -27675,6 +27675,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -27684,7 +27685,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -27811,6 +27811,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -27820,7 +27821,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -27944,6 +27944,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -27953,7 +27954,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -28080,6 +28080,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -28089,7 +28090,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -28213,6 +28213,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -28222,7 +28223,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -28349,6 +28349,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -28358,7 +28359,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -28482,6 +28482,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -28491,7 +28492,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -28618,6 +28618,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -28627,7 +28628,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -28751,6 +28751,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -28760,7 +28761,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -28887,6 +28887,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -28896,7 +28897,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -29020,6 +29020,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -29029,7 +29030,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -29156,6 +29156,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -29165,7 +29166,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -29289,6 +29289,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -29298,7 +29299,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -29425,6 +29425,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -29434,7 +29435,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -29558,6 +29558,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -29567,7 +29568,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -29694,6 +29694,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -29703,7 +29704,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -29827,6 +29827,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -29836,7 +29837,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -29963,6 +29963,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -29972,7 +29973,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -30096,6 +30096,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -30105,7 +30106,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -30232,6 +30232,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -30241,7 +30242,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -30365,6 +30365,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -30374,7 +30375,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -30503,6 +30503,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -30512,7 +30513,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -30632,13 +30632,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.ReferenceExpressionBare.Parsed
 				| T.ReferenceExpressionMut.Parsed
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -30657,7 +30657,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeArguments: never;
 			readonly $forms: V.Form<'arguments' | 'function'>;
 		};
@@ -30781,6 +30781,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -30790,7 +30791,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -30803,7 +30803,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| T.FieldExpression.Parsed
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
 			readonly $forms: V.Form<'arguments' | 'function'>;
 		};
@@ -30927,6 +30927,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -30936,7 +30937,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -30949,7 +30949,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| T.FieldExpression.Parsed
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
 			readonly $forms: V.Form<'arguments' | 'function'>;
 		};
@@ -31071,6 +31071,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -31080,7 +31081,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -31141,9 +31141,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'expression' | 'type'>;
 		};
 		readonly 'expression.collection.list': {
@@ -31266,6 +31266,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -31275,7 +31276,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -31401,6 +31401,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -31410,7 +31411,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -31535,6 +31535,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -31544,7 +31545,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -31564,7 +31564,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.generic.turbofish'>
-				| T.ScopedTypeIdentifierInExpressionPosition.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly $forms: V.Form<'fields' | 'name'>;
 		};
 		readonly 'expression.collection.tuple': {
@@ -31687,6 +31687,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -31696,7 +31697,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -31712,7 +31712,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| T.FieldExpression.Parsed
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
 			readonly $forms: V.Form<'function', never, {}, 'typeArguments'>;
 		};
@@ -31833,6 +31833,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -31842,7 +31843,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -31908,9 +31908,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -32129,6 +32129,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -32138,7 +32139,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -32265,6 +32265,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -32274,7 +32275,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -32401,6 +32401,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -32410,7 +32411,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -32547,6 +32547,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -32556,7 +32557,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -32683,6 +32683,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -32692,7 +32693,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -32819,6 +32819,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -32828,7 +32829,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -32952,6 +32952,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -32961,7 +32962,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -33088,6 +33088,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -33097,7 +33098,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -33221,6 +33221,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -33230,7 +33231,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -33361,6 +33361,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -33370,7 +33371,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -33494,6 +33494,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -33503,7 +33504,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -33630,6 +33630,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -33639,7 +33640,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -33763,6 +33763,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -33772,7 +33773,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -33899,6 +33899,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -33908,7 +33909,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -34035,6 +34035,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -34044,7 +34045,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -34168,6 +34168,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -34177,7 +34178,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -34304,6 +34304,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -34313,7 +34314,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -34439,6 +34439,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -34448,7 +34449,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -34575,6 +34575,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -34584,7 +34585,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -34711,6 +34711,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -34720,7 +34721,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -34850,6 +34850,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -34859,7 +34860,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -35086,6 +35086,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -35095,7 +35096,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -35135,58 +35135,8 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super'
 				| T.BracketedType.Parsed
-				| T.ScopedIdentifier.Parsed;
-			readonly $forms:
-				| V.Form<
-						'name',
-						never,
-						{
-							readonly qualifier?:
-								| V.Read<RustMap, 'identifier'>
-								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.metavariable'>
-								| V.Read<RustMap, 'identifier.qualified'>
-								| V.Read<RustMap, 'type.generic.turbofish'>
-								| 'crate'
-								| 'super'
-								| T.ScopedIdentifier.Parsed;
-						}
-				  >
-				| V.Form<
-						'name',
-						never,
-						{
-							readonly qualifier?:
-								| V.Read<RustMap, 'identifier'>
-								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.metavariable'>
-								| V.Read<RustMap, 'identifier.qualified'>
-								| V.Read<RustMap, 'type.bracketed'>
-								| V.Read<RustMap, 'type.generic.turbofish'>
-								| 'crate'
-								| 'super'
-								| T.BracketedType.Parsed
-								| T.ScopedIdentifier.Parsed;
-						}
-				  >
-				| V.Form<
-						'name',
-						never,
-						{
-							readonly qualifier?:
-								| V.Read<RustMap, 'identifier'>
-								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.metavariable'>
-								| V.Read<RustMap, 'identifier.qualified'>
-								| V.Read<RustMap, 'type.bracketed'>
-								| V.Read<RustMap, 'type.generic'>
-								| V.Read<RustMap, 'type.generic.turbofish'>
-								| 'crate'
-								| 'super'
-								| T.BracketedType.Parsed
-								| T.ScopedIdentifier.Parsed;
-						}
-				  >;
+				| T.QualifiedIdentifier.Parsed;
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'identifier.receiver': {
 			readonly $text: PortableTexts['identifier.receiver'];
@@ -35333,7 +35283,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly $forms: V.Form<'scope'>;
 		};
 		readonly 'pattern.as': {
@@ -35392,13 +35342,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'name' | 'pattern'>;
 		};
@@ -35407,7 +35357,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
 			readonly $forms: V.Form<'name', never, {}, 'typeArguments'>;
 		};
@@ -35466,13 +35416,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 		};
 		readonly 'pattern.mutable': {
@@ -35530,13 +35480,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'pattern'>;
 		};
@@ -35595,13 +35545,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.call.macro'>
@@ -35657,13 +35607,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'right', 'left'> | V.Form<'left' | 'right'>;
 		};
@@ -35703,8 +35653,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
 				| T.NegativeLiteral.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly start:
 				| V.Read<RustMap, 'identifier'>
@@ -35741,8 +35691,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
 				| T.NegativeLiteral.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'start'>;
 		};
@@ -35782,8 +35732,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
 				| T.NegativeLiteral.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly start:
 				| V.Read<RustMap, 'identifier'>
@@ -35820,8 +35770,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
 				| T.NegativeLiteral.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'start', 'end'> | V.Form<'end', 'start'> | V.Form<'end' | 'start'>;
 		};
@@ -35861,8 +35811,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
 				| T.NegativeLiteral.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly start:
 				| V.Read<RustMap, 'identifier'>
@@ -35899,8 +35849,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
 				| T.NegativeLiteral.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'end', 'start'> | V.Form<'end' | 'start'>;
 		};
@@ -35940,8 +35890,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
 				| T.NegativeLiteral.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly start:
 				| V.Read<RustMap, 'identifier'>
@@ -35978,8 +35928,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
 				| T.NegativeLiteral.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'end' | 'start'>;
 		};
@@ -36038,13 +35988,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'pattern'>;
 		};
@@ -36103,13 +36053,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'pattern'>;
 		};
@@ -36123,7 +36073,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'pattern.struct.field': {
@@ -36183,13 +36133,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly type: never;
 			readonly $forms: V.Form<'name', 'pattern'> | V.Form<'name' | 'pattern'>;
@@ -36252,20 +36202,20 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.generic.turbofish'>
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'pattern.tuple': {
@@ -36326,13 +36276,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 		};
 		readonly 'pattern.wildcard': {
@@ -36558,6 +36508,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -36567,7 +36518,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -36694,6 +36644,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -36703,7 +36654,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -36931,6 +36881,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -36940,7 +36891,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -37067,6 +37017,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -37076,7 +37027,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -37304,6 +37254,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -37313,7 +37264,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -37440,6 +37390,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -37449,7 +37400,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -37677,6 +37627,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -37686,7 +37637,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -37813,6 +37763,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -37822,7 +37773,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -38050,6 +38000,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -38059,7 +38010,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -38186,6 +38136,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -38195,7 +38146,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -38423,6 +38373,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -38432,7 +38383,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -38559,6 +38509,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -38568,7 +38519,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -38694,6 +38644,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -38703,7 +38654,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -38841,6 +38791,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetCondition.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -38850,7 +38801,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -39075,6 +39025,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -39084,7 +39035,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -39211,6 +39161,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -39220,7 +39171,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -39242,7 +39192,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ScopedUseList.Parsed
 				| T.UseAsClause.Parsed;
 			readonly $forms: V.Form<'argument'>;
@@ -39289,7 +39239,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly $forms: V.Form<'name' | 'scope'>;
 		};
 		readonly 'statement.import.private': {
@@ -39305,7 +39255,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ScopedUseList.Parsed
 				| T.UseAsClause.Parsed;
 			readonly $forms: V.Form<'argument'>;
@@ -39323,7 +39273,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ScopedUseList.Parsed
 				| T.UseAsClause.Parsed;
 			readonly $forms: V.Form<'argument'>;
@@ -39341,7 +39291,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ScopedUseList.Parsed
 				| T.UseAsClause.Parsed;
 			readonly $forms: V.Form<'argument'>;
@@ -39359,7 +39309,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ScopedUseList.Parsed
 				| T.UseAsClause.Parsed;
 			readonly $forms: V.Form<'argument'>;
@@ -39377,7 +39327,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ScopedUseList.Parsed
 				| T.UseAsClause.Parsed;
 			readonly scope:
@@ -39388,7 +39338,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super'
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly $forms: V.Form<'argument' | 'scope'>;
 		};
 		readonly 'statement.loop': {
@@ -39611,6 +39561,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -39620,7 +39571,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -39747,6 +39697,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -39756,7 +39707,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -39820,13 +39770,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'expression.assignment'>
@@ -39945,6 +39895,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -39954,7 +39905,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -40179,6 +40129,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -40188,7 +40139,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -40315,6 +40265,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -40324,7 +40275,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -40455,6 +40405,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetCondition.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -40464,7 +40415,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -40690,6 +40640,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.LetDeclaration.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -40699,7 +40650,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StaticItem.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
@@ -40826,6 +40776,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -40835,7 +40786,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -40963,6 +40913,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -40972,7 +40923,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -41099,6 +41049,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -41108,7 +41059,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -41129,8 +41079,8 @@ export interface RustMap extends V.GrammarMap {
 				| T.BoundedType.Parsed
 				| T.FunctionTypeFnForm.Parsed
 				| T.FunctionTypeTraitForm.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed
+				| T.RemovedTraitBound.Parsed;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
@@ -41195,9 +41145,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly length:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -41315,6 +41265,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.MatchExpression.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.RangeExpressionBounded.Parsed
 				| T.RangeExpressionLowerBounded.Parsed
 				| T.RangeExpressionUpperBounded.Parsed
@@ -41324,7 +41275,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceExpressionRawConst.Parsed
 				| T.ReferenceExpressionRawMut.Parsed
 				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed
 				| T.TryExpression.Parsed
 				| T.TypeCastExpression.Parsed
@@ -41390,9 +41340,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly right:
 				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'clause.bounds.use'>
@@ -41449,9 +41399,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'type.bracketed': {
@@ -41510,10 +41460,10 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.QualifiedType.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.dynamic': {
@@ -41528,7 +41478,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeFnForm.Parsed
 				| T.FunctionTypeTraitForm.Parsed
 				| T.HigherRankedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly $forms: V.Form<'trait'>;
 		};
 		readonly 'type.function': {
@@ -41593,9 +41543,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.Parameter.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed
 				| T.VariadicParameter.Parsed;
 			readonly returnType:
 				| V.Read<RustMap, 'clause.bounds.removed'>
@@ -41651,14 +41601,14 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly trait:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly $forms: V.Form<'trait', 'extern'> | V.Form<never, 'trait'>;
 		};
 		readonly 'type.generic': {
@@ -41666,7 +41616,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
 			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
@@ -41675,7 +41625,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
-				| T.ScopedIdentifier.Parsed;
+				| T.QualifiedIdentifier.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
 			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
@@ -41734,9 +41684,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.primitive': {
@@ -41833,9 +41783,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly type:
 				| V.Read<RustMap, 'clause.bounds.removed'>
 				| V.Read<RustMap, 'expression.call.macro'>
@@ -41890,9 +41840,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'alias' | 'type'>;
 		};
 		readonly 'type.reference': {
@@ -41951,9 +41901,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.tuple': {
@@ -42011,9 +41961,9 @@ export interface RustMap extends V.GrammarMap {
 				| T.FunctionTypeTraitForm.Parsed
 				| T.PointerTypeConst.Parsed
 				| T.PointerTypeMut.Parsed
+				| T.QualifiedIdentifier.Parsed
 				| T.ReferenceType.Parsed
-				| T.RemovedTraitBound.Parsed
-				| T.ScopedTypeIdentifier.Parsed;
+				| T.RemovedTraitBound.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'type.unit': {
@@ -42297,10 +42247,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'identifier.label': TSKindId.Label;
 			readonly 'identifier.lifetime': TSKindId.Lifetime;
 			readonly 'identifier.metavariable': TSKindId.Metavariable;
-			readonly 'identifier.qualified':
-				| TSKindId.ScopedIdentifier
-				| TSKindId.ScopedTypeIdentifier
-				| TSKindId.ScopedTypeIdentifierInExpressionPosition;
+			readonly 'identifier.qualified': TSKindId.QualifiedIdentifier;
 			readonly 'identifier.receiver': TSKindId.Self;
 			readonly 'literal.boolean.false': TSKindId.FalseKeyword;
 			readonly 'literal.boolean.true': TSKindId.TrueKeyword;

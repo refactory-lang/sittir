@@ -3766,7 +3766,7 @@
                         "_return_type": {
                           "$type": 246,
                           "_type": {
-                            "$type": 265,
+                            "$type": 263,
                             "_name": {
                               "$type": 483,
                               "_content": {
@@ -4516,7 +4516,7 @@
                     "_return_type": {
                       "$type": 246,
                       "_type": {
-                        "$type": 265,
+                        "$type": 263,
                         "_name": {
                           "$type": 483,
                           "_content": {
@@ -5083,7 +5083,7 @@
                   "_return_type": {
                     "$type": 246,
                     "_type": {
-                      "$type": 265,
+                      "$type": 263,
                       "_name": {
                         "$type": 483,
                         "_content": {
@@ -5886,7 +5886,7 @@
                 "_return_type": {
                   "$type": 246,
                   "_type": {
-                    "$type": 265,
+                    "$type": 263,
                     "_name": {
                       "$type": 483,
                       "_content": {
@@ -6253,7 +6253,7 @@
             "_return_type": {
               "$type": 246,
               "_type": {
-                "$type": 265,
+                "$type": 263,
                 "_name": {
                   "$type": 483,
                   "_content": {
@@ -6613,7 +6613,7 @@
           "_return_type": {
             "$type": 246,
             "_type": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -7946,7 +7946,7 @@
         "_return_type": {
           "$type": 246,
           "_type": {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -8119,7 +8119,7 @@
       "_return_type": {
         "$type": 246,
         "_type": {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -8366,7 +8366,7 @@
     "input": {
       "$type": 246,
       "_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -8599,7 +8599,7 @@
     "expectedOutput": "result::Result",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -8613,19 +8613,48 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nfn main() {}\n\nfn add(x: i32, y: i32) -> i32 {\n    return x + y;\n}\n\nfn takes_slice(slice: &str) {\n    println!(\"Got: {}\", slice);\n}\n\nfn foo() -> [u32; 2] {\n    return [1, 2];\n}\n\nfn foo() -> (u32, u16) {\n    return (1, 2);\n}\n\nfn foo() {\n    return\n}\n\nfn foo(x: impl FnOnce() -> result::Result<T, E>) {}\n\nfn foo(#[attr] x: i32, #[attr] x: i64) {}\n\nfn accumulate(self) -> Machine<{State::Accumulate}> {}\n\nfn foo(bar: impl for<'a> Baz<Quux<'a>>) {}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "result::Result",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "result::Result",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = result::Result<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = result::Result; }"
+  },
+  {
+    "expectedOutput": "State::Accumulate",
+    "grammar": "rust",
+    "input": {
+      "$type": 263,
+      "_name": {
+        "$text": "Accumulate",
+        "$type": 1
+      },
+      "_qualifier": {
+        "$text": "State",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "qualified_identifier",
+    "source": "\nfn main() {}\n\nfn add(x: i32, y: i32) -> i32 {\n    return x + y;\n}\n\nfn takes_slice(slice: &str) {\n    println!(\"Got: {}\", slice);\n}\n\nfn foo() -> [u32; 2] {\n    return [1, 2];\n}\n\nfn foo() -> (u32, u16) {\n    return (1, 2);\n}\n\nfn foo() {\n    return\n}\n\nfn foo(x: impl FnOnce() -> result::Result<T, E>) {}\n\nfn foo(#[attr] x: i32, #[attr] x: i64) {}\n\nfn accumulate(self) -> Machine<{State::Accumulate}> {}\n\nfn foo(bar: impl for<'a> Baz<Quux<'a>>) {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
+    "expectedSourceOut": "State::Accumulate",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "qualified_identifier",
+    "sourceIn": "State::Accumulate",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = State::Accumulate; }"
   },
   {
     "expectedOutput": "<T, E>",
@@ -9344,35 +9373,6 @@
     "sourceIn": "self",
     "wrappedOffset": 6,
     "wrappedText": "fn _f(self) {}"
-  },
-  {
-    "expectedOutput": "State::Accumulate",
-    "grammar": "rust",
-    "input": {
-      "$type": 263,
-      "_name": {
-        "$text": "Accumulate",
-        "$type": 1
-      },
-      "_qualifier": {
-        "$text": "State",
-        "$type": 1
-      }
-    },
-    "kind": "render",
-    "pattern": "scoped_identifier",
-    "source": "\nfn main() {}\n\nfn add(x: i32, y: i32) -> i32 {\n    return x + y;\n}\n\nfn takes_slice(slice: &str) {\n    println!(\"Got: {}\", slice);\n}\n\nfn foo() -> [u32; 2] {\n    return [1, 2];\n}\n\nfn foo() -> (u32, u16) {\n    return (1, 2);\n}\n\nfn foo() {\n    return\n}\n\nfn foo(x: impl FnOnce() -> result::Result<T, E>) {}\n\nfn foo(#[attr] x: i32, #[attr] x: i64) {}\n\nfn accumulate(self) -> Machine<{State::Accumulate}> {}\n\nfn foo(bar: impl for<'a> Baz<Quux<'a>>) {}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
-    "expectedSourceOut": "State::Accumulate",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "scoped_identifier",
-    "sourceIn": "State::Accumulate",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {State::Accumulate}; }"
   },
   {
     "expectedOutput": "<'a>",
@@ -15923,7 +15923,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -15932,10 +15932,10 @@
     "expectedSourceOut": "phrases::japanese",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "phrases::japanese",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {phrases::japanese}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = phrases::japanese; }"
   },
   {
     "expectedOutput": "sayings::english::greetings",
@@ -15959,7 +15959,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -15968,10 +15968,10 @@
     "expectedSourceOut": "sayings::english::greetings",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "sayings::english::greetings",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {sayings::english::greetings}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = sayings::english::greetings; }"
   },
   {
     "expectedOutput": "sayings::english",
@@ -15988,7 +15988,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -15997,10 +15997,10 @@
     "expectedSourceOut": "sayings::english",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "sayings::english",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {sayings::english}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = sayings::english; }"
   },
   {
     "expectedOutput": "sayings::english::greetings",
@@ -16024,7 +16024,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -16033,10 +16033,10 @@
     "expectedSourceOut": "sayings::english::greetings",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "sayings::english::greetings",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {sayings::english::greetings}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = sayings::english::greetings; }"
   },
   {
     "expectedOutput": "sayings::english",
@@ -16053,7 +16053,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -16062,10 +16062,10 @@
     "expectedSourceOut": "sayings::english",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "sayings::english",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {sayings::english}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = sayings::english; }"
   },
   {
     "expectedOutput": "phrases::english",
@@ -16082,7 +16082,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -16091,10 +16091,10 @@
     "expectedSourceOut": "phrases::english",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "phrases::english",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {phrases::english}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = phrases::english; }"
   },
   {
     "expectedOutput": "sayings::japanese::farewells",
@@ -16118,7 +16118,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -16127,10 +16127,10 @@
     "expectedSourceOut": "sayings::japanese::farewells",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "sayings::japanese::farewells",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {sayings::japanese::farewells}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = sayings::japanese::farewells; }"
   },
   {
     "expectedOutput": "sayings::japanese",
@@ -16147,7 +16147,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -16156,10 +16156,10 @@
     "expectedSourceOut": "sayings::japanese",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "sayings::japanese",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {sayings::japanese}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = sayings::japanese; }"
   },
   {
     "expectedOutput": "self::greetings::hello",
@@ -16180,7 +16180,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -16189,10 +16189,10 @@
     "expectedSourceOut": "self::greetings::hello",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "self::greetings::hello",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {self::greetings::hello}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = self::greetings::hello; }"
   },
   {
     "expectedOutput": "self::greetings",
@@ -16206,7 +16206,7 @@
       "_qualifier": 480
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -16215,10 +16215,10 @@
     "expectedSourceOut": "self::greetings",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "self::greetings",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {self::greetings}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = self::greetings; }"
   },
   {
     "expectedOutput": "sayings::english",
@@ -16235,7 +16235,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings ;\nuse phrases::english::{greetings,farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{ dot::{one, four} };\nuse my::{ some::* };\nuse my::{*};\nuse ::*;\n"
   },
   {
@@ -16244,10 +16244,10 @@
     "expectedSourceOut": "sayings::english",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "sayings::english",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {sayings::english}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = sayings::english; }"
   },
   {
     "expectedOutput": "sayings::english::greetings as en_greetings",
@@ -17870,7 +17870,7 @@
               ]
             },
             "_type": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -18085,7 +18085,7 @@
           ]
         },
         "_type": {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -18342,7 +18342,7 @@
         ]
       },
       "_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -18375,7 +18375,7 @@
     "expectedOutput": "Foo::Bar",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -18389,19 +18389,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nlet Foo::Bar {\n    texts,\n    values,\n} = foo().bar().await? else {\n    return Err(index)\n};\n\nlet Some(x) = y else {\n    let None = z else {\n        foo();\n        break;\n    };\n    continue;\n};\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "Foo::Bar",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "Foo::Bar",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = Foo::Bar<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = Foo::Bar; }"
   },
   {
     "expectedOutput": "Bar",
@@ -34540,7 +34540,7 @@
           "_type": {
             "$type": 389,
             "_type": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -34614,7 +34614,7 @@
       "_type": {
         "$type": 389,
         "_type": {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -34668,7 +34668,7 @@
     "input": {
       "$type": 389,
       "_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -34697,7 +34697,7 @@
     "expectedOutput": "::c_char",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -34707,19 +34707,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nstatic N: i32 = 5;\nstatic mut __progname: *mut ::c_char;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier name: (identifier))",
     "expectedSourceOut": "::c_char",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "::c_char",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = ::c_char<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = ::c_char; }"
   },
   {
     "expectedOutput": "c_char",
@@ -39070,7 +39070,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\n#[test]\nfn test_foo() {}\n\n#[derive(Debug)]\nstruct Baz;\n\n#[derive(Debug, Eq,)]\nstruct Foo;\n\n#[cfg(target_os = \"macos\")]\nmod macos_only {}\n\n#![allow(clippy::useless_transmute)]\n\n#[clippy::cyclomatic_complexity = \"100\"]\n"
   },
   {
@@ -39079,10 +39079,10 @@
     "expectedSourceOut": "clippy::cyclomatic_complexity",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "clippy::cyclomatic_complexity",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {clippy::cyclomatic_complexity}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = clippy::cyclomatic_complexity; }"
   },
   {
     "expectedOutput": "\nmod macos_only {\n    #![cfg(target_os = \"macos\")]\n}\n\nmatch ty {\n    #![cfg_attr(all(test, exhaustive), deny(non_exhaustive_omitted_patterns))] syn::Type::Array(ty) => self.visit_type(&ty.elem),\n}\n",
@@ -41430,7 +41430,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nmod macos_only {\n  #![cfg(target_os = \"macos\")]\n}\n\nmatch ty {\n    #![cfg_attr(all(test, exhaustive), deny(non_exhaustive_omitted_patterns))]\n    syn::Type::Array(ty) => self.visit_type(&ty.elem),\n}\n"
   },
   {
@@ -41439,10 +41439,10 @@
     "expectedSourceOut": "syn::Type::Array",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "syn::Type::Array",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {syn::Type::Array}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = syn::Type::Array; }"
   },
   {
     "expectedOutput": "syn::Type",
@@ -41459,7 +41459,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nmod macos_only {\n  #![cfg(target_os = \"macos\")]\n}\n\nmatch ty {\n    #![cfg_attr(all(test, exhaustive), deny(non_exhaustive_omitted_patterns))]\n    syn::Type::Array(ty) => self.visit_type(&ty.elem),\n}\n"
   },
   {
@@ -41468,10 +41468,10 @@
     "expectedSourceOut": "syn::Type",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "syn::Type",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {syn::Type}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = syn::Type; }"
   },
   {
     "expectedOutput": "ty",
@@ -42557,7 +42557,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\n#[doc = include_str!(\"foo-doc.md\")]\nfn foo() {}\n\n#[namespace = foo::bar]\nfn baz() {}\n"
   },
   {
@@ -42566,10 +42566,10 @@
     "expectedSourceOut": "foo::bar",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "foo::bar",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {foo::bar}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = foo::bar; }"
   },
   {
     "expectedOutput": "\nfoo(#[attr(=> arbitrary tokens <=)] x, y);\n\nfoo(#[bar(some tokens are special in other contexts: $ /';() *() +.)] x);\n",
@@ -45748,7 +45748,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\n// Example from https://github.com/dtolnay/thiserror/blob/21c26903e29cb92ba1a7ff11e82ae2001646b60d/README.md\n\nuse thiserror::Error;\n\n#[derive(Error, Debug)]\npub enum Error {\n    #[error(\"first letter must be lowercase but was {:?}\", first_char(.0))]\n    WrongCase(String),\n    #[error(\"invalid index {idx}, expected at least {} and at most {}\", .limits.lo, .limits.hi)]\n    OutOfBounds { idx: usize, limits: Limits },\n}\n"
   },
   {
@@ -45757,10 +45757,10 @@
     "expectedSourceOut": "thiserror::Error",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "thiserror::Error",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {thiserror::Error}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = thiserror::Error; }"
   },
   {
     "expectedOutput": "#[derive(Error, Debug)]",
@@ -52822,7 +52822,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nimpl Person {\n  const leg_count : u32 = 2;\n\n  fn walk(self) {}\n  fn walk_mut(mut self) {}\n  fn talk(& self) {}\n  fn talk_mut(&'a mut self) {}\n}\n\nimpl Machine<{State::Init}> {}\n"
   },
   {
@@ -52831,10 +52831,10 @@
     "expectedSourceOut": "State::Init",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "State::Init",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {State::Init}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = State::Init; }"
   },
   {
     "expectedOutput": "\nimpl<'a> iter::Iterator for Self::Iter<'a> {}\n\nimpl ConvertTo<i64> for i32 {\n    fn convert(&self) -> i64 {\n        *self as i64\n    }\n}\n",
@@ -52859,7 +52859,7 @@
           "_trait_clause": {
             "$type": 375,
             "_trait": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -52876,7 +52876,7 @@
           "_type": {
             "$type": 246,
             "_type": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -53034,7 +53034,7 @@
       "_trait_clause": {
         "$type": 375,
         "_trait": {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -53051,7 +53051,7 @@
       "_type": {
         "$type": 246,
         "_type": {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -53408,7 +53408,7 @@
     "input": {
       "$type": 375,
       "_trait": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -53485,7 +53485,7 @@
     "expectedOutput": "iter::Iterator",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -53499,25 +53499,25 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nimpl<'a> iter::Iterator for Self::Iter<'a> {\n}\n\nimpl ConvertTo<i64> for i32 {\n    fn convert(&self) -> i64 { *self as i64 }\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "iter::Iterator",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "iter::Iterator",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = iter::Iterator<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = iter::Iterator; }"
   },
   {
     "expectedOutput": "Self::Iter",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -53531,19 +53531,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nimpl<'a> iter::Iterator for Self::Iter<'a> {\n}\n\nimpl ConvertTo<i64> for i32 {\n    fn convert(&self) -> i64 { *self as i64 }\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "Self::Iter",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "Self::Iter",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = Self::Iter<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = Self::Iter; }"
   },
   {
     "expectedOutput": "Iterator",
@@ -53626,7 +53626,7 @@
     "input": {
       "$type": 246,
       "_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -54592,7 +54592,7 @@
                   "_delimiter": 0,
                   "_item": [
                     {
-                      "$type": 265,
+                      "$type": 263,
                       "_name": {
                         "$type": 483,
                         "_content": {
@@ -54882,7 +54882,7 @@
               "_delimiter": 0,
               "_item": [
                 {
-                  "$type": 265,
+                  "$type": 263,
                   "_name": {
                     "$type": 483,
                     "_content": {
@@ -54976,7 +54976,7 @@
             "_delimiter": 0,
             "_item": [
               {
-                "$type": 265,
+                "$type": 263,
                 "_name": {
                   "$type": 483,
                   "_content": {
@@ -55038,7 +55038,7 @@
           "_delimiter": 0,
           "_item": [
             {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -55090,7 +55090,7 @@
         "_delimiter": 0,
         "_item": [
           {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -55139,7 +55139,7 @@
       "_delimiter": 0,
       "_item": [
         {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -55183,7 +55183,7 @@
     "expectedOutput": "::std::any::Any",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -55207,19 +55207,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\npub unsafe trait Trait {}\n\nunsafe impl Trait for dyn (::std::any::Any) + Send { }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (qualified_identifier qualifier: (qualified_identifier name: (identifier)) name: (identifier)) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (qualified_identifier qualifier: (qualified_identifier name: (identifier)) name: (identifier)) name: (identifier))",
     "expectedSourceOut": "::std::any::Any",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "::std::any::Any",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = ::std::any::Any<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = ::std::any::Any; }"
   },
   {
     "expectedOutput": "::std::any",
@@ -55239,7 +55239,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\npub unsafe trait Trait {}\n\nunsafe impl Trait for dyn (::std::any::Any) + Send { }\n"
   },
   {
@@ -55248,10 +55248,10 @@
     "expectedSourceOut": "::std::any",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "::std::any",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {::std::any}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = ::std::any; }"
   },
   {
     "expectedOutput": "::std",
@@ -55264,7 +55264,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\npub unsafe trait Trait {}\n\nunsafe impl Trait for dyn (::std::any::Any) + Send { }\n"
   },
   {
@@ -55273,10 +55273,10 @@
     "expectedSourceOut": "::std",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "::std",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {::std}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = ::std; }"
   },
   {
     "expectedOutput": "{}",
@@ -57589,7 +57589,7 @@
                   }
                 },
                 "_return_type": {
-                  "$type": 265,
+                  "$type": 263,
                   "_name": {
                     "$type": 483,
                     "_content": {
@@ -57623,7 +57623,7 @@
                 }
               },
               {
-                "$type": 265,
+                "$type": 263,
                 "_name": {
                   "$type": 483,
                   "_content": {
@@ -57714,7 +57714,7 @@
               }
             },
             "_return_type": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -57748,7 +57748,7 @@
             }
           },
           {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -58042,7 +58042,7 @@
           }
         },
         {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -58076,7 +58076,7 @@
     "expectedOutput": "fmt::Debug",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -58090,25 +58090,25 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\npub trait Item: Clone + Eq + fmt::Debug {\n    fn summarize(&self) -> Self::Summary;\n}\n\nunsafe trait Foo { }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "fmt::Debug",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "fmt::Debug",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = fmt::Debug<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = fmt::Debug; }"
   },
   {
     "expectedOutput": "Self::Summary",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -58122,19 +58122,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\npub trait Item: Clone + Eq + fmt::Debug {\n    fn summarize(&self) -> Self::Summary;\n}\n\nunsafe trait Foo { }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "Self::Summary",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "Self::Summary",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = Self::Summary<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = Self::Summary; }"
   },
   {
     "expectedOutput": "{\n    fn summarize(&self) -> Self::Summary;\n}",
@@ -58163,7 +58163,7 @@
             }
           },
           "_return_type": {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -58240,7 +58240,7 @@
         }
       },
       "_return_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -58449,7 +58449,7 @@
                   }
                 },
                 "_return_type": {
-                  "$type": 265,
+                  "$type": 263,
                   "_name": {
                     "$type": 483,
                     "_content": {
@@ -58587,7 +58587,7 @@
               }
             },
             "_return_type": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -59038,7 +59038,7 @@
             }
           },
           "_return_type": {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -59148,7 +59148,7 @@
         }
       },
       "_return_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -59501,7 +59501,7 @@
     "expectedOutput": "Self::Output",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -59515,19 +59515,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\ntrait Add<RHS=Self> {\n    type Output;\n    fn add(self, rhs: RHS) -> Self::Output;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "Self::Output",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "Self::Output",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = Self::Output<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = Self::Output; }"
   },
   {
     "expectedOutput": "\ntrait Foo<T: ?Sized> {}\n\nfn univariant(this: &impl ?Sized, that: &(impl LayoutCalculator + ?Sized)) {}\n",
@@ -62810,7 +62810,7 @@
                   "$type": 216,
                   "_bounds": [
                     {
-                      "$type": 265,
+                      "$type": 263,
                       "_name": {
                         "$type": 483,
                         "_content": {
@@ -62891,7 +62891,7 @@
               "$type": 216,
               "_bounds": [
                 {
-                  "$type": 265,
+                  "$type": 263,
                   "_name": {
                     "$type": 483,
                     "_content": {
@@ -63113,7 +63113,7 @@
             "$type": 216,
             "_bounds": [
               {
-                "$type": 265,
+                "$type": 263,
                 "_name": {
                   "$type": 483,
                   "_content": {
@@ -63172,7 +63172,7 @@
         "$type": 216,
         "_bounds": [
           {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -63245,7 +63245,7 @@
       "$type": 216,
       "_bounds": [
         {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -63279,7 +63279,7 @@
     "expectedOutput": "fmt::Display",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -63293,19 +63293,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\npub trait Graph {\n    type N: fmt::Display;\n    type E;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "fmt::Display",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "fmt::Display",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = fmt::Display<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = fmt::Display; }"
   },
   {
     "expectedOutput": "\nimpl Trait for T {\n    type Associated = T where 'static: 'static;\n}\n",
@@ -72550,7 +72550,7 @@
       "_qualifier": 126
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\npub fn a() {}\npub(super) fn b() {}\npub(self) fn c() {}\npub(crate) fn c() {}\npub(in crate::d) fn e() {}\n"
   },
   {
@@ -72559,10 +72559,10 @@
     "expectedSourceOut": "crate::d",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "crate::d",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {crate::d}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = crate::d; }"
   },
   {
     "expectedOutput": "\nfn foo(str: *const c_char) {}\n\nfn bar(bool: bool) {}\n",
@@ -85221,7 +85221,7 @@
                   "$type": 431,
                   "_attribute_item": [],
                   "_type": {
-                    "$type": 265,
+                    "$type": 263,
                     "_name": {
                       "$type": 483,
                       "_content": {
@@ -85456,7 +85456,7 @@
               "$type": 431,
               "_attribute_item": [],
               "_type": {
-                "$type": 265,
+                "$type": 263,
                 "_name": {
                   "$type": 483,
                   "_content": {
@@ -85564,7 +85564,7 @@
             "$type": 431,
             "_attribute_item": [],
             "_type": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -85608,7 +85608,7 @@
           "$type": 431,
           "_attribute_item": [],
           "_type": {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -85647,7 +85647,7 @@
       "$type": 431,
       "_attribute_item": [],
       "_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -85681,7 +85681,7 @@
     "expectedOutput": "crate::Bar",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -85692,19 +85692,19 @@
       "_qualifier": 126
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\ncrate mod foo;\ncrate struct Foo(crate crate::Bar);\ncrate fn foo() { }\ncrate const X: u32 = 0;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (crate) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (crate) name: (identifier))",
     "expectedSourceOut": "crate::Bar",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "crate::Bar",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = crate::Bar<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = crate::Bar; }"
   },
   {
     "expectedOutput": "crate fn foo() {}",
@@ -85869,7 +85869,7 @@
                       }
                     },
                     "_type": {
-                      "$type": 265,
+                      "$type": 263,
                       "_name": {
                         "$type": 483,
                         "_content": {
@@ -85897,7 +85897,7 @@
                       }
                     },
                     "_type": {
-                      "$type": 265,
+                      "$type": 263,
                       "_name": {
                         "$type": 483,
                         "_content": {
@@ -85964,7 +85964,7 @@
                   }
                 },
                 "_type": {
-                  "$type": 265,
+                  "$type": 263,
                   "_name": {
                     "$type": 483,
                     "_content": {
@@ -85992,7 +85992,7 @@
                   }
                 },
                 "_type": {
-                  "$type": 265,
+                  "$type": 263,
                   "_name": {
                     "$type": 483,
                     "_content": {
@@ -86130,7 +86130,7 @@
                 }
               },
               "_type": {
-                "$type": 265,
+                "$type": 263,
                 "_name": {
                   "$type": 483,
                   "_content": {
@@ -86158,7 +86158,7 @@
                 }
               },
               "_type": {
-                "$type": 265,
+                "$type": 263,
                 "_name": {
                   "$type": 483,
                   "_content": {
@@ -86211,7 +86211,7 @@
               }
             },
             "_type": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -86239,7 +86239,7 @@
               }
             },
             "_type": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -86287,7 +86287,7 @@
           }
         },
         "_type": {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -86333,7 +86333,7 @@
           }
         },
         "_type": {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -86376,7 +86376,7 @@
         }
       },
       "_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -86418,7 +86418,7 @@
         }
       },
       "_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -86501,7 +86501,7 @@
     "expectedOutput": "default::B",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -86515,25 +86515,25 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nstruct A {\n  a: default::B,\n  b: union::C,\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "default::B",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "default::B",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = default::B<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = default::B; }"
   },
   {
     "expectedOutput": "union::C",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -86547,19 +86547,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nstruct A {\n  a: default::B,\n  b: union::C,\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "union::C",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "union::C",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = union::C<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = union::C; }"
   },
   {
     "expectedOutput": "\nfn foo<D>(val: D) where [u8; 32]: From<D>, {}\n",
@@ -98888,7 +98888,7 @@
               }
             },
             "_name": {
-              "$type": 264,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -99435,7 +99435,7 @@
         }
       },
       "_name": {
-        "$type": 264,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -100764,7 +100764,7 @@
           }
         },
         "_name": {
-          "$type": 264,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -100934,7 +100934,7 @@
     "expectedOutput": "game::User",
     "grammar": "rust",
     "input": {
-      "$type": 264,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -100948,19 +100948,48 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier_in_expression_position",
+    "pattern": "qualified_identifier",
     "source": "\nNothingInMe {};\nPoint {x: 10.0, y: 20.0};\nlet a = SomeStruct { field1, field2: expression, field3, };\nlet u = game::User {name: \"Joe\", age: 35, score: 100_000};\nlet i = Instant { 0: Duration::from_millis(0) };\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "game::User",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier_in_expression_position",
+    "pattern": "qualified_identifier",
     "sourceIn": "game::User",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = game::User { val: 1 }; }"
+    "wrappedText": "fn _f() { let _ = game::User; }"
+  },
+  {
+    "expectedOutput": "Duration::from_millis",
+    "grammar": "rust",
+    "input": {
+      "$type": 263,
+      "_name": {
+        "$text": "from_millis",
+        "$type": 1
+      },
+      "_qualifier": {
+        "$text": "Duration",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "qualified_identifier",
+    "source": "\nNothingInMe {};\nPoint {x: 10.0, y: 20.0};\nlet a = SomeStruct { field1, field2: expression, field3, };\nlet u = game::User {name: \"Joe\", age: 35, score: 100_000};\nlet i = Instant { 0: Duration::from_millis(0) };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
+    "expectedSourceOut": "Duration::from_millis",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "qualified_identifier",
+    "sourceIn": "Duration::from_millis",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = Duration::from_millis; }"
   },
   {
     "expectedOutput": "\"Joe\"",
@@ -101129,35 +101158,6 @@
     "sourceIn": "Duration::from_millis(0)",
     "wrappedOffset": 18,
     "wrappedText": "fn _f() { let _ = Duration::from_millis(0); }"
-  },
-  {
-    "expectedOutput": "Duration::from_millis",
-    "grammar": "rust",
-    "input": {
-      "$type": 263,
-      "_name": {
-        "$text": "from_millis",
-        "$type": 1
-      },
-      "_qualifier": {
-        "$text": "Duration",
-        "$type": 1
-      }
-    },
-    "kind": "render",
-    "pattern": "scoped_identifier",
-    "source": "\nNothingInMe {};\nPoint {x: 10.0, y: 20.0};\nlet a = SomeStruct { field1, field2: expression, field3, };\nlet u = game::User {name: \"Joe\", age: 35, score: 100_000};\nlet i = Instant { 0: Duration::from_millis(0) };\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
-    "expectedSourceOut": "Duration::from_millis",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "scoped_identifier",
-    "sourceIn": "Duration::from_millis",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {Duration::from_millis}; }"
   },
   {
     "expectedOutput": "(0)",
@@ -117665,7 +117665,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\na::b();\nC::<D>::e();\n::f();\n::g::h();\n"
   },
   {
@@ -117674,10 +117674,10 @@
     "expectedSourceOut": "a::b",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "a::b",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {a::b}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a::b; }"
   },
   {
     "expectedOutput": "C::<D>::e",
@@ -117719,7 +117719,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\na::b();\nC::<D>::e();\n::f();\n::g::h();\n"
   },
   {
@@ -117728,10 +117728,10 @@
     "expectedSourceOut": "C::<D>::e",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "C::<D>::e",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {C::<D>::e}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = C::<D>::e; }"
   },
   {
     "expectedOutput": "::f",
@@ -117744,7 +117744,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\na::b();\nC::<D>::e();\n::f();\n::g::h();\n"
   },
   {
@@ -117753,10 +117753,10 @@
     "expectedSourceOut": "::f",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "::f",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {::f}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = ::f; }"
   },
   {
     "expectedOutput": "::g::h",
@@ -117776,7 +117776,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\na::b();\nC::<D>::e();\n::f();\n::g::h();\n"
   },
   {
@@ -117785,10 +117785,10 @@
     "expectedSourceOut": "::g::h",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "::g::h",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {::g::h}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = ::g::h; }"
   },
   {
     "expectedOutput": "::g",
@@ -117801,7 +117801,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\na::b();\nC::<D>::e();\n::f();\n::g::h();\n"
   },
   {
@@ -117810,10 +117810,10 @@
     "expectedSourceOut": "::g",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "::g",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {::g}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = ::g; }"
   },
   {
     "expectedOutput": "()",
@@ -118407,7 +118407,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\n<Dog as Animal>::eat(d);\n"
   },
   {
@@ -118416,10 +118416,10 @@
     "expectedSourceOut": "<Dog as Animal>::eat",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "<Dog as Animal>::eat",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {<Dog as Animal>::eat}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = <Dog as Animal>::eat; }"
   },
   {
     "expectedOutput": "<Dog as Animal>",
@@ -118863,7 +118863,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\n<Token![]>::foo();\n"
   },
   {
@@ -118872,10 +118872,10 @@
     "expectedSourceOut": "<Token![]>::foo",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "<Token![]>::foo",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {<Token![]>::foo}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = <Token![]>::foo; }"
   },
   {
     "expectedOutput": "<Token![]>",
@@ -119162,7 +119162,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nsuper::super::foo();\n"
   },
   {
@@ -119171,10 +119171,10 @@
     "expectedSourceOut": "super::super::foo",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "super::super::foo",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {super::super::foo}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = super::super::foo; }"
   },
   {
     "expectedOutput": "super::super",
@@ -119185,7 +119185,7 @@
       "_qualifier": 125
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nsuper::super::foo();\n"
   },
   {
@@ -119194,10 +119194,10 @@
     "expectedSourceOut": "super::super",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "super::super",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {super::super}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = super::super; }"
   },
   {
     "expectedOutput": "()",
@@ -119731,7 +119731,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nstd::sizeof::<u32>();\nfoo::<8>();\n"
   },
   {
@@ -119740,10 +119740,10 @@
     "expectedSourceOut": "std::sizeof",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "std::sizeof",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {std::sizeof}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = std::sizeof; }"
   },
   {
     "expectedOutput": "<u32>",
@@ -133478,7 +133478,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\na!();\nb![];\nc!{};\nd::e!();\nf::g::h!{};\n"
   },
   {
@@ -133487,10 +133487,10 @@
     "expectedSourceOut": "d::e",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "d::e",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {d::e}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = d::e; }"
   },
   {
     "expectedOutput": "f::g::h",
@@ -133514,7 +133514,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\na!();\nb![];\nc!{};\nd::e!();\nf::g::h!{};\n"
   },
   {
@@ -133523,10 +133523,10 @@
     "expectedSourceOut": "f::g::h",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "f::g::h",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {f::g::h}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = f::g::h; }"
   },
   {
     "expectedOutput": "f::g",
@@ -133543,7 +133543,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\na!();\nb![];\nc!{};\nd::e!();\nf::g::h!{};\n"
   },
   {
@@ -133552,10 +133552,10 @@
     "expectedSourceOut": "f::g",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "f::g",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {f::g}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = f::g; }"
   },
   {
     "expectedOutput": "\na!(* a *);\na!(&a &);\na!(- a -);\na!(b + c + +);\na!('a'..='z');\na!('\\u{0}'..='\\u{2}');\na!('lifetime)\ndefault!(a);\nunion!(a);\na!($);\na!($());\na!($ a $);\na!($ {$([a])});\na!($ a $ a: ident $($ a); *);\n",
@@ -142729,7 +142729,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nmatch x {\n  Some(x) => \"some\",\n  std::None() => \"none\"\n}\n"
   },
   {
@@ -142738,10 +142738,10 @@
     "expectedSourceOut": "std::None",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "std::None",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {std::None}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = std::None; }"
   },
   {
     "expectedOutput": "\nmatch x {\n  A(ref x) => x.0,\n  ref mut y => y,\n  &mut z => z,\n}\n",
@@ -146853,7 +146853,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nmatch x {\n  Person{name, age} if age < 5 => (\"toddler\", name),\n  Person{name: adult_name, age: _} => (\"adult\", adult_name),\n}\n\nmatch y {\n  Bar::T1(_, Some::<isize>(x)) => println!(\"{x}\"),\n}\n"
   },
   {
@@ -146862,10 +146862,10 @@
     "expectedSourceOut": "Bar::T1",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "Bar::T1",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {Bar::T1}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = Bar::T1; }"
   },
   {
     "expectedOutput": "_, Some::<isize>(x)",
@@ -147298,7 +147298,7 @@
                           ]
                         },
                         "_type": {
-                          "$type": 265,
+                          "$type": 263,
                           "_name": {
                             "$type": 483,
                             "_content": {
@@ -147438,7 +147438,7 @@
                       ]
                     },
                     "_type": {
-                      "$type": 265,
+                      "$type": 263,
                       "_name": {
                         "$type": 483,
                         "_content": {
@@ -147574,7 +147574,7 @@
                     ]
                   },
                   "_type": {
-                    "$type": 265,
+                    "$type": 263,
                     "_name": {
                       "$type": 483,
                       "_content": {
@@ -147707,7 +147707,7 @@
                   ]
                 },
                 "_type": {
-                  "$type": 265,
+                  "$type": 263,
                   "_name": {
                     "$type": 483,
                     "_content": {
@@ -147833,7 +147833,7 @@
                 ]
               },
               "_type": {
-                "$type": 265,
+                "$type": 263,
                 "_name": {
                   "$type": 483,
                   "_content": {
@@ -148054,7 +148054,7 @@
           ]
         },
         "_type": {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -148240,7 +148240,7 @@
             ]
           },
           "_type": {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -148301,7 +148301,7 @@
         ]
       },
       "_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -148334,7 +148334,7 @@
     "expectedOutput": "D::E",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -148348,19 +148348,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\nmatch x {\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "D::E",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "D::E",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = D::E<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = D::E; }"
   },
   {
     "expectedOutput": "E",
@@ -165669,7 +165669,7 @@
             }
           },
           "_value": {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -165693,7 +165693,7 @@
             }
           },
           "_value": {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -165726,7 +165726,7 @@
           "_value": {
             "$type": 246,
             "_type": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -165770,7 +165770,7 @@
             }
           },
           "_value": {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -165839,7 +165839,7 @@
         }
       },
       "_value": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -165881,7 +165881,7 @@
         }
       },
       "_value": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -165932,7 +165932,7 @@
       "_value": {
         "$type": 246,
         "_type": {
-          "$type": 265,
+          "$type": 263,
           "_name": {
             "$type": 483,
             "_content": {
@@ -165994,7 +165994,7 @@
         }
       },
       "_value": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -166327,7 +166327,7 @@
     "expectedOutput": "B::C",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -166341,25 +166341,25 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\ntype A = B::C;\ntype D = E::F::G;\ntype H = I::J<K>;\ntype L = M<N>::O;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
     "expectedSourceOut": "B::C",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "B::C",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = B::C<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = B::C; }"
   },
   {
     "expectedOutput": "E::F::G",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -166380,108 +166380,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\ntype A = B::C;\ntype D = E::F::G;\ntype H = I::J<K>;\ntype L = M<N>::O;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))",
     "expectedSourceOut": "E::F::G",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "E::F::G",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = E::F::G<K>;"
-  },
-  {
-    "expectedOutput": "I::J",
-    "grammar": "rust",
-    "input": {
-      "$type": 265,
-      "_name": {
-        "$type": 483,
-        "_content": {
-          "$text": "J",
-          "$type": 1
-        }
-      },
-      "_qualifier": {
-        "$text": "I",
-        "$type": 1
-      }
-    },
-    "kind": "render",
-    "pattern": "scoped_type_identifier",
-    "source": "\ntype A = B::C;\ntype D = E::F::G;\ntype H = I::J<K>;\ntype L = M<N>::O;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (type_identifier))",
-    "expectedSourceOut": "I::J",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
-    "sourceIn": "I::J",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = I::J<K>;"
-  },
-  {
-    "expectedOutput": "M<N>::O",
-    "grammar": "rust",
-    "input": {
-      "$type": 265,
-      "_name": {
-        "$type": 483,
-        "_content": {
-          "$text": "O",
-          "$type": 1
-        }
-      },
-      "_qualifier": {
-        "$type": 246,
-        "_type": {
-          "$type": 483,
-          "_content": {
-            "$text": "M",
-            "$type": 1
-          }
-        },
-        "_type_arguments": {
-          "$type": 250,
-          "_elements": {
-            "$type": 353,
-            "_delimiter": 0,
-            "_item": [
-              {
-                "$type": 432,
-                "_content": {
-                  "$type": 483,
-                  "_content": {
-                    "$text": "N",
-                    "$type": 1
-                  }
-                }
-              }
-            ]
-          }
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "scoped_type_identifier",
-    "source": "\ntype A = B::C;\ntype D = E::F::G;\ntype H = I::J<K>;\ntype L = M<N>::O;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (generic_type type: (type_identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (type_identifier))))) name: (type_identifier))",
-    "expectedSourceOut": "M<N>::O",
-    "grammar": "rust",
-    "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
-    "sourceIn": "M<N>::O",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = M<N>::O<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = E::F::G; }"
   },
   {
     "expectedOutput": "E::F",
@@ -166498,7 +166409,7 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "source": "\ntype A = B::C;\ntype D = E::F::G;\ntype H = I::J<K>;\ntype L = M<N>::O;\n"
   },
   {
@@ -166507,10 +166418,42 @@
     "expectedSourceOut": "E::F",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "E::F",
-    "wrappedOffset": 19,
-    "wrappedText": "fn _f() { let _ = {E::F}; }"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = E::F; }"
+  },
+  {
+    "expectedOutput": "I::J",
+    "grammar": "rust",
+    "input": {
+      "$type": 263,
+      "_name": {
+        "$type": 483,
+        "_content": {
+          "$text": "J",
+          "$type": 1
+        }
+      },
+      "_qualifier": {
+        "$text": "I",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "qualified_identifier",
+    "source": "\ntype A = B::C;\ntype D = E::F::G;\ntype H = I::J<K>;\ntype L = M<N>::O;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
+    "expectedSourceOut": "I::J",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "qualified_identifier",
+    "sourceIn": "I::J",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = I::J; }"
   },
   {
     "expectedOutput": "I::J<K>",
@@ -166518,7 +166461,7 @@
     "input": {
       "$type": 246,
       "_type": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -173724,7 +173667,7 @@
                         {
                           "$type": 432,
                           "_content": {
-                            "$type": 265,
+                            "$type": 263,
                             "_name": {
                               "$type": 483,
                               "_content": {
@@ -173872,7 +173815,7 @@
                     {
                       "$type": 432,
                       "_content": {
-                        "$type": 265,
+                        "$type": 263,
                         "_name": {
                           "$type": 483,
                           "_content": {
@@ -174013,7 +173956,7 @@
                   {
                     "$type": 432,
                     "_content": {
-                      "$type": 265,
+                      "$type": 263,
                       "_name": {
                         "$type": 483,
                         "_content": {
@@ -174148,7 +174091,7 @@
                 {
                   "$type": 432,
                   "_content": {
-                    "$type": 265,
+                    "$type": 263,
                     "_name": {
                       "$type": 483,
                       "_content": {
@@ -174267,7 +174210,7 @@
             {
               "$type": 432,
               "_content": {
-                "$type": 265,
+                "$type": 263,
                 "_name": {
                   "$type": 483,
                   "_content": {
@@ -174515,7 +174458,7 @@
           {
             "$type": 432,
             "_content": {
-              "$type": 265,
+              "$type": 263,
               "_name": {
                 "$type": 483,
                 "_content": {
@@ -174607,7 +174550,7 @@
         {
           "$type": 432,
           "_content": {
-            "$type": 265,
+            "$type": 263,
             "_name": {
               "$type": 483,
               "_content": {
@@ -174688,7 +174631,7 @@
     "input": {
       "$type": 432,
       "_content": {
-        "$type": 265,
+        "$type": 263,
         "_name": {
           "$type": 483,
           "_content": {
@@ -174756,7 +174699,7 @@
               {
                 "$type": 432,
                 "_content": {
-                  "$type": 265,
+                  "$type": 263,
                   "_name": {
                     "$type": 483,
                     "_content": {
@@ -174810,7 +174753,7 @@
     "expectedOutput": "<F as E>::G",
     "grammar": "rust",
     "input": {
-      "$type": 265,
+      "$type": 263,
       "_name": {
         "$type": 483,
         "_content": {
@@ -174840,19 +174783,19 @@
       }
     },
     "kind": "render",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "source": "\na as B<C>;\nd as *mut E<<F as E>::G>;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(qualified_identifier qualifier: (bracketed_type type: (qualified_type type: (type_identifier) alias: (type_identifier))) name: (type_identifier))",
+    "expectedReparseTree": "(qualified_identifier qualifier: (bracketed_type type: (qualified_type type: (type_identifier) alias: (type_identifier))) name: (identifier))",
     "expectedSourceOut": "<F as E>::G",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "scoped_type_identifier",
+    "pattern": "qualified_identifier",
     "sourceIn": "<F as E>::G",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = <F as E>::G<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = <F as E>::G; }"
   },
   {
     "expectedOutput": "<F as E>",

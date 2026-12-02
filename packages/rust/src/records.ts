@@ -320,24 +320,6 @@ export const records = {
 		function: { word: 2, width: 3, forms: 1, built: 2 },
 		arguments: { word: 5, width: 3, forms: 1, built: 3 }
 	},
-	ScopedIdentifierNode: {
-		words: 10,
-		builtWords: 4,
-		qualifier: { word: 2, width: 4, forms: 3, built: 2 },
-		name: { word: 6, width: 4, forms: 3, built: 3 }
-	},
-	ScopedTypeIdentifierInExpressionPositionNode: {
-		words: 9,
-		builtWords: 4,
-		qualifier: { word: 2, width: 4, forms: 3, built: 2 },
-		name: { word: 6, width: 3, forms: 1, built: 3 }
-	},
-	ScopedTypeIdentifierNode: {
-		words: 9,
-		builtWords: 4,
-		qualifier: { word: 2, width: 4, forms: 3, built: 2 },
-		name: { word: 6, width: 3, forms: 1, built: 3 }
-	},
 	UnaryExpressionNode: {
 		words: 7,
 		builtWords: 4,
@@ -1036,6 +1018,12 @@ export const records = {
 	},
 	ParametersElementsReceiverGroupNode: { words: 5, builtWords: 3, elements: { word: 2, width: 3, forms: 1, built: 2 } },
 	ErrorSentinelNode: { words: 2, builtWords: 2 },
+	QualifiedIdentifierNode: {
+		words: 10,
+		builtWords: 4,
+		qualifier: { word: 2, width: 4, forms: 3, built: 2 },
+		name: { word: 6, width: 4, forms: 3, built: 3 }
+	},
 	TypeIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
 	FieldIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
 	ClosureParameterNode: { words: 6, builtWords: 3, content: { word: 2, width: 4, forms: 3, built: 2 } },

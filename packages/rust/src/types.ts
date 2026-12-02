@@ -580,7 +580,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[260, 'delim_token_tree'],
 	[261, '_delim_tokens'],
 	[262, '_non_delim_token'],
-	[263, 'scoped_identifier'],
+	[263, 'qualified_identifier'],
 	[264, 'scoped_type_identifier_in_expression_position'],
 	[265, 'scoped_type_identifier'],
 	[266, 'range_expression'],
@@ -1821,8 +1821,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.DelimTokens;
 		case '_non_delim_token':
 			return TSKindId.NonDelimToken;
-		case 'scoped_identifier':
-			return TSKindId.ScopedIdentifier;
+		case 'qualified_identifier':
+			return TSKindId.QualifiedIdentifier;
 		case 'scoped_type_identifier_in_expression_position':
 			return TSKindId.ScopedTypeIdentifierInExpressionPosition;
 		case 'scoped_type_identifier':
@@ -2515,8 +2515,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.MacroRulesBang;
 		case '"':
 			return TSKindId.StringClose;
-		case 'qualified_identifier':
-			return TSKindId.ScopedIdentifier;
 		case 'let_chain':
 			return TSKindId.LetChain;
 		default:
@@ -2645,7 +2643,7 @@ export enum UseClauseKind {
 	Super = 'super',
 	Crate = 'crate',
 	Identifier = 'identifier',
-	ScopedIdentifier = 'scoped_identifier',
+	QualifiedIdentifier = 'qualified_identifier',
 	UseAsClause = 'use_as_clause',
 	UseList = 'use_list',
 	ScopedUseList = 'scoped_use_list',
@@ -2658,7 +2656,7 @@ export enum TypeKind {
 	Metavariable = 'metavariable',
 	PointerType = 'pointer_type',
 	GenericType = 'generic_type',
-	ScopedTypeIdentifier = 'scoped_type_identifier',
+	QualifiedIdentifier = 'qualified_identifier',
 	TupleType = 'tuple_type',
 	UnitType = 'unit_type',
 	ArrayType = 'array_type',
@@ -2696,7 +2694,7 @@ export enum ExpressionExceptRangeKind {
 	Literal = '_literal',
 	Identifier = 'identifier',
 	Self = 'self',
-	ScopedIdentifier = 'scoped_identifier',
+	QualifiedIdentifier = 'qualified_identifier',
 	GenericFunction = 'generic_function',
 	AwaitExpression = 'await_expression',
 	FieldExpression = 'field_expression',
@@ -2738,7 +2736,7 @@ export enum ExpressionKind {
 	Literal = '_literal',
 	Identifier = 'identifier',
 	Self = 'self',
-	ScopedIdentifier = 'scoped_identifier',
+	QualifiedIdentifier = 'qualified_identifier',
 	GenericFunction = 'generic_function',
 	AwaitExpression = 'await_expression',
 	FieldExpression = 'field_expression',
@@ -2822,7 +2820,7 @@ export enum ClosureExpressionKind {
 export enum PatternKind {
 	LiteralPattern = '_literal_pattern',
 	Identifier = 'identifier',
-	ScopedIdentifier = 'scoped_identifier',
+	QualifiedIdentifier = 'qualified_identifier',
 	GenericPattern = 'generic_pattern',
 	TuplePattern = 'tuple_pattern',
 	TupleStructPattern = 'tuple_struct_pattern',
@@ -3725,7 +3723,13 @@ export interface InnerAttributeItem {
 
 export interface Attribute {
 	readonly $type: TSKindId.Attribute;
-	readonly _path: TSKindId.SelfModule | Metavariable | TSKindId.Super | TSKindId.Crate | Identifier | ScopedIdentifier;
+	readonly _path:
+		| TSKindId.SelfModule
+		| Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| Identifier
+		| QualifiedIdentifier;
 	readonly _input?: AttributeInput;
 	readonly __slotNames__?: {
 		readonly _path: 'path';
@@ -3736,7 +3740,7 @@ export interface Attribute {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| ScopedIdentifier;
+			| QualifiedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly path: SlotHint<NonNullable<T.Attribute.Config>['path']>;
@@ -3748,7 +3752,7 @@ export interface Attribute {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 	readonly input: () => AttributeInput | undefined;
 }
 
@@ -4664,7 +4668,7 @@ export interface WherePredicate {
 	readonly _left:
 		| Lifetime
 		| TypeIdentifier
-		| ScopedTypeIdentifier
+		| QualifiedIdentifier
 		| GenericType
 		| ReferenceType
 		| PointerType
@@ -4733,7 +4737,7 @@ export interface WherePredicate {
 			  >
 			| Lifetime
 			| TypeIdentifier
-			| ScopedTypeIdentifier
+			| QualifiedIdentifier
 			| GenericType
 			| ReferenceType
 			| PointerType
@@ -4755,7 +4759,7 @@ export interface WherePredicate {
 	readonly left: () =>
 		| Lifetime
 		| TypeIdentifier
-		| ScopedTypeIdentifier
+		| QualifiedIdentifier
 		| GenericType
 		| ReferenceType
 		| PointerType
@@ -5367,7 +5371,7 @@ export interface UseDeclaration {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifier
 		| UseAsClause
 		| UseList
 		| ScopedUseList
@@ -5382,7 +5386,7 @@ export interface UseDeclaration {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| ScopedIdentifier
+			| QualifiedIdentifier
 			| UseAsClause
 			| UseList
 			| ScopedUseList
@@ -5405,7 +5409,7 @@ export interface UseDeclaration {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifier
 		| UseAsClause
 		| UseList
 		| ScopedUseList
@@ -5414,7 +5418,13 @@ export interface UseDeclaration {
 
 export interface ScopedUseList {
 	readonly $type: TSKindId.ScopedUseList;
-	readonly _path?: TSKindId.SelfModule | Metavariable | TSKindId.Super | TSKindId.Crate | Identifier | ScopedIdentifier;
+	readonly _path?:
+		| TSKindId.SelfModule
+		| Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| Identifier
+		| QualifiedIdentifier;
 	readonly _list: UseList;
 	readonly __slotNames__?: {
 		readonly _path: 'path';
@@ -5425,14 +5435,14 @@ export interface ScopedUseList {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| ScopedIdentifier;
+			| QualifiedIdentifier;
 		readonly list: readonly (
 			| TSKindId.SelfModule
 			| Metavariable
 			| TSKindId.Super
 			| TSKindId.Crate
 			| Identifier
-			| ScopedIdentifier
+			| QualifiedIdentifier
 			| UseAsClause
 			| UseList
 			| ScopedUseList
@@ -5450,7 +5460,7 @@ export interface ScopedUseList {
 					| 'super'
 					| 'crate'
 					| Identifier
-					| ScopedIdentifier
+					| QualifiedIdentifier
 					| UseAsClause
 					| UseList
 					| ScopedUseList
@@ -5468,7 +5478,7 @@ export interface ScopedUseList {
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -5483,7 +5493,7 @@ export interface ScopedUseList {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifier
 		| undefined;
 	readonly list: () => readonly (
 		| TSKindId.SelfModule
@@ -5491,7 +5501,7 @@ export interface ScopedUseList {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifier
 		| UseAsClause
 		| UseList
 		| ScopedUseList
@@ -5513,7 +5523,7 @@ export interface UseList {
 					| TSKindId.Super
 					| TSKindId.Crate
 					| Identifier
-					| ScopedIdentifier
+					| QualifiedIdentifier
 					| UseAsClause
 					| UseList
 					| ScopedUseList
@@ -5532,7 +5542,7 @@ export interface UseList {
 					| 'super'
 					| 'crate'
 					| Identifier
-					| ScopedIdentifier
+					| QualifiedIdentifier
 					| UseAsClause
 					| UseList
 					| ScopedUseList
@@ -5548,7 +5558,7 @@ export interface UseList {
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -5562,7 +5572,7 @@ export interface UseList {
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -5578,7 +5588,7 @@ export interface UseList {
 				| TSKindId.Super
 				| TSKindId.Crate
 				| Identifier
-				| ScopedIdentifier
+				| QualifiedIdentifier
 				| UseAsClause
 				| UseList
 				| ScopedUseList
@@ -5589,7 +5599,13 @@ export interface UseList {
 
 export interface UseAsClause {
 	readonly $type: TSKindId.UseAsClause;
-	readonly _name: TSKindId.SelfModule | Metavariable | TSKindId.Super | TSKindId.Crate | Identifier | ScopedIdentifier;
+	readonly _name:
+		| TSKindId.SelfModule
+		| Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| Identifier
+		| QualifiedIdentifier;
 	readonly _rename: Identifier;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
@@ -5600,7 +5616,7 @@ export interface UseAsClause {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| ScopedIdentifier;
+			| QualifiedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.UseAsClause.Config>['name']>;
@@ -5612,7 +5628,7 @@ export interface UseAsClause {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 	readonly rename: () => Identifier;
 }
 
@@ -5628,7 +5644,7 @@ export interface UseWildcard {
 			| 'self'
 			| 'super'
 			| 'crate'
-			| readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
+			| readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | QualifiedIdentifier)[];
 	};
 	readonly __slotHints__?: {
 		readonly useWildcardGroup: SlotHint<T.UseWildcardGroup, true>;
@@ -6087,7 +6103,7 @@ export interface TupleType {
 
 export interface GenericFunction {
 	readonly $type: TSKindId.GenericFunction;
-	readonly _function: Identifier | ScopedIdentifier | FieldExpression;
+	readonly _function: Identifier | QualifiedIdentifier | FieldExpression;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
 		readonly _function: 'function';
@@ -6103,7 +6119,7 @@ export interface GenericFunction {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<T.Identifier | T.ScopedIdentifier | T.FieldExpression>;
+		readonly function: SlotHint<T.Identifier | T.QualifiedIdentifier | T.FieldExpression>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericFunction.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<
@@ -6113,13 +6129,13 @@ export interface GenericFunction {
 			>;
 		};
 	};
-	readonly function: () => Identifier | ScopedIdentifier | FieldExpression;
+	readonly function: () => Identifier | QualifiedIdentifier | FieldExpression;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
 export interface GenericType {
 	readonly $type: TSKindId.GenericType;
-	readonly _type: TypeIdentifier | Identifier | ScopedTypeIdentifier;
+	readonly _type: TypeIdentifier | Identifier | QualifiedIdentifier;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
@@ -6135,7 +6151,7 @@ export interface GenericType {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.TypeIdentifier | T.Identifier | T.ScopedTypeIdentifier | T.TypeIdentifier.Types>;
+		readonly type: SlotHint<T.TypeIdentifier | T.Identifier | T.QualifiedIdentifier | T.TypeIdentifier.Types>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericType.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<
@@ -6145,13 +6161,13 @@ export interface GenericType {
 			>;
 		};
 	};
-	readonly type: () => TypeIdentifier | Identifier | ScopedTypeIdentifier;
+	readonly type: () => TypeIdentifier | Identifier | QualifiedIdentifier;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
 export interface GenericTypeWithTurbofish {
 	readonly $type: TSKindId.GenericTypeWithTurbofish;
-	readonly _type: TypeIdentifier | ScopedIdentifier;
+	readonly _type: TypeIdentifier | QualifiedIdentifier;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
@@ -6167,7 +6183,7 @@ export interface GenericTypeWithTurbofish {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.TypeIdentifier | T.ScopedIdentifier | T.TypeIdentifier.Types>;
+		readonly type: SlotHint<T.TypeIdentifier | T.QualifiedIdentifier | T.TypeIdentifier.Types>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericTypeWithTurbofish.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<
@@ -6177,7 +6193,7 @@ export interface GenericTypeWithTurbofish {
 			>;
 		};
 	};
-	readonly type: () => TypeIdentifier | ScopedIdentifier;
+	readonly type: () => TypeIdentifier | QualifiedIdentifier;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
@@ -6494,7 +6510,7 @@ export interface AbstractType {
 	readonly _type_parameters?: TypeParameters;
 	readonly _trait:
 		| TypeIdentifier
-		| ScopedTypeIdentifier
+		| QualifiedIdentifier
 		| RemovedTraitBound
 		| GenericType
 		| FunctionType
@@ -6517,7 +6533,7 @@ export interface AbstractType {
 		readonly typeParameters: SlotHint<NonNullable<T.AbstractType.Config>['typeParameters'], true>;
 		readonly trait: SlotHint<
 			| T.TypeIdentifier
-			| T.ScopedTypeIdentifier
+			| T.QualifiedIdentifier
 			| T.RemovedTraitBound
 			| T.GenericType
 			| T.FunctionType
@@ -6536,7 +6552,7 @@ export interface AbstractType {
 	readonly typeParameters: () => readonly AttributedTypeParameter[] | undefined;
 	readonly trait: () =>
 		| TypeIdentifier
-		| ScopedTypeIdentifier
+		| QualifiedIdentifier
 		| RemovedTraitBound
 		| GenericType
 		| FunctionType
@@ -6549,7 +6565,7 @@ export interface DynamicType {
 	readonly _trait:
 		| HigherRankedTraitBound
 		| TypeIdentifier
-		| ScopedTypeIdentifier
+		| QualifiedIdentifier
 		| GenericType
 		| FunctionType
 		| TupleType;
@@ -6561,7 +6577,7 @@ export interface DynamicType {
 			| (
 					| T.HigherRankedTraitBound
 					| T.TypeIdentifier
-					| T.ScopedTypeIdentifier
+					| T.QualifiedIdentifier
 					| T.GenericType
 					| T.FunctionType
 					| T.TupleType
@@ -6572,7 +6588,7 @@ export interface DynamicType {
 	readonly trait: () =>
 		| HigherRankedTraitBound
 		| TypeIdentifier
-		| ScopedTypeIdentifier
+		| QualifiedIdentifier
 		| GenericType
 		| FunctionType
 		| TupleType;
@@ -6580,151 +6596,18 @@ export interface DynamicType {
 
 export interface MacroInvocation {
 	readonly $type: TSKindId.MacroInvocation;
-	readonly _function: ScopedIdentifier | Identifier;
+	readonly _function: QualifiedIdentifier | Identifier;
 	readonly _arguments: DelimTokenTree;
 	readonly __slotNames__?: {
 		readonly _function: 'function';
 		readonly _arguments: 'arguments';
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<T.ScopedIdentifier | T.Identifier>;
+		readonly function: SlotHint<T.QualifiedIdentifier | T.Identifier>;
 		readonly arguments: SlotHint<T.DelimTokenTree>;
 	};
-	readonly function: () => ScopedIdentifier | Identifier;
+	readonly function: () => QualifiedIdentifier | Identifier;
 	readonly arguments: () => DelimTokenTree;
-}
-
-export interface ScopedIdentifier {
-	readonly $type: TSKindId.ScopedIdentifier;
-	readonly _qualifier?:
-		| TSKindId.SelfModule
-		| Metavariable
-		| TSKindId.Super
-		| TSKindId.Crate
-		| Identifier
-		| ScopedIdentifier
-		| BracketedType
-		| GenericTypeWithTurbofish;
-	readonly _name: Identifier | TSKindId.Super;
-	readonly __slotNames__?: {
-		readonly _qualifier: 'qualifier';
-		readonly _name: 'name';
-	};
-	readonly __inputHints__?: {
-		readonly qualifier?:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
-			| Metavariable
-			| Identifier
-			| ScopedIdentifier
-			| BracketedType
-			| GenericTypeWithTurbofish;
-		readonly name: KindEnum<'super', TSKindId.Super> | Identifier;
-	};
-	readonly __slotHints__?: {
-		readonly qualifier: SlotHint<NonNullable<T.ScopedIdentifier.Config>['qualifier'], true>;
-		readonly name: SlotHint<NonNullable<T.ScopedIdentifier.Config>['name']>;
-	};
-	readonly qualifier: () =>
-		| TSKindId.SelfModule
-		| Metavariable
-		| TSKindId.Super
-		| TSKindId.Crate
-		| Identifier
-		| ScopedIdentifier
-		| BracketedType
-		| GenericTypeWithTurbofish
-		| undefined;
-	readonly name: () => Identifier | TSKindId.Super;
-}
-
-export interface ScopedTypeIdentifierInExpressionPosition {
-	readonly $type: TSKindId.ScopedTypeIdentifierInExpressionPosition;
-	readonly _qualifier?:
-		| TSKindId.SelfModule
-		| Metavariable
-		| TSKindId.Super
-		| TSKindId.Crate
-		| Identifier
-		| ScopedIdentifier
-		| GenericTypeWithTurbofish;
-	readonly _name: TypeIdentifier;
-	readonly __slotNames__?: {
-		readonly _qualifier: 'qualifier';
-		readonly _name: 'name';
-	};
-	readonly __inputHints__?: {
-		readonly qualifier?:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
-			| Metavariable
-			| Identifier
-			| ScopedIdentifier
-			| GenericTypeWithTurbofish;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly Identifier[];
-	};
-	readonly __slotHints__?: {
-		readonly qualifier: SlotHint<NonNullable<T.ScopedTypeIdentifierInExpressionPosition.Config>['qualifier'], true>;
-		readonly name: SlotHint<T.TypeIdentifier | T.TypeIdentifier.Types>;
-	};
-	readonly qualifier: () =>
-		| TSKindId.SelfModule
-		| Metavariable
-		| TSKindId.Super
-		| TSKindId.Crate
-		| Identifier
-		| ScopedIdentifier
-		| GenericTypeWithTurbofish
-		| undefined;
-	readonly name: () => TypeIdentifier;
-}
-
-export interface ScopedTypeIdentifier {
-	readonly $type: TSKindId.ScopedTypeIdentifier;
-	readonly _qualifier?:
-		| TSKindId.SelfModule
-		| Metavariable
-		| TSKindId.Super
-		| TSKindId.Crate
-		| Identifier
-		| ScopedIdentifier
-		| GenericTypeWithTurbofish
-		| BracketedType
-		| GenericType;
-	readonly _name: TypeIdentifier;
-	readonly __slotNames__?: {
-		readonly _qualifier: 'qualifier';
-		readonly _name: 'name';
-	};
-	readonly __inputHints__?: {
-		readonly qualifier?:
-			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
-			| Metavariable
-			| Identifier
-			| ScopedIdentifier
-			| GenericTypeWithTurbofish
-			| BracketedType
-			| GenericType;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly Identifier[];
-	};
-	readonly __slotHints__?: {
-		readonly qualifier: SlotHint<NonNullable<T.ScopedTypeIdentifier.Config>['qualifier'], true>;
-		readonly name: SlotHint<T.TypeIdentifier | T.TypeIdentifier.Types>;
-	};
-	readonly qualifier: () =>
-		| TSKindId.SelfModule
-		| Metavariable
-		| TSKindId.Super
-		| TSKindId.Crate
-		| Identifier
-		| ScopedIdentifier
-		| GenericTypeWithTurbofish
-		| BracketedType
-		| GenericType
-		| undefined;
-	readonly name: () => TypeIdentifier;
 }
 
 export interface UnaryExpression {
@@ -7047,7 +6930,7 @@ export interface CallExpression {
 		| Literal
 		| Identifier
 		| TSKindId.Self
-		| ScopedIdentifier
+		| QualifiedIdentifier
 		| GenericFunction
 		| AwaitExpression
 		| FieldExpression
@@ -7096,7 +6979,7 @@ export interface CallExpression {
 			| YieldExpression
 			| Literal
 			| Identifier
-			| ScopedIdentifier
+			| QualifiedIdentifier
 			| GenericFunction
 			| AwaitExpression
 			| FieldExpression
@@ -7154,7 +7037,7 @@ export interface CallExpression {
 		| Literal
 		| Identifier
 		| TSKindId.Self
-		| ScopedIdentifier
+		| QualifiedIdentifier
 		| GenericFunction
 		| AwaitExpression
 		| FieldExpression
@@ -7262,7 +7145,7 @@ export interface TupleExpression {
 
 export interface StructExpression {
 	readonly $type: TSKindId.StructExpression;
-	readonly _name: TypeIdentifier | ScopedTypeIdentifierInExpressionPosition | GenericTypeWithTurbofish;
+	readonly _name: TypeIdentifier | QualifiedIdentifier | GenericTypeWithTurbofish;
 	readonly _body: FieldInitializerList;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
@@ -7281,10 +7164,7 @@ export interface StructExpression {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<
-			| T.TypeIdentifier
-			| T.ScopedTypeIdentifierInExpressionPosition
-			| T.GenericTypeWithTurbofish
-			| T.TypeIdentifier.Types
+			T.TypeIdentifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish | T.TypeIdentifier.Types
 		>;
 		readonly body: SlotHint<NonNullable<T.StructExpression.Config>['body']>;
 		readonly $listSlots: {
@@ -7294,7 +7174,7 @@ export interface StructExpression {
 			>;
 		};
 	};
-	readonly name: () => TypeIdentifier | ScopedTypeIdentifierInExpressionPosition | GenericTypeWithTurbofish;
+	readonly name: () => TypeIdentifier | QualifiedIdentifier | GenericTypeWithTurbofish;
 	readonly body: () => readonly (ShorthandFieldInitializer | FieldInitializer | BaseFieldInitializer)[];
 }
 
@@ -7927,7 +7807,7 @@ export interface Block {
 
 export interface GenericPattern {
 	readonly $type: TSKindId.GenericPattern;
-	readonly _name: Identifier | ScopedIdentifier;
+	readonly _name: Identifier | QualifiedIdentifier;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
@@ -7943,7 +7823,7 @@ export interface GenericPattern {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
+		readonly name: SlotHint<T.Identifier | T.QualifiedIdentifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericPattern.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<
@@ -7953,7 +7833,7 @@ export interface GenericPattern {
 			>;
 		};
 	};
-	readonly name: () => Identifier | ScopedIdentifier;
+	readonly name: () => Identifier | QualifiedIdentifier;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
@@ -8015,7 +7895,7 @@ export interface SlicePattern {
 
 export interface TupleStructPattern {
 	readonly $type: TSKindId.TupleStructPattern;
-	readonly _type: Identifier | ScopedIdentifier | GenericTypeWithTurbofish;
+	readonly _type: Identifier | QualifiedIdentifier | GenericTypeWithTurbofish;
 	readonly _fields?: Patterns;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
@@ -8031,19 +7911,19 @@ export interface TupleStructPattern {
 		readonly fields?: NonEmptyArray<Pattern> | Patterns;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>;
+		readonly type: SlotHint<T.Identifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish>;
 		readonly fields: SlotHint<NonNullable<T.TupleStructPattern.Config>['fields'], true>;
 		readonly $listSlots: {
 			readonly fields: ListSlotHint<T.Pattern, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly type: () => Identifier | ScopedIdentifier | GenericTypeWithTurbofish;
+	readonly type: () => Identifier | QualifiedIdentifier | GenericTypeWithTurbofish;
 	readonly fields: () => readonly Pattern[] | undefined;
 }
 
 export interface StructPattern {
 	readonly $type: TSKindId.StructPattern;
-	readonly _type: TypeIdentifier | ScopedTypeIdentifier;
+	readonly _type: TypeIdentifier | QualifiedIdentifier;
 	readonly _fields?: StructPatternElements;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
@@ -8059,7 +7939,7 @@ export interface StructPattern {
 		readonly fields?: NonEmptyArray<FieldPattern | '..'> | StructPatternElements;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.TypeIdentifier | T.ScopedTypeIdentifier | T.TypeIdentifier.Types>;
+		readonly type: SlotHint<T.TypeIdentifier | T.QualifiedIdentifier | T.TypeIdentifier.Types>;
 		readonly fields: SlotHint<NonNullable<T.StructPattern.Config>['fields'], true>;
 		readonly $listSlots: {
 			readonly fields: ListSlotHint<
@@ -8068,7 +7948,7 @@ export interface StructPattern {
 			>;
 		};
 	};
-	readonly type: () => TypeIdentifier | ScopedTypeIdentifier;
+	readonly type: () => TypeIdentifier | QualifiedIdentifier;
 	readonly fields: () => readonly (FieldPattern | TSKindId.RemainingFieldPattern)[] | undefined;
 }
 
@@ -8411,7 +8291,7 @@ export interface UseClauses {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifier
 		| UseAsClause
 		| UseList
 		| ScopedUseList
@@ -8429,7 +8309,7 @@ export interface UseClauses {
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -8445,7 +8325,7 @@ export interface UseClauses {
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -8459,7 +8339,7 @@ export interface UseClauses {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifier
 		| UseAsClause
 		| UseList
 		| ScopedUseList
@@ -8676,7 +8556,13 @@ export interface StructPatternElements {
 
 export interface UseWildcardGroup {
 	readonly $type: TSKindId.UseWildcardGroup;
-	readonly _path?: TSKindId.SelfModule | Metavariable | TSKindId.Super | TSKindId.Crate | Identifier | ScopedIdentifier;
+	readonly _path?:
+		| TSKindId.SelfModule
+		| Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| Identifier
+		| QualifiedIdentifier;
 	readonly __slotNames__?: {
 		readonly _path: 'path';
 	};
@@ -8685,12 +8571,12 @@ export interface UseWildcardGroup {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| ScopedIdentifier;
+			| QualifiedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly path: SlotHint<
 			NonNullable<
-				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 			>,
 			true
 		>;
@@ -8701,7 +8587,7 @@ export interface UseWildcardGroup {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifier
 		| undefined;
 }
 
@@ -9329,26 +9215,26 @@ export interface ReferenceExpressionBare {
 
 export interface ImplItemPositiveClause {
 	readonly $type: TSKindId.ImplItemPositiveClause;
-	readonly _trait: TypeIdentifier | ScopedTypeIdentifier | GenericType;
+	readonly _trait: TypeIdentifier | QualifiedIdentifier | GenericType;
 	readonly __slotNames__?: {
 		readonly _trait: 'trait';
 	};
 	readonly __slotHints__?: {
-		readonly trait: SlotHint<(T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType) | T.TypeIdentifier.Types>;
+		readonly trait: SlotHint<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>;
 	};
-	readonly trait: () => TypeIdentifier | ScopedTypeIdentifier | GenericType;
+	readonly trait: () => TypeIdentifier | QualifiedIdentifier | GenericType;
 }
 
 export interface ImplItemNegativeClause {
 	readonly $type: TSKindId.ImplItemNegativeClause;
-	readonly _trait: TypeIdentifier | ScopedTypeIdentifier | GenericType;
+	readonly _trait: TypeIdentifier | QualifiedIdentifier | GenericType;
 	readonly __slotNames__?: {
 		readonly _trait: 'trait';
 	};
 	readonly __slotHints__?: {
-		readonly trait: SlotHint<(T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType) | T.TypeIdentifier.Types>;
+		readonly trait: SlotHint<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>;
 	};
-	readonly trait: () => TypeIdentifier | ScopedTypeIdentifier | GenericType;
+	readonly trait: () => TypeIdentifier | QualifiedIdentifier | GenericType;
 }
 
 export interface ImplItemBody {
@@ -9536,7 +9422,13 @@ export interface ImplItemSemi {
 
 export interface VisibilityModifierPubScopeInPath {
 	readonly $type: TSKindId.VisibilityModifierPubScopeInPath;
-	readonly _path: TSKindId.SelfModule | Metavariable | TSKindId.Super | TSKindId.Crate | Identifier | ScopedIdentifier;
+	readonly _path:
+		| TSKindId.SelfModule
+		| Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| Identifier
+		| QualifiedIdentifier;
 	readonly __slotNames__?: {
 		readonly _path: 'path';
 	};
@@ -9545,12 +9437,12 @@ export interface VisibilityModifierPubScopeInPath {
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Metavariable
 			| Identifier
-			| ScopedIdentifier;
+			| QualifiedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly path: SlotHint<
 			NonNullable<
-				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 			>
 		>;
 	};
@@ -9560,7 +9452,7 @@ export interface VisibilityModifierPubScopeInPath {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 }
 
 export interface VisibilityModifierPubScope {
@@ -9621,7 +9513,7 @@ export interface VisibilityModifierPub {
 export interface FunctionTypeTraitForm {
 	readonly $type: TSKindId.FunctionTypeTraitForm;
 	readonly _for_lifetimes?: ForLifetimes;
-	readonly _trait: TypeIdentifier | ScopedTypeIdentifier;
+	readonly _trait: TypeIdentifier | QualifiedIdentifier;
 	readonly _parameters: Parameters;
 	readonly _return_type?: Type;
 	readonly __slotNames__?: {
@@ -9684,7 +9576,7 @@ export interface FunctionTypeTraitForm {
 	};
 	readonly __slotHints__?: {
 		readonly forLifetimes: SlotHint<NonNullable<T.FunctionTypeTraitForm.Config>['forLifetimes'], true>;
-		readonly trait: SlotHint<T.TypeIdentifier | T.ScopedTypeIdentifier | T.TypeIdentifier.Types>;
+		readonly trait: SlotHint<T.TypeIdentifier | T.QualifiedIdentifier | T.TypeIdentifier.Types>;
 		readonly parameters: SlotHint<NonNullable<T.FunctionTypeTraitForm.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.FunctionTypeTraitForm.Config>['returnType'], true>;
 		readonly $listSlots: {
@@ -9702,7 +9594,7 @@ export interface FunctionTypeTraitForm {
 		};
 	};
 	readonly forLifetimes: () => readonly Lifetime[] | undefined;
-	readonly trait: () => TypeIdentifier | ScopedTypeIdentifier;
+	readonly trait: () => TypeIdentifier | QualifiedIdentifier;
 	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 	readonly returnType: () => Type | undefined;
 }
@@ -10619,7 +10511,7 @@ export interface RangePatternUpperBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 	readonly __slotNames__?: {
 		readonly _operator: 'operator';
 		readonly _end: 'end';
@@ -10639,7 +10531,7 @@ export interface RangePatternUpperBounded {
 			| LiteralPattern
 			| Metavariable
 			| Identifier
-			| ScopedIdentifier;
+			| QualifiedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.RangePatternUpperBounded.Config>['operator']>;
@@ -10653,7 +10545,7 @@ export interface RangePatternUpperBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 }
 
 export interface RangePatternBounded {
@@ -10665,7 +10557,7 @@ export interface RangePatternBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 	readonly _operator: TSKindId.DotDotDot | TSKindId.DotDotEq | TSKindId.DotDot;
 	readonly _end:
 		| LiteralPattern
@@ -10674,7 +10566,7 @@ export interface RangePatternBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 	readonly __slotNames__?: {
 		readonly _start: 'start';
 		readonly _operator: 'operator';
@@ -10694,7 +10586,7 @@ export interface RangePatternBounded {
 			| LiteralPattern
 			| Metavariable
 			| Identifier
-			| ScopedIdentifier;
+			| QualifiedIdentifier;
 		readonly operator: KindEnum<'...' | '..=' | '..', TSKindId.DotDotDot | TSKindId.DotDotEq | TSKindId.DotDot>;
 		readonly end:
 			| KindEnum<
@@ -10709,7 +10601,7 @@ export interface RangePatternBounded {
 			| LiteralPattern
 			| Metavariable
 			| Identifier
-			| ScopedIdentifier;
+			| QualifiedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly start: SlotHint<NonNullable<T.RangePatternBounded.Config>['start']>;
@@ -10723,7 +10615,7 @@ export interface RangePatternBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 	readonly operator: () => TSKindId.DotDotDot | TSKindId.DotDotEq | TSKindId.DotDot;
 	readonly end: () =>
 		| LiteralPattern
@@ -10732,7 +10624,7 @@ export interface RangePatternBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 }
 
 export interface RangePatternLowerBounded {
@@ -10744,7 +10636,7 @@ export interface RangePatternLowerBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 	readonly __slotNames__?: {
 		readonly _start: 'start';
 	};
@@ -10762,7 +10654,7 @@ export interface RangePatternLowerBounded {
 			| LiteralPattern
 			| Metavariable
 			| Identifier
-			| ScopedIdentifier;
+			| QualifiedIdentifier;
 	};
 	readonly __slotHints__?: {
 		readonly start: SlotHint<
@@ -10773,7 +10665,7 @@ export interface RangePatternLowerBounded {
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 			>
 		>;
 	};
@@ -10784,7 +10676,7 @@ export interface RangePatternLowerBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier;
+		| QualifiedIdentifier;
 }
 
 export interface StructItemBrace {
@@ -11057,7 +10949,7 @@ export interface AttributedParameter {
 		readonly attribute_item: AttributeItem;
 	};
 	readonly __looseHints__?: {
-		readonly attribute_item?: readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
+		readonly attribute_item?: readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | QualifiedIdentifier)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeItem: SlotHint<NonNullable<T.AttributedParameter.Config>['attributeItem'], true>;
@@ -11478,7 +11370,7 @@ export interface AttributedParameterReceiver {
 		readonly attribute_item: AttributeItem;
 	};
 	readonly __looseHints__?: {
-		readonly attribute_item?: readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
+		readonly attribute_item?: readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | QualifiedIdentifier)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeItem: SlotHint<NonNullable<T.AttributedParameterReceiver.Config>['attributeItem'], true>;
@@ -11560,6 +11452,52 @@ export interface ParametersElementsReceiverGroup {
 		};
 	};
 	readonly elements: () => readonly AttributedParameter[] | undefined;
+}
+
+export interface QualifiedIdentifier {
+	readonly $type: TSKindId.QualifiedIdentifier;
+	readonly _qualifier?:
+		| TSKindId.SelfModule
+		| Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| Identifier
+		| QualifiedIdentifier
+		| BracketedType
+		| GenericTypeWithTurbofish
+		| GenericType;
+	readonly _name: Identifier | TSKindId.Super | TypeIdentifier;
+	readonly __slotNames__?: {
+		readonly _qualifier: 'qualifier';
+		readonly _name: 'name';
+	};
+	readonly __inputHints__?: {
+		readonly qualifier?:
+			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
+			| Metavariable
+			| Identifier
+			| QualifiedIdentifier
+			| BracketedType
+			| GenericTypeWithTurbofish
+			| GenericType;
+		readonly name: KindEnum<'super', TSKindId.Super> | Identifier | TypeIdentifier;
+	};
+	readonly __slotHints__?: {
+		readonly qualifier: SlotHint<NonNullable<T.QualifiedIdentifier.Config>['qualifier'], true>;
+		readonly name: SlotHint<NonNullable<T.QualifiedIdentifier.Config>['name']>;
+	};
+	readonly qualifier: () =>
+		| TSKindId.SelfModule
+		| Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| Identifier
+		| QualifiedIdentifier
+		| BracketedType
+		| GenericTypeWithTurbofish
+		| GenericType
+		| undefined;
+	readonly name: () => Identifier | TSKindId.Super | TypeIdentifier;
 }
 
 export interface TypeIdentifier {
@@ -12067,7 +12005,7 @@ export type Type =
 	| Metavariable
 	| PointerType
 	| GenericType
-	| ScopedTypeIdentifier
+	| QualifiedIdentifier
 	| TupleType
 	| UnitType
 	| ArrayType
@@ -12098,7 +12036,7 @@ export type Expression =
 	| Literal
 	| Identifier
 	| Self
-	| ScopedIdentifier
+	| QualifiedIdentifier
 	| GenericFunction
 	| AwaitExpression
 	| FieldExpression
@@ -12149,7 +12087,7 @@ export type ClosureExpression = ClosureExpressionBlock | ClosureExpressionExpr;
 export type Pattern =
 	| LiteralPattern
 	| Identifier
-	| ScopedIdentifier
+	| QualifiedIdentifier
 	| GenericPattern
 	| TuplePattern
 	| TupleStructPattern
@@ -12515,10 +12453,6 @@ export interface OptionsHintMap {
 	abstractType: AbstractType.Hints;
 	dynamicType: DynamicType.Hints;
 	macroInvocation: MacroInvocation.Hints;
-	qualifiedIdentifier:
-		| ScopedIdentifier.Hints
-		| ScopedTypeIdentifierInExpressionPosition.Hints
-		| ScopedTypeIdentifier.Hints;
 	unaryExpression: UnaryExpression.Hints;
 	tryExpression: TryExpression.Hints;
 	binaryExpression: BinaryExpression.Hints;
@@ -12661,6 +12595,7 @@ export interface OptionsHintMap {
 	attributedParameterReceiver: AttributedParameterReceiver.Hints;
 	parametersElementsReceiver: ParametersElementsReceiver.Hints;
 	parametersElementsReceiverGroup: ParametersElementsReceiverGroup.Hints;
+	qualifiedIdentifier: QualifiedIdentifier.Hints;
 	unitType: UnitType.Hints;
 	unitExpression: UnitExpression.Hints;
 	tokenTreePunctuation: TokenTreePunctuation.Hints;
@@ -13471,36 +13406,6 @@ export namespace MacroInvocation {
 			readonly after?: LayoutKindId;
 			readonly bang?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly before?: LayoutKindId;
-		};
-	}
-}
-
-export namespace ScopedIdentifier {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly colonColon?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-		};
-	}
-}
-
-export namespace ScopedTypeIdentifierInExpressionPosition {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly colonColon?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-		};
-	}
-}
-
-export namespace ScopedTypeIdentifier {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly colonColon?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -15642,6 +15547,16 @@ export namespace ParametersElementsReceiverGroup {
 	}
 }
 
+export namespace QualifiedIdentifier {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly colonColon?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		};
+	}
+}
+
 export namespace UnitType {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -16663,48 +16578,6 @@ export interface MacroInvocationNs extends NodeNs<
 > {
 	readonly BuildArgs: MacroInvocation.BuildArgs;
 	readonly LooseArgs: MacroInvocation.LooseArgs;
-}
-export interface ScopedIdentifierNs extends NodeNs<
-	ScopedIdentifier,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	ScopedIdentifier.Bound,
-	never,
-	TSKindId.ScopedIdentifier,
-	ScopedIdentifier.Parsed,
-	never
-> {
-	readonly BuildArgs: ScopedIdentifier.BuildArgs;
-	readonly LooseArgs: ScopedIdentifier.LooseArgs;
-}
-export interface ScopedTypeIdentifierInExpressionPositionNs extends NodeNs<
-	ScopedTypeIdentifierInExpressionPosition,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	ScopedTypeIdentifierInExpressionPosition.Bound,
-	never,
-	TSKindId.ScopedTypeIdentifierInExpressionPosition,
-	ScopedTypeIdentifierInExpressionPosition.Parsed,
-	never
-> {
-	readonly BuildArgs: ScopedTypeIdentifierInExpressionPosition.BuildArgs;
-	readonly LooseArgs: ScopedTypeIdentifierInExpressionPosition.LooseArgs;
-}
-export interface ScopedTypeIdentifierNs extends NodeNs<
-	ScopedTypeIdentifier,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	ScopedTypeIdentifier.Bound,
-	never,
-	TSKindId.ScopedTypeIdentifier,
-	ScopedTypeIdentifier.Parsed,
-	never
-> {
-	readonly BuildArgs: ScopedTypeIdentifier.BuildArgs;
-	readonly LooseArgs: ScopedTypeIdentifier.LooseArgs;
 }
 export interface UnaryExpressionNs extends NodeNs<
 	UnaryExpression,
@@ -19012,6 +18885,20 @@ export interface ParametersElementsReceiverGroupNs extends NodeNs<
 	readonly BuildArgs: ParametersElementsReceiverGroup.BuildArgs;
 	readonly LooseArgs: ParametersElementsReceiverGroup.LooseArgs;
 }
+export interface QualifiedIdentifierNs extends NodeNs<
+	QualifiedIdentifier,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	QualifiedIdentifier.Bound,
+	never,
+	TSKindId.QualifiedIdentifier,
+	QualifiedIdentifier.Parsed,
+	never
+> {
+	readonly BuildArgs: QualifiedIdentifier.BuildArgs;
+	readonly LooseArgs: QualifiedIdentifier.LooseArgs;
+}
 export interface TypeIdentifierNs extends NodeNs<
 	TypeIdentifier,
 	LeafScalarMap,
@@ -19269,9 +19156,6 @@ export interface NamespaceMap {
 	[TSKindId.AbstractType]: AbstractTypeNs;
 	[TSKindId.DynamicType]: DynamicTypeNs;
 	[TSKindId.MacroInvocation]: MacroInvocationNs;
-	[TSKindId.ScopedIdentifier]: ScopedIdentifierNs;
-	[TSKindId.ScopedTypeIdentifierInExpressionPosition]: ScopedTypeIdentifierInExpressionPositionNs;
-	[TSKindId.ScopedTypeIdentifier]: ScopedTypeIdentifierNs;
 	[TSKindId.UnaryExpression]: UnaryExpressionNs;
 	[TSKindId.TryExpression]: TryExpressionNs;
 	[TSKindId.BinaryExpression]: BinaryExpressionNs;
@@ -19436,6 +19320,7 @@ export interface NamespaceMap {
 	[TSKindId.AttributedParameterReceiver]: AttributedParameterReceiverNs;
 	[TSKindId.ParametersElementsReceiver]: ParametersElementsReceiverNs;
 	[TSKindId.ParametersElementsReceiverGroup]: ParametersElementsReceiverGroupNs;
+	[TSKindId.QualifiedIdentifier]: QualifiedIdentifierNs;
 	[TSKindId.TypeIdentifier]: TypeIdentifierNs;
 	[TSKindId.FieldIdentifier]: FieldIdentifierNs;
 	[TSKindId.ClosureParameter]: ClosureParameterNs;
@@ -19548,9 +19433,6 @@ export interface BoundByKindId {
 	[TSKindId.AbstractType]: AbstractType.Bound;
 	[TSKindId.DynamicType]: DynamicType.Bound;
 	[TSKindId.MacroInvocation]: MacroInvocation.Bound;
-	[TSKindId.ScopedIdentifier]: ScopedIdentifier.Bound;
-	[TSKindId.ScopedTypeIdentifierInExpressionPosition]: ScopedTypeIdentifierInExpressionPosition.Bound;
-	[TSKindId.ScopedTypeIdentifier]: ScopedTypeIdentifier.Bound;
 	[TSKindId.UnaryExpression]: UnaryExpression.Bound;
 	[TSKindId.TryExpression]: TryExpression.Bound;
 	[TSKindId.BinaryExpression]: BinaryExpression.Bound;
@@ -19715,6 +19597,7 @@ export interface BoundByKindId {
 	[TSKindId.AttributedParameterReceiver]: AttributedParameterReceiver.Bound;
 	[TSKindId.ParametersElementsReceiver]: ParametersElementsReceiver.Bound;
 	[TSKindId.ParametersElementsReceiverGroup]: ParametersElementsReceiverGroup.Bound;
+	[TSKindId.QualifiedIdentifier]: QualifiedIdentifier.Bound;
 	[TSKindId.TypeIdentifier]: TypeIdentifier.Bound;
 	[TSKindId.FieldIdentifier]: FieldIdentifier.Bound;
 	[TSKindId.ClosureParameter]: ClosureParameter.Bound;
@@ -19802,9 +19685,6 @@ export interface ParsedByKindId {
 	[TSKindId.AbstractType]: AbstractType.Parsed;
 	[TSKindId.DynamicType]: DynamicType.Parsed;
 	[TSKindId.MacroInvocation]: MacroInvocation.Parsed;
-	[TSKindId.ScopedIdentifier]: ScopedIdentifier.Parsed;
-	[TSKindId.ScopedTypeIdentifierInExpressionPosition]: ScopedTypeIdentifierInExpressionPosition.Parsed;
-	[TSKindId.ScopedTypeIdentifier]: ScopedTypeIdentifier.Parsed;
 	[TSKindId.UnaryExpression]: UnaryExpression.Parsed;
 	[TSKindId.TryExpression]: TryExpression.Parsed;
 	[TSKindId.BinaryExpression]: BinaryExpression.Parsed;
@@ -19969,6 +19849,7 @@ export interface ParsedByKindId {
 	[TSKindId.AttributedParameterReceiver]: AttributedParameterReceiver.Parsed;
 	[TSKindId.ParametersElementsReceiver]: ParametersElementsReceiver.Parsed;
 	[TSKindId.ParametersElementsReceiverGroup]: ParametersElementsReceiverGroup.Parsed;
+	[TSKindId.QualifiedIdentifier]: QualifiedIdentifier.Parsed;
 	[TSKindId.TypeIdentifier]: TypeIdentifier.Parsed;
 	[TSKindId.FieldIdentifier]: FieldIdentifier.Parsed;
 	[TSKindId.ClosureParameter]: ClosureParameter.Parsed;
@@ -20211,9 +20092,6 @@ export interface TypeKeyOf {
 	[TSKindId.AbstractType]: 'abstractType';
 	[TSKindId.DynamicType]: 'dynamicType';
 	[TSKindId.MacroInvocation]: 'macroInvocation';
-	[TSKindId.ScopedIdentifier]: 'scopedIdentifier';
-	[TSKindId.ScopedTypeIdentifierInExpressionPosition]: 'scopedTypeIdentifierInExpressionPosition';
-	[TSKindId.ScopedTypeIdentifier]: 'scopedTypeIdentifier';
 	[TSKindId.UnaryExpression]: 'unaryExpression';
 	[TSKindId.TryExpression]: 'tryExpression';
 	[TSKindId.BinaryExpression]: 'binaryExpression';
@@ -20378,6 +20256,7 @@ export interface TypeKeyOf {
 	[TSKindId.AttributedParameterReceiver]: 'attributedParameterReceiver';
 	[TSKindId.ParametersElementsReceiver]: 'parametersElementsReceiver';
 	[TSKindId.ParametersElementsReceiverGroup]: 'parametersElementsReceiverGroup';
+	[TSKindId.QualifiedIdentifier]: 'qualifiedIdentifier';
 	[TSKindId.TypeIdentifier]: 'typeIdentifier';
 	[TSKindId.FieldIdentifier]: 'fieldIdentifier';
 	[TSKindId.ClosureParameter]: 'closureParameter';
@@ -22175,7 +22054,7 @@ export namespace DynamicType {
 			| (
 					| T.HigherRankedTraitBound
 					| T.TypeIdentifier
-					| T.ScopedTypeIdentifier
+					| T.QualifiedIdentifier
 					| T.GenericType
 					| T.FunctionType
 					| T.TupleType
@@ -22209,85 +22088,6 @@ export namespace MacroInvocation {
 	export type BuildArgs = [config: ConfigOf<T.MacroInvocation>];
 	export type LooseArgs = [config: T.MacroInvocation.Loose];
 	export type Kind = TSKindId.MacroInvocation;
-}
-export namespace ScopedIdentifier {
-	export type Config = ConfigFor<TSKindId.ScopedIdentifier>;
-	export interface Bound extends BoundOf<T.ScopedIdentifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ScopedIdentifier['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.ScopedIdentifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ScopedIdentifier['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.ScopedIdentifier['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.ScopedIdentifier>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ScopedIdentifier>;
-	export type BuildArgs = [config: ConfigOf<T.ScopedIdentifier>];
-	export type LooseArgs = [config: T.ScopedIdentifier.Loose];
-	export type Kind = TSKindId.ScopedIdentifier;
-}
-export namespace ScopedTypeIdentifierInExpressionPosition {
-	export type Config = ConfigFor<TSKindId.ScopedTypeIdentifierInExpressionPosition>;
-	export interface Bound
-		extends BoundOf<T.ScopedTypeIdentifierInExpressionPosition, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ScopedTypeIdentifierInExpressionPosition['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends
-			ParsedOf<T.ScopedTypeIdentifierInExpressionPosition, ParsedByKindId>,
-			NodeMethodsOf,
-			HoldsSource,
-			HoldsTree {
-		readonly $type: T.ScopedTypeIdentifierInExpressionPosition['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.ScopedTypeIdentifierInExpressionPosition['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.ScopedTypeIdentifierInExpressionPosition>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ScopedTypeIdentifierInExpressionPosition>;
-	export type BuildArgs = [config: ConfigOf<T.ScopedTypeIdentifierInExpressionPosition>];
-	export type LooseArgs = [config: T.ScopedTypeIdentifierInExpressionPosition.Loose];
-	export type Kind = TSKindId.ScopedTypeIdentifierInExpressionPosition;
-}
-export namespace ScopedTypeIdentifier {
-	export type Config = ConfigFor<TSKindId.ScopedTypeIdentifier>;
-	export interface Bound extends BoundOf<T.ScopedTypeIdentifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ScopedTypeIdentifier['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.ScopedTypeIdentifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ScopedTypeIdentifier['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.ScopedTypeIdentifier['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.ScopedTypeIdentifier>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ScopedTypeIdentifier>;
-	export type BuildArgs = [config: ConfigOf<T.ScopedTypeIdentifier>];
-	export type LooseArgs = [config: T.ScopedTypeIdentifier.Loose];
-	export type Kind = TSKindId.ScopedTypeIdentifier;
 }
 export namespace UnaryExpression {
 	export type Config = ConfigFor<TSKindId.UnaryExpression>;
@@ -24165,7 +23965,7 @@ export namespace UseClauses {
 					| TSKindId.Super
 					| TSKindId.Crate
 					| T.Identifier
-					| T.ScopedIdentifier
+					| T.QualifiedIdentifier
 					| T.UseAsClause
 					| T.UseList
 					| T.ScopedUseList
@@ -24177,7 +23977,7 @@ export namespace UseClauses {
 					| TSKindId.Super
 					| TSKindId.Crate
 					| T.Identifier
-					| T.ScopedIdentifier
+					| T.QualifiedIdentifier
 					| T.UseAsClause
 					| T.UseList
 					| T.ScopedUseList
@@ -24192,7 +23992,7 @@ export namespace UseClauses {
 					| TSKindId.Super
 					| TSKindId.Crate
 					| T.Identifier
-					| T.ScopedIdentifier
+					| T.QualifiedIdentifier
 					| T.UseAsClause
 					| T.UseList
 					| T.ScopedUseList
@@ -24204,7 +24004,7 @@ export namespace UseClauses {
 					| TSKindId.Super
 					| TSKindId.Crate
 					| T.Identifier
-					| T.ScopedIdentifier
+					| T.QualifiedIdentifier
 					| T.UseAsClause
 					| T.UseList
 					| T.ScopedUseList
@@ -24221,7 +24021,7 @@ export namespace UseClauses {
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.ScopedIdentifier
+							| T.QualifiedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -24238,7 +24038,7 @@ export namespace UseClauses {
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.ScopedIdentifier
+							| T.QualifiedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -24259,7 +24059,7 @@ export namespace UseClauses {
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.ScopedIdentifier
+							| T.QualifiedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -24276,7 +24076,7 @@ export namespace UseClauses {
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.ScopedIdentifier
+							| T.QualifiedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -24967,7 +24767,7 @@ export namespace UseWildcardGroup {
 	export type LooseConfig = LooseConfigFor<TSKindId.UseWildcardGroup>;
 	export type BuildArgs = [
 		value?: Admit<
-			TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+			TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 		>
 	];
 	export type LooseArgs = [value?: T.UseWildcardGroup.Loose];
@@ -25652,7 +25452,7 @@ export namespace ImplItemPositiveClause {
 	export type Loose = LooseFor<TSKindId.ImplItemPositiveClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImplItemPositiveClause>;
 	export type BuildArgs = [
-		value: Admit<(T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType) | T.TypeIdentifier.Types>
+		value: Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>
 	];
 	export type LooseArgs = [value: T.ImplItemPositiveClause.Loose];
 	export type Kind = TSKindId.ImplItemPositiveClause;
@@ -25679,7 +25479,7 @@ export namespace ImplItemNegativeClause {
 	export type Loose = LooseFor<TSKindId.ImplItemNegativeClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImplItemNegativeClause>;
 	export type BuildArgs = [
-		value: Admit<(T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType) | T.TypeIdentifier.Types>
+		value: Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>
 	];
 	export type LooseArgs = [value: T.ImplItemNegativeClause.Loose];
 	export type Kind = TSKindId.ImplItemNegativeClause;
@@ -25756,7 +25556,7 @@ export namespace VisibilityModifierPubScopeInPath {
 	export type LooseConfig = LooseConfigFor<TSKindId.VisibilityModifierPubScopeInPath>;
 	export type BuildArgs = [
 		value: Admit<
-			TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+			TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 		>
 	];
 	export type LooseArgs = [value: T.VisibilityModifierPubScopeInPath.Loose];
@@ -27034,7 +26834,7 @@ export namespace RangePatternLowerBounded {
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 		>
 	];
 	export type LooseArgs = [value: T.RangePatternLowerBounded.Loose];
@@ -27649,6 +27449,31 @@ export namespace ParametersElementsReceiverGroup {
 	export type BuildArgs = [value?: Admit<T.ParametersElements>] | T.ParametersElements.BuildArgs;
 	export type LooseArgs = [value?: T.ParametersElementsReceiverGroup.Loose] | T.ParametersElements.LooseArgs;
 	export type Kind = TSKindId.ParametersElementsReceiverGroup;
+}
+export namespace QualifiedIdentifier {
+	export type Config = ConfigFor<TSKindId.QualifiedIdentifier>;
+	export interface Bound extends BoundOf<T.QualifiedIdentifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.QualifiedIdentifier['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.QualifiedIdentifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.QualifiedIdentifier['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.QualifiedIdentifier['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.QualifiedIdentifier>;
+	export type LooseConfig = LooseConfigFor<TSKindId.QualifiedIdentifier>;
+	export type BuildArgs = [config: ConfigOf<T.QualifiedIdentifier>];
+	export type LooseArgs = [config: T.QualifiedIdentifier.Loose];
+	export type Kind = TSKindId.QualifiedIdentifier;
 }
 export namespace TypeIdentifier {
 	export type Config = ConfigFor<TSKindId.TypeIdentifier>;

@@ -21,7 +21,7 @@
  */
 
 import type { AnyUntypedNode, NodeTrivia } from '@sittir/types';
-import { foldDisplays, isNode, listSeparatorOf, nodeText, placeOf, spanOf, spelledMember } from '@sittir/common/utils';
+import { isNode, listSeparatorOf, nodeText, placeOf, spanOf, spelledMember } from '@sittir/common/utils';
 import type { TreeHandle } from '@sittir/common/utils';
 import type { FactoryShape, FactorySlotMeta } from '../codegen-surface.ts';
 import { load } from '../codegen-surface.ts';
@@ -60,7 +60,6 @@ import {
 	loadNativeRender,
 	loadKindNameFromId,
 	loadStorageKindNameFromId,
-	isLeafKind,
 	FAILED_RUN,
 	loadDelimiterSpellings,
 	loadFlagTokens
@@ -369,18 +368,10 @@ async function loadFactoryModuleForGrammar(grammar: string): Promise<FactoryArti
 		const scopedMap = await loadScopedFactoryMap(grammar, factoryModule._factoryMap);
 		const storageNameFromId = await loadStorageKindNameFromId(grammar);
 		const displayNameFromId = await loadKindNameFromId(grammar);
-		const types = await requireGrammarModule(grammar, 'types.ts');
-		const folds = foldDisplays(
-			[...(types.KIND_NAMES as ReadonlyMap<number, string>)].map(([id, storage]) => ({
-				display: displayNameFromId(id),
-				storage,
-				terminal: isLeafKind(model, storage)
-			}))
-		);
 		return {
 			rebuildNameFromId: (id: number) => {
 				const display = displayNameFromId(id);
-				return folds.has(display) ? display : storageNameFromId(id);
+				return model.folds.has(display) ? display : storageNameFromId(id);
 			},
 			factoryMap: scopedMap,
 			factoryShapes,

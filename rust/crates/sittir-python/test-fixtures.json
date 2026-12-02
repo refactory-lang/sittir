@@ -7210,7 +7210,7 @@
       }
     },
     "kind": "render",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "source": "\ndef a(print):\n  b\ndef a(printer=print):\n  c\ndef a(*print):\n  b\ndef a(**print):\n  b\ndef print():\n  a\n"
   },
   {
@@ -7219,10 +7219,10 @@
     "expectedSourceOut": "*print",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "sourceIn": "*print",
-    "wrappedOffset": 0,
-    "wrappedText": "*print = (1,)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*print)"
   },
   {
     "expectedOutput": "**print",
@@ -7235,7 +7235,7 @@
       }
     },
     "kind": "render",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "source": "\ndef a(print):\n  b\ndef a(printer=print):\n  c\ndef a(*print):\n  b\ndef a(**print):\n  b\ndef print():\n  a\n"
   },
   {
@@ -7244,7 +7244,7 @@
     "expectedSourceOut": "**print",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "sourceIn": "**print",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**print):\n    pass"
@@ -19226,143 +19226,6 @@
     "wrappedText": "a, *b.c = d"
   },
   {
-    "expectedOutput": "a, b",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "a",
-          "$type": 1
-        },
-        {
-          "$text": "b",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\na = 1\na, b = 1, 2\na, *c = 1, 2, 3\na, = 1, 2\na[b] = c = d\na, *b.c = d\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "a, b",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "a, b",
-    "wrappedOffset": 0,
-    "wrappedText": "a, b = d"
-  },
-  {
-    "expectedOutput": "a, *c",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "a",
-          "$type": 1
-        },
-        {
-          "$type": 206,
-          "_pattern": {
-            "$text": "c",
-            "$type": 1
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\na = 1\na, b = 1, 2\na, *c = 1, 2, 3\na, = 1, 2\na[b] = c = d\na, *b.c = d\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (identifier)))",
-    "expectedSourceOut": "a, *c",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "a, *c",
-    "wrappedOffset": 0,
-    "wrappedText": "a, *c = d"
-  },
-  {
-    "expectedOutput": "a,",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 2,
-      "_elements": [
-        {
-          "$text": "a",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\na = 1\na, b = 1, 2\na, *c = 1, 2, 3\na, = 1, 2\na[b] = c = d\na, *b.c = d\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier))",
-    "expectedSourceOut": "a,",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "a,",
-    "wrappedOffset": 0,
-    "wrappedText": "a, = d"
-  },
-  {
-    "expectedOutput": "a, *b.c",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "a",
-          "$type": 1
-        },
-        {
-          "$type": 206,
-          "_pattern": {
-            "$type": 226,
-            "_object": {
-              "$text": "b",
-              "$type": 1
-            },
-            "_property": {
-              "$text": "c",
-              "$type": 1
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\na = 1\na, b = 1, 2\na, *c = 1, 2, 3\na, = 1, 2\na[b] = c = d\na, *b.c = d\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (rest_pattern pattern: (attribute object: (identifier) property: (identifier))))",
-    "expectedSourceOut": "a, *b.c",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "a, *b.c",
-    "wrappedOffset": 0,
-    "wrappedText": "a, *b.c = d"
-  },
-  {
     "expectedOutput": "1, 2",
     "grammar": "python",
     "input": {
@@ -19473,7 +19336,7 @@
       }
     },
     "kind": "render",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "source": "\na = 1\na, b = 1, 2\na, *c = 1, 2, 3\na, = 1, 2\na[b] = c = d\na, *b.c = d\n"
   },
   {
@@ -19482,42 +19345,10 @@
     "expectedSourceOut": "*c",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "sourceIn": "*c",
-    "wrappedOffset": 0,
-    "wrappedText": "*c = (1,)"
-  },
-  {
-    "expectedOutput": "*b.c",
-    "grammar": "python",
-    "input": {
-      "$type": 206,
-      "_pattern": {
-        "$type": 226,
-        "_object": {
-          "$text": "b",
-          "$type": 1
-        },
-        "_property": {
-          "$text": "c",
-          "$type": 1
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "list_splat_pattern",
-    "source": "\na = 1\na, b = 1, 2\na, *c = 1, 2, 3\na, = 1, 2\na[b] = c = d\na, *b.c = d\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(rest_pattern pattern: (attribute object: (identifier) property: (identifier)))",
-    "expectedSourceOut": "*b.c",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "list_splat_pattern",
-    "sourceIn": "*b.c",
-    "wrappedOffset": 0,
-    "wrappedText": "*b.c = (1,)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*c)"
   },
   {
     "expectedOutput": "a[b]",
@@ -29729,7 +29560,7 @@
       }
     },
     "kind": "render",
-    "pattern": "lambda",
+    "pattern": "lambda_expression",
     "source": "\nlambda b, c: d(\"e\" % f)\nlambda: True\nlambda a, b = c, *d, **e: a\nlambda (a, b): (a, b)\n"
   },
   {
@@ -29738,10 +29569,10 @@
     "expectedSourceOut": "lambda b, c: d(\"e\" % f)",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "lambda",
+    "pattern": "lambda_expression",
     "sourceIn": "lambda b, c: d(\"e\" % f)",
-    "wrappedOffset": 0,
-    "wrappedText": "lambda b, c: d(\"e\" % f)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (lambda b, c: d(\"e\" % f))"
   },
   {
     "expectedOutput": "lambda: True",
@@ -29751,7 +29582,7 @@
       "_body": 69
     },
     "kind": "render",
-    "pattern": "lambda",
+    "pattern": "lambda_expression",
     "source": "\nlambda b, c: d(\"e\" % f)\nlambda: True\nlambda a, b = c, *d, **e: a\nlambda (a, b): (a, b)\n"
   },
   {
@@ -29760,10 +29591,10 @@
     "expectedSourceOut": "lambda: True",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "lambda",
+    "pattern": "lambda_expression",
     "sourceIn": "lambda: True",
-    "wrappedOffset": 0,
-    "wrappedText": "lambda: True"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (lambda: True)"
   },
   {
     "expectedOutput": "lambda a, b=c, *d, **e: a",
@@ -29814,7 +29645,7 @@
       }
     },
     "kind": "render",
-    "pattern": "lambda",
+    "pattern": "lambda_expression",
     "source": "\nlambda b, c: d(\"e\" % f)\nlambda: True\nlambda a, b = c, *d, **e: a\nlambda (a, b): (a, b)\n"
   },
   {
@@ -29823,10 +29654,10 @@
     "expectedSourceOut": "lambda a, b=c, *d, **e: a",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "lambda",
+    "pattern": "lambda_expression",
     "sourceIn": "lambda a, b = c, *d, **e: a",
-    "wrappedOffset": 0,
-    "wrappedText": "lambda a, b=c, *d, **e: a"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (lambda a, b=c, *d, **e: a)"
   },
   {
     "expectedOutput": "lambda (a, b): (a, b)",
@@ -29878,7 +29709,7 @@
       }
     },
     "kind": "render",
-    "pattern": "lambda",
+    "pattern": "lambda_expression",
     "source": "\nlambda b, c: d(\"e\" % f)\nlambda: True\nlambda a, b = c, *d, **e: a\nlambda (a, b): (a, b)\n"
   },
   {
@@ -29887,10 +29718,10 @@
     "expectedSourceOut": "lambda (a, b): (a, b)",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "lambda",
+    "pattern": "lambda_expression",
     "sourceIn": "lambda (a, b): (a, b)",
-    "wrappedOffset": 0,
-    "wrappedText": "lambda (a, b): (a, b)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (lambda (a, b): (a, b))"
   },
   {
     "expectedOutput": "b, c",
@@ -30461,7 +30292,7 @@
       }
     },
     "kind": "render",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "source": "\nlambda b, c: d(\"e\" % f)\nlambda: True\nlambda a, b = c, *d, **e: a\nlambda (a, b): (a, b)\n"
   },
   {
@@ -30470,10 +30301,10 @@
     "expectedSourceOut": "*d",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "sourceIn": "*d",
-    "wrappedOffset": 0,
-    "wrappedText": "*d = (1,)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*d)"
   },
   {
     "expectedOutput": "**e",
@@ -30486,7 +30317,7 @@
       }
     },
     "kind": "render",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "source": "\nlambda b, c: d(\"e\" % f)\nlambda: True\nlambda a, b = c, *d, **e: a\nlambda (a, b): (a, b)\n"
   },
   {
@@ -30495,7 +30326,7 @@
     "expectedSourceOut": "**e",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "sourceIn": "**e",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**e):\n    pass"
@@ -35809,78 +35640,6 @@
     "wrappedText": "w, x, y, z = 0, *a, c"
   },
   {
-    "expectedOutput": "a, c",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "a",
-          "$type": 1
-        },
-        {
-          "$text": "c",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\na,c = [1,2],3\nw, x, y, z = 0, *a, c\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "a, c",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "a,c",
-    "wrappedOffset": 0,
-    "wrappedText": "a, c = d"
-  },
-  {
-    "expectedOutput": "w, x, y, z",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "w",
-          "$type": 1
-        },
-        {
-          "$text": "x",
-          "$type": 1
-        },
-        {
-          "$text": "y",
-          "$type": 1
-        },
-        {
-          "$text": "z",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\na,c = [1,2],3\nw, x, y, z = 0, *a, c\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "w, x, y, z",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "w, x, y, z",
-    "wrappedOffset": 0,
-    "wrappedText": "w, x, y, z = d"
-  },
-  {
     "expectedOutput": "[1, 2], 3",
     "grammar": "python",
     "input": {
@@ -36042,7 +35801,7 @@
       }
     },
     "kind": "render",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "source": "\na,c = [1,2],3\nw, x, y, z = 0, *a, c\n"
   },
   {
@@ -36051,10 +35810,10 @@
     "expectedSourceOut": "*a",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "sourceIn": "*a",
-    "wrappedOffset": 0,
-    "wrappedText": "*a = (1,)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*a)"
   },
   {
     "expectedOutput": "\nmatch(r1, r2, r3)\n",
@@ -53060,37 +52819,6 @@
     "wrappedText": "yield d"
   },
   {
-    "expectedOutput": "*a,",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 2,
-      "_elements": [
-        {
-          "$type": 206,
-          "_pattern": {
-            "$text": "a",
-            "$type": 1
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\n# nested!\nf\"a {b(f'c {e} d')} e\"\nf\"\"\"a\"{b}c\"\"\"\nf\"\"\"a\"\"{b}c\"\"\"\nf\"a {{}} e\"\nf\"a {b}}}\"\nf\"a {{{b}\"\nf\"a {{b}}\"\nf\"a {{{b}}}\"\nf\"{c,}\"\nf\"{yield d}\"\nf\"{*a,}\"\n\ndef function():\n    return f\"\"\"\n{\"string1\" if True else\n \"string2\"}\"\"\"\n\ndef test(self):\n    self.assertEqual(f'''A complex trick: {\n2  # two\n}''', 'A complex trick: 2')\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (rest_pattern pattern: (identifier)))",
-    "expectedSourceOut": "*a,",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "*a,",
-    "wrappedOffset": 0,
-    "wrappedText": "*a, = d"
-  },
-  {
     "expectedOutput": "*a",
     "grammar": "python",
     "input": {
@@ -53101,7 +52829,7 @@
       }
     },
     "kind": "render",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "source": "\n# nested!\nf\"a {b(f'c {e} d')} e\"\nf\"\"\"a\"{b}c\"\"\"\nf\"\"\"a\"\"{b}c\"\"\"\nf\"a {{}} e\"\nf\"a {b}}}\"\nf\"a {{{b}\"\nf\"a {{b}}\"\nf\"a {{{b}}}\"\nf\"{c,}\"\nf\"{yield d}\"\nf\"{*a,}\"\n\ndef function():\n    return f\"\"\"\n{\"string1\" if True else\n \"string2\"}\"\"\"\n\ndef test(self):\n    self.assertEqual(f'''A complex trick: {\n2  # two\n}''', 'A complex trick: 2')\n"
   },
   {
@@ -53110,10 +52838,10 @@
     "expectedSourceOut": "*a",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "sourceIn": "*a",
-    "wrappedOffset": 0,
-    "wrappedText": "*a = (1,)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*a)"
   },
   {
     "expectedOutput": "def function():\n    return f\"\"\"\n{\"string1\" if True else \"string2\"}\"\"\"\n",
@@ -65027,11 +64755,11 @@
                         },
                         "_right": [
                           {
-                            "$type": 220,
+                            "$type": 219,
                             "_body": 69
                           },
                           {
-                            "$type": 220,
+                            "$type": 219,
                             "_body": 70
                           }
                         ],
@@ -65376,11 +65104,11 @@
                     },
                     "_right": [
                       {
-                        "$type": 220,
+                        "$type": 219,
                         "_body": 69
                       },
                       {
-                        "$type": 220,
+                        "$type": 219,
                         "_body": 70
                       }
                     ],
@@ -65712,11 +65440,11 @@
                   },
                   "_right": [
                     {
-                      "$type": 220,
+                      "$type": 219,
                       "_body": 69
                     },
                     {
-                      "$type": 220,
+                      "$type": 219,
                       "_body": 70
                     }
                   ],
@@ -66025,11 +65753,11 @@
               },
               "_right": [
                 {
-                  "$type": 220,
+                  "$type": 219,
                   "_body": 69
                 },
                 {
-                  "$type": 220,
+                  "$type": 219,
                   "_body": 70
                 }
               ],
@@ -66325,11 +66053,11 @@
             },
             "_right": [
               {
-                "$type": 220,
+                "$type": 219,
                 "_body": 69
               },
               {
-                "$type": 220,
+                "$type": 219,
                 "_body": 70
               }
             ],
@@ -66606,11 +66334,11 @@
           },
           "_right": [
             {
-              "$type": 220,
+              "$type": 219,
               "_body": 69
             },
             {
-              "$type": 220,
+              "$type": 219,
               "_body": 70
             }
           ],
@@ -66870,11 +66598,11 @@
       },
       "_right": [
         {
-          "$type": 220,
+          "$type": 219,
           "_body": 69
         },
         {
-          "$type": 220,
+          "$type": 219,
           "_body": 70
         }
       ],
@@ -67236,11 +66964,11 @@
     "expectedOutput": "lambda: True",
     "grammar": "python",
     "input": {
-      "$type": 220,
+      "$type": 219,
       "_body": 69
     },
     "kind": "render",
-    "pattern": "lambda_within_for_in_clause",
+    "pattern": "lambda_expression",
     "source": "\n[a + b for (a, b) in items]\n[a for b in c for a in b]\n[(x,y) for x in [1,2,3] for y in [1,2,3] if True]\n[a for a in lambda: True, lambda: False if a()]\n"
   },
   {
@@ -67249,20 +66977,20 @@
     "expectedSourceOut": "lambda: True",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "lambda_within_for_in_clause",
+    "pattern": "lambda_expression",
     "sourceIn": "lambda: True",
-    "wrappedOffset": 31,
-    "wrappedText": "_ = ((x for a in lambda: True, lambda: True))"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (lambda: True)"
   },
   {
     "expectedOutput": "lambda: False",
     "grammar": "python",
     "input": {
-      "$type": 220,
+      "$type": 219,
       "_body": 70
     },
     "kind": "render",
-    "pattern": "lambda_within_for_in_clause",
+    "pattern": "lambda_expression",
     "source": "\n[a + b for (a, b) in items]\n[a for b in c for a in b]\n[(x,y) for x in [1,2,3] for y in [1,2,3] if True]\n[a for a in lambda: True, lambda: False if a()]\n"
   },
   {
@@ -67271,10 +66999,10 @@
     "expectedSourceOut": "lambda: False",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "lambda_within_for_in_clause",
+    "pattern": "lambda_expression",
     "sourceIn": "lambda: False",
-    "wrappedOffset": 31,
-    "wrappedText": "_ = ((x for a in lambda: True, lambda: False))"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (lambda: False)"
   },
   {
     "expectedOutput": "a()",
@@ -70461,38 +70189,6 @@
     "wrappedText": "_ = ((x for e in items))"
   },
   {
-    "expectedOutput": "a, b",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "a",
-          "$type": 1
-        },
-        {
-          "$text": "b",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\n{a: b for a, b in items}\n{a: b for c in d for e in items}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "a, b",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "a, b",
-    "wrappedOffset": 0,
-    "wrappedText": "a, b = d"
-  },
-  {
     "expectedOutput": "\n{a, b, c,}\n{*{}}\n",
     "grammar": "python",
     "input": {
@@ -72164,42 +71860,6 @@
     "sourceIn": "for n in ms",
     "wrappedOffset": 8,
     "wrappedText": "_ = ((x for n in ms))"
-  },
-  {
-    "expectedOutput": "a, b, c",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "a",
-          "$type": 1
-        },
-        {
-          "$text": "b",
-          "$type": 1
-        },
-        {
-          "$text": "c",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\n{a[b][c] for a, b, c in items}\n{r for s in qs for n in ms}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "a, b, c",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "a, b, c",
-    "wrappedOffset": 0,
-    "wrappedText": "a, b, c = d"
   },
   {
     "expectedOutput": "\n()\n(a, b)\n(a, b, c,)\n(print, exec)\n",
@@ -75119,74 +74779,6 @@
     "sourceIn": "for x in range(1, 10)",
     "wrappedOffset": 8,
     "wrappedText": "_ = ((x for x in range(1, 10)))"
-  },
-  {
-    "expectedOutput": "a, b, c",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "a",
-          "$type": 1
-        },
-        {
-          "$text": "b",
-          "$type": 1
-        },
-        {
-          "$text": "c",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\n(a[b][c] for a, b, c in items)\ndict((a, b) for a, b in d)\n(a for b in c for d in e,)\n(x for x in range(1, 10))\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "a, b, c",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "a, b, c",
-    "wrappedOffset": 0,
-    "wrappedText": "a, b, c = d"
-  },
-  {
-    "expectedOutput": "a, b",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "a",
-          "$type": 1
-        },
-        {
-          "$text": "b",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\n(a[b][c] for a, b, c in items)\ndict((a, b) for a, b in d)\n(a for b in c for d in e,)\n(x for x in range(1, 10))\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "a, b",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "a, b",
-    "wrappedOffset": 0,
-    "wrappedText": "a, b = d"
   },
   {
     "expectedOutput": "dict((a, b) for a, b in d)",
@@ -81371,7 +80963,7 @@
                             "_content": {
                               "$type": 189,
                               "_content": {
-                                "$type": 300,
+                                "$type": 206,
                                 "_pattern": {
                                   "$text": "objects",
                                   "$type": 1
@@ -81553,7 +81145,7 @@
                         "_content": {
                           "$type": 189,
                           "_content": {
-                            "$type": 300,
+                            "$type": 206,
                             "_pattern": {
                               "$text": "objects",
                               "$type": 1
@@ -81970,7 +81562,7 @@
                       "_content": {
                         "$type": 189,
                         "_content": {
-                          "$type": 300,
+                          "$type": 206,
                           "_pattern": {
                             "$text": "objects",
                             "$type": 1
@@ -82121,7 +81713,7 @@
                   "_content": {
                     "$type": 189,
                     "_content": {
-                      "$type": 300,
+                      "$type": 206,
                       "_pattern": {
                         "$text": "objects",
                         "$type": 1
@@ -82197,7 +81789,7 @@
                 "_content": {
                   "$type": 189,
                   "_content": {
-                    "$type": 300,
+                    "$type": 206,
                     "_pattern": {
                       "$text": "objects",
                       "$type": 1
@@ -82280,7 +81872,7 @@
       "_content": {
         "$type": 189,
         "_content": {
-          "$type": 300,
+          "$type": 206,
           "_pattern": {
             "$text": "objects",
             "$type": 1
@@ -82348,7 +81940,7 @@
               "_content": {
                 "$type": 189,
                 "_content": {
-                  "$type": 300,
+                  "$type": 206,
                   "_pattern": {
                     "$text": "objects",
                     "$type": 1
@@ -82425,7 +82017,7 @@
     "input": {
       "$type": 189,
       "_content": {
-        "$type": 300,
+        "$type": 206,
         "_pattern": {
           "$text": "objects",
           "$type": 1
@@ -82490,7 +82082,7 @@
             "_content": {
               "$type": 189,
               "_content": {
-                "$type": 300,
+                "$type": 206,
                 "_pattern": {
                   "$text": "objects",
                   "$type": 1
@@ -82557,7 +82149,7 @@
           "_content": {
             "$type": 189,
             "_content": {
-              "$type": 300,
+              "$type": 206,
               "_pattern": {
                 "$text": "objects",
                 "$type": 1
@@ -82627,14 +82219,14 @@
     "expectedOutput": "*objects",
     "grammar": "python",
     "input": {
-      "$type": 300,
+      "$type": 206,
       "_pattern": {
         "$text": "objects",
         "$type": 1
       }
     },
     "kind": "render",
-    "pattern": "splat_pattern_list",
+    "pattern": "rest_pattern",
     "source": "\nmatch command.split():\n    case [\"drop\", *objects]:\n        for obj in objects:\n            character.drop(obj, current_room)\n"
   },
   {
@@ -82643,10 +82235,10 @@
     "expectedSourceOut": "*objects",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "splat_pattern_list",
+    "pattern": "rest_pattern",
     "sourceIn": "*objects",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case *objects: pass"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*objects)"
   },
   {
     "expectedOutput": "for obj in objects:\n        character.drop(obj, current_room)\n",
@@ -83460,7 +83052,7 @@
                             "_content": {
                               "$type": 189,
                               "_content": {
-                                "$type": 300,
+                                "$type": 206,
                                 "_pattern": {
                                   "$text": "objects",
                                   "$type": 1
@@ -83809,7 +83401,7 @@
                         "_content": {
                           "$type": 189,
                           "_content": {
-                            "$type": 300,
+                            "$type": 206,
                             "_pattern": {
                               "$text": "objects",
                               "$type": 1
@@ -84280,7 +83872,7 @@
                       "_content": {
                         "$type": 189,
                         "_content": {
-                          "$type": 300,
+                          "$type": 206,
                           "_pattern": {
                             "$text": "objects",
                             "$type": 1
@@ -84624,7 +84216,7 @@
                   "_content": {
                     "$type": 189,
                     "_content": {
-                      "$type": 300,
+                      "$type": 206,
                       "_pattern": {
                         "$text": "objects",
                         "$type": 1
@@ -85058,7 +84650,7 @@
                 "_content": {
                   "$type": 189,
                   "_content": {
-                    "$type": 300,
+                    "$type": 206,
                     "_pattern": {
                       "$text": "objects",
                       "$type": 1
@@ -85141,7 +84733,7 @@
       "_content": {
         "$type": 189,
         "_content": {
-          "$type": 300,
+          "$type": 206,
           "_pattern": {
             "$text": "objects",
             "$type": 1
@@ -85481,7 +85073,7 @@
               "_content": {
                 "$type": 189,
                 "_content": {
-                  "$type": 300,
+                  "$type": 206,
                   "_pattern": {
                     "$text": "objects",
                     "$type": 1
@@ -85558,7 +85150,7 @@
     "input": {
       "$type": 189,
       "_content": {
-        "$type": 300,
+        "$type": 206,
         "_pattern": {
           "$text": "objects",
           "$type": 1
@@ -85770,7 +85362,7 @@
             "_content": {
               "$type": 189,
               "_content": {
-                "$type": 300,
+                "$type": 206,
                 "_pattern": {
                   "$text": "objects",
                   "$type": 1
@@ -85956,7 +85548,7 @@
           "_content": {
             "$type": 189,
             "_content": {
-              "$type": 300,
+              "$type": 206,
               "_pattern": {
                 "$text": "objects",
                 "$type": 1
@@ -86469,14 +86061,14 @@
     "expectedOutput": "*objects",
     "grammar": "python",
     "input": {
-      "$type": 300,
+      "$type": 206,
       "_pattern": {
         "$text": "objects",
         "$type": 1
       }
     },
     "kind": "render",
-    "pattern": "splat_pattern_list",
+    "pattern": "rest_pattern",
     "source": "\nmatch command.split():\n# ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print(f\"Sorry, I couldn't understand {command!r}\")\n"
   },
   {
@@ -86485,10 +86077,10 @@
     "expectedSourceOut": "*objects",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "splat_pattern_list",
+    "pattern": "rest_pattern",
     "sourceIn": "*objects",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case *objects: pass"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*objects)"
   },
   {
     "expectedOutput": "print (f\"Sorry, I couldn't understand {command!r}\")\n",
@@ -98745,105 +98337,6 @@
     "wrappedText": "*match, last = [1, 2, 3]"
   },
   {
-    "expectedOutput": "match, a",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "match",
-          "$type": 1
-        },
-        {
-          "$text": "a",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\nmatch = 2\nmatch, a = 2, 3\nmatch: int = secret\nx, match = 2, \"hey, what's up?\"\n*match, last = [1, 2, 3]\ndef foo(**match): pass\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "match, a",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "match, a",
-    "wrappedOffset": 0,
-    "wrappedText": "match, a = d"
-  },
-  {
-    "expectedOutput": "x, match",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "x",
-          "$type": 1
-        },
-        {
-          "$text": "match",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\nmatch = 2\nmatch, a = 2, 3\nmatch: int = secret\nx, match = 2, \"hey, what's up?\"\n*match, last = [1, 2, 3]\ndef foo(**match): pass\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "x, match",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "x, match",
-    "wrappedOffset": 0,
-    "wrappedText": "x, match = d"
-  },
-  {
-    "expectedOutput": "*match, last",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$type": 206,
-          "_pattern": {
-            "$text": "match",
-            "$type": 1
-          }
-        },
-        {
-          "$text": "last",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\nmatch = 2\nmatch, a = 2, 3\nmatch: int = secret\nx, match = 2, \"hey, what's up?\"\n*match, last = [1, 2, 3]\ndef foo(**match): pass\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (rest_pattern pattern: (identifier)) elements: (identifier))",
-    "expectedSourceOut": "*match, last",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "*match, last",
-    "wrappedOffset": 0,
-    "wrappedText": "*match, last = d"
-  },
-  {
     "expectedOutput": "2, 3",
     "grammar": "python",
     "input": {
@@ -99039,7 +98532,7 @@
       }
     },
     "kind": "render",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "source": "\nmatch = 2\nmatch, a = 2, 3\nmatch: int = secret\nx, match = 2, \"hey, what's up?\"\n*match, last = [1, 2, 3]\ndef foo(**match): pass\n"
   },
   {
@@ -99048,10 +98541,10 @@
     "expectedSourceOut": "*match",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "sourceIn": "*match",
-    "wrappedOffset": 0,
-    "wrappedText": "*match = (1,)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*match)"
   },
   {
     "expectedOutput": "[1, 2, 3]",
@@ -99256,7 +98749,7 @@
       }
     },
     "kind": "render",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "source": "\nmatch = 2\nmatch, a = 2, 3\nmatch: int = secret\nx, match = 2, \"hey, what's up?\"\n*match, last = [1, 2, 3]\ndef foo(**match): pass\n"
   },
   {
@@ -99265,7 +98758,7 @@
     "expectedSourceOut": "**match",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "sourceIn": "**match",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**match):\n    pass"
@@ -106044,7 +105537,7 @@
                   }
                 },
                 "_pattern": {
-                  "$type": 280,
+                  "$type": 223,
                   "_delimiter": 0,
                   "_elements": [
                     {
@@ -106104,7 +105597,7 @@
                   }
                 },
                 "_pattern": {
-                  "$type": 280,
+                  "$type": 223,
                   "_delimiter": 0,
                   "_elements": [
                     {
@@ -106122,7 +105615,7 @@
                       "_content": {
                         "$type": 189,
                         "_content": {
-                          "$type": 300,
+                          "$type": 206,
                           "_pattern": {
                             "$text": "x",
                             "$type": 1
@@ -106222,7 +105715,7 @@
               }
             },
             "_pattern": {
-              "$type": 280,
+              "$type": 223,
               "_delimiter": 0,
               "_elements": [
                 {
@@ -106282,7 +105775,7 @@
               }
             },
             "_pattern": {
-              "$type": 280,
+              "$type": 223,
               "_delimiter": 0,
               "_elements": [
                 {
@@ -106300,7 +105793,7 @@
                   "_content": {
                     "$type": 189,
                     "_content": {
-                      "$type": 300,
+                      "$type": 206,
                       "_pattern": {
                         "$text": "x",
                         "$type": 1
@@ -106516,7 +106009,7 @@
             }
           },
           "_pattern": {
-            "$type": 280,
+            "$type": 223,
             "_delimiter": 0,
             "_elements": [
               {
@@ -106576,7 +106069,7 @@
             }
           },
           "_pattern": {
-            "$type": 280,
+            "$type": 223,
             "_delimiter": 0,
             "_elements": [
               {
@@ -106594,7 +106087,7 @@
                 "_content": {
                   "$type": 189,
                   "_content": {
-                    "$type": 300,
+                    "$type": 206,
                     "_pattern": {
                       "$text": "x",
                       "$type": 1
@@ -106659,7 +106152,7 @@
         }
       },
       "_pattern": {
-        "$type": 280,
+        "$type": 223,
         "_delimiter": 0,
         "_elements": [
           {
@@ -106737,7 +106230,7 @@
         }
       },
       "_pattern": {
-        "$type": 280,
+        "$type": 223,
         "_delimiter": 0,
         "_elements": [
           {
@@ -106755,7 +106248,7 @@
             "_content": {
               "$type": 189,
               "_content": {
-                "$type": 300,
+                "$type": 206,
                 "_pattern": {
                   "$text": "x",
                   "$type": 1
@@ -106780,97 +106273,6 @@
     "sourceIn": "case 0, *x:\n        x = 0",
     "wrappedOffset": 18,
     "wrappedText": "match 0:\n    \n    case 0, *x:\n        x = 0\n    "
-  },
-  {
-    "expectedOutput": "0, 1",
-    "grammar": "python",
-    "input": {
-      "$type": 280,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 189,
-            "_content": {
-              "$text": "0",
-              "$type": 100
-            }
-          }
-        },
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 189,
-            "_content": {
-              "$text": "1",
-              "$type": 100
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "case_pattern_list",
-    "source": "\nmatch (0, 1, 2):\n    case 0,1:\n        x = 0\n    case 0, *x:\n        x = 0\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (case_pattern (simple_pattern (integer_decimal_plain))))",
-    "expectedSourceOut": "0, 1",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "case_pattern_list",
-    "sourceIn": "0,1",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case 0, 1:\n        pass"
-  },
-  {
-    "expectedOutput": "0, *x",
-    "grammar": "python",
-    "input": {
-      "$type": 280,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 189,
-            "_content": {
-              "$text": "0",
-              "$type": 100
-            }
-          }
-        },
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 189,
-            "_content": {
-              "$type": 300,
-              "_pattern": {
-                "$text": "x",
-                "$type": 1
-              }
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "case_pattern_list",
-    "source": "\nmatch (0, 1, 2):\n    case 0,1:\n        x = 0\n    case 0, *x:\n        x = 0\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (case_pattern (simple_pattern (rest_pattern pattern: (identifier)))))",
-    "expectedSourceOut": "0, *x",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "case_pattern_list",
-    "sourceIn": "0, *x",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case 0, *x:\n        pass"
   },
   {
     "expectedOutput": "0",
@@ -106964,7 +106366,7 @@
       "_content": {
         "$type": 189,
         "_content": {
-          "$type": 300,
+          "$type": 206,
           "_pattern": {
             "$text": "x",
             "$type": 1
@@ -107068,7 +106470,7 @@
     "input": {
       "$type": 189,
       "_content": {
-        "$type": 300,
+        "$type": 206,
         "_pattern": {
           "$text": "x",
           "$type": 1
@@ -107564,14 +106966,14 @@
     "expectedOutput": "*x",
     "grammar": "python",
     "input": {
-      "$type": 300,
+      "$type": 206,
       "_pattern": {
         "$text": "x",
         "$type": 1
       }
     },
     "kind": "render",
-    "pattern": "splat_pattern_list",
+    "pattern": "rest_pattern",
     "source": "\nmatch (0, 1, 2):\n    case 0,1:\n        x = 0\n    case 0, *x:\n        x = 0\n"
   },
   {
@@ -107580,10 +106982,10 @@
     "expectedSourceOut": "*x",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "splat_pattern_list",
+    "pattern": "rest_pattern",
     "sourceIn": "*x",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case *x: pass"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*x)"
   },
   {
     "expectedOutput": "\nmatch x,:\n    case *x,:\n        y = 0\n",
@@ -107631,7 +107033,7 @@
                   }
                 },
                 "_pattern": {
-                  "$type": 280,
+                  "$type": 223,
                   "_delimiter": 2,
                   "_elements": [
                     {
@@ -107639,7 +107041,7 @@
                       "_content": {
                         "$type": 189,
                         "_content": {
-                          "$type": 300,
+                          "$type": 206,
                           "_pattern": {
                             "$text": "x",
                             "$type": 1
@@ -107722,7 +107124,7 @@
               }
             },
             "_pattern": {
-              "$type": 280,
+              "$type": 223,
               "_delimiter": 2,
               "_elements": [
                 {
@@ -107730,7 +107132,7 @@
                   "_content": {
                     "$type": 189,
                     "_content": {
-                      "$type": 300,
+                      "$type": 206,
                       "_pattern": {
                         "$text": "x",
                         "$type": 1
@@ -107837,7 +107239,7 @@
             }
           },
           "_pattern": {
-            "$type": 280,
+            "$type": 223,
             "_delimiter": 2,
             "_elements": [
               {
@@ -107845,7 +107247,7 @@
                 "_content": {
                   "$type": 189,
                   "_content": {
-                    "$type": 300,
+                    "$type": 206,
                     "_pattern": {
                       "$text": "x",
                       "$type": 1
@@ -107910,7 +107312,7 @@
         }
       },
       "_pattern": {
-        "$type": 280,
+        "$type": 223,
         "_delimiter": 2,
         "_elements": [
           {
@@ -107918,7 +107320,7 @@
             "_content": {
               "$type": 189,
               "_content": {
-                "$type": 300,
+                "$type": 206,
                 "_pattern": {
                   "$text": "x",
                   "$type": 1
@@ -107945,43 +107347,6 @@
     "wrappedText": "match 0:\n    \n    case *x,:\n        y = 0\n    "
   },
   {
-    "expectedOutput": "*x,",
-    "grammar": "python",
-    "input": {
-      "$type": 280,
-      "_delimiter": 2,
-      "_elements": [
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 189,
-            "_content": {
-              "$type": 300,
-              "_pattern": {
-                "$text": "x",
-                "$type": 1
-              }
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "case_pattern_list",
-    "source": "\nmatch x,:\n    case *x,:\n        y = 0\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (simple_pattern (rest_pattern pattern: (identifier)))))",
-    "expectedSourceOut": "*x,",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "case_pattern_list",
-    "sourceIn": "*x,",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case *x,:\n        pass"
-  },
-  {
     "expectedOutput": "*x",
     "grammar": "python",
     "input": {
@@ -107989,7 +107354,7 @@
       "_content": {
         "$type": 189,
         "_content": {
-          "$type": 300,
+          "$type": 206,
           "_pattern": {
             "$text": "x",
             "$type": 1
@@ -108018,7 +107383,7 @@
     "input": {
       "$type": 189,
       "_content": {
-        "$type": 300,
+        "$type": 206,
         "_pattern": {
           "$text": "x",
           "$type": 1
@@ -108044,14 +107409,14 @@
     "expectedOutput": "*x",
     "grammar": "python",
     "input": {
-      "$type": 300,
+      "$type": 206,
       "_pattern": {
         "$text": "x",
         "$type": 1
       }
     },
     "kind": "render",
-    "pattern": "splat_pattern_list",
+    "pattern": "rest_pattern",
     "source": "\nmatch x,:\n    case *x,:\n        y = 0\n"
   },
   {
@@ -108060,10 +107425,10 @@
     "expectedSourceOut": "*x",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "splat_pattern_list",
+    "pattern": "rest_pattern",
     "sourceIn": "*x",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case *x: pass"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*x)"
   },
   {
     "expectedOutput": "y = 0\n",
@@ -108345,7 +107710,7 @@
                   }
                 },
                 "_pattern": {
-                  "$type": 280,
+                  "$type": 223,
                   "_delimiter": 0,
                   "_elements": [
                     {
@@ -108446,7 +107811,7 @@
               }
             },
             "_pattern": {
-              "$type": 280,
+              "$type": 223,
               "_delimiter": 0,
               "_elements": [
                 {
@@ -108569,7 +107934,7 @@
             }
           },
           "_pattern": {
-            "$type": 280,
+            "$type": 223,
             "_delimiter": 0,
             "_elements": [
               {
@@ -108654,7 +108019,7 @@
         }
       },
       "_pattern": {
-        "$type": 280,
+        "$type": 223,
         "_delimiter": 0,
         "_elements": [
           {
@@ -108700,56 +108065,6 @@
     "sourceIn": "case a, b:\n        return locals()",
     "wrappedOffset": 18,
     "wrappedText": "match 0:\n    \n    case a, b:\n        return locals()\n    "
-  },
-  {
-    "expectedOutput": "a, b",
-    "grammar": "python",
-    "input": {
-      "$type": 280,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 189,
-            "_content": {
-              "$type": 187,
-              "_name": {
-                "$text": "a",
-                "$type": 1
-              }
-            }
-          }
-        },
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 189,
-            "_content": {
-              "$type": 187,
-              "_name": {
-                "$text": "b",
-                "$type": 1
-              }
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "case_pattern_list",
-    "source": "\nmatch ..., ...:\n    case a, b:\n        return locals()\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))))",
-    "expectedSourceOut": "a, b",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "case_pattern_list",
-    "sourceIn": "a, b",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case a, b:\n        pass"
   },
   {
     "expectedOutput": "a",
@@ -152400,7 +151715,7 @@
                   }
                 },
                 "_pattern": {
-                  "$type": 280,
+                  "$type": 223,
                   "_delimiter": 0,
                   "_elements": [
                     {
@@ -152685,7 +152000,7 @@
               }
             },
             "_pattern": {
-              "$type": 280,
+              "$type": 223,
               "_delimiter": 0,
               "_elements": [
                 {
@@ -152994,7 +152309,7 @@
             }
           },
           "_pattern": {
-            "$type": 280,
+            "$type": 223,
             "_delimiter": 0,
             "_elements": [
               {
@@ -153297,7 +152612,7 @@
         }
       },
       "_pattern": {
-        "$type": 280,
+        "$type": 223,
         "_delimiter": 0,
         "_elements": [
           {
@@ -154916,79 +154231,6 @@
     "wrappedText": "match 0:\n    \n    case -3 + 5j as b2: pass"
   },
   {
-    "expectedOutput": "3j as b1, -3 + 5j as b2",
-    "grammar": "python",
-    "input": {
-      "$type": 280,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 190,
-            "_case_pattern": {
-              "$type": 188,
-              "_content": {
-                "$type": 189,
-                "_content": {
-                  "$text": "3j",
-                  "$type": 99
-                }
-              }
-            },
-            "_identifier": {
-              "$text": "b1",
-              "$type": 1
-            }
-          }
-        },
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 190,
-            "_case_pattern": {
-              "$type": 188,
-              "_content": {
-                "$type": 189,
-                "_content": {
-                  "$type": 197,
-                  "_imaginary": {
-                    "$text": "5j",
-                    "$type": 99
-                  },
-                  "_operator": 48,
-                  "_real": {
-                    "$text": "3",
-                    "$type": 100
-                  },
-                  "_sign": true
-                }
-              }
-            },
-            "_identifier": {
-              "$text": "b2",
-              "$type": 1
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "case_pattern_list",
-    "source": "\nmatch x:\n    case  -3 + 5j:\n        pass\n    case  -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case  -3. + 5j:\n        pass\n    case  3 - 5.j:\n        pass\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier))))",
-    "expectedSourceOut": "3j as b1, -3 + 5j as b2",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "case_pattern_list",
-    "sourceIn": "3j as b1, -3 + 5j as b2",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case 3j as b1, -3 + 5j as b2:\n        pass"
-  },
-  {
     "expectedOutput": "3.",
     "grammar": "python",
     "input": {
@@ -155066,7 +154308,7 @@
                   }
                 },
                 "_pattern": {
-                  "$type": 280,
+                  "$type": 223,
                   "_delimiter": 0,
                   "_elements": [
                     {
@@ -155087,7 +154329,7 @@
                       "_content": {
                         "$type": 189,
                         "_content": {
-                          "$type": 300,
+                          "$type": 206,
                           "_pattern": {
                             "$text": "a2",
                             "$type": 1
@@ -155170,7 +154412,7 @@
               }
             },
             "_pattern": {
-              "$type": 280,
+              "$type": 223,
               "_delimiter": 0,
               "_elements": [
                 {
@@ -155191,7 +154433,7 @@
                   "_content": {
                     "$type": 189,
                     "_content": {
-                      "$type": 300,
+                      "$type": 206,
                       "_pattern": {
                         "$text": "a2",
                         "$type": 1
@@ -155298,7 +154540,7 @@
             }
           },
           "_pattern": {
-            "$type": 280,
+            "$type": 223,
             "_delimiter": 0,
             "_elements": [
               {
@@ -155319,7 +154561,7 @@
                 "_content": {
                   "$type": 189,
                   "_content": {
-                    "$type": 300,
+                    "$type": 206,
                     "_pattern": {
                       "$text": "a2",
                       "$type": 1
@@ -155384,7 +154626,7 @@
         }
       },
       "_pattern": {
-        "$type": 280,
+        "$type": 223,
         "_delimiter": 0,
         "_elements": [
           {
@@ -155405,7 +154647,7 @@
             "_content": {
               "$type": 189,
               "_content": {
-                "$type": 300,
+                "$type": 206,
                 "_pattern": {
                   "$text": "a2",
                   "$type": 1
@@ -155443,69 +154685,6 @@
     "sourceIn": "case a1, *a2, a3:\n        pass",
     "wrappedOffset": 18,
     "wrappedText": "match 0:\n    \n    case a1, *a2, a3:\n        pass\n    "
-  },
-  {
-    "expectedOutput": "a1, *a2, a3",
-    "grammar": "python",
-    "input": {
-      "$type": 280,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 189,
-            "_content": {
-              "$type": 187,
-              "_name": {
-                "$text": "a1",
-                "$type": 1
-              }
-            }
-          }
-        },
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 189,
-            "_content": {
-              "$type": 300,
-              "_pattern": {
-                "$text": "a2",
-                "$type": 1
-              }
-            }
-          }
-        },
-        {
-          "$type": 188,
-          "_content": {
-            "$type": 189,
-            "_content": {
-              "$type": 187,
-              "_name": {
-                "$text": "a3",
-                "$type": 1
-              }
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "case_pattern_list",
-    "source": "\nmatch x:\n    case a1, *a2, a3:\n        pass\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (case_pattern (simple_pattern (rest_pattern pattern: (identifier)))) elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))))",
-    "expectedSourceOut": "a1, *a2, a3",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "case_pattern_list",
-    "sourceIn": "a1, *a2, a3",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case a1, *a2, a3:\n        pass"
   },
   {
     "expectedOutput": "a1",
@@ -155546,7 +154725,7 @@
       "_content": {
         "$type": 189,
         "_content": {
-          "$type": 300,
+          "$type": 206,
           "_pattern": {
             "$text": "a2",
             "$type": 1
@@ -155634,7 +154813,7 @@
     "input": {
       "$type": 189,
       "_content": {
-        "$type": 300,
+        "$type": 206,
         "_pattern": {
           "$text": "a2",
           "$type": 1
@@ -155738,14 +154917,14 @@
     "expectedOutput": "*a2",
     "grammar": "python",
     "input": {
-      "$type": 300,
+      "$type": 206,
       "_pattern": {
         "$text": "a2",
         "$type": 1
       }
     },
     "kind": "render",
-    "pattern": "splat_pattern_list",
+    "pattern": "rest_pattern",
     "source": "\nmatch x:\n    case a1, *a2, a3:\n        pass\n"
   },
   {
@@ -155754,10 +154933,10 @@
     "expectedSourceOut": "*a2",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "splat_pattern_list",
+    "pattern": "rest_pattern",
     "sourceIn": "*a2",
-    "wrappedOffset": 23,
-    "wrappedText": "match 0:\n    \n    case *a2: pass"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*a2)"
   },
   {
     "expectedOutput": "pass\n",
@@ -169331,98 +168510,6 @@
     "wrappedText": "for x, in [(1,), (2,), (3,)]:\n  x\n"
   },
   {
-    "expectedOutput": "line, i",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "line",
-          "$type": 1
-        },
-        {
-          "$text": "i",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\nfor line, i in lines:\n  print line\n  for character, j in line:\n    print character\nelse:\n  print x\n\nfor x, in [(1,), (2,), (3,)]:\n  x\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "line, i",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "line, i",
-    "wrappedOffset": 0,
-    "wrappedText": "line, i = d"
-  },
-  {
-    "expectedOutput": "character, j",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 0,
-      "_elements": [
-        {
-          "$text": "character",
-          "$type": 1
-        },
-        {
-          "$text": "j",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\nfor line, i in lines:\n  print line\n  for character, j in line:\n    print character\nelse:\n  print x\n\nfor x, in [(1,), (2,), (3,)]:\n  x\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier) elements: (identifier))",
-    "expectedSourceOut": "character, j",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "character, j",
-    "wrappedOffset": 0,
-    "wrappedText": "character, j = d"
-  },
-  {
-    "expectedOutput": "x,",
-    "grammar": "python",
-    "input": {
-      "$type": 223,
-      "_delimiter": 2,
-      "_elements": [
-        {
-          "$text": "x",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "pattern_list",
-    "source": "\nfor line, i in lines:\n  print line\n  for character, j in line:\n    print character\nelse:\n  print x\n\nfor x, in [(1,), (2,), (3,)]:\n  x\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (identifier))",
-    "expectedSourceOut": "x,",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "pattern_list",
-    "sourceIn": "x,",
-    "wrappedOffset": 0,
-    "wrappedText": "x, = d"
-  },
-  {
     "expectedOutput": "print line\n  for character, j in line:\n    print character\n",
     "grammar": "python",
     "input": {
@@ -182036,7 +181123,7 @@
       }
     },
     "kind": "render",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "source": "\nasync def a():\n  b\n\nasync def c(d):\n  e\n\nasync def g(g, h,):\n  i\n\nasync def c(a: str):\n  a\n\nasync def c(a: b.c):\n  a\n\nasync def d(a: Sequence[T]) -> T:\n  a\n\nasync def i(a, b=c, *c, **d):\n  a\n\nasync def d(a: str) -> None:\n  return None\n\nasync def d(a:str=\"default\", b=c) -> None:\n  return None\n"
   },
   {
@@ -182045,10 +181132,10 @@
     "expectedSourceOut": "*c",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "sourceIn": "*c",
-    "wrappedOffset": 0,
-    "wrappedText": "*c = (1,)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*c)"
   },
   {
     "expectedOutput": "**d",
@@ -182061,7 +181148,7 @@
       }
     },
     "kind": "render",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "source": "\nasync def a():\n  b\n\nasync def c(d):\n  e\n\nasync def g(g, h,):\n  i\n\nasync def c(a: str):\n  a\n\nasync def c(a: b.c):\n  a\n\nasync def d(a: Sequence[T]) -> T:\n  a\n\nasync def i(a, b=c, *c, **d):\n  a\n\nasync def d(a: str) -> None:\n  return None\n\nasync def d(a:str=\"default\", b=c) -> None:\n  return None\n"
   },
   {
@@ -182070,7 +181157,7 @@
     "expectedSourceOut": "**d",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "sourceIn": "**d",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**d):\n    pass"
@@ -185481,7 +184568,7 @@
       }
     },
     "kind": "render",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "source": "\ndef e((a,b)):\n  return (a,b)\n\ndef e(*list: str):\n  pass\n\ndef e(**list: str):\n  pass\n\ndef f():\n  nonlocal a\n\ndef g(h, i, /, j, *, k=100, **kwarg):\n  return h,i,j,k,kwarg\n\ndef h(*a):\n  i((*a))\n  j(((*a)))\n\ndef foo():\n    pass \\\n\\\n\\\n"
   },
   {
@@ -185490,10 +184577,10 @@
     "expectedSourceOut": "*list",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "sourceIn": "*list",
-    "wrappedOffset": 0,
-    "wrappedText": "*list = (1,)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*list)"
   },
   {
     "expectedOutput": "*a",
@@ -185506,7 +184593,7 @@
       }
     },
     "kind": "render",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "source": "\ndef e((a,b)):\n  return (a,b)\n\ndef e(*list: str):\n  pass\n\ndef e(**list: str):\n  pass\n\ndef f():\n  nonlocal a\n\ndef g(h, i, /, j, *, k=100, **kwarg):\n  return h,i,j,k,kwarg\n\ndef h(*a):\n  i((*a))\n  j(((*a)))\n\ndef foo():\n    pass \\\n\\\n\\\n"
   },
   {
@@ -185515,10 +184602,10 @@
     "expectedSourceOut": "*a",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "list_splat_pattern",
+    "pattern": "rest_pattern",
     "sourceIn": "*a",
-    "wrappedOffset": 0,
-    "wrappedText": "*a = (1,)"
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (*a)"
   },
   {
     "expectedOutput": "str",
@@ -185581,7 +184668,7 @@
       }
     },
     "kind": "render",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "source": "\ndef e((a,b)):\n  return (a,b)\n\ndef e(*list: str):\n  pass\n\ndef e(**list: str):\n  pass\n\ndef f():\n  nonlocal a\n\ndef g(h, i, /, j, *, k=100, **kwarg):\n  return h,i,j,k,kwarg\n\ndef h(*a):\n  i((*a))\n  j(((*a)))\n\ndef foo():\n    pass \\\n\\\n\\\n"
   },
   {
@@ -185590,7 +184677,7 @@
     "expectedSourceOut": "**list",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "sourceIn": "**list",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**list):\n    pass"
@@ -185606,7 +184693,7 @@
       }
     },
     "kind": "render",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "source": "\ndef e((a,b)):\n  return (a,b)\n\ndef e(*list: str):\n  pass\n\ndef e(**list: str):\n  pass\n\ndef f():\n  nonlocal a\n\ndef g(h, i, /, j, *, k=100, **kwarg):\n  return h,i,j,k,kwarg\n\ndef h(*a):\n  i((*a))\n  j(((*a)))\n\ndef foo():\n    pass \\\n\\\n\\\n"
   },
   {
@@ -185615,7 +184702,7 @@
     "expectedSourceOut": "**kwarg",
     "grammar": "python",
     "kind": "roundtrip",
-    "pattern": "dictionary_splat_pattern",
+    "pattern": "map_rest_pattern",
     "sourceIn": "**kwarg",
     "wrappedOffset": 7,
     "wrappedText": "def _f(**kwarg):\n    pass"

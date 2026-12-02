@@ -16,6 +16,7 @@ export interface RuleMetadataShape {
 	aliasSource?: 'visible-group';
 	reservedWordsets?: readonly string[];
 	aliasStorage?: string;
+	fold?: readonly string[];
 	placement?: Placement;
 }
 

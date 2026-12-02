@@ -246,7 +246,7 @@ export enum TSKindId {
 	ObjectAssignmentPattern = 241,
 	Array = 242,
 	ArrayPattern = 243,
-	NestedIdentifier = 244,
+	QualifiedIdentifier = 244,
 	Class = 245,
 	ClassDeclaration = 246,
 	ClassHeritage = 247,

@@ -10,7 +10,6 @@ import type {
 	UseWildcard,
 	GenericFunction,
 	MacroInvocation,
-	ScopedIdentifier,
 	UnaryExpression,
 	TryExpression,
 	BinaryExpression,
@@ -42,6 +41,7 @@ import type {
 	TryBlock,
 	Block,
 	Metavariable,
+	QualifiedIdentifier,
 	UnitExpression,
 	Identifier,
 	Self,
@@ -73,7 +73,7 @@ export type UseClause =
 	| Super
 	| Crate
 	| Identifier
-	| ScopedIdentifier
+	| QualifiedIdentifier
 	| UseAsClause
 	| UseList
 	| ScopedUseList
@@ -93,7 +93,7 @@ export type ExpressionExceptRange =
 	| Literal
 	| Identifier
 	| Self
-	| ScopedIdentifier
+	| QualifiedIdentifier
 	| GenericFunction
 	| AwaitExpression
 	| FieldExpression

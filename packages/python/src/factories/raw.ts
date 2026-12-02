@@ -75,18 +75,13 @@ export const buildTuplePattern = dispatched(() => backend().buildTuplePattern);
 export const buildListPattern = dispatched(() => backend().buildListPattern);
 export const buildDefaultParameter = dispatched(() => backend().buildDefaultParameter);
 export const buildTypedDefaultParameter = dispatched(() => backend().buildTypedDefaultParameter);
-export const buildListSplatPattern = dispatched(() => backend().buildListSplatPattern);
-export const buildDictionarySplatPattern = dispatched(() => backend().buildDictionarySplatPattern);
 export const buildAsPattern = dispatched(() => backend().buildAsPattern);
 export const buildNotOperator = dispatched(() => backend().buildNotOperator);
 export const buildBooleanOperator = dispatched(() => backend().buildBooleanOperator);
 export const buildBinaryOperator = dispatched(() => backend().buildBinaryOperator);
 export const buildUnaryOperator = dispatched(() => backend().buildUnaryOperator);
 export const buildComparisonOperator = dispatched(() => backend().buildComparisonOperator);
-export const buildLambda = dispatched(() => backend().buildLambda);
-export const buildLambdaWithinForInClause = dispatched(() => backend().buildLambdaWithinForInClause);
 export const buildAugmentedAssignment = dispatched(() => backend().buildAugmentedAssignment);
-export const buildPatternList = dispatched(() => backend().buildPatternList);
 export const buildYield = dispatched(() => backend().buildYield);
 export const buildAttribute = dispatched(() => backend().buildAttribute);
 export const buildSubscript = dispatched(() => backend().buildSubscript);
@@ -144,7 +139,6 @@ export const buildFormatSpecifierText = dispatched(() => backend().buildFormatSp
 export const buildTypeParams = dispatched(() => backend().buildTypeParams);
 export const buildTypeParamsItems = dispatched(() => backend().buildTypeParamsItems);
 export const buildTuplePatternElements = dispatched(() => backend().buildTuplePatternElements);
-export const buildCasePatternList = dispatched(() => backend().buildCasePatternList);
 export const buildTupleElements = dispatched(() => backend().buildTupleElements);
 export const buildExceptClauseExceptionAs = dispatched(() => backend().buildExceptClauseExceptionAs);
 export const buildCaseTuplePattern = dispatched(() => backend().buildCaseTuplePattern);
@@ -181,8 +175,6 @@ export const buildSimplePatternNegative = dispatched(() => backend().buildSimple
 export const buildExceptClauseExceptionList = dispatched(() => backend().buildExceptClauseExceptionList);
 export const buildExceptClauseException = dispatched(() => backend().buildExceptClauseException);
 export const buildParenthesizedImportList = dispatched(() => backend().buildParenthesizedImportList);
-export const buildSplatPatternList = dispatched(() => backend().buildSplatPatternList);
-export const buildSplatPatternDictionary = dispatched(() => backend().buildSplatPatternDictionary);
 export const buildAssignmentEq = dispatched(() => backend().buildAssignmentEq);
 export const buildAssignmentType = dispatched(() => backend().buildAssignmentType);
 export const buildAssignmentTyped = dispatched(() => backend().buildAssignmentTyped);
@@ -216,7 +208,11 @@ export const buildDecoratedDefinitionClassDeclaration = dispatched(
 	() => backend().buildDecoratedDefinitionClassDeclaration
 );
 export const buildNames = dispatched(() => backend().buildNames);
+export const buildBareTuplePattern = dispatched(() => backend().buildBareTuplePattern);
+export const buildRestPattern = dispatched(() => backend().buildRestPattern);
+export const buildMapRestPattern = dispatched(() => backend().buildMapRestPattern);
 export const buildAsPatternTarget = dispatched(() => backend().buildAsPatternTarget);
+export const buildLambdaExpression = dispatched(() => backend().buildLambdaExpression);
 export const buildFormatExpression = dispatched(() => backend().buildFormatExpression);
 export const buildMethodDeclaration = dispatched(() => backend().buildMethodDeclaration);
 
@@ -289,18 +285,13 @@ export const _factoryMap = {
 	list_pattern: buildListPattern,
 	default_parameter: buildDefaultParameter,
 	typed_default_parameter: buildTypedDefaultParameter,
-	list_splat_pattern: buildListSplatPattern,
-	dictionary_splat_pattern: buildDictionarySplatPattern,
 	as_pattern: buildAsPattern,
 	not_operator: buildNotOperator,
 	boolean_operator: buildBooleanOperator,
 	binary_operator: buildBinaryOperator,
 	unary_operator: buildUnaryOperator,
 	comparison_operator: buildComparisonOperator,
-	lambda: buildLambda,
-	lambda_within_for_in_clause: buildLambdaWithinForInClause,
 	augmented_assignment: buildAugmentedAssignment,
-	pattern_list: buildPatternList,
 	yield: buildYield,
 	attribute: buildAttribute,
 	subscript: buildSubscript,
@@ -358,7 +349,6 @@ export const _factoryMap = {
 	type_params: buildTypeParams,
 	type_params_items: buildTypeParamsItems,
 	tuple_pattern_elements: buildTuplePatternElements,
-	case_pattern_list: buildCasePatternList,
 	tuple_elements: buildTupleElements,
 	except_clause_exception_as: buildExceptClauseExceptionAs,
 	case_tuple_pattern: buildCaseTuplePattern,
@@ -395,8 +385,6 @@ export const _factoryMap = {
 	except_clause_exception_list: buildExceptClauseExceptionList,
 	except_clause_exception: buildExceptClauseException,
 	parenthesized_import_list: buildParenthesizedImportList,
-	splat_pattern_list: buildSplatPatternList,
-	splat_pattern_dictionary: buildSplatPatternDictionary,
 	assignment_eq: buildAssignmentEq,
 	assignment_type: buildAssignmentType,
 	assignment_typed: buildAssignmentTyped,
@@ -428,7 +416,11 @@ export const _factoryMap = {
 	suite_block_class_declaration: buildSuiteBlockClassDeclaration,
 	decorated_definition_class_declaration: buildDecoratedDefinitionClassDeclaration,
 	names: buildNames,
+	bare_tuple_pattern: buildBareTuplePattern,
+	rest_pattern: buildRestPattern,
+	map_rest_pattern: buildMapRestPattern,
 	as_pattern_target: buildAsPatternTarget,
+	lambda_expression: buildLambdaExpression,
 	format_expression: buildFormatExpression,
 	method_declaration: buildMethodDeclaration
 } as const;

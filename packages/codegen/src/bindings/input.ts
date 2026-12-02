@@ -219,7 +219,11 @@ export async function grammarInput(
 	const model = slotModelOf(record, raw);
 	const effects = raw.bindingEffects ?? [];
 	const aliases = effects.filter((effect) => effect.kind === 'alias');
-	const nameOf = boundNameOf(renamedFromOf(record), aliases);
+	const nameOf = boundNameOf(
+		renamedFromOf(record),
+		aliases,
+		effects.filter((effect) => effect.kind === 'merge')
+	);
 	const known = (vocabulary ?? (await readVocabulary(VOCABULARY_DIR))).composedAs(compositionOf(grammar));
 	const facts = bindFacts(
 		await readBindings(readFileSync(scmPath, 'utf8')),

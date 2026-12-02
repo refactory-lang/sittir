@@ -109,7 +109,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildVisibilityModifierPubScopeInPath>
 	>;
 	readonly visibilityModifierPubScopeInPath$scopedIdentifier: Seat<
-		ArgsOf<Table['buildScopedIdentifier']>,
+		ArgsOf<Table['buildQualifiedIdentifier']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScopeInPath>
 	>;
 	readonly visibilityModifierPubScopeInPath: {
@@ -744,9 +744,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly abstractType: Table['buildAbstractType'];
 	readonly dynamicType: Table['buildDynamicType'];
 	readonly macroInvocation: Table['buildMacroInvocation'];
-	readonly scopedIdentifier: Table['buildScopedIdentifier'];
-	readonly scopedTypeIdentifierInExpressionPosition: Table['buildScopedTypeIdentifierInExpressionPosition'];
-	readonly scopedTypeIdentifier: Table['buildScopedTypeIdentifier'];
 	readonly unaryExpression: Table['buildUnaryExpression'];
 	readonly tryExpression: Table['buildTryExpression'];
 	readonly binaryExpression: Table['buildBinaryExpression'];
@@ -881,6 +878,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly extensionDeclarationBody: Table['buildExtensionDeclarationBody'];
 	readonly receiverParameterDeclaration: Table['buildReceiverParameterDeclaration'];
 	readonly parametersElementsReceiver: Routes<Table>['parametersElementsReceiver'];
+	readonly qualifiedIdentifier: Table['buildQualifiedIdentifier'];
 	readonly methodDeclaration: Table['buildMethodDeclaration'];
 	readonly signatureMethodDeclaration: Table['buildSignatureMethodDeclaration'];
 	readonly macroDefinition: Routes<Table>['macroDefinition'];
@@ -970,7 +968,7 @@ export interface Ir<Table extends AnyTable> {
 		readonly metavariable: typeof F.buildMetavariable;
 		readonly pointer: Routes<Table>['pointerType'];
 		readonly generic: Table['buildGenericType'];
-		readonly scopedIdentifier: Table['buildScopedTypeIdentifier'];
+		readonly qualifiedIdentifier: Table['buildQualifiedIdentifier'];
 		readonly tuple: Table['buildTupleType'];
 		readonly unit: typeof F.buildUnitType;
 		readonly array: Table['buildArrayType'];
@@ -994,7 +992,7 @@ export interface Ir<Table extends AnyTable> {
 		readonly yield: Table['buildYieldExpression'];
 		readonly identifier: typeof F.buildIdentifier;
 		readonly self: typeof F.buildSelf;
-		readonly scopedIdentifier: Table['buildScopedIdentifier'];
+		readonly qualifiedIdentifier: Table['buildQualifiedIdentifier'];
 		readonly genericFunction: Table['buildGenericFunction'];
 		readonly await: Table['buildAwaitExpression'];
 		readonly field: Table['buildFieldExpression'];
@@ -1024,7 +1022,7 @@ export interface Ir<Table extends AnyTable> {
 	};
 	readonly pattern: {
 		readonly identifier: typeof F.buildIdentifier;
-		readonly scopedIdentifier: Table['buildScopedIdentifier'];
+		readonly qualifiedIdentifier: Table['buildQualifiedIdentifier'];
 		readonly generic: Table['buildGenericPattern'];
 		readonly tuple: Table['buildTuplePattern'];
 		readonly tupleStruct: Routes<Table>['tupleStructPattern'];
@@ -1152,7 +1150,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	const visibilityModifierPubScopeInPath$scopedIdentifier: Routes<Table>['visibilityModifierPubScopeInPath$scopedIdentifier'] =
 		K.visibilityModifierPubScopeInPath$scopedIdentifier(
 			F.buildVisibilityModifierPubScopeInPath,
-			$at('buildScopedIdentifier')
+			$at('buildQualifiedIdentifier')
 		);
 	const visibilityModifierPubScopeInPath: Routes<Table>['visibilityModifierPubScopeInPath'] = Object.freeze({
 		self: visibilityModifierPubScopeInPath$self,
@@ -1753,9 +1751,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		abstractType: $at('buildAbstractType'),
 		dynamicType: $at('buildDynamicType'),
 		macroInvocation: $at('buildMacroInvocation'),
-		scopedIdentifier: $at('buildScopedIdentifier'),
-		scopedTypeIdentifierInExpressionPosition: $at('buildScopedTypeIdentifierInExpressionPosition'),
-		scopedTypeIdentifier: $at('buildScopedTypeIdentifier'),
 		unaryExpression: $at('buildUnaryExpression'),
 		tryExpression: $at('buildTryExpression'),
 		binaryExpression: $at('buildBinaryExpression'),
@@ -1890,6 +1885,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		extensionDeclarationBody: $at('buildExtensionDeclarationBody'),
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
 		parametersElementsReceiver: parametersElementsReceiver,
+		qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 		methodDeclaration: $at('buildMethodDeclaration'),
 		signatureMethodDeclaration: $at('buildSignatureMethodDeclaration'),
 		macroDefinition: macroDefinition,
@@ -1979,7 +1975,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			metavariable: F.buildMetavariable,
 			pointer: pointerType,
 			generic: $at('buildGenericType'),
-			scopedIdentifier: $at('buildScopedTypeIdentifier'),
+			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 			tuple: $at('buildTupleType'),
 			unit: F.buildUnitType,
 			array: $at('buildArrayType'),
@@ -2003,7 +1999,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			yield: $at('buildYieldExpression'),
 			identifier: F.buildIdentifier,
 			self: F.buildSelf,
-			scopedIdentifier: $at('buildScopedIdentifier'),
+			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 			genericFunction: $at('buildGenericFunction'),
 			await: $at('buildAwaitExpression'),
 			field: $at('buildFieldExpression'),
@@ -2033,7 +2029,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		} as const),
 		pattern: Object.freeze({
 			identifier: F.buildIdentifier,
-			scopedIdentifier: $at('buildScopedIdentifier'),
+			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 			generic: $at('buildGenericPattern'),
 			tuple: $at('buildTuplePattern'),
 			tupleStruct: tupleStructPattern,

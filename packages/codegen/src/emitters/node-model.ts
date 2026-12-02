@@ -87,6 +87,7 @@ interface SerializedNodeBase {
 	renamedFrom?: string;
 	splitFrom?: string;
 	aliasStorage?: string;
+	foldedKinds?: readonly string[];
 	variantOf?: string;
 	factoryShape?: FactoryShape;
 	forwardsTo?: string;
@@ -262,6 +263,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 		...(node.renamedFrom !== undefined ? { renamedFrom: node.renamedFrom } : {}),
 		...(node.splitFrom !== undefined ? { splitFrom: node.splitFrom } : {}),
 		...(node.aliasStorage !== undefined ? { aliasStorage: node.aliasStorage } : {}),
+		...(node.foldedKinds !== undefined ? { foldedKinds: node.foldedKinds.map((folded) => folded.kind) } : {}),
 		...(node.variantOf !== undefined ? { variantOf: node.variantOf } : {})
 	};
 	switch (node.modelType) {

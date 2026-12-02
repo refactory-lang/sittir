@@ -209,7 +209,7 @@ export interface KindMembers {
 		| TSKindId.AbstractMethodSignatureSetter;
 	[TSKindId.Type]:
 		| TSKindId.TypeIdentifier
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ThisType
 		| TSKindId.ParenthesizedType
 		| TSKindId.AnyKeyword
@@ -222,7 +222,6 @@ export interface KindMembers {
 		| TSKindId.UnknownKeyword
 		| TSKindId.NeverKeyword
 		| TSKindId.ObjectKeyword
-		| TSKindId.NestedTypeIdentifier
 		| TSKindId.GenericType
 		| TSKindId.ObjectType
 		| TSKindId.ArrayType
@@ -245,7 +244,7 @@ export interface KindMembers {
 		| TSKindId.TypeQueryCallExpressionInTypeAnnotation;
 	[TSKindId.PrimaryType]:
 		| TSKindId.TypeIdentifier
-		| TSKindId.NestedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ThisType
 		| TSKindId.ParenthesizedType
 		| TSKindId.AnyKeyword
@@ -258,7 +257,6 @@ export interface KindMembers {
 		| TSKindId.UnknownKeyword
 		| TSKindId.NeverKeyword
 		| TSKindId.ObjectKeyword
-		| TSKindId.NestedTypeIdentifier
 		| TSKindId.GenericType
 		| TSKindId.ObjectType
 		| TSKindId.ArrayType
@@ -468,9 +466,6 @@ export interface IsGuards {
 	arrayPattern<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ArrayPattern };
-	nestedIdentifier<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.NestedIdentifier };
 	class<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Class };
@@ -1129,6 +1124,9 @@ export interface IsGuards {
 	shorthandPropertyIdentifierPattern<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ShorthandPropertyIdentifierPattern };
+	qualifiedIdentifier<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.QualifiedIdentifier };
 	propertyIdentifier<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.PropertyIdentifier };
@@ -1672,12 +1670,12 @@ const _supertype_publicFieldDefinition_ids = new Set<number>([467, 468]);
 const _supertype_methodSignature_ids = new Set<number>([461, 462, 463]);
 const _supertype_abstractMethodSignature_ids = new Set<number>([464, 465, 466]);
 const _supertype_type_ids = new Set<number>([
-	510, 244, 509, 366, 40, 41, 42, 43, 44, 125, 78, 126, 127, 46, 319, 351, 369, 378, 379, 365, 358, 359, 364, 362, 360,
-	350, 348, 382, 381, 383, 380, 345, 349, 335, 336
+	510, 244, 509, 366, 40, 41, 42, 43, 44, 125, 78, 126, 127, 46, 351, 369, 378, 379, 365, 358, 359, 364, 362, 360, 350,
+	348, 382, 381, 383, 380, 345, 349, 335, 336
 ]);
 const _supertype_primaryType_ids = new Set<number>([
-	510, 244, 509, 366, 40, 41, 42, 43, 44, 125, 78, 126, 127, 46, 319, 351, 369, 378, 379, 365, 358, 359, 364, 362, 360,
-	350, 348, 382, 381
+	510, 244, 509, 366, 40, 41, 42, 43, 44, 125, 78, 126, 127, 46, 351, 369, 378, 379, 365, 358, 359, 364, 362, 360, 350,
+	348, 382, 381
 ]);
 const _supertype_indexSignature_ids = new Set<number>([411, 412]);
 const _supertype_classBodyMember_ids = new Set<number>([408, 409, 290, 410, 407]);
@@ -1911,7 +1909,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ObjectAssignmentPattern_guard = _g(TSKindId.ObjectAssignmentPattern);
 	const _kind_Array_guard = _g(TSKindId.Array);
 	const _kind_ArrayPattern_guard = _g(TSKindId.ArrayPattern);
-	const _kind_NestedIdentifier_guard = _g(TSKindId.NestedIdentifier);
 	const _kind_Class_guard = _g(TSKindId.Class);
 	const _kind_ClassHeritageExtendsClause_guard = _g(TSKindId.ClassHeritageExtendsClause);
 	const _kind_ClassHeritage_guard = _g(TSKindId.ClassHeritage);
@@ -2029,6 +2026,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_StatementIdentifier_guard = _g(TSKindId.StatementIdentifier);
 	const _kind_ShorthandPropertyIdentifier_guard = _g(TSKindId.ShorthandPropertyIdentifier);
 	const _kind_ShorthandPropertyIdentifierPattern_guard = _g(TSKindId.ShorthandPropertyIdentifierPattern);
+	const _kind_QualifiedIdentifier_guard = _g(TSKindId.QualifiedIdentifier);
 	const _kind_PropertyIdentifier_guard = _g(TSKindId.PropertyIdentifier);
 	const _kind_TypeIdentifier_guard = _g(TSKindId.TypeIdentifier);
 	const _kind_InterfaceBody_guard = _g(TSKindId.InterfaceBody);
@@ -2318,7 +2316,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		objectAssignmentPattern: _kind_ObjectAssignmentPattern_guard,
 		array: _kind_Array_guard,
 		arrayPattern: _kind_ArrayPattern_guard,
-		nestedIdentifier: _kind_NestedIdentifier_guard,
 		class: _kind_Class_guard,
 		classDeclaration: _kind_ClassDeclaration_guard,
 		classHeritage: _form_ClassHeritage_guard,
@@ -2515,6 +2512,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		statementIdentifier: _kind_StatementIdentifier_guard,
 		shorthandPropertyIdentifier: _kind_ShorthandPropertyIdentifier_guard,
 		shorthandPropertyIdentifierPattern: _kind_ShorthandPropertyIdentifierPattern_guard,
+		qualifiedIdentifier: _kind_QualifiedIdentifier_guard,
 		propertyIdentifier: _kind_PropertyIdentifier_guard,
 		typeIdentifier: _kind_TypeIdentifier_guard,
 		interfaceBody: _kind_InterfaceBody_guard,

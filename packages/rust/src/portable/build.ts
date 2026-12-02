@@ -223,7 +223,7 @@ const clause_bounds_removed$218_type = (value: clause_bounds_removed$218_type$It
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -246,7 +246,7 @@ const clause_bounds_removed$218_type = (value: clause_bounds_removed$218_type$It
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('clause.bounds.removed.type', value);
@@ -4741,7 +4741,7 @@ const clause_where_predicate$212_bounds$item = (value: clause_where_predicate$21
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 217, 218, 236, 239, 240, 242, 243,
-					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					244, 246, 248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -4770,7 +4770,7 @@ const clause_where_predicate$212_bounds$item = (value: clause_where_predicate$21
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('clause.where.predicate.bounds', value);
@@ -4909,7 +4909,7 @@ const clause_where_predicate$212_left = (value: clause_where_predicate$212_left$
 			seated(
 				value,
 				[
-					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 217, 239, 240, 243, 246, 252, 253, 265,
+					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 217, 239, 240, 243, 246, 252, 253, 263,
 					341, 388, 389, 483
 				]
 			)
@@ -4928,7 +4928,7 @@ const clause_where_predicate$212_left = (value: clause_where_predicate$212_left$
 			return identifier_lifetime$239(value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'array':
 		case 'type.array':
 			return type_array$240(value);
@@ -5102,7 +5102,7 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -5125,7 +5125,7 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.constant.type', value);
@@ -8075,7 +8075,7 @@ const declaration_parameter_receiver$438_type = (value: declaration_parameter_re
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -8098,7 +8098,7 @@ const declaration_parameter_receiver$438_type = (value: declaration_parameter_re
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.parameter.receiver.type', value);
@@ -8534,7 +8534,7 @@ const declaration_type_parameter$221_bounds$item = (value: declaration_type_para
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 217, 218, 236, 239, 240, 242, 243,
-					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					244, 246, 248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -8563,7 +8563,7 @@ const declaration_type_parameter$221_bounds$item = (value: declaration_type_para
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.type_parameter.bounds', value);
@@ -8726,7 +8726,7 @@ const declaration_type_parameter$221_default = (value: declaration_type_paramete
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -8749,7 +8749,7 @@ const declaration_type_parameter$221_default = (value: declaration_type_paramete
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.type_parameter.default', value);
@@ -8943,7 +8943,7 @@ const declaration_type_parameter_lifetime$222_bounds$item = (
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 217, 218, 236, 239, 240, 242, 243,
-					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					244, 246, 248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -8972,7 +8972,7 @@ const declaration_type_parameter_lifetime$222_bounds$item = (
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.type_parameter.lifetime.bounds', value);
@@ -9338,7 +9338,7 @@ const declaration_type_parameter_value$220_type = (value: declaration_type_param
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -9361,7 +9361,7 @@ const declaration_type_parameter_value$220_type = (value: declaration_type_param
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.type_parameter.value.type', value);
@@ -9745,7 +9745,7 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -9768,7 +9768,7 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.variable.type', value);
@@ -10833,7 +10833,7 @@ const declaration_variable$223_type = (value: declaration_variable$223_type$Item
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -10856,7 +10856,7 @@ const declaration_variable$223_type = (value: declaration_variable$223_type$Item
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.variable.type', value);
@@ -23501,7 +23501,7 @@ const element_type_binding$251_type = (value: element_type_binding$251_type$Item
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -23524,7 +23524,7 @@ const element_type_binding$251_type = (value: element_type_binding$251_type$Item
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('element.type_binding.type', value);
@@ -60956,7 +60956,7 @@ const expression_cast_conversion$273_type = (value: expression_cast_conversion$2
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -60979,7 +60979,7 @@ const expression_cast_conversion$273_type = (value: expression_cast_conversion$2
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('expression.cast.conversion.type', value);
@@ -62924,7 +62924,7 @@ const expression_collection_struct$282_name = (value: expression_collection_stru
 		return unnumbered('expression.collection.struct.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [247, 264, 483])) return value;
+		if (seated(value, [247, 263, 483])) return value;
 		return unseated('expression.collection.struct.name', value);
 	}
 	switch (value.$path) {
@@ -62932,7 +62932,7 @@ const expression_collection_struct$282_name = (value: expression_collection_stru
 			return unbuilt('expression.collection.struct.name', value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$264(value);
+			return identifier_qualified$263(value);
 		case 'turbofish':
 		case 'type.generic.turbofish':
 			return type_generic_turbofish$247(value);
@@ -63811,7 +63811,7 @@ const expression_lambda$369_returnType = (value: expression_lambda$369_returnTyp
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -63834,7 +63834,7 @@ const expression_lambda$369_returnType = (value: expression_lambda$369_returnTyp
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('expression.lambda.returnType', value);
@@ -82551,7 +82551,7 @@ const identifier_qualified$263_name = (value: identifier_qualified$263_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 125])) return value;
+		if (seated(value, [1, 125, 483])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
@@ -82584,188 +82584,6 @@ type identifier_qualified$263_qualifier$Item =
 	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
 	| RustMap['nodes']['type.generic.turbofish'];
 const identifier_qualified$263_qualifier = (value: identifier_qualified$263_qualifier$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'crate':
-				return 126;
-			case 'self':
-				return 480;
-			case 'super':
-				return 125;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 125, 126, 127, 237, 247, 263, 480])) return value;
-		return unseated('identifier.qualified.qualifier', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return unbuilt('identifier.qualified.qualifier', value);
-		case 'metavariable':
-		case 'identifier.metavariable': {
-			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
-			return identifier_metavariable$127(value);
-		}
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$263(value);
-		case 'bracketed':
-		case 'type.bracketed':
-			return type_bracketed$237(value);
-		case 'generic':
-		case 'type.generic':
-			return unbuilt('identifier.qualified.qualifier', value);
-		case 'turbofish':
-		case 'type.generic.turbofish':
-			return type_generic_turbofish$247(value);
-		default:
-			return unbuilt('identifier.qualified.qualifier', value);
-	}
-};
-type identifier_qualified$264_name$Item =
-	| 'super'
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier'];
-const identifier_qualified$264_name = (value: identifier_qualified$264_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [483])) return value;
-		return unseated('identifier.qualified.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
-		default:
-			return unbuilt('identifier.qualified.name', value);
-	}
-};
-type identifier_qualified$264_qualifier$Item =
-	| 'crate'
-	| 'self'
-	| 'super'
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
-	| BuildInput<RustMap, 'type.bracketed'>
-	| TailInput<RustMap, 'type.bracketed', 'bracketed'>
-	| RustMap['nodes']['type.bracketed']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.generic.turbofish'>
-	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish'];
-const identifier_qualified$264_qualifier = (value: identifier_qualified$264_qualifier$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'crate':
-				return 126;
-			case 'self':
-				return 480;
-			case 'super':
-				return 125;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 125, 126, 127, 247, 263, 480])) return value;
-		return unseated('identifier.qualified.qualifier', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return unbuilt('identifier.qualified.qualifier', value);
-		case 'metavariable':
-		case 'identifier.metavariable': {
-			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
-			return identifier_metavariable$127(value);
-		}
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$263(value);
-		case 'bracketed':
-		case 'type.bracketed':
-			return unbuilt('identifier.qualified.qualifier', value);
-		case 'generic':
-		case 'type.generic':
-			return unbuilt('identifier.qualified.qualifier', value);
-		case 'turbofish':
-		case 'type.generic.turbofish':
-			return type_generic_turbofish$247(value);
-		default:
-			return unbuilt('identifier.qualified.qualifier', value);
-	}
-};
-type identifier_qualified$265_name$Item =
-	| 'super'
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier'];
-const identifier_qualified$265_name = (value: identifier_qualified$265_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [483])) return value;
-		return unseated('identifier.qualified.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
-		default:
-			return unbuilt('identifier.qualified.name', value);
-	}
-};
-type identifier_qualified$265_qualifier$Item =
-	| 'crate'
-	| 'self'
-	| 'super'
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
-	| BuildInput<RustMap, 'type.bracketed'>
-	| TailInput<RustMap, 'type.bracketed', 'bracketed'>
-	| RustMap['nodes']['type.bracketed']
-	| BuildInput<RustMap, 'type.generic'>
-	| TailInput<RustMap, 'type.generic', 'generic'>
-	| RustMap['nodes']['type.generic']
-	| BuildInput<RustMap, 'type.generic.turbofish'>
-	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish'];
-const identifier_qualified$265_qualifier = (value: identifier_qualified$265_qualifier$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
@@ -87291,7 +87109,7 @@ const pattern_struct$319_type = (value: pattern_struct$319_type$Item) => {
 		return unnumbered('pattern.struct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [265, 483])) return value;
+		if (seated(value, [263, 483])) return value;
 		return unseated('pattern.struct.type', value);
 	}
 	switch (value.$path) {
@@ -87300,7 +87118,7 @@ const pattern_struct$319_type = (value: pattern_struct$319_type$Item) => {
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		default:
 			return unbuilt('pattern.struct.type', value);
 	}
@@ -110216,7 +110034,7 @@ const type_array$240_element = (value: type_array$240_element$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -110239,7 +110057,7 @@ const type_array$240_element = (value: type_array$240_element$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.array.element', value);
@@ -111027,7 +110845,7 @@ const type_bounded$248_left = (value: type_bounded$248_left$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 239, 240, 242, 243, 244,
-					246, 248, 249, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					246, 248, 249, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -111056,7 +110874,7 @@ const type_bounded$248_left = (value: type_bounded$248_left$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.bounded.left', value);
@@ -111225,7 +111043,7 @@ const type_bounded$248_right = (value: type_bounded$248_right$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 239, 240, 242, 243, 244,
-					246, 248, 249, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					246, 248, 249, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -111254,7 +111072,7 @@ const type_bounded$248_right = (value: type_bounded$248_right$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.bounded.right', value);
@@ -111418,7 +111236,7 @@ const type_bracketed$237_type = (value: type_bracketed$237_type$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 238, 240, 242, 243, 244,
-					246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					246, 248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -111440,7 +111258,7 @@ const type_bracketed$237_type = (value: type_bracketed$237_type$Item) => {
 			return identifier_metavariable$127(value);
 		}
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.bracketed.type', value);
@@ -111503,7 +111321,7 @@ const type_dynamic$256_trait = (value: type_dynamic$256_trait$Item) => {
 		return unnumbered('type.dynamic.trait', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [217, 242, 243, 246, 265, 382, 383, 483])) return value;
+		if (seated(value, [217, 242, 243, 246, 263, 382, 383, 483])) return value;
 		return unseated('type.dynamic.trait', value);
 	}
 	switch (value.$path) {
@@ -111514,7 +111332,7 @@ const type_dynamic$256_trait = (value: type_dynamic$256_trait$Item) => {
 			return unbuilt('type.dynamic.trait', value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'function':
 		case 'type.function':
 			return unbuilt('type.dynamic.trait', value);
@@ -111544,7 +111362,7 @@ const type_generic$246_type = (value: type_generic$246_type$Item) => {
 		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 265, 483])) return value;
+		if (seated(value, [1, 263, 483])) return value;
 		return unseated('type.generic.type', value);
 	}
 	switch (value.$path) {
@@ -111553,7 +111371,7 @@ const type_generic$246_type = (value: type_generic$246_type$Item) => {
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		default:
 			return unbuilt('type.generic.type', value);
 	}
@@ -111750,7 +111568,7 @@ const type_pointer$388_type = (value: type_pointer$388_type$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -111773,7 +111591,7 @@ const type_pointer$388_type = (value: type_pointer$388_type$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.pointer.type', value);
@@ -111936,7 +111754,7 @@ const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -111959,7 +111777,7 @@ const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.pointer.type', value);
@@ -112122,7 +111940,7 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -112145,7 +111963,7 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.qualified.alias', value);
@@ -112308,7 +112126,7 @@ const type_qualified$238_type = (value: type_qualified$238_type$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -112331,7 +112149,7 @@ const type_qualified$238_type = (value: type_qualified$238_type$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.qualified.type', value);
@@ -112510,7 +112328,7 @@ const type_reference$252_type = (value: type_reference$252_type$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -112533,7 +112351,7 @@ const type_reference$252_type = (value: type_reference$252_type$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.reference.type', value);
@@ -112696,7 +112514,7 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -112719,7 +112537,7 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$265(value);
+			return identifier_qualified$263(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.tuple.types', value);
@@ -114258,32 +114076,12 @@ const identifier_metavariable$127 = (
 };
 const identifier_qualified$263 = (
 	input: PathInput<RustMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.scopedIdentifier> => {
+): ReturnType<typeof b.qualifiedIdentifier> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
-	return b.scopedIdentifier({
+	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$263_qualifier(input.qualifier),
 		name: identifier_qualified$263_name(input.name)
-	});
-};
-const identifier_qualified$264 = (
-	input: PathInput<RustMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.scopedTypeIdentifierInExpressionPosition> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
-	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
-	return b.scopedTypeIdentifierInExpressionPosition({
-		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$264_qualifier(input.qualifier),
-		name: identifier_qualified$264_name(input.name)
-	});
-};
-const identifier_qualified$265 = (
-	input: PathInput<RustMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.scopedTypeIdentifier> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
-	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
-	return b.scopedTypeIdentifier({
-		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$265_qualifier(input.qualifier),
-		name: identifier_qualified$265_name(input.name)
 	});
 };
 const literal_boolean$116 = (input: PathInput<RustMap, 'literal.boolean'>) => {
@@ -116081,6 +115879,9 @@ const identifier_metavariable = (input: PathInput<RustMap, 'identifier.metavaria
 	if (input.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
 	return identifier_metavariable$127(input);
 };
+const identifier_qualified = (input: PathInput<RustMap, 'identifier.qualified'>) => {
+	return identifier_qualified$263(input);
+};
 const literal_boolean = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	if (input.$value === true) return literal_boolean$116(input);
 	if (input.$value === false) return literal_boolean$117(input);
@@ -116392,7 +116193,12 @@ export const portableBuild = {
 		unary: { deref: expression_unary_deref, negation: expression_unary_negation, not: expression_unary_not },
 		yield: expression_yield
 	},
-	identifier: { label: identifier_label, lifetime: identifier_lifetime, metavariable: identifier_metavariable },
+	identifier: {
+		label: identifier_label,
+		lifetime: identifier_lifetime,
+		metavariable: identifier_metavariable,
+		qualified: identifier_qualified
+	},
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		number: {

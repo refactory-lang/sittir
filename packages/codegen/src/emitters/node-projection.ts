@@ -70,7 +70,7 @@ function collectNodeNodes(nodeMap: NodeMap): AssembledNode[] {
 	const nodes: AssembledNode[] = [];
 	const seenTypeNames = supertypeNodeTypeNames(nodeMap);
 	for (const [, node] of nodeMap.nodes) {
-		if (!isConcreteNodeNode(node)) continue;
+		if (!isConcreteNodeNode(node) || node.foldedInto !== undefined) continue;
 		if (seenTypeNames.has(node.typeName)) continue;
 		seenTypeNames.add(node.typeName);
 		nodes.push(node);
@@ -171,7 +171,11 @@ function terminalNodeLiteralForKind(kind: string, nodeMap: NodeMap): NodeLiteral
 export function displayClaimedIds(nodeMap: NodeMap): ReadonlySet<number> {
 	return new Set(
 		[...nodeMap.nodes.values()].flatMap((node) =>
-			node instanceof AssembledAlias ? [node.aliasTypeId] : node.aliasStorageNode !== undefined && node.kindId !== undefined ? [node.kindId] : []
+			node instanceof AssembledAlias
+				? [node.aliasTypeId]
+				: (node.aliasStorageNode !== undefined || node.foldedKinds !== undefined) && node.kindId !== undefined
+					? [node.kindId]
+					: []
 		)
 	);
 }
@@ -561,7 +565,10 @@ export function enumKindArgs(ownId: number, ctx: ReadFactsCtx): string {
 }
 
 function foldedTokens(id: number, ctx: ReadFactsCtx): number[] {
-	return (ctx.folds.get(id) ?? []).filter((raw) => ctx.kindEntries.find((entry) => entry.id === raw)?.literalText !== undefined);
+	return (ctx.folds.get(id) ?? []).filter((raw) => {
+		const entry = ctx.kindEntries.find((row) => row.id === raw);
+		return entry?.literalText !== undefined || (entry !== undefined && ctx.nodeMap.nodes.get(entry.kind)?.foldedInto !== undefined);
+	});
 }
 
 export function variantKindArgs(ids: readonly number[], display: boolean, ctx: ReadFactsCtx): string {

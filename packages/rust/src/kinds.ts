@@ -265,7 +265,7 @@ export enum TSKindId {
 	DelimTokenTree = 260,
 	DelimTokens = 261,
 	NonDelimToken = 262,
-	ScopedIdentifier = 263,
+	QualifiedIdentifier = 263,
 	ScopedTypeIdentifierInExpressionPosition = 264,
 	ScopedTypeIdentifier = 265,
 	RangeExpression = 266,
