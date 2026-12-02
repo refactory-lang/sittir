@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classifyTokenChoice, distributeLeafEnum, distributeTokenForms, factorSharedOptional } from '../transform/token-forms.ts';
+import { canonicalRuleText, classifyTokenChoice, distributeLeafEnum, distributeTokenForms, factorSharedOptional } from '../transform/token-forms.ts';
 import type { RuntimeRule } from '../../types/runtime-shapes.ts';
 
 const S = (value: string) => ({ type: 'STRING', value }) as unknown as RuntimeRule;
@@ -14,6 +14,21 @@ const repeat1 = (content: RuntimeRule) => ({ type: 'REPEAT1', content }) as unkn
 const optionalRule = (content: RuntimeRule) => ({ type: 'OPTIONAL', content }) as unknown as RuntimeRule;
 const fieldOf = (name: string, content: RuntimeRule) => ({ type: 'FIELD', name, content }) as unknown as RuntimeRule;
 const shape = (r: RuntimeRule): unknown => JSON.parse(JSON.stringify(r));
+
+describe('canonicalRuleText', () => {
+	it('reads a rule whose annotations are undefined as one with none', () => {
+		const bare = seq(S('a'), S('b'));
+		expect(canonicalRuleText({ ...bare, annotations: undefined } as unknown as RuntimeRule)).toBe(canonicalRuleText(bare));
+	});
+	it('reads a rule whose only annotation records erased empty choices as one with none', () => {
+		const bare = seq(S('a'), S('b'));
+		expect(canonicalRuleText({ ...bare, annotations: { emptyChoices: ['members.1'] } } as unknown as RuntimeRule)).toBe(canonicalRuleText(bare));
+	});
+	it('splits a token whose arm has undefined annotations into its forms', () => {
+		const arms = (distributeTokenForms(token(choice({ ...seq(S('a'), S('b')), annotations: undefined } as unknown as RuntimeRule, seq(S('c'), S('d')))), 'source') as unknown as { members: unknown[] }).members;
+		expect(arms).toHaveLength(2);
+	});
+});
 
 describe('classifyTokenChoice', () => {
 	it('a choice with a blank arm is presence', () => {

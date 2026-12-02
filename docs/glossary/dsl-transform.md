@@ -1774,7 +1774,7 @@ A node's own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`), each 
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::withoutEmptyChoices`
 
-A rule's annotations without `emptyChoices`, or `undefined` when nothing else is left, so `canonicalRuleText` reads a rule that carries only that record the same as one that carries no annotations.
+A rule's annotations without `emptyChoices`, or `undefined` when nothing else is left or the rule has none (an `annotations` key a spread left `undefined` included), so `canonicalRuleText` reads a rule that carries only that record the same as one that carries no annotations.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`
