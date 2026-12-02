@@ -16,14 +16,14 @@
   - `implicit_array_creation_expression` already has the slot, `comma`, with `multiple: true` and one terminal of multiplicity `array`, but `"storage":"boolean"`;
   - `type_argument_list_unbound` (`<` `repeat(',')` `>`) is a pattern leaf with no slots, because every token of it is fixed text. It becomes a node whose slot is the count, with `<` and `>` as fixed text.
 - The slot takes its name the way any slot does (C#: `commas`).
-- **Python's `import_prefix` is a count too** (the maintainer, 2026-11-24: "yes"). Its whole body is `repeat1('.')`, today a leaf whose text varies (`'..'`). It becomes a node whose one slot is the count, `dots`, so `from .. import x` reads `{ dots: 2 }`. This changes a stable grammar's public surface.
+- **Python's `import_prefix` is a count too** (the maintainer, 2026-11-24: "yes"). Its whole body is `repeat1('.')`, today a leaf whose text varies (`'..'`). It becomes a node whose one slot is the count, `level` (Python's own name for it, `ast.ImportFrom.level`), so `from .. import x` reads `{ level: 2 }`. The relative import's field that holds it keeps its name, `dots`, at both levels: relative_import reads `{ dots: { level: 2 } }`, and the portable relative import reads `{ dots: 2 }` (the maintainer, 2026-12-01, chosen over renaming that field and over the doubled `{ dots: { dots: 2 } }`). This changes a stable grammar's public surface.
 
 ## Read, build and render
 
 | | `new[,,] { 1 }` | `new[] { 1 }` | `typeof(D<,>)` | `from .. import x` |
 |---|---|---|---|---|
-| read | `{ commas: 2 }` | `{ commas: 0 }` | `{ commas: 1 }` | `{ dots: 2 }` |
-| build | `{ commas: 2 }` | `{ commas: 0 }` or absent | `{ commas: 1 }` | `{ dots: 2 }`; 0 is refused |
+| read | `{ commas: 2 }` | `{ commas: 0 }` | `{ commas: 1 }` | `{ level: 2 }` |
+| build | `{ commas: 2 }` | `{ commas: 0 }` or absent | `{ commas: 1 }` | `{ level: 2 }`; 0 is refused |
 
 - **Read.** The slot reads as a non-negative integer, and a `repeat1` slot reads 1 or more. The portable surface reads it as a number.
 - **Build.** The slot takes a non-negative integer, and a `repeat1` slot takes 1 or more. Anything else is refused at build, naming the slot. A `repeat` slot left out is 0.
