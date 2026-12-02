@@ -179,7 +179,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 	}
 	const out: Record<string, R> = { ...rules };
 	const bodies = new Map<string, R>();
-	const bodyKeys = new Map<string, string>();
+	const bodySites = new Map<string, R>();
 	const identities = new Map<string, string>();
 	const ownersOf: Record<string, string[]> = {};
 	for (const [owner, rule] of nonTerminal(rules))
@@ -192,7 +192,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 				const spelled = chosen ?? bodyOf(site);
 				if (!bodies.has(name)) {
 					bodies.set(name, spelled);
-					bodyKeys.set(name, key);
+					bodySites.set(name, site);
 				}
 				if (chosen !== undefined) {
 					const identity = tokenBodyKey(chosen);
@@ -202,7 +202,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 				}
 				if (emptyChoicesWithin(bodies.get(name)).length > 0 && emptyChoicesWithin(spelled).length === 0) {
 					bodies.set(name, spelled);
-					bodyKeys.set(name, key);
+					bodySites.set(name, site);
 				}
 				if (!(ownersOf[name] ??= []).includes(owner)) ownersOf[name].push(owner);
 				return site;
@@ -219,7 +219,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 				const { annotations } = site as R & { annotations?: RuleAnnotations };
 				const kept = withoutEmptyChoices(annotations);
 				const reference = kept === undefined ? ctx.symbol(name) : ({ ...ctx.symbol(name), annotations: kept } as R);
-				const spelled = key === bodyKeys.get(name) ? [] : emptyChoicesWithin(selected.get(key) ?? bodyOf(site));
+				const spelled = site === bodySites.get(name) ? [] : emptyChoicesWithin(selected.get(key) ?? bodyOf(site));
 				return withEmptyChoices(reference, [...emptyChoicesAt(site, ''), ...spelled]);
 			}
 		});

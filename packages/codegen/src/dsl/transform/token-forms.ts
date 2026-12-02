@@ -174,8 +174,8 @@ function dropAt(rule: RuntimeRule, path: readonly number[]): RuntimeRule {
 	return rebuilt(rule, { content: dropAt(contentOf(rule), rest) });
 }
 
-function tokenOverArms(precs: readonly RuntimeRule[], core: RuntimeRule, arms: readonly RuntimeRule[]): RuntimeRule {
-	let out = { type: 'CHOICE', members: arms.map((arm) => ({ ...core, content: arm })) } as unknown as RuntimeRule;
+function tokenOverArms(precs: readonly RuntimeRule[], core: RuntimeRule, arms: readonly RuntimeRule[], erased: readonly string[]): RuntimeRule {
+	let out = withEmptyChoices({ type: 'CHOICE', members: arms.map((arm) => ({ ...core, content: arm })) } as unknown as RuntimeRule, erased);
 	for (let i = precs.length - 1; i >= 0; i--) out = { ...precs[i]!, content: out } as unknown as RuntimeRule;
 	return out;
 }
@@ -185,7 +185,7 @@ export function distributeLeafEnum(rule: RuntimeRule): RuntimeRule {
 	if (!isTokenWrapper(core)) return rule;
 	const body = contentOf(core);
 	if (!isChoiceType(typeOf(body)) || classifyTokenChoice(body) !== 'spelling') return rule;
-	return tokenOverArms(precs, core, membersOf(body));
+	return tokenOverArms(precs, core, membersOf(body), emptyChoicesAt(body, ''));
 }
 
 export function factorSharedOptional(rule: RuntimeRule): RuntimeRule {
@@ -255,5 +255,5 @@ export function distributeTokenForms(rule: RuntimeRule, kind: string, sites: Aut
 		if (prior !== undefined) throw new Error(`token forms: arms ${prior} and ${i} of '${kind}' are identical`);
 		seen.set(key, i);
 	});
-	return withEmptyChoices(tokenOverArms(precStack, core, arms), site.erased);
+	return tokenOverArms(precStack, core, arms, site.erased);
 }

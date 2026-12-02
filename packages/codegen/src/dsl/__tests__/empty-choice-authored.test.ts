@@ -79,6 +79,12 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			[['source', '']]
 		],
 		[
+			'inside one of two inline tokens the shared-optional factoring makes spell the same token',
+			"source: () => seq(token(seq('[', choice(choice('x', choice()), optional('y')), ']')), token(seq('[', optional(choice('x', 'y')), ']')))",
+			{},
+			[['source', 'members.0']]
+		],
+		[
 			'as an arm of a token choice the token-form hoist splits',
 			"source: ($) => repeat($.text), text: () => token(seq('[', choice('x', seq('y', 'z'), choice()), ']'))",
 			{},
@@ -204,6 +210,12 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		['nothing, and the clause hoist moves the optional sequence that holds the choice the factoring rewrote into a rule of its own', "source: ($) => seq('(', optional(seq(',', choice(choice($.a, choice()), optional($.b)), $.a)), ')'), a: () => 'a', b: () => 'b'", '', [['source_group', 'members.1']]],
 		['the whole rule whose arm enrich lifted', LIFTED, "edits: { source: { '.': () => /x/ } }", []],
 		['the arm enrich lifted', LIFTED, "edits: { source: { 0: () => 'z' } }", []],
+		[
+			'the token holding a choice enrich splits into forms under a precedence',
+			"source: ($) => repeat($.text), text: () => prec(1, token(seq('[', choice('x', seq('y', 'z'), choice()), ']')))",
+			"edits: { text: { '.': () => /fixed/ } }",
+			[]
+		],
 		['the inline token that held it', INLINE_TOKEN, "edits: { source: { 1: () => /fixed/ } }", []],
 		[
 			'a sibling of the empty choice inside the inline token that held it, after the shared-optional factoring rewrote that choice',
