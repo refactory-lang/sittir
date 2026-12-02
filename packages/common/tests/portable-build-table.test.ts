@@ -775,4 +775,34 @@ describe('the portable build of a slot with a presence seat', () => {
 	it('refuses a value that is not a boolean where every seat is a presence seat', () => {
 		expect(() => build({}, [presence])).toThrow('portable build: open takes true or false, not object');
 	});
+
+	it('seats text on a text route, not on a presence route whose token spells it', () => {
+		const calls: [string, unknown[]][] = [];
+		const route = (key: string, seat: object) => ({ name: 'open', steps: [{ key }], multiple: false, seats: [seat] });
+		portableBuilder({
+			language: 'test',
+			table: {
+				builders: { holder: 'config' },
+				paths: {
+					'statement.held': {
+						root: true,
+						arms: [
+							{
+								kind: 1,
+								builder: 'holder',
+								slots: [route('flag', { at: [1, 'flag'], kinds: [], presence: true, tokens: { open: 5 } }), route('open', { at: [1, 'open'], kinds: [], text: true })] as never,
+								presets: [],
+								flags: {},
+								when: []
+							}
+						]
+					}
+				}
+			},
+			builders: { holder: (...args: unknown[]) => (calls.push(['holder', args]), { $type: 1 }) },
+			kindName: () => undefined,
+			readsAs: () => true
+		})({ $path: 'statement.held', open: 'open' } as never);
+		expect(calls).toEqual([['holder', [{ open: 'open' }]]]);
+	});
 });

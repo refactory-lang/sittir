@@ -28,4 +28,14 @@ describe.each(Object.entries(engines))('a presence slot reads and builds as true
 		expect(built(read)).toBe(withoutSpace(String(engine.render(node as never))));
 		expect(built({ ...read, [slot]: false })).toBe(withoutSpace(without));
 	});
+
+	it('refuses a structure at a presence slot, in place of true or false', async () => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse('import a.B;');
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ImportDeclaration as never)][0];
+		const read = runtime.read(node as never) as Record<string, unknown>;
+		expect(() => runtime.build({ ...read, asterisk: { $path: 'clause.import.wildcard', $value: false } } as never)).toThrow(
+			'portable build: asterisk takes true or false, not clause.import.wildcard'
+		);
+	});
 });
