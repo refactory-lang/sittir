@@ -309,6 +309,7 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 	};
 	const slotResolution = (input: GrammarInput, owner: string, slot: ModelSlot): Resolution => {
 		if (slot.storage === 'boolean') return scalarOf(['boolean']);
+		if (slot.storage === 'count') return scalarOf(['number']);
 		const tokens = slot.terminals.map((t) => `text:${t}`);
 		let list = false;
 		let scalar = slot.terminals.length > 0;

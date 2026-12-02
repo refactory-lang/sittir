@@ -825,6 +825,10 @@ function buildTypedTemplateBody(
 		const template = rustStringLiteral(templateOf(flanks));
 		const shape = shapeByName.get(f.name);
 		if (shape?.tag === 'presence') {
+			if (shape.count === true) {
+				bind(ident, `node.${rIdent}()`);
+				continue;
+			}
 			if (shape.kind !== undefined) {
 				const variant = `${rustNodeStructName(shape.kind)}::${rustNodeVariantName(shape.kind)}`;
 				const unit = seatedKindsOf(plan).has(shape.kind.display.name) ? `${variant}(::sittir_core::options::Edges::default())` : variant;
@@ -1314,7 +1318,9 @@ function recordsTs(lang: GrammarName, records: ReadonlyMap<string, RecordLayout>
 	const entries = [...records].map(([name, layout]) => {
 		const places = layout.places.map((place) => {
 			const at =
-				'bit' in place
+				'count' in place
+					? `word: ${place.word}, count: true`
+					: 'bit' in place
 					? `word: ${place.word}, bit: ${place.bit}`
 					: `word: ${place.word}, width: ${place.width}${place.run === undefined ? '' : `, run: ${place.run}`}, forms: ${place.forms}, built: ${place.built}`;
 			return ` ${place.field}: { ${at} },`;
@@ -3026,9 +3032,9 @@ function separatorSiteOf(plan: RenderPlan, node: AssembledNode): SpacingSite | u
 	return plan.spacingSites.find((site) => site.source === node.kind && site.role === 'separator');
 }
 
-function slotGapFills(node: AssembledNode): string[] {
+function slotGapFills(node: AssembledNode, fillFields: readonly string[]): string[] {
 	const slotModel = renderSlotModelOf(node);
-	return [...slotModel.named, ...slotModel.unnamed].filter(isMultiple).map((field) => {
+	return [...slotModel.named, ...slotModel.unnamed].filter((field) => isMultiple(field) && fillFields.includes(rustFieldIdent(field.storageName))).map((field) => {
 		const slot = `${PREPARE_MOD}::LayoutTarget::slot(&parts.layout, overlay, ${rustStringLiteral(slotWireKey(field.storageName))})`;
 		return `    { let slot = ${slot}; ${PREPARE_MOD}::SlotTarget::fill_gaps(&mut parts.${rustFieldIdent(field.storageName)}, overlay, slot.as_deref()); }`;
 	});
@@ -3406,7 +3412,7 @@ function prepareStructImpl(
 		body.push(...rootEdgeStamp(plan, node, fillFields));
 		const delim = node instanceof AssembledList ? delimiterSiteOf(plan, node) : undefined;
 		if (kindEdgeSidesOf(plan, node).size > 0) body.push(prepareEdgesLine(plan, node, templateBody));
-		body.push(...slotGapFills(node));
+		body.push(...slotGapFills(node, fillFields));
 		for (const site of synthesizedSpacingSites(plan, node)) {
 			if (!carriesPerNodeValue(site)) continue;
 			body.push(`    ${PREPARE_MOD}::Setting::fill(&mut parts.${rustFieldIdent(site.fieldIdent)}, overlay, ctx.options.site_arm(options::${site.constName}).arm);`);
@@ -4184,7 +4190,7 @@ function structSlotsOf(node: AssembledNode, slotModel: RenderSlotModel, nodeMap:
 }
 
 function preparesSlot(node: AssembledNode, place: RecordPlace | undefined): boolean {
-	return interiorOf(node) === undefined && !(place !== undefined && 'bit' in place);
+	return interiorOf(node) === undefined && !(place !== undefined && ('bit' in place || 'count' in place));
 }
 
 interface PrepareFlags {
@@ -4289,7 +4295,7 @@ function renderNodeField(
 }
 
 export type NodeSlotShape =
-	| { readonly tag: 'presence'; readonly text: string; readonly kind?: AssembledNode }
+	| { readonly tag: 'presence'; readonly text: string; readonly kind?: AssembledNode; readonly count?: true }
 	| { readonly tag: 'text' }
 	| { readonly tag: 'kind'; readonly kind: string; readonly typeName: string; readonly node: string }
 	| { readonly tag: 'supertype'; readonly supertypeName: string }
@@ -4299,9 +4305,8 @@ export type NodeSlotShape =
 export function nodeSlotShapeOf(slot: AssembledNonterminal, nodeMap: NodeMap): NodeSlotShape {
 	const primitive = classifyPrimitiveField(slot, nodeMap);
 	if (primitive !== undefined) {
-		return primitive.kind === 'boolean'
-			? { tag: 'presence', text: primitive.text, ...presenceKindOf(slot, nodeMap) }
-			: { tag: 'text' };
+		if (primitive.kind === 'verbatim') return { tag: 'text' };
+		return { tag: 'presence', text: primitive.text, ...presenceKindOf(slot, nodeMap), ...(primitive.kind === 'count' ? { count: true } : {}) };
 	}
 	const kinds = kindsOf(slot);
 	const cls =
@@ -4348,7 +4353,7 @@ function rustNodeSlotType(
 ): string {
 	const { required, multiple, optionalElement, adjacent } = cardinality;
 	const shape = nodeSlotShapeOf(slot, nodeMap);
-	if (shape.tag === 'presence') return 'bool';
+	if (shape.tag === 'presence') return shape.count === true ? 'u32' : 'bool';
 	if (shape.tag === 'text') return required ? 'String' : 'Option<String>';
 
 	const scc = nodeMap.scc;

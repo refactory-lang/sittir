@@ -52,6 +52,8 @@ import {
 	textOf,
 	isRecordPosition,
 	positionWords,
+	recordCount,
+	countStorage,
 	recordFlag,
 	childSlot,
 	childItems,
@@ -15425,12 +15427,12 @@ function wrapImplicitArrayCreationExpression$with(node: Held, setter: string, ar
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'commas':
-			return applySetter(args, (...v: NonNullable<T.ImplicitArrayCreationExpression['_comma']>[number][]) =>
+			return applySetter(args, (v: NonNullable<T.ImplicitArrayCreationExpression['_comma']>) =>
 				rebuilt(node, handle, () =>
 					wrapImplicitArrayCreationExpression(
 						{
 							...$edited(data),
-							_comma: admitSlot(handle, 'implicit_array_creation_expression', 'commas', restItems('commas', v))
+							_comma: admitSlot(handle, 'implicit_array_creation_expression', 'commas', countStorage(v, 0, 'commas'))
 						},
 						tree
 					)
@@ -31016,7 +31018,7 @@ function viewAnonymousObjectCreationExpression(
 }
 
 function viewImplicitArrayCreationExpression$commas(this: RecordHandle) {
-	return childItems(this, 2, 1, 1, 2, 2);
+	return recordCount(this, 2);
 }
 function viewImplicitArrayCreationExpression$initializerExpression(this: RecordHandle) {
 	return hoistRead(

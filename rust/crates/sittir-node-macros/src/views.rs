@@ -77,20 +77,23 @@ fn slot_field(slot: &crate::attrs::SlotAttrs) -> TokenStream {
     slot.fields.first().map_or_else(|| quote!(::core::option::Option::None), |field| quote!(::core::option::Option::Some(#field)))
 }
 
-/// A flag's stamped bit and the kind of its keyword, as `BodySlot::Flag`
-/// spells them.
-fn flag_slot(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Result<TokenStream> {
+/// A presence slot's stamped word, and bit for a flag, and the kind of its
+/// keyword, as `BodySlot::Flag` or `BodySlot::Count` spells them.
+fn presence_slot(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Result<TokenStream> {
     let name = field.ident;
     let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its record word (`word = …`)")))?;
-    let bit = slot.cell.bit.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its bit (`bit = …`)")))?;
-    let bit = u8::try_from(bit).map_err(|_| syn::Error::new_spanned(name, format!("`{name}`'s bit does not fit a `u8`")))?;
     let (kind, tokens): (Option<&syn::Path>, Vec<&syn::Path>) = match &slot.presence {
         Some(crate::attrs::Presence::Token(group)) => (group.first(), group.iter().collect()),
         Some(crate::attrs::Presence::Display(kind, token)) => (Some(kind), vec![token.as_ref().unwrap_or(kind)]),
         None => (None, Vec::new()),
     };
-    let kind = kind.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` holds a bit without its keyword (`presence = …`)")))?;
+    let kind = kind.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its keyword (`presence = …`)")))?;
     let slot_field = slot_field(slot);
+    if slot.cell.count {
+        return Ok(quote!(::sittir_core::arena::BodySlot::Count { word: #word, kind: #kind, tokens: &[#(#tokens),*], field: #slot_field }));
+    }
+    let bit = slot.cell.bit.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its bit (`bit = …`) or `count`")))?;
+    let bit = u8::try_from(bit).map_err(|_| syn::Error::new_spanned(name, format!("`{name}`'s bit does not fit a `u8`")))?;
     Ok(quote!(::sittir_core::arena::BodySlot::Flag { word: #word, bit: #bit, kind: #kind, tokens: &[#(#tokens),*], field: #slot_field }))
 }
 
@@ -200,6 +203,14 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
                     #name: #read,
                 },
                 accessor: quote!(fn #name(&self) -> ::core::option::Option<&str> { self.#name }),
+            }
+        }
+        (Role::Slot(slot), Shape::Value) if slot.cell.count => {
+            let (_, at, _) = cell_at(slot)?;
+            ViewField {
+                member: quote!(#name: u32,),
+                init: quote!(#name: words[#at],),
+                accessor: quote!(fn #name(&self) -> u32 { self.#name }),
             }
         }
         (Role::Slot(slot), Shape::Value) if slot.cell.bit.is_some() => {
@@ -386,10 +397,10 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
             _ => None,
         })
         .collect();
-    let flagged: Vec<(&Field<'_>, &crate::attrs::SlotAttrs)> = fields
+    let presences: Vec<(&Field<'_>, &crate::attrs::SlotAttrs)> = fields
         .iter()
         .filter_map(|field| match (&field.role, shape(field)) {
-            (Role::Slot(slot), Ok(Shape::Value)) if slot.cell.bit.is_some() && slot.presence.is_some() => Some((field, slot)),
+            (Role::Slot(slot), Ok(Shape::Value)) if slot.cell.is_presence() && slot.presence.is_some() => Some((field, slot)),
             _ => None,
         })
         .collect();
@@ -399,15 +410,15 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
             let at = u8::try_from(at).map_err(|_| syn::Error::new_spanned(name, format!("`{ident}` has more cells than a `u8` indexes")))?;
             return Ok(quote!(::sittir_core::arena::BodySlot::Cell(#at)));
         }
-        let (field, slot) = flagged.iter().find(|(field, _)| field.ident == name).ok_or_else(|| syn::Error::new_spanned(name, format!("`{ident}` has no cell or flag `{name}`")))?;
-        flag_slot(field, slot)
+        let (field, slot) = presences.iter().find(|(field, _)| field.ident == name).ok_or_else(|| syn::Error::new_spanned(name, format!("`{ident}` has no cell or presence slot `{name}`")))?;
+        presence_slot(field, slot)
     };
     let listed: Vec<&Ident> = match &attrs.order {
         Some(names) => names.iter().collect(),
-        None => celled.iter().chain(&flagged).map(|(field, _)| field.ident).collect(),
+        None => celled.iter().chain(&presences).map(|(field, _)| field.ident).collect(),
     };
-    if listed.len() != celled.len() + flagged.len() || !celled.iter().chain(&flagged).all(|(field, _)| listed.contains(&field.ident)) {
-        return Err(syn::Error::new_spanned(ident, format!("`{ident}`'s `order` names each of its cells and flags once")));
+    if listed.len() != celled.len() + presences.len() || !celled.iter().chain(&presences).all(|(field, _)| listed.contains(&field.ident)) {
+        return Err(syn::Error::new_spanned(ident, format!("`{ident}`'s `order` names each of its cells and presence slots once")));
     }
     let order = listed.iter().map(|name| body_slot(name)).collect::<syn::Result<Vec<_>>>()?;
     let edge = |parts: &[crate::attrs::EdgePartAttr]| -> syn::Result<Vec<TokenStream>> {
@@ -823,7 +834,7 @@ mod tests {
         assert!(out.contains("order:&[::sittir_core::arena::BodySlot::Flag{word:2u32,bit:0u8,kind:kind::MUT,tokens:&[kind::MUT],field:::core::option::Option::Some(field::EXCLUSIVE)},::sittir_core::arena::BodySlot::Cell(0u8)]"), "{out}");
         assert!(out.contains("edges:[&[::sittir_core::arena::EdgePart::Token(kind::AMP)],&[::sittir_core::arena::EdgePart::Slot(::sittir_core::arena::BodySlot::Cell(0u8))]]"), "{out}");
         let refused = expand(&with(quote::quote!([target]))).expect_err("refused").to_string();
-        assert!(refused.contains("names each of its cells and flags once"), "{refused}");
+        assert!(refused.contains("names each of its cells and presence slots once"), "{refused}");
     }
 
     #[test]

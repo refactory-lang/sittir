@@ -374,7 +374,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			const optional = chain.optional || chain.pinned === undefined || chain.pinned.some((k) => k !== selected);
 			return id === undefined ? { reason: `${selected} has no kind id` } : { body: `${reader}(of(${chain.expr}, ${id}))`, list: listsOnly({ ...chain.last, kinds: [selected] }), optional, present };
 		}
-		if (chain.last.storage === 'boolean') return { body: chain.expr, list: false, optional: false, present };
+		if (chain.last.storage === 'boolean' || chain.last.storage === 'count') return { body: chain.expr, list: false, optional: false, present };
 		const except = [...(route.route === 'slot' ? (route.except ?? []) : []), ...chain.last.kinds.filter((k) => closed.has(k))].flatMap((k) => concreteKinds(model, [k]).flatMap((c) => idOf(c) ?? []));
 		const read = except.length > 0 ? `${reader}(without(${chain.expr}, ${[...new Set(except)].join(', ')}))` : `${reader}(${chain.expr})`;
 		const holdsList = chain.last.multiple || listsOnly(chain.last);

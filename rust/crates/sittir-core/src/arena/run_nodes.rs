@@ -15,14 +15,17 @@ use crate::options::Side;
 use crate::types::{FieldId, KindId, NodeIndex, Span};
 
 /// Where a node is kept: its own record, the word its row starts at in the
-/// run of the record `holder`, for a unit with no row its site in its holder, or,
-/// for a flag's keyword, which has no site, the bit of `holder` that sets it.
+/// run of the record `holder`, for a unit with no row its site in its holder,
+/// or, for a presence slot's keyword, which has no site, the bit of `holder`
+/// that sets it (a flag) or which occurrence, from 0, it is of those the
+/// count in `holder`'s word holds (a count).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum NodeSite {
     Record(Address),
     Row { holder: Address, word: u32 },
     Unit(crate::trivia_store::Site<Address>),
     Flag { holder: Address, word: u32, bit: u8 },
+    Count { holder: Address, word: u32, item: u32 },
 }
 
 /// A node's parent as a navigation knows it: not looked up yet, none (a
@@ -117,7 +120,7 @@ enum SlotEdge {
     Absent,
     /// A child the record's run holds.
     Content,
-    /// A unit or a set flag: its kind.
+    /// A unit, a set flag or a count above 0: its kind.
     Unit(KindId),
     /// The content record that shares the record's own node.
     Shared(Address),
@@ -220,7 +223,7 @@ impl<'t> RunNodes<'t> {
             let met = match site {
                 NodeSite::Record(at) => walk.named_record(at),
                 NodeSite::Row { holder, word } => walk.row_index(holder, word + 2),
-                NodeSite::Unit(crate::trivia_store::Site { holder, .. }) | NodeSite::Flag { holder, .. } => Err(malformed("a unit's site, which names no row", holder)),
+                NodeSite::Unit(crate::trivia_store::Site { holder, .. }) | NodeSite::Flag { holder, .. } | NodeSite::Count { holder, .. } => Err(malformed("a unit's site, which names no row", holder)),
             };
             walk.answer(met.map(Some), None)
         })
@@ -232,7 +235,7 @@ impl<'t> RunNodes<'t> {
         self.answering(|walk| {
             let root = match site {
                 NodeSite::Record(at) => walk.node_record(at).and_then(|at| Ok(walk.side(at)?.parent.is_none())),
-                NodeSite::Row { .. } | NodeSite::Unit(_) | NodeSite::Flag { .. } => Ok(false),
+                NodeSite::Row { .. } | NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => Ok(false),
             };
             walk.answer(root, false)
         })
@@ -309,7 +312,7 @@ pub fn node_record(arena: &dyn ArenaRead, mut at: Address) -> Result<Address, Ar
 /// The record a node kept at `site` lies in: its own, or its holder.
 fn holder_of(site: NodeSite) -> Address {
     match site {
-        NodeSite::Record(at) | NodeSite::Row { holder: at, .. } | NodeSite::Flag { holder: at, .. } => at,
+        NodeSite::Record(at) | NodeSite::Row { holder: at, .. } | NodeSite::Flag { holder: at, .. } | NodeSite::Count { holder: at, .. } => at,
         NodeSite::Unit(site) => site.holder,
     }
 }
@@ -324,7 +327,7 @@ impl<'a> Walk<'a> {
     fn kept_at(&mut self, site: NodeSite) -> Result<NodeSite, ArenaError> {
         Ok(match site {
             NodeSite::Record(at) => NodeSite::Record(self.node_record(at)?),
-            held @ (NodeSite::Row { .. } | NodeSite::Unit(_) | NodeSite::Flag { .. }) => held,
+            held @ (NodeSite::Row { .. } | NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. }) => held,
         })
     }
 
@@ -362,7 +365,7 @@ impl<'a> Walk<'a> {
                 let (Some(first), Some(last)) = (first, last) else { return Ok(None) };
                 Ok(Some((first, self.rightmost(last)?)))
             }
-            NodeSite::Unit(_) | NodeSite::Flag { .. } => Ok(None),
+            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => Ok(None),
         }
     }
 
@@ -497,6 +500,7 @@ impl<'a> Walk<'a> {
         for part in shape.order {
             let found = match *part {
                 BodySlot::Flag { word, bit, .. } => words.get(word as usize).ok_or(malformed("flag word", at))? >> bit & 1 == 1,
+                BodySlot::Count { word, .. } => *words.get(word as usize).ok_or(malformed("count word", at))? > 0,
                 BodySlot::Cell(cell) => {
                     let cell = *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
                     let held = words.get(cell.word as usize..(cell.word + cell.width) as usize).ok_or(malformed("cell word", at))?;
@@ -567,6 +571,15 @@ impl<'a> Walk<'a> {
                         if held >> bit & 1 == 1 {
                             let token = *tokens.first().ok_or(malformed("flag keyword", at))?;
                             if !visit(Listed::Unit { site: NodeSite::Flag { holder: at, word, bit }, kind: token, alias: (token != kind).then_some(kind), field, listed: false })? {
+                                return Ok(false);
+                            }
+                        }
+                    }
+                    BodySlot::Count { word, kind, tokens, field } => {
+                        let held = *words.get(word as usize).ok_or(malformed("count word", at))?;
+                        let token = *tokens.first().ok_or(malformed("count keyword", at))?;
+                        for item in 0..held {
+                            if !visit(Listed::Unit { site: NodeSite::Count { holder: at, word, item }, kind: token, alias: (token != kind).then_some(kind), field, listed: false })? {
                                 return Ok(false);
                             }
                         }
@@ -668,7 +681,7 @@ impl<'a> Walk<'a> {
         match site {
             NodeSite::Record(at) => self.listed_into(at, visit),
             NodeSite::Row { holder, word } => self.row_into(holder, word, visit),
-            NodeSite::Unit(_) | NodeSite::Flag { .. } => Ok(true),
+            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => Ok(true),
         }
     }
 
@@ -860,6 +873,10 @@ impl<'a> Walk<'a> {
                 let held = *words.get(word as usize).ok_or(malformed("flag word", at))?;
                 return Ok(if held >> bit & 1 == 1 && picked(kind) { SlotEdge::Unit(kind) } else { SlotEdge::Absent });
             }
+            BodySlot::Count { word, kind, .. } => {
+                let held = *words.get(word as usize).ok_or(malformed("count word", at))?;
+                return Ok(if held > 0 && picked(kind) { SlotEdge::Unit(kind) } else { SlotEdge::Absent });
+            }
             BodySlot::Cell(cell) => *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?,
         };
         let held = words.get(cell.word as usize..(cell.word + cell.width) as usize).ok_or(malformed("cell word", at))?;
@@ -919,7 +936,7 @@ impl<'a> Walk<'a> {
         };
         let mut frames: Vec<(RunEntries<'a>, u32)> = Vec::new();
         match site {
-            NodeSite::Unit(_) | NodeSite::Flag { .. } => {}
+            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => {}
             NodeSite::Record(at) => {
                 if root.entry() || own_text(at)? {
                     lines(root.span(), &mut starts);
@@ -999,7 +1016,7 @@ impl<'a> Walk<'a> {
                 }
                 Ok(moved)
             }
-            NodeSite::Unit(_) | NodeSite::Flag { .. } => Ok(0),
+            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => Ok(0),
         }
     }
 
@@ -1050,7 +1067,7 @@ impl<'a> Walk<'a> {
                 })?;
                 last
             }
-            NodeSite::Unit(_) | NodeSite::Flag { .. } => None,
+            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => None,
         };
         found.map(|one| self.listed_kid(index, one, 0)).transpose()
     }
@@ -1087,7 +1104,7 @@ impl<'t> Nodes<'t> for RunNodes<'t> {
     }
 
     fn is_unit(&mut self, index: NodeIndex) -> bool {
-        self.answering(|walk| matches!(walk.site(index), Some(NodeSite::Unit(_) | NodeSite::Flag { .. })))
+        self.answering(|walk| matches!(walk.site(index), Some(NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. })))
     }
 
     fn child_past(&mut self, index: NodeIndex, byte: u32) -> Option<Kid> {

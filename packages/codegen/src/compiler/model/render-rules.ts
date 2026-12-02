@@ -10,6 +10,7 @@ import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
 import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, layoutNodeOf, literalLeafText, admitsOnlyTight, elementsAdmitOnlyTight, startsImmediateWhenPresent, leftmostTerminalImmediate, slotWrittenAt, type AdmitsOnlyTightCtx } from './node-map.ts';
 import { slotElementKinds } from '../../emitters/node-common.ts';
+import { resolveFieldStorageInfo } from '../../emitters/shared.ts';
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
 import { lineTerminatedKinds, triviaKinds } from './trivia.ts';
 import { addressSites, resolveLabels, type PreferenceOrigin } from './site-addresses.ts';
@@ -239,7 +240,7 @@ function collectGaps(
 			const id = bag(r).id;
 			if (id === undefined || !isRepeated(r) || gaps.has(id)) return undefined;
 			const slot = slotWrittenAt(r, { owned: config.nodeMap.slotByRuleId.get(kind) });
-			if (slot === undefined) return undefined;
+			if (slot === undefined || resolveFieldStorageInfo(slot, config.nodeMap).kind === 'count') return undefined;
 			if (admitsNoExtras(r, rules, externals, true, config.tight, elementsAdmitOnlyTight)) {
 				if (bag(r).tokenized === true || !spaceIsExtra || admitsNoExtras(r, rules, externals, false, config.tight, elementsAdmitOnlyTight)) for (const listed of [id, ...slot.sourceRuleIds]) noExtrasLists.add(listed);
 				return undefined;

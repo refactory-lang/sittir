@@ -11,6 +11,7 @@ import type {
 	Terminal,
 	NonEmptyArray,
 	BooleanKeyword as BaseBooleanKeyword,
+	CountedKeyword as BaseCountedKeyword,
 	KindEnum,
 	NodeOfNamespaces,
 	OmitEach,
@@ -13590,14 +13591,14 @@ export interface AnonymousObjectCreationExpression {
 
 export interface ImplicitArrayCreationExpression {
 	readonly $type: TSKindId.ImplicitArrayCreationExpression;
-	readonly _comma: boolean;
+	readonly _comma?: number;
 	readonly _initializer_expression: InitializerExpression;
 	readonly __slotNames__?: {
 		readonly _comma: 'commas';
 		readonly _initializer_expression: 'initializerExpression';
 	};
 	readonly __inputHints__?: {
-		readonly comma?: BaseBooleanKeyword<','>;
+		readonly comma?: BaseCountedKeyword<','>;
 		readonly initializer_expression: readonly Expression[];
 	};
 	readonly __wrapperHints__?: {
@@ -13607,14 +13608,7 @@ export interface ImplicitArrayCreationExpression {
 		readonly initializer_expression: NonEmptyArray<Expression> | Expressions;
 	};
 	readonly __slotHints__?: {
-		readonly commas: SlotHint<
-			Extract<
-				NonNullable<NonNullable<T.ImplicitArrayCreationExpression.Config>['commas']>,
-				readonly unknown[]
-			>[number][],
-			true,
-			true
-		>;
+		readonly commas: SlotHint<NonNullable<T.ImplicitArrayCreationExpression.Config>['commas'], true>;
 		readonly initializerExpression: SlotHint<
 			NonNullable<T.ImplicitArrayCreationExpression.Config>['initializerExpression']
 		>;
@@ -13622,7 +13616,7 @@ export interface ImplicitArrayCreationExpression {
 			readonly initializerExpression: ListSlotHint<T.Expression, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly commas: () => boolean;
+	readonly commas: () => number;
 	readonly initializerExpression: () => readonly Expression[];
 }
 
@@ -20530,11 +20524,7 @@ export namespace ImplicitArrayCreationExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly comma?: {
-				readonly end?: LayoutKindId;
-				readonly separator?: WhitespaceKindId;
-				readonly start?: LayoutKindId;
-			};
+			readonly comma?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly lbrack?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly newKeyword?: { readonly after?: LayoutKindId };
 			readonly rbrack?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };

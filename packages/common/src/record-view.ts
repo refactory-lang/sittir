@@ -251,6 +251,12 @@ export function recordLength(holder: RecordPosition, word: number, width: number
 	return listOf(holder, word, built).len;
 }
 
+/** How many times the counted keyword whose word is at the generated `word` offset of the record `holder` is at occurs. */
+export function recordCount(holder: RecordPosition, word: number): number {
+	const { words, start } = holderWords(holder, word + 1);
+	return words[start + word]!;
+}
+
 /** Whether the presence bit at the generated `word` offset of the record `holder` is at is set. */
 export function recordFlag(holder: RecordPosition, word: number, bit: number): boolean {
 	const { words, start } = holderWords(holder, word + 1);

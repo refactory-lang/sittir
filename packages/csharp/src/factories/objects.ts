@@ -61,6 +61,7 @@ import {
 	toElement,
 	admitHoles,
 	admitSplicedEnvelope,
+	countStorage,
 	kindIdStorage,
 	listStorage,
 	numberText,
@@ -13540,7 +13541,7 @@ export function buildImplicitArrayCreationExpression(
 	config: Partial<T.ImplicitArrayCreationExpression.Config> = {}
 ): T.ImplicitArrayCreationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.ImplicitArrayCreationExpression, [config]);
-	const _comma = strictBooleanStorage(config.commas ?? []);
+	const _comma = countStorage(config.commas, 0, 'commas');
 	const _initializer_expression = orDefault(
 		wrapHoisted(
 			config.initializerExpression,
@@ -13593,19 +13594,8 @@ function buildImplicitArrayCreationExpression$with(node: Held, setter: string, a
 	const config = node[INPUT] as T.ImplicitArrayCreationExpression.Config;
 	switch (setter) {
 		case 'commas':
-			return applySetter(
-				args,
-				(
-					...values: Admit<
-						Extract<
-							NonNullable<NonNullable<T.ImplicitArrayCreationExpression.Config>['commas']>,
-							readonly unknown[]
-						>[number][]
-					>
-				) =>
-					rebuilt(node, handle, () =>
-						buildImplicitArrayCreationExpression({ ...config, commas: restItems('commas', values) })
-					)
+			return applySetter(args, (value?: Admit<NonNullable<T.ImplicitArrayCreationExpression.Config>['commas']>) =>
+				rebuilt(node, handle, () => buildImplicitArrayCreationExpression({ ...config, commas: value }))
 			);
 		case 'initializerExpression':
 			return hoistedWith(

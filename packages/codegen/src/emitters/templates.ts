@@ -29,7 +29,7 @@ import type { DiagnosticSink } from '../types/diagnostics.ts';
 import type { DroppedTokens, MisplacedToken } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { DEDENT_TEXT, INDENT_TEXT, type Layout } from '../dsl/primitives/spacing.ts';
 import type { CodegenEmitter } from './emitter.ts';
-import { classifyTemplateEmission, listDelimitersOf, type ListDelimiters } from './shared.ts';
+import { classifyTemplateEmission, listDelimitersOf, resolveFieldStorageInfo, type ListDelimiters } from './shared.ts';
 import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import { ruleJoinArm, type JoinFacts } from '../compiler/model/join-seams/index.ts';
 import {
@@ -60,6 +60,7 @@ import {
 	edgeChar,
 	equalBodies,
 	gate,
+	repeat,
 	gateOptionalSlotSeams,
 	gateKeywordSlotSeams,
 	isExpression,
@@ -298,8 +299,9 @@ export class TemplateEmitter implements CodegenEmitter<EmittedTemplates> {
 }
 
 function templateTexts(body: Body, out: Set<string>): Set<string> {
-	for (const node of body as readonly { kind: string; text?: string; arms?: readonly { body: Body }[]; fallback?: Body }[]) {
+	for (const node of body as readonly { kind: string; text?: string; arms?: readonly { body: Body }[]; fallback?: Body; body?: Body }[]) {
 		if (node.kind === 'text' && node.text !== undefined) out.add(node.text);
+		if (node.body !== undefined) templateTexts(node.body, out);
 		for (const arm of node.arms ?? []) templateTexts(arm.body, out);
 		if (node.fallback !== undefined) templateTexts(node.fallback, out);
 	}
@@ -315,7 +317,9 @@ function writtenBy(body: Body, takes: (test: string, kinds: readonly string[] | 
 	for (const n of body) {
 		if (n.kind === 'slot') out.push({ slot: true, value: n.name });
 		else if (n.kind === 'text' || n.kind === 'tokenSeam') out.push({ slot: false, value: n.text });
-		else if (n.kind === 'if') {
+		else if (n.kind === 'repeat') {
+			if (takes(n.test, undefined)) writtenBy(n.body, takes, out);
+		} else if (n.kind === 'if') {
 			const arm = n.arms.find((candidate) => armTests(candidate).some((test) => takes(test, candidate.kinds)));
 			if (arm !== undefined) writtenBy(arm.body, takes, out);
 			else if (n.fallback !== undefined) writtenBy(n.fallback, takes, out);
@@ -328,6 +332,7 @@ const ASSIGNMENT_BUDGET = 4096;
 
 function gateKindsOf(body: Body, test: string, out: (readonly string[])[] = []): (readonly string[])[] {
 	for (const n of body) {
+		if (n.kind === 'repeat') gateKindsOf(n.body, test, out);
 		if (n.kind !== 'if') continue;
 		for (const arm of n.arms) {
 			if (arm.test === test && arm.kinds !== undefined) out.push(arm.kinds);
@@ -340,6 +345,10 @@ function gateKindsOf(body: Body, test: string, out: (readonly string[])[] = []):
 
 function testsOf(body: Body, out: string[] = []): string[] {
 	for (const n of body) {
+		if (n.kind === 'repeat') {
+			out.push(n.test);
+			testsOf(n.body, out);
+		}
 		if (n.kind !== 'if') continue;
 		for (const arm of n.arms) {
 			out.push(...armTests(arm));
@@ -351,7 +360,7 @@ function testsOf(body: Body, out: string[] = []): string[] {
 }
 
 function bodyHasSlot(body: Body, name: string): boolean {
-	return body.some((n) => (n.kind === 'slot' && n.name === name) || (n.kind === 'if' && (n.arms.some((arm) => bodyHasSlot(arm.body, name)) || (n.fallback !== undefined && bodyHasSlot(n.fallback, name)))));
+	return body.some((n) => (n.kind === 'slot' && n.name === name) || (n.kind === 'repeat' && n.test === name) || (n.kind === 'if' && (n.arms.some((arm) => bodyHasSlot(arm.body, name)) || (n.fallback !== undefined && bodyHasSlot(n.fallback, name)))));
 }
 
 function leafSlotOf(rule: RenderRule): string | undefined {
@@ -692,8 +701,17 @@ function emitRuleShape(rule: RenderRule, ctx: EmitCtx): Body {
 				const slot = lookupSlot(rule, ctx);
 				if (slot !== undefined) return emitSlotReference(rule, slot, ctx);
 			}
-			if ((rule as { multiplicity?: Multiplicity }).multiplicity === 'optional') {
+			const multiplicity = (rule as { multiplicity?: Multiplicity }).multiplicity;
+			if (multiplicity === 'optional') {
 				return EMPTY;
+			}
+			if (multiplicity === 'array' || multiplicity === 'nonEmptyArray') {
+				const counted = lookupSlot(rule, ctx);
+				if (counted !== undefined && resolveFieldStorageInfo(counted, ctx.nodeMap).kind === 'count') {
+					const name = slotNameInBody(counted);
+					ctx.emittedSlotNames.add(name);
+					return repeat(name, literalBody(rule.value, ctx.lexedTop !== undefined));
+				}
 			}
 			return literalBody(rule.value, ctx.lexedTop !== undefined);
 		}
@@ -1223,6 +1241,10 @@ function scanArmBody(body: Body): {
 				case 'if':
 					for (const arm of node.arms) walk(arm.body, depth + 1);
 					if (node.fallback !== undefined) walk(node.fallback, depth + 1);
+					break;
+				case 'repeat':
+					firstGated ??= node.test;
+					walk(node.body, depth + 1);
 					break;
 				default: {
 					const _exhaustive: never = node;

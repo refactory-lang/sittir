@@ -188,6 +188,8 @@ function stepOf(node: BodyNode, template: BoundaryTemplate, prior: BodyNode | un
 				fallback: node.fallback === undefined ? [] : stepsOf(node.fallback, template),
 				...(node.fallbackRequires === undefined ? {} : { fallbackRequires: node.fallbackRequires })
 			};
+		case 'repeat':
+			return { step: 'if', arms: [{ test: node.test, steps: stepsOf(node.body, template) }], fallback: [] };
 	}
 }
 

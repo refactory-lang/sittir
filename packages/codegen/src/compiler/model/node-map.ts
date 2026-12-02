@@ -155,7 +155,7 @@ export interface UnresolvedRef {
 	readonly name: string;
 }
 
-export type FieldStorageKind = 'verbatim' | 'boolean' | 'bitflag' | 'kindEnum' | 'mixedEnum';
+export type FieldStorageKind = 'verbatim' | 'boolean' | 'count' | 'bitflag' | 'kindEnum' | 'mixedEnum';
 
 export interface FieldStorageInfo {
 	readonly kind: FieldStorageKind;
@@ -166,7 +166,7 @@ export interface FieldStorageInfo {
 }
 
 export function storesNodes(info: FieldStorageInfo): boolean {
-	return info.kind !== 'boolean' && info.kind !== 'bitflag' && info.kind !== 'kindEnum';
+	return info.kind !== 'boolean' && info.kind !== 'count' && info.kind !== 'bitflag' && info.kind !== 'kindEnum';
 }
 
 export type KindStorage = 'node' | 'kindId';

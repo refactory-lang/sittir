@@ -74,9 +74,16 @@ export interface IfNode {
 	readonly fallbackRequires?: readonly string[];
 }
 
+export interface RepeatNode {
+	readonly kind: 'repeat';
+	readonly test: string;
+	readonly body: Body;
+}
+
 export type BodyNode =
 	| TextNode
 	| SlotNode
+	| RepeatNode
 	| SpaceNode
 	| AdjacentNode
 	| SeamNode
@@ -112,6 +119,10 @@ export function slot(name: string): Body {
 
 export function seam(field: string): Body {
 	return [{ kind: 'seam', field }];
+}
+
+export function repeat(test: string, body: Body): Body {
+	return [{ kind: 'repeat', test, body }];
 }
 
 export function gate(test: string, body: Body): Body {
@@ -197,6 +208,17 @@ export function gateOptionalSlotSeams(
 			out.push(folded);
 			continue;
 		}
+		if (node.kind === 'repeat') {
+			const prev = out[out.length - 1];
+			const next = body[i + 1];
+			const names = seamNamesOf(node.test);
+			const before = prev?.kind === 'seam' && names.some((name) => prev.field === `${name}_before`) ? prev : undefined;
+			const after = next?.kind === 'seam' && names.some((name) => next.field === `${name}_after`) ? next : undefined;
+			if (before !== undefined) out.pop();
+			if (after !== undefined) i++;
+			out.push({ ...node, body: [...(before === undefined ? [] : [before]), ...node.body, ...(after === undefined ? [] : [after])] });
+			continue;
+		}
 		out.push(node);
 	}
 	return out;
@@ -271,6 +293,7 @@ export function edgeChar(body: Body, side: 'starts' | 'ends'): string {
 			return side === 'starts' ? node.text[0]! : node.text[node.text.length - 1]!;
 		case 'slot':
 		case 'if':
+		case 'repeat':
 			return DYNAMIC_EDGE;
 		case 'seam':
 		case 'wordSeam':
@@ -329,6 +352,8 @@ function equalNodes(a: BodyNode, b: BodyNode): boolean {
 			return a.name === (b as SlotNode).name && sameArm(a.join, (b as SlotNode).join);
 		case 'seam':
 			return a.field === (b as SeamNode).field;
+		case 'repeat':
+			return a.test === (b as RepeatNode).test && equalBodies(a.body, (b as RepeatNode).body);
 		case 'space':
 		case 'adjacent':
 		case 'wordSeam':
@@ -379,6 +404,8 @@ export function writesText(body: Body): boolean {
 		switch (node.kind) {
 			case 'text':
 				return !isWhitespaceOnly(node.text);
+			case 'repeat':
+				return writesText(node.body);
 			case 'if':
 				return node.arms.some((arm) => writesText(arm.body)) || (node.fallback !== undefined && writesText(node.fallback));
 			default:
@@ -392,6 +419,8 @@ export function writesTokenSeam(body: Body, text: string): boolean {
 		switch (node.kind) {
 			case 'tokenSeam':
 				return node.text === text;
+			case 'repeat':
+				return writesTokenSeam(node.body, text);
 			case 'if':
 				return node.arms.some((arm) => writesTokenSeam(arm.body, text)) || (node.fallback !== undefined && writesTokenSeam(node.fallback, text));
 			default:
@@ -408,6 +437,8 @@ export function mentions(body: Body, name: string): boolean {
 				return word.test(node.text);
 			case 'slot':
 				return node.name === name;
+			case 'repeat':
+				return node.test === name || mentions(node.body, name);
 			case 'if':
 				return (
 					node.arms.some((arm) => armTests(arm).includes(name) || mentions(arm.body, name)) ||
@@ -452,6 +483,9 @@ export function weight(body: Body): number {
 			case 'tokenSeam':
 				total += node.text.length + 1;
 				break;
+			case 'repeat':
+				total += IF_OPEN + node.test.length + weight(node.body) + IF_CLOSE;
+				break;
 			case 'if':
 				node.arms.forEach((arm, i) => {
 					total += (i === 0 ? IF_OPEN : ELIF_OPEN) + armTests(arm).join(' || ').length + weight(arm.body);
@@ -493,6 +527,10 @@ export function references(body: Body): BodyReferences {
 						walk(arm.body);
 					}
 					if (node.fallback !== undefined) walk(node.fallback);
+					break;
+				case 'repeat':
+					tests.push(node.test);
+					walk(node.body);
 					break;
 				default:
 					break;
@@ -590,6 +628,9 @@ export function bodyEdgeParts(body: Body, side: 'before' | 'after', optional: (s
 					if (otherwise?.closes === true && arms.every((arm) => arm.closes)) return true;
 					break;
 				}
+				case 'repeat':
+					if (walk(node.body, within(guard, { test: node.test, body: node.body })) && !optional(node.test)) return true;
+					break;
 				default:
 					break;
 			}
@@ -923,6 +964,12 @@ function printStatements(
 				lines.push(`${pad}}`);
 				break;
 			}
+			case 'repeat':
+				flush();
+				lines.push(`${pad}for _ in 0..${printer.field(node.test)} {`);
+				lines.push(...printStatements(node.body, printer, depth + 1, seated));
+				lines.push(`${pad}}`);
+				break;
 			default: {
 				const _exhaustive: never = node;
 				throw new Error(`printRustBody: unhandled node ${(_exhaustive as BodyNode).kind}`);

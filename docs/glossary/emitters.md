@@ -3387,7 +3387,7 @@ its `$text` and its layout.
 ### `packages/codegen/src/emitters/render-module.ts::NodeSlotShape`
 
 What a node slot's field holds, decided once per slot by
-`nodeSlotShapeOf`: a keyword's `presence` (with its text, and the
+`nodeSlotShapeOf`: a keyword's `presence` (a `bool`, or with `count` a `u32` of how many times it occurs; with its text, and the
 keyword's kind when the slot references a fixed-literal kind), bare
 `text`, one `kind`'s node, a `supertype`'s enum, the slot's own
 `union` (its per-slot choice), or `any` (`AnyNode`).
@@ -3872,36 +3872,7 @@ the literal component, for `literalSeamsOf`.
 
 ### `packages/codegen/src/emitters/shared.ts::keywordPresenceKind`
 
-```text
-/**
- * Classify a field's keyword-presence intent from its slot `values` +
- * per-value multiplicity. Returns `'boolean'` for `optional(single-literal)`
- * (or the degenerate `repeat(single-literal)`), `'bitflag'` for
- * `repeat(choice-of-literals)`, and `null` when the field isn't a
- * keyword-presence pattern.
- *
- * Shape criteria:
- *
- * - **`'boolean'`** — EITHER:
- *   - exactly one `values` entry, resolves to a single literal, multiplicity
- *     is `'optional'`; OR
- *   - every entry resolves to a literal AND every entry's multiplicity is
- *     `'array'` / `'nonEmptyArray'` AND the set of distinct literals has
- *     size exactly 1 (degenerate repeat-of-one-literal).
- *
- * - **`'bitflag'`** — every entry resolves to a literal AND every entry's
- *   multiplicity is `'array'` / `'nonEmptyArray'` AND the set of distinct
- *   literal values has size >= 2.
- *
- * - **`null`** otherwise — any non-literal NodeRef (a symbol pointing at
- *   a structural kind) disqualifies, as does mixed or required-single
- *   multiplicity.
- *
- * Keyword presence is a boolean (is this keyword present?) or a set (which
- * of these keywords are present?) that the grammar models as node-producing
- * fields; the rows above give each its own type.
- */
-```
+Classifies a slot's keyword presence from its values and their multiplicity. `'boolean'`: every value is optional and together they spell one literal (is the keyword there?). `'count'`: every value is a repeat (`array` or `nonEmptyArray`) of one and the same literal (how many times does it occur?). `'bitflag'`: every value is a repeat of a literal and they spell two or more (which of them occur?). `null` otherwise: a value that is not a literal, a required or mixed multiplicity, or a slot registered as a choice option. Boolean and count slots are presence slots: a keyword with no cell, held as a bit or a word.
 
 #### body
 
@@ -3970,7 +3941,7 @@ The stored value of a caller's input to a slot with a blank arm: `null` is the b
  * Classifies a slot whose ENTIRE value set is bare anonymous-literal
  * terminals (no node-ref at all — e.g. rust `self_parameter.self` is a bare
  * `field('self', 'self')` literal, not a reference to a keyword KIND) that
- * the Rust node struct should type as a primitive (`bool` / `String`)
+ * the Rust node struct should type as a primitive (`bool` / `u32` / `String`)
  * instead of routing through `rustNodeSlotType`'s node-ref-based
  * per-slot-enum / `AnyNode` classification.
  *
@@ -4467,7 +4438,9 @@ A slot's own seams are named by the slot and by the token it renders when
 its only values are visible punctuation kinds (`seamNamesOf`, supplied by the
 caller), so an optional `?.` reference folds `qmark_dot_before` and
 `qmark_dot_after` into its presence gate and an absent chain marker leaves no
-site behind.
+site behind. A `repeat` over a count slot takes its slot's seams the same
+way, so each occurrence of the keyword writes its sites and a count of 0
+writes none.
 
 A third argument names the padding seams: a token's face that a kind row declares `space`, which `spacingSitesOf` marks `padding` (a kind's own edge never is). One of those beside the gate is folded in too, so `{`, an optional list and `}` with the list absent leave no pad between the brackets, while the same pad around a present list is unchanged. A gate that took a padding seam is `padded`: the printer keeps it open when the slot's gap holds inner trivia (`has_inner`), and writes the pad, the trivia and the slot in source order inside it, so a comment alone in the braces keeps its pad. A token's tight face is not padding and stays outside the gate, which is what keeps `&mut` glued when the lifetime is absent.
 
@@ -9634,7 +9607,7 @@ A slot that can default to its empty form stores `orDefault(<config value>, () =
 
 ### `packages/codegen/src/emitters/factories.ts::defaultedValueExpr`
 
-A slot's value expression with its omission filled: `(<value> ?? [])` for a multiple slot (a slot the model marks non-empty is not defaulted: its type requires the value, and an omitted one fails where it is used instead of building an empty required list), `orDefault(<value>, () => <default>)` when `emptyDefaultOf` gives the slot a default, and the bare value otherwise. `slotStorageExpr` applies it to a config key; the direct-value surface applies it to `value` when that slot holds fixed text.
+A slot's value expression with its omission filled: `(<value> ?? [])` for a list slot (`isListStorage`) (a slot the model marks non-empty is not defaulted: its type requires the value, and an omitted one fails where it is used instead of building an empty required list), `orDefault(<value>, () => <default>)` when `emptyDefaultOf` gives the slot a default, and the bare value otherwise. `slotStorageExpr` applies it to a config key; the direct-value surface applies it to `value` when that slot holds fixed text.
 
 ### `packages/codegen/src/emitters/factories.ts::fieldElementType`
 
@@ -10096,7 +10069,7 @@ A list slot's setter element type, widened with `undefined` when the slot's posi
 
 ### `packages/codegen/src/emitters/factories.ts::restSetterType`
 
-The rest-parameter type of a multi-valued slot's setter, or nothing for a slot that holds one value. The element is the slot's construction element type when its storage is verbatim, and the element of the config field's array otherwise (a list that mixes nodes with terminal tokens, such as statements with `;`, stores a projected form, so its element type is read off the config). A slot whose positions may be blank (array elision) widens the element through `withHoles`. A non-empty slot takes `NonEmptyArray`. The emitted setter passes its arguments through `restItems`, which refuses one array given in place of the items: without that, a rest setter called with an array would store a nested array and fail later, in the native native node, with a message that names no slot.
+The rest-parameter type of a list slot's setter (`isListStorage`), or nothing for a slot that holds one value. The element is the slot's construction element type when its storage is verbatim, and the element of the config field's array otherwise (a list that mixes nodes with terminal tokens, such as statements with `;`, stores a projected form, so its element type is read off the config). A slot whose positions may be blank (array elision) widens the element through `withHoles`. A non-empty slot takes `NonEmptyArray`. The emitted setter passes its arguments through `restItems`, which refuses one array given in place of the items: without that, a rest setter called with an array would store a nested array and fail later, in the native native node, with a message that names no slot.
 
 ### `packages/codegen/src/emitters/factories.ts::SlotSetter`
 
@@ -13326,7 +13299,7 @@ The storage of one slot value, before the keyword-text rejection. A list slot (`
 
 ### `packages/codegen/src/emitters/factories.ts::slotStorageCoercion`
 
-The runtime helper one slot value is stored through, by the slot's storage encoding (`resolveFieldStorageInfo`): `strictBooleanStorage` or `coerceBooleanKeywordStorage`, `coerceBitflagStorage` with the slot's texts, `kindIdStorage` for a strict kind-enum or mixed slot and `coerceKindEnumStorage` / `coerceMixedEnumStorage` with the slot's text table for text input; `undefined` for a verbatim slot, or an enum slot without kind entries. `typed` says whether the helper takes the slot's storage type. `storedSlotValueExpr` and `storedFieldCall` emit it and `collectStorageCoercionImports` imports it, so they cannot disagree.
+The runtime helper one slot value is stored through, by the slot's storage encoding (`resolveFieldStorageInfo`): `strictBooleanStorage` or `coerceBooleanKeywordStorage`, `countStorage` with the slot's minimum and name, `coerceBitflagStorage` with the slot's texts, `kindIdStorage` for a strict kind-enum or mixed slot and `coerceKindEnumStorage` / `coerceMixedEnumStorage` with the slot's text table for text input; `undefined` for a verbatim slot, or an enum slot without kind entries. `typed` says whether the helper takes the slot's storage type. `storedSlotValueExpr` and `storedFieldCall` emit it and `collectStorageCoercionImports` imports it, so they cannot disagree.
 
 ### `packages/codegen/src/emitters/factories.ts::storageCallExpr`
 
@@ -13334,7 +13307,7 @@ The call that stores one value: for a list, `listStorage` over it with the coerc
 
 ### `packages/codegen/src/emitters/factories.ts::isListStorage`
 
-Whether a slot stores a list: a repeated slot whose encoding is not a presence (`boolean` or `bitflag` collapse a repeat into one value).
+Whether a slot stores a list: a repeated slot whose encoding doesn't collapse the repeat into one value, as `boolean`, `count` and `bitflag` do.
 
 ### `packages/codegen/src/emitters/factories.ts::leafReDeclaration`
 
@@ -13520,6 +13493,14 @@ One thing a body can write at an edge, before its ids are resolved: a `token` by
 ### `packages/codegen/src/emitters/render-body.ts::bodyEdgeParts`
 
 What a body can write first (`before`) or last (`after`), nearest the edge first, so a reader finds the edge token of a record without a row for it. The walk passes seams, spacing and whitespace-only text, which is no fixed token, stops at an unconditional token or a required slot, and reads past a slot `optional` names and past an `if` unless every alternative ends the walk. A slot inside the arm that tests it counts as required there. Under an arm the body picks by its slot's kind, each part carries the kinds the body stamps on that arm, so a reader takes the arm the cell's kind picks and goes on to the next part for a cell of another kind. That slot is the only one a part under the arm can name: any other slot written there throws, as does a fallback that writes at the edge beside an arm that writes nothing there.
+
+### `packages/codegen/src/emitters/render-body.ts::RepeatNode`
+
+A render body node that writes `body` once for each occurrence the count slot `test` holds: a counted keyword with the seams around it (`gateOptionalSlotSeams` folds the slot's before and after seams into the body). The native render module prints it as a `for` loop over the slot's value. A boundary walk reads it as a gate on the slot, since zero occurrences write nothing.
+
+### `packages/codegen/src/emitters/render-body.ts::repeat`
+
+Builds a `RepeatNode`: `body` written once per occurrence the count slot `test` holds. The template emits one for a repeated literal whose slot's storage is count.
 
 ### `packages/codegen/src/emitters/factories.ts::slotGuardKey`
 
@@ -14223,7 +14204,7 @@ A presence word holds 32 presence bits, one word of the `u32` arena.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordForm`
 
-What a slot needs in its record: a presence `bit`, or a `cell` of `width`
+What a slot needs in its record: a presence `bit`, a `count` word, or a `cell` of `width`
 words, with a `run` of words per item for a list.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordField`
@@ -14233,7 +14214,7 @@ form.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordPlace`
 
-A placed field's literal word and bit, or word and width with an optional list stride or bounded-child inline capacity. The layout pass stamps the facts once; generated Rust attributes, TypeScript accessors and eager builders consume the same place.
+A placed field's literal word and bit, its word alone for a count, or word and width with an optional list stride or bounded-child inline capacity. The layout pass stamps the facts once; generated Rust attributes, TypeScript accessors and eager builders consume the same place.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordLayout`
 
@@ -14246,8 +14227,8 @@ The physical slot form from its canonical shape, arity and optional proven child
 ### `packages/codegen/src/emitters/record-layout.ts::recordLayoutOf`
 
 The one derivation of a struct's record layout. The presence bits fill words
-from `RECORD_HEADER_WORDS`, 32 to a word, and each cell follows in slot
-order. Codegen is the single source of every word, width and bit: Rust reads
+from `RECORD_HEADER_WORDS`, 32 to a word, each count slot takes the next
+word, and each cell follows in slot order. Codegen is the single source of every word, width and bit: Rust reads
 them from each slot's `#[slot(…)]` and the struct's `#[node(words = …)]`,
 JavaScript from `records.ts`, and neither computes one. A slot's one
 attribute holds its read facts and its layout together.

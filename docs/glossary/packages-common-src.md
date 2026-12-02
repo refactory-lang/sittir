@@ -1351,6 +1351,14 @@ The one check that a node belongs to the engine at hand: `value` is refused when
 
 Two callers share it, so a tree never mixes arena engines whichever way it was built: the record writer (`cellOf`), for a child a builder in an engine's scope writes into a built record, and the crossing to native (`toNodeData`), for a child of a node a factory outside any engine built, which no admission saw. A whole node another live engine read or built still renders through `render`, which names its owning engine; only a child is refused.
 
+### `packages/common/src/built-arena.ts::storeCount`
+
+Writes a count into its word of a fresh record, at the builder's literal offset. The value has already passed `countStorage`; the write keeps it unsigned.
+
+### `packages/common/src/built-arena.ts::patchCount`
+
+Writes a count into its word of a built record that an edit is patching. A count is no cell, so nothing is released or carried: the word is overwritten, as `patchFlag` overwrites a bit.
+
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
 The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's. Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isArenaNode`).
@@ -1450,6 +1458,10 @@ Wraps a shared builder that also carries members, so the result keeps the builde
 ### `packages/common/src/runtime.ts::withEmptyForm`
 
 Wraps a builder with its empty form, typed `EmptyForm<Empty, F>`.
+
+### `packages/common/src/runtime.ts::countStorage`
+
+Stores a count slot's input as the whole number its record word holds. Absent (`undefined` or `null`) is 0. Anything that isn't a whole number from `least` to 2³²−1 is refused with an error naming the slot. `least` is 1 for a keyword the grammar repeats at least once (`repeat1`), else 0. Builders, a record's `$set` and an object node's `$with` all store through it, because the slot's type, `number`, admits values the word can't hold.
 
 ### `packages/common/src/portable/build.ts::PortableBuildContext`
 
@@ -1660,6 +1672,10 @@ The native read of a node's slot by accessor, when the node's tree registered on
 ### `packages/common/src/record-view.ts::slotReader`
 
 A node's slot by accessor: the native read when the tree registered one, else the node's own member (an accessor function or a stored value).
+
+### `packages/common/src/record-view.ts::recordCount`
+
+How many times a count slot's keyword occurs: the word at the generated offset of the record, read after checking the word slice, as `recordFlag` reads a presence bit.
 
 ### `packages/common/src/engine-scope.ts::treeNativeSlots`
 

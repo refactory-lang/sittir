@@ -126,7 +126,8 @@ import {
 	appendParam,
 	withTrailingParam,
 	type RefusingParams,
-	spelledReadImports
+	spelledReadImports,
+	keywordPresenceIsNonEmptyRepeat
 } from './shared.ts';
 import {
 	collectRefineKindInfos,
@@ -399,7 +400,7 @@ export function textLeaves(f: AssembledNonterminal, nodeMap: NodeMap): Assembled
 
 function bareTextExpectation(f: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
 	const kind = resolveFieldStorageInfo(f, nodeMap).kind;
-	if (kind === 'boolean' || kind === 'bitflag' || kind === 'kindEnum') return undefined;
+	if (kind === 'boolean' || kind === 'count' || kind === 'bitflag' || kind === 'kindEnum') return undefined;
 	return strictNodeExpectation(f, nodeMap) ?? (kind === 'mixedEnum' ? 'a kind id' : undefined);
 }
 
@@ -964,6 +965,8 @@ export function slotStorageCoercion(
 	switch (storageInfo.kind) {
 		case 'boolean':
 			return { helper: textInput ? 'coerceBooleanKeywordStorage' : 'strictBooleanStorage', args: '', typed: false };
+		case 'count':
+			return { helper: 'countStorage', args: `, ${keywordPresenceIsNonEmptyRepeat(f) ? 1 : 0}, ${JSON.stringify(f.propertyName)}`, typed: false };
 		case 'bitflag':
 			return { helper: 'coerceBitflagStorage', args: `, ${bitflagTextsExpr(storageInfo.texts)}`, typed: false };
 		case 'kindEnum':
@@ -981,7 +984,7 @@ export function slotStorageCoercion(
 
 function isListStorage(f: AssembledNonterminal, nodeMap: NodeMap): boolean {
 	const kind = resolveFieldStorageInfo(f, nodeMap).kind;
-	return isMultiple(f) && kind !== 'boolean' && kind !== 'bitflag';
+	return isMultiple(f) && kind !== 'boolean' && kind !== 'count' && kind !== 'bitflag';
 }
 
 function storedSlotValueExpr(
@@ -1049,7 +1052,7 @@ function defaultedValueExpr(
 	kindEntries: readonly KindEnumEntry[]
 ): string {
 	const hoisted = hoistedValueExpr(f, valueExpr, nodeMap, kindEntries);
-	if (isMultiple(f)) return isNonEmpty(f) ? hoisted : `(${hoisted} ?? [])`;
+	if (isListStorage(f, nodeMap)) return isNonEmpty(f) ? hoisted : `(${hoisted} ?? [])`;
 	const emptyDefault = emptyDefaultOf(f, nodeMap, kindEntries);
 	return emptyDefault ? `orDefault(${hoisted}, () => ${emptyDefault})` : hoisted;
 }
@@ -1113,7 +1116,7 @@ export function restSetterType(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): string | undefined {
-	if (!isMultiple(f)) return undefined;
+	if (!isListStorage(f, nodeMap)) return undefined;
 	return slotListTypeOf(
 		f,
 		(s) =>

@@ -490,6 +490,7 @@ const VOCABULARY_IMPORTS = [
 	'TriviaFlanks',
 	'NonEmptyArray',
 	'BooleanKeyword as BaseBooleanKeyword',
+	'CountedKeyword as BaseCountedKeyword',
 	'Bitflag',
 	'KindEnum',
 	'NodeOfNamespaces',
@@ -1081,7 +1082,7 @@ function emitInterface(
 			const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 			const propName = f.propertyName;
 			const storageType = storageFieldTypeExpr(f, nodeMap, typeExpr, kindEntries);
-			const opt = isRequired(f) || storageInfo.kind === 'boolean' ? '' : '?';
+			const opt = isRequired(f) || storageInfo.kind === 'boolean' || storageInfo.kind === 'count' ? '' : '?';
 			const chain = wrapperChainFor(nodeMap, node.kind, f.name);
 			if (chain !== undefined) {
 				lines.push(`  readonly ${propName}: () => ${hoistedReadItemsType(chain, f, nodeMap, lookupUnion) ?? hoistedReadType(chain, f, nodeMap, storageElementOf)};`);
@@ -1231,7 +1232,7 @@ function storageFieldTypeExpr(
 	if (storageInfo.kind === 'boolean') {
 		return 'boolean';
 	}
-	if (storageInfo.kind === 'bitflag') {
+	if (storageInfo.kind === 'bitflag' || storageInfo.kind === 'count') {
 		return 'number';
 	}
 	if (storageInfo.kind === 'kindEnum') {
@@ -1280,6 +1281,9 @@ function fieldInputHintTypeExpr(
 	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 	if (storageInfo.kind === 'boolean') {
 		return `BaseBooleanKeyword<${stringUnion(storageInfo.texts)}>`;
+	}
+	if (storageInfo.kind === 'count') {
+		return `BaseCountedKeyword<${stringUnion(storageInfo.texts)}>`;
 	}
 	if (storageInfo.kind === 'bitflag') {
 		const constName = resolveBitflagConstName(kind, f, nodeMap) ?? 'number';

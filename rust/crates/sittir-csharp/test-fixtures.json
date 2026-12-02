@@ -82932,7 +82932,7 @@
     "wrappedText": "if (a.B == \"e\") { }\n"
   },
   {
-    "expectedOutput": "\nvoid b ( ) { var z = new [ , ] { 1 , 2 , 3 } ; }\n",
+    "expectedOutput": "\nvoid b ( ) { var z = new [ ] { 1 , 2 , 3 } ; }\n",
     "grammar": "csharp",
     "input": {
       "$errors": [],
@@ -82966,7 +82966,7 @@
                         },
                         "_expression": {
                           "$type": 457,
-                          "_comma": [],
+                          "_comma": 0,
                           "_initializer_expression": {
                             "$type": 464,
                             "_expressions": {
@@ -83020,13 +83020,192 @@
   {
     "edits": [],
     "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier (identifier_token)) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (implicit_array_creation_expression initializer_expression: (initializer_expression (expressions item: (integer_literal_arm1) item: (integer_literal_arm1) item: (integer_literal_arm1)))))))))))",
-    "expectedSourceOut": "\nvoid b ( ) { var z = new [ , ] { 1 , 2 , 3 } ; }\n",
+    "expectedSourceOut": "\nvoid b ( ) { var z = new [ ] { 1 , 2 , 3 } ; }\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\nvoid b() {\n  var z = new [] { 1, 2, 3 };\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nvoid b ( ) { var z = new [ , ] { 1 , 2 , 3 } ; }\n"
+    "wrappedText": "\nvoid b ( ) { var z = new [ ] { 1 , 2 , 3 } ; }\n"
+  },
+  {
+    "expectedOutput": "void b ( ) { var z = new [ ] { 1 , 2 , 3 } ; }",
+    "grammar": "csharp",
+    "input": {
+      "$type": 254,
+      "_statement": {
+        "$type": 378,
+        "_attribute_lists": [],
+        "_body": {
+          "$type": 315,
+          "_statements": [
+            {
+              "$type": 377,
+              "_await": false,
+              "_modifier": [],
+              "_using": false,
+              "_variable_declaration": {
+                "$type": 318,
+                "_type": 330,
+                "_variable_declarator": [
+                  {
+                    "$type": 320,
+                    "_content": {
+                      "$type": 487,
+                      "_content": {
+                        "$text": "z",
+                        "$type": 1
+                      }
+                    },
+                    "_expression": {
+                      "$type": 457,
+                      "_comma": 0,
+                      "_initializer_expression": {
+                        "$type": 464,
+                        "_expressions": {
+                          "$type": 530,
+                          "_delimiter": 0,
+                          "_item": [
+                            {
+                              "$text": "1",
+                              "$type": 200
+                            },
+                            {
+                              "$text": "2",
+                              "$type": 200
+                            },
+                            {
+                              "$text": "3",
+                              "$type": 200
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "_modifier": [],
+        "_name": {
+          "$type": 487,
+          "_content": {
+            "$text": "b",
+            "$type": 1
+          }
+        },
+        "_parameters": {
+          "$type": 308,
+          "_element": []
+        },
+        "_type": 93,
+        "_type_parameter_constraints_clause": []
+      }
+    },
+    "kind": "render",
+    "pattern": "global_statement",
+    "source": "\nvoid b() {\n  var z = new [] { 1, 2, 3 };\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(global_statement (local_function_statement type: (predefined_type) name: (identifier (identifier_token)) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (implicit_array_creation_expression initializer_expression: (initializer_expression (expressions item: (integer_literal_arm1) item: (integer_literal_arm1) item: (integer_literal_arm1))))))))))",
+    "expectedSourceOut": "void b ( ) { var z = new [ ] { 1 , 2 , 3 } ; }",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "global_statement",
+    "sourceIn": "void b() {\n  var z = new [] { 1, 2, 3 };\n}",
+    "wrappedOffset": 0,
+    "wrappedText": "void b ( ) { var z = new [ ] { 1 , 2 , 3 } ; }\n"
+  },
+  {
+    "expectedOutput": "void b ( ) { var z = new [ ] { 1 , 2 , 3 } ; }",
+    "grammar": "csharp",
+    "input": {
+      "$type": 378,
+      "_attribute_lists": [],
+      "_body": {
+        "$type": 315,
+        "_statements": [
+          {
+            "$type": 377,
+            "_await": false,
+            "_modifier": [],
+            "_using": false,
+            "_variable_declaration": {
+              "$type": 318,
+              "_type": 330,
+              "_variable_declarator": [
+                {
+                  "$type": 320,
+                  "_content": {
+                    "$type": 487,
+                    "_content": {
+                      "$text": "z",
+                      "$type": 1
+                    }
+                  },
+                  "_expression": {
+                    "$type": 457,
+                    "_comma": 0,
+                    "_initializer_expression": {
+                      "$type": 464,
+                      "_expressions": {
+                        "$type": 530,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$text": "1",
+                            "$type": 200
+                          },
+                          {
+                            "$text": "2",
+                            "$type": 200
+                          },
+                          {
+                            "$text": "3",
+                            "$type": 200
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "_modifier": [],
+      "_name": {
+        "$type": 487,
+        "_content": {
+          "$text": "b",
+          "$type": 1
+        }
+      },
+      "_parameters": {
+        "$type": 308,
+        "_element": []
+      },
+      "_type": 93,
+      "_type_parameter_constraints_clause": []
+    },
+    "kind": "render",
+    "pattern": "local_function_statement",
+    "source": "\nvoid b() {\n  var z = new [] { 1, 2, 3 };\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(local_function_statement type: (predefined_type) name: (identifier (identifier_token)) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (implicit_array_creation_expression initializer_expression: (initializer_expression (expressions item: (integer_literal_arm1) item: (integer_literal_arm1) item: (integer_literal_arm1)))))))))",
+    "expectedSourceOut": "void b ( ) { var z = new [ ] { 1 , 2 , 3 } ; }",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "local_function_statement",
+    "sourceIn": "void b() {\n  var z = new [] { 1, 2, 3 };\n}",
+    "wrappedOffset": 0,
+    "wrappedText": "void b ( ) { var z = new [ ] { 1 , 2 , 3 } ; }\n"
   },
   {
     "expectedOutput": "b",
@@ -83077,6 +83256,296 @@
     "sourceIn": "z",
     "wrappedOffset": 50,
     "wrappedText": "enum A: byte { One, Two = 2, Three = 0x03 }\n\nenum z;\n"
+  },
+  {
+    "expectedOutput": "{ var z = new [ ] { 1 , 2 , 3 } ; }",
+    "grammar": "csharp",
+    "input": {
+      "$type": 315,
+      "_statements": [
+        {
+          "$type": 377,
+          "_await": false,
+          "_modifier": [],
+          "_using": false,
+          "_variable_declaration": {
+            "$type": 318,
+            "_type": 330,
+            "_variable_declarator": [
+              {
+                "$type": 320,
+                "_content": {
+                  "$type": 487,
+                  "_content": {
+                    "$text": "z",
+                    "$type": 1
+                  }
+                },
+                "_expression": {
+                  "$type": 457,
+                  "_comma": 0,
+                  "_initializer_expression": {
+                    "$type": 464,
+                    "_expressions": {
+                      "$type": 530,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$text": "1",
+                          "$type": 200
+                        },
+                        {
+                          "$text": "2",
+                          "$type": 200
+                        },
+                        {
+                          "$text": "3",
+                          "$type": 200
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nvoid b() {\n  var z = new [] { 1, 2, 3 };\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (implicit_array_creation_expression initializer_expression: (initializer_expression (expressions item: (integer_literal_arm1) item: (integer_literal_arm1) item: (integer_literal_arm1))))))))",
+    "expectedSourceOut": "{ var z = new [ ] { 1 , 2 , 3 } ; }",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{\n  var z = new [] { 1, 2, 3 };\n}",
+    "wrappedOffset": 9,
+    "wrappedText": "void m()\n{ var z = new [ ] { 1 , 2 , 3 } ; }\n"
+  },
+  {
+    "expectedOutput": "var z = new [ ] { 1 , 2 , 3 } ;",
+    "grammar": "csharp",
+    "input": {
+      "$type": 377,
+      "_await": false,
+      "_modifier": [],
+      "_using": false,
+      "_variable_declaration": {
+        "$type": 318,
+        "_type": 330,
+        "_variable_declarator": [
+          {
+            "$type": 320,
+            "_content": {
+              "$type": 487,
+              "_content": {
+                "$text": "z",
+                "$type": 1
+              }
+            },
+            "_expression": {
+              "$type": 457,
+              "_comma": 0,
+              "_initializer_expression": {
+                "$type": 464,
+                "_expressions": {
+                  "$type": 530,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$text": "1",
+                      "$type": 200
+                    },
+                    {
+                      "$text": "2",
+                      "$type": 200
+                    },
+                    {
+                      "$text": "3",
+                      "$type": 200
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "local_declaration_statement",
+    "source": "\nvoid b() {\n  var z = new [] { 1, 2, 3 };\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (implicit_array_creation_expression initializer_expression: (initializer_expression (expressions item: (integer_literal_arm1) item: (integer_literal_arm1) item: (integer_literal_arm1)))))))",
+    "expectedSourceOut": "var z = new [ ] { 1 , 2 , 3 } ;",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "local_declaration_statement",
+    "sourceIn": "var z = new [] { 1, 2, 3 };",
+    "wrappedOffset": 0,
+    "wrappedText": "var z = new [ ] { 1 , 2 , 3 } ;\n"
+  },
+  {
+    "expectedOutput": "var z = new [ ] { 1 , 2 , 3 }",
+    "grammar": "csharp",
+    "input": {
+      "$type": 318,
+      "_type": 330,
+      "_variable_declarator": [
+        {
+          "$type": 320,
+          "_content": {
+            "$type": 487,
+            "_content": {
+              "$text": "z",
+              "$type": 1
+            }
+          },
+          "_expression": {
+            "$type": 457,
+            "_comma": 0,
+            "_initializer_expression": {
+              "$type": 464,
+              "_expressions": {
+                "$type": 530,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$text": "1",
+                    "$type": 200
+                  },
+                  {
+                    "$text": "2",
+                    "$type": 200
+                  },
+                  {
+                    "$text": "3",
+                    "$type": 200
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "variable_declaration",
+    "source": "\nvoid b() {\n  var z = new [] { 1, 2, 3 };\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (implicit_array_creation_expression initializer_expression: (initializer_expression (expressions item: (integer_literal_arm1) item: (integer_literal_arm1) item: (integer_literal_arm1))))))",
+    "expectedSourceOut": "var z = new [ ] { 1 , 2 , 3 }",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declaration",
+    "sourceIn": "var z = new [] { 1, 2, 3 }",
+    "wrappedOffset": 0,
+    "wrappedText": "var z = new [ ] { 1 , 2 , 3 };\n"
+  },
+  {
+    "expectedOutput": "z = new [ ] { 1 , 2 , 3 }",
+    "grammar": "csharp",
+    "input": {
+      "$type": 320,
+      "_content": {
+        "$type": 487,
+        "_content": {
+          "$text": "z",
+          "$type": 1
+        }
+      },
+      "_expression": {
+        "$type": 457,
+        "_comma": 0,
+        "_initializer_expression": {
+          "$type": 464,
+          "_expressions": {
+            "$type": 530,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$text": "1",
+                "$type": 200
+              },
+              {
+                "$text": "2",
+                "$type": 200
+              },
+              {
+                "$text": "3",
+                "$type": 200
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator",
+    "source": "\nvoid b() {\n  var z = new [] { 1, 2, 3 };\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declarator name: (identifier (identifier_token)) expression: (implicit_array_creation_expression initializer_expression: (initializer_expression (expressions item: (integer_literal_arm1) item: (integer_literal_arm1) item: (integer_literal_arm1)))))",
+    "expectedSourceOut": "z = new [ ] { 1 , 2 , 3 }",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declarator",
+    "sourceIn": "z = new [] { 1, 2, 3 }",
+    "wrappedOffset": 2,
+    "wrappedText": "A z = new [ ] { 1 , 2 , 3 };\n"
+  },
+  {
+    "expectedOutput": "new [ ] { 1 , 2 , 3 }",
+    "grammar": "csharp",
+    "input": {
+      "$type": 457,
+      "_comma": 0,
+      "_initializer_expression": {
+        "$type": 464,
+        "_expressions": {
+          "$type": 530,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "1",
+              "$type": 200
+            },
+            {
+              "$text": "2",
+              "$type": 200
+            },
+            {
+              "$text": "3",
+              "$type": 200
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "implicit_array_creation_expression",
+    "source": "\nvoid b() {\n  var z = new [] { 1, 2, 3 };\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(implicit_array_creation_expression initializer_expression: (initializer_expression (expressions item: (integer_literal_arm1) item: (integer_literal_arm1) item: (integer_literal_arm1))))",
+    "expectedSourceOut": "new [ ] { 1 , 2 , 3 }",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "implicit_array_creation_expression",
+    "sourceIn": "new [] { 1, 2, 3 }",
+    "wrappedOffset": 6,
+    "wrappedText": "A z = new [ ] { 1 , 2 , 3 };\n"
   },
   {
     "expectedOutput": "{ 1 , 2 , 3 }",
@@ -83188,9 +83657,7 @@
                         },
                         "_expression": {
                           "$type": 457,
-                          "_comma": [
-                            50
-                          ],
+                          "_comma": 1,
                           "_initializer_expression": {
                             "$type": 464,
                             "_expressions": {
@@ -83322,9 +83789,7 @@
                     },
                     "_expression": {
                       "$type": 457,
-                      "_comma": [
-                        50
-                      ],
+                      "_comma": 1,
                       "_initializer_expression": {
                         "$type": 464,
                         "_expressions": {
@@ -83452,9 +83917,7 @@
                   },
                   "_expression": {
                     "$type": 457,
-                    "_comma": [
-                      50
-                    ],
+                    "_comma": 1,
                     "_initializer_expression": {
                       "$type": 464,
                       "_expressions": {
@@ -83628,9 +84091,7 @@
                 },
                 "_expression": {
                   "$type": 457,
-                  "_comma": [
-                    50
-                  ],
+                  "_comma": 1,
                   "_initializer_expression": {
                     "$type": 464,
                     "_expressions": {
@@ -83736,9 +84197,7 @@
             },
             "_expression": {
               "$type": 457,
-              "_comma": [
-                50
-              ],
+              "_comma": 1,
               "_initializer_expression": {
                 "$type": 464,
                 "_expressions": {
@@ -83837,9 +84296,7 @@
           },
           "_expression": {
             "$type": 457,
-            "_comma": [
-              50
-            ],
+            "_comma": 1,
             "_initializer_expression": {
               "$type": 464,
               "_expressions": {
@@ -83933,9 +84390,7 @@
       },
       "_expression": {
         "$type": 457,
-        "_comma": [
-          50
-        ],
+        "_comma": 1,
         "_initializer_expression": {
           "$type": 464,
           "_expressions": {
@@ -84018,9 +84473,7 @@
     "grammar": "csharp",
     "input": {
       "$type": 457,
-      "_comma": [
-        50
-      ],
+      "_comma": 1,
       "_initializer_expression": {
         "$type": 464,
         "_expressions": {

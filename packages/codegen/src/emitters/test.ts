@@ -853,6 +853,7 @@ function dummyValueForField(
 		return JSON.stringify(storageInfo.texts[0]);
 	}
 	if (storageInfo.kind === 'boolean') return 'true';
+	if (storageInfo.kind === 'count') return '1';
 	if (storageInfo.kind === 'bitflag') return '0 as never';
 	if (storageInfo.kind === 'kindEnum') {
 		const enumKind = depth === 0 ? undefined : storageInfo.enumKinds[0];
@@ -967,6 +968,7 @@ function dummyValue(
 	}
 	const kw = keywordPresenceKind(field, nodeMap);
 	if (kw === 'boolean') return 'true';
+	if (kw === 'count') return '1';
 	if (kw === 'bitflag') return '0 as never';
 	if (strict) {
 		const storageInfo = resolveFieldStorageInfo(field, nodeMap);

@@ -354,6 +354,14 @@ The marker a vocabulary interface declares a yes/no fact with: `readonly static?
 
 The brand on a keyword-presence slot's boolean storage, carrying the keyword's text. It lives in its own module so the query types read it (`IsBooleanKeyword`) without importing the package index.
 
+### `packages/types/src/keyword-presence.ts::CountedKeyword`
+
+The brand on a count slot's input hint, carrying the keyword's text: the slot holds how many times a keyword the grammar repeats occurs. The type level reads a plain `number` in a hint as a bare kind id, so without the brand a count's loose input widens to `unknown`. `WidenBrandMembers` reads it as a number, and `BareKindId` leaves it out.
+
+### `packages/types/src/keyword-presence.ts::IsCountedKeyword`
+
+Whether a type carries the `CountedKeyword` brand. It distributes over a union, so an optional hint, which may be `undefined`, gives `boolean`, not `true`. `ConfigHoistedValue`'s count arm therefore applies only to a required hint (a `repeat1` count); an optional count's config value stays the brand, which takes a plain number, as an optional boolean slot's stays `BooleanKeyword`.
+
 ### `packages/types/src/query.ts::QueryPlan`
 
 The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the node itself (`SelfText`), by its stamped kind: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a node the slot holds, narrowed by an anchor, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.

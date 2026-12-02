@@ -9989,7 +9989,7 @@ export function coerceToAnonymousObjectCreationExpression(
 export function resolveImplicitArrayCreationExpression_commas(
 	value: T.ImplicitArrayCreationExpression.LooseConfig['commas']
 ): Admit<T.ImplicitArrayCreationExpression['_comma']> {
-	return _resolveBooleanKeyword(value);
+	return value;
 }
 
 export function resolveImplicitArrayCreationExpression_initializerExpression(

@@ -57,6 +57,10 @@ export function bodyToLegacyRule(body: RenderBody): TemplateRule {
 					}
 					if (node.fallback !== undefined) out += legacy(node.fallback);
 					break;
+				case 'repeat':
+					clauses[`${node.test}_clause`] = legacy(node.body);
+					out += `$${node.test.toUpperCase()}_CLAUSE`;
+					break;
 				default: {
 					const _exhaustive: never = node;
 					throw new Error(`bodyToLegacyRule: unhandled node ${(_exhaustive as { kind: string }).kind}`);

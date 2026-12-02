@@ -1245,6 +1245,7 @@ function keywordPresenceResolverCall(
 	const kw = keywordPresenceKind(field as AssembledNonterminal, nodeMap);
 	if (kw === null) return undefined;
 	if (kw === 'boolean') return `_resolveBooleanKeyword(${prop})`;
+	if (kw === 'count') return prop;
 	return `_resolveBitflag(${prop})`;
 }
 

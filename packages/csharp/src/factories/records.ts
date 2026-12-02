@@ -34,6 +34,7 @@ import {
 	toElement,
 	admitHoles,
 	admitSplicedEnvelope,
+	countStorage,
 	kindIdStorage,
 	listStorage,
 	numberText,
@@ -47,11 +48,13 @@ import {
 	patchesByCopy,
 	setSlot,
 	storeCell,
+	storeCount,
 	storeFlag,
 	storeList,
 	storeListOptions,
 	patchCell,
 	carriedSlot,
+	patchCount,
 	patchFlag,
 	patchList,
 	patchListOptions,
@@ -19720,7 +19723,7 @@ export function buildImplicitArrayCreationExpression(
 	config: Partial<T.ImplicitArrayCreationExpression.Config> = {}
 ): T.ImplicitArrayCreationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.ImplicitArrayCreationExpression, [config]);
-	const _comma = strictBooleanStorage(config.commas ?? []);
+	const _comma = countStorage(config.commas, 0, 'commas');
 	const _initializer_expression = orDefault(
 		wrapHoisted(
 			config.initializerExpression,
@@ -19744,7 +19747,7 @@ export function buildImplicitArrayCreationExpression(
 	handle?.verifyStored?.(TSKindId.ImplicitArrayCreationExpression as const, { _comma, _initializer_expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImplicitArrayCreationExpression as const);
-		storeList(arena, record, 2, 2, _comma);
+		storeCount(record.data, record.base + 2, _comma);
 		storeCell(arena, record, 3, 3, _initializer_expression);
 		const node = arena.view(record);
 		return node as unknown as T.ImplicitArrayCreationExpression.Bound;
@@ -19756,7 +19759,7 @@ function buildImplicitArrayCreationExpression$patch(
 	config: Partial<T.ImplicitArrayCreationExpression.Config> = {}
 ): T.ImplicitArrayCreationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.ImplicitArrayCreationExpression, [config]);
-	const _comma = strictBooleanStorage(config.commas ?? []);
+	const _comma = countStorage(config.commas, 0, 'commas');
 	const _initializer_expression = orDefault(
 		wrapHoisted(
 			config.initializerExpression,
@@ -19780,7 +19783,7 @@ function buildImplicitArrayCreationExpression$patch(
 	handle?.verifyStored?.(TSKindId.ImplicitArrayCreationExpression as const, { _comma, _initializer_expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImplicitArrayCreationExpression as const);
-		patchList(arena, record, 2, 2, _comma);
+		patchCount(record, 2, _comma);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'initializerExpression', _initializer_expression));
 		const node = arena.view(record);
 		return node as unknown as T.ImplicitArrayCreationExpression.Bound;
@@ -19806,7 +19809,7 @@ function buildImplicitArrayCreationExpression$set(
 	switch (slot) {
 		case 'commas': {
 			const config = input;
-			const _comma = strictBooleanStorage(config.commas ?? []);
+			const _comma = countStorage(config.commas, 0, 'commas');
 			return setSlot(
 				source,
 				TSKindId.ImplicitArrayCreationExpression as const,
@@ -19846,19 +19849,8 @@ function withImplicitArrayCreationExpression(node: object, setter: string, args:
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'commas':
-			return applySetter(
-				args,
-				(
-					...values: Admit<
-						Extract<
-							NonNullable<NonNullable<T.ImplicitArrayCreationExpression.Config>['commas']>,
-							readonly unknown[]
-						>[number][]
-					>
-				) =>
-					rebuilt(node, handle, () =>
-						buildImplicitArrayCreationExpression$set(node, 'commas', { commas: restItems('commas', values) })
-					)
+			return applySetter(args, (value?: Admit<NonNullable<T.ImplicitArrayCreationExpression.Config>['commas']>) =>
+				rebuilt(node, handle, () => buildImplicitArrayCreationExpression$set(node, 'commas', { commas: value }))
 			);
 		case 'initializerExpression':
 			return hoistedWith(
@@ -33595,7 +33587,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		453: 2,
 		454: 3,
 		455: 2,
-		457: 2,
+		457: 3,
 		458: 2,
 		459: 2,
 		460: 2,
@@ -34289,10 +34281,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 4, 3, 1, 0, '_block']
 		],
 		455: [[2, 2, 3, 1, 0, '_anonymous_object_member_declarators']],
-		457: [
-			[2, 2, 1, 2, 1, '_comma'],
-			[3, 3, 3, 1, 0, '_initializer_expression']
-		],
+		457: [[2], [3, 3, 3, 1, 0, '_initializer_expression']],
 		458: [
 			[2, 2, 3, 1, 0, '_argument_list'],
 			[5, 3, 3, 1, 0, '_initializer_expression']

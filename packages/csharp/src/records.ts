@@ -812,7 +812,7 @@ export const records = {
 	ImplicitArrayCreationExpressionNode: {
 		words: 6,
 		builtWords: 4,
-		comma: { word: 2, width: 1, run: 1, forms: 2, built: 2 },
+		comma: { word: 2, count: true },
 		initializer_expression: { word: 3, width: 3, forms: 1, built: 3 }
 	},
 	ImplicitObjectCreationExpressionNode: {

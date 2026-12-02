@@ -3,8 +3,8 @@
 //! and its children's. Every item sits inside `::sittir_core::records_codec!`,
 //! which keeps it only when `sittir-core` is built with the arena.
 //!
-//! A struct writes its built record from its stamps alone: a presence sets
-//! its bit, a slot writes its one-word cell at its built place, a list its
+//! A struct writes its built record from its stamps alone: a boolean slot
+//! sets its bit, a count slot writes its count to its word, a slot writes its one-word cell at its built place, a list its
 //! run, a capture its text, and a print setting goes to the side record. A
 //! text leaf writes a leaf cell and no record of cells. A choice writes the
 //! cell of the variant it holds, and a unit arm its kind.
@@ -26,6 +26,9 @@ fn slot_write(field: &Field<'_>, slot: &SlotAttrs, capture: bool) -> syn::Result
     let name = field.ident;
     let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a record slot without its record cell (`word = …`)")))?;
     let at = word as usize;
+    if slot.cell.count {
+        return Ok(quote!(__words[#at] = self.#name;));
+    }
     if let Some(bit) = slot.cell.bit {
         return Ok(quote!(__words[#at] |= u32::from(self.#name) << #bit;));
     }

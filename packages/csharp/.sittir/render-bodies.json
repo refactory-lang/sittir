@@ -3543,8 +3543,22 @@
 			"field": "lbrack_after"
 		},
 		{
-			"kind": "text",
-			"text": ","
+			"kind": "repeat",
+			"test": "comma",
+			"body": [
+				{
+					"kind": "seam",
+					"field": "comma_before"
+				},
+				{
+					"kind": "text",
+					"text": ","
+				},
+				{
+					"kind": "seam",
+					"field": "comma_after"
+				}
+			]
 		},
 		{
 			"kind": "seam",

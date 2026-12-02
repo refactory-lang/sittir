@@ -103,6 +103,7 @@ fn record_shapes_order_cells_as_their_bodies_write_them() {
                 assert_eq!(kind, rust::MUTABLE_SPECIFIER);
                 "flag".to_owned()
             }
+            BodySlot::Count { .. } => "count".to_owned(),
         })
         .collect();
     assert_eq!(written, ["_lifetime", "flag", "_type"]);
@@ -113,8 +114,8 @@ fn record_shapes_order_cells_as_their_bodies_write_them() {
             let mut cells: Vec<usize> = record.order.iter().filter_map(|slot| if let BodySlot::Cell(at) = slot { Some(usize::from(*at)) } else { None }).collect();
             cells.sort_unstable();
             assert_eq!(cells, (0..record.cells.len()).collect::<Vec<_>>(), "{grammar} kind {id}: one order entry per cell");
-            let flags: Vec<_> = record.order.iter().filter(|slot| matches!(slot, BodySlot::Flag { .. })).collect();
-            assert!(flags.iter().enumerate().all(|(at, flag)| !flags[..at].contains(flag)), "{grammar} kind {id}: one order entry per flag");
+            let presences: Vec<_> = record.order.iter().filter(|slot| matches!(slot, BodySlot::Flag { .. } | BodySlot::Count { .. })).collect();
+            assert!(presences.iter().enumerate().all(|(at, slot)| !presences[..at].contains(slot)), "{grammar} kind {id}: one order entry per presence slot");
         }
     }
 }
@@ -454,7 +455,7 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
             };
             (value.expect("a cell").kind().expect("a unit's kind"), None)
         }
-        NodeSite::Flag { .. } => panic!("a side is placed on a flag"),
+        NodeSite::Flag { .. } | NodeSite::Count { .. } => panic!("a side is placed on a presence slot"),
     }
 }
 

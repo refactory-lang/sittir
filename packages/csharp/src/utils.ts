@@ -3854,7 +3854,6 @@ export const structure: StructureTable = Object.freeze({
 				[464]
 			]
 		],
-		booleans: [['_comma', 'ImplicitArrayCreationExpression.commas']],
 		hoisted: [
 			[
 				'initializerExpression',

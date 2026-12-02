@@ -150,18 +150,30 @@ fn slot_names(input: ParseStream) -> syn::Result<Vec<Ident>> {
 }
 
 /// A slot's record cell, as codegen stamps it on `#[slot(…)]`: `word` and
-/// `width` (and `run`, a list's words an item), or `word` and `bit` for a
-/// presence. All absent on a slot with no stamp.
+/// `width` (and `run`, a list's words an item), or, for a presence, `word`
+/// and `bit` (a boolean slot) or `word` and `count` (a count slot, the whole
+/// word). All absent on a slot with no stamp.
 #[derive(Default)]
 pub struct CellStamp {
     pub word: Option<u32>,
     pub width: Option<u32>,
     pub run: Option<u32>,
     pub bit: Option<u32>,
+    pub count: bool,
     /// The forms the cell holds in a parsed record (`record::form`).
     pub forms: Option<u8>,
     /// The cell's one word in a built record.
     pub built: Option<u32>,
+}
+
+impl CellStamp {
+    /// Whether the slot is a presence slot, whose keyword its holder's record
+    /// keeps with no cell of its own: a boolean slot's bit or a count slot's
+    /// word. A bitflag slot is not one.
+    #[must_use]
+    pub fn is_presence(&self) -> bool {
+        self.bit.is_some() || self.count
+    }
 }
 
 /// `#[slot]` or `#[slot(…)]` on a field.
@@ -361,6 +373,7 @@ pub fn slot_attrs(attrs: &[Attribute]) -> syn::Result<Option<SlotAttrs>> {
             "width" => out.cell.width = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "run" => out.cell.run = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "bit" => out.cell.bit = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
+            "count" => out.cell.count = true,
             "forms" => out.cell.forms = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "built" => out.cell.built = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "seated" => out.seated = true,
