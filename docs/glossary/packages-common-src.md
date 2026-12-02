@@ -1377,7 +1377,7 @@ The address of the record a record view names, refusing a view whose chunk was f
 
 ### `packages/common/src/built-arena.ts::Arena::refuseReleasedView`
 
-`refuseReleasedRead` while the arena's engine lives, the check the resolvers of a view make (`Arena::liveAt`, `refuseReleasedCoordinate`). Once the engine is disposed a view of its arena is left to the refusal that names the cause: a render through another engine reaches the native refusal of a released arena by name, and a read of its words refuses in the chunk lookup. `refuseRender` defers to the engine the same way.
+The check the resolvers of a view make (`Arena::liveAt`, `refuseReleasedCoordinate`). Its success path is the one `refuseReleasedRead` takes, with nothing added: no release pending, a words view that is not detached, and the released bit clear in the record's header. Only when one of those fails does it ask whether the arena's engine lives, and then `refuseReleasedRead` refuses. Once the engine is disposed (which detaches every chunk's view, so its views always take that path), a view of its arena is left to the refusal that names the cause: a render through another engine reaches the native refusal of a released arena by name, and a read of its words refuses in the chunk lookup. `refuseRender` defers to the engine the same way.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseReleasedRead`
 

@@ -818,12 +818,17 @@ export class Arena {
 
 	refuseReleasedRead(at: number, words: ChunkWords): void {
 		this.#crossReleases();
-		if (words.length === 0) throw new Error(freedRecord(at));
-		if ((words[wordOf(at, this.format)]! & this.format.released) !== 0) throw new Error(releasedRecord(at));
+		if (this.#heldIn(at, words)) return;
+		throw new Error(words.length === 0 ? freedRecord(at) : releasedRecord(at));
 	}
 
 	refuseReleasedView(at: number, words: ChunkWords): void {
+		if (!this.#releasing && this.#heldIn(at, words)) return;
 		if (isLive(this.#handle.current)) this.refuseReleasedRead(at, words);
+	}
+
+	#heldIn(at: number, words: ChunkWords): boolean {
+		return words.length !== 0 && (words[wordOf(at, this.format)]! & this.format.released) === 0;
 	}
 
 	/** Refuses the record at `at` once it is released. */
