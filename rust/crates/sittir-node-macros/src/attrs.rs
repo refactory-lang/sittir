@@ -152,7 +152,8 @@ fn slot_names(input: ParseStream) -> syn::Result<Vec<Ident>> {
 /// A slot's record cell, as codegen stamps it on `#[slot(…)]`: `word` and
 /// `width` (and `run`, a list's words an item), or, for a presence, `word`
 /// and `bit` (a boolean slot) or `word` and `count` (a count slot, the whole
-/// word). All absent on a slot with no stamp.
+/// word, with `least` the smallest count it takes). All absent on a slot with
+/// no stamp.
 #[derive(Default)]
 pub struct CellStamp {
     pub word: Option<u32>,
@@ -160,6 +161,9 @@ pub struct CellStamp {
     pub run: Option<u32>,
     pub bit: Option<u32>,
     pub count: bool,
+    /// A count slot's smallest count: 1 for a keyword the grammar repeats at
+    /// least once, else 0.
+    pub least: u32,
     /// The forms the cell holds in a parsed record (`record::form`).
     pub forms: Option<u8>,
     /// The cell's one word in a built record.
@@ -374,6 +378,7 @@ pub fn slot_attrs(attrs: &[Attribute]) -> syn::Result<Option<SlotAttrs>> {
             "run" => out.cell.run = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "bit" => out.cell.bit = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "count" => out.cell.count = true,
+            "least" => out.cell.least = meta.value()?.parse::<LitInt>()?.base10_parse()?,
             "forms" => out.cell.forms = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "built" => out.cell.built = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "seated" => out.seated = true,
@@ -384,6 +389,9 @@ pub fn slot_attrs(attrs: &[Attribute]) -> syn::Result<Option<SlotAttrs>> {
         }
         Ok(())
     })?;
+    if out.cell.least > 0 && !out.cell.count {
+        return Err(syn::Error::new_spanned(attr, "`least` bounds a count slot, so it goes with `count`"));
+    }
     Ok(Some(out))
 }
 

@@ -2239,7 +2239,7 @@ export function delimiterPreferenceOf(node: object): DelimiterPreference | undef
 	return node instanceof AbstractAssembledCompound ? node.delimiterPreference : undefined;
 }
 
-export function isLexedRule(rule: RenderRule): boolean {
+export function isLexedRule(rule: Pick<RenderRule, 'tokenized' | 'lexed'>): boolean {
 	return rule.tokenized === true || rule.lexed === true;
 }
 

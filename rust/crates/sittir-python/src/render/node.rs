@@ -14095,7 +14095,7 @@ pub struct ImportPrefixNode {
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "_dot")]
-    #[slot(presence = kind::DOT, word = 2, count)]
+    #[slot(presence = kind::DOT, word = 2, count, least = 1)]
     pub dot: u32,
 }
 

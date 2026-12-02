@@ -24,6 +24,18 @@ function rendered(engine: Engine, node: unknown): string {
 
 const tokens = (text: string): string => text.replace(/\s+/g, '');
 
+function prefixDataIn(engine: Engine, data: unknown): Record<string, unknown> {
+	const kind = (engine.kinds as unknown as Record<string, number>).ImportPrefix!;
+	const pending = [data];
+	while (pending.length > 0) {
+		const next = pending.pop();
+		if (next === null || typeof next !== 'object') continue;
+		if ((next as { readonly $type?: unknown }).$type === kind) return next as Record<string, unknown>;
+		pending.push(...Object.values(next));
+	}
+	throw new Error('the snapshot holds no import prefix');
+}
+
 describe.each(Object.entries(engines))("python's import prefix holds its dots as a count, in %s storage", (_, engine) => {
 	it.each([
 		['from . import x\n', 1],
@@ -37,6 +49,21 @@ describe.each(Object.entries(engines))("python's import prefix holds its dots as
 		expect(engine.parse(text).$errors).toHaveLength(0);
 		expect(tokens(text)).toBe(tokens(source));
 		expect(prefixIn(engine, text).dots!()).toBe(dots);
+	});
+
+	it.each([
+		['a fraction', 1.5, /_dot` must be a whole number/],
+		['zero', 0, /_dot` takes a whole number of at least 1, not 0/],
+		['one past the word', 2 ** 32, /_dot` 4294967296 does not fit/],
+		['text', '3', /String into rust type `f64` on ImportPrefixNode\._dot/],
+		['nothing', undefined, /_dot` takes a whole number of at least 1, not 0/]
+	])('refuses to render a snapshot whose count is %s, naming the slot', (_, dot, refusal) => {
+		const snapshot = snapshotOf(engine.parse('from ...a import x\n', { depth: Infinity }) as never);
+		const prefix = prefixDataIn(engine, snapshot);
+		expect(prefix['_dot']).toBe(3);
+		if (dot === undefined) delete prefix['_dot'];
+		else prefix['_dot'] = dot;
+		expect(() => rendered(engine, snapshot)).toThrow(refusal);
 	});
 
 	it('builds a count and refuses one below 1, naming the slot', () => {

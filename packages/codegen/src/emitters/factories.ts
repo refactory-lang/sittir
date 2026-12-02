@@ -127,7 +127,7 @@ import {
 	withTrailingParam,
 	type RefusingParams,
 	spelledReadImports,
-	keywordPresenceIsNonEmptyRepeat,
+	countLeastOf,
 	isListStorage
 } from './shared.ts';
 import {
@@ -967,7 +967,7 @@ export function slotStorageCoercion(
 		case 'boolean':
 			return { helper: textInput ? 'coerceBooleanKeywordStorage' : 'strictBooleanStorage', args: '', typed: false };
 		case 'count':
-			return { helper: 'countStorage', args: `, ${keywordPresenceIsNonEmptyRepeat(f) ? 1 : 0}, ${JSON.stringify(f.propertyName)}`, typed: false };
+			return { helper: 'countStorage', args: `, ${countLeastOf(f)}, ${JSON.stringify(f.propertyName)}`, typed: false };
 		case 'bitflag':
 			return { helper: 'coerceBitflagStorage', args: `, ${bitflagTextsExpr(storageInfo.texts)}`, typed: false };
 		case 'kindEnum':

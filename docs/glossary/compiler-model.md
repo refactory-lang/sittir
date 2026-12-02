@@ -6174,7 +6174,7 @@ Whether a node is a lexed pattern marked as a delimiter's token (`delimiterOf` i
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isLexedRule`
 
-Whether a render rule is read as one lexed text: its `tokenized` or `lexed` flag is set.
+Whether a rule is read as one lexed text: its `tokenized` or `lexed` flag is set. It takes any rule that carries the two flags, so the classifier's text walk (`isAllTextShape`, `isCountedLiteral`) asks it of a rule from any phase.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isLexicalToken`
 

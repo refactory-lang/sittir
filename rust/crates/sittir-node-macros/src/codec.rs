@@ -19,6 +19,9 @@ pub struct WireField<'a> {
     pub key: &'a LitStr,
     /// A slot: the field holds the node's children.
     pub slot: bool,
+    /// A count slot's smallest count (`CellStamp::least`); `None` for any
+    /// other field.
+    pub count: Option<u32>,
 }
 
 impl WireField<'_> {
@@ -165,6 +168,10 @@ fn field_read(owner: &str, field: &WireField<'_>) -> syn::Result<TokenStream> {
             }
             __shown
         }));
+    }
+    if let Some(least) = field.count {
+        let least = Literal::u32_unsuffixed(least);
+        return Ok(quote!(unsafe { ::sittir_core::boundary::count(env, obj, #key, #owner, #least)? }));
     }
     let read = if is_option(field.ty) {
         quote!(optional)

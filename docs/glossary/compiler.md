@@ -7808,13 +7808,13 @@ How a `separator-pattern` record names a non-token arm: a pattern as
 ### `packages/codegen/src/compiler/assemble.ts::isCountedLiteral`
 
 ```text
-A literal repeated as a whole: a STRING whose `multiplicity` is `array` or `nonEmptyArray`, the form a `repeat` or `repeat1` of one fixed token takes after flattening. Outside a TOKEN it is slot content, not text: `hasSlotBearingContent` counts it as slot-bearing and `isAllTextShape` does not count it as text, so a kind whose content is such a repeat (python's `import_prefix`, C#'s `type_argument_list_unbound`) is a branch whose slot stores the repeat as a count (`keywordPresenceKind`) instead of a text leaf. Inside a TOKEN the lexer reads the repeat as one token, so it stays text.
+A literal repeated as a whole: a STRING whose `multiplicity` is `array` or `nonEmptyArray`, the form a `repeat` or `repeat1` of one fixed token takes after flattening. Outside a TOKEN it is slot content, not text: `hasSlotBearingContent` counts it as slot-bearing and `isAllTextShape` does not count it as text, so a kind whose content is such a repeat (python's `import_prefix`, C#'s `type_argument_list_unbound`) is a branch whose slot stores the repeat as a count (`keywordPresenceKind`) instead of a text leaf. A repeat the lexer reads inside a token stays text: below a TOKEN, and on a rule normalize stamps lexed when it unwraps one (`isLexedRule`), as `token(repeat1('.'))` becomes a repeated STRING stamped `tokenized`.
 ```
 
 ### `packages/codegen/src/compiler/assemble.ts::TextShapeCtx`
 
 ```text
-The context of `isAllTextShape`'s walk: `lexed` holds below a TOKEN, where the lexer reads a repeated literal as one token's text (`isCountedLiteral` is text there), and is false above one, where a repeated literal is slot content.
+The context of `isAllTextShape`'s walk: `lexed` holds below a TOKEN and below any rule normalize stamps lexed (`isLexedRule`), where the lexer reads a repeated literal as one token's text (`isCountedLiteral` is text there), and is false above one, where a repeated literal is slot content.
 ```
 
 ### `packages/codegen/src/compiler/generate.ts::compileFromPackage`

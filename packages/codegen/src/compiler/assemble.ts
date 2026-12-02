@@ -1179,7 +1179,7 @@ function isStampedTerminal(rule: AnyRule): boolean {
 
 function isCountedLiteral(rule: AnyRule): boolean {
 	const multiplicity = (rule as { readonly multiplicity?: string }).multiplicity;
-	return rule.type === STRING && (multiplicity === 'array' || multiplicity === 'nonEmptyArray');
+	return rule.type === STRING && !isLexedRule(rule) && (multiplicity === 'array' || multiplicity === 'nonEmptyArray');
 }
 
 function hasSlotBearingContent(rule: SimplifiedRule): boolean {
@@ -1210,7 +1210,10 @@ interface TextShapeCtx {
 	readonly lexed: boolean;
 }
 
+const LEXED: TextShapeCtx = { lexed: true };
+
 function allTextShape(rule: AnyRule, ctx: TextShapeCtx): boolean {
+	if (!ctx.lexed && isLexedRule(rule)) return allTextShape(rule, LEXED);
 	switch (rule.type) {
 		case STRING:
 		case PATTERN:
@@ -1227,7 +1230,7 @@ function allTextShape(rule: AnyRule, ctx: TextShapeCtx): boolean {
 		case OPTIONAL:
 			return allTextShape(rule.content, ctx);
 		case TOKEN:
-			return allTextShape(rule.content, { lexed: true });
+			return allTextShape(rule.content, LEXED);
 		default:
 			return false;
 	}

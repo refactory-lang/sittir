@@ -220,6 +220,32 @@ pub unsafe fn presence<V: ::napi::bindgen_prelude::FromNapiValue + Default>(
     Ok(unsafe { optional::<V>(env, obj, key, owner)? }.unwrap_or_default())
 }
 
+/// A count slot: read as a double, as `optional` reads a field, and narrowed
+/// to `u32` by `napi_engine::checked_whole`; `undefined` is 0, and a count
+/// below `least`, 1 for a keyword the grammar repeats at least once, is
+/// refused.
+///
+/// # Safety
+/// `obj` must be a live object in `env`.
+#[cfg(feature = "napi-bindings")]
+pub unsafe fn count(
+    env: ::napi::sys::napi_env,
+    obj: ::napi::sys::napi_value,
+    key: &'static ::std::ffi::CStr,
+    owner: &'static str,
+    least: u32,
+) -> ::napi::Result<u32> {
+    // SAFETY: this fn requires `obj` to be live in `env`.
+    let count = match unsafe { optional::<f64>(env, obj, key, owner)? } {
+        Some(value) => crate::napi_engine::checked_whole::<u32>(value, Field(owner, key))?,
+        None => 0,
+    };
+    if count < least {
+        return Err(::napi::Error::from_reason(format!("{} takes a whole number of at least {least}, not {count}", Field(owner, key))));
+    }
+    Ok(count)
+}
+
 /// The object a struct decodes from, taken as napi's object derive takes it.
 ///
 /// # Safety

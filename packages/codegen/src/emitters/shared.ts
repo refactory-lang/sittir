@@ -426,6 +426,10 @@ export function keywordPresenceIsNonEmptyRepeat(field: AssembledNonterminal): bo
 	return field.values.every((v) => v.multiplicity === 'nonEmptyArray');
 }
 
+export function countLeastOf(field: AssembledNonterminal): 0 | 1 {
+	return keywordPresenceIsNonEmptyRepeat(field) ? 1 : 0;
+}
+
 export type PrimitiveFieldStorage = { kind: 'boolean' | 'count'; text: string } | { kind: 'verbatim' };
 
 export function classifyPrimitiveField(

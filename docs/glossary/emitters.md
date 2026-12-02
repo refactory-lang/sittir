@@ -14014,7 +14014,7 @@ Each slot's number by storage name: its position in `structSlotsOf`, which is th
 
 ### `packages/codegen/src/emitters/render-module.ts::slotAttr`
 
-The `#[slot]` attribute of one slot, its one attribute: its read facts, then its record place (`recordArgs`), then its prepare capabilities (`PrepareFlags`). The read facts are a capture for each slot of a token interior, else the routes, presence keyword, separators and scalar mark `slotArgs` computes. An alias envelope's content has no read facts, only its place: it is not a parser field but the aliased node itself, which the derive's envelope mode reads as the slot `content = …` names. `seated` marks a slot whose gaps its seat table fills (`seatedSlots`), `defaulted` one its option site fills when unset (`defaultedSlots`); the derive bounds the slot's prepare handle by them.
+The `#[slot]` attribute of one slot, its one attribute: its read facts, then its record place (`recordArgs`) and, for a count slot whose least is above 0, its `least` (`countLeastOf`), below which the derive's decode refuses a count, then its prepare capabilities (`PrepareFlags`). The read facts are a capture for each slot of a token interior, else the routes, presence keyword, separators and scalar mark `slotArgs` computes. An alias envelope's content has no read facts, only its place: it is not a parser field but the aliased node itself, which the derive's envelope mode reads as the slot `content = …` names. `seated` marks a slot whose gaps its seat table fills (`seatedSlots`), `defaulted` one its option site fills when unset (`defaultedSlots`); the derive bounds the slot's prepare handle by them.
 
 ### `packages/codegen/src/emitters/render-module.ts::readsItsSlots`
 
@@ -15427,6 +15427,10 @@ Prints a coercer declared by its seats: the zero-argument overload when the kind
 ### `packages/codegen/src/emitters/shared.ts::appendParam`
 
 Joins a parameter, argument or row entry after an existing list. When the list is empty the entry stands alone, so a zero-argument target that gains options emits `options?: …` rather than a leading comma.
+
+### `packages/codegen/src/emitters/shared.ts::countLeastOf`
+
+A count slot's least count: 1 when its keyword repeats at least once (`keywordPresenceIsNonEmptyRepeat`), else 0. The factories' `countStorage` call and the native slot attribute's `least` (`slotAttr`) both take it from here, so a build and the native decode of a snapshot refuse the same counts.
 
 ### `packages/codegen/src/typecheck.ts::TypeCheckDiagnostic`
 

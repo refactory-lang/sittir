@@ -660,7 +660,16 @@ fn structure(ident: &Ident, attrs: &KindAttrs, data: &DataStruct) -> syn::Result
     let wire = fields
         .iter()
         .map(|field| match &field.key {
-            Some(key) => Ok(codec::WireField { ident: field.ident, ty: field.ty, key, slot: matches!(field.role, Role::Slot(_)) }),
+            Some(key) => Ok(codec::WireField {
+                ident: field.ident,
+                ty: field.ty,
+                key,
+                slot: matches!(field.role, Role::Slot(_)),
+                count: match &field.role {
+                    Role::Slot(slot) if slot.cell.count => Some(slot.cell.least),
+                    _ => None,
+                },
+            }),
             None => Err(syn::Error::new_spanned(field.ident, "a node field crosses the wire under a key: `#[wire(key = \"…\")]`")),
         })
         .collect::<syn::Result<Vec<_>>>()?;
@@ -1389,6 +1398,22 @@ mod tests {
             }
         });
         assert!(has(&out, "mutable: unsafe { ::sittir_core::boundary::presence(env, obj, c\"_mutable\", \"StaticItemNode\")? },"));
+    }
+
+    #[test]
+    fn a_count_slot_decodes_through_the_checked_count_with_its_least() {
+        let out = expand(&parse_quote! {
+            #[node(kind = kind::IMPORT_PREFIX, words = 3, built_words = 3)]
+            pub struct ImportPrefixNode {
+                #[wire(key = "$_layout")]
+                #[layout]
+                pub layout: Option<Box<NodeLayout>>,
+                #[wire(key = "_dot")]
+                #[slot(presence = kind::DOT, word = 2, count, least = 1)]
+                pub dot: u32,
+            }
+        });
+        assert!(has(&out, "dot: unsafe { ::sittir_core::boundary::count(env, obj, c\"_dot\", \"ImportPrefixNode\", 1)? },"));
     }
 
     #[test]
