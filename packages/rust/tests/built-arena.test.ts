@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Arena, builtCell, cellFormatOf, chunkOf, decodeBuiltCell, unitCell, wordOf } from '@sittir/common/engine';
 import { builtRecordOf, childSlot, handleDispose, leafLiteral, positionWords, storeCell, storeList, storeListOptions } from '@sittir/common/utils';
-import type { TreeHandle } from '@sittir/common/utils';
 import { patchCell, sideEntryOf } from '../../common/src/built-arena.ts';
 import type { RecordHandle } from '../../common/src/handle.ts';
 import { packSite, siteOf } from '../../common/src/built-ref.ts';
@@ -384,8 +383,9 @@ describe('a built arena', () => {
 	});
 
 	it('compares a copy of a parsed node against the read cache the node fills, when nothing read the node before the copy', () => {
-		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 3 } });
-		const source = { $type: 9, $tree: {} as TreeHandle, $at: 4, $_layout: undefined, $words: undefined, $cache: undefined } as RecordHandle;
+		const read = readRecordIn(50);
+		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 3 } }, chunksOf(), read.read);
+		const source = { $type: 9, $tree: arena.tree, $at: read.at, $_layout: undefined, $words: undefined, $cache: undefined } as RecordHandle;
 		const copy = arena.copy(source, 9);
 		expect(source.$cache).toBeDefined();
 		expect(copy.kept).toBe(source.$cache);

@@ -50,7 +50,7 @@ import {
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
 
 import {
 	_leafRe_buildPatternCharacter,
@@ -485,12 +485,18 @@ export function buildPatternCharacter(text: string): LeafLiteral<T.PatternCharac
 	>;
 }
 
-function leafPatternCharacter(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafPatternCharacter(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.PatternCharacter as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -722,12 +728,18 @@ export function buildPosixClassName(text: string): LeafLiteral<T.PosixClassName.
 	return leafLiteral(TSKindId.PosixClassName as const, text) as unknown as LeafLiteral<T.PosixClassName.Bound['$type']>;
 }
 
-function leafPosixClassName(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafPosixClassName(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.PosixClassName as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -841,12 +853,18 @@ export function buildClassCharacter(text: string): LeafLiteral<T.ClassCharacter.
 	return leafLiteral(TSKindId.ClassCharacter as const, text) as unknown as LeafLiteral<T.ClassCharacter.Bound['$type']>;
 }
 
-function leafClassCharacter(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafClassCharacter(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.ClassCharacter as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1174,12 +1192,18 @@ export function buildFlags(text: string): LeafLiteral<T.Flags.Bound['$type']> {
 	return leafLiteral(TSKindId.Flags as const, text) as unknown as LeafLiteral<T.Flags.Bound['$type']>;
 }
 
-function leafFlags(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafFlags(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.Flags as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1565,12 +1589,18 @@ export function buildDecimalEscape(text: string): LeafLiteral<T.DecimalEscape.Bo
 	return leafLiteral(TSKindId.DecimalEscape as const, text) as unknown as LeafLiteral<T.DecimalEscape.Bound['$type']>;
 }
 
-function leafDecimalEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafDecimalEscape(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.DecimalEscape as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1644,12 +1674,18 @@ export function buildUnicodeCharacterEscape(text: string): LeafLiteral<T.Unicode
 	>;
 }
 
-function leafUnicodeCharacterEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafUnicodeCharacterEscape(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.UnicodeCharacterEscape as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1811,12 +1847,18 @@ export function buildUnicodePropertyValue(text: string): LeafLiteral<T.UnicodePr
 	>;
 }
 
-function leafUnicodePropertyValue(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafUnicodePropertyValue(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.UnicodePropertyValue as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1839,12 +1881,18 @@ export function buildControlEscape(text: string): LeafLiteral<T.ControlEscape.Bo
 	return leafLiteral(TSKindId.ControlEscape as const, text) as unknown as LeafLiteral<T.ControlEscape.Bound['$type']>;
 }
 
-function leafControlEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafControlEscape(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.ControlEscape as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1869,12 +1917,18 @@ export function buildControlLetterEscape(text: string): LeafLiteral<T.ControlLet
 	>;
 }
 
-function leafControlLetterEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafControlLetterEscape(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.ControlLetterEscape as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1957,12 +2011,18 @@ export function buildGroupName(text: string): LeafLiteral<T.GroupName.Bound['$ty
 	return leafLiteral(TSKindId.GroupName as const, text) as unknown as LeafLiteral<T.GroupName.Bound['$type']>;
 }
 
-function leafGroupName(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafGroupName(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.GroupName as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1989,12 +2049,18 @@ export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<
 	return leafLiteral(TSKindId.DecimalDigits as const, text) as unknown as LeafLiteral<T.DecimalDigits.Bound['$type']>;
 }
 
-function leafDecimalDigits(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafDecimalDigits(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.DecimalDigits as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -2448,12 +2514,18 @@ export function buildCharacterClassEscapeText1(text: string): LeafLiteral<T.Char
 	>;
 }
 
-function leafCharacterClassEscapeText1(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafCharacterClassEscapeText1(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.CharacterClassEscapeText1 as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -2479,12 +2551,18 @@ export function buildCharacterClassEscapeText2(text: string): LeafLiteral<T.Char
 	>;
 }
 
-function leafCharacterClassEscapeText2(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafCharacterClassEscapeText2(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.CharacterClassEscapeText2 as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -2898,12 +2976,18 @@ export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePro
 	>;
 }
 
-function leafUnicodePropertyName(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafUnicodePropertyName(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.UnicodePropertyName as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,

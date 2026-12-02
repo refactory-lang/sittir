@@ -31,7 +31,7 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'handleDispose'
 ] as const;
 
-export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'LeafSite', 'RecordHandle', 'TreeHandle'] as const;
+export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'ChunkWords', 'LeafSite', 'RecordHandle', 'TreeHandle'] as const;
 
 export function recordPlacesOf(
 	node: AuthoredCompound | AssembledList,
@@ -165,12 +165,13 @@ const LEAF_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'leafLeadin
 
 function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions | undefined): string[] {
 	return [
-		`function ${name}(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {`,
+		`function ${name}(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined): object {`,
 		'  const node = {',
 		`    $type: ${typeExpr},`,
 		'    $tree: tree,',
 		'    $entry: entry,',
 		'    $site: site,',
+		'    $words: words,',
 		'    $_layout: undefined,',
 		'    $text: leafText,',
 		'    $render: handleRender,',

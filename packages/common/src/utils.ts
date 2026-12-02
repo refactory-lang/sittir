@@ -16,7 +16,7 @@ import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { cacheOf, chosenSeparatorOf, recordOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { HANDLE, INPUT, isParsedPosition, LEAF_TEXT, READ_TREE, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
-import { builtLeafOf, arenaRefOf, handleArenaOf, siteOf, type ArenaRef } from './built-ref.ts';
+import { builtLeafOf, arenaRefOf, handleArenaOf, holderAt, siteOf, type ArenaRef } from './built-ref.ts';
 import { builtRecordOf, holdSideEntries, isArenaNode, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
@@ -96,6 +96,8 @@ export function handleEngine(this: Positioned): EngineHandle['current'] | undefi
 export function leafText(this: LeafHandle): string {
 	const arena = this.$tree.arena;
 	if (arena === undefined) throw new Error('a leaf handle names no built arena');
+	const { $site: site, $words: words } = this;
+	if (site !== undefined && words !== undefined) arena.refuseReleasedRead(holderAt(site), words);
 	return arena.entryText(this.$entry);
 }
 
@@ -1045,6 +1047,7 @@ export {
 	encodeHandle,
 	isCoordinate,
 	readNode,
+	type ChunkWords,
 	type TreeHandle,
 	type TriviaSideName
 } from './read.ts';

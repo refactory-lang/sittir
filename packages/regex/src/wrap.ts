@@ -116,9 +116,10 @@ export function wrapPattern(data: T.Pattern, tree: TreeHandle): T.Pattern.Parsed
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectPattern$with$content, [WITH]: wrapPattern$with, [RECEIVER]: node };
+	node.$with = { content: O.objectPattern$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Pattern.Parsed;
 }
@@ -157,9 +158,10 @@ export function wrapAlternation(data: T.Alternation, tree: TreeHandle): T.Altern
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAlternation$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { terms: O.objectAlternation$with$terms, [WITH]: wrapAlternation$with, [RECEIVER]: node };
+	node.$with = { terms: O.objectAlternation$with$terms, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Alternation.Parsed;
 }
@@ -201,9 +203,10 @@ export function wrapTerm(data: T.Term, tree: TreeHandle): T.Term.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTerm$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { termGroups: O.objectTerm$with$termGroups, [WITH]: wrapTerm$with, [RECEIVER]: node };
+	node.$with = { termGroups: O.objectTerm$with$termGroups, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Term.Parsed;
 }
@@ -250,13 +253,10 @@ export function wrapLookaroundAssertion(data: T.LookaroundAssertion, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapLookaroundAssertion$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectLookaroundAssertion$with$content,
-		[WITH]: wrapLookaroundAssertion$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectLookaroundAssertion$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.LookaroundAssertion.Parsed;
 }
@@ -299,12 +299,12 @@ export function wrapLookaheadAssertion(data: T.LookaheadAssertion, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapLookaheadAssertion$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		operator: O.objectLookaheadAssertion$with$operator,
 		pattern: O.objectLookaheadAssertion$with$pattern,
-		[WITH]: wrapLookaheadAssertion$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -378,12 +378,12 @@ export function wrapLookbehindAssertion(data: T.LookbehindAssertion, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapLookbehindAssertion$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		operator: O.objectLookbehindAssertion$with$operator,
 		pattern: O.objectLookbehindAssertion$with$pattern,
-		[WITH]: wrapLookbehindAssertion$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -459,6 +459,7 @@ export function wrapCharacterClass(data: T.CharacterClass, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCharacterClass$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -466,7 +467,6 @@ export function wrapCharacterClass(data: T.CharacterClass, tree: TreeHandle): T.
 		leading: O.objectCharacterClass$with$leading,
 		classAtoms: O.objectCharacterClass$with$classAtoms,
 		trailing: O.objectCharacterClass$with$trailing,
-		[WITH]: wrapCharacterClass$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
@@ -531,13 +531,10 @@ export function wrapPosixCharacterClass(data: T.PosixCharacterClass, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapPosixCharacterClass$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		posixClassName: O.objectPosixCharacterClass$with$posixClassName,
-		[WITH]: wrapPosixCharacterClass$with,
-		[RECEIVER]: node
-	};
+	node.$with = { posixClassName: O.objectPosixCharacterClass$with$posixClassName, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PosixCharacterClass.Parsed;
 }
@@ -580,14 +577,10 @@ export function wrapClassRange(data: T.ClassRange, tree: TreeHandle): T.ClassRan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapClassRange$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		start: O.objectClassRange$with$start,
-		end: O.objectClassRange$with$end,
-		[WITH]: wrapClassRange$with,
-		[RECEIVER]: node
-	};
+	node.$with = { start: O.objectClassRange$with$start, end: O.objectClassRange$with$end, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ClassRange.Parsed;
 }
@@ -635,13 +628,10 @@ export function wrapAnonymousCapturingGroup(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAnonymousCapturingGroup$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		pattern: O.objectAnonymousCapturingGroup$with$pattern,
-		[WITH]: wrapAnonymousCapturingGroup$with,
-		[RECEIVER]: node
-	};
+	node.$with = { pattern: O.objectAnonymousCapturingGroup$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AnonymousCapturingGroup.Parsed;
 }
@@ -705,13 +695,13 @@ export function wrapNamedCapturingGroup(data: T.NamedCapturingGroup, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapNamedCapturingGroup$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		operator: O.objectNamedCapturingGroup$with$operator,
 		groupName: O.objectNamedCapturingGroup$with$groupName,
 		pattern: O.objectNamedCapturingGroup$with$pattern,
-		[WITH]: wrapNamedCapturingGroup$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -793,13 +783,10 @@ export function wrapNonCapturingGroup(data: T.NonCapturingGroup, tree: TreeHandl
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapNonCapturingGroup$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		pattern: O.objectNonCapturingGroup$with$pattern,
-		[WITH]: wrapNonCapturingGroup$with,
-		[RECEIVER]: node
-	};
+	node.$with = { pattern: O.objectNonCapturingGroup$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NonCapturingGroup.Parsed;
 }
@@ -861,9 +848,10 @@ export function wrapZeroOrMore(data: T.ZeroOrMore, tree: TreeHandle): T.ZeroOrMo
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapZeroOrMore$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { lazy: O.objectZeroOrMore$with$lazy, [WITH]: wrapZeroOrMore$with, [RECEIVER]: node };
+	node.$with = { lazy: O.objectZeroOrMore$with$lazy, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ZeroOrMore.Parsed;
 }
@@ -902,9 +890,10 @@ export function wrapOneOrMore(data: T.OneOrMore, tree: TreeHandle): T.OneOrMore.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapOneOrMore$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { lazy: O.objectOneOrMore$with$lazy, [WITH]: wrapOneOrMore$with, [RECEIVER]: node };
+	node.$with = { lazy: O.objectOneOrMore$with$lazy, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.OneOrMore.Parsed;
 }
@@ -943,9 +932,10 @@ export function wrapOptional(data: T.Optional, tree: TreeHandle): T.Optional.Par
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapOptional$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { lazy: O.objectOptional$with$lazy, [WITH]: wrapOptional$with, [RECEIVER]: node };
+	node.$with = { lazy: O.objectOptional$with$lazy, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Optional.Parsed;
 }
@@ -985,12 +975,12 @@ export function wrapCountQuantifier(data: T.CountQuantifier, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCountQuantifier$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		content: O.objectCountQuantifier$with$content,
 		lazy: O.objectCountQuantifier$with$lazy,
-		[WITH]: wrapCountQuantifier$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1037,13 +1027,10 @@ export function wrapBackreferenceEscape(data: T.BackreferenceEscape, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapBackreferenceEscape$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		groupName: O.objectBackreferenceEscape$with$groupName,
-		[WITH]: wrapBackreferenceEscape$with,
-		[RECEIVER]: node
-	};
+	node.$with = { groupName: O.objectBackreferenceEscape$with$groupName, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.BackreferenceEscape.Parsed;
 }
@@ -1088,13 +1075,10 @@ export function wrapNamedGroupBackreference(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapNamedGroupBackreference$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		groupName: O.objectNamedGroupBackreference$with$groupName,
-		[WITH]: wrapNamedGroupBackreference$with,
-		[RECEIVER]: node
-	};
+	node.$with = { groupName: O.objectNamedGroupBackreference$with$groupName, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NamedGroupBackreference.Parsed;
 }
@@ -1139,13 +1123,10 @@ export function wrapCharacterClassEscape(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCharacterClassEscape$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectCharacterClassEscape$with$content,
-		[WITH]: wrapCharacterClassEscape$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectCharacterClassEscape$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CharacterClassEscape.Parsed;
 }
@@ -1191,13 +1172,13 @@ export function wrapUnicodePropertyValueExpression(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapUnicodePropertyValueExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		unicodePropertyValueExpressionGroup:
 			O.objectUnicodePropertyValueExpression$with$unicodePropertyValueExpressionGroup,
 		unicodePropertyValue: O.objectUnicodePropertyValueExpression$with$unicodePropertyValue,
-		[WITH]: wrapUnicodePropertyValueExpression$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1263,9 +1244,10 @@ export function wrapIdentityEscape(data: T.IdentityEscape, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIdentityEscape$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectIdentityEscape$with$content, [WITH]: wrapIdentityEscape$with, [RECEIVER]: node };
+	node.$with = { content: O.objectIdentityEscape$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.IdentityEscape.Parsed;
 }
@@ -1305,12 +1287,12 @@ export function wrapTermGroup(data: T.TermGroup, tree: TreeHandle): T.TermGroup.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTermGroup$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		content: O.objectTermGroup$with$content,
 		quantifier: O.objectTermGroup$with$quantifier,
-		[WITH]: wrapTermGroup$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1360,13 +1342,10 @@ export function wrapCountQuantifierGroup(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCountQuantifierGroup$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		decimalDigits: O.objectCountQuantifierGroup$with$decimalDigits,
-		[WITH]: wrapCountQuantifierGroup$with,
-		[RECEIVER]: node
-	};
+	node.$with = { decimalDigits: O.objectCountQuantifierGroup$with$decimalDigits, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CountQuantifierGroup.Parsed;
 }
@@ -1409,12 +1388,12 @@ export function wrapCountQuantifierArm(data: T.CountQuantifierArm, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCountQuantifierArm$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		decimalDigits: O.objectCountQuantifierArm$with$decimalDigits,
 		countQuantifierGroup: O.objectCountQuantifierArm$with$countQuantifierGroup,
-		[WITH]: wrapCountQuantifierArm$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1474,12 +1453,12 @@ export function wrapCharacterClassEscapeArm(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCharacterClassEscapeArm$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		characterClassEscapeText2: O.objectCharacterClassEscapeArm$with$characterClassEscapeText2,
 		unicodePropertyValueExpression: O.objectCharacterClassEscapeArm$with$unicodePropertyValueExpression,
-		[WITH]: wrapCharacterClassEscapeArm$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1551,11 +1530,11 @@ export function wrapUnicodePropertyValueExpressionGroup(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapUnicodePropertyValueExpressionGroup$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		unicodePropertyName: O.objectUnicodePropertyValueExpressionGroup$with$unicodePropertyName,
-		[WITH]: wrapUnicodePropertyValueExpressionGroup$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1611,12 +1590,12 @@ export function wrapInlineFlagsGroupEnable(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapInlineFlagsGroupEnable$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		enabled: O.objectInlineFlagsGroupEnable$with$enabled,
 		pattern: O.objectInlineFlagsGroupEnable$with$pattern,
-		[WITH]: wrapInlineFlagsGroupEnable$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1694,13 +1673,13 @@ export function wrapInlineFlagsGroupToggle(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapInlineFlagsGroupToggle$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		enabled: O.objectInlineFlagsGroupToggle$with$enabled,
 		disabled: O.objectInlineFlagsGroupToggle$with$disabled,
 		pattern: O.objectInlineFlagsGroupToggle$with$pattern,
-		[WITH]: wrapInlineFlagsGroupToggle$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1786,12 +1765,12 @@ export function wrapInlineFlagsGroupDisable(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapInlineFlagsGroupDisable$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		disabled: O.objectInlineFlagsGroupDisable$with$disabled,
 		pattern: O.objectInlineFlagsGroupDisable$with$pattern,
-		[WITH]: wrapInlineFlagsGroupDisable$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };

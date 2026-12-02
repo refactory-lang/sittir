@@ -993,7 +993,7 @@ The required numeric codec exports supplied by each native addon. JavaScript val
 
 ### `packages/common/src/record-cell.ts::CellFormat`
 
-The checked JavaScript decoder format derived from native codec exports. It carries cell tags, the inline-record header size, packed chunk addressing, ordered side fields, the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), a read record's `source` field (`sideSource`), the layout of a read's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a source entry (`sourceEntry`: its bytes, and where the address of the read's own side record starts), and the header's layout codes (`layout`, `HeaderLayoutFormat`). Slot capacities remain literal arguments from generated accessors rather than runtime format lookups.
+The checked JavaScript decoder format derived from native codec exports. It carries cell tags, the inline-record header size, packed chunk addressing, ordered side fields, the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), a read record's `source` field (`sideSource`), the layout of a read's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a source entry (`sourceEntry`: its bytes, and where the address of the read's own side record starts), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). Slot capacities remain literal arguments from generated accessors rather than runtime format lookups.
 
 ### `packages/common/src/record-cell.ts::RecordCell`
 
@@ -1090,7 +1090,7 @@ Reads the emitted presence word and bit directly after checking the word slice. 
 
 ### `packages/common/src/record-view.ts::parsedLeaf`
 
-A node a read left with no record of its own, as read data. Its text comes from the arena each time it is asked: the first ask finds the holder's source entry (`sourceOf`), its source's `SourceText` and the holder's words view (`liveWords`), and the leaf's text reader keeps the two after, as no write repoints a read record's source, so every later ask is a `spanText` slice with no lookup; each ask still refuses once the holder's chunk or the source's chunk is freed. Its coordinate names it by holder and site, so a write to it finds it again. The content that shares its record's own row has no site and takes the record's stamped kind.
+A node a read left with no record of its own, as read data. It carries the words view of its holder's chunk (`$words`), which its caller passes: a record view's own `$words` (`positionWords`), or `Arena.liveWords` for an address. Its text comes from the arena each time it is asked: each ask first refuses through `Arena.refuseReleasedRead` (a freed chunk's detached view, or the released bit in the holder's header); the first ask then finds the holder's source entry (`sourceOf`) and its source's `SourceText`, which the leaf's text reader keeps, as no write repoints a read record's source, so every later ask is a `spanText` slice with no lookup; each ask still refuses once the source's chunk is freed. Its coordinate names it by holder and site, so a write to it finds it again, and `nodeEquals` compares its `$words` beside the coordinate, so a leaf kept past its holder chunk's free never equals the leaf a reused chunk number holds at that site. The content that shares its record's own row has no site and takes the record's stamped kind.
 
 ### `packages/common/src/record-view.ts::parsedPosition`
 
@@ -1349,7 +1349,7 @@ One read source's text as JavaScript reads it, one per source entry, kept by the
 
 ### `packages/common/src/built-arena.ts::Arena::liveWords`
 
-The words view of the chunk holding the read's record at `node`, refusing a record whose chunk was freed. A leaf keeps the view after its first read: freeing the chunk detaches it, so its length falling to zero is how a later read learns its holder is gone, with no lookup.
+The words view of the chunk holding the read's record at `node`, refusing a record whose chunk was freed. A leaf made from an address takes it when it is made and keeps it (`parsedLeaf`): freeing the chunk detaches it, so its length falling to zero is how a later read learns its holder is gone (`refuseReleasedRead`), and a chunk number that comes back names a new view, never this one.
 
 ### `packages/common/src/built-arena.ts::Arena::sourceText`
 
@@ -1366,6 +1366,10 @@ Names the arena's sweep as the function the engine hands each chunk a crossing o
 ### `packages/common/src/built-arena.ts::Arena::refuseOtherLanguage`
 
 Refuses a leaf literal another language's engine built, before a cell interns its text: kind ids are per language. A literal built outside any engine, or by another engine of this language whatever its storage, is taken as its text.
+
+### `packages/common/src/built-arena.ts::Arena::refuseReleasedRead`
+
+The check every arena record read and leaf text read makes before it reads. `words` is the words view of the chunk the record at `at` lies in, as the reading view carries it (a record view's `$words`, a leaf's holder's). A detached view (length zero: the chunk was freed) refuses with the freed message. Otherwise the releases this job queued cross to native first (`#crossReleases`), and the record's header word is tested for the released bit (`CellFormat.released`), which the native release writes when the record's count reaches zero; a set bit refuses with the released message. On a live record it costs one flag test, one header load, a mask and a branch. `refuseReleased` asks the record's count instead, for callers that hold an address and no words view.
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
@@ -1406,6 +1410,10 @@ What a built node names: its arena, its record's address, and a leaf's interned 
 ### `packages/common/src/built-ref.ts::sameLeafSite`
 
 Whether two leaf sites name one place: the same holder, word and item, whether each is packed into a number (`packSite`) or kept as a triple because a part was too large to pack.
+
+### `packages/common/src/built-ref.ts::holderAt`
+
+The address of the record holding the leaf at a packed site (`packSite`): the holder part of the packed number, or the first item of the array form. A built leaf's text read (`leafText`) tests that record's header with it.
 
 ### `packages/common/src/node-data.ts::SideEntries`
 
@@ -1775,7 +1783,7 @@ Walks one slot value. An array is walked item by item. An object is verified onl
 
 ### `packages/common/src/equals.ts::nodeEquals`
 
-Every node literal names it as `$equals`, the one test of whether two views are one node: each route makes a new view, and only a holder's cache keeps one. It compares what each view already carries, and reads nothing: the tree (the token every read object holds, `treeTokenOf`, which for arena storage is the engine's arena token; else a built arena node's `$tree`) and the kind first, then the address: a record view's `$at`; a placed arena leaf's site (`$site`, `sameLeafSite`; a leaf builder's literal has no address); a read node's coordinate (`$node`, with `$site` for a node a cell names, or the tree handle for an object read). An alias envelope and its content differ by kind, so they are never equal. A node with no tree (an object built node) or no address (a `$with` draft, which drops its coordinate) equals only itself, and no node equals a value of another engine, or a value that is not a node (one whose `$equals` is not this function), an object carrying a node's address fields included. Because nothing is read, it answers for a released node as it did before the release.
+Every node literal names it as `$equals`, the one test of whether two views are one node: each route makes a new view, and only a holder's cache keeps one. It compares what each view already carries, and reads nothing: the tree (the token every read object holds, `treeTokenOf`, which for arena storage is the engine's arena token; else a built arena node's `$tree`), the kind, and the chunk words view an arena view carries (`$words`: a record view's own chunk, a leaf's holder's; absent off an arena) first, then the address: a record view's `$at`; a placed arena leaf's site (`$site`, `sameLeafSite`; a leaf builder's literal has no address); a read node's coordinate (`$node`, with `$site` for a node a cell names, or the tree handle for an object read). An alias envelope and its content differ by kind, so they are never equal. A node with no tree (an object built node) or no address (a `$with` draft, which drops its coordinate) equals only itself, and no node equals a value of another engine, or a value that is not a node (one whose `$equals` is not this function), an object carrying a node's address fields included. Because nothing is read, it answers for a released node as it did before the release. A chunk number comes back once its chunk is freed, and a freed chunk's words view is never a later chunk's, so a view kept past the free never equals the node a later chunk holds at its address.
 
 ### `packages/common/src/leaf-literal.ts::leafLiteral`
 
@@ -1823,12 +1831,12 @@ The symbol a leaf literal keeps its text under; the mark `isLeafLiteral` tests.
 
 ### `packages/common/src/handle.ts::WITH`
 
-The key under which a node's `$with` object holds the setter dispatcher of the builder, form or wrap that made the node. A kind's shared setter functions call through it (`callSetter`), so every origin names the same setter functions and rebuilds through its own dispatcher.
+The key under which a node holds the setter dispatcher of the builder, form or wrap that made it. A kind's shared setter functions call through it (`callSetter`), so every origin names the same setter functions and rebuilds through its own dispatcher. The node holds it, not its `$with`, so a `$with` holds only its setters and its node (`[RECEIVER]`) on either storage.
 
 ### `packages/common/src/handle.ts::WithMembers`
 
-A `$with` object as a shared setter function receives it: the node it belongs to (`Received`) and its dispatcher (`[WITH]`).
+A `$with` object as a shared setter function receives it: the node it belongs to (`Received`), which holds its dispatcher (`[WITH]`).
 
 ### `packages/common/src/handle.ts::callSetter`
 
-Runs one setter of a `$with` object: its receiving node (`receiverOf`, which refuses a setter called off its object), the setter's name and its arguments, passed to the object's dispatcher (`[WITH]`).
+Runs one setter of a `$with` object: its receiving node (`receiverOf`, which refuses a setter called off its object), the setter's name and its arguments, passed to the node's dispatcher (`[WITH]`).

@@ -144,9 +144,10 @@ export function wrapModule(data: T.Module, tree: TreeHandle): T.Module.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapModule$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { statements: O.objectModule$with$statements, [WITH]: wrapModule$with, [RECEIVER]: node };
+	node.$with = { statements: O.objectModule$with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.Module.Parsed;
 }
@@ -226,13 +227,10 @@ export function wrapSimpleStatements(data: T.SimpleStatements, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSimpleStatements$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		statements: O.objectSimpleStatements$with$statements,
-		[WITH]: wrapSimpleStatements$with,
-		[RECEIVER]: node
-	};
+	node.$with = { statements: O.objectSimpleStatements$with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -325,9 +323,10 @@ export function wrapImportStatement(data: T.ImportStatement, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapImportStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { names: O.objectImportStatement$with$names, [WITH]: wrapImportStatement$with, [RECEIVER]: node };
+	node.$with = { names: O.objectImportStatement$with$names, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -402,14 +401,10 @@ export function wrapRelativeImport(data: T.RelativeImport, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapRelativeImport$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		dots: O.objectRelativeImport$with$dots,
-		name: O.objectRelativeImport$with$name,
-		[WITH]: wrapRelativeImport$with,
-		[RECEIVER]: node
-	};
+	node.$with = { dots: O.objectRelativeImport$with$dots, name: O.objectRelativeImport$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RelativeImport.Parsed;
 }
@@ -457,13 +452,10 @@ export function wrapFutureImportStatement(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapFutureImportStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectFutureImportStatement$with$content,
-		[WITH]: wrapFutureImportStatement$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectFutureImportStatement$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FutureImportStatement.Parsed;
 }
@@ -506,12 +498,12 @@ export function wrapImportFromStatement(data: T.ImportFromStatement, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapImportFromStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		moduleName: O.objectImportFromStatement$with$moduleName,
 		content: O.objectImportFromStatement$with$content,
-		[WITH]: wrapImportFromStatement$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -601,14 +593,10 @@ export function wrapImportList(data: T.ImportList, tree: TreeHandle): T.ImportLi
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapImportList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		names: O.objectImportList$with$names,
-		delimiter: O.objectImportList$with$delimiter,
-		[WITH]: wrapImportList$with,
-		[RECEIVER]: node
-	};
+	node.$with = { names: O.objectImportList$with$names, delimiter: O.objectImportList$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(node, wrapImportList$listRead);
 	return node as unknown as T.ImportList.Parsed;
@@ -656,14 +644,10 @@ export function wrapAliasedImport(data: T.AliasedImport, tree: TreeHandle): T.Al
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAliasedImport$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		name: O.objectAliasedImport$with$name,
-		rename: O.objectAliasedImport$with$rename,
-		[WITH]: wrapAliasedImport$with,
-		[RECEIVER]: node
-	};
+	node.$with = { name: O.objectAliasedImport$with$name, rename: O.objectAliasedImport$with$rename, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AliasedImport.Parsed;
 }
@@ -708,9 +692,10 @@ export function wrapPrintStatement(data: T.PrintStatement, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapPrintStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectPrintStatement$with$content, [WITH]: wrapPrintStatement$with, [RECEIVER]: node };
+	node.$with = { content: O.objectPrintStatement$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PrintStatement.Parsed;
 }
@@ -749,9 +734,10 @@ export function wrapChevron(data: T.Chevron, tree: TreeHandle): T.Chevron.Parsed
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapChevron$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: O.objectChevron$with$expression, [WITH]: wrapChevron$with, [RECEIVER]: node };
+	node.$with = { expression: O.objectChevron$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Chevron.Parsed;
 }
@@ -790,13 +776,10 @@ export function wrapAssertStatement(data: T.AssertStatement, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAssertStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		expressions: O.objectAssertStatement$with$expressions,
-		[WITH]: wrapAssertStatement$with,
-		[RECEIVER]: node
-	};
+	node.$with = { expressions: O.objectAssertStatement$with$expressions, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AssertStatement.Parsed;
 }
@@ -841,13 +824,10 @@ export function wrapExpressionStatement(data: T.ExpressionStatement, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapExpressionStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectExpressionStatement$with$content,
-		[WITH]: wrapExpressionStatement$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectExpressionStatement$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ExpressionStatement.Parsed;
 }
@@ -890,14 +870,10 @@ export function wrapNamedExpression(data: T.NamedExpression, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapNamedExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		left: O.objectNamedExpression$with$left,
-		right: O.objectNamedExpression$with$right,
-		[WITH]: wrapNamedExpression$with,
-		[RECEIVER]: node
-	};
+	node.$with = { left: O.objectNamedExpression$with$left, right: O.objectNamedExpression$with$right, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NamedExpression.Parsed;
 }
@@ -942,13 +918,10 @@ export function wrapNamedExpressionLhs(data: T.NamedExpressionLhs, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapNamedExpressionLhs$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		identifier: O.objectNamedExpressionLhs$with$identifier,
-		[WITH]: wrapNamedExpressionLhs$with,
-		[RECEIVER]: node
-	};
+	node.$with = { identifier: O.objectNamedExpressionLhs$with$identifier, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NamedExpressionLhs.Parsed;
 }
@@ -990,13 +963,10 @@ export function wrapReturnStatement(data: T.ReturnStatement, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapReturnStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		expressions: O.objectReturnStatement$with$expressions,
-		[WITH]: wrapReturnStatement$with,
-		[RECEIVER]: node
-	};
+	node.$with = { expressions: O.objectReturnStatement$with$expressions, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ReturnStatement.Parsed;
 }
@@ -1038,13 +1008,10 @@ export function wrapDeleteStatement(data: T.DeleteStatement, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDeleteStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		expressions: O.objectDeleteStatement$with$expressions,
-		[WITH]: wrapDeleteStatement$with,
-		[RECEIVER]: node
-	};
+	node.$with = { expressions: O.objectDeleteStatement$with$expressions, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DeleteStatement.Parsed;
 }
@@ -1087,12 +1054,12 @@ export function wrapRaiseStatement(data: T.RaiseStatement, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapRaiseStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		expressions: O.objectRaiseStatement$with$expressions,
 		cause: O.objectRaiseStatement$with$cause,
-		[WITH]: wrapRaiseStatement$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1144,13 +1111,13 @@ export function wrapIfStatement(data: T.IfStatement, tree: TreeHandle): T.IfStat
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIfStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		condition: O.objectIfStatement$with$condition,
 		consequence: O.objectIfStatement$with$consequence,
 		alternatives: O.objectIfStatement$with$alternatives,
-		[WITH]: wrapIfStatement$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1210,12 +1177,12 @@ export function wrapElifClause(data: T.ElifClause, tree: TreeHandle): T.ElifClau
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapElifClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		condition: O.objectElifClause$with$condition,
 		consequence: O.objectElifClause$with$consequence,
-		[WITH]: wrapElifClause$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1262,9 +1229,10 @@ export function wrapElseClause(data: T.ElseClause, tree: TreeHandle): T.ElseClau
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapElseClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { body: O.objectElseClause$with$body, [WITH]: wrapElseClause$with, [RECEIVER]: node };
+	node.$with = { body: O.objectElseClause$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ElseClause.Parsed;
 }
@@ -1304,12 +1272,12 @@ export function wrapMatchStatement(data: T.MatchStatement, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapMatchStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		subject: O.objectMatchStatement$with$subject,
 		body: O.objectMatchStatement$with$body,
-		[WITH]: wrapMatchStatement$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1411,9 +1379,10 @@ export function wrapMatchBlock(data: T.MatchBlock, tree: TreeHandle): T.MatchBlo
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapMatchBlock$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { alternatives: O.objectMatchBlock$with$alternatives, [WITH]: wrapMatchBlock$with, [RECEIVER]: node };
+	node.$with = { alternatives: O.objectMatchBlock$with$alternatives, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.MatchBlock.Parsed;
 }
@@ -1460,13 +1429,13 @@ export function wrapCaseClause(data: T.CaseClause, tree: TreeHandle): T.CaseClau
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCaseClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		pattern: O.objectCaseClause$with$pattern,
 		guard: O.objectCaseClause$with$guard,
 		body: O.objectCaseClause$with$body,
-		[WITH]: wrapCaseClause$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1543,6 +1512,7 @@ export function wrapForStatement(data: T.ForStatement, tree: TreeHandle): T.ForS
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapForStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -1551,7 +1521,6 @@ export function wrapForStatement(data: T.ForStatement, tree: TreeHandle): T.ForS
 		right: O.objectForStatement$with$right,
 		body: O.objectForStatement$with$body,
 		alternative: O.objectForStatement$with$alternative,
-		[WITH]: wrapForStatement$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1641,13 +1610,13 @@ export function wrapWhileStatement(data: T.WhileStatement, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapWhileStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		condition: O.objectWhileStatement$with$condition,
 		body: O.objectWhileStatement$with$body,
 		alternative: O.objectWhileStatement$with$alternative,
-		[WITH]: wrapWhileStatement$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1729,6 +1698,7 @@ export function wrapTryStatement(data: T.TryStatement, tree: TreeHandle): T.TryS
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTryStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -1736,7 +1706,6 @@ export function wrapTryStatement(data: T.TryStatement, tree: TreeHandle): T.TryS
 		handlers: O.objectTryStatement$with$handlers,
 		alternative: O.objectTryStatement$with$alternative,
 		finalizer: O.objectTryStatement$with$finalizer,
-		[WITH]: wrapTryStatement$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1846,13 +1815,13 @@ export function wrapExceptClause(data: T.ExceptClause, tree: TreeHandle): T.Exce
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapExceptClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		group: O.objectExceptClause$with$group,
 		exception: O.objectExceptClause$with$exception,
 		body: O.objectExceptClause$with$body,
-		[WITH]: wrapExceptClause$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1930,9 +1899,10 @@ export function wrapFinallyClause(data: T.FinallyClause, tree: TreeHandle): T.Fi
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapFinallyClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { body: O.objectFinallyClause$with$body, [WITH]: wrapFinallyClause$with, [RECEIVER]: node };
+	node.$with = { body: O.objectFinallyClause$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FinallyClause.Parsed;
 }
@@ -1973,13 +1943,13 @@ export function wrapWithStatement(data: T.WithStatement, tree: TreeHandle): T.Wi
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapWithStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		async: O.objectWithStatement$with$async,
 		withClause: O.objectWithStatement$with$withClause,
 		body: O.objectWithStatement$with$body,
-		[WITH]: wrapWithStatement$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2035,9 +2005,10 @@ export function wrapWithItem(data: T.WithItem, tree: TreeHandle): T.WithItem.Par
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapWithItem$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { value: O.objectWithItem$with$value, [WITH]: wrapWithItem$with, [RECEIVER]: node };
+	node.$with = { value: O.objectWithItem$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.WithItem.Parsed;
 }
@@ -2081,6 +2052,7 @@ export function wrapFunctionDefinition(data: T.FunctionDefinition, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapFunctionDefinition$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -2090,7 +2062,6 @@ export function wrapFunctionDefinition(data: T.FunctionDefinition, tree: TreeHan
 		parameters: O.objectFunctionDefinition$with$parameters,
 		returnType: O.objectFunctionDefinition$with$returnType,
 		body: O.objectFunctionDefinition$with$body,
-		[WITH]: wrapFunctionDefinition$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2295,9 +2266,10 @@ export function wrapParameters(data: T.Parameters, tree: TreeHandle): T.Paramete
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapParameters$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectParameters$with$elements, [WITH]: wrapParameters$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectParameters$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -2407,13 +2379,10 @@ export function wrapLambdaParameters(data: T.LambdaParameters, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapLambdaParameters$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		parametersElements: O.objectLambdaParameters$with$parametersElements,
-		[WITH]: wrapLambdaParameters$with,
-		[RECEIVER]: node
-	};
+	node.$with = { parametersElements: O.objectLambdaParameters$with$parametersElements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -2489,9 +2458,10 @@ export function wrapListSplat(data: T.ListSplat, tree: TreeHandle): T.ListSplat.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapListSplat$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: O.objectListSplat$with$expression, [WITH]: wrapListSplat$with, [RECEIVER]: node };
+	node.$with = { expression: O.objectListSplat$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ListSplat.Parsed;
 }
@@ -2530,13 +2500,10 @@ export function wrapDictionarySplat(data: T.DictionarySplat, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDictionarySplat$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		expression: O.objectDictionarySplat$with$expression,
-		[WITH]: wrapDictionarySplat$with,
-		[RECEIVER]: node
-	};
+	node.$with = { expression: O.objectDictionarySplat$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DictionarySplat.Parsed;
 }
@@ -2578,9 +2545,10 @@ export function wrapGlobalStatement(data: T.GlobalStatement, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapGlobalStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { names: O.objectGlobalStatement$with$names, [WITH]: wrapGlobalStatement$with, [RECEIVER]: node };
+	node.$with = { names: O.objectGlobalStatement$with$names, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.GlobalStatement.Parsed;
 }
@@ -2622,9 +2590,10 @@ export function wrapNonlocalStatement(data: T.NonlocalStatement, tree: TreeHandl
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapNonlocalStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { names: O.objectNonlocalStatement$with$names, [WITH]: wrapNonlocalStatement$with, [RECEIVER]: node };
+	node.$with = { names: O.objectNonlocalStatement$with$names, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NonlocalStatement.Parsed;
 }
@@ -2667,12 +2636,12 @@ export function wrapExecStatement(data: T.ExecStatement, tree: TreeHandle): T.Ex
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapExecStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		code: O.objectExecStatement$with$code,
 		inClauses: O.objectExecStatement$with$inClauses,
-		[WITH]: wrapExecStatement$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2727,13 +2696,13 @@ export function wrapTypeAliasStatement(data: T.TypeAliasStatement, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTypeAliasStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		name: O.objectTypeAliasStatement$with$name,
 		typeParameters: O.objectTypeAliasStatement$with$typeParameters,
 		value: O.objectTypeAliasStatement$with$value,
-		[WITH]: wrapTypeAliasStatement$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2851,6 +2820,7 @@ export function wrapClassDefinition(data: T.ClassDefinition, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapClassDefinition$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -2858,7 +2828,6 @@ export function wrapClassDefinition(data: T.ClassDefinition, tree: TreeHandle): 
 		typeParameters: O.objectClassDefinition$with$typeParameters,
 		bases: O.objectClassDefinition$with$bases,
 		body: O.objectClassDefinition$with$body,
-		[WITH]: wrapClassDefinition$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2994,9 +2963,10 @@ export function wrapTypeParameter(data: T.TypeParameter, tree: TreeHandle): T.Ty
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTypeParameter$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { types: O.objectTypeParameter$with$types, [WITH]: wrapTypeParameter$with, [RECEIVER]: node };
+	node.$with = { types: O.objectTypeParameter$with$types, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -3066,13 +3036,10 @@ export function wrapParenthesizedListSplat(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapParenthesizedListSplat$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		expression: O.objectParenthesizedListSplat$with$expression,
-		[WITH]: wrapParenthesizedListSplat$with,
-		[RECEIVER]: node
-	};
+	node.$with = { expression: O.objectParenthesizedListSplat$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedListSplat.Parsed;
 }
@@ -3152,9 +3119,10 @@ export function wrapArgumentList(data: T.ArgumentList, tree: TreeHandle): T.Argu
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapArgumentList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { arguments: O.objectArgumentList$with$arguments, [WITH]: wrapArgumentList$with, [RECEIVER]: node };
+	node.$with = { arguments: O.objectArgumentList$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -3230,12 +3198,12 @@ export function wrapDecoratedDefinition(data: T.DecoratedDefinition, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDecoratedDefinition$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		decorators: O.objectDecoratedDefinition$with$decorators,
 		definition: O.objectDecoratedDefinition$with$definition,
-		[WITH]: wrapDecoratedDefinition$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -3311,9 +3279,10 @@ export function wrapDecorator(data: T.Decorator, tree: TreeHandle): T.Decorator.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDecorator$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: O.objectDecorator$with$expression, [WITH]: wrapDecorator$with, [RECEIVER]: node };
+	node.$with = { expression: O.objectDecorator$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Decorator.Parsed;
 }
@@ -3352,9 +3321,10 @@ export function wrapBlock(data: T.Block, tree: TreeHandle): T.Block.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapBlock$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { statements: O.objectBlock$with$statements, [WITH]: wrapBlock$with, [RECEIVER]: node };
+	node.$with = { statements: O.objectBlock$with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Block.Parsed;
 }
@@ -3433,12 +3403,12 @@ export function wrapExpressionList(data: T.ExpressionList, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapExpressionList$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		elements: O.objectExpressionList$with$elements,
 		delimiter: O.objectExpressionList$with$delimiter,
-		[WITH]: wrapExpressionList$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -3488,14 +3458,10 @@ export function wrapDottedName(data: T.DottedName, tree: TreeHandle): T.DottedNa
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDottedName$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		qualifier: O.objectDottedName$with$qualifier,
-		name: O.objectDottedName$with$name,
-		[WITH]: wrapDottedName$with,
-		[RECEIVER]: node
-	};
+	node.$with = { qualifier: O.objectDottedName$with$qualifier, name: O.objectDottedName$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DottedName.Parsed;
 }
@@ -3540,9 +3506,10 @@ export function wrapCasePattern(data: T.CasePattern, tree: TreeHandle): T.CasePa
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCasePattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectCasePattern$with$content, [WITH]: wrapCasePattern$with, [RECEIVER]: node };
+	node.$with = { content: O.objectCasePattern$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CasePattern.Parsed;
 }
@@ -3581,9 +3548,10 @@ export function wrapSimplePattern(data: T.SimplePattern, tree: TreeHandle): T.Si
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSimplePattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectSimplePattern$with$content, [WITH]: wrapSimplePattern$with, [RECEIVER]: node };
+	node.$with = { content: O.objectSimplePattern$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SimplePattern.Parsed;
 }
@@ -3623,12 +3591,12 @@ export function wrapCaseAsPattern(data: T.CaseAsPattern, tree: TreeHandle): T.Ca
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCaseAsPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		casePattern: O.objectCaseAsPattern$with$casePattern,
 		identifier: O.objectCaseAsPattern$with$identifier,
-		[WITH]: wrapCaseAsPattern$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -3702,14 +3670,10 @@ export function wrapUnionPattern(data: T.UnionPattern, tree: TreeHandle): T.Unio
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapUnionPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		left: O.objectUnionPattern$with$left,
-		right: O.objectUnionPattern$with$right,
-		[WITH]: wrapUnionPattern$with,
-		[RECEIVER]: node
-	};
+	node.$with = { left: O.objectUnionPattern$with$left, right: O.objectUnionPattern$with$right, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnionPattern.Parsed;
 }
@@ -3814,9 +3778,10 @@ export function wrapDictPattern(data: T.DictPattern, tree: TreeHandle): T.DictPa
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDictPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectDictPattern$with$elements, [WITH]: wrapDictPattern$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectDictPattern$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -3892,14 +3857,10 @@ export function wrapKeyValuePattern(data: T.KeyValuePattern, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapKeyValuePattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		key: O.objectKeyValuePattern$with$key,
-		value: O.objectKeyValuePattern$with$value,
-		[WITH]: wrapKeyValuePattern$with,
-		[RECEIVER]: node
-	};
+	node.$with = { key: O.objectKeyValuePattern$with$key, value: O.objectKeyValuePattern$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.KeyValuePattern.Parsed;
 }
@@ -3979,12 +3940,12 @@ export function wrapKeywordPattern(data: T.KeywordPattern, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapKeywordPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		name: O.objectKeywordPattern$with$name,
 		pattern: O.objectKeywordPattern$with$pattern,
-		[WITH]: wrapKeywordPattern$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -4043,14 +4004,10 @@ export function wrapClassPattern(data: T.ClassPattern, tree: TreeHandle): T.Clas
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapClassPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		type: O.objectClassPattern$with$type,
-		fields: O.objectClassPattern$with$fields,
-		[WITH]: wrapClassPattern$with,
-		[RECEIVER]: node
-	};
+	node.$with = { type: O.objectClassPattern$with$type, fields: O.objectClassPattern$with$fields, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ClassPattern.Parsed;
 }
@@ -4124,6 +4081,7 @@ export function wrapComplexPattern(data: T.ComplexPattern, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapComplexPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -4131,7 +4089,6 @@ export function wrapComplexPattern(data: T.ComplexPattern, tree: TreeHandle): T.
 		real: O.objectComplexPattern$with$real,
 		operator: O.objectComplexPattern$with$operator,
 		imaginary: O.objectComplexPattern$with$imaginary,
-		[WITH]: wrapComplexPattern$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -4230,12 +4187,12 @@ export function wrapParametersElements(data: T.ParametersElements, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapParametersElements$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectParametersElements$with$items,
 		delimiter: O.objectParametersElements$with$delimiter,
-		[WITH]: wrapParametersElements$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -4321,14 +4278,10 @@ export function wrapPatterns(data: T.Patterns, tree: TreeHandle): T.Patterns.Par
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapPatterns$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		items: O.objectPatterns$with$items,
-		delimiter: O.objectPatterns$with$delimiter,
-		[WITH]: wrapPatterns$with,
-		[RECEIVER]: node
-	};
+	node.$with = { items: O.objectPatterns$with$items, delimiter: O.objectPatterns$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(node, wrapPatterns$listRead);
 	return node as unknown as T.Patterns.Parsed;
@@ -4410,9 +4363,10 @@ export function wrapTuplePattern(data: T.TuplePattern, tree: TreeHandle): T.Tupl
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTuplePattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectTuplePattern$with$elements, [WITH]: wrapTuplePattern$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectTuplePattern$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -4525,9 +4479,10 @@ export function wrapListPattern(data: T.ListPattern, tree: TreeHandle): T.ListPa
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapListPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectListPattern$with$elements, [WITH]: wrapListPattern$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectListPattern$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -4603,12 +4558,12 @@ export function wrapDefaultParameter(data: T.DefaultParameter, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDefaultParameter$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		name: O.objectDefaultParameter$with$name,
 		default: O.objectDefaultParameter$with$default,
-		[WITH]: wrapDefaultParameter$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -4663,13 +4618,13 @@ export function wrapTypedDefaultParameter(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTypedDefaultParameter$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		name: O.objectTypedDefaultParameter$with$name,
 		type: O.objectTypedDefaultParameter$with$type,
 		default: O.objectTypedDefaultParameter$with$default,
-		[WITH]: wrapTypedDefaultParameter$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -4750,9 +4705,10 @@ export function wrapListSplatPattern(data: T.ListSplatPattern, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapListSplatPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { pattern: O.objectListSplatPattern$with$pattern, [WITH]: wrapListSplatPattern$with, [RECEIVER]: node };
+	node.$with = { pattern: O.objectListSplatPattern$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ListSplatPattern.Parsed;
 }
@@ -4797,13 +4753,10 @@ export function wrapDictionarySplatPattern(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDictionarySplatPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		pattern: O.objectDictionarySplatPattern$with$pattern,
-		[WITH]: wrapDictionarySplatPattern$with,
-		[RECEIVER]: node
-	};
+	node.$with = { pattern: O.objectDictionarySplatPattern$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DictionarySplatPattern.Parsed;
 }
@@ -4846,14 +4799,10 @@ export function wrapAsPattern(data: T.AsPattern, tree: TreeHandle): T.AsPattern.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAsPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		expression: O.objectAsPattern$with$expression,
-		alias: O.objectAsPattern$with$alias,
-		[WITH]: wrapAsPattern$with,
-		[RECEIVER]: node
-	};
+	node.$with = { expression: O.objectAsPattern$with$expression, alias: O.objectAsPattern$with$alias, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AsPattern.Parsed;
 }
@@ -4898,9 +4847,10 @@ export function wrapNotOperator(data: T.NotOperator, tree: TreeHandle): T.NotOpe
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapNotOperator$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { argument: O.objectNotOperator$with$argument, [WITH]: wrapNotOperator$with, [RECEIVER]: node };
+	node.$with = { argument: O.objectNotOperator$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NotOperator.Parsed;
 }
@@ -4941,13 +4891,13 @@ export function wrapBooleanOperator(data: T.BooleanOperator, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapBooleanOperator$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		left: O.objectBooleanOperator$with$left,
 		operator: O.objectBooleanOperator$with$operator,
 		right: O.objectBooleanOperator$with$right,
-		[WITH]: wrapBooleanOperator$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5005,13 +4955,13 @@ export function wrapBinaryOperator(data: T.BinaryOperator, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapBinaryOperator$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		left: O.objectBinaryOperator$with$left,
 		operator: O.objectBinaryOperator$with$operator,
 		right: O.objectBinaryOperator$with$right,
-		[WITH]: wrapBinaryOperator$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5065,12 +5015,12 @@ export function wrapUnaryOperator(data: T.UnaryOperator, tree: TreeHandle): T.Un
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapUnaryOperator$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		operator: O.objectUnaryOperator$with$operator,
 		argument: O.objectUnaryOperator$with$argument,
-		[WITH]: wrapUnaryOperator$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5118,12 +5068,12 @@ export function wrapComparisonOperator(data: T.ComparisonOperator, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapComparisonOperator$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		left: O.objectComparisonOperator$with$left,
 		comparators: O.objectComparisonOperator$with$comparators,
-		[WITH]: wrapComparisonOperator$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5186,14 +5136,10 @@ export function wrapLambda(data: T.Lambda, tree: TreeHandle): T.Lambda.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapLambda$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		parameters: O.objectLambda$with$parameters,
-		body: O.objectLambda$with$body,
-		[WITH]: wrapLambda$with,
-		[RECEIVER]: node
-	};
+	node.$with = { parameters: O.objectLambda$with$parameters, body: O.objectLambda$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Lambda.Parsed;
 }
@@ -5273,12 +5219,12 @@ export function wrapLambdaWithinForInClause(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapLambdaWithinForInClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		parameters: O.objectLambdaWithinForInClause$with$parameters,
 		body: O.objectLambdaWithinForInClause$with$body,
-		[WITH]: wrapLambdaWithinForInClause$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5367,13 +5313,13 @@ export function wrapAugmentedAssignment(data: T.AugmentedAssignment, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAugmentedAssignment$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		left: O.objectAugmentedAssignment$with$left,
 		operator: O.objectAugmentedAssignment$with$operator,
 		right: O.objectAugmentedAssignment$with$right,
-		[WITH]: wrapAugmentedAssignment$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5472,12 +5418,12 @@ export function wrapPatternList(data: T.PatternList, tree: TreeHandle): T.Patter
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapPatternList$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		elements: O.objectPatternList$with$elements,
 		delimiter: O.objectPatternList$with$delimiter,
-		[WITH]: wrapPatternList$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5526,9 +5472,10 @@ export function wrapYield(data: T.Yield, tree: TreeHandle): T.Yield.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapYield$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectYield$with$content, [WITH]: wrapYield$with, [RECEIVER]: node };
+	node.$with = { content: O.objectYield$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Yield.Parsed;
 }
@@ -5568,14 +5515,10 @@ export function wrapAttribute(data: T.Attribute, tree: TreeHandle): T.Attribute.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAttribute$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		object: O.objectAttribute$with$object,
-		property: O.objectAttribute$with$property,
-		[WITH]: wrapAttribute$with,
-		[RECEIVER]: node
-	};
+	node.$with = { object: O.objectAttribute$with$object, property: O.objectAttribute$with$property, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Attribute.Parsed;
 }
@@ -5621,14 +5564,10 @@ export function wrapSubscript(data: T.Subscript, tree: TreeHandle): T.Subscript.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSubscript$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		object: O.objectSubscript$with$object,
-		index: O.objectSubscript$with$index,
-		[WITH]: wrapSubscript$with,
-		[RECEIVER]: node
-	};
+	node.$with = { object: O.objectSubscript$with$object, index: O.objectSubscript$with$index, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Subscript.Parsed;
 }
@@ -5704,6 +5643,7 @@ export function wrapSlice(data: T.Slice, tree: TreeHandle): T.Slice.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSlice$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -5711,7 +5651,6 @@ export function wrapSlice(data: T.Slice, tree: TreeHandle): T.Slice.Parsed {
 		stop: O.objectSlice$with$stop,
 		step: O.objectSlice$with$step,
 		expression: O.objectSlice$with$expression,
-		[WITH]: wrapSlice$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5775,14 +5714,10 @@ export function wrapCall(data: T.Call, tree: TreeHandle): T.Call.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCall$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		function: O.objectCall$with$function,
-		arguments: O.objectCall$with$arguments,
-		[WITH]: wrapCall$with,
-		[RECEIVER]: node
-	};
+	node.$with = { function: O.objectCall$with$function, arguments: O.objectCall$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Call.Parsed;
 }
@@ -5828,14 +5763,10 @@ export function wrapTypedParameter(data: T.TypedParameter, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTypedParameter$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		name: O.objectTypedParameter$with$name,
-		type: O.objectTypedParameter$with$type,
-		[WITH]: wrapTypedParameter$with,
-		[RECEIVER]: node
-	};
+	node.$with = { name: O.objectTypedParameter$with$name, type: O.objectTypedParameter$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypedParameter.Parsed;
 }
@@ -5899,9 +5830,10 @@ export function wrapType(data: T.Type, tree: TreeHandle): T.Type.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectType$with$content, [WITH]: wrapType$with, [RECEIVER]: node };
+	node.$with = { content: O.objectType$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Type.Parsed;
 }
@@ -5940,9 +5872,10 @@ export function wrapSplatType(data: T.SplatType, tree: TreeHandle): T.SplatType.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSplatType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: O.objectSplatType$with$type, [WITH]: wrapSplatType$with, [RECEIVER]: node };
+	node.$with = { type: O.objectSplatType$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SplatType.Parsed;
 }
@@ -5982,12 +5915,12 @@ export function wrapGenericType(data: T.GenericType, tree: TreeHandle): T.Generi
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapGenericType$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		name: O.objectGenericType$with$name,
 		typeParameter: O.objectGenericType$with$typeParameter,
-		[WITH]: wrapGenericType$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -6064,14 +5997,10 @@ export function wrapUnionType(data: T.UnionType, tree: TreeHandle): T.UnionType.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapUnionType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		left: O.objectUnionType$with$left,
-		right: O.objectUnionType$with$right,
-		[WITH]: wrapUnionType$with,
-		[RECEIVER]: node
-	};
+	node.$with = { left: O.objectUnionType$with$left, right: O.objectUnionType$with$right, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnionType.Parsed;
 }
@@ -6155,12 +6084,12 @@ export function wrapConstrainedType(data: T.ConstrainedType, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapConstrainedType$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		baseType: O.objectConstrainedType$with$baseType,
 		constraint: O.objectConstrainedType$with$constraint,
-		[WITH]: wrapConstrainedType$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -6252,14 +6181,10 @@ export function wrapMemberType(data: T.MemberType, tree: TreeHandle): T.MemberTy
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapMemberType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		qualifier: O.objectMemberType$with$qualifier,
-		name: O.objectMemberType$with$name,
-		[WITH]: wrapMemberType$with,
-		[RECEIVER]: node
-	};
+	node.$with = { qualifier: O.objectMemberType$with$qualifier, name: O.objectMemberType$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MemberType.Parsed;
 }
@@ -6324,14 +6249,10 @@ export function wrapKeywordArgument(data: T.KeywordArgument, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapKeywordArgument$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		name: O.objectKeywordArgument$with$name,
-		value: O.objectKeywordArgument$with$value,
-		[WITH]: wrapKeywordArgument$with,
-		[RECEIVER]: node
-	};
+	node.$with = { name: O.objectKeywordArgument$with$name, value: O.objectKeywordArgument$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.KeywordArgument.Parsed;
 }
@@ -6414,9 +6335,10 @@ export function wrapList(data: T.List, tree: TreeHandle): T.List.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectList$with$elements, [WITH]: wrapList$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectList$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -6526,9 +6448,10 @@ export function wrapSet(data: T.Set, tree: TreeHandle): T.Set.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSet$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectSet$with$elements, [WITH]: wrapSet$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectSet$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -6636,9 +6559,10 @@ export function wrapTuple(data: T.Tuple, tree: TreeHandle): T.Tuple.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTuple$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectTuple$with$elements, [WITH]: wrapTuple$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectTuple$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -6748,9 +6672,10 @@ export function wrapDictionary(data: T.Dictionary, tree: TreeHandle): T.Dictiona
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDictionary$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectDictionary$with$elements, [WITH]: wrapDictionary$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectDictionary$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -6823,9 +6748,10 @@ export function wrapPair(data: T.Pair, tree: TreeHandle): T.Pair.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapPair$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { key: O.objectPair$with$key, value: O.objectPair$with$value, [WITH]: wrapPair$with, [RECEIVER]: node };
+	node.$with = { key: O.objectPair$with$key, value: O.objectPair$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Pair.Parsed;
 }
@@ -6867,12 +6793,12 @@ export function wrapListComprehension(data: T.ListComprehension, tree: TreeHandl
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapListComprehension$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		body: O.objectListComprehension$with$body,
 		clauses: O.objectListComprehension$with$clauses,
-		[WITH]: wrapListComprehension$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -6948,12 +6874,12 @@ export function wrapDictionaryComprehension(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDictionaryComprehension$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		body: O.objectDictionaryComprehension$with$body,
 		clauses: O.objectDictionaryComprehension$with$clauses,
-		[WITH]: wrapDictionaryComprehension$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -7029,12 +6955,12 @@ export function wrapSetComprehension(data: T.SetComprehension, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSetComprehension$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		body: O.objectSetComprehension$with$body,
 		clauses: O.objectSetComprehension$with$clauses,
-		[WITH]: wrapSetComprehension$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -7107,12 +7033,12 @@ export function wrapGeneratorExpression(data: T.GeneratorExpression, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapGeneratorExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		body: O.objectGeneratorExpression$with$body,
 		clauses: O.objectGeneratorExpression$with$clauses,
-		[WITH]: wrapGeneratorExpression$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -7190,13 +7116,10 @@ export function wrapParenthesizedExpression(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapParenthesizedExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		expression: O.objectParenthesizedExpression$with$expression,
-		[WITH]: wrapParenthesizedExpression$with,
-		[RECEIVER]: node
-	};
+	node.$with = { expression: O.objectParenthesizedExpression$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedExpression.Parsed;
 }
@@ -7275,12 +7198,12 @@ export function wrapCollectionElements(data: T.CollectionElements, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCollectionElements$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectCollectionElements$with$items,
 		delimiter: O.objectCollectionElements$with$delimiter,
-		[WITH]: wrapCollectionElements$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -7332,6 +7255,7 @@ export function wrapForInClause(data: T.ForInClause, tree: TreeHandle): T.ForInC
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapForInClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -7339,7 +7263,6 @@ export function wrapForInClause(data: T.ForInClause, tree: TreeHandle): T.ForInC
 		left: O.objectForInClause$with$left,
 		rights: O.objectForInClause$with$rights,
 		trailingComma: O.objectForInClause$with$trailingComma,
-		[WITH]: wrapForInClause$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -7407,9 +7330,10 @@ export function wrapIfClause(data: T.IfClause, tree: TreeHandle): T.IfClause.Par
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIfClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { condition: O.objectIfClause$with$condition, [WITH]: wrapIfClause$with, [RECEIVER]: node };
+	node.$with = { condition: O.objectIfClause$with$condition, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.IfClause.Parsed;
 }
@@ -7453,13 +7377,13 @@ export function wrapConditionalExpression(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapConditionalExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		consequence: O.objectConditionalExpression$with$consequence,
 		condition: O.objectConditionalExpression$with$condition,
 		alternative: O.objectConditionalExpression$with$alternative,
-		[WITH]: wrapConditionalExpression$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -7521,13 +7445,10 @@ export function wrapConcatenatedString(data: T.ConcatenatedString, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapConcatenatedString$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		strings: O.objectConcatenatedString$with$strings,
-		[WITH]: wrapConcatenatedString$with,
-		[RECEIVER]: node
-	};
+	node.$with = { strings: O.objectConcatenatedString$with$strings, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ConcatenatedString.Parsed;
 }
@@ -7573,6 +7494,7 @@ export function wrapString(data: T.String, tree: TreeHandle): T.String.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapString$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -7580,7 +7502,6 @@ export function wrapString(data: T.String, tree: TreeHandle): T.String.Parsed {
 		contents: O.objectString$with$contents,
 		stringEnd: O.objectString$with$stringEnd,
 		prefix: O.objectString$with$prefix,
-		[WITH]: wrapString$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -7655,9 +7576,10 @@ export function wrapStringContent(data: T.StringContent, tree: TreeHandle): T.St
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapStringContent$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectStringContent$with$elements, [WITH]: wrapStringContent$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectStringContent$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.StringContent.Parsed;
 }
@@ -7702,6 +7624,7 @@ export function wrapInterpolation(data: T.Interpolation, tree: TreeHandle): T.In
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapInterpolation$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -7709,7 +7632,6 @@ export function wrapInterpolation(data: T.Interpolation, tree: TreeHandle): T.In
 		debug: O.objectInterpolation$with$debug,
 		typeConversion: O.objectInterpolation$with$typeConversion,
 		formatSpecifier: O.objectInterpolation$with$formatSpecifier,
-		[WITH]: wrapInterpolation$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -7777,9 +7699,10 @@ export function wrapFormatSpecifier(data: T.FormatSpecifier, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapFormatSpecifier$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectFormatSpecifier$with$elements, [WITH]: wrapFormatSpecifier$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectFormatSpecifier$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FormatSpecifier.Parsed;
 }
@@ -7824,9 +7747,10 @@ export function wrapAwait(data: T.Await, tree: TreeHandle): T.Await.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAwait$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: O.objectAwait$with$expression, [WITH]: wrapAwait$with, [RECEIVER]: node };
+	node.$with = { expression: O.objectAwait$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Await.Parsed;
 }
@@ -7864,9 +7788,10 @@ export function wrapComment(data: T.Comment, tree: TreeHandle): T.Comment.Parsed
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapComment$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectComment$with$content, [WITH]: wrapComment$with, [RECEIVER]: node };
+	node.$with = { content: O.objectComment$with$content, [RECEIVER]: node };
 	return node as unknown as T.Comment.Parsed;
 }
 function wrapComment$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -7944,12 +7869,12 @@ export function wrapSimpleStatementsElements(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSimpleStatementsElements$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectSimpleStatementsElements$with$items,
 		delimiter: O.objectSimpleStatementsElements$with$delimiter,
-		[WITH]: wrapSimpleStatementsElements$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8038,12 +7963,12 @@ export function wrapSubjects(data: T.Subjects, tree: TreeHandle): T.Subjects.Par
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSubjects$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		elements: O.objectSubjects$with$elements,
 		delimiter: O.objectSubjects$with$delimiter,
-		[WITH]: wrapSubjects$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8129,12 +8054,12 @@ export function wrapWithClauseWithItems(data: T.WithClauseWithItems, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapWithClauseWithItems$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectWithClauseWithItems$with$items,
 		delimiter: O.objectWithClauseWithItems$with$delimiter,
-		[WITH]: wrapWithClauseWithItems$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8243,14 +8168,10 @@ export function wrapTypes(data: T.Types, tree: TreeHandle): T.Types.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTypes$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		items: O.objectTypes$with$items,
-		delimiter: O.objectTypes$with$delimiter,
-		[WITH]: wrapTypes$with,
-		[RECEIVER]: node
-	};
+	node.$with = { items: O.objectTypes$with$items, delimiter: O.objectTypes$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(node, wrapTypes$listRead);
 	return node as unknown as T.Types.Parsed;
@@ -8353,12 +8274,12 @@ export function wrapArgumentListElements(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapArgumentListElements$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectArgumentListElements$with$items,
 		delimiter: O.objectArgumentListElements$with$delimiter,
-		[WITH]: wrapArgumentListElements$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8447,12 +8368,12 @@ export function wrapListPatternCasePatterns(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapListPatternCasePatterns$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectListPatternCasePatterns$with$items,
 		delimiter: O.objectListPatternCasePatterns$with$delimiter,
-		[WITH]: wrapListPatternCasePatterns$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8561,12 +8482,12 @@ export function wrapDictPatternElements(data: T.DictPatternElements, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDictPatternElements$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectDictPatternElements$with$items,
 		delimiter: O.objectDictPatternElements$with$delimiter,
-		[WITH]: wrapDictPatternElements$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8652,12 +8573,12 @@ export function wrapSubscripts(data: T.Subscripts, tree: TreeHandle): T.Subscrip
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSubscripts$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		elements: O.objectSubscripts$with$elements,
 		delimiter: O.objectSubscripts$with$delimiter,
-		[WITH]: wrapSubscripts$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8743,12 +8664,12 @@ export function wrapDictionaryElements(data: T.DictionaryElements, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDictionaryElements$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectDictionaryElements$with$items,
 		delimiter: O.objectDictionaryElements$with$delimiter,
-		[WITH]: wrapDictionaryElements$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8797,9 +8718,10 @@ export function wrapSliceGroup(data: T.SliceGroup, tree: TreeHandle): T.SliceGro
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSliceGroup$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: O.objectSliceGroup$with$expression, [WITH]: wrapSliceGroup$with, [RECEIVER]: node };
+	node.$with = { expression: O.objectSliceGroup$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SliceGroup.Parsed;
 }
@@ -8876,9 +8798,10 @@ export function wrapTypeParams(data: T.TypeParams, tree: TreeHandle): T.TypePara
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTypeParams$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { items: O.objectTypeParams$with$items, [WITH]: wrapTypeParams$with, [RECEIVER]: node };
+	node.$with = { items: O.objectTypeParams$with$items, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -8985,12 +8908,12 @@ export function wrapTypeParamsItems(data: T.TypeParamsItems, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTypeParamsItems$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectTypeParamsItems$with$items,
 		delimiter: O.objectTypeParamsItems$with$delimiter,
-		[WITH]: wrapTypeParamsItems$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -9079,12 +9002,12 @@ export function wrapTuplePatternElements(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTuplePatternElements$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectTuplePatternElements$with$items,
 		delimiter: O.objectTuplePatternElements$with$delimiter,
-		[WITH]: wrapTuplePatternElements$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -9170,12 +9093,12 @@ export function wrapCasePatternList(data: T.CasePatternList, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCasePatternList$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		elements: O.objectCasePatternList$with$elements,
 		delimiter: O.objectCasePatternList$with$delimiter,
-		[WITH]: wrapCasePatternList$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -9284,12 +9207,12 @@ export function wrapTupleElements(data: T.TupleElements, tree: TreeHandle): T.Tu
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTupleElements$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectTupleElements$with$items,
 		delimiter: O.objectTupleElements$with$delimiter,
-		[WITH]: wrapTupleElements$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -9342,12 +9265,12 @@ export function wrapExceptClauseExceptionAs(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapExceptClauseExceptionAs$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		value: O.objectExceptClauseExceptionAs$with$value,
 		alias: O.objectExceptClauseExceptionAs$with$alias,
-		[WITH]: wrapExceptClauseExceptionAs$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -9438,13 +9361,10 @@ export function wrapCaseTuplePattern(data: T.CaseTuplePattern, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCaseTuplePattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		elements: O.objectCaseTuplePattern$with$elements,
-		[WITH]: wrapCaseTuplePattern$with,
-		[RECEIVER]: node
-	};
+	node.$with = { elements: O.objectCaseTuplePattern$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -9554,9 +9474,10 @@ export function wrapCaseListPattern(data: T.CaseListPattern, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapCaseListPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectCaseListPattern$with$elements, [WITH]: wrapCaseListPattern$with, [RECEIVER]: node };
+	node.$with = { elements: O.objectCaseListPattern$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -9665,12 +9586,12 @@ export function wrapPrintArguments(data: T.PrintArguments, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapPrintArguments$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectPrintArguments$with$items,
 		delimiter: O.objectPrintArguments$with$delimiter,
-		[WITH]: wrapPrintArguments$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -9759,12 +9680,12 @@ export function wrapPrintChevronArguments(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapPrintChevronArguments$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectPrintChevronArguments$with$items,
 		delimiter: O.objectPrintChevronArguments$with$delimiter,
-		[WITH]: wrapPrintChevronArguments$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -9817,12 +9738,12 @@ export function wrapPrintStatementChevron(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapPrintStatementChevron$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		chevron: O.objectPrintStatementChevron$with$chevron,
 		arguments: O.objectPrintStatementChevron$with$arguments,
-		[WITH]: wrapPrintStatementChevron$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -9962,13 +9883,10 @@ export function wrapPrintStatementPlain(data: T.PrintStatementPlain, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapPrintStatementPlain$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		arguments: O.objectPrintStatementPlain$with$arguments,
-		[WITH]: wrapPrintStatementPlain$with,
-		[RECEIVER]: node
-	};
+	node.$with = { arguments: O.objectPrintStatementPlain$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -10044,13 +9962,10 @@ export function wrapComprehensionClauses(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapComprehensionClauses$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		contents: O.objectComprehensionClauses$with$contents,
-		[WITH]: wrapComprehensionClauses$with,
-		[RECEIVER]: node
-	};
+	node.$with = { contents: O.objectComprehensionClauses$with$contents, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ComprehensionClauses.Parsed;
 }
@@ -10097,13 +10012,13 @@ export function wrapIntegerHexLong(data: T.IntegerHexLong, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIntegerHexLong$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		radixPrefix: O.objectIntegerHexLong$with$radixPrefix,
 		content: O.objectIntegerHexLong$with$content,
 		marker: O.objectIntegerHexLong$with$marker,
-		[WITH]: wrapIntegerHexLong$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10160,12 +10075,12 @@ export function wrapIntegerHexPlain(data: T.IntegerHexPlain, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIntegerHexPlain$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		radixPrefix: O.objectIntegerHexPlain$with$radixPrefix,
 		content: O.objectIntegerHexPlain$with$content,
-		[WITH]: wrapIntegerHexPlain$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10220,13 +10135,13 @@ export function wrapIntegerOctalLong(data: T.IntegerOctalLong, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIntegerOctalLong$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		radixPrefix: O.objectIntegerOctalLong$with$radixPrefix,
 		content: O.objectIntegerOctalLong$with$content,
 		marker: O.objectIntegerOctalLong$with$marker,
-		[WITH]: wrapIntegerOctalLong$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10289,12 +10204,12 @@ export function wrapIntegerOctalPlain(data: T.IntegerOctalPlain, tree: TreeHandl
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIntegerOctalPlain$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		radixPrefix: O.objectIntegerOctalPlain$with$radixPrefix,
 		content: O.objectIntegerOctalPlain$with$content,
-		[WITH]: wrapIntegerOctalPlain$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10349,13 +10264,13 @@ export function wrapIntegerBinaryLong(data: T.IntegerBinaryLong, tree: TreeHandl
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIntegerBinaryLong$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		radixPrefix: O.objectIntegerBinaryLong$with$radixPrefix,
 		content: O.objectIntegerBinaryLong$with$content,
 		marker: O.objectIntegerBinaryLong$with$marker,
-		[WITH]: wrapIntegerBinaryLong$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10418,12 +10333,12 @@ export function wrapIntegerBinaryPlain(data: T.IntegerBinaryPlain, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIntegerBinaryPlain$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		radixPrefix: O.objectIntegerBinaryPlain$with$radixPrefix,
 		content: O.objectIntegerBinaryPlain$with$content,
-		[WITH]: wrapIntegerBinaryPlain$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10480,12 +10395,12 @@ export function wrapIntegerLegacyOctalLong(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIntegerLegacyOctalLong$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		content: O.objectIntegerLegacyOctalLong$with$content,
 		marker: O.objectIntegerLegacyOctalLong$with$marker,
-		[WITH]: wrapIntegerLegacyOctalLong$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10541,13 +10456,10 @@ export function wrapIntegerLegacyOctalPlain(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIntegerLegacyOctalPlain$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectIntegerLegacyOctalPlain$with$content,
-		[WITH]: wrapIntegerLegacyOctalPlain$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectIntegerLegacyOctalPlain$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.IntegerLegacyOctalPlain.Parsed;
 }
@@ -10590,12 +10502,12 @@ export function wrapIntegerDecimalLong(data: T.IntegerDecimalLong, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapIntegerDecimalLong$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		content: O.objectIntegerDecimalLong$with$content,
 		marker: O.objectIntegerDecimalLong$with$marker,
-		[WITH]: wrapIntegerDecimalLong$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10654,6 +10566,7 @@ export function wrapFloatPoint(data: T.FloatPoint, tree: TreeHandle): T.FloatPoi
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapFloatPoint$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -10663,7 +10576,6 @@ export function wrapFloatPoint(data: T.FloatPoint, tree: TreeHandle): T.FloatPoi
 		exponentSign: O.objectFloatPoint$with$exponentSign,
 		exponent: O.objectFloatPoint$with$exponent,
 		imaginary: O.objectFloatPoint$with$imaginary,
-		[WITH]: wrapFloatPoint$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10755,6 +10667,7 @@ export function wrapFloatLeadingPoint(data: T.FloatLeadingPoint, tree: TreeHandl
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapFloatLeadingPoint$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -10764,7 +10677,6 @@ export function wrapFloatLeadingPoint(data: T.FloatLeadingPoint, tree: TreeHandl
 		exponentSign: O.objectFloatLeadingPoint$with$exponentSign,
 		exponent: O.objectFloatLeadingPoint$with$exponent,
 		imaginary: O.objectFloatLeadingPoint$with$imaginary,
-		[WITH]: wrapFloatLeadingPoint$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10866,6 +10778,7 @@ export function wrapFloatScientific(data: T.FloatScientific, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapFloatScientific$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -10874,7 +10787,6 @@ export function wrapFloatScientific(data: T.FloatScientific, tree: TreeHandle): 
 		exponentSign: O.objectFloatScientific$with$exponentSign,
 		exponent: O.objectFloatScientific$with$exponent,
 		imaginary: O.objectFloatScientific$with$imaginary,
-		[WITH]: wrapFloatScientific$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10951,13 +10863,10 @@ export function wrapEscapeSequenceUnicodeFixed(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceUnicodeFixed$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectEscapeSequenceUnicodeFixed$with$content,
-		[WITH]: wrapEscapeSequenceUnicodeFixed$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectEscapeSequenceUnicodeFixed$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceUnicodeFixed.Parsed;
 }
@@ -11002,13 +10911,10 @@ export function wrapEscapeSequenceUnicodeWide(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceUnicodeWide$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectEscapeSequenceUnicodeWide$with$content,
-		[WITH]: wrapEscapeSequenceUnicodeWide$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectEscapeSequenceUnicodeWide$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceUnicodeWide.Parsed;
 }
@@ -11050,13 +10956,10 @@ export function wrapEscapeSequenceHex(data: T.EscapeSequenceHex, tree: TreeHandl
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceHex$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectEscapeSequenceHex$with$content,
-		[WITH]: wrapEscapeSequenceHex$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectEscapeSequenceHex$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceHex.Parsed;
 }
@@ -11098,13 +11001,10 @@ export function wrapEscapeSequenceOctal(data: T.EscapeSequenceOctal, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceOctal$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectEscapeSequenceOctal$with$content,
-		[WITH]: wrapEscapeSequenceOctal$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectEscapeSequenceOctal$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceOctal.Parsed;
 }
@@ -11149,13 +11049,10 @@ export function wrapEscapeSequenceLineBreak(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceLineBreak$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectEscapeSequenceLineBreak$with$content,
-		[WITH]: wrapEscapeSequenceLineBreak$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectEscapeSequenceLineBreak$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceLineBreak.Parsed;
 }
@@ -11200,13 +11097,10 @@ export function wrapEscapeSequenceSimple(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceSimple$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectEscapeSequenceSimple$with$content,
-		[WITH]: wrapEscapeSequenceSimple$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectEscapeSequenceSimple$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceSimple.Parsed;
 }
@@ -11248,13 +11142,10 @@ export function wrapEscapeSequenceNamed(data: T.EscapeSequenceNamed, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceNamed$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectEscapeSequenceNamed$with$content,
-		[WITH]: wrapEscapeSequenceNamed$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectEscapeSequenceNamed$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequenceNamed.Parsed;
 }
@@ -11299,13 +11190,10 @@ export function wrapSimplePatternNegative(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSimplePatternNegative$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		value: O.objectSimplePatternNegative$with$value,
-		[WITH]: wrapSimplePatternNegative$with,
-		[RECEIVER]: node
-	};
+	node.$with = { value: O.objectSimplePatternNegative$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SimplePatternNegative.Parsed;
 }
@@ -11350,13 +11238,10 @@ export function wrapExceptClauseExceptionList(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapExceptClauseExceptionList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		values: O.objectExceptClauseExceptionList$with$values,
-		[WITH]: wrapExceptClauseExceptionList$with,
-		[RECEIVER]: node
-	};
+	node.$with = { values: O.objectExceptClauseExceptionList$with$values, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ExceptClauseExceptionList.Parsed;
 }
@@ -11404,13 +11289,10 @@ export function wrapExceptClauseException(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapExceptClauseException$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectExceptClauseException$with$content,
-		[WITH]: wrapExceptClauseException$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectExceptClauseException$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ExceptClauseException.Parsed;
 }
@@ -11493,13 +11375,10 @@ export function wrapParenthesizedImportList(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapParenthesizedImportList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		importList: O.objectParenthesizedImportList$with$importList,
-		[WITH]: wrapParenthesizedImportList$with,
-		[RECEIVER]: node
-	};
+	node.$with = { importList: O.objectParenthesizedImportList$with$importList, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -11572,9 +11451,10 @@ export function wrapSplatPatternList(data: T.SplatPatternList, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSplatPatternList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { pattern: O.objectSplatPatternList$with$pattern, [WITH]: wrapSplatPatternList$with, [RECEIVER]: node };
+	node.$with = { pattern: O.objectSplatPatternList$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SplatPatternList.Parsed;
 }
@@ -11619,13 +11499,10 @@ export function wrapSplatPatternDictionary(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSplatPatternDictionary$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		pattern: O.objectSplatPatternDictionary$with$pattern,
-		[WITH]: wrapSplatPatternDictionary$with,
-		[RECEIVER]: node
-	};
+	node.$with = { pattern: O.objectSplatPatternDictionary$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SplatPatternDictionary.Parsed;
 }
@@ -11668,14 +11545,10 @@ export function wrapAssignmentEq(data: T.AssignmentEq, tree: TreeHandle): T.Assi
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAssignmentEq$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		name: O.objectAssignmentEq$with$name,
-		value: O.objectAssignmentEq$with$value,
-		[WITH]: wrapAssignmentEq$with,
-		[RECEIVER]: node
-	};
+	node.$with = { name: O.objectAssignmentEq$with$name, value: O.objectAssignmentEq$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AssignmentEq.Parsed;
 }
@@ -11721,14 +11594,10 @@ export function wrapAssignmentType(data: T.AssignmentType, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAssignmentType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		name: O.objectAssignmentType$with$name,
-		type: O.objectAssignmentType$with$type,
-		[WITH]: wrapAssignmentType$with,
-		[RECEIVER]: node
-	};
+	node.$with = { name: O.objectAssignmentType$with$name, type: O.objectAssignmentType$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AssignmentType.Parsed;
 }
@@ -11794,13 +11663,13 @@ export function wrapAssignmentTyped(data: T.AssignmentTyped, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAssignmentTyped$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		name: O.objectAssignmentTyped$with$name,
 		type: O.objectAssignmentTyped$with$type,
 		value: O.objectAssignmentTyped$with$value,
-		[WITH]: wrapAssignmentTyped$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -11912,12 +11781,12 @@ export function wrapExpressionStatementTuple(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapExpressionStatementTuple$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		elements: O.objectExpressionStatementTuple$with$elements,
 		delimiter: O.objectExpressionStatementTuple$with$delimiter,
-		[WITH]: wrapExpressionStatementTuple$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -12006,12 +11875,12 @@ export function wrapWithClauseBare(data: T.WithClauseBare, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapWithClauseBare$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		items: O.objectWithClauseBare$with$items,
 		delimiter: O.objectWithClauseBare$with$delimiter,
-		[WITH]: wrapWithClauseBare$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -12118,9 +11987,10 @@ export function wrapWithClauseParen(data: T.WithClauseParen, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapWithClauseParen$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { items: O.objectWithClauseParen$with$items, [WITH]: wrapWithClauseParen$with, [RECEIVER]: node };
+	node.$with = { items: O.objectWithClauseParen$with$items, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -12228,9 +12098,10 @@ export function wrapSuiteInline(data: T.SuiteInline, tree: TreeHandle): T.SuiteI
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSuiteInline$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { statements: O.objectSuiteInline$with$statements, [WITH]: wrapSuiteInline$with, [RECEIVER]: node };
+	node.$with = { statements: O.objectSuiteInline$with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -12319,9 +12190,10 @@ export function wrapSuiteBlock(data: T.SuiteBlock, tree: TreeHandle): T.SuiteBlo
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSuiteBlock$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { block: O.objectSuiteBlock$with$block, [WITH]: wrapSuiteBlock$with, [RECEIVER]: node };
+	node.$with = { block: O.objectSuiteBlock$with$block, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SuiteBlock.Parsed;
 }
@@ -12384,9 +12256,10 @@ export function wrapSuiteEmpty(data: T.SuiteEmpty, tree: TreeHandle): T.SuiteEmp
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSuiteEmpty$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { newline: O.objectSuiteEmpty$with$newline, [WITH]: wrapSuiteEmpty$with, [RECEIVER]: node };
+	node.$with = { newline: O.objectSuiteEmpty$with$newline, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SuiteEmpty.Parsed;
 }
@@ -12429,12 +12302,12 @@ export function wrapComparisonOperatorComparator(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapComparisonOperatorComparator$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		operators: O.objectComparisonOperatorComparator$with$operators,
 		primaryExpression: O.objectComparisonOperatorComparator$with$primaryExpression,
-		[WITH]: wrapComparisonOperatorComparator$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -12490,13 +12363,10 @@ export function wrapYieldFromClause(data: T.YieldFromClause, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapYieldFromClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		expression: O.objectYieldFromClause$with$expression,
-		[WITH]: wrapYieldFromClause$with,
-		[RECEIVER]: node
-	};
+	node.$with = { expression: O.objectYieldFromClause$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.YieldFromClause.Parsed;
 }
@@ -12539,12 +12409,12 @@ export function wrapTypeParamTypeVar(data: T.TypeParamTypeVar, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTypeParamTypeVar$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		name: O.objectTypeParamTypeVar$with$name,
 		bounds: O.objectTypeParamTypeVar$with$bounds,
-		[WITH]: wrapTypeParamTypeVar$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -12616,13 +12486,10 @@ export function wrapTypeParamTypeVarTuple(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTypeParamTypeVarTuple$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		name: O.objectTypeParamTypeVarTuple$with$name,
-		[WITH]: wrapTypeParamTypeVarTuple$with,
-		[RECEIVER]: node
-	};
+	node.$with = { name: O.objectTypeParamTypeVarTuple$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParamTypeVarTuple.Parsed;
 }
@@ -12664,9 +12531,10 @@ export function wrapTypeParamParamSpec(data: T.TypeParamParamSpec, tree: TreeHan
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapTypeParamParamSpec$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectTypeParamParamSpec$with$name, [WITH]: wrapTypeParamParamSpec$with, [RECEIVER]: node };
+	node.$with = { name: O.objectTypeParamParamSpec$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParamParamSpec.Parsed;
 }
@@ -12709,14 +12577,10 @@ export function wrapStringStart(data: T.StringStart, tree: TreeHandle): T.String
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapStringStart$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		prefix: O.objectStringStart$with$prefix,
-		quote: O.objectStringStart$with$quote,
-		[WITH]: wrapStringStart$with,
-		[RECEIVER]: node
-	};
+	node.$with = { prefix: O.objectStringStart$with$prefix, quote: O.objectStringStart$with$quote, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.StringStart.Parsed;
 }
@@ -12762,14 +12626,10 @@ export function wrapStringEnd(data: T.StringEnd, tree: TreeHandle): T.StringEnd.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapStringEnd$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		content: O.objectStringEnd$with$content,
-		quote: O.objectStringEnd$with$quote,
-		[WITH]: wrapStringEnd$with,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectStringEnd$with$content, quote: O.objectStringEnd$with$quote, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.StringEnd.Parsed;
 }
@@ -12821,6 +12681,7 @@ export function wrapConstructorDeclaration(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapConstructorDeclaration$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -12829,7 +12690,6 @@ export function wrapConstructorDeclaration(
 		parameters: O.objectConstructorDeclaration$with$parameters,
 		returnType: O.objectConstructorDeclaration$with$returnType,
 		body: O.objectConstructorDeclaration$with$body,
-		[WITH]: wrapConstructorDeclaration$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -12996,13 +12856,10 @@ export function wrapBlockClassDeclaration(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapBlockClassDeclaration$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		statements: O.objectBlockClassDeclaration$with$statements,
-		[WITH]: wrapBlockClassDeclaration$with,
-		[RECEIVER]: node
-	};
+	node.$with = { statements: O.objectBlockClassDeclaration$with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.BlockClassDeclaration.Parsed;
 }
@@ -13050,11 +12907,11 @@ export function wrapSuiteBlockClassDeclaration(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapSuiteBlockClassDeclaration$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		blockClassDeclaration: O.objectSuiteBlockClassDeclaration$with$blockClassDeclaration,
-		[WITH]: wrapSuiteBlockClassDeclaration$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -13134,12 +12991,12 @@ export function wrapDecoratedDefinitionClassDeclaration(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapDecoratedDefinitionClassDeclaration$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		decorators: O.objectDecoratedDefinitionClassDeclaration$with$decorators,
 		definition: O.objectDecoratedDefinitionClassDeclaration$with$definition,
-		[WITH]: wrapDecoratedDefinitionClassDeclaration$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -13262,14 +13119,10 @@ export function wrapNames(data: T.Names, tree: TreeHandle): T.Names.Parsed {
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapNames$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		names: O.objectNames$with$names,
-		delimiter: O.objectNames$with$delimiter,
-		[WITH]: wrapNames$with,
-		[RECEIVER]: node
-	};
+	node.$with = { names: O.objectNames$with$names, delimiter: O.objectNames$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(node, wrapNames$listRead);
 	return node as unknown as T.Names.Parsed;
@@ -13313,9 +13166,10 @@ export function wrapAsPatternTarget(data: T.AsPatternTarget, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapAsPatternTarget$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectAsPatternTarget$with$content, [WITH]: wrapAsPatternTarget$with, [RECEIVER]: node };
+	node.$with = { content: O.objectAsPatternTarget$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AsPatternTarget.Parsed;
 }
@@ -13360,6 +13214,7 @@ export function wrapFormatExpression(data: T.FormatExpression, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapFormatExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -13367,7 +13222,6 @@ export function wrapFormatExpression(data: T.FormatExpression, tree: TreeHandle)
 		debug: O.objectFormatExpression$with$debug,
 		typeConversion: O.objectFormatExpression$with$typeConversion,
 		formatSpecifier: O.objectFormatExpression$with$formatSpecifier,
-		[WITH]: wrapFormatExpression$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -13440,6 +13294,7 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
+		[WITH]: wrapMethodDeclaration$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
@@ -13449,7 +13304,6 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 		parameters: O.objectMethodDeclaration$with$parameters,
 		returnType: O.objectMethodDeclaration$with$returnType,
 		body: O.objectMethodDeclaration$with$body,
-		[WITH]: wrapMethodDeclaration$with,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };

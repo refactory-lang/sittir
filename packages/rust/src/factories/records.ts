@@ -69,7 +69,7 @@ import {
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
 
 import {
 	_leafRe_buildIdentifier,
@@ -15699,12 +15699,18 @@ export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$
 	return leafLiteral(TSKindId.Identifier as const, text) as unknown as LeafLiteral<T.Identifier.Bound['$type']>;
 }
 
-function leafIdentifier(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafIdentifier(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.Identifier as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -18556,12 +18562,18 @@ export function buildTokenRepetitionPatternText(
 	>;
 }
 
-function leafTokenRepetitionPatternText(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafTokenRepetitionPatternText(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.TokenRepetitionPatternText as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -18584,12 +18596,18 @@ export function buildStringOpen(text: string): LeafLiteral<T.StringOpen.Bound['$
 	return leafLiteral(TSKindId.StringOpen as const, text) as unknown as LeafLiteral<T.StringOpen.Bound['$type']>;
 }
 
-function leafStringOpen(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafStringOpen(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.StringOpen as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -19673,12 +19691,18 @@ export function buildCharLiteralEmpty(text: string): LeafLiteral<T.CharLiteralEm
 	>;
 }
 
-function leafCharLiteralEmpty(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafCharLiteralEmpty(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.CharLiteralEmpty as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -24183,12 +24207,18 @@ export function buildLineCommentExtraSlashes(text: string): LeafLiteral<T.LineCo
 	>;
 }
 
-function leafLineCommentExtraSlashes(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafLineCommentExtraSlashes(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.LineCommentExtraSlashes as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -24292,12 +24322,18 @@ export function buildLineCommentRegular(text: string): LeafLiteral<T.LineComment
 	>;
 }
 
-function leafLineCommentRegular(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafLineCommentRegular(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.LineCommentRegular as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -24407,12 +24443,18 @@ export function buildBlockCommentRegular(text: string): LeafLiteral<T.BlockComme
 	>;
 }
 
-function leafBlockCommentRegular(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafBlockCommentRegular(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.BlockCommentRegular as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -28268,12 +28310,18 @@ export function buildFloatLiteral(text: string | number): LeafLiteral<T.FloatLit
 	return leafLiteral(TSKindId.FloatLiteral as const, text) as unknown as LeafLiteral<T.FloatLiteral.Bound['$type']>;
 }
 
-function leafFloatLiteral(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafFloatLiteral(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.FloatLiteral as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -28296,12 +28344,18 @@ export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bo
 	return leafLiteral(TSKindId.StringContent as const, text) as unknown as LeafLiteral<T.StringContent.Bound['$type']>;
 }
 
-function leafStringContent(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafStringContent(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.StringContent as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -28326,12 +28380,18 @@ export function buildRawStringLiteralContent(text: string): LeafLiteral<T.RawStr
 	>;
 }
 
-function leafRawStringLiteralContent(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafRawStringLiteralContent(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.RawStringLiteralContent as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -28569,12 +28629,18 @@ export function buildDocComment(text: string): LeafLiteral<T.DocComment.Bound['$
 	return leafLiteral(TSKindId.DocComment as const, text) as unknown as LeafLiteral<T.DocComment.Bound['$type']>;
 }
 
-function leafDocComment(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafDocComment(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.DocComment as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -28597,12 +28663,18 @@ export function buildBlockCommentContent(text: string): LeafLiteral<T.BlockComme
 	>;
 }
 
-function leafBlockCommentContent(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafBlockCommentContent(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.BlockCommentContent as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -29302,12 +29374,18 @@ export function buildErrorSentinel(text: string): LeafLiteral<T.ErrorSentinel.Bo
 	return leafLiteral(TSKindId.ErrorSentinel as const, text) as unknown as LeafLiteral<T.ErrorSentinel.Bound['$type']>;
 }
 
-function leafErrorSentinel(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafErrorSentinel(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.ErrorSentinel as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,

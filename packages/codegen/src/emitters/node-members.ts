@@ -228,10 +228,11 @@ export function nodeMemberParts(spec: NodeMemberSpec): NodeMemberParts {
 		...(spec.parsed && spec.text === true ? ['    [INPUT]: data,'] : []),
 		...(spec.parsed && spec.text !== true ? ['    [READ_TREE]: tree,'] : []),
 		...(sets ? setters.held.filter((field) => !(spec.parsed && field.key === 'READ_TREE')).map((field) => `    [${field.key}]: ${field.local},`) : []),
+		...(sets ? [`    [WITH]: ${setters.prefix}$with,`] : []),
 		'    [Symbol.dispose]: releaseNothing'
 	);
 	const after = [
-		...(setters === undefined ? [] : [receivedMembers('$with', [...setters.entries.map((entry) => `${entry.name}: ${sharedSetterName(spec.members, entry)}`), ...(sets ? [`[WITH]: ${setters.prefix}$with`] : [])])]),
+		...(setters === undefined ? [] : [receivedMembers('$with', setters.entries.map((entry) => `${entry.name}: ${sharedSetterName(spec.members, entry)}`))]),
 		...(spec.trivia === undefined ? [] : [receivedMembers('$trivia', triviaSides(spec.trivia).map((side) => `${side}: ${OBJECT_TRIVIA[side]}`))])
 	];
 	const kindMembers = spec.memberLines === undefined ? [] : [...spec.memberLines, ...(sets ? setterMemberLines(spec.members, setters.entries) : [])];

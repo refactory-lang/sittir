@@ -761,6 +761,7 @@ module.exports.readWords = nativeBinding.readWords
 module.exports.RECORD_FLAG_BITS = nativeBinding.RECORD_FLAG_BITS
 module.exports.RECORD_FLAG_LINK = nativeBinding.RECORD_FLAG_LINK
 module.exports.RECORD_HEADER_WORDS = nativeBinding.RECORD_HEADER_WORDS
+module.exports.RECORD_RELEASED = nativeBinding.RECORD_RELEASED
 module.exports.render = nativeBinding.render
 module.exports.renderAt = nativeBinding.renderAt
 module.exports.renderBuiltLeaf = nativeBinding.renderBuiltLeaf

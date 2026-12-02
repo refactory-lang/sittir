@@ -48,7 +48,7 @@ export function packSite(holder: number, word: number, item: number): LeafSite {
 	return word < WORD_RADIX && item < ITEM_RADIX ? holder * HOLDER_RADIX + word * ITEM_RADIX + item : [holder, word, item];
 }
 
-function holderAt(site: LeafSite): number {
+export function holderAt(site: LeafSite): number {
 	return typeof site === 'number' ? Math.floor(site / HOLDER_RADIX) : site[0]!;
 }
 

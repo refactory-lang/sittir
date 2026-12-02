@@ -22,7 +22,7 @@
 
 use std::sync::Arc;
 
-use super::cell::{built_cells, flag, header_of, parsed_cell_walk, Cell, CellWord, ListCell, Lists, ParsedCell};
+use super::cell::{built_cells, flag, header_of, parsed_cell_walk, Cell, CellWord, ListCell, Lists, ParsedCell, RELEASED};
 use super::memory::ChunkMem;
 use super::side::{RowFields, RunEntry, SideFacts, SideRecord};
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, RecordShape, ARENA_RELEASED};
@@ -642,6 +642,7 @@ impl ArenaChunks {
                     (kind, 0) => self.release_record(at, kind, walk)?,
                     (_, flags) => return Err(malformed("record flags", flags)),
                 }
+                self.words_mut(at, 1)?[0] |= RELEASED;
             }
             Held::Run(at) => self.drop_items(at, walk)?,
             Held::Side(at) => {
@@ -875,6 +876,21 @@ mod tests {
         fn release(&mut self, at: Address, owned: bool) -> Result<(), ArenaError> {
             self.arena.release(Held::Record(at), owned)
         }
+    }
+
+    #[test]
+    fn a_released_record_s_header_holds_the_released_bit_and_keeps_its_kind() {
+        use crate::arena::cell::{kind_field, RELEASED};
+        let mut built = Builder::new();
+        let (only, shared) = (built.leaf(), built.leaf());
+        let first = built.pair(only, Address::NONE);
+        let second = built.pair(shared, Address::NONE);
+        built.release(first, true).expect("released");
+        let header = |at: Address| built.arena.word(at).expect("a header in a live chunk");
+        let released = [first, only, second, shared].map(|at| header(at) & RELEASED != 0);
+        assert_eq!(released, [true, true, false, false], "the root and the leaf only it held, not what another root holds");
+        let kinds = [first, only].map(|at| kind_field(header(at), BITS));
+        assert_eq!(kinds, [PAIR, LEAF]);
     }
 
     #[test]

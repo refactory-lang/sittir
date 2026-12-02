@@ -74,7 +74,7 @@ import {
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
 
 import {
 	_reservedWords_buildIdentifier,
@@ -8702,12 +8702,18 @@ export function buildUnescapedDoubleStringFragment(
 	>;
 }
 
-function leafUnescapedDoubleStringFragment(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafUnescapedDoubleStringFragment(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.UnescapedDoubleStringFragment as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -8735,12 +8741,18 @@ export function buildUnescapedSingleStringFragment(
 	>;
 }
 
-function leafUnescapedSingleStringFragment(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafUnescapedSingleStringFragment(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.UnescapedSingleStringFragment as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -9010,12 +9022,18 @@ export function buildRegexPattern(text: string): LeafLiteral<T.RegexPattern.Boun
 	return leafLiteral(TSKindId.RegexPattern as const, text) as unknown as LeafLiteral<T.RegexPattern.Bound['$type']>;
 }
 
-function leafRegexPattern(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafRegexPattern(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.RegexPattern as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -9038,12 +9056,18 @@ export function buildRegexFlags(text: string): LeafLiteral<T.RegexFlags.Bound['$
 	return leafLiteral(TSKindId.RegexFlags as const, text) as unknown as LeafLiteral<T.RegexFlags.Bound['$type']>;
 }
 
-function leafRegexFlags(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafRegexFlags(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.RegexFlags as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -9066,12 +9090,18 @@ export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$
 	return leafLiteral(TSKindId.Identifier as const, text) as unknown as LeafLiteral<T.Identifier.Bound['$type']>;
 }
 
-function leafIdentifier(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafIdentifier(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.Identifier as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -23112,12 +23142,18 @@ export function buildNumberDecimal(text: string | number | bigint): LeafLiteral<
 	return leafLiteral(TSKindId.NumberDecimal as const, text) as unknown as LeafLiteral<T.NumberDecimal.Bound['$type']>;
 }
 
-function leafNumberDecimal(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafNumberDecimal(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.NumberDecimal as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -33731,12 +33767,18 @@ export function buildHtmlComment(text: string): LeafLiteral<T.HtmlComment.Bound[
 	return leafLiteral(TSKindId.HtmlComment as const, text) as unknown as LeafLiteral<T.HtmlComment.Bound['$type']>;
 }
 
-function leafHtmlComment(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafHtmlComment(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.HtmlComment as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -33757,12 +33799,18 @@ export function buildJsxText(text: string): LeafLiteral<T.JsxText.Bound['$type']
 	return leafLiteral(TSKindId.JsxText as const, text) as unknown as LeafLiteral<T.JsxText.Bound['$type']>;
 }
 
-function leafJsxText(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafJsxText(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.JsxText as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -33785,12 +33833,18 @@ export function buildTemplateChars(text: string): LeafLiteral<T.TemplateChars.Bo
 	return leafLiteral(TSKindId.TemplateChars as const, text) as unknown as LeafLiteral<T.TemplateChars.Bound['$type']>;
 }
 
-function leafTemplateChars(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafTemplateChars(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.TemplateChars as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -34577,12 +34631,18 @@ export function buildTernaryQmark(text: string): LeafLiteral<T.TernaryQmark.Boun
 	return leafLiteral(TSKindId.TernaryQmark as const, text) as unknown as LeafLiteral<T.TernaryQmark.Bound['$type']>;
 }
 
-function leafTernaryQmark(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafTernaryQmark(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.TernaryQmark as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -34603,12 +34663,18 @@ export function buildErrorRecovery(text: string): LeafLiteral<T.ErrorRecovery.Bo
 	return leafLiteral(TSKindId.ErrorRecovery as const, text) as unknown as LeafLiteral<T.ErrorRecovery.Bound['$type']>;
 }
 
-function leafErrorRecovery(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafErrorRecovery(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined
+): object {
 	const node = {
 		$type: TSKindId.ErrorRecovery as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,

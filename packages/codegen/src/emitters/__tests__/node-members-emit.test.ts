@@ -35,13 +35,15 @@ describe('a node writes its member objects as literals, the receiver last', () =
 		expect(view).not.toMatch(/withMethods|withAccessors|defineProperty/);
 	});
 
-	it('a field-carrying kind names its kind\'s readers and setters, holds its config, and dispatches through its own $with', () => {
+	it('a field-carrying kind names its kind\'s readers and setters, holds its config and its dispatcher, and keeps only setters in $with', () => {
 		const body = functionBody(source, 'buildCallExpression');
 		expect(body).toContain('$with: undefined as unknown as object,');
 		expect(body).toContain('[HANDLE]: handle,');
 		expect(body).toContain('[INPUT]: config,');
+		expect(body).toContain('[WITH]: buildCallExpression$with,');
 		const members = body.split('\n').find((line) => line.includes('node.$with = {'))!;
-		expect(members).toMatch(/^\s*node\.\$with = \{ callee: objectCallExpression\$with\$callee, [^;]*\[WITH\]: buildCallExpression\$with, \[RECEIVER\]: node \};$/);
+		expect(members).toMatch(/^\s*node\.\$with = \{ callee: objectCallExpression\$with\$callee, [^;]*\[RECEIVER\]: node \};$/);
+		expect(members).not.toContain('[WITH]');
 		expect(members).not.toContain('=>');
 		expect(functionBody(source, 'objectCallExpression$with$callee')).toContain('return callSetter(this, "callee", args);');
 		const dispatch = functionBody(source, 'buildCallExpression$with');
@@ -82,8 +84,8 @@ describe('nodeMemberParts', () => {
 			{ local: 'options', type: 'T.Pair.Options', key: 'OPTIONS' as const }
 		];
 		const parts = nodeMemberParts({ members: 'objectPair', memberLines: [], setters: { kind: 'pair', prefix: 'buildPair', entries: [entry], held, readers: ['  const readGroup_left = () => undefined;'] }, accessors: [], trivia: undefined });
-		expect(parts.members).toEqual(expect.arrayContaining(['    [HANDLE]: handle,', '    [INPUT]: config,', '    [OPTIONS]: options,']));
-		expect(parts.after).toEqual(['  node.$with = { left: objectPair$with$left, [WITH]: buildPair$with, [RECEIVER]: node };']);
+		expect(parts.members).toEqual(expect.arrayContaining(['    [HANDLE]: handle,', '    [INPUT]: config,', '    [OPTIONS]: options,', '    [WITH]: buildPair$with,']));
+		expect(parts.after).toEqual(['  node.$with = { left: objectPair$with$left, [RECEIVER]: node };']);
 		expect(parts.hoisted).toEqual([
 			'function buildPair$with(node: Held, setter: string, args: readonly unknown[]): unknown {',
 			'  const handle = node[HANDLE];',
@@ -106,7 +108,8 @@ describe('nodeMemberParts', () => {
 		const entry = { name: 'left', params: 'value: unknown', body: 'buildPairForm({ ...config, left: value })' };
 		const parts = nodeMemberParts({ members: 'objectPair', setters: { kind: 'pair', prefix: 'buildPairForm', entries: [entry], held: [{ local: 'config', type: 'T.Pair.Config', key: 'INPUT' }] }, accessors: ['left'], trivia: undefined });
 		expect(parts.members).toContain('    left: objectPair$left,');
-		expect(parts.after).toEqual(['  node.$with = { left: objectPair$with$left, [WITH]: buildPairForm$with, [RECEIVER]: node };']);
+		expect(parts.members).toContain('    [WITH]: buildPairForm$with,');
+		expect(parts.after).toEqual(['  node.$with = { left: objectPair$with$left, [RECEIVER]: node };']);
 		expect(parts.hoisted.join('\n')).not.toContain('objectPair$');
 	});
 
@@ -126,8 +129,8 @@ describe('a wrapped node writes its members in its literal', () => {
 		expect(body).toContain('const handle = currentHandle();');
 		expect(body).toContain('$render: objectRender,');
 		expect(body).toContain('callee: O.objectCallExpression$callee,');
-		expect(body).toContain('[WITH]: wrapCallExpression$with, [RECEIVER]: node };');
-		expect(body).toContain('[HANDLE]: handle,\n    [READ_TREE]: tree,\n    [INPUT]: data,\n    [Symbol.dispose]: releaseNothing');
+		expect(body).toMatch(/node\.\$with = \{ callee: O\.objectCallExpression\$with\$callee, [^;]*\[RECEIVER\]: node \};/);
+		expect(body).toContain('[HANDLE]: handle,\n    [READ_TREE]: tree,\n    [INPUT]: data,\n    [WITH]: wrapCallExpression$with,\n    [Symbol.dispose]: releaseNothing');
 		const setter = functionBody(wrap, 'wrapCallExpression$with');
 		expect(setter).toContain('const data = node[INPUT] as T.CallExpression;');
 		expect(setter).toContain('const tree = node[READ_TREE] as TreeHandle;');

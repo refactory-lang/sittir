@@ -101,7 +101,7 @@ interface CommitMark {
 	readonly kept: Set<unknown>;
 	closed: boolean;
 }
-const releasedRecord = (at: number): string => `the built node at ${at} was released: its record holds no count`;
+const releasedRecord = (at: number): string => `the node at ${at} was released: its record holds no count`;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: true });
 
@@ -814,6 +814,12 @@ export class Arena {
 		return (node as Partial<RecordHandle>).$words === (this.#words.chunks[chunk] ?? this.#parsedChunks[chunk]);
 	}
 
+	refuseReleasedRead(at: number, words: ChunkWords): void {
+		if (words.length === 0) throw new Error(freedRecord(at));
+		this.#crossReleases();
+		if ((words[wordOf(at, this.format)]! & this.format.released) !== 0) throw new Error(releasedRecord(at));
+	}
+
 	/** Refuses the record at `at` once it is released. */
 	refuseReleased(at: number): void {
 		this.#crossReleases();
@@ -1522,10 +1528,10 @@ export class Arena {
 	 *
 	 * @throws For a kind no builder writes leaves of.
 	 */
-	leafAt(kind: number, at: number, holder: number, word: number, item: number): object {
+	leafAt(kind: number, at: number, holder: number, word: number, item: number, words: ChunkWords): object {
 		const maker = this.#views.leaves[kind];
 		if (maker === undefined) throw new Error(`no builder writes leaves of kind ${kind}, so the arena has no leaf handle for one`);
-		return keepExemplar(this.#exemplars, maker(this.tree, this.entryAt(at).entry, packSite(holder, word, item)));
+		return keepExemplar(this.#exemplars, maker(this.tree, this.entryAt(at).entry, packSite(holder, word, item), words));
 	}
 
 	textNode(entry: { readonly $type: number; readonly $text: string }): object {
@@ -1601,7 +1607,7 @@ export class Arena {
 		return this.spanText(this.sourceText(known ?? this.sourceOf(node), node), this.liveWords(node), node, span);
 	}
 
-	liveWords(node: number): ArrayLike<number> {
+	liveWords(node: number): ChunkWords {
 		const words = this.#parsedWords(chunkOf(node, this.format));
 		if (words === undefined || words.length === 0) throw new Error(releasedRecord(node));
 		return words;
@@ -1651,7 +1657,7 @@ export class Arena {
 
 	/** The node a read left that `name` names past a call: the handle of its record, or, for a node a cell of the record names, its read data. */
 	named(name: { readonly $node: number; readonly $site?: CellSite; readonly $span: { readonly start: number; readonly end: number }; readonly $type: number }): unknown {
-		return name.$site === undefined ? this.node(name.$node) : parsedLeaf(this, name.$node, name.$type, name.$span, name.$site);
+		return name.$site === undefined ? this.node(name.$node) : parsedLeaf(this, name.$node, name.$type, name.$span, name.$site, this.liveWords(name.$node));
 	}
 
 	#readView(at: number, errors: readonly unknown[] | undefined): object {
@@ -1782,7 +1788,7 @@ export class Arena {
 
 	/** The parsed node a linked leaf's cell names, as its tree's own view of it. */
 	linkedLeaf({ kind, holder, site, span }: { readonly kind: number; readonly holder: number; readonly site: CellSite | undefined; readonly span: { readonly start: number; readonly end: number } }): object {
-		const leaf = parsedLeaf(this, holder, kind, span, site);
+		const leaf = parsedLeaf(this, holder, kind, span, site, this.liveWords(holder));
 		return site === undefined ? (this.#wrap(leaf, this.tree) as object) : leaf;
 	}
 }

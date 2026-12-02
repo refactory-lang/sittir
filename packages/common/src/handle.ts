@@ -23,9 +23,10 @@ export interface LeafHandle {
 	readonly $tree: TreeHandle;
 	readonly $entry: BuiltText;
 	readonly $site: LeafSite | undefined;
+	readonly $words: ChunkWords | undefined;
 }
 
-export type LeafMaker = (tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined) => object;
+export type LeafMaker = (tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined) => object;
 
 export const RECEIVER: unique symbol = Symbol('receiver');
 
@@ -52,13 +53,11 @@ export interface Held {
 	readonly [READ_TREE]?: TreeHandle;
 }
 
-export interface WithMembers extends Received<Held> {
-	readonly [WITH]: (node: Held, setter: string, args: readonly unknown[]) => unknown;
-}
+export type WithMembers = Received<Held & { readonly [WITH]: (node: Held, setter: string, args: readonly unknown[]) => unknown }>;
 
 export function callSetter(members: WithMembers, setter: string, args: readonly unknown[]): unknown {
 	const node = receiverOf(members, `$with.${setter}`);
-	return members[WITH](node, setter, args);
+	return node[WITH](node, setter, args);
 }
 
 export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$entry', '$site']);
