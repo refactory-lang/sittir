@@ -53,6 +53,7 @@ import {
 	type ValidatorSkip,
 	loadIrSurface,
 	buildFactoryNodeFromReference,
+	disposeBuilt,
 	seatProjects,
 	tableSides,
 	type ReadNodeLike,
@@ -452,10 +453,6 @@ function buildFactoryUntypedNode(
 	}
 }
 
-function release(node: unknown): void {
-	(node as Partial<Disposable> | null)?.[Symbol.dispose]?.();
-}
-
 export async function validateFactoryStorage(
 	grammar: string,
 	backend: 'native' = 'native',
@@ -614,15 +611,18 @@ export async function validateFactoryStorage(
 					input: inputSource,
 					...(rendered === undefined ? {} : { rendered })
 				});
+				const builtChildren: unknown[] = [];
 				const buildInner = (node: Record<string, unknown>): unknown => {
 					const innerKind = typeof node.$type === 'number' ? kindNameFromId(node.$type) : undefined;
 					if (innerKind === undefined) return null;
-					return buildFactoryNodeFromReference(
+					const child = buildFactoryNodeFromReference(
 						node,
 						innerKind,
 						{ factoryMap, factoryShapes, fieldAliasMap, factoryFields, factorySlots, surface: surfaceOf(innerKind) },
 						{ kindNameFromId, accessorOf, tree: handle, placeText: true }
 					);
+					builtChildren.push(child);
+					return child;
 				};
 				const buildErrors: typeof errors = [];
 				let builtTree: AnyUntypedNode | null = null;
@@ -664,7 +664,8 @@ export async function validateFactoryStorage(
 				} catch (e) {
 					buildErrors.push({ kind, message: `factory threw: ${(e as Error)?.message ?? String(e)}` });
 				}
-				if (builtTree !== null) options.onBuilt?.(builtTree, { kind, entry: entry.name });
+				if (builtTree === null) for (const child of builtChildren) disposeBuilt(child);
+				else options.onBuilt?.(builtTree, { kind, entry: entry.name });
 				const hostless = wrapRendered('', kind, node1?.type ?? kind, renderReparseContext) === null;
 				if (hostless) {
 					render.cases.remove(kind);
@@ -704,7 +705,7 @@ export async function validateFactoryStorage(
 					}
 				}
 
-				release(builtTree);
+				disposeBuilt(builtTree);
 				if (factoryData === null) continue;
 				const diff = compareNodeStorage(
 					referenceData as unknown as Record<string, unknown>,
@@ -712,7 +713,7 @@ export async function validateFactoryStorage(
 					'',
 					{ factoryShapes, kindNameFromId, derivedSlots, factorySlots }
 				);
-				release(factoryData);
+				disposeBuilt(factoryData);
 				if (diff) {
 					astMismatches.push({
 						kind,

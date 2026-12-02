@@ -602,7 +602,7 @@ The node's kind id (`TSKindId`); a reader resolves it to a kind name through the
 
 ### `packages/tools/src/validate/common.ts::resolveChild`
 
-One child of a node as the config takes it. A scalar passes through. Given no tree or no factory map, a child object passes through unchanged: it is the read node itself, which a builder admits. Given both, the child is hydrated (`hydrateForConfig`) and built through its kind's factory (`buildWithFactory`); a kind with no factory of its own is resolved through its single wrapped child. A builder is never handed a node it could not build: an anonymous token object, a kind with no factory and no single wrapped child, and a node nested more than 64 deep each throw, naming the kind and its slot path (`pathOf`).
+One child of a node as the config takes it. A scalar passes through. Given no tree or no factory map, a child object passes through unchanged: it is the read node itself, which a builder admits. Given both, the child is hydrated (`hydrateForConfig`) and built through its kind's factory (`buildWithFactory`), and recorded on the caller's `_built` list, so a refused call can dispose it; a kind with no factory of its own is resolved through its single wrapped child. A builder is never handed a node it could not build: an anonymous token object, a kind with no factory and no single wrapped child, and a node nested more than 64 deep each throw, naming the kind and its slot path (`pathOf`).
 
 #### body
 
@@ -838,13 +838,7 @@ otherwise.
 
 ### `packages/tools/src/validate/common.ts::buildWithFactory`
 
-```text
-/**
- * Build `referenceData` through `factory` by the calling convention its
- * declared shape implies; on the `ir` surface the same convention is applied
- * to the kind's `ir` binding (or its mount route) instead.
- */
-```
+Builds `referenceData` through `factory` by the calling convention its declared shape implies; on the `ir` surface the same convention is applied to the kind's `ir` binding (or its mount route) instead. A text-shaped kind takes the source span, since external-scanner delimiters can't be rebuilt from children. Otherwise its config is read with `nodeToConfig`, which builds each child through `resolveChild`. When the config, the factory or the side writes refuse, the children built for this call and the node, if it was built, are disposed (`disposeBuilt`) before the refusal is rethrown, so a refused build leaves no record in an arena. A child handed in already built is not this call's to dispose.
 
 #### body
 
@@ -1095,7 +1089,7 @@ The shared primary render, reparse and AST verification for read, factory and IR
 
 ### `packages/tools/src/validate/factory-storage.ts::validateFactoryStorage`
 
-An optional profile records read-reference materialization, recursive round-trip construction, primary rendering and reparsing. The separate storage-check construction, candidate enumeration and AST/storage comparisons remain in total validator time. Raw and IR constructors currently produce object-backed built nodes for either parsed storage setting.
+An optional profile records read-reference materialization, recursive round-trip construction, primary rendering and reparsing. The separate storage-check construction, candidate enumeration and AST/storage comparisons remain in total validator time. Raw and IR constructors currently produce object-backed built nodes for either parsed storage setting. A case builds its children bottom-up before its root; when the root's build refuses, the children built for the case are disposed (`disposeBuilt`), since no root holds them.
 
 Builds a node through the factory surface (raw builders, or the `ir` binding) from each corpus candidate's read, then checks two things apart. Its storage is compared with the read's (`compareNodeStorage`): the `factory-storage` and `ir-storage` rows. The built node is rendered and reparsed through `renderReparse`, its AST compared with the source's: the `render` result, the `built-render-parse` row. The render runs whether or not storage matched, so a storage defect and a render defect never hide each other. Both builds are given the read tree, so every child is built through its own factory: the storage comparison reads nested content the factory built, never the read's own children, and a builder is never handed a `materialize` copy. Only a candidate whose kind has no factory is skipped. A factory that throws, the kind's own or a child's, fails the candidate: the error is recorded, the storage comparison has nothing to compare, and the render still runs.
 
@@ -1835,6 +1829,10 @@ The cached native engine the read-render-parse check uses. Its parses adopt each
 ### `packages/tools/src/validate/common.ts::LoadedNodeModel::admitsOnlyWhitespace`
 
 The kinds whose pattern leaf the node model stamps `admitsOnlyWhitespace` (`compiler/model/line-endings.ts::admitsOnlyWhitespace`, from the rule tree-sitter sees). Empty when the grammar has no node model.
+
+### `packages/tools/src/validate/common.ts::disposeBuilt`
+
+Disposes a node the validator built, or does nothing for `null`, `undefined` or a value with no dispose. Disposing a child its built parent already holds does nothing more: the parent's own dispose released it. `buildWithFactory` disposes what it built for a refused call with it, and `validateFactoryStorage` disposes each case's roots and, when a case's build refuses, the children it built for that case.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripStage`
 

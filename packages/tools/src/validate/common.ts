@@ -1173,6 +1173,7 @@ export interface NodeToConfigOpts {
 	readonly _fieldName?: string;
 	readonly _depth?: number;
 	readonly _path?: string;
+	readonly _built?: unknown[];
 	readonly kindNameFromId?: (id: number) => string | undefined;
 	readonly surface?: IrSurface;
 }
@@ -1233,7 +1234,9 @@ function resolveChild(child: unknown, opts: NodeToConfigOpts): unknown {
 		if (inner === undefined) throw new Error(`nodeToConfig: ${kind} has no factory and no single wrapped child, at ${pathOf(opts)}`);
 		return resolveChild(inner, { ...opts, _depth: _depth + 1 });
 	}
-	return buildWithFactory(hydrated, kind, factory, { ...opts, _depth: _depth + 1 });
+	const built = buildWithFactory(hydrated, kind, factory, { ...opts, _depth: _depth + 1 });
+	opts._built?.push(built);
+	return built;
 }
 
 function wrappedValues(node: ReadNodeLike, opts: NodeToConfigOpts): unknown[] {
@@ -1589,9 +1592,20 @@ function buildWithFactory(
 	if (shape === 'text') {
 		return writeSides(referenceData, (irStrictFor(kind, undefined, opts) ?? factory)(readNodeText(referenceData, opts)), opts);
 	}
-	const config = nodeToConfig(referenceData, opts);
-	const built = (irStrictFor(kind, config, opts) ?? factory)(...factoryArgs(kind, shape, config, referenceData, opts));
-	return writeSides(referenceData, built, opts);
+	const children: unknown[] = [];
+	let built: unknown;
+	try {
+		const config = nodeToConfig(referenceData, { ...opts, _built: children });
+		built = (irStrictFor(kind, config, opts) ?? factory)(...factoryArgs(kind, shape, config, referenceData, opts));
+		return writeSides(referenceData, built, opts);
+	} catch (error) {
+		for (const node of [built, ...children]) disposeBuilt(node);
+		throw error;
+	}
+}
+
+export function disposeBuilt(node: unknown): void {
+	(node as Partial<Disposable> | null | undefined)?.[Symbol.dispose]?.();
 }
 
 export function tableSides(source: ReadNodeLike, accessorOf: SlotAccessorOf, build: (read: unknown) => unknown): NodeTrivia | undefined {
