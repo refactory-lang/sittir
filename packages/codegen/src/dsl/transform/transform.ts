@@ -36,7 +36,7 @@ import { isNarrowPlaceholder, type NarrowPlaceholder } from '../primitives/narro
 import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/rename.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
-import { clearedEmptyChoices, emptyChoicesAt, withAnnotations, withEmptyChoices, withEmptyChoicesAnchored, withHoistedAnnotation, withoutEmptyChoices } from '../annotations.ts';
+import { clearedEmptyChoices, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withoutEmptyChoices } from '../annotations.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
 import {
 	wireRenameLift,
@@ -98,7 +98,6 @@ import {
 } from '../../types/runtime-shapes.ts';
 import type { RuntimeRule, FieldLike } from '../../types/runtime-shapes.ts';
 import { makeRuleMetadata } from '../rule-metadata.ts';
-import { emptyChoicesOf } from '../../compiler/diagnostics/empty-choice.ts';
 import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, lexesAsOneToken, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
@@ -544,30 +543,21 @@ function hoistWithinArms(
 	}
 	const consumed = new Set<string>();
 	const hoistedArms = new Map<number, readonly RuntimeRule[]>();
-	const erasedOf = new Map<number, readonly string[]>();
+	const erased: string[] = [];
 	for (const [arm, armEntries] of byArm) {
 		const lift = enrichLiftArmOf(arms[arm]!);
 		const within = armEntries.map(([key, value]): [string, VariantPlaceholder] => [key.slice(key.indexOf('/') + 1), value]);
 		const body = lift === null ? arms[arm]! : withoutVariantOf(lift.body, lift.liftName);
-		const inherited = lift === null ? 0 : Math.min(precStack.length, peelPrecs(body).precs.length);
 		const hoisted = tryHoistSiblingVariants(wrapInPrec(body, precStack), within, true);
 		if (hoisted === null) continue;
 		if (lift !== null) wireSetLiftBody(lift.liftName, { type: 'BLANK' } as unknown as RuntimeRule);
 		hoistedArms.set(arm, membersOf(hoisted.rule));
-		erasedOf.set(arm, emptyChoicesAt(hoisted.rule, '').map((path) => path.split('/').slice(precStack.length + inherited).join('/')));
+		erased.push(...emptyChoicesAt(hoisted.rule, '').map((path) => joinedPath(`members.${arm}`, path)));
 		for (const [key] of armEntries) consumed.add(key);
 	}
 	if (hoistedArms.size === 0) return null;
-	const placedAt: number[] = [];
-	arms.forEach((_, i) => placedAt.push(i === 0 ? 0 : placedAt[i - 1]! + (hoistedArms.get(i - 1)?.length ?? 1)));
-	const placed = (path: string): string => {
-		const [head, ...rest] = path.split('/');
-		const arm = /^members\.(\d+)$/.exec(head ?? '');
-		return arm === null ? path : [`members.${placedAt[Number(arm[1])]}`, ...rest].join('/');
-	};
-	const erased = [...emptyChoicesAt(core, '').map(placed), ...arms.flatMap((_, i) => (erasedOf.get(i) ?? []).map((path) => joinedPath(`members.${placedAt[i]}`, path)))];
 	const flat = reconstructContainer(core, arms.flatMap((member, i) => hoistedArms.get(i) ?? [member]));
-	return { rule: wrapInPrec(withEmptyChoices(clearedEmptyChoices(flat), erased), precStack), consumed };
+	return { rule: wrapInPrec(withEmptyChoices(flat, erased), precStack), consumed };
 }
 
 function withoutVariantOf(rule: RuntimeRule, owner: string): RuntimeRule {
@@ -606,6 +596,7 @@ interface SiblingVariantHoistPlan {
 	readonly parsed: HoistVariantPath[];
 	readonly lifted: ReadonlyArray<{ altIdx: number; lift: NonNullable<ReturnType<typeof enrichLiftArmOf>> }>;
 	readonly erased: readonly string[];
+	readonly armErased: ReadonlyMap<number, readonly string[]>;
 }
 
 function planSiblingVariantHoist(
@@ -684,15 +675,19 @@ function planSiblingVariantHoist(
 	const memberPath = memberPathOf(rule, at);
 	const held = through === 'optional' ? optionalContentOf(member!)! : choice;
 	const heldStep = through === 'optional' ? optionalContentStepOf(member!) : held === member ? '' : childStepOf(member!, held);
+	const armErased = new Map<number, string[]>();
+	const carry = (arm: number, step: string): void => void armErased.set(arm, [...(armErased.get(arm) ?? []), joinedPath(memberPath, step)]);
+	choiceMembers.forEach((arm, i) => {
+		if (isEmptyChoice(arm) && steps[i] !== undefined) carry(i, steps[i]!);
+	});
+	const dropped = through === 'optional' ? droppedEmptyChoices(member!).map((i) => `members.${i}`) : [];
+	if (absent !== undefined) for (const step of dropped) carry(absent.idx, step);
 	const erased = [
 		...emptyChoicesAt(member, memberPath),
 		...(heldStep === undefined || heldStep === '' ? [] : emptyChoicesAt(held, joinedPath(memberPath, heldStep))),
-		...[
-			...(through === 'optional' ? droppedEmptyChoices(member!).map((i) => `members.${i}`) : []),
-			...choiceMembers.flatMap((arm, i) => (isEmptyChoice(arm) && steps[i] !== undefined ? [steps[i]!] : []))
-		].map((step) => joinedPath(memberPath, step))
+		...(absent === undefined ? dropped.map((step) => joinedPath(memberPath, step)) : [])
 	];
-	return { precStack, body, choice, choiceMembers, parsed, lifted, erased };
+	return { precStack, body, choice, choiceMembers, parsed, lifted, erased, armErased };
 }
 
 function childStepOf(holder: RuntimeRule, child: RuntimeRule): string | undefined {
@@ -907,7 +902,7 @@ function buildHoistedVariants(plan: SiblingVariantHoistPlan, parentKind: string)
 		}
 		refs.push({
 			altIdx: resolvedAlt,
-			ref: withVariantAnnotation(symbolRef(name), p.v.name, variantOwnerKind(parentKind, p.v), p.v.default === true || isDefaultArm(altMember)),
+			ref: withEmptyChoices(withVariantAnnotation(symbolRef(name), p.v.name, variantOwnerKind(parentKind, p.v), p.v.default === true || isDefaultArm(altMember)), plan.armErased.get(resolvedAlt) ?? []),
 			name,
 			declaredDefault: p.v.default === true
 		});
@@ -1227,8 +1222,7 @@ function refuseSameSite(member: RuntimeRule, key: string): void {
 function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: string, enclosing?: readonly RuntimeRule[]): RuntimeRule {
 	const textToken = wireTextTokenOf(originalMember);
 	if (textToken !== undefined && rewritesText(patch)) {
-		const held = emptyChoicesAt(originalMember, '');
-		wireDepositTextToken(textToken, (body) => resolvePatch(patch, withEmptyChoicesAnchored(body, held), key));
+		wireDepositTextToken(textToken, (body) => resolvePatch(patch, body, key));
 		return clearedEmptyChoices(originalMember);
 	}
 	if (typeof patch === 'function') return resolvePatch(patch(replacingDollar(key), originalMember), originalMember, key, enclosing);
@@ -1267,7 +1261,7 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 			const own = withoutEmptyChoices(annotations);
 			const { annotations: _annotations, ...bare } = body as RuntimeRule & { annotations?: RuleAnnotations };
 			const faced = annotations === undefined ? body : withEmptyChoices((own === undefined ? bare : { ...bare, annotations: own }) as RuntimeRule, emptyChoicesAt(body, ''));
-			return resolvePatch(patch, withEmptyChoicesAnchored(faced, emptyChoicesAt(originalMember, '')), key, enclosing);
+			return resolvePatch(patch, withEmptyChoices(faced, emptyChoicesAt(originalMember, '')), key, enclosing);
 		}
 		const parentKind = wireGetCurrentRuleKind();
 		if (!parentKind) {
@@ -1578,7 +1572,7 @@ function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown; erased: readon
 		const members = membersOf(rule);
 		const nonEmpty = members.filter((m) => !matchesEmpty(m));
 		if (nonEmpty.length === 0) return null;
-		const erased = [...own, ...members.flatMap((m, i) => (matchesEmpty(m) ? emptyChoicesOf({ m }).map(({ path }) => joinedPath(`members.${i}`, path)) : []))];
+		const erased = [...own, ...members.flatMap((m, i) => (matchesEmpty(m) ? emptyChoicesWithin(m).map((path) => joinedPath(`members.${i}`, path)) : []))];
 		if (nonEmpty.length === 1) return { nonEmpty: nonEmpty[0], erased };
 		return { nonEmpty: { type: t, members: nonEmpty }, erased };
 	}

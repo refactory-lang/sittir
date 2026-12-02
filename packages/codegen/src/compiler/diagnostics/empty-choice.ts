@@ -5,10 +5,13 @@ import type { EmptyChoice, RawGrammar } from '../types.ts';
 import { rulePositionsOf } from './rule-positions.ts';
 
 export function emptyChoicesOf(rules: Readonly<Record<string, unknown>>): EmptyChoice[] {
-	const sites = rulePositionsOf(rules, (node) => (isEmptyChoice(node) || emptyChoicesAt(node, '').length > 0 ? node : undefined)).flatMap(({ ownerKind, path, found }) =>
-		(isEmptyChoice(found) ? [path] : emptyChoicesAt(found, path)).map((at) => ({ ownerKind, path: at }))
+	const recordsOf = (node: unknown): readonly string[] => (isEmptyChoice(node) ? [''] : emptyChoicesAt(node, ''));
+	const sites = rulePositionsOf(rules, (node) => (recordsOf(node).length > 0 ? node : undefined)).flatMap(({ ownerKind, path, found }) =>
+		recordsOf(found).map((record) => ({ ownerKind, path, record }))
 	);
-	return sites.filter(({ ownerKind, path }, i) => sites.findIndex((site) => site.ownerKind === ownerKind && site.path === path) === i);
+	return sites
+		.filter(({ ownerKind, path, record }, i) => sites.findIndex((site) => site.ownerKind === ownerKind && site.path === path && site.record === record) === i)
+		.map(({ ownerKind, path }) => ({ ownerKind, path }));
 }
 
 export function emptyChoiceRecords(raw: Pick<RawGrammar, 'name' | 'emptyChoices'>): GrammarDiagnostic[] {

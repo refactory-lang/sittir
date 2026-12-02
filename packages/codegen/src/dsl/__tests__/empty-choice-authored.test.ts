@@ -52,70 +52,61 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			'inside a choice arm the shared-optional factoring reads as an optional',
 			"source: ($) => seq('(', choice(choice($.a, choice()), optional($.b)), ')'), a: () => /[a-z]+/, b: () => /[0-9]+/",
 			{},
-			[['source', 'members.1/members.0/members.1']]
+			[['source', 'members.1']]
 		],
 		[
 			'as the sibling of arms an edit names as variants',
 			"source: ($) => seq('(', choice($.a, $.b, choice()), ')'), a: () => 'a', b: () => 'b'",
 			{ bindings: "edits: { source: { '1/0': variant('a'), '1/1': variant('b'), '1/2': variant('none') } }" },
-			[['source', 'members.1/members.2']]
+			[['source', 'members.2']]
 		],
 		[
 			'inside a choice arm the shared-optional factoring reads as an optional, under arms an edit names as variants',
 			FACTORED_IN_SEQ,
 			{ bindings: "edits: { source: { '1/0/0': variant('a'), '1/0/1': variant('b') } }" },
-			[['source', 'members.1/members.0/members.1']]
+			[['source', '']]
 		],
 		[
 			'inside a choice arm the shared-optional factoring reads as an optional, under the factored arms an edit names as variants',
 			FACTORED_IN_SEQ,
 			{ bindings: "edits: { source: { '1/0': variant('with'), '1/1': variant('none') } }" },
-			[['source', 'members.1/members.0/members.1']]
+			[['source', '']]
 		],
 		[
 			'inside a choice arm the shared-optional factoring reads as an optional, under a field whose arms an edit names as variants',
 			"source: ($) => seq('(', field('v', choice(choice($.a, choice()), optional($.b))), ')'), a: () => 'a', b: () => 'b'",
 			{ bindings: "edits: { source: { 'v:/0': variant('with'), 'v:/1': variant('none') } }" },
-			[['source', 'members.1/content/members.0/members.1']]
+			[['source', '']]
 		],
 		[
 			'as an arm of a token choice the token-form hoist splits',
 			"source: ($) => repeat($.text), text: () => token(seq('[', choice('x', seq('y', 'z'), choice()), ']'))",
 			{},
-			[['text', 'content/members.1/members.2']]
+			[['text', '']]
 		],
 		[
 			'inside the arms of a token choice that factoring reads as optionals',
 			"source: ($) => repeat($.text), text: () => token(seq('[', choice(choice('x', choice()), choice(seq('y', 'z'), choice())), ']'))",
 			{},
-			[
-				['text', 'content/members.1/members.0/members.1'],
-				['text', 'content/members.1/members.1/members.1']
-			]
+			[['text', ''], ['text', '']]
 		],
 		[
 			'inside an inline token whose owner shares its name with a rule spelling the same token another way',
 			SHARED_TOKEN,
 			{},
-			[
-				['a', 'members.1/content/content/members.1/members.0/members.1'],
-				['a', 'members.1/content/content/members.1/members.1/members.1']
-			]
+			[['a', 'members.1/content'], ['a', 'members.1/content']]
 		],
 		[
 			'inside an inline token whose owner shares its name with a rule spelling the same token another way, minted second',
 			SHARED_TOKEN_SECOND,
 			{},
-			[
-				['a', 'members.1/content/content/members.1/members.0/members.1'],
-				['a', 'members.1/content/content/members.1/members.1/members.1']
-			]
+			[['a', 'members.1/content'], ['a', 'members.1/content']]
 		],
 		[
 			'in a rule the start rule does not reach',
 			UNREACHED_LIFT,
 			{},
-			[['root_arm', 'members.1/members.1']]
+			[['root_arm', '']]
 		],
 		[
 			'in a hidden rule the start rule does not reach, as written',
@@ -127,35 +118,31 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			'in a hidden rule the start rule does not reach, inside a choice arm the shared-optional factoring reads as an optional',
 			"source: () => /x/, _unused: () => choice(choice('a', choice()), optional('b'))",
 			{},
-			[['_unused', 'members.0/members.1']]
+			[['_unused', '']]
 		],
 		[
 			'inside the optional whose content arms an edit names as variants, where the shared-optional factoring reads a choice arm as an optional',
 			"source: ($) => seq('(', optional(choice(choice($.a, choice()), optional($.b))), ')'), a: () => /[a-z]+/, b: () => /[0-9]+/",
 			{ bindings: "edits: { source: { '1/0/0': variant('a'), '1/0/1': variant('b') } }" },
-			[['source', 'members.1/members.0/members.0/members.1']]
+			[['source', '']]
 		],
 		[
 			'as an arm an edit names as a variant inside an arm enrich lifts',
 			"source: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/",
 			{ bindings: "edits: { source: { '0/1/0': variant('id'), '0/1/1': variant('none') } }" },
-			[['source', 'members.0/members.1/members.1']]
+			[['source', 'members.1']]
 		],
 		[
 			'as an arm an edit names as a variant inside an arm enrich lifts from a rule under a precedence',
 			"source: ($) => prec(1, choice(seq('a', choice($.id, choice())), seq('b', $.id))), id: () => /[a-z]+/",
 			{ bindings: "edits: { source: { '0/1/0': variant('id'), '0/1/1': variant('none') } }" },
-			[['source', 'content/members.0/members.1/members.1']]
+			[['source', 'content/members.1']]
 		],
 		[
 			'in each of three arms enrich lifts, two of which an edit names variants inside',
 			"source: ($) => prec(1, choice(seq('a', choice($.id, choice())), seq('b', choice($.id, choice())), seq('c', choice($.id, choice())))), id: () => /[a-z]+/",
 			{ bindings: "edits: { source: { '0/1/0': variant('a_id'), '0/1/1': variant('a_none'), '2/1/0': variant('c_id'), '2/1/1': variant('c_none') } }" },
-			[
-				['source', 'content/members.0/members.1/members.1'],
-				['source', 'content/members.3/members.1/members.1'],
-				['source', 'content/members.2/members.1/members.1']
-			]
+			[['source', 'content/members.1'], ['source', 'content/members.2/members.1/members.1'], ['source', 'content/members.4']]
 		]
 	])('%s', async (_label, rules, layers, expected) => {
 		expect(await emptyChoices(rules, layers)).toEqual(expected);
@@ -194,7 +181,7 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			'as one choice written twice, once where factoring drops it and once where it survives, beside a token enrich rebuilds',
 			"source: ($) => { const e = choice(); return seq('(', choice(choice($.a, e), optional($.b)), ')', e, $.t); }, a: () => /[a-z]+/, b: () => /[0-9]+/, t: () => token(choice())",
 			{},
-			[['source', 'members.1/members.0/members.1'], ['source', 'members.3'], ['t', '']]
+			[['source', 'members.1'], ['source', 'members.3'], ['t', '']]
 		],
 		['as the same choice written twice', "source: ($) => { const none = choice(); return seq('(', none, ')', none); }", {}, [['source', 'members.1'], ['source', 'members.3']]]
 	])('is refused once where the final rules hold it when a pass moves it, %s', async (_label, rules, layers, expected) => {
@@ -212,18 +199,36 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		['the whole rule whose factoring erased it', FACTORED, "edits: { source: { '.': () => /x/ } }", []],
 		['by redefinition the rule whose factoring erased it', FACTORED, "rules: { source: reauthored('alias-shape', () => /x/) }", []],
 		['the factored choice that held it', FACTORED_IN_SEQ, "edits: { source: { 1: () => 'z' } }", []],
-		['the content of the optional the factoring made, which keeps the optional', FACTORED_IN_SEQ, "edits: { source: { '1/0': () => 'z' } }", [['source', 'members.1/members.0/members.1']]],
-		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '', [['source', 'members.1/members.0/members.1']]],
-		['nothing, and the clause hoist moves the optional sequence that holds the choice the factoring rewrote into a rule of its own', "source: ($) => seq('(', optional(seq(',', choice(choice($.a, choice()), optional($.b)), $.a)), ')'), a: () => 'a', b: () => 'b'", '', [['source_group', 'members.1/members.0/members.1']]],
+		['the content of the optional the factoring made, which keeps the optional', FACTORED_IN_SEQ, "edits: { source: { '1/0': () => 'z' } }", [['source', 'members.1']]],
+		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '', [['source', 'members.1']]],
+		['nothing, and the clause hoist moves the optional sequence that holds the choice the factoring rewrote into a rule of its own', "source: ($) => seq('(', optional(seq(',', choice(choice($.a, choice()), optional($.b)), $.a)), ')'), a: () => 'a', b: () => 'b'", '', [['source_group', 'members.1']]],
 		['the whole rule whose arm enrich lifted', LIFTED, "edits: { source: { '.': () => /x/ } }", []],
 		['the arm enrich lifted', LIFTED, "edits: { source: { 0: () => 'z' } }", []],
 		['the inline token that held it', INLINE_TOKEN, "edits: { source: { 1: () => /fixed/ } }", []],
+		[
+			'a sibling of the empty choice inside the inline token that held it, after the shared-optional factoring rewrote that choice',
+			"source: () => seq('(', token(seq('[', choice(choice('x', choice()), optional('y')), ']')), ')')",
+			"edits: { source: { 1: (_, old) => edit(old, { '0/1/0/1': () => 'fixed' }) } }",
+			[['source_text', 'content/members.1']]
+		],
+		[
+			'every variant an edit named, the empty arm among them',
+			"source: ($) => seq('(', choice($.a, $.b, choice()), ')'), a: () => 'a', b: () => 'b'",
+			"edits: { source: [{ '1/0': variant('a'), '1/1': variant('b'), '1/2': variant('none') }, { 0: () => 'p', 1: () => 'q', 2: () => 'r' }] }",
+			[]
+		],
+		[
+			'every variant an edit named inside an arm enrich lifted, the empty arm among them',
+			"source: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/",
+			"edits: { source: [{ '0/1/0': variant('id'), '0/1/1': variant('none') }, { 0: () => 'fixed-a', 1: () => 'fixed-b' }] }",
+			[]
+		],
 		['the empty choice inside the inline token that held it', INLINE_TOKEN, "edits: { source: { 1: (_, old) => edit(old, { '0/1': () => 'fixed' }) } }", []],
 		[
 			'the rule with one whose optional choice holds the choice inside a repeat, and carves that choice into a variant',
 			"source: ($) => seq('(', 'b', ')')",
 			"rules: { source: reauthored('alias-shape', ($) => seq('(', choice(blank(), repeat(choice('a', choice())), 'b'), ')')) }, edits: { source: { 1: variant('x') } }",
-			[['source_x', 'members.1/content/members.1']]
+			[['source_x', '']]
 		],
 		['the rule whose inline token shares its mint with a rule spelling the same token another way', SHARED_TOKEN, "edits: { a: { '.': () => /x/ } }", []],
 		['the rule whose inline token shares its mint with a rule spelling the same token another way, minted second', SHARED_TOKEN_SECOND, "edits: { a: { '.': () => /x/ } }", []],
@@ -231,25 +236,19 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			'the rule spelling the same token another way as the rule whose inline token shares its mint',
 			SHARED_TOKEN,
 			"edits: { _a: { '.': () => /x/ } }",
-			[
-				['a', 'members.1/content/content/members.1/members.0/members.1'],
-				['a', 'members.1/content/content/members.1/members.1/members.1']
-			]
+			[['a', 'members.1/content'], ['a', 'members.1/content']]
 		],
 		[
 			'the start rule with one copying part of an arm enrich lifted from a rule it does not reach',
 			UNREACHED_LIFT,
 			"rules: { source: reauthored('alias-shape', ($) => seq(repeat($.id), copy.base('root_arm', '0'))) }",
-			[['root_arm', 'members.1/members.1']]
+			[['root_arm', '']]
 		],
 		[
 			'the start rule with one copying the whole arm enrich lifted from a rule it does not reach',
 			UNREACHED_LIFT,
 			"rules: { source: reauthored('alias-shape', ($) => seq(repeat($.id), copy.base('root_arm'))) }",
-			[
-				['root_arm', 'members.1/members.1'],
-				['_root_arm_source', 'members.1/members.1']
-			]
+			[['root_arm', ''], ['_root_arm_source', 'members.1/members.1']]
 		]
 	])('is refused only where the final rules hold it when an edit replaces %s', async (_label, rules, config, expected) => {
 		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
@@ -284,9 +283,9 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 				bindings: "edits: { source: { '0/1/0': variant('a_id'), '0/1/1': variant('a_none') } }"
 			});
 			expect((raw.emptyChoices ?? []).map(({ ownerKind, path }) => [ownerKind, path])).toEqual([
-				['source', 'members.3/members.1/members.1'],
-				['source', 'members.0/members.1/members.1'],
-				['source', 'members.2/members.1/members.1']
+				['source', 'members.1'],
+				['source', 'members.2/members.1/members.1'],
+				['source', 'members.4']
 			]);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
@@ -309,9 +308,9 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		['the whole rule whose factoring erased it', FACTORED, "{ source: { '.': () => /x/ } }", []],
 		['the factored choice that held it', FACTORED_IN_SEQ, "{ source: { 1: () => 'z' } }", []],
 		['the inline token that held it', INLINE_TOKEN, "{ source: { 1: () => /fixed/ } }", []],
-		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '{}', [['source', 'members.1/members.0/members.1']]],
-		['nothing, and carves the optional the factoring made into a variant', FACTORED_IN_SEQ, "{ source: { 1: variant('x') } }", [['source_x', 'members.0/members.1']]],
-		['nothing, and names the arms of the optional the factoring made as variants', FACTORED_IN_SEQ, "{ source: { '1/0/0': variant('a'), '1/0/1': variant('b') } }", [['source', 'members.1/members.0/members.1']]]
+		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '{}', [['source', 'members.1']]],
+		['nothing, and carves the optional the factoring made into a variant', FACTORED_IN_SEQ, "{ source: { 1: variant('x') } }", [['source_x', '']]],
+		['nothing, and names the arms of the optional the factoring made as variants', FACTORED_IN_SEQ, "{ source: { '1/0/0': variant('a'), '1/0/1': variant('b') } }", [['source', '']]]
 	])('is refused only where the final rules hold it when a later layer replaces %s', async (_label, rules, edits, expected) => {
 		expect(await emptyChoicesUnder(rules, `edits: ${edits}`)).toEqual(expected);
 	});
@@ -321,19 +320,19 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			'narrows through a supertype whose body the factoring rewrote, which keeps the choice the supertype holds',
 			"source: ($) => field('x', $._super), _super: ($) => choice($.c, choice(choice($.a, choice()), optional($.b))), a: () => 'a', b: () => 'b', c: () => 'c'",
 			"supertypes: ($) => [$._super], edits: { source: { 'x:': narrow(match('a'), match('b')) } }",
-			[['_super', 'members.1/members.0/members.1']]
+			[['_super', 'members.1']]
 		],
 		[
 			'narrows in place a hidden rule the factoring rewrote',
 			"source: ($) => field('x', $._inner), _inner: ($) => choice(choice($.a, choice()), optional($.b)), a: () => 'a', b: () => 'b'",
 			"edits: { source: { 'x:': narrow(match('a')) } }",
-			[['_inner', 'members.0/members.1']]
+			[['_inner', '']]
 		],
 		[
 			'carves a choice of fields into a variant, which the exclusive-field distribution does not split',
 			"source: ($) => seq('(', choice(field('p', $.a), field('q', $.b), choice()), ')'), a: () => 'a', b: () => 'b'",
 			"edits: { source: { 1: variant('pq') } }",
-			[['source_pq', 'members.2']]
+			[['source_pq', '']]
 		]
 	])('is refused where the final rules hold it when a later layer %s', async (_label, rules, config, expected) => {
 		expect(await emptyChoicesUnder(rules, config)).toEqual(expected);

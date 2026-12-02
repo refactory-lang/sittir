@@ -1,5 +1,4 @@
-import { emptyChoicesOf } from '../compiler/diagnostics/empty-choice.ts';
-import { withEmptyChoices } from './annotations.ts';
+import { emptyChoicesWithin, withEmptyChoices } from './annotations.ts';
 import { enrichShapeDiagnostics, enrichShapesOf } from './enrich-shapes.ts';
 import type { GrammarJson, SymbolRule } from '../grammar-shapes/grammar-json.ts';
 import type { GrammarDiagnostic } from '../types/diagnostics.ts';
@@ -645,7 +644,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 function blankedEmptyChoices(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>): ReadonlyMap<string, readonly string[]> {
 	const erased = new Map(
 		[...dead].flatMap((name) => {
-			const paths = emptyChoicesOf({ [name]: rules[name] }).map(({ path }) => path);
+			const paths = emptyChoicesWithin(rules[name]);
 			return paths.length === 0 ? [] : [[name, paths] as const];
 		})
 	);

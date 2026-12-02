@@ -922,7 +922,7 @@ What `tokenTies` found: whether any pattern token sits under two or more `token.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoicesOf`
 
-Every empty choice in a set of rules, as `EmptyChoice`s in rule order and walk order (`rule-positions.ts::rulePositionsOf`), with each owner and path listed once: each empty `CHOICE` (`dsl/rule-patterns.ts::isEmptyChoice`) at its own path, and each path a node's own `emptyChoices` annotation records (`types/rule.ts::RuleAnnotations`), joined to the node's path. `canonicalGrammar` runs it on the rules it is handed, before its fold. There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
+Every empty choice in a set of rules, as `EmptyChoice`s in rule order and walk order (`rule-positions.ts::rulePositionsOf`): each empty `CHOICE` (`dsl/rule-patterns.ts::isEmptyChoice`) at its own path, and each record of a node's own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`) at that node's path, the node being the record's carrier. A record's entry tells the records on one carrier apart, so two records there are listed twice, and one record reached twice at one position is listed once. `canonicalGrammar` runs it on the rules it is handed, before its fold. There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoiceRecords`
 

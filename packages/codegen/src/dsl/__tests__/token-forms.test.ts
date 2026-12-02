@@ -45,12 +45,12 @@ describe('classifyTokenChoice', () => {
 
 describe('distributeTokenForms', () => {
 	it.each([
-		['as the content of the token', (forms: RuntimeRule) => forms, 'content/members.1/members.2'],
-		['as the content of an optional in the token', (forms: RuntimeRule) => optionalRule(forms), 'content/members.1/content/members.2']
-	])('carries the record of a forms choice it splits %s', (_label, around, path) => {
+		['as the content of the token', (forms: RuntimeRule) => forms],
+		['as the content of an optional in the token', (forms: RuntimeRule) => optionalRule(forms)]
+	])('carries the record of a forms choice it splits %s on the choice of forms it builds', (_label, around) => {
 		const forms = { ...choice(S('x'), seq(S('y'), S('z'))), annotations: { emptyChoices: ['members.2'] } } as unknown as RuntimeRule;
 		const split = distributeTokenForms(token(seq(S('['), around(forms), S(']'))), 'text');
-		expect(emptyChoicesOf({ text: split }).map(({ path: at }) => at)).toEqual([path]);
+		expect(emptyChoicesOf({ text: split }).map(({ path }) => path)).toEqual(['']);
 	});
 	it('leaves a rule alone when its body is not a token', () => {
 		const rule = seq(S('a'), choice(P('x'), P('y')));
