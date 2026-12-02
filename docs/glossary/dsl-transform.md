@@ -571,7 +571,7 @@ applies.
  */
 ```
 
-The hoisted rule carries the plan's `erased` paths as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`): it replaces the rule it was given, and the paths are relative to that rule, so the empty-choice diagnostic names them where the grammar wrote them.
+The hoisted rule carries the plan's `erased` paths as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`): it replaces the rule it was given, and the paths are relative to that rule, so the empty-choice diagnostic names them where the grammar wrote them. The rule is rebuilt from the hoisted choice, whose own record the plan already holds re-anchored, so the copy the rebuild spread is cleared first (`annotations.ts::clearedEmptyChoices`).
 
 ```text
 // variants at mixed or nested choice positions fall through to per-patch extraction — not an error, just not a hoist candidate
@@ -1694,7 +1694,7 @@ Every reference to the segment's kind in a subtree (`walkMatches`). A symbol is 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::canonicalRuleText`
 
 A runtime rule's identity as text, with the per-evaluation `id` and
-`metadata` dropped, and the `emptyChoices` annotation (`withoutEmptyChoices`), which records what a rewrite erased rather than what the rule matches: two rules built by the same authoring are equal under
+`metadata` dropped, and the `emptyChoices` annotation (`annotations.ts::withoutEmptyChoices`), which records what a rewrite erased rather than what the rule matches: two rules built by the same authoring are equal under
 it. Used to dedupe token-form arms and to check that `rule()` bodies of one
 name agree, and by enrich's `sameForms` to compare the forms two minted text tokens split into.
 
@@ -1767,10 +1767,6 @@ The step from an optional to the content `rule-patterns.ts::optionalContentOf` r
 ### `packages/codegen/src/dsl/transform/token-forms.ts::outermostChoices`
 
 The outermost choices of a token body on every path from its root, each as a site: its index path, its class (`classifyTokenChoice`), the arms a split gives it and the empty choices the split erases. A field or a repeat ends a path. An optional, read through the optionals directly inside it (`innerOptionalContentOf`), is a site whose arms are its content's form arms (or the content) plus a blank arm; the empty choices those optionals drop are its erased paths. A choice with no blank arm is a site of its own class; a presence choice erases the empty choices its blank arms drop. Every node a site consumes also passes on its own `emptyChoices` annotation (`annotations.ts::emptyChoicesAt`). The walk carries three paths: the index path, where a split replaces or drops the site; the edit path, which skips each prec wrapper, where it compares against the authored field sites; and the rule-position steps from the rule root (`pathOf`), where an erased empty choice is reported.
-
-### `packages/codegen/src/dsl/transform/token-forms.ts::withoutEmptyChoices`
-
-A rule's annotations without `emptyChoices`, or `undefined` when nothing else is left or the rule has none (an `annotations` key a spread left `undefined` included), so `canonicalRuleText` reads a rule that carries only that record the same as one that carries no annotations.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`

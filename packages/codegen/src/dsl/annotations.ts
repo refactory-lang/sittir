@@ -23,6 +23,19 @@ export function emptyChoicesAt(rule: unknown, at: string): string[] {
 	return paths.map((path) => (at === '' ? path : path === '' ? at : `${at}/${path}`));
 }
 
+export function withoutEmptyChoices(annotations: RuleAnnotations | undefined): RuleAnnotations | undefined {
+	if (annotations === undefined) return undefined;
+	const { emptyChoices: _emptyChoices, ...rest } = annotations;
+	return Object.keys(rest).length === 0 ? undefined : rest;
+}
+
+export function clearedEmptyChoices<T>(rule: T): T {
+	const { annotations, ...rest } = rule as { annotations?: RuleAnnotations };
+	if (annotations?.emptyChoices === undefined) return rule;
+	const kept = withoutEmptyChoices(annotations);
+	return (kept === undefined ? rest : { ...rest, annotations: kept }) as T;
+}
+
 export function withEmptyChoices<T>(rule: T, paths: readonly string[]): T {
 	if (paths.length === 0) return rule;
 	const node = rule as { annotations?: RuleAnnotations };

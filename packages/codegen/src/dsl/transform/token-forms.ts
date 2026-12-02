@@ -1,6 +1,6 @@
 import { isChoiceType, isPrecWrapper, isRepeatType, isSeqType, isTokenWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
-import { emptyChoicesAt, withEmptyChoices } from '../annotations.ts';
+import { emptyChoicesAt, withEmptyChoices, withoutEmptyChoices } from '../annotations.ts';
 import { droppedEmptyChoices, isBlank, isBlankArm, isEmptyChoice, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
 
 export type TokenChoiceClass = 'presence' | 'spelling' | 'forms';
@@ -209,12 +209,6 @@ function factorChoiceRoot(rule: RuntimeRule, memberAt: (index: number) => Steps 
 	};
 	return rebuilt(rule, { members: [factorChoiceRoot({ type: 'CHOICE', members: contents } as unknown as RuntimeRule, contentAt, onErase), BLANK] });
 }
-
-const withoutEmptyChoices = (annotations: RuleAnnotations | undefined): RuleAnnotations | undefined => {
-	if (annotations === undefined) return undefined;
-	const { emptyChoices: _emptyChoices, ...rest } = annotations;
-	return Object.keys(rest).length === 0 ? undefined : rest;
-};
 
 export const canonicalRuleText = (rule: RuntimeRule): string =>
 	JSON.stringify(rule, (key, value: unknown) =>

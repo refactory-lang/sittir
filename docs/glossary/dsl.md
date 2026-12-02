@@ -2892,6 +2892,14 @@ The rule with the given paths appended to its own `emptyChoices` annotation (`ty
 
 A node's own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`), each path joined under `at`, the node's position in whatever the caller builds or walks: the one spelling of re-anchoring a record. `compiler/diagnostics/empty-choice.ts::emptyChoicesOf` joins it to the node's path in the final rules; a pass that consumes an annotated node joins it to the node's position in the rule it replaces, and carries the result to the node it builds (the token-form split's `erasedAt` and `outermostChoices`, `transform.ts::extractNonEmpty`, `transform.ts::planSiblingVariantHoist`).
 
+### `packages/codegen/src/dsl/annotations.ts::withoutEmptyChoices`
+
+A rule's annotations without `emptyChoices`, or `undefined` when nothing else is left or the rule has none (an `annotations` key a spread left `undefined` included). `transform/token-forms.ts::canonicalRuleText` reads a rule through it, so one that carries only that record reads the same as one that carries no annotations, and `clearedEmptyChoices` drops the record from a node with it.
+
+### `packages/codegen/src/dsl/annotations.ts::clearedEmptyChoices`
+
+The rule without its own `emptyChoices` annotation (`withoutEmptyChoices`), its other annotations kept, or the same object when it has none. A pass that rebuilds a node by spreading one it consumed, and carries that node's record re-anchored itself, clears the spread copy first, so the record is not reported twice (`transform/transform.ts::tryHoistSiblingVariants`).
+
 
 ### `packages/codegen/src/dsl/builders.ts::slotShaped`
 

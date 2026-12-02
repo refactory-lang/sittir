@@ -36,7 +36,7 @@ import { isNarrowPlaceholder, type NarrowPlaceholder } from '../primitives/narro
 import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/rename.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
-import { emptyChoicesAt, withAnnotations, withEmptyChoices, withHoistedAnnotation } from '../annotations.ts';
+import { clearedEmptyChoices, emptyChoicesAt, withAnnotations, withEmptyChoices, withHoistedAnnotation } from '../annotations.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
 import {
 	wireRenameLift,
@@ -816,7 +816,7 @@ function tryHoistSiblingVariants(
 	const authored = plan.parsed.map((p) => polymorphVisibleName(parentKind, variantMintName(p.v))).find((name) => wireHasAuthoredRule(name));
 	if (authored !== undefined) return bail(`'${authored}' is an authored rule and would not carry the hoisted scaffolding`);
 	const hoisted = buildHoistedVariants(plan, parentKind);
-	return { ...hoisted, rule: withEmptyChoices(hoisted.rule, plan.erased) };
+	return { ...hoisted, rule: withEmptyChoices(clearedEmptyChoices(hoisted.rule), plan.erased) };
 }
 
 function peelPrecWrappersFromRule(rule: RuntimeRule): {

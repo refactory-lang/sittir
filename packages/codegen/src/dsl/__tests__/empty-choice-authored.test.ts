@@ -63,6 +63,18 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			[['source', 'members.1/members.0/members.1']]
 		],
 		[
+			'inside a choice arm the shared-optional factoring reads as an optional, under the factored arms an edit names as variants',
+			FACTORED_IN_SEQ,
+			{ bindings: "edits: { source: { '1/0': variant('with'), '1/1': variant('none') } }" },
+			[['source', 'members.1/members.0/members.1']]
+		],
+		[
+			'inside a choice arm the shared-optional factoring reads as an optional, under a field whose arms an edit names as variants',
+			"source: ($) => seq('(', field('v', choice(choice($.a, choice()), optional($.b))), ')'), a: () => 'a', b: () => 'b'",
+			{ bindings: "edits: { source: { 'v:/0': variant('with'), 'v:/1': variant('none') } }" },
+			[['source', 'members.1/content/members.0/members.1']]
+		],
+		[
 			'as an arm of a token choice the token-form hoist splits',
 			"source: ($) => repeat($.text), text: () => token(seq('[', choice('x', seq('y', 'z'), choice()), ']'))",
 			{},
