@@ -65,7 +65,7 @@ classDiagram
 ## Commits
 
 The pre-commit manifest guard accepts codegen source only together with its regenerated outputs.
-- **The first commit lands at the first regen the guard accepts** (Task 5 Step 3). It holds the source patch, Tasks 1–4 and every regenerated output.
+- **The first commit lands at the first regen the guard accepts** (Task 5 Step 3). It holds the source patch, Tasks 1–4 (Task 3b included) and every regenerated output.
 - **After it, one commit per task:** Task 6 (tests and rows), Task 7 (only if a native gate needed a fix), Task 8 (glossary). Push each by its literal full sha (Task 8 Step 4's rule).
 
 ## Stop rules (the executor makes no judgment calls)
@@ -542,6 +542,47 @@ void branchStorage;
   - hit for `aliasStorage\b`, outside node-model's `SerializedAlias`, `NodeModelAlias` inside `resolvedModelNodes`, normalize's `aliasStorages`/`AliasStorage`, and `dsl/symbol-table.ts`'s local map.
 
   Each exception is Stop rule 2.
+
+### Task 3b: A parsed row holds its node's decided kind
+
+The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-identity amendment's bullet "A leaf's stored kind is one of its row's two ids", A.6's corrected line, and the read spec's § The one-word parsed cell).
+- **Today.** A parsed row (`NodeFacts`, `arena/side.rs`) holds the grammar id (`kind`) and, when tree-sitter shows the node by another id, that id as an extra word (`alias`, flag `ALIASED`; `display()` reads it).
+- **The census.** The kind the read stores is `read::stamp(grammar, display, shows, relaxes)`. That is the shown id for an alias or a relaxed keyword, and the grammar id for a member of a display union over terminal storages: typescript `string_fragment` #99/#100 shown as #176, scm `identifier` #6 shown as #5, rust `string_content` #160 shown as #157, rust `_block_comment_content` #165 shown as `doc_comment` #166. The census over nine corpora found 35 (grammar, shown) pairs, each storing one kind in every slot.
+- **After this task,** the row's second id is that kind. `alias` is written only when the stamped kind differs from the grammar id. A union member then writes no second word, and every reader gets the kind from the row with no check. No generated file changes.
+
+**Files:** `rust/crates/sittir-core/src/arena/side.rs` (`NodeFacts`), `arena/hydrate.rs` (`facts_of`, `meet`, `placed`), `arena/run_nodes.rs`, every reader the audit names in `packages/common/src`, and a test in `rust/crates/sittir-parity-tests/tests/`.
+
+- [ ] **Step 1: The reader audit.** Before any edit, list every reader of the row's second id, with what it does with it, and check each against the new value. On master these are:
+  - `sittir-core`:
+    - `arena/hydrate.rs:599, 606`: `SurfaceKinds::holds_inner` / `places_inner(kind, facts.kind, facts.display())`;
+    - `hydrate.rs:907, 919`: `read::stamp(facts.kind, facts.display(), …)`;
+    - `arena/run_nodes.rs:536`: the `Kid` the typed reader dispatches on, through `admits`, `takes_tagged`, `scalar` and `router`, all taking `(grammar, display)`;
+    - `run_nodes.rs:683`: a row built with `alias` directly;
+    - `run_nodes.rs:956, 966`: `shown_as_error(facts.display())`.
+  - The JavaScript row decoders in `packages/common/src`: every reader of `ALIASED` or of the word after a row's facts word, found with Infigraph `search`.
+  - The parity tests, `read_census.rs` among them.
+
+  For each, record one of:
+  - **same answer:** the value differs only for a union member, and the reader gives that member the same answer either way;
+  - **was re-deciding the kind:** it now reads it (the two `hydrate.rs` stamps);
+  - **needs tree-sitter's shown id itself:** Stop rule 6, sent to sittir-design with the reader and the case.
+
+  For the generated `(grammar, display)` functions (`admits`, `takes_tagged`, `scalar`, `router`, `shows`, `relaxes`, `holds_inner`, `places_inner`), list per grammar the display ids each one tests. The answer for a union member can change only if one of #176 (typescript), #5 (scm), #157 or #166 (rust) is tested beside another member of its union, and any such case is Stop rule 6.
+
+  The audit also confirms that no row id is reachable through `createEngine`: no API rows. The audit table goes in the PR body.
+- [ ] **Step 2: Write the failing test.** `rust/crates/sittir-parity-tests/tests/row_kind.rs` reads the paired corpora of all five grammars in arena storage. For every parsed leaf and every `MISSING` unit, the kind its cell holds equals the row's second id. It fails today on the union members (for example typescript `string_double`'s fragments: cell #99, row #176).
+- [ ] **Step 3: The read writes the stamped kind.**
+  - In `hydrate.rs::facts_of`, set the row's `alias` to `read::stamp(kid.grammar, kid.display, shows, relaxes)` when that differs from `kid.grammar`, else `None`, with the same `shows` and `relaxes` `meet` uses.
+  - Rename `NodeFacts::display` to `NodeFacts::stamped_kind`, the name `ReadCtx::stamped_kind` already gives this value. Rename `alias` with it if the audit shows no reader needs the old meaning.
+  - Replace the two `read::stamp(facts.kind, facts.display(), …)` calls in `hydrate.rs` with `facts.stamped_kind()`, since the row now holds the decided kind.
+  - Change each reader as Step 1 recorded.
+  - Do the same in the JavaScript decoders. Their word layout is unchanged; only the value is.
+- [ ] **Step 4: Verify.**
+  - `row_kind.rs` passes.
+  - `cargo test --workspace` and the `sittir-core` arena tests pass.
+  - `pnpm exec vitest run packages/common` passes.
+  - Ask sittir-prototype to run `read_census.rs` (its kind column, at `5e74e95a6` or later) on this branch's head over all nine corpora. Expected: the kind column is 0 everywhere, and the read's `stamp` equals the row's kind for every leaf. Put the census numbers in the PR body, the read words that fall (the union members' second words) among them.
+  - Any other change is Stop rule 6.
 
 ### Task 4: node-model.json5 and its readers
 
