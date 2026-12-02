@@ -79,7 +79,7 @@ Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) th
 5. A validation number in `validate history` moves without a cause listed in § Expected validation rows.
 6. A step's command output differs from its Expected line.
 7. Assemble throws (`alias-storage-missing`, `alias-storage-is-alias`, `alias-variant-parent`), or a `storageNode` read throws anywhere.
-8. A TS2339 on `AssembledAlias` names a member listed in § What the alias declares: the class lacks a member this plan says it has. Or one of the 18 aliases needs a value for a declared member other than the one that section gives.
+8. A TS2339 on `AssembledAlias` names a member listed in § What the alias declares: the class lacks a member this plan says it has. Or one of the 18 aliases needs a value, for a declared member no pass writes, other than the one that section gives. Or a TS2540 names a member the section doesn't list as written.
 9. A probe of `this_type`, `self_module` or `crate_visibility_modifier` (Task 6 Step 3) fails, read or built, in either storage. Report the error, and don't put a branch back.
 
 ## The decided shapes
@@ -119,21 +119,21 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	readonly splitFrom: string | undefined;
 	readonly variantOf: string | undefined;
 	readonly display: DisplayStamp;
-	readonly typeName: string;
+	typeName: string;
 	readonly hidden: boolean;
-	readonly factoryName: string | undefined;
-	readonly irKey: string;
+	factoryName: string | undefined;
+	irKey: string;
 	readonly annotations: RuleAnnotations | undefined;
 	readonly ruleMetadata = undefined;
 	typeKey: string | undefined = undefined;
 	builderPath: /* the base's type */ | undefined = undefined;
 	builderPathAlternates: /* the base's type */ | undefined = undefined;
-	readonly userFacing = true;
-	readonly factoryInline = false;
-	readonly triviaInterior = false;
+	userFacing = true;
+	factoryInline = false;
+	triviaInterior = false;
 	readonly foldsFixedWord = false;
-	readonly grammarRoot = false;
-	readonly externalRole = undefined;
+	grammarRoot = false;
+	externalRole: /* the base's type */ | undefined = undefined;
 	readonly variantChildKinds: readonly string[] = [];
 	readonly storageTypeId: number;
 	readonly #table: ReadonlyMap<number, AssembledNode>;
@@ -165,6 +165,20 @@ export function storageNodeOf(node: AssembledNode): StorageNode {
 	return node.modelType === 'alias' ? node.storageNode : node;
 }
 
+// on AssembledNodeBase, inherited by every node class:
+static [Symbol.hasInstance]<V>(value: unknown extends V ? V : AssembledAlias extends V ? never : V): boolean {
+	return Function.prototype[Symbol.hasInstance].call(this, value);
+}
+
+export function fixedTextOfKind(node: AssembledNode | undefined): string | undefined {
+	const storage = node === undefined ? undefined : storageNodeOf(node);
+	return storage !== undefined && isFixedTextLeaf(storage) ? storage.text : undefined;
+}
+
+export interface SeparatorTextCtx {
+	readonly nodes: ReadonlyMap<string, AssembledNode>;
+}
+
 export function aliasesByStorage(nodeMap: Pick<NodeMap, 'nodes'>): ReadonlyMap<number, readonly AssembledAlias[]>;
 ```
 
@@ -172,6 +186,12 @@ export function aliasesByStorage(nodeMap: Pick<NodeMap, 'nodes'>): ReadonlyMap<n
   - No kind parameter `K`: the node classes take a rule type (`AssembledNodeBase<R>`), not a kind, so nothing binds `K`.
   - It extends nothing, so `x instanceof AssembledBranch` is `false` for an alias. That is why class tests ask `storageNodeOf(x)` (R3).
 - **The derived getters are not written twice.** Today `AssembledNodeBase` computes `kindId`, `surfaceHidden`, `rawFactoryName`, `configTypeName`, `fromInputTypeName` and `fromFunctionName` inline from its identity fields. Move each body into a function over `KindIdentity` (for example `kindIdOf(identity)`), and make both classes' getters call it. Enum's two overrides stay on `AssembledEnum`.
+- **The class-test guard.** `x instanceof C`, for any node class `C`, is a compile error (TS2860) when `x`'s type includes `AssembledAlias`. The compiler therefore lists every class test R3 must convert.
+  - The left side's type is inferred as `V`. If `V` includes `AssembledAlias`, the parameter is `never`; `unknown` and `any` stay accepted.
+  - The run-time `instanceof` is unchanged: the body is the default check.
+  - A tsrs probe of this signature on master's tree showed TS2860 on a union that includes the alias, with `unknown`, `any` and class narrowing intact.
+  - `AssembledAlias` itself extends nothing, so `x instanceof AssembledAlias` is not guarded.
+- **`fixedTextOfKind` and `SeparatorTextCtx`** take `AssembledNode`. The fixed text of an alias over a fixed-text leaf is its storage's text, as master's display node held it. This one change settles the TS2345 errors at `node-projection.ts:260`, `refine-emit.ts:53, 58`, `render-module.ts:756, 902, 1308`, `templates.ts:1055` and `types.ts:304, 664`; their call sites don't change.
 - **`storageNodeOf`** is the one helper every class test, model-type comparison and shape read asks. Its comparison is the sanctioned dispatch on an alias. The glossary's `storageTargetOf` (a supertype's sole subtype) and `storageKindOfRef` don't collide with it.
 - **`aliasesByStorage`** groups the nodes whose model type is `alias` by `storageTypeId`, cached per `NodeMap` in a `WeakMap`. Call it only after assemble returns.
 - **Deleted from `AssembledNodeBase`:** the fields `aliasStorageNode` and `aliasDisplays`, and the getter `aliasStorage`. The functions `layoutNodeOf` and `layoutDisplaysOf` are deleted too.
@@ -190,9 +210,16 @@ export function aliasesByStorage(nodeMap: Pick<NodeMap, 'nodes'>): ReadonlyMap<n
 
 ## What the alias declares
 
-Every member a site reads without knowing whether the node is an alias is declared on `AssembledAlias`, with its alias value:
+Every member a site reads without knowing whether the node is an alias is declared on `AssembledAlias`, with its initial value. A member the base lets assemble's passes write is writable on the alias too. The pass writes the alias's own fact, as it wrote master's display node:
+- `externalRole` (`assemble.ts` ~407);
+- `factoryInline` (`stampFactoryInline`, ~501);
+- `userFacing` (`markUserFacing`, ~831, ~834);
+- `typeName`, `irKey`, `factoryName` (`resolveCollidingNames` ~903–949; `resolveIrKeys` ~996, ~1006; `ir-surface.ts` ~569);
+- `grammarRoot` (~1258);
+- `triviaInterior` (`trivia.ts` ~288);
+- `typeKey`, `builderPath`, `builderPathAlternates` (`ir-surface`).
 
-| member | on the alias |
+| member | on the alias (initial value) |
 |---|---|
 | `modelType` | `'alias'` |
 | `storageTypeId`, `storageNode` | the storage's kind id, and the storage node from the table |
@@ -204,7 +231,7 @@ Every member a site reads without knowing whether the node is an alias is declar
 | `externalRole` | `undefined` |
 | `variantChildKinds` | `[]`. Assemble refuses an alias with variant children (`alias-variant-parent`). |
 
-Each value holds for all 18 aliases. If one of them needs a different value (for example `userFacing` for an alias over a storage hidden from the surface), that's Stop rule 8.
+For a member no pass writes, the value holds for all 18 aliases. If one of them needs a different value, that's Stop rule 8.
 
 Every other member of a node class is the storage's shape, and the alias doesn't have it. That includes `unit`: whether a kind is a fixed-text unit is its storage's shape, and `this_type`, `self_module` and `crate_visibility_modifier` read `true` through their keyword storage, as they do on master. The compiler finds each read of one on a node that may be an alias (TS2339), and R5 sends it through `storageNodeOf`. A count by name on master finds about 243 such reads in 58 files (`slots` 228, `argumentOptional` 5, `parameterless` 4, `endTerminals` 2, `diagnosticRule` 2, `leadingTerminals` 1, `transparent` 1), an upper bound; the compiler's list is the work list.
 
@@ -226,12 +253,18 @@ A.6's display-site facts:
 
   This is the only dispatch on an alias in a switch.
 - **R2. A comparison `x.modelType === '<m>'` or `!== '<m>'`, where `m` isn't `'alias'`:** it becomes `storageNodeOf(x).modelType === '<m>'`.
-- **R3. An `instanceof` of a node class** (the appendix's 438 sites):
+- **R3. A TS2860 on `x instanceof C`** (the class-test guard; the appendix's 438 sites are the cross-check):
   - **A bare test,** whose narrowed value is not used after it: `x instanceof C` becomes `storageNodeOf(x) instanceof C`.
   - **A test whose narrowed value is used:** bind `const xStorage = storageNodeOf(x);` just before, named after `x` with the suffix `Storage`, and test `xStorage instanceof C`. Inside the narrowed region, shape reads use `xStorage`, and reads of members § What the alias declares lists stay on `x`.
-  - **`x instanceof AssembledSupertypeEnvelope`** is unchanged: an alias is never one.
+  - This holds for every node class, `AssembledSupertypeEnvelope` included.
+  - **An appendix site the compiler doesn't list** has a left side whose type excludes the alias, and stays as it is. When that type is `unknown` or `any`, it's Stop rule 2: the guard can't see it, and it could hold an alias at run time.
   - **Anything else** is Stop rule 2.
-- **R4. A compile error from adding `AssembledAlias` to the union.** TS2367, TS2322 or TS2345 naming `AssembledAlias` or `'alias'` at a site R1–R3 and R5 don't cover is Stop rule 1. Exception: a function parameter typed with one node class (for example `AssembledPattern`) that receives `storageNodeOf(x)` after R3 needs no change.
+- **R4. A compile error from adding `AssembledAlias` to the union.**
+  - **`AssembledAlias` is not assignable to `never`** (TS2322, TS2345) at an exhaustive `default`, or a function lacks an ending return (TS2366): that's one of § Decided sites' switches, so apply R1.
+  - **A `TS2305` import of a deleted name** follows its § Dispatch removed row.
+  - **An `AssembledNode` argument meeting a parameter typed only by shape members** (for example `{ readonly slots: …; readonly configSlots?: … }`): pass `storageNodeOf(x)`. On implement's tree these are `factories.ts:1792`, `factory-map.ts:83`, `from.ts:707, 1287`, `overlays/portable/build.ts:327`, `shared.ts:796, 802` and `types.ts:1455, 1468, 1480, 1488, 1541, 1542`.
+  - **A function parameter typed with one node class** (for example `AssembledPattern`) that receives `storageNodeOf(x)` after R3 needs no change.
+  - **Any other** TS2367, TS2322 or TS2345 naming `AssembledAlias`, `AssembledNode` or `'alias'` is Stop rule 1.
 - **R5. A shape read on a node that may be an alias.** TS2339 `Property '<m>' does not exist on type 'AssembledAlias<…>'`, for a member § What the alias declares doesn't list: `x.<m>` becomes `storageNodeOf(x).<m>`. When the same `x` has two or more such reads in one function, bind `const xStorage = storageNodeOf(x);` once and read through it. A write (`x.<m> = …`, or a mutating call on `x.<m>`) is Stop rule 2. A TS2339 for a listed member is Stop rule 8.
 
 ## Decided sites
@@ -413,7 +446,8 @@ describe('the lazy storage node', () => {
   Write `alias-node.test-d.ts`:
 
 ```ts
-import type { AssembledAlias, AssembledBranch, AssembledNode, StorageNode } from '../node-map.ts';
+import { AssembledBranch } from '../node-map.ts';
+import type { AssembledAlias, AssembledNode, StorageNode } from '../node-map.ts';
 
 declare const node: AssembledNode;
 declare const alias: AssembledAlias<AssembledBranch>;
@@ -423,6 +457,12 @@ declare function takesStorage(node: StorageNode): void;
 takesStorage(alias);
 // @ts-expect-error an alias holds no shape
 void alias.slots;
+// @ts-expect-error a class test on a node that may be an alias must ask its storage node
+void (node instanceof AssembledBranch);
+declare const storage: StorageNode;
+declare const value: unknown;
+if (storage instanceof AssembledBranch) void storage.slots;
+if (value instanceof AssembledBranch) void value.slots;
 if (node.modelType === 'alias') {
 	const storage: StorageNode = node.storageNode;
 	void storage;
@@ -436,6 +476,7 @@ void branchStorage;
 - [ ] **Step 3: Write § The decided shapes** in `node-map.ts`.
   - Rename today's `AssembledNode` union (its 11 classes) to `StorageNode` if Step 1 didn't keep it, and add the `AssembledAlias` class and the new `AssembledNode`.
   - Move the six derived getter bodies out of `AssembledNodeBase` into functions over `KindIdentity`, and make both classes call them.
+  - Add the static `[Symbol.hasInstance]` to `AssembledNodeBase`, change `fixedTextOfKind` and `SeparatorTextCtx`, and make the passes' members writable on the alias, all as § The decided shapes and § What the alias declares give them.
   - Add `aliasesByStorage`.
   - Delete `aliasStorage` from `dsl/rule-metadata.ts`'s `RuleMetadataShape`, if Step 1 didn't.
   - Run `cd …/packages/codegen && npx tsrs --noEmit -p tsconfig.json 2>&1 | python3 -c "import sys;[print(l,end='') for l in sys.stdin if 'alias-node.test-d' in l]"`. Expected: no output.
@@ -476,7 +517,7 @@ void branchStorage;
 
 - [ ] **Step 1: Split the work.**
   - **R1:** § Decided sites' 15 switches.
-  - **R3:** the appendix's list, re-listed from the live tree with its python, since line numbers moved.
+  - **R3:** the TS2860 lines the compiler prints. Cross-check them against the appendix's list, re-listed from the live tree with its python since line numbers moved: a TS2860 site missing from the appendix is Stop rule 2, and so is an appendix site that isn't converted and whose left side is typed `unknown` or `any`.
   - **R2:** python lists every `.modelType ===`/`!==` in `packages/codegen/src` and `packages/tools/src` (tests excluded).
   - **R5:** the TS2339 lines `npx tsrs --noEmit -p tsconfig.json` prints for `AssembledAlias`, in `packages/codegen` and `packages/tools`.
   - **§ Dispatch removed** rows: the first batch, which implement does itself.
@@ -486,7 +527,7 @@ void branchStorage;
   - Batches end when both report nothing but the `table.ts` `"placed"` line, and `pnpm run type-check:tests` is clean except for it.
   - Then run `alias-storages.test.ts`. Expected: it passes.
 - [ ] **Step 3: Check the sweep.** Python over the tree (tests excluded) finds no:
-  - `instanceof Assembled*` or `instanceof AbstractAssembled*` whose left side isn't `storageNodeOf(…)` or an `…Storage` binding, except tests of `AssembledSupertypeEnvelope` and `AssembledAlias`;
+  - TS2860 in either package (the compiler is the check for class tests);
   - `.modelType ===`/`!==` against a literal other than `'alias'` or `'supertypeEnvelope'` whose left side isn't `storageNodeOf(…)`, an `…Storage` binding, an R1 case binding `n`, or `node.storageNode`;
   - hit for `aliasStorageNode`, `aliasDisplays`, `layoutNodeOf` or `aliasNodeOf`;
   - hit for `aliasStorage\b`, outside node-model's `SerializedAlias`, `NodeModelAlias` inside `resolvedModelNodes`, normalize's `aliasStorages`/`AliasStorage`, and `dsl/symbol-table.ts`'s local map.
@@ -634,6 +675,7 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
   - `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`. Expected: no rise.
   - Commit by pathspec and push.
 - [ ] **Step 2: Gates on the final head:**
+  - Task 3 Step 3's python check, run again: no type can catch an unconverted model-type comparison, so this is a gate. Any hit fails it;
   - `pnpm run regen:all` (clean);
   - validate counts in both storages, and `pnpm run validate:history`;
   - `pnpm test`;
