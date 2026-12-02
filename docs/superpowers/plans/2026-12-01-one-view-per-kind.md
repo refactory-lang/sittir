@@ -23,6 +23,15 @@
 - No spec, plan, PR or task numbers in docs or comments; no new jargon. A `$`-prefixed key is public; a field the literal declares for a member's own use is a symbol key.
 - Each PR: a Codex adversarial review under the end condition before it opens, opened unarmed with the Owner line, merged only on the maintainer's word.
 
+## Tasks 2–6 land as one PR
+
+The maintainer, 2026-12-01: "Can prototype take up the next tasks altogether as one PR? This is taking too many iterations/review cycles".
+- **One branch, one PR.** sittir-prototype cuts it from master after #1342 merges and runs Tasks 2, 3, 4, 5 and 6 in that order. Each task is its own commits with its own targeted tests, red then green, each pushed so CI runs.
+- **The heavy gates run once, on the final head:** the three-way verification, the paired runs on the arm and x64 runners, the census and the ratchets. Codex then runs once, before the PR opens. A task's own "Codex, PR" step is that one run and that one PR. Brainstorm reviews the PR once, then puts the merge question.
+- **No step stops for a ruling before code.** Task 5's and Task 6's Step 1 findings and measurements go in the PR body, and the choices they leave open are made as each step says, then judged at the merge question. Public items are built without rows first and listed in the PR body, as #1227's were.
+- **What still stops the work:** a stop condition a task names, a failed gate, or an arena row slower than master's on any CI CPU. Prototype reports it to brainstorm with its cases and numbers, and nothing is reverted to pass a gate.
+- **Prototype reports to brainstorm only at a stop or when the PR is ready.**
+
 ## Review Focus
 
 1. `$equals` between a node and a node whose record was released: it compares addresses without reading either record, so it answers rather than refusing. Test: Task 1, Step 1.
@@ -214,7 +223,7 @@ git commit -m "feat(objects): an object node names its kind's members, parsed an
 
 ### Task 4: A view after its record's release or its chunk's free
 
-The maintainer, 2026-12-01: "Tombstone + flag check". Its own PR, after Task 1 merges, independent of Tasks 2 and 3.
+The maintainer, 2026-12-01: "Tombstone + flag check". It lands in the one PR for Tasks 2–6, after Tasks 2 and 3, which it does not depend on.
 
 This task owns what an arena view does once what it names is gone (the maintainer, 2026-12-01, approving one owner), in three cases:
 - **Released, chunk live:** the released bit in the record header; every read refuses.
@@ -250,7 +259,7 @@ it('a stale view is not $equals the record at its reused address', ...); // how 
 
 ### Task 5: A parsed cell is one word
 
-**Status:** planned 2026-12-01, not started. Its own PR, after Task 4 merges, since both change `record-view.ts`'s `parsedLeaf`.
+**Status:** planned 2026-12-01, not started. It lands in the one PR for Tasks 2–6, after Task 4's commits, since both change `record-view.ts`'s `parsedLeaf`.
 
 Its spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell, that spec's stage two ("Two stages, rows first", 2026-11-17); stage one is the token-rows plan (`docs/superpowers/plans/2026-11-17-read-without-fixed-token-rows.md`), merged as #1227. `PARITY` and `CENSUS` below are the commands that plan's File map defines. The maintainer, 2026-12-01, choosing it as the record dedup's first piece: fewer words per node first, then one source per fact. The rest of the dedup is specified after this lands and is measured.
 
@@ -284,13 +293,13 @@ A slot that can hold captured text is two words. Every other slot, and every lis
 - `parsedWidth(forms)` is 2 for a slot whose forms hold text, else 1.
 - No public item changes. If `CellFormat` (`cellFormatOf`) changes shape, Step 1 names it; it is not reachable through `createEngine` (not checked).
 
-- [ ] **Step 1: Propose, before code.** The census (`read_census.rs` and `analyze.mjs`, kept) gains four columns per grammar and corpus: the largest row, the largest record address, the longest captured string, and the leaf and `MISSING` unit cells whose kind differs from their row's (name which kind the cell holds: `NodeFacts::kind` or `display()`). `CENSUS` on every census corpus, then report to brainstorm:
+- [ ] **Step 1: Measure, and choose.** The census (`read_census.rs` and `analyze.mjs`, kept) gains four columns per grammar and corpus: the largest row, the largest record address, the longest captured string, and the leaf and `MISSING` unit cells whose kind differs from their row's (name which kind the cell holds: `NodeFacts::kind` or `display()`). `CENSUS` on every census corpus, then put in the PR body:
   - each bound against its 30 bits, with the grammar's kind bits beside it;
   - the kind column, which must be 0 everywhere;
   - per call site above, whether it already holds the holder's run, and the work each read adds: a child's header word, a leaf's side-record `RUN` word and row words, and in JavaScript whether `parsedLeaf` reads its span eagerly (its coordinate's `$span`) or only for `$text`;
-  - how a leaf cell names its row: by its arena address, as a built cell names its entry, so the row is read without the holder's side record and its `RUN` word; or by the word it starts at in the holder's run plus 2, as today. Propose the arena address unless a reader needs the holder-relative number (a link record's row, a `NodeId`, the census), and name each one found. It comes to the maintainer, since the arena spec rules that a cell names its row by the word it starts at.
+  - how a leaf cell names its row: by its arena address, as a built cell names its entry, so the row is read without the holder's side record and its `RUN` word; or by the word it starts at in the holder's run plus 2, as today. Keep the word in the holder's run, as the arena spec rules. Measure the arena address beside it, and name each reader that needs the holder-relative number (a link record's row, a `NodeId`, the census), for the maintainer to weigh at the merge question.
 
-  A bound a corpus exceeds, or a kind that differs, stops the task. Code starts when brainstorm relays the ruling.
+  A bound a corpus exceeds, or a kind that differs, stops the task. Otherwise the decoder's interface is prototype's choice, with each read it adds in the PR body, and the work goes on.
 - [ ] **Step 2: Write the failing tests.**
   - `cell-forms.json`'s parsed section is rewritten in the new words. It gains the arena those words name: a record's header, and a holder whose side record's run holds a row. It holds one entry of each form: absent (`0`), child (`at << 2`), unit (`kind << 2`), blank arm (`BLANK_UNIT << 2`), leaf at row 1, leaf at row `r` (`r << 2 | 1`), `MISSING` unit (`r << 2 | 2`), and text (`[len << 2 | 3, start]`). Both `every_parsed_form_is_written_and_read_as_the_shared_fixture_holds_it` and `record-cell.test.ts` read it, and each asserts the decoded `Cell` and the re-encoded words.
   - `a_parsed_child_or_unit_cell_is_the_built_cell`: each child and unit entry's word equals `CellWord::of(at, ChangedEdges::default())` or `CellWord::unit(kind)`, and `Cell::decode_built` of it equals `Cell::decode_parsed` of it.
@@ -314,7 +323,7 @@ A slot that can hold captured text is two words. Every other slot, and every lis
 
 ### Task 6: A link record holds only what its node can't give back
 
-**Status:** planned 2026-12-01, not started. Its own PR, after Task 5 merges: a compact link recovers its span through the parsed-cell decode that Task 5 changes.
+**Status:** planned 2026-12-01, not started. It lands in the one PR for Tasks 2–6, after Task 5's commits: a compact link recovers its span through the parsed-cell decode that Task 5 changes.
 
 The maintainer, 2026-12-01, on a brief from Codex, reopens the arena spec's "The link record stays 8 words". The ownership and identity rulings around the link stay. The maintainer placed the task here, made sittir-prototype its executor, and named the `$set` spec (`docs/superpowers/specs/2026-11-26-set-in-place-design.md`, Proposed) as the text-reference work to reconcile with.
 
@@ -361,7 +370,7 @@ The four-word link is taken only for a correctness, speed or implementation adva
 - Produces: `LINK_WORDS` at the ruled width. `Cell::ReadLeaf` keeps its fields (`kind`, `at`, `name`, `span`, `changed`). Its `span` is read from the holder, and so is its `kind` where Step 1 shows the target gives it back.
 - Public items: Step 1 says whether the addon's `LINK_RECORD_WORDS` export counts as public. It is in the native typings, not reachable through `createEngine` (not checked).
 
-- [ ] **Step 1: Audit and propose, before code.** Report to brainstorm, who brings the proposal to the maintainer:
+- [ ] **Step 1: Audit, and choose.** Put in the PR body:
   1. every reader, writer, validator and release path of a link record, Rust and TypeScript, generated code included, each by file and symbol;
   2. whether a stored span ever differs from the one recovered through the link's `NodeId`. Check aliases, restamped kinds, envelope content that shares its holder's own row, zero-width nodes and captured text, on every parity fixture and census corpus;
   3. whether the header's kind is always the target's. Where it differs (an alias's display kind, a restamped kind), say what the link must keep so a node's `$type` stays as it is;
@@ -371,7 +380,7 @@ The four-word link is taken only for a correctness, speed or implementation adva
   7. the comparison of the three-word link, the four-word link and any text-reference alternative, measured where it can be, with a recommendation;
   8. the arena spec amendment, as text, replacing "The link record stays 8 words" and the engine-dylib spec's three mentions.
 
-  A span or kind the target can't give back is kept or stops the task with its cases, by what Step 1 shows. Code starts when brainstorm relays the ruling, and brainstorm commits the ruled amendment to master.
+  A span or kind the target can't give back stays in the link, and the PR body names each case. The link is three words unless the audit shows a correctness, speed or implementation reason for four. Brainstorm commits the spec amendment to master once the maintainer rules on it at the merge question.
 - [ ] **Step 2: Write the failing tests.**
   - Codec parity: `cell-forms.json`'s link entry in the ruled words, read by both `every_built_form_is_decoded_as_the_shared_fixture_holds_it` and `record-cell.test.ts`.
   - The width: `a_link_record_takes_eight_words` becomes `a_link_record_takes_<n>_words`, asserting `LINK_WORDS` and the JavaScript constant.
