@@ -189,6 +189,14 @@ describe('arms stamp', () => {
 		expect(operatorOf(field('operator', choice(str('+'), str('-'))))).toEqual([{ arm: 1, required: true }]);
 	});
 
+	it('holds no unnamed slot in an arm that writes the token inside a field', () => {
+		const nodeMap = synthetic({
+			input: choice(seq(field('left', sym('word')), field('marker', seq(str('+'), str('*')))), seq(field('right', sym('digits')), choice(str('+'), str('-')))),
+			...leaves
+		});
+		expect(heldByName(nodeMap, 'input')['operator']).toEqual([{ arm: 1, required: true }]);
+	});
+
 	it('keeps an arm table when every arm holds every slot but the arms need different ones', () => {
 		const nodeMap = synthetic({
 			input: choice(

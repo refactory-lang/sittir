@@ -217,6 +217,7 @@ export function rebaseRuleIds<R extends AnyRule>(body: R, hostId: RuleId | undef
 
 export function fixedTokensWithin(rule: AnyRule): readonly number[] {
 	const own = rule.fixedTokens ?? [];
+	if ('fieldName' in rule && rule.fieldName !== undefined) return own;
 	const literal = rule.type === STRING && rule.resolvedKindId !== undefined ? [rule.resolvedKindId] : [];
 	const members = rule.type === SEQ || rule.type === CHOICE ? rule.members.flatMap(fixedTokensWithin) : [];
 	return [...own, ...literal, ...members];
