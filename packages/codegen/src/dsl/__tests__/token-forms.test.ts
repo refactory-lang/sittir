@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { canonicalRuleText, classifyTokenChoice, distributeLeafEnum, distributeTokenForms, factorSharedOptional } from '../transform/token-forms.ts';
 import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import { emptyChoicesOf } from '../../compiler/diagnostics/empty-choice.ts';
 
 const S = (value: string) => ({ type: 'STRING', value }) as unknown as RuntimeRule;
 const P = (value: string) => ({ type: 'PATTERN', value }) as unknown as RuntimeRule;
@@ -43,6 +44,14 @@ describe('classifyTokenChoice', () => {
 });
 
 describe('distributeTokenForms', () => {
+	it.each([
+		['as the content of the token', (forms: RuntimeRule) => forms, 'content/members.1/members.2'],
+		['as the content of an optional in the token', (forms: RuntimeRule) => optionalRule(forms), 'content/members.1/content/members.2']
+	])('carries the record of a forms choice it splits %s', (_label, around, path) => {
+		const forms = { ...choice(S('x'), seq(S('y'), S('z'))), annotations: { emptyChoices: ['members.2'] } } as unknown as RuntimeRule;
+		const split = distributeTokenForms(token(seq(S('['), around(forms), S(']'))), 'text');
+		expect(emptyChoicesOf({ text: split }).map(({ path: at }) => at)).toEqual([path]);
+	});
 	it('leaves a rule alone when its body is not a token', () => {
 		const rule = seq(S('a'), choice(P('x'), P('y')));
 		expect(distributeTokenForms(rule, 'demo')).toBe(rule);

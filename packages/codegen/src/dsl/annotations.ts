@@ -1,3 +1,5 @@
+import { childPositionsOf, isRuleNode } from '../compiler/diagnostics/rule-positions.ts';
+import { isEmptyChoice } from './rule-patterns.ts';
 import type { RuleAnnotations } from '../types/rule.ts';
 
 export function withAnnotations<R>(rule: R, extra: RuleAnnotations): R {
@@ -34,6 +36,26 @@ export function clearedEmptyChoices<T>(rule: T): T {
 	if (annotations?.emptyChoices === undefined) return rule;
 	const kept = withoutEmptyChoices(annotations);
 	return (kept === undefined ? rest : { ...rest, annotations: kept }) as T;
+}
+
+export function withEmptyChoicesErased<T>(rule: T, at = ''): { readonly rule: T; readonly erased: readonly string[] } {
+	if (isEmptyChoice(rule)) return { rule: { type: 'BLANK' } as T, erased: [at] };
+	if (!isRuleNode(rule)) return { rule, erased: [] };
+	const cleared = clearedEmptyChoices(rule) as Record<string, unknown>;
+	const erased = emptyChoicesAt(rule, at);
+	let node = cleared;
+	for (const { path, child } of childPositionsOf(cleared)) {
+		const inner = withEmptyChoicesErased(child, at === '' ? path : `${at}/${path}`);
+		erased.push(...inner.erased);
+		if (inner.rule === child) continue;
+		if (node === cleared) node = { ...cleared };
+		if (path === 'content') node.content = inner.rule;
+		else {
+			if (node.members === cleared.members) node.members = [...(cleared.members as unknown[])];
+			(node.members as unknown[])[Number(path.slice('members.'.length))] = inner.rule;
+		}
+	}
+	return { rule: (node === cleared && cleared === (rule as unknown) ? rule : node) as T, erased };
 }
 
 export function withEmptyChoices<T>(rule: T, paths: readonly string[]): T {

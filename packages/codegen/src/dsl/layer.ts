@@ -28,7 +28,7 @@ import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
-import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type CopyEffect, type Effect } from './verbs/effects.ts';
+import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect } from './verbs/effects.ts';
 import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
 import { applyRenames, renamedLists, vacatedNames, type ListRename } from './verbs/rename.ts';
@@ -585,7 +585,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	);
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
 	const blank = nativeRuleFn<() => Rule<'evaluate'>>('blank');
-	const erased = blankedEmptyChoices(rules, dead, wire.copies.values());
+	const erased = blankedEmptyChoices(rules, dead);
 	for (const name of dead) rules[name] = withEmptyChoices(blank(), erased.get(name) ?? []);
 	const deadMints = new Set([...[...(ctx.inherited?.deadMints ?? [])].filter((name) => !reachable.has(name)), ...dead]);
 	const liftNames = new Map<string, LiftName>([...(ctx.inherited?.liftNames ?? []), ...wire.liftNames]);
@@ -642,11 +642,10 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	return { name: ctx.name, bodies, lists, record, wire };
 }
 
-function blankedEmptyChoices(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>, copies: Iterable<CopyEffect>): ReadonlyMap<string, readonly string[]> {
-	const copied = new Set([...copies].map((copy) => copy.source));
+function blankedEmptyChoices(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>): ReadonlyMap<string, readonly string[]> {
 	const erased = new Map(
 		[...dead].flatMap((name) => {
-			const paths = copied.has(name) ? [] : emptyChoicesOf({ [name]: rules[name] }).map(({ path }) => path);
+			const paths = emptyChoicesOf({ [name]: rules[name] }).map(({ path }) => path);
 			return paths.length === 0 ? [] : [[name, paths] as const];
 		})
 	);

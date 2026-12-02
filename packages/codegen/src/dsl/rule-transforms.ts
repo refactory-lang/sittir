@@ -1,4 +1,3 @@
-import { emptyChoicesOf } from '../compiler/diagnostics/empty-choice.ts';
 import {
 	ALIAS,
 	CHOICE,
@@ -13,8 +12,9 @@ import {
 	TOKEN
 } from '../types/rule-types.ts'; // @rule-type-consts
 import { isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
-import type { AnyRule, Rule, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
+import type { AnyRule, Rule, RuleAnnotations, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
 import { RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
+import { withEmptyChoices, withEmptyChoicesErased, withoutEmptyChoices } from './annotations.ts';
 import { absorbIds, withId } from './rule-attrs.ts';
 import { isVisibleGroupAlias } from './rule-metadata.ts';
 import { unwrapPrec, choiceArmsOf, isInlineTokenBody, isParserHiddenName, isTerminalRootRule, rulesEqual, terminalContentOf, type SymbolSource } from './rule-patterns.ts';
@@ -188,30 +188,26 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 				const key = bodyKey(site);
 				if (selects !== undefined && !selected.has(key)) return site;
 				holds = true;
-				const { annotations } = site as R & { annotations?: unknown };
+				const { annotations } = site as R & { annotations?: RuleAnnotations };
 				const name = nameOf.get(key)!;
 				const chosen = selected.get(key);
-				const kept = bodies.get(name);
-				if (kept === undefined) bodies.set(name, chosen ?? bodyOf(site));
+				if (!bodies.has(name)) bodies.set(name, chosen ?? bodyOf(site));
 				if (chosen !== undefined) {
 					const identity = tokenBodyKey(chosen);
 					const claimed = identities.get(name);
 					if (claimed === undefined) identities.set(name, identity);
 					else if (claimed !== identity && ctx.sameForms?.(name, bodies.get(name)!, chosen) !== true) throw new Error(`mintInlineTextTokens: '${owner}' and '${ownersOf[name]![0]}' mint '${name}' for different tokens`);
-					if (kept !== undefined && emptyChoicesOf({ [name]: kept }).length === 0 && emptyChoicesOf({ [name]: chosen }).length > 0) {
-						bodies.set(name, chosen);
-						identities.set(name, identity);
-					}
 				}
 				if (!(ownersOf[name] ??= []).includes(owner)) ownersOf[name].push(owner);
-				const reference = ctx.symbol(name);
-				return annotations === undefined ? reference : ({ ...reference, annotations } as R);
+				const kept = withoutEmptyChoices(annotations);
+				const reference = kept === undefined ? ctx.symbol(name) : ({ ...ctx.symbol(name), annotations: kept } as R);
+				return withEmptyChoices(reference, withEmptyChoicesErased(site).erased);
 			}
 		});
 		if (holds) out[owner] = rewritten;
 	}
 	const mintedNames = [...new Set(nameOf.values())].filter((name) => bodies.has(name));
-	for (const name of mintedNames) out[name] = bodies.get(name)!;
+	for (const name of mintedNames) out[name] = withEmptyChoicesErased(bodies.get(name)!).rule;
 	return { rules: out, mintedNames, owners: ownersOf };
 }
 

@@ -11,6 +11,9 @@ import { evaluate } from '../evaluate.ts';
 const FACTORED = "source: () => choice(choice('a', choice()), optional('b'))";
 const LIFTED = "source: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/";
 const FACTORED_IN_SEQ = "source: ($) => seq('(', choice(choice($.a, choice()), optional($.b)), ')'), a: () => /[a-z]+/, b: () => /[0-9]+/";
+const SHARED_TOKEN = "source: ($) => seq($.a, $._a), a: () => seq('(', token(seq('[', choice(choice('x', choice()), choice(seq('y', 'z'), choice())), ']')), ')'), _a: () => seq('{', token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']')), '}')";
+const SHARED_TOKEN_SECOND = "source: ($) => seq($._a, $.a), _a: () => seq('{', token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']')), '}'), a: () => seq('(', token(seq('[', choice(choice('x', choice()), choice(seq('y', 'z'), choice())), ']')), ')')";
+const UNREACHED_LIFT = "source: ($) => repeat($.id), root: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/";
 
 async function emptyChoices(rules: string, layers: FixtureLayers = {}): Promise<[string, string][]> {
 	const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
@@ -91,25 +94,25 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		],
 		[
 			'inside an inline token whose owner shares its name with a rule spelling the same token another way',
-			"source: ($) => seq($.a, $._a), a: () => seq('(', token(seq('[', choice(choice('x', choice()), choice(seq('y', 'z'), choice())), ']')), ')'), _a: () => seq('{', token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']')), '}')",
+			SHARED_TOKEN,
 			{},
 			[
-				['a_text', 'content/members.1/members.0/members.1'],
-				['a_text', 'content/members.1/members.1/members.1']
+				['a', 'members.1/content/content/members.1/members.0/members.1'],
+				['a', 'members.1/content/content/members.1/members.1/members.1']
 			]
 		],
 		[
 			'inside an inline token whose owner shares its name with a rule spelling the same token another way, minted second',
-			"source: ($) => seq($._a, $.a), _a: () => seq('{', token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']')), '}'), a: () => seq('(', token(seq('[', choice(choice('x', choice()), choice(seq('y', 'z'), choice())), ']')), ')')",
+			SHARED_TOKEN_SECOND,
 			{},
 			[
-				['a_text', 'content/members.1/members.0/members.1'],
-				['a_text', 'content/members.1/members.1/members.1']
+				['a', 'members.1/content/content/members.1/members.0/members.1'],
+				['a', 'members.1/content/content/members.1/members.1/members.1']
 			]
 		],
 		[
 			'in a rule the start rule does not reach',
-			"source: ($) => repeat($.id), root: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/",
+			UNREACHED_LIFT,
 			{},
 			[['root_arm', 'members.1/members.1']]
 		],
@@ -124,6 +127,18 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			"source: () => /x/, _unused: () => choice(choice('a', choice()), optional('b'))",
 			{},
 			[['_unused', 'members.0/members.1']]
+		],
+		[
+			'inside the optional whose content arms an edit names as variants, where the shared-optional factoring reads a choice arm as an optional',
+			"source: ($) => seq('(', optional(choice(choice($.a, choice()), optional($.b))), ')'), a: () => /[a-z]+/, b: () => /[0-9]+/",
+			{ bindings: "edits: { source: { '1/0/0': variant('a'), '1/0/1': variant('b') } }" },
+			[['source', 'members.1/members.0/members.0/members.1']]
+		],
+		[
+			'as an arm an edit names as a variant inside an arm enrich lifts',
+			"source: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/",
+			{ bindings: "edits: { source: { '0/1/0': variant('id'), '0/1/1': variant('none') } }" },
+			[['source', 'members.0/members.1/members.1']]
 		]
 	])('%s', async (_label, rules, layers, expected) => {
 		expect(await emptyChoices(rules, layers)).toEqual(expected);
@@ -184,7 +199,39 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '', [['source', 'members.1/members.0/members.1']]],
 		['nothing, and the clause hoist moves the optional sequence that holds the choice the factoring rewrote into a rule of its own', "source: ($) => seq('(', optional(seq(',', choice(choice($.a, choice()), optional($.b)), $.a)), ')'), a: () => 'a', b: () => 'b'", '', [['source_group', 'members.1/members.0/members.1']]],
 		['the whole rule whose arm enrich lifted', LIFTED, "edits: { source: { '.': () => /x/ } }", []],
-		['the arm enrich lifted', LIFTED, "edits: { source: { 0: () => 'z' } }", []]
+		['the arm enrich lifted', LIFTED, "edits: { source: { 0: () => 'z' } }", []],
+		[
+			'the rule with one whose optional choice holds the choice inside a repeat, and carves that choice into a variant',
+			"source: ($) => seq('(', 'b', ')')",
+			"rules: { source: reauthored('alias-shape', ($) => seq('(', choice(blank(), repeat(choice('a', choice())), 'b'), ')')) }, edits: { source: { 1: variant('x') } }",
+			[['source_x', 'members.1/content/members.1']]
+		],
+		['the rule whose inline token shares its mint with a rule spelling the same token another way', SHARED_TOKEN, "edits: { a: { '.': () => /x/ } }", []],
+		['the rule whose inline token shares its mint with a rule spelling the same token another way, minted second', SHARED_TOKEN_SECOND, "edits: { a: { '.': () => /x/ } }", []],
+		[
+			'the rule spelling the same token another way as the rule whose inline token shares its mint',
+			SHARED_TOKEN,
+			"edits: { _a: { '.': () => /x/ } }",
+			[
+				['a', 'members.1/content/content/members.1/members.0/members.1'],
+				['a', 'members.1/content/content/members.1/members.1/members.1']
+			]
+		],
+		[
+			'the start rule with one copying part of an arm enrich lifted from a rule it does not reach',
+			UNREACHED_LIFT,
+			"rules: { source: reauthored('alias-shape', ($) => seq(repeat($.id), copy.base('root_arm', '0'))) }",
+			[['root_arm', 'members.1/members.1']]
+		],
+		[
+			'the start rule with one copying the whole arm enrich lifted from a rule it does not reach',
+			UNREACHED_LIFT,
+			"rules: { source: reauthored('alias-shape', ($) => seq(repeat($.id), copy.base('root_arm'))) }",
+			[
+				['root_arm', 'members.1/members.1'],
+				['_root_arm_source', 'members.1/members.1']
+			]
+		]
 	])('is refused only where the final rules hold it when an edit replaces %s', async (_label, rules, config, expected) => {
 		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
 		const base = resolve(dir, 'base.js');

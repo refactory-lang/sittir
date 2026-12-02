@@ -24,15 +24,27 @@ export function classifyTokenChoice(choice: RuntimeRule): TokenChoiceClass {
 	return 'forms';
 }
 
-function flattenFormArms(arms: readonly RuntimeRule[]): RuntimeRule[] {
-	return arms.flatMap((arm) =>
-		isChoiceType(typeOf(arm)) && classifyTokenChoice(arm) === 'forms' ? flattenFormArms(membersOf(arm)) : [arm]
-	);
-}
-
 type Site = { readonly path: readonly number[]; readonly class: TokenChoiceClass; readonly arms: readonly RuntimeRule[]; readonly erased: readonly string[] };
 
 type Steps = { readonly up: Steps; readonly step: string } | null;
+
+interface ArmAt {
+	readonly arm: RuntimeRule;
+	readonly at: Steps;
+}
+
+const membersAt = (choice: RuntimeRule, at: Steps): ArmAt[] => membersOf(choice).map((arm, i) => ({ arm, at: stepped(at, `members.${i}`) }));
+
+function formArmsOf(arms: readonly ArmAt[]): { readonly arms: RuntimeRule[]; readonly erased: string[] } {
+	const erased: string[] = [];
+	const flat = arms.flatMap(({ arm, at }) => {
+		if (!isChoiceType(typeOf(arm)) || classifyTokenChoice(arm) !== 'forms') return [arm];
+		const inner = formArmsOf(membersAt(arm, at));
+		erased.push(...emptyChoicesAt(arm, pathOf(at)), ...inner.erased);
+		return inner.arms;
+	});
+	return { arms: flat, erased };
+}
 
 const stepped = (up: Steps, step: string): Steps => ({ up, step });
 
@@ -72,7 +84,7 @@ function innerOptionalContentOf(
 	path: readonly number[],
 	steps: Steps,
 	fielded: SitePaths
-): { readonly content: RuntimeRule; readonly erased: readonly string[] } | undefined {
+): { readonly content: RuntimeRule; readonly erased: readonly string[]; readonly consumed: () => { readonly arms: RuntimeRule[]; readonly erased: string[] } } | undefined {
 	let content = optionalContentOf(rule);
 	if (content === undefined) return undefined;
 	const erased = erasedAt(rule, steps);
@@ -89,7 +101,12 @@ function innerOptionalContentOf(
 		at = contentAt;
 		content = inner;
 	}
-	return { content, erased };
+	const step = stepInto(holder, content);
+	const consumed = (): { readonly arms: RuntimeRule[]; readonly erased: string[] } => {
+		if (step !== undefined) return formArmsOf([{ arm: content, at: stepped(held, step) }]);
+		return formArmsOf(membersOf(content).map((arm) => ({ arm, at: stepped(held, `members.${membersOf(holder).indexOf(arm)}`) })));
+	};
+	return { content, erased, consumed };
 }
 
 function outermostChoices(rule: RuntimeRule, path: readonly number[], at: readonly number[], steps: Steps, fielded: SitePaths): Site[] {
@@ -98,9 +115,10 @@ function outermostChoices(rule: RuntimeRule, path: readonly number[], at: readon
 	const optional = innerOptionalContentOf(rule, at, steps, fielded);
 	if ((optional !== undefined || isChoiceType(t)) && isFieldedAt(fielded, at)) return [];
 	if (optional !== undefined) {
-		const { content, erased } = optional;
-		const forms = isChoiceType(typeOf(content)) && classifyTokenChoice(content) === 'forms';
-		return [{ path, class: forms ? 'forms' : 'presence', arms: [...(forms ? flattenFormArms(membersOf(content)) : [content]), BLANK], erased }];
+		const { content, erased, consumed } = optional;
+		if (!isChoiceType(typeOf(content)) || classifyTokenChoice(content) !== 'forms') return [{ path, class: 'presence', arms: [content, BLANK], erased }];
+		const forms = consumed();
+		return [{ path, class: 'forms', arms: [...forms.arms, BLANK], erased: [...erased, ...forms.erased] }];
 	}
 	if (isChoiceType(t)) {
 		const kind = classifyTokenChoice(rule);
@@ -108,7 +126,8 @@ function outermostChoices(rule: RuntimeRule, path: readonly number[], at: readon
 			...(kind === 'presence' ? membersOf(rule).flatMap((member, i) => (isEmptyChoice(member) ? [pathOf(stepped(steps, `members.${i}`))] : [])) : []),
 			...emptyChoicesAt(rule, pathOf(steps))
 		];
-		return [{ path, class: kind, arms: flattenFormArms(membersOf(rule)), erased }];
+		const forms = formArmsOf(membersAt(rule, steps));
+		return [{ path, class: kind, arms: forms.arms, erased: [...erased, ...forms.erased] }];
 	}
 	if (isSeqType(t)) return membersOf(rule).flatMap((member, i) => outermostChoices(member, [...path, i], [...at, i], stepped(steps, `members.${i}`), fielded));
 	if (contentOf(rule) !== undefined)

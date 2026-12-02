@@ -544,6 +544,7 @@ function hoistWithinArms(
 	}
 	const consumed = new Set<string>();
 	const hoistedArms = new Map<number, readonly RuntimeRule[]>();
+	const erased: string[] = [];
 	for (const [arm, armEntries] of byArm) {
 		const lift = enrichLiftArmOf(arms[arm]!);
 		const within = armEntries.map(([key, value]): [string, VariantPlaceholder] => [key.slice(key.indexOf('/') + 1), value]);
@@ -552,11 +553,12 @@ function hoistWithinArms(
 		if (hoisted === null) continue;
 		if (lift !== null) wireSetLiftBody(lift.liftName, { type: 'BLANK' } as unknown as RuntimeRule);
 		hoistedArms.set(arm, membersOf(hoisted.rule));
+		erased.push(...emptyChoicesAt(hoisted.rule, '').map((path) => joinedPath(`members.${arm}`, path.split('/').slice(precStack.length).join('/'))));
 		for (const [key] of armEntries) consumed.add(key);
 	}
 	if (hoistedArms.size === 0) return null;
 	const flat = reconstructContainer(core, arms.flatMap((member, i) => hoistedArms.get(i) ?? [member]));
-	return { rule: wrapInPrec(flat, precStack), consumed };
+	return { rule: wrapInPrec(withEmptyChoices(flat, erased), precStack), consumed };
 }
 
 function withoutVariantOf(rule: RuntimeRule, owner: string): RuntimeRule {
@@ -671,10 +673,11 @@ function planSiblingVariantHoist(
 	if (bareArm >= 0) return bail(`arm ${bareArm} would hoist to a variant with no token of its own and at most one named child`);
 	const steps = armStepsOf(member!, through);
 	const memberPath = memberPathOf(rule, at);
-	const choiceStep = choice === member ? '' : childStepOf(member!, choice);
+	const held = through === 'optional' ? optionalContentOf(member!)! : choice;
+	const heldStep = through === 'optional' ? optionalContentStepOf(member!) : held === member ? '' : childStepOf(member!, held);
 	const erased = [
 		...emptyChoicesAt(member, memberPath),
-		...(choiceStep === undefined || choiceStep === '' ? [] : emptyChoicesAt(choice, joinedPath(memberPath, choiceStep))),
+		...(heldStep === undefined || heldStep === '' ? [] : emptyChoicesAt(held, joinedPath(memberPath, heldStep))),
 		...[
 			...(through === 'optional' ? droppedEmptyChoices(member!).map((i) => `members.${i}`) : []),
 			...choiceMembers.flatMap((arm, i) => (isEmptyChoice(arm) && steps[i] !== undefined ? [steps[i]!] : []))
@@ -689,14 +692,24 @@ function childStepOf(holder: RuntimeRule, child: RuntimeRule): string | undefine
 	return index < 0 ? undefined : `members.${index}`;
 }
 
+function optionalContentStepOf(optional: RuntimeRule): string | undefined {
+	if (optional.type === 'OPTIONAL') return 'content';
+	const at = membersOf(optional).indexOf(optionalContentOf(optional)!);
+	return at < 0 ? undefined : `members.${at}`;
+}
+
+function optionalContentPathOf(optional: RuntimeRule, path: string): string | undefined {
+	const step = optionalContentStepOf(optional);
+	if (step !== undefined) return joinedPath(step, path);
+	const [head, ...rest] = path.split('/');
+	const arm = /^members\.(\d+)$/.exec(head ?? '');
+	const original = arm === null ? undefined : membersOf(optional).flatMap((member, i) => (isBlank(member) ? [] : [i]))[Number(arm[1])];
+	return original === undefined ? undefined : [`members.${original}`, ...rest].join('/');
+}
+
 function armStepsOf(member: RuntimeRule, through: HoistPosition['through']): readonly (string | undefined)[] {
 	if (through === 'field') return membersOf(contentOf(member)).map((_, i) => `content/members.${i}`);
-	if (through === 'optional') {
-		const content = optionalContentOf(member)!;
-		const at = member.type === 'OPTIONAL' ? 0 : membersOf(member).indexOf(content);
-		const step = member.type === 'OPTIONAL' ? 'content' : at < 0 ? undefined : `members.${at}`;
-		return [...membersOf(content).map((_, i) => (step === undefined ? undefined : `${step}/members.${i}`)), undefined];
-	}
+	if (through === 'optional') return [...membersOf(optionalContentOf(member)!).map((_, i) => optionalContentPathOf(member, `members.${i}`)), undefined];
 	if (member.type === 'OPTIONAL') return ['content', undefined];
 	return membersOf(member).map((_, i) => `members.${i}`);
 }
@@ -1546,8 +1559,7 @@ function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown; erased: readon
 		const dropped = [...own, ...droppedEmptyChoices(rule).map((i) => `members.${i}`)];
 		if (!matchesEmpty(optional)) return { nonEmpty: optional, erased: dropped };
 		const inner = extractNonEmpty(optional);
-		const at = rule.type === 'OPTIONAL' ? 'content' : membersOf(rule).includes(optional) ? `members.${membersOf(rule).indexOf(optional)}` : undefined;
-		return inner === null ? null : { nonEmpty: inner.nonEmpty, erased: [...dropped, ...(at === undefined ? [] : inner.erased.map((path) => joinedPath(at, path)))] };
+		return inner === null ? null : { nonEmpty: inner.nonEmpty, erased: [...dropped, ...inner.erased.flatMap((path) => optionalContentPathOf(rule, path) ?? [])] };
 	}
 	if (isChoiceType(t)) {
 		const members = membersOf(rule);
