@@ -161,8 +161,8 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 
 export type AssembledNode = StorageNode | AssembledAlias;
 
-export function storageNodeOf(node: AssembledNode): StorageNode {
-	return node.modelType === 'alias' ? node.storageNode : node;
+export function storageNodeOf<T extends StorageNode>(node: T | AssembledAlias<T>): T {
+	return node.modelType === 'alias' ? node.storageNode : (node as T);
 }
 
 // on AssembledNodeBase, inherited by every node class:
@@ -248,15 +248,19 @@ A.6's display-site facts:
 - **R1. A switch on `x.modelType`** (the 15 in § Decided sites):
   - The function takes `modelType: ModelType = x.modelType` as its last parameter and switches on it.
   - Add `case 'alias': return f(…same arguments…, (x as AssembledAlias).storageNode.modelType);`.
-  - In each other case, bind `const n = x as Extract<StorageNode, { readonly modelType: '<that case>' }>;` and use `n` where the case used the narrowed `x`.
+  - In each other case, bind `const n = x as C | AssembledAlias<C>;`, where `C` is the case's class, and use `n` where the case used the narrowed `x`. `n` is either the node of that class or an alias whose storage is one, so the cast is true for both.
+  - Reads on `n` of a member § What the alias declares lists stay on `n`. For any other read, the compiler reports TS2339 on the `AssembledAlias<C>` half, and R5 sends it through `storageNodeOf(n)`, which is typed `C`.
+  - A case that passes `n` whole to a helper typed `C` gets TS2345. Widen that helper's parameter to `C | AssembledAlias<C>`, and its body follows R5 the same way. A helper also called with a plain `C` still accepts it.
   - Replace a `default:` with the remaining model types written out, then `default: { const unreachable: never = modelType; throw new Error(\`${String(unreachable)}: no case\`); }`.
 
-  This is the only dispatch on an alias in a switch.
+  This is the only dispatch on an alias in a switch. Identity comes from the alias and shape from its storage, as on master's display node, and the compiler lists every place that has to choose between them.
 - **R2. A comparison `x.modelType === '<m>'` or `!== '<m>'`, where `m` isn't `'alias'`:** it becomes `storageNodeOf(x).modelType === '<m>'`.
 - **R3. A TS2860 on `x instanceof C`** (the class-test guard; the appendix's 438 sites are the cross-check):
   - **A bare test,** whose narrowed value is not used after it: `x instanceof C` becomes `storageNodeOf(x) instanceof C`.
   - **A test whose narrowed value is used:** bind `const xStorage = storageNodeOf(x);` just before, named after `x` with the suffix `Storage`, and test `xStorage instanceof C`. Inside the narrowed region, shape reads use `xStorage`, and reads of members § What the alias declares lists stay on `x`.
-  - This holds for every node class, `AssembledSupertypeEnvelope` included.
+  - This holds for every node class. A test of `AssembledSupertypeEnvelope` may instead read `x.modelType === 'supertypeEnvelope'`: an alias is never one.
+  - **A test whose narrowed value is returned or passed whole** (a list of nodes, an argument): when the value must keep the alias's identity, it is the R1 binding, `x as C | AssembledAlias<C>` after `storageNodeOf(x) instanceof C`. The compiler then reports each consumer that reads its shape.
+  - **A left side that may be `undefined`:** `x !== undefined && storageNodeOf(x) instanceof C`.
   - **An appendix site the compiler doesn't list** has a left side whose type excludes the alias, and stays as it is. When that type is `unknown` or `any`, it's Stop rule 2: the guard can't see it, and it could hold an alias at run time.
   - **Anything else** is Stop rule 2.
 - **R4. A compile error from adding `AssembledAlias` to the union.**
@@ -266,6 +270,10 @@ A.6's display-site facts:
   - **A function parameter typed with one node class** (for example `AssembledPattern`) that receives `storageNodeOf(x)` after R3 needs no change.
   - **Any other** TS2367, TS2322 or TS2345 naming `AssembledAlias`, `AssembledNode` or `'alias'` is Stop rule 1.
 - **R5. A shape read on a node that may be an alias.** TS2339 `Property '<m>' does not exist on type 'AssembledAlias<…>'`, for a member § What the alias declares doesn't list: `x.<m>` becomes `storageNodeOf(x).<m>`. When the same `x` has two or more such reads in one function, bind `const xStorage = storageNodeOf(x);` once and read through it. A write (`x.<m> = …`, or a mutating call on `x.<m>`) is Stop rule 2. A TS2339 for a listed member is Stop rule 8.
+- **R6. A cast to a node class** (`x as AssembledC`), which the compiler can't check. On implement's tree there are 19 outside tests: 9 in `from.ts`, 2 each in `templates.ts` and `shared.ts`, and 1 each in `rule-lookup.ts`, `types.ts`, `factory-map.ts`, `node-projection.ts`, `scc.ts` and `node-map.ts`.
+  - If the cast value is used only for shape, it becomes `storageNodeOf(x) as AssembledC`.
+  - If its identity is used too, it becomes `x as AssembledC | AssembledAlias<AssembledC>`, and R5 follows.
+  - `factory-map.ts:97` is the first kind: an alias over a separated list reads the list's shape from its storage.
 
 ## Decided sites
 
@@ -528,7 +536,8 @@ void branchStorage;
   - Then run `alias-storages.test.ts`. Expected: it passes.
 - [ ] **Step 3: Check the sweep.** Python over the tree (tests excluded) finds no:
   - TS2860 in either package (the compiler is the check for class tests);
-  - `.modelType ===`/`!==` against a literal other than `'alias'` or `'supertypeEnvelope'` whose left side isn't `storageNodeOf(…)`, an `…Storage` binding, an R1 case binding `n`, or `node.storageNode`;
+  - `as AssembledC` or `as AbstractAssembledC` cast whose operand isn't `storageNodeOf(…)` or an `…Storage` binding, or whose target type doesn't include `AssembledAlias<…>` (R6);
+  - `.modelType ===`/`!==` against a literal other than `'alias'` or `'supertypeEnvelope'` whose left side isn't `storageNodeOf(…)`, an `…Storage` binding, or `node.storageNode`;
   - hit for `aliasStorageNode`, `aliasDisplays`, `layoutNodeOf` or `aliasNodeOf`;
   - hit for `aliasStorage\b`, outside node-model's `SerializedAlias`, `NodeModelAlias` inside `resolvedModelNodes`, normalize's `aliasStorages`/`AliasStorage`, and `dsl/symbol-table.ts`'s local map.
 
