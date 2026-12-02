@@ -36,7 +36,7 @@ import { isNarrowPlaceholder, type NarrowPlaceholder } from '../primitives/narro
 import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/rename.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
-import { withAnnotations, withHoistedAnnotation } from '../annotations.ts';
+import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withoutEmptyChoices } from '../annotations.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
 import {
 	wireRenameLift,
@@ -98,7 +98,7 @@ import {
 } from '../../types/runtime-shapes.ts';
 import type { RuntimeRule, FieldLike } from '../../types/runtime-shapes.ts';
 import { makeRuleMetadata } from '../rule-metadata.ts';
-import { flattenedListBody, isArmChoice, isBlank, isHiddenKind, lexesAsOneToken, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
+import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, lexesAsOneToken, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
 
@@ -543,6 +543,7 @@ function hoistWithinArms(
 	}
 	const consumed = new Set<string>();
 	const hoistedArms = new Map<number, readonly RuntimeRule[]>();
+	const erased: string[] = [];
 	for (const [arm, armEntries] of byArm) {
 		const lift = enrichLiftArmOf(arms[arm]!);
 		const within = armEntries.map(([key, value]): [string, VariantPlaceholder] => [key.slice(key.indexOf('/') + 1), value]);
@@ -551,11 +552,12 @@ function hoistWithinArms(
 		if (hoisted === null) continue;
 		if (lift !== null) wireSetLiftBody(lift.liftName, { type: 'BLANK' } as unknown as RuntimeRule);
 		hoistedArms.set(arm, membersOf(hoisted.rule));
+		erased.push(...emptyChoicesAt(hoisted.rule));
 		for (const [key] of armEntries) consumed.add(key);
 	}
 	if (hoistedArms.size === 0) return null;
 	const flat = reconstructContainer(core, arms.flatMap((member, i) => hoistedArms.get(i) ?? [member]));
-	return { rule: wrapInPrec(flat, precStack), consumed };
+	return { rule: wrapInPrec(withEmptyChoices(flat, erased), precStack), consumed };
 }
 
 function withoutVariantOf(rule: RuntimeRule, owner: string): RuntimeRule {
@@ -593,6 +595,8 @@ interface SiblingVariantHoistPlan {
 	readonly choiceMembers: RuntimeRule[];
 	readonly parsed: HoistVariantPath[];
 	readonly lifted: ReadonlyArray<{ altIdx: number; lift: NonNullable<ReturnType<typeof enrichLiftArmOf>> }>;
+	readonly erased: readonly string[];
+	readonly armErased: ReadonlyMap<number, readonly string[]>;
 }
 
 function planSiblingVariantHoist(
@@ -667,7 +671,16 @@ function planSiblingVariantHoist(
 	if (emptyArm >= 0) return bail(`arm ${emptyArm} would hoist to a variant that matches the empty string`);
 	const bareArm = choiceMembers.findIndex((arm) => variantBranchIsUnmaterializable(body(arm)));
 	if (bareArm >= 0) return bail(`arm ${bareArm} would hoist to a variant with no token of its own and at most one named child`);
-	return { precStack, body, choice, choiceMembers, parsed, lifted };
+	const held = through === 'optional' ? optionalContentOf(member!)! : choice;
+	const armErased = new Map<number, string[]>();
+	const carry = (arm: number, records: readonly string[]): void => void armErased.set(arm, [...(armErased.get(arm) ?? []), ...records]);
+	choiceMembers.forEach((arm, i) => {
+		if (isEmptyChoice(arm)) carry(i, emptyChoicesWithin(arm));
+	});
+	const dropped = through === 'optional' ? droppedEmptyChoices(member!).flatMap((i) => emptyChoicesWithin(membersOf(member!)[i])) : [];
+	if (absent !== undefined) carry(absent.idx, dropped);
+	const erased = [...emptyChoicesAt(member), ...(held === member ? [] : emptyChoicesAt(held)), ...(absent === undefined ? dropped : [])];
+	return { precStack, body, choice, choiceMembers, parsed, lifted, erased, armErased };
 }
 
 function hoistPositionOf(site: HoistSite, core: RuntimeRule): HoistPosition | undefined {
@@ -765,7 +778,8 @@ function tryHoistSiblingVariants(
 	if (wireIsExtraRule(parentKind)) return bail(`'${parentKind}' is an extra; a non-token rule may not appear inside an extra`);
 	const authored = plan.parsed.map((p) => polymorphVisibleName(parentKind, variantMintName(p.v))).find((name) => wireHasAuthoredRule(name));
 	if (authored !== undefined) return bail(`'${authored}' is an authored rule and would not carry the hoisted scaffolding`);
-	return buildHoistedVariants(plan, parentKind);
+	const hoisted = buildHoistedVariants(plan, parentKind);
+	return { ...hoisted, rule: withEmptyChoices(clearedEmptyChoices(hoisted.rule), plan.erased) };
 }
 
 function peelPrecWrappersFromRule(rule: RuntimeRule): {
@@ -834,7 +848,7 @@ function buildHoistedVariants(plan: SiblingVariantHoistPlan, parentKind: string)
 		}
 		refs.push({
 			altIdx: resolvedAlt,
-			ref: withVariantAnnotation(symbolRef(name), p.v.name, variantOwnerKind(parentKind, p.v), p.v.default === true || isDefaultArm(altMember)),
+			ref: withEmptyChoices(withVariantAnnotation(symbolRef(name), p.v.name, variantOwnerKind(parentKind, p.v), p.v.default === true || isDefaultArm(altMember)), plan.armErased.get(resolvedAlt) ?? []),
 			name,
 			declaredDefault: p.v.default === true
 		});
@@ -1154,8 +1168,16 @@ function refuseSameSite(member: RuntimeRule, key: string): void {
 function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: string, enclosing?: readonly RuntimeRule[]): RuntimeRule {
 	const textToken = wireTextTokenOf(originalMember);
 	if (textToken !== undefined && rewritesText(patch)) {
-		wireDepositTextToken(textToken, (body) => resolvePatch(patch, body, key));
-		return originalMember;
+		const carried = emptyChoicesAt(originalMember);
+		let kept: readonly string[] = [];
+		wireDepositTextToken(textToken, (body) => {
+			const out = resolvePatch(patch, withEmptyChoices(body, carried), key);
+			if (carried.length === 0) return out;
+			const within = new Set(emptyChoicesWithin(out));
+			kept = carried.filter((record) => within.has(record));
+			return clearedEmptyChoicesWithin(out, carried);
+		});
+		return withEmptyChoices(clearedEmptyChoices(originalMember), kept);
 	}
 	if (typeof patch === 'function') return resolvePatch(patch(replacingDollar(key), originalMember), originalMember, key, enclosing);
 	refuseBlankSite(patch, originalMember);
@@ -1189,8 +1211,11 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 	if (isVariantPlaceholder(patch)) {
 		if (textToken !== undefined) {
 			const { annotations } = originalMember as RuntimeRule & { annotations?: RuleAnnotations };
-			const body = wireTextTokenBody(textToken);
-			return resolvePatch(patch, (annotations === undefined ? body : { ...(body as object), annotations }) as RuntimeRule, key, enclosing);
+			const body = wireTextTokenBody(textToken) as RuntimeRule;
+			const own = withoutEmptyChoices(annotations);
+			const { annotations: _annotations, ...bare } = body as RuntimeRule & { annotations?: RuleAnnotations };
+			const faced = annotations === undefined ? body : withEmptyChoices((own === undefined ? bare : { ...bare, annotations: own }) as RuntimeRule, emptyChoicesAt(body));
+			return resolvePatch(patch, withEmptyChoices(faced, emptyChoicesAt(originalMember)), key, enclosing);
 		}
 		const parentKind = wireGetCurrentRuleKind();
 		if (!parentKind) {
@@ -1451,7 +1476,7 @@ export function registerAliasedVariant(
 				`Tree-sitter rejects syntactic rules that match empty. Restructure the parent rule (e.g. lift the empty case outside the choice) before splitting.`
 		);
 	}
-	const carved = factored ? factored.nonEmpty : originalMember;
+	const carved = factored ? withEmptyChoices(factored.nonEmpty, factored.erased) : originalMember;
 	const symbols = wireSymbols();
 	const body = symbols === undefined ? carved : flattenedListBody(carved, symbols);
 	if (!wireRegisterSyntheticRule(ruleName, bodyWrapper(hoistedUnlessToken(body as RuntimeRule)))) {
@@ -1474,12 +1499,12 @@ function hoistedUnlessToken(body: RuntimeRule): RuntimeRule {
 	return lexesAsOneToken(body) ? body : withHoistedAnnotation(body);
 }
 
-function factorOutEmptiness(rule: RuntimeRule): { nonEmpty: unknown } | null {
+function factorOutEmptiness(rule: RuntimeRule): { nonEmpty: unknown; erased: readonly string[] } | null {
 	if (!matchesEmpty(rule)) return null;
 	return extractNonEmpty(rule);
 }
 
-function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown } | null {
+function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown; erased: readonly string[] } | null {
 	const t = rule.type;
 	if (isPlainRepeatType(t)) {
 		const r = rule as unknown as Record<string, unknown>;
@@ -1487,16 +1512,23 @@ function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown } | null {
 			...r,
 			type: 'REPEAT1'
 		};
-		return { nonEmpty };
+		return { nonEmpty, erased: [] };
 	}
+	const own = emptyChoicesAt(rule);
 	const optional = optionalContentOf(rule);
-	if (optional !== undefined) return matchesEmpty(optional) ? extractNonEmpty(optional) : { nonEmpty: optional };
+	if (optional !== undefined) {
+		const dropped = [...own, ...droppedEmptyChoices(rule).flatMap((i) => emptyChoicesWithin(membersOf(rule)[i]))];
+		if (!matchesEmpty(optional)) return { nonEmpty: optional, erased: dropped };
+		const inner = extractNonEmpty(optional);
+		return inner === null ? null : { nonEmpty: inner.nonEmpty, erased: [...dropped, ...inner.erased] };
+	}
 	if (isChoiceType(t)) {
 		const members = membersOf(rule);
 		const nonEmpty = members.filter((m) => !matchesEmpty(m));
 		if (nonEmpty.length === 0) return null;
-		if (nonEmpty.length === 1) return { nonEmpty: nonEmpty[0] };
-		return { nonEmpty: { type: t, members: nonEmpty } };
+		const erased = [...own, ...members.flatMap((m) => (matchesEmpty(m) ? emptyChoicesWithin(m) : []))];
+		if (nonEmpty.length === 1) return { nonEmpty: nonEmpty[0], erased };
+		return { nonEmpty: { type: t, members: nonEmpty }, erased };
 	}
 	if (isSeqType(t)) {
 		const members = [...membersOf(rule)];
@@ -1504,7 +1536,7 @@ function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown } | null {
 			const factored = extractNonEmpty(members[i]!);
 			if (factored) {
 				members[i] = factored.nonEmpty as RuntimeRule;
-				return { nonEmpty: { type: t, members } };
+				return { nonEmpty: { type: t, members }, erased: [...own, ...factored.erased] };
 			}
 		}
 		return null;
