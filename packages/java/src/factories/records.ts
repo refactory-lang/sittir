@@ -985,7 +985,9 @@ function withCastExpression(node: object, setter: string, args: readonly unknown
 				args,
 				(
 					...values: Admit<
-						Extract<NonNullable<NonNullable<T.CastExpression.Config>['types']>, readonly unknown[]>[number][]
+						NonEmptyArray<
+							Extract<NonNullable<NonNullable<T.CastExpression.Config>['types']>, readonly unknown[]>[number]
+						>
 					>
 				) =>
 					rebuilt(node, handle, () =>

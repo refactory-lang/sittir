@@ -32,8 +32,8 @@ import {
 } from './shared.ts';
 import { formDefinedProperties } from './refine-emit.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
-import { armCrossingClears, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
-import { collectKindEntries, errorKindEntry, findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
+import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
+import { collectKindEntries, errorKindEntry, findKindEntry, kindDiscriminantExpr, type KindEnumEntry } from './kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
 import type { RecordPlace } from './record-layout.ts';
@@ -637,8 +637,8 @@ function handleSharedLines(shared: HandleShared): string[] {
 	];
 }
 
-function admittedSlot(kind: string, slot: string, value: string): string {
-	return `admitSlot(handle, ${JSON.stringify(kind)}, ${JSON.stringify(slot)}, ${value})`;
+function admittedSlot(kindId: string, slot: string, value: string): string {
+	return `admitSlot(handle, ${kindId}, ${JSON.stringify(slot)}, ${value})`;
 }
 
 function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
@@ -650,6 +650,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap,
 	);
 	const formDefined = formDefinedProperties(nodeMap, node.kind);
 	const branch = coOptionalBranchOfNode(node);
+	const kindId = kindDiscriminantExpr(node.kind, nodeMap, kindEntries);
 	return node.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
 		const method = f.propertyName;
 		const envelopeType = splicedEnvelopeType(f, nodeMap);
@@ -660,11 +661,11 @@ function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap,
 			const storageList = storedSlotType(f, node.typeName);
 			if (finalSeatOf(f) !== undefined && admitted !== '')
 				throw emitShapeFailure({ code: 'final-seat-with-envelope', message: `wrap: ${node.kind}.${f.name} has a final seat and admits the envelope ${envelopeType}; a rest setter cannot type both` });
-			const restType = finalSeatOf(f) === undefined ? slotListTypeOf(f, () => `${storageList}[number]${admitted}`, 'mutable') : storageList;
+			const restType = finalSeatOf(f) === undefined ? slotListTypeOf(f, () => `${storageList}[number]${admitted}`, 'mutable', !(node instanceof AssembledList) && armRequiredSlot(node, node.slots, f)) : storageList;
 			return {
 				name: method,
 				params: `...v: ${restType}`,
-				body: `${wrapFn}({ ...$edited(data), ${clearedKeys}${f.storageKey}: ${admittedSlot(node.kind, method, splicedEnvelopeAdmission(f, `restItems(${JSON.stringify(method)}, v)`, nodeMap, kindEntries, node.typeName))} }, tree)`
+				body: `${wrapFn}({ ...$edited(data), ${clearedKeys}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, `restItems(${JSON.stringify(method)}, v)`, nodeMap, kindEntries, node.typeName))} }, tree)`
 			};
 		}
 		const setterValueType = `${storedSlotType(f, node.typeName)}${admitted}${hasBlankArm(f) ? ' | null' : ''}`;
@@ -682,7 +683,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap,
 					? `(v ?? ${JSON.stringify(f.optionDefaultArm)})`
 					: 'v';
 		const setOf = (cleared: string): string =>
-			`${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${admittedSlot(node.kind, method, splicedEnvelopeAdmission(f, blankFromInput(hasBlankArm(f), input), nodeMap, kindEntries, node.typeName))}${branchDefaults} }, tree)`;
+			`${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, blankFromInput(hasBlankArm(f), input), nodeMap, kindEntries, node.typeName))}${branchDefaults} }, tree)`;
 		const set = setOf('');
 		return {
 			name: method,

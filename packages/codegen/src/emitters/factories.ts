@@ -1111,7 +1111,8 @@ export function restSetterType(
 	f: AssembledNonterminal,
 	configType: string,
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	armRequired: boolean = false
 ): string | undefined {
 	if (!isListStorage(f, nodeMap)) return undefined;
 	return slotListTypeOf(
@@ -1123,7 +1124,8 @@ export function restSetterType(
 					? constructionFieldElementType(s, nodeMap, kindEntries)
 					: `Extract<NonNullable<NonNullable<${configType}>['${s.propertyName}']>, readonly unknown[]>[number]`
 			),
-		'mutable'
+		'mutable',
+		armRequired
 	);
 }
 
@@ -1132,12 +1134,13 @@ export function slotSetter(
 	configType: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
-	required: boolean = isRequired(f)
+	armRequired: boolean = false
 ): SlotSetter {
-	const restType = restSetterType(f, configType, nodeMap, kindEntries);
-	if (restType !== undefined) return { name: f.propertyName, input: restType, optional: !required, rest: true };
+	const optional = !isRequired(f) && !armRequired;
+	const restType = restSetterType(f, configType, nodeMap, kindEntries, armRequired);
+	if (restType !== undefined) return { name: f.propertyName, input: restType, optional, rest: true };
 	const elemType = setterElemType(f, constructionFieldElementType(f, nodeMap, kindEntries), configType, nodeMap);
-	return { name: f.propertyName, input: required && !isRequired(f) ? `NonNullable<${elemType}>` : elemType, optional: !required, rest: false };
+	return { name: f.propertyName, input: armRequired && !isRequired(f) ? `NonNullable<${elemType}>` : elemType, optional, rest: false };
 }
 
 interface CoOptionalBranch {
@@ -1188,12 +1191,12 @@ export function exclusiveArmsOf(node: FieldCarryingNode, slots: readonly Assembl
 	const { armCount } = stamped[0]!.arms!;
 	const armIndexes = [...Array(armCount).keys()];
 	const heldByAll = (slot: AssembledNonterminal): boolean => slot.arms!.held.length === armCount;
-	if (stamped.every((slot) => heldByAll(slot) || slot.storageInfo?.kind === 'boolean')) return undefined;
 	const shape = (index: number): { keys: string[]; needed: string[] } => ({
 		keys: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index)).map((slot) => slot.propertyName),
 		needed: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index && held.required)).map((slot) => slot.propertyName)
 	});
 	const arms = armIndexes.map(shape).filter((arm, at, all) => all.findIndex((other) => keyUnion(other.keys) === keyUnion(arm.keys) && keyUnion(other.needed) === keyUnion(arm.needed)) === at);
+	if (stamped.every((slot) => heldByAll(slot) || slot.storageInfo?.kind === 'boolean') && arms.every((arm) => keyUnion(arm.needed) === keyUnion(arms[0]!.needed))) return undefined;
 	return { keys: stamped.map((slot) => slot.propertyName), arms };
 }
 
@@ -1266,7 +1269,7 @@ function fieldCarryingBuiltTypeSurface(
 		const registeredHere = new Set(registeredSlots(node));
 		const formDefined = formDefinedProperties(nodeMap, node.kind);
 		setters = [
-			...slots.filter((f) => !registeredHere.has(f) && !formDefined.has(f.propertyName)).map((f) => slotSetter(f, configType, nodeMap, kindEntries, setterRequired(node, slots, f))),
+			...slots.filter((f) => !registeredHere.has(f) && !formDefined.has(f.propertyName)).map((f) => slotSetter(f, configType, nodeMap, kindEntries, armRequiredSlot(node, slots, f))),
 			...registeredSlots(node).map((f) => slotSetter(f, `T.${node.typeName}.Options`, nodeMap, kindEntries))
 		];
 	}
@@ -2417,7 +2420,7 @@ function fieldCarryingFactoryText(
 		for (const f of slots) {
 			if (registeredSet.has(f) || formDefined.has(f.propertyName)) continue;
 			const method = f.propertyName;
-			const restType = restSetterType(f, configType, nodeMap, kindEntries);
+			const restType = restSetterType(f, configType, nodeMap, kindEntries, armRequiredSlot(node, slots, f));
 			if (restType !== undefined) {
 				setters.push({ name: method, params: `...values: ${admitNodes(restType)}`, ...slotSet(f, `restItems(${JSON.stringify(method)}, values)`) });
 			} else {

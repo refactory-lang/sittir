@@ -3513,7 +3513,7 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 		case 'names': {
 			const inputs = builtInputs(node);
 			const config = inputs.config as T.FieldDeclaration.Config;
-			return applySetter(args, (...values: Admit<(T.FieldIdentifier | T.FieldIdentifier.Types)[]>) =>
+			return applySetter(args, (...values: Admit<NonEmptyArray<T.FieldIdentifier | T.FieldIdentifier.Types>>) =>
 				rebuilt(node, handle, () =>
 					restItems('names', values) === undefined
 						? buildFieldDeclaration$patch(node, { ...config, names: restItems('names', values) })

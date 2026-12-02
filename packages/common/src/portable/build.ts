@@ -149,6 +149,7 @@ const scalarOf = (structure: PortableStructure): number | bigint | undefined =>
 
 const integral = (value: number | bigint): boolean => typeof value === 'bigint' || Number.isSafeInteger(value);
 const isNumber = (value: unknown): value is number | bigint => typeof value === 'number' || typeof value === 'bigint';
+const seatTakes = (seat: PortableSeat, item: unknown): boolean => (seat.count === true && isNumber(item)) || (seat.presence === true && typeof item === 'boolean');
 const numberScalar = (value: number | bigint): NonNullable<PortableBuildArm['scalar']> => (typeof value === 'bigint' ? 'bigint' : integral(value) ? 'integer' : 'float');
 const taken = (value: number | bigint | boolean, slot: PortableSlotRoute): PortableStructure | undefined => {
 	const path = slot.takers?.[typeof value === 'boolean' ? (value ? 'true' : 'false') : numberScalar(value)];
@@ -534,17 +535,19 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				if (built.holder === 'built' && containers.length === 0) throw new Error(`portable build: ${value.$path} builds its holder, which sits in a container this list does not wrap`);
 				return seated(built.value, built.holder === 'built' ? containers.slice(0, -1) : containers, false, fill);
 			}
-			const token = typeof value === 'string' ? tokenKind(value, seats) : undefined;
+			const admitting = seats.filter((s) => s.presence !== true || seatTakes(s, value));
+			if (admitting.length === 0) throw new Error(`portable build: ${slot.name} takes true or false, not ${described(value)}`);
+			const token = typeof value === 'string' ? tokenKind(value, admitting) : undefined;
 			if (token !== undefined) {
-				const seat = seats.find((s) => s.kinds.includes(token)) ?? seats[0]!;
+				const seat = admitting.find((s) => s.kinds.includes(token)) ?? admitting[0]!;
 				return seated(token, within(seat).slice(depth), false);
 			}
 			if (typeof value === 'string') {
-				const seat = leafSeatOf(value, seats) ?? seats[0]!;
+				const seat = leafSeatOf(value, admitting) ?? admitting[0]!;
 				return seated(textOf(value, [seat]), within(seat).slice(depth), false);
 			}
 			const kind = hasKind(value) ? value.$type : undefined;
-			const seat = seats.find((s) => kind !== undefined && s.kinds.includes(kind)) ?? seats[0]!;
+			const seat = admitting.find((s) => seatTakes(s, value)) ?? admitting.find((s) => kind !== undefined && s.kinds.includes(kind)) ?? admitting[0]!;
 			return seated(value, within(seat).slice(depth), false);
 		};
 		const unmounted = (placed: Placed, slot: PortableSlotRoute, path: string): unknown => {
@@ -556,7 +559,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const described = (item: unknown): string =>
 			isStructure(item) ? item.$path : typeof item === 'string' ? `"${item}"` : hasKind(item) ? nameOf(item.$type) : typeof item;
 		const coerced = (item: unknown, slot: PortableSlotRoute, path: string): unknown => {
-			if ((typeof item !== 'boolean' && !isNumber(item)) || slot.seats.some((seat) => seat.count === true || (seat.presence === true && typeof item === 'boolean'))) return item;
+			if ((typeof item !== 'boolean' && !isNumber(item)) || slot.seats.some((seat) => seatTakes(seat, item))) return item;
 			const scalar = taken(item, slot);
 			if (scalar === undefined) throw new Error(`portable build: ${path}'s ${slot.name} builds no ${typeof item === 'boolean' ? item : `${numberScalar(item)} number`}`);
 			return scalar;

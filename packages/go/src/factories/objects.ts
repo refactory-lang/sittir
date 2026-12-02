@@ -2889,7 +2889,7 @@ function buildFieldDeclaration$with(node: Held, setter: string, args: readonly u
 	const config = node[INPUT] as T.FieldDeclaration.Config;
 	switch (setter) {
 		case 'names':
-			return applySetter(args, (...values: Admit<(T.FieldIdentifier | T.FieldIdentifier.Types)[]>) =>
+			return applySetter(args, (...values: Admit<NonEmptyArray<T.FieldIdentifier | T.FieldIdentifier.Types>>) =>
 				rebuilt(node, handle, () =>
 					restItems('names', values) === undefined
 						? buildFieldDeclaration({ ...config, names: restItems('names', values) })

@@ -3808,8 +3808,8 @@ The shell declares no file types (`NO_FILE_TYPES`) and no name: it stands in for
  * seqs are dropped; a spliceable bare seq member is spliced into this
  * seq's own member list. The kinds the stripped members' fixed tokens
  * parse as (`fixedTokensWithin`), and a spliced member's `fixedTokens`,
- * stay on the result's `fixedTokens`; a folded STRING keeps the whole
- * seq's. A single surviving member absorbs the seq
+ * stay on the result's `fixedTokens` (composed by `withAttrsFrom`); a
+ * folded STRING keeps the whole seq's. A single surviving member absorbs the seq
  * (`collapsedInto`: the seq's attrs, and its multiplicity composed with the
  * survivor's, so a survivor `optional` inside an `array` seq combines to
  * `array`); more than one survivor keeps the SEQ shape.
@@ -7792,7 +7792,7 @@ A field over a sequence names that sequence's one named child: tree-sitter puts 
 
 ### `packages/codegen/src/compiler/collect-slots.ts::stampArms`
 
-Stamps the slots of a structural choice with the arm that holds each and the choice's arm count, before the arms merge and a slot that only some arms hold is relaxed to optional. It stamps only when some slot is missing from some arm and the choice has a rule id; a choice whose arms all hold the same slots keeps its slots as they are. The caller does not stamp a choice that repeats (array or nonEmptyArray multiplicity, own or inherited): separate iterations may take different arms, so a config holding both arms' slots is valid. A slot already stamped by an inner choice records a blocking `unclassifiable-shape` diagnostic (`nested-arms`) rather than lose the inner stamp. Requiredness is the slot's own inside the arm, so an optional choice, which pushes optional onto every arm, stamps every slot as not required. A slot is also held, not required, by each other arm that does not hold it as a slot but writes its stored kind among its fixed tokens (`dsl/rule-attrs.ts::fixedTokensWithin`): a parse through that arm reads the token into the slot, so a build that keeps it is valid there.
+Stamps the slots of a structural choice with the arm that holds each and the choice's arm count, before the arms merge and a slot that only some arms hold is relaxed to optional. It stamps only when some slot is missing from some arm and the choice has a rule id; a choice whose arms all hold the same slots keeps its slots as they are. The caller does not stamp a choice that repeats (array or nonEmptyArray multiplicity, own or inherited): separate iterations may take different arms, so a config holding both arms' slots is valid. A slot already stamped by an inner choice records a blocking `unclassifiable-shape` diagnostic (`nested-arms`) rather than lose the inner stamp. Requiredness is the slot's own inside the arm, so an optional choice, which pushes optional onto every arm, stamps every slot as not required. A slot read by kind (`isUnnamed`) is also held, not required, by each other arm that does not hold it as a slot but writes its stored kind (`storageKindId`, else `resolvedKindId`) among its fixed tokens (`dsl/rule-attrs.ts::fixedTokensWithin`): a parse through that arm reads the token into the slot, so a build that keeps it is valid there. A slot with a field is filled from its field only, so a token another arm writes outside the field never reaches it, and that arm does not hold it.
 
 ### `packages/codegen/src/compiler/assemble.ts::perInstanceSeparator`
 

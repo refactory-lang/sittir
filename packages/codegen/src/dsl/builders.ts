@@ -41,7 +41,7 @@ import type {
 import { sym } from '../types/rule.ts';
 import { isSpliceableBareMember, withoutBlankMembers } from './rule-patterns.ts';
 import { combineMultiplicity, type LeafMultiplicity } from './rule-transforms.ts';
-import { absorbIds, withAttrsFrom, withFixedTokens, withId } from './rule-attrs.ts';
+import { absorbIds, withAttrsFrom, withId } from './rule-attrs.ts';
 
 export type PrecKind = 'left' | 'right' | 'dynamic' | undefined;
 
@@ -231,7 +231,7 @@ function slotShaped(rule: Built): boolean {
 }
 
 export function collapsedInto<R extends Built>(wrapper: Built, survivor: R): R {
-	return withFixedTokens(withWrapperMultiplicity(wrapper, survivor, withAttrsFrom(wrapper, survivor)), wrapper.fixedTokens ?? []);
+	return withWrapperMultiplicity(wrapper, survivor, withAttrsFrom(wrapper, survivor));
 }
 
 export function withWrapperMultiplicity<R extends Built>(wrapper: Built, inner: Built, result: R): R {

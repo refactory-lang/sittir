@@ -157,7 +157,7 @@ function wrapProgram$with(node: Held, setter: string, args: readonly unknown[]):
 							...$edited(data),
 							_toplevel_statements: admitSlot(
 								handle,
-								'program',
+								TSKindId.Program,
 								'toplevelStatements',
 								restItems('toplevelStatements', v)
 							)
@@ -220,7 +220,7 @@ function wrapOctalIntegerLiteral$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.OctalIntegerLiteral['_prefix']>) =>
 				rebuilt(node, handle, () =>
 					wrapOctalIntegerLiteral(
-						{ ...$edited(data), _prefix: admitSlot(handle, 'octal_integer_literal', 'prefix', v) },
+						{ ...$edited(data), _prefix: admitSlot(handle, TSKindId.OctalIntegerLiteral, 'prefix', v) },
 						tree
 					)
 				)
@@ -229,7 +229,7 @@ function wrapOctalIntegerLiteral$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.OctalIntegerLiteral['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapOctalIntegerLiteral(
-						{ ...$edited(data), _content: admitSlot(handle, 'octal_integer_literal', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.OctalIntegerLiteral, 'content', v) },
 						tree
 					)
 				)
@@ -238,7 +238,7 @@ function wrapOctalIntegerLiteral$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.OctalIntegerLiteral['_suffix']>) =>
 				rebuilt(node, handle, () =>
 					wrapOctalIntegerLiteral(
-						{ ...$edited(data), _suffix: admitSlot(handle, 'octal_integer_literal', 'suffix', v) },
+						{ ...$edited(data), _suffix: admitSlot(handle, TSKindId.OctalIntegerLiteral, 'suffix', v) },
 						tree
 					)
 				)
@@ -306,7 +306,7 @@ function wrapBinaryIntegerLiteral$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.BinaryIntegerLiteral['_prefix']>) =>
 				rebuilt(node, handle, () =>
 					wrapBinaryIntegerLiteral(
-						{ ...$edited(data), _prefix: admitSlot(handle, 'binary_integer_literal', 'prefix', v) },
+						{ ...$edited(data), _prefix: admitSlot(handle, TSKindId.BinaryIntegerLiteral, 'prefix', v) },
 						tree
 					)
 				)
@@ -315,7 +315,7 @@ function wrapBinaryIntegerLiteral$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.BinaryIntegerLiteral['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapBinaryIntegerLiteral(
-						{ ...$edited(data), _content: admitSlot(handle, 'binary_integer_literal', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.BinaryIntegerLiteral, 'content', v) },
 						tree
 					)
 				)
@@ -324,7 +324,7 @@ function wrapBinaryIntegerLiteral$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.BinaryIntegerLiteral['_suffix']>) =>
 				rebuilt(node, handle, () =>
 					wrapBinaryIntegerLiteral(
-						{ ...$edited(data), _suffix: admitSlot(handle, 'binary_integer_literal', 'suffix', v) },
+						{ ...$edited(data), _suffix: admitSlot(handle, TSKindId.BinaryIntegerLiteral, 'suffix', v) },
 						tree
 					)
 				)
@@ -386,7 +386,7 @@ function wrapDecimalFloatingPointLiteral$with(node: Held, setter: string, args: 
 			return applySetter(args, (v: NonNullable<T.DecimalFloatingPointLiteral['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapDecimalFloatingPointLiteral(
-						{ ...$edited(data), _content: admitSlot(handle, 'decimal_floating_point_literal', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.DecimalFloatingPointLiteral, 'content', v) },
 						tree
 					)
 				)
@@ -437,7 +437,7 @@ function wrapHexFloatingPointLiteral$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.HexFloatingPointLiteral['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapHexFloatingPointLiteral(
-						{ ...$edited(data), _content: admitSlot(handle, 'hex_floating_point_literal', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.HexFloatingPointLiteral, 'content', v) },
 						tree
 					)
 				)
@@ -485,7 +485,7 @@ function wrapCharacterLiteral$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (v: NonNullable<T.CharacterLiteral['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapCharacterLiteral(
-						{ ...$edited(data), _content: admitSlot(handle, 'character_literal', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.CharacterLiteral, 'content', v) },
 						tree
 					)
 				)
@@ -533,7 +533,7 @@ function wrapStringInterpolation$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.StringInterpolation['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapStringInterpolation(
-						{ ...$edited(data), _expression: admitSlot(handle, 'string_interpolation', 'expression', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.StringInterpolation, 'expression', v) },
 						tree
 					)
 				)
@@ -584,7 +584,7 @@ function wrapMultilineStringLiteralArm1$with(node: Held, setter: string, args: r
 			return applySetter(args, (v: NonNullable<T.MultilineStringLiteralArm1['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapMultilineStringLiteralArm1(
-						{ ...$edited(data), _content: admitSlot(handle, 'multiline_string_literal_arm1', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.MultilineStringLiteralArm1, 'content', v) },
 						tree
 					)
 				)
@@ -632,7 +632,7 @@ function wrapEscapeSequenceText$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.EscapeSequenceText['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapEscapeSequenceText(
-						{ ...$edited(data), _content: admitSlot(handle, 'escape_sequence_text', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceText, 'content', v) },
 						tree
 					)
 				)
@@ -688,13 +688,13 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...v: NonNullable<T.CastExpression['_type']>[number][]) =>
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.CastExpression['_type']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapCastExpression(
 						{
 							...$edited(data),
 							_cast_expression_arm: undefined,
-							_type: admitSlot(handle, 'cast_expression', 'types', restItems('types', v))
+							_type: admitSlot(handle, TSKindId.CastExpression, 'types', restItems('types', v))
 						},
 						tree
 					)
@@ -704,12 +704,15 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (v: NonNullable<T.CastExpression['_value']>) =>
 				rebuilt(node, handle, () =>
 					v === undefined
-						? wrapCastExpression({ ...$edited(data), _value: admitSlot(handle, 'cast_expression', 'value', v) }, tree)
+						? wrapCastExpression(
+								{ ...$edited(data), _value: admitSlot(handle, TSKindId.CastExpression, 'value', v) },
+								tree
+							)
 						: wrapCastExpression(
 								{
 									...$edited(data),
 									_cast_expression_arm: undefined,
-									_value: admitSlot(handle, 'cast_expression', 'value', v)
+									_value: admitSlot(handle, TSKindId.CastExpression, 'value', v)
 								},
 								tree
 							)
@@ -722,7 +725,7 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 						? wrapCastExpression(
 								{
 									...$edited(data),
-									_cast_expression_arm: admitSlot(handle, 'cast_expression', 'castExpressionArm', v)
+									_cast_expression_arm: admitSlot(handle, TSKindId.CastExpression, 'castExpressionArm', v)
 								},
 								tree
 							)
@@ -731,7 +734,7 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 									...$edited(data),
 									_type: [],
 									_value: undefined,
-									_cast_expression_arm: admitSlot(handle, 'cast_expression', 'castExpressionArm', v)
+									_cast_expression_arm: admitSlot(handle, TSKindId.CastExpression, 'castExpressionArm', v)
 								},
 								tree
 							)
@@ -800,7 +803,7 @@ function wrapAssignmentExpression$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.AssignmentExpression['_left']>) =>
 				rebuilt(node, handle, () =>
 					wrapAssignmentExpression(
-						{ ...$edited(data), _left: admitSlot(handle, 'assignment_expression', 'left', v) },
+						{ ...$edited(data), _left: admitSlot(handle, TSKindId.AssignmentExpression, 'left', v) },
 						tree
 					)
 				)
@@ -809,7 +812,7 @@ function wrapAssignmentExpression$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.AssignmentExpression['_operator']>) =>
 				rebuilt(node, handle, () =>
 					wrapAssignmentExpression(
-						{ ...$edited(data), _operator: admitSlot(handle, 'assignment_expression', 'operator', v) },
+						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.AssignmentExpression, 'operator', v) },
 						tree
 					)
 				)
@@ -818,7 +821,7 @@ function wrapAssignmentExpression$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.AssignmentExpression['_right']>) =>
 				rebuilt(node, handle, () =>
 					wrapAssignmentExpression(
-						{ ...$edited(data), _right: admitSlot(handle, 'assignment_expression', 'right', v) },
+						{ ...$edited(data), _right: admitSlot(handle, TSKindId.AssignmentExpression, 'right', v) },
 						tree
 					)
 				)
@@ -882,14 +885,17 @@ function wrapBinaryExpression$with(node: Held, setter: string, args: readonly un
 		case 'left':
 			return applySetter(args, (v: NonNullable<T.BinaryExpression['_left']>) =>
 				rebuilt(node, handle, () =>
-					wrapBinaryExpression({ ...$edited(data), _left: admitSlot(handle, 'binary_expression', 'left', v) }, tree)
+					wrapBinaryExpression(
+						{ ...$edited(data), _left: admitSlot(handle, TSKindId.BinaryExpression, 'left', v) },
+						tree
+					)
 				)
 			);
 		case 'operator':
 			return applySetter(args, (v: NonNullable<T.BinaryExpression['_operator']>) =>
 				rebuilt(node, handle, () =>
 					wrapBinaryExpression(
-						{ ...$edited(data), _operator: admitSlot(handle, 'binary_expression', 'operator', v) },
+						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.BinaryExpression, 'operator', v) },
 						tree
 					)
 				)
@@ -897,7 +903,10 @@ function wrapBinaryExpression$with(node: Held, setter: string, args: readonly un
 		case 'right':
 			return applySetter(args, (v: NonNullable<T.BinaryExpression['_right']>) =>
 				rebuilt(node, handle, () =>
-					wrapBinaryExpression({ ...$edited(data), _right: admitSlot(handle, 'binary_expression', 'right', v) }, tree)
+					wrapBinaryExpression(
+						{ ...$edited(data), _right: admitSlot(handle, TSKindId.BinaryExpression, 'right', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -963,7 +972,7 @@ function wrapInstanceofExpression$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.InstanceofExpression['_left']>) =>
 				rebuilt(node, handle, () =>
 					wrapInstanceofExpression(
-						{ ...$edited(data), _left: admitSlot(handle, 'instanceof_expression', 'left', v) },
+						{ ...$edited(data), _left: admitSlot(handle, TSKindId.InstanceofExpression, 'left', v) },
 						tree
 					)
 				)
@@ -972,7 +981,7 @@ function wrapInstanceofExpression$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.InstanceofExpression['_final']>) =>
 				rebuilt(node, handle, () =>
 					wrapInstanceofExpression(
-						{ ...$edited(data), _final: admitSlot(handle, 'instanceof_expression', 'final', v) },
+						{ ...$edited(data), _final: admitSlot(handle, TSKindId.InstanceofExpression, 'final', v) },
 						tree
 					)
 				)
@@ -981,7 +990,7 @@ function wrapInstanceofExpression$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.InstanceofExpression['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapInstanceofExpression(
-						{ ...$edited(data), _content: admitSlot(handle, 'instanceof_expression', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.InstanceofExpression, 'content', v) },
 						tree
 					)
 				)
@@ -1042,7 +1051,7 @@ function wrapLambdaExpression$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (v: NonNullable<T.LambdaExpression['_parameters']>) =>
 				rebuilt(node, handle, () =>
 					wrapLambdaExpression(
-						{ ...$edited(data), _parameters: admitSlot(handle, 'lambda_expression', 'parameters', v) },
+						{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.LambdaExpression, 'parameters', v) },
 						tree
 					)
 				)
@@ -1050,7 +1059,10 @@ function wrapLambdaExpression$with(node: Held, setter: string, args: readonly un
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.LambdaExpression['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapLambdaExpression({ ...$edited(data), _body: admitSlot(handle, 'lambda_expression', 'body', v) }, tree)
+					wrapLambdaExpression(
+						{ ...$edited(data), _body: admitSlot(handle, TSKindId.LambdaExpression, 'body', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -1101,7 +1113,7 @@ function wrapInferredParameters$with(node: Held, setter: string, args: readonly 
 					wrapInferredParameters(
 						{
 							...$edited(data),
-							_element: admitSlot(handle, 'inferred_parameters', 'elements', restItems('elements', v))
+							_element: admitSlot(handle, TSKindId.InferredParameters, 'elements', restItems('elements', v))
 						},
 						tree
 					)
@@ -1161,7 +1173,7 @@ function wrapTernaryExpression$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.TernaryExpression['_condition']>) =>
 				rebuilt(node, handle, () =>
 					wrapTernaryExpression(
-						{ ...$edited(data), _condition: admitSlot(handle, 'ternary_expression', 'condition', v) },
+						{ ...$edited(data), _condition: admitSlot(handle, TSKindId.TernaryExpression, 'condition', v) },
 						tree
 					)
 				)
@@ -1170,7 +1182,7 @@ function wrapTernaryExpression$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.TernaryExpression['_consequence']>) =>
 				rebuilt(node, handle, () =>
 					wrapTernaryExpression(
-						{ ...$edited(data), _consequence: admitSlot(handle, 'ternary_expression', 'consequence', v) },
+						{ ...$edited(data), _consequence: admitSlot(handle, TSKindId.TernaryExpression, 'consequence', v) },
 						tree
 					)
 				)
@@ -1179,7 +1191,7 @@ function wrapTernaryExpression$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.TernaryExpression['_alternative']>) =>
 				rebuilt(node, handle, () =>
 					wrapTernaryExpression(
-						{ ...$edited(data), _alternative: admitSlot(handle, 'ternary_expression', 'alternative', v) },
+						{ ...$edited(data), _alternative: admitSlot(handle, TSKindId.TernaryExpression, 'alternative', v) },
 						tree
 					)
 				)
@@ -1240,7 +1252,7 @@ function wrapUnaryExpression$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (v: NonNullable<T.UnaryExpression['_operator']>) =>
 				rebuilt(node, handle, () =>
 					wrapUnaryExpression(
-						{ ...$edited(data), _operator: admitSlot(handle, 'unary_expression', 'operator', v) },
+						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.UnaryExpression, 'operator', v) },
 						tree
 					)
 				)
@@ -1248,7 +1260,10 @@ function wrapUnaryExpression$with(node: Held, setter: string, args: readonly unk
 		case 'operand':
 			return applySetter(args, (v: NonNullable<T.UnaryExpression['_operand']>) =>
 				rebuilt(node, handle, () =>
-					wrapUnaryExpression({ ...$edited(data), _operand: admitSlot(handle, 'unary_expression', 'operand', v) }, tree)
+					wrapUnaryExpression(
+						{ ...$edited(data), _operand: admitSlot(handle, TSKindId.UnaryExpression, 'operand', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -1313,7 +1328,12 @@ function wrapArrayCreationExpression$with(node: Held, setter: string, args: read
 					wrapArrayCreationExpression(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'array_creation_expression', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(
+								handle,
+								TSKindId.ArrayCreationExpression,
+								'annotations',
+								restItems('annotations', v)
+							)
 						},
 						tree
 					)
@@ -1323,7 +1343,7 @@ function wrapArrayCreationExpression$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.ArrayCreationExpression['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapArrayCreationExpression(
-						{ ...$edited(data), _type: admitSlot(handle, 'array_creation_expression', 'type', v) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.ArrayCreationExpression, 'type', v) },
 						tree
 					)
 				)
@@ -1332,7 +1352,7 @@ function wrapArrayCreationExpression$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.ArrayCreationExpression['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapArrayCreationExpression(
-						{ ...$edited(data), _content: admitSlot(handle, 'array_creation_expression', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ArrayCreationExpression, 'content', v) },
 						tree
 					)
 				)
@@ -1395,7 +1415,7 @@ function wrapDimensionsExpr$with(node: Held, setter: string, args: readonly unkn
 					wrapDimensionsExpr(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'dimensions_expr', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.DimensionsExpr, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -1405,7 +1425,7 @@ function wrapDimensionsExpr$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (v: NonNullable<T.DimensionsExpr['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapDimensionsExpr(
-						{ ...$edited(data), _expression: admitSlot(handle, 'dimensions_expr', 'expression', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.DimensionsExpr, 'expression', v) },
 						tree
 					)
 				)
@@ -1459,7 +1479,7 @@ function wrapParenthesizedExpression$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.ParenthesizedExpression['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapParenthesizedExpression(
-						{ ...$edited(data), _expression: admitSlot(handle, 'parenthesized_expression', 'expression', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.ParenthesizedExpression, 'expression', v) },
 						tree
 					)
 				)
@@ -1507,7 +1527,7 @@ function wrapClassLiteral$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (v: NonNullable<T.ClassLiteral['_unannotated_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapClassLiteral(
-						{ ...$edited(data), _unannotated_type: admitSlot(handle, 'class_literal', 'unannotatedType', v) },
+						{ ...$edited(data), _unannotated_type: admitSlot(handle, TSKindId.ClassLiteral, 'unannotatedType', v) },
 						tree
 					)
 				)
@@ -1558,7 +1578,7 @@ function wrapObjectCreationExpression$with(node: Held, setter: string, args: rea
 			return applySetter(args, (v: NonNullable<T.ObjectCreationExpression['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapObjectCreationExpression(
-						{ ...$edited(data), _content: admitSlot(handle, 'object_creation_expression', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ObjectCreationExpression, 'content', v) },
 						tree
 					)
 				)
@@ -1632,7 +1652,7 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 							...$edited(data),
 							_annotations: admitSlot(
 								handle,
-								'_unqualified_object_creation_expression',
+								TSKindId.UnqualifiedObjectCreationExpression,
 								'annotations',
 								restItems('annotations', v)
 							)
@@ -1647,7 +1667,7 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 					wrapUnqualifiedObjectCreationExpression(
 						{
 							...$edited(data),
-							_type_arguments: admitSlot(handle, '_unqualified_object_creation_expression', 'typeArguments', v)
+							_type_arguments: admitSlot(handle, TSKindId.UnqualifiedObjectCreationExpression, 'typeArguments', v)
 						},
 						tree
 					)
@@ -1657,7 +1677,7 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 			return applySetter(args, (v: NonNullable<T.UnqualifiedObjectCreationExpression['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapUnqualifiedObjectCreationExpression(
-						{ ...$edited(data), _type: admitSlot(handle, '_unqualified_object_creation_expression', 'type', v) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.UnqualifiedObjectCreationExpression, 'type', v) },
 						tree
 					)
 				)
@@ -1668,7 +1688,7 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 					wrapUnqualifiedObjectCreationExpression(
 						{
 							...$edited(data),
-							_arguments: admitSlot(handle, '_unqualified_object_creation_expression', 'arguments', v)
+							_arguments: admitSlot(handle, TSKindId.UnqualifiedObjectCreationExpression, 'arguments', v)
 						},
 						tree
 					)
@@ -1680,7 +1700,7 @@ function wrapUnqualifiedObjectCreationExpression$with(node: Held, setter: string
 					wrapUnqualifiedObjectCreationExpression(
 						{
 							...$edited(data),
-							_class_body: admitSlot(handle, '_unqualified_object_creation_expression', 'classBody', v)
+							_class_body: admitSlot(handle, TSKindId.UnqualifiedObjectCreationExpression, 'classBody', v)
 						},
 						tree
 					)
@@ -1751,19 +1771,19 @@ function wrapFieldAccess$with(node: Held, setter: string, args: readonly unknown
 		case 'object':
 			return applySetter(args, (v: NonNullable<T.FieldAccess['_object']>) =>
 				rebuilt(node, handle, () =>
-					wrapFieldAccess({ ...$edited(data), _object: admitSlot(handle, 'field_access', 'object', v) }, tree)
+					wrapFieldAccess({ ...$edited(data), _object: admitSlot(handle, TSKindId.FieldAccess, 'object', v) }, tree)
 				)
 			);
 		case 'super':
 			return applySetter(args, (v: NonNullable<T.FieldAccess['_super']>) =>
 				rebuilt(node, handle, () =>
-					wrapFieldAccess({ ...$edited(data), _super: admitSlot(handle, 'field_access', 'super', v) }, tree)
+					wrapFieldAccess({ ...$edited(data), _super: admitSlot(handle, TSKindId.FieldAccess, 'super', v) }, tree)
 				)
 			);
 		case 'field':
 			return applySetter(args, (v: NonNullable<T.FieldAccess['_field']>) =>
 				rebuilt(node, handle, () =>
-					wrapFieldAccess({ ...$edited(data), _field: admitSlot(handle, 'field_access', 'field', v) }, tree)
+					wrapFieldAccess({ ...$edited(data), _field: admitSlot(handle, TSKindId.FieldAccess, 'field', v) }, tree)
 				)
 			);
 	}
@@ -1822,7 +1842,10 @@ function wrapTemplateExpression$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.TemplateExpression['_template_processor']>) =>
 				rebuilt(node, handle, () =>
 					wrapTemplateExpression(
-						{ ...$edited(data), _template_processor: admitSlot(handle, 'template_expression', 'templateProcessor', v) },
+						{
+							...$edited(data),
+							_template_processor: admitSlot(handle, TSKindId.TemplateExpression, 'templateProcessor', v)
+						},
 						tree
 					)
 				)
@@ -1831,7 +1854,10 @@ function wrapTemplateExpression$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.TemplateExpression['_template_argument']>) =>
 				rebuilt(node, handle, () =>
 					wrapTemplateExpression(
-						{ ...$edited(data), _template_argument: admitSlot(handle, 'template_expression', 'templateArgument', v) },
+						{
+							...$edited(data),
+							_template_argument: admitSlot(handle, TSKindId.TemplateExpression, 'templateArgument', v)
+						},
 						tree
 					)
 				)
@@ -1884,13 +1910,13 @@ function wrapArrayAccess$with(node: Held, setter: string, args: readonly unknown
 		case 'array':
 			return applySetter(args, (v: NonNullable<T.ArrayAccess['_array']>) =>
 				rebuilt(node, handle, () =>
-					wrapArrayAccess({ ...$edited(data), _array: admitSlot(handle, 'array_access', 'array', v) }, tree)
+					wrapArrayAccess({ ...$edited(data), _array: admitSlot(handle, TSKindId.ArrayAccess, 'array', v) }, tree)
 				)
 			);
 		case 'index':
 			return applySetter(args, (v: NonNullable<T.ArrayAccess['_index']>) =>
 				rebuilt(node, handle, () =>
-					wrapArrayAccess({ ...$edited(data), _index: admitSlot(handle, 'array_access', 'index', v) }, tree)
+					wrapArrayAccess({ ...$edited(data), _index: admitSlot(handle, TSKindId.ArrayAccess, 'index', v) }, tree)
 				)
 			);
 	}
@@ -1954,7 +1980,7 @@ function wrapMethodInvocation$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (v: NonNullable<T.MethodInvocation['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodInvocation(
-						{ ...$edited(data), _content: admitSlot(handle, 'method_invocation', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.MethodInvocation, 'content', v) },
 						tree
 					)
 				)
@@ -1973,7 +1999,7 @@ function wrapMethodInvocation$with(node: Held, setter: string, args: readonly un
 					applySetter(args, (v: NonNullable<T.MethodInvocation['_arguments']>) =>
 						rebuilt(node, handle, () =>
 							wrapMethodInvocation(
-								{ ...$edited(data), _arguments: admitSlot(handle, 'method_invocation', 'arguments', v) },
+								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.MethodInvocation, 'arguments', v) },
 								tree
 							)
 						)
@@ -2040,7 +2066,7 @@ function wrapArgumentList$with(node: Held, setter: string, args: readonly unknow
 					wrapArgumentList(
 						{
 							...$edited(data),
-							_expression: admitSlot(handle, 'argument_list', 'expressions', restItems('expressions', v))
+							_expression: admitSlot(handle, TSKindId.ArgumentList, 'expressions', restItems('expressions', v))
 						},
 						tree
 					)
@@ -2099,14 +2125,17 @@ function wrapMethodReference$with(node: Held, setter: string, args: readonly unk
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.MethodReference['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapMethodReference({ ...$edited(data), _content: admitSlot(handle, 'method_reference', 'content', v) }, tree)
+					wrapMethodReference(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.MethodReference, 'content', v) },
+						tree
+					)
 				)
 			);
 		case 'typeArguments':
 			return applySetter(args, (v: NonNullable<T.MethodReference['_type_arguments']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodReference(
-						{ ...$edited(data), _type_arguments: admitSlot(handle, 'method_reference', 'typeArguments', v) },
+						{ ...$edited(data), _type_arguments: admitSlot(handle, TSKindId.MethodReference, 'typeArguments', v) },
 						tree
 					)
 				)
@@ -2114,7 +2143,7 @@ function wrapMethodReference$with(node: Held, setter: string, args: readonly unk
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.MethodReference['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapMethodReference({ ...$edited(data), _name: admitSlot(handle, 'method_reference', 'name', v) }, tree)
+					wrapMethodReference({ ...$edited(data), _name: admitSlot(handle, TSKindId.MethodReference, 'name', v) }, tree)
 				)
 			);
 	}
@@ -2166,7 +2195,10 @@ function wrapTypeArguments$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (...v: NonNullable<T.TypeArguments['_element']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapTypeArguments(
-						{ ...$edited(data), _element: admitSlot(handle, 'type_arguments', 'elements', restItems('elements', v)) },
+						{
+							...$edited(data),
+							_element: admitSlot(handle, TSKindId.TypeArguments, 'elements', restItems('elements', v))
+						},
 						tree
 					)
 				)
@@ -2231,7 +2263,7 @@ function wrapWildcard$with(node: Held, setter: string, args: readonly unknown[])
 					wrapWildcard(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'wildcard', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.Wildcard, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -2251,7 +2283,7 @@ function wrapWildcard$with(node: Held, setter: string, args: readonly unknown[])
 					applySetter(args, (v: NonNullable<T.Wildcard['_wildcard_bounds']>) =>
 						rebuilt(node, handle, () =>
 							wrapWildcard(
-								{ ...$edited(data), _wildcard_bounds: admitSlot(handle, 'wildcard', 'wildcardBounds', v) },
+								{ ...$edited(data), _wildcard_bounds: admitSlot(handle, TSKindId.Wildcard, 'wildcardBounds', v) },
 								tree
 							)
 						)
@@ -2311,7 +2343,10 @@ function wrapWildcardBounds$with(node: Held, setter: string, args: readonly unkn
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.WildcardBounds['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapWildcardBounds({ ...$edited(data), _content: admitSlot(handle, 'wildcard_bounds', 'content', v) }, tree)
+					wrapWildcardBounds(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.WildcardBounds, 'content', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -2359,7 +2394,7 @@ function wrapDimensions$with(node: Held, setter: string, args: readonly unknown[
 					wrapDimensions(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'dimensions', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.Dimensions, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -2441,7 +2476,7 @@ function wrapSwitchExpression$with(node: Held, setter: string, args: readonly un
 					applySetter(args, (v: NonNullable<T.SwitchExpression['_condition']>) =>
 						rebuilt(node, handle, () =>
 							wrapSwitchExpression(
-								{ ...$edited(data), _condition: admitSlot(handle, 'switch_expression', 'condition', v) },
+								{ ...$edited(data), _condition: admitSlot(handle, TSKindId.SwitchExpression, 'condition', v) },
 								tree
 							)
 						)
@@ -2466,7 +2501,10 @@ function wrapSwitchExpression$with(node: Held, setter: string, args: readonly un
 				(args) =>
 					applySetter(args, (v: NonNullable<T.SwitchExpression['_body']>) =>
 						rebuilt(node, handle, () =>
-							wrapSwitchExpression({ ...$edited(data), _body: admitSlot(handle, 'switch_expression', 'body', v) }, tree)
+							wrapSwitchExpression(
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.SwitchExpression, 'body', v) },
+								tree
+							)
 						)
 					),
 				undefined,
@@ -2534,7 +2572,10 @@ function wrapSwitchBlock$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (...v: NonNullable<T.SwitchBlock['_content']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapSwitchBlock(
-						{ ...$edited(data), _content: admitSlot(handle, 'switch_block', 'contents', restItems('contents', v)) },
+						{
+							...$edited(data),
+							_content: admitSlot(handle, TSKindId.SwitchBlock, 'contents', restItems('contents', v))
+						},
 						tree
 					)
 				)
@@ -2598,7 +2639,7 @@ function wrapSwitchBlockStatementGroup$with(node: Held, setter: string, args: re
 								...$edited(data),
 								_switch_label: admitSlot(
 									handle,
-									'switch_block_statement_group',
+									TSKindId.SwitchBlockStatementGroup,
 									'switchLabels',
 									restItems('switchLabels', v)
 								)
@@ -2613,7 +2654,12 @@ function wrapSwitchBlockStatementGroup$with(node: Held, setter: string, args: re
 					wrapSwitchBlockStatementGroup(
 						{
 							...$edited(data),
-							_statements: admitSlot(handle, 'switch_block_statement_group', 'statements', restItems('statements', v))
+							_statements: admitSlot(
+								handle,
+								TSKindId.SwitchBlockStatementGroup,
+								'statements',
+								restItems('statements', v)
+							)
 						},
 						tree
 					)
@@ -2667,13 +2713,16 @@ function wrapSwitchRule$with(node: Held, setter: string, args: readonly unknown[
 		case 'switchLabel':
 			return applySetter(args, (v: NonNullable<T.SwitchRule['_switch_label']>) =>
 				rebuilt(node, handle, () =>
-					wrapSwitchRule({ ...$edited(data), _switch_label: admitSlot(handle, 'switch_rule', 'switchLabel', v) }, tree)
+					wrapSwitchRule(
+						{ ...$edited(data), _switch_label: admitSlot(handle, TSKindId.SwitchRule, 'switchLabel', v) },
+						tree
+					)
 				)
 			);
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.SwitchRule['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapSwitchRule({ ...$edited(data), _content: admitSlot(handle, 'switch_rule', 'content', v) }, tree)
+					wrapSwitchRule({ ...$edited(data), _content: admitSlot(handle, TSKindId.SwitchRule, 'content', v) }, tree)
 				)
 			);
 	}
@@ -2722,7 +2771,7 @@ function wrapSwitchLabel$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (v: NonNullable<T.SwitchLabel['_switch_label_arm']>) =>
 				rebuilt(node, handle, () =>
 					wrapSwitchLabel(
-						{ ...$edited(data), _switch_label_arm: admitSlot(handle, 'switch_label', 'switchLabelArm', v) },
+						{ ...$edited(data), _switch_label_arm: admitSlot(handle, TSKindId.SwitchLabel, 'switchLabelArm', v) },
 						tree
 					)
 				)
@@ -2769,7 +2818,7 @@ function wrapPattern$with(node: Held, setter: string, args: readonly unknown[]):
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.Pattern['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapPattern({ ...$edited(data), _content: admitSlot(handle, 'pattern', 'content', v) }, tree)
+					wrapPattern({ ...$edited(data), _content: admitSlot(handle, TSKindId.Pattern, 'content', v) }, tree)
 				)
 			);
 	}
@@ -2822,7 +2871,7 @@ function wrapTypePattern$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (v: NonNullable<T.TypePattern['_unannotated_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapTypePattern(
-						{ ...$edited(data), _unannotated_type: admitSlot(handle, 'type_pattern', 'unannotatedType', v) },
+						{ ...$edited(data), _unannotated_type: admitSlot(handle, TSKindId.TypePattern, 'unannotatedType', v) },
 						tree
 					)
 				)
@@ -2830,7 +2879,10 @@ function wrapTypePattern$with(node: Held, setter: string, args: readonly unknown
 		case 'identifier':
 			return applySetter(args, (v: NonNullable<T.TypePattern['_identifier']>) =>
 				rebuilt(node, handle, () =>
-					wrapTypePattern({ ...$edited(data), _identifier: admitSlot(handle, 'type_pattern', 'identifier', v) }, tree)
+					wrapTypePattern(
+						{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.TypePattern, 'identifier', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -2893,7 +2945,10 @@ function wrapRecordPattern$with(node: Held, setter: string, args: readonly unkno
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.RecordPattern['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapRecordPattern({ ...$edited(data), _content: admitSlot(handle, 'record_pattern', 'content', v) }, tree)
+					wrapRecordPattern(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RecordPattern, 'content', v) },
+						tree
+					)
 				)
 			);
 		case 'recordPatternBody':
@@ -2910,7 +2965,10 @@ function wrapRecordPattern$with(node: Held, setter: string, args: readonly unkno
 					applySetter(args, (v: NonNullable<T.RecordPattern['_record_pattern_body']>) =>
 						rebuilt(node, handle, () =>
 							wrapRecordPattern(
-								{ ...$edited(data), _record_pattern_body: admitSlot(handle, 'record_pattern', 'recordPatternBody', v) },
+								{
+									...$edited(data),
+									_record_pattern_body: admitSlot(handle, TSKindId.RecordPattern, 'recordPatternBody', v)
+								},
 								tree
 							)
 						)
@@ -2977,7 +3035,7 @@ function wrapRecordPatternBody$with(node: Held, setter: string, args: readonly u
 					wrapRecordPatternBody(
 						{
 							...$edited(data),
-							_element: admitSlot(handle, 'record_pattern_body', 'elements', restItems('elements', v))
+							_element: admitSlot(handle, TSKindId.RecordPatternBody, 'elements', restItems('elements', v))
 						},
 						tree
 					)
@@ -3029,7 +3087,7 @@ function wrapRecordPatternComponent$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.RecordPatternComponent['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapRecordPatternComponent(
-						{ ...$edited(data), _content: admitSlot(handle, 'record_pattern_component', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RecordPatternComponent, 'content', v) },
 						tree
 					)
 				)
@@ -3076,7 +3134,7 @@ function wrapGuard$with(node: Held, setter: string, args: readonly unknown[]): u
 		case 'expression':
 			return applySetter(args, (v: NonNullable<T.Guard['_expression']>) =>
 				rebuilt(node, handle, () =>
-					wrapGuard({ ...$edited(data), _expression: admitSlot(handle, 'guard', 'expression', v) }, tree)
+					wrapGuard({ ...$edited(data), _expression: admitSlot(handle, TSKindId.Guard, 'expression', v) }, tree)
 				)
 			);
 	}
@@ -3122,7 +3180,10 @@ function wrapBlock$with(node: Held, setter: string, args: readonly unknown[]): u
 			return applySetter(args, (...v: NonNullable<T.Block['_statements']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapBlock(
-						{ ...$edited(data), _statements: admitSlot(handle, 'block', 'statements', restItems('statements', v)) },
+						{
+							...$edited(data),
+							_statements: admitSlot(handle, TSKindId.Block, 'statements', restItems('statements', v))
+						},
 						tree
 					)
 				)
@@ -3170,7 +3231,7 @@ function wrapExpressionStatement$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.ExpressionStatement['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapExpressionStatement(
-						{ ...$edited(data), _expression: admitSlot(handle, 'expression_statement', 'expression', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.ExpressionStatement, 'expression', v) },
 						tree
 					)
 				)
@@ -3225,7 +3286,7 @@ function wrapLabeledStatement$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (v: NonNullable<T.LabeledStatement['_identifier']>) =>
 				rebuilt(node, handle, () =>
 					wrapLabeledStatement(
-						{ ...$edited(data), _identifier: admitSlot(handle, 'labeled_statement', 'identifier', v) },
+						{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.LabeledStatement, 'identifier', v) },
 						tree
 					)
 				)
@@ -3234,7 +3295,7 @@ function wrapLabeledStatement$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (v: NonNullable<T.LabeledStatement['_statement']>) =>
 				rebuilt(node, handle, () =>
 					wrapLabeledStatement(
-						{ ...$edited(data), _statement: admitSlot(handle, 'labeled_statement', 'statement', v) },
+						{ ...$edited(data), _statement: admitSlot(handle, TSKindId.LabeledStatement, 'statement', v) },
 						tree
 					)
 				)
@@ -3284,7 +3345,10 @@ function wrapAssertStatement$with(node: Held, setter: string, args: readonly unk
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.AssertStatement['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapAssertStatement({ ...$edited(data), _content: admitSlot(handle, 'assert_statement', 'content', v) }, tree)
+					wrapAssertStatement(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.AssertStatement, 'content', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -3340,7 +3404,7 @@ function wrapDoStatement$with(node: Held, setter: string, args: readonly unknown
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.DoStatement['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapDoStatement({ ...$edited(data), _body: admitSlot(handle, 'do_statement', 'body', v) }, tree)
+					wrapDoStatement({ ...$edited(data), _body: admitSlot(handle, TSKindId.DoStatement, 'body', v) }, tree)
 				)
 			);
 		case 'condition':
@@ -3356,7 +3420,10 @@ function wrapDoStatement$with(node: Held, setter: string, args: readonly unknown
 				(args) =>
 					applySetter(args, (v: NonNullable<T.DoStatement['_condition']>) =>
 						rebuilt(node, handle, () =>
-							wrapDoStatement({ ...$edited(data), _condition: admitSlot(handle, 'do_statement', 'condition', v) }, tree)
+							wrapDoStatement(
+								{ ...$edited(data), _condition: admitSlot(handle, TSKindId.DoStatement, 'condition', v) },
+								tree
+							)
 						)
 					),
 				undefined,
@@ -3416,7 +3483,7 @@ function wrapBreakStatement$with(node: Held, setter: string, args: readonly unkn
 		case 'label':
 			return applySetter(args, (v: NonNullable<T.BreakStatement['_label']>) =>
 				rebuilt(node, handle, () =>
-					wrapBreakStatement({ ...$edited(data), _label: admitSlot(handle, 'break_statement', 'label', v) }, tree)
+					wrapBreakStatement({ ...$edited(data), _label: admitSlot(handle, TSKindId.BreakStatement, 'label', v) }, tree)
 				)
 			);
 	}
@@ -3461,7 +3528,10 @@ function wrapContinueStatement$with(node: Held, setter: string, args: readonly u
 		case 'label':
 			return applySetter(args, (v: NonNullable<T.ContinueStatement['_label']>) =>
 				rebuilt(node, handle, () =>
-					wrapContinueStatement({ ...$edited(data), _label: admitSlot(handle, 'continue_statement', 'label', v) }, tree)
+					wrapContinueStatement(
+						{ ...$edited(data), _label: admitSlot(handle, TSKindId.ContinueStatement, 'label', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -3507,7 +3577,7 @@ function wrapReturnStatement$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (v: NonNullable<T.ReturnStatement['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapReturnStatement(
-						{ ...$edited(data), _expression: admitSlot(handle, 'return_statement', 'expression', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.ReturnStatement, 'expression', v) },
 						tree
 					)
 				)
@@ -3555,7 +3625,7 @@ function wrapYieldStatement$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (v: NonNullable<T.YieldStatement['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapYieldStatement(
-						{ ...$edited(data), _expression: admitSlot(handle, 'yield_statement', 'expression', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.YieldStatement, 'expression', v) },
 						tree
 					)
 				)
@@ -3641,7 +3711,12 @@ function wrapSynchronizedStatement$with(node: Held, setter: string, args: readon
 							wrapSynchronizedStatement(
 								{
 									...$edited(data),
-									_parenthesized_expression: admitSlot(handle, 'synchronized_statement', 'parenthesizedExpression', v)
+									_parenthesized_expression: admitSlot(
+										handle,
+										TSKindId.SynchronizedStatement,
+										'parenthesizedExpression',
+										v
+									)
 								},
 								tree
 							)
@@ -3668,7 +3743,7 @@ function wrapSynchronizedStatement$with(node: Held, setter: string, args: readon
 					applySetter(args, (v: NonNullable<T.SynchronizedStatement['_body']>) =>
 						rebuilt(node, handle, () =>
 							wrapSynchronizedStatement(
-								{ ...$edited(data), _body: admitSlot(handle, 'synchronized_statement', 'body', v) },
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.SynchronizedStatement, 'body', v) },
 								tree
 							)
 						)
@@ -3742,7 +3817,7 @@ function wrapThrowStatement$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (v: NonNullable<T.ThrowStatement['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapThrowStatement(
-						{ ...$edited(data), _expression: admitSlot(handle, 'throw_statement', 'expression', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.ThrowStatement, 'expression', v) },
 						tree
 					)
 				)
@@ -3805,7 +3880,10 @@ function wrapCatchClause$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (v: NonNullable<T.CatchClause['_catch_formal_parameter']>) =>
 				rebuilt(node, handle, () =>
 					wrapCatchClause(
-						{ ...$edited(data), _catch_formal_parameter: admitSlot(handle, 'catch_clause', 'catchFormalParameter', v) },
+						{
+							...$edited(data),
+							_catch_formal_parameter: admitSlot(handle, TSKindId.CatchClause, 'catchFormalParameter', v)
+						},
 						tree
 					)
 				)
@@ -3823,7 +3901,7 @@ function wrapCatchClause$with(node: Held, setter: string, args: readonly unknown
 				(args) =>
 					applySetter(args, (v: NonNullable<T.CatchClause['_body']>) =>
 						rebuilt(node, handle, () =>
-							wrapCatchClause({ ...$edited(data), _body: admitSlot(handle, 'catch_clause', 'body', v) }, tree)
+							wrapCatchClause({ ...$edited(data), _body: admitSlot(handle, TSKindId.CatchClause, 'body', v) }, tree)
 						)
 					),
 				undefined,
@@ -3912,7 +3990,7 @@ function wrapCatchFormalParameter$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.CatchFormalParameter['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapCatchFormalParameter(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'catch_formal_parameter', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.CatchFormalParameter, 'modifiers', v) },
 						tree
 					)
 				)
@@ -3931,7 +4009,7 @@ function wrapCatchFormalParameter$with(node: Held, setter: string, args: readonl
 					applySetter(args, (v: NonNullable<T.CatchFormalParameter['_catch_type']>) =>
 						rebuilt(node, handle, () =>
 							wrapCatchFormalParameter(
-								{ ...$edited(data), _catch_type: admitSlot(handle, 'catch_formal_parameter', 'catchType', v) },
+								{ ...$edited(data), _catch_type: admitSlot(handle, TSKindId.CatchFormalParameter, 'catchType', v) },
 								tree
 							)
 						)
@@ -3948,7 +4026,7 @@ function wrapCatchFormalParameter$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.CatchFormalParameter['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapCatchFormalParameter(
-						{ ...$edited(data), _name: admitSlot(handle, 'catch_formal_parameter', 'name', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.CatchFormalParameter, 'name', v) },
 						tree
 					)
 				)
@@ -3957,7 +4035,7 @@ function wrapCatchFormalParameter$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.CatchFormalParameter['_dimensions']>) =>
 				rebuilt(node, handle, () =>
 					wrapCatchFormalParameter(
-						{ ...$edited(data), _dimensions: admitSlot(handle, 'catch_formal_parameter', 'dimensions', v) },
+						{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.CatchFormalParameter, 'dimensions', v) },
 						tree
 					)
 				)
@@ -4021,7 +4099,12 @@ function wrapCatchType$with(node: Held, setter: string, args: readonly unknown[]
 					wrapCatchType(
 						{
 							...$edited(data),
-							_unannotated_type: admitSlot(handle, 'catch_type', 'unannotatedTypes', restItems('unannotatedTypes', v))
+							_unannotated_type: admitSlot(
+								handle,
+								TSKindId.CatchType,
+								'unannotatedTypes',
+								restItems('unannotatedTypes', v)
+							)
 						},
 						tree
 					)
@@ -4087,7 +4170,10 @@ function wrapFinallyClause$with(node: Held, setter: string, args: readonly unkno
 				(args) =>
 					applySetter(args, (v: NonNullable<T.FinallyClause['_block']>) =>
 						rebuilt(node, handle, () =>
-							wrapFinallyClause({ ...$edited(data), _block: admitSlot(handle, 'finally_clause', 'block', v) }, tree)
+							wrapFinallyClause(
+								{ ...$edited(data), _block: admitSlot(handle, TSKindId.FinallyClause, 'block', v) },
+								tree
+							)
 						)
 					),
 				undefined,
@@ -4197,7 +4283,7 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 					applySetter(args, (v: NonNullable<T.TryWithResourcesStatement['_resources']>) =>
 						rebuilt(node, handle, () =>
 							wrapTryWithResourcesStatement(
-								{ ...$edited(data), _resources: admitSlot(handle, 'try_with_resources_statement', 'resources', v) },
+								{ ...$edited(data), _resources: admitSlot(handle, TSKindId.TryWithResourcesStatement, 'resources', v) },
 								tree
 							)
 						)
@@ -4227,7 +4313,7 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 					applySetter(args, (v: NonNullable<T.TryWithResourcesStatement['_body']>) =>
 						rebuilt(node, handle, () =>
 							wrapTryWithResourcesStatement(
-								{ ...$edited(data), _body: admitSlot(handle, 'try_with_resources_statement', 'body', v) },
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.TryWithResourcesStatement, 'body', v) },
 								tree
 							)
 						)
@@ -4249,7 +4335,7 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 							...$edited(data),
 							_catch_clause: admitSlot(
 								handle,
-								'try_with_resources_statement',
+								TSKindId.TryWithResourcesStatement,
 								'catchClauses',
 								restItems('catchClauses', v)
 							)
@@ -4264,7 +4350,7 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 					wrapTryWithResourcesStatement(
 						{
 							...$edited(data),
-							_finally_clause: admitSlot(handle, 'try_with_resources_statement', 'finallyClause', v)
+							_finally_clause: admitSlot(handle, TSKindId.TryWithResourcesStatement, 'finallyClause', v)
 						},
 						tree
 					)
@@ -4398,7 +4484,7 @@ function wrapResourceSpecification$with(node: Held, setter: string, args: readon
 					applySetter(args, (v: NonNullable<T.ResourceSpecification['_resources']>) =>
 						rebuilt(node, handle, () =>
 							wrapResourceSpecification(
-								{ ...$edited(data), _resources: admitSlot(handle, 'resource_specification', 'resources', v) },
+								{ ...$edited(data), _resources: admitSlot(handle, TSKindId.ResourceSpecification, 'resources', v) },
 								tree
 							)
 						)
@@ -4459,7 +4545,7 @@ function wrapResource$with(node: Held, setter: string, args: readonly unknown[])
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.Resource['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapResource({ ...$edited(data), _content: admitSlot(handle, 'resource', 'content', v) }, tree)
+					wrapResource({ ...$edited(data), _content: admitSlot(handle, TSKindId.Resource, 'content', v) }, tree)
 				)
 			);
 	}
@@ -4533,7 +4619,10 @@ function wrapIfStatement$with(node: Held, setter: string, args: readonly unknown
 				(args) =>
 					applySetter(args, (v: NonNullable<T.IfStatement['_condition']>) =>
 						rebuilt(node, handle, () =>
-							wrapIfStatement({ ...$edited(data), _condition: admitSlot(handle, 'if_statement', 'condition', v) }, tree)
+							wrapIfStatement(
+								{ ...$edited(data), _condition: admitSlot(handle, TSKindId.IfStatement, 'condition', v) },
+								tree
+							)
 						)
 					),
 				undefined,
@@ -4546,13 +4635,19 @@ function wrapIfStatement$with(node: Held, setter: string, args: readonly unknown
 		case 'consequence':
 			return applySetter(args, (v: NonNullable<T.IfStatement['_consequence']>) =>
 				rebuilt(node, handle, () =>
-					wrapIfStatement({ ...$edited(data), _consequence: admitSlot(handle, 'if_statement', 'consequence', v) }, tree)
+					wrapIfStatement(
+						{ ...$edited(data), _consequence: admitSlot(handle, TSKindId.IfStatement, 'consequence', v) },
+						tree
+					)
 				)
 			);
 		case 'alternative':
 			return applySetter(args, (v: NonNullable<T.IfStatement['_alternative']>) =>
 				rebuilt(node, handle, () =>
-					wrapIfStatement({ ...$edited(data), _alternative: admitSlot(handle, 'if_statement', 'alternative', v) }, tree)
+					wrapIfStatement(
+						{ ...$edited(data), _alternative: admitSlot(handle, TSKindId.IfStatement, 'alternative', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -4630,7 +4725,7 @@ function wrapWhileStatement$with(node: Held, setter: string, args: readonly unkn
 					applySetter(args, (v: NonNullable<T.WhileStatement['_condition']>) =>
 						rebuilt(node, handle, () =>
 							wrapWhileStatement(
-								{ ...$edited(data), _condition: admitSlot(handle, 'while_statement', 'condition', v) },
+								{ ...$edited(data), _condition: admitSlot(handle, TSKindId.WhileStatement, 'condition', v) },
 								tree
 							)
 						)
@@ -4645,7 +4740,7 @@ function wrapWhileStatement$with(node: Held, setter: string, args: readonly unkn
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.WhileStatement['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapWhileStatement({ ...$edited(data), _body: admitSlot(handle, 'while_statement', 'body', v) }, tree)
+					wrapWhileStatement({ ...$edited(data), _body: admitSlot(handle, TSKindId.WhileStatement, 'body', v) }, tree)
 				)
 			);
 	}
@@ -4713,20 +4808,23 @@ function wrapForStatement$with(node: Held, setter: string, args: readonly unknow
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.ForStatement['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapForStatement({ ...$edited(data), _content: admitSlot(handle, 'for_statement', 'content', v) }, tree)
+					wrapForStatement({ ...$edited(data), _content: admitSlot(handle, TSKindId.ForStatement, 'content', v) }, tree)
 				)
 			);
 		case 'condition':
 			return applySetter(args, (v: NonNullable<T.ForStatement['_condition']>) =>
 				rebuilt(node, handle, () =>
-					wrapForStatement({ ...$edited(data), _condition: admitSlot(handle, 'for_statement', 'condition', v) }, tree)
+					wrapForStatement(
+						{ ...$edited(data), _condition: admitSlot(handle, TSKindId.ForStatement, 'condition', v) },
+						tree
+					)
 				)
 			);
 		case 'updates':
 			return applySetter(args, (...v: NonNullable<T.ForStatement['_update']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapForStatement(
-						{ ...$edited(data), _update: admitSlot(handle, 'for_statement', 'updates', restItems('updates', v)) },
+						{ ...$edited(data), _update: admitSlot(handle, TSKindId.ForStatement, 'updates', restItems('updates', v)) },
 						tree
 					)
 				)
@@ -4734,7 +4832,7 @@ function wrapForStatement$with(node: Held, setter: string, args: readonly unknow
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.ForStatement['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapForStatement({ ...$edited(data), _body: admitSlot(handle, 'for_statement', 'body', v) }, tree)
+					wrapForStatement({ ...$edited(data), _body: admitSlot(handle, TSKindId.ForStatement, 'body', v) }, tree)
 				)
 			);
 	}
@@ -4815,7 +4913,7 @@ function wrapEnhancedForStatement$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.EnhancedForStatement['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapEnhancedForStatement(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'enhanced_for_statement', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.EnhancedForStatement, 'modifiers', v) },
 						tree
 					)
 				)
@@ -4824,7 +4922,7 @@ function wrapEnhancedForStatement$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.EnhancedForStatement['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapEnhancedForStatement(
-						{ ...$edited(data), _type: admitSlot(handle, 'enhanced_for_statement', 'type', v) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.EnhancedForStatement, 'type', v) },
 						tree
 					)
 				)
@@ -4833,7 +4931,7 @@ function wrapEnhancedForStatement$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.EnhancedForStatement['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapEnhancedForStatement(
-						{ ...$edited(data), _name: admitSlot(handle, 'enhanced_for_statement', 'name', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.EnhancedForStatement, 'name', v) },
 						tree
 					)
 				)
@@ -4842,7 +4940,7 @@ function wrapEnhancedForStatement$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.EnhancedForStatement['_dimensions']>) =>
 				rebuilt(node, handle, () =>
 					wrapEnhancedForStatement(
-						{ ...$edited(data), _dimensions: admitSlot(handle, 'enhanced_for_statement', 'dimensions', v) },
+						{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.EnhancedForStatement, 'dimensions', v) },
 						tree
 					)
 				)
@@ -4851,7 +4949,7 @@ function wrapEnhancedForStatement$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.EnhancedForStatement['_value']>) =>
 				rebuilt(node, handle, () =>
 					wrapEnhancedForStatement(
-						{ ...$edited(data), _value: admitSlot(handle, 'enhanced_for_statement', 'value', v) },
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.EnhancedForStatement, 'value', v) },
 						tree
 					)
 				)
@@ -4860,7 +4958,7 @@ function wrapEnhancedForStatement$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.EnhancedForStatement['_body']>) =>
 				rebuilt(node, handle, () =>
 					wrapEnhancedForStatement(
-						{ ...$edited(data), _body: admitSlot(handle, 'enhanced_for_statement', 'body', v) },
+						{ ...$edited(data), _body: admitSlot(handle, TSKindId.EnhancedForStatement, 'body', v) },
 						tree
 					)
 				)
@@ -4922,7 +5020,10 @@ function wrapMarkerAnnotation$with(node: Held, setter: string, args: readonly un
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.MarkerAnnotation['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapMarkerAnnotation({ ...$edited(data), _name: admitSlot(handle, 'marker_annotation', 'name', v) }, tree)
+					wrapMarkerAnnotation(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.MarkerAnnotation, 'name', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -4980,7 +5081,7 @@ function wrapAnnotation$with(node: Held, setter: string, args: readonly unknown[
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.Annotation['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapAnnotation({ ...$edited(data), _name: admitSlot(handle, 'annotation', 'name', v) }, tree)
+					wrapAnnotation({ ...$edited(data), _name: admitSlot(handle, TSKindId.Annotation, 'name', v) }, tree)
 				)
 			);
 		case 'arguments':
@@ -4996,7 +5097,10 @@ function wrapAnnotation$with(node: Held, setter: string, args: readonly unknown[
 				(args) =>
 					applySetter(args, (v: NonNullable<T.Annotation['_arguments']>) =>
 						rebuilt(node, handle, () =>
-							wrapAnnotation({ ...$edited(data), _arguments: admitSlot(handle, 'annotation', 'arguments', v) }, tree)
+							wrapAnnotation(
+								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.Annotation, 'arguments', v) },
+								tree
+							)
 						)
 					),
 				undefined,
@@ -5066,7 +5170,7 @@ function wrapAnnotationArgumentList$with(node: Held, setter: string, args: reado
 					wrapAnnotationArgumentList(
 						{
 							...$edited(data),
-							_content: admitSlot(handle, 'annotation_argument_list', 'contents', restItems('contents', v))
+							_content: admitSlot(handle, TSKindId.AnnotationArgumentList, 'contents', restItems('contents', v))
 						},
 						tree
 					)
@@ -5121,13 +5225,16 @@ function wrapElementValuePair$with(node: Held, setter: string, args: readonly un
 		case 'key':
 			return applySetter(args, (v: NonNullable<T.ElementValuePair['_key']>) =>
 				rebuilt(node, handle, () =>
-					wrapElementValuePair({ ...$edited(data), _key: admitSlot(handle, 'element_value_pair', 'key', v) }, tree)
+					wrapElementValuePair({ ...$edited(data), _key: admitSlot(handle, TSKindId.ElementValuePair, 'key', v) }, tree)
 				)
 			);
 		case 'value':
 			return applySetter(args, (v: NonNullable<T.ElementValuePair['_value']>) =>
 				rebuilt(node, handle, () =>
-					wrapElementValuePair({ ...$edited(data), _value: admitSlot(handle, 'element_value_pair', 'value', v) }, tree)
+					wrapElementValuePair(
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ElementValuePair, 'value', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -5243,7 +5350,7 @@ function wrapElementValueArrayInitializer$with(node: Held, setter: string, args:
 									wrapElementValueArrayInitializer(
 										{
 											...$edited(data),
-											_element_values: admitSlot(handle, 'element_value_array_initializer', 'elementValues', v)
+											_element_values: admitSlot(handle, TSKindId.ElementValueArrayInitializer, 'elementValues', v)
 										},
 										tree
 									)
@@ -5332,7 +5439,7 @@ function wrapModuleDeclaration$with(node: Held, setter: string, args: readonly u
 					wrapModuleDeclaration(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'module_declaration', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.ModuleDeclaration, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -5341,13 +5448,19 @@ function wrapModuleDeclaration$with(node: Held, setter: string, args: readonly u
 		case 'open':
 			return applySetter(args, (v: NonNullable<T.ModuleDeclaration['_open']>) =>
 				rebuilt(node, handle, () =>
-					wrapModuleDeclaration({ ...$edited(data), _open: admitSlot(handle, 'module_declaration', 'open', v) }, tree)
+					wrapModuleDeclaration(
+						{ ...$edited(data), _open: admitSlot(handle, TSKindId.ModuleDeclaration, 'open', v) },
+						tree
+					)
 				)
 			);
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.ModuleDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapModuleDeclaration({ ...$edited(data), _name: admitSlot(handle, 'module_declaration', 'name', v) }, tree)
+					wrapModuleDeclaration(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ModuleDeclaration, 'name', v) },
+						tree
+					)
 				)
 			);
 		case 'body':
@@ -5364,7 +5477,7 @@ function wrapModuleDeclaration$with(node: Held, setter: string, args: readonly u
 					applySetter(args, (v: NonNullable<T.ModuleDeclaration['_body']>) =>
 						rebuilt(node, handle, () =>
 							wrapModuleDeclaration(
-								{ ...$edited(data), _body: admitSlot(handle, 'module_declaration', 'body', v) },
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.ModuleDeclaration, 'body', v) },
 								tree
 							)
 						)
@@ -5437,7 +5550,12 @@ function wrapModuleBody$with(node: Held, setter: string, args: readonly unknown[
 					wrapModuleBody(
 						{
 							...$edited(data),
-							_module_directives: admitSlot(handle, 'module_body', 'moduleDirectives', restItems('moduleDirectives', v))
+							_module_directives: admitSlot(
+								handle,
+								TSKindId.ModuleBody,
+								'moduleDirectives',
+								restItems('moduleDirectives', v)
+							)
 						},
 						tree
 					)
@@ -5498,7 +5616,7 @@ function wrapRequiresModuleDirective$with(node: Held, setter: string, args: read
 					wrapRequiresModuleDirective(
 						{
 							...$edited(data),
-							_modifiers: admitSlot(handle, 'requires_module_directive', 'modifiers', restItems('modifiers', v))
+							_modifiers: admitSlot(handle, TSKindId.RequiresModuleDirective, 'modifiers', restItems('modifiers', v))
 						},
 						tree
 					)
@@ -5508,7 +5626,7 @@ function wrapRequiresModuleDirective$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.RequiresModuleDirective['_module']>) =>
 				rebuilt(node, handle, () =>
 					wrapRequiresModuleDirective(
-						{ ...$edited(data), _module: admitSlot(handle, 'requires_module_directive', 'module', v) },
+						{ ...$edited(data), _module: admitSlot(handle, TSKindId.RequiresModuleDirective, 'module', v) },
 						tree
 					)
 				)
@@ -5569,7 +5687,7 @@ function wrapExportsModuleDirective$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.ExportsModuleDirective['_package']>) =>
 				rebuilt(node, handle, () =>
 					wrapExportsModuleDirective(
-						{ ...$edited(data), _package: admitSlot(handle, 'exports_module_directive', 'package', v) },
+						{ ...$edited(data), _package: admitSlot(handle, TSKindId.ExportsModuleDirective, 'package', v) },
 						tree
 					)
 				)
@@ -5580,7 +5698,7 @@ function wrapExportsModuleDirective$with(node: Held, setter: string, args: reado
 					wrapExportsModuleDirective(
 						{
 							...$edited(data),
-							_modules: admitSlot(handle, 'exports_module_directive', 'modules', restItems('modules', v))
+							_modules: admitSlot(handle, TSKindId.ExportsModuleDirective, 'modules', restItems('modules', v))
 						},
 						tree
 					)
@@ -5642,7 +5760,7 @@ function wrapOpensModuleDirective$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.OpensModuleDirective['_package']>) =>
 				rebuilt(node, handle, () =>
 					wrapOpensModuleDirective(
-						{ ...$edited(data), _package: admitSlot(handle, 'opens_module_directive', 'package', v) },
+						{ ...$edited(data), _package: admitSlot(handle, TSKindId.OpensModuleDirective, 'package', v) },
 						tree
 					)
 				)
@@ -5653,7 +5771,7 @@ function wrapOpensModuleDirective$with(node: Held, setter: string, args: readonl
 					wrapOpensModuleDirective(
 						{
 							...$edited(data),
-							_modules: admitSlot(handle, 'opens_module_directive', 'modules', restItems('modules', v))
+							_modules: admitSlot(handle, TSKindId.OpensModuleDirective, 'modules', restItems('modules', v))
 						},
 						tree
 					)
@@ -5705,7 +5823,7 @@ function wrapUsesModuleDirective$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.UsesModuleDirective['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapUsesModuleDirective(
-						{ ...$edited(data), _type: admitSlot(handle, 'uses_module_directive', 'type', v) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.UsesModuleDirective, 'type', v) },
 						tree
 					)
 				)
@@ -5763,7 +5881,7 @@ function wrapProvidesModuleDirective$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.ProvidesModuleDirective['_provided']>) =>
 				rebuilt(node, handle, () =>
 					wrapProvidesModuleDirective(
-						{ ...$edited(data), _provided: admitSlot(handle, 'provides_module_directive', 'provided', v) },
+						{ ...$edited(data), _provided: admitSlot(handle, TSKindId.ProvidesModuleDirective, 'provided', v) },
 						tree
 					)
 				)
@@ -5774,7 +5892,7 @@ function wrapProvidesModuleDirective$with(node: Held, setter: string, args: read
 					wrapProvidesModuleDirective(
 						{
 							...$edited(data),
-							_provider: admitSlot(handle, 'provides_module_directive', 'providers', restItems('providers', v))
+							_provider: admitSlot(handle, TSKindId.ProvidesModuleDirective, 'providers', restItems('providers', v))
 						},
 						tree
 					)
@@ -5835,7 +5953,7 @@ function wrapPackageDeclaration$with(node: Held, setter: string, args: readonly 
 					wrapPackageDeclaration(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'package_declaration', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.PackageDeclaration, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -5844,7 +5962,10 @@ function wrapPackageDeclaration$with(node: Held, setter: string, args: readonly 
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.PackageDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapPackageDeclaration({ ...$edited(data), _name: admitSlot(handle, 'package_declaration', 'name', v) }, tree)
+					wrapPackageDeclaration(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.PackageDeclaration, 'name', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -5904,7 +6025,7 @@ function wrapImportDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.ImportDeclaration['_static']>) =>
 				rebuilt(node, handle, () =>
 					wrapImportDeclaration(
-						{ ...$edited(data), _static: admitSlot(handle, 'import_declaration', 'static', v) },
+						{ ...$edited(data), _static: admitSlot(handle, TSKindId.ImportDeclaration, 'static', v) },
 						tree
 					)
 				)
@@ -5912,14 +6033,17 @@ function wrapImportDeclaration$with(node: Held, setter: string, args: readonly u
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.ImportDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapImportDeclaration({ ...$edited(data), _name: admitSlot(handle, 'import_declaration', 'name', v) }, tree)
+					wrapImportDeclaration(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportDeclaration, 'name', v) },
+						tree
+					)
 				)
 			);
 		case 'asterisk':
 			return applySetter(args, (v: NonNullable<T.ImportDeclaration['_asterisk']>) =>
 				rebuilt(node, handle, () =>
 					wrapImportDeclaration(
-						{ ...$edited(data), _asterisk: admitSlot(handle, 'import_declaration', 'asterisk', v) },
+						{ ...$edited(data), _asterisk: admitSlot(handle, TSKindId.ImportDeclaration, 'asterisk', v) },
 						tree
 					)
 				)
@@ -5999,7 +6123,7 @@ function wrapEnumDeclaration$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (v: NonNullable<T.EnumDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapEnumDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'enum_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.EnumDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -6007,7 +6131,7 @@ function wrapEnumDeclaration$with(node: Held, setter: string, args: readonly unk
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.EnumDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapEnumDeclaration({ ...$edited(data), _name: admitSlot(handle, 'enum_declaration', 'name', v) }, tree)
+					wrapEnumDeclaration({ ...$edited(data), _name: admitSlot(handle, TSKindId.EnumDeclaration, 'name', v) }, tree)
 				)
 			);
 		case 'interfaces':
@@ -6024,7 +6148,7 @@ function wrapEnumDeclaration$with(node: Held, setter: string, args: readonly unk
 					applySetter(args, (v: NonNullable<T.EnumDeclaration['_interfaces']>) =>
 						rebuilt(node, handle, () =>
 							wrapEnumDeclaration(
-								{ ...$edited(data), _interfaces: admitSlot(handle, 'enum_declaration', 'interfaces', v) },
+								{ ...$edited(data), _interfaces: admitSlot(handle, TSKindId.EnumDeclaration, 'interfaces', v) },
 								tree
 							)
 						)
@@ -6043,7 +6167,7 @@ function wrapEnumDeclaration$with(node: Held, setter: string, args: readonly unk
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.EnumDeclaration['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapEnumDeclaration({ ...$edited(data), _body: admitSlot(handle, 'enum_declaration', 'body', v) }, tree)
+					wrapEnumDeclaration({ ...$edited(data), _body: admitSlot(handle, TSKindId.EnumDeclaration, 'body', v) }, tree)
 				)
 			);
 	}
@@ -6133,7 +6257,7 @@ function wrapEnumBody$with(node: Held, setter: string, args: readonly unknown[])
 								},
 								(v: NonNullable<T.EnumBody['_enum_constants']>) =>
 									wrapEnumBody(
-										{ ...$edited(data), _enum_constants: admitSlot(handle, 'enum_body', 'enumConstants', v) },
+										{ ...$edited(data), _enum_constants: admitSlot(handle, TSKindId.EnumBody, 'enumConstants', v) },
 										tree
 									)
 							)
@@ -6152,7 +6276,10 @@ function wrapEnumBody$with(node: Held, setter: string, args: readonly unknown[])
 			return applySetter(args, (v: NonNullable<T.EnumBody['_enum_body_declarations']>) =>
 				rebuilt(node, handle, () =>
 					wrapEnumBody(
-						{ ...$edited(data), _enum_body_declarations: admitSlot(handle, 'enum_body', 'enumBodyDeclarations', v) },
+						{
+							...$edited(data),
+							_enum_body_declarations: admitSlot(handle, TSKindId.EnumBody, 'enumBodyDeclarations', v)
+						},
 						tree
 					)
 				)
@@ -6228,7 +6355,7 @@ function wrapEnumBodyDeclarations$with(node: Held, setter: string, args: readonl
 							...$edited(data),
 							_class_body_declarations: admitSlot(
 								handle,
-								'enum_body_declarations',
+								TSKindId.EnumBodyDeclarations,
 								'classBodyDeclarations',
 								restItems('classBodyDeclarations', v)
 							)
@@ -6294,25 +6421,31 @@ function wrapEnumConstant$with(node: Held, setter: string, args: readonly unknow
 		case 'modifiers':
 			return applySetter(args, (v: NonNullable<T.EnumConstant['_modifiers']>) =>
 				rebuilt(node, handle, () =>
-					wrapEnumConstant({ ...$edited(data), _modifiers: admitSlot(handle, 'enum_constant', 'modifiers', v) }, tree)
+					wrapEnumConstant(
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.EnumConstant, 'modifiers', v) },
+						tree
+					)
 				)
 			);
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.EnumConstant['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapEnumConstant({ ...$edited(data), _name: admitSlot(handle, 'enum_constant', 'name', v) }, tree)
+					wrapEnumConstant({ ...$edited(data), _name: admitSlot(handle, TSKindId.EnumConstant, 'name', v) }, tree)
 				)
 			);
 		case 'arguments':
 			return applySetter(args, (v: NonNullable<T.EnumConstant['_arguments']>) =>
 				rebuilt(node, handle, () =>
-					wrapEnumConstant({ ...$edited(data), _arguments: admitSlot(handle, 'enum_constant', 'arguments', v) }, tree)
+					wrapEnumConstant(
+						{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.EnumConstant, 'arguments', v) },
+						tree
+					)
 				)
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.EnumConstant['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapEnumConstant({ ...$edited(data), _body: admitSlot(handle, 'enum_constant', 'body', v) }, tree)
+					wrapEnumConstant({ ...$edited(data), _body: admitSlot(handle, TSKindId.EnumConstant, 'body', v) }, tree)
 				)
 			);
 	}
@@ -6432,7 +6565,7 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (v: NonNullable<T.ClassDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapClassDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'class_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.ClassDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -6440,7 +6573,10 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.ClassDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapClassDeclaration({ ...$edited(data), _name: admitSlot(handle, 'class_declaration', 'name', v) }, tree)
+					wrapClassDeclaration(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ClassDeclaration, 'name', v) },
+						tree
+					)
 				)
 			);
 		case 'typeParameters':
@@ -6457,7 +6593,10 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 					applySetter(args, (v: NonNullable<T.ClassDeclaration['_type_parameters']>) =>
 						rebuilt(node, handle, () =>
 							wrapClassDeclaration(
-								{ ...$edited(data), _type_parameters: admitSlot(handle, 'class_declaration', 'typeParameters', v) },
+								{
+									...$edited(data),
+									_type_parameters: admitSlot(handle, TSKindId.ClassDeclaration, 'typeParameters', v)
+								},
 								tree
 							)
 						)
@@ -6485,7 +6624,7 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 					applySetter(args, (v: NonNullable<T.ClassDeclaration['_extends']>) =>
 						rebuilt(node, handle, () =>
 							wrapClassDeclaration(
-								{ ...$edited(data), _extends: admitSlot(handle, 'class_declaration', 'extends', v) },
+								{ ...$edited(data), _extends: admitSlot(handle, TSKindId.ClassDeclaration, 'extends', v) },
 								tree
 							)
 						)
@@ -6509,7 +6648,7 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 					applySetter(args, (v: NonNullable<T.ClassDeclaration['_implements']>) =>
 						rebuilt(node, handle, () =>
 							wrapClassDeclaration(
-								{ ...$edited(data), _implements: admitSlot(handle, 'class_declaration', 'implements', v) },
+								{ ...$edited(data), _implements: admitSlot(handle, TSKindId.ClassDeclaration, 'implements', v) },
 								tree
 							)
 						)
@@ -6539,7 +6678,7 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 					applySetter(args, (v: NonNullable<T.ClassDeclaration['_permits']>) =>
 						rebuilt(node, handle, () =>
 							wrapClassDeclaration(
-								{ ...$edited(data), _permits: admitSlot(handle, 'class_declaration', 'permits', v) },
+								{ ...$edited(data), _permits: admitSlot(handle, TSKindId.ClassDeclaration, 'permits', v) },
 								tree
 							)
 						)
@@ -6558,7 +6697,10 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.ClassDeclaration['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapClassDeclaration({ ...$edited(data), _body: admitSlot(handle, 'class_declaration', 'body', v) }, tree)
+					wrapClassDeclaration(
+						{ ...$edited(data), _body: admitSlot(handle, TSKindId.ClassDeclaration, 'body', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -6659,7 +6801,10 @@ function wrapModifiers$with(node: Held, setter: string, args: readonly unknown[]
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Modifiers['_elements']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapModifiers(
-						{ ...$edited(data), _elements: admitSlot(handle, 'modifiers', 'elements', restItems('elements', v)) },
+						{
+							...$edited(data),
+							_elements: admitSlot(handle, TSKindId.Modifiers, 'elements', restItems('elements', v))
+						},
 						tree
 					)
 				)
@@ -6709,7 +6854,12 @@ function wrapTypeParameters$with(node: Held, setter: string, args: readonly unkn
 					wrapTypeParameters(
 						{
 							...$edited(data),
-							_type_parameter: admitSlot(handle, 'type_parameters', 'typeParameters', restItems('typeParameters', v))
+							_type_parameter: admitSlot(
+								handle,
+								TSKindId.TypeParameters,
+								'typeParameters',
+								restItems('typeParameters', v)
+							)
 						},
 						tree
 					)
@@ -6779,7 +6929,7 @@ function wrapTypeParameter$with(node: Held, setter: string, args: readonly unkno
 					wrapTypeParameter(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'type_parameter', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.TypeParameter, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -6789,7 +6939,7 @@ function wrapTypeParameter$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (v: NonNullable<T.TypeParameter['_type_identifier']>) =>
 				rebuilt(node, handle, () =>
 					wrapTypeParameter(
-						{ ...$edited(data), _type_identifier: admitSlot(handle, 'type_parameter', 'typeIdentifier', v) },
+						{ ...$edited(data), _type_identifier: admitSlot(handle, TSKindId.TypeParameter, 'typeIdentifier', v) },
 						tree
 					)
 				)
@@ -6807,7 +6957,10 @@ function wrapTypeParameter$with(node: Held, setter: string, args: readonly unkno
 				(args) =>
 					applySetter(args, (v: NonNullable<T.TypeParameter['_bounds']>) =>
 						rebuilt(node, handle, () =>
-							wrapTypeParameter({ ...$edited(data), _bounds: admitSlot(handle, 'type_parameter', 'bounds', v) }, tree)
+							wrapTypeParameter(
+								{ ...$edited(data), _bounds: admitSlot(handle, TSKindId.TypeParameter, 'bounds', v) },
+								tree
+							)
 						)
 					),
 				undefined,
@@ -6873,7 +7026,7 @@ function wrapTypeBound$with(node: Held, setter: string, args: readonly unknown[]
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeBound['_type']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapTypeBound(
-						{ ...$edited(data), _type: admitSlot(handle, 'type_bound', 'types', restItems('types', v)) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.TypeBound, 'types', restItems('types', v)) },
 						tree
 					)
 				)
@@ -6920,7 +7073,7 @@ function wrapSuperclass$with(node: Held, setter: string, args: readonly unknown[
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.Superclass['_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapSuperclass({ ...$edited(data), _type: admitSlot(handle, 'superclass', 'type', v) }, tree)
+					wrapSuperclass({ ...$edited(data), _type: admitSlot(handle, TSKindId.Superclass, 'type', v) }, tree)
 				)
 			);
 	}
@@ -6984,7 +7137,7 @@ function wrapSuperInterfaces$with(node: Held, setter: string, args: readonly unk
 					applySetter(args, (v: NonNullable<T.SuperInterfaces['_type_list']>) =>
 						rebuilt(node, handle, () =>
 							wrapSuperInterfaces(
-								{ ...$edited(data), _type_list: admitSlot(handle, 'super_interfaces', 'typeList', v) },
+								{ ...$edited(data), _type_list: admitSlot(handle, TSKindId.SuperInterfaces, 'typeList', v) },
 								tree
 							)
 						)
@@ -7045,7 +7198,7 @@ function wrapTypeList$with(node: Held, setter: string, args: readonly unknown[])
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeList['_type']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapTypeList(
-						{ ...$edited(data), _type: admitSlot(handle, 'type_list', 'types', restItems('types', v)) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.TypeList, 'types', restItems('types', v)) },
 						tree
 					)
 				)
@@ -7110,7 +7263,7 @@ function wrapPermits$with(node: Held, setter: string, args: readonly unknown[]):
 				(args) =>
 					applySetter(args, (v: NonNullable<T.Permits['_type_list']>) =>
 						rebuilt(node, handle, () =>
-							wrapPermits({ ...$edited(data), _type_list: admitSlot(handle, 'permits', 'typeList', v) }, tree)
+							wrapPermits({ ...$edited(data), _type_list: admitSlot(handle, TSKindId.Permits, 'typeList', v) }, tree)
 						)
 					),
 				undefined,
@@ -7186,7 +7339,7 @@ function wrapClassBody$with(node: Held, setter: string, args: readonly unknown[]
 							...$edited(data),
 							_class_body_declarations: admitSlot(
 								handle,
-								'class_body',
+								TSKindId.ClassBody,
 								'classBodyDeclarations',
 								restItems('classBodyDeclarations', v)
 							)
@@ -7256,7 +7409,7 @@ function wrapStaticInitializer$with(node: Held, setter: string, args: readonly u
 					applySetter(args, (v: NonNullable<T.StaticInitializer['_block']>) =>
 						rebuilt(node, handle, () =>
 							wrapStaticInitializer(
-								{ ...$edited(data), _block: admitSlot(handle, 'static_initializer', 'block', v) },
+								{ ...$edited(data), _block: admitSlot(handle, TSKindId.StaticInitializer, 'block', v) },
 								tree
 							)
 						)
@@ -7360,7 +7513,7 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapConstructorDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'constructor_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.ConstructorDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -7381,7 +7534,7 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 							wrapConstructorDeclaration(
 								{
 									...$edited(data),
-									_type_parameters: admitSlot(handle, 'constructor_declaration', 'typeParameters', v)
+									_type_parameters: admitSlot(handle, TSKindId.ConstructorDeclaration, 'typeParameters', v)
 								},
 								tree
 							)
@@ -7400,7 +7553,7 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapConstructorDeclaration(
-						{ ...$edited(data), _name: admitSlot(handle, 'constructor_declaration', 'name', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ConstructorDeclaration, 'name', v) },
 						tree
 					)
 				)
@@ -7409,7 +7562,7 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_parameters']>) =>
 				rebuilt(node, handle, () =>
 					wrapConstructorDeclaration(
-						{ ...$edited(data), _parameters: admitSlot(handle, 'constructor_declaration', 'parameters', v) },
+						{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.ConstructorDeclaration, 'parameters', v) },
 						tree
 					)
 				)
@@ -7428,7 +7581,7 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 					applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_throws']>) =>
 						rebuilt(node, handle, () =>
 							wrapConstructorDeclaration(
-								{ ...$edited(data), _throws: admitSlot(handle, 'constructor_declaration', 'throws', v) },
+								{ ...$edited(data), _throws: admitSlot(handle, TSKindId.ConstructorDeclaration, 'throws', v) },
 								tree
 							)
 						)
@@ -7446,7 +7599,7 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_body']>) =>
 				rebuilt(node, handle, () =>
 					wrapConstructorDeclaration(
-						{ ...$edited(data), _body: admitSlot(handle, 'constructor_declaration', 'body', v) },
+						{ ...$edited(data), _body: admitSlot(handle, TSKindId.ConstructorDeclaration, 'body', v) },
 						tree
 					)
 				)
@@ -7530,7 +7683,7 @@ function wrapConstructorBody$with(node: Held, setter: string, args: readonly unk
 							...$edited(data),
 							_explicit_constructor_invocation: admitSlot(
 								handle,
-								'constructor_body',
+								TSKindId.ConstructorBody,
 								'explicitConstructorInvocation',
 								v
 							)
@@ -7545,7 +7698,7 @@ function wrapConstructorBody$with(node: Held, setter: string, args: readonly unk
 					wrapConstructorBody(
 						{
 							...$edited(data),
-							_statements: admitSlot(handle, 'constructor_body', 'statements', restItems('statements', v))
+							_statements: admitSlot(handle, TSKindId.ConstructorBody, 'statements', restItems('statements', v))
 						},
 						tree
 					)
@@ -7623,7 +7776,7 @@ function wrapExplicitConstructorInvocation$with(node: Held, setter: string, args
 			return applySetter(args, (v: NonNullable<T.ExplicitConstructorInvocation['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapExplicitConstructorInvocation(
-						{ ...$edited(data), _content: admitSlot(handle, 'explicit_constructor_invocation', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ExplicitConstructorInvocation, 'content', v) },
 						tree
 					)
 				)
@@ -7642,7 +7795,10 @@ function wrapExplicitConstructorInvocation$with(node: Held, setter: string, args
 					applySetter(args, (v: NonNullable<T.ExplicitConstructorInvocation['_arguments']>) =>
 						rebuilt(node, handle, () =>
 							wrapExplicitConstructorInvocation(
-								{ ...$edited(data), _arguments: admitSlot(handle, 'explicit_constructor_invocation', 'arguments', v) },
+								{
+									...$edited(data),
+									_arguments: admitSlot(handle, TSKindId.ExplicitConstructorInvocation, 'arguments', v)
+								},
 								tree
 							)
 						)
@@ -7709,13 +7865,19 @@ function wrapScopedIdentifier$with(node: Held, setter: string, args: readonly un
 		case 'scope':
 			return applySetter(args, (v: NonNullable<T.ScopedIdentifier['_scope']>) =>
 				rebuilt(node, handle, () =>
-					wrapScopedIdentifier({ ...$edited(data), _scope: admitSlot(handle, 'scoped_identifier', 'scope', v) }, tree)
+					wrapScopedIdentifier(
+						{ ...$edited(data), _scope: admitSlot(handle, TSKindId.ScopedIdentifier, 'scope', v) },
+						tree
+					)
 				)
 			);
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.ScopedIdentifier['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapScopedIdentifier({ ...$edited(data), _name: admitSlot(handle, 'scoped_identifier', 'name', v) }, tree)
+					wrapScopedIdentifier(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ScopedIdentifier, 'name', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -7775,7 +7937,7 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (v: NonNullable<T.FieldDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapFieldDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'field_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.FieldDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -7783,7 +7945,10 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.FieldDeclaration['_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapFieldDeclaration({ ...$edited(data), _type: admitSlot(handle, 'field_declaration', 'type', v) }, tree)
+					wrapFieldDeclaration(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.FieldDeclaration, 'type', v) },
+						tree
+					)
 				)
 			);
 		case 'declarators':
@@ -7792,7 +7957,7 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 					wrapFieldDeclaration(
 						{
 							...$edited(data),
-							_declarator: admitSlot(handle, 'field_declaration', 'declarators', restItems('declarators', v))
+							_declarator: admitSlot(handle, TSKindId.FieldDeclaration, 'declarators', restItems('declarators', v))
 						},
 						tree
 					)
@@ -7889,7 +8054,7 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.RecordDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapRecordDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'record_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.RecordDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -7897,7 +8062,10 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.RecordDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapRecordDeclaration({ ...$edited(data), _name: admitSlot(handle, 'record_declaration', 'name', v) }, tree)
+					wrapRecordDeclaration(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.RecordDeclaration, 'name', v) },
+						tree
+					)
 				)
 			);
 		case 'typeParameters':
@@ -7914,7 +8082,10 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 					applySetter(args, (v: NonNullable<T.RecordDeclaration['_type_parameters']>) =>
 						rebuilt(node, handle, () =>
 							wrapRecordDeclaration(
-								{ ...$edited(data), _type_parameters: admitSlot(handle, 'record_declaration', 'typeParameters', v) },
+								{
+									...$edited(data),
+									_type_parameters: admitSlot(handle, TSKindId.RecordDeclaration, 'typeParameters', v)
+								},
 								tree
 							)
 						)
@@ -7932,7 +8103,7 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.RecordDeclaration['_parameters']>) =>
 				rebuilt(node, handle, () =>
 					wrapRecordDeclaration(
-						{ ...$edited(data), _parameters: admitSlot(handle, 'record_declaration', 'parameters', v) },
+						{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.RecordDeclaration, 'parameters', v) },
 						tree
 					)
 				)
@@ -7951,7 +8122,7 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 					applySetter(args, (v: NonNullable<T.RecordDeclaration['_interfaces']>) =>
 						rebuilt(node, handle, () =>
 							wrapRecordDeclaration(
-								{ ...$edited(data), _interfaces: admitSlot(handle, 'record_declaration', 'interfaces', v) },
+								{ ...$edited(data), _interfaces: admitSlot(handle, TSKindId.RecordDeclaration, 'interfaces', v) },
 								tree
 							)
 						)
@@ -7970,7 +8141,10 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.RecordDeclaration['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapRecordDeclaration({ ...$edited(data), _body: admitSlot(handle, 'record_declaration', 'body', v) }, tree)
+					wrapRecordDeclaration(
+						{ ...$edited(data), _body: admitSlot(handle, TSKindId.RecordDeclaration, 'body', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -8055,7 +8229,7 @@ function wrapAnnotationTypeDeclaration$with(node: Held, setter: string, args: re
 			return applySetter(args, (v: NonNullable<T.AnnotationTypeDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapAnnotationTypeDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'annotation_type_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.AnnotationTypeDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -8064,7 +8238,7 @@ function wrapAnnotationTypeDeclaration$with(node: Held, setter: string, args: re
 			return applySetter(args, (v: NonNullable<T.AnnotationTypeDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapAnnotationTypeDeclaration(
-						{ ...$edited(data), _name: admitSlot(handle, 'annotation_type_declaration', 'name', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.AnnotationTypeDeclaration, 'name', v) },
 						tree
 					)
 				)
@@ -8073,7 +8247,7 @@ function wrapAnnotationTypeDeclaration$with(node: Held, setter: string, args: re
 			return applySetter(args, (v: NonNullable<T.AnnotationTypeDeclaration['_body']>) =>
 				rebuilt(node, handle, () =>
 					wrapAnnotationTypeDeclaration(
-						{ ...$edited(data), _body: admitSlot(handle, 'annotation_type_declaration', 'body', v) },
+						{ ...$edited(data), _body: admitSlot(handle, TSKindId.AnnotationTypeDeclaration, 'body', v) },
 						tree
 					)
 				)
@@ -8137,7 +8311,7 @@ function wrapAnnotationTypeBody$with(node: Held, setter: string, args: readonly 
 					wrapAnnotationTypeBody(
 						{
 							...$edited(data),
-							_elements: admitSlot(handle, 'annotation_type_body', 'elements', restItems('elements', v))
+							_elements: admitSlot(handle, TSKindId.AnnotationTypeBody, 'elements', restItems('elements', v))
 						},
 						tree
 					)
@@ -8212,7 +8386,10 @@ function wrapAnnotationTypeElementDeclaration$with(node: Held, setter: string, a
 			return applySetter(args, (v: NonNullable<T.AnnotationTypeElementDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapAnnotationTypeElementDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'annotation_type_element_declaration', 'modifiers', v) },
+						{
+							...$edited(data),
+							_modifiers: admitSlot(handle, TSKindId.AnnotationTypeElementDeclaration, 'modifiers', v)
+						},
 						tree
 					)
 				)
@@ -8221,7 +8398,7 @@ function wrapAnnotationTypeElementDeclaration$with(node: Held, setter: string, a
 			return applySetter(args, (v: NonNullable<T.AnnotationTypeElementDeclaration['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapAnnotationTypeElementDeclaration(
-						{ ...$edited(data), _type: admitSlot(handle, 'annotation_type_element_declaration', 'type', v) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.AnnotationTypeElementDeclaration, 'type', v) },
 						tree
 					)
 				)
@@ -8230,7 +8407,7 @@ function wrapAnnotationTypeElementDeclaration$with(node: Held, setter: string, a
 			return applySetter(args, (v: NonNullable<T.AnnotationTypeElementDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapAnnotationTypeElementDeclaration(
-						{ ...$edited(data), _name: admitSlot(handle, 'annotation_type_element_declaration', 'name', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.AnnotationTypeElementDeclaration, 'name', v) },
 						tree
 					)
 				)
@@ -8241,7 +8418,7 @@ function wrapAnnotationTypeElementDeclaration$with(node: Held, setter: string, a
 					wrapAnnotationTypeElementDeclaration(
 						{
 							...$edited(data),
-							_dimensions: admitSlot(handle, 'annotation_type_element_declaration', 'dimensions', v)
+							_dimensions: admitSlot(handle, TSKindId.AnnotationTypeElementDeclaration, 'dimensions', v)
 						},
 						tree
 					)
@@ -8251,7 +8428,7 @@ function wrapAnnotationTypeElementDeclaration$with(node: Held, setter: string, a
 			return applySetter(args, (v: NonNullable<T.AnnotationTypeElementDeclaration['_value']>) =>
 				rebuilt(node, handle, () =>
 					wrapAnnotationTypeElementDeclaration(
-						{ ...$edited(data), _value: admitSlot(handle, 'annotation_type_element_declaration', 'value', v) },
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.AnnotationTypeElementDeclaration, 'value', v) },
 						tree
 					)
 				)
@@ -8367,7 +8544,7 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapInterfaceDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'interface_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.InterfaceDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -8376,7 +8553,7 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapInterfaceDeclaration(
-						{ ...$edited(data), _name: admitSlot(handle, 'interface_declaration', 'name', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.InterfaceDeclaration, 'name', v) },
 						tree
 					)
 				)
@@ -8395,7 +8572,10 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 					applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_type_parameters']>) =>
 						rebuilt(node, handle, () =>
 							wrapInterfaceDeclaration(
-								{ ...$edited(data), _type_parameters: admitSlot(handle, 'interface_declaration', 'typeParameters', v) },
+								{
+									...$edited(data),
+									_type_parameters: admitSlot(handle, TSKindId.InterfaceDeclaration, 'typeParameters', v)
+								},
 								tree
 							)
 						)
@@ -8425,7 +8605,7 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 							wrapInterfaceDeclaration(
 								{
 									...$edited(data),
-									_extends_interfaces: admitSlot(handle, 'interface_declaration', 'extendsInterfaces', v)
+									_extends_interfaces: admitSlot(handle, TSKindId.InterfaceDeclaration, 'extendsInterfaces', v)
 								},
 								tree
 							)
@@ -8456,7 +8636,7 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 					applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_permits']>) =>
 						rebuilt(node, handle, () =>
 							wrapInterfaceDeclaration(
-								{ ...$edited(data), _permits: admitSlot(handle, 'interface_declaration', 'permits', v) },
+								{ ...$edited(data), _permits: admitSlot(handle, TSKindId.InterfaceDeclaration, 'permits', v) },
 								tree
 							)
 						)
@@ -8476,7 +8656,7 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_body']>) =>
 				rebuilt(node, handle, () =>
 					wrapInterfaceDeclaration(
-						{ ...$edited(data), _body: admitSlot(handle, 'interface_declaration', 'body', v) },
+						{ ...$edited(data), _body: admitSlot(handle, TSKindId.InterfaceDeclaration, 'body', v) },
 						tree
 					)
 				)
@@ -8572,7 +8752,7 @@ function wrapExtendsInterfaces$with(node: Held, setter: string, args: readonly u
 					applySetter(args, (v: NonNullable<T.ExtendsInterfaces['_type_list']>) =>
 						rebuilt(node, handle, () =>
 							wrapExtendsInterfaces(
-								{ ...$edited(data), _type_list: admitSlot(handle, 'extends_interfaces', 'typeList', v) },
+								{ ...$edited(data), _type_list: admitSlot(handle, TSKindId.ExtendsInterfaces, 'typeList', v) },
 								tree
 							)
 						)
@@ -8642,7 +8822,10 @@ function wrapInterfaceBody$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (...v: NonNullable<T.InterfaceBody['_elements']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapInterfaceBody(
-						{ ...$edited(data), _elements: admitSlot(handle, 'interface_body', 'elements', restItems('elements', v)) },
+						{
+							...$edited(data),
+							_elements: admitSlot(handle, TSKindId.InterfaceBody, 'elements', restItems('elements', v))
+						},
 						tree
 					)
 				)
@@ -8701,7 +8884,7 @@ function wrapConstantDeclaration$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.ConstantDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapConstantDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'constant_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.ConstantDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -8710,7 +8893,7 @@ function wrapConstantDeclaration$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.ConstantDeclaration['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapConstantDeclaration(
-						{ ...$edited(data), _type: admitSlot(handle, 'constant_declaration', 'type', v) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.ConstantDeclaration, 'type', v) },
 						tree
 					)
 				)
@@ -8721,7 +8904,7 @@ function wrapConstantDeclaration$with(node: Held, setter: string, args: readonly
 					wrapConstantDeclaration(
 						{
 							...$edited(data),
-							_declarator: admitSlot(handle, 'constant_declaration', 'declarators', restItems('declarators', v))
+							_declarator: admitSlot(handle, TSKindId.ConstantDeclaration, 'declarators', restItems('declarators', v))
 						},
 						tree
 					)
@@ -8786,14 +8969,17 @@ function wrapVariableDeclarator$with(node: Held, setter: string, args: readonly 
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.VariableDeclarator['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapVariableDeclarator({ ...$edited(data), _name: admitSlot(handle, 'variable_declarator', 'name', v) }, tree)
+					wrapVariableDeclarator(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.VariableDeclarator, 'name', v) },
+						tree
+					)
 				)
 			);
 		case 'dimensions':
 			return applySetter(args, (v: NonNullable<T.VariableDeclarator['_dimensions']>) =>
 				rebuilt(node, handle, () =>
 					wrapVariableDeclarator(
-						{ ...$edited(data), _dimensions: admitSlot(handle, 'variable_declarator', 'dimensions', v) },
+						{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.VariableDeclarator, 'dimensions', v) },
 						tree
 					)
 				)
@@ -8802,7 +8988,7 @@ function wrapVariableDeclarator$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.VariableDeclarator['_value']>) =>
 				rebuilt(node, handle, () =>
 					wrapVariableDeclarator(
-						{ ...$edited(data), _value: admitSlot(handle, 'variable_declarator', 'value', v) },
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.VariableDeclarator, 'value', v) },
 						tree
 					)
 				)
@@ -8918,7 +9104,7 @@ function wrapArrayInitializer$with(node: Held, setter: string, args: readonly un
 									wrapArrayInitializer(
 										{
 											...$edited(data),
-											_variable_initializers: admitSlot(handle, 'array_initializer', 'variableInitializers', v)
+											_variable_initializers: admitSlot(handle, TSKindId.ArrayInitializer, 'variableInitializers', v)
 										},
 										tree
 									)
@@ -8991,7 +9177,7 @@ function wrapAnnotatedType$with(node: Held, setter: string, args: readonly unkno
 					wrapAnnotatedType(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'annotated_type', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.AnnotatedType, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -9001,7 +9187,7 @@ function wrapAnnotatedType$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (v: NonNullable<T.AnnotatedType['_unannotated_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapAnnotatedType(
-						{ ...$edited(data), _unannotated_type: admitSlot(handle, 'annotated_type', 'unannotatedType', v) },
+						{ ...$edited(data), _unannotated_type: admitSlot(handle, TSKindId.AnnotatedType, 'unannotatedType', v) },
 						tree
 					)
 				)
@@ -9066,7 +9252,7 @@ function wrapScopedTypeIdentifier$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.ScopedTypeIdentifier['_qualifier']>) =>
 				rebuilt(node, handle, () =>
 					wrapScopedTypeIdentifier(
-						{ ...$edited(data), _qualifier: admitSlot(handle, 'scoped_type_identifier', 'qualifier', v) },
+						{ ...$edited(data), _qualifier: admitSlot(handle, TSKindId.ScopedTypeIdentifier, 'qualifier', v) },
 						tree
 					)
 				)
@@ -9077,7 +9263,7 @@ function wrapScopedTypeIdentifier$with(node: Held, setter: string, args: readonl
 					wrapScopedTypeIdentifier(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'scoped_type_identifier', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.ScopedTypeIdentifier, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -9087,7 +9273,7 @@ function wrapScopedTypeIdentifier$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.ScopedTypeIdentifier['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapScopedTypeIdentifier(
-						{ ...$edited(data), _name: admitSlot(handle, 'scoped_type_identifier', 'name', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ScopedTypeIdentifier, 'name', v) },
 						tree
 					)
 				)
@@ -9155,7 +9341,7 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.GenericType['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapGenericType({ ...$edited(data), _content: admitSlot(handle, 'generic_type', 'content', v) }, tree)
+					wrapGenericType({ ...$edited(data), _content: admitSlot(handle, TSKindId.GenericType, 'content', v) }, tree)
 				)
 			);
 		case 'typeArguments':
@@ -9172,7 +9358,7 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 					applySetter(args, (v: NonNullable<T.GenericType['_type_arguments']>) =>
 						rebuilt(node, handle, () =>
 							wrapGenericType(
-								{ ...$edited(data), _type_arguments: admitSlot(handle, 'generic_type', 'typeArguments', v) },
+								{ ...$edited(data), _type_arguments: admitSlot(handle, TSKindId.GenericType, 'typeArguments', v) },
 								tree
 							)
 						)
@@ -9239,13 +9425,13 @@ function wrapArrayType$with(node: Held, setter: string, args: readonly unknown[]
 		case 'element':
 			return applySetter(args, (v: NonNullable<T.ArrayType['_element']>) =>
 				rebuilt(node, handle, () =>
-					wrapArrayType({ ...$edited(data), _element: admitSlot(handle, 'array_type', 'element', v) }, tree)
+					wrapArrayType({ ...$edited(data), _element: admitSlot(handle, TSKindId.ArrayType, 'element', v) }, tree)
 				)
 			);
 		case 'dimensions':
 			return applySetter(args, (v: NonNullable<T.ArrayType['_dimensions']>) =>
 				rebuilt(node, handle, () =>
-					wrapArrayType({ ...$edited(data), _dimensions: admitSlot(handle, 'array_type', 'dimensions', v) }, tree)
+					wrapArrayType({ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.ArrayType, 'dimensions', v) }, tree)
 				)
 			);
 	}
@@ -9309,7 +9495,7 @@ function wrapFormalParameter$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (v: NonNullable<T.FormalParameter['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapFormalParameter(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'formal_parameter', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.FormalParameter, 'modifiers', v) },
 						tree
 					)
 				)
@@ -9317,20 +9503,20 @@ function wrapFormalParameter$with(node: Held, setter: string, args: readonly unk
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.FormalParameter['_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapFormalParameter({ ...$edited(data), _type: admitSlot(handle, 'formal_parameter', 'type', v) }, tree)
+					wrapFormalParameter({ ...$edited(data), _type: admitSlot(handle, TSKindId.FormalParameter, 'type', v) }, tree)
 				)
 			);
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.FormalParameter['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapFormalParameter({ ...$edited(data), _name: admitSlot(handle, 'formal_parameter', 'name', v) }, tree)
+					wrapFormalParameter({ ...$edited(data), _name: admitSlot(handle, TSKindId.FormalParameter, 'name', v) }, tree)
 				)
 			);
 		case 'dimensions':
 			return applySetter(args, (v: NonNullable<T.FormalParameter['_dimensions']>) =>
 				rebuilt(node, handle, () =>
 					wrapFormalParameter(
-						{ ...$edited(data), _dimensions: admitSlot(handle, 'formal_parameter', 'dimensions', v) },
+						{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.FormalParameter, 'dimensions', v) },
 						tree
 					)
 				)
@@ -9400,7 +9586,7 @@ function wrapReceiverParameter$with(node: Held, setter: string, args: readonly u
 					wrapReceiverParameter(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'receiver_parameter', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.ReceiverParameter, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -9410,7 +9596,10 @@ function wrapReceiverParameter$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.ReceiverParameter['_unannotated_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapReceiverParameter(
-						{ ...$edited(data), _unannotated_type: admitSlot(handle, 'receiver_parameter', 'unannotatedType', v) },
+						{
+							...$edited(data),
+							_unannotated_type: admitSlot(handle, TSKindId.ReceiverParameter, 'unannotatedType', v)
+						},
 						tree
 					)
 				)
@@ -9421,7 +9610,7 @@ function wrapReceiverParameter$with(node: Held, setter: string, args: readonly u
 					wrapReceiverParameter(
 						{
 							...$edited(data),
-							_identifier: admitSlot(handle, 'receiver_parameter', 'identifiers', restItems('identifiers', v))
+							_identifier: admitSlot(handle, TSKindId.ReceiverParameter, 'identifiers', restItems('identifiers', v))
 						},
 						tree
 					)
@@ -9491,7 +9680,7 @@ function wrapSpreadParameter$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (v: NonNullable<T.SpreadParameter['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapSpreadParameter(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'spread_parameter', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.SpreadParameter, 'modifiers', v) },
 						tree
 					)
 				)
@@ -9500,7 +9689,7 @@ function wrapSpreadParameter$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (v: NonNullable<T.SpreadParameter['_unannotated_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapSpreadParameter(
-						{ ...$edited(data), _unannotated_type: admitSlot(handle, 'spread_parameter', 'unannotatedType', v) },
+						{ ...$edited(data), _unannotated_type: admitSlot(handle, TSKindId.SpreadParameter, 'unannotatedType', v) },
 						tree
 					)
 				)
@@ -9511,7 +9700,7 @@ function wrapSpreadParameter$with(node: Held, setter: string, args: readonly unk
 					wrapSpreadParameter(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'spread_parameter', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.SpreadParameter, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -9521,7 +9710,10 @@ function wrapSpreadParameter$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (v: NonNullable<T.SpreadParameter['_variable_declarator']>) =>
 				rebuilt(node, handle, () =>
 					wrapSpreadParameter(
-						{ ...$edited(data), _variable_declarator: admitSlot(handle, 'spread_parameter', 'variableDeclarator', v) },
+						{
+							...$edited(data),
+							_variable_declarator: admitSlot(handle, TSKindId.SpreadParameter, 'variableDeclarator', v)
+						},
 						tree
 					)
 				)
@@ -9577,7 +9769,10 @@ function wrapThrows$with(node: Held, setter: string, args: readonly unknown[]): 
 		case 'types':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Throws['_type']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapThrows({ ...$edited(data), _type: admitSlot(handle, 'throws', 'types', restItems('types', v)) }, tree)
+					wrapThrows(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.Throws, 'types', restItems('types', v)) },
+						tree
+					)
 				)
 			);
 	}
@@ -9637,7 +9832,7 @@ function wrapLocalVariableDeclaration$with(node: Held, setter: string, args: rea
 			return applySetter(args, (v: NonNullable<T.LocalVariableDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapLocalVariableDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'local_variable_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.LocalVariableDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -9646,7 +9841,7 @@ function wrapLocalVariableDeclaration$with(node: Held, setter: string, args: rea
 			return applySetter(args, (v: NonNullable<T.LocalVariableDeclaration['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapLocalVariableDeclaration(
-						{ ...$edited(data), _type: admitSlot(handle, 'local_variable_declaration', 'type', v) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.LocalVariableDeclaration, 'type', v) },
 						tree
 					)
 				)
@@ -9657,7 +9852,12 @@ function wrapLocalVariableDeclaration$with(node: Held, setter: string, args: rea
 					wrapLocalVariableDeclaration(
 						{
 							...$edited(data),
-							_declarator: admitSlot(handle, 'local_variable_declaration', 'declarators', restItems('declarators', v))
+							_declarator: admitSlot(
+								handle,
+								TSKindId.LocalVariableDeclaration,
+								'declarators',
+								restItems('declarators', v)
+							)
 						},
 						tree
 					)
@@ -9763,7 +9963,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'method_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.MethodDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -9782,7 +9982,10 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 					applySetter(args, (v: NonNullable<T.MethodDeclaration['_type_parameters']>) =>
 						rebuilt(node, handle, () =>
 							wrapMethodDeclaration(
-								{ ...$edited(data), _type_parameters: admitSlot(handle, 'method_declaration', 'typeParameters', v) },
+								{
+									...$edited(data),
+									_type_parameters: admitSlot(handle, TSKindId.MethodDeclaration, 'typeParameters', v)
+								},
 								tree
 							)
 						)
@@ -9802,7 +10005,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 					wrapMethodDeclaration(
 						{
 							...$edited(data),
-							_annotations: admitSlot(handle, 'method_declaration', 'annotations', restItems('annotations', v))
+							_annotations: admitSlot(handle, TSKindId.MethodDeclaration, 'annotations', restItems('annotations', v))
 						},
 						tree
 					)
@@ -9812,7 +10015,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_return_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodDeclaration(
-						{ ...$edited(data), _return_type: admitSlot(handle, 'method_declaration', 'returnType', v) },
+						{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.MethodDeclaration, 'returnType', v) },
 						tree
 					)
 				)
@@ -9820,14 +10023,17 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapMethodDeclaration({ ...$edited(data), _name: admitSlot(handle, 'method_declaration', 'name', v) }, tree)
+					wrapMethodDeclaration(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.MethodDeclaration, 'name', v) },
+						tree
+					)
 				)
 			);
 		case 'parameters':
 			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_parameters']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodDeclaration(
-						{ ...$edited(data), _parameters: admitSlot(handle, 'method_declaration', 'parameters', v) },
+						{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.MethodDeclaration, 'parameters', v) },
 						tree
 					)
 				)
@@ -9836,7 +10042,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_dimensions']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodDeclaration(
-						{ ...$edited(data), _dimensions: admitSlot(handle, 'method_declaration', 'dimensions', v) },
+						{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.MethodDeclaration, 'dimensions', v) },
 						tree
 					)
 				)
@@ -9855,7 +10061,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 					applySetter(args, (v: NonNullable<T.MethodDeclaration['_throws']>) =>
 						rebuilt(node, handle, () =>
 							wrapMethodDeclaration(
-								{ ...$edited(data), _throws: admitSlot(handle, 'method_declaration', 'throws', v) },
+								{ ...$edited(data), _throws: admitSlot(handle, TSKindId.MethodDeclaration, 'throws', v) },
 								tree
 							)
 						)
@@ -9872,7 +10078,10 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapMethodDeclaration({ ...$edited(data), _body: admitSlot(handle, 'method_declaration', 'body', v) }, tree)
+					wrapMethodDeclaration(
+						{ ...$edited(data), _body: admitSlot(handle, TSKindId.MethodDeclaration, 'body', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -9974,7 +10183,7 @@ function wrapCompactConstructorDeclaration$with(node: Held, setter: string, args
 			return applySetter(args, (v: NonNullable<T.CompactConstructorDeclaration['_modifiers']>) =>
 				rebuilt(node, handle, () =>
 					wrapCompactConstructorDeclaration(
-						{ ...$edited(data), _modifiers: admitSlot(handle, 'compact_constructor_declaration', 'modifiers', v) },
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.CompactConstructorDeclaration, 'modifiers', v) },
 						tree
 					)
 				)
@@ -9983,7 +10192,7 @@ function wrapCompactConstructorDeclaration$with(node: Held, setter: string, args
 			return applySetter(args, (v: NonNullable<T.CompactConstructorDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapCompactConstructorDeclaration(
-						{ ...$edited(data), _name: admitSlot(handle, 'compact_constructor_declaration', 'name', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.CompactConstructorDeclaration, 'name', v) },
 						tree
 					)
 				)
@@ -10002,7 +10211,7 @@ function wrapCompactConstructorDeclaration$with(node: Held, setter: string, args
 					applySetter(args, (v: NonNullable<T.CompactConstructorDeclaration['_body']>) =>
 						rebuilt(node, handle, () =>
 							wrapCompactConstructorDeclaration(
-								{ ...$edited(data), _body: admitSlot(handle, 'compact_constructor_declaration', 'body', v) },
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.CompactConstructorDeclaration, 'body', v) },
 								tree
 							)
 						)
@@ -10067,7 +10276,7 @@ function wrapLineComment$with(node: Held, setter: string, args: readonly unknown
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.LineComment['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapLineComment({ ...$edited(data), _content: admitSlot(handle, 'line_comment', 'content', v) }, tree)
+					wrapLineComment({ ...$edited(data), _content: admitSlot(handle, TSKindId.LineComment, 'content', v) }, tree)
 				)
 			);
 	}
@@ -10111,7 +10320,7 @@ function wrapBlockComment$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (v: NonNullable<T.BlockComment['_content']>) =>
 				rebuilt(node, handle, () => {
 					const edited = wrapBlockComment(
-						{ ...$edited(data), _content: admitSlot(handle, 'block_comment', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.BlockComment, 'content', v) },
 						tree
 					);
 					checkDelimited(handle, edited, RAW._delimited_buildBlockComment, [edited.content()]);
@@ -10171,7 +10380,7 @@ function wrapDecimalFloatingPointLiteralArm1$with(node: Held, setter: string, ar
 			return applySetter(args, (v: NonNullable<T.DecimalFloatingPointLiteralArm1['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapDecimalFloatingPointLiteralArm1(
-						{ ...$edited(data), _content: admitSlot(handle, 'decimal_floating_point_literal_arm1', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.DecimalFloatingPointLiteralArm1, 'content', v) },
 						tree
 					)
 				)
@@ -10180,7 +10389,7 @@ function wrapDecimalFloatingPointLiteralArm1$with(node: Held, setter: string, ar
 			return applySetter(args, (v: NonNullable<T.DecimalFloatingPointLiteralArm1['_content2']>) =>
 				rebuilt(node, handle, () =>
 					wrapDecimalFloatingPointLiteralArm1(
-						{ ...$edited(data), _content2: admitSlot(handle, 'decimal_floating_point_literal_arm1', 'content2', v) },
+						{ ...$edited(data), _content2: admitSlot(handle, TSKindId.DecimalFloatingPointLiteralArm1, 'content2', v) },
 						tree
 					)
 				)
@@ -10234,7 +10443,7 @@ function wrapDecimalFloatingPointLiteralArm2$with(node: Held, setter: string, ar
 			return applySetter(args, (v: NonNullable<T.DecimalFloatingPointLiteralArm2['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapDecimalFloatingPointLiteralArm2(
-						{ ...$edited(data), _content: admitSlot(handle, 'decimal_floating_point_literal_arm2', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.DecimalFloatingPointLiteralArm2, 'content', v) },
 						tree
 					)
 				)
@@ -10296,7 +10505,10 @@ function wrapDecimalFloatingPointLiteralArm3Arm1$with(node: Held, setter: string
 			return applySetter(args, (v: NonNullable<T.DecimalFloatingPointLiteralArm3Arm1['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapDecimalFloatingPointLiteralArm3Arm1(
-						{ ...$edited(data), _content: admitSlot(handle, 'decimal_floating_point_literal_arm3_arm1', 'content', v) },
+						{
+							...$edited(data),
+							_content: admitSlot(handle, TSKindId.DecimalFloatingPointLiteralArm3Arm1, 'content', v)
+						},
 						tree
 					)
 				)
@@ -10305,7 +10517,7 @@ function wrapDecimalFloatingPointLiteralArm3Arm1$with(node: Held, setter: string
 			return applySetter(args, (v: NonNullable<T.DecimalFloatingPointLiteralArm3Arm1['_suffix']>) =>
 				rebuilt(node, handle, () =>
 					wrapDecimalFloatingPointLiteralArm3Arm1(
-						{ ...$edited(data), _suffix: admitSlot(handle, 'decimal_floating_point_literal_arm3_arm1', 'suffix', v) },
+						{ ...$edited(data), _suffix: admitSlot(handle, TSKindId.DecimalFloatingPointLiteralArm3Arm1, 'suffix', v) },
 						tree
 					)
 				)
@@ -10316,7 +10528,7 @@ function wrapDecimalFloatingPointLiteralArm3Arm1$with(node: Held, setter: string
 					wrapDecimalFloatingPointLiteralArm3Arm1(
 						{
 							...$edited(data),
-							_content2: admitSlot(handle, 'decimal_floating_point_literal_arm3_arm1', 'content2', v)
+							_content2: admitSlot(handle, TSKindId.DecimalFloatingPointLiteralArm3Arm1, 'content2', v)
 						},
 						tree
 					)
@@ -10385,7 +10597,10 @@ function wrapDecimalFloatingPointLiteralArm3Arm2$with(node: Held, setter: string
 			return applySetter(args, (v: NonNullable<T.DecimalFloatingPointLiteralArm3Arm2['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapDecimalFloatingPointLiteralArm3Arm2(
-						{ ...$edited(data), _content: admitSlot(handle, 'decimal_floating_point_literal_arm3_arm2', 'content', v) },
+						{
+							...$edited(data),
+							_content: admitSlot(handle, TSKindId.DecimalFloatingPointLiteralArm3Arm2, 'content', v)
+						},
 						tree
 					)
 				)
@@ -10394,7 +10609,7 @@ function wrapDecimalFloatingPointLiteralArm3Arm2$with(node: Held, setter: string
 			return applySetter(args, (v: NonNullable<T.DecimalFloatingPointLiteralArm3Arm2['_suffix']>) =>
 				rebuilt(node, handle, () =>
 					wrapDecimalFloatingPointLiteralArm3Arm2(
-						{ ...$edited(data), _suffix: admitSlot(handle, 'decimal_floating_point_literal_arm3_arm2', 'suffix', v) },
+						{ ...$edited(data), _suffix: admitSlot(handle, TSKindId.DecimalFloatingPointLiteralArm3Arm2, 'suffix', v) },
 						tree
 					)
 				)
@@ -10405,7 +10620,7 @@ function wrapDecimalFloatingPointLiteralArm3Arm2$with(node: Held, setter: string
 					wrapDecimalFloatingPointLiteralArm3Arm2(
 						{
 							...$edited(data),
-							_content2: admitSlot(handle, 'decimal_floating_point_literal_arm3_arm2', 'content2', v)
+							_content2: admitSlot(handle, TSKindId.DecimalFloatingPointLiteralArm3Arm2, 'content2', v)
 						},
 						tree
 					)
@@ -10474,7 +10689,7 @@ function wrapHexFloatingPointLiteralArm2$with(node: Held, setter: string, args: 
 			return applySetter(args, (v: NonNullable<T.HexFloatingPointLiteralArm2['_prefix']>) =>
 				rebuilt(node, handle, () =>
 					wrapHexFloatingPointLiteralArm2(
-						{ ...$edited(data), _prefix: admitSlot(handle, 'hex_floating_point_literal_arm2', 'prefix', v) },
+						{ ...$edited(data), _prefix: admitSlot(handle, TSKindId.HexFloatingPointLiteralArm2, 'prefix', v) },
 						tree
 					)
 				)
@@ -10483,7 +10698,7 @@ function wrapHexFloatingPointLiteralArm2$with(node: Held, setter: string, args: 
 			return applySetter(args, (v: NonNullable<T.HexFloatingPointLiteralArm2['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapHexFloatingPointLiteralArm2(
-						{ ...$edited(data), _content: admitSlot(handle, 'hex_floating_point_literal_arm2', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.HexFloatingPointLiteralArm2, 'content', v) },
 						tree
 					)
 				)
@@ -10492,7 +10707,7 @@ function wrapHexFloatingPointLiteralArm2$with(node: Held, setter: string, args: 
 			return applySetter(args, (v: NonNullable<T.HexFloatingPointLiteralArm2['_content3']>) =>
 				rebuilt(node, handle, () =>
 					wrapHexFloatingPointLiteralArm2(
-						{ ...$edited(data), _content3: admitSlot(handle, 'hex_floating_point_literal_arm2', 'content3', v) },
+						{ ...$edited(data), _content3: admitSlot(handle, TSKindId.HexFloatingPointLiteralArm2, 'content3', v) },
 						tree
 					)
 				)
@@ -10546,7 +10761,7 @@ function wrapEscapeSequenceArm1$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.EscapeSequenceArm1['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapEscapeSequenceArm1(
-						{ ...$edited(data), _content: admitSlot(handle, 'escape_sequence_arm1', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceArm1, 'content', v) },
 						tree
 					)
 				)
@@ -10594,7 +10809,7 @@ function wrapEscapeSequenceArm2$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.EscapeSequenceArm2['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapEscapeSequenceArm2(
-						{ ...$edited(data), _content: admitSlot(handle, 'escape_sequence_arm2', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceArm2, 'content', v) },
 						tree
 					)
 				)
@@ -10642,7 +10857,7 @@ function wrapEscapeSequenceArm3$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.EscapeSequenceArm3['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapEscapeSequenceArm3(
-						{ ...$edited(data), _content: admitSlot(handle, 'escape_sequence_arm3', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceArm3, 'content', v) },
 						tree
 					)
 				)
@@ -10690,7 +10905,7 @@ function wrapEscapeSequenceArm4$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.EscapeSequenceArm4['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapEscapeSequenceArm4(
-						{ ...$edited(data), _content: admitSlot(handle, 'escape_sequence_arm4', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceArm4, 'content', v) },
 						tree
 					)
 				)
@@ -10738,7 +10953,7 @@ function wrapEscapeSequenceArm5$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.EscapeSequenceArm5['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapEscapeSequenceArm5(
-						{ ...$edited(data), _content: admitSlot(handle, 'escape_sequence_arm5', 'content', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceArm5, 'content', v) },
 						tree
 					)
 				)
@@ -10795,7 +11010,7 @@ function wrapArrayCreationExpressionArm1$with(node: Held, setter: string, args: 
 								...$edited(data),
 								_dimensions: admitSlot(
 									handle,
-									'array_creation_expression_arm1',
+									TSKindId.ArrayCreationExpressionArm1,
 									'dimensions',
 									restItems('dimensions', v)
 								)
@@ -10861,7 +11076,7 @@ function wrapArrayCreationExpressionArm2$with(node: Held, setter: string, args: 
 			return applySetter(args, (v: NonNullable<T.ArrayCreationExpressionArm2['_dimensions']>) =>
 				rebuilt(node, handle, () =>
 					wrapArrayCreationExpressionArm2(
-						{ ...$edited(data), _dimensions: admitSlot(handle, 'array_creation_expression_arm2', 'dimensions', v) },
+						{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.ArrayCreationExpressionArm2, 'dimensions', v) },
 						tree
 					)
 				)
@@ -10884,7 +11099,7 @@ function wrapArrayCreationExpressionArm2$with(node: Held, setter: string, args: 
 								{ kind: TSKindId.ArrayInitializer as const, optional: false, make: RAW.buildArrayInitializer },
 								(v: NonNullable<T.ArrayCreationExpressionArm2['_value']>) =>
 									wrapArrayCreationExpressionArm2(
-										{ ...$edited(data), _value: admitSlot(handle, 'array_creation_expression_arm2', 'value', v) },
+										{ ...$edited(data), _value: admitSlot(handle, TSKindId.ArrayCreationExpressionArm2, 'value', v) },
 										tree
 									)
 							)
@@ -11008,7 +11223,7 @@ function wrapResources$with(node: Held, setter: string, args: readonly unknown[]
 					applySetter(args, (...v: NonEmptyArray<NonNullable<T.Resources['_item']>[number]>) =>
 						rebuilt(node, handle, () =>
 							wrapResources(
-								{ ...$edited(data), _item: admitSlot(handle, 'resources', 'items', restItems('items', v)) },
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.Resources, 'items', restItems('items', v)) },
 								tree
 							)
 						)
@@ -11115,7 +11330,7 @@ function wrapElementValues$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ElementValues['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapElementValues(
-						{ ...$edited(data), _item: admitSlot(handle, 'element_values', 'items', restItems('items', v)) },
+						{ ...$edited(data), _item: admitSlot(handle, TSKindId.ElementValues, 'items', restItems('items', v)) },
 						tree
 					)
 				)
@@ -11221,7 +11436,7 @@ function wrapEnumConstants$with(node: Held, setter: string, args: readonly unkno
 						{ slot: 'items', make: RAW.buildEnumConstant, wrapper: { kind: TSKindId.EnumConstant, content: 'name' } },
 						(...v: NonEmptyArray<NonNullable<T.EnumConstants['_item']>[number]>) =>
 							wrapEnumConstants(
-								{ ...$edited(data), _item: admitSlot(handle, 'enum_constants', 'items', restItems('items', v)) },
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.EnumConstants, 'items', restItems('items', v)) },
 								tree
 							)
 					)
@@ -11289,7 +11504,7 @@ function wrapExplicitConstructorInvocationArm1$with(node: Held, setter: string, 
 					wrapExplicitConstructorInvocationArm1(
 						{
 							...$edited(data),
-							_type_arguments: admitSlot(handle, 'explicit_constructor_invocation_arm1', 'typeArguments', v)
+							_type_arguments: admitSlot(handle, TSKindId.ExplicitConstructorInvocationArm1, 'typeArguments', v)
 						},
 						tree
 					)
@@ -11301,7 +11516,7 @@ function wrapExplicitConstructorInvocationArm1$with(node: Held, setter: string, 
 					wrapExplicitConstructorInvocationArm1(
 						{
 							...$edited(data),
-							_constructor: admitSlot(handle, 'explicit_constructor_invocation_arm1', 'constructor_', v)
+							_constructor: admitSlot(handle, TSKindId.ExplicitConstructorInvocationArm1, 'constructor_', v)
 						},
 						tree
 					)
@@ -11363,7 +11578,7 @@ function wrapExplicitConstructorInvocationArm2$with(node: Held, setter: string, 
 			return applySetter(args, (v: NonNullable<T.ExplicitConstructorInvocationArm2['_object']>) =>
 				rebuilt(node, handle, () =>
 					wrapExplicitConstructorInvocationArm2(
-						{ ...$edited(data), _object: admitSlot(handle, 'explicit_constructor_invocation_arm2', 'object', v) },
+						{ ...$edited(data), _object: admitSlot(handle, TSKindId.ExplicitConstructorInvocationArm2, 'object', v) },
 						tree
 					)
 				)
@@ -11374,7 +11589,7 @@ function wrapExplicitConstructorInvocationArm2$with(node: Held, setter: string, 
 					wrapExplicitConstructorInvocationArm2(
 						{
 							...$edited(data),
-							_type_arguments: admitSlot(handle, 'explicit_constructor_invocation_arm2', 'typeArguments', v)
+							_type_arguments: admitSlot(handle, TSKindId.ExplicitConstructorInvocationArm2, 'typeArguments', v)
 						},
 						tree
 					)
@@ -11471,7 +11686,10 @@ function wrapVariableInitializers$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.VariableInitializers['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapVariableInitializers(
-						{ ...$edited(data), _item: admitSlot(handle, 'variable_initializers', 'items', restItems('items', v)) },
+						{
+							...$edited(data),
+							_item: admitSlot(handle, TSKindId.VariableInitializers, 'items', restItems('items', v))
+						},
 						tree
 					)
 				)
@@ -11528,14 +11746,17 @@ function wrapCastExpressionArm$with(node: Held, setter: string, args: readonly u
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.CastExpressionArm['_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapCastExpressionArm({ ...$edited(data), _type: admitSlot(handle, 'cast_expression_arm', 'type', v) }, tree)
+					wrapCastExpressionArm(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.CastExpressionArm, 'type', v) },
+						tree
+					)
 				)
 			);
 		case 'value':
 			return applySetter(args, (v: NonNullable<T.CastExpressionArm['_value']>) =>
 				rebuilt(node, handle, () =>
 					wrapCastExpressionArm(
-						{ ...$edited(data), _value: admitSlot(handle, 'cast_expression_arm', 'value', v) },
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.CastExpressionArm, 'value', v) },
 						tree
 					)
 				)
@@ -11596,7 +11817,7 @@ function wrapInstanceofExpressionArm$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.InstanceofExpressionArm['_right']>) =>
 				rebuilt(node, handle, () =>
 					wrapInstanceofExpressionArm(
-						{ ...$edited(data), _right: admitSlot(handle, 'instanceof_expression_arm', 'right', v) },
+						{ ...$edited(data), _right: admitSlot(handle, TSKindId.InstanceofExpressionArm, 'right', v) },
 						tree
 					)
 				)
@@ -11605,7 +11826,7 @@ function wrapInstanceofExpressionArm$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.InstanceofExpressionArm['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapInstanceofExpressionArm(
-						{ ...$edited(data), _name: admitSlot(handle, 'instanceof_expression_arm', 'name', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.InstanceofExpressionArm, 'name', v) },
 						tree
 					)
 				)
@@ -11692,7 +11913,7 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 					wrapObjectCreationExpressionArm(
 						{
 							...$edited(data),
-							_primary_expression: admitSlot(handle, 'object_creation_expression_arm', 'primaryExpression', v)
+							_primary_expression: admitSlot(handle, TSKindId.ObjectCreationExpressionArm, 'primaryExpression', v)
 						},
 						tree
 					)
@@ -11706,7 +11927,7 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 							...$edited(data),
 							_annotations: admitSlot(
 								handle,
-								'object_creation_expression_arm',
+								TSKindId.ObjectCreationExpressionArm,
 								'annotations',
 								restItems('annotations', v)
 							)
@@ -11721,7 +11942,7 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 					wrapObjectCreationExpressionArm(
 						{
 							...$edited(data),
-							_type_arguments: admitSlot(handle, 'object_creation_expression_arm', 'typeArguments', v)
+							_type_arguments: admitSlot(handle, TSKindId.ObjectCreationExpressionArm, 'typeArguments', v)
 						},
 						tree
 					)
@@ -11731,7 +11952,7 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 			return applySetter(args, (v: NonNullable<T.ObjectCreationExpressionArm['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapObjectCreationExpressionArm(
-						{ ...$edited(data), _type: admitSlot(handle, 'object_creation_expression_arm', 'type', v) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.ObjectCreationExpressionArm, 'type', v) },
 						tree
 					)
 				)
@@ -11750,7 +11971,10 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 					applySetter(args, (v: NonNullable<T.ObjectCreationExpressionArm['_arguments']>) =>
 						rebuilt(node, handle, () =>
 							wrapObjectCreationExpressionArm(
-								{ ...$edited(data), _arguments: admitSlot(handle, 'object_creation_expression_arm', 'arguments', v) },
+								{
+									...$edited(data),
+									_arguments: admitSlot(handle, TSKindId.ObjectCreationExpressionArm, 'arguments', v)
+								},
 								tree
 							)
 						)
@@ -11768,7 +11992,7 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 			return applySetter(args, (v: NonNullable<T.ObjectCreationExpressionArm['_class_body']>) =>
 				rebuilt(node, handle, () =>
 					wrapObjectCreationExpressionArm(
-						{ ...$edited(data), _class_body: admitSlot(handle, 'object_creation_expression_arm', 'classBody', v) },
+						{ ...$edited(data), _class_body: admitSlot(handle, TSKindId.ObjectCreationExpressionArm, 'classBody', v) },
 						tree
 					)
 				)
@@ -11851,7 +12075,7 @@ function wrapMethodInvocationArm$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.MethodInvocationArm['_object']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodInvocationArm(
-						{ ...$edited(data), _object: admitSlot(handle, 'method_invocation_arm', 'object', v) },
+						{ ...$edited(data), _object: admitSlot(handle, TSKindId.MethodInvocationArm, 'object', v) },
 						tree
 					)
 				)
@@ -11860,7 +12084,7 @@ function wrapMethodInvocationArm$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.MethodInvocationArm['_super']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodInvocationArm(
-						{ ...$edited(data), _super: admitSlot(handle, 'method_invocation_arm', 'super', v) },
+						{ ...$edited(data), _super: admitSlot(handle, TSKindId.MethodInvocationArm, 'super', v) },
 						tree
 					)
 				)
@@ -11869,7 +12093,7 @@ function wrapMethodInvocationArm$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.MethodInvocationArm['_type_arguments']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodInvocationArm(
-						{ ...$edited(data), _type_arguments: admitSlot(handle, 'method_invocation_arm', 'typeArguments', v) },
+						{ ...$edited(data), _type_arguments: admitSlot(handle, TSKindId.MethodInvocationArm, 'typeArguments', v) },
 						tree
 					)
 				)
@@ -11878,7 +12102,7 @@ function wrapMethodInvocationArm$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.MethodInvocationArm['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodInvocationArm(
-						{ ...$edited(data), _name: admitSlot(handle, 'method_invocation_arm', 'name', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.MethodInvocationArm, 'name', v) },
 						tree
 					)
 				)
@@ -11934,7 +12158,10 @@ function wrapWildcardBoundsArm$with(node: Held, setter: string, args: readonly u
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.WildcardBoundsArm['_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapWildcardBoundsArm({ ...$edited(data), _type: admitSlot(handle, 'wildcard_bounds_arm', 'type', v) }, tree)
+					wrapWildcardBoundsArm(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.WildcardBoundsArm, 'type', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -11991,7 +12218,10 @@ function wrapSwitchLabelArm$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.SwitchLabelArm['_content']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapSwitchLabelArm(
-						{ ...$edited(data), _content: admitSlot(handle, 'switch_label_arm', 'contents', restItems('contents', v)) },
+						{
+							...$edited(data),
+							_content: admitSlot(handle, TSKindId.SwitchLabelArm, 'contents', restItems('contents', v))
+						},
 						tree
 					)
 				)
@@ -12009,7 +12239,10 @@ function wrapSwitchLabelArm$with(node: Held, setter: string, args: readonly unkn
 				(args) =>
 					applySetter(args, (v: NonNullable<T.SwitchLabelArm['_guard']>) =>
 						rebuilt(node, handle, () =>
-							wrapSwitchLabelArm({ ...$edited(data), _guard: admitSlot(handle, 'switch_label_arm', 'guard', v) }, tree)
+							wrapSwitchLabelArm(
+								{ ...$edited(data), _guard: admitSlot(handle, TSKindId.SwitchLabelArm, 'guard', v) },
+								tree
+							)
 						)
 					),
 				undefined,
@@ -12079,7 +12312,7 @@ function wrapRecordPatternComponentArm$with(node: Held, setter: string, args: re
 					wrapRecordPatternComponentArm(
 						{
 							...$edited(data),
-							_unannotated_type: admitSlot(handle, 'record_pattern_component_arm', 'unannotatedType', v)
+							_unannotated_type: admitSlot(handle, TSKindId.RecordPatternComponentArm, 'unannotatedType', v)
 						},
 						tree
 					)
@@ -12089,7 +12322,7 @@ function wrapRecordPatternComponentArm$with(node: Held, setter: string, args: re
 			return applySetter(args, (v: NonNullable<T.RecordPatternComponentArm['_identifier']>) =>
 				rebuilt(node, handle, () =>
 					wrapRecordPatternComponentArm(
-						{ ...$edited(data), _identifier: admitSlot(handle, 'record_pattern_component_arm', 'identifier', v) },
+						{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.RecordPatternComponentArm, 'identifier', v) },
 						tree
 					)
 				)
@@ -12147,7 +12380,7 @@ function wrapAssertStatementArm$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.AssertStatementArm['_condition']>) =>
 				rebuilt(node, handle, () =>
 					wrapAssertStatementArm(
-						{ ...$edited(data), _condition: admitSlot(handle, 'assert_statement_arm', 'condition', v) },
+						{ ...$edited(data), _condition: admitSlot(handle, TSKindId.AssertStatementArm, 'condition', v) },
 						tree
 					)
 				)
@@ -12156,7 +12389,7 @@ function wrapAssertStatementArm$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (v: NonNullable<T.AssertStatementArm['_message']>) =>
 				rebuilt(node, handle, () =>
 					wrapAssertStatementArm(
-						{ ...$edited(data), _message: admitSlot(handle, 'assert_statement_arm', 'message', v) },
+						{ ...$edited(data), _message: admitSlot(handle, TSKindId.AssertStatementArm, 'message', v) },
 						tree
 					)
 				)
@@ -12225,31 +12458,37 @@ function wrapResourceArm$with(node: Held, setter: string, args: readonly unknown
 		case 'modifiers':
 			return applySetter(args, (v: NonNullable<T.ResourceArm['_modifiers']>) =>
 				rebuilt(node, handle, () =>
-					wrapResourceArm({ ...$edited(data), _modifiers: admitSlot(handle, 'resource_arm', 'modifiers', v) }, tree)
+					wrapResourceArm(
+						{ ...$edited(data), _modifiers: admitSlot(handle, TSKindId.ResourceArm, 'modifiers', v) },
+						tree
+					)
 				)
 			);
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.ResourceArm['_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapResourceArm({ ...$edited(data), _type: admitSlot(handle, 'resource_arm', 'type', v) }, tree)
+					wrapResourceArm({ ...$edited(data), _type: admitSlot(handle, TSKindId.ResourceArm, 'type', v) }, tree)
 				)
 			);
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.ResourceArm['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapResourceArm({ ...$edited(data), _name: admitSlot(handle, 'resource_arm', 'name', v) }, tree)
+					wrapResourceArm({ ...$edited(data), _name: admitSlot(handle, TSKindId.ResourceArm, 'name', v) }, tree)
 				)
 			);
 		case 'dimensions':
 			return applySetter(args, (v: NonNullable<T.ResourceArm['_dimensions']>) =>
 				rebuilt(node, handle, () =>
-					wrapResourceArm({ ...$edited(data), _dimensions: admitSlot(handle, 'resource_arm', 'dimensions', v) }, tree)
+					wrapResourceArm(
+						{ ...$edited(data), _dimensions: admitSlot(handle, TSKindId.ResourceArm, 'dimensions', v) },
+						tree
+					)
 				)
 			);
 		case 'value':
 			return applySetter(args, (v: NonNullable<T.ResourceArm['_value']>) =>
 				rebuilt(node, handle, () =>
-					wrapResourceArm({ ...$edited(data), _value: admitSlot(handle, 'resource_arm', 'value', v) }, tree)
+					wrapResourceArm({ ...$edited(data), _value: admitSlot(handle, TSKindId.ResourceArm, 'value', v) }, tree)
 				)
 			);
 	}
@@ -12307,7 +12546,7 @@ function wrapForStatementArm$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (...v: NonNullable<T.ForStatementArm['_init']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapForStatementArm(
-						{ ...$edited(data), _init: admitSlot(handle, 'for_statement_arm', 'inits', restItems('inits', v)) },
+						{ ...$edited(data), _init: admitSlot(handle, TSKindId.ForStatementArm, 'inits', restItems('inits', v)) },
 						tree
 					)
 				)
@@ -12360,7 +12599,7 @@ function wrapFormalParametersReceiver$with(node: Held, setter: string, args: rea
 					wrapFormalParametersReceiver(
 						{
 							...$edited(data),
-							_receiver_parameter: admitSlot(handle, 'formal_parameters_receiver', 'receiverParameter', v)
+							_receiver_parameter: admitSlot(handle, TSKindId.FormalParametersReceiver, 'receiverParameter', v)
 						},
 						tree
 					)
@@ -12421,7 +12660,7 @@ function wrapFormalParametersList$with(node: Held, setter: string, args: readonl
 					wrapFormalParametersList(
 						{
 							...$edited(data),
-							_receiver_parameter: admitSlot(handle, 'formal_parameters_list', 'receiverParameter', v)
+							_receiver_parameter: admitSlot(handle, TSKindId.FormalParametersList, 'receiverParameter', v)
 						},
 						tree
 					)
@@ -12433,7 +12672,7 @@ function wrapFormalParametersList$with(node: Held, setter: string, args: readonl
 					wrapFormalParametersList(
 						{
 							...$edited(data),
-							_element: admitSlot(handle, 'formal_parameters_list', 'elements', restItems('elements', v))
+							_element: admitSlot(handle, TSKindId.FormalParametersList, 'elements', restItems('elements', v))
 						},
 						tree
 					)
@@ -12487,7 +12726,7 @@ function wrapStringLiteralLine$with(node: Held, setter: string, args: readonly u
 					wrapStringLiteralLine(
 						{
 							...$edited(data),
-							_elements: admitSlot(handle, 'string_literal_line', 'elements', restItems('elements', v))
+							_elements: admitSlot(handle, TSKindId.StringLiteralLine, 'elements', restItems('elements', v))
 						},
 						tree
 					)
@@ -12550,7 +12789,7 @@ function wrapStringLiteralTextBlock$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.StringLiteralTextBlock['_white_space']>) =>
 				rebuilt(node, handle, () => {
 					const edited = wrapStringLiteralTextBlock(
-						{ ...$edited(data), _white_space: admitSlot(handle, 'string_literal_text_block', 'whiteSpace', v) },
+						{ ...$edited(data), _white_space: admitSlot(handle, TSKindId.StringLiteralTextBlock, 'whiteSpace', v) },
 						tree
 					);
 					checkDelimited(handle, edited, RAW._delimited_buildStringLiteralTextBlock, [
@@ -12566,7 +12805,7 @@ function wrapStringLiteralTextBlock$with(node: Held, setter: string, args: reado
 					const edited = wrapStringLiteralTextBlock(
 						{
 							...$edited(data),
-							_elements: admitSlot(handle, 'string_literal_text_block', 'elements', restItems('elements', v))
+							_elements: admitSlot(handle, TSKindId.StringLiteralTextBlock, 'elements', restItems('elements', v))
 						},
 						tree
 					);
@@ -12648,7 +12887,7 @@ function wrapTryStatementCatches$with(node: Held, setter: string, args: readonly
 					applySetter(args, (v: NonNullable<T.TryStatementCatches['_body']>) =>
 						rebuilt(node, handle, () =>
 							wrapTryStatementCatches(
-								{ ...$edited(data), _body: admitSlot(handle, 'try_statement_catches', 'body', v) },
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.TryStatementCatches, 'body', v) },
 								tree
 							)
 						)
@@ -12668,7 +12907,12 @@ function wrapTryStatementCatches$with(node: Held, setter: string, args: readonly
 					wrapTryStatementCatches(
 						{
 							...$edited(data),
-							_catch_clause: admitSlot(handle, 'try_statement_catches', 'catchClauses', restItems('catchClauses', v))
+							_catch_clause: admitSlot(
+								handle,
+								TSKindId.TryStatementCatches,
+								'catchClauses',
+								restItems('catchClauses', v)
+							)
 						},
 						tree
 					)
@@ -12765,7 +13009,7 @@ function wrapTryStatementFinally$with(node: Held, setter: string, args: readonly
 					applySetter(args, (v: NonNullable<T.TryStatementFinally['_body']>) =>
 						rebuilt(node, handle, () =>
 							wrapTryStatementFinally(
-								{ ...$edited(data), _body: admitSlot(handle, 'try_statement_finally', 'body', v) },
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.TryStatementFinally, 'body', v) },
 								tree
 							)
 						)
@@ -12785,7 +13029,12 @@ function wrapTryStatementFinally$with(node: Held, setter: string, args: readonly
 					wrapTryStatementFinally(
 						{
 							...$edited(data),
-							_catch_clause: admitSlot(handle, 'try_statement_finally', 'catchClauses', restItems('catchClauses', v))
+							_catch_clause: admitSlot(
+								handle,
+								TSKindId.TryStatementFinally,
+								'catchClauses',
+								restItems('catchClauses', v)
+							)
 						},
 						tree
 					)
@@ -12805,7 +13054,10 @@ function wrapTryStatementFinally$with(node: Held, setter: string, args: readonly
 					applySetter(args, (v: NonNullable<T.TryStatementFinally['_finally_clause']>) =>
 						rebuilt(node, handle, () =>
 							wrapTryStatementFinally(
-								{ ...$edited(data), _finally_clause: admitSlot(handle, 'try_statement_finally', 'finallyClause', v) },
+								{
+									...$edited(data),
+									_finally_clause: admitSlot(handle, TSKindId.TryStatementFinally, 'finallyClause', v)
+								},
 								tree
 							)
 						)
@@ -12890,7 +13142,7 @@ function wrapUpdateExpressionPostfix$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.UpdateExpressionPostfix['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapUpdateExpressionPostfix(
-						{ ...$edited(data), _expression: admitSlot(handle, 'update_expression_postfix', 'expression', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.UpdateExpressionPostfix, 'expression', v) },
 						tree
 					)
 				)
@@ -12899,7 +13151,7 @@ function wrapUpdateExpressionPostfix$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.UpdateExpressionPostfix['_operator']>) =>
 				rebuilt(node, handle, () =>
 					wrapUpdateExpressionPostfix(
-						{ ...$edited(data), _operator: admitSlot(handle, 'update_expression_postfix', 'operator', v) },
+						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.UpdateExpressionPostfix, 'operator', v) },
 						tree
 					)
 				)
@@ -12960,7 +13212,7 @@ function wrapUpdateExpressionPrefix$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.UpdateExpressionPrefix['_operator']>) =>
 				rebuilt(node, handle, () =>
 					wrapUpdateExpressionPrefix(
-						{ ...$edited(data), _operator: admitSlot(handle, 'update_expression_prefix', 'operator', v) },
+						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.UpdateExpressionPrefix, 'operator', v) },
 						tree
 					)
 				)
@@ -12969,7 +13221,7 @@ function wrapUpdateExpressionPrefix$with(node: Held, setter: string, args: reado
 			return applySetter(args, (v: NonNullable<T.UpdateExpressionPrefix['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapUpdateExpressionPrefix(
-						{ ...$edited(data), _expression: admitSlot(handle, 'update_expression_prefix', 'expression', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.UpdateExpressionPrefix, 'expression', v) },
 						tree
 					)
 				)
@@ -13024,7 +13276,10 @@ function wrapTypeIdentifier$with(node: Held, setter: string, args: readonly unkn
 		case 'content':
 			return applySetter(args, (v: NonNullable<T.TypeIdentifier['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapTypeIdentifier({ ...$edited(data), _content: admitSlot(handle, 'type_identifier', 'content', v) }, tree)
+					wrapTypeIdentifier(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.TypeIdentifier, 'content', v) },
+						tree
+					)
 				)
 			);
 	}

@@ -314,14 +314,14 @@ function isAllTextRender(rule: RenderRule): boolean {
 function simplifySeqRule(rule: SeqRule, ctx: SimplifyCtx = makeDefaultCtx()): RenderRule {
 	if (rule.members.length > 0 && isAllTextRender(rule)) {
 		const text = collectFixedLiteral(rule, { tokenized: false, deterministic: false, wordMatcher: ctx.grammar.wordMatcher });
-		return text === undefined ? rule : withFixedTokens(withAttrsFrom(rule, { type: STRING, value: text }), fixedTokensWithin(rule));
+		return text === undefined ? rule : withAttrsFrom(withFixedTokens(rule, fixedTokensWithin(rule)), { type: STRING, value: text });
 	}
 	const kept = (m: RenderRule): boolean => m.nonterminal !== false && !(m.type === SEQ && (m.members.length === 0 || isAllTextRender(m)));
 	const filtered = rule.members.filter(kept);
 	const spliced = filtered.filter(isSpliceableBareMember);
 	const fixed = withFixedTokens(rule, [...rule.members.filter((m) => !kept(m)).flatMap(fixedTokensWithin), ...spliced.flatMap((m) => m.fixedTokens ?? [])]);
 	const members = filtered.flatMap((m) => (isSpliceableBareMember(m) ? m.members : [m]));
-	if (members.length === 0) return withFixedTokens(withAttrsFrom(rule, { type: SEQ, members: [] }), fixed.fixedTokens ?? []);
+	if (members.length === 0) return withAttrsFrom(fixed, { type: SEQ, members: [] });
 	if (members.length === 1) return collapsedInto(fixed, members[0]!);
-	return withFixedTokens(withAttrsFrom(rule, { type: SEQ, members }), fixed.fixedTokens ?? []);
+	return withAttrsFrom(fixed, { type: SEQ, members });
 }

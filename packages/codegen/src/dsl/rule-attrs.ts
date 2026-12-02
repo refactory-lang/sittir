@@ -17,7 +17,7 @@ export function withAttrsFrom<R extends AnyRule>(original: AnyRule, result: R): 
 	}
 	if (id !== undefined && !Object.prototype.hasOwnProperty.call(result, 'id')) patch['id'] = id;
 	const withPatch = Object.keys(patch).length === 0 ? result : { ...result, ...patch };
-	return absorbIds(withPatch, { ...original, id: original.id === withPatch.id ? undefined : original.id });
+	return withFixedTokens(absorbIds(withPatch, { ...original, id: original.id === withPatch.id ? undefined : original.id }), original.fixedTokens ?? []);
 }
 
 export function ownRuleIds(rule: { readonly id?: RuleId; readonly absorbedIds?: readonly RuleId[] }): RuleId[] {

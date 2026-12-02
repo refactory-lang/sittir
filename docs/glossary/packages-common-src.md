@@ -372,11 +372,11 @@ The engine a value belongs to when that engine is of another language than `iden
 
 ### `packages/common/src/engine-scope.ts::admitChildren`
 
-The refusal of a child from another language's engine, at the two writers of a node's children: every generated builder that has an engine in scope (`builderHandleLines`), which a direct call, a call through an engine's build table and a built node's `$with` all reach, and a parsed node's `$with`, slot by slot (`admitSlot`). `slots` maps each slot's config key to its value; a list's items are each checked, one level down and no further. A child of another language throws `cannot build a <language> <kind> with a <language> node in its <slot>`. A child of an engine of the same language that stores its nodes differently (`stampEngineStorage`) throws too: an object node and a record never hold one another, so neither backend has a case for the other's nodes. It is the early refusal: a foreign coordinate that reaches the native engine another way names no tree of it and is refused at lookup.
+The refusal of a child from another language's engine, at the two writers of a node's children: every generated builder that has an engine in scope (`builderHandleLines`), which a direct call, a call through an engine's build table and a built node's `$with` all reach, and a parsed node's `$with`, slot by slot (`admitSlot`). Both run the one per-slot check (`admitEngines`). `slots` maps each slot's config key to its value; a list's items are each checked, one level down and no further. A child of another language throws `cannot build a <language> <kind> with a <language> node in its <slot>`. A child of an engine of the same language that stores its nodes differently (`stampEngineStorage`) throws too: an object node and a record never hold one another, so neither backend has a case for the other's nodes. It is the early refusal: a foreign coordinate that reaches the native engine another way names no tree of it and is refused at lookup.
 
 ### `packages/common/src/engine-scope.ts::admitSlot`
 
-One slot's value as a parsed node's `$with` writes it, admitted under the node's engine (`admitChildren`) and returned unchanged; under no engine it is returned unchecked. A parsed node's edit rebuilds through its wrap rather than a builder, so the wrap's setters write each new value through it (`admittedSlot`).
+One slot's value as a parsed node's `$with` writes it, returned unchanged once two checks under the node's engine pass. The first is the build-input check a builder runs (`handle.admit`, which exists only under `verifyStructure: 'runtime'`), given the slot as the one declared key of a config, so a list slot given an absent item is refused as a build refuses it. Under any other mode the optional call evaluates nothing. The second is the engine check (`admitEngines`). `kind` is the node's kind id, which the generated wrap stamps (`admittedSlot`). Under no engine the value is returned unchecked. A parsed node held as an object edits by rebuilding through its wrap rather than a builder, so the wrap's setters write each new value through it.
 
 ### `packages/common/src/engine-scope.ts::hydrateOn`
 
@@ -1529,7 +1529,11 @@ Whether a node is read as the given path.
 
 ### `packages/common/src/portable/build.ts::portableBuilder`
 
-Returns the portable builder for a structure, built from the build context. Given an empty list for a slot whose every route in the picked arm is `nonEmpty`, where the arm has no `owners`, it refuses it as `<path>: <slot> requires at least one element`; in an arm with owners an empty list is left out, and the owner that builds without it builds. An empty list leaves out the first container on its route that may be left out, unless a step before it names an `empty` form, which it builds at that step instead, except on an `emptyContainer` route, where it builds that container empty and only an absent slot leaves it out. Where `readsEmptyWhenAbsent` holds, an absent slot builds as `[]`, in the arm pick and the slot's placement alike. A number given to a slot with a count seat is placed as it is, the count its builder stores, not taken as a scalar node.
+Returns the portable builder for a structure, built from the build context. Given an empty list for a slot whose every route in the picked arm is `nonEmpty`, where the arm has no `owners`, it refuses it as `<path>: <slot> requires at least one element`; in an arm with owners an empty list is left out, and the owner that builds without it builds. An empty list leaves out the first container on its route that may be left out, unless a step before it names an `empty` form, which it builds at that step instead, except on an `emptyContainer` route, where it builds that container empty and only an absent slot leaves it out. Where `readsEmptyWhenAbsent` holds, an absent slot builds as `[]`, in the arm pick and the slot's placement alike. A number given to a slot with a count seat is placed as it is, the count its builder stores, not taken as a scalar node. A boolean given to a slot with a presence seat is placed on that seat, the flag its builder stores. A presence seat takes nothing else: given any other value, a slot whose only seats are presence seats refuses it as `portable build: <slot> takes true or false, not <type>`, in every verify mode. Admitting a bare value and placing it ask the same predicate (`seatTakes`).
+
+### `packages/common/src/portable/build.ts::seatTakes`
+
+Whether `seat` takes `item` as it is: a number on a count seat, a boolean on a presence seat. The interpreter passes a bare number or boolean through to a slot only where some seat takes it, and places it on the first such seat, so a boolean never lands on an ordinary seat beside the presence seat it was meant for.
 
 ### `packages/common/src/portable/classify.ts::RowsReader::flagHolds`
 
@@ -1720,6 +1724,14 @@ How many times a count slot's keyword occurs: the word at the generated offset o
 ### `packages/common/src/engine-scope.ts::treeNativeSlots`
 
 The native slot reads a tree registered, by kind id and accessor.
+
+### `packages/common/src/engine-scope.ts::admitEngines`
+
+The engine check of one slot's value. A child of another language's engine, or of an engine of the same language that stores its nodes the other way, is refused (`admitChild`). A list's items are each checked. `kind` names the node being written: a kind name from a builder (`admitChildren`), or a kind id from a parsed node's edit (`admitSlot`) or a copy written into the arena (`utils.ts::setSlot`). The refusal message shows the id as its name (`kindLabel`). Under no engine it checks nothing. It is the whole check on an arena copy, because that copy is taken only when the build-input check is off (`utils.ts::patchesByCopy`).
+
+### `packages/common/src/engine-scope.ts::kindLabel`
+
+The kind a refusal message names: a name as given, or an id resolved through the engine's kind names (its digits when the engine has no name for it).
 
 ### `packages/common/src/utils.ts::hoistedWith`
 

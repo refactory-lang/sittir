@@ -195,12 +195,15 @@ function stampArms(
 		recordUnclassifiableShape(kindForName, rule, 'nested-arms', diagnostics);
 	}
 	const fixed = rule.members.map(fixedTokensWithin);
+	const readAs = (slot: AssembledNonterminal, kinds: readonly number[]): boolean =>
+		slot.values.some((value) => {
+			const stored = value.storageKindId ?? value.resolvedKindId;
+			return stored !== undefined && kinds.includes(stored);
+		});
 	const writtenAsText = (slot: AssembledNonterminal, index: number): { arm: number; required: boolean }[] =>
-		fixed.flatMap((kinds, arm) =>
-			arm !== index && !armSlots[arm]!.some((other) => other.name === slot.name) && slot.values.some((value) => value.storageKindId !== undefined && kinds.includes(value.storageKindId))
-				? [{ arm, required: false }]
-				: []
-		);
+		!slot.isUnnamed
+			? []
+			: fixed.flatMap((kinds, arm) => (arm !== index && !armSlots[arm]!.some((other) => other.name === slot.name) && readAs(slot, kinds) ? [{ arm, required: false }] : []));
 	return armSlots.map((arm, index) =>
 		arm.map((slot) => slot.with({ arms: { choice, armCount: armSlots.length, held: [{ arm: index, required: isRequired(slot) }, ...writtenAsText(slot, index)] } }))
 	);

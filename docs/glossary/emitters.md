@@ -10069,7 +10069,7 @@ The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are 
 
 ### `packages/codegen/src/emitters/factories.ts::slotSetter`
 
-What one slot's `$with` setter takes, as parts. Every multi-valued slot takes rest arguments (`restSetterType`); any other slot takes one value, typed through `setterElemType`. The factory `$with`, the form `$with` and the wrap `$with` all ask this one derivation whether a setter is rest, so a list setter has the same call shape in every grammar and on parsed and built nodes alike.
+What one slot's `$with` setter takes, as parts. Every multi-valued slot takes rest arguments (`restSetterType`); any other slot takes one value, typed through `setterElemType`. The factory `$with`, the form `$with` and the wrap `$with` all ask this one derivation whether a setter is rest, so a list setter has the same call shape in every grammar and on parsed and built nodes alike. A slot every arm that holds it needs (`armRequired`, from `armRequiredSlot`) takes a setter that is not optional: one value is `NonNullable`, as for a slot required on its own, and a rest setter takes a non-empty list (`restSetterType`).
 
 ### `packages/codegen/src/emitters/factories.ts::withHoles`
 
@@ -10077,7 +10077,7 @@ A list slot's setter element type, widened with `undefined` when the slot's posi
 
 ### `packages/codegen/src/emitters/factories.ts::restSetterType`
 
-The rest-parameter type of a list slot's setter (`isListStorage`), or nothing for a slot that holds one value. The element is the slot's construction element type when its storage is verbatim, and the element of the config field's array otherwise (a list that mixes nodes with terminal tokens, such as statements with `;`, stores a projected form, so its element type is read off the config). A slot whose positions may be blank (array elision) widens the element through `withHoles`. A non-empty slot takes `NonEmptyArray`. The emitted setter passes its arguments through `restItems`, which refuses one array given in place of the items: without that, a rest setter called with an array would store a nested array and fail later, in the native native node, with a message that names no slot.
+The rest-parameter type of a list slot's setter (`isListStorage`), or nothing for a slot that holds one value. The element is the slot's construction element type when its storage is verbatim, and the element of the config field's array otherwise (a list that mixes nodes with terminal tokens, such as statements with `;`, stores a projected form, so its element type is read off the config). A slot whose positions may be blank (array elision) widens the element through `withHoles`. A non-empty slot takes `NonEmptyArray`, and so does a slot every arm that holds it needs (`armRequired`, passed on to `shared.ts::slotListTypeOf`). The emitted setter passes its arguments through `restItems`, which refuses one array given in place of the items: without that, a rest setter called with an array would store a nested array and fail later, in the native native node, with a message that names no slot.
 
 ### `packages/codegen/src/emitters/factories.ts::SlotSetter`
 
@@ -11294,7 +11294,7 @@ Assembles the wrap module: the imports `pruneUnusedImports` leaves, `ParsedOfDat
 
 ### `packages/codegen/src/emitters/wrap.ts::admittedSlot`
 
-The value a parsed node's `$with` setter writes into its slot, through `admitSlot` under the wrap's engine handle, by the node's kind and the setter's name. The wrap's setters (`inlineSetters`) write every new value through it, so an edit of a parsed node refuses a child of another language as a builder does.
+The value a parsed node's `$with` setter writes into its slot, through `admitSlot` under the wrap's engine handle, by the node's kind id (`kindDiscriminantExpr`) and the setter's name. The wrap's setters (`inlineSetters`) write every new value through it, so an edit of a parsed node refuses what a builder refuses: a list slot given an absent item under `verifyStructure: 'runtime'`, and a child of another language.
 
 ### `packages/codegen/src/emitters/wrap.ts::cellArgs`
 
@@ -15386,7 +15386,7 @@ The rest and last seats of a slot whose values end in a final value, or undefine
 
 ### `packages/codegen/src/emitters/shared.ts::slotListTypeOf`
 
-The type of a list slot: an array of the element type, or, when the slot has a final value, a tuple whose leading rest is an array and whose last element is the final value.
+The type of a list slot: an array of the element type, or, when the slot has a final value, a tuple whose leading rest is an array and whose last element is the final value. The array is non-empty (`NonEmptyArray`) when the slot is, and when the caller passes `armRequired` (`factories.ts::armRequiredSlot`): every arm of the kind's choice that holds the slot needs it, so an empty list would leave a build no arm admits. The factory setters (`factories.ts::restSetterType`) and the wrap's rest setters pass the same fact.
 
 ### `packages/codegen/src/emitters/shared.ts::spelledReadExpr`
 
@@ -15538,7 +15538,7 @@ Whether any kind of the grammar has a present and an absent shape (`hasShapes`).
 
 ### `packages/codegen/src/emitters/factories.ts::exclusiveArmsOf`
 
-The arms of a kind's one required choice of arms, read from its slots' arm stamps: the config keys of every arm, and, for each of the choice's `armCount` arms, the keys it holds and the keys it requires, so an arm that holds no slot is a row with no keys. Arms with the same keys and required keys collapse to one. It answers undefined when no slot is stamped, and when the slots the arms do not all hold are flags (boolean storage), because arms that differ only in flags cannot be told apart by a config. It throws for slots stamped by two choices, and for an option slot an arm holds, rather than leave the row untyped. The builder's `BuildArgs` and `LooseArgs` wrap their rows in `ArmRows` over this fact, and the kind's structure row records it for the runtime check (`armRowsOf`).
+The arms of a kind's one required choice of arms, read from its slots' arm stamps: the config keys of every arm, and, for each of the choice's `armCount` arms, the keys it holds and the keys it requires, so an arm that holds no slot is a row with no keys. Arms with the same keys and required keys collapse to one. It answers undefined when no slot is stamped, and when the slots the arms do not all hold are flags (boolean storage) and every arm needs the same keys, because arms that differ only in flags cannot be told apart by a config. Arms that hold the same slots but need different ones keep their rows: a fixed-token hold (`compiler/collect-slots.ts::stampArms`) can give every arm every slot, and then only the needed keys refuse a build that fills none of them. It throws for slots stamped by two choices, and for an option slot an arm holds, rather than leave the row untyped. The builder's `BuildArgs` and `LooseArgs` wrap their rows in `ArmRows` over this fact, and the kind's structure row records it for the runtime check (`armRowsOf`).
 
 ### `packages/codegen/src/emitters/factories.ts::exclusiveArmsOfNode`
 

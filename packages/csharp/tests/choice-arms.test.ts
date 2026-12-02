@@ -36,3 +36,33 @@ describe.each(Object.entries(engines))("a subpattern's choice of arms, in %s sto
 		expect(() => build({ pattern })).toThrow(`subpattern_arm: fills none of 'expression', 'identifier', which no arm of its choice admits; ${arms}`);
 	});
 });
+
+const stringSlots = [
+	'interpolationRegularStart',
+	'interpolationVerbatimStart',
+	'interpolationRawStart',
+	'interpolationStartQuote',
+	'interpolatedStringContents',
+	'interpolatedVerbatimStringContents',
+	'interpolatedRawStringContents',
+	'interpolationEndQuote'
+];
+
+describe.each(Object.entries(engines))("an interpolated string's arms, in %s storage", (_, engine) => {
+	it.each([
+		['regular', '$"a{b}"'],
+		['verbatim', '@$"c{d}"'],
+		['raw', '$"""e{f}"""']
+	])("rebuilds a %s string from its parse in 'runtime' mode", (_, text) => {
+		const parsed = engine.parse(`var s = ${text};\n`);
+		const [string] = [...parsed.$query().$descendants.ofType(engine.kinds.InterpolatedStringExpression)] as unknown as Read[];
+		const config = Object.fromEntries(
+			stringSlots.flatMap((slot) => {
+				const value = string![slot]!();
+				return value === undefined || value === null || (Array.isArray(value) && value.length === 0) ? [] : [[slot, value]];
+			})
+		);
+		const build = (engine.build as unknown as { interpolatedStringExpression: Build }).interpolatedStringExpression;
+		expect(tokens(build(config))).toBe(text);
+	});
+});

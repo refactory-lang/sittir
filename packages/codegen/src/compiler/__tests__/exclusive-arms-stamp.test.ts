@@ -8,8 +8,9 @@ import { grammarPackage } from '../../grammars.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';
 import { isSlotBearingCompound } from '../../emitters/shared.ts';
 import { collectKindEntries } from '../../emitters/kind-discriminant.ts';
-import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf } from '../../emitters/factories.ts';
+import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, exclusiveArmsOf } from '../../emitters/factories.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
+import { AssembledBranch } from '../model/node-map.ts';
 
 function assembledOf(rules: Record<string, unknown>): ReturnType<typeof assemblePredicted> {
 	const { rules: catalogRules, ruleCatalog } = buildRuleCatalog(rules as never);
@@ -164,6 +165,63 @@ describe('arms stamp', () => {
 			{ arm: 0, required: false }
 		]);
 		expect(held['regular_start']).toEqual([{ arm: 0, required: true }]);
+	});
+
+	it('holds no fielded slot from another arm that writes its token unfielded', () => {
+		const nodeMap = synthetic({
+			input: choice(
+				seq(field('contents', repeat(sym('word'))), alias(sym('quote_token'), '"', false)),
+				seq(field('raw', repeat(sym('digits'))), field('quote', alias(sym('quote_token'), 'quote', true)))
+			),
+			quote_token: { type: 'PATTERN', value: '"+' },
+			...leaves
+		});
+		expect(heldByName(nodeMap, 'input')['quote']).toEqual([{ arm: 1, required: true }]);
+	});
+
+	it('holds an unnamed terminal slot in an arm that writes one of its literals, and no fielded one', () => {
+		const operatorOf = (operator: unknown) =>
+			heldByName(synthetic({ input: choice(seq(field('left', sym('word')), str('+')), seq(field('right', sym('digits')), operator)), ...leaves }), 'input')['operator'];
+		expect(operatorOf(choice(str('+'), str('-')))).toEqual([
+			{ arm: 1, required: true },
+			{ arm: 0, required: false }
+		]);
+		expect(operatorOf(field('operator', choice(str('+'), str('-'))))).toEqual([{ arm: 1, required: true }]);
+	});
+
+	it('keeps an arm table when every arm holds every slot but the arms need different ones', () => {
+		const nodeMap = synthetic({
+			input: choice(
+				seq(alias(sym('left_token'), 'left', true), alias(sym('middle_token'), 'middle', true), alias(sym('right_token'), ';', false)),
+				seq(alias(sym('left_token'), ':', false), alias(sym('middle_token'), 'middle', true), alias(sym('right_token'), 'right', true))
+			),
+			left_token: { type: 'PATTERN', value: '[a-z]+' },
+			middle_token: { type: 'PATTERN', value: '[A-Z]+' },
+			right_token: { type: 'PATTERN', value: '[0-9]+' }
+		});
+		const node = nodeMap.nodes.get('input');
+		if (!(node instanceof AssembledBranch)) throw new Error("expected 'input' to assemble as a branch");
+		expect(node.slots.every((slot) => slot.arms?.held.length === 2)).toBe(true);
+		expect(exclusiveArmsOf(node, node.slots)?.arms.map((arm) => arm.needed)).toEqual([
+			['left', 'middle'],
+			['middle', 'rightToken']
+		]);
+	});
+
+	it('holds a slot in each arm a spliced choice carries the fixed token onto', () => {
+		const nodeMap = synthetic({
+			input: choice(
+				seq(alias(sym('quote_token'), '"', false), choice(field('first', sym('word')), field('second', sym('digits')))),
+				seq(field('third', sym('word')), alias(sym('quote_token'), 'quote', true))
+			),
+			quote_token: { type: 'PATTERN', value: '"+' },
+			...leaves
+		});
+		expect(heldByName(nodeMap, 'input')['quote_token']).toEqual([
+			{ arm: 2, required: true },
+			{ arm: 0, required: false },
+			{ arm: 1, required: false }
+		]);
 	});
 
 	it('records which arm holds each slot and whether the arm requires it', () => {

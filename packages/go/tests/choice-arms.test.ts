@@ -30,3 +30,11 @@ describe.each(Object.entries(engines))("a slice expression's choice of arms, in 
 		);
 	});
 });
+
+describe.each(Object.entries(engines))("a field's names, edited on a parsed field, in %s storage", (_, engine) => {
+	it("refuses an absent name in 'runtime' mode, as a build does", () => {
+		const parsed = engine.parse('package p\ntype S struct {\n\tf int\n}\n');
+		const [field] = [...parsed.$query().$descendants.ofType(engine.kinds.FieldDeclaration)] as unknown as { $with: { names: (...items: unknown[]) => Built } }[];
+		expect(() => field!.$with.names(null)).toThrow('field_declaration.names: absent item at index 0');
+	});
+});

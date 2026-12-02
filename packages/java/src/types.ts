@@ -2311,7 +2311,7 @@ export interface CastExpression {
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<
-			Extract<NonNullable<NonNullable<T.CastExpression.Config>['types']>, readonly unknown[]>[number][],
+			NonEmptyArray<Extract<NonNullable<NonNullable<T.CastExpression.Config>['types']>, readonly unknown[]>[number]>,
 			false,
 			true
 		>;

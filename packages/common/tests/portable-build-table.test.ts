@@ -722,3 +722,57 @@ describe('the portable build of an element whose container sets a flag by its ow
 		expect(() => portableBuilder({ language: 'test', table, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $flags: ['marked'], name: 'c' } as never)).toThrow('marked is not a flag of');
 	});
 });
+
+describe('the portable build of a slot with a presence seat', () => {
+	const presence = { at: [2, 'flag'], kinds: [], presence: true, within: [{ builder: 'flagged', key: 'flag' }] } as const;
+	const build = (open: unknown, seats: readonly object[] = [{ at: [1, 'open'], kinds: [], text: true }, presence]): readonly (readonly [string, readonly unknown[]])[] => {
+		const calls: [string, unknown[]][] = [];
+		const builder = portableBuilder({
+			language: 'test',
+			table: {
+				builders: { holder: 'config', flagged: 'config' },
+				paths: {
+					'statement.held': {
+						root: true,
+						arms: [
+							{
+								kind: 1,
+								builder: 'holder',
+								slots: [
+									{
+										name: 'open',
+										steps: [{ key: 'open' }],
+										multiple: false,
+										seats: seats as never
+									}
+								],
+								presets: [],
+								flags: {},
+								when: []
+							}
+						]
+					}
+				}
+			},
+			builders: {
+				holder: (...args: unknown[]) => (calls.push(['holder', args]), { $type: 1 }),
+				flagged: (...args: unknown[]) => (calls.push(['flagged', args]), { $type: 2 })
+			},
+			kindName: () => undefined,
+			readsAs: () => true
+		});
+		builder({ $path: 'statement.held', open } as never);
+		return calls;
+	};
+
+	it('places a bare boolean on the presence seat, not the first seat', () => {
+		expect(build(true)).toEqual([
+			['flagged', [{ flag: true }]],
+			['holder', [{ open: { $type: 2 } }]]
+		]);
+	});
+
+	it('refuses a value that is not a boolean where every seat is a presence seat', () => {
+		expect(() => build({}, [presence])).toThrow('portable build: open takes true or false, not object');
+	});
+});

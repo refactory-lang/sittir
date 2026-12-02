@@ -2395,7 +2395,7 @@ export interface FieldDeclaration {
 		)[];
 	};
 	readonly __slotHints__?: {
-		readonly names: SlotHint<(T.FieldIdentifier | T.FieldIdentifier.Types)[], false, true>;
+		readonly names: SlotHint<NonEmptyArray<T.FieldIdentifier | T.FieldIdentifier.Types>, false, true>;
 		readonly type: SlotHint<NonNullable<T.Type | T.TypeIdentifier.Types>>;
 		readonly fieldDeclarationArm: SlotHint<NonNullable<NonNullable<T.FieldDeclaration.Config>['fieldDeclarationArm']>>;
 		readonly tag: SlotHint<T.RawStringLiteral | T.InterpretedStringLiteral, true>;

@@ -1702,6 +1702,8 @@ literal text of a keyword-shaped rule body (STRING, TOKEN- or prec-wrapped).
  */
 ```
 
+The result also keeps the original's `fixedTokens`, joined with its own (`withFixedTokens`). Every rewrite that replaces a rule (a collapse, a simplify fold or splice, a flatten) goes through it, so the kinds of the fixed tokens a rewrite strips survive it. It is the one place `fixedTokens` compose.
+
 #### body
 
 ```text
@@ -6321,7 +6323,7 @@ Token rules grouped by body (`tokenBodyKey`), in the order given: for each body,
 
 ### `packages/codegen/src/dsl/builders.ts::collapsedInto`
 
-A wrapper that collapses into its one survivor: a sequence of one member, or a choice whose one non-blank arm became optional. The wrapper's attributes merge onto the survivor by the composition rules every collapse uses: `rule-attrs.ts::withAttrsFrom`'s absent-only transfer for the identity and flag attributes, and the multiplicity lattice for the composing one (`withWrapperMultiplicity`), so a survivor `optional` inside an `array` sequence is `array`. The wrapper's `fixedTokens` join the survivor's (`rule-attrs.ts::withFixedTokens`). The one collapse for `buildSeq` and simplify's sequence and choice collapses (`compiler/simplify.ts::collapseSingleMemberSeq`, `simplifySeqRule`, `simplifyChoiceRule`).
+A wrapper that collapses into its one survivor: a sequence of one member, or a choice whose one non-blank arm became optional. The wrapper's attributes merge onto the survivor by the composition rules every collapse uses: `rule-attrs.ts::withAttrsFrom`'s absent-only transfer for the identity and flag attributes, and the multiplicity lattice for the composing one (`withWrapperMultiplicity`), so a survivor `optional` inside an `array` sequence is `array`. The wrapper's `fixedTokens` join the survivor's through the same transfer. The one collapse for `buildSeq` and simplify's sequence and choice collapses (`compiler/simplify.ts::collapseSingleMemberSeq`, `simplifySeqRule`, `simplifyChoiceRule`).
 
 ### `packages/codegen/src/dsl/builders.ts::withWrapperMultiplicity`
 
@@ -9263,7 +9265,7 @@ The grammar kinds the fixed tokens in `rule` parse as: its own `fixedTokens`, a 
 
 ### `packages/codegen/src/dsl/rule-attrs.ts::withFixedTokens`
 
-`rule` with `kinds` added to its `fixedTokens`, sorted and without repeats, or `rule` itself when that leaves none. Link puts there the kind a literal parses as when it differs from the kind it shows as (`compiler/link.ts::resolveRule`). Simplify moves the kinds of the literals it strips from a sequence onto what survives (`compiler/simplify.ts::simplifySeqRule`, `builders.ts::collapsedInto`), so an arm's fixed tokens outlive the stripping. `fixedTokensWithin` reads them.
+`rule` with `kinds` added to its `fixedTokens`, sorted and without repeats, or `rule` itself when that leaves none. Link puts there the kind a literal parses as when it differs from the kind it shows as (`compiler/link.ts::resolveRule`). Simplify adds the kinds of the literals it strips from a sequence to that sequence (`compiler/simplify.ts::simplifySeqRule`), and `withAttrsFrom` carries a rule's `fixedTokens` onto whatever replaces it, so an arm's fixed tokens outlive the stripping. `fixedTokensWithin` reads them.
 
 ### `packages/codegen/src/dsl/rule-metadata.ts::aliasStorageOf`
 

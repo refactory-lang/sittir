@@ -791,7 +791,9 @@ function buildCastExpression$with(node: Held, setter: string, args: readonly unk
 				args,
 				(
 					...values: Admit<
-						Extract<NonNullable<NonNullable<T.CastExpression.Config>['types']>, readonly unknown[]>[number][]
+						NonEmptyArray<
+							Extract<NonNullable<NonNullable<T.CastExpression.Config>['types']>, readonly unknown[]>[number]
+						>
 					>
 				) =>
 					rebuilt(node, handle, () =>
