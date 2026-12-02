@@ -1,6 +1,7 @@
 # Arena trees from records: design
 
 **Status:** approved by the maintainer, 2026-11-06. Tree lifetime settled 2026-11-12 (see Decided).
+**Plans:** the arena plan (`docs/superpowers/plans/2026-11-06-arena-trees-from-records.md`), and the view plan (`docs/superpowers/plans/2026-12-01-one-view-per-kind.md`), which carries the views over these records, the one-word parsed cell and the compact link record. The order across them is the arena plan's "Order across the arena work".
 **Scope:** arena storage's parse, read, render, query and edit paths in `sittir-core`, the engine's tree functions, and the arena tree holder. Object storage keeps its representation.
 **Evidence:** prototype's spike (single cursor pass, token spans, hydrate at parse, tree dropped) and its render profile, both on master 2948b9f1c, release build, local. The spike's machine was loaded, so its timings compare with each other, not as absolutes.
 
@@ -48,6 +49,7 @@ Each is the maintainer's, and where it disagrees with a sentence below, it wins 
       - `edited_within` with its addon row `readEditedWithin`, the store's written marks, and the move of `parent` all go.
       - **Object storage changes in the same PR** (the maintainer, 2026-11-26, "b", over arena only with object storage as a follow-up). Object storage's parsed tree gains the same list of replaced ranges, and the same template render through its coordinates, so both storages render a written parsed node alike. This replaces its re-lay of an edited coordinate's gaps from options. Object storage's side functions by tree id, ruled out of scope above, change only as far as this needs.
     - Arena storage's 12 side addon functions and `readEditedWithin` go, and none is added. The new side-record fields and marks are exported as `SIDE_FIELD_*` constants. The rows go to the maintainer with the PR.
+- **The link record's width is reopened** (2026-12-01). The maintainer, on a brief from Codex, reopened "The link record stays 8 words" below, and nothing around it: what a link names and holds, and who counts what, stand. View plan Task 6 proposes the width and this sentence's amendment; until that is ruled, the sentence stands.
 - **Reads share one open words chunk,** as the cap paragraph says and the code does. "In whole chunks of its own" under "A parsed node lives in the same storage as a built node" is wrong and is read as that.
 
 ## Why

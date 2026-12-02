@@ -2,38 +2,7 @@
 
 > **Execution:** the prototype session executes this plan inline, task by task, with superpowers:executing-plans. This repository uses no subagents for code. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** written 2026-11-17, updated 2026-11-23. **It lands inside the hydrate-at-parse branch and its PR, and Task 10, the render's table, follows Task 9 there** (the maintainer, 2026-11-22: "2 and let's have prototype finish it in one shot"). Tasks 2–10 and 3a run straight through, by the rule in the arena plan's Task 6 status:
-- Each commit runs its own targeted tests, red then green, and each piece is pushed so CI runs its suite.
-- `validate:history`, the full suites, storage parity and the census run once, at Task 10's gates on the final head. A step below that names one of them is read that way. Task 3a's arena baseline still runs at Task 3a, since the final comparison reads it.
-- The stop conditions below still stop the work.
-- Public items are built without rows first, listed in the PR body, and judged at the merge question.
-
-Where the work stands:
-- **Task 1** is done. It ran ahead of the merge, by brainstorm's word (2026-11-17), on `test/read-census`, cut from the hydrate-at-parse head. It wrote no production code. That branch merges into the hydrate-at-parse branch before Task 2. Both of its stops are ruled (2026-11-17):
-  - a parsed list's delimiter is its delimiter option, resolved by the generated read code by one logic for both storages (Task 4). This superseded the same day's "decided by kind" and "store nothing; the options decide";
-  - named fixed tokens leave query results (Task 6).
-
-  Task 4 is written from the delimiter audit (2026-11-17). `probe/delimiter-by-kind` and `probe/delimiter-options-decide` are kept. In arena storage a node is named by its `NodeId`, so wherever this plan says a coordinate or a node's index, read that node's `NodeId`. A unit is named by its holder's `NodeId` and its slot, which is what `NodeSite::Unit` means below. A flag's keyword has no cell, so it has no site, and no side is kept on it (the arena spec).
-- **Tasks 2, 3, 3a and 4** are done (`0a524d9eb`, `4e4ccad56`, `6fc600773`, `5febfa404`). The stored-layout row did not move under arena storage. **Task 5** is done: a record's edge comes from its body, a holder of a visible enum has an arm for each member, and every fixture holding a chain that differs from the position walk's renders the same bytes on both storages. The `validate:history` comparisons of Tasks 4 and 5 run with the final head's gates. **Tasks 6–10 are done**, and Task 10's gates ran once on the final head; its Status line holds the numbers.
-- **The same-line comment branch** (`fix/same-line-comment-after-separator`): a comment last on its row after an item's separator is leading of the next item, as on master. The maintainer, 2026-11-17: "Preserve master's behavior - let's not solve this one right now". Replacing that item loses the comment; that is a known gap, filed as an issue. Giving the comment to the item before was built and withdrawn, and nothing of its tokens-between fact remains.
-
-  The branch still carries:
-  - `trivia_table::owner`, the one placement that both the object read's placer and the arena parse walk call;
-  - the same-row rule measured from the holder's end row in both storages;
-  - the kept-side capacity fix (`RecordSink::kept`);
-  - `headerOf`.
-
-  It merges into the hydrate-at-parse branch.
-- **The scanner change Task 4 relies on** (no automatic semicolon in a list's trailing spot) is merged into the hydrate-at-parse branch (`cb0515444`), after the spec's before-and-after tree checks. It adds no case to the known gap: the comment in `a: string // c⏎  b: number` trails `a`, because placement passes over the empty semicolon, so replacing `b` keeps it. A same-line comment after a statement's automatic semicolon now trails the statement, as it does after an explicit `;`.
-- **The storage audit** (2026-11-18): its table is `docs/superpowers/specs/2026-11-18-one-read-rule-per-fact-design.md`, "The four facts" and "Left unread by the audit". Its baseline is three numbers, measured on the validation corpus of the five grammars (440 sources, 15,024 nodes), comparing object and arena storage:
-  - 0 root snapshots differ;
-  - 0 untouched node renders differ;
-  - 0 of 13,880 layout runs are apart.
-
-  Of the six facts it left unread, three are still to read: a list slot's separator kind, MISSING, and an `ERROR` as a side entry against its own record. The other three are read and go to brainstorm with them.
-
-  That spec is an enhancement, not stage-one work.
-- **Task 3a** is added: the spec's gate "The stored-layout row answers for an arena tree" (accepted by the maintainer, 2026-11-18). It runs before Task 4, whose gate is the first to compare layout rows in arena storage.
+**Status:** merged as #1227 (`d4d9caeae`), 2026-11-25. Stage two, the one-word parsed cell, is view plan Task 5 (`docs/superpowers/plans/2026-12-01-one-view-per-kind.md`). This plan's status as it was kept until the merge is under § History.
 
 How this line is kept:
 - Each finished task is ticked, and this line names the task in progress.
@@ -459,3 +428,40 @@ The arena spec's "A render keeps no table of the nodes it visits" (the maintaine
   - **Timings:** CI's paired run on the arm runner against master's arena, parse and render per grammar, which is also the branch's landing gate (arena plan Task 6). Report the ratio per grammar and phase, with each row's winner in bold.
   - Any failure stops the task and is reported with its numbers; nothing is reverted to pass a gate.
 - [x] **Step 6: Mark the plan.** Tick this plan's tasks and set its Status line.
+
+## History
+
+### The status, as it was kept until #1227 merged
+
+Written 2026-11-17, updated 2026-11-23. **It lands inside the hydrate-at-parse branch and its PR, and Task 10, the render's table, follows Task 9 there** (the maintainer, 2026-11-22: "2 and let's have prototype finish it in one shot"). Tasks 2–10 and 3a run straight through, by the rule in the arena plan's Task 6 status:
+- Each commit runs its own targeted tests, red then green, and each piece is pushed so CI runs its suite.
+- `validate:history`, the full suites, storage parity and the census run once, at Task 10's gates on the final head. A step below that names one of them is read that way. Task 3a's arena baseline still runs at Task 3a, since the final comparison reads it.
+- The stop conditions below still stop the work.
+- Public items are built without rows first, listed in the PR body, and judged at the merge question.
+
+Where the work stands:
+- **Task 1** is done. It ran ahead of the merge, by brainstorm's word (2026-11-17), on `test/read-census`, cut from the hydrate-at-parse head. It wrote no production code. That branch merges into the hydrate-at-parse branch before Task 2. Both of its stops are ruled (2026-11-17):
+  - a parsed list's delimiter is its delimiter option, resolved by the generated read code by one logic for both storages (Task 4). This superseded the same day's "decided by kind" and "store nothing; the options decide";
+  - named fixed tokens leave query results (Task 6).
+
+  Task 4 is written from the delimiter audit (2026-11-17). `probe/delimiter-by-kind` and `probe/delimiter-options-decide` are kept. In arena storage a node is named by its `NodeId`, so wherever this plan says a coordinate or a node's index, read that node's `NodeId`. A unit is named by its holder's `NodeId` and its slot, which is what `NodeSite::Unit` means below. A flag's keyword has no cell, so it has no site, and no side is kept on it (the arena spec).
+- **Tasks 2, 3, 3a and 4** are done (`0a524d9eb`, `4e4ccad56`, `6fc600773`, `5febfa404`). The stored-layout row did not move under arena storage. **Task 5** is done: a record's edge comes from its body, a holder of a visible enum has an arm for each member, and every fixture holding a chain that differs from the position walk's renders the same bytes on both storages. The `validate:history` comparisons of Tasks 4 and 5 run with the final head's gates. **Tasks 6–10 are done**, and Task 10's gates ran once on the final head; its Status line holds the numbers.
+- **The same-line comment branch** (`fix/same-line-comment-after-separator`): a comment last on its row after an item's separator is leading of the next item, as on master. The maintainer, 2026-11-17: "Preserve master's behavior - let's not solve this one right now". Replacing that item loses the comment; that is a known gap, filed as an issue. Giving the comment to the item before was built and withdrawn, and nothing of its tokens-between fact remains.
+
+  The branch still carries:
+  - `trivia_table::owner`, the one placement that both the object read's placer and the arena parse walk call;
+  - the same-row rule measured from the holder's end row in both storages;
+  - the kept-side capacity fix (`RecordSink::kept`);
+  - `headerOf`.
+
+  It merges into the hydrate-at-parse branch.
+- **The scanner change Task 4 relies on** (no automatic semicolon in a list's trailing spot) is merged into the hydrate-at-parse branch (`cb0515444`), after the spec's before-and-after tree checks. It adds no case to the known gap: the comment in `a: string // c⏎  b: number` trails `a`, because placement passes over the empty semicolon, so replacing `b` keeps it. A same-line comment after a statement's automatic semicolon now trails the statement, as it does after an explicit `;`.
+- **The storage audit** (2026-11-18): its table is `docs/superpowers/specs/2026-11-18-one-read-rule-per-fact-design.md`, "The four facts" and "Left unread by the audit". Its baseline is three numbers, measured on the validation corpus of the five grammars (440 sources, 15,024 nodes), comparing object and arena storage:
+  - 0 root snapshots differ;
+  - 0 untouched node renders differ;
+  - 0 of 13,880 layout runs are apart.
+
+  Of the six facts it left unread, three are still to read: a list slot's separator kind, MISSING, and an `ERROR` as a side entry against its own record. The other three are read and go to brainstorm with them.
+
+  That spec is an enhancement, not stage-one work.
+- **Task 3a** is added: the spec's gate "The stored-layout row answers for an arena tree" (accepted by the maintainer, 2026-11-18). It runs before Task 4, whose gate is the first to compare layout rows in arena storage.

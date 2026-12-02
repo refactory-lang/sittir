@@ -300,7 +300,7 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 
 ### Task 9: A fold is one kind with one builder
 
-**Status:** not started. Executor: sittir-implement, after the `$options` work. The spec's "A fold is one kind with one builder" and its two rulings ("A fold is declared", "A fold's placement is checked at run time only in the `'runtime'` admit mode") are the authority. The census and the estimates below were read on master; each "not checked" is a question for the step that reaches it.
+**Status:** not started; its wait is over, since the loose-options work merged as #1341 (`a8e5c581a`), 2026-12-01. Executor: sittir-implement. The spec's "A fold is one kind with one builder" and its two rulings ("A fold is declared", "A fold's placement is checked at run time only in the `'runtime'` admit mode") are the authority. The census and the estimates below were read on master; each "not checked" is a question for the step that reaches it.
 
 **The folds** (the bindings derivation's `aliases`, with each kind's `render-bodies.json` compared and join stamps taken together):
 
