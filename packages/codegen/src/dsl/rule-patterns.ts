@@ -173,20 +173,26 @@ export function isEmptyChoice(rule: unknown): boolean {
 
 export const isBlankArm = (rule: unknown): boolean => isBlank(rule) && !isEmptyChoice(rule);
 
-export function withoutBlankMembers<R extends RuleLike & { readonly members: readonly unknown[] }>(seq: R): R {
-	return seq.members.some(isBlank) ? { ...seq, members: seq.members.filter((member) => !isBlank(member)) } : seq;
+export function withoutBlankMembers<R extends RuleLike & { readonly members: readonly unknown[] }>(seq: R, blank: (rule: unknown) => boolean = isBlank): R {
+	return seq.members.some(blank) ? { ...seq, members: seq.members.filter((member) => !blank(member)) } : seq;
 }
 
-export function optionalContentOf<R extends RuleLike>(rule: R): R | undefined {
+export function optionalContentOf<R extends RuleLike>(rule: R, blank: (rule: unknown) => boolean = isBlank): R | undefined {
 	if (rule.type === OPTIONAL) return (rule as unknown as { content: R }).content;
 	if (rule.type !== CHOICE) return undefined;
 	const choice = rule as unknown as RuleLike & { readonly members?: readonly R[] };
 	if (!Array.isArray(choice.members)) return undefined;
-	const blanked = withoutBlankMembers(choice as RuleLike & { readonly members: readonly R[] }).members;
+	const blanked = withoutBlankMembers(choice as RuleLike & { readonly members: readonly R[] }, blank).members;
 	if (blanked === choice.members) return undefined;
 	const arms = blanked.length > 0 ? blanked : withoutLastBlank(choice.members);
 	if (arms.length === 0) return undefined;
 	return arms.length === 1 ? arms[0] : ({ type: CHOICE, members: arms } as unknown as R);
+}
+
+export function droppedEmptyChoices(rule: RuleLike): readonly number[] {
+	const members = (rule as { readonly members?: readonly unknown[] }).members;
+	if (rule.type !== CHOICE || !Array.isArray(members) || !members.some((member) => !isBlank(member))) return [];
+	return members.flatMap((member, i) => (isEmptyChoice(member) ? [i] : []));
 }
 
 function withoutLastBlank<R extends RuleLike>(members: readonly R[]): readonly R[] {
@@ -212,8 +218,8 @@ function canonicalRuleForm(rule: unknown): CanonicalForm {
 	if (typeof rule !== 'object' || rule === null) return rule as CanonicalForm;
 	const r = rule as Record<string, unknown> & RuleLike;
 	const separator = 'separator' in r ? canonicalSeparatorForm(r.separator) : null;
-	if (isBlank(r)) return ['BLANK', null, null, null, separator, null];
-	const optional = optionalContentOf(r);
+	if (isBlankArm(r)) return ['BLANK', null, null, null, separator, null];
+	const optional = optionalContentOf(r, isBlankArm);
 	if (optional !== undefined) return [OPTIONAL, null, null, null, separator, [canonicalRuleForm(optional)]];
 	const type = isImmediateToken(r) ? IMMEDIATE_TOKEN : ((r.type as string | undefined) ?? null);
 	const name = typeof r.name === 'string' ? r.name : typeof r.context_name === 'string' ? r.context_name : null;
