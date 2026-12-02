@@ -5848,7 +5848,7 @@ catalog and the reference list over the canonical rules. The predicted kind
 catalog (`predictKinds`) is taken from the evaluated rules before any of
 this, since canonicalization peels wrappers the parser's symbol table
 depends on. So are the empty choices (`emptyChoicesOf`, stamped as
-`emptyChoices`), since the fold writes a blank in the same shape. Every
+`emptyChoices`, with the ones the layer passes' rewrites annotate where they erased them), since the fold writes a blank in the same shape. Every
 stage goes through here too, so each carries its own stamp.
 
 The orphan pass removes the rules wire pre-registered for a placeholder that

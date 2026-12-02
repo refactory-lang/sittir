@@ -135,23 +135,31 @@ export function holdParsedCoordinate(coordinate: NodeCoordinate, token: TreeToke
 
 function holdParsed(node: object, token: TreeToken): void {
 	holdTreeOn(node, token);
-	parsedObjects.add(node);
+	markParsed(node);
 }
 
-const parsedObjects = new WeakSet<object>();
+const PARSED = Symbol('sittir.parsed');
+const parsedNonExtensible = new WeakSet<object>();
+
+type ReadStamped = { [PARSED]?: object };
+
+function markParsed(node: object): void {
+	if (Object.isExtensible(node)) (node as ReadStamped)[PARSED] = node;
+	else parsedNonExtensible.add(node);
+}
 
 /** Whether a read produced `node`, or rebuilt it from one that did (`carryParsed`). A copy made any other way is not. */
 export function isParsed(node: object): boolean {
-	return parsedObjects.has(node) || isParsedPosition(node);
+	return isHeldParsed(node) || isParsedPosition(node);
 }
 
 export function isHeldParsed(node: object): boolean {
-	return parsedObjects.has(node);
+	return (node as ReadStamped)[PARSED] === node || parsedNonExtensible.has(node);
 }
 
 /** Make `to` count as read when `from` does, and return `to`: for a read node a wrap or a materialization rebuilds. */
 export function carryParsed<T>(from: object, to: T): T {
-	if (isParsed(from) && to !== null && typeof to === 'object') parsedObjects.add(to);
+	if (isParsed(from) && to !== null && typeof to === 'object') markParsed(to);
 	return to;
 }
 

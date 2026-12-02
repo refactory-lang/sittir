@@ -121,3 +121,5 @@ handoff.md
 .codex/
 packages/*/.vitest-report.json
 /packages/tools/.default-diff/
+packages/*/tests/__guard__/
+tests/acceptance/.readme-snippets/

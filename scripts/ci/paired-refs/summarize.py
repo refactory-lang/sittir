@@ -87,7 +87,7 @@ def phase(sample, ph):
 
 
 BUILT_PHASES = ['builtTextReadMs', 'builtTextRereadMs', 'builtNonAsciiTextReadMs', 'builtNonAsciiTextRereadMs']
-CORPUS_PHASES = ['pipelineMs', 'matchedPipelineMs', 'parseMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs', 'wholeReadMs', 'textReadMs', 'textRereadMs', 'nonAsciiTextReadMs', 'nonAsciiTextRereadMs'] + BUILT_PHASES
+CORPUS_PHASES = ['pipelineMs', 'matchedPipelineMs', 'parseMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs', 'queryMs', 'wholeReadMs', 'textReadMs', 'textRereadMs', 'nonAsciiTextReadMs', 'nonAsciiTextRereadMs'] + BUILT_PHASES
 samplesOf = lambda x, ph: x['samplesMatched'] if ph == 'matchedPipelineMs' else x['samples']
 CONSTRUCTION_PHASES = ['pipelineMs', 'buildMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs']
 LONG_LIST_PHASES = ['editMs', 'renderMs', 'releaseMs', 'editReleaseMs']
@@ -131,6 +131,7 @@ def apartLines(found, reference):
 profiles = set()
 mismatches = []
 hashes = {v: [{} for _ in range(ROUNDS)] for v in VERSIONS}
+queriedBy = {}
 corpus = []
 
 
@@ -150,6 +151,7 @@ for g in GRAMMARS:
     for v, xs in results.items():
         for r, x in enumerate(xs):
             hashes[v][r].update(entryHashes(g, x))
+    queriedBy[g] = {v: [x['signature'].get('queried') for x in xs] for v, xs in results.items()}
     profiles.update(x['buildProfile'] for xs in [*results.values(), *builtResults.values()] for x in xs)
     med = {v: {ph: [median(phase(s, ph) for s in samplesOf(x, ph)) for x in (builtResults if ph in BUILT_PHASES else results)[v]] for ph in CORPUS_PHASES} for v in VERSIONS}
     peakRss = {v: median(x['peakRssMB'] for x in results[v]) for v in VERSIONS}
@@ -199,6 +201,16 @@ for v in VERSIONS:
     memory[v] = {'medianDeltaHeapPlusExternalBytes': median(d['samples'][0]['delta']['heapUsed'] + d['samples'][0]['delta']['external'] for d in ds),
                  'medianDeltaBytes': {k: median(d['samples'][0]['delta'][k] for d in ds) for k in ['heapUsed', 'external', 'arrayBuffers', 'rss']},
                  'arenaMemory': [d.get('arenaMemory') for d in ds]}
+HELD_MODES = {'read': 'kept and fully read', 'unread': 'kept unread', 'dropped': 'read, then dropped without a release'}
+heldTrees = {}
+for mode in HELD_MODES:
+    heldTrees[mode] = {}
+    for g in GRAMMARS:
+        heldTrees[mode][g] = {}
+        for v in VERSIONS:
+            ds = [read(f'held-{mode}-{g}-{v}-{r}.json') for r in range(3)]
+            profiles.update(d['buildProfile'] for d in ds)
+            heldTrees[mode][g][v] = {'entries': ds[0]['entries'], 'nodes': ds[0]['nodes'], 'medianDeltaHeapPlusExternalBytes': median(d['delta']['heapUsed'] + d['delta']['external'] for d in ds), 'medianDeltaRssBytes': median(d['delta']['rss'] for d in ds)}
 apartFromRoundZero = [(v, r, sorted(k for k in held.keys() | hashes[v][0].keys() if held.get(k) != hashes[v][0].get(k))) for v in VERSIONS for r, held in enumerate(hashes[v]) if r > 0]
 mismatches += apartLines([x for x in apartFromRoundZero if x[2]], lambda v: 'its round 0')
 identity, base = hashes[IDENTITY][0], hashes['base'][0]
@@ -209,6 +221,23 @@ apartFromIdentity = [(v, r, sorted(k for k in everyKey | held.keys() if held.get
 mismatches += apartLines([x for x in apartFromIdentity if x[2]], lambda v: IDENTITY)
 apartFromObject = [(v, r, sorted(k for k in held.keys() | hashes[treeOf(v)][r].keys() if held.get(k) != hashes[treeOf(v)][r].get(k))) for v in VERSIONS if storageOf(v) == 'arena' for r, held in enumerate(hashes[v])]
 mismatches += apartLines([x for x in apartFromObject if x[2]], treeOf)
+
+
+def queriedApart():
+    for g, counts in queriedBy.items():
+        ident, base = counts[IDENTITY][0], counts['base'][0]
+        for v in VERSIONS:
+            for r, n in enumerate(counts[v]):
+                if n not in (ident, base):
+                    yield v, r, f'{g} queried {n} descendants, {IDENTITY} {ident} and base {base}'
+                if storageOf(v) == 'arena' and n != counts[treeOf(v)][r]:
+                    yield v, r, f'{g} queried {n} descendants, {treeOf(v)} {counts[treeOf(v)][r]}'
+
+
+queriedRounds = {}
+for v, r, line in queriedApart():
+    queriedRounds.setdefault((v, line), []).append(r)
+mismatches += [f'{v} {roundsOf(rounds)}: {line}' for (v, line), rounds in queriedRounds.items()]
 heldOnFromBase = {v: {'atIdentity': sum(hashes[v][0].get(k) == identity.get(k) for k in fromBase), 'atBase': sum(hashes[v][0].get(k) == base.get(k) for k in fromBase)} for v in VERSIONS}
 trees = {t: json.loads((out / f'before-{t}.json').read_text()) for t in TREES}
 commitOf = lambda t: refs['candidates'][t]['commit'] if t in CANDIDATES else refs[t]
@@ -222,7 +251,7 @@ result = {'refs': refs, 'versions': {v: {'tree': treeOf(v), 'nodeStorage': stora
           'buildProfiles': sorted(profiles), 'processes': len(receipts), 'meanLoad1': statistics.mean(load), 'maxLoad1': max(load), 'machine': machine, 'runner': runner,
           'trees': {t: {'commit': x['commit'], 'workingTreeDiffSha256': x['workingTreeDiffSha256'], 'sections': {k: {'files': s['files'], 'sha256': s['sha256']} for k, s in x['sections'].items()}} for t, x in trees.items()},
           'buildPath': {'path': refs.get('buildPath'), 'trees': {t: json.loads((out / f'build-path-{t}.json').read_text()) for t in TREES}},
-          'corpus': corpus, 'construction': construction, 'longList': longList, 'longListAlone': longListAlone, 'memory': memory}
+          'corpus': corpus, 'construction': construction, 'longList': longList, 'longListAlone': longListAlone, 'memory': memory, 'heldTrees': heldTrees}
 (out / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
 
 old = {r['grammar']: r['timings'] for r in earlier['corpus']}
@@ -249,7 +278,7 @@ lines = [
     f'| grammar | phase | 10-29 f/m | {heads} | {msHeads} |',
     '|' + '---|' * (3 + len(PAIRS) + len(VERSIONS)),
 ]
-NAMES = {'editReleaseMs': 'edit+release', 'matchedPipelineMs': 'pipeline after GC', 'wholeReadMs': 'whole-tree read', 'textReadMs': 'leaf text read', 'textRereadMs': 'leaf text read again', 'nonAsciiTextReadMs': 'non-ASCII leaf text read', 'nonAsciiTextRereadMs': 'non-ASCII leaf text read again', 'builtTextReadMs': 'built text read', 'builtTextRereadMs': 'built text read again', 'builtNonAsciiTextReadMs': 'non-ASCII built text read', 'builtNonAsciiTextRereadMs': 'non-ASCII built text read again'}
+NAMES = {'editReleaseMs': 'edit+release', 'queryMs': 'descendants query','matchedPipelineMs': 'pipeline after GC', 'wholeReadMs': 'whole-tree read', 'textReadMs': 'leaf text read', 'textRereadMs': 'leaf text read again', 'nonAsciiTextReadMs': 'non-ASCII leaf text read', 'nonAsciiTextRereadMs': 'non-ASCII leaf text read again', 'builtTextReadMs': 'built text read', 'builtTextRereadMs': 'built text read again', 'builtNonAsciiTextReadMs': 'non-ASCII built text read', 'builtNonAsciiTextRereadMs': 'non-ASCII built text read again'}
 earlierCell = lambda timings, ph: f"{timings[ph]['featureOverMaster']:.3f}" if ph in timings else '-'
 for row in corpus:
     for ph in CORPUS_PHASES:
@@ -277,6 +306,11 @@ lines += ['', '### Retained memory (32,000 function roots, forced GC)', '','| ve
 for v in VERSIONS:
     before = earlier['memory'].get(v)
     lines.append(f"| {v} | {memory[v]['medianDeltaHeapPlusExternalBytes'] / 2**20:.3f} | {memory[v]['medianDeltaBytes']['rss'] / 2**20:.3f} | " + (f"{before['medianDeltaHeapPlusExternalBytes'] / 2**20:.3f}" if before else '-') + ' |')
+for mode, title in HELD_MODES.items():
+    lines += ['', f'### Every corpus entry parsed, {title} (forced GC; heap + external / rss MiB, median over rounds)', '', '| grammar | entries | ' + ' | '.join(VERSIONS) + ' |', '|' + '---|' * (2 + len(VERSIONS))]
+    for g in GRAMMARS:
+        row = heldTrees[mode][g]
+        lines.append(f"| {g} | {row[VERSIONS[0]]['entries']} | " + ' | '.join(f"{row[v]['medianDeltaHeapPlusExternalBytes'] / 2**20:.3f} / {row[v]['medianDeltaRssBytes'] / 2**20:.3f}" for v in VERSIONS) + ' |')
 if fromBase:
     lines += ['', f'### Entries where {IDENTITY} differs from base', '', '| version | at ' + IDENTITY + ' | at base |', '|---|---|---|']
     for v in VERSIONS:

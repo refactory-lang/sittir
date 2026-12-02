@@ -11099,9 +11099,9 @@ What `slotAccessorBody` needs to know about a slot beyond its model: the element
 
 ### `packages/codegen/src/emitters/wrap.ts::slotAccessorBody`
 
-The body of one slot accessor. A scalar slot (one whose storage holds no node, `storesNodes`: a flag, a set of flags, a kind id) returns its storage as it is; a node slot hydrates through `hydrateSlots` (`many`) or `hydrateSlot`, typed by the slot's element type. An alias envelope's content slot (`aliasContent`) passes the role `contentRole` gives its stored content, so a content that shares the envelope's parser node is registered apart from the envelope.
+The body of one slot accessor. A scalar slot (one whose storage holds no node, `storesNodes`: a flag, a set of flags, a kind id) returns its storage as it is; a node slot hydrates through `hydrateSlots` (`many`) or `hydrateSlot`, typed by the slot's element type.
 
-A record view's accessor reads the slot's cell at its place instead (`WrapStorage`): a presence bit through `recordFlag`, another scalar slot through `recordSlot` or `recordSlots`, and a node slot through `viewSlots` or `viewSlot`, and an alias envelope's content with the role `contentRole` gives the cell's value (`recordSlot`).
+A record view's accessor reads the slot's cell at its place instead (`WrapStorage`): a presence bit through `recordFlag`, another scalar slot through `recordSlot` or `recordSlots`, and a node slot through `viewSlots` or `viewSlot`.
 
 
 

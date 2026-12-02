@@ -194,6 +194,7 @@ export function nodeMemberParts(spec: NodeMemberSpec): NodeMemberParts {
 		'    $render: () => renderText(handle, node),',
 		'    toString: () => node.$render(),',
 		'    toJSON: refuseJSON,',
+		'    $equals: nodeEquals,',
 		...(spec.trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
 		...(spec.parsed
 			? [

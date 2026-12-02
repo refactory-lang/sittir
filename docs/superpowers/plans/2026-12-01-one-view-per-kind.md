@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-01-one-view-per-kind-design.md` (approved by the maintainer 2026-12-01). Task 5's spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell. Task 6 amends `docs/superpowers/specs/2026-11-06-arena-trees-from-records-design.md`, whose "The link record stays 8 words" the maintainer reopened on 2026-12-01.
 
-**Status:** Task 1 is #1342, open; Tasks 2–5 are not started. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), one branch per task cut from master after the previous task merges. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
+**Status:** Task 1 merged as #1342 (`512541614`), 2026-12-02. Tasks 2–6 are not started, and land as one PR (§ Tasks 2–6 land as one PR), which starts with the row Task 1 left open. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), on one branch cut from master. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
 
 ## Global Constraints
 
@@ -26,9 +26,12 @@
 ## Tasks 2–6 land as one PR
 
 The maintainer, 2026-12-01: "Can prototype take up the next tasks altogether as one PR? This is taking too many iterations/review cycles".
+
+**Split, 2026-12-02 (the maintainer: "PR Tasks 2–4 now").** Task 5 waits for the read's decided leaf kinds, which land in the alias-identity PR, and Task 6's core waits on Task 5. So Tasks 2–4 open as one PR now, with the rules below on its head, and Tasks 5–6 follow as a second PR after the alias PR merges, under the same rules. Task 6's read-only audit (items 1, 4, 5 and 6) is done and carries over.
 - **One branch, one PR.** sittir-prototype cuts it from master after #1342 merges and runs Tasks 2, 3, 4, 5 and 6 in that order. Each task is its own commits with its own targeted tests, red then green, each pushed so CI runs.
 - **The heavy gates run once, on the final head:** the three-way verification, the paired runs on the arm and x64 runners, the census and the ratchets. Codex then runs once, before the PR opens. A task's own "Codex, PR" step is that one run and that one PR. Brainstorm reviews the PR once, then puts the merge question.
 - **No step stops for a ruling before code.** Task 5's and Task 6's Step 1 findings and measurements go in the PR body, and the choices they leave open are made as each step says, then judged at the merge question. Public items are built without rows first and listed in the PR body, as #1227's were.
+- **First, the row Task 1 left open** (the maintainer, 2026-12-02: "Take it out of the merge question"). Regex's built non-ASCII first text read was slower than master on both runners at Task 1's final head: ×1.17 [1.12, 1.18] on arm and ×1.12 [1.01, 1.28] on x64, with A/A 0.97 and 0.99. Arena is still faster than object on that row (0.57 and 0.74), and object slowed ×1.18 on arm too. The row appeared when the harness began timing reads in functions of their own. A layout check ruled out a change of shape: the first read adds no property, and every leaf keeps its properties in-object. A repeat on the same head did not confirm it: ×1.21 [0.85, 1.31] on arm and ×1.10 [0.99, 1.54] on x64, with neither interval wholly above 1. The profile shows the same time under the timed read on arm in every version (320–324 µs a batch), and no collection in the timed window. Only the largest set, 8,580 leaves, leans. The unproven hypothesis is the Neoverse-N2's 1 MiB L2: at 128 B a view (136 B with the ruled `$equals` slot) that set straddles it. Task 2 turns half that set into plain frozen literals, so the row is measured again on Task 2's head and on the final head under the gate. If it is worse there, and the cause is the `$equals` slot's size, that is a question for the maintainer, since the slot is ruled.
 - **What still stops the work:** a stop condition a task names, a failed gate, or an arena row slower than master's on any CI CPU. Prototype reports it to brainstorm with its cases and numbers, and nothing is reverted to pass a gate.
 - **Two master gaps are measured on the final head, not fixed here:** arena's first leaf text read against object's, and python's pipeline after the GC against object's, each on the arm and x64 runners. The fix is the next PR (the arena plan's order).
 - **Prototype reports to brainstorm only at a stop or when the PR is ready.**
@@ -72,7 +75,7 @@ The maintainer, 2026-12-01: "Can prototype take up the next tasks altogether as 
 - Produces: `export function nodeEquals(this: object, other: unknown): boolean` in `packages/common/src/equals.ts`. True when `other` is a node of the same engine at the same address: in arena storage its `NodeId` (a record's address, or a leaf's holder, item and word); in object storage a parsed node's tree, row and `$type`, and a built node's own object (a `$with` draft is built). It reads no record and allocates nothing.
 - Produces: `readonly $equals: (other: unknown) => boolean` on every node surface type in `node-surface.ts`.
 
-- [ ] **Step 1: Write the tests, both storages (option values `'object'` and `'arena'`), in `packages/rust/tests/identity.test.ts`, and the alias case in `packages/typescript/tests/alias-envelope-identity.test.ts`**
+- [x] **Step 1: Write the tests, both storages (option values `'object'` and `'arena'`), in `packages/rust/tests/identity.test.ts`, and the alias case in `packages/typescript/tests/alias-envelope-identity.test.ts`**
 
 ```ts
 it('a query result and an accessor read of one node are $equals, not necessarily ===', () => {
@@ -95,24 +98,24 @@ it('QueryView.includes finds a node reached by another route', ...);            
 it('$query on a built node is undefined and engine.query refuses it as today', ...);
 ```
 
-- [ ] **Step 2: Run them to verify which fail**
+- [x] **Step 2: Run them to verify which fail**
 
 Run: `pnpm exec vitest run packages/rust/tests/identity.test.ts packages/typescript/tests/alias-envelope-identity.test.ts packages/common/tests/identity.test.ts`
 Expected: FAIL with `$equals is not a function` for every `$equals` test. The never-released, release-refusal, `$errors` and `$query` tests pass already: they are guards.
 
-- [ ] **Step 3: Census of the tests that assert `===` across routes**
+- [x] **Step 3: Census of the tests that assert `===` across routes**
 
 Search (Infigraph `search`, `regex=true`) the identity tests: `packages/{rust,python,typescript}/tests/*identity*.test.ts` (including `built-holder-identity`, `coordinate-engine-identity`, `tree-identity-and-verbatim`, each grammar's `leaf-alias-read-identity`, python's `accessor-identity`), `packages/tools/tests/cross-grammar-coordinate-identity.test.ts`, and `packages/common/tests/`. List each `toBe` that compares two routes to one node, or a built child against its builder's node in arena storage, and change it to `$equals`; a comparison within one route keeps `toBe`. Cite the spec's rulings in the commit message, since this reverses the typed-reader ruling that identity is `===`.
 
-- [ ] **Step 4: Find each arena leaf view's address fields**
+- [x] **Step 4: Find each arena leaf view's address fields**
 
 For `parsedLeaf` and `linkedLeaf` views, name the own fields that give the leaf's holder, item and word, so `nodeEquals` reads them without a record read. If a view lacks one, report it before adding a field: that is a per-leaf memory cost.
 
-- [ ] **Step 5: Implement and regenerate**
+- [x] **Step 5: Implement and regenerate**
 
 Remove every call to `wrapRegistered`, `registered` and `register`, and delete `identity.ts`. Nothing seeds a holder's cache at build. Carry `releaseHandle`'s `$cache` clear. Add `nodeEquals` and name it in every literal the emitters write. Run: `pnpm run regen:all`.
 
-- [ ] **Step 6: Run the tests and the gates**
+- [x] **Step 6: Run the tests and the gates**
 
 Expected: PASS; validation rows and rendered bytes unchanged.
 
@@ -120,7 +123,9 @@ Expected: PASS; validation rows and rendered bytes unchanged.
 
 Add two rows, reported and not gated: a tree parsed and held unread, and the never-released probe (every corpus file parsed and read, dropped without release, retained after a forced collection, both storages). Run the paired-refs run against master. Report every arena ÷ object ratio with its CPU, and object storage's query cost (a query result is now a native read the registry used to skip).
 
-- [ ] **Step 8: Commit, Codex, PR**
+The `$equals` slot's retained memory, 13.736 → 13.980 MiB for 32,000 built roots in arena storage on both runners (8 B on every view literal), is a ruled trade-off (the spec's Ruled trade-offs): the PR body reports it, and it is not gated. Object storage's query cost is reported and not gated. The run is repeated once the built-text phase runs in its own worker; the after-GC row and typescript's built-text read must then come back clean on both runners.
+
+- [x] **Step 8: Commit, Codex, PR**
 
 ```bash
 git commit -m "feat(identity): a parsed node is held by its holder like a built one; \$equals compares addresses"

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { classifyTokenChoice, distributeLeafEnum, distributeTokenForms, factorSharedOptional } from '../transform/token-forms.ts';
+import { canonicalRuleText, classifyTokenChoice, distributeLeafEnum, distributeTokenForms, factorSharedOptional } from '../transform/token-forms.ts';
 import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import { emptyChoicesOf } from '../../compiler/diagnostics/empty-choice.ts';
 
 const S = (value: string) => ({ type: 'STRING', value }) as unknown as RuntimeRule;
 const P = (value: string) => ({ type: 'PATTERN', value }) as unknown as RuntimeRule;
@@ -15,6 +16,21 @@ const optionalRule = (content: RuntimeRule) => ({ type: 'OPTIONAL', content }) a
 const fieldOf = (name: string, content: RuntimeRule) => ({ type: 'FIELD', name, content }) as unknown as RuntimeRule;
 const shape = (r: RuntimeRule): unknown => JSON.parse(JSON.stringify(r));
 
+describe('canonicalRuleText', () => {
+	it('reads a rule whose annotations are undefined as one with none', () => {
+		const bare = seq(S('a'), S('b'));
+		expect(canonicalRuleText({ ...bare, annotations: undefined } as unknown as RuntimeRule)).toBe(canonicalRuleText(bare));
+	});
+	it('reads a rule whose only annotation records erased empty choices as one with none', () => {
+		const bare = seq(S('a'), S('b'));
+		expect(canonicalRuleText({ ...bare, annotations: { emptyChoices: ['members.1'] } } as unknown as RuntimeRule)).toBe(canonicalRuleText(bare));
+	});
+	it('splits a token whose arm has undefined annotations into its forms', () => {
+		const arms = (distributeTokenForms(token(choice({ ...seq(S('a'), S('b')), annotations: undefined } as unknown as RuntimeRule, seq(S('c'), S('d')))), 'source') as unknown as { members: unknown[] }).members;
+		expect(arms).toHaveLength(2);
+	});
+});
+
 describe('classifyTokenChoice', () => {
 	it('a choice with a blank arm is presence', () => {
 		expect(classifyTokenChoice(choice(seq(S('e'), P('\\d+')), BLANK))).toBe('presence');
@@ -28,6 +44,14 @@ describe('classifyTokenChoice', () => {
 });
 
 describe('distributeTokenForms', () => {
+	it.each([
+		['as the content of the token', (forms: RuntimeRule) => forms],
+		['as the content of an optional in the token', (forms: RuntimeRule) => optionalRule(forms)]
+	])('carries the record of a forms choice it splits %s on the choice of forms it builds', (_label, around) => {
+		const forms = { ...choice(S('x'), seq(S('y'), S('z'))), annotations: { emptyChoices: ['members.2'] } } as unknown as RuntimeRule;
+		const split = distributeTokenForms(token(seq(S('['), around(forms), S(']'))), 'text');
+		expect(emptyChoicesOf({ text: split }).map(({ path }) => path)).toEqual(['']);
+	});
 	it('leaves a rule alone when its body is not a token', () => {
 		const rule = seq(S('a'), choice(P('x'), P('y')));
 		expect(distributeTokenForms(rule, 'demo')).toBe(rule);

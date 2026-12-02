@@ -1,0 +1,926 @@
+# Alias Identity Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Task 3 (the sweep) is built for Haiku agents: every change is a recipe, every site a recipe can't settle is decided here, and implement reviews each batch.
+
+**Goal:** An alias over a visible kind stops being an envelope.
+- **What the node map holds.** For each alias it holds the alias itself, an `AssembledAlias<T>`: its identity, `modelType: 'alias'`, `storageTypeId`, and a lazy `storageNode: T` that looks its storage up by type id.
+- **No shape of its own.** The alias has no prototype and holds no shape. Every shape read on a node that may be an alias goes through `storageNodeOf(x)`.
+- **How code dispatches on an alias.** Only through `modelType`: each model-type switch has an explicit `alias` case, and model-type comparisons, class tests and shape reads ask `storageNodeOf(x)`.
+- **What goes.** Nothing reaches a storage by name or by an alias field: `aliasStorageOf`, `aliasStorageNode`, `aliasDisplays`, `layoutNodeOf` and `aliasStorage` on resolved model nodes are all removed.
+- **Renamed.** Today's alias over a supertype becomes `AssembledSupertypeEnvelope`.
+- **API.** The 8 word displays are dropped as kinds: the parser and sittir show `identifier` at their sites, and each site's word reference carries its relaxed keywords and reserved wordsets (Task 3c).
+
+**Architecture:**
+- **Normalize** (`aliasEnvelopeStorages`) classifies each alias by its storage: a visible storage gives an `AssembledAlias`, a supertype storage an `AssembledSupertypeEnvelope`, and a hidden storage an `AssembledEnvelope`.
+- **Assemble's main loop** builds each `AssembledAlias` in rule order, from its identity, its storage type id and the assemble's `nodeByKindId` table, which assemble now creates before the loop.
+- **The table is filled** right after `collectAnonymousNodes`, the last pass that adds nodes, with every node, aliases included. Assemble then reads each alias's `storageNode` once, so a missing storage fails at compile time.
+- **Groups and layout.** Grouping the aliases by `storageTypeId` gives a storage's display ids. A node owns its native layout when `modelType !== 'alias'`, so the three aliases over a fixed-text leaf take their storage's layout (the user's ruling).
+- **node-model.json5** writes an alias entry as `modelType: 'alias'`, its identity, and `aliasStorage: "<storage kind>"`. Only `resolvedModelNodes` reads that key, and a resolved node carries no `aliasStorage`.
+
+The diagram shows the types after the change.
+
+```mermaid
+classDiagram
+    class AssembledAlias~T~ {
+      modelType = 'alias'
+      storageTypeId: number
+      identity fields and the per-kind facts it declares
+      get storageNode(): T
+      #table: nodeByKindId
+    }
+    class StorageNode {
+      the 11 node classes
+    }
+    AssembledAlias~T~ ..> StorageNode : storageNode, looked up in nodeByKindId on first read, then kept
+    class storageNodeOf {
+      x.modelType === 'alias' ? x.storageNode : x
+    }
+```
+
+**Tech Stack:** TypeScript (ESM, `.ts` imports), `tsrs`, vitest, Rust (`sittir-core`, `sittir-node-macros`) with cargo, the codegen emitters, `pnpm run regen:all`, `sittir validate`.
+
+**Spec:** `docs/superpowers/specs/2026-09-21-alias-identity-design.md`, the 2026-12-02 amendment and § A.6 (master `3bb701a77`). brainstorm owns the spec text. If this plan and the spec disagree, stop and ask (Stop rules).
+
+**Status:** Handed to sittir-implement 2026-12-02; Task 3c added the same day. The branch `fix/alias-identity` is at `0e0f42e97`, with nothing committed.
+- **In the tree:** Task 0, Task 1, and part of Task 2 from the previous version of this plan. Task 2 Step 1 says which of those edits stand.
+- **The user's rulings this version follows:**
+  - `modelType` drives dispatch, and type ids drive lookups;
+  - the alias holds its storage node through a generic parameter;
+  - class tests are asked of the storage node;
+  - `modelType !== 'alias'` replaces `layoutNodeOf`;
+  - there is no `Object.create`, and `storageNode` is a lazy getter.
+
+**Appendix:** `docs/superpowers/plans/2026-12-02-alias-identity-class-tests.md` lists every `instanceof` site (recipe R3).
+
+## Global Constraints
+
+- **Generated outputs are never hand-edited:** `packages/{rust,python,typescript,regex,scm}/src/*`, `packages/*/.sittir/*`, `rust/crates/sittir-{rust,python,typescript,regex,scm}/src/*`, and the generated `packages/{rust,typescript,python}/tests/nodes.test.ts`. Change the emitter, then run `pnpm run regen:all`.
+- **No stash, amend, rebase, revert or force-push. Never `--no-verify`.** Commit by pathspec. Check in one call, then commit in a separate call.
+- **Glossary, not comments.** No explanatory comments in `packages/{codegen,common,tools,types}/src`. Each new exported declaration gets a glossary entry in the same PR, through `mcp__infigraph__doc_entry` (op, target, `path` = the worktree, `apply=true`).
+- **Naming.** No spec, plan, PR or task numbers in code, comments or docs. No new jargon, and never the word "Wrapper" or "view" for the alias.
+- **Tooling.** Use `tsrs` for type-checks, not `tsc`. grep inside a Bash command is blocked by a hook: search with Infigraph `search` (`regex=true`), or python.
+- **A failed gate stops the work.** Keep the failing state, with no revert, and report to sittir-design and sittir-brainstorm.
+- **The PR.** No merge and no arming of the PR without the user's word. The PR body starts with `Owner: sittir-implement`.
+
+## Commits
+
+The pre-commit manifest guard accepts codegen source only together with its regenerated outputs.
+- **The first commit lands at the first regen the guard accepts** (Task 5 Step 3). It holds the source patch, Tasks 1–4 (Tasks 3b and 3c included) and every regenerated output.
+- **After it, one commit per task:** Task 6 (tests and rows), Task 7 (only if a native gate needed a fix), Task 8 (glossary). Push each by its literal full sha (Task 8 Step 4's rule).
+
+## Stop rules (the executor makes no judgment calls)
+
+Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) the file, the line, the full error and the step, when any of these happens:
+
+1. A compiler error matches no recipe in § Recipes.
+2. A site matches a recipe's "else": an `instanceof` that is neither bare nor narrowed-then-used, a write to a shape member through a node that may be an alias (R5), or a comparison or switch the recipes don't cover. Or a site in § Dispatch removed no longer reads as quoted.
+3. A test fails that is not on the Task 6 list, or a listed test fails for a reason other than its row's.
+4. The generated diff has a hunk outside § Expected generated diff, or one of the 7 flat displays that keep their output is not byte-identical (ids mapped) where that section says it must be.
+5. A validation number in `validate history` moves without a cause listed in § Expected validation rows.
+6. A step's command output differs from its Expected line.
+7. Assemble throws (`alias-storage-missing`, `alias-storage-is-alias`, `alias-variant-parent`), or a `storageNode` read throws anywhere.
+8. A TS2339 on `AssembledAlias` names a member listed in § What the alias declares: the class lacks a member this plan says it has. Or one of the 10 aliases needs a value, for a declared member no pass writes, other than the one that section gives. Or a TS2540 names a member the section doesn't list as written.
+9. A probe of `this_type`, `self_module` or `crate_visibility_modifier` (Task 6 Step 3) fails, read or built, in either storage. Report the error, and don't put a branch back.
+
+## The decided shapes
+
+These go in `packages/codegen/src/compiler/model/node-map.ts`. `KindIdentity`, `KindIdentityCtx` and `kindIdentityOf` stay as the source patch has them, with `annotations` added.
+
+```ts
+export interface KindIdentity {
+	readonly kind: string;
+	readonly kindEntry: GeneratedKindEntry | undefined;
+	readonly seated: boolean;
+	readonly ownSurface: boolean;
+	readonly renamedFrom: string | undefined;
+	readonly splitFrom: string | undefined;
+	readonly variantOf: string | undefined;
+	readonly display: DisplayStamp;
+	readonly typeName: string;
+	readonly hidden: boolean;
+	readonly factoryName: string | undefined;
+	readonly irKey: string;
+	readonly annotations: RuleAnnotations | undefined;
+}
+
+export type ModelType = /* today's members */ | 'alias';
+
+export type StorageNode =
+	| AssembledBranch | AssembledLexedPattern | AssembledEnvelope | AssembledPolymorph | AssembledSupertypeEnvelope
+	| AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum | AssembledSupertype | AssembledList;
+
+export class AssembledAlias<T extends StorageNode = StorageNode> {
+	readonly modelType = 'alias' as const;
+	readonly kind: string;
+	readonly kindEntry: GeneratedKindEntry | undefined;
+	readonly seated: boolean;
+	readonly ownSurface: boolean;
+	readonly renamedFrom: string | undefined;
+	readonly splitFrom: string | undefined;
+	readonly variantOf: string | undefined;
+	readonly display: DisplayStamp;
+	typeName: string;
+	readonly hidden: boolean;
+	factoryName: string | undefined;
+	irKey: string;
+	readonly annotations: RuleAnnotations | undefined;
+	readonly ruleMetadata = undefined;
+	typeKey: string | undefined = undefined;
+	builderPath: /* the base's type */ | undefined = undefined;
+	builderPathAlternates: /* the base's type */ | undefined = undefined;
+	userFacing = true;
+	factoryInline = false;
+	triviaInterior = false;
+	readonly foldsFixedWord = false;
+	grammarRoot = false;
+	externalRole: /* the base's type */ | undefined = undefined;
+	readonly variantChildKinds: readonly string[] = [];
+	readonly storageTypeId: number;
+	readonly #table: ReadonlyMap<number, AssembledNode>;
+	#storageNode: T | undefined;
+
+	constructor(identity: KindIdentity, storageTypeId: number, table: ReadonlyMap<number, AssembledNode>) {
+		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, annotations: this.annotations } = identity);
+		this.storageTypeId = storageTypeId;
+		this.#table = table;
+	}
+
+	get storageNode(): T {
+		if (this.#storageNode !== undefined) return this.#storageNode;
+		const storage = this.#table.get(this.storageTypeId);
+		if (storage === undefined)
+			throw emitShapeFailure({ code: 'alias-storage-missing', ownerKind: this.kind, message: `alias '${this.kind}': no node has its storage kind id ${this.storageTypeId}`, details: { alias: this.kind, storageTypeId: this.storageTypeId } });
+		if (storage.modelType === 'alias')
+			throw emitShapeFailure({ code: 'alias-storage-is-alias', ownerKind: this.kind, message: `alias '${this.kind}': its storage kind id ${this.storageTypeId} is another alias`, details: { alias: this.kind, storageTypeId: this.storageTypeId } });
+		this.#storageNode = storage as T;
+		return this.#storageNode;
+	}
+
+	/* the derived getters: kindId, surfaceHidden, rawFactoryName, configTypeName, fromInputTypeName, fromFunctionName */
+}
+
+export type AssembledNode = StorageNode | AssembledAlias;
+
+export function storageNodeOf<T extends StorageNode>(node: T | AssembledAlias<T>): T {
+	return node.modelType === 'alias' ? node.storageNode : (node as T);
+}
+
+// on AssembledNodeBase, inherited by every node class:
+static [Symbol.hasInstance]<V>(value: unknown extends V ? V : AssembledAlias extends V ? never : V): boolean {
+	return Function.prototype[Symbol.hasInstance].call(this, value);
+}
+
+export function fixedTextOfKind(node: AssembledNode | undefined): string | undefined {
+	const storage = node === undefined ? undefined : storageNodeOf(node);
+	return storage !== undefined && isFixedTextLeaf(storage) ? storage.text : undefined;
+}
+
+export interface SeparatorTextCtx {
+	readonly nodes: ReadonlyMap<string, AssembledNode>;
+}
+
+export function aliasesByStorage(nodeMap: Pick<NodeMap, 'nodes'>): ReadonlyMap<number, readonly AssembledAlias[]>;
+```
+
+- **`AssembledAlias` is this class,** the user's `AssembledAlias<K, T extends AssembledNode<K>>`. The source patch's class `AssembledAlias { modelType; identity; storageTypeId }` and the previous version's type alias are both replaced by it.
+  - No kind parameter `K`: the node classes take a rule type (`AssembledNodeBase<R>`), not a kind, so nothing binds `K`.
+  - It extends nothing, so `x instanceof AssembledBranch` is `false` for an alias. That is why class tests ask `storageNodeOf(x)` (R3).
+- **The derived getters are not written twice.** Today `AssembledNodeBase` computes `kindId`, `surfaceHidden`, `rawFactoryName`, `configTypeName`, `fromInputTypeName` and `fromFunctionName` inline from its identity fields. Move each body into a function over `KindIdentity` (for example `kindIdOf(identity)`), and make both classes' getters call it. Enum's two overrides stay on `AssembledEnum`.
+- **The class-test guard.** `x instanceof C`, for any node class `C`, is a compile error (TS2860) when `x`'s type includes `AssembledAlias`. The compiler therefore lists every class test R3 must convert.
+  - The left side's type is inferred as `V`. If `V` includes `AssembledAlias`, the parameter is `never`; `unknown` and `any` stay accepted.
+  - The run-time `instanceof` is unchanged: the body is the default check.
+  - A tsrs probe of this signature on master's tree showed TS2860 on a union that includes the alias, with `unknown`, `any` and class narrowing intact.
+  - `AssembledAlias` itself extends nothing, so `x instanceof AssembledAlias` is not guarded.
+- **`fixedTextOfKind` and `SeparatorTextCtx`** take `AssembledNode`. The fixed text of an alias over a fixed-text leaf is its storage's text, as master's display node held it. This one change settles the TS2345 errors at `node-projection.ts:260`, `refine-emit.ts:53, 58`, `render-module.ts:756, 902, 1308`, `templates.ts:1055` and `types.ts:304, 664`; their call sites don't change.
+- **`storageNodeOf`** is the one helper every class test, model-type comparison and shape read asks. Its comparison is the sanctioned dispatch on an alias. The glossary's `storageTargetOf` (a supertype's sole subtype) and `storageKindOfRef` don't collide with it.
+- **`aliasesByStorage`** groups the nodes whose model type is `alias` by `storageTypeId`, cached per `NodeMap` in a `WeakMap`. Call it only after assemble returns.
+- **Deleted from `AssembledNodeBase`:** the fields `aliasStorageNode` and `aliasDisplays`, and the getter `aliasStorage`. The functions `layoutNodeOf` and `layoutDisplaysOf` are deleted too.
+
+## The lazy `storageNode` and its table
+
+- **The table.** Each alias holds a reference to assemble's `nodeByKindId`: one `Map` object per grammar, which becomes `NodeMap.nodeByKindId`. Only `assemble.ts` writes to it: on master, `assemble.ts:335` is the only `nodeByKindId.set` in source, and test fixtures build their own maps. Assemble creates it before its main loop, so an alias can be built in the loop with a reference to the table that will hold its storage.
+- **The first read** looks `storageTypeId` up in the table, keeps the result, and throws `alias-storage-missing` if it's absent (`alias-storage-is-alias` if it's another alias).
+- **No read happens before the table is filled.** It is filled right after `collectAnonymousNodes`. Before that point there are only two things:
+  - **Assemble's main loop** (master `assemble.ts` 159–299) never reads `nodes`; it only calls `nodes.set`.
+  - **`collectAnonymousNodes`** (master 1004–1058) reads `nodes` only through `nodes.has`, which reads no node.
+
+  Every pass that reads a node's shape comes after the fill: `stampWhitespaceBuilders`, `stampDelimiterTokens`, `stampFullForms`, `stampDelimited`, `recordUnguardedDelimiters`, `resolveCollidingNames`, `resolveIrKeys`, `stampSupertypeClosures`, `stampFactoryInline`, the alias-source loop and `markUserFacing`. Task 2 Step 5 checks this on the live tree.
+- **A missing storage still fails at compile time.** Right after the fill, assemble reads every alias's `storageNode` once. So a missing storage is a compile-time diagnostic, never a throw at a later emitter.
+- **Why the table is filled before the stamping passes, not where it is filled today.** `collectAnonymousNodes` is the last pass that adds nodes, and the fixed-text aliases' storages (`this`, `self`, `crate`) can be nodes it adds. Filling the table earlier would miss them; filling it later would leave the stamping passes reading aliases whose storage can't yet be found.
+
+## What the alias declares
+
+Every member a site reads without knowing whether the node is an alias is declared on `AssembledAlias`, with its initial value. A member the base lets assemble's passes write is writable on the alias too. The pass writes the alias's own fact, as it wrote master's display node:
+- `externalRole` (`assemble.ts` ~407);
+- `factoryInline` (`stampFactoryInline`, ~501);
+- `userFacing` (`markUserFacing`, ~831, ~834);
+- `typeName`, `irKey`, `factoryName` (`resolveCollidingNames` ~903–949; `resolveIrKeys` ~996, ~1006; `ir-surface.ts` ~569);
+- `grammarRoot` (~1258);
+- `triviaInterior` (`trivia.ts` ~288);
+- `typeKey`, `builderPath`, `builderPathAlternates` (`ir-surface`).
+
+| member | on the alias (initial value) |
+|---|---|
+| `modelType` | `'alias'` |
+| `storageTypeId`, `storageNode` | the storage's kind id, and the storage node from the table |
+| `kind`, `kindEntry`, `seated`, `ownSurface`, `renamedFrom`, `splitFrom`, `variantOf`, `display`, `typeName`, `factoryName`, `hidden`, `irKey`, `annotations` | the alias's identity |
+| `kindId`, `surfaceHidden`, `rawFactoryName`, `configTypeName`, `fromInputTypeName`, `fromFunctionName` | derived from the identity, by the same functions the base uses |
+| `ruleMetadata` | `undefined` |
+| `typeKey`, `builderPath`, `builderPathAlternates` | `undefined`; ir-surface writes them per kind later |
+| `userFacing`, `factoryInline`, `triviaInterior`, `foldsFixedWord`, `grammarRoot` | `true`, `false`, `false`, `false`, `false` |
+| `externalRole` | `undefined` |
+| `variantChildKinds` | `[]`. Assemble refuses an alias with variant children (`alias-variant-parent`). |
+
+For a member no pass writes, the value holds for all 10 aliases. If one of them needs a different value, that's Stop rule 8.
+
+Every other member of a node class is the storage's shape, and the alias doesn't have it. That includes `unit`: whether a kind is a fixed-text unit is its storage's shape, and `this_type`, `self_module` and `crate_visibility_modifier` read `true` through their keyword storage, as they do on master. The compiler finds each read of one on a node that may be an alias (TS2339), and R5 sends it through `storageNodeOf`. A count by name on master finds about 243 such reads in 58 files (`slots` 228, `argumentOptional` 5, `parameterless` 4, `endTerminals` 2, `diagnosticRule` 2, `leadingTerminals` 1, `transparent` 1), an upper bound; the compiler's list is the work list.
+
+A.6's display-site facts:
+- **Memberships:** kind-keyed on the supertype node and tables.
+- **Variant parents:** `variantOf` and `variantChildKinds`.
+- **Supertype rows:** read the member by kind name.
+- **Claims:** read `kindId`, which is derived from `kindEntry`.
+
+## Recipes (the sweep)
+
+`x` is an expression whose type includes `AssembledAlias` (any `AssembledNode`). The appendix lists the R3 sites; the compiler lists the R4 and R5 sites.
+
+- **R1. A switch on `x.modelType`** (the 15 in § Decided sites):
+  - The function takes `modelType: ModelType = x.modelType` as its last parameter and switches on it.
+  - Add `case 'alias': return f(…same arguments…, (x as AssembledAlias).storageNode.modelType);`.
+  - In each other case, bind `const n = x as C | AssembledAlias<C>;`, where `C` is the case's class, and use `n` where the case used the narrowed `x`. `n` is either the node of that class or an alias whose storage is one, so the cast is true for both.
+  - Reads on `n` of a member § What the alias declares lists stay on `n`. For any other read, the compiler reports TS2339 on the `AssembledAlias<C>` half, and R5 sends it through `storageNodeOf(n)`, which is typed `C`.
+  - A case that passes `n` whole to a helper typed `C` gets TS2345. Widen that helper's parameter to `C | AssembledAlias<C>`, and its body follows R5 the same way. A helper also called with a plain `C` still accepts it.
+  - Replace a `default:` with the remaining model types written out, then `default: { const unreachable: never = modelType; throw new Error(\`${String(unreachable)}: no case\`); }`.
+
+  This is the only dispatch on an alias in a switch. Identity comes from the alias and shape from its storage, as on master's display node, and the compiler lists every place that has to choose between them.
+- **R2. A comparison `x.modelType === '<m>'` or `!== '<m>'`, where `m` isn't `'alias'`:** it becomes `storageNodeOf(x).modelType === '<m>'`.
+- **R3. A TS2860 on `x instanceof C`** (the class-test guard; the appendix's 438 sites are the cross-check):
+  - **A bare test,** whose narrowed value is not used after it: `x instanceof C` becomes `storageNodeOf(x) instanceof C`.
+  - **A test whose narrowed value is used:** bind `const xStorage = storageNodeOf(x);` just before, named after `x` with the suffix `Storage`, and test `xStorage instanceof C`. Inside the narrowed region, shape reads use `xStorage`, and reads of members § What the alias declares lists stay on `x`.
+  - This holds for every node class. A test of `AssembledSupertypeEnvelope` may instead read `x.modelType === 'supertypeEnvelope'`: an alias is never one.
+  - **A test whose narrowed value is returned or passed whole** (a list of nodes, an argument): when the value must keep the alias's identity, it is the R1 binding, `x as C | AssembledAlias<C>` after `storageNodeOf(x) instanceof C`. The compiler then reports each consumer that reads its shape.
+  - **A left side that may be `undefined`:** `x !== undefined && storageNodeOf(x) instanceof C`.
+  - **An appendix site the compiler doesn't list** has a left side whose type excludes the alias, and stays as it is. When that type is `unknown` or `any`, it's Stop rule 2: the guard can't see it, and it could hold an alias at run time.
+  - **Anything else** is Stop rule 2.
+- **R4. A compile error from adding `AssembledAlias` to the union.**
+  - **`AssembledAlias` is not assignable to `never`** (TS2322, TS2345) at an exhaustive `default`, or a function lacks an ending return (TS2366): that's one of § Decided sites' switches, so apply R1.
+  - **A `TS2305` import of a deleted name** follows its § Dispatch removed row.
+  - **An `AssembledNode` argument meeting a parameter typed only by shape members** (for example `{ readonly slots: …; readonly configSlots?: … }`): pass `storageNodeOf(x)`. On implement's tree these are `factories.ts:1792`, `factory-map.ts:83`, `from.ts:707, 1287`, `overlays/portable/build.ts:327`, `shared.ts:796, 802` and `types.ts:1455, 1468, 1480, 1488, 1541, 1542`.
+  - **A function parameter typed with one node class** (for example `AssembledPattern`) that receives `storageNodeOf(x)` after R3 needs no change.
+  - **Any other** TS2367, TS2322 or TS2345 naming `AssembledAlias`, `AssembledNode` or `'alias'` is Stop rule 1.
+- **R5. A shape read on a node that may be an alias.** TS2339 `Property '<m>' does not exist on type 'AssembledAlias<…>'`, for a member § What the alias declares doesn't list: `x.<m>` becomes `storageNodeOf(x).<m>`. When the same `x` has two or more such reads in one function, bind `const xStorage = storageNodeOf(x);` once and read through it. A write (`x.<m> = …`, or a mutating call on `x.<m>`) is Stop rule 2. A TS2339 for a listed member is Stop rule 8.
+- **R6. A cast to a node class** (`x as AssembledC`), which the compiler can't check. On implement's tree there are 19 outside tests: 9 in `from.ts`, 2 each in `templates.ts` and `shared.ts`, and 1 each in `rule-lookup.ts`, `types.ts`, `factory-map.ts`, `node-projection.ts`, `scc.ts` and `node-map.ts`.
+  - If the cast value is used only for shape, it becomes `storageNodeOf(x) as AssembledC`.
+  - If its identity is used too, it becomes `x as AssembledC | AssembledAlias<AssembledC>`, and R5 follows.
+  - `factory-map.ts:97` is the first kind: an alias over a separated list reads the list's shape from its storage.
+
+## Decided sites
+
+**The 15 switches (R1):**
+- `validate/rule-lookup.ts` `classify`;
+- `emitters/wrap.ts` `dispatchNode`;
+- `emitters/emit.ts` `dispatchNodeMapByTaxonomy`;
+- `emitters/render-module.ts` `renderTypedKindFn`;
+- `emitters/node-model.ts` `serializeNode`;
+- `emitters/templates.ts` `emitOne` and `runTemplateEmitter`;
+- `emitters/factories.ts` `emitFactoryMapConst`, `builtTypeSurfaceOf`, `constructorSurface` and `dispatchNode`;
+- `emitters/types.ts` `collectNodesByCategory`;
+- `emitters/test.ts` `emitTests` and `childBareCallArgs`;
+- `emitters/node-projection.ts` `isConcreteNodeNode`.
+
+Two of them don't re-dispatch:
+- **`serializeNode`:** its `alias` case is `return serializeAlias(n, n.storageNode)`.
+- **`renderTypedKindFn`:** it is called only for layout owners, so its `alias` case is `throw new Error(\`${x.kind}: an alias owns no layout\`)`.
+
+## Dispatch removed (the work list)
+
+Every line on master that branches on whether a node is an alias, or reaches its storage by an alias field or by name (tests excluded):
+
+| site (master line) | today | after |
+|---|---|---|
+| `compiler/alias-envelopes.ts:71, 92, 93` (`linkAliasStorages`) | reads `node.aliasStorage`, stamps `aliasStorageNode` and `aliasDisplays` | deleted with the drift check. Assemble's main loop builds each `AssembledAlias`. |
+| `compiler/model/node-map.ts:1112, 1113, 1155` | `aliasStorageNode`, `aliasDisplays`, the `aliasStorage` getter | deleted, together with `aliasStorageOf` and the metadata key |
+| `compiler/model/node-map.ts:1485` (`readAsItself`) | `display instanceof AssembledAlias \|\| display?.aliasStorageNode !== undefined` | `display?.modelType === 'supertypeEnvelope' \|\| display?.modelType === 'alias'` |
+| `compiler/model/node-map.ts:1729–1734` | `layoutNodeOf`, `layoutDisplaysOf` | deleted |
+| `compiler/model/node-map.ts:2291` (`aliasEnvelopeOf`) | `\|\| aliasStorageOf(...) !== undefined` | that operand is deleted. `isAliasEnvelopeKind` stays: it classifies a rule before nodes exist. |
+| `compiler/model/render-rules.ts:858` | `layoutNodeOf(node) !== node` | `node.modelType === 'alias'`; its class test follows R3 |
+| `compiler/model/render-rules.ts:1130` | `isFixedTextLeaf(node) && node.aliasStorageNode === undefined` | `node.modelType !== 'alias' && isFixedTextLeaf(node)` |
+| `compiler/model/site-preferences.ts:94` | `layoutNodeOf(node) === node` | `node === undefined \|\| node.modelType !== 'alias'` |
+| `emitters/node-projection.ts:174` (`displayClaimedIds`) | branches on `AssembledAlias` and on `aliasStorageNode` | `node.modelType === 'alias' ? (node.kindId === undefined ? [] : [node.kindId]) : node.modelType === 'supertypeEnvelope' ? [node.aliasTypeId] : []` |
+| `emitters/node-projection.ts:321`, `emitters/render-module.ts:3757` | `layoutDisplaysOf(node)` | `(aliasesByStorage(nodeMap).get(node.kindId!) ?? [])`, keeping each one's `kind` as today |
+| `emitters/render-module.ts:615, 1122, 1492` | `layoutNodeOf(node) === node` / `!== node` | `node.modelType !== 'alias'` / `=== 'alias'` |
+| `emitters/render-module.ts:3966` (`collectFixedLiterals`) | a display over a fixed-text leaf had its own literal accepting its own id | the loop skips `node.modelType === 'alias'`, and a storage's `acceptedIds` gain its aliases' ids: `...(aliasesByStorage(nodeMap).get(ownId) ?? []).flatMap((alias) => alias.kindId === undefined ? [] : [alias.kindId])` |
+| `emitters/render-module.ts:4470` (`rustNodeStructName`) | `layoutNodeOf(node)` | `storageNodeOf(node)` |
+| `emitters/shared.ts:686` | `target.aliasStorageNode === undefined ? target.resolvedKindId : undefined` | `node.modelType === 'alias' ? undefined : target.resolvedKindId`, with `node` the value's node and `target = storageTargetOf(storageNodeOf(node), nodeMap)` |
+| `emitters/node-model.ts:264` | writes `aliasStorage` per node | deleted; `serializeNode`'s `alias` case writes the alias entry (Task 4) |
+| `bindings/derive.ts:287` (`resolveKind`) | re-routes an alias through `aliasStorage` by name | deleted |
+| `bindings/routes.ts:908` | `claims = envelope?.storage.kind ?? node.aliasStorage ?? kind` | `claims = envelope?.storage.kind ?? kind` |
+| `bindings/facts.ts:207`, `bindings/input.ts:61, 177` | `aliasStorage` on the resolved model node | deleted |
+| `compiler/model/reserved-wordsets.ts` `wordLeafKinds` (source patch) | `word.aliasDisplays` | `[word.kind, ...(aliasesByStorage(nodeMap).get(word.kindId!) ?? []).map((alias) => alias.kind)]` |
+
+- **The two bindings rows** can change what the bindings derive. Task 4 Step 5 checks that they don't. Any difference goes to brainstorm as an exception for the user (Stop rule 4).
+- **The node-keyed maps and sets** key by node object: `render-module.ts` ~3617 and ~3670, `factories.ts` ~2127, `sub-factories.ts` ~238, `ir-surface.ts` ~575 (with `host !== node` at ~327), and `is.ts` ~108. An alias is its own object, so they keep it apart from its storage, as today's display node was kept. They don't change.
+
+## Expected generated diff
+
+- **Ids are compared by name.** Task 3c renumbers five rust and typescript alias ids (its table). Every comparison in this section first maps the base's ids through that table.
+- **The 8 word displays are gone (Task 3c):** rust `type_identifier`, `field_identifier`, `shorthand_field_identifier`; typescript `type_identifier`, `property_identifier`, `statement_identifier`, `shorthand_property_identifier`, `shorthand_property_identifier_pattern`.
+  - **Parser files (rust and typescript):** `.sittir/src/grammar.json` holds `$.identifier` and `alias('<keyword>', $.identifier)` at their sites; `parser.c` loses their alias symbols and renumbers the later aliases; `node-types.json` loses their types and lists `identifier` in their fields.
+  - **Removed:** their types, guards, builders (raw, objects, records, `build-table.ts`), `TSKindId` members, native `AnyNode` variants and structs, `render_*` functions, `kind_name_from_id` arms and node-model entries.
+  - **Changed:** slot types and value sets that named them name `Identifier`; `options.rs` rows that named #483 or #510 name `identifier`; `test-fixtures.json` and `render-bodies.json` for these sites.
+  - **Relaxation (rust, typescript, python):** node-model's `relaxes` table becomes the word slots' `relaxedKeywords` and `reservedWordsets`; `kind_ids.rs`'s `decided_kind` keeps one relaxation arm, the word's. Python's `decided_kind` is byte-identical.
+  - The parser files of python, regex and scm are byte-identical.
+- **The 3 aliases over a fixed-text leaf move in native:** rust `self_module` over `self` and `crate_visibility_modifier` over `crate`, typescript `this_type` over `this`. In `rust/crates/sittir-{rust,typescript}/src/render/*.rs`:
+  - their own fixed-literal leaf is gone: its `AnyNode` variant, its `render_*` function, and its row in the fixed-literal table;
+  - their kind ids join their storage token's accepted ids.
+
+  Anything else these three move in native is listed in the PR body, and a hunk naming another kind is Stop rule 4. Their TypeScript surface (types, factories, `is`) stays byte-identical.
+- **The other 7 flat displays are byte-identical** to `0e0f42e97`, ids mapped, in every generated file except the two node-model files: rust `method_declaration`, `signature_method_declaration`; typescript `interface_body`; python `format_expression`, `method_declaration`, `names`; regex `unicode_property_name`.
+- **The 2 supertype envelopes** keep their native `content =` route; only `wraps_hidden` leaves their attribute lines (python `as_pattern_target`, rust `closure_parameter`). Their node-model `modelType` becomes `'supertypeEnvelope'`.
+- **In the two node-model files, each of the 10 aliases becomes** `{ kind, modelType: 'alias', aliasStorage, typeName, irKey, … }`, with only identity fields.
+- **No `ir` key appears or goes for any of the 10.**
+  - Check with python: for each grammar, the set of keys in `packages/<lang>/src/factories/build-table.ts` that name one of the 10 (camelCase) is the same at `0e0f42e97` and after.
+  - Today typescript has `interfaceBody` and `thisType`.
+  - A gained key is an API change for the user: Stop rule 4.
+- **`shownAs` is byte-identical.**
+- **Task 3b, in all five native crates:** `render/kind_ids.rs` gains `decided_kind` and loses `RELAXED_KEYWORDS`, `RELAXED_DISPLAYS` and `relaxes`; `render/node.rs`'s `stamp` becomes `kind::decided_kind`; and `lib.rs`'s `EngineGrammar` impl gives `decided_kind` in place of `shows` and `relaxes`.
+- **Every other kind is byte-identical** in every grammar, scm included.
+- **`grammar-diagnostics.json`:** the typescript `identifier.label` unfit row keeps its count, with a new cause: the vocabulary's `SubKindOf<V.Identifier,'$value'>`.
+
+```bash
+git diff --stat 0e0f42e97 -- packages/{rust,typescript,python,regex,scm}/src rust/crates packages/*/.sittir
+```
+
+## Expected validation rows
+
+Run `pnpm exec tsx packages/cli/src/cli.ts validate counts --node-storage object`, then the same with `--node-storage arena`, then `pnpm run validate:history`. The base is the latest recorded master run for each storage; name it in the PR body.
+- No pass count falls.
+- A row keyed by one of the 8 word displays moves to `identifier`, with the cause "the word display is dropped (Task 3c)". The pass counts it moves are compared, not only listed.
+- A row that moves for one of the 3 fixed-text aliases is listed with its cause.
+- Anything else is Stop rule 5.
+
+---
+
+### Task 0: Take the branch and apply the WIP (done)
+
+- [x] `wt-implement` is on `fix/alias-identity` at `0e0f42e97`, with the source patch applied; `git write-tree` = `476532d608fbdcbe43100322cd0b7f26ad4b7929`.
+
+### Task 1: The supertype envelope rename reaches every reader (done)
+
+- [x] The `'alias'` model-type cases became `'supertypeEnvelope'`, plus the node-model union, the `bindings/routes.ts` sites, the two tools readers and the fixtures.
+  - The `../typescript/src/portable/table.ts` `"placed"` error is stale generated output, which Task 5's regen removes.
+  - Task 2 adds `'alias'` back to `ModelType` with its new meaning: an alias over a visible kind.
+
+### Task 2: The types, the alias, assemble
+
+**Files:** `compiler/model/node-map.ts`, `compiler/alias-envelopes.ts`, `compiler/assemble.ts`, `dsl/rule-metadata.ts`, `compiler/__tests__/alias-storages.test.ts`, `compiler/model/__tests__/alias-node.test-d.ts`.
+
+- [ ] **Step 1: What stays from earlier versions.**
+  - **Keep:**
+    - `'alias'` in `ModelType`;
+    - `StorageNode` (the 11 classes);
+    - `storageNodeOf`;
+    - `annotations` on `KindIdentity`;
+    - the deletions of `layoutNodeOf`, `layoutDisplaysOf`, `aliasStorageNode`, `aliasDisplays`, the `aliasStorage` getter and `aliasStorageOf`;
+    - the deletions in `alias-envelopes.ts` (`copyAliasEnvelopeBodies`, `literalBody`, `linkAliasStorages`, `formsShape`, `slotsShape`);
+    - the normalize change and `SimplifiedGrammar.aliasStorages`, with its fixture.
+  - **Delete:**
+    - `AliasNodeShapeKey`, `AliasNodeDerivedKey`, `AliasNodePerKindKey`, `NodeMemberKey`, `AliasNodeOwn` and `aliasNodeKeysExist`;
+    - `aliasNodeOf` (and any `aliasViewOf`), `linkAliases`, and the `aliasSites` array with the rule-order rebuild of `nodes` in `assemble.ts`;
+    - the type alias `AssembledAlias<T> = Omit<T,'modelType'> & …` and the source patch's class form;
+    - `alias-entry.test-d.ts`, if present.
+  - **Replace** `alias-storages.test.ts` and `alias-node.test-d.ts` with Step 2's.
+
+- [ ] **Step 2: Write the failing tests.** Write `alias-storages.test.ts`:
+
+```ts
+import { describe, expect, it } from 'vitest';
+import { grammarPackage } from '../../grammars.ts';
+import { compileGrammar } from '../compile.ts';
+import { AssembledAlias, aliasesByStorage, storageNodeOf } from '../model/node-map.ts';
+
+const { nodeMap } = await compileGrammar({ package: grammarPackage('typescript') });
+
+describe('an alias over a visible kind is an AssembledAlias', () => {
+	const alias = nodeMap.nodes.get('interface_body')!;
+	const storage = nodeMap.nodes.get('object_type')!;
+
+	it('has model type alias and finds its storage node by type id', () => {
+		expect(alias).toBeInstanceOf(AssembledAlias);
+		expect(alias.modelType).toBe('alias');
+		if (alias.modelType !== 'alias') return;
+		expect(alias.storageNode).toBe(storage);
+		expect(alias.storageTypeId).toBe(storage.kindId);
+		expect(storageNodeOf(alias)).toBe(storage);
+		expect(aliasesByStorage(nodeMap).get(storage.kindId!)).toContain(alias);
+	});
+
+	it('keeps its own kind, kind id, names and rule annotations, and no shape', () => {
+		expect(alias.kind).toBe('interface_body');
+		expect(alias.kindId).not.toBe(storage.kindId);
+		expect(alias.typeName).not.toBe(storage.typeName);
+		expect(alias.ruleMetadata).toBeUndefined();
+		expect(alias.annotations).toBe(nodeMap.normalizedRules!['interface_body']!.annotations);
+		expect('slots' in alias).toBe(false);
+		expect(Object.getPrototypeOf(alias)).toBe(AssembledAlias.prototype);
+	});
+
+	it('makes the identifier aliases aliases of identifier, and this_type an alias of this', () => {
+		const identifier = nodeMap.nodes.get('identifier')!;
+		for (const kind of ['type_identifier', 'property_identifier', 'statement_identifier', 'shorthand_property_identifier', 'shorthand_property_identifier_pattern'])
+			expect(storageNodeOf(nodeMap.nodes.get(kind)!)).toBe(identifier);
+		expect(storageNodeOf(nodeMap.nodes.get('this_type')!)).toBe(nodeMap.nodes.get('this'));
+	});
+});
+
+describe('the lazy storage node', () => {
+	const identity = nodeMap.nodes.get('interface_body')!;
+
+	it('looks its storage up on first read and keeps it', () => {
+		const table = new Map(nodeMap.nodeByKindId);
+		const alias = new AssembledAlias(identity as never, nodeMap.nodes.get('object_type')!.kindId!, table);
+		const first = alias.storageNode;
+		table.clear();
+		expect(alias.storageNode).toBe(first);
+	});
+
+	it('throws alias-storage-missing when no node has its storage kind id', () => {
+		const alias = new AssembledAlias(identity as never, -1, new Map());
+		expect(() => alias.storageNode).toThrow(/alias-storage-missing|no node has its storage kind id -1/);
+	});
+});
+```
+
+  (`identity as never` passes an assembled node where a `KindIdentity` is expected: it carries every identity field.)
+
+  Write `alias-node.test-d.ts`:
+
+```ts
+import { AssembledBranch } from '../node-map.ts';
+import type { AssembledAlias, AssembledNode, StorageNode } from '../node-map.ts';
+
+declare const node: AssembledNode;
+declare const alias: AssembledAlias<AssembledBranch>;
+declare function takesStorage(node: StorageNode): void;
+
+// @ts-expect-error an alias is not a storage node
+takesStorage(alias);
+// @ts-expect-error an alias holds no shape
+void alias.slots;
+// @ts-expect-error a class test on a node that may be an alias must ask its storage node
+void (node instanceof AssembledBranch);
+declare const storage: StorageNode;
+declare const value: unknown;
+if (storage instanceof AssembledBranch) void storage.slots;
+if (value instanceof AssembledBranch) void value.slots;
+if (node.modelType === 'alias') {
+	const storage: StorageNode = node.storageNode;
+	void storage;
+}
+const branchStorage: AssembledBranch = alias.storageNode;
+void branchStorage;
+```
+
+  Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/alias-storages.test.ts`. Expected: the file fails.
+
+- [ ] **Step 3: Write § The decided shapes** in `node-map.ts`.
+  - Rename today's `AssembledNode` union (its 11 classes) to `StorageNode` if Step 1 didn't keep it, and add the `AssembledAlias` class and the new `AssembledNode`.
+  - Move the six derived getter bodies out of `AssembledNodeBase` into functions over `KindIdentity`, and make both classes call them.
+  - Add the static `[Symbol.hasInstance]` to `AssembledNodeBase`, change `fixedTextOfKind` and `SeparatorTextCtx`, and make the passes' members writable on the alias, all as § The decided shapes and § What the alias declares give them.
+  - Add `aliasesByStorage`.
+  - Delete `aliasStorage` from `dsl/rule-metadata.ts`'s `RuleMetadataShape`, if Step 1 didn't.
+  - Run `cd …/packages/codegen && npx tsrs --noEmit -p tsconfig.json 2>&1 | python3 -c "import sys;[print(l,end='') for l in sys.stdin if 'alias-node.test-d' in l]"`. Expected: no output.
+
+- [ ] **Step 4: Assemble.** In `assemble.ts`:
+  - Move `const nodeByKindId = new Map<number, AssembledNode>();` to before the main loop.
+  - Make this the first statement in the main loop:
+
+```ts
+		const aliasStorage = normalized.aliasStorages.get(kind);
+		if (aliasStorage !== undefined) {
+			if (aliasStorage.kindId === undefined)
+				throw emitShapeFailure({ code: 'alias-storage-missing', ownerKind: kind, message: `alias '${kind}': its storage '${aliasStorage.name}' has no kind id`, details: { alias: kind, storage: aliasStorage.name } });
+			if (variantChildrenByParent.has(kind))
+				throw emitShapeFailure({ code: 'alias-variant-parent', ownerKind: kind, message: `alias '${kind}': an alias has no rule of its own, so it has no variant arms, but '${kind}' has variant children`, details: { alias: kind } });
+			nodes.set(kind, new AssembledAlias(kindIdentityOf(kind, { ...facts, annotations: renderRule.annotations }), aliasStorage.kindId, nodeByKindId));
+			continue;
+		}
+```
+
+    The storage kind id has one source. Link's `stampSymbolRefKindIds` stamps `kindId` on every `SYMBOL` with a kind entry. A probe of master's linked rules (`039d07599`) found it on all 18 aliases' storage refs (rust `type_identifier` → `identifier` 1, typescript `interface_body` → `object_type` 369, regex `unicode_property_name` → `unicode_property_value` 35, …). Nothing resolves it by name.
+  - Move the loop that fills `nodeByKindId` to right after `collectAnonymousNodes(...)`, and follow it with:
+
+```ts
+	for (const node of nodes.values()) if (node.modelType === 'alias') void node.storageNode;
+```
+
+  - Delete the `linkAliasStorages` call.
+
+- [ ] **Step 5: Check that nothing reads a node before the table is filled.** Python over `assemble.ts`:
+  - lists every statement in the main loop that names `nodes` other than `nodes.set`. Expected: none.
+  - lists every `nodes.` use in `collectAnonymousNodes`. Expected: only `nodes.has` and `nodes.set`.
+  - lists every `nodes.set`/`nodes.delete` after the fill loop, and every `nodeByKindId.set` outside it. Expected: none.
+
+  Any other line is Stop rule 6. Then run `alias-storages.test.ts` once Task 3 has made the package compile (Task 3 Step 2).
+
+### Task 3: The sweep
+
+- [ ] **Step 1: Split the work.**
+  - **R1:** § Decided sites' 15 switches.
+  - **R3:** the TS2860 lines the compiler prints. Cross-check them against the appendix's list, re-listed from the live tree with its python since line numbers moved: a TS2860 site missing from the appendix is Stop rule 2, and so is an appendix site that isn't converted and whose left side is typed `unknown` or `any`.
+  - **R2:** python lists every `.modelType ===`/`!==` in `packages/codegen/src` and `packages/tools/src` (tests excluded).
+  - **R5:** the TS2339 lines `npx tsrs --noEmit -p tsconfig.json` prints for `AssembledAlias`, in `packages/codegen` and `packages/tools`.
+  - **§ Dispatch removed** rows: the first batch, which implement does itself.
+  - **The rest:** group by file. Give each Haiku agent disjoint files, with § Recipes, § What the alias declares, § Decided sites and § Dispatch removed verbatim, and the rule "edit only your files".
+- [ ] **Step 2: Run batches until clean.**
+  - After each batch, implement reviews its diff against the recipes, then runs `npx tsrs --noEmit -p tsconfig.json` in `packages/codegen` and `packages/tools`. Fixing one error can surface the next, so R5 runs until the compiler is clean.
+  - Batches end when both report nothing but the `table.ts` `"placed"` line, and `pnpm run type-check:tests` is clean except for it.
+  - Then run `alias-storages.test.ts`. Expected: it passes.
+- [ ] **Step 3: Check the sweep.** Python over the tree (tests excluded) finds no:
+  - TS2860 in either package (the compiler is the check for class tests);
+  - `as AssembledC` or `as AbstractAssembledC` cast whose operand isn't `storageNodeOf(…)` or an `…Storage` binding, or whose target type doesn't include `AssembledAlias<…>` (R6);
+  - `.modelType ===`/`!==` against a literal other than `'alias'` or `'supertypeEnvelope'` whose left side isn't `storageNodeOf(…)`, an `…Storage` binding, or `node.storageNode`;
+  - hit for `aliasStorageNode`, `aliasDisplays`, `layoutNodeOf` or `aliasNodeOf`;
+  - hit for `aliasStorage\b`, outside node-model's `SerializedAlias`, `NodeModelAlias` inside `resolvedModelNodes`, normalize's `aliasStorages`/`AliasStorage`, and `dsl/symbol-table.ts`'s local map.
+
+  Each exception is Stop rule 2.
+
+### Task 3b: A parsed row holds its node's decided kind
+
+The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-identity amendment's bullet "A leaf's stored kind is one of its row's two ids", A.6's corrected line, and the read spec's § The one-word parsed cell).
+- **Today.** A parsed row (`NodeFacts`, `arena/side.rs`) holds the grammar id (`kind`) and, when tree-sitter shows the node by another id, that id as an extra word (`alias`, flag `ALIASED`; `display()` reads it).
+- **The census.** The kind the read stores is `read::stamp(grammar, display, shows, relaxes)`. That is the shown id for an alias or a relaxed keyword, and the grammar id for a member of a display union over terminal storages: typescript `string_fragment` #99/#100 shown as #176, scm `identifier` #6 shown as #5, rust `string_content` #160 shown as #157, rust `_block_comment_content` #165 shown as `doc_comment` #166. The census over nine corpora found 35 (grammar, shown) pairs, each storing one kind in every slot.
+- **After this task,** the row's second id is that kind. `alias` is written only when the stamped kind differs from the grammar id. A union member then writes no second word, and every reader gets the kind from the row with no check. No generated file changes.
+
+**The decided kind is generated code, not a table** (the user: "We don't need a runtime table it can be in the generated code explicitly right?"; spec master `a84505101`). Today the read decides it with `read::stamp(grammar, display, shows, relaxes)`, where `shows` and `relaxes` are function pointers. The generated `relaxes` scans `RELAXED_KEYWORDS` and `RELAXED_DISPLAYS` at run time. After this task, each grammar's `kind_ids.rs` holds one explicit `match`, and the core calls it once per node, at read.
+
+**Files:**
+- `rust/crates/sittir-core/src/arena/side.rs` (`NodeFacts`);
+- `arena/hydrate.rs` (`facts_of`, `meet`, `placed`, the `Stamp` type);
+- `arena/run_nodes.rs`;
+- `read.rs` (`stamp`, `relaxes_nothing`, `ReadCtx`'s `shows` and `relaxes`);
+- `engine.rs` (`EngineGrammar::shows` and `relaxes`, and the two `ReadCtx::new(…).with_relaxes(…)` sites);
+- `rust/crates/sittir-node-macros/src/expand.rs` (the default `__stamp`);
+- `packages/codegen/src/emitters/kind-id-rust.ts` (`emitKindIdRust`, `relaxationTable`'s use), `render-module.ts` (the `stamp` it writes into `render/node.rs`), `native-crate.ts` (`lib.rs`'s `EngineGrammar` impl);
+- every reader the audit names in `packages/common/src`;
+- a test in `rust/crates/sittir-parity-tests/tests/`.
+
+- [ ] **Step 1: The reader audit.** Before any edit, list every reader of the row's second id, with what it does with it, and check each against the new value. On master these are:
+  - `sittir-core`:
+    - `arena/hydrate.rs:599, 606`: `SurfaceKinds::holds_inner` / `places_inner(kind, facts.kind, facts.display())`;
+    - `hydrate.rs:907, 919`: `read::stamp(facts.kind, facts.display(), …)`;
+    - `arena/run_nodes.rs:536`: the `Kid` the typed reader dispatches on, through `admits`, `takes_tagged`, `scalar` and `router`, all taking `(grammar, display)`;
+    - `run_nodes.rs:683`: a row built with `alias` directly;
+    - `run_nodes.rs:956, 966`: `shown_as_error(facts.display())`.
+  - The JavaScript row decoders in `packages/common/src`: every reader of `ALIASED` or of the word after a row's facts word, found with Infigraph `search`.
+  - The parity tests, `read_census.rs` among them.
+
+  For each, record one of:
+  - **same answer:** the value differs only for a union member, and the reader gives that member the same answer either way;
+  - **was re-deciding the kind:** it now reads it (the two `hydrate.rs` stamps);
+  - **needs tree-sitter's shown id itself:** Stop rule 6, sent to sittir-design with the reader and the case.
+
+  For the generated `(grammar, display)` functions (`admits`, `takes_tagged`, `scalar`, `router`, `shows`, `relaxes`, `holds_inner`, `places_inner`), list per grammar the display ids each one tests. The answer for a union member can change only if one of #176 (typescript), #5 (scm), #157 or #166 (rust) is tested beside another member of its union, and any such case is Stop rule 6.
+
+  The audit also confirms that no row id is reachable through `createEngine`: no API rows. The audit table goes in the PR body.
+- [ ] **Step 2: Write the failing test.** `rust/crates/sittir-parity-tests/tests/row_kind.rs` reads the paired corpora of all five grammars in arena storage. For every parsed leaf and every `MISSING` unit, the kind its cell holds equals the row's second id. It fails today on the union members (for example typescript `string_double`'s fragments: cell #99, row #176).
+- [ ] **Step 3a: Generate the decided kind as code.**
+  - `kind-id-rust.ts` emits, in each grammar's `kind_ids.rs`:
+
+    ```rust
+    #[must_use]
+    pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
+        match (grammar.0, display.0) {
+            (_, 457 | 458 | …) => display,
+            (7 | 32 | …, 1) => display,
+            (27 | 56 | …, 505) => display,
+            _ => grammar,
+        }
+    }
+    ```
+
+  - **The arms come from codegen's one fact for each case,** never a second derivation:
+    - The first arm lists the display ids the grammar's nodes are claimed by: the set the render module marks `display` today, which `ReadNode::shows` is derived from. Find the predicate `render-module.ts` uses for that attribute and call it.
+    - Then one arm per relaxed display, from `relaxationTable`: the word rule's tokens with the word's id, and each word display's tokens with its id. Task 3c then drops the word-display arms and moves the word arm's source to the word references' `relaxedKeywords`.
+    - A grammar with no such pairs emits `pub fn decided_kind(grammar: KindId, _display: KindId) -> KindId { grammar }`.
+  - **Delete:**
+    - `RELAXED_KEYWORDS`, `RELAXED_DISPLAYS`, the generated `relaxes`;
+    - `read::stamp`'s function-pointer form and `read::relaxes_nothing`;
+    - `EngineGrammar::shows` and `EngineGrammar::relaxes`.
+
+    On master no other run-time reader of the two tables exists in the five crates: Infigraph finds them only in `kind_ids.rs` itself. If the audit finds one, give it generated explicit code too, or stop and say why it can't (Stop rule 6). The TypeScript validators' `relaxesOf` over the node model is tooling and stays.
+  - **Add** `EngineGrammar::decided_kind(self) -> fn(KindId, KindId) -> KindId`, which `lib.rs` (`native-crate.ts`) implements as `render::kind_ids::decided_kind`. `ReadCtx` holds that one function in place of `shows` and `relaxes`. `ReadCtx::stamped_kind` calls it, and so does each of its callers' grammar (engine.rs, hydrate.rs, built.rs).
+  - **`render/node.rs`'s `stamp`** (written by `render-module.ts`) becomes `kind::decided_kind`, and `AnyNode`'s `#[node(choice, stamp = …)]` names it.
+  - **The macro's default `__stamp`** for a choice without `stamp =` becomes an explicit match over its own `#displayed`: `match display { #(KindId(#displayed))|* if display != grammar => display, _ => grammar }`, with no function pointer and no `relaxes_nothing`.
+  - **What it saves:** per stamped node, one call to a generated `match` in place of two calls through function pointers, a slice scan and a scan of a slice of slices. `sittir-core` is grammar-agnostic, so the read still reaches the grammar's `decided_kind` through one function pointer, at read only. After Step 3 every later reader takes the kind from the row with no call at all.
+- [ ] **Step 3: The read writes the stamped kind.**
+  - In `hydrate.rs::facts_of`, set the row's `alias` to the grammar's `decided_kind(kid.grammar, kid.display)` when that differs from `kid.grammar`, else `None`.
+  - Rename `NodeFacts::display` to `NodeFacts::stamped_kind`, the name `ReadCtx::stamped_kind` already gives this value. Rename `alias` with it if the audit shows no reader needs the old meaning.
+  - Replace the two `read::stamp(facts.kind, facts.display(), …)` calls in `hydrate.rs` with `facts.stamped_kind()`, since the row now holds the decided kind.
+  - Change each reader as Step 1 recorded.
+  - Do the same in the JavaScript decoders. Their word layout is unchanged; only the value is.
+- [ ] **Step 4: Verify.**
+  - `row_kind.rs` passes.
+  - `cargo test --workspace` and the `sittir-core` arena tests pass.
+  - `pnpm exec vitest run packages/common` passes.
+  - The generated diff from this task is exactly `rust/crates/sittir-{rust,typescript,python,regex,scm}/src/render/kind_ids.rs` (`decided_kind` in, the tables and `relaxes` out), `render/node.rs`'s `stamp` line, and `lib.rs`'s `EngineGrammar` impl, in all five crates. Any other generated hunk from this task is Stop rule 4. Add these three to § Expected generated diff's check.
+  - The PR body names two savings: no slice scan and only one indirect call per stamped node, at read only; and each union member's row writing no second word (about 148K words on matter.js; the census gives the number per corpus).
+  - Ask sittir-prototype to run `read_census.rs` (its kind column, at `5e74e95a6` or later) on this branch's head over all nine corpora. Expected: the kind column is 0 everywhere, and the read's `stamp` equals the row's kind for every leaf. Put the census numbers in the PR body, the read words that fall (the union members' second words) among them.
+  - Any other change is Stop rule 6.
+
+### Task 3c: The word displays dissolve in enrich
+
+The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The word displays are dropped"). The user's words: "It's different by slot, so you would want to add that to the slot itself and throw away the id in fact"; "decide based on the approach we took for the portable api? Which was dropping the kind"; "Attach the word list to the symbol ref".
+- **The 8 word displays:** rust `field_identifier` #477, `shorthand_field_identifier` #481, `type_identifier` #483; typescript `property_identifier` #505, `shorthand_property_identifier` #506, `shorthand_property_identifier_pattern` #507, `statement_identifier` #508, `type_identifier` #510. They are recognized by `dsl/rule-transforms.ts::wordDisplaysOf` (the relaxed-keywords spec's Recognition), never by a name list.
+- **After this task** they are not kinds anywhere. The parser issues `identifier` at their sites, so tree-sitter and sittir agree, and nothing needs their ids. A site's relaxed keywords and reserved wordsets are facts of its word reference, stamped once at link.
+
+**The design.**
+- **Enrich (both runtimes).** A new transform `unaliasWordDisplays(rules, { word })` in `dsl/rule-transforms.ts`, called by `enrich` right after the `distributeInlineAliasChoices` loop, so it meets each keyword arm as its own `alias('<keyword>', $.<display>)` after `liftAliasedHiddenRuleBodies` and the distribution.
+  - It asks `wordDisplaysOf(rules, { word })` for the displays.
+  - `alias($.<word>, $.<display>)` becomes `$.<word>`.
+  - `alias('<keyword>', $.<display>)` becomes `alias('<keyword>', $.<word>)`, the relaxation form python already uses.
+  - Only `ALIAS` nodes change, so a `reserved(...)` wrapper around the site stays where it is.
+  - A rewritten arm equal to an earlier arm of its choice is dropped, so the parser's choice holds one word arm.
+  - `rule-transforms.ts` is imported by the grammar file tree-sitter's CLI runs, so the transform uses erasable syntax only.
+  - On enrich's own output `wordDisplaysOf` finds no display, so the transform changes nothing: enrich stays its own fixpoint.
+- **The grammar layers.** A layer must be enrich's fixpoint (`layer.ts::enrichFixpoint`, diagnostic `layer-not-enrich-fixpoint`), and a reauthored rule's `original` is the enriched rule. So the typescript layer is written in the enriched form:
+  - `decorator_member_expression` (`packages/typescript/grammar.sittir.ts:846`) authors `field('property', $.identifier)`, and `ambient_declaration_module` (`:896`) authors `field('name', $.identifier)`.
+  - The `member_expression` transform at `:817–828` no longer finds `rule.value === 'property_identifier'` in `original`. It widens the word reference inside the `property` field instead:
+
+    ```ts
+    ($, original) => {
+    	const keywordProperties = [/* unchanged */];
+    	const widenWord = (rule: any): any => {
+    		if (rule.type === 'SYMBOL' && rule.name === 'identifier') return choice(rule, ...keywordProperties.map((value) => alias(value, $.identifier)));
+    		if (Array.isArray(rule.members)) return { ...rule, members: rule.members.map(widenWord) };
+    		if (rule.content !== undefined) return { ...rule, content: widenWord(rule.content) };
+    		return rule;
+    	};
+    	const widen = (rule: any): any => {
+    		if (rule.type === 'FIELD' && rule.name === 'property') return { ...rule, content: widenWord(rule.content) };
+    		if (Array.isArray(rule.members)) return { ...rule, members: rule.members.map(widen) };
+    		if (rule.content !== undefined) return { ...rule, content: widen(rule.content) };
+    		return rule;
+    	};
+    	return widen(original);
+    }
+    ```
+
+    Its witness row (`a?.for;` → `member_expression`) is the check.
+- **Link (sittir only).** `stampParserVisibility` no longer meets a display.
+  - `relaxedWord` and `dedupeWordArms` collapse the word arms of one choice (`$.<word>` and each `alias('<keyword>', $.<word>)`) into one word `SYMBOL` reference. `dedupeWordArms`' `alias:<display>` key goes, and so does link's `wordDisplaysOf` call.
+  - The reference carries two fields beside `kindId` and `inline`, stamped once here:
+    - `relaxedKeywords`: the keyword texts its collapsed arms relaxed;
+    - `reservedWordsets`: the wordset names of the `RESERVED` wrapper enclosing the site, else the grammar's default set.
+  - `stampParserVisibility` stops returning `relaxedLiterals` and `relaxedDisplayLiterals`.
+- **The readers read the reference.** Each reads the two lists from the word reference its slot holds:
+  - `compiler/model/reserved-wordsets.ts::stampReservedWordsets` becomes a read. A slot's `effectiveWordsets` is its word reference's `reservedWordsets`, and `checksReserved` and `wordLeafReserved` read them. Its `placedUnder` pass and its `AssembledAlias` branch go: they existed because a display was a node with slots of its own.
+  - `factories.ts` (~183, ~335, ~448 `rejectKeywordText`) and `render-module.ts::foldsWithRelaxed` read the slot's lists.
+  - `kind-id-rust.ts`: `decided_kind`'s relaxation arm is `(<keyword ids>, <word id>) => display`, where the keyword ids are the union over the word references' `relaxedKeywords`, sorted. There are no word-display arms and no `wordDisplayIds`. `relaxationTable`, `relaxedKeywordIds` and `relaxedDisplayIds` go.
+  - `node-model.ts`: the grammar-level `relaxes` table goes. A slot whose value is the word gains its reference's `relaxedKeywords` and `reservedWordsets`. `tools/src/validate/common.ts::relaxesOf` reads those.
+  - `bindings/grammar-bindings.ts`: `relaxedTexts` and `relaxedFamilyOf` stop re-deriving relaxation from the rules (and `deriveGrammarBindings` stops calling `wordDisplaysOf`); they read the node model's slot lists.
+  - `NodeMap.relaxedLiterals` and `relaxedDisplayLiterals` go, with every phase that carries them.
+- **What stays.** `wordDisplaysOf` has two callers, both in enrich: `literalAliasStoragePlan` and `unaliasWordDisplays`. `AssembledAlias` covers the 10 flat displays only; the 8 never reach `aliasEnvelopeStorages`. The sweep's work stands.
+
+**Parser ids.** Tree-sitter numbers alias symbols last, in name order, so dropping the 8 renumbers only the aliases after them. Every other id is unchanged.
+
+| grammar | gone | renumbered |
+|---|---|---|
+| rust (`ALIAS_COUNT` 9 → 6) | #477, #481, #483 | `let_chain` 478 → 477, `method_declaration` 479 → 478, `self_module` 480 → 479, `signature_method_declaration` 482 → 480 |
+| typescript (`ALIAS_COUNT` 8 → 3) | #505–#508, #510 | `this_type` 509 → 505 |
+
+**API rows** (sent to the user by brainstorm with the PR):
+
+| grammar | removed builders (raw and `ir`) | removed guards | removed types and `TSKindId` members | `$type` at their sites |
+|---|---|---|---|---|
+| rust | `fieldIdentifier`, `shorthandFieldIdentifier`, `typeIdentifier` | the three `is.*` | `FieldIdentifier`, `ShorthandFieldIdentifier`, `TypeIdentifier` | `Identifier` (#1) |
+| typescript | `propertyIdentifier`, `shorthandPropertyIdentifier`, `shorthandPropertyIdentifierPattern`, `statementIdentifier`, `typeIdentifier` | the five `is.*` | `PropertyIdentifier`, `ShorthandPropertyIdentifier`, `ShorthandPropertyIdentifierPattern`, `StatementIdentifier`, `TypeIdentifier` | `Identifier` (#1) |
+
+- Slot types that named a word display name `Identifier`: typescript `member_expression.property` becomes `Identifier | PrivatePropertyIdentifier`, rust `field_expression.field` becomes `Identifier | IntegerLiteral`.
+- A relaxed keyword built at a slot is `identifier('type')`, accepted where that slot's word reference relaxes `type`.
+- The ids of `this_type`, `self_module`, `let_chain`, `method_declaration` and `signature_method_declaration` change (table above). Kind ids are public through `TSKindId`, so this is a row.
+- The portable surface is unchanged: the vocabulary already maps every word display to `identifier`. A diff under `packages/*/src/portable/` is Stop rule 4.
+- node-model.json5: the 8 entries and the `relaxes` table go; a word slot gains the two lists.
+
+**Example table** (builder slot names are master's; the exact call follows the regenerated surface):
+
+| source | read today | read after | build after |
+|---|---|---|---|
+| ts `a.type` | `member_expression { object: identifier "a", property: property_identifier "type" }` (keyword token, shown #505) | `property: identifier "type"` (keyword token, shown #1) | `f.memberExpression({ object: 'a', property: 'type' })`: the `property` slot's word reference relaxes `type` |
+| ts `let x: T` | `type_annotation { type: type_identifier "T" }` | `type: identifier "T"` | `f.typeAnnotation('T')` |
+| ts `label: for(;;){}` | `labeled_statement { label: statement_identifier "label", body: for_statement }` | `label: identifier "label"` | `f.labeledStatement({ label: 'label', body: … })`; `bindings.scm` captures `@identifier.label` by position |
+| rust `s.field` | `field_expression { value: identifier "s", field: field_identifier "field" }` | `field: identifier "field"` | `f.fieldExpression({ value: 's', field: 'field' })` |
+| rust `S { field }` | `struct_expression { name: type_identifier "S", body: field_initializer_list { shorthand_field_initializer: shorthand_field_identifier "field" } }` | `name: identifier "S"`; the shorthand's content `identifier "field"` | `f.structExpression({ name: 'S', body: f.fieldInitializerList(f.shorthandFieldInitializer('field')) })` |
+
+**Consumers that name the kinds (hand-written):**
+
+| file | after |
+|---|---|
+| `packages/typescript/grammar.sittir.ts:817–828, 846, 896` | the enriched form above |
+| `packages/typescript/bindings.scm:50, 505–514` | the four `@identifier` lines go, since `(identifier) @identifier` covers them. The label capture becomes positional: `(labeled_statement label: (identifier) @identifier.label)`, and the same for `break_statement` and `continue_statement`. Line 50's `name: (property_identifier)` becomes `name: (identifier)`. |
+| `packages/rust/bindings.scm:508–510` | the three lines go |
+| `packages/codegen/src/bindings/pinned-vocabulary.ts:181, 193, 219, 315` | `K.Identifier`, told apart by the slot it sits in |
+| `packages/codegen/src/emitters/envelope-claims.ts:20` | the `MemberExpressionPropertyNodeSlot.PropertyIdentifier` claim is deleted |
+| `rust/crates/sittir-core/src/query.rs:433, 514, 582–587`, `sittir-node-macros/src/codec.rs:1164` (tests and fixtures) | re-expressed over `identifier` at its slot; the fixture variant renamed |
+| `packages/tools/baselines/native.json` | rows keyed by the 8 move to `identifier`; refreshed from the row diff |
+| `compiler/__tests__/alias-storages.test.ts` (Task 2) | the identifier-alias case asserts the 8 have no node; its `this_type` line stays |
+| tests naming the kinds: `packages/{rust,typescript}/tests/*` (about 25 files), `packages/codegen/src/**/__tests__/*` (about 15), `packages/tools/tests/*` (about 6) | re-expressed as `identifier` at the slot; each changed expectation goes in the PR body |
+| `packages/*/grammar.bindings.ts` (derived) | regenerated (`bindings-inventory --write`); a change beyond these names is Stop rule 4 |
+
+**Stops** (none is known to fail; Step 1 checks each):
+1. **A site the Recognition doesn't cover.** After the distribution, a site aliased to one of the 8 whose content is neither the word nor a string. Report the rule and the site.
+2. **Render spacing.** `options.rs` `EdgeSite` boundary arms name `type_identifier` as a neighbour: rust #483 five times, typescript #510 six times. After this task they name `identifier`. A site with arms for both `identifier` and a dropped display carrying different marks is a stop: report the site and the two marks.
+3. **The bindings.** A claim that told kinds apart only by a word display and can't be said by position.
+4. **The parse.** Any corpus tree that differs in anything but the 8 names (Step 1).
+5. **`layer-not-enrich-fixpoint`** naming a rule other than `member_expression`, `decorator_member_expression` and `ambient_declaration_module`.
+
+Not a stop: the builders plan's typescript fold narrowing (`name: PropertyIdentifier` against `name: TypeIdentifier`) collapses, since both positions now take `identifier`. sittir-design drops that type pin.
+
+- [ ] **Step 1: The checks, before any edit.**
+  - Probe: run enrich over the rust and typescript base grammars with the distribution done and list each site aliased to one of the 8, with its content. Expected: the word or a string, every one (stop 1).
+  - Read each `options.rs` boundary arm that names #483 or #510 beside an `identifier` arm (stop 2).
+  - Read the bindings claims in the consumers table (stop 3).
+- [ ] **Step 2: Write the failing tests.**
+  - `packages/codegen/src/dsl/__tests__/unalias-word-displays.test.ts`: over a minimal grammar with `word: 'identifier'`, a display site over the word, a keyword arm inside `reserved('properties', …)`, and a choice holding `$.identifier` beside a display arm: the result is `$.identifier`, `reserved('properties', alias('type', $.identifier))`, and one word arm. A second `enrich` of the result changes nothing.
+  - A link unit test: a choice of `$.identifier` and two `alias('<keyword>', $.identifier)` arms under `reserved('properties', …)` yields one word reference with `relaxedKeywords` the two texts and `reservedWordsets` `['properties']`.
+  - The example table, read and built in both storages, in `packages/{rust,typescript}/tests/alias-identity.test.ts` (with Task 6's rows).
+- [ ] **Step 3: Enrich.** Add `unaliasWordDisplays`, call it in `enrich`, and write the typescript layer's three sites in the enriched form.
+- [ ] **Step 4: Link and the readers,** as the design says.
+- [ ] **Step 5: The consumers table.**
+- [ ] **Step 6: Verify.**
+  - The Step 2 tests pass.
+  - `pnpm run regen:all` passes with no `layer-not-enrich-fixpoint` (stop 5).
+  - **The parse is the same.** Extract the base's `.sittir` with `git archive 0e0f42e97 packages/{rust,typescript}/.sittir | tar -x -C <scratchpad dir>` (no worktree), build both parsers, and parse every upstream and local corpus entry of rust and typescript with each. Expected: each pair of S-expressions is equal once the 8 names are replaced by `identifier` (stop 4). The command lines are not checked; the comparison is the gate.
+  - **The generated diff** is § Expected generated diff, compared with the ids mapped by the table above: a python script replaces each renumbered old id with its new id in the base's files before diffing.
+  - `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --check` passes once the derived files are regenerated.
+
+### Task 4: node-model.json5 and its readers
+
+- [ ] **Step 1: Write the alias entry** in `node-model.ts`.
+  - Delete `aliasStorage` from `SerializedNodeBase`, and its line in `serializeNode`.
+  - Add:
+
+```ts
+interface SerializedAlias {
+	kind: string;
+	modelType: 'alias';
+	aliasStorage: string;
+	typeName: string;
+	irKey: string;
+	seated?: true;
+	renamedFrom?: string;
+	splitFrom?: string;
+	variantOf?: string;
+}
+
+function serializeAlias(node: AssembledAlias, storage: StorageNode): SerializedAlias {
+	return {
+		kind: node.kind,
+		modelType: 'alias',
+		aliasStorage: storage.kind,
+		typeName: node.typeName,
+		irKey: node.irKey,
+		...(node.seated ? { seated: true } : {}),
+		...(node.renamedFrom === undefined ? {} : { renamedFrom: node.renamedFrom }),
+		...(node.splitFrom === undefined ? {} : { splitFrom: node.splitFrom }),
+		...(node.variantOf === undefined ? {} : { variantOf: node.variantOf })
+	};
+}
+```
+
+  - Add `| SerializedAlias` to `type SerializedNode`. `serializeNode`'s `alias` case (R1) returns `serializeAlias(n, n.storageNode)`.
+  - `buildNodeModel` skips the factory-data fields for an alias entry: right after `serializeNode(...)`, write `if (serialized.modelType === 'alias') { nodes.push(serialized); continue; }`.
+- [ ] **Step 2: The reader helper** in `bindings/input.ts`:
+
+```ts
+export interface NodeModelAlias {
+	readonly kind: string;
+	readonly modelType: 'alias';
+	readonly aliasStorage: string;
+	readonly typeName: string;
+	readonly irKey: string;
+	readonly seated?: true;
+	readonly renamedFrom?: string;
+	readonly splitFrom?: string;
+	readonly variantOf?: string;
+}
+
+export type NodeModelEntry<N extends { readonly kind: string }> = N | NodeModelAlias;
+
+export function resolvedModelNodes<N extends { readonly kind: string; readonly modelType?: string }>(entries: readonly NodeModelEntry<N>[]): readonly N[] {
+	const byKind = new Map(entries.flatMap((entry) => (entry.modelType === 'alias' ? [] : [[entry.kind, entry as N] as const])));
+	return entries.map((entry) => {
+		if (entry.modelType !== 'alias') return entry as N;
+		const alias = entry as NodeModelAlias;
+		const storage = byKind.get(alias.aliasStorage);
+		if (storage === undefined) throw new Error(`node model: alias '${alias.kind}' names storage '${alias.aliasStorage}', which has no entry`);
+		const { modelType: _alias, aliasStorage: _storage, ...identity } = alias;
+		return { ...storage, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
+	});
+}
+```
+
+  - `NodeModelRecord.nodes` holds `NodeModelEntry<NodeModelNode>`, and `nodesOf` returns `resolvedModelNodes(...)`.
+  - Delete `aliasStorage` from `NodeModelNode`, from `ModelNode` (`facts.ts`) and from `slotModelOf`.
+  - Export the three new names from `bindings/index.ts`.
+- [ ] **Step 3: The tools loader.** In `tools/src/validate/common.ts`:
+  - Name today's inline node type `ParsedModelNode`, and make the field `nodes?: ReadonlyArray<NodeModelEntry<ParsedModelNode>>`.
+  - At the top of `parseNodeModel`, write `const nodes = resolvedModelNodes(model.nodes ?? []);`, and read `nodes` wherever it read `model.nodes`.
+  - Do the same for any reader the compiler names, among them `inventory/index.ts`, `census/hoisted.ts` and `census/spelled-trivia.ts`.
+- [ ] **Step 4: Type-check both packages.** Expected: clean except the `table.ts` line.
+- [ ] **Step 5: The bindings derive the same.** Run `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --check`.
+  - Expected: it passes for every grammar. Task 5's regen then leaves every `packages/*/grammar.bindings.ts` and the vocabulary outputs byte-identical.
+  - Any difference is Stop rule 4, sent to brainstorm as an exception for the user.
+
+### Task 5: Regen, diff, first commit
+
+- [ ] **Step 1: Regen.** `pnpm run regen:all 2>&1 | tail -30`. Expected: every grammar regenerates and the native builds pass. A throw is Stop rule 1 (or 7 for a `storageNode` read).
+- [ ] **Step 2: Diff against § Expected generated diff.**
+  - For each of the 7 flat displays that keep their output, python counts the hunks naming its kind or type name in every generated file except the two node-model files. Expected: 0.
+  - List the 3 fixed-text aliases' hunks against that section's bullet.
+  - Run the `build-table.ts` key-set check.
+- [ ] **Step 3: The first commit.** Commit by pathspec: the source patch, Tasks 1–5, the test files and every regenerated output. The message names each part and ends with the `Co-Authored-By` and `Claude-Session` trailers. Push. If the guard refuses, that's Stop rule 6.
+
+### Task 6: Tests, rows, the fixed-text probes
+
+- [ ] **Step 1: Run the suite.** `pnpm test > /tmp/alias-suite.txt 2>&1; tail -40 /tmp/alias-suite.txt`.
+- [ ] **Step 2: Re-express each failure that names one of the 8 word displays,** as Task 3c's consumers table says.
+  - `x.content()` on one of them becomes `x.$text` on the `identifier` at that slot.
+  - `f.typeIdentifier({ content: f.identifier('a') })` becomes the slot's text, `'a'`, or `f.identifier('a')`.
+  - An expected kind among the 8 becomes `identifier`.
+  - **The candidate files:**
+    - `packages/rust/tests/identity.test.ts`, `whitespace-trivia.test.ts`;
+    - `packages/typescript/tests/alias-envelope-identity.test.ts`, `alias-envelope-rebuilt-alone.test.ts`, `nested-child-options.test.ts`, `own-text-leaf-affix.test.ts`, `parsed-with.test.ts`;
+    - `packages/codegen/src/emitters/__tests__/render-module-emit.test.ts`: its envelope cases around line 800 expect `envelope-holds-visible-kind`, and the `TypeIdentifierNode` case moves to `match_pattern`.
+  - Fixtures that build node maps, or nodes typed `AssembledNode`, follow the recipes. A fixture that builds an `AssembledAlias` passes its own table.
+  - List every changed expectation in the PR body. Any other failure is Stop rule 3.
+- [ ] **Step 3: Add the rows** in `packages/typescript/tests/alias-identity.test.ts` and `packages/rust/tests/alias-identity.test.ts`. Run each in both storages (`describe.each(['object', 'arena'])`, with the engine options `alias-envelope-identity.test.ts` uses).
+  - **Task 3c's example table,** each row read, built and round-tripped with the same kinds as its parse.
+  - **The 3 fixed-text aliases:**
+    - the inputs: `this_type` at a `this` type position the typescript corpus has; `self_module` in `use self::a;`; and `crate_visibility_modifier` in `crate fn f() {}`, or else the corpus entry that holds one.
+    - Each reads with its own kind and its text, builds through its factory and renders its text, and round-trips with the same kinds.
+    - A failure is Stop rule 9.
+  - **Relaxed keyword (typescript):** `a.type` reads as `identifier` with `$text` `type`, and rebuilds the same.
+  - **Reserved words at a site (typescript):**
+    - `a.class` builds `member_expression` with property `class`;
+    - `identifier('class')` at a site whose word reference reserves `class` (a variable declarator's `name`) is refused with the reserved-word error the neighbouring tests expect;
+    - the bare builder `f.identifier('class')` behaves as on master (not checked: record what master does first).
+  - **Flat display output:** for `interface_body` (typescript) and `method_declaration` (rust), the render of a parse equals the render of its storage kind's parse with only the kind name changed.
+- [ ] **Step 4: Run the suite again.** Expected: all green. Isolate a new failure with a WIP commit and `git switch --detach 0e0f42e97`, never a stash.
+- [ ] **Step 5: Commit** by pathspec, and push.
+
+### Task 7: Native (`content =` kept, `wraps_hidden` gone)
+
+- [ ] **Step 1:** Run `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` and `cargo test --workspace --no-default-features`. Expected: all pass, including `query::tests::an_envelope_slot_is_the_hidden_rule_it_wraps`.
+- [ ] **Step 2:** Python counts `content = content` in `rust/crates/sittir-python/src/render/node.rs` and `rust/crates/sittir-rust/src/render/node.rs` (expected ≥ 1 each), and `wraps_hidden` in `rust/crates` (expected 0). Commit only if a gate needed a fix.
+
+### Task 8: Glossary, gates, Codex, PR
+
+- [ ] **Step 1: Glossary,** through `mcp__infigraph__doc_entry` with `path` = the worktree and `apply=true`.
+  - `rekey` `AssembledAlias` → `AssembledSupertypeEnvelope`, and `replace` its body: "An alias over a hidden supertype (python `as_pattern_target`, rust `closure_parameter`). It is an envelope with one `content` slot holding the supertype; its model type is `supertypeEnvelope`."
+  - `replace` `aliasEnvelopeStorages`: "Maps each alias over a visible kind to its one storage. An alias over a supertype is left out and stays an `AssembledSupertypeEnvelope`; an alias with several storages is the `alias-envelope-storage-count` diagnostic."
+  - `create` entries:
+    - `AssembledAlias` (the class): an alias over a visible kind, holding its identity, model type `alias`, its storage kind id, and the per-kind facts it declares; it holds no shape. `storageNode` looks the storage up in the grammar's type-id table on first read and keeps it, and throws `alias-storage-missing` when no node has the id;
+    - `StorageNode`;
+    - `storageNodeOf`: the storage node when the model type is `alias`, the node otherwise; every class test, model-type comparison and shape read on a node that may be an alias asks it;
+    - `aliasesByStorage`;
+    - each function the derived getters moved into;
+    - `KindIdentity`, `KindIdentityCtx` and `kindIdentityOf`;
+    - `resolvedModelNodes`, `NodeModelAlias` and `NodeModelEntry`;
+    - `wordLeafKinds`;
+    - `refuseVisibleContent`;
+    - `unaliasWordDisplays`: rewrites each alias to a word display (`wordDisplaysOf`) to the word, a keyword arm to `alias('<keyword>', <word>)`, so the parser issues the word at those sites.
+  - `replace` `wordDisplaysOf`: its callers are `literalAliasStoragePlan` and `unaliasWordDisplays`, both in enrich; link no longer asks it. `edit` `stampParserVisibility`, `dedupeWordArms` and `stampReservedWordsets` for the word reference's `relaxedKeywords` and `reservedWordsets`.
+  - `edit` `assemble`'s entry: it builds each alias in its main loop, fills `nodeByKindId` right after `collectAnonymousNodes`, and reads every alias's storage node once.
+  - `delete` each of these that has an entry: `layoutNodeOf`, `layoutDisplaysOf`, `copyAliasEnvelopeBodies`, `linkAliasStorages`, `aliasStorageOf`, `aliasPatternLeaf`, `placedAlias`, `UnreservedWordFactory`, `unreservedWordFactory`, `slotUnreservedAliases`, `refuseSharedRowContent`, `emitPlacedAliasFactory`, `emitUnreservedWordFactory`.
+  - Search `scope="docs"` for each deleted name and edit the prose.
+  - `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`. Expected: no rise.
+  - Commit by pathspec and push.
+- [ ] **Step 2: Gates on the final head:**
+  - Task 3 Step 3's python check, run again: no type can catch an unconverted model-type comparison, so this is a gate. Any hit fails it;
+  - `pnpm run regen:all` (clean);
+  - validate counts in both storages, and `pnpm run validate:history`;
+  - `pnpm test`;
+  - `pnpm run type-check`;
+  - `pnpm run lint`;
+  - Task 7's cargo gates.
+- [ ] **Step 3: Codex once:** `/codex:adversarial-review --base 0e0f42e97`. The focus: "a class test, model-type comparison or shape read that reaches an alias without `storageNodeOf`; a read of `storageNode` before assemble fills `nodeByKindId`; a switch whose `alias` case loses the alias's identity; a per-kind member the alias declares with the wrong value; readers of node-model.json5 that skip `resolvedModelNodes`; the 3 fixed-text aliases in native". Fix what it confirms, rerun the covering gates, and commit.
+- [ ] **Step 4: Push and open the PR.**
+  - Run `gh pr list --head fix/alias-identity`, then `git push origin <full sha>:refs/heads/fix/alias-identity`, then check with `git ls-remote origin fix/alias-identity`.
+  - Open the PR unarmed. Its body starts `Owner: sittir-implement` and ends with the generated-with line and the session link. It holds:
+    - the example table: Task 3c's rows, `method_declaration`, `this_type` and `as_pattern_target`, each with source → read → type → build;
+    - **the API rows:**
+      - Task 3c's rows: the 8 word displays' builders, guards, types and `TSKindId` members go, `$type` at their sites is `Identifier`, slot types name `Identifier`, a word slot carries `relaxedKeywords` and `reservedWordsets` in node-model.json5, and five alias ids renumber;
+      - `PortableCallShape` and `FactoryShape` lose `'placed'`;
+      - in node-model.json5, an alias entry holds only its identity and `aliasStorage`, and resolved nodes carry no `aliasStorage`;
+      - model type `'alias'` now means an alias over a visible kind, and `'supertypeEnvelope'` names the supertype envelopes;
+    - § Dispatch removed, the sweep's batch sizes with the R5 count, and § What the alias declares;
+    - the 3 fixed-text aliases' native move, with their probes;
+    - the moved `identifier.label` unfit row;
+    - each moved validation row with its cause, and the `validate history` diff;
+    - the go, java and csharp inventory, as a note for engine-api's rebase:
+      - go: `field_identifier`, `label_name`, `package_identifier`, `type_identifier` ← `identifier`; `type_constraint` ← hidden `_type`, also flat ← `type_elem`;
+      - java: `type_identifier`;
+      - csharp: `element_binding_expression`, an envelope over the list `arguments`, also flat ← `bracketed_argument_list`; `implicit_parameter`, a flat polymorph over `identifier`.
+- [ ] **Step 5: Report** to sittir-brainstorm with the PR link, the head sha and the API rows. Tick this plan's steps and update its Status line on the branch.

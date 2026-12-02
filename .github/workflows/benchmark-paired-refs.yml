@@ -35,6 +35,11 @@ on:
         type: string
         required: false
         default: base
+      built-profile:
+        description: Grammars, space-separated, whose built-text worker runs once more for every version under the CPU profiler, after every timed round; empty profiles none
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -102,6 +107,7 @@ jobs:
         shell: bash
         env:
           ARENA: ${{ inputs.arena }}
+          BUILT_PROFILE: ${{ inputs.built-profile }}
         run: |
           versions=(base="$RUNNER_TEMP/trees/base" master="$RUNNER_TEMP/trees/master" feature="$RUNNER_TEMP/trees/feature")
           if [[ $ARENA == true ]]; then versions+=(base-arena="$RUNNER_TEMP/trees/base@arena" master-arena="$RUNNER_TEMP/trees/master@arena" feature-arena="$RUNNER_TEMP/trees/feature@arena"); fi

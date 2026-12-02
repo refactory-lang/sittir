@@ -15,9 +15,7 @@
 // kind's builder, except a text the builder refuses on its own, which only its
 // parent's form takes (a raw string's content). A version whose tree lacks one
 // of the exports the rebuild needs fails, naming it.
-import { performance } from 'node:perf_hooks';
-
-const REREADS = 10;
+import { timedReads } from './corpus-batch.mjs';
 
 async function exportOf(file, name) {
   const module = await import(file);
@@ -114,23 +112,12 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     return { pairs, built, placed, slots, lone };
   }
 
-  /** The three readers over `roots`' rebuilt trees, read once, then read again REREADS times over, each timed; the texts of the first read. */
+  /** The three readers over `roots`' rebuilt trees, timed by `timedReads`. */
   function phase(roots) {
     const { built, placed, slots, lone } = readers(roots);
-    const leaves = [...placed, ...lone];
-    let start = performance.now();
-    const texts = [...leaves.map((leaf) => leaf.$text()), ...slots.map(([node, accessor]) => node[accessor]() ?? '')];
-    const readMs = performance.now() - start;
-    start = performance.now();
-    let length = 0;
-    for (let pass = 0; pass < REREADS; pass++) {
-      for (const leaf of leaves) length += leaf.$text().length;
-      for (const [node, accessor] of slots) length += (node[accessor]() ?? '').length;
-    }
-    const rereadMs = performance.now() - start;
-    if (length !== REREADS * texts.reduce((sum, text) => sum + text.length, 0)) throw new Error('built text: a reader read again gave other text');
+    const timed = timedReads([...placed, ...lone], slots);
     release([...lone, ...built]);
-    return { readMs, rereadMs, texts, counts: { trees: built.length, placed: placed.length, slots: slots.length, lone: lone.length } };
+    return { ...timed, counts: { trees: built.length, placed: placed.length, slots: slots.length, lone: lone.length } };
   }
 
   /** Each rebuilt tree's placed leaf texts against the leaf texts of the read node it was built from, as multisets by kind: the kinds that differ. A leaf the walk reaches as stored data (object storage's read children) holds its text as a string, not a reader. Not timed and not gating. */

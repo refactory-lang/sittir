@@ -1,6 +1,8 @@
 import { compileAnchoredPattern, isChoiceType, isPrecWrapper, isPrecWrapperType, isRepeatType, isSeqType, isTokenWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuleAnnotations } from '../../types/rule.ts';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
-import { isBlank, isBlankArm, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
+import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoices, withoutEmptyChoices } from '../annotations.ts';
+import { droppedEmptyChoices, isBlank, isBlankArm, isEmptyChoice, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
 
 export type TokenChoiceClass = 'presence' | 'spelling' | 'forms';
 
@@ -23,13 +25,22 @@ export function classifyTokenChoice(choice: RuntimeRule): TokenChoiceClass {
 	return 'forms';
 }
 
-function flattenFormArms(arms: readonly RuntimeRule[]): RuntimeRule[] {
-	return arms.flatMap((arm) =>
-		isChoiceType(typeOf(arm)) && classifyTokenChoice(arm) === 'forms' ? flattenFormArms(membersOf(arm)) : [arm]
-	);
+type Site = { readonly path: readonly number[]; readonly class: TokenChoiceClass; readonly arms: readonly RuntimeRule[]; readonly erased: readonly string[] };
+
+function formArmsOf(arms: readonly RuntimeRule[]): { readonly arms: RuntimeRule[]; readonly erased: string[] } {
+	const erased: string[] = [];
+	const flat = arms.flatMap((arm) => {
+		if (!isChoiceType(typeOf(arm)) || classifyTokenChoice(arm) !== 'forms') return [arm];
+		const inner = formArmsOf(membersOf(arm));
+		erased.push(...emptyChoicesAt(arm), ...inner.erased);
+		return inner.arms;
+	});
+	return { arms: flat, erased };
 }
 
-type Site = { readonly path: readonly number[]; readonly class: TokenChoiceClass; readonly arms: readonly RuntimeRule[] };
+function erasedBy(choice: RuntimeRule): string[] {
+	return [...droppedEmptyChoices(choice).flatMap((i) => emptyChoicesWithin(membersOf(choice)[i])), ...emptyChoicesAt(choice)];
+}
 
 export type SitePaths = readonly (readonly number[])[];
 
@@ -46,18 +57,21 @@ const isFieldedAt = (fielded: SitePaths, path: readonly number[]): boolean =>
 const contentIndex = (holder: RuntimeRule, content: RuntimeRule): number =>
 	Array.isArray((holder as Typed).members) ? membersOf(holder).indexOf(content) : 0;
 
-function innerOptionalContentOf(rule: RuntimeRule, path: readonly number[], fielded: SitePaths): RuntimeRule | undefined {
+function innerOptionalContentOf(rule: RuntimeRule, path: readonly number[], fielded: SitePaths): { readonly content: RuntimeRule; readonly erased: readonly string[] } | undefined {
 	let content = optionalContentOf(rule);
+	if (content === undefined) return undefined;
+	const erased = erasedBy(rule);
 	let holder = rule;
 	let at = path;
-	for (let inner = content && optionalContentOf(content); inner !== undefined; inner = optionalContentOf(content)) {
-		const contentAt = [...at, contentIndex(holder, content!)];
-		if (isFieldedAt(fielded, contentAt) || isFieldedAt(fielded, [...contentAt, contentIndex(content!, inner)])) break;
-		holder = content!;
+	for (let inner = optionalContentOf(content); inner !== undefined; inner = optionalContentOf(content)) {
+		const contentAt = [...at, contentIndex(holder, content)];
+		if (isFieldedAt(fielded, contentAt) || isFieldedAt(fielded, [...contentAt, contentIndex(content, inner)])) break;
+		erased.push(...erasedBy(content));
+		holder = content;
 		at = contentAt;
 		content = inner;
 	}
-	return content;
+	return { content, erased };
 }
 
 function outermostChoices(rule: RuntimeRule, path: readonly number[], at: readonly number[], fielded: SitePaths): Site[] {
@@ -66,10 +80,17 @@ function outermostChoices(rule: RuntimeRule, path: readonly number[], at: readon
 	const optional = innerOptionalContentOf(rule, at, fielded);
 	if ((optional !== undefined || isChoiceType(t)) && isFieldedAt(fielded, at)) return [];
 	if (optional !== undefined) {
-		const forms = isChoiceType(typeOf(optional)) && classifyTokenChoice(optional) === 'forms';
-		return [{ path, class: forms ? 'forms' : 'presence', arms: [...(forms ? flattenFormArms(membersOf(optional)) : [optional]), BLANK] }];
+		const { content, erased } = optional;
+		if (!isChoiceType(typeOf(content)) || classifyTokenChoice(content) !== 'forms') return [{ path, class: 'presence', arms: [content, BLANK], erased }];
+		const forms = formArmsOf([content]);
+		return [{ path, class: 'forms', arms: [...forms.arms, BLANK], erased: [...erased, ...forms.erased] }];
 	}
-	if (isChoiceType(t)) return [{ path, class: classifyTokenChoice(rule), arms: flattenFormArms(membersOf(rule)) }];
+	if (isChoiceType(t)) {
+		const kind = classifyTokenChoice(rule);
+		const erased = [...(kind === 'presence' ? membersOf(rule).filter(isEmptyChoice).flatMap(emptyChoicesWithin) : []), ...emptyChoicesAt(rule)];
+		const forms = formArmsOf(membersOf(rule));
+		return [{ path, class: kind, arms: forms.arms, erased: [...erased, ...forms.erased] }];
+	}
 	if (isSeqType(t)) return membersOf(rule).flatMap((member, i) => outermostChoices(member, [...path, i], [...at, i], fielded));
 	if (contentOf(rule) !== undefined) return outermostChoices(contentOf(rule), [...path, 0], isPrecWrapper(rule as { type: string }) ? at : [...at, 0], fielded);
 	return [];
@@ -114,8 +135,8 @@ function dropAt(rule: RuntimeRule, path: readonly number[]): RuntimeRule {
 	return rebuilt(rule, { content: dropAt(contentOf(rule), rest) });
 }
 
-function tokenOverArms(precs: readonly RuntimeRule[], core: RuntimeRule, arms: readonly RuntimeRule[]): RuntimeRule {
-	let out = { type: 'CHOICE', members: arms.map((arm) => ({ ...core, content: arm })) } as unknown as RuntimeRule;
+function tokenOverArms(precs: readonly RuntimeRule[], core: RuntimeRule, arms: readonly RuntimeRule[], erased: readonly string[]): RuntimeRule {
+	let out = withEmptyChoices({ type: 'CHOICE', members: arms.map((arm) => ({ ...core, content: arm })) } as unknown as RuntimeRule, erased);
 	for (let i = precs.length - 1; i >= 0; i--) out = { ...precs[i]!, content: out } as unknown as RuntimeRule;
 	return out;
 }
@@ -125,7 +146,7 @@ export function distributeLeafEnum(rule: RuntimeRule): RuntimeRule {
 	if (!isTokenWrapper(core)) return rule;
 	const body = contentOf(core);
 	if (!isChoiceType(typeOf(body)) || classifyTokenChoice(body) !== 'spelling') return rule;
-	return tokenOverArms(precs, core, membersOf(body));
+	return tokenOverArms(precs, core, membersOf(body), emptyChoicesAt(body));
 }
 
 export function factorSharedOptional(rule: RuntimeRule): RuntimeRule {
@@ -138,26 +159,30 @@ export function factorSharedOptional(rule: RuntimeRule): RuntimeRule {
 		const content = factorSharedOptional(typed.content);
 		if (content !== typed.content) out = rebuilt(rule, { content });
 	}
-	return factorChoiceRoot(out);
+	const erased: string[] = [];
+	return withEmptyChoices(factorChoiceRoot(out, erased), erased);
 }
 
-function factorChoiceRoot(rule: RuntimeRule): RuntimeRule {
+function factorChoiceRoot(rule: RuntimeRule, erased: string[]): RuntimeRule {
 	if (!isChoiceType(typeOf(rule))) return rule;
 	const members = membersOf(rule);
-	const arms = members.filter((member) => !isBlankArm(member));
-	if (arms.length < members.length) {
-		if (arms.length < 2) return rule;
-		const content = { type: 'CHOICE', members: arms } as unknown as RuntimeRule;
-		const factored = factorChoiceRoot(content);
+	const kept = members.flatMap((member, i) => (isBlankArm(member) ? [] : [i]));
+	if (kept.length < members.length) {
+		if (kept.length < 2) return rule;
+		const content = { type: 'CHOICE', members: kept.map((i) => members[i]!) } as unknown as RuntimeRule;
+		const factored = factorChoiceRoot(content, erased);
 		return factored === content ? rule : rebuilt(rule, { members: [factored, BLANK] });
 	}
 	const contents = members.map((member) => optionalContentOf(member));
 	if (members.length < 2 || contents.some((content) => content === undefined)) return rule;
-	return rebuilt(rule, { members: [factorChoiceRoot({ type: 'CHOICE', members: contents } as unknown as RuntimeRule), BLANK] });
+	erased.push(...members.flatMap(erasedBy));
+	return rebuilt(rule, { members: [factorChoiceRoot({ type: 'CHOICE', members: contents } as unknown as RuntimeRule, erased), BLANK] });
 }
 
 export const canonicalRuleText = (rule: RuntimeRule): string =>
-	JSON.stringify(rule, (key, value: unknown) => (key === 'id' || key === 'metadata' ? undefined : value));
+	JSON.stringify(rule, (key, value: unknown) =>
+		key === 'id' || key === 'metadata' ? undefined : key === 'annotations' ? withoutEmptyChoices(value as RuleAnnotations | undefined) : value
+	);
 
 const underWrapper = (fielded: SitePaths): SitePaths => fielded.flatMap((site) => (site[0] === 0 ? [site.slice(1)] : []));
 
@@ -220,5 +245,5 @@ export function distributeTokenForms(rule: RuntimeRule, kind: string, sites: Aut
 	});
 	const produced = producedArms(arms);
 	if (produced.length < 2) return rule;
-	return tokenOverArms(precStack, core, produced);
+	return tokenOverArms(precStack, core, produced, site.erased);
 }

@@ -13,8 +13,9 @@ import {
 } from '../types/rule-types.ts'; // @rule-type-consts
 import type { GrammarRule } from '../grammar-shapes/grammar-json.ts';
 import { isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
-import type { AnyRule, Rule, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
+import type { AnyRule, Rule, RuleAnnotations, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
 import { RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
+import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoices, withoutEmptyChoices } from './annotations.ts';
 import { absorbIds, withId } from './rule-attrs.ts';
 import { isVisibleGroupAlias } from './rule-metadata.ts';
 import { unwrapPrec, choiceArmsOf, isInlineTokenBody, isParserHiddenName, isTerminalRootRule, rulesEqual, terminalContentOf, type SymbolSource } from './rule-patterns.ts';
@@ -192,28 +193,48 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 	}
 	const out: Record<string, R> = { ...rules };
 	const bodies = new Map<string, R>();
+	const bodySites = new Map<string, R>();
 	const identities = new Map<string, string>();
 	const ownersOf: Record<string, string[]> = {};
-	for (const [owner, rule] of nonTerminal(rules)) {
-		let holds = false;
-		const rewritten = mapTextTokenSites(rule, {
+	for (const [owner, rule] of nonTerminal(rules))
+		mapTextTokenSites(rule, {
 			visit: (site) => {
 				const key = bodyKey(site);
 				if (selects !== undefined && !selected.has(key)) return site;
-				holds = true;
-				const { annotations } = site as R & { annotations?: unknown };
 				const name = nameOf.get(key)!;
 				const chosen = selected.get(key);
-				if (!bodies.has(name)) bodies.set(name, chosen ?? bodyOf(site));
+				const spelled = chosen ?? bodyOf(site);
+				if (!bodies.has(name)) {
+					bodies.set(name, spelled);
+					bodySites.set(name, site);
+				}
 				if (chosen !== undefined) {
 					const identity = tokenBodyKey(chosen);
 					const claimed = identities.get(name);
 					if (claimed === undefined) identities.set(name, identity);
 					else if (claimed !== identity && ctx.sameForms?.(name, bodies.get(name)!, chosen) !== true) throw new Error(`mintInlineTextTokens: '${owner}' and '${ownersOf[name]![0]}' mint '${name}' for different tokens`);
 				}
+				if (emptyChoicesWithin(bodies.get(name)).length > 0 && emptyChoicesWithin(spelled).length === 0) {
+					bodies.set(name, spelled);
+					bodySites.set(name, site);
+				}
 				if (!(ownersOf[name] ??= []).includes(owner)) ownersOf[name].push(owner);
-				const reference = ctx.symbol(name);
-				return annotations === undefined ? reference : ({ ...reference, annotations } as R);
+				return site;
+			}
+		});
+	for (const [owner, rule] of nonTerminal(rules)) {
+		let holds = false;
+		const rewritten = mapTextTokenSites(rule, {
+			visit: (site) => {
+				const key = bodyKey(site);
+				if (selects !== undefined && !selected.has(key)) return site;
+				const name = nameOf.get(key)!;
+				holds = true;
+				const { annotations } = site as R & { annotations?: RuleAnnotations };
+				const kept = withoutEmptyChoices(annotations);
+				const reference = kept === undefined ? ctx.symbol(name) : ({ ...ctx.symbol(name), annotations: kept } as R);
+				const spelled = site === bodySites.get(name) ? [] : emptyChoicesWithin(selected.get(key) ?? bodyOf(site));
+				return withEmptyChoices(reference, [...emptyChoicesAt(site), ...spelled]);
 			}
 		});
 		if (holds) out[owner] = rewritten;

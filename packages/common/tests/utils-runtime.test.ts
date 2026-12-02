@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { AnyUntypedNode } from '@sittir/types';
 import { inEngine } from '../src/engine-scope.ts';
-import { asReadOutput, holdParsedTree } from '../src/node-data.ts';
+import { asReadOutput, carryParsed, holdParsedTree } from '../src/node-data.ts';
 import { mintTreeToken } from '../src/tree-token.ts';
 import { factoryNode } from './support/factory-node.ts';
 import { liveHandle } from './support/fake-engine.ts';
@@ -58,6 +58,10 @@ describe('@sittir/common/utils runtime surface', () => {
 		holdParsedTree(asReadOutput(read), mintTreeToken(1));
 		expect(isParsedNode(read)).toBe(true);
 		expect(isParsedNode({ ...read })).toBe(false);
+		expect(Object.keys(read)).toEqual(['$type', '$text']);
+		const frozen = carryParsed(read, Object.freeze({ $type: 1, $text: 'y' }));
+		expect(isParsedNode(frozen)).toBe(true);
+		expect(isParsedNode({ ...frozen })).toBe(false);
 		expect(isParsedNode({ $type: 1, $source: Source.Ts })).toBe(false);
 		expect(isFactoryNode(factoryNode({ $type: 1 }))).toBe(true);
 		expect(isFactoryNode({ $type: 1, $source: Source.Factory })).toBe(false);

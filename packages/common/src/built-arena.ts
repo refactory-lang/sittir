@@ -1,6 +1,5 @@
 import type { ByteSpan, CommitScope, EngineIdentity, NodeCoordinate, NodeTrivia, ParseOptions, UnitSidesWire, WireNode } from '@sittir/types';
 import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
-import { wrapRegistered } from './identity.ts';
 import { asReadOutput, coordinateIndex, coordinateOf, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, type ReadOutput, triviaOf, unpackedSite } from './node-data.ts';
 import { decodeTree, isCoordinate } from './read.ts';
 import { carryTree, mintTreeToken, registerTree, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
@@ -816,11 +815,12 @@ export class Arena {
 		if (count === 1) this.#release(at, held | this.format.held.dropped);
 	}
 
-	/** Releases what the handle `node` holds: its record's count, the count of the parse's root a wrapper with no view of its record holds, or for a leaf not yet placed, the count it holds of each built record its sides park. A record already released, or its count already placed, is passed over, and so is a handle whose record's chunk was freed. */
+	/** Releases what the handle `node` holds: its record's count, the count of the parse's root a wrapper with no view of its record holds, or for a leaf not yet placed, the count it holds of each built record its sides park. A record already released, or its count already placed, is passed over, and so is a handle whose record's chunk was freed. A record handle also drops the views its reads cached, so a released view a caller still holds keeps none of its children. */
 	releaseHandle(node: object): void {
 		const at = (node as { readonly $at?: unknown }).$at;
 		if (typeof at === 'number') {
 			if (this.#liveRecord(node, at) && ((node as Partial<RecordHandle>).$words?.length ?? 0) !== 0) this.release(at);
+			(node as Partial<RecordHandle>).$cache = undefined;
 			return;
 		}
 		const root = this.#rootsWithoutView.get(node);
@@ -1738,7 +1738,7 @@ export class Arena {
 
 	#readView(at: number, errors: readonly unknown[] | undefined): object {
 		const position = { ...parsedPosition(this.tree, at), $errors: errors };
-		return keepExemplar(this.#exemplars, wrapRegistered(position, this.tree, this.#wrap as (data: object, tree: TreeHandle) => object));
+		return keepExemplar(this.#exemplars, this.#wrap(position, this.tree) as object);
 	}
 
 	/** The root of `source`, parsed: a handle on the record its read left in this arena, with the source's error regions as `$errors`. No tree outlives the call. */
@@ -1753,6 +1753,7 @@ export class Arena {
 		const regions = Object.freeze(errors);
 		if (regions.length > 0) this.#errors.set(entry, regions);
 		const view = this.#readView(root, regions);
+		if ((view as { readonly $errors?: unknown }).$errors === undefined) Object.assign(view, { $errors: regions });
 		if (!isRecordPosition(view)) this.#holdRootWithoutView(view, root);
 		return view;
 	}
@@ -1866,7 +1867,7 @@ export class Arena {
 	/** The parsed node a linked leaf's cell names, as its tree's own view of it. */
 	linkedLeaf({ kind, holder, site, span }: { readonly kind: number; readonly holder: number; readonly site: CellSite | undefined; readonly span: { readonly start: number; readonly end: number } }): object {
 		const leaf = parsedLeaf(this, holder, kind, span, site);
-		return site === undefined ? wrapRegistered(leaf, this.tree, this.#wrap as (data: object, tree: TreeHandle) => object, 'aliasContent') : leaf;
+		return site === undefined ? (this.#wrap(leaf, this.tree) as object) : leaf;
 	}
 }
 

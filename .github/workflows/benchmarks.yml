@@ -64,6 +64,10 @@ on:
         description: paired-refs. The tree whose renders and edits every version must hold entry by entry (base, master, feature or a candidate's name); where it differs from base a version may hold base's instead, and those entries are listed. A run of a branch that changes output names feature.
         type: string
         default: base
+      built-profile:
+        description: paired-refs. Grammars, space-separated, whose built-text worker runs once more for every version under the CPU profiler, after every timed round; the profiles join the artifact under profiles/. Empty profiles none.
+        type: string
+        default: ''
       runner:
         description: The runner label every benchmark job runs on.
         type: string
@@ -160,6 +164,7 @@ jobs:
       build-path: ${{ inputs.build-path }}
       rustflags: ${{ inputs.rustflags }}
       identity: ${{ inputs.identity }}
+      built-profile: ${{ inputs.built-profile }}
   oxc-reference:
     permissions:
       contents: write

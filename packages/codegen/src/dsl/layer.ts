@@ -1,3 +1,4 @@
+import { emptyChoicesWithin, withEmptyChoices } from './annotations.ts';
 import { enrichShapeDiagnostics, enrichShapesOf } from './enrich-shapes.ts';
 import type { GrammarJson, SymbolRule } from '../grammar-shapes/grammar-json.ts';
 import type { GrammarDiagnostic } from '../types/diagnostics.ts';
@@ -20,7 +21,7 @@ import { layerRecordOf, mergedRecords, synthesizedOf, withLayerRecord, type Laye
 import { withRoleScope } from './primitives/role.ts';
 import { ruleCauseOf, withRuleCause, type RuleCauseDeclaration } from './primitives/rule-cause.ts';
 import { isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
-import { isRecord, ruleOf, type GrammarRecord } from './rule-patterns.ts';
+import { isRecord, ruleOf, symbolNames, type GrammarRecord } from './rule-patterns.ts';
 import { spellingFieldsOf } from './primitives/spellings.ts';
 import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';
@@ -583,7 +584,8 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	);
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
 	const blank = nativeRuleFn<() => Rule<'evaluate'>>('blank');
-	for (const name of dead) rules[name] = blank();
+	const erased = blankedEmptyChoices(rules, dead);
+	for (const name of dead) rules[name] = withEmptyChoices(blank(), erased.get(name) ?? []);
 	const deadMints = new Set([...[...(ctx.inherited?.deadMints ?? [])].filter((name) => !reachable.has(name)), ...dead]);
 	const liftNames = new Map<string, LiftName>([...(ctx.inherited?.liftNames ?? []), ...wire.liftNames]);
 	const sections = resolutionSections(ctx.resolutions);
@@ -637,6 +639,26 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	};
 	if (start !== undefined) bodies.set(start, withLayerRecord(rules[start]!, record));
 	return { name: ctx.name, bodies, lists, record, wire };
+}
+
+function blankedEmptyChoices(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>): ReadonlyMap<string, readonly string[]> {
+	const erased = new Map(
+		[...dead].flatMap((name) => {
+			const records = emptyChoicesWithin(rules[name]);
+			return records.length === 0 ? [] : [[name, records] as const];
+		})
+	);
+	if (erased.size === 0) return erased;
+	const held = new Set<string>();
+	const visit = (body: unknown): void => {
+		for (const name of symbolNames(body))
+			if (dead.has(name) && !held.has(name)) {
+				held.add(name);
+				visit(rules[name]);
+			}
+	};
+	for (const [name, body] of Object.entries(rules)) if (!dead.has(name)) visit(body);
+	return new Map([...erased].filter(([name]) => held.has(name)));
 }
 
 export interface OwnRecordFacts {
