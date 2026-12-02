@@ -558,14 +558,16 @@ function hoistWithinArms(
 		for (const [key] of armEntries) consumed.add(key);
 	}
 	if (hoistedArms.size === 0) return null;
-	const erased: string[] = [];
-	let placed = 0;
-	arms.forEach((_, i) => {
-		erased.push(...(erasedOf.get(i) ?? []).map((path) => joinedPath(`members.${placed}`, path)));
-		placed += hoistedArms.get(i)?.length ?? 1;
-	});
+	const placedAt: number[] = [];
+	arms.forEach((_, i) => placedAt.push(i === 0 ? 0 : placedAt[i - 1]! + (hoistedArms.get(i - 1)?.length ?? 1)));
+	const placed = (path: string): string => {
+		const [head, ...rest] = path.split('/');
+		const arm = /^members\.(\d+)$/.exec(head ?? '');
+		return arm === null ? path : [`members.${placedAt[Number(arm[1])]}`, ...rest].join('/');
+	};
+	const erased = [...emptyChoicesAt(core, '').map(placed), ...arms.flatMap((_, i) => (erasedOf.get(i) ?? []).map((path) => joinedPath(`members.${placedAt[i]}`, path)))];
 	const flat = reconstructContainer(core, arms.flatMap((member, i) => hoistedArms.get(i) ?? [member]));
-	return { rule: wrapInPrec(withEmptyChoices(flat, erased), precStack), consumed };
+	return { rule: wrapInPrec(withEmptyChoices(clearedEmptyChoices(flat), erased), precStack), consumed };
 }
 
 function withoutVariantOf(rule: RuntimeRule, owner: string): RuntimeRule {

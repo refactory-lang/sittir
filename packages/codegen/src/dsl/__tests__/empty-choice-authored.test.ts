@@ -275,6 +275,24 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		}
 	});
 
+	it('is refused in each of three arms when two layers each name variants inside one of them', async () => {
+		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+		const base = resolve(dir, 'base.js');
+		writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { source: ($) => choice(seq('a', choice($.id, choice())), seq('b', choice($.id, choice())), seq('c', choice($.id, choice()))), id: () => /[a-z]+/ } });\n`, 'utf8');
+		try {
+			const raw = await evaluateSittirGrammar(base, 'probe', "edits: { source: { '2/1/0': variant('c_id'), '2/1/1': variant('c_none') } }", undefined, {
+				bindings: "edits: { source: { '0/1/0': variant('a_id'), '0/1/1': variant('a_none') } }"
+			});
+			expect((raw.emptyChoices ?? []).map(({ ownerKind, path }) => [ownerKind, path])).toEqual([
+				['source', 'members.3/members.1/members.1'],
+				['source', 'members.0/members.1/members.1'],
+				['source', 'members.2/members.1/members.1']
+			]);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
 	it('is refused once where a copy of a mint the layer blanks holds it', async () => {
 		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
 		const base = resolve(dir, 'base.js');
