@@ -30,6 +30,7 @@ The maintainer, 2026-12-01: "Can prototype take up the next tasks altogether as 
 - **The heavy gates run once, on the final head:** the three-way verification, the paired runs on the arm and x64 runners, the census and the ratchets. Codex then runs once, before the PR opens. A task's own "Codex, PR" step is that one run and that one PR. Brainstorm reviews the PR once, then puts the merge question.
 - **No step stops for a ruling before code.** Task 5's and Task 6's Step 1 findings and measurements go in the PR body, and the choices they leave open are made as each step says, then judged at the merge question. Public items are built without rows first and listed in the PR body, as #1227's were.
 - **What still stops the work:** a stop condition a task names, a failed gate, or an arena row slower than master's on any CI CPU. Prototype reports it to brainstorm with its cases and numbers, and nothing is reverted to pass a gate.
+- **Two master gaps are measured on the final head, not fixed here:** arena's first leaf text read against object's, and python's pipeline after the GC against object's, each on the arm and x64 runners. The fix is the next PR (the arena plan's order).
 - **Prototype reports to brainstorm only at a stop or when the PR is ready.**
 
 ## Review Focus

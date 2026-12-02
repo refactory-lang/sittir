@@ -37,6 +37,8 @@ Alongside, blocking none of these: arena plan Task 7 Step 1 (the measurements), 
 - arena's first leaf text read is 4.4–5.5 times object's on arm, and up to 6.9 times on x64 (python 0.855 ms);
 - python's pipeline after the GC is 1.34 times object's on arm.
 
+sittir-prototype fixes both in the next PR after view plan Tasks 2–6 (the maintainer, 2026-12-01), starting from the leaf read path that view plan Task 5 leaves.
+
 What a view does after its record's release or its chunk's free, including a freed chunk's number being reused, is owned by view plan Task 4 (the maintainer, 2026-12-01).
 
 ## Global Constraints
