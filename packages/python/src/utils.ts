@@ -980,7 +980,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_condition', 'IfStatement.condition', 'a built Expression', [210]],
-			['_consequence', 'IfStatement.consequence', 'a built Suite'],
+			['_consequence', 'IfStatement.consequence', 'a built Suite', [308, 309, 310]],
 			['_alternative', 'IfStatement.alternatives', 'a built ElifClause / ElseClause', [157, 158]]
 		],
 		config: ['condition', 'consequence', 'alternatives'],
@@ -998,7 +998,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_condition', 'ElifClause.condition', 'a built Expression', [210]],
-			['_consequence', 'ElifClause.consequence', 'a built Suite']
+			['_consequence', 'ElifClause.consequence', 'a built Suite', [308, 309, 310]]
 		],
 		config: ['condition', 'consequence']
 	},
@@ -1006,7 +1006,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'else_clause',
 		required: [['_body', 'body']],
 		single: [['_body', 'ElseClause.body']],
-		nodeOnly: [['_body', 'ElseClause.body', 'a built Suite']],
+		nodeOnly: [['_body', 'ElseClause.body', 'a built Suite', [308, 309, 310]]],
 		config: ['body']
 	},
 	159: {
@@ -1048,7 +1048,7 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [
 			['_pattern', 'CaseClause.pattern', 'a built CasePattern / CasePatternList', [188, 280]],
 			['_guard', 'CaseClause.guard', 'a built IfClause', [250]],
-			['_body', 'CaseClause.body', 'a built Suite']
+			['_body', 'CaseClause.body', 'a built Suite', [308, 309, 310]]
 		],
 		hoisted: [['guard', 'CaseClause.guard', 'a built IfClause', [210, 250]]],
 		config: ['pattern', 'guard', 'body']
@@ -1069,7 +1069,7 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [
 			['_left', 'ForStatement.left', 'a built Pattern / PatternList', [201, 223]],
 			['_right', 'ForStatement.right', 'a built Expression / ExpressionList', [186, 210]],
-			['_body', 'ForStatement.body', 'a built Suite'],
+			['_body', 'ForStatement.body', 'a built Suite', [308, 309, 310]],
 			['_alternative', 'ForStatement.alternative', 'a built ElseClause', [158]]
 		],
 		booleans: [['_async', 'ForStatement.async']],
@@ -1088,7 +1088,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_condition', 'WhileStatement.condition', 'a built Expression', [210]],
-			['_body', 'WhileStatement.body', 'a built Suite'],
+			['_body', 'WhileStatement.body', 'a built Suite', [308, 309, 310]],
 			['_alternative', 'WhileStatement.alternative', 'a built ElseClause', [158]]
 		],
 		config: ['condition', 'body', 'alternative']
@@ -1102,8 +1102,8 @@ export const structure: StructureTable = Object.freeze({
 			['_finalizer', 'TryStatement.finalizer']
 		],
 		nodeOnly: [
-			['_body', 'TryStatement.body', 'a built Suite'],
-			['_handlers', 'TryStatement.handlers', 'a built ExceptClause'],
+			['_body', 'TryStatement.body', 'a built Suite', [308, 309, 310]],
+			['_handlers', 'TryStatement.handlers', 'a built ExceptClause', [165, 308, 309, 310]],
 			['_alternative', 'TryStatement.alternative', 'a built ElseClause', [158]],
 			['_finalizer', 'TryStatement.finalizer', 'a built FinallyClause', [166]]
 		],
@@ -1119,7 +1119,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_exception', 'ExceptClause.exception', 'a built ExceptClauseException', [298]],
-			['_body', 'ExceptClause.body', 'a built Suite']
+			['_body', 'ExceptClause.body', 'a built Suite', [308, 309, 310]]
 		],
 		booleans: [['_group', 'ExceptClause.group']],
 		hoisted: [['exception', 'ExceptClause.exception', 'a built ExceptClauseException', [210, 282, 297, 298]]],
@@ -1129,7 +1129,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'finally_clause',
 		required: [['_body', 'body']],
 		single: [['_body', 'FinallyClause.body']],
-		nodeOnly: [['_body', 'FinallyClause.body', 'a built Suite']],
+		nodeOnly: [['_body', 'FinallyClause.body', 'a built Suite', [308, 309, 310]]],
 		config: ['body']
 	},
 	167: {
@@ -1144,7 +1144,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_with_clause', 'WithStatement.withClause', 'a built WithClause', [168]],
-			['_body', 'WithStatement.body', 'a built Suite']
+			['_body', 'WithStatement.body', 'a built Suite', [308, 309, 310]]
 		],
 		booleans: [['_async', 'WithStatement.async']],
 		config: ['async', 'withClause', 'body']
@@ -1175,7 +1175,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_parameters', 'FunctionDefinition.typeParameters', 'a built TypeParams', [277]],
 			['_parameters', 'FunctionDefinition.parameters', 'a built Parameters', [171]],
 			['_return_type', 'FunctionDefinition.returnType', 'a built Type', [231]],
-			['_body', 'FunctionDefinition.body', 'a built Suite']
+			['_body', 'FunctionDefinition.body', 'a built Suite', [308, 309, 310]]
 		],
 		booleans: [['_async', 'FunctionDefinition.async']],
 		hoisted: [
@@ -1275,7 +1275,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'ClassDefinition.name', 'buildIdentifier(…)', [1]],
 			['_type_parameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [277]],
 			['_bases', 'ClassDefinition.bases', 'a built ArgumentList', [182]],
-			['_body', 'ClassDefinition.body', 'a built SuiteClassDefinition']
+			['_body', 'ClassDefinition.body', 'a built SuiteClassDefinition', [308, 310, 319]]
 		],
 		hoisted: [['typeParameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [275, 277, 278]]],
 		config: ['name', 'typeParameters', 'bases', 'body']
@@ -2562,7 +2562,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_parameters', 'ConstructorDeclaration.typeParameters', 'a built TypeParams', [277]],
 			['_parameters', 'ConstructorDeclaration.parameters', 'a built Parameters', [171]],
 			['_return_type', 'ConstructorDeclaration.returnType', 'a built Type', [231]],
-			['_body', 'ConstructorDeclaration.body', 'a built Suite']
+			['_body', 'ConstructorDeclaration.body', 'a built Suite', [308, 309, 310]]
 		],
 		booleans: [['_async', 'ConstructorDeclaration.async']],
 		hoisted: [
@@ -2664,7 +2664,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_parameters', 'MethodDeclaration.typeParameters', 'a built TypeParams', [277]],
 			['_parameters', 'MethodDeclaration.parameters', 'a built Parameters', [171]],
 			['_return_type', 'MethodDeclaration.returnType', 'a built Type', [231]],
-			['_body', 'MethodDeclaration.body', 'a built Suite']
+			['_body', 'MethodDeclaration.body', 'a built Suite', [308, 309, 310]]
 		],
 		booleans: [['_async', 'MethodDeclaration.async']],
 		hoisted: [

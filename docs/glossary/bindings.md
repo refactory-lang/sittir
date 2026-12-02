@@ -434,7 +434,11 @@ Why a grammar's committed grammar bindings cannot be used, or nothing. The gramm
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::GrammarBindingsEdit`
 
-One grammar change at a patch position: a field of the member's name, or the bound name a symbol member is aliased to.
+One grammar change at a patch position: a field of the member's name. A reference shown under a bound name is a `merge`, not an edit.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::GrammarBindingsMerge`
+
+A fold the bindings derive: the display `name` and the kinds it covers, the path's first kind first. The printed layer writes it as one `merge` entry at that first kind, in place of an alias at every site a reference sits.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::GrammarBindingsPatch`
 

@@ -2597,7 +2597,7 @@ impl ::sittir_core::render::Render for WithClauseNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = stamp, view = SuiteNodeRecord)]
 pub enum SuiteNode {
-    #[kind(kind::SUITE_INLINE, kind::BLOCK)]
+    #[kind(kind::SUITE_INLINE)]
     SuiteInline(SuiteInlineNode),
     #[kind(kind::SUITE_BLOCK)]
     SuiteBlock(SuiteBlockNode),
@@ -4388,7 +4388,7 @@ impl ::sittir_core::render::Render for StatementClassDefinitionNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = stamp, view = SuiteClassDefinitionNodeRecord)]
 pub enum SuiteClassDefinitionNode {
-    #[kind(kind::SUITE_INLINE, kind::BLOCK)]
+    #[kind(kind::SUITE_INLINE)]
     SuiteInline(SuiteInlineNode),
     #[kind(kind::_SUITE_BLOCK_CLASS_DECLARATION)]
     SuiteBlockClassDeclaration(SuiteBlockClassDeclarationNode),
@@ -9588,7 +9588,7 @@ pub enum TypeContentNodeSlot {
     UnionType(UnionTypeNode),
     #[kind(kind::CONSTRAINED_TYPE)]
     ConstrainedType(ConstrainedTypeNode),
-    #[kind(kind::MEMBER_TYPE, kind::DOTTED_NAME)]
+    #[kind(kind::MEMBER_TYPE)]
     MemberType(MemberTypeNode),
     #[kind(kind::TRUE)]
     #[node(edged)]

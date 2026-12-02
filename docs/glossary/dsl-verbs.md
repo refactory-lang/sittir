@@ -44,6 +44,10 @@ run reads them (`layer.ts::enrichFixpoint`).
 
 A kind rename's effect: the kind `from` is now `to` wherever a kind is named. On inherited records it rewrites what `RECORD_RENAMES` names.
 
+### `packages/codegen/src/dsl/verbs/effects.ts::MergeEffect`
+
+A fold the layer declared: the display `name` and the `kinds` shown under it. Its references are logged as `AliasEffect`s, so it records only that the kinds were declared together, which is what the compiler reads to tell a declared fold from a display that happens to cover several kinds.
+
 ### `packages/codegen/src/dsl/verbs/effects.ts::CopyEffect`
 
 A copy a verb made: the rule `copy`, made from `source` (`part` is `.` for the whole rule) for the context `context`; `base` marks a copy of the source's base body (`copy.base`). `display` is the name the copy shows under when it is visible: a narrowing records it, and a copy's reference stamps it (`wire/wire.ts::wireNoteCopyDisplay`). `admitted` is the admitted kind a narrowing made the copy as the form of: the kind the copy is shown in place of. `origin` says which edit made it. The copy effect is the copy's form-of fact; the projections read `splitFrom`, `leadFrom` and the lead entries from it.
@@ -438,6 +442,18 @@ The rule with every field that holds the list holding a choice of the list and t
 ### `packages/codegen/src/dsl/verbs/lead.ts::referenceSites`
 
 How many places reference each rule (`rule-patterns.ts::countSymbols`), counted after the head has copied its forms, so a form that still holds a hidden rule keeps it from narrowing in place. Every symbol in every rule counts, each occurrence apart, except the list's own: the rest narrows every item of the list alike, so the list counts its item expression once (each occurrence in it apart) and its separator once.
+
+### `packages/codegen/src/dsl/verbs/merge.ts::MergeEntry`
+
+A queued `merge`: the display `name` and its `kinds`.
+
+### `packages/codegen/src/dsl/verbs/merge.ts::applyMerges`
+
+Applies each queued merge, a refusal of one leaving the grammar as it was and filing its diagnostic.
+
+### `packages/codegen/src/dsl/verbs/merge.ts::applyMerge`
+
+Shows every reference to a listed kind, in every rule of the layer, as the display: a reference an alias already shows stays as it is. It logs one `AliasEffect` per reference, scoped to the rule it sits in when that rule is shown (not hidden and not a base supertype), then the `MergeEffect`. It refuses fewer than two kinds, a kind that is no rule, and a display the grammar already names. It does not compare the kinds: the compiler holds them to the same slots, options and templates (`mergeDifference`).
 
 ### `packages/codegen/src/dsl/verbs/rename.ts::RenameEntry`
 

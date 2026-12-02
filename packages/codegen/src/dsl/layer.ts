@@ -30,6 +30,7 @@ import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, re
 import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
 import { applyRenames, renamedLists, vacatedNames, type ListRename } from './verbs/rename.ts';
+import { applyMerges } from './verbs/merge.ts';
 import { applyNarrows } from './verbs/narrow.ts';
 import { deadEnrichMints, reachableRuleNames, withoutDeadNames, type ReachableGrammar } from './wire/dead-mints.ts';
 import { derivationRecordsOf } from './wire/derivation-records.ts';
@@ -468,7 +469,7 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 	completePendingBase(base, completed);
 	const enrichedUpstream = enrichedUpstreamOf(source, completed, intakeCtx);
 	const depth = (inherited?.depth ?? 0) + 1;
-	const layer: WireLayer = { name, depth, diagnostics, narrows: [], leads: [], renames: [], enrichedUpstream: renamedUpstream(enrichedUpstream, inherited) };
+	const layer: WireLayer = { name, depth, diagnostics, narrows: [], leads: [], renames: [], merges: [], enrichedUpstream: renamedUpstream(enrichedUpstream, inherited) };
 	const wired = wireImpl(wireConfigOf(config, { name, inherited, refined }), completed, source, layer, declared);
 	const wire = wired.__wireContext__!;
 	const anyName = layerSymbols();
@@ -501,6 +502,7 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 	applyNarrows(layer.narrows, ctx);
 	applyLeads(layer.leads, ctx);
 	refuseChangedBaseCopyMints(wire, ctx.rules);
+	if (layer.merges.length > 0) applyMerges(layer.merges, ctx);
 	if (layer.renames.length > 0) applyRenames(layer.renames, ctx, { depth, factoryInline: factoryInlineNames(source, config) });
 	return { evaluated, ctx };
 }

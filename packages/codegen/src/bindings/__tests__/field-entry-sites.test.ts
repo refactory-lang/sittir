@@ -22,10 +22,9 @@ function patchesOf(
 	options: {
 		readonly renames?: readonly { readonly owner: string; readonly from: string; readonly to: string }[];
 		readonly wraps?: readonly unknown[];
-		readonly aliases?: Readonly<Record<string, string>>;
 	} = {}
 ) {
-	return [...grammarBindingsPatches({ name: 'demo', rules } as never, options.renames ?? [], (options.wraps ?? []) as never, options.aliases ?? {})];
+	return [...grammarBindingsPatches({ name: 'demo', rules } as never, options.renames ?? [], (options.wraps ?? []) as never)];
 }
 
 describe('repeat wraps: a REPEAT whose whole content is the target is fielded at the repeat', () => {
@@ -94,116 +93,6 @@ describe('repeat wraps: a REPEAT whose whole content is the target is fielded at
 	});
 });
 
-describe('alias geometry', () => {
-	it('fields and aliases a wrapped symbol that is also aliased', () => {
-		expect(patchesOf({ owner: SEQ(SYM('a'), SYM('b')) }, { wraps: wrapA, aliases: { a: 'a2', b: 'b2' } })).toEqual([
-			[
-				'owner',
-				[
-					[
-						{
-							path: '0',
-							edit: { field: 'x' }
-						}
-					],
-					[
-						{
-							path: '0/0',
-							edit: { alias: 'a2' }
-						},
-						{
-							path: '1',
-							edit: { alias: 'b2' }
-						}
-					]
-				]
-			]
-		]);
-	});
-
-	it('fields the root and aliases it when a wrap sits at the root', () => {
-		expect(patchesOf({ owner: SYM('a') }, { wraps: wrapA, aliases: { a: 'a2' } })).toEqual([
-			[
-				'owner',
-				[
-					[
-						{
-							path: '.',
-							edit: { field: 'x' }
-						}
-					],
-					[
-						{
-							path: '-1',
-							edit: { alias: 'a2' }
-						}
-					]
-				]
-			]
-		]);
-	});
-
-	it('reaches a wrap under a precedence', () => {
-		expect(patchesOf({ owner: PREC(SEQ(PREC(SYM('a')), STRING(';'))) }, { wraps: wrapA, aliases: { a: 'a2' } })).toEqual([
-			[
-				'owner',
-				[
-					[
-						{
-							path: '0',
-							edit: { field: 'x' }
-						}
-					],
-					[
-						{
-							path: '0/0',
-							edit: { alias: 'a2' }
-						}
-					]
-				]
-			]
-		]);
-	});
-
-	it('fields a choice root by the arm the wrap targets', () => {
-		expect(patchesOf({ owner: CHOICE(SYM('a'), SYM('b'), STRING('c')) }, { wraps: wrapA, aliases: { b: 'b2' } })).toEqual([
-			[
-				'owner',
-				[
-					[
-						{
-							path: '-3',
-							edit: { field: 'x' }
-						}
-					],
-					[
-						{
-							path: '-2',
-							edit: { alias: 'b2' }
-						}
-					]
-				]
-			]
-		]);
-	});
-
-	it('keeps an alias nested inside an alias', () => {
-		expect(patchesOf({ owner: SEQ(ALIAS(SYM('a'), 'shown'), SYM('a')) }, { aliases: { a: 'a2' } })).toEqual([
-			[
-				'owner',
-				[
-					[
-						{
-							path: '1',
-							edit: { alias: 'a2' }
-						}
-					]
-				]
-			]
-		]);
-	});
-});
-
 describe('renames', () => {
 	it('renames a field in place', () => {
 		expect(patchesOf({ owner: SEQ(FIELD('f', SYM('a')), STRING(';')) }, { renames: [{ owner: 'owner', from: 'f', to: 'g' }] })).toEqual([
@@ -225,7 +114,7 @@ describe('renames', () => {
 		expect(
 			patchesOf(
 				{ owner: SEQ(SYM('_h'), STRING(';')), _h: SEQ(FIELD('f', SYM('a')), SYM('b')) },
-				{ renames: [{ owner: 'owner', from: 'f', to: 'g' }], aliases: { b: 'b2' } }
+				{ renames: [{ owner: 'owner', from: 'f', to: 'g' }] }
 			)
 		).toEqual([
 			[
@@ -235,12 +124,6 @@ describe('renames', () => {
 						{
 							path: '0',
 							edit: { field: 'g' }
-						}
-					],
-					[
-						{
-							path: '1',
-							edit: { alias: 'b2' }
 						}
 					]
 				]
@@ -252,7 +135,7 @@ describe('renames', () => {
 		expect(
 			patchesOf(
 				{ owner: SEQ(FIELD('f', SYM('c')), SYM('a'), REPEAT(SYM('a'))) },
-				{ wraps: wrapA, renames: [{ owner: 'owner', from: 'f', to: 'g' }], aliases: { c: 'c2' } }
+				{ wraps: wrapA, renames: [{ owner: 'owner', from: 'f', to: 'g' }] }
 			)
 		).toEqual([
 			[
@@ -270,12 +153,6 @@ describe('renames', () => {
 						{
 							path: '2',
 							edit: { field: 'x' }
-						}
-					],
-					[
-						{
-							path: '0/0',
-							edit: { alias: 'c2' }
 						}
 					]
 				]
@@ -337,11 +214,11 @@ describe('wraps in a sequence and on a token', () => {
 });
 
 describe('lifts', () => {
-	it('enters a lifted group once, fielding it and aliasing inside it', () => {
+	it('enters a lifted group once, fielding it', () => {
 		expect(
 			patchesOf(
 				{ owner: SEQ(LIFT('_g'), LIFT('_g')), _g: SEQ(SYM('a'), STRING(',')) },
-				{ wraps: wrapA, aliases: { a: 'a2' } }
+				{ wraps: wrapA }
 			)
 		).toEqual([
 			[
@@ -351,12 +228,6 @@ describe('lifts', () => {
 						{
 							path: '0/0',
 							edit: { field: 'x' }
-						}
-					],
-					[
-						{
-							path: '0/0/0',
-							edit: { alias: 'a2' }
 						}
 					]
 				]

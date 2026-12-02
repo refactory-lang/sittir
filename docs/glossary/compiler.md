@@ -2106,6 +2106,18 @@ test or tool run from any package reads the same tables.
  */
 ```
 
+### `packages/codegen/src/compiler/merge-shape.ts::MergeSlotShape`
+
+One slot as a merge compares it: its name (empty where the caller does not know the final field names yet), whether it is required and whether it holds several values.
+
+### `packages/codegen/src/compiler/merge-shape.ts::MergeShape`
+
+What `mergeDifference` compares of one kind: its slots, then its options and its template body when the caller has them.
+
+### `packages/codegen/src/compiler/merge-shape.ts::mergeDifference`
+
+The one test of whether two kinds may fold under a display: it names the first difference between the first kind and another, or `undefined` when they agree. Slots are compared in name order by name, requiredness and arity, then options, then templates (a caller strips join stamps from the templates it passes). The bindings derivation calls it with unnamed slots, since the fields its own edits add are not yet in the model it reads, and the compiler's declared-fold check calls it with the assembled nodes' slots.
+
 ### `packages/codegen/src/compiler/link.ts::buildExternalRolesMap`
 
 ```text

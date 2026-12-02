@@ -1,3 +1,4 @@
+import { mergeDifference, type MergeShape } from '../compiler/merge-shape.ts';
 import {
 	childFields,
 	fieldHoldsOnly,
@@ -29,9 +30,12 @@ import { deriveLeads } from './leads.ts';
 import { isParserHiddenName, symbolFactsOf, type SymbolSource } from '../dsl/rule-patterns.ts';
 import { predictedEntriesOf, renameAwareSymbolSource } from '../dsl/symbol-table.ts';
 
-export type GrammarBindingsEdit =
-	| { readonly field: string }
-	| { readonly alias: string };
+export type GrammarBindingsEdit = { readonly field: string };
+
+export interface GrammarBindingsMerge {
+	readonly name: string;
+	readonly kinds: readonly string[];
+}
 
 export interface GrammarBindingsPatch {
 	readonly path: string;
@@ -41,6 +45,7 @@ export interface GrammarBindingsPatch {
 export interface GrammarBindings {
 	readonly patches: ReadonlyMap<string, readonly (readonly GrammarBindingsPatch[])[]>;
 	readonly renames: Readonly<Record<string, string>>;
+	readonly merges: readonly GrammarBindingsMerge[];
 	readonly leads: readonly Lead[];
 	readonly splits: readonly Split[];
 }
@@ -297,7 +302,8 @@ function sameShapeAs(
 	slots: readonly SlotFact[],
 	routed: ReadonlyMap<string, readonly SlotRoute[]>,
 	model: SlotModel,
-	symbols: SymbolSource
+	symbols: SymbolSource,
+	bySlotShape: boolean
 ): readonly string[] {
 	const readAsKind = new Set(slots.flatMap((m) => (m.route === 'kind' ? [m.kind] : [])));
 	const supplied = (kind: string): string =>
@@ -315,8 +321,14 @@ function sameShapeAs(
 		!readAsKind.has(first) &&
 		!readAsKind.has(kind) &&
 		symbols.isTerminal(kind) === symbols.isTerminal(first) &&
-		supplied(kind) === supplied(first);
+		supplied(kind) === supplied(first) &&
+		(!bySlotShape || !differsInSlotShape(first, kind, model));
 	return [first, ...rest.filter(same)];
+}
+
+function differsInSlotShape(first: string, kind: string, model: SlotModel): boolean {
+	const shapeOf = (name: string): MergeShape => ({ kind: name, slots: (model.get(name)?.slots ?? []).map(({ required, multiple }) => ({ name: '', required, multiple })) });
+	return mergeDifference(shapeOf(first), shapeOf(kind)) !== undefined;
 }
 
 export function deriveGrammarBindings(input: GrammarBindingsInput): {
@@ -359,7 +371,10 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		(into.get(c.vocab) ?? into.set(c.vocab, []).get(c.vocab)!).push(kind);
 	}
 	const mergedOfPath = new Map(
-		[...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols)])
+		[...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols, true)])
+	);
+	const mergedByNameOfPath = new Map(
+		[...kindsOfPath].map(([path, kinds]) => [path, sameShapeAs(kinds, facts.slots, routes.slots, model, symbols, false)])
 	);
 	for (const path of new Set([...kindsOfPath.keys(), ...unpatchableOfPath.keys()])) {
 		const kinds = kindsOfPath.get(path) ?? [];
@@ -479,6 +494,10 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		const merged = mergedOfPath.get(c.vocab) ?? [];
 		if (!merged.includes(c.kind)) {
 			left('kind kept apart by its shape', row);
+			continue;
+		}
+		if (merged.length === 1 && (mergedByNameOfPath.get(c.vocab) ?? []).length > 1) {
+			left('kinds of one path differ in slot shape, so each keeps its grammar name', row);
 			continue;
 		}
 		if (merged.length > 1) {
@@ -742,7 +761,8 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		};
 	});
 	const layerRules = Object.fromEntries(Object.keys(rules).map((name) => [name, input.layerRules[name]]));
-	const patches = grammarBindingsPatches({ ...checks, rules: layerRules }, fieldRenames, fieldWraps, aliases);
+	const patches = grammarBindingsPatches({ ...checks, rules: layerRules }, fieldRenames, fieldWraps);
+	const merges = mergesOf(aliases);
 	const { leads, diagnostics: leadDiagnostics } = deriveLeads({ file: input.file, base, facts, shortened });
 	const collisionDiagnostics = boundNameCollisions(vocabSlots.keys(), shortened).map(
 		({ name, kind, other }): GrammarDiagnostic => ({
@@ -758,7 +778,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	);
 	const diagnostics = [...collisionDiagnostics, ...leadDiagnostics, ...literalDiagnostics];
 	return {
-		bindings: { patches, renames, leads, splits: layerSplits },
+		bindings: { patches, renames, merges, leads, splits: layerSplits },
 		diagnostics,
 		report: {
 			claims: facts.claims.length,
@@ -775,11 +795,16 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	};
 }
 
+function mergesOf(aliases: Readonly<Record<string, string>>): readonly GrammarBindingsMerge[] {
+	const kindsOf = new Map<string, string[]>();
+	for (const [kind, name] of Object.entries(aliases)) kindsOf.set(name, [...(kindsOf.get(name) ?? []), kind]);
+	return [...kindsOf].map(([name, kinds]) => ({ name, kinds }));
+}
+
 export function grammarBindingsPatches(
 	grammar: GrammarRecord,
 	renames: readonly FieldRename[],
-	wraps: readonly FieldWrap[],
-	aliases: Readonly<Record<string, string>>
+	wraps: readonly FieldWrap[]
 ): Map<string, GrammarBindingsPatch[][]> {
 	const rules = (isRecord(grammar.rules) ? grammar.rules : {}) as Record<string, unknown>;
 	const stop = supertypesOf(grammar);
@@ -799,43 +824,33 @@ export function grammarBindingsPatches(
 	const roots = Object.keys(rules).filter((name) => !liftNames.has(name));
 
 	const fieldPatches = new Map<string, GrammarBindingsPatch[]>();
-	const aliasPatches = new Map<string, GrammarBindingsPatch[]>();
 	const reached = new Set<string>();
 	for (const root of roots) {
 		const fields: GrammarBindingsPatch[] = [];
-		const aliased: GrammarBindingsPatch[] = [];
 		const walk = (rule: unknown, site: WalkSite): void => {
 			if (!isRecord(rule)) return;
 			if (isPrecWrapper(rule as { type: string })) return walk(rule.content, site);
 			const edit = fieldEditAt(site.host, rule, site.wrappable);
 			if (edit !== undefined) fields.push({ path: pathText(site.fieldPath), edit });
 			const wrapped = site.wrappable && wrapAt(site.host, rule) !== undefined;
-			const aliasPath = wrapped ? [...site.aliasPath, 0] : site.aliasPath;
-			const container = wrapped ? 'FIELD' : site.container;
-			if (rule.type === 'SYMBOL' && typeof rule.name === 'string' && Object.hasOwn(aliases, rule.name) && (aliasPath.length === 0 || container !== 'ALIAS'))
-				aliased.push({ path: pathText(aliasPath), edit: { alias: aliases[rule.name]! } });
 			if (isGroupLiftReference(rule)) {
 				const name = rule.name as string;
 				if (reached.has(name)) return;
 				reached.add(name);
-				return walk(rules[name], { host: name, wrappable: true, fieldPath: site.fieldPath, aliasPath, container });
+				return walk(rules[name], { host: name, wrappable: true, fieldPath: site.fieldPath });
 			}
-			if (isVisibleGroupAlias(rule)) return walk(rule.content, { ...site, wrappable: false, aliasPath, container });
+			if (isVisibleGroupAlias(rule)) return walk(rule.content, { ...site, wrappable: false });
 			const child = (fieldPath: readonly number[], index: number): WalkSite => ({
 				host: site.host,
 				wrappable: site.wrappable && !wrapped && !OPAQUE_RULES.has(rule.type) && rule.type !== 'ALIAS',
-				fieldPath: [...fieldPath, index],
-				aliasPath: [...aliasPath, index],
-				container: rule.type as string
+				fieldPath: [...fieldPath, index]
 			});
 			if (Array.isArray(rule.members)) rule.members.forEach((member, index) => walk(member, child(site.fieldPath, index)));
 			else if (SINGLE.has(rule.type as string)) walk(rule.content, child(site.fieldPath, 0));
 		};
-		walk(rules[root], { host: root, wrappable: true, fieldPath: [], aliasPath: [], container: undefined });
+		walk(rules[root], { host: root, wrappable: true, fieldPath: [] });
 		const top = unwrapPrec(rules[root]);
 		if (fields.length > 0) fieldPatches.set(root, pathMode(top, fields));
-		const fieldedTop = isRecord(top) && wrapAt(root, top) !== undefined ? { type: 'FIELD' } : top;
-		if (aliased.length > 0) aliasPatches.set(root, pathMode(fieldedTop, aliased));
 	}
 	const unreached = [...liftNames].filter((name) => !reached.has(name) && hasFieldEdit(rules[name], name, true));
 	if (unreached.length > 0) throw new Error(`edited group lifts no rule reaches: ${unreached.join(', ')}`);
@@ -849,9 +864,9 @@ export function grammarBindingsPatches(
 	}
 
 	return new Map(
-		[...new Set([...fieldPatches.keys(), ...aliasPatches.keys()])]
+		[...fieldPatches.keys()]
 			.sort()
-			.map((kind) => [kind, [fieldPatches.get(kind), aliasPatches.get(kind)].filter((p): p is GrammarBindingsPatch[] => p !== undefined)])
+			.map((kind) => [kind, [fieldPatches.get(kind)!]])
 	);
 }
 
@@ -859,8 +874,6 @@ interface WalkSite {
 	readonly host: string;
 	readonly wrappable: boolean;
 	readonly fieldPath: readonly number[];
-	readonly aliasPath: readonly number[];
-	readonly container: string | undefined;
 }
 
 function byHost<T>(requests: readonly T[], hosts: (request: T) => readonly string[]): Map<string, T[]> {

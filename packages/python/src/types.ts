@@ -724,9 +724,9 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[182, 'argument_list'],
 	[183, 'decorated_definition'],
 	[184, 'decorator'],
-	[185, 'block_statement'],
+	[185, 'block'],
 	[186, 'expression_list'],
-	[187, 'qualified_identifier'],
+	[187, 'dotted_name'],
 	[188, 'case_pattern'],
 	[189, '_simple_pattern'],
 	[363, 'simple_pattern'],
@@ -776,7 +776,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[233, 'generic_type'],
 	[234, 'union_type'],
 	[235, 'constrained_type'],
-	[236, 'qualified_identifier'],
+	[236, 'member_type'],
 	[237, 'keyword_argument'],
 	[238, 'list'],
 	[239, 'set'],
@@ -848,7 +848,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[305, 'expression_statement_tuple'],
 	[306, 'with_clause_bare'],
 	[307, 'with_clause_paren'],
-	[308, 'block_statement'],
+	[308, 'suite_inline'],
 	[309, 'suite_block'],
 	[310, 'suite_empty'],
 	[311, 'comparison_operator_comparator'],
@@ -1811,10 +1811,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Dedent;
 		case 'simple_statements':
 			return TSKindId.SimpleStatements;
-		case 'block_statement':
-			return TSKindId.Block;
-		case 'qualified_identifier':
-			return TSKindId.DottedName;
 		case 'simple_pattern':
 			return TSKindId.SimplePattern;
 		case 'rest_pattern':
@@ -6875,9 +6871,9 @@ export interface OptionsHintMap {
 	argumentList: ArgumentList.Hints;
 	decoratedDefinition: DecoratedDefinition.Hints;
 	decorator: Decorator.Hints;
-	blockStatement: Block.Hints | SuiteInline.Hints;
+	block: Block.Hints;
 	expressionList: ExpressionList.Hints;
-	qualifiedIdentifier: DottedName.Hints | MemberType.Hints;
+	dottedName: DottedName.Hints;
 	caseAsPattern: CaseAsPattern.Hints;
 	unionPattern: UnionPattern.Hints;
 	dictPattern: DictPattern.Hints;
@@ -6912,6 +6908,7 @@ export interface OptionsHintMap {
 	genericType: GenericType.Hints;
 	unionType: UnionType.Hints;
 	constrainedType: ConstrainedType.Hints;
+	memberType: MemberType.Hints;
 	keywordArgument: KeywordArgument.Hints;
 	list: List.Hints;
 	set: Set.Hints;
@@ -6963,6 +6960,7 @@ export interface OptionsHintMap {
 	expressionStatementTuple: ExpressionStatementTuple.Hints;
 	withClauseBare: WithClauseBare.Hints;
 	withClauseParen: WithClauseParen.Hints;
+	suiteInline: SuiteInline.Hints;
 	suiteBlock: SuiteBlock.Hints;
 	comparisonOperatorComparator: ComparisonOperatorComparator.Hints;
 	yieldFromClause: YieldFromClause.Hints;
@@ -7049,7 +7047,7 @@ export namespace ImportList {
 			readonly name?: {
 				readonly aliasedImport?: { readonly after?: WhitespaceKindId };
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
-				readonly qualifiedIdentifier?: { readonly after?: WhitespaceKindId };
+				readonly dottedName?: { readonly after?: WhitespaceKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
@@ -7529,28 +7527,6 @@ export namespace Block {
 	}
 }
 
-export namespace SuiteInline {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly statements?: {
-				readonly classDefinition?: { readonly after?: WhitespaceKindId };
-				readonly decoratedDefinition?: { readonly after?: WhitespaceKindId };
-				readonly forStatement?: { readonly after?: WhitespaceKindId };
-				readonly functionDefinition?: { readonly after?: WhitespaceKindId };
-				readonly ifStatement?: { readonly after?: WhitespaceKindId };
-				readonly matchStatement?: { readonly after?: WhitespaceKindId };
-				readonly separator?: WhitespaceKindId;
-				readonly simpleStatements?: { readonly after?: WhitespaceKindId };
-				readonly tryStatement?: { readonly after?: WhitespaceKindId };
-				readonly whileStatement?: { readonly after?: WhitespaceKindId };
-				readonly withStatement?: { readonly after?: WhitespaceKindId };
-			};
-		};
-	}
-}
-
 export namespace ExpressionList {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -7594,16 +7570,6 @@ export namespace ExpressionList {
 }
 
 export namespace DottedName {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly dot?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-		};
-	}
-}
-
-export namespace MemberType {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
@@ -8043,6 +8009,16 @@ export namespace ConstrainedType {
 	}
 }
 
+export namespace MemberType {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly dot?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+		};
+	}
+}
+
 export namespace KeywordArgument {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -8465,11 +8441,11 @@ export namespace Types {
 				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
 				readonly list?: { readonly after?: WhitespaceKindId };
 				readonly listComprehension?: { readonly after?: WhitespaceKindId };
+				readonly memberType?: { readonly after?: WhitespaceKindId };
 				readonly namedExpression?: { readonly after?: WhitespaceKindId };
 				readonly none?: { readonly after?: WhitespaceKindId };
 				readonly notOperator?: { readonly after?: WhitespaceKindId };
 				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly qualifiedIdentifier?: { readonly after?: WhitespaceKindId };
 				readonly restPattern?: { readonly after?: WhitespaceKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
@@ -9027,6 +9003,12 @@ export namespace WithClauseParen {
 			readonly lparen?: { readonly after?: WhitespaceKindId };
 			readonly rparen?: { readonly before?: WhitespaceKindId };
 		};
+	}
+}
+
+export namespace SuiteInline {
+	export interface Hints {
+		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 	}
 }
 

@@ -1255,13 +1255,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "statement.block",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": [
@@ -1610,12 +1603,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -1856,12 +1849,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -3064,12 +3057,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -3542,12 +3535,12 @@
           "via": [
             {
               "field": "consequence",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -3629,12 +3622,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -3922,12 +3915,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -4189,12 +4182,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -4451,12 +4444,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -4674,12 +4667,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -5119,12 +5112,12 @@
           "via": [
             {
               "field": "consequence",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -5835,13 +5828,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": [
@@ -6341,12 +6327,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -8025,13 +8011,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "statement.block",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": []
@@ -8168,12 +8147,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -8836,12 +8815,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [
@@ -9121,12 +9100,12 @@
           "via": [
             {
               "field": "body",
-              "kind": "block_statement",
+              "kind": "suite_inline",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "block_statement",
+          "parent": "suite_inline",
           "slot": "statements",
           "multiple": false,
           "path": [

@@ -1,7 +1,7 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
-import { alias, copy, edit, enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 export const hash = "b1572c991e861fbe2b810c956e3e242213903878926012c78e480e65fd4ccfb8";
 
@@ -121,8 +121,6 @@ export default grammar(
 		generated: true,
 		edits: {
 			_call_signature_get_accessor_signature: { "2": field("type") },
-			_jsx_element_name: { "-2": alias("qualified_identifier") },
-			_module: { "0/0/2": alias("qualified_identifier") },
 			_number: { "1": field("value") },
 			_parameter_name: { "4": field("name") },
 			abstract_class_declaration: { "1": field("abstract") },
@@ -132,22 +130,18 @@ export default grammar(
 			export_clause: { "1/0": field("export_specifiers") },
 			export_statement_default_from: { "1": field("type_only") },
 			export_statement_equals_export: { "2": field("value") },
-			extends_type_clause: { "1/0/0/1": alias("qualified_identifier"), "1/1/0/1/0/1": alias("qualified_identifier") },
 			for_in_statement: { "1/0": field("async") },
 			generator_function: { "2": field("generator") },
 			generator_function_declaration: { "2": field("generator") },
-			generic_type: { "0/0/1": alias("qualified_identifier") },
-			import_alias: { "3/0/1": alias("qualified_identifier") },
 			index_signature_mapped_type_clause: { "2": field("mapped_type_clause") },
 			instantiation_expression: { "0": field("function") },
 			method_definition_plain: { "5/0": field("generator") },
 			method_signature_plain: { "5/0": field("generator") },
-			nested_identifier: [{ "0": field("qualifier"), "2": field("name") }, { "0/0/1": alias("qualified_identifier") }],
-			nested_type_identifier: [{ "0": field("qualifier") }, { "0/0/1": alias("qualified_identifier") }],
+			nested_identifier: [{ "0": field("qualifier"), "2": field("name") }, { ".": merge("qualified_identifier", ["nested_identifier", "nested_type_identifier"]) }],
+			nested_type_identifier: { "0": field("qualifier") },
 			new_expression: { "1": field("function") },
 			optional_parameter: { "1": field("optional") },
 			parenthesized_expression_typed: { "1/0": field("expression") },
-			primary_type: { "-17": alias("qualified_identifier") },
 			program: { "0/0": field("shebang") },
 			satisfies_expression: { "2": field("type") },
 			switch_case: { "3": field("statements") },

@@ -999,7 +999,7 @@ export interface IsGuards {
 	readonly suite: {
 		<T extends { readonly $type: number } | number>(
 			v: T
-		): v is NarrowTo<T, TSKindId.Block | TSKindId.SuiteInline | TSKindId.SuiteBlock | TSKindId.SuiteEmpty>;
+		): v is NarrowTo<T, TSKindId.SuiteInline | TSKindId.SuiteBlock | TSKindId.SuiteEmpty>;
 		inline<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.SuiteInline };
@@ -1336,7 +1336,7 @@ const _supertype_simpleStatement_ids = new Set<number>([
 ]);
 const _supertype_compoundStatement_ids = new Set<number>([156, 162, 163, 164, 167, 170, 179, 183, 159]);
 const _supertype_withClause_ids = new Set<number>([306, 307]);
-const _supertype_suite_ids = new Set<number>([185, 308, 309, 310]);
+const _supertype_suite_ids = new Set<number>([308, 309, 310]);
 const _supertype_splatPattern_ids = new Set<number>([206, 207, 300, 301]);
 const _supertype_parameter_ids = new Set<number>([206, 207, 1, 230, 204, 205, 202, 264, 263]);
 const _supertype_pattern_ids = new Set<number>([206, 1, 227, 226, 202, 203]);
@@ -1366,7 +1366,7 @@ const _supertype_compoundStatementClassDefinition_ids = new Set<number>([
 const _supertype_statementClassDefinition_ids = new Set<number>([
 	135, 361, 156, 162, 163, 164, 167, 316, 179, 320, 159
 ]);
-const _supertype_suiteClassDefinition_ids = new Set<number>([185, 308, 319, 310]);
+const _supertype_suiteClassDefinition_ids = new Set<number>([308, 319, 310]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],

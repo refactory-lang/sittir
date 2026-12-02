@@ -1,7 +1,7 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
-import { alias, enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 export const hash = "fe52b4c9418594f9ffacc362b8de4ecebd60a80f5f156319a51c9a46dff42c8f";
 
@@ -120,29 +120,16 @@ export default grammar(
 	wire({
 		generated: true,
 		edits: {
-			_expression_except_range: { "-16": alias("qualified_identifier") },
-			_path: { "-5": alias("qualified_identifier") },
-			_pattern: { "-20": alias("qualified_identifier") },
-			_type: { "-12": alias("qualified_identifier") },
-			abstract_type: { "2/0/1": alias("qualified_identifier") },
 			attributed_element: { "0": field("attributes") },
 			const_parameter: { "4/0/1": field("default") },
-			dynamic_type: { "1/0/2": alias("qualified_identifier") },
 			field_expression: { "0": field("object"), "2": field("property") },
 			field_initializer: { "0": field("attributes"), "1": field("name") },
 			field_pattern_named: { "0/0": field("by_reference") },
 			field_pattern_shorthand: { "0/0": field("by_reference") },
 			for_expression: { "2": field("left"), "4": field("right") },
-			function_type_trait_form: { "1/0/0/1": alias("qualified_identifier") },
-			generic_function: { "0/0/1": alias("qualified_identifier") },
-			generic_pattern: { "0/0/1": alias("qualified_identifier") },
-			generic_type: { "0/0/5": alias("qualified_identifier") },
-			generic_type_with_turbofish: { "0/0/1": alias("qualified_identifier") },
-			impl_item_negative_clause: { "1/0/1": alias("qualified_identifier") },
-			impl_item_positive_clause: { "0/0/1": alias("qualified_identifier") },
 			last_match_arm: { "3": field("body") },
 			let_declaration: { "2": field("name") },
-			macro_invocation: [{ "0": field("function") }, { "0/0/0": alias("qualified_identifier") }],
+			macro_invocation: { "0": field("function") },
 			match_arm_block_ending: { "3": field("body") },
 			match_arm_with_comma: { "3/0": field("body") },
 			match_expression: { "1": field("subject") },
@@ -153,17 +140,15 @@ export default grammar(
 			reference_expression_raw_mut: { "1/0": field("raw"), "1/1": field("writable"), "2": field("argument") },
 			reference_pattern: { "1/0": field("exclusive") },
 			reference_type: { "2/0": field("exclusive") },
-			scoped_identifier: { "0": field("qualifier") },
+			scoped_identifier: [{ "0": field("qualifier") }, { ".": merge("qualified_identifier", ["scoped_identifier", "scoped_type_identifier", "scoped_type_identifier_in_expression_position"]) }],
 			scoped_type_identifier: { "0": field("qualifier") },
 			scoped_type_identifier_in_expression_position: { "0": field("qualifier") },
 			slice_pattern: { "1/0": field("elements") },
 			static_item: { "1": field("static"), "2/0": field("by_reference") },
-			struct_expression: { "0/0/1": alias("qualified_identifier") },
 			struct_item_brace: { "4/0/0": field("where_clause") },
 			struct_item_tuple: { "4/1/0": field("where_clause") },
-			struct_pattern: { "0/0/1": alias("qualified_identifier") },
 			try_expression: { "0": field("argument") },
-			tuple_struct_pattern: [{ "2/0": field("fields") }, { "0/0/1": alias("qualified_identifier") }],
+			tuple_struct_pattern: { "2/0": field("fields") },
 			tuple_type: { "1": field("types") },
 			type_cast_expression: { "0": field("expression") },
 			type_item: { "6": field("value") },
@@ -173,7 +158,6 @@ export default grammar(
 			use_list: { "1/0": field("use_clauses") },
 			use_wildcard: { "0/0": field("use_wildcard_group") },
 			where_clause: { "1/0": field("where_predicates") },
-			where_predicate: { "0/0/2": alias("qualified_identifier") },
 			parameters_elements: { ".": lead("attributed_parameter", "receiver", match("attributed_parameter", [match("self_parameter"), match("parameter", { "name": [match("self")] }, "receiver_parameter_declaration")])) },
 			trait_item: { "body:/(declaration_list as trait_interface_declaration_body)/declarations:/(function_signature_item)": alias("signature_method_declaration"), "body:/(declaration_list as trait_interface_declaration_body)/declarations:/(function_item)": alias("method_declaration") },
 			impl_item_body: { "body:/(declaration_list as extension_declaration_body)/declarations:/(function_item)": alias("method_declaration") }

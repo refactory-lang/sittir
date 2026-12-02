@@ -257,13 +257,8 @@
               "type": "FIELD",
               "name": "name",
               "content": {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "dotted_name"
-                },
-                "named": true,
-                "value": "qualified_identifier"
+                "type": "SYMBOL",
+                "name": "dotted_name"
               },
               "metadata": {
                 "fieldSource": "override"
@@ -345,13 +340,8 @@
                 "name": "relative_import"
               },
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "dotted_name"
-                },
-                "named": true,
-                "value": "qualified_identifier"
+                "type": "SYMBOL",
+                "name": "dotted_name"
               }
             ]
           }
@@ -414,13 +404,8 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "dotted_name"
-                },
-                "named": true,
-                "value": "qualified_identifier"
+                "type": "SYMBOL",
+                "name": "dotted_name"
               },
               {
                 "type": "SYMBOL",
@@ -445,13 +430,8 @@
                   "type": "CHOICE",
                   "members": [
                     {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "dotted_name"
-                      },
-                      "named": true,
-                      "value": "qualified_identifier"
+                      "type": "SYMBOL",
+                      "name": "dotted_name"
                     },
                     {
                       "type": "SYMBOL",
@@ -484,13 +464,8 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "dotted_name"
-            },
-            "named": true,
-            "value": "qualified_identifier"
+            "type": "SYMBOL",
+            "name": "dotted_name"
           }
         },
         {
@@ -2147,17 +2122,12 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "suite_inline",
-            "annotations": {
-              "variant": "inline",
-              "variantOf": "_suite"
-            }
-          },
-          "named": true,
-          "value": "block_statement"
+          "type": "SYMBOL",
+          "name": "suite_inline",
+          "annotations": {
+            "variant": "inline",
+            "variantOf": "_suite"
+          }
         },
         {
           "type": "SYMBOL",
@@ -2291,13 +2261,8 @@
                   "type": "SEQ",
                   "members": [
                     {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "dotted_name"
-                      },
-                      "named": true,
-                      "value": "qualified_identifier"
+                      "type": "SYMBOL",
+                      "name": "dotted_name"
                     },
                     {
                       "type": "STRING",
@@ -2506,17 +2471,12 @@
             }
           },
           {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "dotted_name",
-              "annotations": {
-                "variant": "dotted_name",
-                "variantOf": "_simple_pattern"
-              }
-            },
-            "named": true,
-            "value": "qualified_identifier"
+            "type": "SYMBOL",
+            "name": "dotted_name",
+            "annotations": {
+              "variant": "dotted_name",
+              "variantOf": "_simple_pattern"
+            }
           },
           {
             "type": "ALIAS",
@@ -2720,13 +2680,8 @@
           "type": "FIELD",
           "name": "type",
           "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "dotted_name"
-            },
-            "named": true,
-            "value": "qualified_identifier"
+            "type": "SYMBOL",
+            "name": "dotted_name"
           },
           "metadata": {
             "fieldSource": "override"
@@ -4971,17 +4926,12 @@
           }
         },
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "member_type",
-            "annotations": {
-              "variant": "member_type",
-              "variantOf": "type"
-            }
-          },
-          "named": true,
-          "value": "qualified_identifier"
+          "type": "SYMBOL",
+          "name": "member_type",
+          "annotations": {
+            "variant": "member_type",
+            "variantOf": "type"
+          }
         }
       ]
     },
@@ -9636,13 +9586,8 @@
           "value": "indent"
         },
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "block"
-          },
-          "named": true,
-          "value": "block_statement"
+          "type": "SYMBOL",
+          "name": "block"
         }
       ],
       "annotations": {
@@ -10178,17 +10123,12 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "suite_inline",
-            "annotations": {
-              "variant": "inline",
-              "variantOf": "_suite"
-            }
-          },
-          "named": true,
-          "value": "block_statement"
+          "type": "SYMBOL",
+          "name": "suite_inline",
+          "annotations": {
+            "variant": "inline",
+            "variantOf": "_suite"
+          }
         },
         {
           "type": "ALIAS",
