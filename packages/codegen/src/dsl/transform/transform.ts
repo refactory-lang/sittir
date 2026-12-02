@@ -549,11 +549,12 @@ function hoistWithinArms(
 		const lift = enrichLiftArmOf(arms[arm]!);
 		const within = armEntries.map(([key, value]): [string, VariantPlaceholder] => [key.slice(key.indexOf('/') + 1), value]);
 		const body = lift === null ? arms[arm]! : withoutVariantOf(lift.body, lift.liftName);
+		const inherited = lift === null ? 0 : Math.min(precStack.length, peelPrecs(body).precs.length);
 		const hoisted = tryHoistSiblingVariants(wrapInPrec(body, precStack), within, true);
 		if (hoisted === null) continue;
 		if (lift !== null) wireSetLiftBody(lift.liftName, { type: 'BLANK' } as unknown as RuntimeRule);
 		hoistedArms.set(arm, membersOf(hoisted.rule));
-		erased.push(...emptyChoicesAt(hoisted.rule, '').map((path) => joinedPath(`members.${arm}`, path.split('/').slice(precStack.length).join('/'))));
+		erased.push(...emptyChoicesAt(hoisted.rule, '').map((path) => joinedPath(`members.${arm}`, path.split('/').slice(precStack.length + inherited).join('/'))));
 		for (const [key] of armEntries) consumed.add(key);
 	}
 	if (hoistedArms.size === 0) return null;
@@ -1218,8 +1219,9 @@ function refuseSameSite(member: RuntimeRule, key: string): void {
 function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: string, enclosing?: readonly RuntimeRule[]): RuntimeRule {
 	const textToken = wireTextTokenOf(originalMember);
 	if (textToken !== undefined && rewritesText(patch)) {
-		wireDepositTextToken(textToken, (body) => resolvePatch(patch, body, key));
-		return originalMember;
+		const held = emptyChoicesAt(originalMember, '');
+		wireDepositTextToken(textToken, (body) => resolvePatch(patch, withEmptyChoices(body, held), key));
+		return clearedEmptyChoices(originalMember);
 	}
 	if (typeof patch === 'function') return resolvePatch(patch(replacingDollar(key), originalMember), originalMember, key, enclosing);
 	refuseBlankSite(patch, originalMember);
