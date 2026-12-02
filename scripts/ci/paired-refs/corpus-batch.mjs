@@ -1,6 +1,7 @@
 // One timed pass of the corpus phases over every source: parse, render, a
 // same-value edit of each root's settable members (each edit result released
-// after the timed edit, releaseMs), then a whole-tree read (depth: Infinity),
+// after the timed edit, releaseMs), then every descendant of each parsed root
+// through $query (queryMs), then a whole-tree read (depth: Infinity),
 // then each leaf's $text over the whole trees read once and then read
 // again ten times over (textReadMs, textRereadMs), and the same over the grammar's non-ASCII
 // sources (nonAsciiTextReadMs, nonAsciiTextRereadMs). The built side
@@ -71,20 +72,39 @@ export const nonAsciiSources = (grammar, sources) => [...sources.filter((source)
 
 const leavesOf = (roots) => roots.flatMap((root) => Array.from(root.$query().$descendants).filter((node) => typeof node.$text === 'function'));
 
-// Every leaf's `$text` under `roots`, read once, then read again REREADS
-// times over, each timed; the texts of the first read.
-export function textPhase(roots) {
-  const leaves = leavesOf(roots);
-  let start = performance.now();
+// Each timed loop is a function of its own, so a deopt in the untimed work
+// around it cannot drop the loop to a lower tier partway through a run.
+function readEach(leaves, slots) {
   const texts = leaves.map((leaf) => leaf.$text());
+  for (const [node, accessor] of slots) texts.push(node[accessor]() ?? '');
+  return texts;
+}
+
+function readEachAgain(leaves, slots) {
+  let length = 0;
+  for (let pass = 0; pass < REREADS; pass++) {
+    for (const leaf of leaves) length += leaf.$text().length;
+    for (const [node, accessor] of slots) length += (node[accessor]() ?? '').length;
+  }
+  return length;
+}
+
+// Each leaf's `$text`, then each slot's value (a node and its text accessor),
+// read once, then read again REREADS times over, each timed; the texts of the
+// first read.
+export function timedReads(leaves, slots = []) {
+  let start = performance.now();
+  const texts = readEach(leaves, slots);
   const readMs = performance.now() - start;
   start = performance.now();
-  let length = 0;
-  for (let pass = 0; pass < REREADS; pass++) for (const leaf of leaves) length += leaf.$text().length;
+  const length = readEachAgain(leaves, slots);
   const rereadMs = performance.now() - start;
-  if (length !== REREADS * texts.reduce((sum, text) => sum + text.length, 0)) throw new Error('a leaf read again gave other text');
+  if (length !== REREADS * texts.reduce((sum, text) => sum + text.length, 0)) throw new Error('a reader read again gave other text');
   return { readMs, rereadMs, texts };
 }
+
+// Every leaf's `$text` under `roots`, through `timedReads`.
+export const textPhase = (roots) => timedReads(leavesOf(roots));
 
 export function corpusBatch(engine, sources, nonAscii = []) {
   let start = performance.now();
@@ -102,15 +122,18 @@ export function corpusBatch(engine, sources, nonAscii = []) {
   for (const node of changed) node[Symbol.dispose]?.();
   const releaseMs = performance.now() - start;
   start = performance.now();
+  const queried = roots.reduce((count, root) => count + Array.from(root.$query().$descendants).length, 0);
+  const queryMs = performance.now() - start;
+  start = performance.now();
   const wholes = sources.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
   const wholeReadMs = performance.now() - start;
   const text = textPhase(wholes);
   const foreign = nonAscii.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
   const nonAsciiText = textPhase(foreign);
   for (const node of foreign) node[Symbol.dispose]?.();
-  const times = { parseMs, renderMs, editMs, releaseMs, wholeReadMs, pipelineMs: parseMs + renderMs, textReadMs: text.readMs, textRereadMs: text.rereadMs, nonAsciiTextReadMs: nonAsciiText.readMs, nonAsciiTextRereadMs: nonAsciiText.rereadMs };
+  const times = { parseMs, renderMs, editMs, releaseMs, queryMs, wholeReadMs, pipelineMs: parseMs + renderMs, textReadMs: text.readMs, textRereadMs: text.rereadMs, nonAsciiTextReadMs: nonAsciiText.readMs, nonAsciiTextRereadMs: nonAsciiText.rereadMs };
   const texts = [...text.texts, ...nonAsciiText.texts];
-  return { times, roots, renders, editedRenders, editLabels, wholes, texts };
+  return { times, queried, roots, renders, editedRenders, editLabels, wholes, texts };
 }
 
 // One timed pass of the built side over every source and the grammar's
