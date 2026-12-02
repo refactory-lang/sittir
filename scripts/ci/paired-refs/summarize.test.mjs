@@ -324,7 +324,7 @@ test("the built-text rows are read from the built worker's own results, and the 
 
 for (const kind of ['corpus', 'built']) {
 	test(`a ${kind} result whose leaf texts differ from the identity tree's is named`, () => {
-		const held = (version, grammar, entry, key, round) =>
+		const held = (version, grammar, entry, key, _round) =>
 			version === 'prefold-arena' && grammar === 'regex' && entry === kind ? 'other' : outputOf(version, grammar, entry, key);
 		const { status, summary } = summarize(held, 'feature');
 		assert.equal(status, 1);
