@@ -94,6 +94,18 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			"source: ($) => repeat($.id), root: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/",
 			{},
 			[['root_arm', 'members.1/members.1']]
+		],
+		[
+			'in a hidden rule the start rule does not reach, as written',
+			"source: () => /x/, _unused: () => seq('a', choice())",
+			{},
+			[['_unused', 'members.1']]
+		],
+		[
+			'in a hidden rule the start rule does not reach, inside a choice arm the shared-optional factoring reads as an optional',
+			"source: () => /x/, _unused: () => choice(choice('a', choice()), optional('b'))",
+			{},
+			[['_unused', 'members.0/members.1']]
 		]
 	])('%s', async (_label, rules, layers, expected) => {
 		expect(await emptyChoices(rules, layers)).toEqual(expected);
