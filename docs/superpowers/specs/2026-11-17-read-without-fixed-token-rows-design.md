@@ -1,6 +1,6 @@
 # A parsed read stores no row for a fixed token or a unit
 
-**Status:** approved by the maintainer, 2026-11-17, with every open question ruled (§ Decided by the maintainer). Written by the engine-api session from the coordinate census (`docs/superpowers/probes/2026-11-17-read-coordinate-census/`) and the code on the hydrate-at-parse branch at `1f0170702`. Entries marked "to verify" are checked by a probe or parity test before they are built. It lands inside the hydrate-at-parse branch (§ Decided by the maintainer).
+**Status:** approved by the maintainer, 2026-11-17, with every open question ruled (§ Decided by the maintainer). Stage one merged as #1227 (`d4d9caeae`), 2026-11-25. Stage two is view plan Task 5, and its cell layout was ruled 2026-12-01 (§ The one-word parsed cell). Written by the engine-api session from the coordinate census (`docs/superpowers/probes/2026-11-17-read-coordinate-census/`) and the code on the hydrate-at-parse branch at `1f0170702`. Entries marked "to verify" are checked by a probe or parity test before they are built. It lands inside the hydrate-at-parse branch (§ Decided by the maintainer).
 
 ## Decided by the maintainer
 
@@ -256,13 +256,14 @@ Approved by the maintainer, 2026-11-17. The two rows marked "to verify" are chec
 
 ## The one-word parsed cell
 
-The census's other layout. Every parsed cell is one word:
+The census's other layout. Every parsed cell is one word, as close to a built cell as one word allows (the maintainer, 2026-12-01: "Whatever makes it identical to a built cell"). The tag word folds into the cell: its low two bits name its form, where a built cell's mark changed edges, which a parsed cell never has.
 
-- the tag word folds into the cell's word;
-- a child cell `[kind, at, 0]` names its record, which gives the kind in its header;
-- a leaf cell `[kind | row, start, end]` names its row, which holds the span;
-- a unit cell is one word already;
-- a slot that can hold a captured interior string keeps two words.
+- **0, a child or a unit:** the built cell's word, bit for bit. A child names its record, whose header gives its kind (today `[kind, at, 0]`); a unit is its kind in chunk 0.
+- **1, a leaf:** it names its row and holds no kind, as a built leaf cell names its entry. The row holds the kind and the span (today `[kind | row, start, end]`).
+- **2, a unit that is or holds `MISSING`:** it names its row, which holds its kind.
+- **3, a captured interior string:** `[length << 2 | 3, start]`, the one form that keeps two words, so a start keeps all 32 bits.
+
+A row and a record address each take 30 bits, as a built cell's address does, and a larger one is refused by name when the read writes it (the maintainer, 2026-12-01). A leaf cell cannot be the built cell's word itself: the built form that names a parsed leaf is a link record, which would add words to every leaf.
 
 **Two stages** (ruled). The stages change different code and are measured apart:
 
@@ -363,7 +364,7 @@ The cascade over a parsed record walks its parsed cells (child cells and list ru
 1. **Probe.** Count the leaves that need the line-start bit, the parsed `object_type_content` lists with a gap, and the gaps that differ from their list's majority, on every census corpus. Check the two public rows marked "to verify": that the parse's error list is computed over the tree at parse, and whether `$snapshot` lists a fixed token (if it does, that comes back as its own row).
 2. **Parity first.** The parity tests above, with the stored facts written beside today's rows and the readers answering both ways. No output change.
 3. **Rows go** (stage one). The walk stops writing fixed-token and unit rows; unit cells take the built form, a unit is listed from its cell, and unit sides are keyed by site; the readers read the stored facts, and the tests that pin rows are retaken.
-4. **The one-word parsed cell** (stage two), as its own change.
+4. **The one-word parsed cell** (stage two): view plan Task 5 (`docs/superpowers/plans/2026-12-01-one-view-per-kind.md`).
 
 ## Open questions for the maintainer
 

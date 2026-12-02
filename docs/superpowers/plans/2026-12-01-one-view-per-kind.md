@@ -2,15 +2,15 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A parsed node is the same view as a built one: no registry, equality by address through `$equals`, a built leaf that is plain data until it is placed, object storage's members written once per kind, and every parsed cell one word, as a built cell is.
+**Goal:** A parsed node is the same view as a built one: no registry, equality by address through `$equals`, a built leaf that is plain data until it is placed, object storage's members written once per kind, every parsed cell one word, as a built cell is, and a link record holding only what its node can't give back.
 
-**Architecture:** Arena storage's record views are already a plain literal of the record's position and shared per-kind functions; what still sets a parsed view apart is the registry (`packages/common/src/identity.ts`), which Task 1 removes in both storages, with `$equals` in its place. Task 2 makes a leaf builder return its kind, text, `$render` and `$engine` only, with a view and its members made when the placed leaf is read; `$with` and `$trivia` stay objects. Task 3 moves object storage's wraps and builders from per-node closures to per-kind shared functions. Task 5 makes every parsed cell one word: a child or a unit is the built cell's word, and a leaf names its row.
+**Architecture:** Arena storage's record views are already a plain literal of the record's position and shared per-kind functions; what still sets a parsed view apart is the registry (`packages/common/src/identity.ts`), which Task 1 removes in both storages, with `$equals` in its place. Task 2 makes a leaf builder return its kind, text, `$render` and `$engine` only, with a view and its members made when the placed leaf is read; `$with` and `$trivia` stay objects. Task 3 moves object storage's wraps and builders from per-node closures to per-kind shared functions. Task 5 makes every parsed cell one word: a child or a unit is the built cell's word, and a leaf names its row. Task 6 makes a link record name its node by its holder and packed site, and read its span from the holder.
 
 **Tech Stack:** TypeScript (ESM, `.ts` imports), Rust (`sittir-core`) and cargo for Task 5, the codegen emitters, vitest, `tsrs`, oxlint, the paired-refs CI run.
 
-**Spec:** `docs/superpowers/specs/2026-12-01-one-view-per-kind-design.md` (approved by the maintainer 2026-12-01). Task 5's spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell.
+**Spec:** `docs/superpowers/specs/2026-12-01-one-view-per-kind-design.md` (approved by the maintainer 2026-12-01). Task 5's spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell. Task 6 amends `docs/superpowers/specs/2026-11-06-arena-trees-from-records-design.md`, whose "The link record stays 8 words" the maintainer reopened on 2026-12-01.
 
-**Status:** Task 1 is #1342, done and in review; Tasks 2–5 are not started. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), one branch per task cut from master after the previous task merges. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
+**Status:** Task 1 is #1342, done and in review; Tasks 2–6 are not started, and land as one PR (§ Tasks 2–6 land as one PR). Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), on one branch cut from master after #1342 merges. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
 
 ## Global Constraints
 
@@ -22,6 +22,16 @@
 - Hand-written source under `packages/common/src`, `packages/codegen/src`, `packages/tools/src` and `packages/types/src` carries no explanatory comments; each new or moved exported declaration gets its glossary entry in `docs/glossary/` in the same PR. A declaration reachable through the engine (`$equals`, a leaf builder's result) carries JSDoc with its usage contract.
 - No spec, plan, PR or task numbers in docs or comments; no new jargon. A `$`-prefixed key is public; a field the literal declares for a member's own use is a symbol key.
 - Each PR: a Codex adversarial review under the end condition before it opens, opened unarmed with the Owner line, merged only on the maintainer's word.
+
+## Tasks 2–6 land as one PR
+
+The maintainer, 2026-12-01: "Can prototype take up the next tasks altogether as one PR? This is taking too many iterations/review cycles".
+- **One branch, one PR.** sittir-prototype cuts it from master after #1342 merges and runs Tasks 2, 3, 4, 5 and 6 in that order. Each task is its own commits with its own targeted tests, red then green, each pushed so CI runs.
+- **The heavy gates run once, on the final head:** the three-way verification, the paired runs on the arm and x64 runners, the census and the ratchets. Codex then runs once, before the PR opens. A task's own "Codex, PR" step is that one run and that one PR. Brainstorm reviews the PR once, then puts the merge question.
+- **No step stops for a ruling before code.** Task 5's and Task 6's Step 1 findings and measurements go in the PR body, and the choices they leave open are made as each step says, then judged at the merge question. Public items are built without rows first and listed in the PR body, as #1227's were.
+- **What still stops the work:** a stop condition a task names, a failed gate, or an arena row slower than master's on any CI CPU. Prototype reports it to brainstorm with its cases and numbers, and nothing is reverted to pass a gate.
+- **Two master gaps are measured on the final head, not fixed here:** arena's first leaf text read against object's, and python's pipeline after the GC against object's, each on the arm and x64 runners. The fix is the next PR (the arena plan's order).
+- **Prototype reports to brainstorm only at a stop or when the PR is ready.**
 
 ## Review Focus
 
@@ -35,6 +45,11 @@
 8. A row, record address or captured-string length past 30 bits: refused by name when the read writes it, never wrapped. Test: Task 5, Step 2 (`a_row_or_address_past_thirty_bits_is_refused`, `captured_text_keeps_its_start_whole`).
 9. A `MISSING` unit inside a list, for example rust `fn f( {`: its kind comes from its row. The parity fixtures' `with_errors` cover it.
 10. A leaf at row 1, sharing its holder's own node: its kind and span come from the holder's side record `AT`. Test: Task 5, Step 2 (the shared fixture `cell-forms.json` holds one).
+11. A linked leaf the parser shows as an alias, or whose kind was restamped: its `$type` and render are as today. Test: Task 6, Step 2 (`a_linked_alias_or_restamped_leaf_keeps_its_type`).
+12. A link to content with no record of its own, which shares its holder's own row: its span comes from the holder. Test: Task 6, Step 2 (`a_link_to_content_with_no_record_reads_its_holders_span`).
+13. One parsed leaf placed in two built holders, then one released: the other still renders, and every count balances. Test: Task 6, Step 2 (`placing_and_releasing_one_leaf_twice_keeps_its_counts`).
+14. A linked leaf kept after its original root is released: it renders from the holder its link holds. Test: Task 6, Step 2 (`a_linked_leaf_outlives_its_roots_release`).
+15. A comment written beside a linked leaf, or a replaced range over its source: both render as today. Test: Task 6, Step 2 (`trivia_and_a_replacement_range_render_at_a_linked_leaf`).
 
 ---
 
@@ -211,7 +226,7 @@ git commit -m "feat(objects): an object node names its kind's members, parsed an
 
 ### Task 4: A view after its record's release or its chunk's free
 
-The maintainer, 2026-12-01: "Tombstone + flag check". Its own PR, after Task 1 merges, independent of Tasks 2 and 3.
+The maintainer, 2026-12-01: "Tombstone + flag check". It lands in the one PR for Tasks 2–6, after Tasks 2 and 3, which it does not depend on.
 
 This task owns what an arena view does once what it names is gone (the maintainer, 2026-12-01, approving one owner), in three cases:
 - **Released, chunk live:** the released bit in the record header; every read refuses.
@@ -247,7 +262,7 @@ it('a stale view is not $equals the record at its reused address', ...); // how 
 
 ### Task 5: A parsed cell is one word
 
-**Status:** planned 2026-12-01, not started. Its own PR, after Task 4 merges, since both change `record-view.ts`'s `parsedLeaf`.
+**Status:** planned 2026-12-01, not started. It lands in the one PR for Tasks 2–6, after Task 4's commits, since both change `record-view.ts`'s `parsedLeaf`.
 
 Its spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell, that spec's stage two ("Two stages, rows first", 2026-11-17); stage one is the token-rows plan (`docs/superpowers/plans/2026-11-17-read-without-fixed-token-rows.md`), merged as #1227. `PARITY` and `CENSUS` below are the commands that plan's File map defines. The maintainer, 2026-12-01, choosing it as the record dedup's first piece: fewer words per node first, then one source per fact. The rest of the dedup is specified after this lands and is measured.
 
@@ -281,13 +296,13 @@ A slot that can hold captured text is two words. Every other slot, and every lis
 - `parsedWidth(forms)` is 2 for a slot whose forms hold text, else 1.
 - No public item changes. If `CellFormat` (`cellFormatOf`) changes shape, Step 1 names it; it is not reachable through `createEngine` (not checked).
 
-- [ ] **Step 1: Propose, before code.** The census (`read_census.rs` and `analyze.mjs`, kept) gains four columns per grammar and corpus: the largest row, the largest record address, the longest captured string, and the leaf and `MISSING` unit cells whose kind differs from their row's (name which kind the cell holds: `NodeFacts::kind` or `display()`). `CENSUS` on every census corpus, then report to brainstorm:
+- [ ] **Step 1: Measure, and choose.** The census (`read_census.rs` and `analyze.mjs`, kept) gains four columns per grammar and corpus: the largest row, the largest record address, the longest captured string, and the leaf and `MISSING` unit cells whose kind differs from their row's (name which kind the cell holds: `NodeFacts::kind` or `display()`). `CENSUS` on every census corpus, then put in the PR body:
   - each bound against its 30 bits, with the grammar's kind bits beside it;
   - the kind column, which must be 0 everywhere;
   - per call site above, whether it already holds the holder's run, and the work each read adds: a child's header word, a leaf's side-record `RUN` word and row words, and in JavaScript whether `parsedLeaf` reads its span eagerly (its coordinate's `$span`) or only for `$text`;
-  - how a leaf cell names its row: by its arena address, as a built cell names its entry, so the row is read without the holder's side record and its `RUN` word; or by the word it starts at in the holder's run plus 2, as today. Propose the arena address unless a reader needs the holder-relative number (a link record's row, a `NodeId`, the census), and name each one found. It comes to the maintainer, since the arena spec rules that a cell names its row by the word it starts at.
+  - how a leaf cell names its row: by its arena address, as a built cell names its entry, so the row is read without the holder's side record and its `RUN` word; or by the word it starts at in the holder's run plus 2, as today. Keep the word in the holder's run, as the arena spec rules. Measure the arena address beside it, and name each reader that needs the holder-relative number (a link record's row, a `NodeId`, the census), for the maintainer to weigh at the merge question.
 
-  A bound a corpus exceeds, or a kind that differs, stops the task. Code starts when brainstorm relays the ruling.
+  A bound a corpus exceeds, or a kind that differs, stops the task. Otherwise the decoder's interface is prototype's choice, with each read it adds in the PR body, and the work goes on.
 - [ ] **Step 2: Write the failing tests.**
   - `cell-forms.json`'s parsed section is rewritten in the new words. It gains the arena those words name: a record's header, and a holder whose side record's run holds a row. It holds one entry of each form: absent (`0`), child (`at << 2`), unit (`kind << 2`), blank arm (`BLANK_UNIT << 2`), leaf at row 1, leaf at row `r` (`r << 2 | 1`), `MISSING` unit (`r << 2 | 2`), and text (`[len << 2 | 3, start]`). Both `every_parsed_form_is_written_and_read_as_the_shared_fixture_holds_it` and `record-cell.test.ts` read it, and each asserts the decoded `Cell` and the re-encoded words.
   - `a_parsed_child_or_unit_cell_is_the_built_cell`: each child and unit entry's word equals `CellWord::of(at, ChangedEdges::default())` or `CellWord::unit(kind)`, and `Cell::decode_built` of it equals `Cell::decode_parsed` of it.
@@ -308,3 +323,86 @@ A slot that can hold captured text is two words. Every other slot, and every lis
 
   A failed gate stops the task and is reported with its numbers. Nothing is reverted to pass a gate.
 - [ ] **Step 7: Mark the plan.** Tick this task and set its Status line and the plan's.
+
+### Task 6: A link record holds only what its node can't give back
+
+**Status:** planned 2026-12-01, not started. It lands in the one PR for Tasks 2–6, after Task 5's commits: a compact link recovers its span through the parsed-cell decode that Task 5 changes.
+
+The maintainer, 2026-12-01, on a brief from Codex, reopens the arena spec's "The link record stays 8 words". The ownership and identity rulings around the link stay. The maintainer placed the task here, made sittir-prototype its executor, and named the `$set` spec (`docs/superpowers/specs/2026-11-26-set-in-place-design.md`, Proposed) as the text-reference work to reconcile with.
+
+**The link today** (master `304e4a833`):
+- `BuiltWriter::link` (`arena/built_write.rs`) and `BuiltImage::link` (`arena/built_image.rs`) write `[kind | LINK, 0, holder, slot word, item, 0, start, end]`. The built cell naming the link is one more word.
+- `cell.rs::linked` refuses words 1 and 5 unless they are 0. `count.rs::release_held` reads the holder at word 2. JavaScript reads the words at fixed offsets (`built-arena.ts`, the `linkedLeaf` decode).
+- `NodeId::packed_site` already holds the slot word and item in one word, `NodeId::of_packed` reads them back, and the codec hands JavaScript `NODE_ID_HOLDER_BITS`, `NODE_ID_WORD_BITS` and `NODE_ID_ITEM_BITS`.
+- `LINK_WORDS`'s doc comment describes an older layout ("tree, row, subtree end"); this task corrects it.
+
+**The candidates:**
+
+| link | words | what it stops storing |
+|---|---|---|
+| three words (preferred) | `[kind \| LINK, holder, packed site]` | the side word, the empty word, the slot word and item apart, and the span |
+| four words | `[kind \| LINK, 0, holder, packed site]` | the same, but keeps the side word the record header has |
+
+The four-word link is taken only for a correctness, speed or implementation advantage Step 1 shows. No field stays to keep an old offset.
+
+**Rulings that stay:**
+- Parsed and built records share one arena and one address space.
+- A link holds its holder's record, so a linked leaf survives the release of its original parsed root.
+- A JavaScript view holds no count of its own on a record.
+- Changed edges are the referencing site's, held in its cell.
+- Source offsets stay relative to the original source, which never changes.
+- A replacement range over the source still applies when linked content is rendered.
+- No edited flag on an ancestor, and nothing that propagates one.
+- `$with` builds as it does today.
+- A navigation row is reached in constant time: no scan, no table per render, and no tree-sitter tree kept.
+
+**Not in this task:**
+- `$set` itself.
+- Two placements sharing one link, until a placement's own state is kept apart from the link's address.
+- A separate source-map table or a new storage form, unless the code shows one is needed.
+- A span as a string-pool entry. The read census measured it and set it aside (arena plan, Task 6d's notes); it comes back only with new evidence.
+
+**Files:**
+- Modify `rust/crates/sittir-core/src/arena/cell.rs` (`LINK_WORDS`, `linked`), `arena/built_write.rs` (`BuiltWriter::link`), `arena/built_image.rs` (`BuiltImage::link`), `arena/count.rs` (`release_held`), `arena/view.rs` (`RecordCtx::linked`, `linked_leaf_place`), `napi_engine.rs` (`LINK_RECORD_WORDS`).
+- Modify `packages/common/src/built-arena.ts` (the link decode, `Arena::linkedLeaf`) and `record-cell.ts` (`RecordCodecConstants`, the `linkedLeaf` cell).
+- Test: `rust/crates/sittir-parity-tests/tests/arena_tree_lifetime.rs` (`a_link_record_takes_eight_words`), `arena/cell-forms.json` (the built section's link entry and `linkWords`), `count.rs` (`a_released_link_record_drops_its_count_of_its_holder_s_record`), `read_census.rs` (the `link_records` tally), `packages/rust/tests/record-cell.test.ts`, and the tests in Step 2.
+- Step 1 lists every other reader, writer, validator and release path it finds, generated code included.
+
+**Interfaces:**
+- Consumes: `NodeId::{packed_site, of_packed, site, address}` (`types.rs`), and Task 5's `Cell::decode_parsed`, through which a link recovers its span from its holder's cell at its site.
+- Produces: `LINK_WORDS` at the ruled width. `Cell::ReadLeaf` keeps its fields (`kind`, `at`, `name`, `span`, `changed`). Its `span` is read from the holder, and so is its `kind` where Step 1 shows the target gives it back.
+- Public items: Step 1 says whether the addon's `LINK_RECORD_WORDS` export counts as public. It is in the native typings, not reachable through `createEngine` (not checked).
+
+- [ ] **Step 1: Audit, and choose.** Put in the PR body:
+  1. every reader, writer, validator and release path of a link record, Rust and TypeScript, generated code included, each by file and symbol;
+  2. whether a stored span ever differs from the one recovered through the link's `NodeId`. Check aliases, restamped kinds, envelope content that shares its holder's own row, zero-width nodes and captured text, on every parity fixture and census corpus;
+  3. whether the header's kind is always the target's. Where it differs (an alias's display kind, a restamped kind), say what the link must keep so a node's `$type` stays as it is;
+  4. whether a link needs the record header's second word, or only ordinary records do;
+  5. whether render preparation uses a link's address as the identity of one placement (`linked_leaf_place`), and so whether two placements of one leaf must keep two links;
+  6. what the `$set` spec would need a link to keep: node identity, provenance, and replacement ranges over the source. Say whether a text reference could stand in for the link without losing any of them or raising the words, and if so, present it before a separate format;
+  7. the comparison of the three-word link, the four-word link and any text-reference alternative, measured where it can be, with a recommendation;
+  8. the arena spec amendment, as text, replacing "The link record stays 8 words" and the engine-dylib spec's three mentions.
+
+  A span or kind the target can't give back stays in the link, and the PR body names each case. The link is three words unless the audit shows a correctness, speed or implementation reason for four. Brainstorm commits the spec amendment to master once the maintainer rules on it at the merge question.
+- [ ] **Step 2: Write the failing tests.**
+  - Codec parity: `cell-forms.json`'s link entry in the ruled words, read by both `every_built_form_is_decoded_as_the_shared_fixture_holds_it` and `record-cell.test.ts`.
+  - The width: `a_link_record_takes_eight_words` becomes `a_link_record_takes_<n>_words`, asserting `LINK_WORDS` and the JavaScript constant.
+  - `a_linked_alias_or_restamped_leaf_keeps_its_type`: `$type` and the render as today.
+  - `a_link_to_content_with_no_record_reads_its_holders_span`.
+  - `a_link_recovers_the_span_it_stored`: on every fixture, the span recovered through each link equals the span today's link stores. Run it first against master's links, which still store it.
+  - `a_linked_leaf_outlives_its_roots_release`, and `placing_and_releasing_one_leaf_twice_keeps_its_counts`.
+  - `trivia_and_a_replacement_range_render_at_a_linked_leaf`.
+  - `a_wide_list_of_linked_leaves_renders_in_linear_run_decodes`: reversed, and interleaved from two sources, as token-rows plan Task 10's `a_rebuilt_list_renders_in_linear_run_decodes` counts.
+  - `a_malformed_link_or_a_link_to_a_released_address_is_refused`, naming what it refuses.
+- [ ] **Step 3: Run them.** Run `cargo test -p sittir-core --no-default-features --features arena arena::`, then `cargo test -p sittir-parity-tests --no-default-features --features arena --test arena_tree_lifetime`, then `pnpm vitest run packages/rust/tests/record-cell.test.ts`. Expected: FAIL on the width and the decoders.
+- [ ] **Step 4: Implement** the ruled link in the writers, both decoders and release.
+- [ ] **Step 5: Run and commit.** Run Step 3's commands and the storage-parity and render-validation suites. Expected: PASS. Commit: `feat(core): a link record holds only what its node can't give back`.
+- [ ] **Step 6: Gates and measurements.** Run the Global Constraints' gates, then measure against master, each as numbers, keeping theoretical savings apart from measured ones. The theory: a three-word link takes 12 bytes, not 32, or 16, not 36, with its cell, before allocation overhead.
+  - link words, and allocation overhead per link;
+  - total arena memory on the paired run's edit workloads;
+  - construction, render and release time;
+  - run-entry decodes (`RUN_ENTRIES_DECODED`);
+  - wide rebuilt lists.
+
+  An arena row slower than master's on any CI CPU stops for brainstorm.
+- [ ] **Step 7: Commit, Codex, PR.** The PR body lists the limitations that remain.

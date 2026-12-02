@@ -14,7 +14,7 @@ describe.each(['object', 'arena'] as const)('a nested config option reaches the 
 		const tried = ts.build.tryStatement({
 			body: ts.build.statementBlock(),
 			finalizer: { body: { statements: [stmt], terminator: ts.kinds.AutomaticSemicolon } }
-		} as never) as unknown as { finalizer(): { terminator(): unknown } };
+		}) as unknown as { finalizer(): { terminator(): unknown } };
 		expect(tried.finalizer().terminator()).toBe(ts.kinds.AutomaticSemicolon);
 	});
 
