@@ -3,10 +3,10 @@
 // after the timed edit, releaseMs), then a whole-tree read (depth: Infinity),
 // then each leaf's $text over the whole trees read once and then read
 // again ten times over (textReadMs, textRereadMs), and the same over the grammar's non-ASCII
-// sources (nonAsciiTextReadMs, nonAsciiTextRereadMs), and, given the built side
-// (built-text.mjs), the same four over the trees rebuilt from both
-// (builtTextReadMs, builtTextRereadMs, builtNonAsciiTextReadMs,
-// builtNonAsciiTextRereadMs).
+// sources (nonAsciiTextReadMs, nonAsciiTextRereadMs). The built side
+// (built-text.mjs) runs the validator's rebuild, tooling a product run never
+// loads, so its pass (builtBatch) runs in a worker of its own
+// (built-worker.mjs) and the corpus pass loads none of it.
 // Every parse adopts its source's style (adoptStyle), as a version that infers
 // the style per tree does on its own, so the versions parse and edit alike; a
 // version whose parse takes no such option ignores it. Adopting sets the
@@ -86,7 +86,7 @@ export function textPhase(roots) {
   return { readMs, rereadMs, texts };
 }
 
-export function corpusBatch(engine, sources, nonAscii = [], built = undefined) {
+export function corpusBatch(engine, sources, nonAscii = []) {
   let start = performance.now();
   const roots = parsePhase(engine, sources);
   const parseMs = performance.now() - start;
@@ -107,12 +107,23 @@ export function corpusBatch(engine, sources, nonAscii = [], built = undefined) {
   const text = textPhase(wholes);
   const foreign = nonAscii.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
   const nonAsciiText = textPhase(foreign);
-  const builtAscii = built?.phase(wholes);
-  const builtForeign = built?.phase(foreign);
   for (const node of foreign) node[Symbol.dispose]?.();
   const times = { parseMs, renderMs, editMs, releaseMs, wholeReadMs, pipelineMs: parseMs + renderMs, textReadMs: text.readMs, textRereadMs: text.rereadMs, nonAsciiTextReadMs: nonAsciiText.readMs, nonAsciiTextRereadMs: nonAsciiText.rereadMs };
-  if (built) Object.assign(times, { builtTextReadMs: builtAscii.readMs, builtTextRereadMs: builtAscii.rereadMs, builtNonAsciiTextReadMs: builtForeign.readMs, builtNonAsciiTextRereadMs: builtForeign.rereadMs });
-  const texts = [...text.texts, ...nonAsciiText.texts, ...(builtAscii?.texts ?? []), ...(builtForeign?.texts ?? [])];
-  const builtCounts = built && { ascii: builtAscii.counts, nonAscii: builtForeign.counts };
-  return { times, roots, renders, editedRenders, editLabels, wholes, texts, builtCounts };
+  const texts = [...text.texts, ...nonAsciiText.texts];
+  return { times, roots, renders, editedRenders, editLabels, wholes, texts };
+}
+
+// One timed pass of the built side over every source and the grammar's
+// non-ASCII sources, each read whole (depth: Infinity, untimed): the trees
+// rebuilt through the factories, their leaf texts read once and then again
+// (builtTextReadMs, builtTextRereadMs, builtNonAsciiTextReadMs,
+// builtNonAsciiTextRereadMs). The whole trees are released before it returns.
+export function builtBatch(engine, sources, nonAscii, built) {
+  const wholes = sources.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
+  const foreign = nonAscii.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
+  const ascii = built.phase(wholes);
+  const others = built.phase(foreign);
+  for (const node of [...wholes, ...foreign]) node[Symbol.dispose]?.();
+  const times = { builtTextReadMs: ascii.readMs, builtTextRereadMs: ascii.rereadMs, builtNonAsciiTextReadMs: others.readMs, builtNonAsciiTextRereadMs: others.rereadMs };
+  return { times, texts: [...ascii.texts, ...others.texts], counts: { ascii: ascii.counts, nonAscii: others.counts } };
 }
