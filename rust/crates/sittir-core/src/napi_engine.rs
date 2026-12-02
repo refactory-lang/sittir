@@ -1301,14 +1301,17 @@ macro_rules! napi_engine {
             /// unknown form before releasing any entry; otherwise releases
             /// every entry and refuses with the first of a count below zero,
             /// an address no entry starts at, and an engine already disposed.
+            /// Answers the chunks freed since JavaScript was last told, a
+            /// read's or a builder's, or null when there are none; a refused
+            /// batch answers none and leaves them to be told next.
             #[::napi_derive::napi]
-            pub fn arena_release(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, batch: ::napi::bindgen_prelude::Float64Array) -> ::napi::Result<()> {
+            pub fn arena_release(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, batch: ::napi::bindgen_prelude::Float64Array) -> ::napi::Result<Option<Vec<u32>>> {
                 let engine = engine_of(engine)?;
                 let entries = $crate::napi_engine::released_entries(&batch)?;
                 let released = engine.written().release_batch(entries).map_err(|e| ::napi::Error::from_reason(e.to_string()));
                 $crate::napi_engine::settle(&env, engine.written())?;
                 released?;
-                Ok(())
+                Ok($crate::napi_engine::take_freed(engine.written()))
             }
 
             /// The bytes the built arena's chunks take, and of them the
@@ -1926,6 +1929,22 @@ fn settle_buffers<T>(env: napi::Env, buffers: &mut Buffers, store: &crate::trivi
 #[cfg(not(feature = "arena"))]
 pub fn settle<T>(_env: &napi::Env, _store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
     Ok(())
+}
+
+/// The chunks `store` freed since JavaScript was last told, now told, or
+/// `None` when there are none.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn take_freed<T>(store: &crate::trivia_store::TriviaStore<T>) -> Option<Vec<u32>> {
+    let freed = std::mem::take(&mut store.buffers().unreported);
+    (!freed.is_empty()).then_some(freed)
+}
+
+/// Without the arena no chunk is freed.
+#[cfg(not(feature = "arena"))]
+#[must_use]
+pub fn take_freed<T>(_store: &crate::trivia_store::TriviaStore<T>) -> Option<Vec<u32>> {
+    None
 }
 
 /// Drops `tree`, then settles its store (`settle`) when that freed what a

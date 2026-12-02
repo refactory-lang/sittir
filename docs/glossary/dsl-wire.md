@@ -864,7 +864,7 @@ Partitions the config's `rules:` functions into `ruleCauses` and
 
 One `edits:` entry: the owner kind it patches, its path key, and the form
 of its placeholder (`PatchForm`: `field`, `variant`, `alias`, `rule`,
-`default`, `group`, `flatten`, `regex`, `preference`, `narrow`, `lead`, or `literal` for a raw
+`default`, `group`, `flatten`, `regex`, `refine`, `preference`, `narrow`, `lead`, or `literal` for a raw
 rule value), with the placeholder's name where it has one. `lifts` names the enrich lifts the entry rewrote or
 renamed while it applied (`WireContext.liftClaims`), so the diagnostic records credit it with the records those
 lifts own.
@@ -1956,7 +1956,11 @@ inside that variant's rule, so its name composes through it:
 `_except_clause_exception` and `_except_clause_exception_as`, not a flat
 `_except_clause_as` that reads as a sibling of the group it lives in. Only the
 minted rule name composes; the arm keeps its own short name, so the spelling
-nests rather than lengthening.
+nests rather than lengthening. A variant declared `{ absent: true }` encloses nothing: it names the
+blank arm beside the variants at the optional's arm paths, so it is no
+ancestor, and `{ '1/0/0': variant('a'), '1/0/1': variant('b'), '1':
+variant('none', { absent: true }) }` mints `root_a`, `root_b` and `root_none`,
+as the automatic `bare` mints `root_bare` beside them.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::readOptionsBlock`
 

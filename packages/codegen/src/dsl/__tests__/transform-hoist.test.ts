@@ -347,8 +347,8 @@ describe('tryHoistSiblingVariants (via transform)', () => {
 			});
 			expect(result.type).toBe('CHOICE');
 			expect(result.members.map((m: any) => m.name)).toEqual(['fn_type_trait_form', 'fn_type_fn_form']);
-			expect(shape(ctx.deposits.get('fn_type_trait_form'))).toEqual(['SEQ', ['OPTIONAL', 'L'], ['PREC', 15, ['SEQ', ['FIELD', 'trait', 'T'], ['FIELD', 'parameters', 'P']]], ['OPTIONAL', 'R']]);
-			expect(shape(ctx.deposits.get('fn_type_fn_form'))).toEqual(['SEQ', ['OPTIONAL', 'L'], ['PREC', 15, ['SEQ', ['SEQ', ['OPTIONAL', 'M'], 'fn'], ['FIELD', 'parameters', 'P']]], ['OPTIONAL', 'R']]);
+			expect(shape(ctx.deposits.get('fn_type_trait_form'))).toEqual(['SEQ', ['CHOICE', 'L', 'BLANK'], ['PREC', 15, ['SEQ', ['FIELD', 'trait', 'T'], ['FIELD', 'parameters', 'P']]], ['CHOICE', 'R', 'BLANK']]);
+			expect(shape(ctx.deposits.get('fn_type_fn_form'))).toEqual(['SEQ', ['CHOICE', 'L', 'BLANK'], ['PREC', 15, ['SEQ', ['SEQ', ['CHOICE', 'M', 'BLANK'], 'fn'], ['FIELD', 'parameters', 'P']]], ['CHOICE', 'R', 'BLANK']]);
 		});
 	});
 });

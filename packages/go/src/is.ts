@@ -907,7 +907,7 @@ export interface IsGuards {
 		arm1<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm1 };
-		arm2<T extends { readonly $type: number } | number>(
+		runeLiteralArm2Arm2<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm2 };
 		arm3<T extends { readonly $type: number } | number>(
@@ -1337,7 +1337,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	});
 	const _supertype_runeLiteralArm2_guard = _vg(_mg(235), {
 		arm1: _kind_RuneLiteralArm2Arm1_guard,
-		arm2: _kind_RuneLiteralArm2Arm2_guard,
+		runeLiteralArm2Arm2: _kind_RuneLiteralArm2Arm2_guard,
 		arm3: _kind_RuneLiteralArm2Arm3_guard,
 		arm4: _kind_RuneLiteralArm2Arm4_guard,
 		arm5: _kind_RuneLiteralArm2Arm5_guard

@@ -250,69 +250,39 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _splitOptions(kind, rest, options);
-	return _buildWithOptions(kind, split.slots, split.given ?? {});
+	return _buildWithOptions(kind, rest, options ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: v };
 }
 
 function _defined(options: object): Record<string, unknown> {
 	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
 }
 
-function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
-	const found = _defined(options);
-	for (const k of keys) {
-		const v = (options as Record<string, unknown>)[k];
-		if (v !== undefined) found[k] = v;
-	}
-	return found;
-}
-
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
-	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
-	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
-		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
-		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
-		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
-		getOwnPropertyDescriptor: (_target, key) => {
-			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
-			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
-		}
-	}) as _LooseFieldInput;
+function _isConfigBag(v: unknown): v is Record<string, unknown> {
+	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _splitOptions(
-	kind: string,
-	rest: _LooseFieldInput,
-	options?: object
-): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const keys = _optionKeys[kind];
-	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
-	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
-	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
-		return { slots: rest, given: explicit };
-	const own: Record<string, unknown> = {};
-	for (const k of keys) {
-		const v = (rest as Record<string, unknown>)[k];
-		if (v !== undefined) own[k] = v;
-	}
-	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
+	if (!_isConfigBag(rest) || !('$type' in rest)) return rest;
+	const { $type: _tag, ...slots } = rest;
+	for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];
+	return slots;
 }
 
-function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {
 	const optioned = _fromOptioned[kind];
-	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
-	return optioned(slots, given);
+	if (optioned === undefined)
+		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
+	return optioned(_untagged(kind, rest), options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -323,13 +293,13 @@ function _resolveByKind<K extends keyof _FromMap>(
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	const split = _splitOptions(kind, rest, options);
-	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
+	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
+		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
-	return fn(rest);
+	return fn(_untagged(kind, rest));
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -1068,9 +1038,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _splitOptions(kind, v, options);
-		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
-			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
+		if (_fromOptioned[kind] !== undefined) return _buildWithOptions(kind, v, options ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -1305,7 +1273,8 @@ const _K22: readonly string[] = ['type_case', 'default_case'];
 const _K23: readonly string[] = ['communication_case', 'default_case'];
 const _K24: readonly string[] = ['send_statement', 'receive_statement'];
 const _K25: readonly string[] = ['call_expression_arm1', 'call_expression_arm2'];
-const _K26: readonly string[] = [
+const _K26: readonly string[] = ['trailingComma'];
+const _K27: readonly string[] = [
 	'map_type',
 	'slice_type',
 	'array_type',
@@ -1315,7 +1284,7 @@ const _K26: readonly string[] = [
 	'generic_type',
 	'qualified_type'
 ];
-const _K27: readonly string[] = [
+const _K28: readonly string[] = [
 	'unary_expression',
 	'binary_expression',
 	'selector_expression',
@@ -1354,11 +1323,11 @@ const _K27: readonly string[] = [
 	'parenthesized_expression',
 	'literal_value'
 ];
-const _K28: readonly string[] = ['interpreted_string_literal_content'];
-const _K29: readonly string[] = ['parameter_declaration', 'variadic_parameter_declaration'];
-const _K30: readonly string[] = ['type_spec', 'type_alias'];
-const _K31: readonly string[] = ['method_elem', 'type_elem'];
-const _K32: readonly string[] = [
+const _K29: readonly string[] = ['interpreted_string_literal_content'];
+const _K30: readonly string[] = ['parameter_declaration', 'variadic_parameter_declaration'];
+const _K31: readonly string[] = ['type_spec', 'type_alias'];
+const _K32: readonly string[] = ['method_elem', 'type_elem'];
+const _K33: readonly string[] = [
 	'unary_expression',
 	'binary_expression',
 	'selector_expression',
@@ -1397,14 +1366,14 @@ const _K32: readonly string[] = [
 	'parenthesized_expression',
 	'variadic_argument'
 ];
-const _K33: readonly string[] = ['literal_element', 'keyed_element'];
-const _K34: readonly string[] = [
+const _K34: readonly string[] = ['literal_element', 'keyed_element'];
+const _K35: readonly string[] = [
 	'_pointer_type_field_declaration_arm',
 	'type_identifier',
 	'qualified_type',
 	'generic_type'
 ];
-const _K35: readonly string[] = ['type_identifier', 'qualified_type', 'generic_type'];
+const _K36: readonly string[] = ['type_identifier', 'qualified_type', 'generic_type'];
 
 export function resolveSourceFile_elements(
 	value: T.SourceFile.LooseConfig['elements']
@@ -3523,30 +3492,12 @@ export function coerceToSpecialArgumentList(
 		throw new TypeError(
 			'SpecialArgumentList: options were given with no specialArgumentListGroup; they belong to the node that specialArgumentListGroup builds'
 		);
-	const _ownOptions = _optionsOf((options[0] ?? {}) as object, ['trailingComma']);
-	const _nestedOptions: Record<string, unknown> = {};
-	for (const _key of ['trailingComma']) {
-		const _nested =
-			_child !== undefined && _child !== null && typeof _child === 'object' && !isNodeValue(_child)
-				? (_child as Record<string, unknown>)[_key]
-				: undefined;
-		if (_nested === undefined) continue;
-		if (_ownOptions[_key] !== undefined)
-			throw new TypeError(
-				`SpecialArgumentList: ${_key} given twice, in the options and in the nested specialArgumentListGroup config`
-			);
-		_nestedOptions[_key] = _nested;
-	}
-	const _forwardedOptions =
-		Object.keys(_nestedOptions).length === 0 && options[0] === undefined
-			? undefined
-			: { ..._nestedOptions, ..._ownOptions };
 	if (_child !== undefined && isNodeOfKind(_child, TSKindId.SpecialArgumentListGroup) && options[0] !== undefined)
 		throw new TypeError('SpecialArgumentList: a built node carries its own options; pass them when the node is built');
 	return F.buildSpecialArgumentList(
 		_child === undefined
 			? undefined
-			: _resolveByKind('special_argument_list_group', _child as _LooseFieldInput, _forwardedOptions)
+			: _resolveByKind('special_argument_list_group', _child as _LooseFieldInput, options[0])
 	);
 }
 
@@ -3756,6 +3707,17 @@ export function coerceToTypeConversionExpression(
 	input: T.TypeConversionExpression.Loose,
 	options?: T.TypeConversionExpression.Options
 ): ReturnType<typeof F.buildTypeConversionExpression> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['trailingComma'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['trailingComma'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('type_conversion_expression: trailingComma given twice, in the options and in the config');
+		if (_own0 !== undefined) {
+			const _merged: Record<string, unknown> = {};
+			_merged['trailingComma'] = _own0;
+			options = _merged as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.TypeConversionExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildTypeConversionExpression>;
 	currentHandle()?.admit?.(TSKindId.TypeConversionExpression, [input]);
@@ -3809,7 +3771,7 @@ export function resolveCompositeLiteral_type(
 		| T.TypeIdentifier
 		| T.GenericType
 		| T.QualifiedType
-	>(value, _K0, _K26);
+	>(value, _K0, _K27);
 }
 
 export function resolveCompositeLiteral_body(
@@ -3880,7 +3842,7 @@ export function resolveLiteralElement_content(
 	value: T.LiteralElement.LooseConfig['content']
 ): Admit<T.LiteralElement['_content']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Expression | T.LiteralValue>(value, _K13, _K27, 'literal_value')),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Expression | T.LiteralValue>(value, _K13, _K28, 'literal_value')),
 		[]
 	);
 }
@@ -3901,7 +3863,7 @@ export function coerceToLiteralElement(input: T.LiteralElement.Loose): ReturnTyp
 					_resolveOne<T.Expression | T.LiteralValue>(
 						configFieldOr(input, 'content', () => input, TSKindId.LiteralElement),
 						_K13,
-						_K27,
+						_K28,
 						'literal_value'
 					)
 			),
@@ -4197,7 +4159,7 @@ export function coerceToInterpretedStringLiteral(
 	return F.buildInterpretedStringLiteral(
 		...(_resolveMany<T.InterpretedStringLiteralContent | T.EscapeSequence>(
 			_elems,
-			_K28,
+			_K29,
 			_super_escape_sequence
 		) as unknown as Parameters<typeof F.buildInterpretedStringLiteral>)
 	);
@@ -5296,7 +5258,7 @@ export function coerceToParameterListElements(
 		...(_listElements(
 			_rest,
 			undefined,
-			(els) => _resolveMany<T.ParameterDeclaration | T.VariadicParameterDeclaration>(els, _K0, _K29),
+			(els) => _resolveMany<T.ParameterDeclaration | T.VariadicParameterDeclaration>(els, _K0, _K30),
 			['parameter_declaration', 'variadic_parameter_declaration']
 		) as unknown as NonEmptyArray<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>)
 	);
@@ -5323,7 +5285,7 @@ export function coerceToTypeDeclarationElements(
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypeDeclarationElements>;
 	return (F.buildTypeDeclarationElements as (...args: unknown[]) => ReturnType<typeof F.buildTypeDeclarationElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.TypeSpec | T.TypeAlias>(els, _K0, _K30), [
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.TypeSpec | T.TypeAlias>(els, _K0, _K31), [
 			'type_spec',
 			'type_alias'
 		]) as unknown as NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>)
@@ -5399,7 +5361,7 @@ export function coerceToInterfaceElems(...input: T.InterfaceElems.LooseArgs): Re
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildInterfaceElems>;
 	return (F.buildInterfaceElems as (...args: unknown[]) => ReturnType<typeof F.buildInterfaceElems>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.MethodElem | T.TypeElem>(els, _K0, _K31), [
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.MethodElem | T.TypeElem>(els, _K0, _K32), [
 			'method_elem',
 			'type_elem'
 		]) as unknown as NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>)
@@ -5565,7 +5527,7 @@ export function coerceToArgumentListElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.VariadicArgument>(_v, _K13, _K32)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.VariadicArgument>(_v, _K13, _K33)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -5678,7 +5640,7 @@ export function coerceToLiteralValueElements(
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildLiteralValueElements>;
 	return (F.buildLiteralValueElements as (...args: unknown[]) => ReturnType<typeof F.buildLiteralValueElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.LiteralElement | T.KeyedElement>(els, _K0, _K33), [
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.LiteralElement | T.KeyedElement>(els, _K0, _K34), [
 			'literal_element',
 			'keyed_element'
 		]) as unknown as NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>)
@@ -5906,7 +5868,7 @@ export function resolveFieldDeclarationArm_type(
 	return _resolveOne<T.PointerTypeFieldDeclarationArm | T.TypeIdentifier | T.QualifiedType | T.GenericType>(
 		value,
 		_K0,
-		_K34
+		_K35
 	);
 }
 
@@ -5924,7 +5886,7 @@ export function coerceToFieldDeclarationArm(
 		_resolveOne<T.PointerTypeFieldDeclarationArm | T.TypeIdentifier | T.QualifiedType | T.GenericType>(
 			configFieldOr(input, 'type', () => input, TSKindId.FieldDeclarationArm),
 			_K0,
-			_K34
+			_K35
 		)
 	);
 }
@@ -6081,6 +6043,17 @@ export function coerceToSpecialArgumentListGroup(
 	input: T.SpecialArgumentListGroup.Loose,
 	options?: T.SpecialArgumentListGroup.Options
 ): ReturnType<typeof F.buildSpecialArgumentListGroup> {
+	if (_isConfigBag(input)) {
+		const _own0 = (input as Record<string, unknown>)['trailingComma'];
+		const _held0 = (options as Record<string, unknown> | undefined)?.['trailingComma'];
+		if (_own0 !== undefined && _held0 !== undefined)
+			throw new TypeError('special_argument_list_group: trailingComma given twice, in the options and in the config');
+		if (_own0 !== undefined) {
+			const _merged: Record<string, unknown> = {};
+			_merged['trailingComma'] = _own0;
+			options = _merged as typeof options;
+		}
+	}
 	if (!_isLooseConfig<T.SpecialArgumentListGroup.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildSpecialArgumentListGroup>;
 	currentHandle()?.admit?.(TSKindId.SpecialArgumentListGroup, [input]);
@@ -6165,7 +6138,7 @@ export function coerceToChannelTypeReceiveOnly(
 export function resolvePointerTypeFieldDeclarationArm_type(
 	value: T.PointerTypeFieldDeclarationArm.LooseConfig['type']
 ): Admit<T.PointerTypeFieldDeclarationArm['_type']> {
-	return _resolveOne<T.TypeIdentifier | T.QualifiedType | T.GenericType>(value, _K0, _K35);
+	return _resolveOne<T.TypeIdentifier | T.QualifiedType | T.GenericType>(value, _K0, _K36);
 }
 
 export function coerceToPointerTypeFieldDeclarationArm<const I extends T.PointerTypeFieldDeclarationArm.Loose>(
@@ -6182,7 +6155,7 @@ export function coerceToPointerTypeFieldDeclarationArm(
 		_resolveOne<T.TypeIdentifier | T.QualifiedType | T.GenericType>(
 			configFieldOr(input, 'type', () => input, TSKindId.PointerTypeFieldDeclarationArm),
 			_K0,
-			_K35
+			_K36
 		)
 	);
 }
@@ -6695,165 +6668,160 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
 	Object.create(null),
 	{
-		special_argument_list: [],
-		type_conversion_expression: ['trailingComma'],
-		special_argument_list_group: ['trailingComma']
+		source_file: ['elements', 'topLevelDeclaration'],
+		package_clause: ['packageIdentifier'],
+		import_declaration: ['content'],
+		import_spec: ['name', 'path'],
+		import_spec_list: ['importSpecListGroup'],
+		const_declaration: ['content'],
+		const_spec: ['names', 'constSpecGroup'],
+		var_declaration: ['content'],
+		var_spec: ['names', 'content'],
+		var_spec_list: ['varSpecs'],
+		function_declaration: ['name', 'typeParameters', 'parameters', 'returnType', 'body'],
+		method_declaration: ['receiver', 'name', 'parameters', 'returnType', 'body'],
+		type_parameter_list: ['typeParameterDeclarations'],
+		type_parameter_declaration: ['names', 'bounds'],
+		parameter_list: ['elements'],
+		parameter_declaration: ['names', 'type'],
+		variadic_parameter_declaration: ['name', 'type'],
+		type_alias: ['name', 'typeParameters', 'type'],
+		type_declaration: ['content'],
+		type_spec: ['name', 'typeParameters', 'type'],
+		expression_list: ['expressions'],
+		parenthesized_type: ['type'],
+		generic_type: ['type', 'typeArguments'],
+		type_arguments: ['typeElems'],
+		pointer_type: ['type'],
+		array_type: ['length', 'element'],
+		implicit_length_array_type: ['element'],
+		slice_type: ['element'],
+		struct_type: ['fieldDeclarationList'],
+		negated_type: ['type'],
+		field_declaration_list: ['fieldDeclarationListGroup'],
+		field_declaration: ['names', 'type', 'fieldDeclarationArm', 'tag'],
+		interface_type: ['interfaceTypeGroup'],
+		method_elem: ['name', 'parameters', 'returnType'],
+		type_elem: ['types'],
+		map_type: ['key', 'value'],
+		function_type: ['parameters', 'result'],
+		block: ['statementList'],
+		statement_list: ['content'],
+		expression_statement: ['expression'],
+		send_statement: ['channel', 'value'],
+		receive_statement: ['receiveStatementGroup', 'right'],
+		inc_statement: ['expression'],
+		dec_statement: ['expression'],
+		assignment_statement: ['left', 'operator', 'right'],
+		short_var_declaration: ['left', 'right'],
+		labeled_statement: ['label', 'statement'],
+		empty_labeled_statement: ['label'],
+		break_statement: ['label'],
+		continue_statement: ['label'],
+		goto_statement: ['labelName'],
+		return_statement: ['expressionList'],
+		go_statement: ['expression'],
+		defer_statement: ['expression'],
+		if_statement: ['initializer', 'condition', 'consequence', 'alternative'],
+		for_statement: ['content', 'body'],
+		for_clause: ['initializer', 'condition', 'update'],
+		range_clause: ['receiveStatementGroup', 'right'],
+		expression_switch_statement: ['initializer', 'value', 'elements'],
+		expression_case: ['value', 'statementList'],
+		default_case: ['statementList'],
+		type_switch_statement: ['initializer', 'alias', 'value', 'elements'],
+		type_case: ['types', 'statementList'],
+		select_statement: ['elements'],
+		communication_case: ['communication', 'statementList'],
+		parenthesized_expression: ['expression'],
+		call_expression: ['content'],
+		variadic_argument: ['expression'],
+		special_argument_list: ['specialArgumentListGroup'],
+		argument_list: ['elements'],
+		selector_expression: ['operand', 'field'],
+		index_expression: ['operand', 'index'],
+		slice_expression: ['operand', 'start', 'end', 'capacity'],
+		type_assertion_expression: ['operand', 'type'],
+		type_conversion_expression: ['type', 'operand', 'trailingComma'],
+		type_instantiation_expression: ['type', 'types'],
+		composite_literal: ['type', 'body'],
+		literal_value: ['elements'],
+		literal_element: ['content'],
+		keyed_element: ['key', 'value'],
+		func_literal: ['parameters', 'returnType', 'body'],
+		unary_expression: ['operator', 'operand'],
+		binary_expression: ['left', 'operator', 'right'],
+		qualified_type: ['package', 'name'],
+		raw_string_literal: ['rawStringLiteralContent'],
+		interpreted_string_literal: ['elements'],
+		escape_sequence_arm1: ['content'],
+		escape_sequence_arm2: ['content'],
+		escape_sequence_arm3: ['content'],
+		escape_sequence_arm4: ['content'],
+		escape_sequence_arm5: ['content'],
+		float_literal_arm1: ['content', 'content2'],
+		float_literal_arm3: ['content'],
+		float_literal_arm4_arm1: ['prefix', 'content'],
+		float_literal_arm4_arm2: ['prefix', 'content'],
+		float_literal_arm4_arm3: ['prefix', 'content'],
+		imaginary_literal_arm1: ['content'],
+		imaginary_literal_arm2: ['content'],
+		imaginary_literal_arm3: ['content'],
+		imaginary_literal_arm4: ['content'],
+		imaginary_literal_arm5: ['content'],
+		imaginary_literal_arm6: ['content'],
+		imaginary_literal_arm7: ['content'],
+		imaginary_literal_arm8: ['content'],
+		imaginary_literal_arm9_arm1: ['content'],
+		imaginary_literal_arm9_arm2: ['content'],
+		imaginary_literal_arm9_arm3: ['content'],
+		rune_literal_arm1: ['content'],
+		rune_literal_arm2_arm1: ['content'],
+		rune_literal_arm2_arm2: ['content'],
+		rune_literal_arm2_arm3: ['content'],
+		rune_literal_arm2_arm4: ['content'],
+		rune_literal_arm2_arm5: ['content'],
+		comment_arm1: ['content'],
+		comment_arm2: ['content'],
+		source_file_arm1: ['statement', 'terminator'],
+		source_file_arm2: ['topLevelDeclaration', 'terminator'],
+		import_specs: ['items'],
+		type_parameter_declarations: ['items'],
+		parameter_list_elements: ['items'],
+		type_declaration_elements: ['items'],
+		type_elems: ['items'],
+		field_declarations: ['items'],
+		interface_elems: ['items'],
+		statements: ['items'],
+		call_expression_arm1: ['function', 'arguments'],
+		call_expression_arm2: ['function', 'typeArguments', 'arguments'],
+		argument_list_elements: ['items'],
+		types: ['items'],
+		literal_value_elements: ['items'],
+		import_spec_list_group: ['importSpecs', 'importSpecListArm'],
+		const_declaration_arm: ['constSpecs'],
+		const_spec_group: ['type', 'value'],
+		var_spec_arm: ['type', 'value'],
+		type_declaration_group: ['elements', 'importSpecListArm'],
+		type_declaration_arm: ['typeDeclarationGroup'],
+		field_declaration_list_group: ['fieldDeclarations', 'importSpecListArm'],
+		field_declaration_arm: ['type'],
+		interface_type_group: ['interfaceElems', 'importSpecListArm'],
+		statement_list_group: ['sourceFileText', 'emptyLabeledStatement'],
+		statement_list_arm: ['statements', 'statementListGroup'],
+		receive_statement_group: ['left', 'operator'],
+		special_argument_list_group: ['type', 'expressions', 'trailingComma'],
+		channel_type_bidirectional: ['value'],
+		channel_type_send_only: ['value'],
+		channel_type_receive_only: ['value'],
+		_pointer_type_field_declaration_arm: ['type'],
+		package_identifier: ['content'],
+		field_identifier: ['content'],
+		type_constraint: ['types'],
+		type_identifier: ['content'],
+		label_name: ['content']
 	}
 );
-const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
-	source_file: ['elements', 'topLevelDeclaration'],
-	package_clause: ['packageIdentifier'],
-	import_declaration: ['content'],
-	import_spec: ['name', 'path'],
-	import_spec_list: ['importSpecListGroup'],
-	const_declaration: ['content'],
-	const_spec: ['names', 'constSpecGroup'],
-	var_declaration: ['content'],
-	var_spec: ['names', 'content'],
-	var_spec_list: ['varSpecs'],
-	function_declaration: ['name', 'typeParameters', 'parameters', 'returnType', 'body'],
-	method_declaration: ['receiver', 'name', 'parameters', 'returnType', 'body'],
-	type_parameter_list: ['typeParameterDeclarations'],
-	type_parameter_declaration: ['names', 'bounds'],
-	parameter_list: ['elements'],
-	parameter_declaration: ['names', 'type'],
-	variadic_parameter_declaration: ['name', 'type'],
-	type_alias: ['name', 'typeParameters', 'type'],
-	type_declaration: ['content'],
-	type_spec: ['name', 'typeParameters', 'type'],
-	expression_list: ['expressions'],
-	parenthesized_type: ['type'],
-	generic_type: ['type', 'typeArguments'],
-	type_arguments: ['typeElems'],
-	pointer_type: ['type'],
-	array_type: ['length', 'element'],
-	implicit_length_array_type: ['element'],
-	slice_type: ['element'],
-	struct_type: ['fieldDeclarationList'],
-	negated_type: ['type'],
-	field_declaration_list: ['fieldDeclarationListGroup'],
-	field_declaration: ['names', 'type', 'fieldDeclarationArm', 'tag'],
-	interface_type: ['interfaceTypeGroup'],
-	method_elem: ['name', 'parameters', 'returnType'],
-	type_elem: ['types'],
-	map_type: ['key', 'value'],
-	function_type: ['parameters', 'result'],
-	block: ['statementList'],
-	statement_list: ['content'],
-	expression_statement: ['expression'],
-	send_statement: ['channel', 'value'],
-	receive_statement: ['receiveStatementGroup', 'right'],
-	inc_statement: ['expression'],
-	dec_statement: ['expression'],
-	assignment_statement: ['left', 'operator', 'right'],
-	short_var_declaration: ['left', 'right'],
-	labeled_statement: ['label', 'statement'],
-	empty_labeled_statement: ['label'],
-	break_statement: ['label'],
-	continue_statement: ['label'],
-	goto_statement: ['labelName'],
-	return_statement: ['expressionList'],
-	go_statement: ['expression'],
-	defer_statement: ['expression'],
-	if_statement: ['initializer', 'condition', 'consequence', 'alternative'],
-	for_statement: ['content', 'body'],
-	for_clause: ['initializer', 'condition', 'update'],
-	range_clause: ['receiveStatementGroup', 'right'],
-	expression_switch_statement: ['initializer', 'value', 'elements'],
-	expression_case: ['value', 'statementList'],
-	default_case: ['statementList'],
-	type_switch_statement: ['initializer', 'alias', 'value', 'elements'],
-	type_case: ['types', 'statementList'],
-	select_statement: ['elements'],
-	communication_case: ['communication', 'statementList'],
-	parenthesized_expression: ['expression'],
-	call_expression: ['content'],
-	variadic_argument: ['expression'],
-	special_argument_list: ['specialArgumentListGroup'],
-	argument_list: ['elements'],
-	selector_expression: ['operand', 'field'],
-	index_expression: ['operand', 'index'],
-	slice_expression: ['operand', 'start', 'end', 'capacity'],
-	type_assertion_expression: ['operand', 'type'],
-	type_conversion_expression: ['type', 'operand', 'trailingComma'],
-	type_instantiation_expression: ['type', 'types'],
-	composite_literal: ['type', 'body'],
-	literal_value: ['elements'],
-	literal_element: ['content'],
-	keyed_element: ['key', 'value'],
-	func_literal: ['parameters', 'returnType', 'body'],
-	unary_expression: ['operator', 'operand'],
-	binary_expression: ['left', 'operator', 'right'],
-	qualified_type: ['package', 'name'],
-	raw_string_literal: ['rawStringLiteralContent'],
-	interpreted_string_literal: ['elements'],
-	escape_sequence_arm1: ['content'],
-	escape_sequence_arm2: ['content'],
-	escape_sequence_arm3: ['content'],
-	escape_sequence_arm4: ['content'],
-	escape_sequence_arm5: ['content'],
-	float_literal_arm1: ['content', 'content2'],
-	float_literal_arm3: ['content'],
-	float_literal_arm4_arm1: ['prefix', 'content'],
-	float_literal_arm4_arm2: ['prefix', 'content'],
-	float_literal_arm4_arm3: ['prefix', 'content'],
-	imaginary_literal_arm1: ['content'],
-	imaginary_literal_arm2: ['content'],
-	imaginary_literal_arm3: ['content'],
-	imaginary_literal_arm4: ['content'],
-	imaginary_literal_arm5: ['content'],
-	imaginary_literal_arm6: ['content'],
-	imaginary_literal_arm7: ['content'],
-	imaginary_literal_arm8: ['content'],
-	imaginary_literal_arm9_arm1: ['content'],
-	imaginary_literal_arm9_arm2: ['content'],
-	imaginary_literal_arm9_arm3: ['content'],
-	rune_literal_arm1: ['content'],
-	rune_literal_arm2_arm1: ['content'],
-	rune_literal_arm2_arm2: ['content'],
-	rune_literal_arm2_arm3: ['content'],
-	rune_literal_arm2_arm4: ['content'],
-	rune_literal_arm2_arm5: ['content'],
-	comment_arm1: ['content'],
-	comment_arm2: ['content'],
-	source_file_arm1: ['statement', 'terminator'],
-	source_file_arm2: ['topLevelDeclaration', 'terminator'],
-	import_specs: ['items'],
-	type_parameter_declarations: ['items'],
-	parameter_list_elements: ['items'],
-	type_declaration_elements: ['items'],
-	type_elems: ['items'],
-	field_declarations: ['items'],
-	interface_elems: ['items'],
-	statements: ['items'],
-	call_expression_arm1: ['function', 'arguments'],
-	call_expression_arm2: ['function', 'typeArguments', 'arguments'],
-	argument_list_elements: ['items'],
-	types: ['items'],
-	literal_value_elements: ['items'],
-	import_spec_list_group: ['importSpecs', 'importSpecListArm'],
-	const_declaration_arm: ['constSpecs'],
-	const_spec_group: ['type', 'value'],
-	var_spec_arm: ['type', 'value'],
-	type_declaration_group: ['elements', 'importSpecListArm'],
-	type_declaration_arm: ['typeDeclarationGroup'],
-	field_declaration_list_group: ['fieldDeclarations', 'importSpecListArm'],
-	field_declaration_arm: ['type'],
-	interface_type_group: ['interfaceElems', 'importSpecListArm'],
-	statement_list_group: ['sourceFileText', 'emptyLabeledStatement'],
-	statement_list_arm: ['statements', 'statementListGroup'],
-	receive_statement_group: ['left', 'operator'],
-	special_argument_list_group: ['type', 'expressions', 'trailingComma'],
-	channel_type_bidirectional: ['value'],
-	channel_type_send_only: ['value'],
-	channel_type_receive_only: ['value'],
-	_pointer_type_field_declaration_arm: ['type'],
-	package_identifier: ['content'],
-	field_identifier: ['content'],
-	type_constraint: ['types'],
-	type_identifier: ['content'],
-	label_name: ['content']
-});

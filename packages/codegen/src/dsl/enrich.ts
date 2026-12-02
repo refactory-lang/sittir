@@ -22,7 +22,7 @@ import {
 	type DisplayFamilies
 } from './rule-transforms.ts';
 import { makeRuleMetadata, normalizeEnumMembers } from './rule-metadata.ts';
-import { isLexedBoundary, SyntacticRuleWalker } from './rule-walker.ts';
+import { isLexedBoundary, RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
 import type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
 import type { EnrichRule } from '../grammar-shapes/enrich-type.ts';
 import {
@@ -95,13 +95,14 @@ import {
 	type RuleListEntry,
 	peelPrecs,
 	unwrapPrec,
-	mintAddsNodeLevel
+	mintAddsNodeLevel,
+	isEmptyChoice
 } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
 import { enrichWhitespace, type EnrichedWhitespace } from './whitespace.ts';
 import { LAYOUT_SUPERTYPE } from './primitives/spacing.ts';
 import { compileWordMatcher, matchesWordShape } from '../util/word-matcher.ts';
-import { distributeLeafEnum, distributeTokenForms, factorSharedOptional, type AuthoredSitePaths, type SitePaths } from './transform/token-forms.ts';
+import { canonicalRuleText, distributeLeafEnum, distributeTokenForms, factorSharedOptional, splitsIntoForms, type AuthoredSitePaths, type SitePaths } from './transform/token-forms.ts';
 import { ENRICH_AUTOMATIC_VARIANTS_KEY, isSupertypeOwner, seedAutomaticVariants, stampAutomaticVariants, type AutomaticVariants, type CopyBase } from './automatic-variants.ts';
 import { predictedSymbolSourceOf } from './symbol-table.ts';
 import { armNameOf, undisplayedKindAddress } from './arm-names.ts';
@@ -143,37 +144,49 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const hasWrapper = 'grammar' in base;
 	const baseRules = baseRulesOf<Rule>(base);
 	if (!baseRules) return base as unknown as EnrichedGrammar<B>;
-	const rulesBag: Record<string, Rule> = { ...baseRules };
 	const grammarMeta = (hasWrapper ? base.grammar : base) as
 		| { word?: string | null | ((dollar: unknown) => unknown) }
 		| undefined;
+	const wordName = extractWordName(grammarMeta?.word);
+	const externals = extractGrammarRuleList(base, hasWrapper, 'externals');
+	const unhoistableNames = new Set([...ruleListParts(externals).names, ...(wordName === null ? [] : [wordName])]);
+	const textTokenSymbol = nativeRuleFn<(name: string) => Rule>('sym');
+	const factoredOwners = new Set<string>();
+	const formTokens = mintInlineTextTokens(baseRules, {
+		symbol: textTokenSymbol,
+		unhoistable: unhoistableNames,
+		selects: (site, owner) => {
+			const body = factorSharedOptional(site as unknown as RuntimeRule);
+			if (!splitsIntoForms(body)) return undefined;
+			if (body !== (site as unknown as RuntimeRule)) factoredOwners.add(owner);
+			return body as unknown as Rule;
+		},
+		sameForms: (name, first, other) =>
+			authored.fieldSites?.has(name) !== true &&
+			authored.variantSites?.has(name) !== true &&
+			[first, other].every((body) => new RuleWalker<Rule>().find(body, isEmptyChoice) === undefined) &&
+			canonicalRuleText(distributeTokenForms(first as unknown as RuntimeRule, name)) === canonicalRuleText(distributeTokenForms(other as unknown as RuntimeRule, name))
+	});
+	const rulesBag: Record<string, Rule> = { ...formTokens.rules };
 	const supertypeNames = extractGrammarSymbolNames(base, hasWrapper, 'supertypes');
 	const inlineNames = extractGrammarSymbolNames(base, hasWrapper, 'inline');
 	const authoredExtras = authoredExtrasOf(base, hasWrapper, authored.extras);
 	const ctx = EnrichCtx.create({
 		rulesBag,
 		supertypeNames,
-		externals: extractGrammarRuleList(base, hasWrapper, 'externals'),
+		externals,
 		inline: inlineNames,
 		extras: ruleListEntries(authoredExtras ?? grammarListOf(base, hasWrapper, 'extras'), 'extras'),
-		word: extractWordName(grammarMeta?.word),
-		wordMatcher: compileWordMatcher(extractWordName(grammarMeta?.word), rulesBag),
+		word: wordName,
+		wordMatcher: compileWordMatcher(wordName, rulesBag),
 		authoredGroupBodies: authored.groupBodies ?? [],
 		priorOrigins: getEnrichRuleOrigins(baseInput)
 	});
 	const { kwRules, clauseGroupRules, ruleOrigins } = ctx;
+	for (const owner of factoredOwners) ctx.shapes.record('shared-optional-choice', owner);
 	const priorLayout = ctx.priorOrigins.get(LAYOUT_SUPERTYPE)?.kind === 'whitespace' ? rulesBag[LAYOUT_SUPERTYPE] : undefined;
 	if (priorLayout !== undefined) delete rulesBag[LAYOUT_SUPERTYPE];
-	const enrichedRules: Record<string, Rule> = {};
-	for (const name of Object.keys(rulesBag)) {
-		const rule = rulesBag[name];
-		enrichedRules[name] = rule ? applyFieldWrapPasses(name, rule, ctx) : rule!;
-	}
-	for (const name of Object.keys(enrichedRules)) {
-		const rule = enrichedRules[name];
-		if (!rule) continue;
-		enrichedRules[name] = flattenedListBody(rule, ctx.sourceSymbols);
-	}
+	const enrichedRules: Record<string, Rule> = { ...rulesBag };
 	const literalAliasStorage = mintInlineLiteralAliasStorage(enrichedRules, { word: ctx.word ?? undefined });
 	Object.assign(enrichedRules, literalAliasStorage.rules);
 	for (const name of literalAliasStorage.storageNames) ruleOrigins.set(name, { kind: 'literal-alias-storage' });
@@ -190,16 +203,6 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 			})
 		);
 	}
-	const enrichedSymbols = enrichSymbolSource(ctx, { ...enrichedRules, ...ctx.kwRules, ...ctx.clauseGroupRules });
-	const unaliased = unaliasOverloadedDisplays(enrichedRules, { symbols: enrichedSymbols, families: authored.displayFamilies ?? new Map() });
-	for (const [name, rule] of Object.entries(unaliased)) enrichedRules[name] = applyFieldWrapPasses(name, rule, ctx);
-	for (const name of Object.keys(enrichedRules)) {
-		const rule = enrichedRules[name];
-		if (!rule) continue;
-		enrichedRules[name] = distributeExclusiveFieldChoices(rule, enrichedRules);
-	}
-	const wordName = extractWordName(grammarMeta?.word);
-	const unhoistableNames = new Set([...ruleListParts(ctx.externals).names, ...(wordName === null ? [] : [wordName])]);
 	for (const name of Object.keys(enrichedRules)) {
 		const rule = enrichedRules[name];
 		if (!rule) continue;
@@ -223,7 +226,21 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		const hoisted = hoistTokenForms(name, rule, ctx, counter, unhoistableNames, tokenFormParents, sites);
 		if (hoisted !== rule) enrichedRules[name] = hoisted;
 	}
-	const hoistCtx = ctx.withHoist({
+	const formCtx = ctx.withSupertypes(tokenFormParents);
+	for (const name of Object.keys(enrichedRules)) {
+		const rule = enrichedRules[name];
+		if (!rule) continue;
+		enrichedRules[name] = flattenedListBody(applyFieldWrapPasses(name, rule, formCtx), ctx.sourceSymbols);
+	}
+	const enrichedSymbols = enrichSymbolSource(formCtx, { ...enrichedRules, ...ctx.kwRules, ...ctx.clauseGroupRules });
+	const unaliased = unaliasOverloadedDisplays(enrichedRules, { symbols: enrichedSymbols, families: authored.displayFamilies ?? new Map() });
+	for (const [name, rule] of Object.entries(unaliased)) enrichedRules[name] = applyFieldWrapPasses(name, rule, formCtx);
+	for (const name of Object.keys(enrichedRules)) {
+		const rule = enrichedRules[name];
+		if (!rule) continue;
+		enrichedRules[name] = distributeExclusiveFieldChoices(rule, enrichedRules);
+	}
+	const hoistCtx = formCtx.withHoist({
 		separatedListNameCounts: collectSeparatedListNameProposals(enrichedRules, ctx.sourceSymbols),
 		hiddenListPromotionNames: new Map(),
 		ownerPrefixedListSlots: new Map()
@@ -235,7 +252,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 			opt: 0,
 			grp: 0,
 			arm: 0,
-			supertypeNames,
+			supertypeNames: formCtx.supertypeNames,
 			elementChoices: elementChoiceSlots(rule, authored.fieldSites?.get(name) ?? [], ruleOrigins),
 			oneFieldArms: oneFieldArmsOf(rule, authored.fieldSites?.get(name) ?? [])
 		});
@@ -259,10 +276,10 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	}
 	const mergedRules = { ...enrichedRules, ...kwRules, ...clauseGroupRules };
 	collapseSingletonMintOrdinals(mergedRules, clauseGroupRules, ruleOrigins);
-	for (const parent of tokenFormParents) annotateTokenFormArms(parent, mergedRules, isSupertypeOwner(parent, mergedRules, supertypeNames, inlineNames));
+	for (const parent of tokenFormParents) annotateTokenFormArms(parent, mergedRules, isSupertypeOwner(parent, mergedRules, formCtx.supertypeNames, inlineNames));
 	for (const name of Object.keys(mergedRules)) {
 		const rule = mergedRules[name];
-		if (rule) mergedRules[name] = applyNodeChoiceFieldWrap(name, rule, mergedRules, ctx);
+		if (rule) mergedRules[name] = applyNodeChoiceFieldWrap(name, rule, mergedRules, formCtx);
 	}
 	synthesizeFieldEnumRules(mergedRules, ruleOrigins);
 	const elementSupertypes = [...ruleOrigins].flatMap(([name, origin]) =>
@@ -270,15 +287,15 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	);
 	const automaticVariants = stampAutomaticVariants(
 		mergedRules,
-		new Set([...supertypeNames, ...elementSupertypes]),
+		new Set([...formCtx.supertypeNames, ...elementSupertypes]),
 		inlineNames,
 		new Set(elementSupertypes),
 		ctx.sourceSymbols,
 		seedAutomaticVariants(baseInput)
 	);
 	const textTokens = mintInlineTextTokens(mergedRules, {
-		symbol: nativeRuleFn<(name: string) => Rule>('sym'),
-		namingRules: baseRules
+		symbol: textTokenSymbol,
+		namingRules: formTokens.rules
 	});
 	for (const name of Object.keys(mergedRules)) delete mergedRules[name];
 	Object.assign(mergedRules, textTokens.rules);
@@ -568,6 +585,8 @@ function defaultTokenFormArm(members: readonly Rule[], rules: Record<string, Rul
 		const t = (rule as { type?: string }).type ?? '';
 		if (t === 'PATTERN') return { leaves: 1, patterns: 1, enums: 0 };
 		if (t === 'STRING') return { leaves: 1, patterns: 0, enums: 0 };
+		const optional = optionalContentOf(rule);
+		if (optional !== undefined) return measure(optional);
 		const kids = (rule as unknown as { members?: RuntimeRule[] }).members ?? [(rule as unknown as { content?: RuntimeRule }).content];
 		const own = t === 'CHOICE' && kids.every((kid) => (kid as { type?: string } | undefined)?.type === 'STRING') ? 1 : 0;
 		return kids.reduce<Measure>(
@@ -683,7 +702,7 @@ function applyChoiceArmFieldWrap(ruleName: string, rule: Rule, ctx: EnrichCtx): 
 	const { supertypeNames, rulesBag } = ctx;
 	if (ruleName.startsWith('_')) return rule;
 	const { precs: precStack, core: cursor } = peelPrecs(rule);
-	if (!isChoiceType(cursor.type)) return rule;
+	if (!isArmChoice(cursor)) return rule;
 	const armMembers = (cursor as unknown as { members: Rule[] }).members;
 	let anyArmChanged = false;
 	const newArms = armMembers.map((arm) => {
@@ -1037,6 +1056,11 @@ function applyNodeChoiceFieldWrap(ruleName: string, rule: Rule, mergedRules: Rec
 			}
 		}
 
+		const optional = optionalContentOf(r);
+		if (optional !== undefined) {
+			const visited = visit(optional, suppressed, scope);
+			return visited === optional ? r : withOptionalContent(r, visited);
+		}
 		const bag = r as unknown as { members?: readonly Rule[]; content?: Rule };
 		if (Array.isArray(bag.members)) {
 			const isChoice = isChoiceType((r as { type: string }).type);
@@ -2379,11 +2403,13 @@ function elementChoiceSlots(
 			return;
 		}
 		switch (node.type) {
-			case CHOICE:
-				if (repeat !== undefined && isTopologyMixed(partitionChoiceArms(node, dslArmStage))) {
+			case CHOICE: {
+				const optional = optionalContentOf(node);
+				const dispatch = optional === undefined ? node : optional.type === CHOICE && !node.members.includes(optional) ? optional : undefined;
+				if (dispatch !== undefined && repeat !== undefined && isTopologyMixed(partitionChoiceArms(dispatch, dslArmStage))) {
 					const authored = authoredAt(repeat.path) ?? authoredAt([...repeat.path, 0]);
-					const found: ElementSlot = { slot: authored ?? elementSlotName(node as Rule, repeat.separated ? 'separated' : 'repeat', ruleOrigins), authoredSlot: authored !== undefined };
-					const key = ruleKey(node as RuntimeRule);
+					const found: ElementSlot = { slot: authored ?? elementSlotName(dispatch as Rule, repeat.separated ? 'separated' : 'repeat', ruleOrigins), authoredSlot: authored !== undefined };
+					const key = ruleKey(dispatch as RuntimeRule);
 					const known = slots.get(key);
 					if (known !== undefined && known.slot !== found.slot) {
 						throw new Error(`enrich: one element choice sits in two slots, '${known.slot}' and '${found.slot}'`);
@@ -2392,6 +2418,7 @@ function elementChoiceSlots(
 				}
 				node.members.forEach((m, i) => walk(m, [...path, i], repeat));
 				return;
+			}
 			case SEQ:
 				node.members.forEach((m, i) => walk(m, [...path, i], repeat === undefined ? undefined : { path: repeat.path, separated: true }));
 				return;

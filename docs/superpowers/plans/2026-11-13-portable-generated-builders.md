@@ -298,6 +298,67 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 - [ ] **Step 3: Place the last item in both builds, and refuse a misplaced one** for a caller the types don't reach. The runtime build already places a `final` seat and refuses a list whose last item builds in none of its last element's forms. The generated build refuses every `final` seat today (`emit/build.ts`, "holding a list's last element"), which also leaves rust's `statement.match` ungenerated; it gains the placement and the same refusal.
 - [ ] **Step 4: Three-way verification,** with the validation rows the narrowing moves, if any, sent to brainstorm before the commit.
 
+### Task 9: A fold is one kind with one builder
+
+**Status:** not started; its wait is over, since the loose-options work merged as #1341 (`a8e5c581a`), 2026-12-01. Executor: sittir-implement. The spec's "A fold is one kind with one builder" and its two rulings ("A fold is declared", "A fold's placement is checked at run time only in the `'runtime'` admit mode") are the authority. The census and the estimates below were read on master; each "not checked" is a question for the step that reaches it.
+
+**The folds** (the bindings derivation's `aliases`, with each kind's `render-bodies.json` compared and join stamps taken together):
+
+| grammar | folded name | grammar kinds | after this task |
+|---|---|---|---|
+| rust | `qualified_identifier` | `scoped_identifier`, `scoped_type_identifier`, `scoped_type_identifier_in_expression_position` | one kind, builder `qualifiedIdentifier` |
+| typescript | `qualified_identifier` | `nested_identifier`, `nested_type_identifier` | one kind, builder `qualifiedIdentifier` |
+| python | `lambda_expression` | `lambda`, `lambda_within_for_in_clause` | one kind, builder `lambdaExpression` |
+| python | `bare_tuple_pattern` | `pattern_list`, `case_pattern_list` | one kind, builder `bareTuplePattern` |
+| python | `map_rest_pattern` | `dictionary_splat_pattern`, `splat_pattern_dictionary` | one kind, builder `mapRestPattern` |
+| python | `rest_pattern` | `list_splat_pattern`, `splat_pattern_list` | one kind, builder `restPattern`; only `list_splat_pattern`'s `pattern` carries a join stamp, and the stamps are taken together |
+| python | `qualified_identifier` | `dotted_name`, `member_type` | unfolds: `dotted_name`'s qualifier is optional, `member_type`'s required |
+| python | `block_statement` | `block`, `suite_inline` | unfolds: `block` ends adjacent and dedented, `suite_inline` with a newline seam |
+
+**What the grammar kind keys today, and the fold's replacement:**
+- `$type`: the parser names every symbol under a fold by the folded name (rust `parser.c`: `sym_scoped_identifier`, `sym_scoped_type_identifier_in_expression_position` and `sym_scoped_type_identifier` all spell `qualified_identifier`), so a parsed node's `$type` is already the folded name. The record keeps the grammar kind's id, internal as an alias envelope's storage is; reads dispatch every id under the fold to the one kind through a table stamped at codegen.
+- Builder: the folded name has no node-model entry today, so it has no builder, and a rebuild of a parsed node drops the text below it. It gets one node and one builder, which chooses no grammar kind. A built node carries the id of the fold's first grammar kind in the order its `merge` lists them.
+- Slot types: the builder returns the exact type of its input; a position's slot type is the fold's type narrowed to the grammar kind the position holds (the model's `fieldAliasMap`, per owner and slot), so `qualifiedIdentifier({ qualifier: 'x', name: 'super' })` type-checks at rust `call_expression.function` and not at `field_declaration.type`.
+- Native: one `AnyNode` variant per fold in place of one per grammar kind (rust `render/node.rs` has three today), whose slot types are the union of the grammar kinds' slot contents.
+- Spacing sites: each site is emitted once per grammar kind today, with identical rows (rust `render/options.rs`, the `qualified_identifier` rows); a fold emits one set.
+- Edge rows: `edgeSitesOf` drops a kind whose name resolves to more than one id, so rust's `qualified_identifier` has no edge row today (predicted from the code; not checked against `EDGE_SITES`). One kind gains one, which can move render rows.
+- Run-time placement: a folded node placed at a slot has its children checked against the grammar kind that position holds, through the handle's `admit` in `verifyStructure: 'runtime'`. The default `'compileTimeOnly'` handle has no `admit`, so the generated site evaluates nothing.
+
+**Files:**
+- Create: `packages/codegen/src/dsl/verbs/merge.ts` (the `merge(name, kinds)` verb, beside `verbs/rename.ts`), and its export from the authoring DSL
+- Modify: `packages/codegen/src/bindings/grammar-bindings.ts` (`deriveGrammarBindings` records one merge per fold in place of `aliases`; `grammarBindingsPatches` stops writing per-site aliases), `packages/codegen/src/bindings/module.ts` (`printBindingsModule` writes `merge(...)` declarations)
+- Modify: `packages/codegen/src/compiler/alias-envelopes.ts` (the storage-count check reaches use-site displays), `packages/codegen/src/compiler/model/node-map.ts` (the fold's node; `resolveSlotAliasPairs`)
+- Modify: the emitters that key by grammar kind: `emitters/factories.ts` and the typed overlays (builder and types), `emitters/render-module.ts` (the native variant and the id dispatch), `emitters/render-options-rs.ts` (spacing and edge rows). Which other emitter keys a kind's builder or variant by grammar kind is not checked.
+- Regenerate: `packages/{rust,typescript,python}/grammar.bindings.ts` (`tool bindings-inventory --write`), then `pnpm run regen:all`
+- Modify: `packages/tools/src/validate/factory-storage.ts`, or whichever validator owns the rebuild rows (Step 1)
+- Test: `packages/codegen/src/dsl/__tests__/merge.test.ts`, `packages/codegen/src/bindings/__tests__/grammar-bindings.test.ts`, a per-grammar rebuild test in `packages/{rust,typescript,python}/tests/`, a type test per grammar for the narrowed slot types, the validator's own tests
+
+- [ ] **Step 1: The validator fails a rebuild that drops text.** The three losses passed the factory-storage rows silently; prototype's bench caught them only by comparing read and rebuilt leaf text by kind.
+  - Find out why the rows let them through. It is not checked whether the rows compare only the kinds a rebuild reaches, compare a rebuilt subtree against itself, or skip a node whose kind has no builder.
+  - Add the check the validator lacks, whichever of these it is: the rebuilt tree's leaf text equals the read tree's, or the rebuilt subtree renders the source span it was read from. A kind with no builder is a failed row, never a skip.
+  - Red first on master: the check fails on the three losses (rust `Result`, typescript `Iterable.Keyed`, python `*objects`) in both storages, and on no other corpus entry, or every other entry it fails is listed for brainstorm before Step 5. It turns green in Step 6. The row counts rise and fall within this task's PR, so no ceiling moves on master.
+  - Cost: validation time only, the tooling path; no product path changes. Measure the validator's time before and after, and state it in the PR.
+- [ ] **Step 2: Write the failing tests.**
+  - The text losses, in object and arena storage: parse, rebuild through the builders, render equals the source. Rust `Result` as a scoped type path, typescript `Iterable.Keyed<K, V>`, python `objects` (the `*objects` rest in a case list pattern, corpus "Matching multiple values", `splat_pattern_list` under `rest_pattern`), and one row per remaining fold: rust `a::b()` and `<T as a::B>::C`, python a lambda in a comprehension's `for … in` clause, `*rest` and `**rest` in an assignment target and a `case` pattern, a bare tuple pattern in both.
+  - `merge`: a fold whose slots, options or templates disagree is refused with a blocking diagnostic naming the kinds and the first difference; templates that differ only in join stamps agree; the verb writes the alias at every use site, in both runtimes.
+  - The derivation writes one `merge` per fold and no per-site alias; python's `dotted_name`/`member_type` and `block`/`suite_inline` are not merged.
+  - A display with no rule of its own over two or more nonterminal grammar kinds that no `merge` declares is refused with `alias-envelope-storage-count`. Displays over terminal kinds are not folds and pass unchanged: typescript's word displays and `string_fragment`, rust's `doc_comment`.
+  - Types: `qualifiedIdentifier({ qualifier: 'x', name: 'super' })` is assignable at an expression position and not at a type position (rust); the matching pair in typescript.
+  - Run-time placement: under `verifyStructure: 'runtime'`, the rust `x::super` value placed at `field_declaration.type` is refused, naming the kind and the slot; under the default it is not checked.
+- [ ] **Step 3: Run them and confirm they fail** for the reason each names.
+- [ ] **Step 4: The verb and the derivation.** Add `merge`, move the derivation to it, regenerate the three `grammar.bindings.ts`. Each must stay enrich's fixpoint (`bindings-inventory --check`).
+- [ ] **Step 5: The fold's node, builder, types, native variant and tables,** and the check extended to use-site displays.
+- [ ] **Step 6: Three-way verification,** in both storages:
+  - the tests of Step 2, and Step 1's validator check green on the three losses;
+  - `pnpm run regen:all` and the generated diff: the three grammars' `grammar.bindings.ts`, python's parser for the two unfolds, and the per-kind tables; any other moved file is a finding;
+  - `pnpm run validate:history` against master, numbers compared; the rust `qualified_identifier` edge row, and any row it moves, goes to brainstorm before the commit;
+  - the suite, the workspace type-check and the type tests.
+- [ ] **Step 7: Open the PR** with `Owner: sittir-implement`, the validator's time before and after, and these API rows:
+  - new builders: rust and typescript `qualifiedIdentifier`; python `lambdaExpression`, `bareTuplePattern`, `mapRestPattern`, `restPattern`;
+  - internal, leaving the public build namespace: rust `scopedIdentifier`, `scopedTypeIdentifier`, `scopedTypeIdentifierInExpressionPosition`; typescript `nestedIdentifier`, `nestedTypeIdentifier`; python `lambda`, `lambdaWithinForInClause`, `patternList`, `casePatternList`, `dictionarySplatPattern`, `splatPatternDictionary`, `listSplatPattern`, `splatPatternList`;
+  - python `$type` of parsed nodes: `dotted_name` and `member_type` in place of `qualified_identifier`, `block` and `suite_inline` in place of `block_statement`;
+  - the node-type unions that follow, and the new `merge` verb.
+
 ## Follow-ups
 
 - **Aliasing a lift that an `options:` key addresses fails enrich.** When the grammar bindings alias an enrich lift and the grammar's `options:` block addresses that lift by name, evaluating the layer throws `resolveLiftNames: '<lift>' carries a variant name but is not a rule enrich minted`. No grammar hits this today, because the bindings keep the two kinds apart. The case: python's `integer_legacy_octal_long` has `{ 'marker:': preference('L') }`. Derive python's bindings with `sameShapeAs` not counting options, and the bindings alias it into `octal_big_integer_number_literal` (`integer_legacy_octal: { "-2": alias(…), "-1": alias(…) }`). `bindings-inventory --write` then fails evaluating the layer it wrote. The fix belongs in the enrich/wire layer: an alias at a lift should carry the lift's options with it, or refuse with the options key named.

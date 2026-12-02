@@ -7832,7 +7832,7 @@ The raw symbols a parser folds onto another public symbol: the entries of `ts_sy
 
 ### `packages/codegen/src/compiler/canonical-rules.ts::canonicalChoiceRule`
 
-Canonicalizes a choice. A choice with a blank arm becomes `OPTIONAL` over its other arms, carrying the choice's own facts (`dsl/rule-patterns.ts::optionalContentOf`, which takes every blank arm wherever it sits), so `choice(a, b, blank())` canonicalizes as `optional(choice(a, b))`; a choice of nothing but blanks is blank, the empty choice (`dsl/rule-patterns.ts::withoutBlankMembers`); a singleton is peeled; and common fields are factored when safe. A tree-sitter `CHOICE` with `BLANK` is accepted at the compiler boundary without adding blank to the compiler Rule union.
+Canonicalizes a choice. A choice with a blank arm becomes `OPTIONAL` over its other arms, carrying the choice's own facts (`dsl/rule-patterns.ts::optionalContentOf`, which takes every blank arm wherever it sits), so `choice(a, b, blank())` canonicalizes as `optional(choice(a, b))`, the choice of the other arms canonicalized as any choice is (its same-name fields factored), since the walk reached only the arms; a choice of nothing but blanks is blank, the empty choice (`dsl/rule-patterns.ts::withoutBlankMembers`); a singleton is peeled; and common fields are factored when safe. A tree-sitter `CHOICE` with `BLANK` is accepted at the compiler boundary without adding blank to the compiler Rule union.
 
 ### `packages/codegen/src/compiler/canonical-rules.ts::canonicalRule`
 
@@ -8003,6 +8003,10 @@ Owner kind → choice rule id → the choice's `ChoicePartition`, stamped at ass
 ### `packages/codegen/src/compiler/types.ts::EmptyChoice`
 
 One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) and its path from that rule's root, as `members.<index>` and `content` steps joined by `/`, the root being the empty path. `canonicalGrammar` stamps them as `RawGrammar.emptyChoices` before its fold, which writes a blank as the empty choice; `emptyChoiceRecords` refuses each.
+
+### `packages/codegen/src/compiler/types.ts::FlaggedPattern`
+
+One pattern with flags in the evaluated grammar: the rule that holds it (`ownerKind`, absent for a pattern in the extras or a reserved word set), its path, and its flags. `canonicalGrammar` stamps them as `RawGrammar.flaggedPatterns`; `flaggedPatternRecords` refuses each.
 
 ### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::tableFiles`
 

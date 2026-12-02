@@ -10,6 +10,7 @@ import {
 	memberIndex,
 	namedFieldCount,
 	ApplyPathSkip,
+	blankSiteSkip,
 	EVERY_ARM_KEY
 } from './transform-path.ts';
 import type { PathSegment } from './transform-path.ts';
@@ -227,6 +228,13 @@ function patchSitesOf(entries: ReadonlyArray<readonly [string, PatchValue]>): Pa
 	return ownerKind === null ? [] : entries.flatMap(([path, value]) => (isRefinePlaceholder(value) ? [] : [{ ownerKind, path, ...patchFormOf(value) }]));
 }
 
+function refuseBlankSite(patch: PatchValue, member: RuntimeRule): void {
+	if (member.type !== 'BLANK') return;
+	const { form, name } = patchFormOf(patch);
+	if (form === 'literal' || form === 'rule' || (isFieldLike(patch) && !isFieldPlaceholder(patch))) return;
+	throw blankSiteSkip(form, name);
+}
+
 function patchFormOf(value: PatchValue): Pick<PatchSite, 'form' | 'name'> {
 	if (isRulePlaceholder(value)) return { form: 'rule', name: value.name };
 	if (isFieldPlaceholder(value)) return { form: 'field', name: value.name };
@@ -236,6 +244,7 @@ function patchFormOf(value: PatchValue): Pick<PatchSite, 'form' | 'name'> {
 	if (isGroupPlaceholder(value)) return { form: 'group' };
 	if (isFlattenPlaceholder(value)) return { form: 'flatten' };
 	if (isRegexPlaceholder(value)) return { form: 'regex' };
+	if (isRefinePlaceholder(value)) return { form: 'refine' };
 	if (isNarrowPlaceholder(value)) return { form: 'narrow' };
 	if (isLeadPlaceholder(value)) return { form: 'lead' };
 	if (isRenamePlaceholder(value)) return { form: 'rename', name: value.to };
@@ -757,7 +766,7 @@ function hoistPositionOf(site: HoistSite, core: RuntimeRule): HoistPosition | un
 	const step = site.at[site.at.length - 1]!;
 	const parent = memberAt(core, prefix);
 	if (parent === undefined) return undefined;
-	if (prefix.length > 0 && step === 0 && optionalContentOf(parent) !== undefined) return { at: prefix, through: 'optional' };
+	if (prefix.length > 0 && optionalContentAt(parent, step) !== undefined) return { at: prefix, through: 'optional' };
 	const sequence = peelPrecs(parent).core;
 	return isSeqType(sequence.type) ? { at: [...prefix, memberIndex(step, membersOf(sequence).length)], through: 'choice' } : undefined;
 }
@@ -807,20 +816,27 @@ function hoistChoiceOf(rule: RuntimeRule | undefined, site: HoistPosition): Hois
 		return { choice: content, choiceMembers: [...membersOf(content)], absent: undefined, place: (arm) => reconstructWrapper(rule, arm) };
 	}
 	const place = (arm: RuntimeRule): RuntimeRule => arm;
+	const key = site.at.join('/');
 	const blank = { type: 'BLANK' } as unknown as RuntimeRule;
-	const content = optionalContentOf(rule);
-	if (content !== undefined) {
-		const members = site.through === 'optional' ? (isChoiceType(content.type) ? [...membersOf(content), blank] : null) : [content, blank];
-		if (members === null) return null;
-		return {
-			choice: { type: 'CHOICE', members } as unknown as RuntimeRule,
-			choiceMembers: members,
-			absent: { idx: members.length - 1, key: site.at.join('/') },
-			place
-		};
+	const synthesized = (members: RuntimeRule[]): HoistChoice => ({ choice: { type: 'CHOICE', members } as unknown as RuntimeRule, choiceMembers: members, absent: { idx: members.length - 1, key }, place });
+	if (site.through === 'optional') {
+		const content = optionalContentOf(rule);
+		return content !== undefined && isChoiceType(content.type) ? synthesized([...membersOf(content), blank]) : null;
 	}
-	if (site.through === 'optional' || !isChoiceType(rule.type)) return null;
-	return { choice: rule, choiceMembers: [...membersOf(rule)], absent: undefined, place };
+	if (rule.type === 'OPTIONAL') return synthesized([contentOf(rule), blank]);
+	if (!isChoiceType(rule.type)) return null;
+	const members = [...membersOf(rule)];
+	const blanks = members.flatMap((member, idx) => (isBlank(member) ? [idx] : []));
+	if (blanks.length > 1) return null;
+	return { choice: rule, choiceMembers: members, absent: blanks.length === 0 ? undefined : { idx: blanks[0]!, key }, place };
+}
+
+function optionalContentAt(rule: RuntimeRule, step: number): RuntimeRule | undefined {
+	const content = optionalContentOf(rule);
+	if (content === undefined) return undefined;
+	if (rule.type === 'OPTIONAL') return step === 0 ? content : undefined;
+	const members = membersOf(rule);
+	return members[memberIndex(step, members.length)] === content ? content : undefined;
 }
 
 function tryHoistSiblingVariants(
@@ -1132,9 +1148,11 @@ function rewritesText(patch: PatchValue): boolean {
 }
 
 function assertElementSlotName(fieldName: string, member: RuntimeRule): void {
-	let node = member as { type?: string; name?: string; content?: RuntimeRule };
-	while (node.content !== undefined && node.type !== 'ALIAS' && node.type !== 'TOKEN' && node.type !== 'IMMEDIATE_TOKEN') {
-		node = node.content as typeof node;
+	let node = member as { type: string; name?: string; content?: RuntimeRule };
+	for (;;) {
+		const inner = optionalContentOf(node as RuntimeRule) ?? (node.type !== 'ALIAS' && node.type !== 'TOKEN' && node.type !== 'IMMEDIATE_TOKEN' ? node.content : undefined);
+		if (inner === undefined) break;
+		node = inner as typeof node;
 	}
 	const slot = node.type === 'SYMBOL' && node.name !== undefined ? wireElementSlotOf(node.name) : undefined;
 	if (slot !== undefined && slot !== fieldName) {
@@ -1251,6 +1269,7 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 		return originalMember;
 	}
 	if (typeof patch === 'function') return resolvePatch(patch(replacingDollar(key), originalMember), originalMember, key, enclosing);
+	refuseBlankSite(patch, originalMember);
 	if (isRefinePlaceholder(patch)) return refine(originalMember, patch.forms, patch.default === undefined ? undefined : { default: patch.default });
 	if (isRulePlaceholder(patch)) {
 		return resolveRulePlaceholder(patch, key);

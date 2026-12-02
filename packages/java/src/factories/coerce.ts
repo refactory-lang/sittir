@@ -260,69 +260,39 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _splitOptions(kind, rest, options);
-	return _buildWithOptions(kind, split.slots, split.given ?? {});
+	return _buildWithOptions(kind, rest, options ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: v };
 }
 
 function _defined(options: object): Record<string, unknown> {
 	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
 }
 
-function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
-	const found = _defined(options);
-	for (const k of keys) {
-		const v = (options as Record<string, unknown>)[k];
-		if (v !== undefined) found[k] = v;
-	}
-	return found;
-}
-
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
-	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
-	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
-		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
-		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
-		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
-		getOwnPropertyDescriptor: (_target, key) => {
-			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
-			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
-		}
-	}) as _LooseFieldInput;
+function _isConfigBag(v: unknown): v is Record<string, unknown> {
+	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _splitOptions(
-	kind: string,
-	rest: _LooseFieldInput,
-	options?: object
-): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const keys = _optionKeys[kind];
-	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
-	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
-	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
-		return { slots: rest, given: explicit };
-	const own: Record<string, unknown> = {};
-	for (const k of keys) {
-		const v = (rest as Record<string, unknown>)[k];
-		if (v !== undefined) own[k] = v;
-	}
-	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
+	if (!_isConfigBag(rest) || !('$type' in rest)) return rest;
+	const { $type: _tag, ...slots } = rest;
+	for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];
+	return slots;
 }
 
-function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {
 	const optioned = _fromOptioned[kind];
-	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
-	return optioned(slots, given);
+	if (optioned === undefined)
+		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
+	return optioned(_untagged(kind, rest), options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -333,13 +303,13 @@ function _resolveByKind<K extends keyof _FromMap>(
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	const split = _splitOptions(kind, rest, options);
-	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
+	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
+		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
-	return fn(rest);
+	return fn(_untagged(kind, rest));
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -996,9 +966,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _splitOptions(kind, v, options);
-		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
-			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
+		if (_fromOptioned[kind] !== undefined) return _buildWithOptions(kind, v, options ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -7788,186 +7756,185 @@ export const _fromMap: _FromMap = {
 const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
 	Object.create(null),
-	{}
+	{
+		program: ['toplevelStatements'],
+		octal_integer_literal: ['prefix', 'content', 'suffix'],
+		binary_integer_literal: ['prefix', 'content', 'suffix'],
+		decimal_floating_point_literal: ['content'],
+		hex_floating_point_literal: ['content'],
+		character_literal: ['content'],
+		string_interpolation: ['expression'],
+		multiline_string_literal_arm1: ['content'],
+		escape_sequence_text: ['content'],
+		cast_expression: ['types', 'value', 'castExpressionArm'],
+		assignment_expression: ['left', 'operator', 'right'],
+		binary_expression: ['left', 'operator', 'right'],
+		instanceof_expression: ['left', 'final', 'content'],
+		lambda_expression: ['parameters', 'body'],
+		inferred_parameters: ['elements'],
+		ternary_expression: ['condition', 'consequence', 'alternative'],
+		unary_expression: ['operator', 'operand'],
+		array_creation_expression: ['annotations', 'type', 'content'],
+		dimensions_expr: ['annotations', 'expression'],
+		parenthesized_expression: ['expression'],
+		class_literal: ['unannotatedType'],
+		object_creation_expression: ['content'],
+		_unqualified_object_creation_expression: ['annotations', 'typeArguments', 'type', 'arguments', 'classBody'],
+		field_access: ['object', 'super', 'field'],
+		template_expression: ['templateProcessor', 'templateArgument'],
+		array_access: ['array', 'index'],
+		method_invocation: ['content', 'arguments'],
+		argument_list: ['expressions'],
+		method_reference: ['content', 'typeArguments', 'name'],
+		type_arguments: ['elements'],
+		wildcard: ['annotations', 'wildcardBounds'],
+		wildcard_bounds: ['content'],
+		dimensions: ['annotations'],
+		switch_expression: ['condition', 'body'],
+		switch_block: ['contents'],
+		switch_block_statement_group: ['switchLabels', 'statements'],
+		switch_rule: ['switchLabel', 'content'],
+		switch_label: ['switchLabelArm'],
+		pattern: ['content'],
+		type_pattern: ['unannotatedType', 'identifier'],
+		record_pattern: ['content', 'recordPatternBody'],
+		record_pattern_body: ['elements'],
+		record_pattern_component: ['content'],
+		guard: ['expression'],
+		block: ['statements'],
+		expression_statement: ['expression'],
+		labeled_statement: ['identifier', 'statement'],
+		assert_statement: ['content'],
+		do_statement: ['body', 'condition'],
+		break_statement: ['label'],
+		continue_statement: ['label'],
+		return_statement: ['expression'],
+		yield_statement: ['expression'],
+		synchronized_statement: ['parenthesizedExpression', 'body'],
+		throw_statement: ['expression'],
+		catch_clause: ['catchFormalParameter', 'body'],
+		catch_formal_parameter: ['modifiers', 'catchType', 'name', 'dimensions'],
+		catch_type: ['unannotatedTypes'],
+		finally_clause: ['block'],
+		try_with_resources_statement: ['resources', 'body', 'catchClauses', 'finallyClause'],
+		resource_specification: ['resources'],
+		resource: ['content'],
+		if_statement: ['condition', 'consequence', 'alternative'],
+		while_statement: ['condition', 'body'],
+		for_statement: ['content', 'condition', 'updates', 'body'],
+		enhanced_for_statement: ['modifiers', 'type', 'name', 'dimensions', 'value', 'body'],
+		marker_annotation: ['name'],
+		annotation: ['name', 'arguments'],
+		annotation_argument_list: ['contents'],
+		element_value_pair: ['key', 'value'],
+		element_value_array_initializer: ['elementValues'],
+		module_declaration: ['annotations', 'open', 'name', 'body'],
+		module_body: ['moduleDirectives'],
+		requires_module_directive: ['modifiers', 'module'],
+		exports_module_directive: ['package', 'modules'],
+		opens_module_directive: ['package', 'modules'],
+		uses_module_directive: ['type'],
+		provides_module_directive: ['provided', 'providers'],
+		package_declaration: ['annotations', 'name'],
+		import_declaration: ['static', 'name', 'asterisk'],
+		enum_declaration: ['modifiers', 'name', 'interfaces', 'body'],
+		enum_body: ['enumConstants', 'enumBodyDeclarations'],
+		enum_body_declarations: ['classBodyDeclarations'],
+		enum_constant: ['modifiers', 'name', 'arguments', 'body'],
+		class_declaration: ['modifiers', 'name', 'typeParameters', 'extends', 'implements', 'permits', 'body'],
+		modifiers: ['elements'],
+		type_parameters: ['typeParameters'],
+		type_parameter: ['annotations', 'typeIdentifier', 'bounds'],
+		type_bound: ['types'],
+		superclass: ['type'],
+		super_interfaces: ['typeList'],
+		type_list: ['types'],
+		permits: ['typeList'],
+		class_body: ['classBodyDeclarations'],
+		static_initializer: ['block'],
+		constructor_declaration: ['modifiers', 'typeParameters', 'name', 'parameters', 'throws', 'body'],
+		constructor_body: ['explicitConstructorInvocation', 'statements'],
+		explicit_constructor_invocation: ['content', 'arguments'],
+		scoped_identifier: ['scope', 'name'],
+		field_declaration: ['modifiers', 'type', 'declarators'],
+		record_declaration: ['modifiers', 'name', 'typeParameters', 'parameters', 'interfaces', 'body'],
+		annotation_type_declaration: ['modifiers', 'name', 'body'],
+		annotation_type_body: ['elements'],
+		annotation_type_element_declaration: ['modifiers', 'type', 'name', 'dimensions', 'value'],
+		interface_declaration: ['modifiers', 'name', 'typeParameters', 'extendsInterfaces', 'permits', 'body'],
+		extends_interfaces: ['typeList'],
+		interface_body: ['elements'],
+		constant_declaration: ['modifiers', 'type', 'declarators'],
+		variable_declarator: ['name', 'dimensions', 'value'],
+		array_initializer: ['variableInitializers'],
+		annotated_type: ['annotations', 'unannotatedType'],
+		scoped_type_identifier: ['qualifier', 'annotations', 'name'],
+		generic_type: ['content', 'typeArguments'],
+		array_type: ['element', 'dimensions'],
+		formal_parameter: ['modifiers', 'type', 'name', 'dimensions'],
+		receiver_parameter: ['annotations', 'unannotatedType', 'identifiers'],
+		spread_parameter: ['modifiers', 'unannotatedType', 'annotations', 'variableDeclarator'],
+		throws: ['types'],
+		local_variable_declaration: ['modifiers', 'type', 'declarators'],
+		method_declaration: [
+			'modifiers',
+			'typeParameters',
+			'annotations',
+			'returnType',
+			'name',
+			'parameters',
+			'dimensions',
+			'throws',
+			'body'
+		],
+		compact_constructor_declaration: ['modifiers', 'name', 'body'],
+		line_comment: ['content'],
+		block_comment: ['content'],
+		decimal_floating_point_literal_arm1: ['content', 'content2'],
+		decimal_floating_point_literal_arm2: ['content'],
+		decimal_floating_point_literal_arm3_arm1: ['content', 'suffix', 'content2'],
+		decimal_floating_point_literal_arm3_arm2: ['content', 'suffix', 'content2'],
+		hex_floating_point_literal_arm2: ['prefix', 'content', 'content3'],
+		escape_sequence_arm1: ['content'],
+		escape_sequence_arm2: ['content'],
+		escape_sequence_arm3: ['content'],
+		escape_sequence_arm4: ['content'],
+		escape_sequence_arm5: ['content'],
+		array_creation_expression_arm1: ['dimensions'],
+		array_creation_expression_arm2: ['dimensions', 'value'],
+		resources: ['items'],
+		element_values: ['items'],
+		enum_constants: ['items'],
+		explicit_constructor_invocation_arm1: ['typeArguments', 'constructor_'],
+		explicit_constructor_invocation_arm2: ['object', 'typeArguments'],
+		variable_initializers: ['items'],
+		cast_expression_arm: ['type', 'value'],
+		instanceof_expression_arm: ['right', 'name'],
+		object_creation_expression_arm: [
+			'primaryExpression',
+			'annotations',
+			'typeArguments',
+			'type',
+			'arguments',
+			'classBody'
+		],
+		method_invocation_arm: ['object', 'super', 'typeArguments', 'name'],
+		wildcard_bounds_arm: ['type'],
+		switch_label_arm: ['contents', 'guard'],
+		record_pattern_component_arm: ['unannotatedType', 'identifier'],
+		assert_statement_arm: ['condition', 'message'],
+		resource_arm: ['modifiers', 'type', 'name', 'dimensions', 'value'],
+		for_statement_arm: ['inits'],
+		formal_parameters_receiver: ['receiverParameter'],
+		formal_parameters_list: ['receiverParameter', 'elements'],
+		string_literal_line: ['elements'],
+		string_literal_text_block: ['whiteSpace', 'elements'],
+		try_statement_catches: ['body', 'catchClauses'],
+		try_statement_finally: ['body', 'catchClauses', 'finallyClause'],
+		update_expression_postfix: ['expression', 'operator'],
+		update_expression_prefix: ['operator', 'expression'],
+		type_identifier: ['content']
+	}
 );
-const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
-	program: ['toplevelStatements'],
-	octal_integer_literal: ['prefix', 'content', 'suffix'],
-	binary_integer_literal: ['prefix', 'content', 'suffix'],
-	decimal_floating_point_literal: ['content'],
-	hex_floating_point_literal: ['content'],
-	character_literal: ['content'],
-	string_interpolation: ['expression'],
-	multiline_string_literal_arm1: ['content'],
-	escape_sequence_text: ['content'],
-	cast_expression: ['types', 'value', 'castExpressionArm'],
-	assignment_expression: ['left', 'operator', 'right'],
-	binary_expression: ['left', 'operator', 'right'],
-	instanceof_expression: ['left', 'final', 'content'],
-	lambda_expression: ['parameters', 'body'],
-	inferred_parameters: ['elements'],
-	ternary_expression: ['condition', 'consequence', 'alternative'],
-	unary_expression: ['operator', 'operand'],
-	array_creation_expression: ['annotations', 'type', 'content'],
-	dimensions_expr: ['annotations', 'expression'],
-	parenthesized_expression: ['expression'],
-	class_literal: ['unannotatedType'],
-	object_creation_expression: ['content'],
-	_unqualified_object_creation_expression: ['annotations', 'typeArguments', 'type', 'arguments', 'classBody'],
-	field_access: ['object', 'super', 'field'],
-	template_expression: ['templateProcessor', 'templateArgument'],
-	array_access: ['array', 'index'],
-	method_invocation: ['content', 'arguments'],
-	argument_list: ['expressions'],
-	method_reference: ['content', 'typeArguments', 'name'],
-	type_arguments: ['elements'],
-	wildcard: ['annotations', 'wildcardBounds'],
-	wildcard_bounds: ['content'],
-	dimensions: ['annotations'],
-	switch_expression: ['condition', 'body'],
-	switch_block: ['contents'],
-	switch_block_statement_group: ['switchLabels', 'statements'],
-	switch_rule: ['switchLabel', 'content'],
-	switch_label: ['switchLabelArm'],
-	pattern: ['content'],
-	type_pattern: ['unannotatedType', 'identifier'],
-	record_pattern: ['content', 'recordPatternBody'],
-	record_pattern_body: ['elements'],
-	record_pattern_component: ['content'],
-	guard: ['expression'],
-	block: ['statements'],
-	expression_statement: ['expression'],
-	labeled_statement: ['identifier', 'statement'],
-	assert_statement: ['content'],
-	do_statement: ['body', 'condition'],
-	break_statement: ['label'],
-	continue_statement: ['label'],
-	return_statement: ['expression'],
-	yield_statement: ['expression'],
-	synchronized_statement: ['parenthesizedExpression', 'body'],
-	throw_statement: ['expression'],
-	catch_clause: ['catchFormalParameter', 'body'],
-	catch_formal_parameter: ['modifiers', 'catchType', 'name', 'dimensions'],
-	catch_type: ['unannotatedTypes'],
-	finally_clause: ['block'],
-	try_with_resources_statement: ['resources', 'body', 'catchClauses', 'finallyClause'],
-	resource_specification: ['resources'],
-	resource: ['content'],
-	if_statement: ['condition', 'consequence', 'alternative'],
-	while_statement: ['condition', 'body'],
-	for_statement: ['content', 'condition', 'updates', 'body'],
-	enhanced_for_statement: ['modifiers', 'type', 'name', 'dimensions', 'value', 'body'],
-	marker_annotation: ['name'],
-	annotation: ['name', 'arguments'],
-	annotation_argument_list: ['contents'],
-	element_value_pair: ['key', 'value'],
-	element_value_array_initializer: ['elementValues'],
-	module_declaration: ['annotations', 'open', 'name', 'body'],
-	module_body: ['moduleDirectives'],
-	requires_module_directive: ['modifiers', 'module'],
-	exports_module_directive: ['package', 'modules'],
-	opens_module_directive: ['package', 'modules'],
-	uses_module_directive: ['type'],
-	provides_module_directive: ['provided', 'providers'],
-	package_declaration: ['annotations', 'name'],
-	import_declaration: ['static', 'name', 'asterisk'],
-	enum_declaration: ['modifiers', 'name', 'interfaces', 'body'],
-	enum_body: ['enumConstants', 'enumBodyDeclarations'],
-	enum_body_declarations: ['classBodyDeclarations'],
-	enum_constant: ['modifiers', 'name', 'arguments', 'body'],
-	class_declaration: ['modifiers', 'name', 'typeParameters', 'extends', 'implements', 'permits', 'body'],
-	modifiers: ['elements'],
-	type_parameters: ['typeParameters'],
-	type_parameter: ['annotations', 'typeIdentifier', 'bounds'],
-	type_bound: ['types'],
-	superclass: ['type'],
-	super_interfaces: ['typeList'],
-	type_list: ['types'],
-	permits: ['typeList'],
-	class_body: ['classBodyDeclarations'],
-	static_initializer: ['block'],
-	constructor_declaration: ['modifiers', 'typeParameters', 'name', 'parameters', 'throws', 'body'],
-	constructor_body: ['explicitConstructorInvocation', 'statements'],
-	explicit_constructor_invocation: ['content', 'arguments'],
-	scoped_identifier: ['scope', 'name'],
-	field_declaration: ['modifiers', 'type', 'declarators'],
-	record_declaration: ['modifiers', 'name', 'typeParameters', 'parameters', 'interfaces', 'body'],
-	annotation_type_declaration: ['modifiers', 'name', 'body'],
-	annotation_type_body: ['elements'],
-	annotation_type_element_declaration: ['modifiers', 'type', 'name', 'dimensions', 'value'],
-	interface_declaration: ['modifiers', 'name', 'typeParameters', 'extendsInterfaces', 'permits', 'body'],
-	extends_interfaces: ['typeList'],
-	interface_body: ['elements'],
-	constant_declaration: ['modifiers', 'type', 'declarators'],
-	variable_declarator: ['name', 'dimensions', 'value'],
-	array_initializer: ['variableInitializers'],
-	annotated_type: ['annotations', 'unannotatedType'],
-	scoped_type_identifier: ['qualifier', 'annotations', 'name'],
-	generic_type: ['content', 'typeArguments'],
-	array_type: ['element', 'dimensions'],
-	formal_parameter: ['modifiers', 'type', 'name', 'dimensions'],
-	receiver_parameter: ['annotations', 'unannotatedType', 'identifiers'],
-	spread_parameter: ['modifiers', 'unannotatedType', 'annotations', 'variableDeclarator'],
-	throws: ['types'],
-	local_variable_declaration: ['modifiers', 'type', 'declarators'],
-	method_declaration: [
-		'modifiers',
-		'typeParameters',
-		'annotations',
-		'returnType',
-		'name',
-		'parameters',
-		'dimensions',
-		'throws',
-		'body'
-	],
-	compact_constructor_declaration: ['modifiers', 'name', 'body'],
-	line_comment: ['content'],
-	block_comment: ['content'],
-	decimal_floating_point_literal_arm1: ['content', 'content2'],
-	decimal_floating_point_literal_arm2: ['content'],
-	decimal_floating_point_literal_arm3_arm1: ['content', 'suffix', 'content2'],
-	decimal_floating_point_literal_arm3_arm2: ['content', 'suffix', 'content2'],
-	hex_floating_point_literal_arm2: ['prefix', 'content', 'content3'],
-	escape_sequence_arm1: ['content'],
-	escape_sequence_arm2: ['content'],
-	escape_sequence_arm3: ['content'],
-	escape_sequence_arm4: ['content'],
-	escape_sequence_arm5: ['content'],
-	array_creation_expression_arm1: ['dimensions'],
-	array_creation_expression_arm2: ['dimensions', 'value'],
-	resources: ['items'],
-	element_values: ['items'],
-	enum_constants: ['items'],
-	explicit_constructor_invocation_arm1: ['typeArguments', 'constructor_'],
-	explicit_constructor_invocation_arm2: ['object', 'typeArguments'],
-	variable_initializers: ['items'],
-	cast_expression_arm: ['type', 'value'],
-	instanceof_expression_arm: ['right', 'name'],
-	object_creation_expression_arm: [
-		'primaryExpression',
-		'annotations',
-		'typeArguments',
-		'type',
-		'arguments',
-		'classBody'
-	],
-	method_invocation_arm: ['object', 'super', 'typeArguments', 'name'],
-	wildcard_bounds_arm: ['type'],
-	switch_label_arm: ['contents', 'guard'],
-	record_pattern_component_arm: ['unannotatedType', 'identifier'],
-	assert_statement_arm: ['condition', 'message'],
-	resource_arm: ['modifiers', 'type', 'name', 'dimensions', 'value'],
-	for_statement_arm: ['inits'],
-	formal_parameters_receiver: ['receiverParameter'],
-	formal_parameters_list: ['receiverParameter', 'elements'],
-	string_literal_line: ['elements'],
-	string_literal_text_block: ['whiteSpace', 'elements'],
-	try_statement_catches: ['body', 'catchClauses'],
-	try_statement_finally: ['body', 'catchClauses', 'finallyClause'],
-	update_expression_postfix: ['expression', 'operator'],
-	update_expression_prefix: ['operator', 'expression'],
-	type_identifier: ['content']
-});

@@ -11803,8 +11803,8 @@ export namespace TypeConversionExpression {
 		>;
 		readonly $snapshot: () => Snapshot<T.TypeConversionExpression['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.TypeConversionExpression>, 'trailingComma'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.TypeConversionExpression>, 'trailingComma'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.TypeConversionExpression>, 'trailingComma'> | LooseConfig;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.TypeConversionExpression>, 'trailingComma'> & Options;
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.TypeConversionExpression>, 'trailingComma'>,
 		options?: T.TypeConversionExpression.Options
@@ -13912,8 +13912,8 @@ export namespace SpecialArgumentListGroup {
 		>;
 		readonly $snapshot: () => Snapshot<T.SpecialArgumentListGroup['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.SpecialArgumentListGroup>, 'trailingComma'>;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.SpecialArgumentListGroup>, 'trailingComma'>;
+	export type Loose = OmitEach<LooseFor<TSKindId.SpecialArgumentListGroup>, 'trailingComma'> | LooseConfig;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.SpecialArgumentListGroup>, 'trailingComma'> & Options;
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.SpecialArgumentListGroup>, 'trailingComma'>,
 		options?: T.SpecialArgumentListGroup.Options

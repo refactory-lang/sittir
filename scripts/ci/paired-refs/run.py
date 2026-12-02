@@ -1,8 +1,10 @@
 # Usage: python3 run.py <out-dir> <name>=<tree>[@<storage>] <name>=<tree>[@<storage>]...
 # The protocol of docs/reviews/2026-10-29-paired-backends.md over any number of
 # versions, each a built tree read with one node storage (object unless named):
-# five rounds of every grammar's corpus worker and of the Rust construction
-# timing worker, five rounds of the parsed long list alone in its own worker,
+# five rounds of every grammar's corpus worker, of its built-text worker (the
+# validator's rebuild, in a process of its own so no corpus timing shares one
+# with it) and of the Rust construction timing worker, five rounds of the
+# parsed long list alone in its own worker,
 # then three rounds of the retained-memory worker. Each round
 # runs every version once in a fresh process; the order rotates by round and
 # reverses on odd rounds. Each receipt records the one-minute load beside the
@@ -40,7 +42,7 @@ def orderOf(index):
 def worker(name, phase, index, grammar=None):
     label = f'{phase}-{grammar or "rust"}-{name}-{index}'
     tree, storage = versions[name]
-    script = here / ('corpus-worker.mjs' if grammar else 'construction-worker.mjs')
+    script = here / {'corpus': 'corpus-worker.mjs', 'built': 'built-worker.mjs'}.get(phase, 'construction-worker.mjs')
     cmd = ['node', '--expose-gc', str(script), str(tree), grammar or phase, str(out / (label + '.json')), storage]
     load1 = os.getloadavg()[0]
     began = now()
@@ -59,6 +61,8 @@ for index in range(5):
     for grammar in GRAMMARS:
         for name in order:
             worker(name, 'corpus', index, grammar)
+        for name in order:
+            worker(name, 'built', index, grammar)
     for name in order:
         worker(name, 'timing', index)
 for index in range(5):

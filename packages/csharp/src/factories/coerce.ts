@@ -292,69 +292,39 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 
 function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);
-	const split = _splitOptions(kind, rest, options);
-	return _buildWithOptions(kind, split.slots, split.given ?? {});
+	return _buildWithOptions(kind, rest, options ?? {});
 }
 
 function _splitTag(v: unknown): { readonly tag: unknown; readonly rest: _LooseFieldInput } | undefined {
 	if (typeof v !== 'object' || v === null || Array.isArray(v) || isNodeValue(v) || !('$type' in v)) return undefined;
-	return { tag: (v as Record<string, unknown>)['$type'], rest: _withoutKeys(v, ['$type']) };
+	return { tag: (v as Record<string, unknown>)['$type'], rest: v };
 }
 
 function _defined(options: object): Record<string, unknown> {
 	return Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined));
 }
 
-function _optionsOf(options: object, keys: readonly string[]): Record<string, unknown> {
-	const found = _defined(options);
-	for (const k of keys) {
-		const v = (options as Record<string, unknown>)[k];
-		if (v !== undefined) found[k] = v;
-	}
-	return found;
-}
-
 function _strayKeys(value: object, kinds: readonly string[]): string[] {
-	const known = new Set(kinds.flatMap((kind) => [...(_slotKeys[kind] ?? []), ...(_optionKeys[kind] ?? [])]));
+	const known = new Set(kinds.flatMap((kind) => _slotKeys[kind] ?? []));
 	return Object.keys(value).filter((key) => !key.startsWith('$') && !known.has(key));
 }
 
-function _withoutKeys(rest: object, keys: readonly string[]): _LooseFieldInput {
-	const hidden = (key: string | symbol): boolean => typeof key === 'string' && keys.includes(key);
-	return new Proxy(Object.create(Object.getPrototypeOf(rest)) as object, {
-		get: (_target, key) => (hidden(key) ? undefined : Reflect.get(rest, key, rest)),
-		has: (_target, key) => !hidden(key) && Reflect.has(rest, key),
-		ownKeys: () => Reflect.ownKeys(rest).filter((key) => !hidden(key)),
-		getOwnPropertyDescriptor: (_target, key) => {
-			const descriptor = hidden(key) ? undefined : Reflect.getOwnPropertyDescriptor(rest, key);
-			return descriptor === undefined ? undefined : { ...descriptor, configurable: true };
-		}
-	}) as _LooseFieldInput;
+function _isConfigBag(v: unknown): v is Record<string, unknown> {
+	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _splitOptions(
-	kind: string,
-	rest: _LooseFieldInput,
-	options?: object
-): { readonly slots: _LooseFieldInput; readonly given: object | undefined } {
-	const keys = _optionKeys[kind];
-	const supplied = options === undefined ? undefined : _optionsOf(options, keys ?? []);
-	const explicit = supplied !== undefined && Object.keys(supplied).length > 0 ? supplied : undefined;
-	if (keys === undefined || typeof rest !== 'object' || rest === null || Array.isArray(rest) || isNodeValue(rest))
-		return { slots: rest, given: explicit };
-	const own: Record<string, unknown> = {};
-	for (const k of keys) {
-		const v = (rest as Record<string, unknown>)[k];
-		if (v !== undefined) own[k] = v;
-	}
-	if (Object.keys(own).length === 0) return { slots: rest, given: explicit };
-	return { slots: _withoutKeys(rest, keys), given: { ...own, ...explicit } };
+function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
+	if (!_isConfigBag(rest) || !('$type' in rest)) return rest;
+	const { $type: _tag, ...slots } = rest;
+	for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];
+	return slots;
 }
 
-function _buildWithOptions(kind: string, slots: _LooseFieldInput, given: object): unknown {
+function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object): unknown {
 	const optioned = _fromOptioned[kind];
-	if (optioned === undefined) throw new TypeError(`${kind} takes no options: ${Object.keys(given).join(', ')}`);
-	return optioned(slots, given);
+	if (optioned === undefined)
+		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
+	return optioned(_untagged(kind, rest), options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -365,13 +335,13 @@ function _resolveByKind<K extends keyof _FromMap>(
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
 	if (typeof text === 'string') return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;
-	const split = _splitOptions(kind, rest, options);
-	if (split.given !== undefined) return _buildWithOptions(kind, split.slots, split.given) as ReturnType<_FromMap[K]>;
+	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
+		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(rest);
+	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "…" }`);
-	return fn(rest);
+	return fn(_untagged(kind, rest));
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -1611,9 +1581,7 @@ function _resolveOneBranch<T>(
 		const tagged = _splitTag(v);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, options) as Admit<T>;
 		if (_isFromKind(kind)) return _resolveByKind(kind, v, options) as Admit<T>;
-		const split = _splitOptions(kind, v, options);
-		if (split.given !== undefined || _fromOptioned[kind] !== undefined)
-			return _buildWithOptions(kind, split.slots, split.given ?? {}) as Admit<T>;
+		if (_fromOptioned[kind] !== undefined) return _buildWithOptions(kind, v, options ?? {}) as Admit<T>;
 	}
 	if (typeof v === 'object' || typeof v === 'number' || typeof v === 'bigint' || typeof v === 'boolean') {
 		throw new Error(`_resolveOneBranch: cannot resolve value to branch kind '${kind}': ${describeValue(v)}`);
@@ -15297,356 +15265,355 @@ export const _fromMap: _FromMap = {
 const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
-export const _optionKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
+export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
 	Object.create(null),
-	{}
+	{
+		compilation_unit: ['shebangDirective', 'topLevelItems'],
+		global_statement: ['statement'],
+		extern_alias_directive: ['name'],
+		using_directive: ['global', 'static', 'unsafe', 'content'],
+		global_attribute: ['operator', 'attributes'],
+		attribute: ['name', 'attributeArgumentList'],
+		attribute_argument_list: ['attributeArguments'],
+		attribute_argument: ['attributeArgumentArm', 'expression'],
+		attribute_list: ['attributeTargetSpecifier', 'attributes'],
+		namespace_declaration: ['name', 'body'],
+		file_scoped_namespace_declaration: ['name'],
+		class_declaration: [
+			'attributeLists',
+			'modifiers',
+			'name',
+			'elements',
+			'typeParameterConstraintsClauses',
+			'declarationListBody'
+		],
+		struct_declaration: [
+			'attributeLists',
+			'modifiers',
+			'ref',
+			'name',
+			'elements',
+			'typeParameterConstraintsClauses',
+			'declarationListBody'
+		],
+		enum_member_declaration_list: ['elements'],
+		enum_member_declaration: ['attributeLists', 'name', 'value'],
+		interface_declaration: [
+			'attributeLists',
+			'modifiers',
+			'name',
+			'typeParameters',
+			'baseList',
+			'typeParameterConstraintsClauses',
+			'declarationListBody'
+		],
+		delegate_declaration: [
+			'attributeLists',
+			'modifiers',
+			'type',
+			'name',
+			'typeParameters',
+			'parameters',
+			'typeParameterConstraintsClauses'
+		],
+		record_declaration: [
+			'attributeLists',
+			'modifiers',
+			'operator',
+			'name',
+			'elements',
+			'recordBase',
+			'typeParameterConstraintsClauses',
+			'declarationListBody'
+		],
+		primary_constructor_base_type: ['type', 'argumentList'],
+		type_parameter_list: ['typeParameters'],
+		type_parameter: ['attributeLists', 'operator', 'name'],
+		base_list: ['types', 'argumentList'],
+		type_parameter_constraints_clause: ['identifier', 'typeParameterConstraints'],
+		operator_declaration: [
+			'attributeLists',
+			'modifiers',
+			'type',
+			'explicitInterfaceSpecifier',
+			'checked',
+			'operator',
+			'parameters',
+			'body'
+		],
+		conversion_operator_declaration: [
+			'attributeLists',
+			'modifiers',
+			'operator',
+			'elements',
+			'type',
+			'parameters',
+			'body'
+		],
+		declaration_list: ['declarations'],
+		field_declaration: ['attributeLists', 'modifiers', 'variableDeclaration'],
+		constructor_declaration: ['attributeLists', 'modifiers', 'name', 'parameters', 'constructorInitializer', 'body'],
+		destructor_declaration: ['attributeLists', 'extern', 'name', 'parameters', 'body'],
+		method_declaration: [
+			'attributeLists',
+			'modifiers',
+			'returns',
+			'explicitInterfaceSpecifier',
+			'name',
+			'typeParameters',
+			'parameters',
+			'typeParameterConstraintsClauses',
+			'body'
+		],
+		event_declaration: ['attributeLists', 'modifiers', 'type', 'explicitInterfaceSpecifier', 'name', 'accessors'],
+		event_field_declaration: ['attributeLists', 'modifiers', 'variableDeclaration'],
+		accessor_list: ['accessorDeclarations'],
+		accessor_declaration: ['attributeLists', 'modifiers', 'name', 'body'],
+		indexer_declaration: [
+			'attributeLists',
+			'modifiers',
+			'type',
+			'explicitInterfaceSpecifier',
+			'parameters',
+			'accessors',
+			'value'
+		],
+		bracketed_parameter_list: ['elements'],
+		property_declaration: ['attributeLists', 'modifiers', 'type', 'explicitInterfaceSpecifier', 'name', 'content'],
+		explicit_interface_specifier: ['name'],
+		parameter_list: ['elements'],
+		parameter: ['attributeLists', 'this', 'scoped', 'mode', 'type', 'name', 'expression'],
+		parameter_array: ['attributeLists', 'type', 'name'],
+		constructor_initializer: ['operator', 'argumentList'],
+		argument_list: ['arguments'],
+		tuple_pattern: ['elements'],
+		argument: ['name', 'modifier', 'content'],
+		block: ['statements'],
+		arrow_expression_clause: ['expression'],
+		variable_declaration: ['type', 'variableDeclarators'],
+		using_variable_declaration: ['type', 'usingVariableDeclarators'],
+		variable_declarator: ['content', 'bracketedArgumentList', 'expression'],
+		using_variable_declarator: ['name', 'expression'],
+		bracketed_argument_list: ['arguments'],
+		alias_qualified_name: ['alias', 'name'],
+		qualified_name: ['qualifier', 'name'],
+		generic_name: ['identifier', 'typeArgumentList'],
+		array_type: ['type', 'rank'],
+		array_rank_specifier: ['expressions'],
+		nullable_type: ['type'],
+		pointer_type: ['type'],
+		function_pointer_type: ['callingConvention', 'functionPointerParameters', 'returns'],
+		calling_convention: ['callingConventionArm'],
+		function_pointer_parameter: ['operator', 'type'],
+		ref_type: ['readonly', 'type'],
+		scoped_type: ['type'],
+		tuple_type: ['tupleElements'],
+		tuple_element: ['type', 'name'],
+		checked_statement: ['operator', 'block'],
+		do_statement: ['body', 'condition'],
+		expression_statement: ['expressionStatementExpression'],
+		fixed_statement: ['variableDeclaration', 'statement'],
+		for_statement: ['initializer', 'condition', 'updates', 'body'],
+		return_statement: ['expression'],
+		lock_statement: ['expression', 'statement'],
+		yield_statement: ['expression'],
+		switch_body: ['switchSections'],
+		switch_section: ['switchSectionArm2', 'statements'],
+		throw_statement: ['expression'],
+		try_statement: ['body', 'catchClauses', 'finallyClause'],
+		catch_clause: ['elements', 'body'],
+		catch_declaration: ['type', 'name'],
+		catch_filter_clause: ['expression'],
+		finally_clause: ['block'],
+		unsafe_statement: ['block'],
+		using_statement: ['await', 'content', 'body'],
+		foreach_statement: ['await', 'content', 'right', 'body'],
+		goto_statement: ['operator', 'expression'],
+		labeled_statement: ['identifier', 'statement'],
+		if_statement: ['condition', 'consequence', 'alternative'],
+		while_statement: ['condition', 'body'],
+		local_declaration_statement: ['await', 'using', 'modifiers', 'variableDeclaration'],
+		local_function_statement: [
+			'attributeLists',
+			'modifiers',
+			'type',
+			'name',
+			'typeParameters',
+			'parameters',
+			'typeParameterConstraintsClauses',
+			'body'
+		],
+		parenthesized_pattern_with_designation: ['pattern', 'variableDesignation'],
+		constant_pattern: ['content'],
+		name_invocation_pattern: ['function', 'arguments'],
+		complex_invocation_expression: ['function', 'arguments'],
+		parenthesized_pattern: ['pattern'],
+		var_pattern: ['variableDesignation'],
+		type_pattern: ['type'],
+		list_pattern: ['elements', 'variableDesignation'],
+		recursive_pattern: ['type', 'positionalPatternClause', 'propertyPatternClause', 'variableDesignation'],
+		positional_pattern_clause: ['subpatterns'],
+		property_pattern_clause: ['subpatterns'],
+		subpattern: ['subpatternArm', 'pattern'],
+		relational_pattern: ['operator', 'expression'],
+		negated_pattern: ['pattern'],
+		and_pattern: ['left', 'right'],
+		or_pattern: ['left', 'right'],
+		declaration_pattern: ['type', 'variableDesignation'],
+		_variable_designation: ['content'],
+		parenthesized_variable_designation: ['variableDesignations'],
+		assignment_expression: ['left', 'operator', 'right'],
+		binary_expression: ['left', 'operator', 'right'],
+		postfix_unary_expression: ['expression', 'operator'],
+		prefix_unary_expression: ['operator', 'expression'],
+		pointer_indirection_expression: ['lvalueExpression'],
+		query_expression: ['fromClause', 'queryClauses', 'selectOrGroupClause', 'queryBodyGroups'],
+		from_clause: ['type', 'name', 'expression'],
+		join_clause: ['type', 'name', 'source', 'left', 'right', 'joinIntoClause'],
+		join_into_clause: ['identifier'],
+		let_clause: ['identifier', 'expression'],
+		order_by_clause: ['orderings'],
+		where_clause: ['expression'],
+		group_clause: ['expression1', 'expression2'],
+		select_clause: ['expression'],
+		conditional_expression: ['condition', 'consequence', 'alternative'],
+		conditional_access_expression: ['condition', 'content'],
+		as_expression: ['left', 'right'],
+		is_expression: ['left', 'right'],
+		is_pattern_expression: ['expression', 'pattern'],
+		cast_expression: ['type', 'value'],
+		checked_expression: ['operator', 'expression'],
+		invocation_expression: ['function', 'arguments'],
+		switch_expression: ['expression', 'switchExpressionArms'],
+		switch_expression_arm: ['pattern', 'whenClause', 'expression'],
+		when_clause: ['expression'],
+		await_expression: ['expression'],
+		throw_expression: ['expression'],
+		element_access_expression: ['expression', 'subscript'],
+		interpolated_string_expression: [
+			'interpolatedStringContents',
+			'interpolatedVerbatimStringContents',
+			'interpolatedRawStringContents',
+			'interpolationRegularStart',
+			'interpolationVerbatimStart',
+			'interpolationRawStart',
+			'interpolationStartQuote',
+			'interpolationEndQuote'
+		],
+		interpolation: [
+			'interpolationOpenBrace',
+			'expression',
+			'interpolationAlignmentClause',
+			'interpolationFormatClause',
+			'interpolationCloseBrace'
+		],
+		interpolation_alignment_clause: ['expression'],
+		member_access_expression: ['expression', 'operator', 'name'],
+		member_binding_expression: ['name'],
+		object_creation_expression: ['type', 'arguments', 'initializer'],
+		parenthesized_expression: ['nonLvalueExpression'],
+		parenthesized_lvalue_expression: ['lvalueExpression'],
+		lambda_expression: ['attributeLists', 'static', 'async', 'type', 'parameters', 'body'],
+		array_creation_expression: ['type', 'initializerExpression'],
+		anonymous_method_expression: ['static', 'async', 'parameters', 'block'],
+		anonymous_object_creation_expression: ['anonymousObjectMemberDeclarators'],
+		implicit_array_creation_expression: ['commas', 'initializerExpression'],
+		implicit_object_creation_expression: ['argumentList', 'initializerExpression'],
+		implicit_stackalloc_expression: ['initializerExpression'],
+		collection_expression: ['collectionElements'],
+		collection_element: ['content'],
+		expression_element: ['expression'],
+		spread_element: ['expression'],
+		initializer_expression: ['expressions'],
+		declaration_expression: ['type', 'name'],
+		default_expression: ['type'],
+		with_expression: ['expression', 'withInitializers'],
+		with_initializer: ['identifier', 'expression'],
+		sizeof_expression: ['type'],
+		typeof_expression: ['type'],
+		makeref_expression: ['expression'],
+		ref_expression: ['expression'],
+		reftype_expression: ['expression'],
+		refvalue_expression: ['value', 'type'],
+		stackalloc_expression: ['type', 'initializerExpression'],
+		range_expression: ['expression1', 'expression2'],
+		tuple_expression: ['arguments'],
+		character_literal: ['content'],
+		string_literal: ['elements', 'stringLiteralEncoding'],
+		verbatim_string_literal: ['content', 'content3'],
+		raw_string_literal: ['rawStringStart', 'rawStringContent', 'rawStringEnd', 'rawStringLiteralText'],
+		identifier: ['content'],
+		preproc_if: ['condition', 'preprocIfText2', 'declarations', 'alternative'],
+		preproc_else: ['declarations'],
+		preproc_elif: ['condition', 'preprocIfText2', 'declarations', 'alternative'],
+		preproc_if_in_top_level: ['condition', 'preprocIfText2', 'elements', 'alternative'],
+		preproc_else_in_top_level: ['elements'],
+		preproc_elif_in_top_level: ['condition', 'preprocIfText2', 'elements', 'alternative'],
+		preproc_if_in_expression: ['condition', 'preprocIfText2', 'expression', 'alternative'],
+		preproc_else_in_expression: ['expression'],
+		preproc_elif_in_expression: ['condition', 'preprocIfText2', 'expression', 'alternative'],
+		preproc_if_in_enum_member_declaration: ['condition', 'preprocIfText2', 'enumMemberDeclaration', 'alternative'],
+		preproc_else_in_enum_member_declaration: ['enumMemberDeclaration'],
+		preproc_elif_in_enum_member_declaration: ['condition', 'preprocIfText2', 'enumMemberDeclaration', 'alternative'],
+		preproc_if_in_attribute_list: ['condition', 'preprocIfText2', 'attributeList', 'alternative'],
+		preproc_else_in_attribute_list: ['attributeList'],
+		preproc_elif_in_attribute_list: ['condition', 'preprocIfText2', 'attributeList', 'alternative'],
+		preproc_parenthesized_expression: ['preprocExpression'],
+		unary_expression: ['argument'],
+		preproc_binary_expression: ['left', 'operator', 'right'],
+		preproc_region: ['content', 'preprocIfText2'],
+		preproc_endregion: ['content', 'preprocIfText2'],
+		preproc_line: ['content', 'preprocIfText2'],
+		preproc_pragma: ['content', 'preprocIfText2'],
+		preproc_nullable: ['setting', 'target', 'preprocIfText2'],
+		preproc_error: ['preprocArg', 'preprocIfText2'],
+		preproc_warning: ['preprocArg', 'preprocIfText2'],
+		preproc_define: ['preprocArg', 'preprocIfText2'],
+		preproc_undef: ['preprocArg', 'preprocIfText2'],
+		shebang_directive: ['content'],
+		real_literal_arm1: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'content'],
+		real_literal_arm2: ['fraction', 'marker', 'exponentSign', 'exponent', 'content'],
+		real_literal_arm3: ['integer', 'marker', 'exponentSign', 'exponent', 'content'],
+		real_literal_arm4: ['integer', 'content'],
+		comment_arm1: ['content'],
+		comment_arm2: ['content'],
+		attributes: ['items'],
+		enum_member_declaration_list_elements: ['items'],
+		tuple_pattern_element_name: ['name'],
+		arguments: ['items'],
+		for_statement_conditions_initializer: ['contents'],
+		switch_section_arm1: ['pattern', 'whenClause'],
+		switch_section_arm2: ['content'],
+		list_pattern_elements: ['items'],
+		subpatterns: ['items'],
+		switch_expression_arms: ['items'],
+		anonymous_object_member_declarators: ['items'],
+		collection_elements: ['items'],
+		expressions: ['items'],
+		with_initializers: ['items'],
+		preproc_line_arm1: ['integerLiteral', 'stringLiteral'],
+		preproc_line_arm2: ['startLine', 'startCharacter', 'endLine', 'endCharacter', 'characterOffset', 'stringLiteral'],
+		preproc_pragma_arm1: ['operator', 'elements'],
+		preproc_pragma_arm2: ['fileName', 'guid', 'checksum'],
+		attribute_argument_arm: ['name', 'operator'],
+		property_declaration_arm: ['accessors', 'value'],
+		calling_convention_arm: ['elements'],
+		foreach_statement_initializer_arm: ['type', 'left'],
+		subpattern_arm: ['expression', 'identifier'],
+		query_body_group: ['identifier', 'queryClauses', 'selectOrGroupClause'],
+		anonymous_object_member_declarator_arm: ['name', 'value'],
+		ordering: ['expression', 'direction'],
+		switch_statement_parenthesized: ['value', 'body'],
+		switch_statement_tuple: ['value', 'body'],
+		type_parameter_constraint_default: ['content'],
+		enum_declaration_with_body: ['attributeLists', 'modifiers', 'name', 'baseList', 'body'],
+		enum_declaration_without_body: ['attributeLists', 'modifiers', 'name', 'baseList'],
+		declaration_list_body_with_body: ['body'],
+		type_argument_list_bound: ['types'],
+		record_base_names: ['names'],
+		record_base_primary_constructor: ['primaryConstructorBaseType', 'names'],
+		using_directive_alias: ['name', 'type'],
+		element_binding_expression: ['arguments'],
+		implicit_parameter: ['content']
+	}
 );
-const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {
-	compilation_unit: ['shebangDirective', 'topLevelItems'],
-	global_statement: ['statement'],
-	extern_alias_directive: ['name'],
-	using_directive: ['global', 'static', 'unsafe', 'content'],
-	global_attribute: ['operator', 'attributes'],
-	attribute: ['name', 'attributeArgumentList'],
-	attribute_argument_list: ['attributeArguments'],
-	attribute_argument: ['attributeArgumentArm', 'expression'],
-	attribute_list: ['attributeTargetSpecifier', 'attributes'],
-	namespace_declaration: ['name', 'body'],
-	file_scoped_namespace_declaration: ['name'],
-	class_declaration: [
-		'attributeLists',
-		'modifiers',
-		'name',
-		'elements',
-		'typeParameterConstraintsClauses',
-		'declarationListBody'
-	],
-	struct_declaration: [
-		'attributeLists',
-		'modifiers',
-		'ref',
-		'name',
-		'elements',
-		'typeParameterConstraintsClauses',
-		'declarationListBody'
-	],
-	enum_member_declaration_list: ['elements'],
-	enum_member_declaration: ['attributeLists', 'name', 'value'],
-	interface_declaration: [
-		'attributeLists',
-		'modifiers',
-		'name',
-		'typeParameters',
-		'baseList',
-		'typeParameterConstraintsClauses',
-		'declarationListBody'
-	],
-	delegate_declaration: [
-		'attributeLists',
-		'modifiers',
-		'type',
-		'name',
-		'typeParameters',
-		'parameters',
-		'typeParameterConstraintsClauses'
-	],
-	record_declaration: [
-		'attributeLists',
-		'modifiers',
-		'operator',
-		'name',
-		'elements',
-		'recordBase',
-		'typeParameterConstraintsClauses',
-		'declarationListBody'
-	],
-	primary_constructor_base_type: ['type', 'argumentList'],
-	type_parameter_list: ['typeParameters'],
-	type_parameter: ['attributeLists', 'operator', 'name'],
-	base_list: ['types', 'argumentList'],
-	type_parameter_constraints_clause: ['identifier', 'typeParameterConstraints'],
-	operator_declaration: [
-		'attributeLists',
-		'modifiers',
-		'type',
-		'explicitInterfaceSpecifier',
-		'checked',
-		'operator',
-		'parameters',
-		'body'
-	],
-	conversion_operator_declaration: [
-		'attributeLists',
-		'modifiers',
-		'operator',
-		'elements',
-		'type',
-		'parameters',
-		'body'
-	],
-	declaration_list: ['declarations'],
-	field_declaration: ['attributeLists', 'modifiers', 'variableDeclaration'],
-	constructor_declaration: ['attributeLists', 'modifiers', 'name', 'parameters', 'constructorInitializer', 'body'],
-	destructor_declaration: ['attributeLists', 'extern', 'name', 'parameters', 'body'],
-	method_declaration: [
-		'attributeLists',
-		'modifiers',
-		'returns',
-		'explicitInterfaceSpecifier',
-		'name',
-		'typeParameters',
-		'parameters',
-		'typeParameterConstraintsClauses',
-		'body'
-	],
-	event_declaration: ['attributeLists', 'modifiers', 'type', 'explicitInterfaceSpecifier', 'name', 'accessors'],
-	event_field_declaration: ['attributeLists', 'modifiers', 'variableDeclaration'],
-	accessor_list: ['accessorDeclarations'],
-	accessor_declaration: ['attributeLists', 'modifiers', 'name', 'body'],
-	indexer_declaration: [
-		'attributeLists',
-		'modifiers',
-		'type',
-		'explicitInterfaceSpecifier',
-		'parameters',
-		'accessors',
-		'value'
-	],
-	bracketed_parameter_list: ['elements'],
-	property_declaration: ['attributeLists', 'modifiers', 'type', 'explicitInterfaceSpecifier', 'name', 'content'],
-	explicit_interface_specifier: ['name'],
-	parameter_list: ['elements'],
-	parameter: ['attributeLists', 'this', 'scoped', 'mode', 'type', 'name', 'expression'],
-	parameter_array: ['attributeLists', 'type', 'name'],
-	constructor_initializer: ['operator', 'argumentList'],
-	argument_list: ['arguments'],
-	tuple_pattern: ['elements'],
-	argument: ['name', 'modifier', 'content'],
-	block: ['statements'],
-	arrow_expression_clause: ['expression'],
-	variable_declaration: ['type', 'variableDeclarators'],
-	using_variable_declaration: ['type', 'usingVariableDeclarators'],
-	variable_declarator: ['content', 'bracketedArgumentList', 'expression'],
-	using_variable_declarator: ['name', 'expression'],
-	bracketed_argument_list: ['arguments'],
-	alias_qualified_name: ['alias', 'name'],
-	qualified_name: ['qualifier', 'name'],
-	generic_name: ['identifier', 'typeArgumentList'],
-	array_type: ['type', 'rank'],
-	array_rank_specifier: ['expressions'],
-	nullable_type: ['type'],
-	pointer_type: ['type'],
-	function_pointer_type: ['callingConvention', 'functionPointerParameters', 'returns'],
-	calling_convention: ['callingConventionArm'],
-	function_pointer_parameter: ['operator', 'type'],
-	ref_type: ['readonly', 'type'],
-	scoped_type: ['type'],
-	tuple_type: ['tupleElements'],
-	tuple_element: ['type', 'name'],
-	checked_statement: ['operator', 'block'],
-	do_statement: ['body', 'condition'],
-	expression_statement: ['expressionStatementExpression'],
-	fixed_statement: ['variableDeclaration', 'statement'],
-	for_statement: ['initializer', 'condition', 'updates', 'body'],
-	return_statement: ['expression'],
-	lock_statement: ['expression', 'statement'],
-	yield_statement: ['expression'],
-	switch_body: ['switchSections'],
-	switch_section: ['switchSectionArm2', 'statements'],
-	throw_statement: ['expression'],
-	try_statement: ['body', 'catchClauses', 'finallyClause'],
-	catch_clause: ['elements', 'body'],
-	catch_declaration: ['type', 'name'],
-	catch_filter_clause: ['expression'],
-	finally_clause: ['block'],
-	unsafe_statement: ['block'],
-	using_statement: ['await', 'content', 'body'],
-	foreach_statement: ['await', 'content', 'right', 'body'],
-	goto_statement: ['operator', 'expression'],
-	labeled_statement: ['identifier', 'statement'],
-	if_statement: ['condition', 'consequence', 'alternative'],
-	while_statement: ['condition', 'body'],
-	local_declaration_statement: ['await', 'using', 'modifiers', 'variableDeclaration'],
-	local_function_statement: [
-		'attributeLists',
-		'modifiers',
-		'type',
-		'name',
-		'typeParameters',
-		'parameters',
-		'typeParameterConstraintsClauses',
-		'body'
-	],
-	parenthesized_pattern_with_designation: ['pattern', 'variableDesignation'],
-	constant_pattern: ['content'],
-	name_invocation_pattern: ['function', 'arguments'],
-	complex_invocation_expression: ['function', 'arguments'],
-	parenthesized_pattern: ['pattern'],
-	var_pattern: ['variableDesignation'],
-	type_pattern: ['type'],
-	list_pattern: ['elements', 'variableDesignation'],
-	recursive_pattern: ['type', 'positionalPatternClause', 'propertyPatternClause', 'variableDesignation'],
-	positional_pattern_clause: ['subpatterns'],
-	property_pattern_clause: ['subpatterns'],
-	subpattern: ['subpatternArm', 'pattern'],
-	relational_pattern: ['operator', 'expression'],
-	negated_pattern: ['pattern'],
-	and_pattern: ['left', 'right'],
-	or_pattern: ['left', 'right'],
-	declaration_pattern: ['type', 'variableDesignation'],
-	_variable_designation: ['content'],
-	parenthesized_variable_designation: ['variableDesignations'],
-	assignment_expression: ['left', 'operator', 'right'],
-	binary_expression: ['left', 'operator', 'right'],
-	postfix_unary_expression: ['expression', 'operator'],
-	prefix_unary_expression: ['operator', 'expression'],
-	pointer_indirection_expression: ['lvalueExpression'],
-	query_expression: ['fromClause', 'queryClauses', 'selectOrGroupClause', 'queryBodyGroups'],
-	from_clause: ['type', 'name', 'expression'],
-	join_clause: ['type', 'name', 'source', 'left', 'right', 'joinIntoClause'],
-	join_into_clause: ['identifier'],
-	let_clause: ['identifier', 'expression'],
-	order_by_clause: ['orderings'],
-	where_clause: ['expression'],
-	group_clause: ['expression1', 'expression2'],
-	select_clause: ['expression'],
-	conditional_expression: ['condition', 'consequence', 'alternative'],
-	conditional_access_expression: ['condition', 'content'],
-	as_expression: ['left', 'right'],
-	is_expression: ['left', 'right'],
-	is_pattern_expression: ['expression', 'pattern'],
-	cast_expression: ['type', 'value'],
-	checked_expression: ['operator', 'expression'],
-	invocation_expression: ['function', 'arguments'],
-	switch_expression: ['expression', 'switchExpressionArms'],
-	switch_expression_arm: ['pattern', 'whenClause', 'expression'],
-	when_clause: ['expression'],
-	await_expression: ['expression'],
-	throw_expression: ['expression'],
-	element_access_expression: ['expression', 'subscript'],
-	interpolated_string_expression: [
-		'interpolatedStringContents',
-		'interpolatedVerbatimStringContents',
-		'interpolatedRawStringContents',
-		'interpolationRegularStart',
-		'interpolationVerbatimStart',
-		'interpolationRawStart',
-		'interpolationStartQuote',
-		'interpolationEndQuote'
-	],
-	interpolation: [
-		'interpolationOpenBrace',
-		'expression',
-		'interpolationAlignmentClause',
-		'interpolationFormatClause',
-		'interpolationCloseBrace'
-	],
-	interpolation_alignment_clause: ['expression'],
-	member_access_expression: ['expression', 'operator', 'name'],
-	member_binding_expression: ['name'],
-	object_creation_expression: ['type', 'arguments', 'initializer'],
-	parenthesized_expression: ['nonLvalueExpression'],
-	parenthesized_lvalue_expression: ['lvalueExpression'],
-	lambda_expression: ['attributeLists', 'static', 'async', 'type', 'parameters', 'body'],
-	array_creation_expression: ['type', 'initializerExpression'],
-	anonymous_method_expression: ['static', 'async', 'parameters', 'block'],
-	anonymous_object_creation_expression: ['anonymousObjectMemberDeclarators'],
-	implicit_array_creation_expression: ['commas', 'initializerExpression'],
-	implicit_object_creation_expression: ['argumentList', 'initializerExpression'],
-	implicit_stackalloc_expression: ['initializerExpression'],
-	collection_expression: ['collectionElements'],
-	collection_element: ['content'],
-	expression_element: ['expression'],
-	spread_element: ['expression'],
-	initializer_expression: ['expressions'],
-	declaration_expression: ['type', 'name'],
-	default_expression: ['type'],
-	with_expression: ['expression', 'withInitializers'],
-	with_initializer: ['identifier', 'expression'],
-	sizeof_expression: ['type'],
-	typeof_expression: ['type'],
-	makeref_expression: ['expression'],
-	ref_expression: ['expression'],
-	reftype_expression: ['expression'],
-	refvalue_expression: ['value', 'type'],
-	stackalloc_expression: ['type', 'initializerExpression'],
-	range_expression: ['expression1', 'expression2'],
-	tuple_expression: ['arguments'],
-	character_literal: ['content'],
-	string_literal: ['elements', 'stringLiteralEncoding'],
-	verbatim_string_literal: ['content', 'content3'],
-	raw_string_literal: ['rawStringStart', 'rawStringContent', 'rawStringEnd', 'rawStringLiteralText'],
-	identifier: ['content'],
-	preproc_if: ['condition', 'preprocIfText2', 'declarations', 'alternative'],
-	preproc_else: ['declarations'],
-	preproc_elif: ['condition', 'preprocIfText2', 'declarations', 'alternative'],
-	preproc_if_in_top_level: ['condition', 'preprocIfText2', 'elements', 'alternative'],
-	preproc_else_in_top_level: ['elements'],
-	preproc_elif_in_top_level: ['condition', 'preprocIfText2', 'elements', 'alternative'],
-	preproc_if_in_expression: ['condition', 'preprocIfText2', 'expression', 'alternative'],
-	preproc_else_in_expression: ['expression'],
-	preproc_elif_in_expression: ['condition', 'preprocIfText2', 'expression', 'alternative'],
-	preproc_if_in_enum_member_declaration: ['condition', 'preprocIfText2', 'enumMemberDeclaration', 'alternative'],
-	preproc_else_in_enum_member_declaration: ['enumMemberDeclaration'],
-	preproc_elif_in_enum_member_declaration: ['condition', 'preprocIfText2', 'enumMemberDeclaration', 'alternative'],
-	preproc_if_in_attribute_list: ['condition', 'preprocIfText2', 'attributeList', 'alternative'],
-	preproc_else_in_attribute_list: ['attributeList'],
-	preproc_elif_in_attribute_list: ['condition', 'preprocIfText2', 'attributeList', 'alternative'],
-	preproc_parenthesized_expression: ['preprocExpression'],
-	unary_expression: ['argument'],
-	preproc_binary_expression: ['left', 'operator', 'right'],
-	preproc_region: ['content', 'preprocIfText2'],
-	preproc_endregion: ['content', 'preprocIfText2'],
-	preproc_line: ['content', 'preprocIfText2'],
-	preproc_pragma: ['content', 'preprocIfText2'],
-	preproc_nullable: ['setting', 'target', 'preprocIfText2'],
-	preproc_error: ['preprocArg', 'preprocIfText2'],
-	preproc_warning: ['preprocArg', 'preprocIfText2'],
-	preproc_define: ['preprocArg', 'preprocIfText2'],
-	preproc_undef: ['preprocArg', 'preprocIfText2'],
-	shebang_directive: ['content'],
-	real_literal_arm1: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'content'],
-	real_literal_arm2: ['fraction', 'marker', 'exponentSign', 'exponent', 'content'],
-	real_literal_arm3: ['integer', 'marker', 'exponentSign', 'exponent', 'content'],
-	real_literal_arm4: ['integer', 'content'],
-	comment_arm1: ['content'],
-	comment_arm2: ['content'],
-	attributes: ['items'],
-	enum_member_declaration_list_elements: ['items'],
-	tuple_pattern_element_name: ['name'],
-	arguments: ['items'],
-	for_statement_conditions_initializer: ['contents'],
-	switch_section_arm1: ['pattern', 'whenClause'],
-	switch_section_arm2: ['content'],
-	list_pattern_elements: ['items'],
-	subpatterns: ['items'],
-	switch_expression_arms: ['items'],
-	anonymous_object_member_declarators: ['items'],
-	collection_elements: ['items'],
-	expressions: ['items'],
-	with_initializers: ['items'],
-	preproc_line_arm1: ['integerLiteral', 'stringLiteral'],
-	preproc_line_arm2: ['startLine', 'startCharacter', 'endLine', 'endCharacter', 'characterOffset', 'stringLiteral'],
-	preproc_pragma_arm1: ['operator', 'elements'],
-	preproc_pragma_arm2: ['fileName', 'guid', 'checksum'],
-	attribute_argument_arm: ['name', 'operator'],
-	property_declaration_arm: ['accessors', 'value'],
-	calling_convention_arm: ['elements'],
-	foreach_statement_initializer_arm: ['type', 'left'],
-	subpattern_arm: ['expression', 'identifier'],
-	query_body_group: ['identifier', 'queryClauses', 'selectOrGroupClause'],
-	anonymous_object_member_declarator_arm: ['name', 'value'],
-	ordering: ['expression', 'direction'],
-	switch_statement_parenthesized: ['value', 'body'],
-	switch_statement_tuple: ['value', 'body'],
-	type_parameter_constraint_default: ['content'],
-	enum_declaration_with_body: ['attributeLists', 'modifiers', 'name', 'baseList', 'body'],
-	enum_declaration_without_body: ['attributeLists', 'modifiers', 'name', 'baseList'],
-	declaration_list_body_with_body: ['body'],
-	type_argument_list_bound: ['types'],
-	record_base_names: ['names'],
-	record_base_primary_constructor: ['primaryConstructorBaseType', 'names'],
-	using_directive_alias: ['name', 'type'],
-	element_binding_expression: ['arguments'],
-	implicit_parameter: ['content']
-});

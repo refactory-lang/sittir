@@ -360,6 +360,20 @@ describe('the narrow entry', () => {
 		]);
 	});
 
+	it('refuses a narrow naming the blank arm of an optional, and a wildcard leaves the blank', () => {
+		const optional = () => grammar({ owner: seq(str('('), field('payload', choice(choice(sym('a'), sym('b')), { type: 'BLANK' })), str(')')) });
+		const indexed = optional();
+		const before = structuredClone(indexed.rules);
+		applyNarrows([entry('owner', 'payload:/-1', 'except', match('a'))], indexed);
+		expect(diagnosticsOf(indexed)).toEqual([['edit-site-missing', "narrow 'owner' at 'payload:/-1': the path names no member of 'owner'"]]);
+		expect(indexed.rules).toEqual(before);
+		const wildcard = optional();
+		applyNarrows([entry('owner', 'payload:/_', 'except', match('a'))], wildcard);
+		expect(diagnosticsOf(wildcard)).toEqual([]);
+		expect(JSON.stringify(wildcard.rules.owner)).not.toContain('"name":"a"');
+		expect(JSON.stringify(wildcard.rules.owner)).toContain('{"type":"BLANK"}');
+	});
+
 	it('narrows inside an enrich group lift its path passes through', () => {
 		const ctx = grammar({ owner: seq(str('('), groupRef('_owner_group'), str(')')), _owner_group: field('x', sym('_choice')) });
 		applyNarrows([entry('owner', '1/x:', 'keep', match('c'))], ctx);

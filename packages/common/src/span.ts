@@ -32,17 +32,72 @@ export interface SourceSpans {
  * for a source that is sliced or converted many times.
  */
 export function sourceSpans(source: string): SourceSpans {
-	const bytes = new TextEncoder().encode(source);
-	const decoder = new TextDecoder('utf-8', { ignoreBOM: true });
-	const ascii = bytes.length === source.length;
-	const indexOf = (offset: number): number => (ascii ? offset : decoder.decode(bytes.subarray(0, offset)).length);
-	const offsetOf = (index: number): number => (ascii ? index : new TextEncoder().encode(source.slice(0, index)).length);
+	const text = source.toWellFormed();
+	const table = byteIndexTable(text);
+	const indexOf = (offset: number): number => (table === null ? offset : indexAt(table, offset));
 	return {
-		byteLength: bytes.length,
-		slice: (span) => decoder.decode(bytes.subarray(span.start, span.end)),
+		byteLength: text.length + (table === null ? 0 : table.deltas[table.deltas.length - 1]!),
+		slice: (span) => text.slice(indexOf(span.start), indexOf(span.end)),
 		toIndices: (span) => ({ start: indexOf(span.start), end: indexOf(span.end) }),
-		toSpan: (range) => ({ start: offsetOf(range.start), end: offsetOf(range.end) })
+		toSpan: (range) => ({ start: table === null ? range.start : byteAt(table, range.start), end: table === null ? range.end : byteAt(table, range.end) })
 	};
+}
+
+export interface ByteIndexTable {
+	readonly ends: readonly number[];
+	readonly deltas: readonly number[];
+}
+
+export function byteIndexTable(text: string): ByteIndexTable | null {
+	const ends: number[] = [];
+	const deltas: number[] = [];
+	let bytes = 0;
+	let delta = 0;
+	for (let index = 0; index < text.length; index++) {
+		const unit = text.charCodeAt(index);
+		if (unit < 0x80) {
+			bytes++;
+			continue;
+		}
+		if (unit < 0x800) {
+			bytes += 2;
+			delta += 1;
+		} else if (unit >= 0xd800 && unit <= 0xdbff && index + 1 < text.length) {
+			bytes += 4;
+			delta += 2;
+			index++;
+		} else {
+			bytes += 3;
+			delta += 2;
+		}
+		ends.push(bytes);
+		deltas.push(delta);
+	}
+	return ends.length === 0 ? null : { ends, deltas };
+}
+
+export function indexAt(table: ByteIndexTable, byte: number): number {
+	const { ends, deltas } = table;
+	let low = 0;
+	let high = ends.length;
+	while (low < high) {
+		const middle = (low + high) >>> 1;
+		if (ends[middle]! <= byte) low = middle + 1;
+		else high = middle;
+	}
+	return low === 0 ? byte : byte - deltas[low - 1]!;
+}
+
+export function byteAt(table: ByteIndexTable, index: number): number {
+	const { ends, deltas } = table;
+	let low = 0;
+	let high = ends.length;
+	while (low < high) {
+		const middle = (low + high) >>> 1;
+		if (ends[middle]! - deltas[middle]! <= index) low = middle + 1;
+		else high = middle;
+	}
+	return low === 0 ? index : index + deltas[low - 1]!;
 }
 
 /**

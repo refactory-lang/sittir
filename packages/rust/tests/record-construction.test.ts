@@ -71,7 +71,7 @@ describe('record construction', () => {
 		const batches: number[][] = [];
 		const release = vi.spyOn(native, 'arenaRelease').mockImplementation((handle, batch) => {
 			batches.push([...batch]);
-			arenaRelease(handle, batch);
+			return arenaRelease(handle, batch);
 		});
 		try {
 			using engine = await rust.createEngine({ nodeStorage: 'arena' });

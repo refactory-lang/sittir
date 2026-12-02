@@ -20,7 +20,7 @@ import { layerRecordOf, mergedRecords, synthesizedOf, withLayerRecord, type Laye
 import { withRoleScope } from './primitives/role.ts';
 import { ruleCauseOf, withRuleCause, type RuleCauseDeclaration } from './primitives/rule-cause.ts';
 import { isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
-import { isRecord, type GrammarRecord } from './rule-patterns.ts';
+import { isRecord, ruleOf, type GrammarRecord } from './rule-patterns.ts';
 import { spellingFieldsOf } from './primitives/spellings.ts';
 import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';
@@ -163,7 +163,7 @@ export interface LayerCtx extends VerbCtx {
 	readonly conflictsAuthored: boolean;
 	readonly wire: WireContext;
 	readonly protectedNames: readonly string[];
-	readonly rules: Record<string, Rule>;
+	readonly rules: Record<string, Rule<'evaluate'>>;
 	readonly symbols: Record<string, unknown>;
 	readonly stageBases: StageBases | undefined;
 	readonly enrichedUpstream: GrammarResult;
@@ -384,25 +384,25 @@ interface IntakeCtx {
 }
 
 interface RefinedToken {
-	readonly body: Rule;
+	readonly body: Rule<'evaluate'>;
 	readonly cause: RuleCauseDeclaration;
 }
 
 function refinedTokens(source: GrammarResult, rules: LayerConfig['rules']): ReadonlyMap<string, RefinedToken> {
-	const upstream = baseRulesOf<Rule>(source) ?? {};
+	const upstream = baseRulesOf<Rule<'evaluate'>>(source) ?? {};
 	const $ = layerSymbols();
 	const refined = new Map<string, RefinedToken>();
 	for (const [name, fn] of Object.entries(rules ?? {})) {
 		const body = upstream[name];
 		const cause = ruleCauseOf(fn);
-		if (body !== undefined && isTokenWrapperType(body.type) && cause?.kind === 'reauthored') refined.set(name, { body: normalizedBody(fn($, body), name), cause });
+		if (body !== undefined && isTokenWrapperType(body.type) && cause?.kind === 'reauthored') refined.set(name, { body: ruleOf(fn($, body), name), cause });
 	}
 	return refined;
 }
 
 function withRefinedTokens(source: GrammarResult, refined: ReadonlyMap<string, RefinedToken>): GrammarResult {
 	if (refined.size === 0) return source;
-	const rules = { ...baseRulesOf<Rule>(source), ...Object.fromEntries([...refined].map(([name, { body }]) => [name, body])) };
+	const rules = { ...baseRulesOf<Rule<'evaluate'>>(source), ...Object.fromEntries([...refined].map(([name, { body }]) => [name, body])) };
 	return { ...source, grammar: { ...source.grammar, rules } } as GrammarResult;
 }
 
@@ -474,9 +474,9 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 	const anyName = layerSymbols();
 	const externals = wired.externals!.call(anyName, anyName, completed.grammar.externals as unknown[]);
 	const bodies = wire.evaluatedBodies!;
-	const baseRules = baseRulesOf<Rule>(completed) ?? {};
-	const rules: Record<string, Rule> = { ...baseRules };
-	for (const [ruleName, body] of bodies) rules[ruleName] = normalizedBody(body, ruleName);
+	const baseRules = baseRulesOf<Rule<'evaluate'>>(completed) ?? {};
+	const rules: Record<string, Rule<'evaluate'>> = { ...baseRules };
+	for (const [ruleName, body] of bodies) rules[ruleName] = ruleOf(body, ruleName);
 	const symbols = layerSymbols(new Set([...Object.keys(rules), ...symbolNamesOf(externals)]));
 	const evaluated = evaluatedLists(wired, { base: completed, symbols, externals });
 	const view = layerView(name, rules, evaluated, completed);
@@ -513,7 +513,7 @@ function departsFromBase(wire: WireContext, config: LayerConfig): boolean {
 	return wire.authoredRuleNames.size > 0 || Object.keys(config.edits ?? {}).length > 0;
 }
 
-function layerView(name: string, rules: Record<string, Rule>, evaluated: Omit<LayerLists, 'conflicts'>, base: GrammarResult): GrammarRecord {
+function layerView(name: string, rules: Record<string, Rule<'evaluate'>>, evaluated: Omit<LayerLists, 'conflicts'>, base: GrammarResult): GrammarRecord {
 	return {
 		name,
 		rules,
@@ -528,15 +528,6 @@ function layerView(name: string, rules: Record<string, Rule>, evaluated: Omit<La
 function resolvedEffects(view: GrammarRecord, wire: WireContext): readonly Effect[] {
 	const own = wire.bindingEffects.map((effect) => (effect.kind === 'alias' ? scopedAlias(effect, wire.copies) : effect));
 	return effectsForOwners(view, [...own, ...wire.copies.values()]) as readonly Effect[];
-}
-
-function normalizedBody(body: unknown, name: string): Rule {
-	if (body === undefined) throw new Error(`Rule '${name}' returned undefined.`);
-	if (typeof body === 'string') return { type: 'STRING', value: body } as Rule;
-	if (body instanceof RegExp) return (body.flags ? { type: 'PATTERN', value: body.source, flags: body.flags } : { type: 'PATTERN', value: body.source }) as Rule;
-	if (body instanceof ReferenceError) throw body;
-	if (isRecord(body) && typeof body.type === 'string') return body as unknown as Rule;
-	throw new TypeError(`Invalid rule: ${String(body)}`);
 }
 
 interface ListsCtx {
@@ -591,7 +582,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		{ protectedNames: ctx.protectedNames }
 	);
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
-	const blank = nativeRuleFn<() => Rule>('blank');
+	const blank = nativeRuleFn<() => Rule<'evaluate'>>('blank');
 	for (const name of dead) rules[name] = blank();
 	const deadMints = new Set([...[...(ctx.inherited?.deadMints ?? [])].filter((name) => !reachable.has(name)), ...dead]);
 	const liftNames = new Map<string, LiftName>([...(ctx.inherited?.liftNames ?? []), ...wire.liftNames]);
@@ -693,6 +684,6 @@ function definedEntries<V>(entries: Partial<Record<string, V>> | undefined): Rec
 	return nonEmpty(Object.fromEntries(Object.entries(entries ?? {}).filter((entry): entry is [string, V] => entry[1] !== undefined)));
 }
 
-function normalizedBodies(bodies: Readonly<Record<string, unknown>> | undefined): Record<string, Rule> | undefined {
-	return nonEmpty(Object.fromEntries(Object.entries(bodies ?? {}).map(([name, body]) => [name, normalizedBody(body, name)])));
+function normalizedBodies(bodies: Readonly<Record<string, unknown>> | undefined): Record<string, Rule<'evaluate'>> | undefined {
+	return nonEmpty(Object.fromEntries(Object.entries(bodies ?? {}).map(([name, body]) => [name, ruleOf(body, name)])));
 }

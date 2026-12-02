@@ -1629,6 +1629,11 @@ export function omitRegistered(type: string, node: { readonly slots: readonly As
 	return keys.length === 0 ? type : `${omitter}<${type}, ${keys.join(' | ')}>`;
 }
 
+export function spellingKeysOf(node: { readonly slots: readonly AssembledNonterminal[] }): readonly string[] {
+	const preference = delimiterPreferenceOf(node);
+	return [...registeredSlots(node), ...(preference === undefined ? [] : [preference.facet])].map((slot) => slot.propertyName);
+}
+
 export function spellingTypeOf(node: { readonly slots: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
 	const preference = delimiterPreferenceOf(node);
 	const registered = [...registeredSlots(node), ...(preference === undefined ? [] : [preference.facet])];
@@ -2126,7 +2131,7 @@ export function compoundStructureRow(
 		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
-	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? configKeysOf(node) : [], lists, options });
+	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? [...new Set([...configKeysOf(node), ...options])] : [], lists, options });
 }
 
 function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undefined {
@@ -3506,11 +3511,23 @@ export function leadingOptionsSplit(options: LeadingOptions, restName: string, r
 			`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
 		];
 	}
+	const tail = '_tail';
+	const reads = options.keys.flatMap((key, at) => [
+		`  const _own${at} = _keyed === undefined ? undefined : (_keyed as Record<string, unknown>)[${JSON.stringify(key)}];`,
+		`  const _held${at} = (_options as Record<string, unknown> | undefined)?.[${JSON.stringify(key)}];`,
+		`  if (_own${at} !== undefined && _held${at} !== undefined) throw new TypeError(${JSON.stringify(`${keyed.kind}: ${key} given twice, in the options and in the config`)});`
+	]);
+	const merged = options.keys.map((key, at) => `  if (_own${at} !== undefined) _merged[${JSON.stringify(key)}] = _own${at}; else if (_held${at} !== undefined) _merged[${JSON.stringify(key)}] = _held${at};`);
 	return [
 		optsFirst,
-		`  const _keyed = !_optsFirst && ${source}.length === 1 && typeof ${head} === 'object' && ${head} !== null && !Array.isArray(${head}) && !isNodeValue(${head}) && ${JSON.stringify(keyed.listKey)} in (${head} as object) ? _splitOptions(${JSON.stringify(keyed.kind)}, ${head} as _LooseFieldInput) : undefined;`,
-		`  const options = (_optsFirst ? (${head} as unknown) : _keyed?.given ?? {}) as ${options.type};`,
-		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : _keyed === undefined ? ${source} : [_keyed.slots]) as unknown as ${restType};`
+		`  const ${tail} = (_optsFirst ? ${source}.slice(1) : ${source}) as readonly unknown[];`,
+		`  const _keyed = ${tail}.length === 1 && typeof ${tail}[0] === 'object' && ${tail}[0] !== null && !Array.isArray(${tail}[0]) && !isNodeValue(${tail}[0]) && ${JSON.stringify(keyed.listKey)} in (${tail}[0] as object) ? ${tail}[0] : undefined;`,
+		`  const _options = _optsFirst ? ${head} : undefined;`,
+		...reads,
+		`  const _merged: Record<string, unknown> = {};`,
+		...merged,
+		`  const options = (_keyed === undefined ? (_optsFirst ? ${head} : {}) : _merged) as ${options.type};`,
+		`  const ${restName} = ${tail} as unknown as ${restType};`
 	];
 }
 

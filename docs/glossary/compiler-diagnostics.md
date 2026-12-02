@@ -483,7 +483,7 @@ throw; the hydrate-time unresolved reference in `assemble.ts::hydrateValues` is 
 
 The records answerable from the evaluated grammar alone, before link: the prediction records, `eof-in-token` and `eof-not-last`, the
 `expect-diagnostics-invalid` entries, evaluate's own events (`body-pattern-zero-match`,
-`desugar-divergence-*`), `empty-choice` (`emptyChoiceRecords`), and the diagnostics recorded while the grammar was evaluated (`RawGrammar.layerDiagnostics`), each dropped when it names an orphaned synthetic group (`RawGrammar.orphanedSyntheticGroups`).
+`desugar-divergence-*`), `empty-choice` (`emptyChoiceRecords`), `flagged-pattern` (`flaggedPatternRecords`), and the diagnostics recorded while the grammar was evaluated (`RawGrammar.layerDiagnostics`), each dropped when it names an orphaned synthetic group (`RawGrammar.orphanedSyntheticGroups`).
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::diagnoseStage`
 
@@ -922,8 +922,40 @@ What `tokenTies` found: whether any pattern token sits under two or more `token.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoicesOf`
 
-Every empty choice (`dsl/rule-patterns.ts::isEmptyChoice`) in a set of rules, as `EmptyChoice`s in rule order and walk order. `canonicalGrammar` runs it on the rules it is handed, before its fold. There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` keeps a choice with an empty member whole. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
+Every empty choice (`dsl/rule-patterns.ts::isEmptyChoice`) in a set of rules, as `EmptyChoice`s in rule order and walk order (`rule-positions.ts::rulePositionsOf`). `canonicalGrammar` runs it on the rules it is handed, before its fold. There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoiceRecords`
 
 One blocking `empty-choice` diagnostic per stamped `EmptyChoice` (`RawGrammar.emptyChoices`), naming the rule and the path, with the path in `details`. The two runtimes read an empty choice differently: tree-sitter as matching nothing (a production that holds one is dropped), sittir's `isBlank` as matching the empty string. Refusing it keeps every reader of the IR, the placement check's alias count included, on one reading. `evaluateRecords` raises it, so a grammar's diagnosis and each stage's diagnosis both refuse it. The proposal is `blank()` for an alternative that matches the empty string.
+
+### `packages/codegen/src/compiler/diagnostics/flagged-pattern.ts::flaggedPatternsOf`
+
+Every `PATTERN` that carries flags, as `FlaggedPattern`s: those in the rules (with `ownerKind` and the path from the rule's root), then those in the extras (path `extras.<index>`), then those in each reserved word set (path `reserved.<set>.<index>`), the last two without an `ownerKind`. A pattern carries flags only when its RegExp had some, since `dsl/rule-patterns.ts::ruleOf` writes them as tree-sitter's `dsl.js` does and leaves the field off otherwise. `canonicalGrammar` runs it on the evaluated grammar and stamps the result as `RawGrammar.flaggedPatterns`.
+
+### `packages/codegen/src/compiler/diagnostics/flagged-pattern.ts::flaggedPatternRecords`
+
+One blocking `flagged-pattern` diagnostic per stamped `FlaggedPattern` (`RawGrammar.flaggedPatterns`), naming the rule when there is one, the path and the flags, with the path and flags in `details`. tree-sitter builds its lexer from the pattern with its flags, but the compiler's readers that build a matcher from a pattern (the word matcher, token interiors, leaf patterns, composed token text) read only its source. A flagged pattern would be read as a different token than the parser lexes, so it is refused instead. The refusal goes once every such reader honours flags; until a grammar needs a flag, none does. `evaluateRecords` raises it, and it cannot be expected away. The proposal is to write the pattern without flags.
+
+### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::rulePositionsOf`
+
+Every node of a set of rules that `read` answers for, as `RulePosition`s in rule order and walk order: the rule that holds it (`ownerKind`), its path from that rule's root, and what `read` returned. The walk follows `childPositionsOf`, so the path is `members.<index>` and `content` steps joined by `/`, the root being the empty path. The diagnostics that collect nodes of the evaluated rules share it: the refusals that name a position (`emptyChoicesOf`, `flaggedPatternsOf`) and the placements `placement.ts::placementRecords` judges.
+
+### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::positionsWithin`
+
+The walk `rulePositionsOf` runs over one rule: each node `read` answers for, with its path from `path` (the empty path by default), descending through `childPositionsOf`. A caller that walks a list rather than a rule passes each entry on its own: `flaggedPatternsOf` passes the list entry's path as the start for the extras and the reserved word sets, and `placement.ts::reachableRules` collects the references of each extra.
+
+### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::RulePosition`
+
+One node `rulePositionsOf` found: the rule that holds it, its path from that rule's root, and what the reader returned for it.
+
+### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::RuleNode`
+
+A rule node as the diagnostics that walk the evaluated rules read it: its type, the `members` and `content` a walk descends through (`childPositionsOf`), and any other field a reader tests (`name`, `value`, `named`, `metadata`). A value with neither `members` nor `content` is a leaf. It is the one node shape for every such walk: the position walk (`positionsWithin`) and placement's walks (`placement.ts::tokenTies`, `placement.ts::aliasesOf`).
+
+### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::isRuleNode`
+
+Whether a value is a `RuleNode`: an object that is not an array. A list of rules, such as the extras, is walked entry by entry by its caller.
+
+### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::childPositionsOf`
+
+A node's children in walk order, each with its path: the `members` in order as `members.<index>`, then the `content` as `content`, each step joined to `path` by `/` (the root being the empty path). It is the one definition of what a walk of the evaluated rules descends through; `positionsWithin` follows it, and placement's walks read its children from it.

@@ -624,7 +624,7 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly runeLiteralArm2: typeof F.buildRuneLiteralArm2Arm1 & {
 		readonly arm1: typeof F.buildRuneLiteralArm2Arm1;
-		readonly arm2: typeof F.buildRuneLiteralArm2Arm2;
+		readonly runeLiteralArm2Arm2: typeof F.buildRuneLiteralArm2Arm2;
 		readonly arm3: typeof F.buildRuneLiteralArm2Arm3;
 		readonly arm4: typeof F.buildRuneLiteralArm2Arm4;
 		readonly arm5: Table['buildRuneLiteralArm2Arm5'];
@@ -1257,7 +1257,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	const runeLiteralArm2: Routes<Table>['runeLiteralArm2'] = Object.freeze(
 		Object.assign(delegate(F.buildRuneLiteralArm2Arm1), {
 			arm1: F.buildRuneLiteralArm2Arm1,
-			arm2: F.buildRuneLiteralArm2Arm2,
+			runeLiteralArm2Arm2: F.buildRuneLiteralArm2Arm2,
 			arm3: F.buildRuneLiteralArm2Arm3,
 			arm4: F.buildRuneLiteralArm2Arm4,
 			arm5: $at('buildRuneLiteralArm2Arm5')

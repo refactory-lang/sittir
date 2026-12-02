@@ -9,7 +9,6 @@ import {
 	fieldedHeadListOf,
 	isRecord,
 	listEntryName,
-	optionalContentOf,
 	refRule,
 	rulesEqual,
 	type GrammarRecord,
@@ -55,7 +54,6 @@ export function applyLead(lead: Lead, ctx: VerbCtx): void {
 	const held = owners.flatMap((owner) => listSites(rules[owner], list, owner));
 	const fields = [...new Set(held.map((site) => site.name as string))].sort();
 	if (fields.length !== 1) throw new VerbRefusal('edit-entry-invalid', fields.length === 0 ? 'the list sits in no field of another rule' : `the list sits in fields ${fields.join(', ')}`);
-	const optional = optionalSpelling(rules[list]);
 	const restBody = { type: 'SEQ', members: [shape.separatorRule, shape.trailing === undefined ? held[0] : optional(held[0])] } as Rule;
 	const groupName = visibleGroupSynthName(restBody, `${list}_${field}`, groupContextOf(ctx, symbols), { grp: 0, arm: 0 });
 	if (groupName === null) throw new VerbRefusal('edit-entry-invalid', 'the receiver rest group could not be named');
@@ -98,14 +96,8 @@ function leadSymbols(ctx: VerbCtx): SymbolSource {
 	});
 }
 
-function optionalSpelling(rule: unknown): (content: unknown) => GrammarRecord {
-	const find = (node: unknown): GrammarRecord | undefined => {
-		if (Array.isArray(node)) return node.map(find).find((found) => found !== undefined);
-		if (!isRecord(node)) return undefined;
-		if (optionalContentOf(node as { readonly type: string }) !== undefined) return node;
-		return find(node.members) ?? find(node.content);
-	};
-	return find(rule)?.type === 'OPTIONAL' ? (content) => ({ type: 'OPTIONAL', content }) : (content) => ({ type: 'CHOICE', members: [content, { type: 'BLANK' }] });
+function optional(content: unknown): GrammarRecord {
+	return { type: 'CHOICE', members: [content, { type: 'BLANK' }] };
 }
 
 function replaceItems(rule: unknown, item: string, from: unknown, to: unknown): unknown {

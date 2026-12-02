@@ -39,7 +39,7 @@ import {
 	SYMBOL,
 	TOKEN,
 } from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, ChoiceRule, PhaseName, RenderRule, Rule, SeqRule } from '../types/rule.ts';
+import type { AnyRule, ChoiceRule, PatternRule, PhaseName, RenderRule, Rule, SeqRule, StringRule } from '../types/rule.ts';
 import type {
 	PatternRule as GrammarPatternRule,
 	StringRule as GrammarStringRule,
@@ -172,6 +172,8 @@ export function isEmptyChoice(rule: unknown): boolean {
 	return r.type === CHOICE && Array.isArray(r.members) && r.members.length === 0;
 }
 
+export const isBlankArm = (rule: unknown): boolean => isBlank(rule) && !isEmptyChoice(rule);
+
 export function withoutBlankMembers<R extends RuleLike & { readonly members: readonly unknown[] }>(seq: R): R {
 	return seq.members.some(isBlank) ? { ...seq, members: seq.members.filter((member) => !isBlank(member)) } : seq;
 }
@@ -181,9 +183,16 @@ export function optionalContentOf<R extends RuleLike>(rule: R): R | undefined {
 	if (rule.type !== CHOICE) return undefined;
 	const choice = rule as unknown as RuleLike & { readonly members?: readonly R[] };
 	if (!Array.isArray(choice.members)) return undefined;
-	const arms = withoutBlankMembers(choice as RuleLike & { readonly members: readonly R[] }).members;
-	if (arms === choice.members || arms.length === 0) return undefined;
+	const blanked = withoutBlankMembers(choice as RuleLike & { readonly members: readonly R[] }).members;
+	if (blanked === choice.members) return undefined;
+	const arms = blanked.length > 0 ? blanked : withoutLastBlank(choice.members);
+	if (arms.length === 0) return undefined;
 	return arms.length === 1 ? arms[0] : ({ type: CHOICE, members: arms } as unknown as R);
+}
+
+function withoutLastBlank<R extends RuleLike>(members: readonly R[]): readonly R[] {
+	const at = members.map((member) => member.type).lastIndexOf('BLANK');
+	return at < 0 ? [] : [...members.slice(0, at), ...members.slice(at + 1)];
 }
 
 export function isArmChoice(rule: RuleLike): boolean {
@@ -684,6 +693,17 @@ export type GrammarRecord = Record<string, unknown>;
 
 export const isRecord = (value: unknown): value is GrammarRecord => typeof value === 'object' && value !== null && !Array.isArray(value);
 
+export function ruleOf(body: string | RegExp): StringRule<'evaluate'> | PatternRule<'evaluate'>;
+export function ruleOf(body: unknown, name?: string): Rule<'evaluate'>;
+export function ruleOf(body: unknown, name?: string): Rule<'evaluate'> {
+	if (body === undefined || body === null) throw new Error(name === undefined ? 'Undefined symbol' : `Rule '${name}' returned undefined.`);
+	if (body instanceof ReferenceError) throw body;
+	if (typeof body === 'string') return { type: STRING, value: body };
+	if (body instanceof RegExp) return body.flags ? { type: PATTERN, value: body.source, flags: body.flags } : { type: PATTERN, value: body.source };
+	if (isRecord(body) && typeof body.type === 'string') return body as unknown as Rule<'evaluate'>;
+	throw new TypeError(`Invalid rule: ${String(body)}`);
+}
+
 export function symbolNames(rule: unknown, out: Set<string> = new Set()): Set<string> {
 	if (Array.isArray(rule)) for (const r of rule) symbolNames(r, out);
 	else if (isRecord(rule)) {
@@ -849,13 +869,14 @@ export interface SymbolFacts {
 export type RuleListEntry = GrammarSymbolRule | GrammarStringRule | GrammarPatternRule;
 
 export function ruleListEntryOf(value: unknown): RuleListEntry | undefined {
-	if (typeof value === 'string') return { type: STRING, value };
-	if (value instanceof RegExp) return { type: PATTERN, value: value.source };
+	if (typeof value === 'string' || value instanceof RegExp) return ruleListEntryOf(ruleOf(value));
 	if (value === null || typeof value !== 'object') return undefined;
-	const rule = value as { readonly type?: unknown; readonly name?: unknown; readonly value?: unknown };
+	const rule = value as { readonly type?: unknown; readonly name?: unknown; readonly value?: unknown; readonly flags?: unknown };
 	if (rule.type === SYMBOL && typeof rule.name === 'string') return { type: SYMBOL, name: rule.name };
 	if (rule.type === STRING && typeof rule.value === 'string') return { type: STRING, value: rule.value };
-	if (rule.type === PATTERN && typeof rule.value === 'string') return { type: PATTERN, value: rule.value };
+	if (rule.type === PATTERN && typeof rule.value === 'string') {
+		return typeof rule.flags === 'string' && rule.flags !== '' ? { type: PATTERN, value: rule.value, flags: rule.flags } : { type: PATTERN, value: rule.value };
+	}
 	return undefined;
 }
 
@@ -996,7 +1017,7 @@ function stripRuleAnnotations(rule: unknown): unknown {
 
 export function choiceArmsOf<R extends AnyRule>(content: R): readonly R[] | undefined {
 	const rule: AnyRule = content;
-	if (rule.type !== CHOICE) return undefined;
+	if (rule.type !== CHOICE || optionalContentOf(rule) !== undefined) return undefined;
 	return (rule.members as unknown as readonly R[]).flatMap((m) => choiceArmsOf(m) ?? [m]);
 }
 
@@ -1083,8 +1104,7 @@ export function normalizeMember(m: unknown): {
 	members?: unknown[];
 	name?: string;
 } {
-	if (typeof m === 'string') return { type: 'STRING', value: m };
-	if (m instanceof RegExp) return { type: 'PATTERN', value: m.source };
+	if (typeof m === 'string' || m instanceof RegExp) return ruleOf(m);
 	return (m as { type: string }) ?? { type: 'UNKNOWN' };
 }
 
@@ -1190,7 +1210,8 @@ function separatorPairOfRepeat<P extends PhaseName>(rule: Rule<P>, symbols: Symb
 function optionalStepOf<P extends PhaseName>(rule: Rule<P>): { content: Rule<P>; step: RuleStep } | undefined {
 	const content = optionalContentOf(rule);
 	if (content === undefined) return undefined;
-	return { content, step: rule.type === OPTIONAL ? 'content' : membersOf(rule).indexOf(content) };
+	const index = rule.type === OPTIONAL ? -1 : membersOf(rule).indexOf(content);
+	return { content, step: index === -1 ? 'content' : index };
 }
 
 function suffixTerminatedList<P extends PhaseName>(members: Rule<P>[], symbols: SymbolSource): TerminatedList<P> | null {
@@ -1239,6 +1260,8 @@ function mapRuleAt<P extends PhaseName>(rule: Rule<P>, path: readonly RuleStep[]
 	const [step, ...rest] = path;
 	if (step === undefined) return fn(rule);
 	if (step === 'content') {
+		const optional = rule.type === CHOICE ? optionalContentOf(rule) : undefined;
+		if (optional !== undefined) return withOptionalContent(rule, mapRuleAt(optional, rest, fn));
 		return { ...rule, content: mapRuleAt((rule as unknown as { content: Rule<P> }).content, rest, fn) } as Rule<P>;
 	}
 	const members = membersOf(rule).slice();
@@ -1473,8 +1496,9 @@ export function isHiddenRule(name: string, rules: Readonly<Record<string, AnyRul
 export function isComplexBody(rule: { readonly type: string; readonly members?: unknown; readonly content?: unknown }): boolean {
 	switch (rule.type) {
 		case SEQ:
-		case CHOICE:
 			return Array.isArray(rule.members) && rule.members.length >= 2;
+		case CHOICE:
+			return isArmChoice(rule) && Array.isArray(rule.members) && rule.members.length >= 2;
 		case REPEAT:
 		case REPEAT1: {
 			const content = rule.content as { readonly type?: unknown } | undefined;

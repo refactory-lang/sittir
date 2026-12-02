@@ -150,4 +150,8 @@ export class EnrichCtx implements EnrichCtxFields {
 	withHoist(hoist: ClauseHoistState): EnrichCtx {
 		return new EnrichCtx({ ...this, hoist });
 	}
+
+	withSupertypes(names: Iterable<string>): EnrichCtx {
+		return new EnrichCtx({ ...this, supertypeNames: new Set([...this.supertypeNames, ...names]) });
+	}
 }

@@ -514,10 +514,7 @@ describe('wire()', () => {
 			}
 		);
 		const inline = wired.inline!;
-		// Synthesized keyword refs now carry per-ref hidden/inline stamps
-		// (the per-ref inline-flag model: inline = hidden && !aliased) —
-		// wire's own symbol for a `_kw_*` helper is hidden and inlined.
-		expect(inline.call({}, $, [])).toEqual([{ type: 'SYMBOL', name: '_kw_async', hidden: true, inline: true }]);
+		expect(inline.call({}, $, [])).toEqual([{ type: 'SYMBOL', name: '_kw_async' }]);
 	});
 
 	it('dedupes synthesized keyword helpers against explicit inline entries', () => {

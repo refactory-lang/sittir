@@ -18,7 +18,6 @@ const field = (name: string, content: unknown) => ({ type: 'FIELD', name, conten
 const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
 const choice = (...members: unknown[]) => ({ type: 'CHOICE', members });
 const blankChoice = (content: unknown) => choice(content, BLANK);
-const optional = (content: unknown) => ({ type: 'OPTIONAL', content });
 const repeat = (content: unknown) => ({ type: 'REPEAT', content });
 const repeat1 = (content: unknown) => ({ type: 'REPEAT1', content });
 const alias = (content: unknown, value: string) => ({ type: 'ALIAS', content, named: true, value });
@@ -256,12 +255,12 @@ describe('a lead entry', () => {
 		]);
 	});
 
-	it("writes the optionals it builds in the list's own spelling", () => {
-		const { rules } = viaEdits(rust(optional), RUST);
+	it('writes the optionals it builds as choices with a blank, as both runtimes build one', () => {
+		const { rules } = viaEdits(rust(), RUST);
 		expect(rules._parameters_elements_receiver).toEqual(
-			seq(field('receiver', alias(sym('_attributed_parameter_receiver'), 'attributed_parameter_receiver')), optional(groupRef('parameters_elements_receiver_group')))
+			seq(field('receiver', alias(sym('_attributed_parameter_receiver'), 'attributed_parameter_receiver')), blankChoice(groupRef('parameters_elements_receiver_group')))
 		);
-		expect(rules.parameters_elements_receiver_group).toEqual(expect.objectContaining(seq(str(','), optional(field('elements', sym('parameters_elements'))))));
+		expect(rules.parameters_elements_receiver_group).toEqual(expect.objectContaining(seq(str(','), blankChoice(field('elements', sym('parameters_elements'))))));
 	});
 
 	it('carries a minted rule into the supertypes and inline lists its origin sits in', () => {

@@ -18,9 +18,11 @@ import { expectCompleteCatalog, serializeCatalog, walkRule } from '../../__tests
 import { readRuleMetadata } from '../rule-metadata.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 import { emptyChoiceRecords } from '../../compiler/diagnostics/empty-choice.ts';
+import { flaggedPatternRecords } from '../../compiler/diagnostics/flagged-pattern.ts';
 import { diagnoseStage, unexpectableExpectEntries } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import { diagnoseGrammar } from '../../compiler/compile.ts';
 import { predictedIdTablesOf } from '../symbol-table.ts';
+import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 
 beforeAll(() => installFakeDsl());
@@ -44,15 +46,15 @@ describe('structuralBuilder — builds the rule shapes tree-sitter builds', () =
 		expect(structuralBuilder.choice(str('a'))).toEqual({ type: 'CHOICE', members: [str('a')] });
 	});
 
-	it('optional, repeat and repeat1 wrap their content without collapsing', () => {
+	it('optional builds a choice with a blank arm, and repeat and repeat1 wrap their content, without collapsing', () => {
 		const repeat1 = structuralBuilder.repeat1(str('x'));
-		expect(structuralBuilder.optional(repeat1)).toEqual({ type: 'OPTIONAL', content: repeat1 });
+		expect(structuralBuilder.optional(repeat1)).toEqual({ type: 'CHOICE', members: [repeat1, { type: 'BLANK' }] });
 		const optional = structuralBuilder.optional(str('x'));
 		expect(structuralBuilder.repeat(optional)).toEqual({ type: 'REPEAT', content: optional });
 		expect(structuralBuilder.repeat1(repeat1)).toEqual({ type: 'REPEAT1', content: repeat1 });
 	});
 
-	it('field keeps an OPTIONAL(REPEAT(x)) body', () => {
+	it('field keeps an optional repeat body', () => {
 		const body = structuralBuilder.optional(structuralBuilder.repeat({ type: SYMBOL, name: 'item' }));
 		expect(structuralBuilder.field('items', body)).toEqual({ type: 'FIELD', name: 'items', content: body });
 	});
@@ -98,12 +100,19 @@ describe('canonicalRuleTree — the compile-boundary canonical shape', () => {
 	it('collapses nested optional and repeat wrappers', () => {
 		const optional = structuralBuilder.optional(str('x'));
 		const repeat = structuralBuilder.repeat(str('x'));
-		expect(canonicalRuleTree(structuralBuilder.optional(optional))).toEqual(optional);
+		expect(canonicalRuleTree(structuralBuilder.optional(optional))).toEqual({ type: 'OPTIONAL', content: str('x') });
 		expect(canonicalRuleTree(structuralBuilder.optional(repeat))).toEqual(repeat);
 		expect(canonicalRuleTree(structuralBuilder.repeat(repeat))).toEqual(repeat);
 		expect(canonicalRuleTree(structuralBuilder.repeat(optional))).toEqual(repeat);
 		const repeat1 = structuralBuilder.repeat1(str('x'));
 		expect(canonicalRuleTree(structuralBuilder.repeat1(repeat1))).toEqual(repeat1);
+	});
+
+	it('folds same-name fields of an optional with several arms into one field, as it folds them in any choice, and folding again changes nothing', () => {
+		const field = (name: string) => structuralBuilder.field('value', { type: SYMBOL, name });
+		const folded = canonicalRuleTree(structuralBuilder.choice(field('a'), field('b'), structuralBuilder.blank()));
+		expect(folded).toMatchObject({ type: 'OPTIONAL', content: { type: 'FIELD', name: 'value', content: { type: 'CHOICE', members: [{ name: 'a' }, { name: 'b' }] } } });
+		expect(canonicalRuleTree(folded)).toEqual(folded);
 	});
 
 	it('keeps a separated inner REPEAT under repeat', () => {
@@ -326,7 +335,107 @@ describe('Evaluate — edge cases', () => {
 		});
 	});
 
-	describe('coerceToRule — invalid input (private helper, exercised through evaluate())', () => {
+	it.each([
+		['OPTIONAL', "{ type: 'OPTIONAL', content: choice(field('x', $.a), $.b) }"],
+		['a choice of its content and a blank', "choice(choice(field('x', $.a), $.b), blank())"],
+		['a choice of its arms and a blank', "choice(field('x', $.a), $.b, blank())"]
+	])('refuses a field edit naming the element choice of a repeat by another slot, through an optional written as %s', async (_, optional) => {
+		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+		const base = resolve(dir, 'base.js');
+		writeFileSync(base, `module.exports = grammar({ name: "element_slot", rules: { root: ($) => repeat(seq('!', ${optional})), a: () => seq('a', '!'), b: () => seq('b', '!') } });\n`, 'utf8');
+		try {
+			await expect(evaluateSittirGrammar(base, 'element_slot', "edits: { root: { '0/1': field('authored') } }")).rejects.toThrow(/'_root_element', minted for the slot 'element'/);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	it.each([
+		['the blank last', 'optional(seq($.item, repeat($.item)))'],
+		['the blank first', 'choice(blank(), seq($.item, repeat($.item)))'],
+		['under a precedence', 'prec(1, optional(seq($.item, repeat($.item))))']
+	])('fields no arm of an optional list with %s, as it fielded none of an OPTIONAL, so the list keeps one slot', async (_, body) => {
+		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+		const base = resolve(dir, 'base.js');
+		writeFileSync(base, `module.exports = grammar({ name: "optional_list", rules: { source_file: ($) => ${body}, item: () => /[a-z]+/ } });\n`, 'utf8');
+		try {
+			const raw = await evaluateSittirGrammar(base, 'optional_list');
+			expect(JSON.stringify(raw.rules.source_file)).not.toContain('"FIELD"');
+			expect(diagnoseGrammar({ grammar: raw.name, evaluated: raw, generatedIdTables: predictedIdTablesOf(raw) }).passed).toBe(true);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	describe('a flagged pattern', () => {
+		const evaluated = async (name: string, rules: string) => {
+			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const entry = resolve(dir, 'grammar.js');
+			writeFileSync(entry, `module.exports = grammar({ name: "${name}", rules: { ${rules} } });\n`, 'utf8');
+			try {
+				return await evaluate(entry, NO_FILE_TYPES);
+			} finally {
+				rmSync(dir, { recursive: true, force: true });
+			}
+		};
+		const refused = (diagnostics: readonly GrammarDiagnostic[]) =>
+			diagnostics.filter((record) => record.code === 'flagged-pattern').map((record) => [record.ownerKind, record.details]);
+		const flagged = `
+    source_file: ($) => repeat(choice($.word, $.plain)),
+    word: ($) => seq('@', /a/i),
+    plain: ($) => /b/,`;
+
+		it('keeps its flags in the canonical IR, as tree-sitter writes them', async () => {
+			const raw = await evaluated('flagged_pattern', flagged);
+			expect(raw.rules.word).toMatchObject({ members: [{ type: 'STRING' }, { type: 'PATTERN', value: 'a', flags: 'i' }] });
+			expect(raw.rules.plain).not.toHaveProperty('flags');
+		});
+
+		it('is refused with its rule, path and flags, since no compiler reader of a pattern honours flags yet', async () => {
+			const raw = await evaluated('flagged_pattern', flagged);
+			const diagnosis = diagnoseGrammar({ grammar: raw.name, evaluated: raw, generatedIdTables: predictedIdTablesOf(raw) });
+			expect(diagnosis.passed).toBe(false);
+			expect(refused(diagnosis.blocked)).toEqual([['word', { path: 'members.1', flags: 'i' }]]);
+		});
+
+		it('is refused in the extras too, which tree-sitter writes with their flags', async () => {
+			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const entry = resolve(dir, 'grammar.js');
+			writeFileSync(entry, `module.exports = grammar({ name: "flagged_extra", extras: ($) => [/\\s/, /x/i], rules: { ${flagged} } });\n`, 'utf8');
+			try {
+				const raw = await evaluate(entry, NO_FILE_TYPES);
+				expect(raw.extras).toContainEqual({ type: 'PATTERN', value: 'x', flags: 'i' });
+				expect(refused(flaggedPatternRecords(raw))).toEqual([
+					['word', { path: 'members.1', flags: 'i' }],
+					[undefined, { path: 'extras.1', flags: 'i' }]
+				]);
+			} finally {
+				rmSync(dir, { recursive: true, force: true });
+			}
+		});
+
+		it.each([
+			['after', '[/x/, /x/i]'],
+			['before', '[/x/i, /x/]']
+		])('is refused in the extras whether its unflagged twin comes %s it, since flags make a different pattern', async (_, extras) => {
+			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const entry = resolve(dir, 'grammar.js');
+			writeFileSync(entry, `module.exports = grammar({ name: "flagged_twin", extras: ($) => ${extras}, rules: { ${flagged} } });\n`, 'utf8');
+			try {
+				const raw = await evaluate(entry, NO_FILE_TYPES);
+				expect(raw.extras).toHaveLength(2);
+				expect(refused(flaggedPatternRecords(raw)).map(([, details]) => details)).toContainEqual(expect.objectContaining({ flags: 'i' }));
+			} finally {
+				rmSync(dir, { recursive: true, force: true });
+			}
+		});
+
+		it('cannot be expected away, since a reader would read the pattern without its flags', () => {
+			expect(unexpectableExpectEntries('g', { 'flagged-pattern': ['word'] })).toHaveLength(1);
+		});
+	});
+
+	describe('ruleOf — invalid input, exercised through evaluate()', () => {
 		it('rejects a grammar body that resolves to an undefined rule', async () => {
 			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
 			const entry = resolve(dir, 'grammar.js');
@@ -350,15 +459,17 @@ describe('Evaluate — edge cases', () => {
 	});
 
 	describe('createProxy — hidden-symbol and optional-ref stamping (private helper, exercised through evaluate())', () => {
-		it('marks underscore-prefixed symbol references inline via the proxy (hidden is a rule-level fact link stamps)', async () => {
+		it('leaves a symbol reference unstamped, since whether it inlines is a stamp link writes, as hidden is', async () => {
 			const raw = await evaluate(fixture('test-grammar.js'), NO_FILE_TYPES);
 			const expressionStatement = raw.rules['expression_statement'] as {
 				members: readonly { type: string; name?: string; hidden?: boolean; inline?: boolean }[];
 			};
 			const hiddenRef = expressionStatement.members.find((m) => m.type === 'SYMBOL' && m.name === '_expression');
-			expect(hiddenRef).toEqual(expect.objectContaining({ inline: true }));
+			expect(hiddenRef).not.toHaveProperty('inline');
 			expect(hiddenRef?.hidden).toBeUndefined();
-			expect(linkPredicted(raw).rules['_expression']?.hidden).toBe(true);
+			const linked = linkPredicted(raw);
+			expect(linked.rules['_expression']?.hidden).toBe(true);
+			expect(linked.rules['expression_statement']).toMatchObject({ members: [{ inlinedFrom: '_expression' }, { type: 'STRING' }] });
 		});
 
 		it('enriches references with optional=true when the ref is wrapped in optional()', async () => {

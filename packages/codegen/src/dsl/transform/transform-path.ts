@@ -67,6 +67,9 @@ export class ApplyPathSkip extends Error {
 	}
 }
 
+export const blankSiteSkip = (form: string, name?: string): ApplyPathSkip =>
+	new ApplyPathSkip(`${form}(${name === undefined ? '' : `'${name}'`}) names a BLANK, which holds nothing for it to read; only a replacement or rule() goes in its place`);
+
 export function splitSegments(pathStr: string): string[] {
 	const parts: string[] = [];
 	let current = '';

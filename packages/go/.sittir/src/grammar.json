@@ -7479,7 +7479,7 @@
             "symbolSource": "group-lift"
           },
           "annotations": {
-            "variant": "arm2",
+            "variant": "rune_literal_arm2_arm2",
             "variantOf": "rune_literal_arm2"
           }
         },

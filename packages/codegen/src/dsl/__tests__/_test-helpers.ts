@@ -12,12 +12,14 @@
  * fake globals themselves.
  *
  * Use `installFakeDsl()` in a `beforeAll` and `restoreFakeDsl()` in
- * the corresponding `afterAll`. The fakes mirror sittir's Rule shape
- * (UPPERCASE discriminants) so assertions in the tests can use the
- * standard `Rule` union.
+ * the corresponding `afterAll`. The globals are sittir's own builders
+ * (`structuralBuilder`), which build what tree-sitter's DSL builds, so a
+ * test reads the shapes both runtimes give the layer.
  */
 
-import type { Rule } from '../../types/rule.ts';
+import type { Rule, SymbolRule } from '../../types/rule.ts';
+import { structuralBuilder } from '../builders.ts';
+import { isRecord } from '../rule-patterns.ts';
 import type { RuntimeRule } from '../../types/runtime-shapes.ts';
 import { transform } from '../transform/transform.ts';
 import { withWireContext } from '../wire/wire.ts';
@@ -39,56 +41,20 @@ export function installFakeDsl(overrides?: Partial<Globals>): void {
 	for (const k of DSL_KEYS) saved[k] = g[k];
 	savedGlobals = saved;
 
-	g.seq = (...members: Rule<'evaluate'>[]): Rule<'evaluate'> => ({ type: 'SEQ', members }) as Rule<'evaluate'>;
-	g.choice = (...members: Rule<'evaluate'>[]): Rule<'evaluate'> => ({ type: 'CHOICE', members }) as Rule<'evaluate'>;
-	g.optional = (content: Rule<'evaluate'>): Rule<'evaluate'> => ({ type: 'OPTIONAL', content }) as Rule<'evaluate'>;
-	g.repeat = (content: Rule<'evaluate'>): Rule<'evaluate'> => ({ type: 'REPEAT', content }) as Rule<'evaluate'>;
-	g.repeat1 = (content: Rule<'evaluate'>): Rule<'evaluate'> => ({ type: 'REPEAT1', content }) as Rule<'evaluate'>;
-	g.field = (name: string, content: Rule<'evaluate'>): Rule<'evaluate'> =>
-		({ type: 'FIELD', name, content }) as Rule<'evaluate'>;
-	g.alias = (rule: unknown, given: unknown): Rule<'evaluate'> => {
+	g.seq = structuralBuilder.seq;
+	g.choice = structuralBuilder.choice;
+	g.optional = structuralBuilder.optional;
+	g.repeat = structuralBuilder.repeat;
+	g.repeat1 = structuralBuilder.repeat1;
+	g.field = structuralBuilder.field;
+	g.alias = (rule: Rule<'evaluate'>, given: unknown): Rule<'evaluate'> => {
 		const value = given instanceof ReferenceError ? (given as ReferenceError & { readonly symbol?: unknown }).symbol : given;
-		if (typeof value === 'string') {
-			return { type: 'ALIAS', content: rule, named: false, value } as Rule<'evaluate'>;
-		}
-		const sym = value as { type?: string; name?: string };
-		if (sym && sym.type === 'SYMBOL') {
-			return {
-				type: 'ALIAS',
-				content: rule,
-				named: true,
-				value: sym.name
-			} as Rule<'evaluate'>;
-		}
+		if (typeof value === 'string' || (isRecord(value) && value.type === 'SYMBOL')) return structuralBuilder.alias(rule, value as string | SymbolRule<'evaluate'>);
 		throw new Error('fake alias: invalid value');
 	};
-	g.sym = (name: string): Rule<'evaluate'> =>
-		({ type: 'SYMBOL', name, hidden: name.startsWith('_'), inline: name.startsWith('_') }) as Rule<'evaluate'>;
-	// prec/prec.left/prec.right/prec.dynamic all preserve the value
-	// on the returned rule so tests can assert precedence round-trip.
-	// Sittir's real `prec()` strips the wrapper entirely (see
-	// `evaluate.ts::prec`), so any PREC-typed rule that reaches the
-	// pipeline is a tree-sitter-native shape — always UPPERCASE
-	// (`PREC`/`PREC_LEFT`/`PREC_RIGHT`/`PREC_DYNAMIC`), matching what
-	// `runtime-shapes.ts::isPrecWrapper` and `transform-path.ts` expect.
-	const makePrec =
-		(variant: 'PREC' | 'PREC_LEFT' | 'PREC_RIGHT' | 'PREC_DYNAMIC') =>
-		(value: number, content: Rule<'evaluate'>): Rule<'evaluate'> =>
-			({ type: variant, value, content }) as unknown as Rule<'evaluate'>;
-	const precFn = makePrec('PREC') as ((value: number, content: Rule<'evaluate'>) => Rule<'evaluate'>) & {
-		left: (value: number, content: Rule<'evaluate'>) => Rule<'evaluate'>;
-		right: (value: number, content: Rule<'evaluate'>) => Rule<'evaluate'>;
-		dynamic: (value: number, content: Rule<'evaluate'>) => Rule<'evaluate'>;
-	};
-	precFn.left = makePrec('PREC_LEFT');
-	precFn.right = makePrec('PREC_RIGHT');
-	precFn.dynamic = makePrec('PREC_DYNAMIC');
-	g.prec = precFn;
-	const tokenFn = ((content: Rule<'evaluate'>): Rule<'evaluate'> => ({ type: 'TOKEN', content }) as unknown as Rule<'evaluate'>) as ((
-		content: Rule<'evaluate'>
-	) => Rule<'evaluate'>) & { immediate: (content: Rule<'evaluate'>) => Rule<'evaluate'> };
-	tokenFn.immediate = (content) => ({ type: 'IMMEDIATE_TOKEN', content }) as unknown as Rule<'evaluate'>;
-	g.token = tokenFn;
+	g.sym = structuralBuilder.symbol;
+	g.prec = structuralBuilder.prec;
+	g.token = structuralBuilder.token;
 
 	if (overrides) {
 		for (const [k, v] of Object.entries(overrides)) g[k] = v;

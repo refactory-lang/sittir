@@ -69,6 +69,7 @@ export type PatchForm =
 	| 'group'
 	| 'flatten'
 	| 'regex'
+	| 'refine'
 	| 'preference'
 	| 'lead'
 	| 'narrow'
@@ -1865,7 +1866,7 @@ function nestVariantsByPath(sets: readonly PatchMap[]): readonly PatchMap[] {
 	const variantAt = new Map<string, VariantPlaceholder>();
 	for (const set of sets) {
 		for (const [key, value] of Object.entries(set)) {
-			if (isVariantPlaceholder(value)) variantAt.set(key, value);
+			if (isVariantPlaceholder(value) && value.absent !== true) variantAt.set(key, value);
 		}
 	}
 	if (variantAt.size < 2) return sets;

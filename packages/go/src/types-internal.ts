@@ -61,16 +61,16 @@ export interface SubBuilderRowKind {
 	'runeLiteral.arm1': TSKindId.RuneLiteralArm1;
 	'runeLiteral.arm2': TSKindId.RuneLiteralArm2Arm1;
 	'runeLiteral.arm2.arm1': TSKindId.RuneLiteralArm2Arm1;
-	'runeLiteral.arm2.arm2': TSKindId.RuneLiteralArm2Arm2;
 	'runeLiteral.arm2.arm3': TSKindId.RuneLiteralArm2Arm3;
 	'runeLiteral.arm2.arm4': TSKindId.RuneLiteralArm2Arm4;
 	'runeLiteral.arm2.arm5': TSKindId.RuneLiteralArm2Arm5;
+	'runeLiteral.arm2.runeLiteralArm2Arm2': TSKindId.RuneLiteralArm2Arm2;
 	runeLiteralArm2: TSKindId.RuneLiteralArm2Arm1;
 	'runeLiteralArm2.arm1': TSKindId.RuneLiteralArm2Arm1;
-	'runeLiteralArm2.arm2': TSKindId.RuneLiteralArm2Arm2;
 	'runeLiteralArm2.arm3': TSKindId.RuneLiteralArm2Arm3;
 	'runeLiteralArm2.arm4': TSKindId.RuneLiteralArm2Arm4;
 	'runeLiteralArm2.arm5': TSKindId.RuneLiteralArm2Arm5;
+	'runeLiteralArm2.runeLiteralArm2Arm2': TSKindId.RuneLiteralArm2Arm2;
 	'simpleStatement.assignment': TSKindId.AssignmentStatement;
 	'simpleStatement.dec': TSKindId.DecStatement;
 	'simpleStatement.expression': TSKindId.ExpressionStatement;
