@@ -342,6 +342,7 @@ Every line on master that branches on whether a node is an alias, or reaches its
   - Today typescript has `interfaceBody` and `thisType`, and none of the 8.
   - A gained key is an API change for the user: Stop rule 4.
 - **`shownAs` is byte-identical.**
+- **Task 3b, in all five native crates:** `render/kind_ids.rs` gains `decided_kind` and loses `RELAXED_KEYWORDS`, `RELAXED_DISPLAYS` and `relaxes`; `render/node.rs`'s `stamp` becomes `kind::decided_kind`; and `lib.rs`'s `EngineGrammar` impl gives `decided_kind` in place of `shows` and `relaxes`.
 - **Every other kind is byte-identical** in every grammar, scm included.
 - **`grammar-diagnostics.json`:** the typescript `identifier.label` unfit row keeps its count, with a new cause: the vocabulary's `SubKindOf<V.Identifier,'$value'>`.
 
@@ -550,7 +551,18 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
 - **The census.** The kind the read stores is `read::stamp(grammar, display, shows, relaxes)`. That is the shown id for an alias or a relaxed keyword, and the grammar id for a member of a display union over terminal storages: typescript `string_fragment` #99/#100 shown as #176, scm `identifier` #6 shown as #5, rust `string_content` #160 shown as #157, rust `_block_comment_content` #165 shown as `doc_comment` #166. The census over nine corpora found 35 (grammar, shown) pairs, each storing one kind in every slot.
 - **After this task,** the row's second id is that kind. `alias` is written only when the stamped kind differs from the grammar id. A union member then writes no second word, and every reader gets the kind from the row with no check. No generated file changes.
 
-**Files:** `rust/crates/sittir-core/src/arena/side.rs` (`NodeFacts`), `arena/hydrate.rs` (`facts_of`, `meet`, `placed`), `arena/run_nodes.rs`, every reader the audit names in `packages/common/src`, and a test in `rust/crates/sittir-parity-tests/tests/`.
+**The decided kind is generated code, not a table** (the user: "We don't need a runtime table it can be in the generated code explicitly right?"; spec master `a84505101`). Today the read decides it with `read::stamp(grammar, display, shows, relaxes)`, where `shows` and `relaxes` are function pointers. The generated `relaxes` scans `RELAXED_KEYWORDS` and `RELAXED_DISPLAYS` at run time. After this task, each grammar's `kind_ids.rs` holds one explicit `match`, and the core calls it once per node, at read.
+
+**Files:**
+- `rust/crates/sittir-core/src/arena/side.rs` (`NodeFacts`);
+- `arena/hydrate.rs` (`facts_of`, `meet`, `placed`, the `Stamp` type);
+- `arena/run_nodes.rs`;
+- `read.rs` (`stamp`, `relaxes_nothing`, `ReadCtx`'s `shows` and `relaxes`);
+- `engine.rs` (`EngineGrammar::shows` and `relaxes`, and the two `ReadCtx::new(…).with_relaxes(…)` sites);
+- `rust/crates/sittir-node-macros/src/expand.rs` (the default `__stamp`);
+- `packages/codegen/src/emitters/kind-id-rust.ts` (`emitKindIdRust`, `relaxationTable`'s use), `render-module.ts` (the `stamp` it writes into `render/node.rs`), `native-crate.ts` (`lib.rs`'s `EngineGrammar` impl);
+- every reader the audit names in `packages/common/src`;
+- a test in `rust/crates/sittir-parity-tests/tests/`.
 
 - [ ] **Step 1: The reader audit.** Before any edit, list every reader of the row's second id, with what it does with it, and check each against the new value. On master these are:
   - `sittir-core`:
@@ -571,8 +583,37 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
 
   The audit also confirms that no row id is reachable through `createEngine`: no API rows. The audit table goes in the PR body.
 - [ ] **Step 2: Write the failing test.** `rust/crates/sittir-parity-tests/tests/row_kind.rs` reads the paired corpora of all five grammars in arena storage. For every parsed leaf and every `MISSING` unit, the kind its cell holds equals the row's second id. It fails today on the union members (for example typescript `string_double`'s fragments: cell #99, row #176).
+- [ ] **Step 3a: Generate the decided kind as code.**
+  - `kind-id-rust.ts` emits, in each grammar's `kind_ids.rs`:
+
+    ```rust
+    #[must_use]
+    pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
+        match (grammar.0, display.0) {
+            (_, 457 | 458 | …) => display,
+            (7 | 32 | …, 1) => display,
+            (27 | 56 | …, 505) => display,
+            _ => grammar,
+        }
+    }
+    ```
+
+  - **The arms come from codegen's one fact for each case,** never a second derivation:
+    - The first arm lists the display ids the grammar's nodes are claimed by: the set the render module marks `display` today, which `ReadNode::shows` is derived from. Find the predicate `render-module.ts` uses for that attribute and call it.
+    - Then one arm per relaxed display, from `relaxationTable`: the word rule's tokens with the word's id, and each word display's tokens with its id.
+    - A grammar with no such pairs emits `pub fn decided_kind(grammar: KindId, _display: KindId) -> KindId { grammar }`.
+  - **Delete:**
+    - `RELAXED_KEYWORDS`, `RELAXED_DISPLAYS`, the generated `relaxes`;
+    - `read::stamp`'s function-pointer form and `read::relaxes_nothing`;
+    - `EngineGrammar::shows` and `EngineGrammar::relaxes`.
+
+    On master no other run-time reader of the two tables exists in the five crates: Infigraph finds them only in `kind_ids.rs` itself. If the audit finds one, give it generated explicit code too, or stop and say why it can't (Stop rule 6). The TypeScript validators' `relaxesOf` over the node model is tooling and stays.
+  - **Add** `EngineGrammar::decided_kind(self) -> fn(KindId, KindId) -> KindId`, which `lib.rs` (`native-crate.ts`) implements as `render::kind_ids::decided_kind`. `ReadCtx` holds that one function in place of `shows` and `relaxes`. `ReadCtx::stamped_kind` calls it, and so does each of its callers' grammar (engine.rs, hydrate.rs, built.rs).
+  - **`render/node.rs`'s `stamp`** (written by `render-module.ts`) becomes `kind::decided_kind`, and `AnyNode`'s `#[node(choice, stamp = …)]` names it.
+  - **The macro's default `__stamp`** for a choice without `stamp =` becomes an explicit match over its own `#displayed`: `match display { #(KindId(#displayed))|* if display != grammar => display, _ => grammar }`, with no function pointer and no `relaxes_nothing`.
+  - **What it saves:** per stamped node, one call to a generated `match` in place of two calls through function pointers, a slice scan and a scan of a slice of slices. `sittir-core` is grammar-agnostic, so the read still reaches the grammar's `decided_kind` through one function pointer, at read only. After Step 3 every later reader takes the kind from the row with no call at all.
 - [ ] **Step 3: The read writes the stamped kind.**
-  - In `hydrate.rs::facts_of`, set the row's `alias` to `read::stamp(kid.grammar, kid.display, shows, relaxes)` when that differs from `kid.grammar`, else `None`, with the same `shows` and `relaxes` `meet` uses.
+  - In `hydrate.rs::facts_of`, set the row's `alias` to the grammar's `decided_kind(kid.grammar, kid.display)` when that differs from `kid.grammar`, else `None`.
   - Rename `NodeFacts::display` to `NodeFacts::stamped_kind`, the name `ReadCtx::stamped_kind` already gives this value. Rename `alias` with it if the audit shows no reader needs the old meaning.
   - Replace the two `read::stamp(facts.kind, facts.display(), …)` calls in `hydrate.rs` with `facts.stamped_kind()`, since the row now holds the decided kind.
   - Change each reader as Step 1 recorded.
@@ -581,6 +622,8 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
   - `row_kind.rs` passes.
   - `cargo test --workspace` and the `sittir-core` arena tests pass.
   - `pnpm exec vitest run packages/common` passes.
+  - The generated diff from this task is exactly `rust/crates/sittir-{rust,typescript,python,regex,scm}/src/render/kind_ids.rs` (`decided_kind` in, the tables and `relaxes` out), `render/node.rs`'s `stamp` line, and `lib.rs`'s `EngineGrammar` impl, in all five crates. Any other generated hunk from this task is Stop rule 4. Add these three to § Expected generated diff's check.
+  - The PR body names two savings: no slice scan and only one indirect call per stamped node, at read only; and each union member's row writing no second word (about 148K words on matter.js; the census gives the number per corpus).
   - Ask sittir-prototype to run `read_census.rs` (its kind column, at `5e74e95a6` or later) on this branch's head over all nine corpora. Expected: the kind column is 0 everywhere, and the read's `stamp` equals the row's kind for every leaf. Put the census numbers in the PR body, the read words that fall (the union members' second words) among them.
   - Any other change is Stop rule 6.
 
