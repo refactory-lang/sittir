@@ -47,6 +47,7 @@ export type RuleAnnotations = {
 	readonly edgeLiterals?: readonly string[];
 	readonly tokenForm?: true;
 	readonly coOptional?: { readonly required: boolean };
+	readonly emptyChoices?: readonly string[];
 };
 
 export type RuleBase<Phase extends PhaseName = 'normalize'> = {
