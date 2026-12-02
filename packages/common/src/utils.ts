@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, EngineIdentity, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
+import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { admitSlot, engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle } from './engine-scope.ts';
@@ -16,7 +16,7 @@ import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { cacheOf, chosenSeparatorOf, recordOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { HANDLE, INPUT, isParsedPosition, LEAF_TEXT, READ_TREE, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
-import { builtLeafOf, arenaRefOf, handleArenaOf, holderAt, siteOf, type ArenaRef } from './built-ref.ts';
+import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { builtRecordOf, holdSideEntries, isArenaNode, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
@@ -96,8 +96,7 @@ export function handleEngine(this: Positioned): EngineHandle['current'] | undefi
 export function leafText(this: LeafHandle): string {
 	const arena = this.$tree.arena;
 	if (arena === undefined) throw new Error('a leaf handle names no built arena');
-	const { $site: site, $words: words } = this;
-	if (site !== undefined && words !== undefined) arena.refuseReleasedRead(holderAt(site), words);
+	refuseReleasedLeaf(this, arena);
 	return arena.entryText(this.$entry);
 }
 
@@ -215,6 +214,7 @@ export function writeTrivia(node: object, trivia: NodeTrivia): void {
 	const sited = sitedLeaf(node);
 	const leaf = sited === undefined ? undefined : builtLeafOf(sited);
 	if (sited !== undefined && leaf !== undefined) {
+		refuseReleasedLeaf(sited, leaf.arena);
 		const [holder, word, item] = siteOf(sited.$site);
 		leaf.arena.refuseReleased(holder!);
 		writeSiteSides(leaf.arena, holder!, word!, item!, trivia, wireSides(node, trivia));
@@ -451,7 +451,10 @@ export type NodeAddress = { readonly handle: number } | { readonly $node: number
 /** The address a query names `node` by; `undefined` for a node no read gave. */
 export function nodeAddressOf(node: AnyUntypedNode): NodeAddress | undefined {
 	const named = coordinateOf(node);
-	if (named !== undefined) return coordinateAddress(named);
+	if (named !== undefined) {
+		refuseReleasedCoordinate(node, named);
+		return coordinateAddress(named);
+	}
 	const handle = sourceHandleOf(node);
 	return handle === undefined ? undefined : { handle };
 }

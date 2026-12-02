@@ -3,7 +3,7 @@ import { leafItemPastNames, type CellSite, type NodeIdFormat } from './record-ce
 import { decodeIndex, isCoordinate, type TreeHandle, type TriviaSideName } from './read.ts';
 import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfToken, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { arenaRefOf, siteOf, type ArenaRef } from './built-ref.ts';
+import { arenaRefOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
 import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, type LeafHandle } from './handle.ts';
 import { hydrateOn, hydrateStored } from './engine-scope.ts';
@@ -236,7 +236,16 @@ export function sourceHandleOf(node: object): number | undefined {
 /** The descendant index a read node or a coordinate names itself by, in its tree. */
 export function indexOf(node: object): number | undefined {
 	const at = coordinateOf(node);
-	return at === undefined ? undefined : coordinateIndex(at, treeOf(node)?.arena?.format.nodeId);
+	if (at === undefined) return undefined;
+	const arena = treeOf(node)?.arena;
+	refuseReleasedCoordinate(node, at, arena);
+	return coordinateIndex(at, arena?.format.nodeId);
+}
+
+export function refuseReleasedCoordinate(node: object, at: NodeCoordinate, arena: Arena | undefined = treeOf(node)?.arena): void {
+	const holder = (at as { readonly $node?: number }).$node;
+	const words = (node as { readonly $words?: LeafHandle['$words'] }).$words;
+	if (arena !== undefined && holder !== undefined && words !== undefined) arena.refuseReleasedView(holder, words);
 }
 
 export function packedSite(site: CellSite | undefined, format: NodeIdFormat): number {
@@ -598,8 +607,11 @@ export function sitedLeaf(node: object): (LeafHandle & { readonly $site: NonNull
 }
 
 function siteSide(leaf: LeafHandle & { readonly $site: NonNullable<LeafHandle['$site']> }, side: TriviaSideName): readonly unknown[] | undefined {
+	const arena = leaf.$tree.arena;
+	if (arena === undefined) return undefined;
+	refuseReleasedLeaf(leaf, arena);
 	const [holder, word, item] = siteOf(leaf.$site);
-	return leaf.$tree.arena?.leafSide(holder!, word!, item!, side);
+	return arena.leafSide(holder!, word!, item!, side);
 }
 
 function sidesWhere(read: (side: TriviaSideName) => readonly unknown[] | undefined): NodeTrivia | undefined {

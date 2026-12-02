@@ -62,6 +62,28 @@ describe('a view after its record is released, arena storage, its chunk held liv
 		expect(() => name.$text()).toThrow(RELEASED);
 	});
 
+	it("a released record's trivia refuses, read or written", async () => {
+		using rs = await arenaEngine();
+		const { root, released } = heldElsewhere(rs);
+		root[Symbol.dispose]();
+		await nextTurn();
+		expect(() => released[0]!.$trivia.leading()).toThrow(RELEASED);
+		expect(() => released[0]!.body().$trivia.inner()).toThrow(RELEASED);
+		expect(() => released[1]!.$trivia.trailing('// c')).toThrow(RELEASED);
+	});
+
+	it("a released leaf's trivia, render and query refuse, its trivia read or written", async () => {
+		using rs = await arenaEngine();
+		const { root, released } = heldElsewhere(rs);
+		const name = released[0]!.name();
+		root[Symbol.dispose]();
+		await nextTurn();
+		expect(() => name.$trivia.leading()).toThrow(RELEASED);
+		expect(() => name.$trivia.trailing('// c')).toThrow(RELEASED);
+		expect(() => String(name.$render())).toThrow(RELEASED);
+		expect(() => name.$query()).toThrow(RELEASED);
+	});
+
 	it('a record still held elsewhere keeps answering', async () => {
 		using rs = await arenaEngine();
 		const { root, kept, held } = heldElsewhere(rs);
@@ -85,6 +107,25 @@ describe('a view after its chunk is freed, arena storage', () => {
 		expect(() => name.$text()).toThrow(RELEASED);
 	});
 
+	it("a leaf's trivia read past its chunk's free refuses", async () => {
+		using rs = await arenaEngine();
+		const root = rs.parse(SOURCE);
+		const name = items(root)[0]!.name();
+		root[Symbol.dispose]();
+		await nextTurn();
+		expect(() => name.$trivia.leading()).toThrow(RELEASED);
+	});
+
+	it("a built leaf's text and trivia refuse once its holder is released", async () => {
+		using rs = await arenaEngine();
+		const fn = rs.build.functionItem({ name: rs.build.identifier('f'), parameters: rs.build.parameters(), body: rs.build.block() });
+		const name = fn.name();
+		fn[Symbol.dispose]();
+		await nextTurn();
+		expect(() => name.$text()).toThrow(RELEASED);
+		expect(() => name.$trivia.leading()).toThrow(RELEASED);
+	});
+
 	it('a cached read in the same job as the release that frees its chunk refuses', async () => {
 		using rs = await arenaEngine();
 		const root = rs.parse(SOURCE);
@@ -93,6 +134,20 @@ describe('a view after its chunk is freed, arena storage', () => {
 		root[Symbol.dispose]();
 		expect(() => first!.body()).toThrow(RELEASED);
 	});
+
+	it("a leaf kept past its chunk's free refuses its trivia, render and query once the address is reused", async () => {
+		using rs = await arenaEngine();
+		const stale = rs.parse(SOURCE);
+		const at = recordOf(stale)!;
+		const staleName = items(stale)[0]!.name();
+		stale[Symbol.dispose]();
+		await nextTurn();
+		const fresh = await sameAddressAfterReuse(rs, at);
+		expect(recordOf(fresh)).toBe(at);
+		expect(() => staleName.$trivia.leading()).toThrow(RELEASED);
+		expect(() => String(staleName.$render())).toThrow(RELEASED);
+		expect(() => staleName.$query()).toThrow(RELEASED);
+	}, 120_000);
 
 	it('a stale view is not $equals the record at its reused address, and two views of a live record are', async () => {
 		using rs = await arenaEngine();

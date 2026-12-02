@@ -806,6 +806,8 @@ export class Arena {
 
 	liveAt(node: object, at: number): number {
 		if (!this.#liveRecord(node, at)) throw new Error(freedRecord(at));
+		const words = (node as Partial<RecordHandle>).$words;
+		if (words !== undefined) this.refuseReleasedView(at, words);
 		return at;
 	}
 
@@ -818,6 +820,10 @@ export class Arena {
 		this.#crossReleases();
 		if (words.length === 0) throw new Error(freedRecord(at));
 		if ((words[wordOf(at, this.format)]! & this.format.released) !== 0) throw new Error(releasedRecord(at));
+	}
+
+	refuseReleasedView(at: number, words: ChunkWords): void {
+		if (isLive(this.#handle.current)) this.refuseReleasedRead(at, words);
 	}
 
 	/** Refuses the record at `at` once it is released. */
