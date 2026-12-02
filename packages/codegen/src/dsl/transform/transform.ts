@@ -36,7 +36,7 @@ import { isNarrowPlaceholder, type NarrowPlaceholder } from '../primitives/narro
 import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/rename.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
-import { clearedEmptyChoices, emptyChoicesAt, withAnnotations, withEmptyChoices, withHoistedAnnotation } from '../annotations.ts';
+import { clearedEmptyChoices, emptyChoicesAt, withAnnotations, withEmptyChoices, withEmptyChoicesAnchored, withHoistedAnnotation, withoutEmptyChoices } from '../annotations.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
 import {
 	wireRenameLift,
@@ -544,7 +544,7 @@ function hoistWithinArms(
 	}
 	const consumed = new Set<string>();
 	const hoistedArms = new Map<number, readonly RuntimeRule[]>();
-	const erased: string[] = [];
+	const erasedOf = new Map<number, readonly string[]>();
 	for (const [arm, armEntries] of byArm) {
 		const lift = enrichLiftArmOf(arms[arm]!);
 		const within = armEntries.map(([key, value]): [string, VariantPlaceholder] => [key.slice(key.indexOf('/') + 1), value]);
@@ -554,10 +554,16 @@ function hoistWithinArms(
 		if (hoisted === null) continue;
 		if (lift !== null) wireSetLiftBody(lift.liftName, { type: 'BLANK' } as unknown as RuntimeRule);
 		hoistedArms.set(arm, membersOf(hoisted.rule));
-		erased.push(...emptyChoicesAt(hoisted.rule, '').map((path) => joinedPath(`members.${arm}`, path.split('/').slice(precStack.length + inherited).join('/'))));
+		erasedOf.set(arm, emptyChoicesAt(hoisted.rule, '').map((path) => path.split('/').slice(precStack.length + inherited).join('/')));
 		for (const [key] of armEntries) consumed.add(key);
 	}
 	if (hoistedArms.size === 0) return null;
+	const erased: string[] = [];
+	let placed = 0;
+	arms.forEach((_, i) => {
+		erased.push(...(erasedOf.get(i) ?? []).map((path) => joinedPath(`members.${placed}`, path)));
+		placed += hoistedArms.get(i)?.length ?? 1;
+	});
 	const flat = reconstructContainer(core, arms.flatMap((member, i) => hoistedArms.get(i) ?? [member]));
 	return { rule: wrapInPrec(withEmptyChoices(flat, erased), precStack), consumed };
 }
@@ -1220,7 +1226,7 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 	const textToken = wireTextTokenOf(originalMember);
 	if (textToken !== undefined && rewritesText(patch)) {
 		const held = emptyChoicesAt(originalMember, '');
-		wireDepositTextToken(textToken, (body) => resolvePatch(patch, withEmptyChoices(body, held), key));
+		wireDepositTextToken(textToken, (body) => resolvePatch(patch, withEmptyChoicesAnchored(body, held), key));
 		return clearedEmptyChoices(originalMember);
 	}
 	if (typeof patch === 'function') return resolvePatch(patch(replacingDollar(key), originalMember), originalMember, key, enclosing);
@@ -1255,8 +1261,11 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 	if (isVariantPlaceholder(patch)) {
 		if (textToken !== undefined) {
 			const { annotations } = originalMember as RuntimeRule & { annotations?: RuleAnnotations };
-			const body = wireTextTokenBody(textToken);
-			return resolvePatch(patch, (annotations === undefined ? body : { ...(body as object), annotations }) as RuntimeRule, key, enclosing);
+			const body = wireTextTokenBody(textToken) as RuntimeRule;
+			const own = withoutEmptyChoices(annotations);
+			const { annotations: _annotations, ...bare } = body as RuntimeRule & { annotations?: RuleAnnotations };
+			const faced = annotations === undefined ? body : withEmptyChoices((own === undefined ? bare : { ...bare, annotations: own }) as RuntimeRule, emptyChoicesAt(body, ''));
+			return resolvePatch(patch, withEmptyChoicesAnchored(faced, emptyChoicesAt(originalMember, '')), key, enclosing);
 		}
 		const parentKind = wireGetCurrentRuleKind();
 		if (!parentKind) {

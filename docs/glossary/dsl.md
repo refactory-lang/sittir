@@ -2904,6 +2904,14 @@ The rule without its own `emptyChoices` annotation (`withoutEmptyChoices`), its 
 
 The rule with every empty choice in it erased, and the paths, under `at`, of those it erased. An empty `choice()` becomes a blank, which is how sittir reads it, and each node's `emptyChoices` annotation (`emptyChoicesAt`) is cleared and its paths taken. Returns the rule itself, unchanged, when it holds none. A rewrite that keeps one body for several sites uses it so the body holds no record and each site's reference carries its own (`rule-transforms.ts::mintInlineTextTokens`).
 
+### `packages/codegen/src/dsl/annotations.ts::withEmptyChoicesAnchored`
+
+The rule with each path's record placed on the deepest node the path still reaches (`anchoredAt`), the rest of the path as that node's own `emptyChoices` entry. A record put back on a rule whose empty choices an earlier rewrite erased sits on the node that held the choice, or the nearest node above it, so a later edit that replaces that node drops the record with it, and an edit elsewhere keeps it.
+
+### `packages/codegen/src/dsl/annotations.ts::anchoredAt`
+
+One record of `withEmptyChoicesAnchored`: walks the path's steps (`compiler/diagnostics/rule-positions.ts::childPositionsOf`) while each names a child node, rebuilding only the nodes on the way, and records the steps it could not take on the last node it reached.
+
 
 ### `packages/codegen/src/dsl/builders.ts::slotShaped`
 

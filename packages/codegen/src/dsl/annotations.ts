@@ -58,6 +58,21 @@ export function withEmptyChoicesErased<T>(rule: T, at = ''): { readonly rule: T;
 	return { rule: (node === cleared && cleared === (rule as unknown) ? rule : node) as T, erased };
 }
 
+export function withEmptyChoicesAnchored<T>(rule: T, paths: readonly string[]): T {
+	return paths.reduce((node, path) => anchoredAt(node, path === '' ? [] : path.split('/')), rule);
+}
+
+function anchoredAt<T>(rule: T, steps: readonly string[]): T {
+	const [step, ...rest] = steps;
+	const at = step === undefined || !isRuleNode(rule) ? undefined : childPositionsOf(rule).find(({ path }) => path === step);
+	if (at === undefined || !isRuleNode(at.child)) return withEmptyChoices(rule, [steps.join('/')]);
+	const child = anchoredAt(at.child, rest);
+	if (step === 'content') return { ...(rule as object), content: child } as T;
+	const members = [...((rule as { members: unknown[] }).members)];
+	members[Number(step!.slice('members.'.length))] = child;
+	return { ...(rule as object), members } as T;
+}
+
 export function withEmptyChoices<T>(rule: T, paths: readonly string[]): T {
 	if (paths.length === 0) return rule;
 	const node = rule as { annotations?: RuleAnnotations };

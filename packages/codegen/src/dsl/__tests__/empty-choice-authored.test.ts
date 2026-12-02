@@ -146,6 +146,16 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			"source: ($) => prec(1, choice(seq('a', choice($.id, choice())), seq('b', $.id))), id: () => /[a-z]+/",
 			{ bindings: "edits: { source: { '0/1/0': variant('id'), '0/1/1': variant('none') } }" },
 			[['source', 'content/members.0/members.1/members.1']]
+		],
+		[
+			'in each of three arms enrich lifts, two of which an edit names variants inside',
+			"source: ($) => prec(1, choice(seq('a', choice($.id, choice())), seq('b', choice($.id, choice())), seq('c', choice($.id, choice())))), id: () => /[a-z]+/",
+			{ bindings: "edits: { source: { '0/1/0': variant('a_id'), '0/1/1': variant('a_none'), '2/1/0': variant('c_id'), '2/1/1': variant('c_none') } }" },
+			[
+				['source', 'content/members.0/members.1/members.1'],
+				['source', 'content/members.3/members.1/members.1'],
+				['source', 'content/members.2/members.1/members.1']
+			]
 		]
 	])('%s', async (_label, rules, layers, expected) => {
 		expect(await emptyChoices(rules, layers)).toEqual(expected);
@@ -208,6 +218,7 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		['the whole rule whose arm enrich lifted', LIFTED, "edits: { source: { '.': () => /x/ } }", []],
 		['the arm enrich lifted', LIFTED, "edits: { source: { 0: () => 'z' } }", []],
 		['the inline token that held it', INLINE_TOKEN, "edits: { source: { 1: () => /fixed/ } }", []],
+		['the empty choice inside the inline token that held it', INLINE_TOKEN, "edits: { source: { 1: (_, old) => edit(old, { '0/1': () => 'fixed' }) } }", []],
 		[
 			'the rule with one whose optional choice holds the choice inside a repeat, and carves that choice into a variant',
 			"source: ($) => seq('(', 'b', ')')",
@@ -247,6 +258,18 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		try {
 			const raw = await evaluateSittirGrammar(base, 'probe', config);
 			expect((raw.emptyChoices ?? []).map(({ ownerKind, path }) => [ownerKind, path])).toEqual(expected);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	it('is refused where a later layer carves into a variant the inline token an edit kept', async () => {
+		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+		const base = resolve(dir, 'base.js');
+		writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { source: ($) => choice(token(seq('[', choice('x', choice()), ']')), seq('a', $.id)), id: () => /[a-z]+/ } });\n`, 'utf8');
+		try {
+			const raw = await evaluateSittirGrammar(base, 'probe', 'edits: { source: { 0: (_, old) => old } }', undefined, { bindings: "edits: { source: { 0: variant('x') } }" });
+			expect((raw.emptyChoices ?? []).map(({ ownerKind, path }) => [ownerKind, path])).toEqual([['source_x', 'content/members.1/members.1']]);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}
