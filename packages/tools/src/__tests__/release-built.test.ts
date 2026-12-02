@@ -5,7 +5,8 @@ const KINDS = ['holder', 'child', 'mark', 'word', 'shared'];
 const id = (kind: string): number => KINDS.indexOf(kind) + 1;
 const kindNameFromId = (kindId: number): string | undefined => KINDS[kindId - 1];
 const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false });
-const factorySlots = { holder: { name: { propertyName: 'name', unnamed: false, slotCount: 1, required: false, multiple: false, nonEmpty: false } } };
+const name = { propertyName: 'name', unnamed: false, slotCount: 1, required: false, multiple: false, nonEmpty: false };
+const factorySlots = { holder: { name }, child: { name } };
 
 function disposable(kind: string): { readonly $type: number; readonly [Symbol.dispose]: ReturnType<typeof vi.fn> } {
 	return { $type: id(kind), [Symbol.dispose]: vi.fn() };
@@ -41,6 +42,22 @@ describe('the validators release what a refused build built', () => {
 		const word = disposable('word');
 		expect(() => build({ $type: id('word'), $text: 'w', ...sides('child') }, 'word', { word: () => word, child: refused })).toThrow('refused');
 		expect(word[Symbol.dispose]).toHaveBeenCalledOnce();
+	});
+
+	it('releases the sides of a child built inside a build that is refused later', () => {
+		const child = disposable('child');
+		const mark = disposable('mark');
+		expect(() => build({ $type: id('holder'), _name: { $type: id('child'), ...sides('mark') } }, 'holder', { holder: refused, child: () => child, mark: () => mark })).toThrow('refused');
+		expect(child[Symbol.dispose]).toHaveBeenCalledOnce();
+		expect(mark[Symbol.dispose]).toHaveBeenCalledOnce();
+	});
+
+	it('releases a callable a child factory returns, with what it was built from, when its parent is refused', () => {
+		const mark = disposable('mark');
+		const closure = Object.assign(() => mark, { $type: id('child'), [Symbol.dispose]: vi.fn() });
+		expect(() => build({ $type: id('holder'), _name: { $type: id('child'), _name: { $type: id('mark') } } }, 'holder', { holder: refused, child: () => closure, mark: () => mark })).toThrow('refused');
+		expect(closure[Symbol.dispose]).toHaveBeenCalledOnce();
+		expect(mark[Symbol.dispose]).toHaveBeenCalledOnce();
 	});
 
 	it('leaves a factory-map constant alone when the build that used it is refused', () => {

@@ -1601,8 +1601,8 @@ function buildWithFactory(
 		for (const node of [built, ...children]) disposeBuilt(node);
 		throw error;
 	}
-	if (built !== null && typeof built === 'object') opts._built?.push(built);
-	else for (const node of children) disposeBuilt(node);
+	if (built === null || built === undefined) for (const node of children) disposeBuilt(node);
+	else opts._built?.push(built, ...children);
 	return built;
 }
 
