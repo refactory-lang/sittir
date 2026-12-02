@@ -158,7 +158,7 @@ describe('Normalize — normalizeGrammar()', () => {
 		// folded and `parent` stayed a bare, unfolded SYMBOL reference.
 		const linked = makeLinked({
 			parent: { type: SYMBOL, name: '_x_repeat1', inline: true },
-			_x_repeat1: { type: REPEAT1, content: { type: STRING, value: 'x' } }
+			_x_repeat1: { type: REPEAT1, content: { type: PATTERN, value: 'x' } }
 		});
 		const normalized = normalizeGrammar(linked);
 		const parentRule = normalized.normalizedRules['parent']!;
