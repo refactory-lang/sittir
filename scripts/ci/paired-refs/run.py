@@ -10,7 +10,10 @@
 # unread, and read then dropped without a release. Each round
 # runs every version once in a fresh process; the order rotates by round and
 # reverses on odd rounds. Each receipt records the one-minute load beside the
-# process.
+# process. With BUILT_PROFILE naming grammars, each version's built-text worker
+# for each of them then runs once more under the CPU profiler, after every
+# timed round, so no timed row runs profiled; its profile and result go to
+# profiles/ beside the output directory, which the summary does not read.
 import datetime, json, os, subprocess, sys
 from pathlib import Path
 
@@ -82,3 +85,18 @@ for index in range(3):
             for name in orderOf(index):
                 worker(name, 'held', index, grammar, mode)
 (out / 'complete.json').write_text(json.dumps({'start': start, 'end': now(), 'workers': len(receipts), 'versions': {k: {'tree': str(t), 'nodeStorage': s} for k, (t, s) in versions.items()}}, indent=2) + '\n')
+
+
+def profiled(name, grammar):
+    tree, storage = versions[name]
+    into = out.parent / 'profiles' / f'built-{grammar}-{name}'
+    into.mkdir(parents=True, exist_ok=True)
+    cmd = ['node', '--expose-gc', '--cpu-prof', '--cpu-prof-interval', '50', '--cpu-prof-dir', str(into), str(here / 'built-worker.mjs'), str(tree), grammar, str(into / 'result.json'), storage]
+    with (into / 'stdout.txt').open('w') as so, (into / 'stderr.txt').open('w') as se:
+        code = subprocess.run(cmd, cwd=tree, env=dict(os.environ, NODE_ENV='production'), stdout=so, stderr=se).returncode
+    print(f'built-{grammar}-{name} profiled', code, flush=True)
+
+
+for grammar in os.environ.get('BUILT_PROFILE', '').split():
+    for name in names:
+        profiled(name, grammar)
