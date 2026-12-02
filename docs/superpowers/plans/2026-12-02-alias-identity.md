@@ -79,7 +79,7 @@ Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) th
 5. A validation number in `validate history` moves without a cause listed in § Expected validation rows.
 6. A step's command output differs from its Expected line.
 7. Assemble throws (`alias-storage-missing`, `alias-storage-is-alias`, `alias-variant-parent`), or a `storageNode` read throws anywhere.
-8. A TS2339 on `AssembledAlias` names a member listed in § What the alias declares: the class lacks a member this plan says it has.
+8. A TS2339 on `AssembledAlias` names a member listed in § What the alias declares: the class lacks a member this plan says it has. Or one of the 18 aliases needs a value for a declared member other than the one that section gives.
 9. A probe of `this_type`, `self_module` or `crate_visibility_modifier` (Task 6 Step 3) fails, read or built, in either storage. Report the error, and don't put a branch back.
 
 ## The decided shapes
@@ -135,7 +135,6 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	readonly grammarRoot = false;
 	readonly externalRole = undefined;
 	readonly variantChildKinds: readonly string[] = [];
-	readonly unit = false;
 	readonly storageTypeId: number;
 	readonly #table: ReadonlyMap<number, AssembledNode>;
 	#storageNode: T | undefined;
@@ -204,9 +203,10 @@ Every member a site reads without knowing whether the node is an alias is declar
 | `userFacing`, `factoryInline`, `triviaInterior`, `foldsFixedWord`, `grammarRoot` | `true`, `false`, `false`, `false`, `false` |
 | `externalRole` | `undefined` |
 | `variantChildKinds` | `[]`. Assemble refuses an alias with variant children (`alias-variant-parent`). |
-| `unit` | `false` |
 
-Every other member of a node class is the storage's shape, and the alias doesn't have it. The compiler finds each read of one on a node that may be an alias (TS2339), and R5 sends it through `storageNodeOf`. A count by name on master finds about 243 such reads in 58 files (`slots` 228, `argumentOptional` 5, `parameterless` 4, `endTerminals` 2, `diagnosticRule` 2, `leadingTerminals` 1, `transparent` 1), an upper bound; the compiler's list is the work list.
+Each value holds for all 18 aliases. If one of them needs a different value (for example `userFacing` for an alias over a storage hidden from the surface), that's Stop rule 8.
+
+Every other member of a node class is the storage's shape, and the alias doesn't have it. That includes `unit`: whether a kind is a fixed-text unit is its storage's shape, and `this_type`, `self_module` and `crate_visibility_modifier` read `true` through their keyword storage, as they do on master. The compiler finds each read of one on a node that may be an alias (TS2339), and R5 sends it through `storageNodeOf`. A count by name on master finds about 243 such reads in 58 files (`slots` 228, `argumentOptional` 5, `parameterless` 4, `endTerminals` 2, `diagnosticRule` 2, `leadingTerminals` 1, `transparent` 1), an upper bound; the compiler's list is the work list.
 
 A.6's display-site facts:
 - **Memberships:** kind-keyed on the supertype node and tables.
