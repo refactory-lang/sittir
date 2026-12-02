@@ -2,6 +2,7 @@ import type { StructureRow } from '@sittir/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { hostTemplateFor } from '@sittir/common';
+import { armsRequireSlot } from '@sittir/common/engine';
 import type { ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
 import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { withHoists, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerViewParts, seatedSetters, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
@@ -1211,9 +1212,7 @@ export function clearedSlotEntries(cleared: readonly AssembledNonterminal[], sur
 
 export function armRequiredSlot(node: FieldCarryingNode, slots: readonly AssembledNonterminal[], slot: AssembledNonterminal): boolean {
 	const found = exclusiveArmsOf(node, slots);
-	if (found === undefined) return false;
-	const holding = found.arms.filter((arm) => arm.keys.includes(slot.propertyName));
-	return holding.length > 0 && holding.every((arm) => arm.needed.includes(slot.propertyName)) && found.arms.every((arm) => arm.needed.length > 0);
+	return found !== undefined && armsRequireSlot(found.arms.map((arm) => [arm.keys, arm.needed] as const), slot.propertyName);
 }
 
 function setterRequired(node: FieldCarryingNode, slots: readonly AssembledNonterminal[], slot: AssembledNonterminal): boolean {
