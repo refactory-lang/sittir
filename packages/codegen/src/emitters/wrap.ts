@@ -33,7 +33,7 @@ import {
 import { formDefinedProperties } from './refine-emit.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
-import { collectKindEntries, errorKindEntry, findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
+import { collectKindEntries, errorKindEntry, findKindEntry, kindEnumEntryOf, type KindEnumEntry } from './kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
 import type { RecordPlace } from './record-layout.ts';
@@ -648,8 +648,8 @@ function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap,
 	);
 	const formDefined = formDefinedProperties(nodeMap, node.kind);
 	const branch = coOptionalBranchOfNode(node);
-	const entry = findKindEntry(kindEntries, node.kind);
-	const kindId = entry === undefined ? JSON.stringify(node.kind) : `TSKindId.${entry.member}`;
+	if (node.kindEntry === undefined) return [];
+	const kindId = `TSKindId.${kindEnumEntryOf(node.kindEntry, kindEntries).member}`;
 	return node.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
 		const method = f.propertyName;
 		const envelopeType = splicedEnvelopeType(f, nodeMap);
@@ -797,7 +797,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			const entry = findKindEntry(this.#kindEntries, kind);
 			if (entry === undefined) {
 				console.warn(
-					`[codegen] wrap dispatch: '${kind}' resolves to no catalog entry — no numeric dispatch row emitted (no parser-issued $type can reach it)`
+					`[codegen] wrap dispatch: '${kind}' resolves to no catalog entry — no numeric dispatch row and no $with setters emitted (no parser-issued $type can reach it)`
 				);
 				continue;
 			}
