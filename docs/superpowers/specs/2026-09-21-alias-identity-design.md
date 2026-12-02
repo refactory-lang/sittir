@@ -452,7 +452,7 @@ read from stamped facts: the model's hidden and supertype flags.
   `property_identifier`, `shorthand_property_identifier`,
   `shorthand_property_identifier_pattern`, `statement_identifier` and
   `type_identifier`. A relaxed keyword at one of their sites reads as
-  `identifier` too.
+  `identifier` too. This is done once, at link (the maintainer: "we should just handle this at link time and inline.... Attach the word list to the symbol ref"): each alias of the word rule is inlined to a reference to the word rule, and that reference carries its site's relaxed and reserved word lists. Every later phase reads the lists from the reference, and none sees the display kind. The display's parser id survives only as an input to the read's generated decided-kind match, where it maps to `identifier`.
 
 **The rule.** On every low-level surface an alias over a visible kind is its storage's
 shape under the display's kind id. It has no `content` member, slot, wire
