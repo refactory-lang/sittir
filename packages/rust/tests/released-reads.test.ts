@@ -85,6 +85,15 @@ describe('a view after its chunk is freed, arena storage', () => {
 		expect(() => name.$text()).toThrow(RELEASED);
 	});
 
+	it('a cached read in the same job as the release that frees its chunk refuses', async () => {
+		using rs = await arenaEngine();
+		const root = rs.parse(SOURCE);
+		const [first] = items(root);
+		first!.body();
+		root[Symbol.dispose]();
+		expect(() => first!.body()).toThrow(RELEASED);
+	});
+
 	it('a stale view is not $equals the record at its reused address, and two views of a live record are', async () => {
 		using rs = await arenaEngine();
 		const stale = rs.parse(SOURCE);

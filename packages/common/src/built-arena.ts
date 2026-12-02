@@ -815,8 +815,8 @@ export class Arena {
 	}
 
 	refuseReleasedRead(at: number, words: ChunkWords): void {
-		if (words.length === 0) throw new Error(freedRecord(at));
 		this.#crossReleases();
+		if (words.length === 0) throw new Error(freedRecord(at));
 		if ((words[wordOf(at, this.format)]! & this.format.released) !== 0) throw new Error(releasedRecord(at));
 	}
 
