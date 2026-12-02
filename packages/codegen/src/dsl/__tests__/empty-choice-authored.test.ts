@@ -14,6 +14,7 @@ const FACTORED_IN_SEQ = "source: ($) => seq('(', choice(choice($.a, choice()), o
 const SHARED_TOKEN = "source: ($) => seq($.a, $._a), a: () => seq('(', token(seq('[', choice(choice('x', choice()), choice(seq('y', 'z'), choice())), ']')), ')'), _a: () => seq('{', token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']')), '}')";
 const SHARED_TOKEN_SECOND = "source: ($) => seq($._a, $.a), _a: () => seq('{', token(seq('[', optional(optional(choice('x', seq('y', 'z')))), ']')), '}'), a: () => seq('(', token(seq('[', choice(choice('x', choice()), choice(seq('y', 'z'), choice())), ']')), ')')";
 const INLINE_TOKEN = "source: () => seq('(', token(seq('[', choice('x', choice()), ']')), ')')";
+const SHARED_IN_RULE = "source: ($) => $._body, _body: () => seq(token(seq('a', choice(choice('b', choice()), optional('c')))), token(seq('a', optional(choice('b', 'c')))))";
 const UNREACHED_LIFT = "source: ($) => repeat($.id), root: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/";
 
 async function emptyChoices(rules: string, layers: FixtureLayers = {}): Promise<[string, string][]> {
@@ -161,6 +162,30 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			"source: ($) => { const e = choice(); return seq('(', choice(choice($.a, e), choice($.b, e)), ')'); }, a: () => /[a-z]+/, b: () => /[0-9]+/",
 			{},
 			[['source', 'members.1']]
+		],
+		[
+			'once for one choice written twice, where the factoring erases one and a carve the other, into the variant that carries both',
+			"source: () => { const e = choice(); return seq('(', choice(choice(choice('a', e), optional('b')), e), ')'); }",
+			{ bindings: "edits: { source: [{ 1: variant('x') }, { 1: (_, old) => field('source_x', old) }] }" },
+			[['source_x', '']]
+		],
+		[
+			'inside the spelling of a token another site of the rule mints, when an edit gives the token back unchanged',
+			SHARED_IN_RULE,
+			{ bindings: 'edits: { _body: { 0: (_, old) => old } }' },
+			[['_body', 'members.0']]
+		],
+		[
+			'inside the spelling of a token another site of the rule mints, when an edit rewrites a part of the token',
+			SHARED_IN_RULE,
+			{ bindings: "edits: { _body: { '0/0': () => 'z' } }" },
+			[['_body', 'members.0']]
+		],
+		[
+			'inside the spelling of a token another site of the rule mints, when an edit wraps the token',
+			SHARED_IN_RULE,
+			{ bindings: "edits: { _body: { 0: (_, old) => token(seq(old, 'z')) } }" },
+			[['_body', 'members.0']]
 		]
 	])('%s', async (_label, rules, layers, expected) => {
 		expect(await emptyChoices(rules, layers)).toEqual(expected);

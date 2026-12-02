@@ -2906,7 +2906,11 @@ Every empty choice within a rule: each empty `CHOICE` (`rule-patterns.ts::isEmpt
 
 ### `packages/codegen/src/dsl/annotations.ts::emptyChoiceIdentity`
 
-The identity of an empty `choice()` node, `#` and a number, stamped the first time a rewrite erases the node or `compiler/diagnostics/empty-choice.ts::emptyChoicesOf` reads it, and returned unchanged every time after. It is keyed on the node itself, so one node reached twice, as one `choice()` value written in two places that one rewrite erases, gives one record, and `emptyChoicesOf` reports the copy once; a `choice()` an edit writes is a node of its own and has an identity of its own, even where it replaces one at the same path. Identities are unique within the process, so no two erased choices of one evaluation share one.
+The identity of an empty `choice()` node, `#` and a number, stamped on the node as its own `emptyChoices` record the first time a rewrite erases it or `compiler/diagnostics/empty-choice.ts::emptyChoicesOf` reads it, and read back from there every time after. Every copy of the node a pass makes by spreading it, or a round-trip through JSON, carries the stamp, so one authored choice has one identity however often it is copied: one node reached twice, as one `choice()` value written in two places, gives one record, and `emptyChoicesOf` reports the copy once. A `choice()` an edit writes is a node of its own and has an identity of its own, even where it replaces one at the same path. Identities are unique within the process, so no two choices of one evaluation share one.
+
+### `packages/codegen/src/dsl/annotations.ts::clearedEmptyChoicesWithin`
+
+The rule with the given records cleared from every node within it that carries them, each other record and annotation kept; a node whose subtree carries none of them is returned as the same object. An empty `choice()` keeps its own record, which is its identity (`emptyChoiceIdentity`), not one a rewrite left on it. `transform/transform.ts::resolvePatch` clears the records it hands a minted token's body for one edit, once it has read which of them the edit kept.
 
 
 ### `packages/codegen/src/dsl/builders.ts::slotShaped`

@@ -1,4 +1,4 @@
-import { positionsWithin } from '../compiler/diagnostics/rule-positions.ts';
+import { isRuleNode, positionsWithin } from '../compiler/diagnostics/rule-positions.ts';
 import { isEmptyChoice } from './rule-patterns.ts';
 import type { RuleAnnotations } from '../types/rule.ts';
 
@@ -20,14 +20,14 @@ export function annotationsOf(rule: unknown): RuleAnnotations | undefined {
 	return node?.annotations;
 }
 
-const emptyChoiceIdentities = new WeakMap<object, string>();
 let mintedEmptyChoices = 0;
 
 export function emptyChoiceIdentity(choice: object): string {
-	const known = emptyChoiceIdentities.get(choice);
+	const node = choice as { annotations?: RuleAnnotations };
+	const known = node.annotations?.emptyChoices?.[0];
 	if (known !== undefined) return known;
 	const minted = `#${mintedEmptyChoices++}`;
-	emptyChoiceIdentities.set(choice, minted);
+	node.annotations = { ...node.annotations, emptyChoices: [minted] };
 	return minted;
 }
 
@@ -52,6 +52,17 @@ export function emptyChoicesWithin(rule: unknown): string[] {
 	return positionsWithin(rule, (node) => (isEmptyChoice(node) || emptyChoicesAt(node).length > 0 ? node : undefined)).flatMap(({ found }) =>
 		isEmptyChoice(found) ? [emptyChoiceIdentity(found)] : emptyChoicesAt(found)
 	);
+}
+
+export function clearedEmptyChoicesWithin<T>(rule: T, records: readonly string[]): T {
+	if (!isRuleNode(rule)) return rule;
+	const own = isEmptyChoice(rule) ? [] : emptyChoicesAt(rule);
+	const kept = own.filter((record) => !records.includes(record));
+	const members = Array.isArray(rule.members) ? rule.members.map((member: unknown) => clearedEmptyChoicesWithin(member, records)) : undefined;
+	const content = clearedEmptyChoicesWithin(rule.content, records);
+	if (kept.length === own.length && content === rule.content && (members === undefined || members.every((member, i) => member === (rule.members as unknown[])[i]))) return rule;
+	const rebuilt = { ...clearedEmptyChoices(rule), ...(members === undefined ? {} : { members }), ...(rule.content === undefined ? {} : { content }) };
+	return withEmptyChoices(rebuilt, kept) as T;
 }
 
 export function withEmptyChoices<T>(rule: T, records: readonly string[]): T {

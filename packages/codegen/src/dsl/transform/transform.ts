@@ -36,7 +36,7 @@ import { isNarrowPlaceholder, type NarrowPlaceholder } from '../primitives/narro
 import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/rename.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
-import { clearedEmptyChoices, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withoutEmptyChoices } from '../annotations.ts';
+import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withoutEmptyChoices } from '../annotations.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
 import {
 	wireRenameLift,
@@ -1168,8 +1168,16 @@ function refuseSameSite(member: RuntimeRule, key: string): void {
 function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: string, enclosing?: readonly RuntimeRule[]): RuntimeRule {
 	const textToken = wireTextTokenOf(originalMember);
 	if (textToken !== undefined && rewritesText(patch)) {
-		wireDepositTextToken(textToken, (body) => resolvePatch(patch, body, key));
-		return clearedEmptyChoices(originalMember);
+		const carried = emptyChoicesAt(originalMember);
+		let kept: readonly string[] = [];
+		wireDepositTextToken(textToken, (body) => {
+			const out = resolvePatch(patch, withEmptyChoices(body, carried), key);
+			if (carried.length === 0) return out;
+			const within = new Set(emptyChoicesWithin(out));
+			kept = carried.filter((record) => within.has(record));
+			return clearedEmptyChoicesWithin(out, carried);
+		});
+		return withEmptyChoices(clearedEmptyChoices(originalMember), kept);
 	}
 	if (typeof patch === 'function') return resolvePatch(patch(replacingDollar(key), originalMember), originalMember, key, enclosing);
 	refuseBlankSite(patch, originalMember);
