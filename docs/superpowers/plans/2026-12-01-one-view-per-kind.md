@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-01-one-view-per-kind-design.md` (approved by the maintainer 2026-12-01). Task 5's spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell. Task 6 amends `docs/superpowers/specs/2026-11-06-arena-trees-from-records-design.md`, whose "The link record stays 8 words" the maintainer reopened on 2026-12-01.
 
-**Status:** Task 1 merged as #1342 (`512541614`), 2026-12-02. Tasks 2–6 are not started, and land as one PR (§ Tasks 2–6 land as one PR), which starts with the row Task 1 left open. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), on one branch cut from master. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
+**Status:** Task 1 merged as #1342 (`512541614`), 2026-12-02. Tasks 2–4 are built on `perf/one-view-per-kind`, 2026-12-02: Task 2 `d41d63e0a`, Task 3 `c70158b96`, Task 4 `3e131ca63` (which also moves the object storage setter dispatcher onto the node, fixing a Task 3 regression member-object-parity found), and Task 5's Step 1 census tooling `5e74e95a6`. They open as one PR with the heavy gates on its head (§ Tasks 2–6 land as one PR, Split). Task 5 stopped at Step 1 (its census found leaf kinds the row does not give back) and waits, with Task 6's core, for the alias-identity PR; Task 6's audit items 1, 4, 5 and 6 are done. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), on one branch cut from master. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
 
 ## Global Constraints
 
@@ -145,7 +145,7 @@ The PR body carries the API rows, Step 3's census, Step 4's fields and the paire
 - Consumes: Task 1's `nodeEquals` (a leaf literal has no address and is never `$equals` a view).
 - Produces: a leaf builder's result with `$type`, `$text`, `$render` and `$engine` only, frozen; nothing reads a leaf's sites.
 
-- [ ] **Step 1: Write the failing tests, both storages**
+- [x] **Step 1: Write the failing tests, both storages**
 
 ```ts
 it('a leaf builder returns only $type, $text, $render and $engine, frozen', () => {
@@ -158,16 +158,16 @@ it('trivia written through a leaf read from one holder stays at that site', ...)
 it('a builder places a leaf literal as it places the text', ...);                    // awaitExpression(id) renders as awaitExpression('futures')
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `pnpm exec vitest run packages/rust/tests/plain-leaves.test.ts`
 Expected: FAIL: the builder's result has `$trivia` and a site list.
 
-- [ ] **Step 3: Census of the tests and call sites that write trivia on a built leaf before placement, or rely on a write reaching every placement**
+- [x] **Step 3: Census of the tests and call sites that write trivia on a built leaf before placement, or rely on a write reaching every placement**
 
 List each by file. Each is rewritten to write through the placed leaf, read from its holder. Cite the spec's rulings 4 and 5 in the commit message.
 
-- [ ] **Step 4: Implement and regenerate**
+- [x] **Step 4: Implement and regenerate**
 
 Run: `pnpm run regen:all`.
 
@@ -194,7 +194,7 @@ The PR body carries the API rows: a leaf builder's result has `$text`, `$render`
 - Consumes: Task 1's `nodeEquals`; Task 2's plain leaf literals.
 - Produces: for each kind, one set of member functions shared by its object wrap and its object builder.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 it('a parsed and a built node of one kind name the same member functions', () => {
@@ -208,12 +208,12 @@ it('a parsed and a built node of one kind name the same member functions', () =>
 
 `MEMBER_KEYS` is the kind's accessors, `$render`, `toString`, `$engine`, `$equals`, `$with` and `$trivia`. `$query` and `$snapshot` are left out, since they are `undefined` on a built node.
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `pnpm exec vitest run packages/rust/tests/one-member-set.test.ts`
 Expected: FAIL for `'object'`: each member is a different function object. `'arena'` passes already.
 
-- [ ] **Step 3: Implement and regenerate**
+- [x] **Step 3: Implement and regenerate**
 
 Run: `pnpm run regen:all`.
 
@@ -246,8 +246,8 @@ This task owns what an arena view does once what it names is gone (the maintaine
 **Interfaces:**
 - Produces: one bit of each record header, above the kind, flag and layout fields, meaning released. The kind readers never return it.
 
-- [ ] **Step 1: Find the bit, and check the `$words` premise.** Name the free bit in the built header (above kind, flag and layout codes) and in the parsed header (above `PARSED_KIND_BITS`), and what the parsed header's upper bits hold today. Confirm that nothing reuses a released record's words inside a live chunk. Confirm that every arena view, parsed and built, carries its chunk's words object (`RecordHandle.$words` is typed `ChunkWords | undefined`), and that a reused chunk number gets a new one. Stop and report if any of these fails. If the `$words` premise fails, cost a generation per chunk for the maintainer before any code.
-- [ ] **Step 2: Write the failing tests, arena storage, with a second tree holding the chunk live**
+- [x] **Step 1: Find the bit, and check the `$words` premise.** Name the free bit in the built header (above kind, flag and layout codes) and in the parsed header (above `PARSED_KIND_BITS`), and what the parsed header's upper bits hold today. Confirm that nothing reuses a released record's words inside a live chunk. Confirm that every arena view, parsed and built, carries its chunk's words object (`RecordHandle.$words` is typed `ChunkWords | undefined`), and that a reused chunk number gets a new one. Stop and report if any of these fails. If the `$words` premise fails, cost a generation per chunk for the maintainer before any code.
+- [x] **Step 2: Write the failing tests, arena storage, with a second tree holding the chunk live**
 
 ```ts
 it('a child accessor of a released root refuses', ...);          // fn.body() after root[Symbol.dispose]()
@@ -258,8 +258,8 @@ it('a view kept past its chunk\'s free refuses', ...);              // the last 
 it('a stale view is not $equals the record at its reused address', ...); // how to force the reuse is the builder's call
 ```
 
-- [ ] **Step 3: Run them to verify they fail** (`fn.body()` and `$text()` answer today).
-- [ ] **Step 4: Implement and regenerate** (`pnpm run regen:all`).
+- [x] **Step 3: Run them to verify they fail** (`fn.body()` and `$text()` answer today).
+- [x] **Step 4: Implement and regenerate** (`pnpm run regen:all`).
 - [ ] **Step 5: Gates, `cargo test` for the release, and the paired-refs run.** The per-accessor cost (one header-word load, the flag load, a mask and a branch) is reported per arena row against master; any row slower on any CPU stops for brainstorm.
 - [ ] **Step 6: Commit, Codex, PR.**
 
