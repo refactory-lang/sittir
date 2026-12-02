@@ -15,6 +15,7 @@ import type {
 	OptionalType,
 	RestType,
 	PropertyIdentifier,
+	TypeIdentifier,
 	Identifier,
 	ParenthesizedExpression,
 	String,
@@ -64,6 +65,16 @@ export namespace PropertyName {
 export namespace TupleTypeMember {
 	export type Kind = '_tuple_type_member';
 }
+
+export type NestedIdentifier = {
+	readonly $type: TSKindId.QualifiedIdentifier;
+	readonly name: () => PropertyIdentifier;
+};
+
+export type NestedTypeIdentifier = {
+	readonly $type: TSKindId.QualifiedIdentifier;
+	readonly name: () => TypeIdentifier;
+};
 
 export interface SubBuilderRowKind {
 	'abstractMethodSignature.getter': TSKindId.AbstractMethodSignatureGetter;

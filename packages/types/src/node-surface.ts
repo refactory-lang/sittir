@@ -8,6 +8,8 @@ export declare const TreeMember: unique symbol;
 
 /** The member a node holds its source stamp under. Type-only: no value of it is exported. */
 export declare const SourceMember: unique symbol;
+/** The type-only key a fold's narrowed surface carries its narrowing under, so a node of it resolves to the same narrowing under another surface map. Nothing holds it at run time. */
+export declare const NarrowingMember: unique symbol;
 
 /** The brand a `Snapshot` carries. Type-only: no value of it is exported. */
 export declare const SnapshotBrand: unique symbol;
@@ -108,13 +110,27 @@ type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, boolean, infer C> ? C : never;
 type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : { [I in keyof R]: R[I] | C };
 
+type NodeMarkerKeys = keyof HoldsSource | keyof HoldsTree;
+type NarrowedKeys<R> = [Extract<Exclude<keyof R, '$type' | NodeMarkerKeys>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof R, '$type' | NodeMarkerKeys> : never;
+type Narrowed<S, R, K extends keyof R, ByKindId> = Omit<S, K> & { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] } & { readonly [NarrowingMember]?: Admit<R> };
+
 type Resolve<R, ByKindId> = R extends number
 	? R
-	: R extends readonly unknown[]
-		? { [I in keyof R]: Resolve<R[I], ByKindId> }
+	: R extends NodeMarker & { $render(): string; readonly [NarrowingMember]?: infer N }
+		? unknown extends N
+			? R extends { readonly $type: infer Id }
+				? Id extends keyof ByKindId
+					? ByKindId[Id]
+					: R
+				: R
+			: Resolve<N, ByKindId>
+		: R extends readonly unknown[]
+			? { [I in keyof R]: Resolve<R[I], ByKindId> }
 		: R extends { readonly $type: infer Id }
 			? Id extends keyof ByKindId
-				? ByKindId[Id]
+				? [NarrowedKeys<R>] extends [never]
+					? ByKindId[Id]
+					: Narrowed<ByKindId[Id], R, NarrowedKeys<R>, ByKindId>
 				: R
 			: R;
 
@@ -170,11 +186,15 @@ type Storage<N> = Remap<N, MethodKeys<N> | '__slotHints__'>;
 type PublicStorage<N> = Remap<N, MethodKeys<N> | '__slotHints__' | Extract<keyof N, `_${string}`>>;
 
 export type Admit<V> = V extends unknown
-	? V extends { readonly $type: infer Id extends number }
-		? { readonly $type: Id } & NodeMarker
-		: V extends readonly unknown[]
-			? { [I in keyof V]: Admit<V[I]> }
-			: V
+	? V extends NodeMarker
+		? V
+		: V extends { readonly $type: infer Id extends number }
+			? [NarrowedKeys<V>] extends [never]
+				? { readonly $type: Id } & NodeMarker
+				: { readonly $type: Id } & NodeMarker & { readonly [P in NarrowedKeys<V>]: V[P] extends () => infer X ? () => Admit<X> : never }
+			: V extends readonly unknown[]
+				? { [I in keyof V]: Admit<V[I]> }
+				: V
 	: never;
 
 type NodeMarker = HoldsSource | HoldsTree;

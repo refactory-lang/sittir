@@ -52,6 +52,7 @@ export interface NodeModelNode {
 	readonly renamedFrom?: string;
 	readonly slots?: readonly NodeModelSlot[];
 	readonly subtypes?: readonly string[];
+	readonly foldedKinds?: readonly string[];
 	readonly elementKinds?: readonly string[];
 	readonly members?: readonly EnumMember[];
 	readonly text?: string;
@@ -167,7 +168,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				...seatShapesOf(s),
 				...(s.chain === undefined ? {} : { chain: s.chain })
 			})),
-			subtypes: n.subtypes ?? [],
+			subtypes: n.subtypes ?? n.foldedKinds ?? [],
 			elementKinds: n.modelType === 'list' ? (n.slots ?? []).filter((s) => s.multiple === true).flatMap(slotKindsOf) : [],
 			enumMembers: n.members ?? [],
 			text: n.text ?? null,
@@ -218,12 +219,9 @@ export async function grammarInput(
 	if (!existsSync(scmPath)) return undefined;
 	const model = slotModelOf(record, raw);
 	const effects = raw.bindingEffects ?? [];
-	const aliases = effects.filter((effect) => effect.kind === 'alias');
-	const nameOf = boundNameOf(
-		renamedFromOf(record),
-		aliases,
-		effects.filter((effect) => effect.kind === 'merge')
-	);
+	const folds = new Set(effects.flatMap((effect) => (effect.kind === 'merge' ? [effect.name] : [])));
+	const aliases = effects.flatMap((effect) => (effect.kind === 'alias' && !folds.has(effect.to) ? [effect] : []));
+	const nameOf = boundNameOf(renamedFromOf(record), aliases);
 	const known = (vocabulary ?? (await readVocabulary(VOCABULARY_DIR))).composedAs(compositionOf(grammar));
 	const facts = bindFacts(
 		await readBindings(readFileSync(scmPath, 'utf8')),

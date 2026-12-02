@@ -2263,7 +2263,9 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  263
+                  263,
+                  265,
+                  264
                 ],
                 "slots": {
                   "245": 0
@@ -14615,56 +14617,6 @@
         "list": false
       }
     },
-    "qualified_identifier": {
-      "vocab": "identifier.qualified",
-      "read": [
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "qualifier",
-          "route": "slot",
-          "slot": "qualifier",
-          "path": [
-            {
-              "owner": "qualified_identifier",
-              "slot": "qualifier"
-            }
-          ]
-        },
-        {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "qualified_identifier",
-              "slot": "name"
-            }
-          ]
-        }
-      ]
-    },
     "qualified_type": {
       "vocab": "type.qualified",
       "read": [
@@ -15632,6 +15584,114 @@
         "terminals": [],
         "list": false
       }
+    },
+    "scoped_identifier": {
+      "vocab": "identifier.qualified",
+      "read": [
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "qualifier",
+          "route": "slot",
+          "slot": "qualifier",
+          "path": [
+            {
+              "owner": "scoped_identifier",
+              "slot": "qualifier"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "scoped_identifier",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
+    },
+    "scoped_type_identifier": {
+      "vocab": "identifier.qualified",
+      "read": [
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "qualifier",
+          "route": "slot",
+          "slot": "qualifier",
+          "path": [
+            {
+              "owner": "scoped_type_identifier",
+              "slot": "qualifier"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "scoped_type_identifier",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
+    },
+    "scoped_type_identifier_in_expression_position": {
+      "vocab": "identifier.qualified",
+      "read": [
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "qualifier",
+          "route": "slot",
+          "slot": "qualifier",
+          "path": [
+            {
+              "owner": "scoped_type_identifier_in_expression_position",
+              "slot": "qualifier"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "scoped_type_identifier_in_expression_position",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
     },
     "scoped_use_list": {
       "vocab": "clause.import.list.scoped",
@@ -22314,7 +22374,7 @@
           "super",
           "crate",
           "identifier",
-          "qualified_identifier",
+          "scoped_identifier",
           "use_as_clause",
           "use_list",
           "scoped_use_list",
@@ -23242,7 +23302,7 @@
           "super",
           "crate",
           "identifier",
-          "qualified_identifier"
+          "scoped_identifier"
         ],
         "terminals": [],
         "list": false
@@ -23471,7 +23531,7 @@
       {
         "depth": 2,
         "paths": 85,
-        "kinds": 118,
+        "kinds": 120,
         "refinements": 5
       },
       {

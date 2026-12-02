@@ -6038,7 +6038,7 @@ impl ::sittir_core::render::Render for IfStatementAlternativeNodeSlotRecord<'_> 
 pub enum CaseClausePatternNodeSlot {
     #[kind(kind::CASE_PATTERN)]
     CasePattern(CasePatternNode),
-    #[kind(display(kind::BARE_TUPLE_PATTERN))]
+    #[kind(kind::CASE_PATTERN_LIST, display(kind::BARE_TUPLE_PATTERN))]
     BareTuplePattern(BareTuplePatternNode),
 }
 
@@ -10580,7 +10580,7 @@ pub enum ForInClauseRightNodeSlot {
     NotOperator(NotOperatorNode),
     #[kind(kind::BOOLEAN_OPERATOR)]
     BooleanOperator(BooleanOperatorNode),
-    #[kind(display(kind::LAMBDA_EXPRESSION))]
+    #[kind(kind::LAMBDA_WITHIN_FOR_IN_CLAUSE, display(kind::LAMBDA_EXPRESSION))]
     LambdaExpression(LambdaExpressionNode),
     #[kind(kind::AWAIT)]
     Await(AwaitNode),

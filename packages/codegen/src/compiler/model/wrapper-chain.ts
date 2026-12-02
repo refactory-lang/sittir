@@ -128,7 +128,7 @@ function canBeEmpty(slot: AssembledNonterminal): boolean {
 }
 
 export function wrapperChainOf(nodeMap: NodeMap, holder: AbstractAssembledCompound, slot: AssembledNonterminal): WrapperChain | undefined {
-	if (holder.kind.startsWith('_')) return undefined;
+	if (holder.kind.startsWith('_') || holder.foldedInto !== undefined) return undefined;
 	const wrappers: string[] = [];
 	const storage: string[] = [];
 	const slots: AssembledNonterminal[] = [];

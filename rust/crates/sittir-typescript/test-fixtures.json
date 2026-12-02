@@ -5560,6 +5560,38 @@
     "wrappedText": "module Foo {\n  break;\n  continue;\n  debugger;\n  do {} while (true);\n  for (x in null) {}\n  for (;;) {}\n  if (true) {} else {}\n  1;\n  return;\n  switch (x) {\n    case 1:\n      break;\n    default:\n      break;\n  }\n  throw \"hello\";\n  try {}\n  catch (e) {}\n  finally {}\n}\n"
   },
   {
+    "expectedOutput": "Foo.Bar",
+    "grammar": "typescript",
+    "input": {
+      "$type": 244,
+      "_name": {
+        "$type": 505,
+        "_content": {
+          "$text": "Bar",
+          "$type": 1
+        }
+      },
+      "_qualifier": {
+        "$text": "Foo",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "qualified_identifier",
+    "source": "\ndeclare class Error {\n  constructor: Function\n}\n\ndeclare var foo: number;\n\ndeclare const bar = \"baz\";\n\ndeclare function greet(greeting: string): void;\n\ndeclare namespace myLib {\n    function makeGreeting(s: string): string;\n    let numberOfGreetings: number;\n\n    interface LogOptions {\n      verbose?: boolean;\n    }\n    interface AlertOptions {\n      modal: boolean;\n      title?: string;\n      color?: string;\n    }\n}\n\ndeclare class Greeter {\n  constructor(greeting: string);\n\n  greeting: string;\n  showGreeting(): void;\n}\n\ndeclare module Foo.Bar { export var foo; };\n\ndeclare module Foo {\n  break;\n  continue;\n  debugger;\n  do { } while (true);\n  for (x in null) { }\n  for (;;) { }\n  if (true) { } else { }\n  1;\n  return;\n  switch (x) {\n      case 1:\n          break;\n      default:\n          break;\n  }\n  throw \"hello\";\n  try { }\n  catch (e) { }\n  finally { }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (property_identifier))",
+    "expectedSourceOut": "Foo.Bar",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "qualified_identifier",
+    "sourceIn": "Foo.Bar",
+    "wrappedOffset": 11,
+    "wrappedText": "import r = Foo.Bar;"
+  },
+  {
     "expectedOutput": "export var foo;",
     "grammar": "typescript",
     "input": {
@@ -10859,6 +10891,38 @@
     "wrappedText": "import r = X.N;"
   },
   {
+    "expectedOutput": "X.N",
+    "grammar": "typescript",
+    "input": {
+      "$type": 244,
+      "_name": {
+        "$type": 505,
+        "_content": {
+          "$text": "N",
+          "$type": 1
+        }
+      },
+      "_qualifier": {
+        "$text": "X",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "qualified_identifier",
+    "source": "\nimport r = X.N;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (property_identifier))",
+    "expectedSourceOut": "X.N",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "qualified_identifier",
+    "sourceIn": "X.N",
+    "wrappedOffset": 11,
+    "wrappedText": "import r = X.N;"
+  },
+  {
     "expectedOutput": "N",
     "grammar": "typescript",
     "input": {
@@ -11079,6 +11143,38 @@
     "pattern": "import_alias",
     "sourceIn": "import r = X.N;",
     "wrappedOffset": 0,
+    "wrappedText": "import r = X.N;"
+  },
+  {
+    "expectedOutput": "X.N",
+    "grammar": "typescript",
+    "input": {
+      "$type": 244,
+      "_name": {
+        "$type": 505,
+        "_content": {
+          "$text": "N",
+          "$type": 1
+        }
+      },
+      "_qualifier": {
+        "$text": "X",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "qualified_identifier",
+    "source": "\nmodule C {\n  import r = X.N;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (property_identifier))",
+    "expectedSourceOut": "X.N",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "qualified_identifier",
+    "sourceIn": "X.N",
+    "wrappedOffset": 11,
     "wrappedText": "import r = X.N;"
   },
   {
@@ -18155,7 +18251,7 @@
     "pattern": "qualified_identifier",
     "sourceIn": "Iterable.Keyed",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = Iterable.Keyed;"
+    "wrappedText": "type _X = Iterable.Keyed[];"
   },
   {
     "expectedOutput": "<K, V>",
@@ -58848,7 +58944,7 @@
     "pattern": "qualified_identifier",
     "sourceIn": "C.D",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = C.D;"
+    "wrappedText": "type _X = C.D[];"
   },
   {
     "expectedOutput": "\nA ?.<B>();\n",
@@ -99009,7 +99105,7 @@
     "pattern": "qualified_identifier",
     "sourceIn": "Person.P",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = Person.P;"
+    "wrappedText": "type _X = Person.P[];"
   },
   {
     "expectedOutput": "Person<P>",
@@ -108247,7 +108343,7 @@
     "pattern": "qualified_identifier",
     "sourceIn": "B.C",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = B.C;"
+    "wrappedText": "type _X = B.C[];"
   },
   {
     "expectedOutput": "string?",
@@ -138884,6 +138980,38 @@
     "sourceIn": "module Foo {\n  break;\n  continue;\n  debugger;\n  do { } while (true);\n  for (x in null) { }\n  for (;;) { }\n  for (let i = 0; i < 3; i++) { }\n  if (true) { } else { }\n  1;\n  return;\n  switch (x) {\n      case 1:\n          break;\n      default:\n          break;\n  }\n  throw \"hello\";\n  try { }\n  catch (e) { }\n  finally { }\n}",
     "wrappedOffset": 0,
     "wrappedText": "module Foo {\n  break;\n  continue;\n  debugger;\n  do {} while (true);\n  for (x in null) {}\n  for (;;) {}\n  for (let i = 0; i < 3; i++) {}\n  if (true) {} else {}\n  1;\n  return;\n  switch (x) {\n    case 1:\n      break;\n    default:\n      break;\n  }\n  throw \"hello\";\n  try {}\n  catch (e) {}\n  finally {}\n}\n"
+  },
+  {
+    "expectedOutput": "Foo.Bar",
+    "grammar": "typescript",
+    "input": {
+      "$type": 244,
+      "_name": {
+        "$type": 505,
+        "_content": {
+          "$text": "Bar",
+          "$type": 1
+        }
+      },
+      "_qualifier": {
+        "$text": "Foo",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "qualified_identifier",
+    "source": "\ndeclare class Error {\n  constructor: Function\n}\n\ndeclare var foo: number;\n\ndeclare const bar = \"baz\";\n\ndeclare function greet(greeting: string): void;\n\ndeclare namespace myLib {\n    function makeGreeting(s: string): string;\n    let numberOfGreetings: number;\n\n    interface LogOptions {\n      verbose?: boolean;\n    }\n    interface AlertOptions {\n      modal: boolean;\n      title?: string;\n      color?: string;\n    }\n}\n\ndeclare class Greeter {\n  constructor(greeting: string);\n\n  greeting: string;\n  showGreeting(): void;\n}\n\ndeclare module Foo.Bar { export var foo; };\n\ndeclare module Foo {\n  break;\n  continue;\n  debugger;\n  do { } while (true);\n  for (x in null) { }\n  for (;;) { }\n  for (let i = 0; i < 3; i++) { }\n  if (true) { } else { }\n  1;\n  return;\n  switch (x) {\n      case 1:\n          break;\n      default:\n          break;\n  }\n  throw \"hello\";\n  try { }\n  catch (e) { }\n  finally { }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (property_identifier))",
+    "expectedSourceOut": "Foo.Bar",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "qualified_identifier",
+    "sourceIn": "Foo.Bar",
+    "wrappedOffset": 11,
+    "wrappedText": "import r = Foo.Bar;"
   },
   {
     "expectedOutput": "export var foo;",

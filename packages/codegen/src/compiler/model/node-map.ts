@@ -28,7 +28,7 @@ import {
 import { isStringType, realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import type { RuleMetadata } from '../../types/rule-metadata-brand.ts';
-import { aliasStorageOf, GLOBAL_WORDSET, readRuleMetadata, reservedWordsetsOf } from '../../dsl/rule-metadata.ts';
+import { aliasStorageOf, foldOf, GLOBAL_WORDSET, reservedWordsetsOf } from '../../dsl/rule-metadata.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { KindProvenance } from '../types.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
@@ -597,6 +597,16 @@ export function storageKindOfRef(node: AssembledNode | UnresolvedRef): string {
 	return isUnresolvedRef(node) ? node.name : node.kind;
 }
 
+export function surfaceNodeOf(node: AssembledNode): AssembledNode;
+export function surfaceNodeOf(node: AssembledNode | undefined): AssembledNode | undefined;
+export function surfaceNodeOf(node: AssembledNode | undefined): AssembledNode | undefined {
+	return node?.foldedInto ?? node;
+}
+
+export function foldedKindOf(ref: NodeBackedRef): AssembledNode | undefined {
+	return isUnresolvedRef(ref.node) ? undefined : ref.node.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
+}
+
 export function sourceKindOfRef(ref: NodeBackedRef): string {
 	return ref.copyOf ?? storageKindOfRef(ref.node);
 }
@@ -610,9 +620,11 @@ export function isSurfaceHiddenIn(kind: string, ctx: NodesCtx): boolean {
 	return node === undefined ? surfaceHiddenOf(undefined, kind) : node.surfaceHidden;
 }
 
+export function storageKindOfValue(value: NodeBackedRef): string;
+export function storageKindOfValue(value: NodeOrTerminal): string | undefined;
 export function storageKindOfValue(value: NodeOrTerminal): string | undefined {
 	if (isNodeRef(value)) {
-		return storageKindOfRef(value.node);
+		return foldedKindOf(value)?.kind ?? storageKindOfRef(value.node);
 	}
 	return value.resolvedKind ?? value.value;
 }
@@ -785,16 +797,17 @@ function literalIsLexemeOfDisplay(display: string, text: string, ctx: DeriveCtx)
 }
 
 function aliasEnvelopeValueOf(
-	ref: { readonly aliasedTo?: string; readonly aliasedToId?: number },
+	ref: { readonly aliasedTo?: string; readonly aliasedToId?: number; readonly kindId?: number },
 	ctx: DeriveCtx,
 	multiplicity: Multiplicity
 ): NodeOrTerminal | undefined {
 	if (ctx.simplifiedRules === undefined) return undefined;
-	const display = aliasEnvelopeOf(ref, { simplifiedRules: ctx.simplifiedRules, kindEntries: ctx.kindEntries });
+	const compoundCtx = { simplifiedRules: ctx.simplifiedRules, kindEntries: ctx.kindEntries };
+	const display = aliasEnvelopeOf(ref, compoundCtx);
 	if (display === undefined) return undefined;
 	return {
 		node: { kind: 'unresolved-ref', name: display },
-		storageKindId: ref.aliasedToId,
+		storageKindId: aliasEnvelopeStorageIdOf(ref, compoundCtx),
 		parseKind: { kind: 'unresolved-ref', name: display },
 		parseKindId: ref.aliasedToId,
 		multiplicity
@@ -2296,7 +2309,10 @@ export function aliasEnvelopeOf(ref: { readonly aliasedTo?: string }, ctx: Compo
 	const display = ref.aliasedTo;
 	if (display === undefined) return undefined;
 	const metadata = ctx.simplifiedRules[display]?.metadata;
-	return isAliasEnvelopeKind(display, ctx) || aliasStorageOf(metadata) !== undefined || readRuleMetadata(metadata)?.fold !== undefined ? display : undefined;
+	return isAliasEnvelopeKind(display, ctx) || aliasStorageOf(metadata) !== undefined || foldOf(metadata) !== undefined ? display : undefined;
+}
+export function aliasEnvelopeStorageIdOf(ref: { readonly aliasedTo?: string; readonly aliasedToId?: number; readonly kindId?: number }, ctx: CompoundModelTypeCtx): number | undefined {
+	return ref.aliasedTo !== undefined && foldOf(ctx.simplifiedRules[ref.aliasedTo]?.metadata) !== undefined ? ref.kindId : ref.aliasedToId;
 }
 export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx: CompoundModelTypeCtx): CompoundClass {
 	return COMPOUND_CLASS_BY_MODEL_TYPE[compoundModelTypeFor(kind, simplifiedRule, ctx)];

@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, readsEmptyWhenAbsent, seatSets, spells, takesTextValue, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, readsEmptyWhenAbsent, seatHolds, seatSets, spells, takesTextValue, tokenKind } from './facts.ts';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
 
 export interface PortableBuildContext {
@@ -544,7 +544,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				return seated(textOf(value, [seat]), within(seat).slice(depth), false);
 			}
 			const kind = hasKind(value) ? value.$type : undefined;
-			const seat = seats.find((s) => kind !== undefined && s.kinds.includes(kind)) ?? seats[0]!;
+			const seat = seats.find((s) => kind !== undefined && seatHolds(s, kind, table.folds)) ?? seats[0]!;
 			return seated(value, within(seat).slice(depth), false);
 		};
 		const unmounted = (placed: Placed, slot: PortableSlotRoute, path: string): unknown => {
@@ -619,7 +619,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				? pick(item, offered) !== undefined
 				: typeof item === 'string'
 					? tokenKind(item, offered) !== undefined || offered.some((seat) => (seat.leaf !== undefined || seat.text === true) && spells(seat, item))
-					: !hasKind(item) || offered.some((seat) => seat.kinds.includes(item.$type));
+					: !hasKind(item) || offered.some((seat) => seatHolds(seat, item.$type, table.folds));
 		const seats = (route: PortableSlotRoute, item: unknown): boolean => seatsIn(route.seats, item);
 		const listFits = (route: PortableSlotRoute, value: readonly unknown[]): boolean =>
 			takesList(route) && (takesMany(route) || value.length <= 1) && value.every((item) => seats(route, item));
@@ -649,7 +649,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const onlyItemFits = (route: PortableSlotRoute, value: unknown): boolean => {
 			if (!Array.isArray(value) || value.length !== 1) return false;
 			const [item] = value;
-			return isStructure(item) ? pick(item, route.seats) !== undefined : hasKind(item) && route.seats.some((seat) => seat.kinds.includes(item.$type));
+			return isStructure(item) ? pick(item, route.seats) !== undefined : hasKind(item) && route.seats.some((seat) => seatHolds(seat, item.$type, table.folds));
 		};
 		const ownerFor = (
 			arm: PortableBuildArm,

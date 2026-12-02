@@ -3,10 +3,10 @@ import { STRING, SUPERTYPE } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, SimplifiedRule } from '../types/rule.ts';
 import type { GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type { LinkedRefineForm } from './types.ts';
-import { makeRuleMetadata, readRuleMetadata } from '../dsl/rule-metadata.ts';
+import { foldOf, makeRuleMetadata } from '../dsl/rule-metadata.ts';
 import { reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { mergeDifference, type MergeShape } from './merge-shape.ts';
-import { aliasContentRefs, isAliasEnvelopeKind, isMultiple, isRequired, isUnresolvedRef, type AssembledNode, type AssembledNonterminal, type UnresolvedRef } from './model/node-map.ts';
+import { AssembledList, aliasContentRefs, isAliasEnvelopeKind, isMultiple, isRequired, isUnresolvedRef, type AssembledNode, type AssembledNonterminal, type NodeOrTerminal, type UnresolvedRef } from './model/node-map.ts';
 
 export interface AliasStorage {
 	readonly name: string;
@@ -73,7 +73,7 @@ export function linkAliasStorages(
 	idFolds: ReadonlyMap<number, readonly number[]> = new Map()
 ): void {
 	for (const node of nodes.values()) {
-		const fold = readRuleMetadata(node.ruleMetadata)?.fold;
+		const fold = foldOf(node.ruleMetadata);
 		if (fold !== undefined) linkFold(node, fold, nodes, idFolds);
 		const storageKind = node.aliasStorage;
 		if (storageKind === undefined) continue;
@@ -141,23 +141,28 @@ function linkFold(display: AssembledNode, fold: readonly string[], nodes: Readon
 	(display as unknown as { _slots: readonly AssembledNonterminal[] })._slots = Object.freeze(
 		display.slots.map((slot) => withHeldValues(slot, kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name).flatMap((held) => held.values))))
 	);
+	if (display instanceof AssembledList)
+		(display as { elements: readonly NodeOrTerminal[] }).elements = Object.freeze(heldUnion(display.elements, kinds.flatMap((member) => (member instanceof AssembledList ? member.elements : []))));
 }
 
-function valueKey(value: AssembledNonterminal['values'][number]): string {
+function valueKey(value: NodeOrTerminal): string {
 	if ('value' in value && typeof value.value === 'string') return `t:${value.value}`;
 	const node = (value as { readonly node?: AssembledNode | UnresolvedRef }).node;
 	return node === undefined ? '?' : isUnresolvedRef(node) ? `u:${node.name}` : `n:${node.kind}`;
 }
 
-function withHeldValues(slot: AssembledNonterminal, held: AssembledNonterminal['values']): AssembledNonterminal {
+function withHeldValues(slot: AssembledNonterminal, held: readonly NodeOrTerminal[]): AssembledNonterminal {
+	return Object.assign(Object.create(Object.getPrototypeOf(slot)) as AssembledNonterminal, slot, { values: heldUnion(slot.values, held) });
+}
+
+function heldUnion(own: readonly NodeOrTerminal[], held: readonly NodeOrTerminal[]): readonly NodeOrTerminal[] {
 	const seen = new Set<string>();
-	const values = [...slot.values, ...held].filter((value) => {
+	return [...own, ...held].filter((value) => {
 		const key = valueKey(value);
 		if (seen.has(key)) return false;
 		seen.add(key);
 		return true;
 	});
-	return Object.assign(Object.create(Object.getPrototypeOf(slot)) as AssembledNonterminal, slot, { values });
 }
 
 function formsShape(forms: readonly LinkedRefineForm[] | undefined): string {

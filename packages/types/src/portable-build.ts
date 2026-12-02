@@ -310,7 +310,8 @@ export interface PortableDelimiterToken {
  * a path with no arms of its own, the paths a `$value` builds through (`values`), and, by kind id, the accessors of the slots that can hold a
  * token read by its interior (`tokens`), and, by delimiter token kind id, its facets that carry meaning (`delimiters`): a delimiter's other
  * facets are spelled from its content, so reading none of them loses nothing. `features` names the vocabulary features the grammar composes,
- * so a build naming a path of a feature it lacks refuses by that feature.
+ * so a build naming a path of a feature it lacks refuses by that feature. `folds` gives, by a fold's kind id, the ids of the other grammar kinds
+ * it folds: a parsed node of any of them carries the fold's id, and reads through the arm of the kind its holder's seat admits.
  */
 export interface PortableBuildTable {
 	readonly builders: Readonly<Record<string, PortableCallShape>>;
@@ -320,4 +321,5 @@ export interface PortableBuildTable {
 	readonly tokens?: Readonly<Record<number, readonly string[]>>;
 	readonly delimiters?: Readonly<Record<number, PortableDelimiterToken>>;
 	readonly features?: readonly string[];
+	readonly folds?: Readonly<Record<number, readonly number[]>>;
 }

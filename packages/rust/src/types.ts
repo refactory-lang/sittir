@@ -47,6 +47,11 @@ import type {
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
+import type {
+	ScopedIdentifier,
+	ScopedTypeIdentifierInExpressionPosition,
+	ScopedTypeIdentifier
+} from './types-internal.js';
 import type * as T from './types.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
@@ -3752,7 +3757,7 @@ export interface Attribute {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier;
+		| ScopedIdentifier;
 	readonly input: () => AttributeInput | undefined;
 }
 
@@ -4759,7 +4764,7 @@ export interface WherePredicate {
 	readonly left: () =>
 		| Lifetime
 		| TypeIdentifier
-		| QualifiedIdentifier
+		| ScopedTypeIdentifier
 		| GenericType
 		| ReferenceType
 		| PointerType
@@ -5409,7 +5414,7 @@ export interface UseDeclaration {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier
+		| ScopedIdentifier
 		| UseAsClause
 		| UseList
 		| ScopedUseList
@@ -5493,7 +5498,7 @@ export interface ScopedUseList {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier
+		| ScopedIdentifier
 		| undefined;
 	readonly list: () => readonly (
 		| TSKindId.SelfModule
@@ -5501,7 +5506,7 @@ export interface ScopedUseList {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier
+		| ScopedIdentifier
 		| UseAsClause
 		| UseList
 		| ScopedUseList
@@ -5588,7 +5593,7 @@ export interface UseList {
 				| TSKindId.Super
 				| TSKindId.Crate
 				| Identifier
-				| QualifiedIdentifier
+				| ScopedIdentifier
 				| UseAsClause
 				| UseList
 				| ScopedUseList
@@ -5628,7 +5633,7 @@ export interface UseAsClause {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier;
+		| ScopedIdentifier;
 	readonly rename: () => Identifier;
 }
 
@@ -6129,7 +6134,7 @@ export interface GenericFunction {
 			>;
 		};
 	};
-	readonly function: () => Identifier | QualifiedIdentifier | FieldExpression;
+	readonly function: () => Identifier | ScopedIdentifier | FieldExpression;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
@@ -6161,7 +6166,7 @@ export interface GenericType {
 			>;
 		};
 	};
-	readonly type: () => TypeIdentifier | Identifier | QualifiedIdentifier;
+	readonly type: () => TypeIdentifier | Identifier | ScopedTypeIdentifier;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
@@ -6193,7 +6198,7 @@ export interface GenericTypeWithTurbofish {
 			>;
 		};
 	};
-	readonly type: () => TypeIdentifier | QualifiedIdentifier;
+	readonly type: () => TypeIdentifier | ScopedIdentifier;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
@@ -6552,7 +6557,7 @@ export interface AbstractType {
 	readonly typeParameters: () => readonly AttributedTypeParameter[] | undefined;
 	readonly trait: () =>
 		| TypeIdentifier
-		| QualifiedIdentifier
+		| ScopedTypeIdentifier
 		| RemovedTraitBound
 		| GenericType
 		| FunctionType
@@ -6588,7 +6593,7 @@ export interface DynamicType {
 	readonly trait: () =>
 		| HigherRankedTraitBound
 		| TypeIdentifier
-		| QualifiedIdentifier
+		| ScopedTypeIdentifier
 		| GenericType
 		| FunctionType
 		| TupleType;
@@ -6606,7 +6611,7 @@ export interface MacroInvocation {
 		readonly function: SlotHint<T.QualifiedIdentifier | T.Identifier>;
 		readonly arguments: SlotHint<T.DelimTokenTree>;
 	};
-	readonly function: () => QualifiedIdentifier | Identifier;
+	readonly function: () => ScopedIdentifier | Identifier;
 	readonly arguments: () => DelimTokenTree;
 }
 
@@ -7037,7 +7042,7 @@ export interface CallExpression {
 		| Literal
 		| Identifier
 		| TSKindId.Self
-		| QualifiedIdentifier
+		| ScopedIdentifier
 		| GenericFunction
 		| AwaitExpression
 		| FieldExpression
@@ -7174,7 +7179,7 @@ export interface StructExpression {
 			>;
 		};
 	};
-	readonly name: () => TypeIdentifier | QualifiedIdentifier | GenericTypeWithTurbofish;
+	readonly name: () => TypeIdentifier | ScopedTypeIdentifierInExpressionPosition | GenericTypeWithTurbofish;
 	readonly body: () => readonly (ShorthandFieldInitializer | FieldInitializer | BaseFieldInitializer)[];
 }
 
@@ -7833,7 +7838,7 @@ export interface GenericPattern {
 			>;
 		};
 	};
-	readonly name: () => Identifier | QualifiedIdentifier;
+	readonly name: () => Identifier | ScopedIdentifier;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
@@ -7917,7 +7922,7 @@ export interface TupleStructPattern {
 			readonly fields: ListSlotHint<T.Pattern, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly type: () => Identifier | QualifiedIdentifier | GenericTypeWithTurbofish;
+	readonly type: () => Identifier | ScopedIdentifier | GenericTypeWithTurbofish;
 	readonly fields: () => readonly Pattern[] | undefined;
 }
 
@@ -7948,7 +7953,7 @@ export interface StructPattern {
 			>;
 		};
 	};
-	readonly type: () => TypeIdentifier | QualifiedIdentifier;
+	readonly type: () => TypeIdentifier | ScopedTypeIdentifier;
 	readonly fields: () => readonly (FieldPattern | TSKindId.RemainingFieldPattern)[] | undefined;
 }
 
@@ -8339,7 +8344,7 @@ export interface UseClauses {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier
+		| ScopedIdentifier
 		| UseAsClause
 		| UseList
 		| ScopedUseList
@@ -8587,7 +8592,7 @@ export interface UseWildcardGroup {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier
+		| ScopedIdentifier
 		| undefined;
 }
 
@@ -9222,7 +9227,7 @@ export interface ImplItemPositiveClause {
 	readonly __slotHints__?: {
 		readonly trait: SlotHint<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>;
 	};
-	readonly trait: () => TypeIdentifier | QualifiedIdentifier | GenericType;
+	readonly trait: () => TypeIdentifier | ScopedTypeIdentifier | GenericType;
 }
 
 export interface ImplItemNegativeClause {
@@ -9234,7 +9239,7 @@ export interface ImplItemNegativeClause {
 	readonly __slotHints__?: {
 		readonly trait: SlotHint<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>;
 	};
-	readonly trait: () => TypeIdentifier | QualifiedIdentifier | GenericType;
+	readonly trait: () => TypeIdentifier | ScopedTypeIdentifier | GenericType;
 }
 
 export interface ImplItemBody {
@@ -9452,7 +9457,7 @@ export interface VisibilityModifierPubScopeInPath {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier;
+		| ScopedIdentifier;
 }
 
 export interface VisibilityModifierPubScope {
@@ -9594,7 +9599,7 @@ export interface FunctionTypeTraitForm {
 		};
 	};
 	readonly forLifetimes: () => readonly Lifetime[] | undefined;
-	readonly trait: () => TypeIdentifier | QualifiedIdentifier;
+	readonly trait: () => TypeIdentifier | ScopedTypeIdentifier;
 	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 	readonly returnType: () => Type | undefined;
 }
@@ -10545,7 +10550,7 @@ export interface RangePatternUpperBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier;
+		| ScopedIdentifier;
 }
 
 export interface RangePatternBounded {
@@ -10615,7 +10620,7 @@ export interface RangePatternBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier;
+		| ScopedIdentifier;
 	readonly operator: () => TSKindId.DotDotDot | TSKindId.DotDotEq | TSKindId.DotDot;
 	readonly end: () =>
 		| LiteralPattern
@@ -10624,7 +10629,7 @@ export interface RangePatternBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier;
+		| ScopedIdentifier;
 }
 
 export interface RangePatternLowerBounded {
@@ -10676,7 +10681,7 @@ export interface RangePatternLowerBounded {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier;
+		| ScopedIdentifier;
 }
 
 export interface StructItemBrace {
@@ -11492,7 +11497,7 @@ export interface QualifiedIdentifier {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| QualifiedIdentifier
+		| ScopedIdentifier
 		| BracketedType
 		| GenericTypeWithTurbofish
 		| GenericType
@@ -12005,7 +12010,7 @@ export type Type =
 	| Metavariable
 	| PointerType
 	| GenericType
-	| QualifiedIdentifier
+	| ScopedTypeIdentifier
 	| TupleType
 	| UnitType
 	| ArrayType
@@ -12036,7 +12041,7 @@ export type Expression =
 	| Literal
 	| Identifier
 	| Self
-	| QualifiedIdentifier
+	| ScopedIdentifier
 	| GenericFunction
 	| AwaitExpression
 	| FieldExpression
@@ -12087,7 +12092,7 @@ export type ClosureExpression = ClosureExpressionBlock | ClosureExpressionExpr;
 export type Pattern =
 	| LiteralPattern
 	| Identifier
-	| QualifiedIdentifier
+	| ScopedIdentifier
 	| GenericPattern
 	| TuplePattern
 	| TupleStructPattern

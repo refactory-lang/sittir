@@ -56,8 +56,8 @@ describe('a reserved word is checked at the slot it is placed in', () => {
 	});
 
 	it('refuses it in a slot under the global wordset', () => {
-		expect(() => tsStrict.build.nestedIdentifier({ qualifier: word('a'), name: word('for') })).toThrow(
-			"NestedIdentifier.name: 'for' is a reserved word"
+		expect(() => tsStrict.build.qualifiedIdentifier({ qualifier: word('a'), name: word('for') })).toThrow(
+			"QualifiedIdentifier.name: 'for' is a reserved word"
 		);
 		expect(() => tsStrict.build.variableDeclaratorPlain({ name: word('for') })).toThrow("'for' is a reserved word");
 		expect(() => tsStrict.build.throwStatement(word('for'))).toThrow("ThrowStatement.expression: 'for' is a reserved word");

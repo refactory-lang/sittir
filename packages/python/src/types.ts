@@ -51,6 +51,16 @@ import type {
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
+import type {
+	ListSplatPattern,
+	DictionarySplatPattern,
+	Lambda,
+	LambdaWithinForInClause,
+	PatternList,
+	CasePatternList,
+	SplatPatternList,
+	SplatPatternDictionary
+} from './types-internal.js';
 import type * as T from './types.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
@@ -2520,7 +2530,7 @@ export interface CaseClause {
 		readonly guard: SlotHint<NonNullable<T.CaseClause.Config>['guard'], true>;
 		readonly body: SlotHint<T.Suite>;
 	};
-	readonly pattern: () => CasePattern | BareTuplePattern;
+	readonly pattern: () => CasePattern | CasePatternList;
 	readonly guard: () => Expression | undefined;
 	readonly body: () => Suite;
 }
@@ -2561,7 +2571,7 @@ export interface ForStatement {
 		readonly alternative: SlotHint<NonNullable<T.ForStatement.Config>['alternative'], true>;
 	};
 	readonly async: () => boolean;
-	readonly left: () => Pattern | BareTuplePattern;
+	readonly left: () => Pattern | PatternList;
 	readonly right: () => Expression | ExpressionList;
 	readonly body: () => Suite;
 	readonly alternative: () => Suite | undefined;
@@ -3994,7 +4004,7 @@ export interface AugmentedAssignment {
 		readonly operator: SlotHint<NonNullable<T.AugmentedAssignment.Config>['operator']>;
 		readonly right: SlotHint<NonNullable<T.AugmentedAssignment.Config>['right']>;
 	};
-	readonly left: () => Pattern | BareTuplePattern;
+	readonly left: () => Pattern | PatternList;
 	readonly operator: () =>
 		| TSKindId.PlusEq
 		| TSKindId.DashEq
@@ -4009,7 +4019,7 @@ export interface AugmentedAssignment {
 		| TSKindId.AmpEq
 		| TSKindId.CaretEq
 		| TSKindId.PipeEq;
-	readonly right: () => Expression | ExpressionList | BareTuplePattern | Yield;
+	readonly right: () => Expression | ExpressionList | PatternList | Yield;
 }
 
 export interface Yield {
@@ -4157,7 +4167,7 @@ export interface TypedParameter {
 		readonly name: SlotHint<T.Identifier | T.RestPattern | T.MapRestPattern>;
 		readonly type: SlotHint<NonNullable<T.TypedParameter.Config>['type']>;
 	};
-	readonly name: () => Identifier | RestPattern | MapRestPattern;
+	readonly name: () => Identifier | ListSplatPattern | DictionarySplatPattern;
 	readonly type: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
 }
 
@@ -4661,8 +4671,8 @@ export interface ForInClause {
 		readonly trailingComma: SlotHint<NonNullable<T.ForInClause.Options>['trailingComma'], true>;
 	};
 	readonly async: () => boolean;
-	readonly left: () => Pattern | BareTuplePattern;
-	readonly rights: () => NonEmptyArray<Expression | LambdaExpression>;
+	readonly left: () => Pattern | PatternList;
+	readonly rights: () => NonEmptyArray<Expression | LambdaWithinForInClause>;
 	readonly trailingComma: () => NonNullable<T.ForInClause.Options>['trailingComma'] | undefined;
 }
 
@@ -4805,7 +4815,7 @@ export interface Interpolation {
 		readonly typeConversion: SlotHint<T.TypeConversion, true>;
 		readonly formatSpecifier: SlotHint<T.FormatSpecifier, true>;
 	};
-	readonly expression: () => Expression | ExpressionList | BareTuplePattern | Yield;
+	readonly expression: () => Expression | ExpressionList | PatternList | Yield;
 	readonly debug: () => boolean;
 	readonly typeConversion: () => TypeConversion | undefined;
 	readonly formatSpecifier: () => FormatSpecifier | undefined;
@@ -5701,8 +5711,8 @@ export interface AssignmentEq {
 		readonly name: SlotHint<T.Pattern | T.BareTuplePattern>;
 		readonly value: SlotHint<NonNullable<T.AssignmentEq.Config>['value']>;
 	};
-	readonly name: () => Pattern | BareTuplePattern;
-	readonly value: () => Expression | ExpressionList | BareTuplePattern | Yield | Assignment;
+	readonly name: () => Pattern | PatternList;
+	readonly value: () => Expression | ExpressionList | PatternList | Yield | Assignment;
 }
 
 export interface AssignmentType {
@@ -5726,7 +5736,7 @@ export interface AssignmentType {
 		readonly name: SlotHint<T.Pattern | T.BareTuplePattern>;
 		readonly type: SlotHint<NonNullable<T.AssignmentType.Config>['type']>;
 	};
-	readonly name: () => Pattern | BareTuplePattern;
+	readonly name: () => Pattern | PatternList;
 	readonly type: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
 }
 
@@ -5760,9 +5770,9 @@ export interface AssignmentTyped {
 		readonly type: SlotHint<NonNullable<T.AssignmentTyped.Config>['type']>;
 		readonly value: SlotHint<NonNullable<T.AssignmentTyped.Config>['value']>;
 	};
-	readonly name: () => Pattern | BareTuplePattern;
+	readonly name: () => Pattern | PatternList;
 	readonly type: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
-	readonly value: () => Expression | ExpressionList | BareTuplePattern | Yield;
+	readonly value: () => Expression | ExpressionList | PatternList | Yield;
 }
 
 export interface ExpressionStatementTuple {
@@ -6222,9 +6232,9 @@ export interface BareTuplePattern {
 		readonly _elements: 'elements';
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<NonEmptyArray<T.Pattern>, false, true>;
+		readonly elements: SlotHint<NonEmptyArray<T.Pattern | T.CasePattern>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
-		readonly $listView: ListViewHint<T.Pattern, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly $listView: ListViewHint<T.Pattern | T.CasePattern, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 	};
 	readonly elements: () => NonEmptyArray<Pattern | CasePattern>;
 }
@@ -6306,7 +6316,7 @@ export interface LambdaExpression {
 		};
 	};
 	readonly parameters: () => readonly Parameter[] | undefined;
-	readonly body: () => Expression | LambdaExpression;
+	readonly body: () => Expression | LambdaWithinForInClause;
 }
 
 export interface FormatExpression {
@@ -6339,7 +6349,7 @@ export interface FormatExpression {
 		readonly typeConversion: SlotHint<T.TypeConversion, true>;
 		readonly formatSpecifier: SlotHint<T.FormatSpecifier, true>;
 	};
-	readonly expression: () => Expression | ExpressionList | BareTuplePattern | Yield;
+	readonly expression: () => Expression | ExpressionList | PatternList | Yield;
 	readonly debug: () => boolean;
 	readonly typeConversion: () => TypeConversion | undefined;
 	readonly formatSpecifier: () => FormatSpecifier | undefined;
@@ -6482,26 +6492,26 @@ export type WithClause = WithClauseBare | WithClauseParen;
 
 export type Suite = SuiteInline | SuiteBlock | SuiteEmpty;
 
-export type SplatPattern = RestPattern | MapRestPattern;
+export type SplatPattern = SplatPatternList | SplatPatternDictionary;
 
 export type Parameter =
 	| Identifier
 	| TypedParameter
 	| DefaultParameter
 	| TypedDefaultParameter
-	| RestPattern
+	| ListSplatPattern
 	| TuplePattern
 	| KeywordSeparator
 	| PositionalSeparator
-	| MapRestPattern;
+	| DictionarySplatPattern;
 
-export type Pattern = Identifier | Subscript | Attribute | RestPattern | TuplePattern | ListPattern;
+export type Pattern = Identifier | Subscript | Attribute | ListSplatPattern | TuplePattern | ListPattern;
 
 export type Expression =
 	| ComparisonOperator
 	| NotOperator
 	| BooleanOperator
-	| LambdaExpression
+	| Lambda
 	| PrimaryExpression
 	| ConditionalExpression
 	| NamedExpression
@@ -6532,7 +6542,7 @@ export type PrimaryExpression =
 	| ParenthesizedExpression
 	| GeneratorExpression
 	| Ellipsis
-	| RestPattern;
+	| ListSplatPattern;
 
 export type Assignment = AssignmentEq | AssignmentType | AssignmentTyped;
 
@@ -17819,26 +17829,30 @@ export namespace BareTuplePattern {
 	export type Loose = LooseFor<TSKindId.BareTuplePattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.BareTuplePattern>;
 	export type BuildArgs =
-		| [element: Admit<T.Pattern>, ...elements: Admit<T.Pattern>[]]
+		| [element: Admit<T.Pattern | T.CasePattern>, ...elements: Admit<T.Pattern | T.CasePattern>[]]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-				element: Admit<T.Pattern>,
-				...elements: Admit<T.Pattern>[]
+				element: Admit<T.Pattern | T.CasePattern>,
+				...elements: Admit<T.Pattern | T.CasePattern>[]
 		  ];
 	export type LooseArgs =
 		| [
-				element: T.BareTuplePattern.Loose | LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
+				element:
+					| T.BareTuplePattern.Loose
+					| LooseValue<T.Pattern | T.CasePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
 				...elements: (
 					| T.BareTuplePattern.Loose
-					| LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<T.Pattern | T.CasePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				)[]
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-				element: T.BareTuplePattern.Loose | LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
+				element:
+					| T.BareTuplePattern.Loose
+					| LooseValue<T.Pattern | T.CasePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
 				...elements: (
 					| T.BareTuplePattern.Loose
-					| LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<T.Pattern | T.CasePattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				)[]
 		  ];
 	export type Kind = TSKindId.BareTuplePattern;

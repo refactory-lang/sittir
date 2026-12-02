@@ -9,6 +9,7 @@ export interface GrammarMap {
 	readonly flags: object;
 	readonly facts: object;
 	readonly decided: object;
+	readonly narrowings: object;
 	readonly tails: object;
 }
 
@@ -20,6 +21,7 @@ export interface Contract<F extends object> extends GrammarMap {
 	readonly flags: {};
 	readonly facts: {};
 	readonly decided: {};
+	readonly narrowings: {};
 	readonly tails: {};
 }
 
@@ -62,7 +64,17 @@ export type NodesOf<Ids, Bound, Parsed> = { readonly [P in keyof Ids]: NodeOf<Id
 
 export type NodesAt<G extends GrammarMap, P> = P extends keyof G['nodes'] ? G['nodes'][P] : never;
 
-type NodeArm<G extends GrammarMap, D> = {} extends G['nodes'] ? Unmapped : D extends { readonly $path: infer P } ? NodesAt<G, P> : never;
+type NodesIn<G extends GrammarMap, H, M, P> = {} extends G['narrowings']
+	? NodesAt<G, P>
+	: H extends keyof G['narrowings']
+	? M extends keyof G['narrowings'][H]
+		? P extends keyof G['narrowings'][H][M]
+			? G['narrowings'][H][M][P]
+			: NodesAt<G, P>
+		: NodesAt<G, P>
+	: NodesAt<G, P>;
+
+type NodeArm<G extends GrammarMap, H, M, D> = {} extends G['nodes'] ? Unmapped : D extends { readonly $path: infer P } ? NodesIn<G, H, M, P> : never;
 
 export type TextInput<G extends GrammarMap, P> = P extends keyof G['inputs'] ? Extract<G['inputs'][P], string> : never;
 
@@ -72,7 +84,7 @@ export type Slot<G extends GrammarMap, P extends string, M extends string, D> = 
 	G,
 	P,
 	M,
-	NamedFlags<G, D> | NodeArm<G, D> | Valued<G, D>
+	NamedFlags<G, D> | NodeArm<G, P, M, D> | Valued<G, D>
 >;
 
 export type Text<G extends GrammarMap, P extends string> = Override<G, P, '$text', string>;

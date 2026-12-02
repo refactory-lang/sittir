@@ -2028,7 +2028,15 @@ const _K53: readonly string[] = [
 	'match_statement'
 ];
 const _K54: readonly string[] = ['class_definition', 'method_declaration', 'constructor_declaration'];
-const _K55: readonly string[] = ['subscript', 'attribute'];
+const _K55: readonly string[] = [
+	'subscript',
+	'attribute',
+	'rest_pattern',
+	'tuple_pattern',
+	'list_pattern',
+	'case_pattern'
+];
+const _K56: readonly string[] = ['subscript', 'attribute'];
 
 export const coerceToModule: EmptyForm<
 	T.EmptyModule,
@@ -8553,14 +8561,15 @@ export const coerceToBareTuplePattern: Seat<
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildBareTuplePattern>;
 	return (F.buildBareTuplePattern as (...args: unknown[]) => ReturnType<typeof F.buildBareTuplePattern>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Pattern>(els, _K13, _K25), [
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Pattern | T.CasePattern>(els, _K13, _K55), [
 			'identifier',
 			'subscript',
 			'attribute',
 			'rest_pattern',
 			'tuple_pattern',
-			'list_pattern'
-		]) as unknown as NonEmptyArray<Admit<T.Pattern>>)
+			'list_pattern',
+			'case_pattern'
+		]) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern>>)
 	);
 };
 
@@ -8570,7 +8579,7 @@ export function resolveRestPattern_pattern(
 	return _keywordOr(value, [['_', TSKindId.Underscore] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Underscore], () =>
-				_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(value, _K13, _K55)
+				_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(value, _K13, _K56)
 			),
 			[['_', TSKindId.Underscore] as const]
 		)
@@ -8596,7 +8605,7 @@ export const coerceToRestPattern: ConfigSeat<T.RestPattern.Loose, ReturnType<typ
 							_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(
 								configFieldOr(input, 'pattern', () => input, TSKindId.RestPattern),
 								_K13,
-								_K55
+								_K56
 							)
 					),
 					[['_', TSKindId.Underscore] as const]
@@ -8611,7 +8620,7 @@ export function resolveMapRestPattern_pattern(
 	return _keywordOr(value, [['_', TSKindId.Underscore] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Underscore], () =>
-				_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(value, _K13, _K55)
+				_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(value, _K13, _K56)
 			),
 			[['_', TSKindId.Underscore] as const]
 		)
@@ -8637,7 +8646,7 @@ export const coerceToMapRestPattern: ConfigSeat<T.MapRestPattern.Loose, ReturnTy
 							_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(
 								configFieldOr(input, 'pattern', () => input, TSKindId.MapRestPattern),
 								_K13,
-								_K55
+								_K56
 							)
 					),
 					[['_', TSKindId.Underscore] as const]

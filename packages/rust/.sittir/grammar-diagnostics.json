@@ -2035,5 +2035,21 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.unit: arm 244 builds through its holder"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:114281: TS2322 Type 'Narrowed<Bound, { readonly $type: TSKindId.QualifiedIdentifier; readonly qualifier: () => 125 | 126 | 480 | GenericTypeWithTurbofish.Bound | Metavariable.Bound | Identifier.Bound | GenericTypeWithTurbofish.Parsed | Metavariable.Parsed | Narrowed<...> | Narrowed<...>; readonly name: ...; }, \"name\" | \"qualifier\", Boun...' is not assignable to type 'Narrowed<Bound, ScopedTypeIdentifierInExpressionPosition, \"name\" | \"qualifier\", BoundByKindId>'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:114291: TS2322 Type 'Narrowed<Bound, { readonly $type: TSKindId.QualifiedIdentifier; readonly qualifier: () => 125 | 126 | 480 | BracketedType.Bound | GenericType.Bound | GenericTypeWithTurbofish.Bound | Metavariable.Bound | Identifier.Bound | Parsed | ... 4 more ... | Narrowed<...>; readonly name: ...; }, \"name\" | \"qualifier\", BoundByK...' is not assignable to type 'Narrowed<Bound, ScopedTypeIdentifier, \"name\" | \"qualifier\", BoundByKindId>'."
   }
 ]

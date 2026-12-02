@@ -72,6 +72,10 @@ export function aliasStorageOf(meta: unknown): string | undefined {
 	return readRuleMetadata(meta)?.aliasStorage;
 }
 
+export function foldOf(meta: unknown): readonly string[] | undefined {
+	return readRuleMetadata(meta)?.fold;
+}
+
 export function withReservedWordsets(meta: unknown, reservedWordsets: readonly string[]): RuleMetadata {
 	return makeRuleMetadata({ ...readRuleMetadata(meta), reservedWordsets });
 }

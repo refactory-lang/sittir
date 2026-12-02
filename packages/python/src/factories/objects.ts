@@ -11,6 +11,7 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	SupertypeSurface,
 	WidenSlots
 } from '@sittir/types';
 import type { Held, Received } from '@sittir/common/utils';
@@ -14670,15 +14671,15 @@ function buildNames$with$delimiter(this: Received<Held>, ...args: unknown[]): un
 	return buildNames$with(receiverOf(this, '$with.delimiter'), 'delimiter', args);
 }
 
-export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern>>>(
+export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.CasePattern>>>(
 	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildBareTuplePattern>;
-export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern>>>(
+): SupertypeSurface<{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => A }, T.BoundByKindId>;
+export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.CasePattern>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildBareTuplePattern>;
+): SupertypeSurface<{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => A }, T.BoundByKindId>;
 export function buildBareTuplePattern(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern>)[]
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern | T.CasePattern>)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -14687,11 +14688,11 @@ export function buildBareTuplePattern(
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Pattern>>;
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern>>;
 	return _buildBareTuplePattern(elements, options);
 }
 function _buildBareTuplePattern(
-	elements: NonEmptyArray<Admit<T.Pattern>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
@@ -14767,11 +14768,11 @@ function _buildBareTuplePattern(
 
 function buildBareTuplePattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.Pattern>>;
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.Pattern | T.CasePattern>>;
 	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.CasePattern>>) =>
 				rebuilt(node, handle, () =>
 					buildBareTuplePattern(
 						vs.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options,
@@ -14795,7 +14796,10 @@ function buildBareTuplePattern$with$delimiter(this: Received<Held>, ...args: unk
 
 export function buildRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
 	value: V & RefuseUndeclared<V>
-): T.RestPattern.Bound;
+): SupertypeSurface<
+	{ readonly $type: TSKindId.RestPattern; readonly pattern: () => V extends '_' ? TSKindId.Underscore : V },
+	T.BoundByKindId
+>;
 export function buildRestPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
 ): T.RestPattern.Bound {
@@ -14845,7 +14849,10 @@ function buildRestPattern$with$pattern(this: Received<Held>, ...args: unknown[])
 
 export function buildMapRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
 	value: V & RefuseUndeclared<V>
-): T.MapRestPattern.Bound;
+): SupertypeSurface<
+	{ readonly $type: TSKindId.MapRestPattern; readonly pattern: () => V extends '_' ? TSKindId.Underscore : V },
+	T.BoundByKindId
+>;
 export function buildMapRestPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
 ): T.MapRestPattern.Bound {
@@ -14935,11 +14942,18 @@ function buildAsPatternTarget$with$content(this: Received<Held>, ...args: unknow
 }
 
 export function buildLambdaExpression<
-	ParametersSlot extends T.LambdaExpression.Config['parameters'],
-	BodySlot extends T.LambdaExpression.Config['body']
+	ParametersSlot extends T.LambdaExpression.Config['parameters'] = undefined,
+	BodySlot extends T.LambdaExpression.Config['body'] = T.LambdaExpression.Config['body']
 >(
 	config: RefusingConfig<T.LambdaExpression.Config, { parameters: ParametersSlot; body: BodySlot }>
-): T.LambdaExpression.Bound;
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.LambdaExpression;
+		readonly parameters: () => ParametersSlot;
+		readonly body: () => BodySlot;
+	},
+	T.BoundByKindId
+>;
 export function buildLambdaExpression(config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.LambdaExpression, [config]);
 	const _parameters = wrapHoisted(

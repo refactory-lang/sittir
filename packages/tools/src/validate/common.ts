@@ -550,6 +550,7 @@ export interface LoadedNodeModel {
 	/** Whether a node with these grammar and display ids is a relaxed keyword: the model's table read as the generated reader reads it. */
 	readonly relaxes: (grammar: number, display: number) => boolean;
 	readonly folds: ReadonlyMap<string, readonly string[]>;
+	readonly foldedKindIds: ReadonlyMap<string, number>;
 }
 
 export interface FlagTokens {
@@ -595,6 +596,7 @@ interface ParsedNodeModel {
 		renamedFrom?: string;
 		splitFrom?: string;
 		foldedKinds?: readonly string[];
+		kindId?: number;
 		slots?: ReadonlyArray<{
 			name: string;
 			accessor: string;
@@ -679,7 +681,8 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	delimiterFacets: {},
 	flagTokens: {},
 	relaxes: () => false,
-	folds: new Map()
+	folds: new Map(),
+	foldedKindIds: new Map()
 };
 
 export function readNodeModelFile(grammar: string): string | undefined {
@@ -788,8 +791,10 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const flagTokens: Record<string, FlagTokens> = {};
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
 	const folds = new Map<string, readonly string[]>();
+	const foldedKindIds = new Map<string, number>();
 	for (const node of model.nodes ?? []) {
 		if (node.foldedKinds !== undefined) folds.set(node.kind, node.foldedKinds);
+		if (node.kindId !== undefined) foldedKindIds.set(node.kind, node.kindId);
 		if (node.irKey !== undefined) irKeys[node.kind] = node.irKey;
 		if (node.builderPath !== undefined) builderPaths[node.kind] = node.builderPath;
 		if (node.builderPathAlternates !== undefined) builderPathAlternates[node.kind] = node.builderPathAlternates;
@@ -900,7 +905,8 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		delimiterFacets,
 		flagTokens,
 		relaxes: relaxesOf(model.relaxes),
-		folds
+		folds,
+		foldedKindIds
 	};
 }
 

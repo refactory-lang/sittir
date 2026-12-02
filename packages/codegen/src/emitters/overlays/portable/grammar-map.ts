@@ -4,10 +4,13 @@ import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { builtFlags, containerSetFlags, textBuilt } from '@sittir/common/engine';
 import type { PortableBuildArm, PortableBuildTable, PortablePickTest } from '@sittir/types';
 import type { NodeMap } from '../../../compiler/types.ts';
+import type { AssembledNode } from '../../../compiler/model/node-map.ts';
+import { surfaceNodeOf } from '../../../compiler/model/node-map.ts';
 import { kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { exactReadsOf, type ExactReads, type ExactSet, type ExactSlots } from './exact.ts';
 import type { PortableTypedInput } from './typed.ts';
+import { foldNarrowingsOf } from '../../types.ts';
 
 export const VOCABULARY_MODULE = '@sittir/types/vocabulary';
 
@@ -22,7 +25,7 @@ export function unmappedKindsBlock(
 	kinds: Iterable<string>
 ): string[] {
 	const entries = [...new Set(kinds)].sort().flatMap((kind) => {
-		const typeName = nodeMap.nodes.get(kind)?.typeName;
+		const typeName = surfaceNodeOf(nodeMap.nodes.get(kind))?.typeName;
 		return typeName === undefined ? [] : [`\t\treadonly ${q(unmappedName(grammar, kind))}: T.${typeName}.Parsed;`];
 	});
 	return entries.length === 0
@@ -56,6 +59,40 @@ export interface MapArms {
 	readonly pathArms: (path: string) => readonly string[];
 }
 
+export interface MapFoldNarrowings {
+	readonly typeOf: (names: readonly string[]) => string;
+	readonly rawOf: (kind: string, set: ExactSet) => readonly (readonly string[])[] | undefined;
+}
+
+export function mapFoldNarrowingsOf(typedInput: PortableTypedInput): MapFoldNarrowings {
+	const { nodeMap } = typedInput;
+	const narrowing = foldNarrowingsOf(nodeMap, typedInput.kindEntries);
+	const members = new Map([...narrowing.keys()].map((member) => [member.typeName, member] as const));
+	const typeOf = (names: readonly string[]): string => {
+		if (names.length === 1) return names[0]!;
+		const held = names.map((name) => members.get(name)!);
+		const fold = held[0]!.foldedInto!.typeName;
+		const accessors = [...new Set(held.flatMap((member) => narrowing.get(member)!.map(([accessor]) => accessor)))].sort();
+		const readOf = (member: AssembledNode, accessor: string): string => `ReturnType<${narrowing.get(member)!.some(([narrowed]) => narrowed === accessor) ? member.typeName : `T.${fold}`}['${accessor}']>`;
+		return `{ readonly $type: ${names[0]}['$type']; ${accessors.map((accessor) => `readonly ${accessor}: () => ${held.slice(1).reduce((read, member) => `Extract<${read}, ${readOf(member, accessor)}>`, readOf(held[0]!, accessor))}`).join('; ')} }`;
+	};
+	const rawOf = (kind: string, set: ExactSet): readonly (readonly string[])[] | undefined => {
+		const member = nodeMap.nodes.get(kind);
+		if (member === undefined || !narrowing.has(member)) return undefined;
+		const held = [
+			...new Map(
+				Object.entries(set.narrowings)
+					.filter(([child]) => set.kinds.includes(child))
+					.flatMap(([, admitted]) => admitted)
+					.filter((names) => members.get(names[0]!)!.foldedInto?.kind === member.foldedInto?.kind)
+					.map((names) => [names.join(' & '), names] as const)
+			).values()
+		];
+		return held.length === 0 ? [[member.typeName]] : held.filter((names) => names.includes(member.typeName));
+	};
+	return { typeOf, rawOf };
+}
+
 export function mapArmsOf(typedInput: PortableTypedInput, reads: ExactReads, map: string): MapArms {
 	const { nodeMap } = typedInput;
 	const viewed = new Set(reads.viewed);
@@ -64,10 +101,13 @@ export function mapArmsOf(typedInput: PortableTypedInput, reads: ExactReads, map
 		...(viewed.has(path) ? [`V.Read<${map}, ${q(path)}>`] : []),
 		...(texts.has(path) ? [`V.Text<${map}, ${q(path)}>`] : [])
 	];
-	const lowOf = (kind: string): string => {
-		const typeName = nodeMap.nodes.get(kind)?.typeName;
+	const { typeOf, rawOf } = mapFoldNarrowingsOf(typedInput);
+	const lowOf = (kind: string, set: ExactSet): readonly string[] => {
+		const narrowed = rawOf(kind, set);
+		if (narrowed !== undefined) return narrowed.map((names) => `SupertypeSurface<${typeOf(names)}, T.ParsedByKindId>`);
+		const typeName = surfaceNodeOf(nodeMap.nodes.get(kind))?.typeName;
 		if (typeName === undefined) throw new Error(`portable: ${kind} reads raw but has no typed surface`);
-		return `T.${typeName}.Parsed`;
+		return [`T.${typeName}.Parsed`];
 	};
 	const armsOf = (set: ExactSet): readonly string[] => [
 		...new Set([
@@ -75,7 +115,7 @@ export function mapArmsOf(typedInput: PortableTypedInput, reads: ExactReads, map
 			...set.texts.map(q),
 			...set.scalars,
 			...set.unmapped.map((name) => `V.Unmapped<${q(name)}>`),
-			...set.raw.map((arm) => lowOf(arm.kind))
+			...set.raw.flatMap((arm) => lowOf(arm.kind, set))
 		])
 	];
 	return { armsOf, pathArms };
@@ -134,7 +174,8 @@ export function mapFormsOf(
 			texts: set.texts.filter((text) => reached.has(text)),
 			unmapped: set.unmapped.filter((name) => names.has(name.slice(name.indexOf(':') + 1))),
 			scalars: [],
-			raw: set.raw.filter((arm) => names.has(arm.kind))
+			raw: set.raw.filter((arm) => names.has(arm.kind)),
+			narrowings: set.narrowings
 		});
 		return { slot: [slot, arityOf(path, slot, arms.length === 0 ? 'never' : arms.join(' | '))] };
 	};
@@ -277,6 +318,18 @@ export function mapDecidedOf({ input }: PortableTypedInput, slots: ReadonlyMap<s
 	});
 }
 
+export type MapNarrowings = readonly (readonly [path: string, slots: readonly (readonly [slot: string, narrowings: readonly (readonly [child: string, admitted: readonly (readonly string[])[]])[]])[]])[];
+
+export function mapNarrowingsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>): MapNarrowings {
+	return [...slots].flatMap(([path, sets]) => {
+		const narrowed = [...sets].flatMap(([slot, set]) => {
+			const at = Object.entries(set.narrowings).filter(([child]) => set.kinds.includes(child));
+			return at.length === 0 ? [] : [[slot, at] as const];
+		});
+		return narrowed.length === 0 ? [] : [[path, narrowed] as const];
+	});
+}
+
 export type MapTails = readonly (readonly [path: string, slots: readonly (readonly [slot: string, tails: readonly (readonly [admitted: string, tail: string])[]])[]])[];
 
 export function tailsOf(admitted: readonly string[]): readonly (readonly [admitted: string, tail: string])[] {
@@ -359,6 +412,14 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 		[...sets.values()].flatMap((set) => set.unmapped.map((name) => name.slice(name.indexOf(':') + 1)))
 	);
 	const decided = mapDecidedOf(typedInput, slots, new Set(reads.viewed));
+	const narrowings = mapNarrowingsOf(slots);
+	const { typeOf: narrowingTypeOf, rawOf } = mapFoldNarrowingsOf(typedInput);
+	const narrowed = [
+		...new Set([
+			...narrowings.flatMap(([, slotNarrowings]) => slotNarrowings.flatMap(([, at]) => at.flatMap(([, admitted]) => admitted.flat()))),
+			...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.raw.flatMap((arm) => (rawOf(arm.kind, set) ?? []).flat())))
+		])
+	].sort();
 	const tails = mapTailsOf(slots, new Set([...reads.readPaths, ...slots.keys(), ...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.kinds))]));
 	lines.push(
 		'\t};',
@@ -377,6 +438,12 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 		'\treadonly decided: {',
 		...decided.map(([path, slotKinds]) => `\t\treadonly ${q(path)}: { ${slotKinds.map(([slot, at]) => `readonly ${slot}: ${q(at)};`).join(' ')} };`),
 		'\t};',
+		'\treadonly narrowings: {',
+		...narrowings.map(
+			([path, slotNarrowings]) =>
+				`\t\treadonly ${q(path)}: { ${slotNarrowings.map(([slot, at]) => `readonly ${slot}: { ${at.map(([child, admitted]) => `readonly ${q(child)}: ${[`Exclude<${map}['nodes'][${q(child)}], { readonly $type: ${admitted[0]![0]}['$type'] }>`, ...admitted.map(narrowingTypeOf).flatMap((type) => [`SupertypeSurface<${type}, T.BoundByKindId>`, `SupertypeSurface<${type}, T.ParsedByKindId>`])].join(' | ')};`).join(' ')} };`).join(' ')} };`
+		),
+		'\t};',
 		'\treadonly tails: {',
 		...tails.map(
 			([path, slotTails]) => `\t\treadonly ${q(path)}: { ${slotTails.map(([slot, at]) => `readonly ${slot}: { ${at.map(([admitted, tail]) => `readonly ${q(admitted)}: ${q(tail)};`).join(' ')} };`).join(' ')} };`
@@ -389,6 +456,13 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 		`export type ${map}Fits = V.Assert<V.Fits<${map}>>;`,
 		''
 	);
+	if (narrowed.length > 0)
+		lines.splice(
+			lines.indexOf(''),
+			0,
+			"import type { SupertypeSurface } from '@sittir/types';",
+			`import type { ${narrowed.join(', ')} } from '${moduleSpecifier(PORTABLE_MAP_FILE, 'types-internal.ts')}';`
+		);
 	const textInputs = textBuiltPaths(typedInput);
 	return {
 		source: lines.join('\n'),

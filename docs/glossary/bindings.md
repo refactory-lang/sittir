@@ -582,6 +582,14 @@ The choices where a relaxed literal's display joins: for each rule, each choice 
 
 Whether a rule can produce a node shown as `display`: a symbol of that name, a named alias to it over content that admits the word, or a choice with an arm that does. It reads through precedence, through an optional in either form (`optionalContentOf`), since an optional produces what its content does, and through hidden rules, each entered once.
 
+### `packages/codegen/src/bindings/grammar-bindings.ts::differsInSlotShape`
+
+Whether two kinds' slot models differ in the shape `mergeDifference` checks — each slot's requiredness and multiplicity, in order, names ignored. `sameShapeAs` asks it when it groups kinds by slot shape, so the kinds it proposes to merge are ones the compile-time merge check accepts.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::mergesOf`
+
+The merges the bindings propose, from the alias map (kind → shared display name): one `GrammarBindingsMerge` per display name, holding every kind that displays as it, in the alias map's order.
+
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
 Where `bindings-inventory --write` writes a grammar's generated layer: `grammars.ts::BINDINGS_MODULE` in the grammar's package, beside its `grammar.sittir.ts`.

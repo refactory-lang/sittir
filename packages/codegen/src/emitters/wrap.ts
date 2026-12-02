@@ -794,13 +794,14 @@ export class WrapEmitter implements CodegenEmitter<string> {
 					`emitWrap: alias envelope '${kind}' has no catalog entry for its type id ${node.aliasTypeId} — the reader stamps that id and nothing could dispatch it`
 				);
 			}
-			const memberName = entry.member;
-			const row = `  [TSKindId.${memberName}]: (d, t) => wrap${node.typeName}(d as unknown as T.${node.typeName}, t),`;
-			const view = this.#viewKinds.has(kind) ? `  [TSKindId.${memberName}]: view${node.typeName},` : undefined;
-			const exact = node instanceof AssembledAlias || entry.kind === kind;
-			const native = this.#nativeRow(node, memberName);
-			const existing = rows.get(memberName);
-			if (existing === undefined || (exact && !existing.exact)) rows.set(memberName, { row, view, native, exact });
+			const folded = (node.foldedKinds ?? []).flatMap((member) => this.#kindEntries.filter((own) => own.id === member.kindId && own.member !== entry.member));
+			for (const [memberName, exact] of [[entry.member, node instanceof AssembledAlias || entry.kind === kind] as const, ...folded.map((own) => [own.member, true] as const)]) {
+				const row = `  [TSKindId.${memberName}]: (d, t) => wrap${node.typeName}(d as unknown as T.${node.typeName}, t),`;
+				const view = this.#viewKinds.has(kind) ? `  [TSKindId.${memberName}]: view${node.typeName},` : undefined;
+				const native = this.#nativeRow(node, memberName);
+				const existing = rows.get(memberName);
+				if (existing === undefined || (exact && !existing.exact)) rows.set(memberName, { row, view, native, exact });
+			}
 		}
 		const table = new Map([...rows].map(([member, { row }]) => [member, row]));
 		const views = new Map([...rows].flatMap(([member, { view }]) => (view === undefined ? [] : [[member, view] as const])));

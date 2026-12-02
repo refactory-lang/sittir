@@ -11,6 +11,7 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	SupertypeSurface,
 	WidenSlots
 } from '@sittir/types';
 import {
@@ -28950,11 +28951,24 @@ function leafErrorSentinel(tree: TreeHandle, entry: BuiltText, site: LeafSite | 
 export const buildSelfModule: TSKindId.SelfModule = TSKindId.SelfModule;
 
 export function buildQualifiedIdentifier<
-	QualifierSlot extends T.QualifiedIdentifier.Config['qualifier'],
-	NameSlot extends T.QualifiedIdentifier.Config['name']
+	QualifierSlot extends T.QualifiedIdentifier.Config['qualifier'] = undefined,
+	NameSlot extends T.QualifiedIdentifier.Config['name'] = T.QualifiedIdentifier.Config['name']
 >(
 	config: RefusingConfig<T.QualifiedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
-): T.QualifiedIdentifier.Bound;
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.QualifiedIdentifier;
+		readonly qualifier: () => QualifierSlot extends 'self'
+			? TSKindId.SelfModule
+			: QualifierSlot extends 'super'
+				? TSKindId.Super
+				: QualifierSlot extends 'crate'
+					? TSKindId.Crate
+					: QualifierSlot;
+		readonly name: () => NameSlot extends 'super' ? TSKindId.Super : NameSlot;
+	},
+	T.BoundByKindId
+>;
 export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
 	const _qualifier = rejectKeywordText(

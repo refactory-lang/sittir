@@ -136,3 +136,7 @@ export const spells = (seat: PortableSeat, text: string): boolean => {
 
 export const leafSeatOf = (text: string, seats: readonly PortableSeat[]): PortableSeat | undefined =>
 	seats.find((seat) => seat.leaf !== undefined && spells(seat, text)) ?? seats.find((seat) => seat.leaf !== undefined);
+
+export function seatHolds(seat: PortableSeat, kind: number, folds: PortableBuildTable['folds']): boolean {
+	return seat.kinds.includes(kind) || folds?.[kind]?.some((member) => seat.kinds.includes(member)) === true;
+}

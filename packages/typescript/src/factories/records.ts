@@ -13,6 +13,7 @@ import type {
 	OmitEach,
 	RefuseUndeclared,
 	RefusingConfig,
+	SupertypeSurface,
 	WidenSlots
 } from '@sittir/types';
 import {
@@ -34542,11 +34543,18 @@ function withShorthandPropertyIdentifierPattern(node: object, setter: string, ar
 }
 
 export function buildQualifiedIdentifier<
-	QualifierSlot extends T.QualifiedIdentifier.Config['qualifier'],
-	NameSlot extends T.QualifiedIdentifier.Config['name']
+	QualifierSlot extends T.QualifiedIdentifier.Config['qualifier'] = T.QualifiedIdentifier.Config['qualifier'],
+	NameSlot extends T.QualifiedIdentifier.Config['name'] = T.QualifiedIdentifier.Config['name']
 >(
 	config: RefusingConfig<T.QualifiedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
-): T.QualifiedIdentifier.Bound;
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.QualifiedIdentifier;
+		readonly qualifier: () => QualifierSlot;
+		readonly name: () => NameSlot;
+	},
+	T.BoundByKindId
+>;
 export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
 	const _qualifier = rejectReservedText(

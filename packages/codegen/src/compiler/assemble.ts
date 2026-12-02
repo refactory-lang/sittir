@@ -74,6 +74,7 @@ import {
 	isLexedRule,
 	branchClassFor,
 	aliasEnvelopeOf,
+	aliasEnvelopeStorageIdOf,
 	compoundModelTypeFor,
 	type CompoundModelTypeCtx,
 	type KindFacts
@@ -439,7 +440,7 @@ function resolveSupertypeSubtypes(
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
 		const display = aliasEnvelopeOf(s, compoundCtx);
 		return display !== undefined
-			? { name: display, storageKindId: s.aliasedToId, ...armFactsOf(s, compoundCtx) }
+			? { name: display, storageKindId: aliasEnvelopeStorageIdOf(s, compoundCtx), ...armFactsOf(s, compoundCtx) }
 			: { name: s.name, storageKindId: s.kindId, ...armFactsOf(s, compoundCtx) };
 	};
 	const subtypes: SubtypeRef[] =
@@ -562,7 +563,7 @@ function resolveHiddenSubtypes(
 				if (display !== undefined) {
 					if (!seen.has(display)) {
 						seen.add(display);
-						out.push({ name: display, storageKindId: subRef.aliasedToId });
+						out.push({ name: display, storageKindId: aliasEnvelopeStorageIdOf(subRef, compoundCtx) });
 					}
 					continue;
 				}

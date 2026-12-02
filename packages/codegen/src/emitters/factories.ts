@@ -122,6 +122,7 @@ import {
 	quoteKey,
 	refuseUndeclared,
 	refusingParam,
+	refusingTypeParam,
 	appendParam,
 	withTrailingParam,
 	type RefusingParams,
@@ -1525,19 +1526,50 @@ function refusingWhole(param: FactoryParam): FactoryParam {
 	return { ...param, generic: refusingParam(param.label, strictParamType(param), { optional: param.optional, rest: param.rest }) };
 }
 
+function slotTypeParam(slot: AssembledNonterminal): string {
+	return `${slot.propertyName.charAt(0).toUpperCase()}${slot.propertyName.slice(1)}Slot`;
+}
+
+function refusedConfigSlots(node: FieldCarryingNode, nodeMap: NodeMap): readonly AssembledNonterminal[] {
+	return node.configSlots.filter((slot) => storesNodes(resolveFieldStorageInfo(slot, nodeMap)));
+}
+
 function refusingSlots(
 	param: FactoryParam,
 	configType: string,
 	numeric: { readonly typeParam: string; readonly type: string } | undefined,
-	slots: readonly AssembledNonterminal[]
+	slots: readonly AssembledNonterminal[],
+	defaulted: boolean
 ): RefusingParams | undefined {
 	if (slots.length === 0 && numeric === undefined) return undefined;
-	const slotParams = slots.map((slot) => ({ key: slot.propertyName, name: `${slot.propertyName.charAt(0).toUpperCase()}${slot.propertyName.slice(1)}Slot` }));
+	const slotParams = slots.map((slot) => ({ key: slot.propertyName, name: slotTypeParam(slot), constraint: `${configType}[${JSON.stringify(slot.propertyName)}]`, required: isRequired(slot) }));
 	const refusing = `RefusingConfig<${param.strictType}, { ${slotParams.map(({ key, name }) => `${quoteKey(key)}: ${name}`).join('; ')} }>`;
+	const defaultOf = (required: boolean, constraint: string): string => (!defaulted ? '' : ` = ${required ? constraint : 'undefined'}`);
 	return {
-		typeParams: `<${[...(numeric === undefined ? [] : [numeric.typeParam]), ...slotParams.map(({ key, name }) => `${name} extends ${configType}[${JSON.stringify(key)}]`)].join(', ')}>`,
+		typeParams: `<${[...(numeric === undefined ? [] : [numeric.typeParam]), ...slotParams.map(({ name, constraint, required }) => `${name} extends ${constraint}${defaultOf(required, constraint)}`)].join(', ')}>`,
 		params: paramText(param, numeric === undefined ? refusing : slotParams.length === 0 ? numeric.type : `${numeric.type} & ${refusing}`)
 	};
+}
+
+function foldBuiltType(
+	node: AssembledNode,
+	reads: readonly { readonly slot: AssembledNonterminal; readonly param: string }[],
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[]
+): string | undefined {
+	if (node.foldedKinds === undefined || reads.length === 0) return undefined;
+	const readOf = ({ slot, param }: { readonly slot: AssembledNonterminal; readonly param: string }): string =>
+		[...new Map(kindEnumTextEntries(slot, nodeMap, kindEntries).map((entry) => [entry.text, entry.discriminant])).entries()].reduceRight(
+			(rest, [text, id]) => `${param} extends ${JSON.stringify(text)} ? ${id} : ${rest}`,
+			param
+		);
+	return `SupertypeSurface<{ readonly $type: ${kindDiscriminantExpr(node.kind, nodeMap, kindEntries)}; ${reads.map((read) => `readonly ${read.slot.propertyName}: () => ${readOf(read)}`).join('; ')} }, T.BoundByKindId>`;
+}
+
+function foldReadsOf(node: FieldCarryingNode, surface: FactorySurface, nodeMap: NodeMap): readonly { readonly slot: AssembledNonterminal; readonly param: string }[] {
+	if (surface.spreadFacts) return [{ slot: surface.spreadFacts.slot, param: refusingTypeParam(surface.spreadFacts.multiple) }];
+	if (surface.singleField !== undefined) return [{ slot: surface.singleField, param: refusingTypeParam(false) }];
+	return refusedConfigSlots(node, nodeMap).map((slot) => ({ slot, param: slotTypeParam(slot) }));
 }
 
 interface OverloadParams {
@@ -1795,7 +1827,8 @@ function resolveConfigFactorySurface(
 		configParam,
 		configType,
 		numericSlots === undefined ? undefined : { typeParam: `const C extends ${strictType}`, type: `C & NumericConfig<C, ${numericSlots}> & ${refuseUndeclared('C', strictType)}` },
-		node.configSlots.filter((slot) => storesNodes(resolveFieldStorageInfo(slot, nodeMap)))
+		refusedConfigSlots(node, nodeMap),
+		node.foldedKinds !== undefined
 	);
 	const param: FactoryParam = generic === undefined ? configParam : { ...configParam, generic };
 	return {
@@ -2593,11 +2626,12 @@ function fieldCarryingFactoryText(
 	}
 	if (ownText !== undefined) return lines.join('\n');
 	const declared = declarationOf(publicParams(surface));
+	const declaredBuilt = (surface.generic === undefined ? undefined : foldBuiltType(node, foldReadsOf(node, surface, nodeMap), nodeMap, kindEntries)) ?? builtName;
 	if (leadingOptions !== undefined) {
 		return renameUnusedConfigParam(
 			withEmptyOverload(nodeMap, node.kind, `${exportKw}function ${fn}`, [
-				declaredOverload(`${exportKw}function ${fn}`, declared, builtName),
-				declaredOverload(`${exportKw}function ${fn}`, ledByOptions(leadingOptions.type, declared), builtName),
+				declaredOverload(`${exportKw}function ${fn}`, declared, declaredBuilt),
+				declaredOverload(`${exportKw}function ${fn}`, ledByOptions(leadingOptions.type, declared), declaredBuilt),
 				...lines
 			])
 		);
@@ -2607,7 +2641,7 @@ function fieldCarryingFactoryText(
 			nodeMap,
 			node.kind,
 			`${exportKw}function ${fn}`,
-			surface.generic === undefined ? lines : [declaredOverload(`${exportKw}function ${fn}`, declared, builtName), ...lines],
+			surface.generic === undefined ? lines : [declaredOverload(`${exportKw}function ${fn}`, declared, declaredBuilt), ...lines],
 			surface.generic === undefined ? `${exportKw}function ${fn}(${declarationParams(surface.params)}): ${builtName};` : undefined
 		)
 	);
@@ -2749,7 +2783,8 @@ function emitRefineFormFactory(
 		{ label: 'config', optional: opt === '?', rest: false, strictType: formConfigType, looseType: formConfigType },
 		formConfigType,
 		undefined,
-		slots.filter((slot) => !narrowed.has(slot.name) && storesNodes(resolveFieldStorageInfo(slot, nodeMap)))
+		slots.filter((slot) => !narrowed.has(slot.name) && storesNodes(resolveFieldStorageInfo(slot, nodeMap))),
+		false
 	);
 	if (formGeneric !== undefined) lines.push(`export function ${formFn}${formGeneric.typeParams}(${formGeneric.params}${optionsParam}): ${formBuiltName};`);
 	lines.push(`export function ${formFn}(config${opt}: ${formConfigType}${optionsParam}): ${formBuiltName} {`);
@@ -2948,6 +2983,7 @@ function listViewTarget(
 	node: AssembledNode,
 	nodeMap: NodeMap
 ): { readonly owner?: AssembledNonterminal; readonly list: AssembledList } | undefined {
+	if (node.foldedInto !== undefined) return undefined;
 	if (node instanceof AssembledList) return { list: node };
 	const target = forwardedTargetKind(node, nodeMap);
 	const list = target === null ? undefined : nodeMap.nodes.get(target);
@@ -3209,7 +3245,7 @@ function listSlotTargets(
 	node: AssembledNode,
 	nodeMap: NodeMap
 ): readonly { readonly slot: AssembledNonterminal; readonly kind: AssembledNode; readonly wrappers: readonly AssembledNode[]; readonly forms?: readonly AssembledNode[] }[] {
-	if (!isSlotBearingCompound(node)) return [];
+	if (!isSlotBearingCompound(node) || node.foldedInto !== undefined) return [];
 	return node.slots.flatMap((slot) => {
 		if (isMultiple(slot)) return [];
 		const kinds = slotKindNames(slot);
@@ -3539,16 +3575,18 @@ function emitSeparatedListFactory(
 	const lines: string[] = [];
 	const listBuiltName = `T.${node.typeName}.Bound`;
 	const elements = refusingParam('elements', elementsType, { rest: true });
+	const elementsNarrowed = canonical === undefined ? undefined : foldBuiltType(node, [{ slot: canonical, param: refusingTypeParam(true) }], nodeMap, kindEntries);
+	const elementsBuilt = elementsNarrowed ?? `ReturnType<typeof _${fn}>`;
 	if (hasOptions) {
-		if (!surface.separatorRequired) lines.push(`export function ${fn}${elements.typeParams}(${elements.params}): ReturnType<typeof _${fn}>;`);
-		lines.push(declaredOverload(`export function ${fn}`, ledByOptions(optionsType, elements), `ReturnType<typeof _${fn}>`));
+		if (!surface.separatorRequired) lines.push(`export function ${fn}${elements.typeParams}(${elements.params}): ${elementsBuilt};`);
+		lines.push(declaredOverload(`export function ${fn}`, ledByOptions(optionsType, elements), elementsBuilt));
 		lines.push(`export function ${fn}(...args: (${optionsType} | ${elemTypeForArray})[]) {`);
 		lines.push(...leadingOptionsSplit({ type: optionsType, keys: listOptionKeys(surface) }, 'elements', elementsType));
 		lines.push(`  return _${fn}(elements, options);`);
 		lines.push('}');
 		lines.push(`function _${fn}(elements: ${elementsType}, options: ${optionsType}): ${listBuiltName} {`);
 	} else {
-		lines.push(`export function ${fn}${elements.typeParams}(${elements.params}): ${listBuiltName};`);
+		lines.push(`export function ${fn}${elements.typeParams}(${elements.params}): ${elementsNarrowed ?? listBuiltName};`);
 		lines.push(`export function ${fn}(...elements: ${elementsType}): ${listBuiltName} {`);
 	}
 	lines.push(...admitStatement(node.kind, nodeMap, kindEntries, 'elements'));
@@ -3943,4 +3981,4 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'handleSave'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'ListOptions', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'WidenSlots'];
+const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'ListOptions', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'WidenSlots'];

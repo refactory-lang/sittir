@@ -7859,6 +7859,18 @@ Links each alias envelope to its storage, so the envelope reads and writes throu
 
 Adds the envelope entries for a grammar's aliases.
 
+### `packages/codegen/src/compiler/alias-envelopes.ts::linkFold`
+
+Links one `merge(name, kinds)` fold to its display node. Every kind must be a node of the grammar (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind's slots must have the first's shape (`mergeDifference`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name (`withHeldValues`). The errors are emit-shape failures, raised at compile time.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::valueKey`
+
+The identity of one value a slot holds, for de-duplication: a text by its text, a node by its kind, an unresolved reference by its name.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::withHeldValues`
+
+A copy of a slot, on its own prototype, whose values are its own followed by the given held values, each once (`valueKey`). `linkFold` gives a fold's display slot the values its kinds hold in that slot.
+
 ### `packages/codegen/src/compiler/link.ts::ApplyGroupOverridesArgs`
 
 The arguments that apply a group override.
@@ -7920,6 +7932,10 @@ Resolves a rule's references at link, recursively. SEQ, CHOICE, OPTIONAL, REPEAT
 ### `packages/codegen/src/compiler/link.ts::stampStaticRenderAs`
 
 Stamps the grammar's render-as literals and blanks into the rule map. It takes the `RenderAsStamps` table, which `LinkCtx` derives once from the render-as bodies (`literals` and `blanks`), and the kind entries. A symbol is a literal stamp when its name is a literal key, or when its string body matches a literal and its name ends with that key; this covers the names an evaluate-time rename gives a field's hidden rule. Each rule is rewritten through `rewriteRuleForStamp`: a stamped SYMBOL, or a FIELD around one, becomes the literal; a blank stamp becomes an empty CHOICE, and a choice member that is blank collapses to an OPTIONAL. Blank rules are dropped from the map. When the table has no literals and no blanks, the input is returned unchanged.
+
+### `packages/codegen/src/compiler/link.ts::foldsOf`
+
+The grammar's folds from its layer effects: each `merge` effect's name with the kinds it folds. Link mints a fold's rule over its kinds, in the merge's order, where `mintDisplayUnionRules` would mint a display union over the kinds the parser shows by that name, and the linked grammar carries the folds and leaves them out of its display unions.
 
 ### `packages/codegen/src/compiler/rule-catalog.ts::reownedRuleId`
 

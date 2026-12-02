@@ -2,6 +2,13 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { RustMap } from './map.js';
+import type { SupertypeSurface } from '@sittir/types';
+import type { BoundByKindId } from '../types.js';
+import type {
+	ScopedIdentifier,
+	ScopedTypeIdentifier,
+	ScopedTypeIdentifierInExpressionPosition
+} from '../types-internal.js';
 import type { RustNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is RustNode => isAnyNode(value);
@@ -140,7 +147,7 @@ type clause_bounds_removed$218_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['clause.bounds.removed']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -223,7 +230,7 @@ const clause_bounds_removed$218_type = (value: clause_bounds_removed$218_type$It
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -246,7 +253,7 @@ const clause_bounds_removed$218_type = (value: clause_bounds_removed$218_type$It
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('clause.bounds.removed.type', value);
@@ -727,7 +734,7 @@ type clause_else$291_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['clause.else']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -1709,7 +1716,7 @@ type clause_else$291_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['clause.else']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -2163,7 +2170,7 @@ type clause_import_alias$228_name$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified'];
+	| RustMap['narrowings']['clause.import.alias']['name']['identifier.qualified'];
 const clause_import_alias$228_name = (value: clause_import_alias$228_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -2248,7 +2255,7 @@ type clause_import_list$227_useClauses$item$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified'];
+	| RustMap['narrowings']['clause.import.list']['useClauses']['identifier.qualified'];
 const clause_import_list$227_useClauses$item = (value: clause_import_list$227_useClauses$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -2325,7 +2332,7 @@ type clause_import_list_scoped$226_path$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified'];
+	| RustMap['narrowings']['clause.import.list.scoped']['path']['identifier.qualified'];
 const clause_import_list_scoped$226_path = (value: clause_import_list_scoped$226_path$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -2397,7 +2404,7 @@ type clause_let$288_pattern$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['clause.let']['pattern']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -2821,7 +2828,7 @@ type clause_let$288_value$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['clause.let']['value']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -3446,7 +3453,7 @@ type clause_let_chain$289_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['clause.let.chain']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -4074,7 +4081,7 @@ type clause_let_chain$289_rights$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['clause.let.chain']['rights']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -4658,7 +4665,7 @@ type clause_where_predicate$212_bounds$item$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['clause.where.predicate']['bounds']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -4741,7 +4748,7 @@ const clause_where_predicate$212_bounds$item = (value: clause_where_predicate$21
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 217, 218, 236, 239, 240, 242, 243,
-					244, 246, 248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -4770,7 +4777,7 @@ const clause_where_predicate$212_bounds$item = (value: clause_where_predicate$21
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('clause.where.predicate.bounds', value);
@@ -4843,7 +4850,7 @@ type clause_where_predicate$212_left$Item =
 	| RustMap['nodes']['identifier.lifetime']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['clause.where.predicate']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'type.array'>
 	| TailInput<RustMap, 'type.array', 'array'>
 	| RustMap['nodes']['type.array']
@@ -4909,7 +4916,7 @@ const clause_where_predicate$212_left = (value: clause_where_predicate$212_left$
 			seated(
 				value,
 				[
-					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 217, 239, 240, 243, 246, 252, 253, 263,
+					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 217, 239, 240, 243, 246, 252, 253, 265,
 					341, 388, 389, 483
 				]
 			)
@@ -4928,7 +4935,7 @@ const clause_where_predicate$212_left = (value: clause_where_predicate$212_left$
 			return identifier_lifetime$239(value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'array':
 		case 'type.array':
 			return type_array$240(value);
@@ -5019,7 +5026,7 @@ type declaration_constant$205_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.constant']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -5102,7 +5109,7 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -5125,7 +5132,7 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.constant.type', value);
@@ -5335,7 +5342,7 @@ type declaration_constant$205_value$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.constant']['value']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -6211,7 +6218,7 @@ type declaration_member_enum_member$200_value$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.member.enum_member']['value']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -7992,7 +7999,7 @@ type declaration_parameter_receiver$438_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.parameter.receiver']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -8075,7 +8082,7 @@ const declaration_parameter_receiver$438_type = (value: declaration_parameter_re
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -8098,7 +8105,7 @@ const declaration_parameter_receiver$438_type = (value: declaration_parameter_re
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.parameter.receiver.type', value);
@@ -8151,7 +8158,7 @@ type declaration_parameter_variadic$232_pattern$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.parameter.variadic']['pattern']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -8451,7 +8458,7 @@ type declaration_type_parameter$221_bounds$item$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.type_parameter']['bounds']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -8534,7 +8541,7 @@ const declaration_type_parameter$221_bounds$item = (value: declaration_type_para
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 217, 218, 236, 239, 240, 242, 243,
-					244, 246, 248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -8563,7 +8570,7 @@ const declaration_type_parameter$221_bounds$item = (value: declaration_type_para
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.type_parameter.bounds', value);
@@ -8643,7 +8650,7 @@ type declaration_type_parameter$221_default$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.type_parameter']['default']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -8726,7 +8733,7 @@ const declaration_type_parameter$221_default = (value: declaration_type_paramete
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -8749,7 +8756,7 @@ const declaration_type_parameter$221_default = (value: declaration_type_paramete
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.type_parameter.default', value);
@@ -8858,7 +8865,7 @@ type declaration_type_parameter_lifetime$222_bounds$item$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.type_parameter.lifetime']['bounds']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -8943,7 +8950,7 @@ const declaration_type_parameter_lifetime$222_bounds$item = (
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 217, 218, 236, 239, 240, 242, 243,
-					244, 246, 248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -8972,7 +8979,7 @@ const declaration_type_parameter_lifetime$222_bounds$item = (
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.type_parameter.lifetime.bounds', value);
@@ -9255,7 +9262,7 @@ type declaration_type_parameter_value$220_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.type_parameter.value']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -9338,7 +9345,7 @@ const declaration_type_parameter_value$220_type = (value: declaration_type_param
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -9361,7 +9368,7 @@ const declaration_type_parameter_value$220_type = (value: declaration_type_param
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.type_parameter.value.type', value);
@@ -9414,7 +9421,7 @@ type declaration_variable$206_name$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.variable']['name']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -9662,7 +9669,7 @@ type declaration_variable$206_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.variable']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -9745,7 +9752,7 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -9768,7 +9775,7 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.variable.type', value);
@@ -9978,7 +9985,7 @@ type declaration_variable$206_value$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.variable']['value']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -10456,7 +10463,7 @@ type declaration_variable$223_name$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.variable']['name']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -10750,7 +10757,7 @@ type declaration_variable$223_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.variable']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -10833,7 +10840,7 @@ const declaration_variable$223_type = (value: declaration_variable$223_type$Item
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -10856,7 +10863,7 @@ const declaration_variable$223_type = (value: declaration_variable$223_type$Item
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('declaration.variable.type', value);
@@ -11066,7 +11073,7 @@ type declaration_variable$223_value$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['declaration.variable']['value']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -11699,7 +11706,7 @@ type element_attributed$363_value$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['element.attributed']['value']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -22160,7 +22167,7 @@ type element_struct_base$286_value$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['element.struct.base']['value']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -22906,7 +22913,7 @@ type element_struct_field$285_value$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['element.struct.field']['value']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -23418,7 +23425,7 @@ type element_type_binding$251_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['element.type_binding']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -23501,7 +23508,7 @@ const element_type_binding$251_type = (value: element_type_binding$251_type$Item
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -23524,7 +23531,7 @@ const element_type_binding$251_type = (value: element_type_binding$251_type$Item
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('element.type_binding.type', value);
@@ -23750,7 +23757,7 @@ type expression_assignment$271_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -24369,7 +24376,7 @@ type expression_assignment$271_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -24988,7 +24995,7 @@ type expression_assignment_compound_add$272_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.add']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -25607,7 +25614,7 @@ type expression_assignment_compound_add$272_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.add']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -26226,7 +26233,7 @@ type expression_assignment_compound_bitwise_and$272_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.bitwise_and']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -26847,7 +26854,7 @@ type expression_assignment_compound_bitwise_and$272_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.bitwise_and']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -27468,7 +27475,7 @@ type expression_assignment_compound_bitwise_or$272_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.bitwise_or']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -28089,7 +28096,7 @@ type expression_assignment_compound_bitwise_or$272_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.bitwise_or']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -28710,7 +28717,7 @@ type expression_assignment_compound_bitwise_xor$272_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.bitwise_xor']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -29331,7 +29338,7 @@ type expression_assignment_compound_bitwise_xor$272_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.bitwise_xor']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -29952,7 +29959,7 @@ type expression_assignment_compound_divide$272_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.divide']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -30571,7 +30578,7 @@ type expression_assignment_compound_divide$272_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.divide']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -31192,7 +31199,7 @@ type expression_assignment_compound_modulo$272_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.modulo']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -31811,7 +31818,7 @@ type expression_assignment_compound_modulo$272_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.modulo']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -32432,7 +32439,7 @@ type expression_assignment_compound_multiply$272_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.multiply']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -33053,7 +33060,7 @@ type expression_assignment_compound_multiply$272_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.multiply']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -33674,7 +33681,7 @@ type expression_assignment_compound_shift_left$272_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.shift_left']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -34295,7 +34302,7 @@ type expression_assignment_compound_shift_left$272_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.shift_left']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -34916,7 +34923,7 @@ type expression_assignment_compound_shift_right$272_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.shift_right']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -35537,7 +35544,7 @@ type expression_assignment_compound_shift_right$272_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.shift_right']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -36158,7 +36165,7 @@ type expression_assignment_compound_subtract$272_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.subtract']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -36779,7 +36786,7 @@ type expression_assignment_compound_subtract$272_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.assignment.compound.subtract']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -37400,7 +37407,7 @@ type expression_await$307_expression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.await']['expression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -38019,7 +38026,7 @@ type expression_binary_arithmetic_add$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.arithmetic.add']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -38638,7 +38645,7 @@ type expression_binary_arithmetic_add$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.arithmetic.add']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -39257,7 +39264,7 @@ type expression_binary_arithmetic_divide$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.arithmetic.divide']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -39876,7 +39883,7 @@ type expression_binary_arithmetic_divide$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.arithmetic.divide']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -40495,7 +40502,7 @@ type expression_binary_arithmetic_modulo$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.arithmetic.modulo']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -41114,7 +41121,7 @@ type expression_binary_arithmetic_modulo$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.arithmetic.modulo']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -41733,7 +41740,7 @@ type expression_binary_arithmetic_multiply$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.arithmetic.multiply']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -42352,7 +42359,7 @@ type expression_binary_arithmetic_multiply$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.arithmetic.multiply']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -42973,7 +42980,7 @@ type expression_binary_arithmetic_subtract$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.arithmetic.subtract']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -43592,7 +43599,7 @@ type expression_binary_arithmetic_subtract$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.arithmetic.subtract']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -44213,7 +44220,7 @@ type expression_binary_bitwise_and$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.bitwise.and']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -44832,7 +44839,7 @@ type expression_binary_bitwise_and$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.bitwise.and']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -45451,7 +45458,7 @@ type expression_binary_bitwise_or$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.bitwise.or']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -46070,7 +46077,7 @@ type expression_binary_bitwise_or$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.bitwise.or']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -46689,7 +46696,7 @@ type expression_binary_bitwise_xor$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.bitwise.xor']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -47308,7 +47315,7 @@ type expression_binary_bitwise_xor$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.bitwise.xor']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -47927,7 +47934,7 @@ type expression_binary_comparison_equal$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.equal']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -48546,7 +48553,7 @@ type expression_binary_comparison_equal$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.equal']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -49165,7 +49172,7 @@ type expression_binary_comparison_greater$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.greater']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -49784,7 +49791,7 @@ type expression_binary_comparison_greater$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.greater']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -50403,7 +50410,7 @@ type expression_binary_comparison_greater_equal$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.greater_equal']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -51024,7 +51031,7 @@ type expression_binary_comparison_greater_equal$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.greater_equal']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -51645,7 +51652,7 @@ type expression_binary_comparison_less$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.less']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -52264,7 +52271,7 @@ type expression_binary_comparison_less$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.less']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -52883,7 +52890,7 @@ type expression_binary_comparison_less_equal$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.less_equal']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -53504,7 +53511,7 @@ type expression_binary_comparison_less_equal$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.less_equal']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -54125,7 +54132,7 @@ type expression_binary_comparison_not_equal$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.not_equal']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -54746,7 +54753,7 @@ type expression_binary_comparison_not_equal$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.comparison.not_equal']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -55367,7 +55374,7 @@ type expression_binary_logical_and$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.logical.and']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -55986,7 +55993,7 @@ type expression_binary_logical_and$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.logical.and']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -56605,7 +56612,7 @@ type expression_binary_logical_or$270_left$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.logical.or']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -57224,7 +57231,7 @@ type expression_binary_logical_or$270_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.logical.or']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -57843,7 +57850,7 @@ type expression_binary_shift_left$270_count$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.shift.left']['count']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -58462,7 +58469,7 @@ type expression_binary_shift_left$270_operand$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.shift.left']['operand']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -59081,7 +59088,7 @@ type expression_binary_shift_right$270_count$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.shift.right']['count']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -59700,7 +59707,7 @@ type expression_binary_shift_right$270_operand$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.binary.shift.right']['operand']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -60183,7 +60190,7 @@ type expression_call_macro$259_function$Item =
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified'];
+	| RustMap['narrowings']['expression.call.macro']['function']['identifier.qualified'];
 const expression_call_macro$259_function = (value: expression_call_macro$259_function$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -60384,7 +60391,7 @@ type expression_cast_conversion$273_expression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.cast.conversion']['expression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -60873,7 +60880,7 @@ type expression_cast_conversion$273_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.cast.conversion']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -60956,7 +60963,7 @@ const expression_cast_conversion$273_type = (value: expression_cast_conversion$2
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -60979,7 +60986,7 @@ const expression_cast_conversion$273_type = (value: expression_cast_conversion$2
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('expression.cast.conversion.type', value);
@@ -61192,7 +61199,7 @@ type expression_collection_list$435_elements$item$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.collection.list']['elements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -61814,7 +61821,7 @@ type expression_collection_list_repeat$434_element$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.collection.list.repeat']['element']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -62433,7 +62440,7 @@ type expression_collection_list_repeat$434_length$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.collection.list.repeat']['length']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -62911,7 +62918,7 @@ type expression_collection_struct$282_name$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.collection.struct']['name']['identifier.qualified']
 	| BuildInput<RustMap, 'type.generic.turbofish'>
 	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
 	| RustMap['nodes']['type.generic.turbofish'];
@@ -62924,7 +62931,7 @@ const expression_collection_struct$282_name = (value: expression_collection_stru
 		return unnumbered('expression.collection.struct.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [247, 263, 483])) return value;
+		if (seated(value, [247, 264, 483])) return value;
 		return unseated('expression.collection.struct.name', value);
 	}
 	switch (value.$path) {
@@ -62932,7 +62939,7 @@ const expression_collection_struct$282_name = (value: expression_collection_stru
 			return unbuilt('expression.collection.struct.name', value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$264(value);
 		case 'turbofish':
 		case 'type.generic.turbofish':
 			return type_generic_turbofish$247(value);
@@ -63120,7 +63127,7 @@ type expression_collection_tuple$280_elements$item$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.collection.tuple']['elements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -63574,7 +63581,7 @@ type expression_instantiation$245_function$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified'];
+	| RustMap['narrowings']['expression.instantiation']['function']['identifier.qualified'];
 const expression_instantiation$245_function = (value: expression_instantiation$245_function$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -63728,7 +63735,7 @@ type expression_lambda$369_returnType$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.lambda']['returnType']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -63811,7 +63818,7 @@ const expression_lambda$369_returnType = (value: expression_lambda$369_returnTyp
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -63834,7 +63841,7 @@ const expression_lambda$369_returnType = (value: expression_lambda$369_returnTyp
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('expression.lambda.returnType', value);
@@ -64285,7 +64292,7 @@ type expression_lambda$369_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.lambda']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -65251,7 +65258,7 @@ type expression_lambda$369_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.lambda']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -65871,7 +65878,7 @@ type expression_lambda$370_body$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.lambda']['body']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -66790,7 +66797,7 @@ type expression_lambda$370_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.lambda']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -67756,7 +67763,7 @@ type expression_lambda$370_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.lambda']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -68375,7 +68382,7 @@ type expression_member$308_object$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.member']['object']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -69045,7 +69052,7 @@ type expression_parenthesized$279_expression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.parenthesized']['expression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -69664,7 +69671,7 @@ type expression_propagate$268_argument$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.propagate']['argument']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -70283,7 +70290,7 @@ type expression_range$391_start$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.range']['start']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -70902,7 +70909,7 @@ type expression_range$392_end$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.range']['end']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -71521,7 +71528,7 @@ type expression_range_exclusive$390_end$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.range.exclusive']['end']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -72140,7 +72147,7 @@ type expression_range_exclusive$390_start$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.range.exclusive']['start']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -72759,7 +72766,7 @@ type expression_range_exclusive$391_start$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.range.exclusive']['start']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -73378,7 +73385,7 @@ type expression_range_exclusive$392_end$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.range.exclusive']['end']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -73997,7 +74004,7 @@ type expression_range_inclusive$390_end$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.range.inclusive']['end']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -74616,7 +74623,7 @@ type expression_range_inclusive$390_start$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.range.inclusive']['start']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -75235,7 +75242,7 @@ type expression_range_inclusive_legacy$390_end$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.range.inclusive.legacy']['end']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -75854,7 +75861,7 @@ type expression_range_inclusive_legacy$390_start$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.range.inclusive.legacy']['start']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -76473,7 +76480,7 @@ type expression_reference$371_argument$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.reference']['argument']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -77092,7 +77099,7 @@ type expression_reference$372_argument$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.reference']['argument']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -77711,7 +77718,7 @@ type expression_reference$373_argument$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.reference']['argument']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -78330,7 +78337,7 @@ type expression_reference$374_argument$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.reference']['argument']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -78949,7 +78956,7 @@ type expression_subscript$306_index$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.subscript']['index']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -79568,7 +79575,7 @@ type expression_subscript$306_object$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.subscript']['object']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -80187,7 +80194,7 @@ type expression_unary_deref$267_argument$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.unary.deref']['argument']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -80806,7 +80813,7 @@ type expression_unary_negation$267_argument$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.unary.negation']['argument']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -81425,7 +81432,7 @@ type expression_unary_not$267_argument$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.unary.not']['argument']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -82044,7 +82051,7 @@ type expression_yield$275_expression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['expression.yield']['expression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -82551,7 +82558,7 @@ const identifier_qualified$263_name = (value: identifier_qualified$263_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 125, 483])) return value;
+		if (seated(value, [1, 125])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
@@ -82573,7 +82580,7 @@ type identifier_qualified$263_qualifier$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
 	| BuildInput<RustMap, 'type.bracketed'>
 	| TailInput<RustMap, 'type.bracketed', 'bracketed'>
 	| RustMap['nodes']['type.bracketed']
@@ -82584,6 +82591,188 @@ type identifier_qualified$263_qualifier$Item =
 	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
 	| RustMap['nodes']['type.generic.turbofish'];
 const identifier_qualified$263_qualifier = (value: identifier_qualified$263_qualifier$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'crate':
+				return 126;
+			case 'self':
+				return 480;
+			case 'super':
+				return 125;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 125, 126, 127, 237, 247, 263, 480])) return value;
+		return unseated('identifier.qualified.qualifier', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return unbuilt('identifier.qualified.qualifier', value);
+		case 'metavariable':
+		case 'identifier.metavariable': {
+			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
+			return identifier_metavariable$127(value);
+		}
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$263(value);
+		case 'bracketed':
+		case 'type.bracketed':
+			return type_bracketed$237(value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('identifier.qualified.qualifier', value);
+		case 'turbofish':
+		case 'type.generic.turbofish':
+			return type_generic_turbofish$247(value);
+		default:
+			return unbuilt('identifier.qualified.qualifier', value);
+	}
+};
+type identifier_qualified$264_name$Item =
+	| 'super'
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier'];
+const identifier_qualified$264_name = (value: identifier_qualified$264_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [483])) return value;
+		return unseated('identifier.qualified.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return unbuilt('identifier.qualified.name', value);
+		default:
+			return unbuilt('identifier.qualified.name', value);
+	}
+};
+type identifier_qualified$264_qualifier$Item =
+	| 'crate'
+	| 'self'
+	| 'super'
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.metavariable'>
+	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['identifier.metavariable']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
+	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
+	| BuildInput<RustMap, 'type.bracketed'>
+	| TailInput<RustMap, 'type.bracketed', 'bracketed'>
+	| RustMap['nodes']['type.bracketed']
+	| BuildInput<RustMap, 'type.generic'>
+	| TailInput<RustMap, 'type.generic', 'generic'>
+	| RustMap['nodes']['type.generic']
+	| BuildInput<RustMap, 'type.generic.turbofish'>
+	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
+	| RustMap['nodes']['type.generic.turbofish'];
+const identifier_qualified$264_qualifier = (value: identifier_qualified$264_qualifier$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'crate':
+				return 126;
+			case 'self':
+				return 480;
+			case 'super':
+				return 125;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 125, 126, 127, 247, 263, 480])) return value;
+		return unseated('identifier.qualified.qualifier', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return unbuilt('identifier.qualified.qualifier', value);
+		case 'metavariable':
+		case 'identifier.metavariable': {
+			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
+			return identifier_metavariable$127(value);
+		}
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$263(value);
+		case 'bracketed':
+		case 'type.bracketed':
+			return unbuilt('identifier.qualified.qualifier', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('identifier.qualified.qualifier', value);
+		case 'turbofish':
+		case 'type.generic.turbofish':
+			return type_generic_turbofish$247(value);
+		default:
+			return unbuilt('identifier.qualified.qualifier', value);
+	}
+};
+type identifier_qualified$265_name$Item =
+	| 'super'
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier'];
+const identifier_qualified$265_name = (value: identifier_qualified$265_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [483])) return value;
+		return unseated('identifier.qualified.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return unbuilt('identifier.qualified.name', value);
+		default:
+			return unbuilt('identifier.qualified.name', value);
+	}
+};
+type identifier_qualified$265_qualifier$Item =
+	| 'crate'
+	| 'self'
+	| 'super'
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.metavariable'>
+	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['identifier.metavariable']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
+	| RustMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
+	| BuildInput<RustMap, 'type.bracketed'>
+	| TailInput<RustMap, 'type.bracketed', 'bracketed'>
+	| RustMap['nodes']['type.bracketed']
+	| BuildInput<RustMap, 'type.generic'>
+	| TailInput<RustMap, 'type.generic', 'generic'>
+	| RustMap['nodes']['type.generic']
+	| BuildInput<RustMap, 'type.generic.turbofish'>
+	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
+	| RustMap['nodes']['type.generic.turbofish'];
+const identifier_qualified$265_qualifier = (value: identifier_qualified$265_qualifier$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
@@ -83060,7 +83249,7 @@ type pattern_as$325_pattern$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.as']['pattern']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -83313,7 +83502,7 @@ type pattern_generic$315_name$Item =
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified'];
+	| RustMap['narrowings']['pattern.generic']['name']['identifier.qualified'];
 const pattern_generic$315_name = (value: pattern_generic$315_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -83373,7 +83562,7 @@ type pattern_list$317_elements$item$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.list']['elements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -83640,7 +83829,7 @@ type pattern_mutable$322_pattern$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.mutable']['pattern']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -83907,7 +84096,7 @@ type pattern_or$386_left$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.or']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -84174,7 +84363,7 @@ type pattern_or$386_right$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.or']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -84441,7 +84630,7 @@ type pattern_or$387_right$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.or']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -84707,7 +84896,7 @@ type pattern_range$421_start$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.range']['start']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -84891,7 +85080,7 @@ type pattern_range_exclusive$419_end$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.range.exclusive']['end']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -85075,7 +85264,7 @@ type pattern_range_exclusive$420_end$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.range.exclusive']['end']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -85259,7 +85448,7 @@ type pattern_range_exclusive$420_start$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.range.exclusive']['start']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -85443,7 +85632,7 @@ type pattern_range_exclusive$421_start$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.range.exclusive']['start']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -85627,7 +85816,7 @@ type pattern_range_inclusive$419_end$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.range.inclusive']['end']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -85811,7 +86000,7 @@ type pattern_range_inclusive$420_end$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.range.inclusive']['end']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -85995,7 +86184,7 @@ type pattern_range_inclusive$420_start$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.range.inclusive']['start']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -86179,7 +86368,7 @@ type pattern_range_inclusive_legacy$420_end$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.range.inclusive.legacy']['end']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -86363,7 +86552,7 @@ type pattern_range_inclusive_legacy$420_start$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.range.inclusive.legacy']['start']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -86548,7 +86737,7 @@ type pattern_reference$324_pattern$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.reference']['pattern']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -86815,7 +87004,7 @@ type pattern_reference_value$326_pattern$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.reference.value']['pattern']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -87099,7 +87288,7 @@ type pattern_struct$319_type$Item =
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified'];
+	| RustMap['narrowings']['pattern.struct']['type']['identifier.qualified'];
 const pattern_struct$319_type = (value: pattern_struct$319_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -87109,7 +87298,7 @@ const pattern_struct$319_type = (value: pattern_struct$319_type$Item) => {
 		return unnumbered('pattern.struct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [263, 483])) return value;
+		if (seated(value, [265, 483])) return value;
 		return unseated('pattern.struct.type', value);
 	}
 	switch (value.$path) {
@@ -87118,7 +87307,7 @@ const pattern_struct$319_type = (value: pattern_struct$319_type$Item) => {
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		default:
 			return unbuilt('pattern.struct.type', value);
 	}
@@ -87189,7 +87378,7 @@ type pattern_struct_field$415_pattern$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.struct.field']['pattern']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -87456,7 +87645,7 @@ type pattern_struct_tuple$318_fields$item$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.struct.tuple']['fields']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -87709,7 +87898,7 @@ type pattern_struct_tuple$318_type$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.struct.tuple']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.generic.turbofish'>
 	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
 	| RustMap['nodes']['type.generic.turbofish'];
@@ -87761,7 +87950,7 @@ type pattern_tuple$316_elements$item$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['pattern.tuple']['elements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -88467,7 +88656,7 @@ type statement_block$313_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -89433,7 +89622,7 @@ type statement_block$313_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -90293,7 +90482,7 @@ type statement_block_async$310_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block.async']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -91259,7 +91448,7 @@ type statement_block_async$310_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block.async']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -92119,7 +92308,7 @@ type statement_block_const$300_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block.const']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -93085,7 +93274,7 @@ type statement_block_const$300_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block.const']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -93945,7 +94134,7 @@ type statement_block_generator$311_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block.generator']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -94911,7 +95100,7 @@ type statement_block_generator$311_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block.generator']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -95773,7 +95962,7 @@ type statement_block_try$312_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block.try']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -96739,7 +96928,7 @@ type statement_block_try$312_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block.try']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -97599,7 +97788,7 @@ type statement_block_unsafe$309_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block.unsafe']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -98565,7 +98754,7 @@ type statement_block_unsafe$309_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.block.unsafe']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -99184,7 +99373,7 @@ type statement_break$304_expression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.break']['expression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -99851,7 +100040,7 @@ type statement_if$287_condition$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.if']['condition']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -100717,7 +100906,7 @@ type statement_if$287_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.if']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -101683,7 +101872,7 @@ type statement_if$287_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.if']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -102149,7 +102338,7 @@ type statement_import$224_argument$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified'];
+	| RustMap['narrowings']['statement.import']['argument']['identifier.qualified'];
 const statement_import$224_argument = (value: statement_import$224_argument$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -102676,7 +102865,7 @@ type statement_loop$298_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.loop']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -103642,7 +103831,7 @@ type statement_loop$298_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.loop']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -104120,7 +104309,7 @@ type statement_loop_for_each$299_left$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.loop.for_each']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -104544,7 +104733,7 @@ type statement_loop_for_each$299_right$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.loop.for_each']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -105404,7 +105593,7 @@ type statement_loop_for_each$299_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.loop.for_each']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -106370,7 +106559,7 @@ type statement_loop_for_each$299_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.loop.for_each']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -106995,7 +107184,7 @@ type statement_loop_while$297_condition$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.loop.while']['condition']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -107877,7 +108066,7 @@ type statement_loop_while$297_statements$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.loop.while']['statements']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -108843,7 +109032,7 @@ type statement_loop_while$297_trailingExpression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.loop.while']['trailingExpression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -109462,7 +109651,7 @@ type statement_return$274_expression$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['statement.return']['expression']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -109951,7 +110140,7 @@ type type_array$240_element$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.array']['element']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -110034,7 +110223,7 @@ const type_array$240_element = (value: type_array$240_element$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -110057,7 +110246,7 @@ const type_array$240_element = (value: type_array$240_element$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.array.element', value);
@@ -110267,7 +110456,7 @@ type type_array$240_length$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.array']['length']['identifier.qualified']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
 	| RustMap['nodes']['literal.boolean.false']
@@ -110762,7 +110951,7 @@ type type_bounded$248_left$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.bounded']['left']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -110845,7 +111034,7 @@ const type_bounded$248_left = (value: type_bounded$248_left$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 239, 240, 242, 243, 244,
-					246, 248, 249, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					246, 248, 249, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -110874,7 +111063,7 @@ const type_bounded$248_left = (value: type_bounded$248_left$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.bounded.left', value);
@@ -110960,7 +111149,7 @@ type type_bounded$248_right$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.bounded']['right']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -111043,7 +111232,7 @@ const type_bounded$248_right = (value: type_bounded$248_right$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 239, 240, 242, 243, 244,
-					246, 248, 249, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					246, 248, 249, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -111072,7 +111261,7 @@ const type_bounded$248_right = (value: type_bounded$248_right$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.bounded.right', value);
@@ -111151,7 +111340,7 @@ type type_bracketed$237_type$Item =
 	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.bracketed']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -111236,7 +111425,7 @@ const type_bracketed$237_type = (value: type_bracketed$237_type$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 238, 240, 242, 243, 244,
-					246, 248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -111258,7 +111447,7 @@ const type_bracketed$237_type = (value: type_bracketed$237_type$Item) => {
 			return identifier_metavariable$127(value);
 		}
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.bracketed.type', value);
@@ -111302,7 +111491,7 @@ type type_dynamic$256_trait$Item =
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.dynamic']['trait']['identifier.qualified']
 	| BuildInput<RustMap, 'type.function'>
 	| TailInput<RustMap, 'type.function', 'function'>
 	| RustMap['nodes']['type.function']
@@ -111321,7 +111510,7 @@ const type_dynamic$256_trait = (value: type_dynamic$256_trait$Item) => {
 		return unnumbered('type.dynamic.trait', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [217, 242, 243, 246, 263, 382, 383, 483])) return value;
+		if (seated(value, [217, 242, 243, 246, 265, 382, 383, 483])) return value;
 		return unseated('type.dynamic.trait', value);
 	}
 	switch (value.$path) {
@@ -111332,7 +111521,7 @@ const type_dynamic$256_trait = (value: type_dynamic$256_trait$Item) => {
 			return unbuilt('type.dynamic.trait', value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'function':
 		case 'type.function':
 			return unbuilt('type.dynamic.trait', value);
@@ -111352,7 +111541,7 @@ type type_generic$246_type$Item =
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified'];
+	| RustMap['narrowings']['type.generic']['type']['identifier.qualified'];
 const type_generic$246_type = (value: type_generic$246_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -111362,7 +111551,7 @@ const type_generic$246_type = (value: type_generic$246_type$Item) => {
 		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 263, 483])) return value;
+		if (seated(value, [1, 265, 483])) return value;
 		return unseated('type.generic.type', value);
 	}
 	switch (value.$path) {
@@ -111371,7 +111560,7 @@ const type_generic$246_type = (value: type_generic$246_type$Item) => {
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		default:
 			return unbuilt('type.generic.type', value);
 	}
@@ -111398,7 +111587,7 @@ type type_generic_turbofish$247_type$Item =
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified'];
+	| RustMap['narrowings']['type.generic.turbofish']['type']['identifier.qualified'];
 const type_generic_turbofish$247_type = (value: type_generic_turbofish$247_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -111485,7 +111674,7 @@ type type_pointer$388_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.pointer']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -111568,7 +111757,7 @@ const type_pointer$388_type = (value: type_pointer$388_type$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -111591,7 +111780,7 @@ const type_pointer$388_type = (value: type_pointer$388_type$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.pointer.type', value);
@@ -111671,7 +111860,7 @@ type type_pointer$389_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.pointer']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -111754,7 +111943,7 @@ const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -111777,7 +111966,7 @@ const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.pointer.type', value);
@@ -111857,7 +112046,7 @@ type type_qualified$238_alias$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.qualified']['alias']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -111940,7 +112129,7 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -111963,7 +112152,7 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.qualified.alias', value);
@@ -112043,7 +112232,7 @@ type type_qualified$238_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.qualified']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -112126,7 +112315,7 @@ const type_qualified$238_type = (value: type_qualified$238_type$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -112149,7 +112338,7 @@ const type_qualified$238_type = (value: type_qualified$238_type$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.qualified.type', value);
@@ -112245,7 +112434,7 @@ type type_reference$252_type$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.reference']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -112328,7 +112517,7 @@ const type_reference$252_type = (value: type_reference$252_type$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -112351,7 +112540,7 @@ const type_reference$252_type = (value: type_reference$252_type$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.reference.type', value);
@@ -112431,7 +112620,7 @@ type type_tuple$243_types$item$Item =
 	| RustMap['nodes']['identifier.metavariable']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
+	| RustMap['narrowings']['type.tuple']['types']['identifier.qualified']
 	| BuildInput<RustMap, 'type.abstract'>
 	| TailInput<RustMap, 'type.abstract', 'abstract'>
 	| RustMap['nodes']['type.abstract']
@@ -112514,7 +112703,7 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 				value,
 				[
 					58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 263, 341, 382, 383, 388, 389, 483
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389, 483
 				]
 			)
 		)
@@ -112537,7 +112726,7 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 		}
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$263(value);
+			return identifier_qualified$265(value);
 		case 'abstract':
 		case 'type.abstract':
 			return unbuilt('type.tuple.types', value);
@@ -114076,12 +114265,32 @@ const identifier_metavariable$127 = (
 };
 const identifier_qualified$263 = (
 	input: PathInput<RustMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.qualifiedIdentifier> => {
+): SupertypeSurface<ScopedIdentifier, BoundByKindId> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
 	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$263_qualifier(input.qualifier),
 		name: identifier_qualified$263_name(input.name)
+	});
+};
+const identifier_qualified$264 = (
+	input: PathInput<RustMap, 'identifier.qualified', 'qualified'>
+): SupertypeSurface<ScopedTypeIdentifierInExpressionPosition, BoundByKindId> => {
+	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
+	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
+	return b.qualifiedIdentifier({
+		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$264_qualifier(input.qualifier),
+		name: identifier_qualified$264_name(input.name)
+	});
+};
+const identifier_qualified$265 = (
+	input: PathInput<RustMap, 'identifier.qualified', 'qualified'>
+): SupertypeSurface<ScopedTypeIdentifier, BoundByKindId> => {
+	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
+	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
+	return b.qualifiedIdentifier({
+		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$265_qualifier(input.qualifier),
+		name: identifier_qualified$265_name(input.name)
 	});
 };
 const literal_boolean$116 = (input: PathInput<RustMap, 'literal.boolean'>) => {
@@ -115879,9 +116088,6 @@ const identifier_metavariable = (input: PathInput<RustMap, 'identifier.metavaria
 	if (input.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
 	return identifier_metavariable$127(input);
 };
-const identifier_qualified = (input: PathInput<RustMap, 'identifier.qualified'>) => {
-	return identifier_qualified$263(input);
-};
 const literal_boolean = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	if (input.$value === true) return literal_boolean$116(input);
 	if (input.$value === false) return literal_boolean$117(input);
@@ -116193,12 +116399,7 @@ export const portableBuild = {
 		unary: { deref: expression_unary_deref, negation: expression_unary_negation, not: expression_unary_not },
 		yield: expression_yield
 	},
-	identifier: {
-		label: identifier_label,
-		lifetime: identifier_lifetime,
-		metavariable: identifier_metavariable,
-		qualified: identifier_qualified
-	},
+	identifier: { label: identifier_label, lifetime: identifier_lifetime, metavariable: identifier_metavariable },
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		number: {

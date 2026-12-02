@@ -64,7 +64,7 @@ import {
 	loadDelimiterSpellings,
 	loadFlagTokens
 } from './common.ts';
-import { hostlessReason, loadRenderReparseContext, renderReparse, wrapRendered, type AstTolerance } from './read-render-parse.ts';
+import { hostlessReason, loadRenderReparseContext, renderReparse, reparseHostKind, wrapRendered, type AstTolerance } from './read-render-parse.ts';
 import {
 	emptyBuiltRender,
 	emptyBuiltRenderRun,
@@ -683,10 +683,11 @@ export async function validateFactoryStorage(
 					builtTree === null
 						? (buildErrors[0]?.message ?? 'no node built')
 						: leafTextDiff(leafTextsOf(referenceData, accessorOf, rebuildNameFromId), leafTextsOf(builtTree, accessorOf, rebuildNameFromId));
-				const hostless = wrapRendered('', kind, node1?.type ?? kind, renderReparseContext) === null;
+				const hostKind = reparseHostKind(kind, node1, renderReparseContext);
+				const hostless = wrapRendered('', hostKind, node1?.type ?? kind, renderReparseContext) === null;
 				if (hostless) {
 					render.cases.remove(kind);
-					render.excluded.push({ entry: entry.name, kind, reason: hostlessReason(kind, node1?.type ?? kind, renderReparseContext), input: inputSource });
+					render.excluded.push({ entry: entry.name, kind, reason: hostlessReason(hostKind, node1?.type ?? kind, renderReparseContext), input: inputSource });
 				} else if (builtTree === null) {
 					render.errors.push(renderFailure(buildErrors[0]?.message ?? 'no node built'));
 				} else if (carriesSource(builtTree, accessorOf)) {

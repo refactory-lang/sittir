@@ -47,6 +47,10 @@ export interface FactoryMapData {
 	readonly polymorphVariants: PolymorphVariantMap;
 }
 
+function unbuilt(kind: string, node: AssembledNode, aliasSet: ReadonlySet<string>): boolean {
+	return (node.surfaceHidden && !aliasSet.has(kind)) || node.foldedInto !== undefined;
+}
+
 export function buildFactoryMap(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): FactoryMapData {
 	const aliasSet = collectAliasSourceKinds(nodeMap);
 
@@ -54,7 +58,7 @@ export function buildFactoryMap(nodeMap: NodeMap, kindEntries: readonly KindEnum
 	const forwardsTo: Record<string, string> = {};
 	const forwardsArguments = new Set<string>();
 	for (const [kind, node] of nodeMap.nodes) {
-		if (node.surfaceHidden && !aliasSet.has(kind)) continue;
+		if (unbuilt(kind, node, aliasSet)) continue;
 		const shape = shapeOf(node, nodeMap);
 		if (shape) factoryShapes[kind] = shape;
 		if (shape === 'forwarded') forwardsTo[kind] = forwardedTargetKind(node, nodeMap)!;
@@ -72,14 +76,14 @@ export function buildFactoryMap(nodeMap: NodeMap, kindEntries: readonly KindEnum
 
 	const factoryFields: Record<string, readonly string[]> = {};
 	for (const [kind, node] of nodeMap.nodes) {
-		if (node.surfaceHidden && !aliasSet.has(kind)) continue;
+		if (unbuilt(kind, node, aliasSet)) continue;
 		const fieldNames = resolveFactoryFieldNames(node);
 		if (fieldNames) factoryFields[kind] = fieldNames;
 	}
 
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
 	for (const [kind, node] of nodeMap.nodes) {
-		if (node.surfaceHidden && !aliasSet.has(kind)) continue;
+		if (unbuilt(kind, node, aliasSet)) continue;
 		const slots: Record<string, FactorySlotMeta> = {};
 		const registered = new Set(registeredSlots(node));
 		const valueSources = new Set(factoryShapes[kind] === undefined ? [] : numberSlotsOf(node, factoryShapes[kind] === 'config').filter((slot) => !registered.has(slot)));
@@ -116,7 +120,7 @@ function collectVariantAdoptedBranches(
 	const polymorphVariants: Record<string, PolymorphVariantDescriptor> = {};
 	for (const [kind, node] of nodeMap.nodes) {
 		if (!isAuthoredCompound(node) || node.variantChildKinds.length === 0) continue;
-		if (node.surfaceHidden && !aliasSet.has(kind)) continue;
+		if (unbuilt(kind, node, aliasSet)) continue;
 		polymorphVariants[kind] = {
 			definedBy: node.variantChildKinds.every((child) => child.definedBy === 'enrich') ? 'enrich' : 'override',
 			childKind: mapVariantChildKindsToNames(node.variantChildKinds)

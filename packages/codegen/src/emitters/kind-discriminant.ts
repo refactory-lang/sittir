@@ -29,7 +29,7 @@ export function collectKindEntries(nodeMap: NodeMap, generatedIdTables: Generate
 	const seenMembers = new Map<string, string>();
 	for (const catalogRow of rows) {
 		const fold = nodeMap.nodes.get(catalogRow.kind)?.foldedInto;
-		const row = fold !== undefined && fold.kindId === catalogRow.id ? { ...catalogRow, kind: fold.kind, symbolName: fold.kind } : catalogRow;
+		const row = fold !== undefined && fold.kindId === catalogRow.id ? { ...catalogRow, kind: fold.kind, symbolName: fold.kind, foldedKinds: (fold.foldedKinds ?? []).map((kind) => kind.kind) } : catalogRow;
 		const member = kindIdMemberName(nodeMap, modelKindOfEntry(row, rows));
 		const existing = seenMembers.get(member);
 		if (existing !== undefined && existing !== row.kind) {

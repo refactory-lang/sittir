@@ -17,6 +17,7 @@ import {
 	isNonEmpty,
 	valueParseKindsOf,
 	storageKindOfRef,
+	storageKindOfValue,
 	delimiterPreferenceOf,
 	type DelimiterFacetRole,
 	AssembledList,
@@ -88,6 +89,7 @@ interface SerializedNodeBase {
 	splitFrom?: string;
 	aliasStorage?: string;
 	foldedKinds?: readonly string[];
+	kindId?: number;
 	variantOf?: string;
 	factoryShape?: FactoryShape;
 	forwardsTo?: string;
@@ -264,6 +266,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 		...(node.splitFrom !== undefined ? { splitFrom: node.splitFrom } : {}),
 		...(node.aliasStorage !== undefined ? { aliasStorage: node.aliasStorage } : {}),
 		...(node.foldedKinds !== undefined ? { foldedKinds: node.foldedKinds.map((folded) => folded.kind) } : {}),
+		...(node.foldedInto !== undefined && node.kindId !== undefined ? { kindId: node.kindId } : {}),
 		...(node.variantOf !== undefined ? { variantOf: node.variantOf } : {})
 	};
 	switch (node.modelType) {
@@ -277,7 +280,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 			return {
 				...base,
 				modelType: 'supertype',
-				subtypes: [...node.subtypeNames].sort(),
+				subtypes: node.subtypes.filter(isNodeRef).map((ref) => storageKindOfValue(ref)).sort(),
 				...(node.defaultVariantSubtype === undefined ? {} : { defaultSubtype: storageKindOfRef(node.defaultVariantSubtype.node) })
 			};
 		case 'pattern':
@@ -390,7 +393,7 @@ function serializeSlot(
 
 function serializeValue(v: NodeOrTerminal, seat: Seat | undefined): SerializedValue {
 	if (isNodeRef(v)) {
-		const name = storageKindOfRef(v.node);
+		const name = storageKindOfValue(v);
 		const out: SerializedValue = {
 			kind: 'node-ref',
 			multiplicity: v.multiplicity

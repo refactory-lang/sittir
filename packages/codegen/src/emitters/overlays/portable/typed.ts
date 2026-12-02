@@ -7,7 +7,7 @@ import { capturedKinds, concreteKinds, guaranteedBy, modelNode, portableClaims, 
 import type { PortableBuildTable, PortableCondition } from '@sittir/types';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
-import { storageKeyOf } from '../../../compiler/model/node-map.ts';
+import { storageKeyOf, surfaceNodeOf } from '../../../compiler/model/node-map.ts';
 import { hasCatalogEntry, kindDiscriminantExpr, kindIdMemberName, type KindEnumEntry } from '../../kind-discriminant.ts';
 import { exactReadsOf, exactSlotsOf, type ExactReads, type ExactSet, type ExactSlots, type ValueRead } from './exact.ts';
 import { emitGrammarMap, grammarMapName, mapNeverOf, unmappedKindsBlock, unmappedName, type MapDecided, type MapTails, type UnformedTest } from './grammar-map.ts';
@@ -178,7 +178,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 	const map = grammarMapName(input.grammar);
 	const unemitted: PortableTypedUnemitted[] = [];
 	const idOf = (kind: string): string | undefined => (hasCatalogEntry(kindEntries, kind) ? kindDiscriminantExpr(kind, nodeMap, kindEntries) : undefined);
-	const typeNameOf = (kind: string): string | undefined => nodeMap.nodes.get(kind)?.typeName;
+	const typeNameOf = (kind: string): string | undefined => surfaceNodeOf(nodeMap.nodes.get(kind))?.typeName;
 	const nodeOf = (kind: string): ModelNode | undefined => modelNode(model, kind);
 	const qnameOf = (path: string): string | undefined => vocabulary.kinds.get(path)?.name;
 	const interfaceOf = (path: string): string => `V.${qnameOf(path) ?? path}<${map}>`;

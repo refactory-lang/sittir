@@ -8,7 +8,10 @@ import type {
 	UseList,
 	UseAsClause,
 	UseWildcard,
+	BracketedType,
 	GenericFunction,
+	GenericType,
+	GenericTypeWithTurbofish,
 	MacroInvocation,
 	UnaryExpression,
 	TryExpression,
@@ -41,7 +44,7 @@ import type {
 	TryBlock,
 	Block,
 	Metavariable,
-	QualifiedIdentifier,
+	TypeIdentifier,
 	UnitExpression,
 	Identifier,
 	Self,
@@ -73,7 +76,7 @@ export type UseClause =
 	| Super
 	| Crate
 	| Identifier
-	| QualifiedIdentifier
+	| ScopedIdentifier
 	| UseAsClause
 	| UseList
 	| ScopedUseList
@@ -93,7 +96,7 @@ export type ExpressionExceptRange =
 	| Literal
 	| Identifier
 	| Self
-	| QualifiedIdentifier
+	| ScopedIdentifier
 	| GenericFunction
 	| AwaitExpression
 	| FieldExpression
@@ -149,6 +152,51 @@ export namespace NonDelimToken {
 export namespace Condition {
 	export type Kind = '_condition';
 }
+
+export type ScopedIdentifier = {
+	readonly $type: TSKindId.QualifiedIdentifier;
+	readonly qualifier: () =>
+		| TSKindId.SelfModule
+		| Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| Identifier
+		| ScopedIdentifier
+		| BracketedType
+		| GenericTypeWithTurbofish
+		| undefined;
+	readonly name: () => Identifier | TSKindId.Super;
+};
+
+export type ScopedTypeIdentifierInExpressionPosition = {
+	readonly $type: TSKindId.QualifiedIdentifier;
+	readonly qualifier: () =>
+		| TSKindId.SelfModule
+		| Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| Identifier
+		| ScopedIdentifier
+		| GenericTypeWithTurbofish
+		| undefined;
+	readonly name: () => TypeIdentifier;
+};
+
+export type ScopedTypeIdentifier = {
+	readonly $type: TSKindId.QualifiedIdentifier;
+	readonly qualifier: () =>
+		| TSKindId.SelfModule
+		| Metavariable
+		| TSKindId.Super
+		| TSKindId.Crate
+		| Identifier
+		| ScopedIdentifier
+		| GenericTypeWithTurbofish
+		| BracketedType
+		| GenericType
+		| undefined;
+	readonly name: () => TypeIdentifier;
+};
 
 export interface SubBuilderRowKind {
 	arrayExpression: TSKindId.ArrayExpressionList;

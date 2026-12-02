@@ -182,7 +182,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 				scope: 'grammar',
 				grammar: cfg.grammar,
 				code,
-				severity: 'warning',
+				severity: code === 'portable-narrowing-intersected' ? 'info' : 'warning',
 				canProceed: true,
 				...(holder === undefined ? {} : { ownerKind: holder }),
 				...(slot === undefined ? {} : { slotName: slot }),
@@ -203,6 +203,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${path}: ${kinds[0]}'s pattern admits integer text the portable read does not parse, so a read of it can carry the node`
 								: code === 'portable-value-unshaped'
 									? `${path}: its $value is a number, but ${kinds[0]} has no number shape, so no read or build of it carries one`
+								: code === 'portable-narrowing-intersected'
+									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so it takes only what every one admits: ${kinds.slice(1).join(' | ')}`
 								: `${path}: nothing picks among ${kinds.join(', ')}${holder === undefined ? ', and no holder slot admits them' : ` in ${holder}'s slot ${slot}`}`
 			})
 		);

@@ -1787,6 +1787,10 @@ The text the candidate renders to.
 
 The spellings that normalize the render to the input.
 
+### `packages/tools/src/validate/read-render-parse.ts::reparseHostKind`
+
+The kind a rendered node is reparsed as. A fold has no host of its own in the grammar, so a node of a fold is reparsed as the grammar kind its source was parsed as; any other node, or one with no source, as its own kind.
+
 ### `packages/tools/src/validate/common.ts::LoadedNodeModel::unitKinds`
 
 The kinds that are units in the loaded node model.

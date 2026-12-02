@@ -106,8 +106,8 @@ describe('portable is: python', async () => {
 	it('reads a mapping pattern as pattern.map and a `**` rest as the map rest, never as a mapping pattern', () => {
 		const SOURCE = 'match v:\n    case {"k": v, **rest}:\n        pass\n    case [*xs, *_]:\n        pass\n';
 		const mapping = find(SOURCE, 'dict_pattern');
-		const mapRest = find(SOURCE, 'splat_pattern_dictionary');
-		const rest = find(SOURCE, 'splat_pattern_list');
+		const mapRest = find(SOURCE, 'map_rest_pattern');
+		const rest = find(SOURCE, 'rest_pattern');
 		expect(at('pattern.map')(mapping)).toBe(true);
 		expect(at('pattern.map')(mapRest)).toBe(false);
 		expect(at('pattern.rest.map')(mapRest)).toBe(true);
@@ -191,8 +191,8 @@ describe('portable is: python', async () => {
 
 	it('reads a splat as a rest pattern or type, and a double splat pattern as its map refinement', () => {
 		const SOURCE = 'def f(*a, **k): pass\ndef g(a: *Ts): pass\n';
-		const rest = find(SOURCE, 'list_splat_pattern');
-		const map = find(SOURCE, 'dictionary_splat_pattern');
+		const rest = find(SOURCE, 'rest_pattern');
+		const map = find(SOURCE, 'map_rest_pattern');
 		const restType = find(SOURCE, 'splat_type');
 		expect(at('pattern.rest')(rest)).toBe(true);
 		expect(at('pattern.rest.map')(rest)).toBe(false);

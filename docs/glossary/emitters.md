@@ -14693,6 +14693,10 @@ The open token and facet the slot prefers to render with, when it has a preferen
 
 The spellings of the slot's members, as the factory builds them.
 
+### `packages/codegen/src/emitters/factory-map.ts::unbuilt`
+
+Whether a kind has no builder of its own: a surface-hidden kind no alias shows, or a kind under a fold, which is built through its fold. `buildFactoryMap` gives such a kind no factory shape, fields or slots, and `collectVariantAdoptedBranches` no variant entry.
+
 ### `packages/codegen/src/emitters/is.ts::EmitIsConfig`
 
 The options the is-guard emitter takes.

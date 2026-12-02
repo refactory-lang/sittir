@@ -506,6 +506,7 @@ export interface GeneratedKindEntry {
 	readonly terminal?: boolean;
 	readonly visibleExternal?: boolean;
 	readonly lexicalRank?: number;
+	readonly foldedKinds?: readonly string[];
 }
 
 export function stampVisibleExternals(
@@ -572,6 +573,7 @@ export function generatedFieldIds(
 
 export interface KindEntryLike {
 	readonly kind: string;
+	readonly foldedKinds?: readonly string[];
 	readonly symbolName?: string;
 	readonly literalText?: string;
 	readonly anon?: boolean;
@@ -589,10 +591,10 @@ export interface KindEntryLike {
 export function findEntryForKindName<T extends KindEntryLike>(entries: readonly T[], name: string): T | undefined {
 	return (
 		entries.find((entry) => entry.kind === name && entry.alias !== true) ??
+		entries.find((entry) => entry.foldedKinds?.includes(name) === true) ??
 		entries.find((entry) => entry.kind === `_${name}`) ??
 		entries.find((entry) => entry.anon === true && entry.symbolName === name) ??
-		entries.find((entry) => entry.anon !== true && (entry.symbolName === name || entry.parseName === name)) ??
-		undefined
+		entries.find((entry) => entry.anon !== true && (entry.symbolName === name || entry.parseName === name))
 	);
 }
 
@@ -1218,6 +1220,7 @@ function clearDefaultAliases(
 
 export interface PredictedSymbolTable extends ParserSymbolTable {
 	readonly undefinedNames: readonly string[];
+	readonly folds: ReadonlyMap<number, readonly number[]>;
 	readonly fields: ReadonlyMap<string, CEnumEntry>;
 	readonly fieldNames: ReadonlyMap<string, string>;
 }
@@ -1363,6 +1366,34 @@ export function predictSymbolTable(grammar: PredictedGrammar): PredictedSymbolTa
 		if (key.startsWith('nt:') && !defaults.has(key) && supertypes.has(variableOf(key).name)) supertypeCNames.add(cName);
 		if (aliasedNonTerminals.has(key)) aliasedNonTerminalCNames.add(cName);
 	}
+	const symbolRank = (key: string): number => ['ext:', 't:', 'nt:'].findIndex((prefix) => key.startsWith(prefix)) * order.length + order.indexOf(key);
+	const metadataOf = (key: string): string => JSON.stringify([variableOf(key).name, variableOf(key).kind]);
+	const publicKeys = new Map<string, string>();
+	for (const key of order) {
+		let shown = key;
+		const alias = defaults.get(key);
+		if (alias !== undefined) {
+			const wanted = JSON.stringify([alias.value, alias.named ? 'named' : 'anonymous']);
+			for (const other of order) {
+				const otherAlias = defaults.get(other);
+				if (otherAlias === undefined && metadataOf(other) === wanted) {
+					shown = other;
+					break;
+				}
+				if (otherAlias !== undefined && symbolRank(other) < symbolRank(shown) && sameShape(otherAlias, alias)) shown = other;
+			}
+		} else if (key.startsWith('t:')) {
+			const other = order.find((candidate) => metadataOf(candidate) === metadataOf(key))!;
+			if (publicKeys.get(other) !== key) shown = other;
+		}
+		publicKeys.set(key, shown);
+	}
+	const folds = new Map<number, number[]>();
+	for (const [key, shown] of publicKeys) {
+		if (shown === key) continue;
+		const publicId = symbols.get(cNameOf.get(shown)!)!.id;
+		folds.set(publicId, [...(folds.get(publicId) ?? []), symbols.get(cNameOf.get(key)!)!.id]);
+	}
 	aliasSymbols.sort((a, b) => (a.value < b.value ? -1 : a.value > b.value ? 1 : Number(a.named) - Number(b.named)));
 	for (const alias of aliasSymbols) {
 		const cName = uniqueCName(`alias_sym_${sanitizeCIdentifier(alias.value)}`);
@@ -1382,6 +1413,7 @@ export function predictSymbolTable(grammar: PredictedGrammar): PredictedSymbolTa
 			tokenCount
 		},
 		undefinedNames: [...undefinedNames],
+		folds,
 		...predictedFields(syntax)
 	};
 }
@@ -1494,7 +1526,7 @@ export function predictKindCatalog(grammar: PredictableGrammar): PredictedKindCa
 		{
 			kindIds,
 			fieldIds: joinIdNames(table.fields, table.fieldNames, deriveFieldRuntimeName).ids,
-			folds: new Map(),
+			folds: table.folds,
 			sourceArtifact: 'predicted',
 			parser: null
 		},

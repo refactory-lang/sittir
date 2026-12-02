@@ -2916,6 +2916,14 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
+    "message": "identifier.qualified.qualifier: type.import is a path the slot's type admits that arm 244's seats don't place, though another arm of identifier.qualified does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
     "message": "expression.instantiation.function: expression.assignment is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
   },
   {
@@ -4989,5 +4997,21 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.receiver: arm 509 builds through its holder"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:124165: TS2322 Type 'Narrowed<Bound, { readonly $type: TSKindId.QualifiedIdentifier; readonly qualifier: () => Bound | Narrowed<...> | Narrowed<...>; readonly name: ...; }, \"name\" | \"qualifier\", BoundByKindId>' is not assignable to type 'Narrowed<Bound, NestedIdentifier, \"name\", BoundByKindId>'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:124178: TS2322 Type 'Narrowed<Bound, { readonly $type: TSKindId.QualifiedIdentifier; readonly qualifier: () => Bound | Narrowed<...> | Narrowed<...>; readonly name: ...; }, \"name\" | \"qualifier\", BoundByKindId>' is not assignable to type 'Narrowed<Bound, NestedTypeIdentifier, \"name\", BoundByKindId>'."
   }
 ]

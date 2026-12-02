@@ -49,6 +49,7 @@ import type {
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
+import type { NestedIdentifier, NestedTypeIdentifier } from './types-internal.js';
 import type * as T from './types.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
@@ -5683,7 +5684,7 @@ export interface Module {
 		readonly name: SlotHint<T.String | T.Identifier | T.QualifiedIdentifier>;
 		readonly body: SlotHint<T.StatementBlock, true>;
 	};
-	readonly name: () => String | Identifier | QualifiedIdentifier;
+	readonly name: () => String | Identifier | NestedIdentifier;
 	readonly body: () => StatementBlock | undefined;
 }
 
@@ -5702,7 +5703,7 @@ export interface InternalModule {
 		readonly name: SlotHint<T.String | T.Identifier | T.QualifiedIdentifier>;
 		readonly body: SlotHint<T.StatementBlock, true>;
 	};
-	readonly name: () => String | Identifier | QualifiedIdentifier;
+	readonly name: () => String | Identifier | NestedIdentifier;
 	readonly body: () => StatementBlock | undefined;
 }
 
@@ -5725,7 +5726,7 @@ export interface ImportAlias {
 		readonly terminator: SlotHint<NonNullable<T.ImportAlias.Options>['terminator']>;
 	};
 	readonly name: () => Identifier;
-	readonly value: () => Identifier | QualifiedIdentifier;
+	readonly value: () => Identifier | NestedIdentifier;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
 }
 
@@ -5768,7 +5769,7 @@ export interface InterfaceDeclaration {
 	};
 	readonly name: () => TypeIdentifier;
 	readonly typeParameters: () => readonly TypeParameter[] | undefined;
-	readonly extendsTypeClause: () => readonly (TypeIdentifier | QualifiedIdentifier | GenericType)[] | undefined;
+	readonly extendsTypeClause: () => readonly (TypeIdentifier | NestedTypeIdentifier | GenericType)[] | undefined;
 	readonly body: () => InterfaceBody;
 }
 
@@ -5785,7 +5786,7 @@ export interface ExtendsTypeClause {
 			true
 		>;
 	};
-	readonly types: () => NonEmptyArray<TypeIdentifier | QualifiedIdentifier | GenericType>;
+	readonly types: () => NonEmptyArray<TypeIdentifier | NestedTypeIdentifier | GenericType>;
 }
 
 export interface EnumDeclaration {
@@ -6856,7 +6857,7 @@ export interface GenericType {
 			>;
 		};
 	};
-	readonly name: () => TypeIdentifier | QualifiedIdentifier;
+	readonly name: () => TypeIdentifier | NestedTypeIdentifier;
 	readonly typeArguments: () => NonEmptyArray<Type>;
 }
 
@@ -11308,7 +11309,7 @@ export interface QualifiedIdentifier {
 			T.PropertyIdentifier | T.TypeIdentifier | T.PropertyIdentifier.Types | T.TypeIdentifier.Types
 		>;
 	};
-	readonly qualifier: () => Identifier | QualifiedIdentifier;
+	readonly qualifier: () => Identifier | NestedIdentifier;
 	readonly name: () => PropertyIdentifier | TypeIdentifier;
 }
 
@@ -11596,7 +11597,7 @@ export type PrimaryType =
 	| ParenthesizedType
 	| PredefinedType
 	| TypeIdentifier
-	| QualifiedIdentifier
+	| NestedTypeIdentifier
 	| GenericType
 	| ObjectType
 	| ArrayType

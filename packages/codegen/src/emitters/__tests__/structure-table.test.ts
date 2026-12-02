@@ -49,8 +49,8 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			single: [['_left', 'ForInClause.left']],
 			nonEmpty: [['_right', 'for_in_clause.rights']],
 			nodeOnly: [
-				['_left', 'ForInClause.left', 'a built Pattern / PatternList', ids('pattern', 'pattern_list')],
-				['_right', 'ForInClause.rights', 'a built Expression / LambdaWithinForInClause', ids('expression', 'lambda_within_for_in_clause')]
+				['_left', 'ForInClause.left', 'a built Pattern / BareTuplePattern', ids('pattern', 'bare_tuple_pattern')],
+				['_right', 'ForInClause.rights', 'a built Expression / LambdaExpression', ids('expression', 'lambda_expression')]
 			],
 			booleans: [['_async', 'ForInClause.async']],
 			kindIds: [['_trailing_comma', 'ForInClause.trailingComma', [BLANK_KIND_ID, ...ids('comma')]]],

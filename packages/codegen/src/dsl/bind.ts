@@ -225,12 +225,10 @@ export function baseNamesOf(
 
 export function boundNameOf(
 	renamedFrom: Readonly<Record<string, string>> | undefined,
-	aliases: readonly Extract<BindingEffect, { kind: 'alias' }>[] = [],
-	merges: readonly Extract<BindingEffect, { kind: 'merge' }>[] = []
+	aliases: readonly Extract<BindingEffect, { kind: 'alias' }>[] = []
 ): (name: string) => string {
 	const bound = new Map(Object.entries(renamedFrom ?? {}).map(([to, from]) => [from, to]));
 	for (const { from, to, scope } of aliases) if (scope === undefined) bound.set(from, to);
-	for (const { name, kinds } of merges) for (const kind of kinds) bound.set(kind, name);
 	return (name) => bound.get(name) ?? name;
 }
 

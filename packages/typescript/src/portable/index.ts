@@ -381,6 +381,8 @@ export interface PortableIds {
 		| TSKindId.MemberExpression
 		| TSKindId.MetaPropertyImportMeta
 		| TSKindId.MetaPropertyNewTarget
+		| TSKindId.QualifiedIdentifier
+		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NewExpression
 		| TSKindId.NonNullExpression
 		| TSKindId.Null
@@ -401,7 +403,6 @@ export interface PortableIds {
 		| TSKindId.ParenthesizedExpressionTyped
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.PropertyIdentifier
-		| TSKindId.QualifiedIdentifier
 		| TSKindId.Regex
 		| TSKindId.RegexFlags
 		| TSKindId.RegexPattern
@@ -510,9 +511,10 @@ export interface PortableIds {
 	'expression.identifier':
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
+		| TSKindId.QualifiedIdentifier
+		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.PropertyIdentifier
-		| TSKindId.QualifiedIdentifier
 		| TSKindId.ShorthandPropertyIdentifier
 		| TSKindId.ShorthandPropertyIdentifierPattern
 		| TSKindId.StatementIdentifier
@@ -574,9 +576,10 @@ export interface PortableIds {
 	identifier:
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
+		| TSKindId.QualifiedIdentifier
+		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.PropertyIdentifier
-		| TSKindId.QualifiedIdentifier
 		| TSKindId.ShorthandPropertyIdentifier
 		| TSKindId.ShorthandPropertyIdentifierPattern
 		| TSKindId.StatementIdentifier
@@ -588,6 +591,7 @@ export interface PortableIds {
 	'identifier.label': TSKindId.StatementIdentifier;
 	'identifier.qualified':
 		| TSKindId.QualifiedIdentifier
+		| TSKindId.NestedTypeIdentifier
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
 	'identifier.receiver': TSKindId.This;
@@ -696,6 +700,8 @@ export interface PortableIds {
 		| TSKindId.Identifier
 		| TSKindId.LiteralTypeNegativeNumber
 		| TSKindId.MemberExpression
+		| TSKindId.QualifiedIdentifier
+		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NonNullExpression
 		| TSKindId.Null
 		| TSKindId.NumberBigintBinary
@@ -715,7 +721,6 @@ export interface PortableIds {
 		| TSKindId.PairPattern
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.PropertyIdentifier
-		| TSKindId.QualifiedIdentifier
 		| TSKindId.Regex
 		| TSKindId.RegexFlags
 		| TSKindId.RegexPattern
@@ -740,9 +745,10 @@ export interface PortableIds {
 	'pattern.identifier':
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
+		| TSKindId.QualifiedIdentifier
+		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.PropertyIdentifier
-		| TSKindId.QualifiedIdentifier
 		| TSKindId.ShorthandPropertyIdentifier
 		| TSKindId.ShorthandPropertyIdentifierPattern
 		| TSKindId.StatementIdentifier
@@ -859,6 +865,8 @@ export interface PortableIds {
 		| TSKindId.MethodSignaturePlain
 		| TSKindId.MethodSignatureSetter
 		| TSKindId.Module
+		| TSKindId.QualifiedIdentifier
+		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NewExpression
 		| TSKindId.NonNullExpression
 		| TSKindId.Null
@@ -883,7 +891,6 @@ export interface PortableIds {
 		| TSKindId.PropertySignature
 		| TSKindId.PublicFieldDefinitionAccessor
 		| TSKindId.PublicFieldDefinitionPlain
-		| TSKindId.QualifiedIdentifier
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.Regex
 		| TSKindId.RegexFlags
@@ -1010,6 +1017,8 @@ export interface PortableIds {
 		| TSKindId.MemberExpression
 		| TSKindId.MetaPropertyImportMeta
 		| TSKindId.MetaPropertyNewTarget
+		| TSKindId.QualifiedIdentifier
+		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NewExpression
 		| TSKindId.NonNullExpression
 		| TSKindId.Null
@@ -1030,7 +1039,6 @@ export interface PortableIds {
 		| TSKindId.ParenthesizedExpressionTyped
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.PropertyIdentifier
-		| TSKindId.QualifiedIdentifier
 		| TSKindId.Regex
 		| TSKindId.RegexFlags
 		| TSKindId.RegexPattern
@@ -1093,6 +1101,8 @@ export interface PortableIds {
 		| TSKindId.IntersectionType
 		| TSKindId.LiteralType
 		| TSKindId.LookupType
+		| TSKindId.QualifiedIdentifier
+		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NeverKeyword
 		| TSKindId.NumberKeyword
 		| TSKindId.ObjectKeyword
@@ -1101,7 +1111,6 @@ export interface PortableIds {
 		| TSKindId.ParenthesizedType
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.PropertyIdentifier
-		| TSKindId.QualifiedIdentifier
 		| TSKindId.ReadonlyType
 		| TSKindId.RestType
 		| TSKindId.ShorthandPropertyIdentifier
@@ -1134,9 +1143,10 @@ export interface PortableIds {
 	'type.identifier':
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
+		| TSKindId.QualifiedIdentifier
+		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.PropertyIdentifier
-		| TSKindId.QualifiedIdentifier
 		| TSKindId.ShorthandPropertyIdentifier
 		| TSKindId.ShorthandPropertyIdentifierPattern
 		| TSKindId.StatementIdentifier
@@ -5138,6 +5148,8 @@ const table: PortableTable = {
 				TSKindId.MemberExpression,
 				TSKindId.MetaPropertyImportMeta,
 				TSKindId.MetaPropertyNewTarget,
+				TSKindId.QualifiedIdentifier,
+				TSKindId.NestedTypeIdentifier,
 				TSKindId.NewExpression,
 				TSKindId.NonNullExpression,
 				TSKindId.Null,
@@ -5158,7 +5170,6 @@ const table: PortableTable = {
 				TSKindId.ParenthesizedExpressionTyped,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.PropertyIdentifier,
-				TSKindId.QualifiedIdentifier,
 				TSKindId.Regex,
 				TSKindId.RegexFlags,
 				TSKindId.RegexPattern,
@@ -5284,9 +5295,10 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
+				TSKindId.QualifiedIdentifier,
+				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.PropertyIdentifier,
-				TSKindId.QualifiedIdentifier,
 				TSKindId.ShorthandPropertyIdentifier,
 				TSKindId.ShorthandPropertyIdentifierPattern,
 				TSKindId.StatementIdentifier,
@@ -5370,9 +5382,10 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
+				TSKindId.QualifiedIdentifier,
+				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.PropertyIdentifier,
-				TSKindId.QualifiedIdentifier,
 				TSKindId.ShorthandPropertyIdentifier,
 				TSKindId.ShorthandPropertyIdentifierPattern,
 				TSKindId.StatementIdentifier,
@@ -5388,6 +5401,7 @@ const table: PortableTable = {
 		'identifier.qualified': {
 			ids: [
 				TSKindId.QualifiedIdentifier,
+				TSKindId.NestedTypeIdentifier,
 				TSKindId.TypeQueryMemberExpression,
 				TSKindId.TypeQueryMemberExpressionInTypeAnnotation
 			],
@@ -5529,6 +5543,8 @@ const table: PortableTable = {
 				TSKindId.Identifier,
 				TSKindId.LiteralTypeNegativeNumber,
 				TSKindId.MemberExpression,
+				TSKindId.QualifiedIdentifier,
+				TSKindId.NestedTypeIdentifier,
 				TSKindId.NonNullExpression,
 				TSKindId.Null,
 				TSKindId.NumberBigintBinary,
@@ -5548,7 +5564,6 @@ const table: PortableTable = {
 				TSKindId.PairPattern,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.PropertyIdentifier,
-				TSKindId.QualifiedIdentifier,
 				TSKindId.Regex,
 				TSKindId.RegexFlags,
 				TSKindId.RegexPattern,
@@ -5578,9 +5593,10 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
+				TSKindId.QualifiedIdentifier,
+				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.PropertyIdentifier,
-				TSKindId.QualifiedIdentifier,
 				TSKindId.ShorthandPropertyIdentifier,
 				TSKindId.ShorthandPropertyIdentifierPattern,
 				TSKindId.StatementIdentifier,
@@ -5710,6 +5726,8 @@ const table: PortableTable = {
 				TSKindId.MethodSignaturePlain,
 				TSKindId.MethodSignatureSetter,
 				TSKindId.Module,
+				TSKindId.QualifiedIdentifier,
+				TSKindId.NestedTypeIdentifier,
 				TSKindId.NewExpression,
 				TSKindId.NonNullExpression,
 				TSKindId.Null,
@@ -5734,7 +5752,6 @@ const table: PortableTable = {
 				TSKindId.PropertySignature,
 				TSKindId.PublicFieldDefinitionAccessor,
 				TSKindId.PublicFieldDefinitionPlain,
-				TSKindId.QualifiedIdentifier,
 				TSKindId.ReceiverParameterDeclaration,
 				TSKindId.Regex,
 				TSKindId.RegexFlags,
@@ -5875,6 +5892,8 @@ const table: PortableTable = {
 				TSKindId.MemberExpression,
 				TSKindId.MetaPropertyImportMeta,
 				TSKindId.MetaPropertyNewTarget,
+				TSKindId.QualifiedIdentifier,
+				TSKindId.NestedTypeIdentifier,
 				TSKindId.NewExpression,
 				TSKindId.NonNullExpression,
 				TSKindId.Null,
@@ -5895,7 +5914,6 @@ const table: PortableTable = {
 				TSKindId.ParenthesizedExpressionTyped,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.PropertyIdentifier,
-				TSKindId.QualifiedIdentifier,
 				TSKindId.Regex,
 				TSKindId.RegexFlags,
 				TSKindId.RegexPattern,
@@ -5966,6 +5984,8 @@ const table: PortableTable = {
 				TSKindId.IntersectionType,
 				TSKindId.LiteralType,
 				TSKindId.LookupType,
+				TSKindId.QualifiedIdentifier,
+				TSKindId.NestedTypeIdentifier,
 				TSKindId.NeverKeyword,
 				TSKindId.NumberKeyword,
 				TSKindId.ObjectKeyword,
@@ -5974,7 +5994,6 @@ const table: PortableTable = {
 				TSKindId.ParenthesizedType,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.PropertyIdentifier,
-				TSKindId.QualifiedIdentifier,
 				TSKindId.ReadonlyType,
 				TSKindId.RestType,
 				TSKindId.ShorthandPropertyIdentifier,
@@ -6012,9 +6031,10 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
+				TSKindId.QualifiedIdentifier,
+				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.PropertyIdentifier,
-				TSKindId.QualifiedIdentifier,
 				TSKindId.ShorthandPropertyIdentifier,
 				TSKindId.ShorthandPropertyIdentifierPattern,
 				TSKindId.StatementIdentifier,
@@ -6761,6 +6781,8 @@ const table: PortableTable = {
 		[TSKindId.Module]: [{ path: 'declaration.module.external', within: [], test: [] }],
 		[TSKindId.NamespaceExport]: [{ path: 'clause.export.namespace', within: [], test: [] }],
 		[TSKindId.NamespaceImport]: [{ path: 'clause.import.namespace', within: [], test: [] }],
+		[TSKindId.QualifiedIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
+		[TSKindId.NestedTypeIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.NeverKeyword]: [
 			{ path: 'type.primitive.never', within: [], test: [] },
 			{ path: 'type.primitive', within: [], test: [] }
@@ -6970,7 +6992,6 @@ const table: PortableTable = {
 			{ path: 'modifier.visibility.public', within: [], test: [] },
 			{ path: 'modifier.visibility', within: [], test: [] }
 		],
-		[TSKindId.QualifiedIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.ReadonlyType]: [{ path: 'type.readonly', within: [], test: [] }],
 		[TSKindId.ReceiverParameterDeclaration]: [
 			{ path: 'declaration.parameter.receiver', within: [], test: [] },

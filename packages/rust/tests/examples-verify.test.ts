@@ -184,7 +184,7 @@ describe('namespaced constructors reach the arm kinds', () => {
 	// A variant minted inside another variant's rule is spelled inside it: the
 	// caller types each authored form name, under the arm that reaches it.
 	it('reaches an in-path visibility modifier under the arm it nests in', () => {
-		const path = rsStrict.build.scopedIdentifier({ qualifier: rsStrict.build.crate, name: rsStrict.build.identifier('x') });
+		const path = rsStrict.build.qualifiedIdentifier({ qualifier: rsStrict.build.crate, name: rsStrict.build.identifier('x') });
 		expect(rsStrict.build.visibilityModifier.pub.scope.inPath(path).$render()).toBe('pub(in crate::x)');
 		expect(rsStrict.build.visibilityModifier.pub.scope.self().$render()).toBe('pub(self)');
 	});

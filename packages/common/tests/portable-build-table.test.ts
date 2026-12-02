@@ -85,10 +85,11 @@ describe('the portable build table', () => {
 		expect(tables[grammar].table.paths['identifier.qualified']!.root).toBe(false);
 	});
 
-	it('keys a rust qualified type identifier by the type slots that admit it alone', () => {
+	it("keys a rust qualified type identifier by the type slots that admit it alone, and builds every kind of the fold through the fold's builder", () => {
 		const typed = armOf('rust', 'identifier.qualified', rust.kinds.ScopedTypeIdentifier);
 		expect(typed.holders).toContainEqual([rust.kinds.ReferenceType, 'type']);
-		expect(armOf('rust', 'identifier.qualified', rust.kinds.ScopedIdentifier).holders).not.toContainEqual([rust.kinds.ReferenceType, 'type']);
+		expect(armOf('rust', 'identifier.qualified', rust.kinds.QualifiedIdentifier).holders).not.toContainEqual([rust.kinds.ReferenceType, 'type']);
+		expect(new Set(armsOf('rust', 'identifier.qualified').map((arm) => arm.builder))).toEqual(new Set(['qualifiedIdentifier']));
 	});
 
 	it('keys python list patterns by holder, with no hidden kind', () => {
