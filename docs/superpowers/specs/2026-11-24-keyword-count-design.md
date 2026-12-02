@@ -16,7 +16,10 @@
   - `implicit_array_creation_expression` already has the slot, `comma`, with `multiple: true` and one terminal of multiplicity `array`, but `"storage":"boolean"`;
   - `type_argument_list_unbound` (`<` `repeat(',')` `>`) is a pattern leaf with no slots, because every token of it is fixed text. It becomes a node whose slot is the count, with `<` and `>` as fixed text.
 - The slot takes its name the way any slot does (C#: `commas`).
-- **Python's `import_prefix` is a count too** (the maintainer, 2026-11-24: "yes"). Its whole body is `repeat1('.')`, today a leaf whose text varies (`'..'`). It becomes a node whose one slot is the count, `dots`, so `from .. import x` reads `{ dots: 2 }`. This changes a stable grammar's public surface.
+- **Python's `import_prefix` is a count too** (the maintainer, 2026-11-24: "yes"). Its whole body is `repeat1('.')`, today a leaf whose text varies (`'..'`). It becomes a node whose one slot is the count, named the way any slot is, from its token: `dots`, so its node reads `{ dots: 2 }`. This changes a stable grammar's public surface.
+- **The vocabulary says `level`, not `dots`** (the maintainer, 2026-12-01, chosen over keeping `dots` in the vocabulary and over inlining `import_prefix` into its parent). `dots` names the tokens. What they mean is the import's level: one dot is the current package, and each further dot one parent up (PEP 328; `ast.ImportFrom.level`). So:
+  - the vocabulary's relative import holds `level`, a number, and no prefix path: a wrapper with one slot is flattened in the portable API and bindings.scm, so `from .. import x` reads `{ level: 2 }` there and builds from it;
+  - python's relative_import names its field `level` too, so the low level reads `{ level: { dots: 2 } }`, and `dots` names only the count of dot tokens there, as `commas` does in C#.
 
 ## Read, build and render
 
