@@ -1,6 +1,6 @@
 import { isChoiceType, isPrecWrapper, isRepeatType, isSeqType, isTokenWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
-import { withEmptyChoices } from '../annotations.ts';
+import { emptyChoicesAt, withEmptyChoices } from '../annotations.ts';
 import { droppedEmptyChoices, isBlank, isBlankArm, isEmptyChoice, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
 
 export type TokenChoiceClass = 'presence' | 'spelling' | 'forms';
@@ -42,13 +42,8 @@ function pathOf(steps: Steps): string {
 	return out.join('/');
 }
 
-function annotatedAt(node: RuntimeRule, at: Steps): string[] {
-	const within = pathOf(at);
-	return ((node as { annotations?: RuleAnnotations }).annotations?.emptyChoices ?? []).map((path) => (within === '' ? path : path === '' ? within : `${within}/${path}`));
-}
-
 function erasedAt(choice: RuntimeRule, at: Steps): string[] {
-	return [...droppedEmptyChoices(choice).map((i) => pathOf(stepped(at, `members.${i}`))), ...annotatedAt(choice, at)];
+	return [...droppedEmptyChoices(choice).map((i) => pathOf(stepped(at, `members.${i}`))), ...emptyChoicesAt(choice, pathOf(at))];
 }
 
 function stepInto(holder: RuntimeRule, content: RuntimeRule): string | undefined {
@@ -111,7 +106,7 @@ function outermostChoices(rule: RuntimeRule, path: readonly number[], at: readon
 		const kind = classifyTokenChoice(rule);
 		const erased = [
 			...(kind === 'presence' ? membersOf(rule).flatMap((member, i) => (isEmptyChoice(member) ? [pathOf(stepped(steps, `members.${i}`))] : [])) : []),
-			...annotatedAt(rule, steps)
+			...emptyChoicesAt(rule, pathOf(steps))
 		];
 		return [{ path, class: kind, arms: flattenFormArms(membersOf(rule)), erased }];
 	}

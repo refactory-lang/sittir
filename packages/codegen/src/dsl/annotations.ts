@@ -18,6 +18,11 @@ export function annotationsOf(rule: unknown): RuleAnnotations | undefined {
 	return node?.annotations;
 }
 
+export function emptyChoicesAt(rule: unknown, at: string): string[] {
+	const paths = (rule as { annotations?: RuleAnnotations } | null | undefined)?.annotations?.emptyChoices ?? [];
+	return paths.map((path) => (at === '' ? path : path === '' ? at : `${at}/${path}`));
+}
+
 export function withEmptyChoices<T>(rule: T, paths: readonly string[]): T {
 	if (paths.length === 0) return rule;
 	const node = rule as { annotations?: RuleAnnotations };

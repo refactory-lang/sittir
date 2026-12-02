@@ -2888,6 +2888,10 @@ unwraps `prec` and a stamp on the wrapper is lost.
 
 The rule with the given paths appended to its own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`), or the same object when there are none, so a rewrite that erased nothing keeps its identity. Unlike `withAnnotations`, an ALIAS is not transparent here: the paths are relative to the node that carries them, and `emptyChoicesOf` reads each node's own annotations.
 
+### `packages/codegen/src/dsl/annotations.ts::emptyChoicesAt`
+
+A node's own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`), each path joined under `at`, the node's position in whatever the caller builds or walks: the one spelling of re-anchoring a record. `compiler/diagnostics/empty-choice.ts::emptyChoicesOf` joins it to the node's path in the final rules; a pass that consumes an annotated node joins it to the node's position in the rule it replaces, and carries the result to the node it builds (the token-form split's `erasedAt` and `outermostChoices`, `transform.ts::extractNonEmpty`, `transform.ts::planSiblingVariantHoist`).
+
 
 ### `packages/codegen/src/dsl/builders.ts::slotShaped`
 

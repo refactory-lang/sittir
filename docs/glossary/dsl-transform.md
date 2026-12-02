@@ -527,7 +527,7 @@ Before anything applies, `admittedVariantEntries` refuses an entry with a blank 
 
 The analysis half of the whole-arm hoist: peels precedence, requires a top-level seq with every arm `variant()` at one choice position addressed the same way, and pairs each arm no `variant()` names with the enrich lift that already carries it (`enrichLiftArmOf`). Enrich mints; `variant()` labels. An unnamed arm enrich did not lift has no name to take, so the plan bails and the parent keeps its per-arm form: minting a name here would be too late for tree-sitter's rule map.
 
-A choice under `optional()` (arm paths `N/0/M`) has one more arm, the absent case, which takes the variant declared with `{ absent: true }` at path `N` or else `ABSENT_VARIANT_NAME`; its body is the scaffolding alone. At most one absent variant may be declared, and only on an optional. With `spliceSequences`, an arm that is a sequence places its members directly in the body rather than as one nested sequence, so an operator choice in the arm stays a slot of the variant. Returns the plan `tryHoistSiblingVariants` builds from, or `null` with the reason handed to `onBail`. An arm that is an empty `choice()` places nothing, as a blank does, and an optional read through drops its empty choices (`rule-patterns.ts::droppedEmptyChoices`): the plan lists their paths from the rule root as `erased` (`armStepsOf`, `memberPathOf`).
+A choice under `optional()` (arm paths `N/0/M`) has one more arm, the absent case, which takes the variant declared with `{ absent: true }` at path `N` or else `ABSENT_VARIANT_NAME`; its body is the scaffolding alone. At most one absent variant may be declared, and only on an optional. With `spliceSequences`, an arm that is a sequence places its members directly in the body rather than as one nested sequence, so an operator choice in the arm stays a slot of the variant. Returns the plan `tryHoistSiblingVariants` builds from, or `null` with the reason handed to `onBail`. An arm that is an empty `choice()` places nothing, as a blank does, and an optional read through drops its empty choices (`rule-patterns.ts::droppedEmptyChoices`): the plan lists their paths from the rule root as `erased` (`armStepsOf`, `memberPathOf`), after the `emptyChoices` annotations of the member at the hoisted position and of the choice inside it (`childStepOf`), which the hoist consumes: an earlier rewrite, the shared-optional factoring of that member most often, recorded them there (`annotations.ts::emptyChoicesAt`). Annotations on the scaffolding are copied into each variant body with it, as the scaffolding itself is.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::hoistChoiceOf`
 
@@ -1758,7 +1758,7 @@ The rule-position path (`compiler/diagnostics/rule-positions.ts`: `members.<i>` 
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::erasedAt`
 
-The paths, from the root of the rule the steps start at (`pathOf`), of the empty choices a choice at the given steps erases when it is read as an optional: those `rule-patterns.ts::optionalContentOf` drops (`rule-patterns.ts::droppedEmptyChoices`), and those an earlier rewrite recorded on it (`annotatedAt`).
+The paths, from the root of the rule the steps start at (`pathOf`), of the empty choices a choice at the given steps erases when it is read as an optional: those `rule-patterns.ts::optionalContentOf` drops (`rule-patterns.ts::droppedEmptyChoices`), and those an earlier rewrite recorded on it (`annotations.ts::emptyChoicesAt`).
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::stepInto`
 
@@ -1766,11 +1766,7 @@ The step from an optional to the content `rule-patterns.ts::optionalContentOf` r
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::outermostChoices`
 
-The outermost choices of a token body on every path from its root, each as a site: its index path, its class (`classifyTokenChoice`), the arms a split gives it and the empty choices the split erases. A field or a repeat ends a path. An optional, read through the optionals directly inside it (`innerOptionalContentOf`), is a site whose arms are its content's form arms (or the content) plus a blank arm; the empty choices those optionals drop are its erased paths. A choice with no blank arm is a site of its own class; a presence choice erases the empty choices its blank arms drop. Every node a site consumes also passes on its own `emptyChoices` annotation (`annotatedAt`). The walk carries three paths: the index path, where a split replaces or drops the site; the edit path, which skips each prec wrapper, where it compares against the authored field sites; and the rule-position steps from the rule root (`pathOf`), where an erased empty choice is reported.
-
-### `packages/codegen/src/dsl/transform/token-forms.ts::annotatedAt`
-
-A node's own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`), each path joined to the node's position (`pathOf`). A token-form split that consumes the node carries them on to the choice of tokens it builds, so an empty choice an earlier rewrite erased there is still named.
+The outermost choices of a token body on every path from its root, each as a site: its index path, its class (`classifyTokenChoice`), the arms a split gives it and the empty choices the split erases. A field or a repeat ends a path. An optional, read through the optionals directly inside it (`innerOptionalContentOf`), is a site whose arms are its content's form arms (or the content) plus a blank arm; the empty choices those optionals drop are its erased paths. A choice with no blank arm is a site of its own class; a presence choice erases the empty choices its blank arms drop. Every node a site consumes also passes on its own `emptyChoices` annotation (`annotations.ts::emptyChoicesAt`). The walk carries three paths: the index path, where a split replaces or drops the site; the edit path, which skips each prec wrapper, where it compares against the authored field sites; and the rule-position steps from the rule root (`pathOf`), where an erased empty choice is reported.
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::withoutEmptyChoices`
 
@@ -1848,6 +1844,10 @@ The step from a hoist site's member to each arm the hoist places, in the order `
 ### `packages/codegen/src/dsl/transform/transform.ts::memberPathOf`
 
 The rule-position path from a rule's root to the member a hoist site's index path names, as `memberAt` reaches it: a `content` step for each prec wrapper peeled at the root and before each further index, and a `members.<i>` step per index. The member itself is not peeled.
+
+### `packages/codegen/src/dsl/transform/transform.ts::childStepOf`
+
+The step from a node to one of its own children, by identity: `content`, or `members.<i>`; `undefined` when the child is not one (a choice the hoist synthesized). `planSiblingVariantHoist` reads the position of the choice inside the hoisted member through it.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 

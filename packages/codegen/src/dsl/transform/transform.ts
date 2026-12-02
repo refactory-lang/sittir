@@ -36,7 +36,7 @@ import { isNarrowPlaceholder, type NarrowPlaceholder } from '../primitives/narro
 import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/rename.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
-import { withAnnotations, withEmptyChoices, withHoistedAnnotation } from '../annotations.ts';
+import { emptyChoicesAt, withAnnotations, withEmptyChoices, withHoistedAnnotation } from '../annotations.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
 import {
 	wireRenameLift,
@@ -670,11 +670,23 @@ function planSiblingVariantHoist(
 	const bareArm = choiceMembers.findIndex((arm) => variantBranchIsUnmaterializable(body(arm)));
 	if (bareArm >= 0) return bail(`arm ${bareArm} would hoist to a variant with no token of its own and at most one named child`);
 	const steps = armStepsOf(member!, through);
+	const memberPath = memberPathOf(rule, at);
+	const choiceStep = choice === member ? '' : childStepOf(member!, choice);
 	const erased = [
-		...(through === 'optional' ? droppedEmptyChoices(member!).map((i) => `members.${i}`) : []),
-		...choiceMembers.flatMap((arm, i) => (isEmptyChoice(arm) && steps[i] !== undefined ? [steps[i]!] : []))
-	].map((step) => joinedPath(memberPathOf(rule, at), step));
+		...emptyChoicesAt(member, memberPath),
+		...(choiceStep === undefined || choiceStep === '' ? [] : emptyChoicesAt(choice, joinedPath(memberPath, choiceStep))),
+		...[
+			...(through === 'optional' ? droppedEmptyChoices(member!).map((i) => `members.${i}`) : []),
+			...choiceMembers.flatMap((arm, i) => (isEmptyChoice(arm) && steps[i] !== undefined ? [steps[i]!] : []))
+		].map((step) => joinedPath(memberPath, step))
+	];
 	return { precStack, body, choice, choiceMembers, parsed, lifted, erased };
+}
+
+function childStepOf(holder: RuntimeRule, child: RuntimeRule): string | undefined {
+	if ((holder as unknown as { content?: RuntimeRule }).content === child) return 'content';
+	const index = Array.isArray((holder as unknown as { members?: unknown }).members) ? membersOf(holder).indexOf(child) : -1;
+	return index < 0 ? undefined : `members.${index}`;
 }
 
 function armStepsOf(member: RuntimeRule, through: HoistPosition['through']): readonly (string | undefined)[] {
@@ -1528,7 +1540,7 @@ function extractNonEmpty(rule: RuntimeRule): { nonEmpty: unknown; erased: readon
 		};
 		return { nonEmpty, erased: [] };
 	}
-	const own = (rule as { annotations?: RuleAnnotations }).annotations?.emptyChoices ?? [];
+	const own = emptyChoicesAt(rule, '');
 	const optional = optionalContentOf(rule);
 	if (optional !== undefined) {
 		const dropped = [...own, ...droppedEmptyChoices(rule).map((i) => `members.${i}`)];

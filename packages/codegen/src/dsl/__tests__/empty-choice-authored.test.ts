@@ -24,7 +24,7 @@ async function emptyChoices(rules: string, layers: FixtureLayers = {}): Promise<
 	}
 }
 
-async function emptyChoicesUnder(rules: string, edits: string): Promise<[string, string][]> {
+async function emptyChoicesUnder(rules: string, config: string): Promise<[string, string][]> {
 	const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
 	const dsl = (file: string) => JSON.stringify(resolve(__dirname, '..', file));
 	try {
@@ -33,7 +33,7 @@ async function emptyChoicesUnder(rules: string, edits: string): Promise<[string,
 		writeSittirGrammarPackage(dir, base, 'probe', '', EMPTY_CONFLICT_RESOLUTIONS);
 		writeFileSync(
 			join(dir, 'layer2.ts'),
-			`import below from './${GRAMMAR_ENTRY}';\nimport { enrich, wire } from ${dsl('index.ts')};\nimport { rename, variant } from ${dsl('dsl-authoring.ts')};\nexport default grammar(enrich(below), wire({ edits: ${edits} }));\n`
+			`import below from './${GRAMMAR_ENTRY}';\nimport { enrich, wire } from ${dsl('index.ts')};\nimport { match, narrow, rename, variant } from ${dsl('dsl-authoring.ts')};\nexport default grammar(enrich(below), wire({ ${config} }));\n`
 		);
 		const raw = await evaluate(join(dir, 'layer2.ts'), NO_FILE_TYPES);
 		return (raw.emptyChoices ?? []).map(({ ownerKind, path }): [string, string] => [ownerKind, path]);
@@ -55,6 +55,12 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			"source: ($) => seq('(', choice($.a, $.b, choice()), ')'), a: () => 'a', b: () => 'b'",
 			{ bindings: "edits: { source: { '1/0': variant('a'), '1/1': variant('b'), '1/2': variant('none') } }" },
 			[['source', 'members.1/members.2']]
+		],
+		[
+			'inside a choice arm the shared-optional factoring reads as an optional, under arms an edit names as variants',
+			FACTORED_IN_SEQ,
+			{ bindings: "edits: { source: { '1/0/0': variant('a'), '1/0/1': variant('b') } }" },
+			[['source', 'members.1/members.0/members.1']]
 		],
 		[
 			'as an arm of a token choice the token-form hoist splits',
@@ -164,6 +170,7 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		['the factored choice that held it', FACTORED_IN_SEQ, "edits: { source: { 1: () => 'z' } }", []],
 		['the content of the optional the factoring made, which keeps the optional', FACTORED_IN_SEQ, "edits: { source: { '1/0': () => 'z' } }", [['source', 'members.1/members.0/members.1']]],
 		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '', [['source', 'members.1/members.0/members.1']]],
+		['nothing, and the clause hoist moves the optional sequence that holds the choice the factoring rewrote into a rule of its own', "source: ($) => seq('(', optional(seq(',', choice(choice($.a, choice()), optional($.b)), $.a)), ')'), a: () => 'a', b: () => 'b'", '', [['source_group', 'members.1/members.0/members.1']]],
 		['the whole rule whose arm enrich lifted', LIFTED, "edits: { source: { '.': () => /x/ } }", []],
 		['the arm enrich lifted', LIFTED, "edits: { source: { 0: () => 'z' } }", []]
 	])('is refused only where the final rules hold it when an edit replaces %s', async (_label, rules, config, expected) => {
@@ -194,12 +201,36 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 		['the whole rule whose factoring erased it', FACTORED, "{ source: { '.': () => /x/ } }", []],
 		['the factored choice that held it', FACTORED_IN_SEQ, "{ source: { 1: () => 'z' } }", []],
 		['nothing, after the factoring erased it', FACTORED_IN_SEQ, '{}', [['source', 'members.1/members.0/members.1']]],
-		['nothing, and carves the optional the factoring made into a variant', FACTORED_IN_SEQ, "{ source: { 1: variant('x') } }", [['source_x', 'members.0/members.1']]]
+		['nothing, and carves the optional the factoring made into a variant', FACTORED_IN_SEQ, "{ source: { 1: variant('x') } }", [['source_x', 'members.0/members.1']]],
+		['nothing, and names the arms of the optional the factoring made as variants', FACTORED_IN_SEQ, "{ source: { '1/0/0': variant('a'), '1/0/1': variant('b') } }", [['source', 'members.1/members.0/members.1']]]
 	])('is refused only where the final rules hold it when a later layer replaces %s', async (_label, rules, edits, expected) => {
-		expect(await emptyChoicesUnder(rules, edits)).toEqual(expected);
+		expect(await emptyChoicesUnder(rules, `edits: ${edits}`)).toEqual(expected);
+	});
+
+	it.each([
+		[
+			'narrows through a supertype whose body the factoring rewrote, which keeps the choice the supertype holds',
+			"source: ($) => field('x', $._super), _super: ($) => choice($.c, choice(choice($.a, choice()), optional($.b))), a: () => 'a', b: () => 'b', c: () => 'c'",
+			"supertypes: ($) => [$._super], edits: { source: { 'x:': narrow(match('a'), match('b')) } }",
+			[['_super', 'members.1/members.0/members.1']]
+		],
+		[
+			'narrows in place a hidden rule the factoring rewrote',
+			"source: ($) => field('x', $._inner), _inner: ($) => choice(choice($.a, choice()), optional($.b)), a: () => 'a', b: () => 'b'",
+			"edits: { source: { 'x:': narrow(match('a')) } }",
+			[['_inner', 'members.0/members.1']]
+		],
+		[
+			'carves a choice of fields into a variant, which the exclusive-field distribution does not split',
+			"source: ($) => seq('(', choice(field('p', $.a), field('q', $.b), choice()), ')'), a: () => 'a', b: () => 'b'",
+			"edits: { source: { 1: variant('pq') } }",
+			[['source_pq', 'members.2']]
+		]
+	])('is refused where the final rules hold it when a later layer %s', async (_label, rules, config, expected) => {
+		expect(await emptyChoicesUnder(rules, config)).toEqual(expected);
 	});
 
 	it('is refused once, under the name a later layer renames its rule to', async () => {
-		expect(await emptyChoicesUnder("source: ($) => repeat($.item), item: () => repeat1(choice())", "{ item: { '.': rename('entry') } }")).toEqual([['entry', 'content/content']]);
+		expect(await emptyChoicesUnder("source: ($) => repeat($.item), item: () => repeat1(choice())", "edits: { item: { '.': rename('entry') } }")).toEqual([['entry', 'content/content']]);
 	});
 });
