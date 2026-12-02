@@ -4549,7 +4549,8 @@ export const build: PortableBuildTable = {
 									kinds: [113],
 									tokens: {
 										open: 113
-									}
+									},
+									presence: true
 								}
 							]
 						},
@@ -9746,7 +9747,8 @@ export const build: PortableBuildTable = {
 									kinds: [119],
 									tokens: {
 										final: 119
-									}
+									},
+									presence: true
 								}
 							]
 						},
@@ -11662,7 +11664,8 @@ export const build: PortableBuildTable = {
 									kinds: [116],
 									tokens: {
 										super: 116
-									}
+									},
+									presence: true
 								}
 							]
 						},
@@ -14650,7 +14653,8 @@ export const build: PortableBuildTable = {
 									kinds: [88],
 									tokens: {
 										static: 88
-									}
+									},
+									presence: true
 								}
 							]
 						},
@@ -14690,7 +14694,8 @@ export const build: PortableBuildTable = {
 									kinds: [253],
 									tokens: {
 										'*': 253
-									}
+									},
+									presence: true
 								}
 							]
 						}

@@ -477,6 +477,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		return [{ holder, key, slot, kinds, refined, within, many, entered, final }, ...nested.filter((seat) => seat.kinds.size > 0 || seat.many)];
 	};
 	const counted = (slot: Parameters<typeof resolveFieldStorageInfo>[0]): boolean => resolveFieldStorageInfo(slot, nodeMap).kind === 'count';
+	const presenceSlot = (slot: AssembledNonterminal): boolean => nodeSlotShapeOf(slot, nodeMap).tag === 'presence';
 	const seatsOfRoute = (path: readonly SlotStep[], only?: readonly string[]): Seat[] | undefined => {
 		const slot = lastSlot(path);
 		const at = [...path].reverse().find((step) => nodeOf(step.owner)?.kindId !== undefined);
@@ -519,6 +520,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		...(leaf === undefined ? {} : { leaf: leaf.leaf, texts: leaf.texts }),
 		...(interior === undefined ? {} : { text: true as const }),
 		...(tokens === undefined ? {} : { tokens }),
+		...(presenceSlot(seat.slot) ? { presence: true as const } : {}),
 		...(guard === undefined ? {} : { pattern: { source: guard.source, flags: guard.flags } }),
 		...(seat.within.length === 0 ? {} : { within: seat.within }),
 		...(seat.many ? { many: true as const } : {}),
@@ -633,7 +635,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const id = typeOf(kind);
 		const slot = lastSlot(path);
 		if (slot !== undefined && !admitted(slot).includes(kind)) return undefined;
-		if (fixedText.has(kind) && id !== undefined) return { steps, kind: id, ...(slot !== undefined && nodeSlotShapeOf(slot, nodeMap).tag === 'presence' ? { presence: true } : {}) };
+		if (fixedText.has(kind) && id !== undefined) return { steps, kind: id, ...(slot !== undefined && presenceSlot(slot) ? { presence: true } : {}) };
 		const builder = builderOf(kind);
 		return builder === undefined ? undefined : { steps, builder };
 	};

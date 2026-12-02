@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { portableRuntime } from '@sittir/common/engine';
+import { sharedEngine } from '@sittir/common/testing';
+import language from '../src/index.ts';
+
+const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
+
+const engines = {
+	arena: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'arena' })),
+	object: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'object' }))
+};
+
+describe.each(Object.entries(engines))('a presence slot reads and builds as true or false, in %s storage', (_, engine) => {
+	it.each([
+		['open module m {}', 'ModuleDeclaration', 'open', 'module m {}'],
+		['import static a.B;', 'ImportDeclaration', 'static', 'import a.B;'],
+		['class C { void f() { x = A.super.y; } }', 'FieldAccess', 'super', 'A.y'],
+		['class C { void f() { b = o instanceof final A a; } }', 'InstanceofExpression', 'final', 'o instanceof A a']
+	])('%s reads its %s with %s true, and builds it with the keyword and without', async (source, kind, slot, without) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(source);
+		expect(parsed.$errors).toHaveLength(0);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0];
+		const read = runtime.read(node as never) as Record<string, unknown>;
+		expect(read[slot]).toBe(true);
+		const built = (value: Record<string, unknown>) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
+		expect(built(read)).toBe(withoutSpace(String(engine.render(node as never))));
+		expect(built({ ...read, [slot]: false })).toBe(withoutSpace(without));
+	});
+});
