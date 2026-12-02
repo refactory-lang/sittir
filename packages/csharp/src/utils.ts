@@ -34,7 +34,7 @@ export const triviaFacts = Object.freeze({
 	innerKinds: INNER_SITES,
 	rebuildWrappers: new Set<number>([
 		203, 204, 205, 206, 211, 212, 517, 518, 519, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534,
-		535, 536, 537, 538, 539, 540, 541, 542, 545, 546, 551, 552, 553, 554, 557, 558, 559, 560, 612
+		535, 536, 537, 538, 539, 540, 541, 542, 545, 546, 551, 552, 553, 554, 556, 557, 558, 559, 560, 612
 	]),
 	listKinds: new Set<number>([517, 518, 521, 525, 526, 527, 528, 529, 530, 531]),
 	layout: new Set<number>([244, 245, 246, 247, 248, 249, 250, 251]),
@@ -61,7 +61,8 @@ export const triviaFacts = Object.freeze({
 		[399, ['_variable_designation']],
 		[455, ['_anonymous_object_member_declarators']],
 		[460, ['_collection_elements']],
-		[464, ['_expressions']]
+		[464, ['_expressions']],
+		[556, ['_comma']]
 	]),
 	namedUnits: new Set<number>([113, 162, 232, 290, 330, 348, 350, 352, 543, 548, 549, 550, 555]),
 	whitespace: Object.freeze({
@@ -930,6 +931,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['baseList', 3, undefined, '_base_list']
 	],
 	554: [['body', 0, undefined, '_body']],
+	556: [['commas', 0, ',', '_comma', 50]],
 	557: [['types', 0, undefined, '_type']],
 	558: [['names', 0, undefined, '_name']],
 	559: [
@@ -5091,6 +5093,7 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [['body', 'DeclarationListBodyWithBody.body', 'a built DeclarationList', [293, 294]]],
 		config: ['body']
 	},
+	556: { kind: 'type_argument_list_unbound', config: ['commas'], lists: [['commas', false, 'key']] },
 	557: {
 		kind: 'type_argument_list_bound',
 		nonEmpty: [['_type', 'type_argument_list_bound.children']],

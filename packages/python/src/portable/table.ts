@@ -90,7 +90,7 @@ export const build: PortableBuildTable = {
 		importFromStatement: 'config',
 		'importFromStatement.parenthesizedImportList': 'config',
 		importList: 'elements',
-		importPrefix: 'text',
+		importPrefix: 'config',
 		importStatement: 'forwarded',
 		integerBinaryLong: 'direct',
 		integerBinaryPlain: 'direct',
@@ -2127,28 +2127,6 @@ export const build: PortableBuildTable = {
 					builder: 'relativeImport',
 					slots: [
 						{
-							name: 'dots',
-							steps: [
-								{
-									key: 'dots'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [138, 'dots'],
-									kinds: [137],
-									leaf: 'importPrefix',
-									texts: [137],
-									pattern: {
-										source: '^(?:(?:\\.)+)$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
 							name: 'name',
 							steps: [
 								{
@@ -2164,6 +2142,27 @@ export const build: PortableBuildTable = {
 									kinds: [187]
 								}
 							]
+						},
+						{
+							name: 'level',
+							steps: [
+								{
+									key: 'level',
+									builder: 'importPrefix'
+								},
+								{
+									key: 'dots'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [137, 'dots'],
+									kinds: [],
+									count: true
+								}
+							]
 						}
 					],
 					presets: [],
@@ -2171,25 +2170,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['dots']
-						}
-					]
-				}
-			]
-		},
-		'clause.import.relative.prefix': {
-			root: true,
-			arms: [
-				{
-					kind: 137,
-					builder: 'importPrefix',
-					slots: [],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['$value']
+							required: ['level']
 						}
 					]
 				}

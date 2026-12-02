@@ -1180,6 +1180,9 @@ export interface IsGuards {
 	declarationListBodyWithBody<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DeclarationListBodyWithBody };
+	typeArgumentListUnbound<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeArgumentListUnbound };
 	typeArgumentListBound<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeArgumentListBound };
@@ -1650,9 +1653,6 @@ export interface IsGuards {
 	declarationListBodyWithoutBody<T extends { readonly $type: number } | number>(
 		v: T
 	): v is NarrowTo<T, TSKindId.DeclarationListBodyWithoutBody>;
-	typeArgumentListUnbound<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeArgumentListUnbound };
 	optionalSemi<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, TSKindId.OptionalSemi>;
 	interpolationRegularStart<T extends { readonly $type: number } | number>(
 		v: T
@@ -2561,6 +2561,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		enumDeclarationWithBody: _kind_EnumDeclarationWithBody_guard,
 		enumDeclarationWithoutBody: _kind_EnumDeclarationWithoutBody_guard,
 		declarationListBodyWithBody: _kind_DeclarationListBodyWithBody_guard,
+		typeArgumentListUnbound: _kind_TypeArgumentListUnbound_guard,
 		typeArgumentListBound: _kind_TypeArgumentListBound_guard,
 		recordBaseNames: _kind_RecordBaseNames_guard,
 		recordBasePrimaryConstructor: _kind_RecordBasePrimaryConstructor_guard,
@@ -2615,7 +2616,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		typeParameterConstraintNotnull: _kind_TypeParameterConstraintNotnull_guard,
 		typeParameterConstraintUnmanaged: _kind_TypeParameterConstraintUnmanaged_guard,
 		declarationListBodyWithoutBody: _kind_DeclarationListBodyWithoutBody_guard,
-		typeArgumentListUnbound: _kind_TypeArgumentListUnbound_guard,
 		optionalSemi: _kind_OptionalSemi_guard,
 		interpolationRegularStart: _kind_InterpolationRegularStart_guard,
 		interpolationVerbatimStart: _kind_InterpolationVerbatimStart_guard,

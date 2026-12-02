@@ -707,11 +707,7 @@ function emitRuleShape(rule: RenderRule, ctx: EmitCtx): Body {
 			}
 			if (multiplicity === 'array' || multiplicity === 'nonEmptyArray') {
 				const counted = lookupSlot(rule, ctx);
-				if (counted !== undefined && resolveFieldStorageInfo(counted, ctx.nodeMap).kind === 'count') {
-					const name = slotNameInBody(counted);
-					ctx.emittedSlotNames.add(name);
-					return repeat(name, literalBody(rule.value, ctx.lexedTop !== undefined));
-				}
+				if (counted !== undefined && resolveFieldStorageInfo(counted, ctx.nodeMap).kind === 'count') return emitSlotReference(rule, counted, ctx);
 			}
 			return literalBody(rule.value, ctx.lexedTop !== undefined);
 		}
@@ -1035,6 +1031,8 @@ function emitSlotReference(rule: RenderRule, slot: AssembledNonterminal, ctx: Em
 	const slotName = slotNameInBody(slot);
 	if (ctx.emittedSlotNames.has(slotName)) return EMPTY;
 	ctx.emittedSlotNames.add(slotName);
+	const storage = resolveFieldStorageInfo(slot, ctx.nodeMap);
+	if (storage.kind === 'count') return repeat(slotName, literalBody(storage.texts[0]!, ctx.lexedTop !== undefined));
 	const mult = (rule as { multiplicity?: string }).multiplicity;
 	if (mult === 'array' || mult === 'nonEmptyArray' || isMultiple(slot)) {
 		return emitListSlot(slotName, rule, slot, ctx);

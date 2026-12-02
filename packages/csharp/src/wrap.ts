@@ -23516,6 +23516,60 @@ function wrapDeclarationListBodyWithBody$body$native(this: object) {
 	return hydrateSlot<T.DeclarationList>(this, '_body', tree);
 }
 
+export function wrapTypeArgumentListUnbound(
+	data: T.TypeArgumentListUnbound,
+	tree: TreeHandle
+): T.TypeArgumentListUnbound.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.TypeArgumentListUnbound as const,
+		commas() {
+			return this._comma;
+		},
+		$with: undefined as unknown as object,
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
+		$engine: handle && (() => handle.current),
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[READ_TREE]: tree,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { commas: wrapTypeArgumentListUnbound$with$commas, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	return node as unknown as T.TypeArgumentListUnbound.Parsed;
+}
+function wrapTypeArgumentListUnbound$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.TypeArgumentListUnbound;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'commas':
+			return applySetter(args, (v: NonNullable<T.TypeArgumentListUnbound['_comma']>) =>
+				rebuilt(node, handle, () =>
+					wrapTypeArgumentListUnbound(
+						{
+							...$edited(data),
+							_comma: admitSlot(handle, 'type_argument_list_unbound', 'commas', countStorage(v, 0, 'commas'))
+						},
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`type_argument_list_unbound has no $with.${setter}`);
+}
+function wrapTypeArgumentListUnbound$with$commas(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapTypeArgumentListUnbound$with(receiverOf(this, '$with.commas'), 'commas', args);
+}
+
 export function wrapTypeArgumentListBound(
 	data: T.TypeArgumentListBound,
 	tree: TreeHandle
@@ -35152,6 +35206,33 @@ function viewDeclarationListBodyWithBody(data: RecordPosition, tree: TreeHandle)
 	return node as unknown as T.DeclarationListBodyWithBody.Parsed;
 }
 
+function viewTypeArgumentListUnbound$commas(this: RecordHandle) {
+	return recordCount(this, 2);
+}
+function viewTypeArgumentListUnbound(data: RecordPosition, tree: TreeHandle): T.TypeArgumentListUnbound.Parsed {
+	const node = {
+		$type: TSKindId.TypeArgumentListUnbound as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		commas: viewTypeArgumentListUnbound$commas,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { commas: $with$commas, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	return node as unknown as T.TypeArgumentListUnbound.Parsed;
+}
+
 function viewTypeArgumentListBound$types(this: RecordHandle) {
 	return viewSlots<T.Type>(this, 2, 1, 4, 3, 2);
 }
@@ -36191,6 +36272,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapEnumDeclarationWithoutBody(d as unknown as T.EnumDeclarationWithoutBody, t),
 	[TSKindId.DeclarationListBodyWithBody]: (d, t) =>
 		wrapDeclarationListBodyWithBody(d as unknown as T.DeclarationListBodyWithBody, t),
+	[TSKindId.TypeArgumentListUnbound]: (d, t) =>
+		wrapTypeArgumentListUnbound(d as unknown as T.TypeArgumentListUnbound, t),
 	[TSKindId.TypeArgumentListBound]: (d, t) => wrapTypeArgumentListBound(d as unknown as T.TypeArgumentListBound, t),
 	[TSKindId.RecordBaseNames]: (d, t) => wrapRecordBaseNames(d as unknown as T.RecordBaseNames, t),
 	[TSKindId.RecordBasePrimaryConstructor]: (d, t) =>
@@ -36216,7 +36299,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.EscapeSequenceArm3]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.EscapeSequenceArm4]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.TypeParameterConstraintClass]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.TypeArgumentListUnbound]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.InterpolationRegularStart]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.InterpolationVerbatimStart]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.InterpolationRawStart]: (d, t) => wrapLeaf(d, t),
@@ -36474,6 +36556,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.EnumDeclarationWithBody]: viewEnumDeclarationWithBody,
 	[TSKindId.EnumDeclarationWithoutBody]: viewEnumDeclarationWithoutBody,
 	[TSKindId.DeclarationListBodyWithBody]: viewDeclarationListBodyWithBody,
+	[TSKindId.TypeArgumentListUnbound]: viewTypeArgumentListUnbound,
 	[TSKindId.TypeArgumentListBound]: viewTypeArgumentListBound,
 	[TSKindId.RecordBaseNames]: viewRecordBaseNames,
 	[TSKindId.RecordBasePrimaryConstructor]: viewRecordBasePrimaryConstructor,

@@ -2740,6 +2740,18 @@
 			"name": "name"
 		}
 	],
+	"import_prefix": [
+		{
+			"kind": "repeat",
+			"test": "dot",
+			"body": [
+				{
+					"kind": "text",
+					"text": "."
+				}
+			]
+		}
+	],
 	"import_statement": [
 		{
 			"kind": "seam",
@@ -4004,7 +4016,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "dots"
+			"name": "level"
 		},
 		{
 			"kind": "if",

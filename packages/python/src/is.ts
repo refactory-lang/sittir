@@ -183,6 +183,9 @@ export interface IsGuards {
 	importStatement<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ImportStatement };
+	importPrefix<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ImportPrefix };
 	relativeImport<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RelativeImport };
@@ -1290,9 +1293,6 @@ export interface IsGuards {
 		T,
 		TSKindId.Tight | TSKindId.Space | TSKindId.Tab | TSKindId.Newline | TSKindId.Blankline | TSKindId.DoubleBlankline
 	>;
-	importPrefix<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ImportPrefix };
 	wildcardImport<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, TSKindId.WildcardImport>;
 	passStatement<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, TSKindId.PassStatement>;
 	breakStatement<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, TSKindId.BreakStatement>;
@@ -1552,6 +1552,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_IntegerDecimalPlain_guard = _g(TSKindId.IntegerDecimalPlain);
 	const _kind_Module_guard = _g(TSKindId.Module);
 	const _kind_SimpleStatements_guard = _g(TSKindId.SimpleStatements);
+	const _kind_ImportPrefix_guard = _g(TSKindId.ImportPrefix);
 	const _kind_RelativeImport_guard = _g(TSKindId.RelativeImport);
 	const _kind_AliasedImport_guard = _g(TSKindId.AliasedImport);
 	const _kind_Chevron_guard = _g(TSKindId.Chevron);
@@ -1639,7 +1640,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AsPatternTarget_guard = _g(TSKindId.AsPatternTarget);
 	const _kind_FormatExpression_guard = _g(TSKindId.FormatExpression);
 	const _kind_MethodDeclaration_guard = _g(TSKindId.MethodDeclaration);
-	const _kind_ImportPrefix_guard = _g(TSKindId.ImportPrefix);
 	const _kind_NotEscapeSequence_guard = _mg(TSKindId.NotEscapeSequence);
 	const _kind_FormatSpecifierText_guard = _g(TSKindId.FormatSpecifierText);
 	const _kind_TypeConversion_guard = _g(TSKindId.TypeConversion);
@@ -1891,6 +1891,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		module: _kind_Module_guard,
 		simpleStatements: _kind_SimpleStatements_guard,
 		importStatement: _kind_ImportStatement_guard,
+		importPrefix: _kind_ImportPrefix_guard,
 		relativeImport: _kind_RelativeImport_guard,
 		futureImportStatement: _form_FutureImportStatement_guard,
 		importFromStatement: _form_ImportFromStatement_guard,
@@ -2092,7 +2093,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		integerLegacyOctal: _supertype_integerLegacyOctal_guard,
 		integerDecimal: _supertype_integerDecimal_guard,
 		layout: _sg(_supertype_layout_ids),
-		importPrefix: _kind_ImportPrefix_guard,
 		wildcardImport: _kind_WildcardImport_guard,
 		passStatement: _kind_PassStatement_guard,
 		breakStatement: _kind_BreakStatement_guard,

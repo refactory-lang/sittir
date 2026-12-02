@@ -3432,6 +3432,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly module: Table['buildModule'];
 	readonly simpleStatements: Table['buildSimpleStatements'];
 	readonly importStatement: Table['buildImportStatement'];
+	readonly importPrefix: Table['buildImportPrefix'];
 	readonly relativeImport: Table['buildRelativeImport'];
 	readonly futureImportStatement: Routes<Table>['futureImportStatement'];
 	readonly importFromStatement: Routes<Table>['importFromStatement'];
@@ -3632,7 +3633,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly escapeSequenceLineBreak: typeof F.buildEscapeSequenceLineBreak;
 	readonly escapeSequenceSimple: typeof F.buildEscapeSequenceSimple;
 	readonly escapeSequenceNamed: typeof F.buildEscapeSequenceNamed;
-	readonly importPrefix: typeof F.buildImportPrefix;
 	readonly formatSpecifierText: typeof F.buildFormatSpecifierText;
 	readonly typeConversion: typeof F.buildTypeConversion;
 	readonly identifier: typeof F.buildIdentifier;
@@ -5996,6 +5996,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		module: $at('buildModule'),
 		simpleStatements: $at('buildSimpleStatements'),
 		importStatement: $at('buildImportStatement'),
+		importPrefix: $at('buildImportPrefix'),
 		relativeImport: $at('buildRelativeImport'),
 		futureImportStatement: futureImportStatement,
 		importFromStatement: importFromStatement,
@@ -6196,7 +6197,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		escapeSequenceLineBreak: F.buildEscapeSequenceLineBreak,
 		escapeSequenceSimple: F.buildEscapeSequenceSimple,
 		escapeSequenceNamed: F.buildEscapeSequenceNamed,
-		importPrefix: F.buildImportPrefix,
 		formatSpecifierText: F.buildFormatSpecifierText,
 		typeConversion: F.buildTypeConversion,
 		identifier: F.buildIdentifier,

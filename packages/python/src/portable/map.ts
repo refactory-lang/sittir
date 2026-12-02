@@ -1662,14 +1662,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'rename'>;
 		};
 		readonly 'clause.import.relative': {
-			readonly dots: V.Read<PythonMap, 'clause.import.relative.prefix'>;
 			readonly name: V.Read<PythonMap, 'identifier.qualified'>;
-			readonly $forms: V.Form<'dots'>;
-		};
-		readonly 'clause.import.relative.prefix': {
-			readonly dots: never;
-			readonly name: never;
-			readonly $forms: V.Form<'$value'>;
+			readonly $forms: V.Form<'level'>;
 		};
 		readonly 'clause.import.wildcard': {
 			readonly $text: PortableTexts['clause.import.wildcard'];
@@ -22038,7 +22032,6 @@ export interface PythonMap extends V.GrammarMap {
 		};
 	};
 	readonly inputs: {
-		readonly 'clause.import.relative.prefix': string;
 		readonly 'expression.interpolation.conversion': string;
 		readonly identifier: string;
 		readonly 'literal.boolean.false': false;
@@ -22070,7 +22063,6 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'clause.finally': TSKindId.FinallyClause;
 			readonly 'clause.import.alias': TSKindId.AliasedImport;
 			readonly 'clause.import.relative': TSKindId.RelativeImport;
-			readonly 'clause.import.relative.prefix': TSKindId.ImportPrefix;
 			readonly 'clause.import.wildcard': TSKindId.WildcardImport;
 			readonly 'clause.resource': TSKindId.WithClauseBare | TSKindId.WithClauseParen;
 			readonly 'clause.resource.item': TSKindId.WithItem;
@@ -22282,7 +22274,6 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'clause.finally': never;
 		readonly 'clause.import.alias': never;
 		readonly 'clause.import.relative': never;
-		readonly 'clause.import.relative.prefix': never;
 		readonly 'clause.import.wildcard': never;
 		readonly 'clause.resource': never;
 		readonly 'clause.resource.item': never;

@@ -4595,6 +4595,8 @@ forms, python's `_except_clause_list` and `_match_block_block`). The seat the
 overlay derives from that shape is the kind's own builder passed through
 the parent's.
 
+"Repeated" means the slot stores a list (`isListStorage`): a sole slot whose encoding collapses the repeat into one value, as a count does (python's `import_prefix`, C#'s `type_argument_list_unbound`), builds from a config.
+
 Registered slots do not enter the shape either: a sole repeated slot is
 `spread` whether or not the node has registered slots. Since a rest
 parameter must come last, those slots' options argument leads the children
@@ -4814,6 +4816,10 @@ its seams are decided from are the catalog's.
 // See EmitCtx.emittedSlotNames' doc comment: multiple grammar-tree
 // positions (possibly straddling a SEQ/CHOICE boundary) can resolve to
 // this SAME merged slot — emit the reference only once per kind.
+```
+
+```text
+A count slot (`resolveFieldStorageInfo` gives `count`) emits a repeat of its token's text over the slot, whether a field names it (linking makes it a reference to its token kind) or not (the STRING case routes its counted literal here).
 ```
 
 ### `packages/codegen/src/emitters/templates.ts::emitSymbol`
@@ -7689,6 +7695,8 @@ own builder wraps it.
 /** Cardinality facts of a compound's structural sole slot, or `null` when
  *  the kind has zero or two-plus slots. */
 ```
+
+`multiple` is whether the sole slot stores a list (`isListStorage`), so a sole count slot is not multiple.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyFromEmission`
 
@@ -13305,7 +13313,7 @@ The runtime helper one slot value is stored through, by the slot's storage encod
 
 The call that stores one value: for a list, `listStorage` over it with the coercion as the item function (the helper itself when it takes no table, otherwise a closure passing the table), with `holes` passed on for a slot whose element admits a hole (`hasOptionalElements`), so that list keeps its absent positions; otherwise the coercion applied to the value, or the value as given. `storedSlotValueExpr` and the loose resolvers' `storedFieldCall` both emit through it, so a list is stored one way whichever surface builds it.
 
-### `packages/codegen/src/emitters/factories.ts::isListStorage`
+### `packages/codegen/src/emitters/shared.ts::isListStorage`
 
 Whether a slot stores a list: a repeated slot whose encoding doesn't collapse the repeat into one value, as `boolean`, `count` and `bitflag` do.
 
@@ -15314,7 +15322,7 @@ The diagnostics raised while building the table.
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::portableBuildTable`
 
-Builds the portable build table and its diagnostics from the build input.
+Builds the portable build table and its diagnostics from the build input. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`).
 
 A claim's child kind becomes an arm's preset only where its grammar slot admits that kind in the bound node model. A receiver claim written against the source parser (typescript's `(required_parameter pattern: (this))`, rust's `(parameter name: (self))`) names a slot the bound parser splits off into `receiver_parameter_declaration`, so the plain parameter builds no receiver arm: it would build a tree its own parser can't produce.
 

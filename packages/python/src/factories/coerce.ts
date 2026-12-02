@@ -44,7 +44,6 @@ interface _LeafEntry {
 	readonly factory: (text: string) => AnyUntypedNode | number;
 }
 const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
-	import_prefix: { pattern: F._leafRe_buildImportPrefix, factory: F.buildImportPrefix },
 	wildcard_import: { values: ['*'], factory: () => F.buildWildcardImport },
 	pass_statement: { values: ['pass'], factory: () => F.buildPassStatement },
 	break_statement: { values: ['break'], factory: () => F.buildBreakStatement },
@@ -178,7 +177,6 @@ const _AFFIXED_KINDS: ReadonlySet<string> = new Set([
 	'escape_sequence_named'
 ]);
 const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
-	'import_prefix',
 	'wildcard_import',
 	'pass_statement',
 	'break_statement',
@@ -222,7 +220,6 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'positional_separator',
 	'keyword_separator',
 	'wildcard_pattern',
-	'import_prefix',
 	'pass_statement',
 	'break_statement',
 	'continue_statement',
@@ -2164,18 +2161,26 @@ export function coerceToImportStatement(...args: unknown[]): ReturnType<typeof F
 	);
 }
 
+export function resolveImportPrefix_dots(value: T.ImportPrefix.LooseConfig['dots']): Admit<T.ImportPrefix['_dot']> {
+	return value;
+}
+
 export function coerceToImportPrefix<const I extends T.ImportPrefix.Loose>(
 	input: RefusingInput<I, T.ImportPrefix.Loose>
 ): ReturnType<typeof F.buildImportPrefix>;
 export function coerceToImportPrefix(input: T.ImportPrefix.Loose): ReturnType<typeof F.buildImportPrefix> {
-	if (typeof input !== 'string') return input as unknown as ReturnType<typeof F.buildImportPrefix>;
-	return F.buildImportPrefix(input as Parameters<typeof F.buildImportPrefix>[0]);
+	if (!_isLooseConfig<T.ImportPrefix.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildImportPrefix>;
+	currentHandle()?.admit?.(TSKindId.ImportPrefix, [input]);
+	return F.buildImportPrefix({
+		dots: resolveImportPrefix_dots(input.dots)
+	});
 }
 
-export function resolveRelativeImport_dots(
-	value: T.RelativeImport.LooseConfig['dots']
-): Admit<T.RelativeImport['_dots']> {
-	return _resolveOneLeaf<T.ImportPrefix>(value, 'import_prefix');
+export function resolveRelativeImport_level(
+	value: T.RelativeImport.LooseConfig['level']
+): Admit<T.RelativeImport['_level']> {
+	return _resolveOneBranch<T.ImportPrefix>(value, 'import_prefix');
 }
 
 export function resolveRelativeImport_name(
@@ -2192,7 +2197,7 @@ export function coerceToRelativeImport(input: T.RelativeImport.Loose): ReturnTyp
 		return input as unknown as ReturnType<typeof F.buildRelativeImport>;
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [input]);
 	return F.buildRelativeImport({
-		dots: resolveRelativeImport_dots(input.dots),
+		level: resolveRelativeImport_level(input.level),
 		name: resolveRelativeImport_name(input.name)
 	});
 }
@@ -9749,7 +9754,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		module: ['statements'],
 		_simple_statements: ['statements'],
 		import_statement: ['names'],
-		relative_import: ['dots', 'name'],
+		import_prefix: ['dots'],
+		relative_import: ['level', 'name'],
 		future_import_statement: ['content'],
 		import_from_statement: ['moduleName', 'content'],
 		import_list: ['names'],

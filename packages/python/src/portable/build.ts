@@ -7076,28 +7076,10 @@ const clause_import_alias$142_rename = (value: clause_import_alias$142_rename$It
 			return unbuilt('clause.import.alias.rename', value);
 	}
 };
-type clause_import_relative$138_dots$Item =
-	| Text<PythonMap, 'clause.import.relative.prefix'>
-	| BuildInput<PythonMap, 'clause.import.relative.prefix'>
-	| PythonMap['nodes']['clause.import.relative.prefix'];
-const clause_import_relative$138_dots = (value: clause_import_relative$138_dots$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:\.)+)$/u.test(value)) return b.importPrefix(value);
-		return b.importPrefix(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.relative.dots', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [137])) return value;
-		return unseated('clause.import.relative.dots', value);
-	}
-	switch (value.$path) {
-		case 'clause.import.relative.prefix':
-			return clause_import_relative_prefix$137(value);
-		default:
-			return unbuilt('clause.import.relative.dots', value);
-	}
+type clause_import_relative$138_level$Item = number;
+const clause_import_relative$138_level = (value: clause_import_relative$138_level$Item) => {
+	if (typeof value === 'number') return b.importPrefix({ dots: value });
+	return unbuilt('clause.import.relative.level', value);
 };
 type clause_import_relative$138_name$Item =
 	| PathInput<PythonMap, 'identifier.qualified'>
@@ -84909,20 +84891,12 @@ const clause_import_alias$142 = (
 const clause_import_relative$138 = (
 	input: PathInput<PythonMap, 'clause.import.relative', 'relative'>
 ): ReturnType<typeof b.relativeImport> => {
-	const unroutedSlot = unroutedIn(input, ['dots', 'name']);
+	const unroutedSlot = unroutedIn(input, ['level', 'name']);
 	if (unroutedSlot !== undefined) return unrouted('clause.import.relative', unroutedSlot);
 	return b.relativeImport({
-		dots:
-			input.dots === undefined ? missing('clause.import.relative.dots') : clause_import_relative$138_dots(input.dots),
-		name: input.name === undefined ? undefined : clause_import_relative$138_name(input.name)
+		name: input.name === undefined ? undefined : clause_import_relative$138_name(input.name),
+		level: clause_import_relative$138_level(input.level)
 	});
-};
-const clause_import_relative_prefix$137 = (
-	input: PathInput<PythonMap, 'clause.import.relative.prefix'>
-): ReturnType<typeof b.importPrefix> => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('clause.import.relative.prefix', unroutedSlot);
-	return b.importPrefix(typeof input === 'string' ? input : input.$value);
 };
 const clause_resource$306 = (input: PathInput<PythonMap, 'clause.resource'>): ReturnType<typeof b.withClauseBare> => {
 	const unroutedSlot = unroutedIn(input, ['items']);
@@ -86987,9 +86961,6 @@ const clause_import_alias = (input: PathInput<PythonMap, 'clause.import.alias'>)
 const clause_import_relative = (input: PathInput<PythonMap, 'clause.import.relative'>) => {
 	return clause_import_relative$138(input);
 };
-const clause_import_relative_prefix = (input: PathInput<PythonMap, 'clause.import.relative.prefix'>) => {
-	return clause_import_relative_prefix$137(input);
-};
 const clause_resource = (input: PathInput<PythonMap, 'clause.resource'>) => {
 	if ((input.items ?? []).every((item) => typeof item !== 'string') && input.items !== undefined)
 		return clause_resource$306(input);
@@ -87532,10 +87503,7 @@ export const portableBuild = {
 		else: clause_else,
 		else_if: clause_else_if,
 		finally: clause_finally,
-		import: {
-			alias: clause_import_alias,
-			relative: Object.assign(clause_import_relative, { prefix: clause_import_relative_prefix })
-		},
+		import: { alias: clause_import_alias, relative: clause_import_relative },
 		resource: clause_resource
 	},
 	comment: { line: comment_line },

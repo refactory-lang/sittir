@@ -485,7 +485,7 @@ export default grammar(enrich(base), wire({
 			2: field('right')
 		},
 
-		relative_import: { 0: field('dots'), '1/0': field('name') },
+		relative_import: { 0: field('level'), '1/0': field('name') },
 		global_statement: { 1: field('names') },
 		nonlocal_statement: { 1: field('names') },
 		dotted_name: {

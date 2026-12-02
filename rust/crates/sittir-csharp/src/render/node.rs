@@ -3902,8 +3902,6 @@ pub enum TypeArgumentListNode {
     TypeArgumentListUnbound(TypeArgumentListUnboundNode),
     #[kind(kind::TYPE_ARGUMENT_LIST_BOUND)]
     TypeArgumentListBound(TypeArgumentListBoundNode),
-    #[node(verbatim)]
-    Verbatim(VerbatimNode),
 }
 
 impl ::sittir_core::prepare::Prepare for TypeArgumentListNode {
@@ -3911,28 +3909,24 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentListNode {
         match self {
             TypeArgumentListNode::TypeArgumentListUnbound(t) => t.prepare(ctx),
             TypeArgumentListNode::TypeArgumentListBound(t) => t.prepare(ctx),
-            TypeArgumentListNode::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             TypeArgumentListNode::TypeArgumentListUnbound(t) => t.gap_edges(),
             TypeArgumentListNode::TypeArgumentListBound(t) => t.gap_edges(),
-            TypeArgumentListNode::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
             TypeArgumentListNode::TypeArgumentListUnbound(t) => t.snapshot_edge(),
             TypeArgumentListNode::TypeArgumentListBound(t) => t.snapshot_edge(),
-            TypeArgumentListNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             TypeArgumentListNode::TypeArgumentListUnbound(t) => t.source_coordinate(),
             TypeArgumentListNode::TypeArgumentListBound(t) => t.source_coordinate(),
-            TypeArgumentListNode::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -3948,7 +3942,6 @@ impl ::sittir_core::view::KindOf for TypeArgumentListNode {
         match self {
             Self::TypeArgumentListUnbound(inner) => inner.kind_in(kinds),
             Self::TypeArgumentListBound(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(556)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -3965,7 +3958,6 @@ impl ::sittir_core::view::KindOf for TypeArgumentListNodeRecord<'_> {
         match self {
             Self::TypeArgumentListUnbound(inner) => inner.kind_in(kinds),
             Self::TypeArgumentListBound(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(556)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -40999,14 +40991,14 @@ impl ::sittir_core::render::Render for DeclarationListBodyWithoutBodyNode {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_ARGUMENT_LIST_UNBOUND, text, words = 2, built_words = 2, fields = TypeArgumentListUnboundFields, prepare = TypeArgumentListUnboundPrepare, view = TypeArgumentListUnboundNodeRecord, prepare_fn = prepare_type_argument_list_unbound)]
+#[node(kind = kind::TYPE_ARGUMENT_LIST_UNBOUND, layout = [kind::LT, kind::COMMA, kind::GT], words = 3, built_words = 3, order = [comma], edges = ([token(kind::LT)], [token(kind::GT)]), fields = TypeArgumentListUnboundFields, prepare = TypeArgumentListUnboundPrepare, view = TypeArgumentListUnboundNodeRecord, prepare_fn = prepare_type_argument_list_unbound)]
 pub struct TypeArgumentListUnboundNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
-    #[wire(key = "$text")]
-    #[text]
-    pub text: String,
+    #[wire(key = "_comma")]
+    #[slot(presence = kind::COMMA, word = 2, count)]
+    pub comma: u32,
 }
 
 impl ::sittir_core::view::KindOf for TypeArgumentListUnboundNode {
@@ -41066,6 +41058,7 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentListUnboundNode {
 fn prepare_type_argument_list_unbound<N: TypeArgumentListUnboundPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
+    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(556), (None, None), ctx);
     Ok(())
 }
 
@@ -56682,8 +56675,20 @@ fn render_declaration_list_body_with_body<N: DeclarationListBodyWithBodyFields +
     Ok(())
 }
 
-fn render_type_argument_list_unbound<N: TypeArgumentListUnboundFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    w.text(t.text())
+fn render_type_argument_list_unbound<N: TypeArgumentListUnboundFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let comma = node.comma();
+    w.edge(::sittir_core::types::KindId(556), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.text("<")?;
+    w.site_at(options::SITE_TYPE_ARGUMENT_LIST_UNBOUND_LT_AFTER);
+    for _ in 0..comma {
+        w.site_at(options::SITE_TYPE_ARGUMENT_LIST_UNBOUND_COMMA_BEFORE);
+        w.text(",")?;
+        w.site_at(options::SITE_TYPE_ARGUMENT_LIST_UNBOUND_COMMA_AFTER);
+    }
+    w.site_at(options::SITE_TYPE_ARGUMENT_LIST_UNBOUND_GT_BEFORE);
+    w.text(">")?;
+    w.edge(::sittir_core::types::KindId(556), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    Ok(())
 }
 
 fn render_type_argument_list_bound<N: TypeArgumentListBoundFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -57851,7 +57856,6 @@ fn render_type_argument_list(t: &TypeArgumentListNode, w: &mut dyn ::sittir_core
     match t {
         TypeArgumentListNode::TypeArgumentListUnbound(inner) => inner.render(w),
         TypeArgumentListNode::TypeArgumentListBound(inner) => inner.render(w),
-        TypeArgumentListNode::Verbatim(inner) => inner.render(w),
     }
 }
 
@@ -57860,7 +57864,6 @@ fn render_type_argument_list_record(t: &TypeArgumentListNodeRecord<'_>, w: &mut 
     match t {
         TypeArgumentListNodeRecord::TypeArgumentListUnbound(inner) => inner.render(w),
         TypeArgumentListNodeRecord::TypeArgumentListBound(inner) => inner.render(w),
-        TypeArgumentListNodeRecord::Verbatim(inner) => inner.render(w),
     }
 }
 
@@ -61806,7 +61809,7 @@ const _: () = assert!(::core::mem::size_of::<TypeArgumentListBoundNode>() == 48,
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeArgumentListNode>() == 48, "TypeArgumentListNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeArgumentListUnboundNode>() == 32, "TypeArgumentListUnboundNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeArgumentListUnboundNode>() == 16, "TypeArgumentListUnboundNode is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeKeywordNode>() == 0, "TypeKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

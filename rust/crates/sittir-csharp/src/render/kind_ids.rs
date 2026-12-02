@@ -637,7 +637,7 @@ pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_co
     layout: &[],
     indent: KindId(250),
     dedent: KindId(251),
-    inner: &[KindId(252), KindId(259), KindId(273), KindId(287), KindId(293), KindId(302), KindId(305), KindId(308), KindId(312), KindId(315), KindId(333), KindId(357), KindId(359), KindId(361), KindId(363), KindId(373), KindId(388), KindId(390), KindId(391), KindId(399), KindId(455), KindId(460), KindId(464)],
+    inner: &[KindId(252), KindId(259), KindId(273), KindId(287), KindId(293), KindId(302), KindId(305), KindId(308), KindId(312), KindId(315), KindId(333), KindId(357), KindId(359), KindId(361), KindId(363), KindId(373), KindId(388), KindId(390), KindId(391), KindId(399), KindId(455), KindId(460), KindId(464), KindId(556)],
     named_extras: true,
 };
 

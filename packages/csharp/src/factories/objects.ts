@@ -91,7 +91,6 @@ export const _leafRe_buildEscapeSequenceArm2 = /^(?:(?:\\u[0-9a-fA-F]{4}))$/u;
 export const _leafRe_buildEscapeSequenceArm3 = /^(?:(?:\\U[0-9a-fA-F]{8}))$/u;
 export const _leafRe_buildEscapeSequenceArm4 = /^(?:(?:\\[abefnrtv'"\\?0]))$/u;
 export const _leafRe_buildTypeParameterConstraintClass = /^(?:class(?:\?)?)$/u;
-export const _leafRe_buildTypeArgumentListUnbound = /^(?:<(?:,)*>)$/u;
 export const _leafRe_buildInterpolationRegularStart = /^(?:(?:\$+))$/u;
 export const _leafRe_buildInterpolationVerbatimStart = /^(?:(?:@\$+|\$+@))$/u;
 export const _leafRe_buildInterpolationRawStart = _leafRe_buildInterpolationRegularStart;
@@ -21866,17 +21865,23 @@ function buildDeclarationListBodyWithBody$with$body(this: Received<Held>, ...arg
 export const buildDeclarationListBodyWithoutBody: TSKindId.DeclarationListBodyWithoutBody =
 	TSKindId.DeclarationListBodyWithoutBody;
 
-export function buildTypeArgumentListUnbound(text: string): T.TypeArgumentListUnbound.Bound {
-	if (typeof text !== 'string')
-		throw new Error(`type_argument_list_unbound: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`type_argument_list_unbound: text must be non-empty`);
-	if (!_leafRe_buildTypeArgumentListUnbound.test(text))
-		throw new Error(`type_argument_list_unbound: text does not match pattern: ${describeValue(text)}`);
+export function buildTypeArgumentListUnbound(): T.EmptyTypeArgumentListUnbound;
+export function buildTypeArgumentListUnbound(
+	config?: Partial<T.TypeArgumentListUnbound.Config>
+): T.TypeArgumentListUnbound.Bound;
+export function buildTypeArgumentListUnbound(
+	config: Partial<T.TypeArgumentListUnbound.Config> = {}
+): T.TypeArgumentListUnbound.Bound {
+	currentHandle()?.admit?.(TSKindId.TypeArgumentListUnbound, [config]);
+	const _comma = countStorage(config.commas, 0, 'commas');
 	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'type_argument_list_unbound', { commas: _comma });
 	const node = {
 		$type: TSKindId.TypeArgumentListUnbound as const,
+		_comma,
 		$_layout: undefined,
-		$text: () => text,
+		$with: undefined as unknown as object,
+		commas: () => _comma,
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -21884,10 +21889,27 @@ export function buildTypeArgumentListUnbound(text: string): T.TypeArgumentListUn
 		$engine: handle && (() => handle.current),
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	node.$with = { commas: buildTypeArgumentListUnbound$with$commas, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.TypeArgumentListUnbound.Bound;
+}
+
+function buildTypeArgumentListUnbound$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.TypeArgumentListUnbound.Config;
+	switch (setter) {
+		case 'commas':
+			return applySetter(args, (value?: Admit<NonNullable<T.TypeArgumentListUnbound.Config>['commas']>) =>
+				rebuilt(node, handle, () => buildTypeArgumentListUnbound({ ...config, commas: value }))
+			);
+	}
+	throw new Error(`type_argument_list_unbound has no $with.${setter}`);
+}
+function buildTypeArgumentListUnbound$with$commas(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildTypeArgumentListUnbound$with(receiverOf(this, '$with.commas'), 'commas', args);
 }
 
 export function buildTypeArgumentListBound<A extends NonEmptyArray<Admit<T.Type>>>(
@@ -22903,7 +22925,7 @@ export type FluentKindMap = {
 	enum_declaration_without_body: T.EnumDeclarationWithoutBody.Bound;
 	declaration_list_body_with_body: T.DeclarationListBodyWithBody.Bound;
 	declaration_list_body_without_body: T.DeclarationListBodyWithoutBody;
-	type_argument_list_unbound: T.TypeArgumentListUnbound;
+	type_argument_list_unbound: T.TypeArgumentListUnbound.Bound;
 	type_argument_list_bound: T.TypeArgumentListBound.Bound;
 	record_base_names: T.RecordBaseNames.Bound;
 	record_base_primary_constructor: T.RecordBasePrimaryConstructor.Bound;

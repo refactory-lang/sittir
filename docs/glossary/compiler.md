@@ -1038,6 +1038,10 @@ The classification left after every structural check: an all-text subtree is `'p
 // correctly serves all three real callers.
 ```
 
+```text
+A literal repeated as a whole (`isCountedLiteral`), whether a flattened STRING or a REPEAT/REPEAT1 of one STRING, is text only inside a TOKEN, where the lexer reads the repeat as one token; outside one it is slot content, so the rule is not all text.
+```
+
 ### `packages/codegen/src/compiler/codegen-switches.ts::CODEGEN_SWITCHES`
 
 The environment variables that change what codegen emits, declared once: `SITTIR_SLOT_PRESERVATION`, `SITTIR_UNION_SLOT_ROUTING` and `SITTIR_ASSERT_UNIVERSAL_SHAPE`. Each reader reads its switch through `codegenSwitch`, and the source hash (`setCodegenSwitches`) hashes from the same list, so a switch cannot be added without reaching the hash. A variable the generated package reads at run time, or one that only locates a build, is not codegen input and is not listed.
@@ -7316,6 +7320,10 @@ A literal ref whose storage name is its literal text (`name === literal`, a dist
 // in docs/compiler-phase-glossary.md.
 ```
 
+```text
+A stamped terminal (`isStampedTerminal`) and a literal repeated as a whole (`isCountedLiteral`) bear a slot, like a field or a rule reference.
+```
+
 ### `packages/codegen/src/compiler/assemble.ts::isStampedTerminal`
 
 ```text
@@ -7796,6 +7804,18 @@ list then stamps only the token arms (`AssembledList.separatorTokenArms`).
 
 How a `separator-pattern` record names a non-token arm: a pattern as
 `/source/`, any other rule by its type.
+
+### `packages/codegen/src/compiler/assemble.ts::isCountedLiteral`
+
+```text
+A literal repeated as a whole: a STRING whose `multiplicity` is `array` or `nonEmptyArray`, the form a `repeat` or `repeat1` of one fixed token takes after flattening. Outside a TOKEN it is slot content, not text: `hasSlotBearingContent` counts it as slot-bearing and `isAllTextShape` does not count it as text, so a kind whose content is such a repeat (python's `import_prefix`, C#'s `type_argument_list_unbound`) is a branch whose slot stores the repeat as a count (`keywordPresenceKind`) instead of a text leaf. Inside a TOKEN the lexer reads the repeat as one token, so it stays text.
+```
+
+### `packages/codegen/src/compiler/assemble.ts::TextShapeCtx`
+
+```text
+The context of `isAllTextShape`'s walk: `lexed` holds below a TOKEN, where the lexer reads a repeated literal as one token's text (`isCountedLiteral` is text there), and is false above one, where a repeated literal is slot content.
+```
 
 ### `packages/codegen/src/compiler/generate.ts::compileFromPackage`
 

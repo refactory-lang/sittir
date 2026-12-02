@@ -9,11 +9,11 @@ export const records = {
 	ModuleNode: { words: 3, builtWords: 3, statements: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
 	SimpleStatementsNode: { words: 5, builtWords: 3, statements: { word: 2, width: 3, forms: 1, built: 2 } },
 	ImportStatementNode: { words: 5, builtWords: 3, names: { word: 2, width: 3, forms: 1, built: 2 } },
-	ImportPrefixNode: { words: 2, builtWords: 2 },
+	ImportPrefixNode: { words: 3, builtWords: 3, dot: { word: 2, count: true } },
 	RelativeImportNode: {
 		words: 8,
 		builtWords: 4,
-		dots: { word: 2, width: 3, forms: 1, built: 2 },
+		level: { word: 2, width: 3, forms: 1, built: 2 },
 		name: { word: 5, width: 3, forms: 1, built: 3 }
 	},
 	FutureImportStatementNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },

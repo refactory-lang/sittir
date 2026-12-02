@@ -184,6 +184,21 @@ describe('emitRule — kind-gated literal', () => {
 	});
 });
 
+describe('emitRule — count slot', () => {
+	const counted = (name: string, text: string): AssembledNonterminal =>
+		makeSlot({ name, storageName: name, propertyName: name, storageInfo: { kind: 'count', texts: [text], enumKinds: [], enumKindsById: new Map(), collapsesMultiplicity: true } } as Partial<AssembledNonterminal>);
+
+	it('repeats an unnamed literal by its count', () => {
+		const rule = { type: STRING, value: ',', id: 'comma', multiplicity: 'array' } as StringRule;
+		expect(shown(rule, makeCtx({ nodeMap: ownedBy({ comma: counted('comma', ',') }) }))).toBe('⟨repeat comma⟩,⟨end⟩');
+	});
+
+	it('repeats a fielded literal by its count, though linking made it a reference to its token kind', () => {
+		const rule = { type: SYMBOL, name: 'dot', literal: '.', id: 'level', fieldName: 'level', nonterminal: true, multiplicity: 'nonEmptyArray' } as SymbolRule;
+		expect(shown(rule, makeCtx({ nodeMap: ownedBy({ level: counted('level', '.') }) }))).toBe('⟨repeat level⟩.⟨end⟩');
+	});
+});
+
 describe('emitRule — enum', () => {
 	it('emits the first member as a literal', () => {
 		// PR-P: EnumRule is now ChoiceRule with all-STRING members.

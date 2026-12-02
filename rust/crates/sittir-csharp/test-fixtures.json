@@ -107594,7 +107594,7 @@
     "wrappedText": "b = ( int ) y;\n"
   },
   {
-    "expectedOutput": "\nvar d = typeof ( Dictionary<,> ) ; var t = typeof ( Tuple<,,,> ) ;\n",
+    "expectedOutput": "\nvar d = typeof ( Dictionary < , > ) ; var t = typeof ( Tuple < , , , > ) ;\n",
     "grammar": "csharp",
     "input": {
       "$errors": [],
@@ -107632,8 +107632,8 @@
                         }
                       },
                       "_type_argument_list": {
-                        "$text": "<,>",
-                        "$type": 556
+                        "$type": 556,
+                        "_comma": 1
                       }
                     }
                   }
@@ -107674,8 +107674,8 @@
                         }
                       },
                       "_type_argument_list": {
-                        "$text": "<,,,>",
-                        "$type": 556
+                        "$type": 556,
+                        "_comma": 3
                       }
                     }
                   }
@@ -107693,16 +107693,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound))))))))",
-    "expectedSourceOut": "\nvar d = typeof ( Dictionary<,> ) ; var t = typeof ( Tuple<,,,> ) ;\n",
+    "expectedSourceOut": "\nvar d = typeof ( Dictionary < , > ) ; var t = typeof ( Tuple < , , , > ) ;\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\nvar d = typeof(Dictionary<,>);\nvar t = typeof(Tuple<,,,>);\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nvar d = typeof ( Dictionary<,> ) ; var t = typeof ( Tuple<,,,> ) ;\n"
+    "wrappedText": "\nvar d = typeof ( Dictionary < , > ) ; var t = typeof ( Tuple < , , , > ) ;\n"
   },
   {
-    "expectedOutput": "var d = typeof ( Dictionary<,> ) ;",
+    "expectedOutput": "var d = typeof ( Dictionary < , > ) ;",
     "grammar": "csharp",
     "input": {
       "$type": 254,
@@ -107736,8 +107736,8 @@
                     }
                   },
                   "_type_argument_list": {
-                    "$text": "<,>",
-                    "$type": 556
+                    "$type": 556,
+                    "_comma": 1
                   }
                 }
               }
@@ -107753,16 +107753,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound)))))))",
-    "expectedSourceOut": "var d = typeof ( Dictionary<,> ) ;",
+    "expectedSourceOut": "var d = typeof ( Dictionary < , > ) ;",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "global_statement",
     "sourceIn": "var d = typeof(Dictionary<,>);",
     "wrappedOffset": 0,
-    "wrappedText": "var d = typeof ( Dictionary<,> ) ;\n"
+    "wrappedText": "var d = typeof ( Dictionary < , > ) ;\n"
   },
   {
-    "expectedOutput": "var t = typeof ( Tuple<,,,> ) ;",
+    "expectedOutput": "var t = typeof ( Tuple < , , , > ) ;",
     "grammar": "csharp",
     "input": {
       "$type": 254,
@@ -107796,8 +107796,8 @@
                     }
                   },
                   "_type_argument_list": {
-                    "$text": "<,,,>",
-                    "$type": 556
+                    "$type": 556,
+                    "_comma": 3
                   }
                 }
               }
@@ -107813,16 +107813,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound)))))))",
-    "expectedSourceOut": "var t = typeof ( Tuple<,,,> ) ;",
+    "expectedSourceOut": "var t = typeof ( Tuple < , , , > ) ;",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "global_statement",
     "sourceIn": "var t = typeof(Tuple<,,,>);",
     "wrappedOffset": 0,
-    "wrappedText": "var t = typeof ( Tuple<,,,> ) ;\n"
+    "wrappedText": "var t = typeof ( Tuple < , , , > ) ;\n"
   },
   {
-    "expectedOutput": "var d = typeof ( Dictionary<,> ) ;",
+    "expectedOutput": "var d = typeof ( Dictionary < , > ) ;",
     "grammar": "csharp",
     "input": {
       "$type": 377,
@@ -107854,8 +107854,8 @@
                   }
                 },
                 "_type_argument_list": {
-                  "$text": "<,>",
-                  "$type": 556
+                  "$type": 556,
+                  "_comma": 1
                 }
               }
             }
@@ -107870,16 +107870,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound))))))",
-    "expectedSourceOut": "var d = typeof ( Dictionary<,> ) ;",
+    "expectedSourceOut": "var d = typeof ( Dictionary < , > ) ;",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "local_declaration_statement",
     "sourceIn": "var d = typeof(Dictionary<,>);",
     "wrappedOffset": 0,
-    "wrappedText": "var d = typeof ( Dictionary<,> ) ;\n"
+    "wrappedText": "var d = typeof ( Dictionary < , > ) ;\n"
   },
   {
-    "expectedOutput": "var t = typeof ( Tuple<,,,> ) ;",
+    "expectedOutput": "var t = typeof ( Tuple < , , , > ) ;",
     "grammar": "csharp",
     "input": {
       "$type": 377,
@@ -107911,8 +107911,8 @@
                   }
                 },
                 "_type_argument_list": {
-                  "$text": "<,,,>",
-                  "$type": 556
+                  "$type": 556,
+                  "_comma": 3
                 }
               }
             }
@@ -107927,16 +107927,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound))))))",
-    "expectedSourceOut": "var t = typeof ( Tuple<,,,> ) ;",
+    "expectedSourceOut": "var t = typeof ( Tuple < , , , > ) ;",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "local_declaration_statement",
     "sourceIn": "var t = typeof(Tuple<,,,>);",
     "wrappedOffset": 0,
-    "wrappedText": "var t = typeof ( Tuple<,,,> ) ;\n"
+    "wrappedText": "var t = typeof ( Tuple < , , , > ) ;\n"
   },
   {
-    "expectedOutput": "var d = typeof ( Dictionary<,> )",
+    "expectedOutput": "var d = typeof ( Dictionary < , > )",
     "grammar": "csharp",
     "input": {
       "$type": 318,
@@ -107963,8 +107963,8 @@
                 }
               },
               "_type_argument_list": {
-                "$text": "<,>",
-                "$type": 556
+                "$type": 556,
+                "_comma": 1
               }
             }
           }
@@ -107978,16 +107978,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound)))))",
-    "expectedSourceOut": "var d = typeof ( Dictionary<,> )",
+    "expectedSourceOut": "var d = typeof ( Dictionary < , > )",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "variable_declaration",
     "sourceIn": "var d = typeof(Dictionary<,>)",
     "wrappedOffset": 0,
-    "wrappedText": "var d = typeof ( Dictionary<,> );\n"
+    "wrappedText": "var d = typeof ( Dictionary < , > );\n"
   },
   {
-    "expectedOutput": "var t = typeof ( Tuple<,,,> )",
+    "expectedOutput": "var t = typeof ( Tuple < , , , > )",
     "grammar": "csharp",
     "input": {
       "$type": 318,
@@ -108014,8 +108014,8 @@
                 }
               },
               "_type_argument_list": {
-                "$text": "<,,,>",
-                "$type": 556
+                "$type": 556,
+                "_comma": 3
               }
             }
           }
@@ -108029,16 +108029,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier (identifier_token)) expression: (typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound)))))",
-    "expectedSourceOut": "var t = typeof ( Tuple<,,,> )",
+    "expectedSourceOut": "var t = typeof ( Tuple < , , , > )",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "variable_declaration",
     "sourceIn": "var t = typeof(Tuple<,,,>)",
     "wrappedOffset": 0,
-    "wrappedText": "var t = typeof ( Tuple<,,,> );\n"
+    "wrappedText": "var t = typeof ( Tuple < , , , > );\n"
   },
   {
-    "expectedOutput": "d = typeof ( Dictionary<,> )",
+    "expectedOutput": "d = typeof ( Dictionary < , > )",
     "grammar": "csharp",
     "input": {
       "$type": 320,
@@ -108061,8 +108061,8 @@
             }
           },
           "_type_argument_list": {
-            "$text": "<,>",
-            "$type": 556
+            "$type": 556,
+            "_comma": 1
           }
         }
       }
@@ -108074,16 +108074,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declarator name: (identifier (identifier_token)) expression: (typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound))))",
-    "expectedSourceOut": "d = typeof ( Dictionary<,> )",
+    "expectedSourceOut": "d = typeof ( Dictionary < , > )",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "variable_declarator",
     "sourceIn": "d = typeof(Dictionary<,>)",
     "wrappedOffset": 2,
-    "wrappedText": "A d = typeof ( Dictionary<,> );\n"
+    "wrappedText": "A d = typeof ( Dictionary < , > );\n"
   },
   {
-    "expectedOutput": "t = typeof ( Tuple<,,,> )",
+    "expectedOutput": "t = typeof ( Tuple < , , , > )",
     "grammar": "csharp",
     "input": {
       "$type": 320,
@@ -108106,8 +108106,8 @@
             }
           },
           "_type_argument_list": {
-            "$text": "<,,,>",
-            "$type": 556
+            "$type": 556,
+            "_comma": 3
           }
         }
       }
@@ -108119,13 +108119,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declarator name: (identifier (identifier_token)) expression: (typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound))))",
-    "expectedSourceOut": "t = typeof ( Tuple<,,,> )",
+    "expectedSourceOut": "t = typeof ( Tuple < , , , > )",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "variable_declarator",
     "sourceIn": "t = typeof(Tuple<,,,>)",
     "wrappedOffset": 2,
-    "wrappedText": "A t = typeof ( Tuple<,,,> );\n"
+    "wrappedText": "A t = typeof ( Tuple < , , , > );\n"
   },
   {
     "expectedOutput": "d",
@@ -108228,7 +108228,7 @@
     "wrappedText": "enum A: byte { One, Two = 2, Three = 0x03 }\n\nenum Tuple;\n"
   },
   {
-    "expectedOutput": "typeof ( Dictionary<,> )",
+    "expectedOutput": "typeof ( Dictionary < , > )",
     "grammar": "csharp",
     "input": {
       "$type": 471,
@@ -108242,8 +108242,8 @@
           }
         },
         "_type_argument_list": {
-          "$text": "<,>",
-          "$type": 556
+          "$type": 556,
+          "_comma": 1
         }
       }
     },
@@ -108254,16 +108254,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound)))",
-    "expectedSourceOut": "typeof ( Dictionary<,> )",
+    "expectedSourceOut": "typeof ( Dictionary < , > )",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "typeof_expression",
     "sourceIn": "typeof(Dictionary<,>)",
     "wrappedOffset": 6,
-    "wrappedText": "A y = typeof ( Dictionary<,> );\n"
+    "wrappedText": "A y = typeof ( Dictionary < , > );\n"
   },
   {
-    "expectedOutput": "typeof ( Tuple<,,,> )",
+    "expectedOutput": "typeof ( Tuple < , , , > )",
     "grammar": "csharp",
     "input": {
       "$type": 471,
@@ -108277,8 +108277,8 @@
           }
         },
         "_type_argument_list": {
-          "$text": "<,,,>",
-          "$type": 556
+          "$type": 556,
+          "_comma": 3
         }
       }
     },
@@ -108289,16 +108289,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(typeof_expression type: (generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound)))",
-    "expectedSourceOut": "typeof ( Tuple<,,,> )",
+    "expectedSourceOut": "typeof ( Tuple < , , , > )",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "typeof_expression",
     "sourceIn": "typeof(Tuple<,,,>)",
     "wrappedOffset": 6,
-    "wrappedText": "A y = typeof ( Tuple<,,,> );\n"
+    "wrappedText": "A y = typeof ( Tuple < , , , > );\n"
   },
   {
-    "expectedOutput": "Dictionary<,>",
+    "expectedOutput": "Dictionary < , >",
     "grammar": "csharp",
     "input": {
       "$type": 327,
@@ -108310,8 +108310,8 @@
         }
       },
       "_type_argument_list": {
-        "$text": "<,>",
-        "$type": 556
+        "$type": 556,
+        "_comma": 1
       }
     },
     "kind": "render",
@@ -108321,16 +108321,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound))",
-    "expectedSourceOut": "Dictionary<,>",
+    "expectedSourceOut": "Dictionary < , >",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "generic_name",
     "sourceIn": "Dictionary<,>",
     "wrappedOffset": 17,
-    "wrappedText": "public class F : Dictionary<,> { }\n"
+    "wrappedText": "public class F : Dictionary < , > { }\n"
   },
   {
-    "expectedOutput": "Tuple<,,,>",
+    "expectedOutput": "Tuple < , , , >",
     "grammar": "csharp",
     "input": {
       "$type": 327,
@@ -108342,8 +108342,8 @@
         }
       },
       "_type_argument_list": {
-        "$text": "<,,,>",
-        "$type": 556
+        "$type": 556,
+        "_comma": 3
       }
     },
     "kind": "render",
@@ -108353,13 +108353,57 @@
   {
     "edits": [],
     "expectedReparseTree": "(generic_name identifier: (identifier (identifier_token)) type_argument_list: (type_argument_list_unbound))",
-    "expectedSourceOut": "Tuple<,,,>",
+    "expectedSourceOut": "Tuple < , , , >",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "generic_name",
     "sourceIn": "Tuple<,,,>",
     "wrappedOffset": 17,
-    "wrappedText": "public class F : Tuple<,,,> { }\n"
+    "wrappedText": "public class F : Tuple < , , , > { }\n"
+  },
+  {
+    "expectedOutput": "< , >",
+    "grammar": "csharp",
+    "input": {
+      "$type": 556,
+      "_comma": 1
+    },
+    "kind": "render",
+    "pattern": "type_argument_list_unbound",
+    "source": "\nvar d = typeof(Dictionary<,>);\nvar t = typeof(Tuple<,,,>);\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_argument_list_unbound)",
+    "expectedSourceOut": "< , >",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "type_argument_list_unbound",
+    "sourceIn": "<,>",
+    "wrappedOffset": 22,
+    "wrappedText": "public class F : Tuple< , > { }\n"
+  },
+  {
+    "expectedOutput": "< , , , >",
+    "grammar": "csharp",
+    "input": {
+      "$type": 556,
+      "_comma": 3
+    },
+    "kind": "render",
+    "pattern": "type_argument_list_unbound",
+    "source": "\nvar d = typeof(Dictionary<,>);\nvar t = typeof(Tuple<,,,>);\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_argument_list_unbound)",
+    "expectedSourceOut": "< , , , >",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "type_argument_list_unbound",
+    "sourceIn": "<,,,>",
+    "wrappedOffset": 22,
+    "wrappedText": "public class F : Tuple< , , , > { }\n"
   },
   {
     "expectedOutput": "\nvar a = default ( int ) ; int b = default ;\n",

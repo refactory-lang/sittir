@@ -88,7 +88,6 @@ import {
 	_leafRe_buildEscapeSequenceArm3,
 	_leafRe_buildEscapeSequenceArm4,
 	_leafRe_buildTypeParameterConstraintClass,
-	_leafRe_buildTypeArgumentListUnbound,
 	_leafRe_buildInterpolationRegularStart,
 	_leafRe_buildInterpolationVerbatimStart,
 	_leafRe_buildInterpolationRawStart,
@@ -31331,34 +31330,82 @@ function withDeclarationListBodyWithBody(node: object, setter: string, args: rea
 export const buildDeclarationListBodyWithoutBody: TSKindId.DeclarationListBodyWithoutBody =
 	TSKindId.DeclarationListBodyWithoutBody;
 
-export function buildTypeArgumentListUnbound(text: string): T.TypeArgumentListUnbound.Bound {
-	if (typeof text !== 'string')
-		throw new Error(`type_argument_list_unbound: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`type_argument_list_unbound: text must be non-empty`);
-	if (!_leafRe_buildTypeArgumentListUnbound.test(text))
-		throw new Error(`type_argument_list_unbound: text does not match pattern: ${describeValue(text)}`);
+export function buildTypeArgumentListUnbound(): T.EmptyTypeArgumentListUnbound;
+export function buildTypeArgumentListUnbound(
+	config?: Partial<T.TypeArgumentListUnbound.Config>
+): T.TypeArgumentListUnbound.Bound;
+export function buildTypeArgumentListUnbound(
+	config: Partial<T.TypeArgumentListUnbound.Config> = {}
+): T.TypeArgumentListUnbound.Bound {
+	currentHandle()?.admit?.(TSKindId.TypeArgumentListUnbound, [config]);
+	const _comma = countStorage(config.commas, 0, 'commas');
 	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafTypeArgumentListUnbound, text) as unknown as T.TypeArgumentListUnbound.Bound;
+	if (handle !== undefined) admitChildren(handle, 'type_argument_list_unbound', { commas: _comma });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.TypeArgumentListUnbound as const, { _comma });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.TypeArgumentListUnbound as const);
+		storeCount(record.data, record.base + 2, _comma);
+		const node = arena.view(record);
+		return node as unknown as T.TypeArgumentListUnbound.Bound;
+	});
 }
 
-function leafTypeArgumentListUnbound(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
-	const node = {
-		$type: TSKindId.TypeArgumentListUnbound as const,
-		$tree: tree,
-		$entry: entry,
-		$site: site,
-		$_layout: undefined,
-		$text: leafText,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$trivia: undefined as unknown as object,
-		$engine: handleEngine,
-		[LEAF_SITES]: null,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
-	return node;
+function buildTypeArgumentListUnbound$patch(
+	source: object,
+	config: Partial<T.TypeArgumentListUnbound.Config> = {}
+): T.TypeArgumentListUnbound.Bound {
+	currentHandle()?.admit?.(TSKindId.TypeArgumentListUnbound, [config]);
+	const _comma = countStorage(config.commas, 0, 'commas');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'type_argument_list_unbound', { commas: _comma });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.TypeArgumentListUnbound as const, { _comma });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.TypeArgumentListUnbound as const);
+		patchCount(record, 2, _comma);
+		const node = arena.view(record);
+		return node as unknown as T.TypeArgumentListUnbound.Bound;
+	});
+}
+function buildTypeArgumentListUnbound$set(
+	source: object,
+	...[slot, input]: ['commas', Partial<T.TypeArgumentListUnbound.Config>]
+): T.TypeArgumentListUnbound.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'commas':
+				return buildTypeArgumentListUnbound$patch(source, {
+					...(inputs.config as T.TypeArgumentListUnbound.Config),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'commas': {
+			const config = input;
+			const _comma = countStorage(config.commas, 0, 'commas');
+			return setSlot(
+				source,
+				TSKindId.TypeArgumentListUnbound as const,
+				'type_argument_list_unbound',
+				0,
+				'commas',
+				_comma
+			) as unknown as T.TypeArgumentListUnbound.Bound;
+		}
+	}
+}
+function withTypeArgumentListUnbound(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'commas':
+			return applySetter(args, (value?: Admit<NonNullable<T.TypeArgumentListUnbound.Config>['commas']>) =>
+				rebuilt(node, handle, () => buildTypeArgumentListUnbound$set(node, 'commas', { commas: value }))
+			);
+	}
+	throw new Error(`type_argument_list_unbound has no $with.${setter}`);
 }
 
 export function buildTypeArgumentListBound<A extends NonEmptyArray<Admit<T.Type>>>(
@@ -32596,7 +32643,7 @@ export type FluentKindMap = {
 	enum_declaration_without_body: T.EnumDeclarationWithoutBody.Bound;
 	declaration_list_body_with_body: T.DeclarationListBodyWithBody.Bound;
 	declaration_list_body_without_body: T.DeclarationListBodyWithoutBody;
-	type_argument_list_unbound: T.TypeArgumentListUnbound;
+	type_argument_list_unbound: T.TypeArgumentListUnbound.Bound;
 	type_argument_list_bound: T.TypeArgumentListBound.Bound;
 	record_base_names: T.RecordBaseNames.Bound;
 	record_base_primary_constructor: T.RecordBasePrimaryConstructor.Bound;
@@ -33171,6 +33218,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		552: withEnumDeclarationWithBody,
 		553: withEnumDeclarationWithoutBody,
 		554: withDeclarationListBodyWithBody,
+		556: withTypeArgumentListUnbound,
 		557: withTypeArgumentListBound,
 		558: withRecordBaseNames,
 		559: withRecordBasePrimaryConstructor,
@@ -33421,6 +33469,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		552: 7,
 		553: 6,
 		554: 3,
+		556: 3,
 		557: 3,
 		558: 3,
 		559: 4,
@@ -33671,6 +33720,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		552: 2,
 		553: 2,
 		554: 2,
+		556: 3,
 		557: 2,
 		558: 2,
 		559: 2,
@@ -34565,6 +34615,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 5, 3, 1, 0, '_base_list']
 		],
 		554: [[2, 2, 3, 1, 0, '_body']],
+		556: [[2]],
 		557: [[2, 2, 1, 3, 4, '_type']],
 		558: [[2, 2, 1, 1, 3, '_name']],
 		559: [
@@ -34606,7 +34657,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		243: leafRawStringContent,
 		263: leafAttributeTargetSpecifier,
 		444: leafInterpolationFormatClause,
-		547: leafTypeParameterConstraintClass,
-		556: leafTypeArgumentListUnbound
+		547: leafTypeParameterConstraintClass
 	})
 });

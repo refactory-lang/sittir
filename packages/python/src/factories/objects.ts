@@ -64,6 +64,7 @@ import {
 	admitAliasContent,
 	admitSplicedEnvelope,
 	coerceKindEnumStorage,
+	countStorage,
 	kindIdStorage,
 	listStorage,
 	numberText,
@@ -111,7 +112,6 @@ export const _reservedWordList_buildIdentifier = [
 ] as const;
 export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
 export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
-export const _leafRe_buildImportPrefix = /^(?:(?:\.)+)$/u;
 export const _leafRe_buildFormatSpecifierText = /^(?:(?:[^{}\n]+))$/u;
 export const _leafRe_buildTypeConversion = /^(?:(?:![a-z]))$/u;
 export const _leafRe_buildIdentifier = /^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
@@ -461,16 +461,17 @@ function buildImportStatement$with$names(this: Received<Held>, ...args: unknown[
 	return buildImportStatement$with(receiverOf(this, '$with.names'), 'names', args);
 }
 
-export function buildImportPrefix(text: string): T.ImportPrefix.Bound {
-	if (typeof text !== 'string') throw new Error(`import_prefix: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`import_prefix: text must be non-empty`);
-	if (!_leafRe_buildImportPrefix.test(text))
-		throw new Error(`import_prefix: text does not match pattern: ${describeValue(text)}`);
+export function buildImportPrefix(config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportPrefix, [config]);
+	const _dot = countStorage(config.dots, 1, 'dots');
 	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'import_prefix', { dots: _dot });
 	const node = {
 		$type: TSKindId.ImportPrefix as const,
+		_dot,
 		$_layout: undefined,
-		$text: () => text,
+		$with: undefined as unknown as object,
+		dots: () => _dot,
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -478,29 +479,46 @@ export function buildImportPrefix(text: string): T.ImportPrefix.Bound {
 		$engine: handle && (() => handle.current),
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[Symbol.dispose]: releaseNothing
 	};
+	node.$with = { dots: buildImportPrefix$with$dots, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImportPrefix.Bound;
 }
 
+function buildImportPrefix$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ImportPrefix.Config;
+	switch (setter) {
+		case 'dots':
+			return applySetter(args, (value: Admit<NonNullable<T.ImportPrefix.Config>['dots']>) =>
+				rebuilt(node, handle, () => buildImportPrefix({ ...config, dots: value }))
+			);
+	}
+	throw new Error(`import_prefix has no $with.${setter}`);
+}
+function buildImportPrefix$with$dots(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildImportPrefix$with(receiverOf(this, '$with.dots'), 'dots', args);
+}
+
 export function buildRelativeImport<
-	DotsSlot extends T.RelativeImport.Config['dots'],
+	LevelSlot extends T.RelativeImport.Config['level'],
 	NameSlot extends T.RelativeImport.Config['name']
->(config: RefusingConfig<T.RelativeImport.Config, { dots: DotsSlot; name: NameSlot }>): T.RelativeImport.Bound;
+>(config: RefusingConfig<T.RelativeImport.Config, { level: LevelSlot; name: NameSlot }>): T.RelativeImport.Bound;
 export function buildRelativeImport(config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
-	const _dots = config.dots;
+	const _level = config.level;
 	const _name = config.name;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'relative_import', { dots: _dots, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
 	const node = {
 		$type: TSKindId.RelativeImport as const,
-		_dots,
+		_level,
 		_name,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		dots: () => hydrateStoredSlot(node, '_dots'),
+		level: () => hydrateStoredSlot(node, '_level'),
 		name: () => hydrateStoredSlot(node, '_name'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
@@ -512,7 +530,7 @@ export function buildRelativeImport(config: T.RelativeImport.Config): T.Relative
 		[INPUT]: config,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { dots: buildRelativeImport$with$dots, name: buildRelativeImport$with$name, [RECEIVER]: node };
+	node.$with = { level: buildRelativeImport$with$level, name: buildRelativeImport$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RelativeImport.Bound;
 }
@@ -521,9 +539,9 @@ function buildRelativeImport$with(node: Held, setter: string, args: readonly unk
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.RelativeImport.Config;
 	switch (setter) {
-		case 'dots':
+		case 'level':
 			return applySetter(args, (value: Admit<T.ImportPrefix>) =>
-				rebuilt(node, handle, () => buildRelativeImport({ ...config, dots: value }))
+				rebuilt(node, handle, () => buildRelativeImport({ ...config, level: value }))
 			);
 		case 'name':
 			return applySetter(args, (value?: Admit<T.DottedName>) =>
@@ -532,8 +550,8 @@ function buildRelativeImport$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`relative_import has no $with.${setter}`);
 }
-function buildRelativeImport$with$dots(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildRelativeImport$with(receiverOf(this, '$with.dots'), 'dots', args);
+function buildRelativeImport$with$level(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildRelativeImport$with(receiverOf(this, '$with.level'), 'level', args);
 }
 function buildRelativeImport$with$name(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildRelativeImport$with(receiverOf(this, '$with.name'), 'name', args);
@@ -15656,7 +15674,7 @@ export type FluentKindMap = {
 	module: T.Module.Bound;
 	_simple_statements: T.SimpleStatements.Bound;
 	import_statement: T.ImportStatement.Bound;
-	import_prefix: T.ImportPrefix;
+	import_prefix: T.ImportPrefix.Bound;
 	relative_import: T.RelativeImport.Bound;
 	future_import_statement: T.FutureImportStatement.Bound;
 	import_from_statement: T.ImportFromStatement.Bound;

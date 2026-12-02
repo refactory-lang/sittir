@@ -1001,11 +1001,11 @@ export interface SoleSlotFacts {
 	readonly nonEmpty: boolean;
 }
 
-export function soleSlotFacts(node: AssembledNode, _nodeMap: NodeMap): SoleSlotFacts | null {
+export function soleSlotFacts(node: AssembledNode, nodeMap: NodeMap): SoleSlotFacts | null {
 	if (!isSlotBearingCompound(node)) return null;
 	const slot = node.soleSlot;
 	if (slot === undefined) return null;
-	return { slot, multiple: isMultiple(slot), required: isRequired(slot), nonEmpty: isNonEmpty(slot) };
+	return { slot, multiple: isListStorage(slot, nodeMap), required: isRequired(slot), nonEmpty: isNonEmpty(slot) };
 }
 
 export interface KindEnumTextEntry {
@@ -1187,6 +1187,11 @@ export function leadingOptionsOf(node: AssembledNode, nodeMap: NodeMap): Leading
 		: { type: `T.${node.typeName}.Options`, keys: registered.map((slot) => slot.propertyName) };
 }
 
+export function isListStorage(f: AssembledNonterminal, nodeMap: NodeMap): boolean {
+	const kind = resolveFieldStorageInfo(f, nodeMap).kind;
+	return isMultiple(f) && kind !== 'boolean' && kind !== 'count' && kind !== 'bitflag';
+}
+
 export function classifyFactoryShape(
 	node: AssembledNode,
 	nodeMap: NodeMap,
@@ -1199,7 +1204,7 @@ export function classifyFactoryShape(
 	if (node instanceof AbstractAssembledCompound) {
 		const slot = node.soleSlot;
 		if (slot !== undefined) {
-			if (isMultiple(slot)) return 'spread';
+			if (isListStorage(slot, nodeMap)) return 'spread';
 			if (!resolveDirectFactorySlot(node, nodeMap)) return 'config';
 			return forwardedTargetKind(node, nodeMap) !== null ? 'forwarded' : 'direct';
 		}

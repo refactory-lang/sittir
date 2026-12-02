@@ -399,13 +399,6 @@ declare module './clause.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'clause.import.relative'> = 'clause.import.relative'
 			> extends fromImports.Clause.Import.Relative<G, K> {}
-			namespace Relative {
-				interface Prefix<
-					G extends GrammarMap,
-					K extends gate.Under<'clause.import.relative.prefix'> = 'clause.import.relative.prefix'
-				> extends fromImports.Clause.Import.Relative.Prefix<G, K> {}
-				type Any<G extends GrammarMap> = V.Clause.Import.Relative<G> | V.Clause.Import.Relative.Prefix<G>;
-			}
 			interface Require<
 				G extends GrammarMap,
 				K extends gate.Under<'clause.import.require'> = 'clause.import.require'
@@ -440,7 +433,6 @@ declare module './clause.ts' {
 				| V.Clause.Import.Names<G>
 				| V.Clause.Import.Namespace<G>
 				| V.Clause.Import.Relative<G>
-				| V.Clause.Import.Relative.Prefix<G>
 				| V.Clause.Import.Require<G>
 				| V.Clause.Import.Specifier<G>
 				| V.Clause.Import.Specifier.Typeof<G>
@@ -524,7 +516,6 @@ declare module './clause.ts' {
 			| V.Clause.Import.Names<G>
 			| V.Clause.Import.Namespace<G>
 			| V.Clause.Import.Relative<G>
-			| V.Clause.Import.Relative.Prefix<G>
 			| V.Clause.Import.Require<G>
 			| V.Clause.Import.Specifier<G>
 			| V.Clause.Import.Specifier.Typeof<G>
@@ -5375,7 +5366,6 @@ declare module './map.ts' {
 		readonly 'clause.import.names': gate.In<G, features.JavaScriptModules, V.Clause.Import.Names<G>>;
 		readonly 'clause.import.namespace': gate.In<G, features.JavaScriptModules, V.Clause.Import.Namespace<G>>;
 		readonly 'clause.import.relative': gate.In<G, features.FromImports, V.Clause.Import.Relative<G>>;
-		readonly 'clause.import.relative.prefix': gate.In<G, features.FromImports, V.Clause.Import.Relative.Prefix<G>>;
 		readonly 'clause.import.require': gate.In<G, features.JavaScriptModules, V.Clause.Import.Require<G>>;
 		readonly 'clause.import.specifier': gate.In<G, features.JavaScriptModules, V.Clause.Import.Specifier<G>>;
 		readonly 'clause.import.specifier.typeof': gate.In<

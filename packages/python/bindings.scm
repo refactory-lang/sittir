@@ -137,7 +137,7 @@
 (for_in_clause) @clause.comprehension.for
 (if_clause) @clause.comprehension.if
 (relative_import) @clause.import.relative
-(import_prefix) @clause.import.relative.prefix
+(relative_import level: (import_prefix "." @level))
 (aliased_import) @clause.import.alias
 (aliased_import alias: (_) @rename)
 (wildcard_import) @clause.import.wildcard

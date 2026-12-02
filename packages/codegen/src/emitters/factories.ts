@@ -127,7 +127,8 @@ import {
 	withTrailingParam,
 	type RefusingParams,
 	spelledReadImports,
-	keywordPresenceIsNonEmptyRepeat
+	keywordPresenceIsNonEmptyRepeat,
+	isListStorage
 } from './shared.ts';
 import {
 	collectRefineKindInfos,
@@ -980,11 +981,6 @@ export function slotStorageCoercion(
 		case 'verbatim':
 			return undefined;
 	}
-}
-
-function isListStorage(f: AssembledNonterminal, nodeMap: NodeMap): boolean {
-	const kind = resolveFieldStorageInfo(f, nodeMap).kind;
-	return isMultiple(f) && kind !== 'boolean' && kind !== 'count' && kind !== 'bitflag';
 }
 
 function storedSlotValueExpr(

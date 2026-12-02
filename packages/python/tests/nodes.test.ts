@@ -57,21 +57,25 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('import_prefix', () => {
 		it('factory produces correct type', () => {
-			const node = ir.importPrefix('.');
+			const node = ir.importPrefix({ dots: 1 });
 			expect(node.$type).toBe(TSKindId.ImportPrefix);
 			expectBuiltNode(node);
-			expect(node.$text()).toBe('.');
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.importPrefix({ dots: 1 });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
 	describe('relative_import', () => {
 		it('factory produces correct type', () => {
-			const node = ir.relativeImport({ dots: { $type: TSKindId.ImportPrefix, text: '.' } as never });
+			const node = ir.relativeImport({ level: { $type: TSKindId.ImportPrefix, dots: 1 } as never });
 			expect(node.$type).toBe(TSKindId.RelativeImport);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.relativeImport({ dots: { $type: TSKindId.ImportPrefix, text: '.' } as never });
+			const node = ir.relativeImport({ level: { $type: TSKindId.ImportPrefix, dots: 1 } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -129,7 +133,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importFromStatement({
 				moduleName: {
 					$type: TSKindId.RelativeImport,
-					dots: { $type: TSKindId.ImportPrefix, text: '.' } as never
+					level: { $type: TSKindId.ImportPrefix, dots: 1 } as never
 				} as never,
 				content: TSKindId.WildcardImport as never
 			});
@@ -140,7 +144,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importFromStatement({
 				moduleName: {
 					$type: TSKindId.RelativeImport,
-					dots: { $type: TSKindId.ImportPrefix, text: '.' } as never
+					level: { $type: TSKindId.ImportPrefix, dots: 1 } as never
 				} as never,
 				content: TSKindId.WildcardImport as never
 			});
@@ -154,7 +158,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importFromStatement.wildcardImport({
 				moduleName: {
 					$type: TSKindId.RelativeImport,
-					dots: { $type: TSKindId.ImportPrefix, text: '.' } as never
+					level: { $type: TSKindId.ImportPrefix, dots: 1 } as never
 				} as never
 			});
 			expect(node.$type).toBe(TSKindId.ImportFromStatement);
@@ -166,7 +170,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importFromStatement.importList({
 				moduleName: {
 					$type: TSKindId.RelativeImport,
-					dots: { $type: TSKindId.ImportPrefix, text: '.' } as never
+					level: { $type: TSKindId.ImportPrefix, dots: 1 } as never
 				} as never,
 				content: [{ $type: TSKindId.DottedName, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never]
 			});
@@ -178,7 +182,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importFromStatement.parenthesizedImportList({
 				moduleName: {
 					$type: TSKindId.RelativeImport,
-					dots: { $type: TSKindId.ImportPrefix, text: '.' } as never
+					level: { $type: TSKindId.ImportPrefix, dots: 1 } as never
 				} as never,
 				content: ir.importList({
 					$type: TSKindId.DottedName,

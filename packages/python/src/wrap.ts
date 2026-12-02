@@ -55,6 +55,8 @@ import {
 	isRecordPosition,
 	positionWords,
 	recordPresent,
+	recordCount,
+	countStorage,
 	recordFlag,
 	childSlot,
 	childItems,
@@ -389,13 +391,61 @@ function wrapImportStatement$names$native(this: object) {
 	return hydrateSlot<T.Names>(this, '_names', tree);
 }
 
+export function wrapImportPrefix(data: T.ImportPrefix, tree: TreeHandle): T.ImportPrefix.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImportPrefix as const,
+		dots() {
+			return this._dot;
+		},
+		$with: undefined as unknown as object,
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
+		$engine: handle && (() => handle.current),
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[READ_TREE]: tree,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { dots: wrapImportPrefix$with$dots, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImportPrefix.Parsed;
+}
+function wrapImportPrefix$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImportPrefix;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'dots':
+			return applySetter(args, (v: NonNullable<T.ImportPrefix['_dot']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportPrefix(
+						{ ...$edited(data), _dot: admitSlot(handle, 'import_prefix', 'dots', countStorage(v, 1, 'dots')) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`import_prefix has no $with.${setter}`);
+}
+function wrapImportPrefix$with$dots(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapImportPrefix$with(receiverOf(this, '$with.dots'), 'dots', args);
+}
+
 export function wrapRelativeImport(data: T.RelativeImport, tree: TreeHandle): T.RelativeImport.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.RelativeImport as const,
-		dots() {
-			return hydrateSlot<T.ImportPrefix>(this, '_dots', tree);
+		level() {
+			return hydrateSlot<T.ImportPrefix>(this, '_level', tree);
 		},
 		name() {
 			return hydrateSlot<T.DottedName | undefined>(this, '_name', tree);
@@ -415,7 +465,7 @@ export function wrapRelativeImport(data: T.RelativeImport, tree: TreeHandle): T.
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { dots: wrapRelativeImport$with$dots, name: wrapRelativeImport$with$name, [RECEIVER]: node };
+	node.$with = { level: wrapRelativeImport$with$level, name: wrapRelativeImport$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RelativeImport.Parsed;
 }
@@ -424,10 +474,10 @@ function wrapRelativeImport$with(node: Held, setter: string, args: readonly unkn
 	const data = node[INPUT] as T.RelativeImport;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'dots':
-			return applySetter(args, (v: NonNullable<T.RelativeImport['_dots']>) =>
+		case 'level':
+			return applySetter(args, (v: NonNullable<T.RelativeImport['_level']>) =>
 				rebuilt(node, handle, () =>
-					wrapRelativeImport({ ...$edited(data), _dots: admitSlot(handle, 'relative_import', 'dots', v) }, tree)
+					wrapRelativeImport({ ...$edited(data), _level: admitSlot(handle, 'relative_import', 'level', v) }, tree)
 				)
 			);
 		case 'name':
@@ -439,8 +489,8 @@ function wrapRelativeImport$with(node: Held, setter: string, args: readonly unkn
 	}
 	throw new Error(`relative_import has no $with.${setter}`);
 }
-function wrapRelativeImport$with$dots(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapRelativeImport$with(receiverOf(this, '$with.dots'), 'dots', args);
+function wrapRelativeImport$with$level(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapRelativeImport$with(receiverOf(this, '$with.level'), 'level', args);
 }
 function wrapRelativeImport$with$name(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapRelativeImport$with(receiverOf(this, '$with.name'), 'name', args);
@@ -15549,7 +15599,34 @@ function viewImportStatement(data: RecordPosition, tree: TreeHandle): T.ImportSt
 	return node as unknown as T.ImportStatement.Parsed;
 }
 
-function viewRelativeImport$dots(this: RecordHandle) {
+function viewImportPrefix$dots(this: RecordHandle) {
+	return recordCount(this, 2);
+}
+function viewImportPrefix(data: RecordPosition, tree: TreeHandle): T.ImportPrefix.Parsed {
+	const node = {
+		$type: TSKindId.ImportPrefix as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		dots: viewImportPrefix$dots,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { dots: $with$dots, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ImportPrefix.Parsed;
+}
+
+function viewRelativeImport$level(this: RecordHandle) {
 	return viewSlot<T.ImportPrefix>(this, 2, 3, 1, 2);
 }
 function viewRelativeImport$name(this: RecordHandle) {
@@ -15563,7 +15640,7 @@ function viewRelativeImport(data: RecordPosition, tree: TreeHandle): T.RelativeI
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		dots: viewRelativeImport$dots,
+		level: viewRelativeImport$level,
 		name: viewRelativeImport$name,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -15575,7 +15652,7 @@ function viewRelativeImport(data: RecordPosition, tree: TreeHandle): T.RelativeI
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { dots: $with$dots, name: $with$name, [RECEIVER]: node };
+	node.$with = { level: $with$level, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.RelativeImport.Parsed;
 }
@@ -23742,6 +23819,9 @@ function $with$key(this: Received<RecordPosition>, ...args: unknown[]): unknown 
 function $with$left(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.left'), _wrap, 'left', args);
 }
+function $with$level(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.level'), _wrap, 'level', args);
+}
 function $with$marker(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.marker'), _wrap, 'marker', args);
 }
@@ -23906,6 +23986,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Module]: (d, t) => wrapModule(d as unknown as T.Module, t),
 	[TSKindId.SimpleStatements]: (d, t) => wrapSimpleStatements(d as unknown as T.SimpleStatements, t),
 	[TSKindId.ImportStatement]: (d, t) => wrapImportStatement(d as unknown as T.ImportStatement, t),
+	[TSKindId.ImportPrefix]: (d, t) => wrapImportPrefix(d as unknown as T.ImportPrefix, t),
 	[TSKindId.RelativeImport]: (d, t) => wrapRelativeImport(d as unknown as T.RelativeImport, t),
 	[TSKindId.FutureImportStatement]: (d, t) => wrapFutureImportStatement(d as unknown as T.FutureImportStatement, t),
 	[TSKindId.ImportFromStatement]: (d, t) => wrapImportFromStatement(d as unknown as T.ImportFromStatement, t),
@@ -24100,7 +24181,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.AsPatternTarget]: (d, t) => wrapAsPatternTarget(d as unknown as T.AsPatternTarget, t),
 	[TSKindId.FormatExpression]: (d, t) => wrapFormatExpression(d as unknown as T.FormatExpression, t),
 	[TSKindId.MethodDeclaration]: (d, t) => wrapMethodDeclaration(d as unknown as T.MethodDeclaration, t),
-	[TSKindId.ImportPrefix]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.FormatSpecifierText]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.TypeConversion]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.Identifier]: (d, t) => wrapLeaf(d, t),
@@ -24117,6 +24197,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.Module]: viewModule,
 	[TSKindId.SimpleStatements]: viewSimpleStatements,
 	[TSKindId.ImportStatement]: viewImportStatement,
+	[TSKindId.ImportPrefix]: viewImportPrefix,
 	[TSKindId.RelativeImport]: viewRelativeImport,
 	[TSKindId.FutureImportStatement]: viewFutureImportStatement,
 	[TSKindId.ImportFromStatement]: viewImportFromStatement,

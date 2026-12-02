@@ -35,6 +35,7 @@ import {
 	admitAliasContent,
 	admitSplicedEnvelope,
 	coerceKindEnumStorage,
+	countStorage,
 	kindIdStorage,
 	listStorage,
 	numberText,
@@ -49,11 +50,13 @@ import {
 	patchesByCopy,
 	setSlot,
 	storeCell,
+	storeCount,
 	storeFlag,
 	storeList,
 	storeListOptions,
 	patchCell,
 	carriedSlot,
+	patchCount,
 	patchFlag,
 	patchList,
 	patchListOptions,
@@ -73,7 +76,6 @@ import {
 	_reservedWordList_buildIdentifier,
 	type _ReservedWord_buildIdentifier,
 	_reservedWords_buildIdentifier,
-	_leafRe_buildImportPrefix,
 	_leafRe_buildFormatSpecifierText,
 	_leafRe_buildTypeConversion,
 	_leafRe_buildIdentifier,
@@ -364,50 +366,87 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 	throw new Error(`import_statement has no $with.${setter}`);
 }
 
-export function buildImportPrefix(text: string): T.ImportPrefix.Bound {
-	if (typeof text !== 'string') throw new Error(`import_prefix: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`import_prefix: text must be non-empty`);
-	if (!_leafRe_buildImportPrefix.test(text))
-		throw new Error(`import_prefix: text does not match pattern: ${describeValue(text)}`);
+export function buildImportPrefix(config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportPrefix, [config]);
+	const _dot = countStorage(config.dots, 1, 'dots');
 	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafImportPrefix, text) as unknown as T.ImportPrefix.Bound;
+	if (handle !== undefined) admitChildren(handle, 'import_prefix', { dots: _dot });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ImportPrefix as const, { _dot });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ImportPrefix as const);
+		storeCount(record.data, record.base + 2, _dot);
+		const node = arena.view(record);
+		return node as unknown as T.ImportPrefix.Bound;
+	});
 }
 
-function leafImportPrefix(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
-	const node = {
-		$type: TSKindId.ImportPrefix as const,
-		$tree: tree,
-		$entry: entry,
-		$site: site,
-		$_layout: undefined,
-		$text: leafText,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$trivia: undefined as unknown as object,
-		$engine: handleEngine,
-		[LEAF_SITES]: null,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
-	return node;
+function buildImportPrefix$patch(source: object, config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportPrefix, [config]);
+	const _dot = countStorage(config.dots, 1, 'dots');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'import_prefix', { dots: _dot });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ImportPrefix as const, { _dot });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ImportPrefix as const);
+		patchCount(record, 2, _dot);
+		const node = arena.view(record);
+		return node as unknown as T.ImportPrefix.Bound;
+	});
+}
+function buildImportPrefix$set(
+	source: object,
+	...[slot, input]: ['dots', Partial<T.ImportPrefix.Config>]
+): T.ImportPrefix.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'dots':
+				return buildImportPrefix$patch(source, { ...(inputs.config as T.ImportPrefix.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'dots': {
+			const config = input;
+			const _dot = countStorage(config.dots, 1, 'dots');
+			return setSlot(
+				source,
+				TSKindId.ImportPrefix as const,
+				'import_prefix',
+				0,
+				'dots',
+				_dot
+			) as unknown as T.ImportPrefix.Bound;
+		}
+	}
+}
+function withImportPrefix(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'dots':
+			return applySetter(args, (value: Admit<NonNullable<T.ImportPrefix.Config>['dots']>) =>
+				rebuilt(node, handle, () => buildImportPrefix$set(node, 'dots', { dots: value }))
+			);
+	}
+	throw new Error(`import_prefix has no $with.${setter}`);
 }
 
 export function buildRelativeImport<
-	DotsSlot extends T.RelativeImport.Config['dots'],
+	LevelSlot extends T.RelativeImport.Config['level'],
 	NameSlot extends T.RelativeImport.Config['name']
->(config: RefusingConfig<T.RelativeImport.Config, { dots: DotsSlot; name: NameSlot }>): T.RelativeImport.Bound;
+>(config: RefusingConfig<T.RelativeImport.Config, { level: LevelSlot; name: NameSlot }>): T.RelativeImport.Bound;
 export function buildRelativeImport(config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
-	const _dots = config.dots;
+	const _level = config.level;
 	const _name = config.name;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'relative_import', { dots: _dots, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _dots, _name });
+	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _level, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RelativeImport as const);
-		storeCell(arena, record, 2, 2, _dots);
+		storeCell(arena, record, 2, 2, _level);
 		storeCell(arena, record, 3, 5, _name);
 		const node = arena.view(record);
 		return node as unknown as T.RelativeImport.Bound;
@@ -416,15 +455,15 @@ export function buildRelativeImport(config: T.RelativeImport.Config): T.Relative
 
 function buildRelativeImport$patch(source: object, config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
-	const _dots = config.dots;
+	const _level = config.level;
 	const _name = config.name;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'relative_import', { dots: _dots, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _dots, _name });
+	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _level, _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RelativeImport as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'dots', _dots));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'level', _level));
 		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.RelativeImport.Bound;
@@ -432,27 +471,27 @@ function buildRelativeImport$patch(source: object, config: T.RelativeImport.Conf
 }
 function buildRelativeImport$set(
 	source: object,
-	...[slot, input]: ['dots', Partial<T.RelativeImport.Config>] | ['name', Partial<T.RelativeImport.Config>]
+	...[slot, input]: ['level', Partial<T.RelativeImport.Config>] | ['name', Partial<T.RelativeImport.Config>]
 ): T.RelativeImport.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'dots':
+			case 'level':
 			case 'name':
 				return buildRelativeImport$patch(source, { ...(inputs.config as T.RelativeImport.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'dots': {
+		case 'level': {
 			const config = input;
-			const _dots = config.dots;
+			const _level = config.level;
 			return setSlot(
 				source,
 				TSKindId.RelativeImport as const,
 				'relative_import',
 				0,
-				'dots',
-				_dots
+				'level',
+				_level
 			) as unknown as T.RelativeImport.Bound;
 		}
 		case 'name': {
@@ -472,9 +511,9 @@ function buildRelativeImport$set(
 function withRelativeImport(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'dots':
+		case 'level':
 			return applySetter(args, (value: Admit<T.ImportPrefix>) =>
-				rebuilt(node, handle, () => buildRelativeImport$set(node, 'dots', { dots: value }))
+				rebuilt(node, handle, () => buildRelativeImport$set(node, 'level', { level: value }))
 			);
 		case 'name':
 			return applySetter(args, (value?: Admit<T.DottedName>) =>
@@ -19601,7 +19640,7 @@ export type FluentKindMap = {
 	module: T.Module.Bound;
 	_simple_statements: T.SimpleStatements.Bound;
 	import_statement: T.ImportStatement.Bound;
-	import_prefix: T.ImportPrefix;
+	import_prefix: T.ImportPrefix.Bound;
 	relative_import: T.RelativeImport.Bound;
 	future_import_statement: T.FutureImportStatement.Bound;
 	import_from_statement: T.ImportFromStatement.Bound;
@@ -20051,6 +20090,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: withModule,
 		135: withSimpleStatements,
 		136: withImportStatement,
+		137: withImportPrefix,
 		138: withRelativeImport,
 		139: withFutureImportStatement,
 		140: withImportFromStatement,
@@ -20234,6 +20274,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: 3,
 		135: 3,
 		136: 3,
+		137: 3,
 		138: 4,
 		139: 3,
 		140: 4,
@@ -20417,6 +20458,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: 2,
 		135: 2,
 		136: 2,
+		137: 3,
 		138: 2,
 		139: 2,
 		140: 2,
@@ -20653,8 +20695,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: [[2, 2, 1, 1, 3, '_statements']],
 		135: [[2, 2, 3, 1, 0, '_statements']],
 		136: [[2, 2, 3, 1, 0, '_names']],
+		137: [[2]],
 		138: [
-			[2, 2, 3, 1, 0, '_dots'],
+			[2, 2, 3, 1, 0, '_level'],
 			[5, 3, 3, 1, 0, '_name']
 		],
 		139: [[2, 2, 3, 1, 0, '_content']],
@@ -21128,7 +21171,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		100: leafIntegerDecimalPlain,
 		111: leafLineContinuationNewline,
 		125: leafStringFragment,
-		126: leafEscapeInterpolation,
-		137: leafImportPrefix
+		126: leafEscapeInterpolation
 	})
 });

@@ -14089,14 +14089,14 @@ fn prepare_import_statement<N: ImportStatementPrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_PREFIX, text, words = 2, built_words = 2, fields = ImportPrefixFields, prepare = ImportPrefixPrepare, view = ImportPrefixNodeRecord, prepare_fn = prepare_import_prefix)]
+#[node(kind = kind::IMPORT_PREFIX, layout = [kind::DOT], words = 3, built_words = 3, order = [dot], edges = ([guarded(dot, kind::DOT)], [guarded(dot, kind::DOT)]), fields = ImportPrefixFields, prepare = ImportPrefixPrepare, view = ImportPrefixNodeRecord, prepare_fn = prepare_import_prefix)]
 pub struct ImportPrefixNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
-    #[wire(key = "$text")]
-    #[text]
-    pub text: String,
+    #[wire(key = "_dot")]
+    #[slot(presence = kind::DOT, word = 2, count)]
+    pub dot: u32,
 }
 
 impl ::sittir_core::view::KindOf for ImportPrefixNode {
@@ -14160,16 +14160,16 @@ fn prepare_import_prefix<N: ImportPrefixPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::RELATIVE_IMPORT, words = 8, built_words = 4, order = [dots, name], edges = ([slot(dots)], [slot(name), slot(dots)]), fields = RelativeImportFields, prepare = RelativeImportPrepare, view = RelativeImportNodeRecord, prepare_fn = prepare_relative_import)]
+#[node(kind = kind::RELATIVE_IMPORT, words = 8, built_words = 4, order = [level, name], edges = ([slot(level)], [slot(name), slot(level)]), fields = RelativeImportFields, prepare = RelativeImportPrepare, view = RelativeImportNodeRecord, prepare_fn = prepare_relative_import)]
 pub struct RelativeImportNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_dots")]
-    #[slot(field = field::DOTS, word = 2, width = 3, forms = 1, built = 2)]
-    pub dots: ::sittir_core::SlotValue<ImportPrefixNode>,
+    #[wire(key = "_level")]
+    #[slot(field = field::LEVEL, word = 2, width = 3, forms = 1, built = 2)]
+    pub level: ::sittir_core::SlotValue<ImportPrefixNode>,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 5, width = 3, forms = 1, built = 3)]
     pub name: Option<::sittir_core::SlotValue<DottedNameNode>>,
@@ -14233,7 +14233,7 @@ fn prepare_relative_import<N: RelativeImportPrepare + ?Sized>(node: &mut N, over
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(138), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.dots, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.level, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     Ok(())
 }
@@ -34299,15 +34299,19 @@ fn render_import_statement<N: ImportStatementFields + ?Sized>(node: &N, w: &mut 
     Ok(())
 }
 
-fn render_import_prefix<N: ImportPrefixFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    w.text(t.text())
+fn render_import_prefix<N: ImportPrefixFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let dot = node.dot();
+    for _ in 0..dot {
+        w.text(".")?;
+    }
+    Ok(())
 }
 
 fn render_relative_import<N: RelativeImportFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let dots = node.dots();
+    let level = node.level();
     let name = View::new(node.name(), "{}");
     w.edge(::sittir_core::types::KindId(138), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_dots", ::sittir_core::types::ItemIndex(0), w, |w| dots.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_level", ::sittir_core::types::ItemIndex(0), w, |w| level.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.edge(::sittir_core::types::KindId(138), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -39821,7 +39825,7 @@ const _: () = assert!(::core::mem::size_of::<ImportListNameNodeSlot>() == 152, "
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportListNode>() == 48, "ImportListNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportPrefixNode>() == 32, "ImportPrefixNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImportPrefixNode>() == 16, "ImportPrefixNode is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportStatementNode>() == 64, "ImportStatementNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

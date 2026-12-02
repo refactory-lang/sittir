@@ -94,6 +94,7 @@ export interface PortableSeat {
 	readonly leaf?: string;
 	readonly texts?: readonly number[];
 	readonly text?: true;
+	readonly count?: true;
 	readonly tokens?: Readonly<Record<string, number>>;
 	readonly pattern?: { readonly source: string; readonly flags: string };
 	readonly within?: readonly PortableContainer[];

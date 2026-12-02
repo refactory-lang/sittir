@@ -17,7 +17,6 @@ export interface PortableIds {
 		| TSKindId.FinallyClause
 		| TSKindId.ForInClause
 		| TSKindId.IfClause
-		| TSKindId.ImportPrefix
 		| TSKindId.RelativeImport
 		| TSKindId.WildcardImport
 		| TSKindId.WithClauseBare
@@ -32,10 +31,9 @@ export interface PortableIds {
 	'clause.else': TSKindId.ElseClause;
 	'clause.else_if': TSKindId.ElifClause;
 	'clause.finally': TSKindId.FinallyClause;
-	'clause.import': TSKindId.AliasedImport | TSKindId.ImportPrefix | TSKindId.RelativeImport | TSKindId.WildcardImport;
+	'clause.import': TSKindId.AliasedImport | TSKindId.RelativeImport | TSKindId.WildcardImport;
 	'clause.import.alias': TSKindId.AliasedImport;
-	'clause.import.relative': TSKindId.ImportPrefix | TSKindId.RelativeImport;
-	'clause.import.relative.prefix': TSKindId.ImportPrefix;
+	'clause.import.relative': TSKindId.RelativeImport;
 	'clause.import.wildcard': TSKindId.WildcardImport;
 	'clause.resource': TSKindId.WithClauseBare | TSKindId.WithClauseParen | TSKindId.WithItem;
 	'clause.resource.item': TSKindId.WithItem;
@@ -997,7 +995,6 @@ export interface PortableTexts {
 	'clause.import': '*';
 	'clause.import.alias': never;
 	'clause.import.relative': never;
-	'clause.import.relative.prefix': never;
 	'clause.import.wildcard': '*';
 	'clause.resource': never;
 	'clause.resource.item': never;
@@ -1264,11 +1261,7 @@ export interface PortableKindsAt {
 		readonly wildcard: PortableKindsAt['clause.import.wildcard'];
 	};
 	'clause.import.alias': { readonly $path: 'clause.import.alias' };
-	'clause.import.relative': {
-		readonly $path: 'clause.import.relative';
-		readonly prefix: PortableKindsAt['clause.import.relative.prefix'];
-	};
-	'clause.import.relative.prefix': { readonly $path: 'clause.import.relative.prefix' };
+	'clause.import.relative': { readonly $path: 'clause.import.relative' };
 	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
 	'clause.resource': { readonly $path: 'clause.resource'; readonly item: PortableKindsAt['clause.resource.item'] };
 	'clause.resource.item': { readonly $path: 'clause.resource.item' };
@@ -1901,12 +1894,6 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['clause.import.relative']
-	> & { readonly prefix: PortableIsAt['clause.import.relative.prefix'] };
-	'clause.import.relative.prefix': PortableGuard<
-		PortableIds['clause.import.relative.prefix'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['clause.import.relative.prefix']
 	> & {};
 	'clause.import.wildcard': PortableGuard<
 		PortableIds['clause.import.wildcard'],
@@ -3467,7 +3454,6 @@ const table: PortableTable = {
 				TSKindId.FinallyClause,
 				TSKindId.ForInClause,
 				TSKindId.IfClause,
-				TSKindId.ImportPrefix,
 				TSKindId.RelativeImport,
 				TSKindId.WildcardImport,
 				TSKindId.WithClauseBare,
@@ -3485,13 +3471,9 @@ const table: PortableTable = {
 		'clause.else': { ids: [TSKindId.ElseClause], exact: true },
 		'clause.else_if': { ids: [TSKindId.ElifClause], exact: true },
 		'clause.finally': { ids: [TSKindId.FinallyClause], exact: true },
-		'clause.import': {
-			ids: [TSKindId.AliasedImport, TSKindId.ImportPrefix, TSKindId.RelativeImport, TSKindId.WildcardImport],
-			exact: true
-		},
+		'clause.import': { ids: [TSKindId.AliasedImport, TSKindId.RelativeImport, TSKindId.WildcardImport], exact: true },
 		'clause.import.alias': { ids: [TSKindId.AliasedImport], exact: true },
-		'clause.import.relative': { ids: [TSKindId.ImportPrefix, TSKindId.RelativeImport], exact: true },
-		'clause.import.relative.prefix': { ids: [TSKindId.ImportPrefix], exact: true },
+		'clause.import.relative': { ids: [TSKindId.RelativeImport], exact: true },
 		'clause.import.wildcard': { ids: [TSKindId.WildcardImport], exact: true },
 		'clause.resource': { ids: [TSKindId.WithClauseBare, TSKindId.WithClauseParen, TSKindId.WithItem], exact: true },
 		'clause.resource.item': { ids: [TSKindId.WithItem], exact: true },
@@ -5083,7 +5065,6 @@ const table: PortableTable = {
 		[TSKindId.IfClause]: [{ path: 'clause.comprehension.if', within: [], test: [] }],
 		[TSKindId.IfStatement]: [{ path: 'statement.if', within: [], test: [] }],
 		[TSKindId.ImportFromStatement]: [{ path: 'statement.import.from', within: [], test: [] }],
-		[TSKindId.ImportPrefix]: [{ path: 'clause.import.relative.prefix', within: [], test: [] }],
 		[TSKindId.ImportStatement]: [{ path: 'statement.import', within: [], test: [] }],
 		[TSKindId.IntegerBinaryLong]: [{ path: 'literal.number.integer.big.binary', within: [], test: [] }],
 		[TSKindId.IntegerBinaryPlain]: [{ path: 'literal.number.integer.binary', within: [], test: [] }],

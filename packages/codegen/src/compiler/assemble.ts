@@ -1177,8 +1177,13 @@ function isStampedTerminal(rule: AnyRule): boolean {
 	return (rule.type === STRING || rule.type === PATTERN) && stamps.nonterminal === true && stamps.aliasedTo !== undefined;
 }
 
+function isCountedLiteral(rule: AnyRule): boolean {
+	const multiplicity = (rule as { readonly multiplicity?: string }).multiplicity;
+	return rule.type === STRING && (multiplicity === 'array' || multiplicity === 'nonEmptyArray');
+}
+
 function hasSlotBearingContent(rule: SimplifiedRule): boolean {
-	if (rule.fieldName !== undefined || isStampedTerminal(rule)) return true;
+	if (rule.fieldName !== undefined || isStampedTerminal(rule) || isCountedLiteral(rule)) return true;
 	switch (rule.type) {
 		case SYMBOL:
 		case SUPERTYPE:
@@ -1198,21 +1203,31 @@ function classifyTerminalFallback(rule: RenderRule, ctx: EnumChoiceCtx): ModelTy
 }
 
 export function isAllTextShape(rule: AnyRule): boolean {
+	return allTextShape(rule, { lexed: false });
+}
+
+interface TextShapeCtx {
+	readonly lexed: boolean;
+}
+
+function allTextShape(rule: AnyRule, ctx: TextShapeCtx): boolean {
 	switch (rule.type) {
 		case STRING:
 		case PATTERN:
-			return !isStampedTerminal(rule);
+			return !isStampedTerminal(rule) && (ctx.lexed || !isCountedLiteral(rule));
 		case SYMBOL:
 		case FIELD:
 			return false;
 		case SEQ:
 		case CHOICE:
-			return rule.members.length > 0 && rule.members.every(isAllTextShape);
-		case OPTIONAL:
+			return rule.members.length > 0 && rule.members.every((member) => allTextShape(member, ctx));
 		case REPEAT:
 		case REPEAT1:
+			return (ctx.lexed || rule.content.type !== STRING) && allTextShape(rule.content, ctx);
+		case OPTIONAL:
+			return allTextShape(rule.content, ctx);
 		case TOKEN:
-			return isAllTextShape(rule.content);
+			return allTextShape(rule.content, { lexed: true });
 		default:
 			return false;
 	}

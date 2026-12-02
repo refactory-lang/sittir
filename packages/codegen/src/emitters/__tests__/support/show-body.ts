@@ -31,6 +31,9 @@ export function showBody(body: Body): string {
 			case 'seam':
 				out += `⟨seam ${node.field}⟩`;
 				break;
+			case 'repeat':
+				out += `⟨repeat ${node.test}⟩${showBody(node.body)}⟨end⟩`;
+				break;
 			case 'if':
 				node.arms.forEach((arm, i) => {
 					const test = arm.kinds === undefined ? [arm.test, ...(arm.or ?? [])].join('||') : `${arm.test}:${arm.kinds.join('|')}`;

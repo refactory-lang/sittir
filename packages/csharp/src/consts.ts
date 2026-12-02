@@ -84,5 +84,6 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'return_statement',
 	'switch_body',
 	'throw_statement',
+	'type_argument_list_unbound',
 	'yield_statement'
 ]);

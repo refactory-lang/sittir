@@ -8953,6 +8953,50 @@
 			"field": "type_argument_list_bound_after"
 		}
 	],
+	"type_argument_list_unbound": [
+		{
+			"kind": "seam",
+			"field": "type_argument_list_unbound_before"
+		},
+		{
+			"kind": "text",
+			"text": "<"
+		},
+		{
+			"kind": "seam",
+			"field": "lt_after"
+		},
+		{
+			"kind": "repeat",
+			"test": "comma",
+			"body": [
+				{
+					"kind": "seam",
+					"field": "comma_before"
+				},
+				{
+					"kind": "text",
+					"text": ","
+				},
+				{
+					"kind": "seam",
+					"field": "comma_after"
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "gt_before"
+		},
+		{
+			"kind": "text",
+			"text": ">"
+		},
+		{
+			"kind": "seam",
+			"field": "type_argument_list_unbound_after"
+		}
+	],
 	"type_parameter": [
 		{
 			"kind": "seam",

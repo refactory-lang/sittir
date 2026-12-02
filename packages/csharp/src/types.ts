@@ -17379,6 +17379,21 @@ export interface DeclarationListBodyWithBody {
 	readonly body: () => readonly Declaration[];
 }
 
+export interface TypeArgumentListUnbound {
+	readonly $type: TSKindId.TypeArgumentListUnbound;
+	readonly _comma?: number;
+	readonly __slotNames__?: {
+		readonly _comma: 'commas';
+	};
+	readonly __inputHints__?: {
+		readonly comma?: BaseCountedKeyword<','>;
+	};
+	readonly __slotHints__?: {
+		readonly commas: SlotHint<NonNullable<T.TypeArgumentListUnbound.Config>['commas'], true>;
+	};
+	readonly commas: () => number;
+}
+
 export interface TypeArgumentListBound {
 	readonly $type: TSKindId.TypeArgumentListBound;
 	readonly _type: NonEmptyArray<Type>;
@@ -17860,7 +17875,6 @@ export type TypeParameterConstraintStruct = TSKindId.TypeParameterConstraintStru
 export type TypeParameterConstraintNotnull = TSKindId.TypeParameterConstraintNotnull;
 export type TypeParameterConstraintUnmanaged = TSKindId.TypeParameterConstraintUnmanaged;
 export type DeclarationListBodyWithoutBody = TSKindId.DeclarationListBodyWithoutBody;
-export type TypeArgumentListUnbound = Terminal<TSKindId.TypeArgumentListUnbound, string>;
 export type OptionalSemi = TSKindId.OptionalSemi;
 export type InterpolationRegularStart = Terminal<TSKindId.InterpolationRegularStart, string>;
 export type InterpolationVerbatimStart = Terminal<TSKindId.InterpolationVerbatimStart, string>;
@@ -18414,6 +18428,7 @@ export interface OptionsHintMap {
 	enumDeclarationWithBody: EnumDeclarationWithBody.Hints;
 	enumDeclarationWithoutBody: EnumDeclarationWithoutBody.Hints;
 	declarationListBodyWithBody: DeclarationListBodyWithBody.Hints;
+	typeArgumentListUnbound: TypeArgumentListUnbound.Hints;
 	typeArgumentListBound: TypeArgumentListBound.Hints;
 	recordBaseNames: RecordBaseNames.Hints;
 	recordBasePrimaryConstructor: RecordBasePrimaryConstructor.Hints;
@@ -18424,7 +18439,6 @@ export interface OptionsHintMap {
 	continueStatement: ContinueStatement.Hints;
 	refReadonly: RefReadonly.Hints;
 	typeParameterConstraintClass: TypeParameterConstraintClass.Hints;
-	typeArgumentListUnbound: TypeArgumentListUnbound.Hints;
 }
 
 export namespace CompilationUnit {
@@ -21743,6 +21757,18 @@ export namespace DeclarationListBodyWithBody {
 	}
 }
 
+export namespace TypeArgumentListUnbound {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly comma?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly gt?: { readonly before?: LayoutKindId };
+			readonly lt?: { readonly after?: LayoutKindId };
+		};
+	}
+}
+
 export namespace TypeArgumentListBound {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -21878,16 +21904,6 @@ export namespace RefReadonly {
 export namespace TypeParameterConstraintClass {
 	export interface Hints {
 		readonly __optionsHint__?: { readonly classKeyword?: { readonly after?: LayoutKindId } };
-	}
-}
-
-export namespace TypeArgumentListUnbound {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly comma?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly gt?: { readonly before?: LayoutKindId };
-			readonly lt?: { readonly after?: LayoutKindId };
-		};
 	}
 }
 
@@ -25281,6 +25297,20 @@ export interface DeclarationListBodyWithBodyNs extends NodeNs<
 	readonly BuildArgs: DeclarationListBodyWithBody.BuildArgs;
 	readonly LooseArgs: DeclarationListBodyWithBody.LooseArgs;
 }
+export interface TypeArgumentListUnboundNs extends NodeNs<
+	TypeArgumentListUnbound,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	TypeArgumentListUnbound.Bound,
+	never,
+	TSKindId.TypeArgumentListUnbound,
+	TypeArgumentListUnbound.Parsed,
+	EmptyTypeArgumentListUnbound
+> {
+	readonly BuildArgs: TypeArgumentListUnbound.BuildArgs;
+	readonly LooseArgs: TypeArgumentListUnbound.LooseArgs;
+}
 export interface TypeArgumentListBoundNs extends NodeNs<
 	TypeArgumentListBound,
 	LeafScalarMap,
@@ -25508,12 +25538,6 @@ export interface TypeParameterConstraintClassNs extends LeafNs<
 	string,
 	TypeParameterConstraintClass.Bound,
 	TSKindId.TypeParameterConstraintClass
-> {}
-export interface TypeArgumentListUnboundNs extends LeafNs<
-	TypeArgumentListUnbound,
-	string,
-	TypeArgumentListUnbound.Bound,
-	TSKindId.TypeArgumentListUnbound
 > {}
 export interface InterpolationRegularStartNs extends LeafNs<
 	InterpolationRegularStart,
@@ -25815,6 +25839,7 @@ export interface NamespaceMap {
 	[TSKindId.EnumDeclarationWithBody]: EnumDeclarationWithBodyNs;
 	[TSKindId.EnumDeclarationWithoutBody]: EnumDeclarationWithoutBodyNs;
 	[TSKindId.DeclarationListBodyWithBody]: DeclarationListBodyWithBodyNs;
+	[TSKindId.TypeArgumentListUnbound]: TypeArgumentListUnboundNs;
 	[TSKindId.TypeArgumentListBound]: TypeArgumentListBoundNs;
 	[TSKindId.RecordBaseNames]: RecordBaseNamesNs;
 	[TSKindId.RecordBasePrimaryConstructor]: RecordBasePrimaryConstructorNs;
@@ -25861,7 +25886,6 @@ export interface NamespaceMap {
 	[TSKindId.EscapeSequenceArm3]: EscapeSequenceArm3Ns;
 	[TSKindId.EscapeSequenceArm4]: EscapeSequenceArm4Ns;
 	[TSKindId.TypeParameterConstraintClass]: TypeParameterConstraintClassNs;
-	[TSKindId.TypeArgumentListUnbound]: TypeArgumentListUnboundNs;
 	[TSKindId.InterpolationRegularStart]: InterpolationRegularStartNs;
 	[TSKindId.InterpolationVerbatimStart]: InterpolationVerbatimStartNs;
 	[TSKindId.InterpolationRawStart]: InterpolationRawStartNs;
@@ -26118,6 +26142,7 @@ export interface BoundByKindId {
 	[TSKindId.EnumDeclarationWithBody]: EnumDeclarationWithBody.Bound;
 	[TSKindId.EnumDeclarationWithoutBody]: EnumDeclarationWithoutBody.Bound;
 	[TSKindId.DeclarationListBodyWithBody]: DeclarationListBodyWithBody.Bound;
+	[TSKindId.TypeArgumentListUnbound]: TypeArgumentListUnbound.Bound;
 	[TSKindId.TypeArgumentListBound]: TypeArgumentListBound.Bound;
 	[TSKindId.RecordBaseNames]: RecordBaseNames.Bound;
 	[TSKindId.RecordBasePrimaryConstructor]: RecordBasePrimaryConstructor.Bound;
@@ -26141,7 +26166,6 @@ export interface BoundByKindId {
 	[TSKindId.EscapeSequenceArm3]: EscapeSequenceArm3.Bound;
 	[TSKindId.EscapeSequenceArm4]: EscapeSequenceArm4.Bound;
 	[TSKindId.TypeParameterConstraintClass]: TypeParameterConstraintClass.Bound;
-	[TSKindId.TypeArgumentListUnbound]: TypeArgumentListUnbound.Bound;
 	[TSKindId.InterpolationRegularStart]: InterpolationRegularStart.Bound;
 	[TSKindId.InterpolationVerbatimStart]: InterpolationVerbatimStart.Bound;
 	[TSKindId.InterpolationRawStart]: InterpolationRawStart.Bound;
@@ -26398,6 +26422,7 @@ export interface ParsedByKindId {
 	[TSKindId.EnumDeclarationWithBody]: EnumDeclarationWithBody.Parsed;
 	[TSKindId.EnumDeclarationWithoutBody]: EnumDeclarationWithoutBody.Parsed;
 	[TSKindId.DeclarationListBodyWithBody]: DeclarationListBodyWithBody.Parsed;
+	[TSKindId.TypeArgumentListUnbound]: TypeArgumentListUnbound.Parsed;
 	[TSKindId.TypeArgumentListBound]: TypeArgumentListBound.Parsed;
 	[TSKindId.RecordBaseNames]: RecordBaseNames.Parsed;
 	[TSKindId.RecordBasePrimaryConstructor]: RecordBasePrimaryConstructor.Parsed;
@@ -26421,7 +26446,6 @@ export interface ParsedByKindId {
 	[TSKindId.EscapeSequenceArm3]: EscapeSequenceArm3.Parsed;
 	[TSKindId.EscapeSequenceArm4]: EscapeSequenceArm4.Parsed;
 	[TSKindId.TypeParameterConstraintClass]: TypeParameterConstraintClass.Parsed;
-	[TSKindId.TypeArgumentListUnbound]: TypeArgumentListUnbound.Parsed;
 	[TSKindId.InterpolationRegularStart]: InterpolationRegularStart.Parsed;
 	[TSKindId.InterpolationVerbatimStart]: InterpolationVerbatimStart.Parsed;
 	[TSKindId.InterpolationRawStart]: InterpolationRawStart.Parsed;
@@ -26905,6 +26929,7 @@ export interface TypeKeyOf {
 	[TSKindId.EnumDeclarationWithBody]: 'enumDeclarationWithBody';
 	[TSKindId.EnumDeclarationWithoutBody]: 'enumDeclarationWithoutBody';
 	[TSKindId.DeclarationListBodyWithBody]: 'declarationListBodyWithBody';
+	[TSKindId.TypeArgumentListUnbound]: 'typeArgumentListUnbound';
 	[TSKindId.TypeArgumentListBound]: 'typeArgumentListBound';
 	[TSKindId.RecordBaseNames]: 'recordBaseNames';
 	[TSKindId.RecordBasePrimaryConstructor]: 'recordBasePrimaryConstructor';
@@ -26951,7 +26976,6 @@ export interface TypeKeyOf {
 	[TSKindId.EscapeSequenceArm3]: 'escapeSequenceArm3';
 	[TSKindId.EscapeSequenceArm4]: 'escapeSequenceArm4';
 	[TSKindId.TypeParameterConstraintClass]: 'typeParameterConstraintClass';
-	[TSKindId.TypeArgumentListUnbound]: 'typeArgumentListUnbound';
 	[TSKindId.InterpolationRegularStart]: 'interpolationRegularStart';
 	[TSKindId.InterpolationVerbatimStart]: 'interpolationVerbatimStart';
 	[TSKindId.InterpolationRawStart]: 'interpolationRawStart';
@@ -34216,6 +34240,31 @@ export namespace DeclarationListBodyWithBody {
 	export type LooseArgs = [value?: T.DeclarationListBodyWithBody.Loose] | T.DeclarationList.LooseArgs;
 	export type Kind = TSKindId.DeclarationListBodyWithBody;
 }
+export namespace TypeArgumentListUnbound {
+	export type Config = ConfigFor<TSKindId.TypeArgumentListUnbound>;
+	export interface Bound extends BoundOf<T.TypeArgumentListUnbound, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.TypeArgumentListUnbound['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.TypeArgumentListUnbound, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.TypeArgumentListUnbound['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.TypeArgumentListUnbound['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.TypeArgumentListUnbound>;
+	export type LooseConfig = LooseConfigFor<TSKindId.TypeArgumentListUnbound>;
+	export type BuildArgs = [config?: Partial<ConfigOf<T.TypeArgumentListUnbound>>];
+	export type LooseArgs = [config?: T.TypeArgumentListUnbound.Loose];
+	export type Kind = TSKindId.TypeArgumentListUnbound;
+}
 export namespace TypeArgumentListBound {
 	export type Config = ConfigFor<TSKindId.TypeArgumentListBound>;
 	export interface Bound extends BoundOf<T.TypeArgumentListBound, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -34929,22 +34978,6 @@ export namespace TypeParameterConstraintClass {
 	export type LooseArgs = TypeParameterConstraintClassNs['LooseArgs'];
 	export type Kind = TSKindId.TypeParameterConstraintClass;
 }
-export namespace TypeArgumentListUnbound {
-	export type Config = TypeArgumentListUnboundNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
-		readonly $type: TSKindId.TypeArgumentListUnbound;
-		$text(): string;
-	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: TSKindId.TypeArgumentListUnbound;
-		$text(): string;
-	}
-	export type Loose = TypeArgumentListUnboundNs['Loose'];
-	export type LooseConfig = TypeArgumentListUnboundNs['LooseConfig'];
-	export type BuildArgs = TypeArgumentListUnboundNs['BuildArgs'];
-	export type LooseArgs = TypeArgumentListUnboundNs['LooseArgs'];
-	export type Kind = TSKindId.TypeArgumentListUnbound;
-}
 export namespace InterpolationRegularStart {
 	export type Config = InterpolationRegularStartNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -35199,7 +35232,10 @@ export interface CsharpTypeMap extends GrammarTypeMap {
 		| { readonly node: CollectionExpression.Parsed; readonly empty: EmptyCollectionExpression.Parsed }
 		| { readonly node: InitializerExpression; readonly empty: EmptyInitializerExpression }
 		| { readonly node: InitializerExpression.Bound; readonly empty: EmptyInitializerExpression }
-		| { readonly node: InitializerExpression.Parsed; readonly empty: EmptyInitializerExpression.Parsed };
+		| { readonly node: InitializerExpression.Parsed; readonly empty: EmptyInitializerExpression.Parsed }
+		| { readonly node: TypeArgumentListUnbound; readonly empty: EmptyTypeArgumentListUnbound }
+		| { readonly node: TypeArgumentListUnbound.Bound; readonly empty: EmptyTypeArgumentListUnbound }
+		| { readonly node: TypeArgumentListUnbound.Parsed; readonly empty: EmptyTypeArgumentListUnbound.Parsed };
 	readonly trivia:
 		| Comment
 		| Layout
@@ -35408,5 +35444,14 @@ export namespace EmptyInitializerExpression {
 	export type Parsed = InitializerExpression.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyInitializerExpression.Parsed> &
 			InnerTrivia<EmptyInitializerExpression.Parsed>;
+	};
+}
+export interface EmptyTypeArgumentListUnbound extends TypeArgumentListUnbound.Bound {
+	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+}
+export namespace EmptyTypeArgumentListUnbound {
+	export type Parsed = TypeArgumentListUnbound.Parsed & {
+		readonly $trivia: TriviaSetterOf<EmptyTypeArgumentListUnbound.Parsed> &
+			InnerTrivia<EmptyTypeArgumentListUnbound.Parsed>;
 	};
 }

@@ -241,7 +241,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "dots",
+          "name": "level",
           "content": {
             "type": "SYMBOL",
             "name": "import_prefix"

@@ -172,8 +172,9 @@ export const querySlots: QuerySlots = Object.freeze({
 	133: [['statements', 0, undefined, '_statements']],
 	135: [['statements', 0, undefined, '_statements']],
 	136: [['names', 0, undefined, '_names']],
+	137: [['dots', 0, '.', '_dot', 3]],
 	138: [
-		['dots', 0, undefined, '_dots'],
+		['level', 0, undefined, '_level'],
 		['name', 1, undefined, '_name']
 	],
 	139: [['content', 0, undefined, '_content']],
@@ -824,18 +825,19 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [['names', 'ImportStatement.names', 'a built Names', [1, 142, 187, 362]]],
 		config: ['names']
 	},
+	137: { kind: 'import_prefix', config: ['dots'], lists: [['dots', false, 'key']] },
 	138: {
 		kind: 'relative_import',
-		required: [['_dots', 'dots']],
+		required: [['_level', 'level']],
 		single: [
-			['_dots', 'RelativeImport.dots'],
+			['_level', 'RelativeImport.level'],
 			['_name', 'RelativeImport.name']
 		],
 		nodeOnly: [
-			['_dots', 'RelativeImport.dots', 'buildImportPrefix(…)', [137]],
+			['_level', 'RelativeImport.level', 'a built ImportPrefix', [137]],
 			['_name', 'RelativeImport.name', 'a built DottedName', [187]]
 		],
-		config: ['dots', 'name']
+		config: ['level', 'name']
 	},
 	139: {
 		kind: 'future_import_statement',

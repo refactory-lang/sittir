@@ -157004,9 +157004,9 @@
                 },
                 "_module_name": {
                   "$type": 138,
-                  "_dots": {
-                    "$text": ".",
-                    "$type": 137
+                  "_level": {
+                    "$type": 137,
+                    "_dot": 1
                   }
                 }
               }
@@ -157036,9 +157036,9 @@
                 },
                 "_module_name": {
                   "$type": 138,
-                  "_dots": {
-                    "$text": "..",
-                    "$type": 137
+                  "_level": {
+                    "$type": 137,
+                    "_dot": 2
                   }
                 }
               }
@@ -157068,9 +157068,9 @@
                 },
                 "_module_name": {
                   "$type": 138,
-                  "_dots": {
-                    "$text": ".",
-                    "$type": 137
+                  "_level": {
+                    "$type": 137,
+                    "_dot": 1
                   },
                   "_name": {
                     "$type": 187,
@@ -157107,9 +157107,9 @@
                 },
                 "_module_name": {
                   "$type": 138,
-                  "_dots": {
-                    "$text": "..",
-                    "$type": 137
+                  "_level": {
+                    "$type": 137,
+                    "_dot": 2
                   },
                   "_name": {
                     "$type": 187,
@@ -157131,7 +157131,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (qualified_identifier name: (identifier)) (import_list name: (qualified_identifier name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (qualified_identifier name: (identifier)) (wildcard_import))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (qualified_identifier name: (identifier)) (parenthesized_import_list (import_list name: (qualified_identifier name: (identifier)) name: (qualified_identifier name: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (qualified_identifier qualifier: (qualified_identifier name: (identifier)) name: (identifier)) (import_list name: (qualified_identifier name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (qualified_identifier name: (identifier)) (import_list name: (qualified_identifier name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (qualified_identifier name: (identifier)) (wildcard_import))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (qualified_identifier name: (identifier)) (parenthesized_import_list (import_list name: (qualified_identifier name: (identifier)) name: (qualified_identifier name: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (qualified_identifier qualifier: (qualified_identifier name: (identifier)) name: (identifier)) (import_list name: (qualified_identifier name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))) (newline)))",
     "expectedSourceOut": "\nfrom a import b\nfrom a import *\nfrom a import (b, c)\nfrom a.b import c\nfrom . import b\nfrom .. import b\nfrom . a import b\nfrom .. a import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -157371,9 +157371,9 @@
             },
             "_module_name": {
               "$type": 138,
-              "_dots": {
-                "$text": ".",
-                "$type": 137
+              "_level": {
+                "$type": 137,
+                "_dot": 1
               }
             }
           }
@@ -157386,7 +157386,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))) (newline))",
     "expectedSourceOut": "from . import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -157421,9 +157421,9 @@
             },
             "_module_name": {
               "$type": 138,
-              "_dots": {
-                "$text": "..",
-                "$type": 137
+              "_level": {
+                "$type": 137,
+                "_dot": 2
               }
             }
           }
@@ -157436,7 +157436,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))) (newline))",
     "expectedSourceOut": "from .. import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -157471,9 +157471,9 @@
             },
             "_module_name": {
               "$type": 138,
-              "_dots": {
-                "$text": ".",
-                "$type": 137
+              "_level": {
+                "$type": 137,
+                "_dot": 1
               },
               "_name": {
                 "$type": 187,
@@ -157493,7 +157493,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))) (newline))",
     "expectedSourceOut": "from . a import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -157528,9 +157528,9 @@
             },
             "_module_name": {
               "$type": 138,
-              "_dots": {
-                "$text": "..",
-                "$type": 137
+              "_level": {
+                "$type": 137,
+                "_dot": 2
               },
               "_name": {
                 "$type": 187,
@@ -157550,7 +157550,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))) (newline))",
     "expectedSourceOut": "from .. a import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -157776,9 +157776,9 @@
           },
           "_module_name": {
             "$type": 138,
-            "_dots": {
-              "$text": ".",
-              "$type": 137
+            "_level": {
+              "$type": 137,
+              "_dot": 1
             }
           }
         }
@@ -157790,7 +157790,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix)) (import_list name: (qualified_identifier name: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (qualified_identifier name: (identifier)))))",
     "expectedSourceOut": "from . import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -157823,9 +157823,9 @@
           },
           "_module_name": {
             "$type": 138,
-            "_dots": {
-              "$text": "..",
-              "$type": 137
+            "_level": {
+              "$type": 137,
+              "_dot": 2
             }
           }
         }
@@ -157837,7 +157837,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix)) (import_list name: (qualified_identifier name: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (qualified_identifier name: (identifier)))))",
     "expectedSourceOut": "from .. import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -157870,9 +157870,9 @@
           },
           "_module_name": {
             "$type": 138,
-            "_dots": {
-              "$text": ".",
-              "$type": 137
+            "_level": {
+              "$type": 137,
+              "_dot": 1
             },
             "_name": {
               "$type": 187,
@@ -157891,7 +157891,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier)))))",
     "expectedSourceOut": "from . a import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -157924,9 +157924,9 @@
           },
           "_module_name": {
             "$type": 138,
-            "_dots": {
-              "$text": "..",
-              "$type": 137
+            "_level": {
+              "$type": 137,
+              "_dot": 2
             },
             "_name": {
               "$type": 187,
@@ -157945,7 +157945,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import dots: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier)))))",
     "expectedSourceOut": "from .. a import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -158143,9 +158143,9 @@
       },
       "_module_name": {
         "$type": 138,
-        "_dots": {
-          "$text": ".",
-          "$type": 137
+        "_level": {
+          "$type": 137,
+          "_dot": 1
         }
       }
     },
@@ -158155,7 +158155,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (relative_import dots: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))",
+    "expectedReparseTree": "(import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))",
     "expectedSourceOut": "from . import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -158184,9 +158184,9 @@
       },
       "_module_name": {
         "$type": 138,
-        "_dots": {
-          "$text": "..",
-          "$type": 137
+        "_level": {
+          "$type": 137,
+          "_dot": 2
         }
       }
     },
@@ -158196,7 +158196,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (relative_import dots: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))",
+    "expectedReparseTree": "(import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (qualified_identifier name: (identifier))))",
     "expectedSourceOut": "from .. import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -158225,9 +158225,9 @@
       },
       "_module_name": {
         "$type": 138,
-        "_dots": {
-          "$text": ".",
-          "$type": 137
+        "_level": {
+          "$type": 137,
+          "_dot": 1
         },
         "_name": {
           "$type": 187,
@@ -158244,7 +158244,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (relative_import dots: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))",
+    "expectedReparseTree": "(import_from_statement module_name: (relative_import level: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))",
     "expectedSourceOut": "from . a import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -158273,9 +158273,9 @@
       },
       "_module_name": {
         "$type": 138,
-        "_dots": {
-          "$text": "..",
-          "$type": 137
+        "_level": {
+          "$type": 137,
+          "_dot": 2
         },
         "_name": {
           "$type": 187,
@@ -158292,7 +158292,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (relative_import dots: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))",
+    "expectedReparseTree": "(import_from_statement module_name: (relative_import level: (import_prefix) name: (qualified_identifier name: (identifier))) (import_list name: (qualified_identifier name: (identifier))))",
     "expectedSourceOut": "from .. a import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -158953,9 +158953,9 @@
     "grammar": "python",
     "input": {
       "$type": 138,
-      "_dots": {
-        "$text": ".",
-        "$type": 137
+      "_level": {
+        "$type": 137,
+        "_dot": 1
       }
     },
     "kind": "render",
@@ -158964,7 +158964,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(relative_import dots: (import_prefix))",
+    "expectedReparseTree": "(relative_import level: (import_prefix))",
     "expectedSourceOut": ".",
     "grammar": "python",
     "kind": "roundtrip",
@@ -158978,9 +158978,9 @@
     "grammar": "python",
     "input": {
       "$type": 138,
-      "_dots": {
-        "$text": "..",
-        "$type": 137
+      "_level": {
+        "$type": 137,
+        "_dot": 2
       }
     },
     "kind": "render",
@@ -158989,7 +158989,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(relative_import dots: (import_prefix))",
+    "expectedReparseTree": "(relative_import level: (import_prefix))",
     "expectedSourceOut": "..",
     "grammar": "python",
     "kind": "roundtrip",
@@ -159003,9 +159003,9 @@
     "grammar": "python",
     "input": {
       "$type": 138,
-      "_dots": {
-        "$text": ".",
-        "$type": 137
+      "_level": {
+        "$type": 137,
+        "_dot": 1
       },
       "_name": {
         "$type": 187,
@@ -159021,7 +159021,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(relative_import dots: (import_prefix) name: (qualified_identifier name: (identifier)))",
+    "expectedReparseTree": "(relative_import level: (import_prefix) name: (qualified_identifier name: (identifier)))",
     "expectedSourceOut": ". a",
     "grammar": "python",
     "kind": "roundtrip",
@@ -159035,9 +159035,9 @@
     "grammar": "python",
     "input": {
       "$type": 138,
-      "_dots": {
-        "$text": "..",
-        "$type": 137
+      "_level": {
+        "$type": 137,
+        "_dot": 2
       },
       "_name": {
         "$type": 187,
@@ -159053,7 +159053,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(relative_import dots: (import_prefix) name: (qualified_identifier name: (identifier)))",
+    "expectedReparseTree": "(relative_import level: (import_prefix) name: (qualified_identifier name: (identifier)))",
     "expectedSourceOut": ".. a",
     "grammar": "python",
     "kind": "roundtrip",
@@ -159061,6 +159061,94 @@
     "sourceIn": "..a",
     "wrappedOffset": 5,
     "wrappedText": "from .. a import b"
+  },
+  {
+    "expectedOutput": ".",
+    "grammar": "python",
+    "input": {
+      "$type": 137,
+      "_dot": 1
+    },
+    "kind": "render",
+    "pattern": "import_prefix",
+    "source": "\nfrom a import b\nfrom a import *\nfrom a import (b, c)\nfrom a.b import c\nfrom . import b\nfrom .. import b\nfrom .a import b\nfrom ..a import b\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(import_prefix)",
+    "expectedSourceOut": ".",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "import_prefix",
+    "sourceIn": ".",
+    "wrappedOffset": 5,
+    "wrappedText": "from . import b"
+  },
+  {
+    "expectedOutput": "..",
+    "grammar": "python",
+    "input": {
+      "$type": 137,
+      "_dot": 2
+    },
+    "kind": "render",
+    "pattern": "import_prefix",
+    "source": "\nfrom a import b\nfrom a import *\nfrom a import (b, c)\nfrom a.b import c\nfrom . import b\nfrom .. import b\nfrom .a import b\nfrom ..a import b\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(import_prefix)",
+    "expectedSourceOut": "..",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "import_prefix",
+    "sourceIn": "..",
+    "wrappedOffset": 5,
+    "wrappedText": "from .. import b"
+  },
+  {
+    "expectedOutput": ".",
+    "grammar": "python",
+    "input": {
+      "$type": 137,
+      "_dot": 1
+    },
+    "kind": "render",
+    "pattern": "import_prefix",
+    "source": "\nfrom a import b\nfrom a import *\nfrom a import (b, c)\nfrom a.b import c\nfrom . import b\nfrom .. import b\nfrom .a import b\nfrom ..a import b\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(import_prefix)",
+    "expectedSourceOut": ".",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "import_prefix",
+    "sourceIn": ".",
+    "wrappedOffset": 5,
+    "wrappedText": "from . import b"
+  },
+  {
+    "expectedOutput": "..",
+    "grammar": "python",
+    "input": {
+      "$type": 137,
+      "_dot": 2
+    },
+    "kind": "render",
+    "pattern": "import_prefix",
+    "source": "\nfrom a import b\nfrom a import *\nfrom a import (b, c)\nfrom a.b import c\nfrom . import b\nfrom .. import b\nfrom .a import b\nfrom ..a import b\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(import_prefix)",
+    "expectedSourceOut": "..",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "import_prefix",
+    "sourceIn": "..",
+    "wrappedOffset": 5,
+    "wrappedText": "from .. import b"
   },
   {
     "expectedOutput": "\nfrom __future__ import print_statement\nfrom __future__ import python4\nfrom __future__ import (absolute_import, division, print_function, unicode_literals)",

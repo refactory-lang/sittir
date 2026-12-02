@@ -124,10 +124,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		factory: () => F.buildTypeParameterConstraintUnmanaged
 	},
 	declaration_list_body_without_body: { values: [';'], factory: () => F.buildDeclarationListBodyWithoutBody },
-	type_argument_list_unbound: {
-		pattern: F._leafRe_buildTypeArgumentListUnbound,
-		factory: F.buildTypeArgumentListUnbound
-	},
 	optional_semi: { values: [';'], factory: () => F.buildOptionalSemi },
 	interpolation_regular_start: {
 		pattern: F._leafRe_buildInterpolationRegularStart,
@@ -184,7 +180,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'type_parameter_constraint_notnull',
 	'type_parameter_constraint_unmanaged',
 	'declaration_list_body_without_body',
-	'type_argument_list_unbound',
 	'optional_semi',
 	'interpolation_regular_start',
 	'interpolation_verbatim_start',
@@ -253,7 +248,6 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'identifier_token',
 	'preproc_if_text2',
 	'ref_readonly',
-	'type_argument_list_unbound',
 	'preproc_arg'
 ];
 
@@ -1636,6 +1630,7 @@ const _super_name: readonly string[] = ['alias_qualified_name', 'qualified_name'
 const _super_attribute_list: readonly string[] = ['attribute_list', 'preproc_if_in_attribute_list'];
 const _super_record_base: readonly string[] = ['record_base_names', 'record_base_primary_constructor'];
 const _super_simple_name: readonly string[] = ['identifier', 'generic_name'];
+const _super_type_argument_list: readonly string[] = ['type_argument_list_unbound', 'type_argument_list_bound'];
 const _super_scoped_base_type: readonly string[] = [
 	'alias_qualified_name',
 	'qualified_name',
@@ -1906,11 +1901,27 @@ const _K21: readonly string[] = [
 	'declaration_expression'
 ];
 const _K22: readonly string[] = ['tuple_pattern', 'identifier'];
-const _K23: readonly string[] = ['type_argument_list_unbound'];
-const _K24: readonly string[] = ['type_argument_list_bound'];
-const _K25: readonly string[] = ['predefined_type'];
-const _K26: readonly string[] = [
+const _K23: readonly string[] = ['predefined_type'];
+const _K24: readonly string[] = [
 	'array_type',
+	'alias_qualified_name',
+	'qualified_name',
+	'identifier',
+	'generic_name',
+	'nullable_type',
+	'pointer_type',
+	'function_pointer_type',
+	'tuple_type'
+];
+const _K25: readonly string[] = [
+	'array_type',
+	'alias_qualified_name',
+	'qualified_name',
+	'identifier',
+	'generic_name',
+	'tuple_type'
+];
+const _K26: readonly string[] = [
 	'alias_qualified_name',
 	'qualified_name',
 	'identifier',
@@ -1921,36 +1932,18 @@ const _K26: readonly string[] = [
 	'tuple_type'
 ];
 const _K27: readonly string[] = [
-	'array_type',
-	'alias_qualified_name',
-	'qualified_name',
-	'identifier',
-	'generic_name',
-	'tuple_type'
-];
-const _K28: readonly string[] = [
 	'alias_qualified_name',
 	'qualified_name',
 	'identifier',
 	'generic_name',
 	'nullable_type',
+	'array_type',
 	'pointer_type',
 	'function_pointer_type',
 	'tuple_type'
 ];
+const _K28: readonly string[] = ['catch_declaration', 'catch_filter_clause'];
 const _K29: readonly string[] = [
-	'alias_qualified_name',
-	'qualified_name',
-	'identifier',
-	'generic_name',
-	'nullable_type',
-	'array_type',
-	'pointer_type',
-	'function_pointer_type',
-	'tuple_type'
-];
-const _K30: readonly string[] = ['catch_declaration', 'catch_filter_clause'];
-const _K31: readonly string[] = [
 	'using_variable_declaration',
 	'base_keyword',
 	'binary_expression',
@@ -2010,7 +2003,7 @@ const _K31: readonly string[] = [
 	'pointer_indirection_expression',
 	'parenthesized_lvalue_expression'
 ];
-const _K32: readonly string[] = [
+const _K30: readonly string[] = [
 	'foreach_statement_initializer_arm',
 	'base_keyword',
 	'binary_expression',
@@ -2070,7 +2063,7 @@ const _K32: readonly string[] = [
 	'pointer_indirection_expression',
 	'parenthesized_lvalue_expression'
 ];
-const _K33: readonly string[] = [
+const _K31: readonly string[] = [
 	'constant_pattern',
 	'declaration_pattern',
 	'recursive_pattern',
@@ -2084,8 +2077,8 @@ const _K33: readonly string[] = [
 	'list_pattern',
 	'type_pattern'
 ];
-const _K34: readonly string[] = ['parenthesized_variable_designation', 'identifier'];
-const _K35: readonly string[] = [
+const _K32: readonly string[] = ['parenthesized_variable_designation', 'identifier'];
+const _K33: readonly string[] = [
 	'binary_expression',
 	'default_expression',
 	'interpolated_string_expression',
@@ -2110,7 +2103,7 @@ const _K35: readonly string[] = [
 	'verbatim_string_literal',
 	'raw_string_literal'
 ];
-const _K36: readonly string[] = [
+const _K34: readonly string[] = [
 	'member_access_expression',
 	'element_access_expression',
 	'invocation_expression',
@@ -2118,7 +2111,7 @@ const _K36: readonly string[] = [
 	'conditional_access_expression',
 	'cast_expression'
 ];
-const _K37: readonly string[] = [
+const _K35: readonly string[] = [
 	'alias_qualified_name',
 	'qualified_name',
 	'identifier',
@@ -2131,17 +2124,17 @@ const _K37: readonly string[] = [
 	'ref_type',
 	'scoped_type'
 ];
-const _K38: readonly string[] = ['member_binding_expression', 'element_binding_expression'];
-const _K39: readonly string[] = [
+const _K36: readonly string[] = ['member_binding_expression', 'element_binding_expression'];
+const _K37: readonly string[] = [
 	'string_content',
 	'escape_sequence_arm1',
 	'escape_sequence_arm2',
 	'escape_sequence_arm3',
 	'escape_sequence_arm4'
 ];
-const _K40: readonly string[] = ['interpolation'];
-const _K41: readonly string[] = ['string_content'];
-const _K42: readonly string[] = [
+const _K38: readonly string[] = ['interpolation'];
+const _K39: readonly string[] = ['string_content'];
+const _K40: readonly string[] = [
 	'null_literal',
 	'integer_literal_arm1',
 	'integer_literal_arm2',
@@ -2149,7 +2142,7 @@ const _K42: readonly string[] = [
 	'boolean_literal',
 	'predefined_type'
 ];
-const _K43: readonly string[] = [
+const _K41: readonly string[] = [
 	'base_keyword',
 	'binary_expression',
 	'interpolated_string_expression',
@@ -2210,7 +2203,7 @@ const _K43: readonly string[] = [
 	'alias_qualified_name',
 	'qualified_name'
 ];
-const _K44: readonly string[] = [
+const _K42: readonly string[] = [
 	'base_keyword',
 	'binary_expression',
 	'interpolated_string_expression',
@@ -2260,7 +2253,7 @@ const _K44: readonly string[] = [
 	'query_expression',
 	'preproc_if_in_expression'
 ];
-const _K45: readonly string[] = [
+const _K43: readonly string[] = [
 	'block',
 	'base_keyword',
 	'binary_expression',
@@ -2320,37 +2313,37 @@ const _K45: readonly string[] = [
 	'pointer_indirection_expression',
 	'parenthesized_lvalue_expression'
 ];
-const _K46: readonly string[] = ['expression_element', 'spread_element'];
-const _K47: readonly string[] = [
+const _K44: readonly string[] = ['expression_element', 'spread_element'];
+const _K45: readonly string[] = [
 	'character_literal_content',
 	'escape_sequence_arm1',
 	'escape_sequence_arm2',
 	'escape_sequence_arm3',
 	'escape_sequence_arm4'
 ];
-const _K48: readonly string[] = [
+const _K46: readonly string[] = [
 	'string_literal_content',
 	'escape_sequence_arm1',
 	'escape_sequence_arm2',
 	'escape_sequence_arm3',
 	'escape_sequence_arm4'
 ];
-const _K49: readonly string[] = ['identifier_token', '_reserved_identifier'];
-const _K50: readonly string[] = [
+const _K47: readonly string[] = ['identifier_token', '_reserved_identifier'];
+const _K48: readonly string[] = [
 	'boolean_literal',
 	'integer_literal_arm1',
 	'integer_literal_arm2',
 	'integer_literal_arm3'
 ];
-const _K51: readonly string[] = [
+const _K49: readonly string[] = [
 	'identifier',
 	'character_literal',
 	'unary_expression',
 	'preproc_binary_expression',
 	'preproc_parenthesized_expression'
 ];
-const _K52: readonly string[] = ['preproc_else', 'preproc_elif'];
-const _K53: readonly string[] = [
+const _K50: readonly string[] = ['preproc_else', 'preproc_elif'];
+const _K51: readonly string[] = [
 	'extern_alias_directive',
 	'using_directive',
 	'global_attribute',
@@ -2387,14 +2380,14 @@ const _K53: readonly string[] = [
 	'local_declaration_statement',
 	'local_function_statement'
 ];
-const _K54: readonly string[] = ['preproc_else_in_top_level', 'preproc_elif_in_top_level'];
-const _K55: readonly string[] = ['preproc_else_in_expression', 'preproc_elif_in_expression'];
-const _K56: readonly string[] = ['preproc_else_in_enum_member_declaration', 'preproc_elif_in_enum_member_declaration'];
-const _K57: readonly string[] = ['preproc_else_in_attribute_list', 'preproc_elif_in_attribute_list'];
-const _K58: readonly string[] = ['preproc_line_arm1', 'preproc_line_arm2'];
-const _K59: readonly string[] = ['preproc_pragma_arm1', 'preproc_pragma_arm2'];
-const _K60: readonly string[] = ['enum_member_declaration', 'preproc_if_in_enum_member_declaration'];
-const _K61: readonly string[] = [
+const _K52: readonly string[] = ['preproc_else_in_top_level', 'preproc_elif_in_top_level'];
+const _K53: readonly string[] = ['preproc_else_in_expression', 'preproc_elif_in_expression'];
+const _K54: readonly string[] = ['preproc_else_in_enum_member_declaration', 'preproc_elif_in_enum_member_declaration'];
+const _K55: readonly string[] = ['preproc_else_in_attribute_list', 'preproc_elif_in_attribute_list'];
+const _K56: readonly string[] = ['preproc_line_arm1', 'preproc_line_arm2'];
+const _K57: readonly string[] = ['preproc_pragma_arm1', 'preproc_pragma_arm2'];
+const _K58: readonly string[] = ['enum_member_declaration', 'preproc_if_in_enum_member_declaration'];
+const _K59: readonly string[] = [
 	'variable_declaration',
 	'base_keyword',
 	'binary_expression',
@@ -2454,7 +2447,7 @@ const _K61: readonly string[] = [
 	'pointer_indirection_expression',
 	'parenthesized_lvalue_expression'
 ];
-const _K62: readonly string[] = [
+const _K60: readonly string[] = [
 	'base_keyword',
 	'binary_expression',
 	'interpolated_string_expression',
@@ -2514,7 +2507,7 @@ const _K62: readonly string[] = [
 	'parenthesized_lvalue_expression',
 	'switch_section_arm1'
 ];
-const _K63: readonly string[] = [
+const _K61: readonly string[] = [
 	'anonymous_object_member_declarator_arm',
 	'base_keyword',
 	'binary_expression',
@@ -2574,9 +2567,9 @@ const _K63: readonly string[] = [
 	'pointer_indirection_expression',
 	'parenthesized_lvalue_expression'
 ];
-const _K64: readonly string[] = ['identifier'];
-const _K65: readonly string[] = ['identifier', 'tuple_pattern'];
-const _K66: readonly string[] = ['constructor_constraint', 'implicit_type', 'predefined_type'];
+const _K62: readonly string[] = ['identifier'];
+const _K63: readonly string[] = ['identifier', 'tuple_pattern'];
+const _K64: readonly string[] = ['constructor_constraint', 'implicit_type', 'predefined_type'];
 
 export function resolveCompilationUnit_shebangDirective(
 	value: T.CompilationUnit.LooseConfig['shebangDirective']
@@ -5634,7 +5627,7 @@ export function resolveGenericName_identifier(
 export function resolveGenericName_typeArgumentList(
 	value: T.GenericName.LooseConfig['typeArgumentList']
 ): Admit<T.GenericName['_type_argument_list']> {
-	return _resolveOne<T.TypeArgumentList>(value, _K23, _K24);
+	return _resolveOne<T.TypeArgumentList>(value, _K0, _super_type_argument_list);
 }
 
 export function coerceToGenericName<const I extends T.GenericName.Loose>(
@@ -5730,7 +5723,7 @@ export function resolveArrayType_type(value: T.ArrayType.LooseConfig['type']): A
 							| TSKindId.NuintKeyword
 							| TSKindId.VoidKeyword
 							| T.TupleType
-						>(value, _K25, _K26)
+						>(value, _K23, _K24)
 				),
 				[
 					['bool', TSKindId.BoolKeyword] as const,
@@ -5875,7 +5868,7 @@ export function resolveNullableType_type(value: T.NullableType.LooseConfig['type
 							| TSKindId.NuintKeyword
 							| TSKindId.VoidKeyword
 							| T.TupleType
-						>(value, _K25, _K27)
+						>(value, _K23, _K25)
 				),
 				[
 					['bool', TSKindId.BoolKeyword] as const,
@@ -5983,8 +5976,8 @@ export function coerceToNullableType(input: T.NullableType.Loose): ReturnType<ty
 								| T.TupleType
 							>(
 								configFieldOr(input, 'type', () => input, TSKindId.NullableType),
-								_K25,
-								_K27
+								_K23,
+								_K25
 							)
 					),
 					[
@@ -6087,7 +6080,7 @@ export function resolvePointerType_type(value: T.PointerType.LooseConfig['type']
 							| TSKindId.NuintKeyword
 							| TSKindId.VoidKeyword
 							| T.TupleType
-						>(value, _K25, _K28)
+						>(value, _K23, _K26)
 				),
 				[
 					['bool', TSKindId.BoolKeyword] as const,
@@ -6196,8 +6189,8 @@ export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<type
 								| T.TupleType
 							>(
 								configFieldOr(input, 'type', () => input, TSKindId.PointerType),
-								_K25,
-								_K28
+								_K23,
+								_K26
 							)
 					),
 					[
@@ -6402,7 +6395,7 @@ export function resolveFunctionPointerParameter_type(
 							| TSKindId.NuintKeyword
 							| TSKindId.VoidKeyword
 							| T.TupleType
-						>(value, _K10, _K29)
+						>(value, _K10, _K27)
 				),
 				[
 					['var', TSKindId.ImplicitType] as const,
@@ -6967,7 +6960,7 @@ export function coerceToTryStatement(input?: T.TryStatement.Loose): ReturnType<t
 export function resolveCatchClause_elements(
 	value: T.CatchClause.LooseConfig['elements']
 ): Admit<T.CatchClause['_elements']> {
-	return _resolveMany<T.CatchDeclaration | T.CatchFilterClause>(value, _K0, _K30);
+	return _resolveMany<T.CatchDeclaration | T.CatchFilterClause>(value, _K0, _K28);
 }
 
 export function resolveCatchClause_body(
@@ -7123,7 +7116,7 @@ export function resolveUsingStatement_content(
 	value: T.UsingStatement.LooseConfig['content']
 ): Admit<T.UsingStatement['_content']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.UsingVariableDeclaration | T.Expression>(value, _K5, _K31)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.UsingVariableDeclaration | T.Expression>(value, _K5, _K29)),
 		[]
 	);
 }
@@ -7161,7 +7154,7 @@ export function resolveForeachStatement_content(
 	value: T.ForeachStatement.LooseConfig['content']
 ): Admit<T.ForeachStatement['_content']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.ForeachStatementInitializerArm | T.Expression>(value, _K5, _K32)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.ForeachStatementInitializerArm | T.Expression>(value, _K5, _K30)),
 		[]
 	);
 }
@@ -7555,7 +7548,7 @@ export function resolveParenthesizedPatternWithDesignation_pattern(
 	value: T.ParenthesizedPatternWithDesignation.LooseConfig['pattern']
 ): Admit<T.ParenthesizedPatternWithDesignation['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
@@ -7566,7 +7559,7 @@ export function resolveParenthesizedPatternWithDesignation_variableDesignation(
 	return _keywordOr(value, [['_', TSKindId.Discard] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Discard], () =>
-				_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(value, _K19, _K34)
+				_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(value, _K19, _K32)
 			),
 			[['_', TSKindId.Discard] as const]
 		)
@@ -7612,7 +7605,7 @@ export function resolveConstantPattern_content(
 				| T.Identifier
 				| T.GenericName
 				| T.Literal
-			>(value, _K5, _K35)
+			>(value, _K5, _K33)
 		),
 		[]
 	);
@@ -7652,7 +7645,7 @@ export function coerceToConstantPattern(input: T.ConstantPattern.Loose): ReturnT
 					>(
 						configFieldOr(input, 'content', () => input, TSKindId.ConstantPattern),
 						_K5,
-						_K35
+						_K33
 					)
 			),
 			[]
@@ -7700,7 +7693,7 @@ export function resolveComplexInvocationExpression_function(
 		| T.ParenthesizedExpression
 		| T.ConditionalAccessExpression
 		| T.CastExpression
-	>(value, _K0, _K36);
+	>(value, _K0, _K34);
 }
 
 export function resolveComplexInvocationExpression_arguments(
@@ -7735,7 +7728,7 @@ export function resolveParenthesizedPattern_pattern(
 	value: T.ParenthesizedPattern.LooseConfig['pattern']
 ): Admit<T.ParenthesizedPattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
@@ -7757,7 +7750,7 @@ export function coerceToParenthesizedPattern(
 					_resolveOne<T.Pattern>(
 						configFieldOr(input, 'pattern', () => input, TSKindId.ParenthesizedPattern),
 						_K19,
-						_K33
+						_K31
 					)
 			),
 			[]
@@ -7771,7 +7764,7 @@ export function resolveVarPattern_variableDesignation(
 	return _keywordOr(value, [['_', TSKindId.Discard] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Discard], () =>
-				_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(value, _K19, _K34)
+				_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(value, _K19, _K32)
 			),
 			[['_', TSKindId.Discard] as const]
 		)
@@ -7798,7 +7791,7 @@ export function coerceToVarPattern(input: T.VarPattern.Loose): ReturnType<typeof
 							_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(
 								configFieldOr(input, 'variableDesignation', () => input, TSKindId.VarPattern),
 								_K19,
-								_K34
+								_K32
 							)
 					),
 					[['_', TSKindId.Discard] as const]
@@ -7875,7 +7868,7 @@ export function resolveRecursivePattern_type(
 ): Admit<T.RecursivePattern['_type']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName | T.Type>(value, _K10, _K37)
+			_resolveOne<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName | T.Type>(value, _K10, _K35)
 		),
 		[]
 	);
@@ -7899,7 +7892,7 @@ export function resolveRecursivePattern_variableDesignation(
 	return _keywordOr(value, [['_', TSKindId.Discard] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Discard], () =>
-				_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(value, _K19, _K34)
+				_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(value, _K19, _K32)
 			),
 			[['_', TSKindId.Discard] as const]
 		)
@@ -7994,7 +7987,7 @@ export function resolveSubpattern_subpatternArm(
 
 export function resolveSubpattern_pattern(value: T.Subpattern.LooseConfig['pattern']): Admit<T.Subpattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
@@ -8053,7 +8046,7 @@ export function resolveNegatedPattern_pattern(
 	value: T.NegatedPattern.LooseConfig['pattern']
 ): Admit<T.NegatedPattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
@@ -8073,7 +8066,7 @@ export function coerceToNegatedPattern(input: T.NegatedPattern.Loose): ReturnTyp
 					_resolveOne<T.Pattern>(
 						configFieldOr(input, 'pattern', () => input, TSKindId.NegatedPattern),
 						_K19,
-						_K33
+						_K31
 					)
 			),
 			[]
@@ -8083,14 +8076,14 @@ export function coerceToNegatedPattern(input: T.NegatedPattern.Loose): ReturnTyp
 
 export function resolveAndPattern_left(value: T.AndPattern.LooseConfig['left']): Admit<T.AndPattern['_left']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
 
 export function resolveAndPattern_right(value: T.AndPattern.LooseConfig['right']): Admit<T.AndPattern['_right']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
@@ -8109,14 +8102,14 @@ export function coerceToAndPattern(input: T.AndPattern.Loose): ReturnType<typeof
 
 export function resolveOrPattern_left(value: T.OrPattern.LooseConfig['left']): Admit<T.OrPattern['_left']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
 
 export function resolveOrPattern_right(value: T.OrPattern.LooseConfig['right']): Admit<T.OrPattern['_right']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
@@ -8148,7 +8141,7 @@ export function resolveDeclarationPattern_variableDesignation(
 	return _keywordOr(value, [['_', TSKindId.Discard] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Discard], () =>
-				_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(value, _K19, _K34)
+				_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(value, _K19, _K32)
 			),
 			[['_', TSKindId.Discard] as const]
 		)
@@ -8176,7 +8169,7 @@ export function resolveVariableDesignation_content(
 	return _keywordOr(value, [['_', TSKindId.Discard] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Discard], () =>
-				_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(value, _K19, _K34)
+				_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(value, _K19, _K32)
 			),
 			[['_', TSKindId.Discard] as const]
 		)
@@ -8206,7 +8199,7 @@ export function coerceToVariableDesignation(
 							_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(
 								configFieldOr(input, 'content', () => input, TSKindId.VariableDesignation),
 								_K19,
-								_K34
+								_K32
 							)
 					),
 					[['_', TSKindId.Discard] as const]
@@ -8239,7 +8232,7 @@ export function coerceToParenthesizedVariableDesignation(
 				_keywordOf(_e, [['_', TSKindId.Discard] as const]) ??
 				coerceMixedEnumStorage(
 					_resolveKindEnum(_e, [TSKindId.Discard], () =>
-						_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(_e, _K19, _K34)
+						_resolveOne<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(_e, _K19, _K32)
 					),
 					[['_', TSKindId.Discard] as const]
 				)
@@ -8906,7 +8899,7 @@ export function resolveConditionalAccessExpression_condition(
 export function resolveConditionalAccessExpression_content(
 	value: T.ConditionalAccessExpression.LooseConfig['content']
 ): Admit<T.ConditionalAccessExpression['_content']> {
-	return _resolveOne<T.MemberBindingExpression | T.ElementBindingExpression>(value, _K0, _K38);
+	return _resolveOne<T.MemberBindingExpression | T.ElementBindingExpression>(value, _K0, _K36);
 }
 
 export function coerceToConditionalAccessExpression<const I extends T.ConditionalAccessExpression.Loose>(
@@ -8991,7 +8984,7 @@ export function resolveIsPatternExpression_pattern(
 	value: T.IsPatternExpression.LooseConfig['pattern']
 ): Admit<T.IsPatternExpression['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
@@ -9147,7 +9140,7 @@ export function resolveSwitchExpressionArm_pattern(
 	value: T.SwitchExpressionArm.LooseConfig['pattern']
 ): Admit<T.SwitchExpressionArm['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
@@ -9323,19 +9316,19 @@ export function coerceToElementAccessExpression(
 export function resolveInterpolatedStringExpression_interpolatedStringContents(
 	value: T.InterpolatedStringExpression.LooseConfig['interpolatedStringContents']
 ): Admit<T.InterpolatedStringExpression['_interpolated_string_contents']> {
-	return _resolveMany<T.StringContent | T.EscapeSequence | T.Interpolation>(value, _K39, _K40);
+	return _resolveMany<T.StringContent | T.EscapeSequence | T.Interpolation>(value, _K37, _K38);
 }
 
 export function resolveInterpolatedStringExpression_interpolatedVerbatimStringContents(
 	value: T.InterpolatedStringExpression.LooseConfig['interpolatedVerbatimStringContents']
 ): Admit<T.InterpolatedStringExpression['_interpolated_verbatim_string_contents']> {
-	return _resolveMany<T.StringContent | T.Interpolation>(value, _K41, _K40);
+	return _resolveMany<T.StringContent | T.Interpolation>(value, _K39, _K38);
 }
 
 export function resolveInterpolatedStringExpression_interpolatedRawStringContents(
 	value: T.InterpolatedStringExpression.LooseConfig['interpolatedRawStringContents']
 ): Admit<T.InterpolatedStringExpression['_interpolated_raw_string_contents']> {
-	return _resolveMany<T.StringContent | T.Interpolation>(value, _K41, _K40);
+	return _resolveMany<T.StringContent | T.Interpolation>(value, _K39, _K38);
 }
 
 export function resolveInterpolatedStringExpression_interpolationRegularStart(
@@ -9581,7 +9574,7 @@ export function resolveMemberAccessExpression_expression(
 							| T.QualifiedName
 							| T.Identifier
 							| T.GenericName
-						>(value, _K42, _K43)
+						>(value, _K40, _K41)
 				),
 				[
 					['bool', TSKindId.BoolKeyword] as const,
@@ -9704,7 +9697,7 @@ export function resolveParenthesizedExpression_nonLvalueExpression(
 	value: T.ParenthesizedExpression.LooseConfig['nonLvalueExpression']
 ): Admit<T.ParenthesizedExpression['_non_lvalue_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.NonLvalueExpression>(value, _K5, _K44)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.NonLvalueExpression>(value, _K5, _K42)),
 		[]
 	);
 }
@@ -9729,7 +9722,7 @@ export function coerceToParenthesizedExpression(
 					_resolveOne<T.NonLvalueExpression>(
 						configFieldOr(input, 'nonLvalueExpression', () => input, TSKindId.ParenthesizedExpression),
 						_K5,
-						_K44
+						_K42
 					)
 			),
 			[]
@@ -9811,7 +9804,7 @@ export function resolveLambdaExpression_body(
 	value: T.LambdaExpression.LooseConfig['body']
 ): Admit<T.LambdaExpression['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Block | T.Expression>(value, _K5, _K45)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Block | T.Expression>(value, _K5, _K43)),
 		[]
 	);
 }
@@ -10114,7 +10107,7 @@ export function coerceToCollectionExpression(...args: unknown[]): ReturnType<typ
 export function resolveCollectionElement_content(
 	value: T.CollectionElement.LooseConfig['content']
 ): Admit<T.CollectionElement['_content']> {
-	return _resolveOne<T.ExpressionElement | T.SpreadElement>(value, _K0, _K46);
+	return _resolveOne<T.ExpressionElement | T.SpreadElement>(value, _K0, _K44);
 }
 
 export function coerceToCollectionElement<const I extends T.CollectionElement.Loose>(
@@ -10131,7 +10124,7 @@ export function coerceToCollectionElement(
 		_resolveOne<T.ExpressionElement | T.SpreadElement>(
 			configFieldOr(input, 'content', () => input, TSKindId.CollectionElement),
 			_K0,
-			_K46
+			_K44
 		)
 	);
 }
@@ -10661,7 +10654,7 @@ export function coerceToNullLiteral(_input?: T.NullLiteral.Loose): typeof F.buil
 export function resolveCharacterLiteral_content(
 	value: T.CharacterLiteral.LooseConfig['content']
 ): Admit<T.CharacterLiteral['_content']> {
-	return _resolveOne<T.CharacterLiteralContent | T.EscapeSequence>(value, _K47, _K0);
+	return _resolveOne<T.CharacterLiteralContent | T.EscapeSequence>(value, _K45, _K0);
 }
 
 export function coerceToCharacterLiteral<const I extends T.CharacterLiteral.Loose>(
@@ -10675,7 +10668,7 @@ export function coerceToCharacterLiteral(input: T.CharacterLiteral.Loose): Retur
 	return F.buildCharacterLiteral(
 		_resolveOne<T.CharacterLiteralContent | T.EscapeSequence>(
 			configFieldOr(input, 'content', () => input, TSKindId.CharacterLiteral),
-			_K47,
+			_K45,
 			_K0
 		)
 	);
@@ -10694,7 +10687,7 @@ export function coerceToCharacterLiteralContent(
 export function resolveStringLiteral_elements(
 	value: T.StringLiteral.LooseConfig['elements']
 ): Admit<T.StringLiteral['_elements']> {
-	return _resolveMany<T.StringLiteralContent | T.EscapeSequence>(value, _K48, _K0);
+	return _resolveMany<T.StringLiteralContent | T.EscapeSequence>(value, _K46, _K0);
 }
 
 export function resolveStringLiteral_stringLiteralEncoding(
@@ -10906,7 +10899,7 @@ export function resolveIdentifier_content(value: T.Identifier.LooseConfig['conte
 							| TSKindId.WhenKeyword
 							| TSKindId.WhereKeyword
 							| TSKindId.YieldKeyword
-						>(value, _K49, _K0)
+						>(value, _K47, _K0)
 				),
 				[
 					['alias', TSKindId.AliasKeyword] as const,
@@ -11025,7 +11018,7 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 								| TSKindId.YieldKeyword
 							>(
 								configFieldOr(input, 'content', () => input, TSKindId.Identifier),
-								_K49,
+								_K47,
 								_K0
 							)
 					),
@@ -11073,7 +11066,7 @@ export function resolvePreprocIf_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11095,7 +11088,7 @@ export function resolvePreprocIf_declarations(
 export function resolvePreprocIf_alternative(
 	value: T.PreprocIf.LooseConfig['alternative']
 ): Admit<T.PreprocIf['_alternative']> {
-	return _resolveOne<T.PreprocElse | T.PreprocElif>(value, _K0, _K52);
+	return _resolveOne<T.PreprocElse | T.PreprocElif>(value, _K0, _K50);
 }
 
 export function coerceToPreprocIf<const I extends T.PreprocIf.Loose>(
@@ -11155,7 +11148,7 @@ export function resolvePreprocElif_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11177,7 +11170,7 @@ export function resolvePreprocElif_declarations(
 export function resolvePreprocElif_alternative(
 	value: T.PreprocElif.LooseConfig['alternative']
 ): Admit<T.PreprocElif['_alternative']> {
-	return _resolveOne<T.PreprocElse | T.PreprocElif>(value, _K0, _K52);
+	return _resolveOne<T.PreprocElse | T.PreprocElif>(value, _K0, _K50);
 }
 
 export function coerceToPreprocElif<const I extends T.PreprocElif.Loose>(
@@ -11210,7 +11203,7 @@ export function resolvePreprocIfInTopLevel_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11237,7 +11230,7 @@ export function resolvePreprocIfInTopLevel_elements(
 				| T.TypeDeclaration
 				| T.FileScopedNamespaceDeclaration
 				| T.Statement
-			>(_v, _K2, _K53)
+			>(_v, _K2, _K51)
 		),
 		(item) => coerceMixedEnumStorage(item, [])
 	);
@@ -11246,7 +11239,7 @@ export function resolvePreprocIfInTopLevel_elements(
 export function resolvePreprocIfInTopLevel_alternative(
 	value: T.PreprocIfInTopLevel.LooseConfig['alternative']
 ): Admit<T.PreprocIfInTopLevel['_alternative']> {
-	return _resolveOne<T.PreprocElseInTopLevel | T.PreprocElifInTopLevel>(value, _K0, _K54);
+	return _resolveOne<T.PreprocElseInTopLevel | T.PreprocElifInTopLevel>(value, _K0, _K52);
 }
 
 export function coerceToPreprocIfInTopLevel<const I extends T.PreprocIfInTopLevel.Loose>(
@@ -11295,7 +11288,7 @@ export function coerceToPreprocElseInTopLevel(
 					| T.TypeDeclaration
 					| T.FileScopedNamespaceDeclaration
 					| T.Statement
-				>(_v, _K2, _K53)
+				>(_v, _K2, _K51)
 			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildPreprocElseInTopLevel>)
@@ -11317,7 +11310,7 @@ export function resolvePreprocElifInTopLevel_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11344,7 +11337,7 @@ export function resolvePreprocElifInTopLevel_elements(
 				| T.TypeDeclaration
 				| T.FileScopedNamespaceDeclaration
 				| T.Statement
-			>(_v, _K2, _K53)
+			>(_v, _K2, _K51)
 		),
 		(item) => coerceMixedEnumStorage(item, [])
 	);
@@ -11353,7 +11346,7 @@ export function resolvePreprocElifInTopLevel_elements(
 export function resolvePreprocElifInTopLevel_alternative(
 	value: T.PreprocElifInTopLevel.LooseConfig['alternative']
 ): Admit<T.PreprocElifInTopLevel['_alternative']> {
-	return _resolveOne<T.PreprocElseInTopLevel | T.PreprocElifInTopLevel>(value, _K0, _K54);
+	return _resolveOne<T.PreprocElseInTopLevel | T.PreprocElifInTopLevel>(value, _K0, _K52);
 }
 
 export function coerceToPreprocElifInTopLevel<const I extends T.PreprocElifInTopLevel.Loose>(
@@ -11388,7 +11381,7 @@ export function resolvePreprocIfInExpression_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11413,7 +11406,7 @@ export function resolvePreprocIfInExpression_expression(
 export function resolvePreprocIfInExpression_alternative(
 	value: T.PreprocIfInExpression.LooseConfig['alternative']
 ): Admit<T.PreprocIfInExpression['_alternative']> {
-	return _resolveOne<T.PreprocElseInExpression | T.PreprocElifInExpression>(value, _K0, _K55);
+	return _resolveOne<T.PreprocElseInExpression | T.PreprocElifInExpression>(value, _K0, _K53);
 }
 
 export function coerceToPreprocIfInExpression<const I extends T.PreprocIfInExpression.Loose>(
@@ -11485,7 +11478,7 @@ export function resolvePreprocElifInExpression_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11510,7 +11503,7 @@ export function resolvePreprocElifInExpression_expression(
 export function resolvePreprocElifInExpression_alternative(
 	value: T.PreprocElifInExpression.LooseConfig['alternative']
 ): Admit<T.PreprocElifInExpression['_alternative']> {
-	return _resolveOne<T.PreprocElseInExpression | T.PreprocElifInExpression>(value, _K0, _K55);
+	return _resolveOne<T.PreprocElseInExpression | T.PreprocElifInExpression>(value, _K0, _K53);
 }
 
 export function coerceToPreprocElifInExpression<const I extends T.PreprocElifInExpression.Loose>(
@@ -11545,7 +11538,7 @@ export function resolvePreprocIfInEnumMemberDeclaration_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11567,7 +11560,7 @@ export function resolvePreprocIfInEnumMemberDeclaration_enumMemberDeclaration(
 export function resolvePreprocIfInEnumMemberDeclaration_alternative(
 	value: T.PreprocIfInEnumMemberDeclaration.LooseConfig['alternative']
 ): Admit<T.PreprocIfInEnumMemberDeclaration['_alternative']> {
-	return _resolveOne<T.PreprocElseInEnumMemberDeclaration | T.PreprocElifInEnumMemberDeclaration>(value, _K0, _K56);
+	return _resolveOne<T.PreprocElseInEnumMemberDeclaration | T.PreprocElifInEnumMemberDeclaration>(value, _K0, _K54);
 }
 
 export function coerceToPreprocIfInEnumMemberDeclaration<const I extends T.PreprocIfInEnumMemberDeclaration.Loose>(
@@ -11636,7 +11629,7 @@ export function resolvePreprocElifInEnumMemberDeclaration_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11658,7 +11651,7 @@ export function resolvePreprocElifInEnumMemberDeclaration_enumMemberDeclaration(
 export function resolvePreprocElifInEnumMemberDeclaration_alternative(
 	value: T.PreprocElifInEnumMemberDeclaration.LooseConfig['alternative']
 ): Admit<T.PreprocElifInEnumMemberDeclaration['_alternative']> {
-	return _resolveOne<T.PreprocElseInEnumMemberDeclaration | T.PreprocElifInEnumMemberDeclaration>(value, _K0, _K56);
+	return _resolveOne<T.PreprocElseInEnumMemberDeclaration | T.PreprocElifInEnumMemberDeclaration>(value, _K0, _K54);
 }
 
 export function coerceToPreprocElifInEnumMemberDeclaration<const I extends T.PreprocElifInEnumMemberDeclaration.Loose>(
@@ -11693,7 +11686,7 @@ export function resolvePreprocIfInAttributeList_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11715,7 +11708,7 @@ export function resolvePreprocIfInAttributeList_attributeList(
 export function resolvePreprocIfInAttributeList_alternative(
 	value: T.PreprocIfInAttributeList.LooseConfig['alternative']
 ): Admit<T.PreprocIfInAttributeList['_alternative']> {
-	return _resolveOne<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList>(value, _K0, _K57);
+	return _resolveOne<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList>(value, _K0, _K55);
 }
 
 export function coerceToPreprocIfInAttributeList<const I extends T.PreprocIfInAttributeList.Loose>(
@@ -11782,7 +11775,7 @@ export function resolvePreprocElifInAttributeList_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11804,7 +11797,7 @@ export function resolvePreprocElifInAttributeList_attributeList(
 export function resolvePreprocElifInAttributeList_alternative(
 	value: T.PreprocElifInAttributeList.LooseConfig['alternative']
 ): Admit<T.PreprocElifInAttributeList['_alternative']> {
-	return _resolveOne<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList>(value, _K0, _K57);
+	return _resolveOne<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList>(value, _K0, _K55);
 }
 
 export function coerceToPreprocElifInAttributeList<const I extends T.PreprocElifInAttributeList.Loose>(
@@ -11847,7 +11840,7 @@ export function resolvePreprocParenthesizedExpression_preprocExpression(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11886,8 +11879,8 @@ export function coerceToPreprocParenthesizedExpression(
 								| T.PreprocParenthesizedExpression
 							>(
 								configFieldOr(input, 'preprocExpression', () => input, TSKindId.PreprocParenthesizedExpression),
-								_K50,
-								_K51
+								_K48,
+								_K49
 							)
 					),
 					[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
@@ -11911,7 +11904,7 @@ export function resolveUnaryExpression_argument(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -11945,8 +11938,8 @@ export function coerceToUnaryExpression(input: T.UnaryExpression.Loose): ReturnT
 								| T.PreprocParenthesizedExpression
 							>(
 								configFieldOr(input, 'argument', () => input, TSKindId.UnaryExpression),
-								_K50,
-								_K51
+								_K48,
+								_K49
 							)
 					),
 					[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
@@ -11970,7 +11963,7 @@ export function resolvePreprocBinaryExpression_left(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12006,7 +11999,7 @@ export function resolvePreprocBinaryExpression_right(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K50, _K51)
+				>(value, _K48, _K49)
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12091,7 +12084,7 @@ export function resolvePreprocLine_content(
 					_resolveOne<TSKindId.DefaultKeyword | TSKindId.HiddenKeyword | T.PreprocLineArm1 | T.PreprocLineArm2>(
 						value,
 						_K0,
-						_K58
+						_K56
 					)
 				),
 				[['default', TSKindId.DefaultKeyword] as const, ['hidden', TSKindId.HiddenKeyword] as const]
@@ -12121,7 +12114,7 @@ export function coerceToPreprocLine(input: T.PreprocLine.Loose): ReturnType<type
 export function resolvePreprocPragma_content(
 	value: T.PreprocPragma.LooseConfig['content']
 ): Admit<T.PreprocPragma['_content']> {
-	return _resolveOne<T.PreprocPragmaArm1 | T.PreprocPragmaArm2>(value, _K0, _K59);
+	return _resolveOne<T.PreprocPragmaArm1 | T.PreprocPragmaArm2>(value, _K0, _K57);
 }
 
 export function resolvePreprocPragma_preprocIfText2(
@@ -12710,7 +12703,7 @@ export function coerceToEnumMemberDeclarationListElements(
 		...(_listElements(
 			_rest,
 			undefined,
-			(els) => _resolveMany<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>(els, _K0, _K60),
+			(els) => _resolveMany<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>(els, _K0, _K58),
 			['enum_member_declaration', 'preproc_if_in_enum_member_declaration']
 		) as unknown as NonEmptyArray<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>>)
 	);
@@ -12919,7 +12912,7 @@ export function coerceToForStatementConditionsInitializer(
 	})();
 	return F.buildForStatementConditionsInitializer(
 		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.VariableDeclaration | T.Expression>(_v, _K5, _K61)),
+			_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.VariableDeclaration | T.Expression>(_v, _K5, _K59)),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildForStatementConditionsInitializer>)
 	);
@@ -12929,7 +12922,7 @@ export function resolveSwitchSectionArm1_pattern(
 	value: T.SwitchSectionArm1.LooseConfig['pattern']
 ): Admit<T.SwitchSectionArm1['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K33)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K19, _K31)),
 		[]
 	);
 }
@@ -12964,7 +12957,7 @@ export function resolveSwitchSectionArm2_content(
 	value: T.SwitchSectionArm2.LooseConfig['content']
 ): Admit<T.SwitchSectionArm2['_content']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Expression | T.SwitchSectionArm1>(value, _K5, _K62)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Expression | T.SwitchSectionArm1>(value, _K5, _K60)),
 		[]
 	);
 }
@@ -12988,7 +12981,7 @@ export function coerceToSwitchSectionArm2(
 					_resolveOne<T.Expression | T.SwitchSectionArm1>(
 						configFieldOr(input, 'content', () => input, TSKindId.SwitchSectionArm2),
 						_K5,
-						_K62
+						_K60
 					)
 			),
 			[]
@@ -13055,7 +13048,7 @@ export function coerceToSubpatterns(...input: T.Subpatterns.LooseArgs): ReturnTy
 			'subpattern',
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Subpattern | T.Pattern>(_v, _K19, _K33)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Subpattern | T.Pattern>(_v, _K19, _K31)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -13150,7 +13143,7 @@ export function coerceToAnonymousObjectMemberDeclarators(
 			(els) =>
 				listStorage(
 					_resolveKindEnumItems(els, [], (_v) =>
-						_resolveMany<T.AnonymousObjectMemberDeclaratorArm | T.Expression>(_v, _K5, _K63)
+						_resolveMany<T.AnonymousObjectMemberDeclaratorArm | T.Expression>(_v, _K5, _K61)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -13456,7 +13449,7 @@ export function resolvePreprocPragmaArm1_operator(
 export function resolvePreprocPragmaArm1_elements(
 	value: T.PreprocPragmaArm1.LooseConfig['elements']
 ): Admit<T.PreprocPragmaArm1['_element']> {
-	return _resolveMany<T.Identifier | T.IntegerLiteral>(value, _super_integer_literal, _K64);
+	return _resolveMany<T.Identifier | T.IntegerLiteral>(value, _super_integer_literal, _K62);
 }
 
 export function coerceToPreprocPragmaArm1<const I extends T.PreprocPragmaArm1.Loose>(
@@ -13641,7 +13634,7 @@ export function resolveForeachStatementInitializerArm_type(
 export function resolveForeachStatementInitializerArm_left(
 	value: T.ForeachStatementInitializerArm.LooseConfig['left']
 ): Admit<T.ForeachStatementInitializerArm['_left']> {
-	return _resolveOne<T.Identifier | T.TuplePattern>(value, _K0, _K65);
+	return _resolveOne<T.Identifier | T.TuplePattern>(value, _K0, _K63);
 }
 
 export function coerceToForeachStatementInitializerArm<const I extends T.ForeachStatementInitializerArm.Loose>(
@@ -13890,7 +13883,7 @@ export function resolveTypeParameterConstraintDefault_content(
 ): Admit<T.TypeParameterConstraintDefault['_content']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [TSKindId.ConstructorConstraint], () =>
-			_resolveOne<TSKindId.ConstructorConstraint | T.Type>(value, _K66, _K11)
+			_resolveOne<TSKindId.ConstructorConstraint | T.Type>(value, _K64, _K11)
 		),
 		[['new()', TSKindId.ConstructorConstraint] as const]
 	);
@@ -13917,7 +13910,7 @@ export function coerceToTypeParameterConstraintDefault(
 				() =>
 					_resolveOne<TSKindId.ConstructorConstraint | T.Type>(
 						configFieldOr(input, 'content', () => input, TSKindId.TypeParameterConstraintDefault),
-						_K66,
+						_K64,
 						_K11
 					)
 			),
@@ -14164,14 +14157,26 @@ export function coerceToDeclarationListBodyWithoutBody(
 	return F.buildDeclarationListBodyWithoutBody;
 }
 
-export function coerceToTypeArgumentListUnbound<const I extends T.TypeArgumentListUnbound.Loose>(
+export function resolveTypeArgumentListUnbound_commas(
+	value: T.TypeArgumentListUnbound.LooseConfig['commas']
+): Admit<T.TypeArgumentListUnbound['_comma']> {
+	return value;
+}
+
+export function coerceToTypeArgumentListUnbound(): T.EmptyTypeArgumentListUnbound;
+export function coerceToTypeArgumentListUnbound<const I extends T.TypeArgumentListUnbound.Loose | undefined>(
 	input: RefusingInput<I, T.TypeArgumentListUnbound.Loose>
 ): ReturnType<typeof F.buildTypeArgumentListUnbound>;
+export function coerceToTypeArgumentListUnbound(input?: undefined): ReturnType<typeof F.buildTypeArgumentListUnbound>;
 export function coerceToTypeArgumentListUnbound(
-	input: T.TypeArgumentListUnbound.Loose
+	input?: T.TypeArgumentListUnbound.Loose
 ): ReturnType<typeof F.buildTypeArgumentListUnbound> {
-	if (typeof input !== 'string') return input as unknown as ReturnType<typeof F.buildTypeArgumentListUnbound>;
-	return F.buildTypeArgumentListUnbound(input as Parameters<typeof F.buildTypeArgumentListUnbound>[0]);
+	if (!_isLooseConfig<T.TypeArgumentListUnbound.LooseConfig | undefined>(input))
+		return input as unknown as ReturnType<typeof F.buildTypeArgumentListUnbound>;
+	currentHandle()?.admit?.(TSKindId.TypeArgumentListUnbound, [input]);
+	return F.buildTypeArgumentListUnbound({
+		commas: resolveTypeArgumentListUnbound_commas(input?.commas)
+	});
 }
 
 export function coerceToTypeArgumentListBound<const A extends T.TypeArgumentListBound.LooseArgs>(
@@ -14510,7 +14515,7 @@ export function resolveImplicitParameter_content(
 							| TSKindId.WhenKeyword
 							| TSKindId.WhereKeyword
 							| TSKindId.YieldKeyword
-						>(value, _K49, _K0)
+						>(value, _K47, _K0)
 				),
 				[
 					['alias', TSKindId.AliasKeyword] as const,
@@ -14632,7 +14637,7 @@ export function coerceToImplicitParameter(
 								| TSKindId.YieldKeyword
 							>(
 								configFieldOr(input, 'content', () => input, TSKindId.ImplicitParameter),
-								_K49,
+								_K47,
 								_K0
 							)
 					),
@@ -15609,6 +15614,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		enum_declaration_with_body: ['attributeLists', 'modifiers', 'name', 'baseList', 'body'],
 		enum_declaration_without_body: ['attributeLists', 'modifiers', 'name', 'baseList'],
 		declaration_list_body_with_body: ['body'],
+		type_argument_list_unbound: ['commas'],
 		type_argument_list_bound: ['types'],
 		record_base_names: ['names'],
 		record_base_primary_constructor: ['primaryConstructorBaseType', 'names'],

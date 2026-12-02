@@ -12,6 +12,7 @@ import type {
 	TriviaFlanks,
 	NonEmptyArray,
 	BooleanKeyword as BaseBooleanKeyword,
+	CountedKeyword as BaseCountedKeyword,
 	KindEnum,
 	NodeOfNamespaces,
 	OmitEach,
@@ -2160,19 +2161,34 @@ export interface ImportStatement {
 	readonly names: () => NonEmptyArray<DottedName | AliasedImport>;
 }
 
+export interface ImportPrefix {
+	readonly $type: TSKindId.ImportPrefix;
+	readonly _dot: number;
+	readonly __slotNames__?: {
+		readonly _dot: 'dots';
+	};
+	readonly __inputHints__?: {
+		readonly dot: BaseCountedKeyword<'.'>;
+	};
+	readonly __slotHints__?: {
+		readonly dots: SlotHint<NonNullable<T.ImportPrefix.Config>['dots']>;
+	};
+	readonly dots: () => number;
+}
+
 export interface RelativeImport {
 	readonly $type: TSKindId.RelativeImport;
-	readonly _dots: ImportPrefix;
+	readonly _level: ImportPrefix;
 	readonly _name?: DottedName;
 	readonly __slotNames__?: {
-		readonly _dots: 'dots';
+		readonly _level: 'level';
 		readonly _name: 'name';
 	};
 	readonly __slotHints__?: {
-		readonly dots: SlotHint<T.ImportPrefix>;
+		readonly level: SlotHint<T.ImportPrefix>;
 		readonly name: SlotHint<T.DottedName, true>;
 	};
-	readonly dots: () => ImportPrefix;
+	readonly level: () => ImportPrefix;
 	readonly name: () => DottedName | undefined;
 }
 
@@ -6491,7 +6507,6 @@ export interface MethodDeclaration {
 }
 
 // Leaf node types
-export type ImportPrefix = Terminal<TSKindId.ImportPrefix, string>;
 export type WildcardImport = TSKindId.WildcardImport;
 export type PassStatement = TSKindId.PassStatement;
 export type BreakStatement = TSKindId.BreakStatement;
@@ -9192,6 +9207,20 @@ export interface ImportStatementNs extends NodeNs<
 	readonly BuildArgs: ImportStatement.BuildArgs;
 	readonly LooseArgs: ImportStatement.LooseArgs;
 }
+export interface ImportPrefixNs extends NodeNs<
+	ImportPrefix,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	ImportPrefix.Bound,
+	never,
+	TSKindId.ImportPrefix,
+	ImportPrefix.Parsed,
+	never
+> {
+	readonly BuildArgs: ImportPrefix.BuildArgs;
+	readonly LooseArgs: ImportPrefix.LooseArgs;
+}
 export interface RelativeImportNs extends NodeNs<
 	RelativeImport,
 	LeafScalarMap,
@@ -11712,7 +11741,6 @@ export interface TabNs extends LayoutNs<TSKindId.Tab, TSKindId.Tab> {}
 export interface NewlineNs extends LayoutNs<TSKindId.Newline, TSKindId.Newline> {}
 export interface BlanklineNs extends LayoutNs<TSKindId.Blankline, TSKindId.Blankline> {}
 export interface DoubleBlanklineNs extends LayoutNs<TSKindId.DoubleBlankline, TSKindId.DoubleBlankline> {}
-export interface ImportPrefixNs extends LeafNs<ImportPrefix, string, ImportPrefix.Bound, TSKindId.ImportPrefix> {}
 export interface FormatSpecifierTextNs extends LeafNs<
 	FormatSpecifierText,
 	string,
@@ -11761,6 +11789,7 @@ export interface NamespaceMap {
 	[TSKindId.Module]: ModuleNs;
 	[TSKindId.SimpleStatements]: SimpleStatementsNs;
 	[TSKindId.ImportStatement]: ImportStatementNs;
+	[TSKindId.ImportPrefix]: ImportPrefixNs;
 	[TSKindId.RelativeImport]: RelativeImportNs;
 	[TSKindId.FutureImportStatement]: FutureImportStatementNs;
 	[TSKindId.ImportFromStatement]: ImportFromStatementNs;
@@ -11959,7 +11988,6 @@ export interface NamespaceMap {
 	[TSKindId.Newline]: NewlineNs;
 	[TSKindId.Blankline]: BlanklineNs;
 	[TSKindId.DoubleBlankline]: DoubleBlanklineNs;
-	[TSKindId.ImportPrefix]: ImportPrefixNs;
 	[TSKindId.FormatSpecifierText]: FormatSpecifierTextNs;
 	[TSKindId.TypeConversion]: TypeConversionNs;
 	[TSKindId.Identifier]: IdentifierNs;
@@ -11974,6 +12002,7 @@ export interface BoundByKindId {
 	[TSKindId.Module]: Module.Bound;
 	[TSKindId.SimpleStatements]: SimpleStatements.Bound;
 	[TSKindId.ImportStatement]: ImportStatement.Bound;
+	[TSKindId.ImportPrefix]: ImportPrefix.Bound;
 	[TSKindId.RelativeImport]: RelativeImport.Bound;
 	[TSKindId.FutureImportStatement]: FutureImportStatement.Bound;
 	[TSKindId.ImportFromStatement]: ImportFromStatement.Bound;
@@ -12152,7 +12181,6 @@ export interface BoundByKindId {
 	[TSKindId.AsPatternTarget]: AsPatternTarget.Bound;
 	[TSKindId.FormatExpression]: FormatExpression.Bound;
 	[TSKindId.MethodDeclaration]: MethodDeclaration.Bound;
-	[TSKindId.ImportPrefix]: ImportPrefix.Bound;
 	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Bound;
 	[TSKindId.TypeConversion]: TypeConversion.Bound;
 	[TSKindId.Identifier]: Identifier.Bound;
@@ -12167,6 +12195,7 @@ export interface ParsedByKindId {
 	[TSKindId.Module]: Module.Parsed;
 	[TSKindId.SimpleStatements]: SimpleStatements.Parsed;
 	[TSKindId.ImportStatement]: ImportStatement.Parsed;
+	[TSKindId.ImportPrefix]: ImportPrefix.Parsed;
 	[TSKindId.RelativeImport]: RelativeImport.Parsed;
 	[TSKindId.FutureImportStatement]: FutureImportStatement.Parsed;
 	[TSKindId.ImportFromStatement]: ImportFromStatement.Parsed;
@@ -12345,7 +12374,6 @@ export interface ParsedByKindId {
 	[TSKindId.AsPatternTarget]: AsPatternTarget.Parsed;
 	[TSKindId.FormatExpression]: FormatExpression.Parsed;
 	[TSKindId.MethodDeclaration]: MethodDeclaration.Parsed;
-	[TSKindId.ImportPrefix]: ImportPrefix.Parsed;
 	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Parsed;
 	[TSKindId.TypeConversion]: TypeConversion.Parsed;
 	[TSKindId.Identifier]: Identifier.Parsed;
@@ -12471,6 +12499,7 @@ export interface TypeKeyOf {
 	[TSKindId.Module]: 'module';
 	[TSKindId.SimpleStatements]: 'simpleStatements';
 	[TSKindId.ImportStatement]: 'importStatement';
+	[TSKindId.ImportPrefix]: 'importPrefix';
 	[TSKindId.RelativeImport]: 'relativeImport';
 	[TSKindId.FutureImportStatement]: 'futureImportStatement';
 	[TSKindId.ImportFromStatement]: 'importFromStatement';
@@ -12669,7 +12698,6 @@ export interface TypeKeyOf {
 	[TSKindId.Newline]: 'newline';
 	[TSKindId.Blankline]: 'blankline';
 	[TSKindId.DoubleBlankline]: 'doubleBlankline';
-	[TSKindId.ImportPrefix]: 'importPrefix';
 	[TSKindId.FormatSpecifierText]: 'formatSpecifierText';
 	[TSKindId.TypeConversion]: 'typeConversion';
 	[TSKindId.Identifier]: 'identifier';
@@ -12762,6 +12790,30 @@ export namespace ImportStatement {
 	export type BuildArgs = [value: Admit<T.Names>] | T.Names.BuildArgs;
 	export type LooseArgs = [value: T.ImportStatement.Loose] | T.Names.LooseArgs;
 	export type Kind = TSKindId.ImportStatement;
+}
+export namespace ImportPrefix {
+	export type Config = ConfigFor<TSKindId.ImportPrefix>;
+	export interface Bound extends BoundOf<T.ImportPrefix, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ImportPrefix['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.ImportPrefix, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ImportPrefix['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.ImportPrefix['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.ImportPrefix>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ImportPrefix>;
+	export type BuildArgs = [config: ConfigOf<T.ImportPrefix>];
+	export type LooseArgs = [config: T.ImportPrefix.Loose];
+	export type Kind = TSKindId.ImportPrefix;
 }
 export namespace RelativeImport {
 	export type Config = ConfigFor<TSKindId.RelativeImport>;
@@ -18544,22 +18596,6 @@ export namespace DoubleBlankline {
 	export type BuildArgs = DoubleBlanklineNs['BuildArgs'];
 	export type LooseArgs = DoubleBlanklineNs['LooseArgs'];
 	export type Kind = TSKindId.DoubleBlankline;
-}
-export namespace ImportPrefix {
-	export type Config = ImportPrefixNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
-		readonly $type: TSKindId.ImportPrefix;
-		$text(): string;
-	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: TSKindId.ImportPrefix;
-		$text(): string;
-	}
-	export type Loose = ImportPrefixNs['Loose'];
-	export type LooseConfig = ImportPrefixNs['LooseConfig'];
-	export type BuildArgs = ImportPrefixNs['BuildArgs'];
-	export type LooseArgs = ImportPrefixNs['LooseArgs'];
-	export type Kind = TSKindId.ImportPrefix;
 }
 export namespace FormatSpecifierText {
 	export type Config = FormatSpecifierTextNs['Config'];

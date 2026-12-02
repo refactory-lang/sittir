@@ -1264,7 +1264,7 @@ export const records = {
 		base_list: { word: 7, width: 3, forms: 1, built: 5 }
 	},
 	DeclarationListBodyWithBodyNode: { words: 5, builtWords: 3, body: { word: 2, width: 3, forms: 1, built: 2 } },
-	TypeArgumentListUnboundNode: { words: 2, builtWords: 2 },
+	TypeArgumentListUnboundNode: { words: 3, builtWords: 3, comma: { word: 2, count: true } },
 	TypeArgumentListBoundNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
 	RecordBaseNamesNode: { words: 3, builtWords: 3, name: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
 	RecordBasePrimaryConstructorNode: {

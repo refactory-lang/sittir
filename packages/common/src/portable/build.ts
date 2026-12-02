@@ -556,7 +556,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const described = (item: unknown): string =>
 			isStructure(item) ? item.$path : typeof item === 'string' ? `"${item}"` : hasKind(item) ? nameOf(item.$type) : typeof item;
 		const coerced = (item: unknown, slot: PortableSlotRoute, path: string): unknown => {
-			if (typeof item !== 'boolean' && !isNumber(item)) return item;
+			if ((typeof item !== 'boolean' && !isNumber(item)) || slot.seats.some((seat) => seat.count === true)) return item;
 			const scalar = taken(item, slot);
 			if (scalar === undefined) throw new Error(`portable build: ${path}'s ${slot.name} builds no ${typeof item === 'boolean' ? item : `${numberScalar(item)} number`}`);
 			return scalar;

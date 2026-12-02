@@ -66,7 +66,7 @@ import { DECIMAL_PARTS, interiorSlotGuards, collidesWithEarlier, interiorTextFor
 import { leafReDeclaration } from '../../factories.ts';
 import { findKindEntry, fixedTextKinds, type KindEnumEntry } from '../../kind-discriminant.ts';
 import { membershipKindsOf } from '../../membership.ts';
-import { finalSeatOf, lexedContentSlot, registeredSlots } from '../../shared.ts';
+import { finalSeatOf, lexedContentSlot, registeredSlots, resolveFieldStorageInfo } from '../../shared.ts';
 
 const CARRIES_NODE_FLAGS: Readonly<Record<string, readonly string[]>> = { 'expression.interpolation': ['debug'] };
 
@@ -476,6 +476,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		visit(slot.values);
 		return [{ holder, key, slot, kinds, refined, within, many, entered, final }, ...nested.filter((seat) => seat.kinds.size > 0 || seat.many)];
 	};
+	const counted = (slot: Parameters<typeof resolveFieldStorageInfo>[0]): boolean => resolveFieldStorageInfo(slot, nodeMap).kind === 'count';
 	const seatsOfRoute = (path: readonly SlotStep[], only?: readonly string[]): Seat[] | undefined => {
 		const slot = lastSlot(path);
 		const at = [...path].reverse().find((step) => nodeOf(step.owner)?.kindId !== undefined);
@@ -484,7 +485,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const owner = path.at(-1)?.owner;
 		if (slot === undefined || holder === undefined || key === undefined || owner === undefined) return undefined;
 		const named = only === undefined ? undefined : new Set([...only, ...concreteKinds(model, only)].map(storageName));
-		const [seat, ...nested] = seatsOf(holder, key, owner, slot, [], [], isMultiple(slot), false, named);
+		const [seat, ...nested] = seatsOf(holder, key, owner, slot, [], [], isMultiple(slot) && !counted(slot), false, named);
 		return seat === undefined || path.at(-1)?.anchor === undefined ? [...(seat === undefined ? [] : [seat]), ...nested] : [{ ...seat, many: false }, ...nested];
 	};
 	const tokenDiagnostics = new Map<string, PickDiagnostic>();
@@ -503,6 +504,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const holes = new Map<string, readonly [holder: number, key: string]>();
 	const textChoices: Record<string, readonly string[]> = {};
 	const seatRecord = (seat: Seat, valued = false): PortableSeat => {
+		if (counted(seat.slot)) return { at: [seat.holder.kindId!, seat.key], kinds: [], count: true };
 		if (hasOptionalElements(seat.slot)) holes.set(`${seat.holder.kindId!} ${seat.key}`, [seat.holder.kindId!, seat.key]);
 		const leaf = defaultLeaf(seat.slot, seat.kinds, valued);
 		const tokens = tokensOf(seat);
@@ -688,7 +690,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			slot: {
 				name: route.name,
 				steps,
-				multiple: route.route === 'nested' ? route.multiple : isMultiple(slot),
+				multiple: route.route === 'nested' ? route.multiple : isMultiple(slot) && !counted(slot),
 				...emptinessOf(route.path, seats, siblings.filter((other) => other.name === route.name), guaranteed),
 				...(route.list === undefined ? {} : { list: route.list }),
 				seats: seats.map((seat) => seatRecord(seat, route.name === VALUE)),

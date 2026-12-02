@@ -865,8 +865,13 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 
 	const slotFunctionOf = (name: string, owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, skip: number, every: readonly PortableSeat[]): string => {
 		for (const seat of slot.seats) checkSeat(seat);
-		const at = exactSlotOf(owner, arm, slot);
 		const value = id('value');
+		const counted = slot.seats.find((seat) => seat.count === true);
+		if (counted !== undefined) {
+			slotFunctions.set(name, [t.typeAliasDeclaration({ name: `${name}$Item`, value: union(['number']) }), constant(name, arrow('value', `${name}$Item`, block(when(typeIs(value, 'number'), ret(wrapOne(counted.within, value))), unbuilt(`${owner}.${slot.name}`, value))))]);
+			return name;
+		}
+		const at = exactSlotOf(owner, arm, slot);
 		const statements: Statement[] = [];
 		if (takesHoles(slot) && (slot.multiple || skip > 0)) statements.push(when(binary(value, '===', 'null'), ret('null')));
 		const text = stringBranch(owner, arm, at.exact, slot, skip, value, every, at.texted);

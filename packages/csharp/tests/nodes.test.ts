@@ -1868,7 +1868,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.genericName({
 				identifier: { $type: TSKindId.IdentifierToken, text: 'test' } as never,
-				typeArgumentList: { $type: TSKindId.TypeArgumentListUnbound, text: '<,>' } as never
+				typeArgumentList: { $type: TSKindId.TypeArgumentListUnbound, commas: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.GenericName);
 			expectBuiltNode(node);
@@ -1876,7 +1876,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.genericName({
 				identifier: { $type: TSKindId.IdentifierToken, text: 'test' } as never,
-				typeArgumentList: { $type: TSKindId.TypeArgumentListUnbound, text: '<,>' } as never
+				typeArgumentList: { $type: TSKindId.TypeArgumentListUnbound, commas: [] } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -6474,10 +6474,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('type_argument_list_unbound', () => {
 		it('factory produces correct type', () => {
-			const node = ir.typeArgumentListUnbound('<,>');
+			const node = ir.typeArgumentListUnbound({});
 			expect(node.$type).toBe(TSKindId.TypeArgumentListUnbound);
 			expectBuiltNode(node);
-			expect(node.$text()).toBe('<,>');
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.typeArgumentListUnbound({});
+			expect(() => node.$render!()).not.toThrow();
 		});
 	});
 

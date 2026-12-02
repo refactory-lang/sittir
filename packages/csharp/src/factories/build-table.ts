@@ -960,7 +960,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly preprocIf: Table['buildPreprocIf'];
 	};
 	readonly typeArgumentList: {
-		readonly unbound: typeof F.buildTypeArgumentListUnbound;
+		readonly unbound: Table['buildTypeArgumentListUnbound'];
 		readonly bound: Table['buildTypeArgumentListBound'];
 	};
 	readonly switchStatement: {
@@ -4674,6 +4674,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly enumDeclarationWithBody: Table['buildEnumDeclarationWithBody'];
 	readonly enumDeclarationWithoutBody: Table['buildEnumDeclarationWithoutBody'];
 	readonly declarationListBodyWithBody: Table['buildDeclarationListBodyWithBody'];
+	readonly typeArgumentListUnbound: Table['buildTypeArgumentListUnbound'];
 	readonly typeArgumentListBound: Table['buildTypeArgumentListBound'];
 	readonly recordBaseNames: Table['buildRecordBaseNames'];
 	readonly recordBasePrimaryConstructor: Table['buildRecordBasePrimaryConstructor'];
@@ -4719,7 +4720,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly preprocIfText2: typeof F.buildPreprocIfText2;
 	readonly preprocArg: typeof F.buildPreprocArg;
 	readonly typeParameterConstraintClass: typeof F.buildTypeParameterConstraintClass;
-	readonly typeArgumentListUnbound: typeof F.buildTypeArgumentListUnbound;
 	readonly interpolationRegularStart: typeof F.buildInterpolationRegularStart;
 	readonly interpolationVerbatimStart: typeof F.buildInterpolationVerbatimStart;
 	readonly interpolationRawStart: typeof F.buildInterpolationRawStart;
@@ -5461,7 +5461,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		preprocIf: $at('buildPreprocIf')
 	} as const);
 	const typeArgumentList: Routes<Table>['typeArgumentList'] = Object.freeze({
-		unbound: F.buildTypeArgumentListUnbound,
+		unbound: $at('buildTypeArgumentListUnbound'),
 		bound: $at('buildTypeArgumentListBound')
 	} as const);
 	const switchStatement: Routes<Table>['switchStatement'] = Object.freeze({
@@ -7292,6 +7292,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		enumDeclarationWithBody: $at('buildEnumDeclarationWithBody'),
 		enumDeclarationWithoutBody: $at('buildEnumDeclarationWithoutBody'),
 		declarationListBodyWithBody: $at('buildDeclarationListBodyWithBody'),
+		typeArgumentListUnbound: $at('buildTypeArgumentListUnbound'),
 		typeArgumentListBound: $at('buildTypeArgumentListBound'),
 		recordBaseNames: $at('buildRecordBaseNames'),
 		recordBasePrimaryConstructor: $at('buildRecordBasePrimaryConstructor'),
@@ -7337,7 +7338,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		preprocIfText2: F.buildPreprocIfText2,
 		preprocArg: F.buildPreprocArg,
 		typeParameterConstraintClass: F.buildTypeParameterConstraintClass,
-		typeArgumentListUnbound: F.buildTypeArgumentListUnbound,
 		interpolationRegularStart: F.buildInterpolationRegularStart,
 		interpolationVerbatimStart: F.buildInterpolationVerbatimStart,
 		interpolationRawStart: F.buildInterpolationRawStart,
