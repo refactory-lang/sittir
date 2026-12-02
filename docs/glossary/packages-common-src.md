@@ -1689,10 +1689,6 @@ The `$with` setter of a hoisted slot. A whole wrapper (a value of the wrapper ki
 
 The hop that ends a hoisted read at a list view: the list's stored elements, raw, so items keep the wrappers they were built with. `owner` is the accessor of the node that holds the list when the list is not the node itself; `reader` names the list's field.
 
-### `packages/common/src/utils.ts::storedHop`
-
-A hop of a hoisted read over a built holder: the wrapper's one slot, read as `storedSlotRead` reads it.
-
 ### `packages/common/src/utils.ts::wrapHoisted`
 
 `wrap(value)` for a hoisted slot's value, `undefined` when the slot was left out, and the value itself when it already is a node of the wrapper kind.
@@ -1716,6 +1712,34 @@ The object-storage half of a `$with` copy's leaf trivia (`rebuilt`): for each le
 ### `packages/common/src/utils.ts::heldLeafSides`
 
 The sides a source holder's leaf view holds, when the copy took that view's literal at the same place; else `undefined`.
+
+### `packages/common/src/utils.ts::objectRender`
+
+`$render` of every object node: the node rendered through the engine handle it holds (`renderText`).
+
+### `packages/common/src/utils.ts::objectEngine`
+
+`$engine` of every object node that holds an engine handle: the handle's current engine.
+
+### `packages/common/src/utils.ts::objectQuery`
+
+`$query` of a parsed object node that carries a read index: a query over the node through its handle (`queryOf`). A node with no handle is refused (`NO_ENGINE`).
+
+### `packages/common/src/utils.ts::objectText`
+
+`$text` of an object leaf. A built leaf's view answers its literal's text (`LEAF_TEXT`). A parsed leaf answers the text of the data it was read from (`[INPUT]`, `textOf`); it reads the held data because `textOf` of the node itself calls `$text`.
+
+### `packages/common/src/utils.ts::objectSlot`
+
+Slot `key` of an object node as its kind's shared accessor reads it, tested on each call by whether the node holds the tree it was read from (`[READ_TREE]`). A parsed node hydrates the slot through the generated `hydrate` of the engine its tree is bound to (`hydrateOn`, looked up only when a value is wrapped); a built node hydrates its stored value (`hydrateStoredSlot`). Either way the result is written back into the slot. It lives here, not in a grammar's modules, so the objects module that holds the shared members imports nothing from its wrap module.
+
+### `packages/common/src/utils.ts::objectSlots`
+
+`objectSlot` for a slot that holds a list: each stored item hydrated the same way, parsed or built.
+
+### `packages/common/src/utils.ts::objectHop`
+
+One hop of an object node's hoisted read: the wrapper's slot, read the way the wrapper's own origin reads it. A parsed wrapper reads it through its tree (`objectSlot`, `objectSlots`); a built one, or an arena view placed in a built node, reads it as `storedSlotRead` does.
 
 ### `packages/common/src/verify-structure.ts::checkHoisted`
 
@@ -1775,7 +1799,7 @@ What an object-storage leaf view carries besides its kind's members: the literal
 
 ### `packages/common/src/leaf-literal.ts::LeafView`
 
-A kind's object-storage view maker, generated beside its leaf builder: the view of `literal` that `holder` reads, from the literal's engine handle and text, so the generated maker reads no symbol of the literal.
+A kind's object-storage view maker, generated beside its leaf builder: the view of `literal` that `holder` reads. The view holds the literal and reads its engine handle and text from it, so its members are the kind's shared functions.
 
 ### `packages/common/src/leaf-literal.ts::LEAF_VIEW`
 
@@ -1796,3 +1820,15 @@ Whether a value is a leaf literal, a leaf builder's result (`leafLiteral`): it c
 ### `packages/common/src/handle.ts::LEAF_TEXT`
 
 The symbol a leaf literal keeps its text under; the mark `isLeafLiteral` tests.
+
+### `packages/common/src/handle.ts::WITH`
+
+The key under which a node's `$with` object holds the setter dispatcher of the builder, form or wrap that made the node. A kind's shared setter functions call through it (`callSetter`), so every origin names the same setter functions and rebuilds through its own dispatcher.
+
+### `packages/common/src/handle.ts::WithMembers`
+
+A `$with` object as a shared setter function receives it: the node it belongs to (`Received`) and its dispatcher (`[WITH]`).
+
+### `packages/common/src/handle.ts::callSetter`
+
+Runs one setter of a `$with` object: its receiving node (`receiverOf`, which refuses a setter called off its object), the setter's name and its arguments, passed to the object's dispatcher (`[WITH]`).

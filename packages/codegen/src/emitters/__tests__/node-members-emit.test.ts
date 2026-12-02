@@ -12,40 +12,44 @@ const functionBody = (source: string, name: string): string => {
 describe('a node writes its member objects as literals, the receiver last', () => {
 	const source = emitFactories({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeMinimalNodeMap(kindEntries))});
 
-	it('a text leaf builder returns its literal, whose view holds its engine handle, its literal and its holder, and shares its trivia members', () => {
+	it('a text leaf builder returns its literal, whose view holds its engine handle, its literal and its holder, and names shared members', () => {
 		const builder = functionBody(source, 'buildIdentifier');
 		expect(builder).toContain('return leafLiteral(');
 		expect(builder).toContain('buildIdentifier$view)');
 		expect(builder).not.toContain('$trivia');
 		const view = functionBody(source, 'buildIdentifier$view');
-		expect(view).toContain('function buildIdentifier$view(literal: object, holder: object, handle: EngineHandle | undefined, text: string)');
-		expect(view).toContain('$text: () => text,');
+		expect(view).toContain('function buildIdentifier$view(literal: Held, holder: object)');
+		expect(view).toContain('const handle = literal[HANDLE];');
+		expect(view).toContain('$text: objectText,');
 		expect(view).toContain('const node = {');
 		expect(view).toContain('[LEAF_LITERAL]: literal,');
 		expect(view).toContain('[LEAF_HOLDER]: holder,');
-		expect(view).toContain('$render: () => renderText(handle, node),');
+		expect(view).toContain('$render: objectRender,');
+		expect(view).toContain('toString: handleToString,');
 		expect(view).toContain('$trivia: undefined as unknown as object,');
 		expect(view).toContain('[HANDLE]: handle,');
 		expect(view).toContain('node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };');
-		expect(view).toContain('$engine: handle && (() => handle.current)');
+		expect(view).toContain('$engine: handle && objectEngine,');
+		expect(view).not.toContain('=>');
 		expect(view).toContain('$_layout: undefined,');
 		expect(view).not.toMatch(/withMethods|withAccessors|defineProperty/);
 	});
 
-	it('a field-carrying kind writes readers inline, holds its config, and names one shared setter per slot', () => {
+	it('a field-carrying kind names its kind\'s readers and setters, holds its config, and dispatches through its own $with', () => {
 		const body = functionBody(source, 'buildCallExpression');
 		expect(body).toContain('$with: undefined as unknown as object,');
 		expect(body).toContain('[HANDLE]: handle,');
 		expect(body).toContain('[INPUT]: config,');
 		const members = body.split('\n').find((line) => line.includes('node.$with = {'))!;
-		expect(members).toMatch(/^\s*node\.\$with = \{ callee: buildCallExpression\$with\$callee, [^;]*\[RECEIVER\]: node \};$/);
+		expect(members).toMatch(/^\s*node\.\$with = \{ callee: objectCallExpression\$with\$callee, [^;]*\[WITH\]: buildCallExpression\$with, \[RECEIVER\]: node \};$/);
 		expect(members).not.toContain('=>');
-		expect(functionBody(source, 'buildCallExpression$with$callee')).toContain('return buildCallExpression$with(receiverOf(this, "$with.callee"), "callee", args);');
+		expect(functionBody(source, 'objectCallExpression$with$callee')).toContain('return callSetter(this, "callee", args);');
 		const dispatch = functionBody(source, 'buildCallExpression$with');
 		expect(dispatch).toContain('(node: Held, setter: string, args: readonly unknown[]): unknown {');
 		expect(dispatch).toContain('const config = node[INPUT] as T.CallExpression.Config;');
 		expect(dispatch).toMatch(/case "callee":\s+return applySetter\(args, \(value: [^)]*\) => rebuilt\(node, handle, \(\) => buildCallExpression\(\{ \.\.\.config, callee: value \}\)\)\);/);
-		expect(body).toContain('callee: () => hydrateStoredSlot(node, "_callee"),');
+		expect(body).toContain('callee: objectCallExpression$callee,');
+		expect(functionBody(source, 'objectCallExpression$callee')).toContain('return objectSlot(this, "_callee");');
 		expect(body).toContain('$_layout: undefined,');
 		expect(body).not.toMatch(/withMethods|withAccessors|defineProperty/);
 	});
@@ -54,7 +58,7 @@ describe('a node writes its member objects as literals, the receiver last', () =
 describe('nodeMemberParts', () => {
 	it('adds the inner side only where the kind has one, and never a named gap', () => {
 		const text = (inner: boolean): string => {
-			const parts = nodeMemberParts({ accessors: [], trivia: { inner } });
+			const parts = nodeMemberParts({ members: 'objectPair', accessors: [], trivia: { inner } });
 			return [...parts.members, ...parts.after].join('\n');
 		};
 		expect(text(false)).not.toContain('inner:');
@@ -62,24 +66,24 @@ describe('nodeMemberParts', () => {
 		expect(text(true)).not.toContain('innerAt');
 	});
 
-	it('writes no $trivia for a kind that holds no trivia', () => {
-		const parts = nodeMemberParts({ accessors: [], trivia: undefined });
+	it('writes no $trivia for a kind that holds no trivia, and always holds the engine handle its shared members read', () => {
+		const parts = nodeMemberParts({ members: 'objectPair', accessors: [], trivia: undefined });
 		const text = [...parts.members, ...parts.after].join('\n');
 		expect(text).not.toContain('$trivia');
 		expect(text).not.toContain('objectLeading');
-		expect(text).not.toContain('[HANDLE]');
-		expect(text).toContain('$render: () => renderText(handle, node),');
+		expect(text).toContain('[HANDLE]: handle,');
+		expect(text).toContain('$render: objectRender,');
 	});
 
-	it('holds what its setters read in the literal, and hoists one setter function per entry', () => {
+	it('holds what its setters read in the literal, hoists its dispatcher, and names the kind\'s setter functions', () => {
 		const entry = { name: 'left', params: 'value: unknown', body: 'buildPair({ ...config, left: value }, options)' };
 		const held = [
 			{ local: 'config', type: 'T.Pair.Config', key: 'INPUT' as const },
 			{ local: 'options', type: 'T.Pair.Options', key: 'OPTIONS' as const }
 		];
-		const parts = nodeMemberParts({ setters: { kind: 'pair', prefix: 'buildPair', entries: [entry], held, readers: ['  const readGroup_left = () => undefined;'] }, accessors: [], trivia: undefined });
+		const parts = nodeMemberParts({ members: 'objectPair', memberLines: [], setters: { kind: 'pair', prefix: 'buildPair', entries: [entry], held, readers: ['  const readGroup_left = () => undefined;'] }, accessors: [], trivia: undefined });
 		expect(parts.members).toEqual(expect.arrayContaining(['    [HANDLE]: handle,', '    [INPUT]: config,', '    [OPTIONS]: options,']));
-		expect(parts.after).toEqual(['  node.$with = { left: buildPair$with$left, [RECEIVER]: node };']);
+		expect(parts.after).toEqual(['  node.$with = { left: objectPair$with$left, [WITH]: buildPair$with, [RECEIVER]: node };']);
 		expect(parts.hoisted).toEqual([
 			'function buildPair$with(node: Held, setter: string, args: readonly unknown[]): unknown {',
 			'  const handle = node[HANDLE];',
@@ -92,28 +96,38 @@ describe('nodeMemberParts', () => {
 			'  }',
 			'  throw new Error(`pair has no $with.${setter}`);',
 			'}',
-			'function buildPair$with$left(this: Received<Held>, ...args: unknown[]): unknown {',
-			'  return buildPair$with(receiverOf(this, "$with.left"), "left", args);',
+			'export function objectPair$with$left(this: WithMembers, ...args: unknown[]): unknown {',
+			'  return callSetter(this, "left", args);',
 			'}'
 		]);
 	});
 
+	it('a form that does not own its kind\'s members names them and writes none', () => {
+		const entry = { name: 'left', params: 'value: unknown', body: 'buildPairForm({ ...config, left: value })' };
+		const parts = nodeMemberParts({ members: 'objectPair', setters: { kind: 'pair', prefix: 'buildPairForm', entries: [entry], held: [{ local: 'config', type: 'T.Pair.Config', key: 'INPUT' }] }, accessors: ['left'], trivia: undefined });
+		expect(parts.members).toContain('    left: objectPair$left,');
+		expect(parts.after).toEqual(['  node.$with = { left: objectPair$with$left, [WITH]: buildPairForm$with, [RECEIVER]: node };']);
+		expect(parts.hoisted.join('\n')).not.toContain('objectPair$');
+	});
+
 	it('holds nothing for a $with with no setters', () => {
-		const parts = nodeMemberParts({ setters: { kind: 'empty', prefix: 'buildEmpty', entries: [], held: [{ local: 'config', type: 'object', key: 'INPUT' }] }, accessors: [], trivia: undefined });
-		expect(parts.members.join('\n')).not.toMatch(/\[(HANDLE|INPUT)\]/);
+		const parts = nodeMemberParts({ members: 'objectEmpty', setters: { kind: 'empty', prefix: 'buildEmpty', entries: [], held: [{ local: 'config', type: 'object', key: 'INPUT' }] }, accessors: [], trivia: undefined });
+		expect(parts.members.join('\n')).not.toMatch(/\[INPUT\]/);
 		expect(parts.after).toEqual(['  node.$with = { [RECEIVER]: node };']);
 		expect(parts.hoisted).toEqual([]);
 	});
 });
 
 describe('a wrapped node writes its members in its literal', () => {
-	it('a plain kind holds its engine handle, data and tree, and rebuilds through a shared setter', async () => {
+	it('a plain kind holds its engine handle, tree and data, names its kind\'s members, and rebuilds through its own dispatcher', async () => {
 		const { emitWrap } = await import('../../__tests__/helpers/emit-wrap.ts');
 		const wrap = emitWrap({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeMinimalNodeMap(kindEntries))});
 		const body = functionBody(wrap, 'wrapCallExpression');
 		expect(body).toContain('const handle = currentHandle();');
-		expect(body).toContain('$render: () => renderText(handle, node),');
-		expect(body).toContain('[HANDLE]: handle,\n    [INPUT]: data,\n    [READ_TREE]: tree,\n    [Symbol.dispose]: releaseNothing');
+		expect(body).toContain('$render: objectRender,');
+		expect(body).toContain('callee: O.objectCallExpression$callee,');
+		expect(body).toContain('[WITH]: wrapCallExpression$with, [RECEIVER]: node };');
+		expect(body).toContain('[HANDLE]: handle,\n    [READ_TREE]: tree,\n    [INPUT]: data,\n    [Symbol.dispose]: releaseNothing');
 		const setter = functionBody(wrap, 'wrapCallExpression$with');
 		expect(setter).toContain('const data = node[INPUT] as T.CallExpression;');
 		expect(setter).toContain('const tree = node[READ_TREE] as TreeHandle;');
@@ -124,7 +138,7 @@ describe('a wrapped node writes its members in its literal', () => {
 });
 
 describe('the grammar root saves itself, and a parsed root carries its errors', () => {
-	const members = (spec: { readonly root?: boolean; readonly parsed?: true }): readonly string[] => nodeMemberParts({ accessors: [], trivia: undefined, ...spec }).members;
+	const members = (spec: { readonly root?: boolean; readonly parsed?: true }): readonly string[] => nodeMemberParts({ members: 'objectRoot', accessors: [], trivia: undefined, ...spec }).members;
 
 	it('a root has $save, parsed or built', () => {
 		expect(members({ root: true, parsed: true })).toContain('    $save: handleSave,');

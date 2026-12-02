@@ -43,12 +43,22 @@ export const HANDLE: unique symbol = Symbol('handle');
 export const INPUT: unique symbol = Symbol('input');
 export const OPTIONS: unique symbol = Symbol('options');
 export const READ_TREE: unique symbol = Symbol('read tree');
+export const WITH: unique symbol = Symbol('with');
 
 export interface Held {
 	readonly [HANDLE]: EngineHandle | undefined;
 	readonly [INPUT]?: unknown;
 	readonly [OPTIONS]?: unknown;
 	readonly [READ_TREE]?: TreeHandle;
+}
+
+export interface WithMembers extends Received<Held> {
+	readonly [WITH]: (node: Held, setter: string, args: readonly unknown[]) => unknown;
+}
+
+export function callSetter(members: WithMembers, setter: string, args: readonly unknown[]): unknown {
+	const node = receiverOf(members, `$with.${setter}`);
+	return members[WITH](node, setter, args);
 }
 
 export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$entry', '$site']);

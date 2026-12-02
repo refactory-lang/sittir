@@ -21,6 +21,7 @@ import {
 	nodeEquals,
 	RECEIVER,
 	applySetter,
+	handleToString,
 	leafLiteral,
 	describeValue,
 	restItems,
@@ -46,7 +47,6 @@ import {
 	leafLeading,
 	leafTrailing,
 	handleRender,
-	handleToString,
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';

@@ -7,7 +7,7 @@ export const LEAF_VIEW: unique symbol = Symbol('sittir.leafView');
 export const LEAF_LITERAL: unique symbol = Symbol('sittir.leafLiteral');
 export const LEAF_HOLDER: unique symbol = Symbol('sittir.leafHolder');
 
-export type LeafView = (literal: LeafLiteral, holder: object, handle: EngineHandle | undefined, text: string) => object;
+export type LeafView = (literal: LeafLiteral, holder: object) => object;
 
 export interface HeldLeaf {
 	readonly [LEAF_LITERAL]: LeafLiteral;
@@ -31,7 +31,7 @@ export function viewOfLiteral(value: unknown, holder: object): unknown {
 	const literal = leaf[LEAF_LITERAL];
 	if (literal === undefined || leaf[LEAF_HOLDER] === holder) return value;
 	const view = literal[LEAF_VIEW];
-	return view === undefined ? literal : view(literal, holder, literal[HANDLE], literal[LEAF_TEXT]);
+	return view === undefined ? literal : view(literal, holder);
 }
 
 export function heldLeafLiteral(value: unknown, holder: object): LeafLiteral | undefined {

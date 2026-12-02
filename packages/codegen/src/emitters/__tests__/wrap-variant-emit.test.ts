@@ -53,7 +53,7 @@ describe('wrap emitter — polymorph variant stamping', () => {
 		const wrapSrc = emitWrap({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeHiddenGroupNodeMap(kindEntries))});
 
 		expect(wrapSrc).toContain('export function wrapAssignmentEq(data: T.AssignmentEq, tree: TreeHandle): T.AssignmentEq.Parsed {');
-		expect(wrapSrc).toContain('right() { return hydrateSlot<');
+		expect(wrapSrc).toContain('right: O.objectAssignmentEq$right,');
 		expect(wrapSrc).toContain('[TSKindId.AssignmentEq]: (d, t) => wrapAssignmentEq(d as unknown as T.AssignmentEq, t),');
 		// A hidden helper visible only through its own alias name is MERGED
 		// into that alias symbol by tree-sitter — one id serves both
@@ -92,7 +92,7 @@ describe('wrap emitter — polymorph variant stamping', () => {
 		expect(wrapSrc).toContain(
 			'export function wrapExportStatementDefault(data: T.ExportStatementDefault, tree: TreeHandle): T.ExportStatementDefault.Parsed {'
 		);
-		expect(wrapSrc).toContain('return hydrateSlot<T.Identifier>(');
+		expect(wrapSrc).toMatch(/^\s+(\w+): O\.objectExportStatementDefault\$\1,$/m);
 		expect(wrapSrc).toContain(
 			'[TSKindId.ExportStatementDefault]: (d, t) => wrapExportStatementDefault(d as unknown as T.ExportStatementDefault, t),'
 		);

@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, EngineIdentity, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
+import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { admitSlot, engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle } from './engine-scope.ts';
@@ -15,7 +15,7 @@ import { spelledForm } from './interior.ts';
 import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { cacheOf, chosenSeparatorOf, recordOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
-import { HANDLE, isParsedPosition, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
+import { HANDLE, INPUT, isParsedPosition, LEAF_TEXT, READ_TREE, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, siteOf, type ArenaRef } from './built-ref.ts';
 import { builtRecordOf, holdSideEntries, isArenaNode, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena } from './built-arena.ts';
 
@@ -70,7 +70,7 @@ export function handleQuery(this: Positioned): object {
 	return queryOf(handle, this);
 }
 
-export function handleSnapshot(this: Positioned): unknown {
+export function handleSnapshot(this: object): unknown {
 	return snapshotOf(this);
 }
 
@@ -127,6 +127,25 @@ export function objectTrailing(this: Received<Held>, ...items: unknown[]): AnyUn
 export function objectInner(this: Received<Held>, ...items: unknown[]): AnyUntypedNode | readonly TriviaEntry[] {
 	const node = receiverOf(this, '$trivia.inner');
 	return triviaInner(node, node[HANDLE], items);
+}
+
+export function objectRender(this: Held): string {
+	return renderText(this[HANDLE], this);
+}
+
+export function objectEngine(this: Held): EngineHandle['current'] | undefined {
+	return this[HANDLE]?.current;
+}
+
+export function objectQuery(this: Held): object {
+	const handle = this[HANDLE];
+	if (handle === undefined) throw new Error(NO_ENGINE);
+	return queryOf(handle, this);
+}
+
+export function objectText(this: Held & { readonly [LEAF_LITERAL]?: LeafLiteral }): string {
+	const literal = this[LEAF_LITERAL];
+	return literal === undefined ? textOf(this[INPUT] as object) : literal[LEAF_TEXT];
 }
 
 export function rebuilt<R>(source: object, handle: EngineHandle | undefined, build: () => R): R {
@@ -941,6 +960,25 @@ export function hydrateSlotsWith(node: object, key: string, tree: TreeHandle, wr
 	return hydrateSlotsBy(node, key, (value) => hydrateWith(value, tree, wrap));
 }
 
+const wrapOn: WrapNode = (data, tree) => hydrateOn(tree, data);
+
+export function objectSlot(node: Held, key: string): unknown {
+	const tree = node[READ_TREE];
+	return tree === undefined ? hydrateStoredSlot(node, key) : hydrateSlotWith(node, key, tree, wrapOn);
+}
+
+export function objectSlots(node: Held, key: string): readonly unknown[] {
+	const tree = node[READ_TREE];
+	return tree === undefined ? hydrateStoredSlots(node, key) : hydrateSlotsWith(node, key, tree, wrapOn);
+}
+
+export function objectHop(accessor: string, storage: string, many: boolean): HoistHop {
+	return function (this: Held) {
+		if (this[READ_TREE] === undefined) return storedSlotRead(this, accessor, storage, many);
+		return many ? objectSlots(this, storage) : objectSlot(this, storage);
+	};
+}
+
 export function hoistedWith(
 	node: object,
 	accessor: string,
@@ -999,12 +1037,6 @@ export function wrapHoistedEach<R>(value: unknown, wrap: (value: never) => R, ki
 	return (Array.isArray(value) ? value : [value]).map((item) => wrapHoisted(item, wrap, kind) as R);
 }
 
-export function storedHop(accessor: string, storage: string, many: boolean): HoistHop {
-	return function (this: never) {
-		return storedSlotRead(this, accessor, storage, many);
-	};
-}
-
 export { hydrateStoredSlot, hydrateStoredSlots } from './stored-slot.ts';
 export { numberRefusal, numberText, type NumberBase } from './number.ts';
 export {
@@ -1025,7 +1057,7 @@ export { TREE, holdTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-to
 export { SOURCE, sourceOf } from './source-stamp.ts';
 export { LEAF_HOLDER, LEAF_LITERAL, leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 export { isLeafLiteral, LEAF_TEXT } from './handle.ts';
-import { heldLeafLiteral } from './leaf-literal.ts';
+import { heldLeafLiteral, LEAF_LITERAL, type LeafLiteral } from './leaf-literal.ts';
 export { storedSlotRead } from './stored-slot.ts';
 export { snapshotOf } from './snapshot.ts';
 export {
@@ -1064,6 +1096,6 @@ export {
 	storedSlotValues,
 	type RefusedSlot
 } from './record-view.ts';
-export { HANDLE, handleDispose, INPUT, isLeafHandle, isRecordPosition, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
+export { callSetter, HANDLE, handleDispose, INPUT, isLeafHandle, isRecordPosition, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, WITH, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 
 export { Arena, builtRecordOf, isArenaNode, patchCell, patchFlag, patchList, patchListOptions, storeCell, storeFlag, storeList, storeListOptions, type BuiltDraft, type BuiltPlace, type BuiltText, type BuiltViews, type BuiltWith } from './built-arena.ts';

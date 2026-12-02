@@ -4,7 +4,7 @@ import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { hostTemplateFor } from '@sittir/common';
 import type { ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
 import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
-import { withHoists, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerViewParts, seatedSetters, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
+import { accessorMemberLines, withHoists, groupSeatMemberLines, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerSeparatorLines, ownerViewParts, seatedSetters, selfSeparatorLines, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
 	type StoredHoist } from './node-members.ts';
 import { findOwnKindEntry, reservedWordset, reservedWordsAdmittedIn } from '../dsl/symbol-table.ts';
 import { GLOBAL_WORDSET } from '../dsl/rule-metadata.ts';
@@ -150,7 +150,7 @@ import type { CodegenEmitter } from './emitter.ts';
 export type Backend = 'objects' | 'records';
 
 function utilsImportLine(names: readonly string[]): string {
-	return `import { ${names.join(', ')} } from '@sittir/common/utils';`;
+	return `import { ${[...new Set(names)].join(', ')} } from '@sittir/common/utils';`;
 }
 
 function sharedImportLine(declarations: readonly string[]): string | undefined {
@@ -2455,7 +2455,8 @@ function fieldCarryingFactoryText(
 		lines.push(...head);
 		slotHeads.set(f.storageKey, head);
 	}
-	const view = plan.viewPlan === undefined || owner === undefined ? undefined : ownerViewParts(plan.viewPlan, owner.storage, owner.accessor, 'factory', fn);
+	const kindMembers = objectMembersOf(node.typeName);
+	const view = plan.viewPlan === undefined || owner === undefined ? undefined : ownerViewParts(plan.viewPlan, owner.storage, owner.accessor, 'factory', fn, kindMembers);
 	lines.push(...(view?.prelude ?? []));
 	lines.push(...builderHandleLines(node.kind, slotsToEmit.map((f) => [f.propertyName, f.storageKey] as const)));
 	const seated = seatedSetters(withHoists(inSlotOrder(setters, node.slots), node, nodeMap, kindEntries), plan);
@@ -2490,10 +2491,17 @@ function fieldCarryingFactoryText(
 		for (const f of slotsToEmit) {
 			lines.push(`    ${f.storageKey},`);
 		}
+		const accessors = slotsToEmit.map((f) => storedAccessor(node, f.propertyName, f.storageKey, f, nodeMap));
 		const members = nodeMemberParts({
+			members: kindMembers,
+			memberLines: [
+				...accessorMemberLines(kindMembers, accessors),
+				...groupSeatMemberLines(plan, kindMembers),
+				...(plan.viewPlan === undefined || owner === undefined ? [] : ownerSeparatorLines(plan.viewPlan, kindMembers, owner.storage, owner.accessor))
+			],
 			setters: { kind: node.kind, prefix: fn, entries: seated, held, readers: groupSeatReaders(plan, storedRead) },
-			accessors: slotsToEmit.map((f) => storedAccessor(node, f.propertyName, f.storageKey, f, nodeMap)),
-			extra: [...(view?.members ?? []), ...groupSeatMembers(plan, (hint) => hint.stored)],
+			accessors: accessors.map(({ name }) => name),
+			extra: [...(view?.members ?? []), ...groupSeatMembers(plan, kindMembers)],
 			tail: view?.tail,
 			trivia,
 			...(hasShapes(node, nodeMap, kindEntries) ? { shapes: true as const } : {}),
@@ -2809,8 +2817,9 @@ function emitRefineFormFactory(
 			...(registered.length === 0 ? [] : [{ local: 'options', type: `T.${info.typeName}.${formShortName}.Options`, key: 'OPTIONS' as const }])
 		];
 		const members = nodeMemberParts({
+			members: objectMembersOf(node.typeName),
 			setters: { kind: node.kind, prefix: formFn, entries: hoistedFormSetters, held },
-			accessors: allSlots.map((f) => storedAccessor(node, f.propertyName, f.storageKey, f, nodeMap)),
+			accessors: allSlots.map((f) => f.propertyName),
 			trivia,
 			root: node.grammarRoot
 		});
@@ -3299,9 +3308,9 @@ export function seatPlanOf(
 function storedHopOf(node: AssembledNode, slot: AssembledNonterminal): string {
 	if (node instanceof AssembledList) {
 		const canonical = canonicalSeparatedListField(node);
-		return `storedHop(${JSON.stringify(canonical.propertyName)}, ${JSON.stringify(listContentStorageKey(node))}, true)`;
+		return `objectHop(${JSON.stringify(canonical.propertyName)}, ${JSON.stringify(listContentStorageKey(node))}, true)`;
 	}
-	return `storedHop(${JSON.stringify(slot.propertyName)}, ${JSON.stringify(slot.storageKey)}, ${isMultiple(slot)})`;
+	return `objectHop(${JSON.stringify(slot.propertyName)}, ${JSON.stringify(slot.storageKey)}, ${isMultiple(slot)})`;
 }
 
 export function chainItemsHop(nodeMap: NodeMap, chain: WrapperChain, hop: number): string {
@@ -3336,7 +3345,7 @@ function storedAccessor(
 	nodeMap: NodeMap,
 	lookup: AssembledNonterminal = slot
 ): StoredAccessor {
-	if (!storesNodes(resolveFieldStorageInfo(slot, nodeMap))) return { name, read: blankForRead(hasBlankArm(slot), read) };
+	if (!storesNodes(resolveFieldStorageInfo(slot, nodeMap))) return { name, read: blankForRead(hasBlankArm(slot), `this.${read}`) };
 	const hoist = storedHoistOf(holder, lookup, slot, nodeMap);
 	return { name, read, hydrates: isMultiple(slot) ? 'many' : 'one', ...(spelledReadOf(slot) === undefined ? {} : { slot }), ...(hoist === undefined ? {} : { hoist }) };
 }
@@ -3346,7 +3355,7 @@ export function seatedSetterImports(nodeMap: NodeMap, kindEntries: readonly Kind
 	for (const node of nodeMap.nodes.values()) {
 		const plan = seatPlanOf(node, nodeMap, kindEntries);
 		if (plan.slots.length > 0) names.add('listSlotWith');
-		for (const name of ['hoistedWith', 'hoistRead', 'listElementsHop', 'storedHop', 'wrapHoisted', 'wrapHoistedEach']) names.add(name);
+		for (const name of ['hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach']) names.add(name);
 		if (plan.elements.length > 0) names.add('elementsWith');
 		if (plan.groups.length > 0) for (const name of ['seatWith', 'groupField']) names.add(name);
 		if (plan.viewPlan !== undefined) {
@@ -3579,7 +3588,8 @@ function emitSeparatedListFactory(
 
 	const plan = seatPlanOf(node, nodeMap, kindEntries);
 	{
-		const view = listSelfViewParts(plan.viewPlan!, { elements: contentStorageKey, ...(w === undefined ? {} : { listed: 'elements' }) }, contentAccessorName, 'factory', fn);
+		const kindMembers = objectMembersOf(node.typeName);
+		const view = listSelfViewParts(plan.viewPlan!, { elements: contentStorageKey, ...(w === undefined ? {} : { listed: 'elements' }) }, contentAccessorName, 'factory', fn, kindMembers);
 		const impl = hasOptions ? `_${fn}` : fn;
 		const copies = backend === 'records' && canonical !== undefined && hasOptions && !soleTrailing;
 		const optionsSet = (option: string): Pick<SetterEntry, 'body' | 'reads'> =>
@@ -3661,9 +3671,12 @@ function emitSeparatedListFactory(
 			lines.push(`    ${contentStorageKey},`);
 			if (hasSeparatorKindOption) lines.push('    _separator,');
 			if (hasDelimiterOption) lines.push('    _delimiter,');
+			const accessor = storedAccessor(node, contentAccessorName, contentStorageKey, buildSeparatedListContentSlot(node), nodeMap, canonicalSeparatedListField(node));
 			const members = nodeMemberParts({
+				members: kindMembers,
+				memberLines: [...accessorMemberLines(kindMembers, [accessor]), ...selfSeparatorLines(plan.viewPlan!, kindMembers)],
 				setters: { kind: node.kind, prefix: fn, entries: seated, held },
-				accessors: [storedAccessor(node, contentAccessorName, contentStorageKey, buildSeparatedListContentSlot(node), nodeMap, canonicalSeparatedListField(node))],
+				accessors: [accessor.name],
 				extra: view.members,
 				tail: view.tail,
 				trivia,
@@ -3723,10 +3736,11 @@ function emitTextFactory(
 	body.push(`export function ${fn}${typeParams}(${params}): ${literal} {`);
 	if (guard) body.push(`  ${guard}`);
 	if (backend === 'objects') {
-		const members = nodeMemberParts({ accessors: [], text: 'text', trivia: triviaPositionsOf(node.kind, nodeMap) });
+		const members = nodeMemberParts({ members: objectMembersOf(node.typeName), accessors: [], text: true, trivia: triviaPositionsOf(node.kind, nodeMap) });
 		body.push(`  return leafLiteral(${typeExpr}, ${textExpr}, ${fn}$view) as unknown as ${literal};`, '}');
 		const view = [
-			`function ${fn}$view(literal: object, holder: object, handle: EngineHandle | undefined, text: string): ${result} {`,
+			`function ${fn}$view(literal: Held, holder: object): ${result} {`,
+			'  const handle = literal[HANDLE];',
 			'  const node = {',
 			`    $type: ${typeExpr},`,
 			'    [LEAF_LITERAL]: literal,',
@@ -3792,7 +3806,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
 		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
 		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
-		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', 'hydrateStoredSlot', 'hydrateStoredSlots', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(nodeMap), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
+		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', 'hydrateStoredSlot', 'hydrateStoredSlots', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(nodeMap), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
 		lines.push('');
@@ -3952,12 +3966,16 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (backend === 'records') lines.push(...this.#views.tableLines(), '');
 
 		const tailImports = backend === 'records' ? ['DelimitedSpec', ...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS, ...RECORD_VIEW_TYPES] : [];
-		return pruneUnusedImports(lines, ['Delimiter', 'describeValue', 'hoistedWith', 'hoistRead', 'listElementsHop', 'storedHop', 'wrapHoisted', 'wrapHoistedEach', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
+		return pruneUnusedImports(lines, ['Delimiter', 'describeValue', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', 'hydrateStoredSlot', 'hydrateStoredSlots', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
 	}
 
 }
 
-const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'handleSave', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
-const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle'];
+export function objectMembersOf(typeName: string): string {
+	return `object${typeName}`;
+}
+
+const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
+const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
 const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', 'ListOptions', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'WidenSlots'];
