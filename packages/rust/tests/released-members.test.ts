@@ -85,28 +85,34 @@ function unrefused(stale: Node, calls: readonly Call[], other: Node): string[] {
 	return answered;
 }
 
+const BUILT_MINTED = 'built record view a slot read mints (Arena.node), with an inner site';
+const PARSED_MINTED = 'coordinate view a slot read mints (Arena.node), with an inner site';
+
 interface Shapes {
 	readonly 'built record view': Node;
-	readonly 'built record view with an inner site': Node;
+	readonly [BUILT_MINTED]: Node;
 	readonly 'built leaf': Node;
 	readonly 'coordinate view': Node;
-	readonly 'coordinate view with an inner site': Node;
+	readonly [PARSED_MINTED]: Node;
 	readonly 'parsed leaf': Node;
 }
 
 const built = (rs: Node, name: string): Node => rs.build.functionItem({ name: rs.build.identifier(name), parameters: rs.build.parameters(), body: rs.build.block() });
 
-type BuiltShapes = Pick<Shapes, 'built record view' | 'built record view with an inner site' | 'built leaf'>;
-type ParsedShapes = Pick<Shapes, 'coordinate view' | 'coordinate view with an inner site' | 'parsed leaf'>;
+type BuiltShapes = Pick<Shapes, 'built record view' | typeof BUILT_MINTED | 'built leaf'>;
+type ParsedShapes = Pick<Shapes, 'coordinate view' | typeof PARSED_MINTED | 'parsed leaf'>;
 
 function builtShapes(rs: Node): { readonly holder: Node; readonly shapes: BuiltShapes } {
-	const holder = built(rs, 'f');
-	return { holder, shapes: { 'built record view': holder, 'built record view with an inner site': holder.body(), 'built leaf': holder.name() } };
+	const block = rs.build.block();
+	const holder = rs.build.functionItem({ name: rs.build.identifier('f'), parameters: rs.build.parameters(), body: block });
+	const minted = holder.body();
+	expect([minted === block, minted.$equals(block)]).toEqual([false, true]);
+	return { holder, shapes: { 'built record view': holder, [BUILT_MINTED]: minted, 'built leaf': holder.name() } };
 }
 
 function parsedShapes(root: Node): ParsedShapes {
 	const item = root.statements()[0]!;
-	return { 'coordinate view': item, 'coordinate view with an inner site': item.body(), 'parsed leaf': item.name() };
+	return { 'coordinate view': item, [PARSED_MINTED]: item.body(), 'parsed leaf': item.name() };
 }
 
 async function reused(at: number, again: () => Node): Promise<Node> {

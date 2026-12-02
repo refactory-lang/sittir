@@ -40,11 +40,13 @@ function chunksOf() {
 	};
 }
 
+const engineHandle = (current: object = {}): never => ({ current, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} }) as never;
+
 const arenaOf = (views: Views = NO_VIEWS, chunks: Pick<Records, 'words' | 'bytes'> = chunksOf(), read: Records['read'] = NO_READS.read): Arena =>
 	new Arena(
 		{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunks, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read },
 		(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
-		{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
+		engineHandle(),
 		views
 	);
 
@@ -127,7 +129,7 @@ describe('a built arena', () => {
 		const arena = new Arena(
 			{ format: format!, owner: {}, kinds: PLAIN_KINDS, words, bytes: chunksOf().bytes, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined) },
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
-			{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
+			engineHandle(),
 			NO_VIEWS
 		);
 		const wide = 2 ** format!.chunkShift + 1;
@@ -141,12 +143,18 @@ describe('a built arena', () => {
 
 	it('refuses a handle whose chunk was freed and its number given to a new chunk, and releases nothing through it', () => {
 		const released: number[] = [];
-		let next = 0;
-		const words = (length: number) => ({ chunk: 1, data: new Uint32Array(length), meta: new Uint8Array(metaBytes(length)), freed: next++ === 0 ? [] : [1] });
+		let first: Uint32Array<ArrayBuffer> | undefined;
+		const words = (length: number) => {
+			const data = new Uint32Array(length);
+			const freed = first === undefined ? [] : [1];
+			if (first !== undefined) structuredClone(first.buffer, { transfer: [first.buffer] });
+			first ??= data;
+			return { chunk: 1, data, meta: new Uint8Array(metaBytes(length)), freed };
+		};
 		const arena = new Arena(
 			{ format: format!, owner: {}, kinds: PLAIN_KINDS, words, bytes: chunksOf().bytes, bump: () => undefined, release: (at: number) => (released.push(at), []), cross: () => undefined, onFreed: () => undefined, ...NO_READS },
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
-			{ current: {} as never, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
+			engineHandle({ render: () => '' }),
 			NO_VIEWS
 		);
 		const wide = 2 ** format!.chunkShift + 1;
@@ -385,7 +393,7 @@ describe('a built arena', () => {
 	it('compares a copy of a parsed node against the read cache the node fills, when nothing read the node before the copy', () => {
 		const read = readRecordIn(50);
 		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 3 } }, chunksOf(), read.read);
-		const source = { $type: 9, $tree: arena.tree, $at: read.at, $_layout: undefined, $words: undefined, $cache: undefined } as RecordHandle;
+		const source: RecordHandle = { $type: 9, $tree: arena.tree, $at: read.at, $_layout: undefined, $words: arena.words(read.at, 2), $cache: undefined };
 		const copy = arena.copy(source, 9);
 		expect(source.$cache).toBeDefined();
 		expect(copy.kept).toBe(source.$cache);

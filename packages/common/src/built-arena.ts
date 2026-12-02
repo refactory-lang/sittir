@@ -792,7 +792,7 @@ export class Arena {
 	releaseHandle(node: object): void {
 		const at = (node as { readonly $at?: unknown }).$at;
 		if (typeof at === 'number') {
-			if (this.#liveRecord(node, at) && ((node as Partial<RecordHandle>).$words?.length ?? 0) !== 0) this.release(at);
+			if ((node as RecordHandle).$words.length !== 0) this.release(at);
 			(node as Partial<RecordHandle>).$cache = undefined;
 			return;
 		}
@@ -805,15 +805,8 @@ export class Arena {
 	}
 
 	liveAt(node: object, at: number): number {
-		if (!this.#liveRecord(node, at)) throw new Error(freedRecord(at));
-		const words = (node as Partial<RecordHandle>).$words;
-		if (words !== undefined) this.refuseReleasedView(at, words);
+		this.refuseReleasedView(at, (node as RecordHandle).$words);
 		return at;
-	}
-
-	#liveRecord(node: object, at: number): boolean {
-		const chunk = chunkOf(at, this.format);
-		return (node as Partial<RecordHandle>).$words === (this.#words.chunks[chunk] ?? this.#parsedChunks[chunk]);
 	}
 
 	refuseReleasedRead(at: number, words: ChunkWords): void {
@@ -1523,7 +1516,7 @@ export class Arena {
 		return { words: cut(this.#words), bytes: cut(this.#bytes) };
 	}
 
-	#view(at: number, kind: number, words?: WritableWords): object {
+	#view(at: number, kind: number, words: WritableWords): object {
 		const position: RecordPosition & Pick<RecordHandle, '$words'> = { $type: kind, $tree: this.tree, $at: at, $_layout: undefined, $words: words };
 		return keepExemplar(this.#exemplars, this.#wrap(position, this.tree) as object);
 	}
@@ -1610,7 +1603,7 @@ export class Arena {
 
 	/** The handle of the compound record at `at`. */
 	node(at: number): object {
-		return this.parsed(at) ? this.#readView(at, undefined) : this.#view(at, this.kindAt(at));
+		return this.parsed(at) ? this.#readView(at, undefined) : this.#view(at, this.kindAt(at), this.#chunk(at, 2));
 	}
 
 	/** The text `span` covers in the source the read's record at `node` was read from, `known` that source's entry when its caller already has it. */

@@ -12,7 +12,7 @@ export interface RecordPosition {
 }
 
 export interface RecordHandle extends RecordPosition {
-	readonly $words: ChunkWords | undefined;
+	readonly $words: ChunkWords;
 	$cache: Record<number, unknown> | undefined;
 }
 

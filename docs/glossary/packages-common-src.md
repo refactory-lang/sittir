@@ -1207,7 +1207,7 @@ Names the function each crossing of releases hands the chunks it freed to. The b
 
 ### `packages/common/src/built-arena.ts::Arena::node`
 
-The node a child cell names by its record's address: the one its builder returned while anything holds it, else a fresh view of the record, which the arena then holds weakly in its place.
+The view of the record at `at` that a child cell names, minted on each call: a read's record's through its parsed position, a built record's with its chunk's words view, as every built view is minted, so the views a slot read returns are the one record-view shape `Arena::liveAt` tests. It is not the handle the record's builder returned; the two are `$equals`.
 
 ### `packages/common/src/built-arena.ts::Arena::hold`
 
@@ -1373,7 +1373,7 @@ Refuses a leaf literal another language's engine built, before a cell interns it
 
 ### `packages/common/src/built-arena.ts::Arena::liveAt`
 
-The address of the record a record view names, refusing a view whose chunk was freed (its `$words` is no longer the chunk's view) or, while the arena's engine lives, whose record is released (`refuseReleasedView`). Every member that resolves a record view to its record through `arenaRefOf` (its trivia and unit sides, its render, a rebuild or an admission naming it) refuses through it.
+The address of the record a record view names, once the words view the view carries passes `refuseReleasedView`: not detached by its chunk's free, and, while the arena's engine lives, not released. Every record view carries its chunk's words (the generated view takes them from its position, `positionWords`, and `Arena::node` mints a built record's position with them), and a chunk's view is set once and detached when the chunk is freed, so this one test refuses a freed chunk, an address a later chunk reuses, and a released record. Every member that resolves a record view to its record through `arenaRefOf` (its trivia and unit sides, its render, a rebuild or an admission naming it) refuses through it.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseReleasedView`
 
