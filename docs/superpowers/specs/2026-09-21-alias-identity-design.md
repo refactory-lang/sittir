@@ -504,7 +504,7 @@ word display's relaxed keywords, so no third shape is modelled.
 - Assemble makes an `AssembledAlias`, which holds the display's identity
   and its storage's kind id, and link puts its resolved view in the node
   map. Nothing is copied: the view is the storage node under the display's
-  identity, sharing the storage's slot objects. Memberships, variant
+  identity, sharing the storage's slot objects. It is built with the storage as its prototype, with the display's identity as its own fields (the maintainer, accepting it as the simpler form: "I guess we can do that if it's simpler"), so it answers as its storage's class. Memberships, variant
   parents, supertype rows and claims come from the sites where the parser
   issues the display, never from the storage. node-model.json5 writes the
   alias as its identity and its storage's kind name under `aliasStorage`
