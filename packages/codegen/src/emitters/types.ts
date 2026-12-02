@@ -77,6 +77,7 @@ import {
 	isValidIdent,
 	isSlotBearingCompound,
 	resolveFieldStorageInfo,
+	isListStorage,
 	emitsBuildArgsAlias,
 	emitsPlainBuiltAlias,
 	isWrapChildrenKind,
@@ -1026,16 +1027,15 @@ function hoistedReadType(
 	nodeMap: NodeMap,
 	storageElementOf: (slot: AssembledNonterminal) => string
 ): string {
-	const listed = (s: AssembledNonterminal): boolean => isMultiple(s) && !resolveFieldStorageInfo(s, nodeMap).collapsesMultiplicity;
 	const last = chain.slots[chain.slots.length - 1]!;
-	if (listed(last)) {
+	if (isListStorage(last, nodeMap)) {
 		if (isMultiple(slot)) return slotListTypeOf(slot, () => storageElementOf(last), 'readonly');
 		const items = hoistedListType(last, storageElementOf, isRequired(slot) && chain.slots.every(isRequired));
 		return isRequired(slot) ? items : `${items} | undefined`;
 	}
 	const element = spelledReadType(last) ?? storageElementOf(last);
-	if (listed(slot)) return slotListTypeOf(slot, () => element, 'readonly');
-	if (chain.slots.some(listed)) return `readonly ${parenthesizeUnion(element)}[]`;
+	if (isListStorage(slot, nodeMap)) return slotListTypeOf(slot, () => element, 'readonly');
+	if (chain.slots.some((link) => isListStorage(link, nodeMap))) return `readonly ${parenthesizeUnion(element)}[]`;
 	const emptyList = chain.storage.some((kind) => nodeMap.nodes.get(kind) instanceof AssembledList) || slotKindNames(last).some((kind) => nodeMap.nodes.get(kind) instanceof AssembledList);
 	const present = emptyList ? `${element} | readonly never[]` : element;
 	return !isRequired(slot) || chain.slots.some((s) => !isRequired(s)) ? `${present} | undefined` : present;
@@ -1060,9 +1060,9 @@ function emitInterface(
 			const typeExpr = fieldTypeExpr(f, nodeMap, lookupUnion);
 			const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 			const opt =
-				isRequired(f) || storageInfo.kind === 'boolean' || (isMultiple(f) && !storageInfo.collapsesMultiplicity) ? '' : '?';
+				isRequired(f) || storageInfo.kind === 'boolean' || isListStorage(f, nodeMap) ? '' : '?';
 			const storageType = storageFieldTypeExpr(f, nodeMap, typeExpr, kindEntries);
-			if (isMultiple(f) && !storageInfo.collapsesMultiplicity) {
+			if (isListStorage(f, nodeMap)) {
 				lines.push(`  readonly ${f.storageKey}${opt}: ${slotListTypeOf(f, storageElementOf, 'readonly')};`);
 			} else {
 				lines.push(`  readonly ${f.storageKey}${opt}: ${storageType};`);
@@ -1086,7 +1086,7 @@ function emitInterface(
 			const chain = wrapperChainFor(nodeMap, node.kind, f.name);
 			if (chain !== undefined) {
 				lines.push(`  readonly ${propName}: () => ${hoistedReadItemsType(chain, f, nodeMap, lookupUnion) ?? hoistedReadType(chain, f, nodeMap, storageElementOf)};`);
-			} else if (isMultiple(f) && !storageInfo.collapsesMultiplicity) {
+			} else if (isListStorage(f, nodeMap)) {
 				lines.push(`  readonly ${propName}: () => ${slotListTypeOf(f, storageElementOf, 'readonly')};`);
 			} else if (hasBlankArm(f)) {
 				lines.push(`  readonly ${propName}: () => ${slotSetter(f, `T.${node.typeName}.Options`, nodeMap, kindEntries).input} | undefined;`);
@@ -1410,8 +1410,7 @@ function emitFieldInputHints(
 			const hintType = fieldInputHintTypeExpr(field, kind, nodeMap, kindEntries);
 			if (!hintType) return undefined;
 			const opt = isRequired(field) ? '' : '?';
-			const storageInfo = resolveFieldStorageInfo(field, nodeMap);
-			if (isMultiple(field) && !storageInfo.collapsesMultiplicity) {
+			if (isListStorage(field, nodeMap)) {
 				const arrType = slotListTypeOf(field, (s) => fieldInputHintTypeExpr(s, kind, nodeMap, kindEntries)!, 'readonly');
 				return `    readonly ${quoteKey(field.name)}${opt}: ${arrType};`;
 			}

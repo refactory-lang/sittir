@@ -14276,7 +14276,7 @@ The kinds a slot holds: the distinct names (`valueNameOf`) of its node-reference
 
 ### `packages/codegen/src/emitters/node-model-read.ts::factorySlotMetaOf`
 
-A slot's factory metadata read back from the slot itself: its model name (`slotPropertyName` of the written name and value multiplicities, which the record omits), its `required`, `multiple` and `nonEmpty` flags, which equal the factory map's for every kind with a factory shape, and `registered` and `optionDefault` where the slot carries them. A reader builds it only for kinds with a `factoryShape` (`buildNodeModel` throws on a kind with factory slots and no shape).
+A slot's factory metadata read back from the slot itself: its model name (`slotPropertyName` of the written name and value multiplicities, which the record omits), its `required` and `nonEmpty` flags and whether it stores a list (`multiple`, from `isWrittenListStorage`), which equal the factory map's for every kind with a factory shape, and `registered` and `optionDefault` where the slot carries them. A reader builds it only for kinds with a `factoryShape` (`buildNodeModel` throws on a kind with factory slots and no shape).
 
 ### `packages/codegen/src/emitters/record-lines.ts::module`
 
@@ -14571,6 +14571,10 @@ The canonical spelling of a written value, when it differs from the value.
 ### `packages/codegen/src/emitters/node-model-read.ts::WrittenValue::value`
 
 The text a written value is written as.
+
+### `packages/codegen/src/emitters/node-model-read.ts::isWrittenListStorage`
+
+Whether a slot of a written node-model record stores a list: it repeats (`multiple`) and its storage doesn't collapse the repeat into one value (`storageCollapsesMultiplicity`). The record keeps a count's `multiple: true`, the multiplicity of the tree; the factory metadata (`factorySlotMetaOf`) and the bindings' slot model (`slotModelOf`) both take `multiple` from here, so no reader of the record indexes a count, a flag or a bitflag as a list.
 
 ### `packages/codegen/src/emitters/node-projection.ts::displayClaimedIds`
 

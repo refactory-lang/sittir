@@ -18,7 +18,7 @@ How a slot's values are stored on the built node: `verbatim` (values as given), 
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storesNodes`
 
-Whether a slot's storage can hold a node: every storage kind but `boolean`, `bitflag` and `kindEnum`, which hold a flag, a set of flags or a kind id. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (the wraps' `slotAccessorBody`, the builders' `storedAccessor`).
+Whether a slot's storage can hold a node: every storage kind but `kindEnum` and those that collapse a repeat into one value (`collapsesMultiplicity`: `boolean`, `count`, `bitflag`), which hold a kind id, a flag, a number or a set of flags. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (the wraps' `slotAccessorBody`, the builders' `storedAccessor`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::concreteKindsOf`
 
@@ -6373,6 +6373,10 @@ What `slotWrittenAt` reads: the owner kind's slots by source rule id (`ownedSlot
 ### `packages/codegen/src/compiler/model/node-map.ts::ownedSlotsOf`
 
 A kind's slots by source rule id: each of a slot's `sourceRuleIds` maps to that slot, and when two slots hold one id the later one keeps it. Assemble stores it per kind as `NodeMap.slotByRuleId`; a model fact computed from a node's own slots (`innerGaps`, `slotsBesideEachOther`) and an emitter holding only a node build it here, so every reader of `slotWrittenAt` reads one map built one way.
+
+### `packages/codegen/src/compiler/model/node-map.ts::storageCollapsesMultiplicity`
+
+Whether a storage kind holds a repeated slot as one value: `boolean` (present or not), `count` (how many) and `bitflag` (which ones). The classifier stamps `FieldStorageInfo.collapsesMultiplicity` from it, and the readers of a written node-model record ask it of the record's storage name (`isWrittenListStorage`), so a repeated slot is a list on both sides exactly when its storage doesn't collapse it.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::hasArmEdgeSeams`
 

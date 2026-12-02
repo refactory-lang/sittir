@@ -360,12 +360,12 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 		readonly present: readonly PresentStep[];
 	}
 	const readOf = (kind: string, route: SlotRoute, sure: Guaranteed, closed: ReadonlySet<string>): RouteRead | { readonly reason: string } | null => {
-		if (route.route === 'presence') return { reason: 'a presence route that is not a flag' };
-		if (route.path === undefined) return { reason: `no path for its ${route.route} route` };
+		if (route.path === undefined) return { reason: route.route === 'presence' ? 'a presence route that is not a flag' : `no path for its ${route.route} route` };
 		const chain = chainOf(kind, route.path, sure, route.list === false);
 		if (chain === null) return null;
 		if (typeof chain === 'string') return { reason: chain };
 		const { present } = chain;
+		if (route.route === 'presence') return chain.last.storage === 'count' ? { body: chain.expr, list: false, optional: false, present } : { reason: 'a presence route that is not a flag' };
 		const reader = admitsEnum(chain.last) ? 'readEnum' : 'read';
 		const one = route.route === 'nested' ? capturedKinds(route) : null;
 		const selected = route.route === 'kind' ? route.kind : one?.length === 1 && !chain.last.multiple && admitsBeside(chain.last, one[0]!) ? one[0] : undefined;

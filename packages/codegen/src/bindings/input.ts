@@ -1,6 +1,6 @@
 import type { PortableMountCall } from '@sittir/types';
 import { existsSync, readFileSync } from 'node:fs';
-import { slotKindsOf } from '../emitters/node-model-read.ts';
+import { isWrittenListStorage, slotKindsOf } from '../emitters/node-model-read.ts';
 import { boundNameAt, boundNameOf } from '../dsl/bind.ts';
 import { groupLiftNames } from '../dsl/rule-metadata.ts';
 import { isParserHiddenName } from '../dsl/rule-patterns.ts';
@@ -156,7 +156,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				name: s.name,
 				propertyName: s.accessor,
 				required: s.required ?? false,
-				multiple: s.multiple ?? false,
+				multiple: isWrittenListStorage(s),
 				storage: s.storage ?? 'verbatim',
 				kinds: slotKindsOf(s),
 				terminals: (s.values ?? []).flatMap((v) => (v.kind === 'terminal' && v.value !== undefined ? [v.value] : [])),

@@ -45,7 +45,7 @@ import { buildSeparatedListContentSlot } from './wrap.ts';
 import { refersTo, writesText, type Body } from './render-body.ts';
 import { builtFromText } from './built-from-text.ts';
 import { exclusiveArmsOfNode, valueStorageExpr, kindEnumTextExpr } from './factories.ts';
-import { classifyFactoryEmission, leadingOptionsOf, registeredSlots } from './shared.ts';
+import { classifyFactoryEmission, isListStorage, leadingOptionsOf, registeredSlots } from './shared.ts';
 import { seatsConfigChild, subFactoriesOf, type SubFactory } from '../compiler/model/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
 
@@ -303,7 +303,7 @@ function factoryCallArgs(
 	const minimal = minimalSlots(node, { nodeMap });
 	const arm = minimalArm(node, { nodeMap })?.arm;
 	const inArm = (f: AssembledNonterminal): boolean => arm === undefined || arm.keys.includes(f.propertyName);
-	const seated = (f: AssembledNonterminal): boolean => minimal.has(f) || (options?.populateOptional === true && !isMultiple(f) && inArm(f));
+	const seated = (f: AssembledNonterminal): boolean => minimal.has(f) || (options?.populateOptional === true && !isListStorage(f, nodeMap) && inArm(f));
 	const inner: DummyOptions | undefined = options?.texts === undefined ? undefined : { texts: options.texts };
 	const typeConfigParts: string[] = [];
 	for (const f of node.slots) {
@@ -918,8 +918,8 @@ function childInput(
 	const populateOptional = depth === 0 && options?.populateOptional === true;
 	const minimal = minimalSlots(node, { nodeMap });
 	const parts = node.slots.flatMap((f) => {
-		if (minimal.has(f) || (populateOptional && !isMultiple(f))) return fieldDummyParts(f, nodeMap, kindEntries, false, at, inner);
-		return isMultiple(f) ? [`${f.propertyName}: []`] : [];
+		if (minimal.has(f) || (populateOptional && !isListStorage(f, nodeMap))) return fieldDummyParts(f, nodeMap, kindEntries, false, at, inner);
+		return isListStorage(f, nodeMap) ? [`${f.propertyName}: []`] : [];
 	});
 	return `{ ${[`$type: ${type}`, ...parts].join(', ')} }`;
 }

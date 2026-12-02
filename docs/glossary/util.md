@@ -108,7 +108,7 @@ Materialises `wordCharClass` over the 128 ASCII code points; it owns no regex pr
  */
 ```
 
-Besides word shapes, `nodelessExtrasRun` resolves a grammar's hidden SYMBOL extras through it, and the token-form split (`distributeTokenForms`) matches one arm against another arm's fixed text with it. It takes any rule with a string `type`, the shape both pipelines share.
+Besides word shapes, `nodelessExtrasRun` resolves a grammar's hidden SYMBOL extras through it, and the token-form split (`distributeTokenForms`) matches one arm against another arm's fixed text with it. It takes any rule with a string `type`, the shape both pipelines share. A choice with a blank arm and an `optional` write one source (`alternationSource`): enrich sees an optional as the blank-armed choice tree-sitter's DSL builds, link sees sittir's `OPTIONAL`, and both must pin the same word matcher.
 
 #### body
 
@@ -166,6 +166,10 @@ A literal's text as a RegExp source that matches exactly that text: every RegExp
  * not part of the pin-and-carry chain described here.)
  */
 ```
+
+### `packages/codegen/src/util/word-matcher.ts::alternationSource`
+
+The regex source of a choice: its arms' sources as one non-capturing alternation, followed by `?` when the choice may match nothing, so `optional(x)` and `choice(x, blank())` write the same source. `null` when any arm has none.
 
 ### `packages/codegen/src/util/identifier-shape.ts::ASCII_IDENTIFIER_RE`
 

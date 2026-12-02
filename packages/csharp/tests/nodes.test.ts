@@ -1868,7 +1868,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.genericName({
 				identifier: { $type: TSKindId.IdentifierToken, text: 'test' } as never,
-				typeArgumentList: { $type: TSKindId.TypeArgumentListUnbound, commas: [] } as never
+				typeArgumentList: { $type: TSKindId.TypeArgumentListUnbound } as never
 			});
 			expect(node.$type).toBe(TSKindId.GenericName);
 			expectBuiltNode(node);
@@ -1876,7 +1876,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.genericName({
 				identifier: { $type: TSKindId.IdentifierToken, text: 'test' } as never,
-				typeArgumentList: { $type: TSKindId.TypeArgumentListUnbound, commas: [] } as never
+				typeArgumentList: { $type: TSKindId.TypeArgumentListUnbound } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

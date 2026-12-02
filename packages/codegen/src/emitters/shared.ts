@@ -40,6 +40,7 @@ import {
 	isRequired,
 	isMultiple,
 	isNonEmpty,
+	storageCollapsesMultiplicity,
 	hasOptionalElements,
 	deriveSlotCardinality,
 	deriveChildrenCardinality,
@@ -590,7 +591,7 @@ function classifyFieldStorageInfo(
 			texts: text ? [text] : [],
 			enumKinds: [],
 			enumKindsById: new Map(),
-			collapsesMultiplicity: true
+			collapsesMultiplicity: storageCollapsesMultiplicity(keywordKind)
 		};
 	}
 	if (keywordKind === 'bitflag') {
@@ -599,7 +600,7 @@ function classifyFieldStorageInfo(
 			texts: keywordPresenceValues(field, nodeMap),
 			enumKinds: [],
 			enumKindsById: new Map(),
-			collapsesMultiplicity: true
+			collapsesMultiplicity: storageCollapsesMultiplicity('bitflag')
 		};
 	}
 
@@ -1188,8 +1189,7 @@ export function leadingOptionsOf(node: AssembledNode, nodeMap: NodeMap): Leading
 }
 
 export function isListStorage(f: AssembledNonterminal, nodeMap: NodeMap): boolean {
-	const kind = resolveFieldStorageInfo(f, nodeMap).kind;
-	return isMultiple(f) && kind !== 'boolean' && kind !== 'count' && kind !== 'bitflag';
+	return isMultiple(f) && !resolveFieldStorageInfo(f, nodeMap).collapsesMultiplicity;
 }
 
 export function classifyFactoryShape(

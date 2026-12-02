@@ -165,8 +165,12 @@ export interface FieldStorageInfo {
 	readonly collapsesMultiplicity: boolean;
 }
 
+export function storageCollapsesMultiplicity(kind: string): boolean {
+	return kind === 'boolean' || kind === 'count' || kind === 'bitflag';
+}
+
 export function storesNodes(info: FieldStorageInfo): boolean {
-	return info.kind !== 'boolean' && info.kind !== 'count' && info.kind !== 'bitflag' && info.kind !== 'kindEnum';
+	return !info.collapsesMultiplicity && info.kind !== 'kindEnum';
 }
 
 export type KindStorage = 'node' | 'kindId';
