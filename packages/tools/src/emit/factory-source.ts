@@ -111,6 +111,55 @@ function printedSource(value: Printed): string {
 	return (inner ? value.facts?.emptyCall : undefined) ?? value.source;
 }
 
+function isTextLeaf(value: unknown): value is Printed & { readonly facts: { readonly text: string } } {
+	return value instanceof Printed && value.facts?.text !== undefined;
+}
+
+function ownTriviaSuffix(value: Printed, ctx: PrintContext): string {
+	return isTextLeaf(value) ? '' : triviaSuffix(value.$_layout?.trivia, ctx);
+}
+
+function leafWrites(kind: string, shape: FactoryShape, args: readonly unknown[], ctx: PrintContext): string[] {
+	const sided = (value: unknown): number =>
+		Array.isArray(value)
+			? value.reduce((n: number, item) => n + sided(item), 0)
+			: isPlainObject(value)
+				? Object.values(value).reduce((n: number, item) => n + sided(item), 0)
+				: isTextLeaf(value) && triviaSuffix(value.$_layout?.trivia, ctx) !== ''
+					? 1
+					: 0;
+	const count = sided(args);
+	if (count === 0) return [];
+	const reach = (path: string, value: unknown): string[] => {
+		if (Array.isArray(value)) return value.flatMap((item, index) => reach(`${path}[${index}]`, item));
+		if (!isTextLeaf(value)) return [];
+		const suffix = triviaSuffix(value.$_layout?.trivia, ctx);
+		return suffix === '' ? [] : [`node.${path}${suffix}`];
+	};
+	const slots = Object.keys(ctx.slotKinds?.[kind] ?? {});
+	const only = (): string => `${ctx.slotNameOf(kind, slots[0]!)}()`;
+	const items = args.filter((arg) => !isListOptions(arg) && !(isPlainObject(arg) && !('$type' in arg)));
+	const writes =
+		shape === 'config'
+			? Object.entries(isPlainObject(args[0]) ? args[0] : {}).flatMap(([key, value]) => reach(`${key}()`, value))
+			: slots.length !== 1
+				? []
+				: shape === 'spread' || shape === 'elements'
+					? reach(only(), items)
+					: reach(only(), args[0]);
+	if (writes.length !== count) {
+		throw new Error(`emit-factory-source: a ${kind} holds a leaf with trivia that its factory source reaches through no accessor`);
+	}
+	return writes;
+}
+
+function withLeafWrites(printed: Printed | string, kind: string, shape: FactoryShape, args: readonly unknown[], ctx: PrintContext): Printed | string {
+	if (!(printed instanceof Printed)) return printed;
+	const writes = leafWrites(kind, shape, args, ctx);
+	if (writes.length === 0) return printed;
+	return new Printed(printed.$type, `((node) => (${writes.join(', ')}, node))(${printed.source})`, printed.kind, printed.argsSource, printed.facts);
+}
+
 function triviaSuffix(trivia: ReadTrivia | undefined, ctx: PrintContext): string {
 	if (trivia === undefined) return '';
 	const args = (entries: readonly unknown[]): string => entries.map((entry) => printValue(entry, ctx, 0)).join(', ');
@@ -158,7 +207,7 @@ function isTagEntry(key: string, value: unknown): boolean {
 
 export function printValue(value: unknown, ctx: PrintContext, depth: number): string {
 	if (value instanceof Printed) {
-		return reindent(printedSource(value), depth) + triviaSuffix(value.$_layout?.trivia, ctx);
+		return reindent(printedSource(value), depth) + ownTriviaSuffix(value, ctx);
 	}
 	if (typeof value === 'string') return JSON.stringify(value);
 	if (typeof value === 'boolean') return String(value);
@@ -609,7 +658,7 @@ export function printingFactoryMap(
 		const spelled = (): string => (path ??= builderOf(kind, ctx));
 		const id = kindIdOf(kind, kindIdOfName);
 		const publicName = kind.replace(/^_+/, '');
-		const entry = (...args: unknown[]): Printed | string => {
+		const print = (...args: unknown[]): Printed | string => {
 			if (ctx.aliasKinds?.has(kind)) {
 				const content = args[0];
 				if (content instanceof Printed) return content;
@@ -691,6 +740,7 @@ export function printingFactoryMap(
 				}
 			}
 		};
+		const entry = (...args: unknown[]): Printed | string => (ctx.aliasKinds?.has(kind) ? print(...args) : withLeafWrites(print(...args), kind, shape, args, ctx));
 		const printing: PrintingEntry = Object.assign(entry, { kindId: id });
 		map[kind] = printing;
 		if (!(publicName in map) && !kinds.includes(publicName)) map[publicName] = printing;
@@ -788,7 +838,7 @@ export function printFactorySource(
 	if (!(printed instanceof Printed)) {
 		throw new Error(`emit-factory-source: no factory for root kind '${rootKind}'`);
 	}
-	return printedSource(printed) + triviaSuffix(printed.$_layout?.trivia, ctx);
+	return printedSource(printed) + ownTriviaSuffix(printed, ctx);
 }
 
 import { readFileSync, writeFileSync } from 'node:fs';

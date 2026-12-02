@@ -24,21 +24,20 @@ function writeEachSide(rs: any, root: any, n: number, text: number): void {
 	const body = (tag: string): string => `${tag}${n} ${'x'.repeat(text)}`;
 	const own = rs.build.expressionStatement(rs.build.identifier('a')).$trivia.leading(`/* ${body('own')} */`);
 	expect(String(own.$render())).toBe(`/* ${body('own')} */ a;`);
-	const leaf = rs.build.identifier('b');
-	const holder = rs.build.expressionStatement(leaf);
-	leaf.$trivia.leading(`/* ${body('site')} */`);
-	expect(String(holder.$render())).toBe(`/* ${body('site')} */ b;`);
+	const holder = rs.build.awaitExpression(rs.build.identifier('b'));
+	holder.expression().$trivia.leading(`/* ${body('site')} */`);
+	expect(String(holder.$render())).toBe(`/* ${body('site')} */ b.await`);
 	const parsed = root.$query().$descendants.ofType(rust.kinds.ExpressionStatement).at(0);
 	parsed.$trivia.trailing(`/* ${body('parsed')} */`);
 	writeUnitSides(root, [{ slot: '_statements', item: 1, trailing: [rs.build.lineComment(` ${body('unit')}`)] }]);
 	expect(String(root.$render())).toBe(`fn f() {\n    a; /* ${body('parsed')} */\n}\n/* c */ ; // ${body('unit')}\n`);
-	const lone = rs.build.identifier('c');
+	const lone = rs.build.awaitExpression(rs.build.identifier('c')).expression();
 	lone.$trivia.leading(`/* ${body('text')} */`, rs.build.blockComment(rs.build.blockCommentRegular(` ${body('record')} `)));
 	expect(String(lone.$render())).toBe(`/* ${body('text')} */ /* ${body('record')} */ c`);
 }
 
 describe('JavaScript opens every chunk of the built arena a side is written in', () => {
-	it('writes each kind of side, and renders a lone built leaf with a text and a record side, before any build opened a chunk', async () => {
+	it('writes each kind of side, and renders a placed built leaf alone with a text and a record side, before any build opened a chunk', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const root = rs.parse(SOURCE);
 		const before = { ...opened };
@@ -47,7 +46,7 @@ describe('JavaScript opens every chunk of the built arena a side is written in',
 		expect(opened.bytes).toBeGreaterThan(before.bytes);
 	});
 
-	it('writes each kind of side, and renders a lone built leaf with a text and a record side, while the chunks JavaScript has open are full', async () => {
+	it('writes each kind of side, and renders a placed built leaf alone with a text and a record side, while the chunks JavaScript has open are full', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const root = rs.parse(SOURCE);
 		writeEachSide(rs, root, 0, 8);

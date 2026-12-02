@@ -169,11 +169,11 @@ describe('loose surface printing', () => {
 			'ir.pair({\n\titem: ir.wrapper("x"),\n})'
 		);
 	});
-	it('keeps the call of a node that carries trivia', () => {
+	it('writes the trivia of a leaf it holds through its accessor, and returns the holder', () => {
 		const leaf = map.identifier!('main') as Printed;
 		leaf.$_layout = { trivia: { leading: [new Printed(3, 'ir.lineComment(" a")', 'line_comment')] } } as never;
 		expect(expectPrinted(map.function_item!({ name: leaf })).source).toBe(
-			'ir.functionItem({\n\tname: ir.identifier("main").$trivia.leading(ir.lineComment(" a")),\n})'
+			'((node) => (node.name().$trivia.leading(ir.lineComment(" a")), node))(ir.functionItem({\n\tname: ir.identifier("main"),\n}))'
 		);
 	});
 	it('keeps a wrapper whose inner kind an alias of the slot already admits by id', () => {

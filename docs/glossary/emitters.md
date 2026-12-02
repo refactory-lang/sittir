@@ -14507,9 +14507,9 @@ The tail of a kind the record backend cannot build yet, because it has no record
 
 The place a verbatim record field occupies in a compound or list, or undefined when it has none.
 
-### `packages/codegen/src/emitters/record-construction.ts::leafAdoptLines`
+### `packages/codegen/src/emitters/record-construction.ts::leafLiteralLines`
 
-A text leaf's record tail: the leaf stays the object node its builder made, and the engine's arena gives it a header-only record and its interned text (`Arena::adoptLeaf`), which a parent's cell names.
+A text leaf's record tail: the builder returns the leaf's literal (`leafLiteral`), with no view maker. The arena interns its text when a holder's cell takes it.
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
@@ -15684,6 +15684,10 @@ For each slot of a kind that is a required choice of arms, the names of the slot
 ### `packages/codegen/src/emitters/factories.ts::KeyedConfigSplit`
 
 What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, has its option keys read by name: they become the call's options, and the config stays the one rest argument. Without it the split reads only a leading options bag.
+
+### `packages/codegen/src/emitters/factories.ts::leafLiteralTypeOf`
+
+The type a text leaf's builder returns: `LeafLiteral` of the kind's id, read from its bound type, so the builder's result names the kind and holds no read members.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

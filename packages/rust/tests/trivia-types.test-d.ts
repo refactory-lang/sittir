@@ -37,11 +37,19 @@ if (rs.is.functionItem(item)) {
 // @ts-expect-error a kind that never realizes empty has no isEmptyNode overload
 rs.isEmptyNode(rs.build.functionItem({ name: 'f', parameters: rs.build.parameters(), body: rs.build.block() }));
 
-// @ts-expect-error $trivia is its positions; the node is not callable
-rs.build.identifier('a').$trivia(rs.build.lineComment(' c'));
+const placed = rs.build.awaitExpression(rs.build.identifier('a')).expression();
+if (rs.is.identifier(placed)) {
+	placed.$trivia.leading();
 
-// @ts-expect-error a kind with no inner gap has no inner position
-rs.build.identifier('a').$trivia.inner();
+	// @ts-expect-error $trivia is its positions; the node is not callable
+	placed.$trivia(rs.build.lineComment(' c'));
+
+	// @ts-expect-error a kind with no inner gap has no inner position
+	placed.$trivia.inner();
+}
+
+// @ts-expect-error a leaf builder's result holds no trivia until a builder places it
+void rs.build.identifier('a').$trivia;
 
 declare const parsedArgs: Arguments.Parsed;
 // @ts-expect-error an edited node is never typed as an empty form, so it has no inner position

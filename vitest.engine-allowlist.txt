@@ -240,7 +240,6 @@ packages/typescript/tests/anchored-holes.test.ts
 packages/typescript/tests/backend-boundary.test.ts
 packages/typescript/tests/bare-text-input.test.ts
 packages/typescript/tests/bigint-literal.test.ts
-packages/typescript/tests/built-leaf-side.test.ts
 packages/typescript/tests/built-list-items.test.ts
 packages/typescript/tests/class-body-empty-member.test.ts
 packages/typescript/tests/coerce-leaf-guard-once.test.ts

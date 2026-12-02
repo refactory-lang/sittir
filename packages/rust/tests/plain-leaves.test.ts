@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
+import rust from '../src/index.ts';
+
+const engines = {
+	arena: await sharedEngine(() => createEngine(rust, { nodeStorage: 'arena' })),
+	object: await sharedEngine(() => createEngine(rust, { nodeStorage: 'object' }))
+};
+type Engine = (typeof engines)['object'];
+
+const comment = (rs: Engine, text: string) => rs.build.blockComment(rs.build.blockCommentRegular(` ${text} `));
+const identifier = <N extends number | { readonly $type: number }>(rs: Engine, node: N) => {
+	if (!rs.is.identifier(node)) throw new Error('not an identifier');
+	return node;
+};
+
+describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s storage', (_, rs) => {
+	it('a leaf builder returns only $type, $text, $render and $engine, frozen', () => {
+		const id = rs.build.identifier('futures');
+		expect(Object.keys(id).sort()).toEqual(['$engine', '$render', '$text', '$type']);
+		expect(Object.isFrozen(id)).toBe(true);
+	});
+
+	it('a placed leaf read back has the kind members and $trivia positions', () => {
+		const fn = rs.build.functionItem({ name: rs.build.identifier('f'), parameters: rs.build.parameters(), body: rs.build.block() });
+		const name = identifier(rs, fn.name());
+		expect(name.$text()).toBe('f');
+		expect(typeof name.$equals).toBe('function');
+		expect(typeof name.$trivia.leading).toBe('function');
+		expect(typeof name.$trivia.trailing).toBe('function');
+		expect(name.$trivia.leading()).toEqual([]);
+	});
+
+	it('trivia written through a leaf read from one holder stays at that site', () => {
+		const b = rs.build;
+		const id = b.identifier('f');
+		const one = b.functionItem({ name: id, parameters: b.parameters(), body: b.block() });
+		const two = b.functionItem({ name: id, parameters: b.parameters(), body: b.block() });
+		one.name().$trivia.leading(comment(rs, 'one'));
+		expect(rs.render(one).toString()).toBe('fn /* one */ f() {}');
+		expect(rs.render(two).toString()).toBe('fn f() {}');
+	});
+
+	it('a leaf read from one holder and placed in another is a new site, without the first site\'s trivia', () => {
+		const b = rs.build;
+		const one = b.awaitExpression(b.identifier('x'));
+		const two = b.awaitExpression(one.expression());
+		identifier(rs, two.expression()).$trivia.leading(comment(rs, 'two'));
+		expect(rs.render(one).toString()).toBe('x.await');
+		expect(rs.render(two).toString()).toBe('/* two */ x.await');
+	});
+
+	it('a $with copy keeps the trivia written through its source\'s leaves at the slots it leaves alone', () => {
+		const b = rs.build;
+		const assignment = b.assignmentExpression({ left: b.identifier('a'), right: b.identifier('b') });
+		identifier(rs, assignment.left()).$trivia.leading(comment(rs, 'l'));
+		identifier(rs, assignment.right()).$trivia.leading(comment(rs, 'r'));
+		expect(rs.render(assignment.$with.right(b.identifier('c'))).toString()).toBe('/* l */ a = c');
+	});
+
+	it('a builder places a leaf literal as it places the text', () => {
+		const id = rs.build.identifier('futures');
+		expect(rs.render(rs.build.awaitExpression(id)).toString()).toBe(rs.render(rs.build.awaitExpression('futures')).toString());
+	});
+});

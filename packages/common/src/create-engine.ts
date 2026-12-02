@@ -39,7 +39,7 @@ import { refuseReviver } from './json-refusal.ts';
 import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeArenaRecords, saverOf, type TextWriter } from './engine.ts';
 import { currentText, pendingFile, type FileVerb } from './pending.ts';
 import { portable, portableGuardsOf, registerPortableRows } from './portable/index.ts';
-import { isEmptyNode as isEmptyUntypedNode, isErrorNode, isFactoryNode, isNode, isParsedNode, writeLeafSites } from './utils.ts';
+import { isEmptyNode as isEmptyUntypedNode, isErrorNode, isFactoryNode, isNode, isParsedNode } from './utils.ts';
 
 type Middleware<Call, Result> = (call: Call, next: () => Result) => Result;
 
@@ -443,7 +443,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		if (built === undefined) throw new Error(ARENA_FEATURE_REFUSED);
 		const views = (records as { readonly builtViews?: BuiltViews }).builtViews;
 		if (views === undefined) throw new Error(`the record builders of language "${language.name}" export no builtViews`);
-		handle.arena = new Arena(built, hooks.wrap as (data: object, tree: TreeHandle) => unknown, handle, views, writeLeafSites);
+		handle.arena = new Arena(built, hooks.wrap as (data: object, tree: TreeHandle) => unknown, handle, views);
 		handle.records = records;
 	}
 	engineOpened();

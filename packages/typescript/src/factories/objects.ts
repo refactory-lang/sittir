@@ -5,6 +5,7 @@ import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import type {
 	Admit,
+	LeafLiteral,
 	ListOptions,
 	ConfigOf,
 	NonEmptyArray,
@@ -16,7 +17,7 @@ import type {
 	WidenSlots
 } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
-import type { Held, Received } from '@sittir/common/utils';
+import type { Held, Received, EngineHandle } from '@sittir/common/utils';
 import {
 	currentHandle,
 	admitChildren,
@@ -60,6 +61,9 @@ import {
 	objectLeading,
 	objectTrailing,
 	handleSave,
+	leafLiteral,
+	LEAF_LITERAL,
+	LEAF_HOLDER,
 	objectInner,
 	describeValue,
 	restItems,
@@ -6039,15 +6043,31 @@ function buildSequenceExpression$with$expressions(this: Received<Held>, ...args:
 	return buildSequenceExpression$with(receiverOf(this, '$with.expressions'), 'expressions', args);
 }
 
-export function buildUnescapedDoubleStringFragment(text: string): T.UnescapedDoubleStringFragment.Bound {
+export function buildUnescapedDoubleStringFragment(
+	text: string
+): LeafLiteral<T.UnescapedDoubleStringFragment.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`unescaped_double_string_fragment: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`unescaped_double_string_fragment: text must be non-empty`);
 	if (!_leafRe_buildUnescapedDoubleStringFragment.test(text))
 		throw new Error(`unescaped_double_string_fragment: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(
+		TSKindId.UnescapedDoubleStringFragment as const,
+		text,
+		buildUnescapedDoubleStringFragment$view
+	) as unknown as LeafLiteral<T.UnescapedDoubleStringFragment.Bound['$type']>;
+}
+
+function buildUnescapedDoubleStringFragment$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.UnescapedDoubleStringFragment.Bound {
 	const node = {
 		$type: TSKindId.UnescapedDoubleStringFragment as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -6064,15 +6084,31 @@ export function buildUnescapedDoubleStringFragment(text: string): T.UnescapedDou
 	return node as unknown as T.UnescapedDoubleStringFragment.Bound;
 }
 
-export function buildUnescapedSingleStringFragment(text: string): T.UnescapedSingleStringFragment.Bound {
+export function buildUnescapedSingleStringFragment(
+	text: string
+): LeafLiteral<T.UnescapedSingleStringFragment.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`unescaped_single_string_fragment: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`unescaped_single_string_fragment: text must be non-empty`);
 	if (!_leafRe_buildUnescapedSingleStringFragment.test(text))
 		throw new Error(`unescaped_single_string_fragment: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(
+		TSKindId.UnescapedSingleStringFragment as const,
+		text,
+		buildUnescapedSingleStringFragment$view
+	) as unknown as LeafLiteral<T.UnescapedSingleStringFragment.Bound['$type']>;
+}
+
+function buildUnescapedSingleStringFragment$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.UnescapedSingleStringFragment.Bound {
 	const node = {
 		$type: TSKindId.UnescapedSingleStringFragment as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -6292,14 +6328,26 @@ function buildRegex$with$flags(this: Received<Held>, ...args: unknown[]): unknow
 	return buildRegex$with(receiverOf(this, '$with.flags'), 'flags', args);
 }
 
-export function buildRegexPattern(text: string): T.RegexPattern.Bound {
+export function buildRegexPattern(text: string): LeafLiteral<T.RegexPattern.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`regex_pattern: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`regex_pattern: text must be non-empty`);
 	if (!_leafRe_buildRegexPattern.test(text))
 		throw new Error(`regex_pattern: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.RegexPattern as const, text, buildRegexPattern$view) as unknown as LeafLiteral<
+		T.RegexPattern.Bound['$type']
+	>;
+}
+
+function buildRegexPattern$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.RegexPattern.Bound {
 	const node = {
 		$type: TSKindId.RegexPattern as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -6316,14 +6364,26 @@ export function buildRegexPattern(text: string): T.RegexPattern.Bound {
 	return node as unknown as T.RegexPattern.Bound;
 }
 
-export function buildRegexFlags(text: string): T.RegexFlags.Bound {
+export function buildRegexFlags(text: string): LeafLiteral<T.RegexFlags.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`regex_flags: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`regex_flags: text must be non-empty`);
 	if (!_leafRe_buildRegexFlags.test(text))
 		throw new Error(`regex_flags: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.RegexFlags as const, text, buildRegexFlags$view) as unknown as LeafLiteral<
+		T.RegexFlags.Bound['$type']
+	>;
+}
+
+function buildRegexFlags$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.RegexFlags.Bound {
 	const node = {
 		$type: TSKindId.RegexFlags as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -6340,14 +6400,26 @@ export function buildRegexFlags(text: string): T.RegexFlags.Bound {
 	return node as unknown as T.RegexFlags.Bound;
 }
 
-export function buildIdentifier(text: string): T.Identifier.Bound {
+export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.Identifier as const, text, buildIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
+}
+
+function buildIdentifier$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.Identifier.Bound {
 	const node = {
 		$type: TSKindId.Identifier as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -6364,14 +6436,26 @@ export function buildIdentifier(text: string): T.Identifier.Bound {
 	return node as unknown as T.Identifier.Bound;
 }
 
-export function buildIdentifierUnreserved(text: string): T.Identifier.Bound {
+export function buildIdentifierUnreserved(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.Identifier as const, text, buildIdentifierUnreserved$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
+}
+
+function buildIdentifierUnreserved$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.Identifier.Bound {
 	const node = {
 		$type: TSKindId.Identifier as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -16220,16 +16304,28 @@ function buildNumberLegacyOctal$with$content(this: Received<Held>, ...args: unkn
 
 export function buildNumberDecimal<const N extends string | number | bigint>(
 	text: N & NumericLiteral<N, true>
-): T.NumberDecimal.Bound;
-export function buildNumberDecimal(text: string | number | bigint): T.NumberDecimal.Bound {
+): LeafLiteral<T.NumberDecimal.Bound['$type']>;
+export function buildNumberDecimal(text: string | number | bigint): LeafLiteral<T.NumberDecimal.Bound['$type']> {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`number_decimal: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`number_decimal: text must be non-empty`);
 	if (!_leafRe_buildNumberDecimal.test(text))
 		throw new Error(`number_decimal: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.NumberDecimal as const, text, buildNumberDecimal$view) as unknown as LeafLiteral<
+		T.NumberDecimal.Bound['$type']
+	>;
+}
+
+function buildNumberDecimal$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.NumberDecimal.Bound {
 	const node = {
 		$type: TSKindId.NumberDecimal as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -22884,14 +22980,26 @@ function buildPublicFieldDefinitionAccessor$with$value(this: Received<Held>, ...
 	return buildPublicFieldDefinitionAccessor$with(receiverOf(this, '$with.value'), 'value', args);
 }
 
-export function buildHtmlComment(text: string): T.HtmlComment.Bound {
+export function buildHtmlComment(text: string): LeafLiteral<T.HtmlComment.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`html_comment: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`html_comment: text must be non-empty`);
 	if (!_leafRe_buildHtmlComment.test(text))
 		throw new Error(`html_comment: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.HtmlComment as const, text, buildHtmlComment$view) as unknown as LeafLiteral<
+		T.HtmlComment.Bound['$type']
+	>;
+}
+
+function buildHtmlComment$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.HtmlComment.Bound {
 	const node = {
 		$type: TSKindId.HtmlComment as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -22905,14 +23013,26 @@ export function buildHtmlComment(text: string): T.HtmlComment.Bound {
 	return node as unknown as T.HtmlComment.Bound;
 }
 
-export function buildJsxText(text: string): T.JsxText.Bound {
+export function buildJsxText(text: string): LeafLiteral<T.JsxText.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`jsx_text: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`jsx_text: text must be non-empty`);
 	if (!_leafRe_buildJsxText.test(text))
 		throw new Error(`jsx_text: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.JsxText as const, text, buildJsxText$view) as unknown as LeafLiteral<
+		T.JsxText.Bound['$type']
+	>;
+}
+
+function buildJsxText$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.JsxText.Bound {
 	const node = {
 		$type: TSKindId.JsxText as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -22929,14 +23049,26 @@ export function buildJsxText(text: string): T.JsxText.Bound {
 	return node as unknown as T.JsxText.Bound;
 }
 
-export function buildTemplateChars(text: string): T.TemplateChars.Bound {
+export function buildTemplateChars(text: string): LeafLiteral<T.TemplateChars.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`_template_chars: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`_template_chars: text must be non-empty`);
 	if (!_leafRe_buildTemplateChars.test(text))
 		throw new Error(`_template_chars: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.TemplateChars as const, text, buildTemplateChars$view) as unknown as LeafLiteral<
+		T.TemplateChars.Bound['$type']
+	>;
+}
+
+function buildTemplateChars$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.TemplateChars.Bound {
 	const node = {
 		$type: TSKindId.TemplateChars as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -23522,12 +23654,24 @@ function buildFormalParametersElementsReceiverGroup$with$elements(this: Received
 	return buildFormalParametersElementsReceiverGroup$with(receiverOf(this, '$with.elements'), 'elements', args);
 }
 
-export function buildTernaryQmark(text: string): T.TernaryQmark.Bound {
+export function buildTernaryQmark(text: string): LeafLiteral<T.TernaryQmark.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`_ternary_qmark: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`_ternary_qmark: text must be non-empty`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.TernaryQmark as const, text, buildTernaryQmark$view) as unknown as LeafLiteral<
+		T.TernaryQmark.Bound['$type']
+	>;
+}
+
+function buildTernaryQmark$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.TernaryQmark.Bound {
 	const node = {
 		$type: TSKindId.TernaryQmark as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -23544,12 +23688,24 @@ export function buildTernaryQmark(text: string): T.TernaryQmark.Bound {
 	return node as unknown as T.TernaryQmark.Bound;
 }
 
-export function buildErrorRecovery(text: string): T.ErrorRecovery.Bound {
+export function buildErrorRecovery(text: string): LeafLiteral<T.ErrorRecovery.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`__error_recovery: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`__error_recovery: text must be non-empty`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.ErrorRecovery as const, text, buildErrorRecovery$view) as unknown as LeafLiteral<
+		T.ErrorRecovery.Bound['$type']
+	>;
+}
+
+function buildErrorRecovery$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.ErrorRecovery.Bound {
 	const node = {
 		$type: TSKindId.ErrorRecovery as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),

@@ -1,6 +1,7 @@
 import type { NodeCoordinate } from '@sittir/types';
 import type { BuiltText } from './built-arena.ts';
 import type { EngineHandle } from './engine-scope.ts';
+import type { LeafLiteral } from './leaf-literal.ts';
 import type { ChunkWords, TreeHandle } from './read.ts';
 
 export interface RecordPosition {
@@ -68,6 +69,12 @@ export function isRecordPosition(value: unknown): value is RecordPosition {
 
 export function isLeafHandle(value: unknown): value is LeafHandle {
 	return typeof value === 'object' && value !== null && (value as { readonly $entry?: unknown }).$entry !== undefined && (value as { readonly $tree?: unknown }).$tree !== undefined;
+}
+
+export const LEAF_TEXT: unique symbol = Symbol('sittir.leafText');
+
+export function isLeafLiteral(value: unknown): value is LeafLiteral {
+	return typeof value === 'object' && value !== null && LEAF_TEXT in value;
 }
 
 export function isParsedPosition(value: unknown): value is RecordPosition {

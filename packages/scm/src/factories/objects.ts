@@ -2,8 +2,8 @@
 
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArray, RefuseUndeclared, RefusingConfig } from '@sittir/types';
-import type { Held, Received } from '@sittir/common/utils';
+import type { Admit, LeafLiteral, NonEmptyArray, RefuseUndeclared, RefusingConfig } from '@sittir/types';
+import type { Held, Received, EngineHandle } from '@sittir/common/utils';
 import {
 	currentHandle,
 	admitChildren,
@@ -29,6 +29,9 @@ import {
 	objectLeading,
 	objectTrailing,
 	handleSave,
+	leafLiteral,
+	LEAF_LITERAL,
+	LEAF_HOLDER,
 	objectInner,
 	describeValue,
 	restItems,
@@ -136,14 +139,26 @@ function buildEscapeSequence$with$content(this: Received<Held>, ...args: unknown
 	return buildEscapeSequence$with(receiverOf(this, '$with.content'), 'content', args);
 }
 
-export function buildIdentifier(text: string): T.Identifier.Bound {
+export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.Identifier as const, text, buildIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
+}
+
+function buildIdentifier$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.Identifier.Bound {
 	const node = {
 		$type: TSKindId.Identifier as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -160,14 +175,28 @@ export function buildIdentifier(text: string): T.Identifier.Bound {
 	return node as unknown as T.Identifier.Bound;
 }
 
-export function buildImmediateIdentifier(text: string): T.ImmediateIdentifier.Bound {
+export function buildImmediateIdentifier(text: string): LeafLiteral<T.ImmediateIdentifier.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`_immediate_identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`_immediate_identifier: text must be non-empty`);
 	if (!_leafRe_buildImmediateIdentifier.test(text))
 		throw new Error(`_immediate_identifier: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(
+		TSKindId.ImmediateIdentifier as const,
+		text,
+		buildImmediateIdentifier$view
+	) as unknown as LeafLiteral<T.ImmediateIdentifier.Bound['$type']>;
+}
+
+function buildImmediateIdentifier$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.ImmediateIdentifier.Bound {
 	const node = {
 		$type: TSKindId.ImmediateIdentifier as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),
@@ -1212,14 +1241,26 @@ function buildGroupingGroup$with$anchor(this: Received<Held>, ...args: unknown[]
 	return buildGroupingGroup$with(receiverOf(this, '$with.anchor'), 'anchor', args);
 }
 
-export function buildStringContentText(text: string): T.StringContentText.Bound {
+export function buildStringContentText(text: string): LeafLiteral<T.StringContentText.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`string_content_text: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`string_content_text: text must be non-empty`);
 	if (!_leafRe_buildStringContentText.test(text))
 		throw new Error(`string_content_text: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
+	return leafLiteral(TSKindId.StringContentText as const, text, buildStringContentText$view) as unknown as LeafLiteral<
+		T.StringContentText.Bound['$type']
+	>;
+}
+
+function buildStringContentText$view(
+	literal: object,
+	holder: object,
+	handle: EngineHandle | undefined,
+	text: string
+): T.StringContentText.Bound {
 	const node = {
 		$type: TSKindId.StringContentText as const,
+		[LEAF_LITERAL]: literal,
+		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
 		$text: () => text,
 		$render: () => renderText(handle, node),

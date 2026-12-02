@@ -656,6 +656,22 @@ The printed node's kind id.
 
 The kinds that are units in the model.
 
+### `packages/tools/src/emit/factory-source.ts::leafWrites`
+
+A leaf builder's call takes no trivia, so a holder writes its leaves' trivia through its accessors: one `node.<accessor>().$trivia.<side>(…)` per leaf carrying trivia, the accessor by config key, or by the kind's one slot (with the item's index for spread and elements shapes). The slot names are looked up only when a leaf carries trivia. A leaf with trivia that no accessor reaches (one inside a seated config) is refused rather than printed as code that cannot run.
+
+### `packages/tools/src/emit/factory-source.ts::withLeafWrites`
+
+A holder's printed call with its leaves' trivia written (`leafWrites`), still one expression: `((node) => (node.name().$trivia.leading(…), node))(ir.functionItem({…}))`, which returns the holder. A holder with no such leaf prints as it did.
+
+### `packages/tools/src/emit/factory-source.ts::isTextLeaf`
+
+Whether a printed value is a text leaf's builder call (it carries its text in `facts.text`): the calls whose trivia their holder prints (`leafWrites`).
+
+### `packages/tools/src/emit/factory-source.ts::ownTriviaSuffix`
+
+The `$trivia` chain a printed call carries itself: none for a text leaf, whose holder writes it (`leafWrites`), and so none for a printed root that is a lone leaf, which rebuilds to its kind and text.
+
 ### `packages/tools/src/emit/output-spellings.ts::OutputSpelling`
 
 A kind and slot whose output is spelled as the grammar writes it.

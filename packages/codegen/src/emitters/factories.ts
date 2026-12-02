@@ -140,7 +140,7 @@ import {
 	type RefineFormInfo
 } from './refine-emit.ts';
 import { buildSeparatedListContentSlot } from './wrap.ts';
-import { BuiltViewTable, leafAdoptLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
+import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
 import { membershipKindsOf } from './membership.ts';
 import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
 import { chainReadsAsList, chainWrapExpr, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
@@ -588,7 +588,7 @@ export namespace factory {
 								kindEntries,
 								nodeMap,
 								'',
-								shape === undefined ? undefined : numericLiteralSignature(node.rawFactoryName, shape, 'text', `T.${node.typeName}.Bound`),
+								shape === undefined ? undefined : numericLiteralSignature(node.rawFactoryName, shape, 'text', leafLiteralTypeOf(node.typeName)),
 								views
 							)
 						: emitTextFactory(backend, node, `text: W extends ${reservedType} ? never : W`, 'text', guard, kindEntries, nodeMap, '<const W extends string>', undefined, views);
@@ -3717,18 +3717,35 @@ function emitTextFactory(
 ): string {
 	const fn = node.rawFactoryName!;
 	const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
+	const result = `T.${node.typeName}.Bound`;
+	const literal = leafLiteralTypeOf(node.typeName);
 	const body: string[] = publicSignature === undefined ? [] : [publicSignature];
-	body.push(`export function ${fn}${typeParams}(${params}): T.${node.typeName}.Bound {`);
+	body.push(`export function ${fn}${typeParams}(${params}): ${literal} {`);
 	if (guard) body.push(`  ${guard}`);
-	body.push(...builderHandleLines(node.kind, []));
-	const members = nodeMemberParts({ accessors: [], text: textExpr, trivia: triviaPositionsOf(node.kind, nodeMap) });
 	if (backend === 'objects') {
-		body.push('  const node = {', `    $type: ${typeExpr},`, ...members.members, '  };', ...members.after, `  return node as unknown as T.${node.typeName}.Bound;`, '}');
-		return body.join('\n');
+		const members = nodeMemberParts({ accessors: [], text: 'text', trivia: triviaPositionsOf(node.kind, nodeMap) });
+		body.push(`  return leafLiteral(${typeExpr}, ${textExpr}, ${fn}$view) as unknown as ${literal};`, '}');
+		const view = [
+			`function ${fn}$view(literal: object, holder: object, handle: EngineHandle | undefined, text: string): ${result} {`,
+			'  const node = {',
+			`    $type: ${typeExpr},`,
+			'    [LEAF_LITERAL]: literal,',
+			'    [LEAF_HOLDER]: holder,',
+			...members.members,
+			'  };',
+			...members.after,
+			`  return node as unknown as ${result};`,
+			'}'
+		];
+		return [...body, '', ...view].join('\n');
 	}
 	const leaf = viewTable(views).leaf({ kind: node.kind, kindId: nodeMap.nodes.get(node.kind)?.kindId, typeName: node.typeName }, typeExpr, triviaPositionsOf(node.kind, nodeMap));
-	body.push(...leafAdoptLines(leaf.name, textExpr, `T.${node.typeName}.Bound`), '}');
+	body.push(...leafLiteralLines(typeExpr, textExpr, literal), '}');
 	return [...body, ...(leaf.lines.length === 0 ? [] : ['', ...leaf.lines])].join('\n');
+}
+
+function leafLiteralTypeOf(typeName: string): string {
+	return `LeafLiteral<T.${typeName}.Bound['$type']>`;
 }
 
 function viewTable(views: BuiltViewTable | undefined): BuiltViewTable {
@@ -3940,7 +3957,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 
 }
 
-const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'handleSave'];
-const OBJECT_MEMBER_TYPES = ['Held', 'Received'];
+const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'handleSave', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
+const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'ListOptions', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'WidenSlots'];
+const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', 'ListOptions', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'WidenSlots'];

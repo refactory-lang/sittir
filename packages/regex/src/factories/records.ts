@@ -2,7 +2,14 @@
 
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArray, NumericLiteral, RefuseUndeclared, RefusingConfig } from '@sittir/types';
+import type {
+	Admit,
+	LeafLiteral,
+	NonEmptyArray,
+	NumericLiteral,
+	RefuseUndeclared,
+	RefusingConfig
+} from '@sittir/types';
 import {
 	currentHandle,
 	admitChildren,
@@ -14,6 +21,7 @@ import {
 	nodeEquals,
 	RECEIVER,
 	applySetter,
+	leafLiteral,
 	describeValue,
 	restItems,
 	admitHoles,
@@ -37,7 +45,6 @@ import {
 	leafText,
 	leafLeading,
 	leafTrailing,
-	LEAF_SITES,
 	handleRender,
 	handleToString,
 	handleEngine,
@@ -72,7 +79,7 @@ export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bo
 	handle?.verifyStored?.(TSKindId.Pattern as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Pattern as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.Pattern.Bound;
 	});
@@ -114,7 +121,7 @@ export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null
 	handle?.verifyStored?.(TSKindId.Alternation as const, { _terms });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Alternation as const);
-		storeList(arena, record, 2, 2, _terms);
+		storeList(arena, record, 2, _terms);
 		const node = arena.view(record);
 		return node as unknown as T.Alternation.Bound;
 	});
@@ -157,7 +164,7 @@ export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Ter
 	handle?.verifyStored?.(TSKindId.Term as const, { _term_group });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Term as const);
-		storeList(arena, record, 2, 2, _term_group);
+		storeList(arena, record, 2, _term_group);
 		const node = arena.view(record);
 		return node as unknown as T.Term.Bound;
 	});
@@ -217,7 +224,7 @@ export function buildLookaroundAssertion(
 	handle?.verifyStored?.(TSKindId.LookaroundAssertion as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LookaroundAssertion as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.LookaroundAssertion.Bound;
 	});
@@ -263,8 +270,8 @@ export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.
 	handle?.verifyStored?.(TSKindId.LookaheadAssertion as const, { _operator, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LookaheadAssertion as const);
-		storeCell(arena, record, 2, 2, _operator);
-		storeCell(arena, record, 3, 3, _pattern);
+		storeCell(arena, record, 2, _operator);
+		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.LookaheadAssertion.Bound;
 	});
@@ -372,8 +379,8 @@ export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): 
 	handle?.verifyStored?.(TSKindId.LookbehindAssertion as const, { _operator, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LookbehindAssertion as const);
-		storeCell(arena, record, 2, 2, _operator);
-		storeCell(arena, record, 3, 3, _pattern);
+		storeCell(arena, record, 2, _operator);
+		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.LookbehindAssertion.Bound;
 	});
@@ -468,13 +475,14 @@ function withLookbehindAssertion(node: object, setter: string, args: readonly un
 	throw new Error(`lookbehind_assertion has no $with.${setter}`);
 }
 
-export function buildPatternCharacter(text: string): T.PatternCharacter.Bound {
+export function buildPatternCharacter(text: string): LeafLiteral<T.PatternCharacter.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`pattern_character: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`pattern_character: text must be non-empty`);
 	if (!_leafRe_buildPatternCharacter.test(text))
 		throw new Error(`pattern_character: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafPatternCharacter, text) as unknown as T.PatternCharacter.Bound;
+	return leafLiteral(TSKindId.PatternCharacter as const, text) as unknown as LeafLiteral<
+		T.PatternCharacter.Bound['$type']
+	>;
 }
 
 function leafPatternCharacter(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -491,7 +499,6 @@ function leafPatternCharacter(tree: TreeHandle, entry: BuiltText, site: LeafSite
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -522,7 +529,7 @@ export function buildCharacterClass(config: Partial<T.CharacterClass.Config> = {
 		const record = arena.record(TSKindId.CharacterClass as const);
 		if (_negation) storeFlag(record.data, record.base + 2, 1);
 		if (_leading) storeFlag(record.data, record.base + 2, 2);
-		storeList(arena, record, 3, 3, _class_atoms);
+		storeList(arena, record, 3, _class_atoms);
 		if (_trailing) storeFlag(record.data, record.base + 2, 4);
 		const node = arena.view(record);
 		return node as unknown as T.CharacterClass.Bound;
@@ -677,7 +684,7 @@ export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.Posi
 	handle?.verifyStored?.(TSKindId.PosixCharacterClass as const, { _posix_class_name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PosixCharacterClass as const);
-		storeCell(arena, record, 2, 2, _posix_class_name);
+		storeCell(arena, record, 2, _posix_class_name);
 		const node = arena.view(record);
 		return node as unknown as T.PosixCharacterClass.Bound;
 	});
@@ -707,13 +714,12 @@ function withPosixCharacterClass(node: object, setter: string, args: readonly un
 	throw new Error(`posix_character_class has no $with.${setter}`);
 }
 
-export function buildPosixClassName(text: string): T.PosixClassName.Bound {
+export function buildPosixClassName(text: string): LeafLiteral<T.PosixClassName.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`posix_class_name: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`posix_class_name: text must be non-empty`);
 	if (!_leafRe_buildPosixClassName.test(text))
 		throw new Error(`posix_class_name: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafPosixClassName, text) as unknown as T.PosixClassName.Bound;
+	return leafLiteral(TSKindId.PosixClassName as const, text) as unknown as LeafLiteral<T.PosixClassName.Bound['$type']>;
 }
 
 function leafPosixClassName(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -730,7 +736,6 @@ function leafPosixClassName(tree: TreeHandle, entry: BuiltText, site: LeafSite |
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -751,8 +756,8 @@ export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound
 	handle?.verifyStored?.(TSKindId.ClassRange as const, { _start, _end });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClassRange as const);
-		storeCell(arena, record, 2, 2, _start);
-		storeCell(arena, record, 3, 6, _end);
+		storeCell(arena, record, 2, _start);
+		storeCell(arena, record, 3, _end);
 		const node = arena.view(record);
 		return node as unknown as T.ClassRange.Bound;
 	});
@@ -828,13 +833,12 @@ function withClassRange(node: object, setter: string, args: readonly unknown[]):
 	throw new Error(`class_range has no $with.${setter}`);
 }
 
-export function buildClassCharacter(text: string): T.ClassCharacter.Bound {
+export function buildClassCharacter(text: string): LeafLiteral<T.ClassCharacter.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`class_character: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`class_character: text must be non-empty`);
 	if (!_leafRe_buildClassCharacter.test(text))
 		throw new Error(`class_character: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafClassCharacter, text) as unknown as T.ClassCharacter.Bound;
+	return leafLiteral(TSKindId.ClassCharacter as const, text) as unknown as LeafLiteral<T.ClassCharacter.Bound['$type']>;
 }
 
 function leafClassCharacter(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -851,7 +855,6 @@ function leafClassCharacter(tree: TreeHandle, entry: BuiltText, site: LeafSite |
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -900,7 +903,7 @@ function _buildAnonymousCapturingGroup(value: Admit<T.Pattern>): T.AnonymousCapt
 	handle?.verifyStored?.(TSKindId.AnonymousCapturingGroup as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AnonymousCapturingGroup as const);
-		storeCell(arena, record, 2, 2, _pattern);
+		storeCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.AnonymousCapturingGroup.Bound;
 	});
@@ -962,9 +965,9 @@ export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): 
 	handle?.verifyStored?.(TSKindId.NamedCapturingGroup as const, { _operator, _group_name, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NamedCapturingGroup as const);
-		storeCell(arena, record, 2, 2, _operator);
-		storeCell(arena, record, 3, 3, _group_name);
-		storeCell(arena, record, 4, 6, _pattern);
+		storeCell(arena, record, 2, _operator);
+		storeCell(arena, record, 3, _group_name);
+		storeCell(arena, record, 4, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.NamedCapturingGroup.Bound;
 	});
@@ -1120,7 +1123,7 @@ function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.B
 	handle?.verifyStored?.(TSKindId.NonCapturingGroup as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NonCapturingGroup as const);
-		storeCell(arena, record, 2, 2, _pattern);
+		storeCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.NonCapturingGroup.Bound;
 	});
@@ -1164,12 +1167,11 @@ function withNonCapturingGroup(node: object, setter: string, args: readonly unkn
 	throw new Error(`non_capturing_group has no $with.${setter}`);
 }
 
-export function buildFlags(text: string): T.Flags.Bound {
+export function buildFlags(text: string): LeafLiteral<T.Flags.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`flags: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`flags: text must be non-empty`);
 	if (!_leafRe_buildFlags.test(text)) throw new Error(`flags: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafFlags, text) as unknown as T.Flags.Bound;
+	return leafLiteral(TSKindId.Flags as const, text) as unknown as LeafLiteral<T.Flags.Bound['$type']>;
 }
 
 function leafFlags(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1186,7 +1188,6 @@ function leafFlags(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefine
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -1394,7 +1395,7 @@ export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQ
 	handle?.verifyStored?.(TSKindId.CountQuantifier as const, { _content, _lazy });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CountQuantifier as const);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		if (_lazy) storeFlag(record.data, record.base + 2, 1);
 		const node = arena.view(record);
 		return node as unknown as T.CountQuantifier.Bound;
@@ -1482,7 +1483,7 @@ export function buildBackreferenceEscape(value: Admit<T.GroupName>): T.Backrefer
 	handle?.verifyStored?.(TSKindId.BackreferenceEscape as const, { _group_name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BackreferenceEscape as const);
-		storeCell(arena, record, 2, 2, _group_name);
+		storeCell(arena, record, 2, _group_name);
 		const node = arena.view(record);
 		return node as unknown as T.BackreferenceEscape.Bound;
 	});
@@ -1523,7 +1524,7 @@ export function buildNamedGroupBackreference(value: Admit<T.GroupName>): T.Named
 	handle?.verifyStored?.(TSKindId.NamedGroupBackreference as const, { _group_name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NamedGroupBackreference as const);
-		storeCell(arena, record, 2, 2, _group_name);
+		storeCell(arena, record, 2, _group_name);
 		const node = arena.view(record);
 		return node as unknown as T.NamedGroupBackreference.Bound;
 	});
@@ -1556,13 +1557,12 @@ function withNamedGroupBackreference(node: object, setter: string, args: readonl
 	throw new Error(`named_group_backreference has no $with.${setter}`);
 }
 
-export function buildDecimalEscape(text: string): T.DecimalEscape.Bound {
+export function buildDecimalEscape(text: string): LeafLiteral<T.DecimalEscape.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`decimal_escape: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`decimal_escape: text must be non-empty`);
 	if (!_leafRe_buildDecimalEscape.test(text))
 		throw new Error(`decimal_escape: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafDecimalEscape, text) as unknown as T.DecimalEscape.Bound;
+	return leafLiteral(TSKindId.DecimalEscape as const, text) as unknown as LeafLiteral<T.DecimalEscape.Bound['$type']>;
 }
 
 function leafDecimalEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1579,7 +1579,6 @@ function leafDecimalEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | 
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -1599,7 +1598,7 @@ export function buildCharacterClassEscape(
 	handle?.verifyStored?.(TSKindId.CharacterClassEscape as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharacterClassEscape as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharacterClassEscape.Bound;
 	});
@@ -1634,14 +1633,15 @@ function withCharacterClassEscape(node: object, setter: string, args: readonly u
 	throw new Error(`character_class_escape has no $with.${setter}`);
 }
 
-export function buildUnicodeCharacterEscape(text: string): T.UnicodeCharacterEscape.Bound {
+export function buildUnicodeCharacterEscape(text: string): LeafLiteral<T.UnicodeCharacterEscape.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`unicode_character_escape: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`unicode_character_escape: text must be non-empty`);
 	if (!_leafRe_buildUnicodeCharacterEscape.test(text))
 		throw new Error(`unicode_character_escape: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafUnicodeCharacterEscape, text) as unknown as T.UnicodeCharacterEscape.Bound;
+	return leafLiteral(TSKindId.UnicodeCharacterEscape as const, text) as unknown as LeafLiteral<
+		T.UnicodeCharacterEscape.Bound['$type']
+	>;
 }
 
 function leafUnicodeCharacterEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1658,7 +1658,6 @@ function leafUnicodeCharacterEscape(tree: TreeHandle, entry: BuiltText, site: Le
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -1697,8 +1696,8 @@ export function buildUnicodePropertyValueExpression(
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnicodePropertyValueExpression as const);
-		storeCell(arena, record, 2, 2, _unicode_property_value_expression_group);
-		storeCell(arena, record, 3, 5, _unicode_property_value);
+		storeCell(arena, record, 2, _unicode_property_value_expression_group);
+		storeCell(arena, record, 3, _unicode_property_value);
 		const node = arena.view(record);
 		return node as unknown as T.UnicodePropertyValueExpression.Bound;
 	});
@@ -1801,14 +1800,15 @@ function withUnicodePropertyValueExpression(node: object, setter: string, args: 
 	throw new Error(`unicode_property_value_expression has no $with.${setter}`);
 }
 
-export function buildUnicodePropertyValue(text: string): T.UnicodePropertyValue.Bound {
+export function buildUnicodePropertyValue(text: string): LeafLiteral<T.UnicodePropertyValue.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`unicode_property_value: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`unicode_property_value: text must be non-empty`);
 	if (!_leafRe_buildUnicodePropertyValue.test(text))
 		throw new Error(`unicode_property_value: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafUnicodePropertyValue, text) as unknown as T.UnicodePropertyValue.Bound;
+	return leafLiteral(TSKindId.UnicodePropertyValue as const, text) as unknown as LeafLiteral<
+		T.UnicodePropertyValue.Bound['$type']
+	>;
 }
 
 function leafUnicodePropertyValue(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1825,20 +1825,18 @@ function leafUnicodePropertyValue(tree: TreeHandle, entry: BuiltText, site: Leaf
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
 
-export function buildControlEscape(text: string): T.ControlEscape.Bound {
+export function buildControlEscape(text: string): LeafLiteral<T.ControlEscape.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`control_escape: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`control_escape: text must be non-empty`);
 	if (!_leafRe_buildControlEscape.test(text))
 		throw new Error(`control_escape: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafControlEscape, text) as unknown as T.ControlEscape.Bound;
+	return leafLiteral(TSKindId.ControlEscape as const, text) as unknown as LeafLiteral<T.ControlEscape.Bound['$type']>;
 }
 
 function leafControlEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1855,20 +1853,20 @@ function leafControlEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | 
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
 
-export function buildControlLetterEscape(text: string): T.ControlLetterEscape.Bound {
+export function buildControlLetterEscape(text: string): LeafLiteral<T.ControlLetterEscape.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`control_letter_escape: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`control_letter_escape: text must be non-empty`);
 	if (!_leafRe_buildControlLetterEscape.test(text))
 		throw new Error(`control_letter_escape: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafControlLetterEscape, text) as unknown as T.ControlLetterEscape.Bound;
+	return leafLiteral(TSKindId.ControlLetterEscape as const, text) as unknown as LeafLiteral<
+		T.ControlLetterEscape.Bound['$type']
+	>;
 }
 
 function leafControlLetterEscape(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1885,7 +1883,6 @@ function leafControlLetterEscape(tree: TreeHandle, entry: BuiltText, site: LeafS
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -1912,7 +1909,7 @@ export function buildIdentityEscape(input: string, affix: boolean = true): T.Ide
 	handle?.verifyStored?.(TSKindId.IdentityEscape as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IdentityEscape as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.IdentityEscape.Bound;
 	});
@@ -1952,13 +1949,12 @@ function withIdentityEscape(node: object, setter: string, args: readonly unknown
 	throw new Error(`identity_escape has no $with.${setter}`);
 }
 
-export function buildGroupName(text: string): T.GroupName.Bound {
+export function buildGroupName(text: string): LeafLiteral<T.GroupName.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`group_name: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`group_name: text must be non-empty`);
 	if (!_leafRe_buildGroupName.test(text))
 		throw new Error(`group_name: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafGroupName, text) as unknown as T.GroupName.Bound;
+	return leafLiteral(TSKindId.GroupName as const, text) as unknown as LeafLiteral<T.GroupName.Bound['$type']>;
 }
 
 function leafGroupName(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -1975,7 +1971,6 @@ function leafGroupName(tree: TreeHandle, entry: BuiltText, site: LeafSite | unde
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -1984,15 +1979,14 @@ function leafGroupName(tree: TreeHandle, entry: BuiltText, site: LeafSite | unde
 
 export function buildDecimalDigits<const N extends string | number | bigint>(
 	text: N & NumericLiteral<N, true>
-): T.DecimalDigits.Bound;
-export function buildDecimalDigits(text: string | number | bigint): T.DecimalDigits.Bound {
+): LeafLiteral<T.DecimalDigits.Bound['$type']>;
+export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<T.DecimalDigits.Bound['$type']> {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`decimal_digits: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`decimal_digits: text must be non-empty`);
 	if (!_leafRe_buildDecimalDigits.test(text))
 		throw new Error(`decimal_digits: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafDecimalDigits, text) as unknown as T.DecimalDigits.Bound;
+	return leafLiteral(TSKindId.DecimalDigits as const, text) as unknown as LeafLiteral<T.DecimalDigits.Bound['$type']>;
 }
 
 function leafDecimalDigits(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -2009,7 +2003,6 @@ function leafDecimalDigits(tree: TreeHandle, entry: BuiltText, site: LeafSite | 
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2032,8 +2025,8 @@ export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
 	handle?.verifyStored?.(TSKindId.TermGroup as const, { _content, _quantifier });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TermGroup as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 6, _quantifier);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _quantifier);
 		const node = arena.view(record);
 		return node as unknown as T.TermGroup.Bound;
 	});
@@ -2120,7 +2113,7 @@ export function buildCountQuantifierGroup(value?: Admit<T.DecimalDigits>): T.Cou
 	handle?.verifyStored?.(TSKindId.CountQuantifierGroup as const, { _decimal_digits });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CountQuantifierGroup as const);
-		storeCell(arena, record, 2, 2, _decimal_digits);
+		storeCell(arena, record, 2, _decimal_digits);
 		const node = arena.view(record);
 		return node as unknown as T.CountQuantifierGroup.Bound;
 	});
@@ -2173,8 +2166,8 @@ export function buildCountQuantifierArm(config: T.CountQuantifierArm.Config): T.
 	handle?.verifyStored?.(TSKindId.CountQuantifierArm as const, { _decimal_digits, _count_quantifier_group });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CountQuantifierArm as const);
-		storeCell(arena, record, 2, 2, _decimal_digits);
-		storeCell(arena, record, 3, 5, _count_quantifier_group);
+		storeCell(arena, record, 2, _decimal_digits);
+		storeCell(arena, record, 3, _count_quantifier_group);
 		const node = arena.view(record);
 		return node as unknown as T.CountQuantifierArm.Bound;
 	});
@@ -2292,8 +2285,8 @@ export function buildCharacterClassEscapeArm(
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharacterClassEscapeArm as const);
-		storeCell(arena, record, 2, 2, _character_class_escape_text2);
-		storeCell(arena, record, 3, 5, _unicode_property_value_expression);
+		storeCell(arena, record, 2, _character_class_escape_text2);
+		storeCell(arena, record, 3, _unicode_property_value_expression);
 		const node = arena.view(record);
 		return node as unknown as T.CharacterClassEscapeArm.Bound;
 	});
@@ -2410,7 +2403,7 @@ export function buildUnicodePropertyValueExpressionGroup(
 	handle?.verifyStored?.(TSKindId.UnicodePropertyValueExpressionGroup as const, { _unicode_property_name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnicodePropertyValueExpressionGroup as const);
-		storeCell(arena, record, 2, 2, _unicode_property_name);
+		storeCell(arena, record, 2, _unicode_property_name);
 		const node = arena.view(record);
 		return node as unknown as T.UnicodePropertyValueExpressionGroup.Bound;
 	});
@@ -2444,17 +2437,15 @@ function withUnicodePropertyValueExpressionGroup(node: object, setter: string, a
 	throw new Error(`unicode_property_value_expression_group has no $with.${setter}`);
 }
 
-export function buildCharacterClassEscapeText1(text: string): T.CharacterClassEscapeText1.Bound {
+export function buildCharacterClassEscapeText1(text: string): LeafLiteral<T.CharacterClassEscapeText1.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`character_class_escape_text1: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`character_class_escape_text1: text must be non-empty`);
 	if (!_leafRe_buildCharacterClassEscapeText1.test(text))
 		throw new Error(`character_class_escape_text1: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(
-		leafCharacterClassEscapeText1,
-		text
-	) as unknown as T.CharacterClassEscapeText1.Bound;
+	return leafLiteral(TSKindId.CharacterClassEscapeText1 as const, text) as unknown as LeafLiteral<
+		T.CharacterClassEscapeText1.Bound['$type']
+	>;
 }
 
 function leafCharacterClassEscapeText1(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -2471,24 +2462,21 @@ function leafCharacterClassEscapeText1(tree: TreeHandle, entry: BuiltText, site:
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
 
-export function buildCharacterClassEscapeText2(text: string): T.CharacterClassEscapeText2.Bound {
+export function buildCharacterClassEscapeText2(text: string): LeafLiteral<T.CharacterClassEscapeText2.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`character_class_escape_text2: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`character_class_escape_text2: text must be non-empty`);
 	if (!_leafRe_buildCharacterClassEscapeText2.test(text))
 		throw new Error(`character_class_escape_text2: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(
-		leafCharacterClassEscapeText2,
-		text
-	) as unknown as T.CharacterClassEscapeText2.Bound;
+	return leafLiteral(TSKindId.CharacterClassEscapeText2 as const, text) as unknown as LeafLiteral<
+		T.CharacterClassEscapeText2.Bound['$type']
+	>;
 }
 
 function leafCharacterClassEscapeText2(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -2505,7 +2493,6 @@ function leafCharacterClassEscapeText2(tree: TreeHandle, entry: BuiltText, site:
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -2531,8 +2518,8 @@ export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Con
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupEnable as const, { _enabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InlineFlagsGroupEnable as const);
-		storeCell(arena, record, 2, 2, _enabled);
-		storeCell(arena, record, 3, 5, _pattern);
+		storeCell(arena, record, 2, _enabled);
+		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupEnable.Bound;
 	});
@@ -2653,9 +2640,9 @@ export function buildInlineFlagsGroupToggle(config: T.InlineFlagsGroupToggle.Con
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupToggle as const, { _enabled, _disabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InlineFlagsGroupToggle as const);
-		storeCell(arena, record, 2, 2, _enabled);
-		storeCell(arena, record, 3, 5, _disabled);
-		storeCell(arena, record, 4, 8, _pattern);
+		storeCell(arena, record, 2, _enabled);
+		storeCell(arena, record, 3, _disabled);
+		storeCell(arena, record, 4, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupToggle.Bound;
 	});
@@ -2793,8 +2780,8 @@ export function buildInlineFlagsGroupDisable(
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupDisable as const, { _disabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InlineFlagsGroupDisable as const);
-		storeCell(arena, record, 2, 2, _disabled);
-		storeCell(arena, record, 3, 5, _pattern);
+		storeCell(arena, record, 2, _disabled);
+		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupDisable.Bound;
 	});
@@ -2901,13 +2888,14 @@ export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
 
 export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
 
-export function buildUnicodePropertyName(text: string): T.UnicodePropertyName.Bound {
+export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePropertyName.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`unicode_property_name: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`unicode_property_name: text must be non-empty`);
 	if (!_leafRe_buildUnicodePropertyName.test(text))
 		throw new Error(`unicode_property_name: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafUnicodePropertyName, text) as unknown as T.UnicodePropertyName.Bound;
+	return leafLiteral(TSKindId.UnicodePropertyName as const, text) as unknown as LeafLiteral<
+		T.UnicodePropertyName.Bound['$type']
+	>;
 }
 
 function leafUnicodePropertyName(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
@@ -2924,7 +2912,6 @@ function leafUnicodePropertyName(tree: TreeHandle, entry: BuiltText, site: LeafS
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };

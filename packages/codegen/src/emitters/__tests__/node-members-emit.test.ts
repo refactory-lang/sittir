@@ -12,17 +12,24 @@ const functionBody = (source: string, name: string): string => {
 describe('a node writes its member objects as literals, the receiver last', () => {
 	const source = emitFactories({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeMinimalNodeMap(kindEntries))});
 
-	it('a text leaf holds its engine handle in its literal and shares its trivia members', () => {
-		const body = functionBody(source, 'buildIdentifier');
-		expect(body).toContain('const handle = currentHandle();');
-		expect(body).toContain('const node = {');
-		expect(body).toContain('$render: () => renderText(handle, node),');
-		expect(body).toContain('$trivia: undefined as unknown as object,');
-		expect(body).toContain('[HANDLE]: handle,');
-		expect(body).toContain('node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };');
-		expect(body).toContain('$engine: handle && (() => handle.current)');
-		expect(body).toContain('$_layout: undefined,');
-		expect(body).not.toMatch(/withMethods|withAccessors|defineProperty/);
+	it('a text leaf builder returns its literal, whose view holds its engine handle, its literal and its holder, and shares its trivia members', () => {
+		const builder = functionBody(source, 'buildIdentifier');
+		expect(builder).toContain('return leafLiteral(');
+		expect(builder).toContain('buildIdentifier$view)');
+		expect(builder).not.toContain('$trivia');
+		const view = functionBody(source, 'buildIdentifier$view');
+		expect(view).toContain('function buildIdentifier$view(literal: object, holder: object, handle: EngineHandle | undefined, text: string)');
+		expect(view).toContain('$text: () => text,');
+		expect(view).toContain('const node = {');
+		expect(view).toContain('[LEAF_LITERAL]: literal,');
+		expect(view).toContain('[LEAF_HOLDER]: holder,');
+		expect(view).toContain('$render: () => renderText(handle, node),');
+		expect(view).toContain('$trivia: undefined as unknown as object,');
+		expect(view).toContain('[HANDLE]: handle,');
+		expect(view).toContain('node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };');
+		expect(view).toContain('$engine: handle && (() => handle.current)');
+		expect(view).toContain('$_layout: undefined,');
+		expect(view).not.toMatch(/withMethods|withAccessors|defineProperty/);
 	});
 
 	it('a field-carrying kind writes readers inline, holds its config, and names one shared setter per slot', () => {

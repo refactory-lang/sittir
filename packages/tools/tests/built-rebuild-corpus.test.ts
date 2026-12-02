@@ -2,12 +2,14 @@
 // each built node, handed to its own builder as reference data (nodeToConfig
 // reading a built node's slots), rebuilds to the same structure. The validator
 // hands built children to their parents' builders as they are, so this is the
-// one place a built node is rebuilt from its slots. Once the validator has
+// one place a built node is rebuilt from its slots. A leaf rebuilds to its kind
+// and text: a leaf builder's result holds no trivia until it is placed, so a
+// leaf's comments reach a copy only through its holder. Once the validator has
 // released its roots, the built arena holds no record, on the raw surface and
 // on the ir surface, where a seated group is read apart into its parent's call
 // and so is never built on its own.
 import { afterAll, describe, expect, it } from 'vitest';
-import { isNode, snapshotOf, storedSlotValues } from '@sittir/common/utils';
+import { isLeafLiteral, isNode, snapshotOf, storedSlotValues } from '@sittir/common/utils';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../codegen/src/__tests__/helpers/timeouts.ts';
 import {
@@ -56,6 +58,10 @@ function builtViews(node: object, out: Set<object>): Set<object> {
 }
 
 const structure = (node: unknown): string => JSON.stringify(structureOf(snapshotOf(node as object)));
+const leafOf = (node: unknown): string => {
+	const leaf = node as { readonly $type: number; $text(): string };
+	return JSON.stringify({ $type: leaf.$type, $text: leaf.$text() });
+};
 
 describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, built as records', (grammar) => {
 	it(
@@ -75,7 +81,7 @@ describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, 
 						try {
 							const copy = buildFactoryNodeFromReference(view as ReadNodeLike, kind, artifacts, { kindNameFromId, accessorOf });
 							rebuilt++;
-							const [want, got] = [structure(view), structure(copy)];
+							const [want, got] = isLeafLiteral(copy) ? [leafOf(view), leafOf(copy)] : [structure(view), structure(copy)];
 							if (got !== want) failed.set(kind, `${at.entry}: ${got.slice(0, 160)}`);
 							if (copy !== view) (copy as Partial<Disposable> | null)?.[Symbol.dispose]?.();
 						} catch (error) {
