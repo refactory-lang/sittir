@@ -1413,7 +1413,7 @@ A render handle whose text and save are the wrapped render's, written through `w
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
-One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), and its boolean, kind id and text slots (`requireScalar`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
+One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
 
 ### `packages/common/src/engine-scope.ts::dispatched`
 
@@ -1780,3 +1780,11 @@ Checks one object node: its row (`checkRow`) when its `$type` has one, then each
 ### `packages/common/src/verify-structure.ts::verifyBuilt`
 
 Walks one slot value. An array is walked item by item. An object is verified only when its source stamp is `Source.Factory` (`sourceOf`); a read node, a coordinate or an object already in `seen` is skipped, and a non-object passes.
+
+### `packages/common/src/verify-structure.ts::checkArms`
+
+A structure row's `arms` checked against one node's stored values: every slot the node fills (`fillsSlot`) is held by one arm, and that arm's needed slots are among them. Otherwise it throws, naming the kind, the slots filled (or, when none is, every slot the arms hold) and each arm's held and needed slots. It is the runtime side of the `ArmRows` build types: a build that fills two arms of a choice, or no arm of a choice whose every arm needs a slot, is refused as a missing required slot is. `checkRow` runs it last.
+
+### `packages/common/src/verify-structure.ts::fillsSlot`
+
+Whether a stored value fills its slot, for `checkArms`: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm.

@@ -623,7 +623,7 @@ The slots a field-carrying builder stores on its node: every slot, or for a spre
 
 ### `packages/codegen/src/emitters/factories.ts::compoundStructureRow`
 
-A field-carrying kind's structure row: what each built node of the kind holds, by storage key. Among the stored slots that are not registered options, a required single slot must hold a value. A non-empty list (`needsNonEmptyHoist`) must hold an item, labelled `<kind>.children` for a spread builder's parameter and `<kind>.<property>` otherwise. A slot with a `bareTextExpectation` holds no bare text, with the builder's label and expectation. The row also records what the builder is given, which `checkInput` tests: for a kind whose builder takes a config first (`classifyFactoryShape` answers `config`), the config keys the kind declares (`configKeysOf`, the keys the compile-time `RefuseUndeclared` refuses outside), and for every stored list slot `[propertyName, holes, arrival]` (`hasOptionalElements` for the holes; arrival is `key` for a config-first kind, else the index the rest items start at: 1 after a leading options argument, 0 otherwise). `undefined` when there is nothing to check.
+A field-carrying kind's structure row: what each built node of the kind holds, by storage key. Among the stored slots that are not registered options, a required single slot must hold a value. A non-empty list (`needsNonEmptyHoist`) must hold an item, labelled `<kind>.children` for a spread builder's parameter and `<kind>.<property>` otherwise. A slot with a `bareTextExpectation` holds no bare text, with the builder's label and expectation. A kind with a required choice of arms records each arm (`armRowsOf`). The row also records what the builder is given, which `checkInput` tests: for a kind whose builder takes a config first (`classifyFactoryShape` answers `config`), the config keys the kind declares (`configKeysOf`, the keys the compile-time `RefuseUndeclared` refuses outside), and for every stored list slot `[propertyName, holes, arrival]` (`hasOptionalElements` for the holes; arrival is `key` for a config-first kind, else the index the rest items start at: 1 after a leading options argument, 0 otherwise). `undefined` when there is nothing to check.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRowOfKind`
 
@@ -15538,7 +15538,7 @@ Whether any kind of the grammar has a present and an absent shape (`hasShapes`).
 
 ### `packages/codegen/src/emitters/factories.ts::exclusiveArmsOf`
 
-The arms of a kind's one required choice of arms, read from its slots' arm stamps: the config keys of every arm, and, for each of the choice's `armCount` arms, the keys it holds and the keys it requires, so an arm that holds no slot is a row with no keys. Arms with the same keys and required keys collapse to one. It answers undefined when no slot is stamped, and when the slots the arms do not all hold are flags (boolean storage), because arms that differ only in flags cannot be told apart by a config. It throws for slots stamped by two choices, and for an option slot an arm holds, rather than leave the row untyped. The builder's `BuildArgs` and `LooseArgs` wrap their rows in `ArmRows` over this fact.
+The arms of a kind's one required choice of arms, read from its slots' arm stamps: the config keys of every arm, and, for each of the choice's `armCount` arms, the keys it holds and the keys it requires, so an arm that holds no slot is a row with no keys. Arms with the same keys and required keys collapse to one. It answers undefined when no slot is stamped, and when the slots the arms do not all hold are flags (boolean storage), because arms that differ only in flags cannot be told apart by a config. It throws for slots stamped by two choices, and for an option slot an arm holds, rather than leave the row untyped. The builder's `BuildArgs` and `LooseArgs` wrap their rows in `ArmRows` over this fact, and the kind's structure row records it for the runtime check (`armRowsOf`).
 
 ### `packages/codegen/src/emitters/factories.ts::exclusiveArmsOfNode`
 
@@ -15567,6 +15567,10 @@ The type a slot's stored value has: `NonNullable<T.<Kind>['<storage key>']>`, th
 ### `packages/codegen/src/emitters/factories.ts::KeyedConfigSplit`
 
 What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, has its option keys read by name: they become the call's options, and the config stays the one rest argument. Without it the split reads only a leading options bag.
+
+### `packages/codegen/src/emitters/factories.ts::armRowsOf`
+
+A kind's `arms` structure entry: each arm `exclusiveArmsOf` reads from the kind's slots, as the `[storageKey, slot]` pairs it holds and the storage keys it needs. The runtime check reads the same arms the builder's `ArmRows` types do. Empty for a kind with no choice of arms, so `structureRow` drops it.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

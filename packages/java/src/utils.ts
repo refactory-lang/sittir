@@ -763,7 +763,17 @@ export const structure: StructureTable = Object.freeze({
 			['_cast_expression_arm', 'CastExpression.castExpressionArm', 'a built CastExpressionArm', [317]]
 		],
 		config: ['types', 'value', 'castExpressionArm'],
-		lists: [['types', false, 'key']]
+		lists: [['types', false, 'key']],
+		arms: [
+			[[['_cast_expression_arm', 'castExpressionArm']], ['_cast_expression_arm']],
+			[
+				[
+					['_type', 'types'],
+					['_value', 'value']
+				],
+				['_type', '_value']
+			]
+		]
 	},
 	174: {
 		kind: 'assignment_expression',
@@ -973,7 +983,17 @@ export const structure: StructureTable = Object.freeze({
 			['_class_body', 'UnqualifiedObjectCreationExpression.classBody', 'a built ClassBody', [267]]
 		],
 		config: ['annotations', 'typeArguments', 'type', 'arguments', 'classBody'],
-		lists: [['annotations', false, 'key']]
+		lists: [['annotations', false, 'key']],
+		arms: [
+			[
+				[
+					['_annotations', 'annotations'],
+					['_type_arguments', 'typeArguments']
+				],
+				['_type_arguments']
+			],
+			[[['_annotations', 'annotations']], []]
+		]
 	},
 	189: {
 		kind: 'field_access',
@@ -2315,7 +2335,11 @@ export const structure: StructureTable = Object.freeze({
 			'throws',
 			'body'
 		],
-		lists: [['annotations', false, 'key']]
+		lists: [['annotations', false, 'key']],
+		arms: [
+			[[['_body', 'body']], ['_body']],
+			[[], []]
+		]
 	},
 	305: {
 		kind: 'compact_constructor_declaration',
@@ -2471,7 +2495,28 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [['arguments', 'ObjectCreationExpressionArm.arguments', 'a built ArgumentList', [172, 193]]],
 		config: ['primaryExpression', 'annotations', 'typeArguments', 'type', 'arguments', 'classBody'],
-		lists: [['annotations', false, 'key']]
+		lists: [['annotations', false, 'key']],
+		arms: [
+			[
+				[
+					['_annotations', 'annotations'],
+					['_type_arguments', 'typeArguments'],
+					['_type', 'type'],
+					['_arguments', 'arguments'],
+					['_class_body', 'classBody']
+				],
+				['_type_arguments', '_type', '_arguments']
+			],
+			[
+				[
+					['_annotations', 'annotations'],
+					['_type', 'type'],
+					['_arguments', 'arguments'],
+					['_class_body', 'classBody']
+				],
+				['_type', '_arguments']
+			]
+		]
 	},
 	320: {
 		kind: 'method_invocation_arm',

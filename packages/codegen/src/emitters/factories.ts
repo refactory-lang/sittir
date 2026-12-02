@@ -2127,7 +2127,26 @@ export function compoundStructureRow(
 		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
-	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? [...new Set([...configKeysOf(node), ...options])] : [], lists, options });
+	return structureRow(node.kind, {
+		required,
+		single,
+		nonEmpty,
+		final,
+		...checks,
+		hoisted,
+		config: configFirst || isWrapperShape(shape) ? [...new Set([...configKeysOf(node), ...options])] : [],
+		lists,
+		options,
+		arms: armRowsOf(node)
+	});
+}
+
+function armRowsOf(node: FieldCarryingNode): NonNullable<StructureRow['arms']> {
+	const found = exclusiveArmsOf(node, node.slots);
+	if (found === undefined) return [];
+	const storageKeyOf = new Map(node.slots.map((slot) => [slot.propertyName, slot.storageKey]));
+	const stored = (key: string): string => storageKeyOf.get(key)!;
+	return found.arms.map((arm) => [arm.keys.map((key) => [stored(key), key] as const), arm.needed.map(stored)] as const);
 }
 
 function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undefined {

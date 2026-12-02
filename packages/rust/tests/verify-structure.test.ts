@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
 import { scopeBuilders } from '@sittir/common/engine';
 import { _factoryMap } from '../src/factories/raw.ts';
 import rust from '../src/index.ts';
@@ -38,5 +39,43 @@ describe('verifyStructure', () => {
 
 	it('refuses to scope builders to an object createEngine did not make', () => {
 		expect(() => scopeBuilders({}, _factoryMap)).toThrow('scopeBuilders: the engine was not made by createEngine');
+	});
+});
+
+type Built = { $render(): string };
+type AttributeRead = { path(): unknown; input(): { value(): unknown; arguments(): unknown } };
+type InputBuild = (config: Record<string, unknown>) => Built;
+const tokens = (built: Built): string => built.$render().replace(/\s+/g, '');
+const arms = "an arm holds 'value' and needs 'value'; an arm holds 'arguments' and needs 'arguments'";
+const storages = {
+	arena: {
+		verifying: await sharedEngine(() => createEngine(rust, { verifyStructure: 'runtime', nodeStorage: 'arena' })),
+		trusting: await sharedEngine(() => createEngine(rust, { nodeStorage: 'arena' }))
+	},
+	object: {
+		verifying: await sharedEngine(() => createEngine(rust, { verifyStructure: 'runtime', nodeStorage: 'object' })),
+		trusting: await sharedEngine(() => createEngine(rust, { nodeStorage: 'object' }))
+	}
+};
+
+describe.each(Object.entries(storages))("an attribute input's choice of arms, in %s storage", (_, engines) => {
+	const slotsOf = (engine: typeof trusting) => {
+		const parsed = engine.parse('#[a = 1]\n#[b(c)]\nfn f() {}');
+		const [eq, call] = [...parsed.$query().$descendants.ofType(engine.kinds.Attribute)] as unknown as AttributeRead[];
+		const build = (engine.build.attribute as unknown as { input: InputBuild }).input;
+		return { build, path: eq!.path(), value: eq!.input().value(), args: call!.input().arguments() };
+	};
+
+	it("builds either arm, and refuses both and neither in 'runtime' mode, naming the slots", () => {
+		const { build, path, value, args } = slotsOf(engines.verifying);
+		expect(tokens(build({ path, value }))).toBe('a=1');
+		expect(tokens(build({ path, arguments: args }))).toBe('a(c)');
+		expect(() => build({ path, value, arguments: args })).toThrow(`attribute_input: fills 'value', 'arguments', which no arm of its choice admits; ${arms}`);
+		expect(() => build({ path })).toThrow(`attribute_input: fills none of 'value', 'arguments', which no arm of its choice admits; ${arms}`);
+	});
+
+	it('trusts the types by default, and checks nothing', () => {
+		const { build, path, value, args } = slotsOf(engines.trusting);
+		expect(() => build({ path, value, arguments: args })).not.toThrow();
 	});
 });

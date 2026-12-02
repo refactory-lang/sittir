@@ -508,7 +508,7 @@ The minimum count a query plan requires.
 
 ### `packages/types/src/engine-api.ts::StructureRow`
 
-One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item) and `nodeOnly` (the slot holds a built node, never bare text). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
+One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item), `nodeOnly` (the slot holds a built node, never bare text) and `arms` (one arm of the kind's choice admits the slots it fills). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
 
 ### `packages/types/src/engine-api.ts::NodeMethods::$render`
 
@@ -1037,6 +1037,10 @@ Writes `text` to `path` through the native writer: a new file when `create`, whi
 ### `packages/types/src/engine-api.ts::SavesFile`
 
 A root that saves itself. `$save(path)` returns the pending write of the root through its engine: nothing is written until the result is awaited or disposed, and then it is written once.
+
+### `packages/types/src/engine-api.ts::StructureRow::arms`
+
+The arms of a kind's one required choice of arms, emitted from the arm stamps that also type the builder's `ArmRows` (`armRowsOf`). `checkArms` reads it on each built node in `'runtime'` mode, so the refusal and the types agree on which slots go together.
 
 ### `packages/types/src/portable.ts::PortableRows::flags`
 

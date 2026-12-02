@@ -1657,6 +1657,10 @@ export const structure: StructureTable = Object.freeze({
 		lists: [
 			['attributeLists', false, 'key'],
 			['modifiers', false, 'key']
+		],
+		arms: [
+			[[['_body', 'body']], ['_body']],
+			[[], []]
 		]
 	},
 	292: {
@@ -1700,6 +1704,10 @@ export const structure: StructureTable = Object.freeze({
 			['attributeLists', false, 'key'],
 			['modifiers', false, 'key'],
 			['elements', false, 'key']
+		],
+		arms: [
+			[[['_body', 'body']], ['_body']],
+			[[], []]
 		]
 	},
 	293: {
@@ -1777,6 +1785,10 @@ export const structure: StructureTable = Object.freeze({
 		lists: [
 			['attributeLists', false, 'key'],
 			['modifiers', false, 'key']
+		],
+		arms: [
+			[[['_body', 'body']], ['_body']],
+			[[], []]
 		]
 	},
 	298: {
@@ -1807,7 +1819,11 @@ export const structure: StructureTable = Object.freeze({
 			['parameters', 'DestructorDeclaration.parameters', 'a built ParameterList', [308, 309, 310, 487]]
 		],
 		config: ['attributeLists', 'extern', 'name', 'parameters', 'body'],
-		lists: [['attributeLists', false, 'key']]
+		lists: [['attributeLists', false, 'key']],
+		arms: [
+			[[['_body', 'body']], ['_body']],
+			[[], []]
+		]
 	},
 	299: {
 		kind: 'method_declaration',
@@ -1882,6 +1898,10 @@ export const structure: StructureTable = Object.freeze({
 			['attributeLists', false, 'key'],
 			['modifiers', false, 'key'],
 			['typeParameterConstraintsClauses', false, 'key']
+		],
+		arms: [
+			[[['_body', 'body']], ['_body']],
+			[[], []]
 		]
 	},
 	300: {
@@ -1933,6 +1953,10 @@ export const structure: StructureTable = Object.freeze({
 		lists: [
 			['attributeLists', false, 'key'],
 			['modifiers', false, 'key']
+		],
+		arms: [
+			[[['_accessors', 'accessors']], ['_accessors']],
+			[[], []]
 		]
 	},
 	301: {
@@ -1996,6 +2020,10 @@ export const structure: StructureTable = Object.freeze({
 		lists: [
 			['attributeLists', false, 'key'],
 			['modifiers', false, 'key']
+		],
+		arms: [
+			[[['_body', 'body']], ['_body']],
+			[[], []]
 		]
 	},
 	304: {
@@ -2050,6 +2078,10 @@ export const structure: StructureTable = Object.freeze({
 		lists: [
 			['attributeLists', false, 'key'],
 			['modifiers', false, 'key']
+		],
+		arms: [
+			[[['_accessors', 'accessors']], ['_accessors']],
+			[[['_value', 'value']], ['_value']]
 		]
 	},
 	305: {
@@ -2599,7 +2631,11 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'yield_statement',
 		single: [['_expression', 'YieldStatement.expression']],
 		nodeOnly: [['_expression', 'YieldStatement.expression', 'a built Expression', [400]]],
-		config: ['expression']
+		config: ['expression'],
+		arms: [
+			[[['_expression', 'expression']], ['_expression']],
+			[[], []]
+		]
 	},
 	361: {
 		kind: 'switch_body',
@@ -2863,6 +2899,10 @@ export const structure: StructureTable = Object.freeze({
 			['attributeLists', false, 'key'],
 			['modifiers', false, 'key'],
 			['typeParameterConstraintsClauses', false, 'key']
+		],
+		arms: [
+			[[['_body', 'body']], ['_body']],
+			[[], []]
 		]
 	},
 	381: {
@@ -3016,7 +3056,72 @@ export const structure: StructureTable = Object.freeze({
 				[113, 399, 487]
 			]
 		],
-		config: ['type', 'positionalPatternClause', 'propertyPatternClause', 'variableDesignation']
+		config: ['type', 'positionalPatternClause', 'propertyPatternClause', 'variableDesignation'],
+		arms: [
+			[
+				[
+					['_type', 'type'],
+					['_positional_pattern_clause', 'positionalPatternClause'],
+					['_property_pattern_clause', 'propertyPatternClause'],
+					['_variable_designation', 'variableDesignation']
+				],
+				['_type', '_positional_pattern_clause', '_variable_designation']
+			],
+			[
+				[
+					['_type', 'type'],
+					['_positional_pattern_clause', 'positionalPatternClause'],
+					['_property_pattern_clause', 'propertyPatternClause']
+				],
+				['_type', '_positional_pattern_clause']
+			],
+			[
+				[
+					['_positional_pattern_clause', 'positionalPatternClause'],
+					['_variable_designation', 'variableDesignation']
+				],
+				['_positional_pattern_clause', '_variable_designation']
+			],
+			[[['_positional_pattern_clause', 'positionalPatternClause']], ['_positional_pattern_clause']],
+			[
+				[
+					['_type', 'type'],
+					['_property_pattern_clause', 'propertyPatternClause'],
+					['_variable_designation', 'variableDesignation']
+				],
+				['_type', '_property_pattern_clause', '_variable_designation']
+			],
+			[
+				[
+					['_type', 'type'],
+					['_property_pattern_clause', 'propertyPatternClause']
+				],
+				['_type', '_property_pattern_clause']
+			],
+			[
+				[
+					['_positional_pattern_clause', 'positionalPatternClause'],
+					['_property_pattern_clause', 'propertyPatternClause'],
+					['_variable_designation', 'variableDesignation']
+				],
+				['_positional_pattern_clause', '_property_pattern_clause', '_variable_designation']
+			],
+			[
+				[
+					['_positional_pattern_clause', 'positionalPatternClause'],
+					['_property_pattern_clause', 'propertyPatternClause']
+				],
+				['_positional_pattern_clause', '_property_pattern_clause']
+			],
+			[
+				[
+					['_property_pattern_clause', 'propertyPatternClause'],
+					['_variable_designation', 'variableDesignation']
+				],
+				['_property_pattern_clause', '_variable_designation']
+			],
+			[[['_property_pattern_clause', 'propertyPatternClause']], ['_property_pattern_clause']]
+		]
 	},
 	390: {
 		kind: 'positional_pattern_clause',
@@ -3637,6 +3742,31 @@ export const structure: StructureTable = Object.freeze({
 			['interpolatedStringContents', false, 'key'],
 			['interpolatedVerbatimStringContents', false, 'key'],
 			['interpolatedRawStringContents', false, 'key']
+		],
+		arms: [
+			[
+				[
+					['_interpolated_string_contents', 'interpolatedStringContents'],
+					['_interpolation_regular_start', 'interpolationRegularStart']
+				],
+				['_interpolation_regular_start']
+			],
+			[
+				[
+					['_interpolated_verbatim_string_contents', 'interpolatedVerbatimStringContents'],
+					['_interpolation_verbatim_start', 'interpolationVerbatimStart']
+				],
+				['_interpolation_verbatim_start']
+			],
+			[
+				[
+					['_interpolated_raw_string_contents', 'interpolatedRawStringContents'],
+					['_interpolation_raw_start', 'interpolationRawStart'],
+					['_interpolation_start_quote', 'interpolationStartQuote'],
+					['_interpolation_end_quote', 'interpolationEndQuote']
+				],
+				['_interpolation_raw_start', '_interpolation_start_quote', '_interpolation_end_quote']
+			]
 		]
 	},
 	442: {
@@ -4915,7 +5045,11 @@ export const structure: StructureTable = Object.freeze({
 			['_identifier', 'SubpatternArm.identifier', 'a built Identifier', [487]]
 		],
 		hoisted: [['identifier', 'SubpatternArm.identifier', 'a built Identifier', [1, 487]]],
-		config: ['expression', 'identifier']
+		config: ['expression', 'identifier'],
+		arms: [
+			[[['_expression', 'expression']], ['_expression']],
+			[[['_identifier', 'identifier']], ['_identifier']]
+		]
 	},
 	541: {
 		kind: 'query_body_group',

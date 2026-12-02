@@ -2834,7 +2834,11 @@ export const structure: StructureTable = Object.freeze({
 			['_value', 'AttributeInput.value', 'a built Expression', [258]],
 			['_arguments', 'AttributeInput.arguments', 'a built DelimTokenTree', [260]]
 		],
-		config: ['value', 'arguments']
+		config: ['value', 'arguments'],
+		arms: [
+			[[['_value', 'value']], ['_value']],
+			[[['_arguments', 'arguments']], ['_arguments']]
+		]
 	},
 	370: {
 		kind: 'closure_expression_block',

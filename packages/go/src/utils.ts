@@ -1049,7 +1049,17 @@ export const structure: StructureTable = Object.freeze({
 			]
 		],
 		config: ['names', 'type', 'fieldDeclarationArm', 'tag'],
-		lists: [['names', false, 'key']]
+		lists: [['names', false, 'key']],
+		arms: [
+			[
+				[
+					['_name', 'names'],
+					['_type', 'type']
+				],
+				['_name', '_type']
+			],
+			[[['_field_declaration_arm', 'fieldDeclarationArm']], ['_field_declaration_arm']]
+		]
 	},
 	167: {
 		kind: 'interface_type',
@@ -1540,7 +1550,24 @@ export const structure: StructureTable = Object.freeze({
 			['_end', 'SliceExpression.end', 'a built Expression', [206]],
 			['_capacity', 'SliceExpression.capacity', 'a built Expression', [206]]
 		],
-		config: ['operand', 'start', 'end', 'capacity']
+		config: ['operand', 'start', 'end', 'capacity'],
+		arms: [
+			[
+				[
+					['_start', 'start'],
+					['_end', 'end']
+				],
+				[]
+			],
+			[
+				[
+					['_start', 'start'],
+					['_end', 'end'],
+					['_capacity', 'capacity']
+				],
+				['_end', '_capacity']
+			]
+		]
 	},
 	215: {
 		kind: 'type_assertion_expression',

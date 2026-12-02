@@ -252,6 +252,8 @@ export interface StructureRow {
 	readonly kindIds?: readonly (readonly [storageKey: string, label: string, kinds: readonly number[]])[];
 	/** `[storageKey, label, texts]`: the slot holds one of `texts`, or nothing. */
 	readonly texts?: readonly (readonly [storageKey: string, label: string, texts: readonly string[]])[];
+	/** The arms of the kind's required choice, each as `[holds, needs]`: the `[storageKey, slot]` pairs it holds and the storage keys it needs. Every slot the node fills is held by one arm, and that arm's needed slots are filled; an empty list, `false` and a count of 0 fill nothing. */
+	readonly arms?: readonly (readonly [holds: readonly (readonly [storageKey: string, slot: string])[], needs: readonly string[]])[];
 	/** `[propertyName, label, expected, kinds]`: a value a hoisted slot's setter or builder takes, when it is a node, is one of `kinds` (membership): the hoisted content and each wrapper on the slot's chain. */
 	readonly hoisted?: readonly (readonly [propertyName: string, label: string, expected: string, kinds: readonly number[]])[];
 	/** The config keys the kind declares; only a kind whose builder takes a config first has it. */
