@@ -1,63 +1,55 @@
 # Alias Identity Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Task 3 (the sweep) is built to be run by Haiku agents: every change is a recipe keyed by a compiler error, and every site a recipe can't settle is decided in § Decided sites.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** An alias over a visible kind stops being an envelope and stops being a node. The node map holds an `AssembledAlias`: the alias's identity and its storage's kind id, and no shape. Every site that reads a kind's shape (its slots, its class, its model type) fails to compile until it takes the kind, kind id and names from the entry, and the shape from the storage, found by one helper. Today's alias over a supertype is renamed `AssembledSupertypeEnvelope`. The 8 identifier aliases lose `content()`.
+**Goal:** An alias over a visible kind stops being an envelope. Assemble makes an `AssembledAlias`: the alias's identity and its storage's kind id, and no shape. Link turns each one into the alias's node (`aliasNodeOf`): an `AssembledNode` built on its storage, with the alias's per-kind fields as its own. A typed guard makes every node field either shape (taken from the storage) or per-kind (set by `aliasNodeOf`), so a per-kind field added later fails to compile until it is classified. Today's alias over a supertype is renamed `AssembledSupertypeEnvelope`. The 8 identifier aliases lose `content()`.
 
 **Architecture:**
-- **Identity and shape are separate classes.** `KindIdentityBase` holds a kind's identity: its kind, kind entry and kind id, its names, its provenance, and the name-derived getters. `AssembledAlias` extends it and adds `storageTypeId`. `AssembledNodeBase` extends it and adds everything else (the rule, slots, model type, flags).
-- **The node map holds both.** It is renamed from `nodes` to `entries` and holds `NodeMapEntry = AssembledNode | AssembledAlias`, so every site that reads it must be revisited.
-- **The compiler refuses shape reads on an entry.**
-  - A shape member or `.modelType` read on an entry is a compile error (TS2339), because `AssembledAlias` has neither.
-  - `entry instanceof <any node class>` is a compile error (TS2860), because `AssembledNodeBase` declares a static `[Symbol.hasInstance]` whose parameter refuses a type that admits `AssembledAlias`.
-  - Passing an entry where an `AssembledNode` is expected is a compile error (TS2345/TS2322).
-- **One helper reaches shape.** `storageOf(entry, ctx)` takes an entry to its storage node through `nodeMap.nodeByKindId` and `storageTypeId`. For a node, it returns the node itself.
-- **node-model.json5** writes an alias entry as `modelType: 'alias'` plus its identity and `aliasStorage` (its storage's kind name). Its readers refuse shape reads on a raw alias entry the same way, through `modelStorageOf`.
-- **Deleted:** the body copy, the `aliasStorage` rule metadata, the drift check, the view (`aliasViewOf`) and its fields.
+- **Classification.** `aliasEnvelopeStorages` (normalize) classifies each alias by its storage. A visible storage makes an `AssembledAlias`, a supertype storage an `AssembledSupertypeEnvelope`, and a hidden storage an `AssembledEnvelope`.
+- **Assemble and link.** Assemble puts each `AssembledAlias` in the main loop's place for its kind. `linkAliases` then replaces it in `nodeMap.nodes` with `aliasNodeOf(alias, storage)`, finding the storage by `storageTypeId` through `nodeByKindId`.
+- **The alias's node** is `Object.create(storage, …)` with every per-kind field as an own property. It shares the storage's slot objects and answers `instanceof` as its storage's class. `nodeMap.nodes` holds alias nodes, never a raw `AssembledAlias`.
+- **Deleted:** the body copy (`copyAliasEnvelopeBodies`), the `aliasStorage` rule metadata and the slot-by-slot drift check.
+- **node-model.json5** writes an alias entry as `modelType: 'alias'` plus its identity and `aliasStorage` (its storage's kind name). Every reader resolves it through `resolvedModelNodes`.
 
-The diagram shows the classes after the change.
+The diagram shows the classes and the typed guard.
 
 ```mermaid
 classDiagram
-    class KindIdentityBase {
-      kind, kindEntry, kindId
-      seated, ownSurface, hidden, display
-      renamedFrom, splitFrom, variantOf
-      typeName, factoryName, irKey, typeKey
-      builderPath, builderPathAlternates
-      surfaceHidden, rawFactoryName, configTypeName
-      fromInputTypeName, fromFunctionName
-    }
     class AssembledAlias {
+      modelType = 'alias'
+      identity: KindIdentity
       storageTypeId: number
+      kind (getter)
     }
     class AssembledNodeBase {
-      modelType, rule, slots, flags ...
-      aliasDisplays: AssembledAlias[]
-      static [Symbol.hasInstance] refuses NodeMapEntry
+      shape fields (inherited by an alias's node)
+      per-kind fields (own on an alias's node)
+      derived getters (read the own per-kind fields through this)
     }
-    KindIdentityBase <|-- AssembledAlias
-    KindIdentityBase <|-- AssembledNodeBase
+    class AliasNodeOwn {
+      every key of every AssembledNode class
+      minus AliasNodeShapeKey minus AliasNodeDerivedKey
+    }
     AssembledNodeBase <|-- AssembledEnvelope
     AssembledEnvelope <|-- AssembledSupertypeEnvelope
-    AssembledAlias ..> AssembledNodeBase : storageOf(entry, ctx) via nodeByKindId.get(storageTypeId)
+    AssembledAlias ..> AssembledNodeBase : aliasNodeOf(alias, storage) = Object.create(storage, own satisfies AliasNodeOwn)
 ```
 
 **Tech Stack:** TypeScript (ESM, `.ts` imports), `tsrs`, vitest, Rust (`sittir-core`, `sittir-node-macros`) with cargo, the codegen emitters, `pnpm run regen:all`, `sittir validate`.
 
-**Spec:** `docs/superpowers/specs/2026-09-21-alias-identity-design.md`, the 2026-12-02 amendment and § A.6 (master `200c63caa`: no resolved view). brainstorm owns the spec text on master. If this plan and the spec disagree, stop and ask (Stop rules).
+**Spec:** `docs/superpowers/specs/2026-09-21-alias-identity-design.md`, the 2026-12-02 amendment and § A.6 (master `239a63650`: the alias's node, with a typed guard over per-kind fields). brainstorm owns the spec text on master. If this plan and the spec disagree, stop and ask (Stop rules).
 
-**Status:** Handed to sittir-implement 2026-12-02; branch `fix/alias-identity` at `0e0f42e97`, nothing committed.
-- **Done:** Task 0, and Task 1 (the rename).
-- **Applied in the tree, uncommitted:** the old plan's Task 2 Steps 1–3. Task 2 Step 1 below says which of those edits stay.
-- **Rewritten:** this plan, on the maintainer's ruling against the view ("No view: Haiku changes the 600").
+**Status:** Handed to sittir-implement 2026-12-02. Branch `fix/alias-identity` sits at `0e0f42e97`, with nothing committed.
+- **Done in the tree:** Task 0; Task 1; the deletions and the normalize change of Task 2 Steps 2–3.
+- **Also in the tree:** the two test files written for the no-view plan. Task 2 Step 1 says what happens to them.
+- **Plan history:** written against master `039d07599`, revised for no view (`4e31115ed`), then returned to this form on the user's final choice ("Prototype view + typed guard").
 
 ## Global Constraints
 
 - **Generated outputs are never hand-edited:** `packages/{rust,python,typescript,regex,scm}/src/*`, `packages/*/.sittir/*`, `rust/crates/sittir-{rust,python,typescript,regex,scm}/src/*`, and the generated `packages/{rust,typescript,python}/tests/nodes.test.ts`. Change the emitter, then run `pnpm run regen:all`.
 - **No stash, amend, rebase, revert or force-push. Never `--no-verify`.** Commit by pathspec. Check in one call, then commit in a separate call.
 - **No explanatory comments** in `packages/{codegen,common,tools,types}/src`. Each new exported declaration gets a glossary entry in the same PR, through `mcp__infigraph__doc_entry` (op, target, `path` = the worktree, `apply=true`).
-- No spec, plan, PR or task numbers in code, comments or docs. No new jargon, and never the word "Wrapper".
+- No spec, plan, PR or task numbers in code, comments or docs. No new jargon, and never the word "Wrapper". Call the object for an alias "the alias's node", not a "view": "view" already names a node's run-time surface over its record.
 - Use `tsrs` for type-checks, not `tsc`. grep inside a Bash command is blocked by a hook: search with Infigraph `search` (`regex=true`), or python.
 - **A failed gate stops the work.** Keep the failing state, with no revert, and report to sittir-design and sittir-brainstorm.
 - No merge and no arming of the PR without the user's word. The PR body starts with `Owner: sittir-implement`.
@@ -65,28 +57,29 @@ classDiagram
 ## Commits
 
 The pre-commit manifest guard accepts codegen source only together with its regenerated outputs.
-- **The first commit lands at the first regen the guard accepts** (Task 4 Step 3). It holds the source patch, Tasks 1–3 and every regenerated output.
-- After it, there is one commit per task: Task 5 (readers of node-model.json5), Task 6 (tests and rows), Task 7 (only if a native gate needed a fix), and Task 8 (glossary).
-- Push after each commit by the literal sha (Task 8 Step 4's push rule), so CI runs on each.
+- **The first commit lands at the first regen the guard accepts** (Task 5 Step 4). It holds the source patch, Tasks 1–5, and every regenerated output.
+- After it, there is one commit per task: Task 6 (tests and rows), Task 7 (only if a native gate needed a fix), and Task 8 (glossary).
+- Push after each commit by its literal full sha (Task 8 Step 5's push rule), so CI runs on each.
 
 ## Stop rules (the executor makes no judgment calls)
 
-Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) the file, the line, the full error and the step, when:
+Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) the file, the line, the full error and the step, when any of these happens:
 
-1. A compiler error matches no recipe in § Recipes.
-2. A recipe's rule doesn't settle a site, or a site is in § Decided sites and the code there no longer matches what that section quotes.
-3. A test fails that is not on the Task 6 list, or a listed test fails for a reason other than its row's.
-4. The generated diff has a hunk outside § Expected generated diff, or one of the 10 flat displays is not byte-identical where that section says it must be.
-5. A validation number in `validate history` moves without a cause listed in § Expected validation rows.
-6. A step's command output differs from its Expected line.
-7. Assemble or `storageOf` throws (`alias-storage-missing`, `alias-variant-parent`, `alias-storage-is-alias`).
+1. A compiler error that no recipe in this plan names.
+2. A test failure that is not on the Task 6 list, or a listed test whose failure is not the one its row describes.
+3. A generated diff outside § Expected generated diff.
+4. One of the 10 flat displays is not byte-identical where this plan says it must be.
+5. A validation number in `validate history` moves without the cause listed in § Expected validation rows.
+6. Assemble or `linkAliases` throws (`alias-storage-missing`, `alias-storage-is-alias` or `alias-variant-parent`), or the alias's node is needed somewhere this plan doesn't name.
+7. A step's command output differs from its Expected line.
+8. A node field this plan's table does not classify, or the guard (Task 2 Step 5) fails for a field.
 
-## The decided shapes (Task 2 builds them; do not change them)
+## The decided shapes
 
-All of these are in `packages/codegen/src/compiler/model/node-map.ts`:
+All of these are in `packages/codegen/src/compiler/model/node-map.ts`. The source patch already has `KindIdentity`, `KindIdentityCtx`, `kindIdentityOf` and `AssembledAlias`. Task 2 adds `annotations` to the identity, renames `aliasViewOf` to `aliasNodeOf`, and adds the guard types.
 
 ```ts
-export abstract class KindIdentityBase {
+export interface KindIdentity {
 	readonly kind: string;
 	readonly kindEntry: GeneratedKindEntry | undefined;
 	readonly seated: boolean;
@@ -95,147 +88,90 @@ export abstract class KindIdentityBase {
 	readonly splitFrom: string | undefined;
 	readonly variantOf: string | undefined;
 	readonly display: DisplayStamp;
+	readonly typeName: string;
 	readonly hidden: boolean;
-	typeName: string;
-	factoryName?: string;
-	irKey?: string;
-	typeKey?: string;
-	builderPath?: readonly string[];
-	builderPathAlternates?: readonly (readonly string[])[];
-
-	constructor(identity: KindIdentity) { /* assigns each KindIdentity field */ }
-
-	get kindId(): number | undefined;          // this.kindEntry?.id
-	get surfaceHidden(): boolean;              // moved from AssembledNodeBase, unchanged
-	get rawFactoryName(): string | undefined;  // moved, unchanged
-	get configTypeName(): string;              // moved, unchanged
-	get fromInputTypeName(): string;           // moved, unchanged
-	get fromFunctionName(): string | undefined; // moved, unchanged
+	readonly factoryName: string | undefined;
+	readonly irKey: string;
+	readonly annotations: RuleAnnotations | undefined;
 }
 
-export class AssembledAlias extends KindIdentityBase {
+export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentity;
+
+export class AssembledAlias {
+	readonly modelType = 'alias' as const;
+	readonly identity: KindIdentity;
 	readonly storageTypeId: number;
 	constructor(identity: KindIdentity, storageTypeId: number);
+	get kind(): string;
 }
 
-export type NodeMapEntry = AssembledNode | AssembledAlias;
+type NodeMemberKey<N> = N extends unknown ? keyof N : never;
+export type AliasNodeShapeKey = /* the § Field classification Shape column, as a union of string literals */;
+export type AliasNodeDerivedKey = /* the § Field classification Derived column */;
+export type AliasNodeOwnKeyOf<N> = Exclude<NodeMemberKey<N>, AliasNodeShapeKey | AliasNodeDerivedKey>;
+export type AliasNodeOwn = { readonly [K in AliasNodeOwnKeyOf<AssembledNode>]: unknown };
 
-export interface StorageCtx {
-	readonly nodeByKindId: ReadonlyMap<number, NodeMapEntry>;
-}
-
-export function storageOf(entry: NodeMapEntry, ctx: StorageCtx): AssembledNode;
-export function ownsLayout(entry: NodeMapEntry, ctx: StorageCtx): boolean;
-export function layoutDisplaysOf(node: AssembledNode, ctx: StorageCtx): readonly AssembledAlias[];
+export function aliasNodeOf(alias: AssembledAlias, storage: AssembledNode): AssembledNode;
 ```
 
-- **`KindIdentity` and `kindIdentityOf(kind, opts: KindIdentityCtx)`** stay as the source patch has them.
-- **`AssembledAlias` has no `modelType`.** Telling an alias from a node is `entry instanceof AssembledAlias`.
-- **`AssembledNodeBase extends KindIdentityBase`.** Its constructor calls `super(kindIdentityOf(kind, { ...opts, annotations: rule.annotations }))`. It keeps every other field (`modelType`, the rule, `wordMatcher`, slots, `userFacing`, `factoryInline`, `triviaInterior`, `foldsFixedWord`, `externalRole`, `grammarRoot`, `aliasDisplays`) and adds:
+- **`AssembledAlias` is not an `AssembledNode`** and has no `slots`. `nodeMap.nodes` stays `Map<string, AssembledNode>` and holds alias nodes, never a raw `AssembledAlias`.
+- **`aliasNodeOf`** builds one object literal of the per-kind fields `satisfies AliasNodeOwn`. That is the exhaustive check: a missing per-kind key, or a key that isn't per-kind, fails to compile. It returns `Object.create(storage, descriptors)`, with each field writable, enumerable and configurable, typed as `AssembledNode`.
+- **Every key listed under Shape or Derived must exist on some node class.** `const aliasNodeKeysExist: [Exclude<AliasNodeShapeKey | AliasNodeDerivedKey, NodeMemberKey<AssembledNode>>] extends [never] ? true : never = true;` in `node-map.ts` enforces that.
+- **A field added to any node class later** is per-kind until it is listed under Shape or Derived. `aliasNodeOf`'s `satisfies` then fails until the field is set there or classified.
 
-```ts
-	static [Symbol.hasInstance]<T>(value: unknown extends T ? T : AssembledAlias extends T ? never : T): boolean {
-		return Function.prototype[Symbol.hasInstance].call(this, value);
-	}
-```
+## Field classification
 
-  It was probed with tsrs. `node instanceof X` and `ref instanceof X` (where `ref: AssembledNode | UnresolvedRef | undefined`) still narrow, and `unknown`/`any` are accepted. `entry instanceof X` with `entry: NodeMapEntry` is TS2860. Run-time `instanceof` answers as before, subclasses included.
-- **`aliasDisplays: readonly AssembledAlias[]`**, stamped on each storage at assemble.
-- **`storageOf`:** a non-alias entry returns itself. An alias returns `ctx.nodeByKindId.get(entry.storageTypeId)`. It throws `emitShapeFailure` with code `alias-storage-missing` when there is none, and `alias-storage-is-alias` when that is itself an alias.
-- **`ownsLayout`:** `!(entry instanceof AssembledAlias) || isFixedTextLeaf(storageOf(entry, ctx))`. That reproduces today's `layoutNodeOf(node) === node`: a display over a fixed-text leaf (rust `self_module`, `crate_visibility_modifier`; typescript `this_type`) is its own leaf in native.
-- **`layoutDisplaysOf(node, ctx)`:** `node.aliasDisplays.filter((alias) => !ownsLayout(alias, ctx))`.
-- **Deleted:** `aliasViewOf`, the fields `alias` and `aliasStorageNode`, `layoutNodeOf`, and the old one-parameter `layoutDisplaysOf`.
-- **In `compiler/types.ts` `NodeMap`:** `readonly nodes: Map<string, AssembledNode>` becomes `readonly entries: Map<string, NodeMapEntry>`, and `nodeByKindId` becomes `ReadonlyMap<number, NodeMapEntry>`. `nodeByRuleId` stays `AssembledNode` (an alias has no rule ids). `NodeMap` therefore satisfies `StorageCtx`, and every call passes `nodeMap` (or any ctx that holds `nodeByKindId`) as the ctx.
+Every public member of every node class (`AssembledNodeBase` and each subclass in `node-map.ts`), as the source patch has them.
+- **Per-kind:** own on the alias's node, set by `aliasNodeOf`.
+- **Shape:** inherited from the storage.
+- **Derived:** a getter that reads only per-kind fields through `this`, so on the alias's node it already gives the alias's value, and `aliasNodeOf` sets nothing.
 
-## Recipes (the sweep, keyed by compiler error)
+| member (class) | class | value on the alias's node |
+|---|---|---|
+| `kind`, `kindEntry`, `seated`, `ownSurface`, `renamedFrom`, `splitFrom`, `variantOf`, `display`, `typeName`, `factoryName`, `hidden`, `irKey` (base) | per-kind | the alias's identity |
+| `annotations` (base getter over the rule) | per-kind | the alias's own rule annotations (`identity.annotations`) |
+| `ruleMetadata` (base getter over the rule) | per-kind | `undefined` |
+| `typeKey`, `builderPath`, `builderPathAlternates` (base; ir-surface writes them per kind later) | per-kind | `undefined` |
+| `alias`, `aliasStorageNode`, `aliasDisplays` (base) | per-kind | the raw alias, the storage, `[]` |
+| `userFacing`, `factoryInline`, `triviaInterior`, `foldsFixedWord`, `grammarRoot` (base; set per kind by later passes) | per-kind | `true`, `false`, `false`, `false`, `false` |
+| `externalRole` (base) | per-kind | `undefined` |
+| `variantChildKinds` (compound) | per-kind | `[]`. Assemble refuses an alias that has variant children (`alias-variant-parent`), so `[]` is always the display's own value. |
+| `kindId`, `surfaceHidden`, `rawFactoryName`, `configTypeName`, `fromInputTypeName`, `fromFunctionName` (base getters; enum overrides `rawFactoryName` and `fromFunctionName` over `typeName`) | derived | the alias's, through `this` |
+| `wordMatcher`, `modelType`, `endTerminals`, `leadingTerminals`, `parameterless`, `argumentOptional`, `storage`, `slots`, `stampExpression`, `diagnosticRule`, `transparent`, `unit` (base) | shape | the storage's |
+| `simplifiedRule`, `renderRule`, `fullForm`, `delimited`, `delimiterFacets`, `delimiterPreference`, `freeText`, `delimiterOf`, `configSlots`, `sittingBeside`, `soleSlot`, `keywordConstructibleText`, `innerSite`, `innerGaps` (compound) | shape | the storage's |
+| `immediate` (lexed pattern, leaf, enum), `arms` (polymorph), `aliasTypeId` (supertype envelope), `tokenized` (leaf) | shape | the storage's |
+| `pattern`, `textPattern`, `fixedLiteralText` (pattern) | shape | the storage's (`leafTextPatterns` keys the display to its storage's pattern) |
+| `resolvedKind`, `resolvedKindId`, `text`, `unbuildable` (keyword, punctuation) | shape | the storage's |
+| `resolvedKinds`, `resolvedKindIds`, `resolvedByText`, `literalMembers`, `values`, `members` (enum) | shape | the storage's |
+| `transitiveParseKinds`, `optionDefaultArm`, `subtypes`, `declared`, `subtypeNames`, `variantSubtypes`, `defaultVariantSubtype`, `optionDefaultSubtype`, `subtypeParseNames`, `subtypeRestampPairs` (supertype) | shape | the storage's. A supertype is never an alias's storage. |
+| `elements`, `separatorRule`, `separatorTokenArms`, `leadingDelimiter`, `trailingDelimiter`, `resolvedDelimiterArm`, `resolvedSeparatorArm`, `separatorCandidateKindNames`, `nonEmpty`, `terminatedSeparator`, `singleElementNeedsTrailing`, `separator` (list) | shape | the storage's |
 
-Work only in the files you were given. **Identity fields** are the members of `KindIdentityBase`:
-- `kind`, `kindEntry`, `kindId`, `seated`, `ownSurface`, `hidden`, `display`;
-- `renamedFrom`, `splitFrom`, `variantOf`;
-- `typeName`, `factoryName`, `irKey`, `typeKey`, `builderPath`, `builderPathAlternates`;
-- `surfaceHidden`, `rawFactoryName`, `configTypeName`, `fromInputTypeName`, `fromFunctionName`.
+The table's per-kind rows hold A.6's display-site facts as follows:
+- **Memberships** are kind-keyed: the supertype node's `subtypes`, resolved by name from the supertype rule, and the `parentAliasedKinds`/`visibleAliasTargets` tables. None is a field of the alias's node.
+- **Variant parents:** `variantOf` and `variantChildKinds`, both per-kind.
+- **Supertype rows** are kind-keyed on the supertype node, and read the member's node by its kind name.
+- **Claims:** `displayClaimedIds` reads `kindId`, which is derived from the own `kindEntry`. Bindings claims are keyed by kind name.
 
-Every other member is **shape**. In each recipe, `e` is an expression of type `NodeMapEntry` (or `NodeMapEntry | undefined`). `ctx` is whatever value in scope has `nodeByKindId`, usually `nodeMap`.
-
-- **R1. TS2339 "Property 'nodes' does not exist on type 'NodeMap'"** (or on `AssembledNodeMap`, or any type extending `NodeMap`):
-  - rename that `.nodes` to `.entries`;
-  - a TS2353/TS2561 on a `nodes:` key in an object literal typed `NodeMap` becomes `entries:`.
-
-  Nothing else changes in this recipe.
-- **R2. TS2339 "Property 'X' does not exist on type 'AssembledAlias'"** where X is shape:
-  - Bind the storage once, right after the line that gives `e` its value: `const eStorage = storageOf(e, ctx);`, or `const eStorage = e === undefined ? undefined : storageOf(e, ctx);` when `e` may be undefined.
-  - Name it after the entry variable with the suffix `Storage` (for example `node` gives `nodeStorage`).
-  - Replace each shape read `e.X` with `eStorage.X` (or `eStorage?.X`).
-  - **Identity reads stay on `e`.**
-- **R3. TS2860 "The left-hand side of an 'instanceof' expression must be assignable…"** with left side `e`:
-  - Apply R2's binding, and replace `e instanceof C` with `eStorage instanceof C`. Inside the narrowed block, shape reads move to `eStorage`; identity reads stay on `e`.
-  - If `C` is `AssembledAlias`, there is no error.
-  - **When the left side is not an entry** (typed `{}`, `object` or a record type), write `(x as unknown) instanceof C`.
-- **R4. TS2339 "Property 'modelType' does not exist on type 'AssembledAlias'"** (a switch or a comparison): apply R2, and dispatch on `eStorage.modelType`.
-- **R5. TS2345/TS2322 "Argument of type 'NodeMapEntry' is not assignable to parameter of type 'AssembledNode'"** (or a property or field typed `AssembledNode` or a subclass). Open the callee or the field's readers, and look at what they read of that parameter or field:
-  - **They read any identity field:** change the parameter or field type to `NodeMapEntry` (and its array or map element types the same way). Its shape reads then fail, and R2/R3/R4 fix them inside the callee. If the callee has no ctx in scope, add a last parameter `ctx: StorageCtx` and pass `nodeMap` (or the caller's ctx) at every call site the compiler then flags.
-  - **They read only shape:** pass `storageOf(e, ctx)`.
-- **R6. A `Map`, `WeakMap` or `Set` keyed by a node, or `===`/`!==` between two nodes** (no compiler error; found by R1–R5's edits or listed in § Decided sites): **key and compare by the entry, never by the storage.** Change `AssembledNode` in the key type to `NodeMapEntry`. Today each alias is its own node object, and keying by the entry keeps it its own.
-- **R7. Iterating the map** (`for (const node of nodeMap.entries.values())`, `[...nodeMap.entries]`, `.entries.entries()`): the loop keeps every entry, aliases included, unless the loop is in § Decided sites. Then R2–R5 apply to its body. **Never add a `continue` for aliases on your own:** that is Stop rule 2.
-- **R8. TS7053 or TS2538 where a map of kinds is indexed by `e`:** index by `e.kind`.
-- **R9. Any other error is Stop rule 1.**
-
-## Decided sites (the sites a recipe can't settle)
-
-Quoted lines are from `0e0f42e97` plus the source patch. Apply them as written, then let the recipes handle what follows.
-
-1. **`compiler/model/node-map.ts`:**
-   - `readAsItself`: `(display instanceof AssembledSupertypeEnvelope || display?.aliasStorageNode !== undefined) && …` becomes `(display instanceof AssembledAlias || (display !== undefined && display instanceof AssembledSupertypeEnvelope)) && …`. The alias test comes first, so the second operand is narrowed.
-   - `layoutNodeOf` and the old `layoutDisplaysOf` are deleted (§ The decided shapes).
-2. **`emitters/render-module.ts`:**
-   - Line ~615: `if (layoutNodeOf(node) === node) lines.push(...renderTypedKindFn(node, …))` becomes `if (ownsLayout(node, nodeMap)) lines.push(...renderTypedKindFn(node, …))`. `renderTypedKindFn` then follows R5.
-   - Line ~1122: `if (node !== undefined && layoutNodeOf(node) !== node) continue;` becomes `if (node !== undefined && !ownsLayout(node, nodeMap)) continue;`.
-   - Line ~1492: `nodes.filter((node) => layoutNodeOf(node) === node)` becomes `nodes.filter((node) => ownsLayout(node, nodeMap))`.
-   - Line ~3757: `layoutDisplaysOf(node)` becomes `layoutDisplaysOf(node, nodeMap)`.
-   - Line ~3966: `node.aliasStorageNode !== undefined` becomes `node instanceof AssembledAlias`.
-   - Line ~4470: `const own = layoutNodeOf(node);` becomes `const own = ownsLayout(node, nodeMap) ? node : storageOf(node, nodeMap);`. Then R2 applies to `own`.
-   - Lines ~3617 and ~3670 (`Map<AssembledNode, number>`, `Map<AssembledNode, RecordLayout>`) follow R6, keyed by entry.
-3. **`emitters/node-projection.ts`:**
-   - Line ~174: `node instanceof AssembledSupertypeEnvelope ? [node.aliasTypeId] : node.aliasStorageNode !== undefined && node.kindId !== undefined ? [node.kindId] : []` becomes `node instanceof AssembledAlias ? (node.kindId === undefined ? [] : [node.kindId]) : node instanceof AssembledSupertypeEnvelope ? [node.aliasTypeId] : []`.
-   - Line ~321: `layoutDisplaysOf(node)` becomes `layoutDisplaysOf(node, ctx.nodeMap)`, or whatever ctx in scope has `nodeByKindId`.
-4. **`emitters/shared.ts` ~686:** `target.aliasStorageNode === undefined ? target.resolvedKindId : undefined` becomes `target instanceof AssembledAlias ? undefined : target.resolvedKindId`.
-5. **`compiler/model/render-rules.ts`:**
-   - ~858: `layoutNodeOf(node) !== node` becomes `!ownsLayout(node, nodeMap)`. Put that test before the `instanceof AbstractAssembledCompound` test, and apply R3 to the class test.
-   - ~1130: `isFixedTextLeaf(node) && node.aliasStorageNode === undefined` becomes `!(node instanceof AssembledAlias) && isFixedTextLeaf(node)`.
-6. **`compiler/model/site-preferences.ts` ~94:** `node === undefined || layoutNodeOf(node) === node` becomes `node === undefined || ownsLayout(node, nodeMap)`.
-7. **Node-keyed sets and node identity (R6, keyed by entry):**
-   - `emitters/factories.ts` ~2127 `new Set<AssembledNode>()`;
-   - `compiler/model/sub-factories.ts` ~238 `hosts`;
-   - `compiler/model/ir-surface.ts` ~575 `exportedNodesOf`, and ~327 `host !== node`;
-   - `emitters/is.ts` ~108 `parent.node === st`.
-8. **`compiler/model/reserved-wordsets.ts`:**
-   - `wordLeafKinds` keeps `[word.kind, ...word.aliasDisplays.map((display) => display.kind)]`.
-   - `word` is `storageOf` of the word's entry; R2 applies to it.
-   - `stampReservedWordsets` iterates entries with R7. An alias entry has no slots of its own, so it gets `continue` there. This loop is decided: the storage's slots are stamped once, when the storage itself is visited.
-9. **`emitters/node-model.ts` `buildNodeModel`:** for `entry instanceof AssembledAlias`, push `serializeAlias(entry, storageOf(entry, nodeMap))` and `continue` before the factory data (Task 5 Step 1).
-10. **Every other place that wrote, read or compared `aliasStorageNode`** becomes `instanceof AssembledAlias`, with `storageOf` where the storage itself was read. Search `aliasStorageNode` after Task 2. Any hit this list doesn't name is Stop rule 2.
+A shape-class pass that writes a field onto the alias's node (for example `fullForm`, written by kind) creates an own property with the same value as the storage's. That is allowed, and Task 4 Step 2's rows check the values match.
 
 ## Expected generated diff
 
-The diff is the sweep's check.
 - **The 8 identifier aliases become identifier-shaped leaves:** rust `type_identifier`, `field_identifier`, `shorthand_field_identifier`; typescript `type_identifier`, `property_identifier`, `statement_identifier`, `shorthand_property_identifier`, `shorthand_property_identifier_pattern`.
   - Their native struct is `identifier`'s with a `displays` list.
   - Their factory takes text, and their type has `$text` and no `content`.
   - Their `#[node(..., display, content = content)]` line is gone.
   - `test-fixtures.json` and `render-bodies.json` change for these kinds only.
 - **The 2 supertype envelopes keep their native `content =` route,** and only `wraps_hidden` leaves their attribute lines: python `as_pattern_target`, rust `closure_parameter`. Their node-model `modelType` changes from `'alias'` to `'supertypeEnvelope'`.
-- **The 10 flat displays are byte-identical** to `0e0f42e97` in every generated file except the two node-model files:
+- **The 10 flat displays are byte-identical** to `0e0f42e97` in every generated file except `node-model.json5` and `node-model-portable.json5`:
   - rust `method_declaration`, `signature_method_declaration`, `crate_visibility_modifier`, `self_module`;
   - typescript `interface_body`, `this_type`;
   - python `format_expression`, `method_declaration`, `names`;
   - regex `unicode_property_name`.
-- **In `node-model.json5` and `node-model-portable.json5`, each of the 18 becomes** `{ kind, modelType: 'alias', aliasStorage, typeName, irKey, … }`, with only identity fields.
-- **No `ir` key appears or goes for any of the 18.**
-  - Check with python: the set of keys in `packages/<lang>/src/factories/build-table.ts` that name one of the 18 (camelCase) is the same at `0e0f42e97` and after the regen. Today typescript has `interfaceBody` and `thisType`, and none of the 8.
-  - If one of the 8 gains a key, that's an API change for the user: Stop rule 4.
-- **`shownAs` is byte-identical** in every node-model entry.
+- **In the two node-model files, each of the 18 becomes** `{ kind, modelType: 'alias', aliasStorage, typeName, irKey, … }`, with only identity fields.
+- **No `ir` key appears or goes for any of the 18.** Check with python: for each grammar, the set of keys in `packages/<lang>/src/factories/build-table.ts` that name one of the 18 (camelCase) is the same at `0e0f42e97` and after the regen. Today typescript has `interfaceBody` and `thisType`, and none of the 8. If one of the 8 gains a key, that's an API change for the user: Stop rule 3.
+- **`shownAs` is byte-identical** in every node-model entry. It sits only on a storage that never parses under its own name, and none of the 18 storages is one.
 - **Every other kind is byte-identical** in every grammar, scm included.
-- **`grammar-diagnostics.json`:** the typescript `identifier.label` unfit row keeps its count, with a new cause (the vocabulary's `SubKindOf<V.Identifier,'$value'>`). No other diagnostic changes.
+- **`grammar-diagnostics.json`:** the typescript `identifier.label` unfit row keeps its count, with a new cause: the vocabulary's `SubKindOf<V.Identifier,'$value'>`. No other diagnostic changes.
 
 ```bash
 git diff --stat 0e0f42e97 -- packages/{rust,typescript,python,regex,scm}/src rust/crates packages/*/.sittir
@@ -261,108 +197,160 @@ Run `pnpm exec tsx packages/cli/src/cli.ts validate counts --node-storage object
   - `bindings/routes.ts` (`aliasContentSlot`, `TRANSPARENT_MODEL_TYPES`, `isLeafAlias` deleted);
   - `tools` `reparse-derive.ts:8` and `factory-source.ts:1073`;
   - the test fixtures.
-- [x] The `../typescript/src/portable/table.ts` `"placed"` error is stale generated output from base. Task 4's regen removes it; don't touch it.
+- [x] The `../typescript/src/portable/table.ts` `"placed"` error is stale generated output from base. Task 5's regen removes it; don't touch it.
 
-### Task 2: The model types, assemble and link
+### Task 2: The alias's node, its guard, and link
 
-**Files:** `compiler/model/node-map.ts`, `compiler/types.ts`, `compiler/alias-envelopes.ts`, `compiler/normalize.ts`, `compiler/assemble.ts`, `dsl/rule-metadata.ts`, `compiler/__tests__/alias-storages.test.ts`, `compiler/model/__tests__/alias-entry.test-d.ts` (new).
+**Files:** `compiler/model/node-map.ts`, `compiler/alias-envelopes.ts`, `compiler/assemble.ts`, `dsl/rule-metadata.ts`, `compiler/__tests__/alias-storages.test.ts`, `compiler/model/__tests__/alias-node.test-d.ts` (new), and `compiler/model/__tests__/alias-entry.test-d.ts` (delete).
 
-- [ ] **Step 1: Keep or replace the old Task 2 edits already in the tree.**
-  - **Keep:** in `alias-envelopes.ts`, the deletions of `copyAliasEnvelopeBodies`, `literalBody`, `linkAliasStorages`, `formsShape` and `slotsShape`. In `normalize.ts`, the removed copy calls and the added `aliasStorages,`. `SimplifiedGrammar.aliasStorages`, and the `make-normalized.ts` fixture.
-  - **Replace:** `linkAliases` (Step 5 below) and the whole of `alias-storages.test.ts` (Step 2 below).
-
-- [ ] **Step 2: Write the failing tests.**
-
-  Replace `packages/codegen/src/compiler/__tests__/alias-storages.test.ts` with:
+- [ ] **Step 1: The test files from the no-view plan.**
+  - **Delete** `packages/codegen/src/compiler/model/__tests__/alias-entry.test-d.ts`. Its rows assume an alias in the node map; Step 4's `alias-node.test-d.ts` replaces it.
+  - **Rewrite** `packages/codegen/src/compiler/__tests__/alias-storages.test.ts` as:
 
 ```ts
 import { describe, expect, it } from 'vitest';
 import { grammarPackage } from '../../grammars.ts';
 import { compileGrammar } from '../compile.ts';
-import { AssembledAlias, storageOf } from '../model/node-map.ts';
 
 const { nodeMap } = await compileGrammar({ package: grammarPackage('typescript') });
 
-describe('an alias over a visible kind is its identity and its storage kind id', () => {
-	it('holds the raw alias in the node map', () => {
-		const entry = nodeMap.entries.get('interface_body')!;
-		expect(entry).toBeInstanceOf(AssembledAlias);
-		expect(Object.keys(entry)).not.toContain('slots');
+describe("an alias over a visible kind is the alias's node: its storage under its own identity", () => {
+	const aliasNode = nodeMap.nodes.get('interface_body')!;
+	const storage = nodeMap.nodes.get('object_type')!;
+
+	it('shares its storage slot objects', () => {
+		expect(aliasNode.slots).toBe(storage.slots);
+		expect(Object.getPrototypeOf(aliasNode)).toBe(storage);
 	});
 
-	it('finds its storage by its storage kind id', () => {
-		const entry = nodeMap.entries.get('interface_body') as AssembledAlias;
-		const storage = storageOf(entry, nodeMap);
-		expect(storage.kind).toBe('object_type');
-		expect(storage.kindId).toBe(entry.storageTypeId);
-		expect(storage.aliasDisplays).toContain(entry);
+	it('keeps its own kind, kind id and names', () => {
+		expect(aliasNode.kind).toBe('interface_body');
+		expect(aliasNode.kindId).toBe(aliasNode.kindEntry?.id);
+		expect(aliasNode.kindId).not.toBe(storage.kindId);
+		expect(aliasNode.typeName).not.toBe(storage.typeName);
+		expect(aliasNode.alias?.kind).toBe('interface_body');
+		expect(aliasNode.alias?.storageTypeId).toBe(storage.kindId);
+		expect(aliasNode.aliasStorageNode).toBe(storage);
+		expect(storage.aliasDisplays).toContain(aliasNode);
 	});
 
-	it('keeps its own kind id and names', () => {
-		const entry = nodeMap.entries.get('interface_body') as AssembledAlias;
-		const storage = storageOf(entry, nodeMap);
-		expect(entry.kindId).not.toBe(storage.kindId);
-		expect(entry.typeName).not.toBe(storage.typeName);
+	it('answers as its storage class', () => {
+		expect(aliasNode instanceof (storage.constructor as abstract new (...args: never[]) => unknown)).toBe(true);
+		expect(aliasNode.modelType).toBe(storage.modelType);
 	});
 
-	it('makes the identifier aliases aliases of identifier', () => {
-		const identifier = nodeMap.entries.get('identifier')!;
+	it("takes its rule facts from the display's own rule", () => {
+		expect(aliasNode.ruleMetadata).toBeUndefined();
+		expect(aliasNode.annotations).toBe(aliasNode.alias!.identity.annotations);
+		expect((aliasNode as { variantChildKinds?: unknown }).variantChildKinds).toEqual([]);
+	});
+
+	it('makes the identifier aliases nodes of identifier', () => {
+		const identifier = nodeMap.nodes.get('identifier')!;
 		for (const kind of ['type_identifier', 'property_identifier', 'statement_identifier', 'shorthand_property_identifier', 'shorthand_property_identifier_pattern'])
-			expect(storageOf(nodeMap.entries.get(kind)!, nodeMap)).toBe(identifier);
+			expect(nodeMap.nodes.get(kind)!.aliasStorageNode).toBe(identifier);
 	});
 });
 ```
 
-  Create `packages/codegen/src/compiler/model/__tests__/alias-entry.test-d.ts`:
+  Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/alias-storages.test.ts`.
+  Expected: the file fails, with any number of rows red.
+
+- [ ] **Step 2: Rename and extend the alias's node.**
+  - In `node-map.ts`, rename `aliasViewOf` to `aliasNodeOf` (its declaration and its one caller in `alias-envelopes.ts`).
+  - Add `readonly annotations: RuleAnnotations | undefined;` to `KindIdentity`, and `annotations: opts.annotations,` to `kindIdentityOf`'s returned object (import `RuleAnnotations` with the other rule types if it isn't imported yet). The base constructor's destructuring names its fields one by one and does not take `annotations`, so it needs no change.
+
+- [ ] **Step 3: The guard types.**
+  - In `node-map.ts`, add the types of § The decided shapes. `AliasNodeShapeKey` is the union of every member in the table's Shape rows, and `AliasNodeDerivedKey` the union of the Derived row.
+  - Add the `aliasNodeKeysExist` constant.
+  - Rewrite `aliasNodeOf` as:
 
 ```ts
-import { AssembledPattern, type AssembledAlias, type AssembledNode, type NodeMapEntry } from '../node-map.ts';
+export function aliasNodeOf(alias: AssembledAlias, storage: AssembledNode): AssembledNode {
+	const { kind, kindEntry, seated, ownSurface, renamedFrom, splitFrom, variantOf, display, typeName, hidden, factoryName, irKey, annotations } = alias.identity;
+	const own = {
+		kind,
+		kindEntry,
+		seated,
+		ownSurface,
+		renamedFrom,
+		splitFrom,
+		variantOf,
+		display,
+		typeName,
+		hidden,
+		factoryName,
+		irKey,
+		annotations,
+		ruleMetadata: undefined,
+		typeKey: undefined,
+		builderPath: undefined,
+		builderPathAlternates: undefined,
+		alias,
+		aliasStorageNode: storage,
+		aliasDisplays: [],
+		userFacing: true,
+		factoryInline: false,
+		triviaInterior: false,
+		foldsFixedWord: false,
+		grammarRoot: false,
+		externalRole: undefined,
+		variantChildKinds: []
+	} satisfies AliasNodeOwn;
+	const descriptors = Object.fromEntries(Object.entries(own).map(([key, value]) => [key, { value, writable: true, enumerable: true, configurable: true }]));
+	return Object.create(storage, descriptors) as AssembledNode;
+}
+```
+
+  - Run: `cd …/packages/codegen && npx tsrs --noEmit -p tsconfig.json 2>&1 | python3 -c "import sys;[print(l,end='') for l in sys.stdin if 'node-map.ts' in l]"`.
+  - Expected: no error in `node-map.ts`.
+  - An error naming a member in `satisfies` (missing, or not in `AliasNodeOwn`) means the table and the code disagree: Stop rule 8.
+
+- [ ] **Step 4: The guard's type rows.** Create `packages/codegen/src/compiler/model/__tests__/alias-node.test-d.ts`:
+
+```ts
+import type { AliasNodeOwn, AliasNodeOwnKeyOf, AssembledAlias, AssembledBranch, AssembledNode } from '../node-map.ts';
 
 declare const alias: AssembledAlias;
-declare const entry: NodeMapEntry;
 declare function takesNode(node: AssembledNode): void;
 
 // @ts-expect-error an alias has no slots
 void alias.slots;
 // @ts-expect-error an alias is not a node
 takesNode(alias);
-// @ts-expect-error an entry may be an alias, which has no model type
-void entry.modelType;
-// @ts-expect-error an entry may be an alias, which is no node class
-void (entry instanceof AssembledPattern);
-void entry.kind;
-void entry.typeName;
+
+type Grown = AssembledNode | (AssembledBranch & { readonly addedFact: string });
+declare const own: AliasNodeOwn;
+// @ts-expect-error a node field no one classified is per-kind, and aliasNodeOf must set it
+const grown: { readonly [K in AliasNodeOwnKeyOf<Grown>]: unknown } = own;
+void grown;
 ```
 
-  Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/alias-storages.test.ts`.
-  Expected: the file fails (`nodeMap.entries` is undefined, or the import fails).
+  - Run the Step 3 tsrs command without the filter.
+  - Expected: no error in `alias-node.test-d.ts`, which means each `@ts-expect-error` is used.
 
-- [ ] **Step 3: Write the decided shapes in `node-map.ts`.**
-  - Add `KindIdentityBase`. Move the identity fields and the five name getters, as § The decided shapes lists them, out of `AssembledNodeBase` into it, with a constructor that assigns each `KindIdentity` field.
-  - `AssembledNodeBase extends KindIdentityBase`. Its constructor now starts with `super(kindIdentityOf(kind, { ...opts, annotations: rule.annotations }));`, and its destructuring of `kindIdentityOf` goes. Add the static `[Symbol.hasInstance]`. Delete the fields `alias` and `aliasStorageNode`. Type `aliasDisplays` as `readonly AssembledAlias[]`.
-  - Replace the source patch's `AssembledAlias` (the one with `modelType = 'alias'` and `identity`) with the decided one. Delete `aliasViewOf`.
-  - Add `NodeMapEntry`, `StorageCtx`, `storageOf` and `ownsLayout`. Replace `layoutDisplaysOf`, and delete `layoutNodeOf`.
-
-  `storageOf`:
+- [ ] **Step 5: `linkAliases` builds the alias's node; assemble makes the aliases.**
+  - **Replace `linkAliases` in `alias-envelopes.ts`** (today it uses `aliasViewOf` and searches by `kindEntry.id`) with:
 
 ```ts
-export function storageOf(entry: NodeMapEntry, ctx: StorageCtx): AssembledNode {
-	if (!(entry instanceof AssembledAlias)) return entry;
-	const storage = ctx.nodeByKindId.get(entry.storageTypeId);
-	if (storage === undefined)
-		throw emitShapeFailure({ code: 'alias-storage-missing', ownerKind: entry.kind, message: `alias '${entry.kind}': no node has its storage kind id ${entry.storageTypeId}`, details: { alias: entry.kind, storageTypeId: entry.storageTypeId } });
-	if (storage instanceof AssembledAlias)
-		throw emitShapeFailure({ code: 'alias-storage-is-alias', ownerKind: entry.kind, message: `alias '${entry.kind}': its storage '${storage.kind}' is itself an alias`, details: { alias: entry.kind, storage: storage.kind } });
-	return storage;
+export function linkAliases(aliases: readonly AssembledAlias[], nodes: Map<string, AssembledNode>, nodeByKindId: Map<number, AssembledNode>): void {
+	for (const alias of aliases) {
+		const storage = nodeByKindId.get(alias.storageTypeId);
+		if (storage === undefined)
+			throw emitShapeFailure({ code: 'alias-storage-missing', ownerKind: alias.kind, message: `alias '${alias.kind}': no node has its storage kind id ${alias.storageTypeId}`, details: { alias: alias.kind, storageTypeId: alias.storageTypeId } });
+		if (storage.alias !== undefined)
+			throw emitShapeFailure({ code: 'alias-storage-is-alias', ownerKind: alias.kind, message: `alias '${alias.kind}': its storage '${storage.kind}' is itself an alias`, details: { alias: alias.kind, storage: storage.kind } });
+		const aliasNode = aliasNodeOf(alias, storage);
+		nodes.set(alias.kind, aliasNode);
+		if (aliasNode.kindId !== undefined) nodeByKindId.set(aliasNode.kindId, aliasNode);
+		storage.aliasDisplays = [...storage.aliasDisplays, aliasNode];
+	}
 }
 ```
-
-  `emitShapeFailure` comes from `../diagnostics/emit-diagnostics.ts`. If importing it into `node-map.ts` makes an import cycle that fails at run time, stop (Stop rule 1).
-
-- [ ] **Step 4: Rename the node map field.** In `compiler/types.ts` `NodeMap`, apply § The decided shapes (`entries`, and `nodeByKindId` of `NodeMapEntry`).
-
-- [ ] **Step 5: Assemble makes aliases, and link stamps their storages.**
-  - **The main loop.** In `assemble.ts`, declare the map as `Map<string, NodeMapEntry>` (its declared type wherever `ctx.nodes` is created). Put this as the first statement of the main loop over `normalized.normalizedRules`:
+  - **In `assemble.ts`:**
+    1. Import `AssembledAlias` and `kindIdentityOf` from `./model/node-map.ts`. Replace the `linkAliasStorages` import with `linkAliases`.
+    2. Before the main loop, add `const aliases: AssembledAlias[] = [];`.
+    3. Put this as the first statement inside the main loop over `normalized.normalizedRules`:
 
 ```ts
 		const aliasStorage = normalized.aliasStorages.get(kind);
@@ -371,72 +359,45 @@ export function storageOf(entry: NodeMapEntry, ctx: StorageCtx): AssembledNode {
 				throw emitShapeFailure({ code: 'alias-storage-missing', ownerKind: kind, message: `alias '${kind}': its storage '${aliasStorage.name}' has no kind id`, details: { alias: kind, storage: aliasStorage.name } });
 			if (variantChildrenByParent.has(kind))
 				throw emitShapeFailure({ code: 'alias-variant-parent', ownerKind: kind, message: `alias '${kind}': an alias has no rule of its own, so it has no variant arms, but '${kind}' has variant children`, details: { alias: kind } });
-			nodes.set(kind, new AssembledAlias(kindIdentityOf(kind, { ...facts, annotations: renderRule.annotations }), aliasStorage.kindId));
+			aliases.push(new AssembledAlias(kindIdentityOf(kind, { ...facts, annotations: renderRule.annotations }), aliasStorage.kindId));
 			continue;
 		}
 ```
 
-    - **One source for the id.** Link's `stampSymbolRefKindIds` stamps `kindId` on every `SYMBOL` with a kind entry. A probe of the linked rules on master `039d07599` found it on the storage ref of all 18 aliases (rust `type_identifier` → `identifier` 1, typescript `interface_body` → `object_type` 369, regex `unicode_property_name` → `unicode_property_value` 35, …). Never resolve it again by name.
-    - The alias is set in rule order inside the loop, so the map's order is today's.
-  - **The kind-id map.** `nodeByKindId` becomes `new Map<number, NodeMapEntry>()`. Its loop keys each entry by `entry.kindId`, aliases included.
-  - **`linkAliases`.** In `alias-envelopes.ts`, replace it with:
+    4. Type the `nodeByKindId` map `new Map<number, AssembledNode>()` (it is already), and put these lines right after the loop that fills it. They bring the map back to today's rule order, so emitted output keeps its order:
 
 ```ts
-export function linkAliases(entries: ReadonlyMap<string, NodeMapEntry>, ctx: StorageCtx): void {
-	for (const entry of entries.values()) {
-		if (!(entry instanceof AssembledAlias)) continue;
-		const storage = storageOf(entry, ctx);
-		storage.aliasDisplays = [...storage.aliasDisplays, entry];
-	}
-}
+	linkAliases(aliases, nodes, nodeByKindId);
+	const ordered = [...Object.keys(normalized.normalizedRules).flatMap((kind) => (nodes.has(kind) ? [kind] : [])), ...[...nodes.keys()].filter((kind) => !Object.hasOwn(normalized.normalizedRules, kind))];
+	const entries = ordered.map((kind) => [kind, nodes.get(kind)!] as const);
+	nodes.clear();
+	for (const [kind, node] of entries) nodes.set(kind, node);
 ```
 
-  - **Where it runs.** Put `linkAliases(nodes, { nodeByKindId });` right after the loop that fills `nodeByKindId`, and delete the call to `linkAliasStorages`.
-  - **The rule metadata fact.** Delete `aliasStorage` from `dsl/rule-metadata.ts`'s `RuleMetadataShape`, and delete `aliasStorageOf` and its import in `node-map.ts`. In `aliasEnvelopeOf`, the `aliasStorageOf(...)` operand is already gone in the source patch.
+    5. Delete the `linkAliasStorages(...)` call.
+  - **One source for the kind id.** Link's `stampSymbolRefKindIds` stamps `kindId` on every `SYMBOL` with a kind entry. A probe of master's linked rules (`039d07599`) found it on the storage ref of all 18 aliases: rust `type_identifier` → `identifier` 1, typescript `interface_body` → `object_type` 369, regex `unicode_property_name` → `unicode_property_value` 35, …. A missing `kindId` is a defect at that stamp, which the throw makes `alias-storage-missing` (Stop rule 6). Never resolve it again by name.
+  - **The rule metadata fact.** In `dsl/rule-metadata.ts`, delete `aliasStorage?: string;` from `RuleMetadataShape`, and delete `export function aliasStorageOf`. Drop its import from `node-map.ts`. The recipe for TS2305/TS2724 "has no exported member 'aliasStorageOf'": delete the import name. A remaining call is Stop rule 1.
 
-- [ ] **Step 6: Check the model files compile.**
+- [ ] **Step 6: Check what runs before the aliases' nodes exist.**
+  - Python lists every statement in `assemble.ts` between the main loop's end and the `linkAliases(...)` call that names `nodes`.
+  - Expected: only the `nodeByKindId` loop. Today a display node existed from the main loop on, so any other pass there would no longer see it: Stop rule 6.
 
-```bash
-cd …/wt-implement/packages/codegen && npx tsrs --noEmit -p tsconfig.json 2>&1 | python3 -c "import sys,re,collections;c=collections.Counter(re.findall(r'error (TS\d+)',sys.stdin.read()));print(c)"
-```
+- [ ] **Step 7: Run the tests.** `pnpm exec vitest run packages/codegen/src/compiler/__tests__/alias-storages.test.ts`. Expected: 5 passed.
 
-  Expected: errors only of the R1–R8 classes; no error in `node-map.ts` or `types.ts` themselves other than R-classes. Record the count per code in the ledger (the sweep's starting size).
+### Task 3: The rename reaches the remaining compile errors
 
-### Task 3: The sweep
+- [ ] **Step 1: See the errors.** `cd …/packages/codegen && npx tsrs --noEmit -p tsconfig.json 2>&1 | head -60`.
+  Expected: `node-model.ts` (`aliasStorage`, `serializeNode`'s missing return), and the `table.ts` `"placed"` line. Task 4 fixes `node-model.ts`.
+  - **Recipe for TS2339 `Property 'aliasStorage' does not exist`** on a node (outside `node-model.ts`): the node is an alias's node when `node.alias !== undefined`, and its storage is `node.aliasStorageNode!.kind`. Replace the read with `node.alias === undefined ? undefined : node.aliasStorageNode!.kind`.
+  - Any other error is Stop rule 1.
 
-- [ ] **Step 1: Split the work.**
+### Task 4: node-model.json5 writes a raw alias; readers resolve it through one helper
 
-```bash
-cd …/wt-implement/packages/codegen && npx tsrs --noEmit -p tsconfig.json > /tmp/alias-sweep.txt 2>&1
-cd ../tools && npx tsrs --noEmit -p tsconfig.json >> /tmp/alias-sweep.txt 2>&1
-```
+**Files:** `emitters/node-model.ts`, `bindings/input.ts`, `bindings/index.ts`, `tools/src/validate/common.ts`, `tools/src/inventory/index.ts`, `tools/src/census/hoisted.ts`, `tools/src/census/spelled-trivia.ts`.
 
-  Group the errors by file. Hand each Haiku agent a disjoint set of files with § Recipes and § Decided sites verbatim, and the rule "edit only your files; when you change an exported function's or field's type (R5), write its name, file and new type to the shared list `<workspace>/alias-sweep-signatures.md`".
-
-- [ ] **Step 2: Run waves until clean.**
-  - After each wave, rerun Step 1's commands.
-  - The callers that a changed signature broke are the next wave's work, under the same recipes.
-  - Stop the waves when both packages report no errors other than `../typescript/src/portable/table.ts` `"placed"`.
-  - Then run `pnpm run type-check:tests` and `npx tsrs --noEmit -p tsconfig.json` in `packages/codegen` once more. Expected: no error except that one, and the `@ts-expect-error` lines of `alias-entry.test-d.ts` all used.
-
-- [ ] **Step 3: Check the sweep did what the recipes say.** Python over the diff against the patch base:
-  - every new `storageOf(` call's first argument is an entry variable;
-  - no `continue` was added after an `instanceof AssembledAlias` test, other than § Decided sites 2, 5, 6 and 8;
-  - no node-keyed map was rekeyed to the storage.
-
-  List any exception and stop (Stop rule 2).
-
-### Task 4: Regen, the generated diff, the first commit
-
-- [ ] **Step 1: Regen.** Run `pnpm run regen:all 2>&1 | tail -30`. Expected: every grammar regenerates and the native builds pass. A throw is Stop rule 1, with the stack.
-- [ ] **Step 2: Compare against § Expected generated diff**, including the per-display check of the 10 (python counts the hunks naming each display's kind or type name in every generated file except the two node-model files; expected 0) and the `build-table.ts` key-set check. Any mismatch is Stop rule 4.
-- [ ] **Step 3: The first commit.** Commit by pathspec: the source patch, Tasks 1–3, the two test files and every regenerated output. The message names each part, and ends with the `Co-Authored-By` and `Claude-Session` trailers. If the guard refuses, Stop rule 6, with its output. Push (Task 8 Step 4's rule).
-
-### Task 5: node-model.json5 writes a raw alias; its readers refuse its shape
-
-**Files:** `emitters/node-model.ts`, `bindings/input.ts`, `bindings/index.ts`, `tools/src/validate/common.ts`, and every reader the compiler names.
-
-- [ ] **Step 1: Write the alias entry.** In `node-model.ts`, delete `aliasStorage?: string;` from `SerializedNodeBase` and its line in `serializeNode`. Add:
+- [ ] **Step 1: Write the alias entry.** In `node-model.ts`:
+  - Delete `aliasStorage?: string;` from `SerializedNodeBase`, and the line `...(node.aliasStorage !== undefined ? { aliasStorage: node.aliasStorage } : {}),` in `serializeNode`. Only an alias entry carries the key now, under the same name as today.
+  - Add:
 
 ```ts
 interface SerializedAlias {
@@ -452,24 +413,25 @@ interface SerializedAlias {
 }
 
 function serializeAlias(alias: AssembledAlias, storage: AssembledNode): SerializedAlias {
+	const { kind, typeName, irKey, seated, renamedFrom, splitFrom, variantOf } = alias.identity;
 	return {
-		kind: alias.kind,
+		kind,
 		modelType: 'alias',
 		aliasStorage: storage.kind,
-		typeName: alias.typeName,
-		irKey: alias.irKey!,
-		...(alias.seated ? { seated: true } : {}),
-		...(alias.renamedFrom === undefined ? {} : { renamedFrom: alias.renamedFrom }),
-		...(alias.splitFrom === undefined ? {} : { splitFrom: alias.splitFrom }),
-		...(alias.variantOf === undefined ? {} : { variantOf: alias.variantOf })
+		typeName,
+		irKey,
+		...(seated ? { seated: true } : {}),
+		...(renamedFrom === undefined ? {} : { renamedFrom }),
+		...(splitFrom === undefined ? {} : { splitFrom }),
+		...(variantOf === undefined ? {} : { variantOf })
 	};
 }
 ```
 
-  - Add `| SerializedAlias` to `type SerializedNode`, and apply § Decided site 9.
-  - `serializeNode` takes `AssembledNode` and returns `Exclude<SerializedNode, SerializedAlias>`, and its switch gets `default: throw new Error(\`node model: '${node.kind}' has model type ${node.modelType}, which serializeNode does not write\`);`.
+  - Add `| SerializedAlias` to `type SerializedNode`. In `buildNodeModel`, right after `if (!node) continue;`, add `if (node.alias !== undefined) { nodes.push(serializeAlias(node.alias, node.aliasStorageNode!)); continue; }`.
+  - `const serialized` and `serializeNode`'s return type become `Exclude<SerializedNode, SerializedAlias>`. `serializeNode`'s switch gets `default: throw new Error(\`node model: '${node.kind}' has model type ${node.modelType}, which serializeNode does not write\`);`.
 
-- [ ] **Step 2: The reader side.** In `bindings/input.ts`:
+- [ ] **Step 2: The shared reader helper.** In `packages/codegen/src/bindings/input.ts`:
 
 ```ts
 export interface NodeModelAlias {
@@ -486,24 +448,79 @@ export interface NodeModelAlias {
 
 export type NodeModelEntry<N extends { readonly kind: string }> = N | NodeModelAlias;
 
-export function modelStorageOf<N extends { readonly kind: string; readonly modelType?: string }>(entry: NodeModelEntry<N>, byKind: ReadonlyMap<string, NodeModelEntry<N>>): N {
-	if (entry.modelType !== 'alias') return entry as N;
-	const storage = byKind.get((entry as NodeModelAlias).aliasStorage);
-	if (storage === undefined || storage.modelType === 'alias') throw new Error(`node model: alias '${entry.kind}' names storage '${(entry as NodeModelAlias).aliasStorage}', which is no node entry`);
-	return storage as N;
+export function resolvedModelNodes<N extends { readonly kind: string; readonly modelType?: string }>(entries: readonly NodeModelEntry<N>[]): readonly (N & { readonly aliasStorage?: string })[] {
+	const byKind = new Map(entries.flatMap((entry) => (entry.modelType === 'alias' ? [] : [[entry.kind, entry as N] as const])));
+	return entries.map((entry) => {
+		if (entry.modelType !== 'alias') return entry as N;
+		const alias = entry as NodeModelAlias;
+		const storage = byKind.get(alias.aliasStorage);
+		if (storage === undefined) throw new Error(`node model: alias '${alias.kind}' names storage '${alias.aliasStorage}', which has no entry`);
+		const { modelType: _alias, ...identity } = alias;
+		return { ...storage, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
+	});
 }
 ```
 
-  - `NodeModelNode.modelType` becomes `Exclude<string, 'alias'>`, and `NodeModelRecord.nodes` holds `NodeModelEntry<NodeModelNode>`.
-  - `nodesOf` returns `readonly NodeModelEntry<NodeModelNode>[]`.
-  - Export the three from `bindings/index.ts`.
-  - **In `slotModelOf`,** build the map `byKind` once. For each entry `n`, the kind and identity fields (`kind`, `seated`, `renamedFrom`, `splitFrom`, `variantOf`) come from `n`. Every other field comes from `const shape = modelStorageOf(n, byKind)`. `aliasStorage` is `n.modelType === 'alias' ? n.aliasStorage : null`.
-- [ ] **Step 3: Every other reader.** The same rule applies. `tools/src/validate/common.ts` `ParsedNodeModel.nodes` becomes `ReadonlyArray<NodeModelEntry<ParsedModelNode>>` (with `ParsedModelNode` named out of today's inline type), imported from `@sittir/codegen/bindings`. Then:
-  - **TS2339 on a shape field of `NodeModelAlias`:** read it from `modelStorageOf(n, byKind)`, building `byKind` once per function, and keep identity on `n`.
-  - **A loop over the entries:** keeps aliases (R7).
+  - `NodeModelRecord.nodes` holds `NodeModelEntry<NodeModelNode>`, as an array or a record.
+  - `nodesOf` becomes `const nodesOf = (record: NodeModelRecord): readonly NodeModelNode[] => resolvedModelNodes(Array.isArray(record.nodes) ? record.nodes : Object.values(record.nodes));`.
+  - Export `resolvedModelNodes`, `NodeModelAlias` and `NodeModelEntry` from `bindings/index.ts`.
 
-  This covers `inventory/index.ts`, `census/hoisted.ts`, `census/spelled-trivia.ts` and any reader the compiler names.
-- [ ] **Step 4: Type-check, regen, diff and commit.** Run `npx tsrs` in codegen and tools (expected: clean), then `pnpm run regen:all`. Expected: `node-model.json5` and `node-model-portable.json5` change only as § Expected generated diff says. Commit by pathspec and push.
+- [ ] **Step 3: Resolve in the tools loader.** In `tools/src/validate/common.ts`:
+  - Import `resolvedModelNodes, type NodeModelEntry` from `@sittir/codegen/bindings`.
+  - Move `ParsedNodeModel.nodes`' inline element type into `interface ParsedModelNode { … }`, with `aliasStorage?: string;` added. Make the field `nodes?: ReadonlyArray<NodeModelEntry<ParsedModelNode>>`.
+  - At the top of `parseNodeModel`, write `const nodes = resolvedModelNodes(model.nodes ?? []);`, and read `nodes` wherever it read `model.nodes`.
+  - **Recipe for TS2339 "Property 'X' does not exist on type 'NodeModelAlias'"** at any site reading the parsed or recorded nodes: read them through `resolvedModelNodes(...)` the same way. That covers `inventory/index.ts`, `census/hoisted.ts`, `census/spelled-trivia.ts` and any other site the compiler names.
+  - Make `NodeModelNode.modelType` `Exclude<string, 'alias'>` only if Step 4's type row doesn't bite without it.
+
+- [ ] **Step 4: Type-check both packages.**
+  - Run `npx tsrs --noEmit -p tsconfig.json` in `packages/codegen` and in `packages/tools`. Expected: no errors except the `table.ts` `"placed"` line.
+  - Add to `alias-node.test-d.ts`: `import type { NodeModelAlias } from '../../../bindings/input.ts'; declare const entry: NodeModelAlias; // @ts-expect-error a raw alias entry has no slots` above `void entry.slots;`, then rerun. Expected: no error.
+
+### Task 5: Regen, the generated diff, the audits, the first commit
+
+- [ ] **Step 1: Regen.** `cd …/wt-implement && pnpm run regen:all 2>&1 | tail -30`. Expected: every grammar regenerates and the native builds pass. An emitter throw is Stop rule 1, with the stack.
+- [ ] **Step 2: Compare against § Expected generated diff.**
+  - Run that section's diff-stat command.
+  - For each of the 10 flat displays, python counts the hunks naming its kind or type name in every generated file except the two node-model files. Expected: 0.
+  - Run the `build-table.ts` key-set check.
+  - A hunk outside the expected kinds is Stop rule 3. A hunk for a flat display is Stop rule 4.
+- [ ] **Step 3: The audits.**
+  - **Shared slot objects.** These sites write onto slot objects that an alias's node shares with its storage:
+    - `emitters/shared.ts` ~589 and ~652 (`storageInfo`);
+    - `emitters/render-module.ts` ~455–457 (`backingNodeField`, `backingInnerRequired`, `backingDirectField`);
+    - `compiler/model/reserved-wordsets.ts` (`effectiveWordsets`, `checksReserved`);
+    - `compiler/model/site-preferences.ts` ~179 and ~239–242 (`optionDefaultArm`, `optionDefaultKind`, `registeredOption`, `storageInfo`);
+    - `compiler/model/delimiter-facets.ts` ~62 (`delimiterRole`);
+    - `compiler/model/spliced-envelopes.ts` ~8 (`splicedEnvelope`).
+
+    Add this row to `alias-storages.test.ts`, run it, and expect it to pass:
+
+```ts
+	it("reads every slot stamp the same through the alias's node and its storage", () => {
+		for (const [display, aliasNode] of nodeMap.nodes) {
+			if (aliasNode.alias === undefined) continue;
+			const held = aliasNode.aliasStorageNode!;
+			const stamps = (node: typeof held) => JSON.stringify(node.slots.map((s) => [s.storageInfo, s.effectiveWordsets, s.checksReserved, s.optionDefaultArm, s.optionDefaultKind, s.registeredOption, s.delimiterRole, s.splicedEnvelope]));
+			expect(aliasNode.slots, display).toBe(held.slots);
+			expect(stamps(aliasNode), display).toBe(stamps(held));
+		}
+	});
+```
+
+  - **Node identity.** These sites rely on node identity. List them in the PR body, and change none of them:
+    - `node-map.ts` `layoutNodeOf` (`node.aliasStorageNode`) and `layoutDisplaysOf` (`layoutNodeOf(display) === node`);
+    - `render-module.ts` ~615, ~1122, ~1492 and ~4470 (`layoutNodeOf(node) === node`);
+    - `render-rules.ts` ~858 and `site-preferences.ts` ~94 (the same test);
+    - `render-module.ts` ~3966 and `render-rules.ts` ~1130 (`aliasStorageNode !== undefined` and `=== undefined`);
+    - `node-projection.ts` ~174 and `shared.ts` ~686 (`aliasStorageNode`);
+    - the node-keyed maps and sets: `render-module.ts` ~3617 and ~3670, `factories.ts` ~2127, `sub-factories.ts` ~238, `ir-surface.ts` ~575 (with `host !== node` at ~327), and `is.ts` ~108 (`parent.node === st`).
+
+    The alias's node is its own object, so each of these sees it apart from its storage, as today's display node was seen.
+  - **Own-property readers.** `{ ...node }`, `Object.keys`, `Object.entries` and `Object.assign` miss the inherited fields on an alias's node. Today none of them is applied to an `AssembledNode` in `codegen/src`: the spreads in `render-body.ts`, `flatten.ts`, `link.ts` and `dsl/*` are over rules and bodies. If one reaches an alias's node, Stop rule 6.
+- [ ] **Step 4: The first commit.**
+  - Commit by pathspec: the source patch, Tasks 1–5, the two test files, the deletion of `alias-entry.test-d.ts`, and every regenerated output. The message names each part and ends with the `Co-Authored-By` and `Claude-Session` trailers.
+  - If the guard refuses the commit, Stop rule 7, with its output.
+  - Push.
 
 ### Task 6: Tests and rows
 
@@ -516,8 +533,7 @@ export function modelStorageOf<N extends { readonly kind: string; readonly model
     - `packages/rust/tests/identity.test.ts`, `whitespace-trivia.test.ts`;
     - `packages/typescript/tests/alias-envelope-identity.test.ts`, `alias-envelope-rebuilt-alone.test.ts`, `nested-child-options.test.ts`, `own-text-leaf-affix.test.ts`, `parsed-with.test.ts`;
     - `packages/codegen/src/emitters/__tests__/render-module-emit.test.ts`. Its envelope cases around line 800 expect `envelope-holds-visible-kind`, and the `TypeIdentifierNode` envelope case becomes the same assertion on `match_pattern`.
-  - Test fixtures that build a `NodeMap` follow R1 (`entries:`).
-  - List every changed expectation in the PR body (file, test, before → after). Any other failure is Stop rule 3.
+  - List every changed expectation in the PR body (file, test, before → after). Any other failure is Stop rule 2.
 - [ ] **Step 3: Add the rows** in `packages/typescript/tests/alias-identity.test.ts` and `packages/rust/tests/alias-identity.test.ts`. Run each in both storages (`describe.each(['object', 'arena'])`, with the engine options `alias-envelope-identity.test.ts` uses).
   - **Each of the 8** reads `$text`, builds from text (`f.<factory>('a')`), and round-trips: parse → rebuild → render equals the source, with the same kinds as the parse.
   - **Relaxed keyword (typescript):** `a.type` reads the property as `property_identifier` with `$text` `type`, and rebuilds the same.
@@ -534,25 +550,23 @@ export function modelStorageOf<N extends { readonly kind: string; readonly model
 The source patch already removes `wraps_hidden` from `sittir-core` (`read.rs`, `engine.rs`, `query.rs`) and from `sittir-node-macros` (`attrs.rs`, `expand.rs`, `hydrate.rs`). The `content =` route stays: the 2 supertype envelopes use it.
 
 - [ ] **Step 1:** `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, `cargo test --workspace --no-default-features`. Expected: all pass, including `query::tests::an_envelope_slot_is_the_hidden_rule_it_wraps`.
-- [ ] **Step 2:** Python counts `content = content` in `rust/crates/sittir-python/src/render/node.rs` and `rust/crates/sittir-rust/src/render/node.rs`. Expected: each ≥ 1. `wraps_hidden` appears 0 times in `rust/crates`. Commit only if a gate needed a fix.
+- [ ] **Step 2:** Python counts `content = content` in `rust/crates/sittir-python/src/render/node.rs` and `rust/crates/sittir-rust/src/render/node.rs`. Expected: each ≥ 1, and `wraps_hidden` appears 0 times in `rust/crates`. Commit only if a gate needed a fix.
 
 ### Task 8: Glossary, gates, Codex, PR
 
-- [ ] **Step 1: Glossary,** through `mcp__infigraph__doc_entry` with `path` = the worktree and `apply=true`.
+- [ ] **Step 1: Glossary,** through `mcp__infigraph__doc_entry` with `path` = the worktree and `apply=true`. Say "the alias's node" where an entry would say view.
   - `rekey` `AssembledAlias` → `AssembledSupertypeEnvelope`, then `replace` its body: "An alias over a hidden supertype (python `as_pattern_target`, rust `closure_parameter`). It is an envelope with one `content` slot holding the supertype; its model type is `supertypeEnvelope`."
-  - `replace` `aliasEnvelopeStorages`: "Maps each alias over a visible kind to its one storage. An alias over a supertype is left out and stays an `AssembledSupertypeEnvelope`, and an alias with several storages is the `alias-envelope-storage-count` diagnostic."
+  - `replace` `aliasEnvelopeStorages`: "Maps each alias over a visible kind to its one storage. An alias over a supertype is left out and stays an `AssembledSupertypeEnvelope`; an alias with several storages is the `alias-envelope-storage-count` diagnostic."
   - `create` each of the following:
-    - `KindIdentityBase`: a kind's identity, its names and their derived names, with no shape.
-    - `KindIdentity`, `KindIdentityCtx` and `kindIdentityOf`: builds them, and is shared by every node and alias.
+    - `KindIdentity`, `KindIdentityCtx` and `kindIdentityOf`: a kind's identity facts, shared by every node and alias.
     - `AssembledAlias` (new): an alias over a visible kind, holding its identity and its storage's kind id.
-    - `NodeMapEntry`.
-    - `StorageCtx` and `storageOf`: the one way from an entry to the node that holds its shape.
-    - `ownsLayout`: an entry that has its own native layout (a node, or an alias over a fixed-text leaf).
-    - `linkAliases`: stamps each storage's `aliasDisplays`.
-    - `NodeModelAlias`, `NodeModelEntry` and `modelStorageOf`: the reader side.
+    - `aliasNodeOf`: the alias's node, which is its storage with the alias's per-kind fields as its own, sharing its slot objects.
+    - `AliasNodeShapeKey`, `AliasNodeDerivedKey`, `AliasNodeOwnKeyOf` and `AliasNodeOwn`: the classification of every node field, which makes an unclassified field fail to compile.
+    - `linkAliases`: puts each alias's node into the node map, found by its storage kind id.
+    - `resolvedModelNodes`, `NodeModelAlias` and `NodeModelEntry`: the reader side.
     - `wordLeafKinds`.
     - `refuseVisibleContent`.
-  - `replace` `layoutDisplaysOf`. `delete` each of the following that has an entry: `layoutNodeOf`, `copyAliasEnvelopeBodies`, `linkAliasStorages`, `aliasStorageOf`, `aliasPatternLeaf`, `placedAlias`, `UnreservedWordFactory`, `unreservedWordFactory`, `slotUnreservedAliases`, `refuseSharedRowContent`, `emitPlacedAliasFactory`, `emitUnreservedWordFactory`.
+  - `delete` each of the following that has an entry: `copyAliasEnvelopeBodies`, `linkAliasStorages`, `aliasStorageOf`, `aliasPatternLeaf`, `placedAlias`, `UnreservedWordFactory`, `unreservedWordFactory`, `slotUnreservedAliases`, `refuseSharedRowContent`, `emitPlacedAliasFactory`, `emitUnreservedWordFactory`.
   - Search `scope="docs"` for each deleted name, and `edit` the prose that names it.
   - Run `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`. Expected: the count of undocumented keys does not rise.
   - Commit by pathspec (`docs/glossary/`) and push.
@@ -563,7 +577,7 @@ The source patch already removes `wraps_hidden` from `sittir-core` (`read.rs`, `
   - `pnpm run type-check`;
   - `pnpm run lint`;
   - Task 7's cargo gates.
-- [ ] **Step 3: Codex once:** `/codex:adversarial-review --base 0e0f42e97`. The focus: "sites that take identity from a storage (a `storageOf(...)` result's kind or names reaching an emitted name); node-keyed maps rekeyed to the storage; readers of node-model.json5 that skip `modelStorageOf`; the 8 identifier aliases in both storages". Fix what it confirms, rerun the gates that cover the fix, and commit.
+- [ ] **Step 3: Codex once:** `/codex:adversarial-review --base 0e0f42e97`. The focus: "the field classification (a shape field that is really per-kind); slot objects shared between an alias's node and its storage; readers of node-model.json5 that skip `resolvedModelNodes`; the 8 identifier aliases in both storages". Fix what it confirms, rerun the gates that cover the fix, and commit.
 - [ ] **Step 4: Push and open the PR.**
   - Run `gh pr list --head fix/alias-identity`, then `git push origin <full sha>:refs/heads/fix/alias-identity`, then check with `git ls-remote origin fix/alias-identity`.
   - Open the PR unarmed. Its body starts `Owner: sittir-implement` and ends with the generated-with line and the session link. It holds:
@@ -573,8 +587,7 @@ The source patch already removes `wraps_hidden` from `sittir-core` (`read.rs`, `
       - `PortableCallShape` and `FactoryShape` lose `'placed'`;
       - in node-model.json5, an alias entry holds only its identity and `aliasStorage`;
       - model type `'alias'` becomes `'supertypeEnvelope'` for supertype envelopes;
-      - the internal `NodeMap.nodes` becomes `entries`;
-    - the sweep's size (errors per code at Task 2 Step 6) and the decided sites;
+    - the field classification table and the Task 5 Step 3 audit lists;
     - the word-only items deleted, and the hidden-storage items kept;
     - the moved `identifier.label` unfit row (same count, new cause);
     - each moved validation row with its cause, and the `validate history` diff;
