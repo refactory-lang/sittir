@@ -220,6 +220,17 @@ so `n.$with.arguments(x)` on rust's `#[a = 1]` gives `#[a(x)]`. A slot every arm
 keeps its value. Clearing a slot its arm requires is a type error unless the choice has
 an empty arm, as an empty config is.
 
+A node's type knows its arm (the user, 2026-12-02). A kind whose choice holds arms with
+different slots types its node per arm, as a node with an optional branch is typed
+branch-present or branch-absent, and `$has` narrows it to an arm. A setter whose
+crossing would leave a slot the new arm needs unset, or keep a value the new arm does
+not admit, is absent from the type of the arm it would cross from. On an arm where it
+crosses nothing, it is offered as it is. Moving a node to such an arm is a build. So
+go's `n.$with.names(['f'])` on the embedded field `*T` is a type error, and on a node
+that `n.$has('names')` narrows to the named arm it is offered. This lands in its own
+change after the grammar rule library, which adds the grammars that have such setters
+(go `field_declaration`, java `cast_expression`, csharp `interpolated_string_expression`).
+
 A choice whose arms are told apart by kind makes its parent a supertype (the user,
 2026-11-23). One `variant()` can take several arms: the key `'*'` names every arm no
 other key of the edit names, and those arms become one rule, each keeping its own
