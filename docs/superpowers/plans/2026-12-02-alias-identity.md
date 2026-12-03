@@ -636,14 +636,26 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
 - **After this task** they are not kinds anywhere. The parser issues `identifier` at their sites, so tree-sitter and sittir agree, and nothing needs their ids. A site's relaxed keywords and reserved wordsets are facts of its word reference, stamped once at link.
 
 **The design.**
-- **Enrich (both runtimes).** A new transform `unaliasWordDisplays(rules, { word })` in `dsl/rule-transforms.ts`, called by `enrich` right after the `distributeInlineAliasChoices` loop, so it meets each keyword arm as its own `alias('<keyword>', $.<display>)` after `liftAliasedHiddenRuleBodies` and the distribution.
-  - It asks `wordDisplaysOf(rules, { word })` for the displays.
-  - `alias($.<word>, $.<display>)` becomes `$.<word>`.
-  - `alias('<keyword>', $.<display>)` becomes `alias('<keyword>', $.<word>)`, the relaxation form python already uses.
-  - Only `ALIAS` nodes change, so a `reserved(...)` wrapper around the site stays where it is.
-  - A rewritten arm equal to an earlier arm of its choice is dropped, so the parser's choice holds one word arm.
-  - `rule-transforms.ts` is imported by the grammar file tree-sitter's CLI runs, so the transform uses erasable syntax only.
-  - On enrich's own output `wordDisplaysOf` finds no display, so the transform changes nothing: enrich stays its own fixpoint.
+- **Enrich (both runtimes).** A new transform `unaliasWordDisplays(rules, { word })` in `dsl/rule-transforms.ts`. **It runs first**, on the base rules (`baseRules`), before `mintInlineTextTokens` and `EnrichCtx.create`. Every later pass, and the context's symbol facts, start from its result.
+  - **Why first.** Placed after `EnrichCtx.create`, enrich was not its own fixpoint (implement's bisect).
+    - Pass 1 rewrote the hidden rule `_type_identifier` (rust, typescript; also `_field_identifier`) from `alias($.identifier, $.type_identifier)` to `$.identifier`, after the context was built from the aliased body.
+    - Pass 2's `applyClauseHoist` then rewrapped each plain `$._type_identifier` reference as `alias($._type_identifier, $.type_identifier)`.
+    - The result was `layer-not-enrich-fixpoint` on 12 rust and 15 typescript rules no layer authors. With the transform first, both passes get the same input, and the two-pass check is empty for rust and typescript, layerless and through both layers.
+  - **Recognition.** It asks `wordDisplaysOf(rules, { word })` for the displays. A site counts when its content is the word, or a `CHOICE` with the word among its arms (read through `PREC`). At the base, typescript's `shorthand_property_identifier` and `shorthand_property_identifier_pattern` have no site over the bare word, only `alias(choice($.identifier, $._reserved_identifier), …)`.
+  - **Every site of a display is rewritten, whatever its content:**
+
+    | content at the site | becomes | where (upstream) |
+    |---|---|---|
+    | the word | `$.identifier` | rust `_type_identifier`, `_field_identifier`, `field_pattern`; typescript `member_expression`, `break_statement`, … |
+    | a `CHOICE` | the choice, each arm rewritten by this table; an arm equal to an earlier arm of the choice is dropped | typescript `_property_name`, `labeled_statement`, `object`, `object_pattern`: `choice($.identifier, alias($._reserved_identifier, $.identifier))` |
+    | anything else (a keyword string, a hidden rule) | `alias(<content>, $.identifier)` | typescript `object_assignment_pattern`'s `$._reserved_identifier` arm; `alias('<keyword>', $.<display>)` sites in any grammar |
+
+  - **The later passes** turn `alias($._reserved_identifier, $.identifier)` into the keyword arms `alias('<keyword>', $.identifier)` (`liftAliasedHiddenRuleBodies`, then the distribution), as python's relaxation already works.
+  - **Wrappers stay.** Only `ALIAS` nodes change, so a `reserved(...)` or `PREC` wrapper around the site stays where it is.
+  - **`_jsx_attribute_name`** is `alias($._jsx_identifier, $.property_identifier)`, the one site whose content is neither the word nor keywords. It is unreachable from `program` in the typescript dialect (implement, on the committed `.sittir/src/grammar.json`), so its rewrite is harmless and Recognition isn't broken.
+  - **Erasable syntax only:** `rule-transforms.ts` is imported by the grammar file tree-sitter's CLI runs.
+  - **Fixpoint.** On enrich's own output, `wordDisplaysOf` finds no display, so the transform changes nothing, and enrich stays its own fixpoint.
+  - **`mintInlineTextTokens` now receives the unaliased bodies.** The display aliases sit outside tokens, so its mints are expected unchanged. A changed text-mint name in `grammar.json` is Stop rule 4.
 - **The grammar layers.** A layer must be enrich's fixpoint (`layer.ts::enrichFixpoint`, diagnostic `layer-not-enrich-fixpoint`), and a reauthored rule's `original` is the enriched rule. So the typescript layer is written in the enriched form:
   - `decorator_member_expression` (`packages/typescript/grammar.sittir.ts:846`) authors `field('property', $.identifier)`, and `ambient_declaration_module` (`:896`) authors `field('name', $.identifier)`.
   - The `member_expression` transform at `:817–828` no longer finds `rule.value === 'property_identifier'` in `original`. It widens the word reference inside the `property` field instead:
@@ -681,7 +693,7 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
   - `node-model.ts`: the grammar-level `relaxes` table goes. A slot whose value is the word gains its reference's `relaxedKeywords` and `reservedWordsets`. `tools/src/validate/common.ts::relaxesOf` reads those.
   - `bindings/grammar-bindings.ts`: `relaxedTexts` and `relaxedFamilyOf` stop re-deriving relaxation from the rules (and `deriveGrammarBindings` stops calling `wordDisplaysOf`); they read the node model's slot lists.
   - `NodeMap.relaxedLiterals` and `relaxedDisplayLiterals` go, with every phase that carries them.
-- **What stays.** `wordDisplaysOf` has two callers, both in enrich: `literalAliasStoragePlan` and `unaliasWordDisplays`. `AssembledAlias` covers the 10 flat displays only; the 8 never reach `aliasEnvelopeStorages`. The sweep's work stands.
+- **What stays.** `wordDisplaysOf` has one caller, `unaliasWordDisplays`, the first thing enrich runs (Step 3). `AssembledAlias` covers the 10 flat displays only; the 8 never reach `aliasEnvelopeStorages`. The sweep's work stands.
 
 **Parser ids.** Tree-sitter numbers alias symbols last, in name order, so dropping the 8 renumbers only the aliases after them. Every other id is unchanged.
 
@@ -729,7 +741,7 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
 | `packages/*/grammar.bindings.ts` (derived) | regenerated (`bindings-inventory --write`); a change beyond these names is Stop rule 4 |
 
 **Stops** (none is known to fail; Step 1 checks each):
-1. **A site the Recognition doesn't cover.** After the distribution, a site aliased to one of the 8 whose content is neither the word nor a string. Report the rule and the site.
+1. **A site the Recognition doesn't cover.** A site aliased to one of the 8, in a rule reachable from the root, whose content holds anything but the word, keyword strings, and hidden rules of keyword strings. Report the rule and the site. `_jsx_attribute_name` is unreachable and doesn't count.
 2. **Render spacing.** `options.rs` `EdgeSite` boundary arms name `type_identifier` as a neighbour: rust #483 five times, typescript #510 six times. After this task they name `identifier`. A site with arms for both `identifier` and a dropped display carrying different marks is a stop: report the site and the two marks.
 3. **The bindings.** A claim that told kinds apart only by a word display and can't be said by position.
 4. **The parse.** Any corpus tree that differs in anything but the 8 names (Step 1).
@@ -738,19 +750,33 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
 Not a stop: the builders plan's typescript fold narrowing (`name: PropertyIdentifier` against `name: TypeIdentifier`) collapses, since both positions now take `identifier`. sittir-design drops that type pin.
 
 - [ ] **Step 1: The checks, before any edit.**
-  - Probe: run enrich over the rust and typescript base grammars with the distribution done and list each site aliased to one of the 8, with its content. Expected: the word or a string, every one (stop 1).
+  - Probe: list each site in the rust and typescript base grammars aliased to one of the 8, with its content and whether its rule is reachable from the root. Expected: the forms in the design's table, and `_jsx_attribute_name` unreachable (stop 1).
   - Read each `options.rs` boundary arm that names #483 or #510 beside an `identifier` arm (stop 2).
   - Read the bindings claims in the consumers table (stop 3).
 - [ ] **Step 2: Write the failing tests.**
-  - `packages/codegen/src/dsl/__tests__/unalias-word-displays.test.ts`: over a minimal grammar with `word: 'identifier'`, a display site over the word, a keyword arm inside `reserved('properties', …)`, and a choice holding `$.identifier` beside a display arm: the result is `$.identifier`, `reserved('properties', alias('type', $.identifier))`, and one word arm. A second `enrich` of the result changes nothing.
+  - `packages/codegen/src/dsl/__tests__/unalias-word-displays.test.ts`: over a minimal grammar with `word: 'identifier'`, each row of the design's table:
+    - a display site over the word;
+    - a keyword arm inside `reserved('properties', …)`;
+    - a display over `choice($.identifier, $._reserved_identifier)`, as its only site;
+    - a choice holding `$.identifier` beside a display arm.
+
+    The results are `$.identifier`, `reserved('properties', alias('type', $.identifier))`, `choice($.identifier, alias($._reserved_identifier, $.identifier))`, and one word arm.
+  - **The rust regression shape:** an inline hidden rule `_type_identifier: alias($.identifier, $.type_identifier)` referenced from two rules, run through `enrich` twice, gives equal rules, rule by rule. It fails with the transform placed after `EnrichCtx.create`.
   - A link unit test: a choice of `$.identifier` and two `alias('<keyword>', $.identifier)` arms under `reserved('properties', …)` yields one word reference with `relaxedKeywords` the two texts and `reservedWordsets` `['properties']`.
   - The example table, read and built in both storages, in `packages/{rust,typescript}/tests/alias-identity.test.ts` (with Task 6's rows).
-- [ ] **Step 3: Enrich.** Add `unaliasWordDisplays`, call it in `enrich`, and write the typescript layer's three sites in the enriched form.
+- [ ] **Step 3: Enrich.**
+  - Add `unaliasWordDisplays` and call it first in `enrich` (on `baseRules`, before `mintInlineTextTokens`).
+  - Remove the experiment's `SITTIR_EXPERIMENT_EARLY` flag, so the one placement is unconditional.
+  - Write the typescript layer's three sites in the enriched form.
+  - `literalAliasStoragePlan` no longer calls `wordDisplaysOf`, since no display reaches it once the transform has run. Its skip of a literal aliased to the word itself stays. So `wordDisplaysOf` has one caller, `unaliasWordDisplays`.
 - [ ] **Step 4: Link and the readers,** as the design says.
+  - **Then regenerate the derived bindings layers,** before any regen that judges the fixpoint: `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`.
+  - **Why the order matters.** The `packages/typescript/grammar.bindings.ts` written before this task carries display aliases in its edit callbacks (`alias("constructor", $.property_identifier)`, `$.statement_identifier`, `$.shorthand_property_identifier`). Enrich now dissolves them, so the stale file fails `layer-not-enrich-fixpoint` on typescript's remaining 11 rules.
+  - **Expected** after `--write`: the three `packages/*/grammar.bindings.ts` name none of the 8. A name that survives means the derivation still names a display: Stop rule 4.
 - [ ] **Step 5: The consumers table.**
 - [ ] **Step 6: Verify.**
   - The Step 2 tests pass.
-  - `pnpm run regen:all` passes with no `layer-not-enrich-fixpoint` (stop 5).
+  - `pnpm run regen:all`, run after Step 4's `--write`, passes with no `layer-not-enrich-fixpoint` (stop 5).
   - **The parse is the same.** Extract the base's `.sittir` with `git archive 0e0f42e97 packages/{rust,typescript}/.sittir | tar -x -C <scratchpad dir>` (no worktree), build both parsers, and parse every upstream and local corpus entry of rust and typescript with each. Expected: each pair of S-expressions is equal once the 8 names are replaced by `identifier` (stop 4). The command lines are not checked; the comparison is the gate.
   - **The generated diff** is § Expected generated diff, compared with the ids mapped by the table above: a python script replaces each renumbered old id with its new id in the base's files before diffing.
   - `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --check` passes once the derived files are regenerated.
