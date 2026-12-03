@@ -7,6 +7,11 @@
 // edit, recording each step's window so a GC can be put in the step it ran in.
 // A release ends with a call to the engine's arenaMemory, which crosses a
 // batched release to native first, so the release step holds that work.
+// The list edit parses a list of statements, edits it through $with to hold
+// them and one item of another parse, renders that edit and releases it.
+// Every check holds one text to another (sameText): a failed strict assertion
+// between two nodes inspects both, engine and arena included, and diffs the
+// inspections in memory without bound.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
@@ -18,14 +23,21 @@ export const CASES = [2000, 8000].flatMap((n) => [
   { n, reuse: false, many: false, commented: true }
 ]);
 export const ROUNDS = 7;
+export const LIST_ITEMS = 3 * 2 ** 14 + 1;
+export const listTextOf = (items) => Array.from({ length: items }, (_, i) => `x${i};\n`).join('');
 const COMMENT = '// c';
 const nameOf = (many, i) => (many ? `x${i}` : 'x');
 const editedNameOf = (many, i) => (many ? `y${i}` : 'g');
 const textOf = (n, nameAt, commented) => Array.from({ length: n }, (_, i) => `${commented ? `${COMMENT}\n` : ''}fn ${nameAt(i)}() {}`).join('\n');
 export const sha = (text) => createHash('sha256').update(text).digest('hex');
 
-/** The cases over `engine`, whose node storage is `nodeStorage`. */
-export function constructionCases(engine, nodeStorage) {
+function sameText(actual, expected) {
+  if (typeof actual !== 'string' || typeof expected !== 'string') throw new TypeError(`a check holds a text to a text, not ${typeof actual} to ${typeof expected}`);
+  assert.equal(actual, expected);
+}
+
+/** The cases over `engine`. */
+export function constructionCases(engine) {
   const b = engine.build;
   function build(n, reuse, many = false, commented = false) {
     const name = reuse ? b.identifier('x') : undefined;
@@ -65,11 +77,10 @@ export function constructionCases(engine, nodeStorage) {
     const changed = edit(tree);
     const t3 = performance.now();
     const edited = rendered(changed);
-    if (reuse && nodeStorage === 'object') assert.equal(tree.roots[0].name(), tree.name);
-    if (reuse && nodeStorage !== 'object') assert.equal(rendered([tree.roots[0].name()]), rendered([tree.name]));
-    assert.equal(rendered(tree.roots), text);
-    assert.equal(text, textOf(n, (i) => nameOf(many, i), commented));
-    assert.equal(edited, textOf(n, (i) => editedNameOf(many, i), commented));
+    if (reuse) sameText(rendered([tree.roots[0].name()]), rendered([tree.name]));
+    sameText(rendered(tree.roots), text);
+    sameText(text, textOf(n, (i) => nameOf(many, i), commented));
+    sameText(edited, textOf(n, (i) => editedNameOf(many, i), commented));
     const t4 = performance.now();
     release(tree.roots, changed);
     const t5 = performance.now();
@@ -80,7 +91,26 @@ export function constructionCases(engine, nodeStorage) {
     };
     return { sample, text, edited };
   }
-  return { build, rendered, release, warmup, timed };
+  /** The list edit over `text`: its milliseconds, the edit's window and the edited text. */
+  function listEdit(text) {
+    const root = engine.parse(text);
+    const tail = engine.parse('tail;\n');
+    const items = root.statements();
+    let start = performance.now();
+    const changed = root.$with.statements(...items, tail.statements()[0]);
+    const editWindow = [start, performance.now()];
+    const editMs = editWindow[1] - start;
+    start = performance.now();
+    const edited = rendered([changed]);
+    const renderMs = performance.now() - start;
+    sameText(edited, `${text}tail;\n`);
+    start = performance.now();
+    release([changed]);
+    const releaseMs = performance.now() - start;
+    release([root, tail]);
+    return { editMs, renderMs, releaseMs, editWindow, edited };
+  }
+  return { build, rendered, release, warmup, timed, listEdit };
 }
 
 /** Each GC `entries` holds, put in the window of `samples` it started in: per sample and step, the count and milliseconds by kind. */
