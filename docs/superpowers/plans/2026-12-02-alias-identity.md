@@ -41,7 +41,7 @@ classDiagram
 
 **Spec:** `docs/superpowers/specs/2026-09-21-alias-identity-design.md`, the 2026-12-02 amendment and § A.6 (master `3bb701a77`). brainstorm owns the spec text. If this plan and the spec disagree, stop and ask (Stop rules).
 
-**Status:** Handed to sittir-implement 2026-12-02; Task 3c added the same day. The branch `fix/alias-identity` is at `0e0f42e97`, with nothing committed.
+**Status:** Handed to sittir-implement 2026-12-02; Task 3c added the same day. Task 3b amended the same day: boundary arms keyed by the decided kind, the shown id from the parser's symbol map, and `AnyNode` admitting a fixed-text alias through its storage's variant. The branch `fix/alias-identity` is at `0e0f42e97`, with nothing committed.
 - **In the tree:** Task 0, Task 1, and part of Task 2 from the previous version of this plan. Task 2 Step 1 says which of those edits stand.
 - **The user's rulings this version follows:**
   - `modelType` drives dispatch, and type ids drive lookups;
@@ -66,7 +66,7 @@ classDiagram
 
 The pre-commit manifest guard accepts codegen source only together with its regenerated outputs.
 - **The first commit lands at the first regen the guard accepts** (Task 5 Step 3). It holds the source patch, Tasks 1–4 (Tasks 3b and 3c included) and every regenerated output.
-- **After it, one commit per task:** Task 6 (tests and rows), Task 7 (only if a native gate needed a fix), Task 8 (glossary). Push each by its literal full sha (Task 8 Step 4's rule).
+- **After it, one commit per task:** Task 6 (tests and rows), Task 7 (the envelope layout's removal, and any fix a native gate needed), Task 8 (glossary). Push each by its literal full sha (Task 8 Step 4's rule).
 
 ## Stop rules (the executor makes no judgment calls)
 
@@ -333,7 +333,7 @@ Every line on master that branches on whether a node is an alias, or reaches its
   - The parser files of python, regex and scm are byte-identical.
 - **The 3 aliases over a fixed-text leaf move in native:** rust `self_module` over `self` and `crate_visibility_modifier` over `crate`, typescript `this_type` over `this`. In `rust/crates/sittir-{rust,typescript}/src/render/*.rs`:
   - their own fixed-literal leaf is gone: its `AnyNode` variant, its `render_*` function, and its row in the fixed-literal table;
-  - their kind ids join their storage token's accepted ids.
+  - their kind ids join their storage token's accepted ids, in the storage's own choice and in its `AnyNode` variant.
 
   Anything else these three move in native is listed in the PR body, and a hunk naming another kind is Stop rule 4. Their TypeScript surface (types, factories, `is`) stays byte-identical.
 - **The other 7 flat displays are byte-identical** to `0e0f42e97`, ids mapped, in every generated file except the two node-model files: rust `method_declaration`, `signature_method_declaration`; typescript `interface_body`; python `format_expression`, `method_declaration`, `names`; regex `unicode_property_name`.
@@ -344,7 +344,10 @@ Every line on master that branches on whether a node is an alias, or reaches its
   - Today typescript has `interfaceBody` and `thisType`.
   - A gained key is an API change for the user: Stop rule 4.
 - **`shownAs` is byte-identical.**
-- **Task 3b, in all five native crates:** `render/kind_ids.rs` gains `decided_kind` and loses `RELAXED_KEYWORDS`, `RELAXED_DISPLAYS` and `relaxes`; `render/node.rs`'s `stamp` becomes `kind::decided_kind`; and `lib.rs`'s `EngineGrammar` impl gives `decided_kind` in place of `shows` and `relaxes`.
+- **Task 3b, in all five native crates:** `render/kind_ids.rs` gains `decided_kind` and loses `RELAXED_KEYWORDS`, `RELAXED_DISPLAYS` and `relaxes`; `render/node.rs`'s `stamp` becomes `kind::decided_kind`; and `lib.rs`'s `EngineGrammar` impl gives `decided_kind` in place of `shows` and `relaxes`. Also:
+  - `options.rs`'s `EDGE_SITES`: an arm keyed by a union's shown id splits by its elements' storages (rust 263, typescript 244, python 219, scm 5), as Task 3b Step 4 lists. No other key changes.
+  - Typescript, at `string_double`, `string_single`, `template_string` and `template_literal_type`'s `elements`: `parseKindId` 99 becomes 176, and whatever reads it there (Task 3b Step 6).
+  - `AnyNode`'s arms for `crate` and `self` (rust) and `this` (typescript) each gain the alias's `display(...)` (Task 3b Step 7).
 - **Every other kind is byte-identical** in every grammar, scm included.
 - **`grammar-diagnostics.json`:** typescript's `portable-emit-unfit-slot` row "identifier.label: arm 508 builds through its holder" goes (−1), since typescript no longer claims `identifier.label`.
 - **Typescript's portable files** change only by Task 3c's label rows (its API rows).
@@ -359,6 +362,8 @@ Run `pnpm exec tsx packages/cli/src/cli.ts validate counts --node-storage object
 - No pass count falls.
 - A row keyed by one of the 8 word displays moves to `identifier`, with the cause "the word display is dropped (Task 3c)". The pass counts it moves are compared, not only listed.
 - A row that moves for one of the 3 fixed-text aliases is listed with its cause.
+- A row at one of the 8 boundaries whose member-keyed arm now fires (Task 3b Step 4) is listed with its source text and that cause.
+- A typescript row at a string or template fragment is listed with the cause "the shown id comes from the parser's symbol map" (Task 3b Step 6).
 - Anything else is Stop rule 5.
 
 ---
@@ -573,7 +578,9 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
     - `hydrate.rs:907, 919`: `read::stamp(facts.kind, facts.display(), …)`;
     - `arena/run_nodes.rs:536`: the `Kid` the typed reader dispatches on, through `admits`, `takes_tagged`, `scalar` and `router`, all taking `(grammar, display)`;
     - `run_nodes.rs:683`: a row built with `alias` directly;
-    - `run_nodes.rs:956, 966`: `shown_as_error(facts.display())`.
+    - `run_nodes.rs:956, 966`: `shown_as_error(facts.display())`;
+    - `spacing.rs::boundary_marks`: looks up `inner.display` in the holder's generated `boundary_arms` (Step 4 rekeys both sides);
+    - `arena/parsed.rs::runs_agree` and `aligned_kids` (`tool backer-parity`): compare a record's `Kid` with the tree's, the shown id included (Step 5).
   - The JavaScript row decoders in `packages/common/src`: every reader of `ALIASED` or of the word after a row's facts word, found with Infigraph `search`.
   - The parity tests, `read_census.rs` among them.
 
@@ -582,7 +589,20 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
   - **was re-deciding the kind:** it now reads it (the two `hydrate.rs` stamps);
   - **needs tree-sitter's shown id itself:** Stop rule 6, sent to sittir-design with the reader and the case.
 
-  For the generated `(grammar, display)` functions (`admits`, `takes_tagged`, `scalar`, `router`, `shows`, `relaxes`, `holds_inner`, `places_inner`), list per grammar the display ids each one tests. The answer for a union member can change only if one of #176 (typescript), #5 (scm), #157 or #166 (rust) is tested beside another member of its union, and any such case is Stop rule 6.
+  For the generated `(grammar, display)` functions (`admits`, `takes_tagged`, `scalar`, `router`, `shows`, `relaxes`, `holds_inner`, `places_inner`), list per grammar the display ids each one tests. The answer for a union member can change only if a union's shown id is tested beside one of its members, and any such case is Stop rule 6. The unions, as shown id ← grammar ids:
+
+  | grammar | unions |
+  |---|---|
+  | rust | 263 ← 264, 265; 157 ← 160; 166 ← 165 |
+  | typescript | 176 ← 99, 100; 244 ← 319; 289 ← 452, 453; 387 ← 454 |
+  | python | 219 ← 220; 187 ← 236; 223 ← 280; 206 ← 300; 207 ← 301; 185 ← 308 |
+  | regex | 20 ← 14 |
+  | scm | 5 ← 6 |
+
+  - They are the slot values whose `parseKindId` differs from their storage's id and is neither an alias symbol nor the word, joined with the named entries of each parser's `ts_symbol_map` folds (`GeneratedIdTables.folds`). Typescript's 176 ← 99, 100 is the map's: codegen's `parseKindId` says 99 today, which Step 6 fixes.
+  - A fold of a keyword onto the word (typescript 1 ← 54, python 1 ← 120) is a relaxation, which `decided_kind`'s relaxation arm decides, not a union.
+  - Go's 159 ← 268 and csharp's 233 ← 234, 235 and 238 ← 239 are on the rule-library branch. Their crates follow the same code once both PRs merge.
+  - **The presence keyword (regex).** `node-projection.ts::presenceKeyword` keys an aliased presence keyword by its `parseKindId`. Regex `dash` (#14, shown as #20) is one, in `character_class`'s `leading` and `trailing` and `class_range`'s `start` and `end`. List every run-time test of that id (the generated `presence = …` attributes and the macro's `presence_check`), each with whether it tests the tree's `(grammar, display)` at read or a row's kind over records. A test over records is Stop rule 6.
 
   The audit also confirms that no row id is reachable through `createEngine`: no API rows. The audit table goes in the PR body.
 - [ ] **Step 2: Write the failing test.** `rust/crates/sittir-parity-tests/tests/row_kind.rs` reads the paired corpora of all five grammars in arena storage. For every parsed leaf and every `MISSING` unit, the kind its cell holds equals the row's second id. It fails today on the union members (for example typescript `string_double`'s fragments: cell #99, row #176).
@@ -605,6 +625,7 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
     - The first arm lists the display ids the grammar's nodes are claimed by: the set the render module marks `display` today, which `ReadNode::shows` is derived from. Find the predicate `render-module.ts` uses for that attribute and call it.
     - Then one arm per relaxed display, from `relaxationTable`: the word rule's tokens with the word's id, and each word display's tokens with its id. Task 3c then drops the word-display arms and moves the word arm's source to the word references' `relaxedKeywords`.
     - A grammar with no such pairs emits `pub fn decided_kind(grammar: KindId, _display: KindId) -> KindId { grammar }`.
+    - The arm sets are built once, by `decidedKindOf` in `kind-id-rust.ts`, which returns the `(grammar, display) → kind` the match encodes. The match printer prints its arms, and Step 4's boundary emitter calls it, so the two emitters read one fact. It is exported.
   - **Delete:**
     - `RELAXED_KEYWORDS`, `RELAXED_DISPLAYS`, the generated `relaxes`;
     - `read::stamp`'s function-pointer form and `read::relaxes_nothing`;
@@ -621,11 +642,80 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
   - Replace the two `read::stamp(facts.kind, facts.display(), …)` calls in `hydrate.rs` with `facts.stamped_kind()`, since the row now holds the decided kind.
   - Change each reader as Step 1 recorded.
   - Do the same in the JavaScript decoders. Their word layout is unchanged; only the value is.
-- [ ] **Step 4: Verify.**
+- [ ] **Step 4: Boundary arms are keyed by the decided kind, on both paths.**
+  - **The finding.** The generated `EDGE_SITES` boundary arms are keyed by the parser's shown id, and `spacing.rs::boundary_marks` looks up `inner.display`. A union member's arm is keyed by its grammar id (rust `trait_bounds`' after arm is keyed 265, not 263), so it fires on neither path on master. After Step 3, records look up the decided kind (265) and find it, while the tree looks up the shown id (263) and misses: `record_render::a_listed_edge_chain_renders_the_same_bytes` fails.
+  - **Run time.** `boundary_marks` looks up `inner.stamp`.
+    - Every `EdgeLevel` carries `stamp` on both paths: `nodes::for_each_edge_part` computes it for each level with `ReadCtx::stamped_kind`, and `Lookups::edge_levels`' top level uses `at.stamp`. So no per-level work is added; only the key changes.
+    - Object storage renders through the tree (`ParsedTree`) and arena storage through records. Both reach `boundary_marks`, so this one change covers both.
+    - `EdgeLevel`'s doc says the boundary arm names a level by its stamp, not by its shown id.
+  - **Codegen.** `render-module.ts::boundaryElementsOf` keys each element by `decidedKindOf(its storage's grammar id, its parseKindId)`. An element with no `parseKindId` keeps its own id, which is already its decided kind.
+  - **Expected `options.rs` diff:**
+    - An arm keyed by a union's shown id splits by its elements' storages. An element stored as the shown id keeps that key, and an element stored as a member is keyed by the member's id. The arms keyed by a shown id today:
+      - rust 263: 10, in `use_clauses`, `tuple_pattern_elements`, `patterns`, `array_expression_list_elements` and `tuple_expression_elements`, before and after each;
+      - typescript 244: `extends_type_clause` after;
+      - python 219: `decorator` after;
+      - scm 5: `parameters` before and after.
+    - The arms keyed by a member's grammar id keep their key: rust 265 (`trait_bounds` after; `types` before and after) and typescript 319 (`implements_clause` after; `types` and `tuple_type_members`, before and after).
+    - No other key changes. An arm the emitter drops as `ambiguous` after the rekeying is Stop rule 6.
+  - **Expected rows.** The 8 member-keyed arms (rust 3, typescript 5) now fire on both paths. A validation row may move only at one of those boundaries. Each moved row goes in the PR body with its source text and the cause "the boundary arm keyed by the member's id fires". Any other move is Stop rule 5.
+  - **Test.** `record_render::a_listed_edge_chain_renders_the_same_bytes` passes. Add one source per member-keyed row (rust `trait_bounds` and `types`; typescript `implements_clause`, `types` and `tuple_type_members`), each holding a qualified type at the arm's edge, rendered alike in object and arena storage.
+- [ ] **Step 5: Backer parity compares decided kinds.** `arena/parsed.rs::runs_agree` and `aligned_kids` compare a record's kind with the tree child's decided kind, `decided_kind(kid.grammar, kid.display)`, not with its shown id. Otherwise every union member reports as differing.
+  - The working tree already has this (the kept kid's `display` replaced by its decided kind in `runs_agree`; the placed match in `aligned_kids`). Keep it, and name it in the PR body.
+  - Units still match on the tree kid's grammar id, shown id or unit id, as on master.
+  - **Expected:** `tool backer-parity`, which reads a corpus's TypeScript sources, reports on this branch what it reports on master. Its numbers go in the PR body.
+- [ ] **Step 6: The shown id comes from the parser's symbol map.**
+  - **The finding.** Four typescript slots carry `parseKindId` 99: `string_double.elements`, `string_single.elements`, `template_string.elements` and `template_literal_type.elements`. But parser.c's `ts_symbol_map` maps 99, 100 and 176 all to 176 (`sym__template_chars`), and tree-sitter issues 176. Every other slot value in all eight grammars agrees with the map (checked).
+  - **The root.** `link.ts::stampAliasTargetId` stamps `aliasedToId` from the entry it finds by the alias's name: `findEntryForKindName(kindEntries, 'string_fragment')` is #99, the first of the three symbols the parser names `string_fragment`. `deriveValuesForRule` copies `aliasedToId` into `parseKindId`.
+  - **The fix.** A symbol's shown id is its `ts_symbol_map` entry.
+    - The id tables carry it as `GeneratedIdTables.folds` (public id → its raw ids, read by `foldedSymbols`). `StampKindIdsCtx` gets them from the same tables its `kindEntries` come from.
+    - `stampAliasTargetId` maps the found id to its public id through them. Nothing else changes: the four slots are all alias sites, and every other `parseKindId` already agrees.
+  - **The predicted tables.** `predictKindCatalog` sets `folds: new Map()`, so a link over predicted tables would keep 99, a second derivation that disagrees.
+    - Predict the folds by tree-sitter's rule for a public symbol: symbols that share a name and kind are reported as one of them, an unaliased one if there is one, else the first in the parser's symbol order. Not checked against tree-sitter's source; the pin decides.
+    - `predict-id-tables.test.ts` pins the predicted folds equal to parser.c's for every grammar it covers, beside the rows it pins already. A mismatch the rule doesn't explain is Stop rule 6.
+  - **The test,** `packages/codegen/src/__tests__/parse-kind-ids.test.ts`. For every grammar with a committed parser, compile through `loadPackageIdTables` (gen's path). For every slot value with a `parseKindId` p:
+    - p is public: `ts_symbol_map[p] === p`;
+    - a value whose parse kind is its storage kind has p equal to its storage id's public id.
+
+    Write and run it before the fix. **Expected:** it fails on the four typescript slots (p 99, the map gives 176), and passes for rust, python, regex and scm. After the fix it passes for all five.
+  - **Expected generated diff:** typescript only, at those four slots: their `parseKindId` becomes 176 in `node-model.json5`, and so does whatever reads it there. Not checked: which other generated files read those slots' `parseKindId`. One candidate is `resolveSlotAliasPairs`, which keys a pair by `parseKindId` ≠ `storageKindId`, so its pair would move from the two template slots (storage 176) to the two string slots (storages 99, 100). List each hunk in the PR body. A hunk at another slot is Stop rule 4.
+  - **Expected rows:** a typescript row may move at a string or template fragment, with the cause "the shown id comes from the parser's symbol map".
+- [ ] **Step 7: `AnyNode` admits a fixed-text alias through its storage's variant.** This is the Stop rule 9 report on `stage_one_parity`. Its two tests, `queries_list_units_in_render_body_order` and `edge_levels_agree_from_render_bodies`, fail on rust `crate mod foo; …`, where records list 28 items and the tree 23.
+  - **What happens.** This was read from the working tree's generated code, not run.
+    - Tree-sitter issues `crate_visibility_modifier` (#476, an alias over `crate` #126) under `visibility_modifier` (#235).
+    - The read stores it as its storage's edged unit, `VisibilityModifierContentNodeSlot::Crate(Edges)` (arm `display(kind::_CRATE_VISIBILITY_MODIFIER)`), with the kind #476. Records list it as a unit of #476, and that row is right.
+    - The tree walk, `Backing::descendants_under`, skips a node `EngineGrammar::admits` refuses. `AnyNode`'s variant for the storage is `#[kind(kind::CRATE)] Crate(Edges)`, with no `display(kind::_CRATE_VISIBILITY_MODIFIER)`. So `AnyNode::admits(#126, #476)`, which looks up `__variant_of_kind(decided_kind(126, 476))`, which is `__variant_of_kind(476)`, finds no variant, and the walk skips the node.
+    - On master, `AnyNode` admitted #476 through the alias's own variant, `#[kind(display(kind::_CRATE_VISIBILITY_MODIFIER))] CrateVisibilityModifier`, which this plan removes. `CrateNode`, the storage's own choice, already reads `#[kind(kind::CRATE, display(kind::_CRATE_VISIBILITY_MODIFIER))]`.
+    - Rust's `Self_` (`self_module`) and typescript's `This` (`this_type`) are the same.
+    - So the 5 "extra" rows in records are 5 rows the tree drops. Not checked separately: that `edge_levels_agree_from_render_bodies` fails through the same skip.
+  - **Does the alias display appear in units?** Yes. A fixed-text alias is its storage's leaf at that position, read with the alias's kind, and both backings list it as a unit of that kind. It shares its storage's leaf, so no branch comes back.
+  - **The root.** Two derivations of the ids a fixed-text leaf admits:
+    - `render-module.ts::renderAnyNode` claims a fixed literal's `AnyNode` variant by `literal.ownId` only;
+    - the leaf's own choice prints the literal's `acceptedIds`, which `collectFixedLiterals` builds with its aliases' display ids (`aliasesByStorage`).
+  - **The fix.** `renderAnyNode` claims a fixed literal's variant by its own id plus its aliases' display ids.
+    - One helper gives a storage's display ids (the spec: display ids come from grouping aliases by storage type id). It serves `renderAnyNode`, `collectFixedLiterals`, `renderNodeDataStruct`'s `displayIds` and `node-projection.ts::nodeArgs`' `displays`.
+    - Today those compute it three ways: two by `findKindEntry(kindEntries, display.kind)`, one by `alias.kindId`.
+  - **Expected generated diff:** three lines. Rust `AnyNode`'s `Crate` and `Self_` arms and typescript's `This` arm each gain the alias's `display(...)`. Any other hunk is Stop rule 4.
+  - **Expected:** both `stage_one_parity` tests pass, and then Task 6 Step 3's three probes. A failure is Stop rule 9 again: report it, and don't put a branch back.
+  - **The four sites the census marked.** None of them causes the failure.
+
+    | site | end state |
+    |---|---|
+    | `node-map.ts::resolveSlotAliasPairs`'s `readAsItself` | As written. An envelope or alias over a non-terminal storage reads as itself. A fixed-text alias's storage is terminal, so its (alias, storage) pair stays a slot alias pair: the predicate is master's, renamed. |
+    | `render-rules.ts::ownsKindEdges` | As written. An alias owns no kind edges; its storage's are its own (the ruling: a node owns its layout when `modelType !== 'alias'`). |
+    | `render-rules.ts::seatedUnitKinds` | The set names storages. A seat child that is an alias over a fixed-text leaf adds its storage's kind (`storageNodeOf`) instead of being dropped, since whether a unit carries its own edges belongs to the storage. Each of the three storages is also seated directly today, so regen is byte-identical, and a hunk is Stop rule 4. |
+    | `site-preferences.ts::ownsLayout` | As written: `modelType !== 'alias'`, the same ruling. |
+
+- [ ] **Step 8: Verify.**
   - `row_kind.rs` passes.
   - `cargo test --workspace` and the `sittir-core` arena tests pass.
   - `pnpm exec vitest run packages/common` passes.
-  - The generated diff from this task is exactly `rust/crates/sittir-{rust,typescript,python,regex,scm}/src/render/kind_ids.rs` (`decided_kind` in, the tables and `relaxes` out), `render/node.rs`'s `stamp` line, and `lib.rs`'s `EngineGrammar` impl, in all five crates. Any other generated hunk from this task is Stop rule 4. Add these three to § Expected generated diff's check.
+  - The generated diff from this task is exactly:
+    - in all five crates, `render/kind_ids.rs` (`decided_kind` in, the tables and `relaxes` out), `render/node.rs`'s `stamp` line, and `lib.rs`'s `EngineGrammar` impl;
+    - Step 4's `options.rs` keys;
+    - Step 6's typescript hunks at the four slots;
+    - Step 7's three `AnyNode` lines.
+
+    Any other generated hunk from this task is Stop rule 4. These are in § Expected generated diff.
   - The PR body names two savings: no slice scan and only one indirect call per stamped node, at read only; and each union member's row writing no second word (about 148K words on matter.js; the census gives the number per corpus).
   - Ask sittir-prototype to run `read_census.rs` (its kind column, at `5e74e95a6` or later) on this branch's head over all nine corpora. Expected: the kind column is 0 everywhere, and the read's `stamp` equals the row's kind for every leaf. Put the census numbers in the PR body, the read words that fall (the union members' second words) among them.
   - Any other change is Stop rule 6.
@@ -933,7 +1023,16 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
 ### Task 7: Native (`content =` kept, `wraps_hidden` gone)
 
 - [ ] **Step 1:** Run `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` and `cargo test --workspace --no-default-features`. Expected: all pass, including `query::tests::an_envelope_slot_is_the_hidden_rule_it_wraps`.
-- [ ] **Step 2:** Python counts `content = content` in `rust/crates/sittir-python/src/render/node.rs` and `rust/crates/sittir-rust/src/render/node.rs` (expected ≥ 1 each), and `wraps_hidden` in `rust/crates` (expected 0). Commit only if a gate needed a fix.
+- [ ] **Step 2:** Python counts `content = content` in `rust/crates/sittir-python/src/render/node.rs` and `rust/crates/sittir-rust/src/render/node.rs` (expected ≥ 1 each), and `wraps_hidden` in `rust/crates` (expected 0).
+- [ ] **Step 3: The envelope path that takes its content's layout goes, if nothing reaches it.**
+  - **Why.** With no alias envelope left, every remaining envelope (`content = content`: rust `closure_parameter`, python `as_pattern_target`) is a supertype envelope, whose content is a child of the envelope's node. `read::envelope_layout`'s first arm takes the content's layout when the content names the envelope's own node, so no generated kind reaches it.
+  - **Prove it first.** Count that arm's hits over the five grammars' corpora in both storages, through the read and through `engine.rs::snapshot_layout`, with a counter in an uncommitted build. **Expected:** 0.
+  - **Then remove it:**
+    - the arm, and `envelope_layout`'s `taken` parameter;
+    - each piece of `sittir-node-macros/src/expand.rs::envelope_body` and `read.rs` that only feeds it. Read `envelope_body`'s `#hidden`, `#restore` and `#take_layout`, and `take_layout_keeping_at`, and list each one with whatever else reads it.
+  - **Gate:** Step 1's three cargo runs.
+  - A hit, or a gate that fails after the removal, is Stop rule 6. Report it with the case.
+- [ ] **Step 4: Commit** Step 3's removal, and any fix a gate needed.
 
 ### Task 8: Glossary, gates, Codex, PR
 
