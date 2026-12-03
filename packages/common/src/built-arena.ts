@@ -7,7 +7,7 @@ import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
 import type { TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, chunkOf, decodeListCell, decodeParsedCell, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, chunkOf, decodeListCell, decodeParsedCell, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, type ArenaRecordRef } from './built-ref.ts';
@@ -313,6 +313,8 @@ export class Arena {
 	readonly #release: ArenaRecords['release'];
 	readonly #cross: ArenaRecords['cross'];
 	#releasing = false;
+	readonly #wordMask: number;
+	readonly #releasedBit: number;
 	readonly #read: ArenaRecords['read'];
 	readonly #parse: ArenaRecords['parse'];
 	readonly #parsedChunks: (WritableWords | Uint8Array | undefined)[] = [];
@@ -340,6 +342,8 @@ export class Arena {
 
 	constructor({ format, owner, kinds, words, bytes, bump, release, cross, onFreed, read, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty }: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
 		this.format = format;
+		this.#wordMask = wordMaskOf(format);
+		this.#releasedBit = format.released;
 		this.owner = owner;
 		this.kinds = kinds;
 		this.#bump = bump;
@@ -821,7 +825,7 @@ export class Arena {
 	}
 
 	#heldIn(at: number, words: ChunkWords): boolean {
-		return words.length !== 0 && (words[wordOf(at, this.format)]! & this.format.released) === 0;
+		return words.length !== 0 && (words[at & this.#wordMask]! & this.#releasedBit) === 0;
 	}
 
 	/** Refuses the record at `at` once it is released. */
