@@ -1,0 +1,342 @@
+# Go and Java Read What Their Contracts Declare
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** every Go and Java read fits its vocabulary contract:
+- each member a path reads is a member its contract declares;
+- each member its contract requires is read;
+- each slot holds only kinds its contract admits.
+
+`V.Fits` checks all three, so the type check holds them in every grammar. Names and nesting follow go/ast for Go, and javac and the JLS for Java.
+
+**Authority:**
+- the bindings spec (`docs/superpowers/specs/2026-09-13-bindings-and-vocabulary-design.md`):
+  - the Decided entry on semantic names (2026-12-01, amended 2026-12-03): names and nesting follow the compiler AST;
+  - §3.5, sub-grammars (2026-12-03): a slot that admits two levels takes a gated `AnyWith…` type, and a construct the compiler gives a node of a level is a kind of that level;
+  - "a bounds clause is its bounds, read at its holder" (§3.2), and "No claim is placed" (§2.3);
+- the user's rulings, relayed by sittir-brainstorm:
+  - 2026-12-03, the rule-library plan's Status: the eight vocabulary extensions, Go's variadic variance, Java's labels and the `Fits` gap go to this follow-up;
+  - 2026-12-03, items 1–9 of the extensions (§ E), with item 7 reversing the 12-02 read of a Java type pattern;
+  - 2026-12-03, sub-grammar kinds mirror the host's namespace (`type.expression.unary.keyof`). The spec amendment and its census are pending. Every `type.` and `pattern.` path this plan names takes the name that census gives it (§ Mirror).
+
+**Base:** master after two merges: the rule-library branch (`feat/rule-library`, rule-library plan Tasks 1 and 1b), which brings Go and Java; and the vocabulary-names PR (`plans/2026-12-03-vocabulary-compiler-names.md`). Every contract name below is the one that PR leaves, for example:
+- N23's `target` and `iterable`;
+- C1's `alternative: [statement]`, C2's `finalizer`, C3's `statement.resource{items}`;
+- N5's `condition` and `message`;
+- U2's `type.generic.name`;
+- V1's `type.object` without `opening` and `closing`;
+- Y7's `attribute.arguments`.
+
+The implementer is named then. The work lands as one PR.
+
+**Status:** Drafted 2026-12-03 by sittir-design. Items 1–9 are ruled (item 5 is `literal.class{type}`). Open before handoff: the shapes and names in § Open, which writing the rows turned up, and the mirror census's names.
+
+**Sources:**
+- engine-api's census, read-only: the misfits at `bde7ae516` (`scratchpad/engine-api/misfits/census.md`), and the members read against the members declared at `d1fd8856c` (`fitsgap/fits-gap.md`; generated outputs at `b72ed0f01` are the same);
+- Go's and Java's `bindings.scm`, `.sittir/src/node-types.json` and `grammar.sittir.ts`, read at `72a0395c7`.
+
+go/ast, javac and the JLS are from memory and were not checked. "After" and "Edit" are expected, not probed. Task 2 rereads every Today at the base.
+
+**Already done on the rule-library branch, so no row repeats it:**
+- Go's predeclared type names read as `identifier` (114d0e569, the user's ruling), so no Go read throws on a type;
+- Java's interfaces read in the class's `implements` (a8b30a2);
+- `~pkg.List[int]` nests the tilde over the instantiated type (d1fd8856c).
+
+## Open before handoff
+
+These are shapes and names that items 1–9 don't cover. Writing the rows turned them up: § G, § J and § K need a path or member the vocabulary doesn't have. Each has a recommendation. A new name follows go/ast, javac or the JLS. "Build" is the portable input.
+
+| # | source | today | recommended read | build | alternative |
+|---|---|---|---|---|---|
+| O1 | `type Celsius float64` | the root `declaration`, which no contract has | `declaration.type.definition{name, typeParameters?, value}` (the Go spec's "type definition"; go/ast `TypeSpec` without `Assign`). `value` as on `declaration.type.type_alias` | `{$path: 'declaration.type.definition', name: 'Celsius', value: 'float64'}` | none found that reuses a path |
+| O2 | `interface { io.Reader; M(); ~int \| string }` | `type` (the whole interface) | `members: [declaration.member.method.signature{name: M}]`, `extends: [io.Reader, type.union{types: [type.operator.underlying{type: int}, string]}]`. The Go spec calls an embedded element "embedding", as typescript's `extends` | `{…, extends: ['io.Reader', {$path: 'type.union', types: [...]}]}` | go/ast's nesting: every element in `members`, with a member path for an embedded element (new) |
+| O3 | `` X int `json:"x"` `` | `tag` (no contract member) | `declaration.member.field{names: [X], type: int, tag: '`json:"x"`'}`: `tag?` (go/ast `Field.Tag`), gated on Go | `{…, tag: '`json:"x"`'}` | — |
+| O4 | `case 1, 2:` (Go), `case 1, 2 ->` (Java) | Go `statementList`, `types`; Java `switchLabels`; `value` unread | `clause.case.switch{values: [1, 2], statements}`: `values` (go/ast `CaseClause.List`, javac `JCCase.labels`), always a list as E9's `names`, gated on Go and Java. Typescript keeps `value`. A Go type switch's types sit in `values`, typed `V.Expression.AnyWithType<G>` (§3.5: go/ast reuses its expression node) | `{$path: 'clause.case.switch', values: ['1', '2'], statements: […]}` | arity `either` on `value`, which item 9 turned down |
+| O5 | `switch v := x.(type) { case int: … }` | `statement.switch` with `alias` | `statement.switch.type{name: v, value: x, cases}` (go/ast `TypeSwitchStmt`). `.(type)` is the refinement's fixed text | `{$path: 'statement.switch.type', name: 'v', value: 'x', cases: […]}` | — |
+| O6 | `a, b = b, a`; `return a, b` | `left`, `right`; `expressionList` | `expression.assignment{targets: [a, b], values: [b, a]}`; `statement.return{values: [a, b]}`. Go's lists are always lists, as E9's. `targets` is Python ast's `Assign.targets`, and `values` is E9's; go/ast says `Lhs`, `Rhs` and `Results`. The compound forms (`a += 1`) keep `left`/`right`, since Go allows one operand there | `{$path: 'expression.assignment', targets: ['a', 'b'], values: ['b', 'a']}` | — |
+| O7 | `for k, v := range m`; `for k, v = range m` | `content` | **(a)** `:=`: `target: declaration.variable{names: [k, v]}` (C4's rule, E9's names); `=`: `targets: [k, v]` (O6). `iterable: m` | `{$path: 'statement.loop.for_each', target: {$path: 'declaration.variable', names: ['k', 'v']}, iterable: 'm', statements: […]}` | (b) go/ast's `key?` and `value?`, with a `define` flag for `:=` |
+| O8 | `<-ch`; `a &^ b`; `a &^= b`; `ch <- v` | `expression.unary` with `operator`; unclaimed; `operator`; unclaimed | `expression.unary.receive`; `expression.binary.bitwise.and_not`; `expression.assignment.compound.bitwise_and_not`; `statement.send{channel, value}` (the Go spec's "receive operator", "bit clear (AND NOT)" and "send statement"; go/ast `ARROW`, `AND_NOT`, `SendStmt{Chan, Value}`) | `{$path: 'statement.send', channel: 'ch', value: 'v'}` | — |
+| O9 | `go f()`; `defer f()`; `select { case v := <-ch: … }`; `goto L`; `fallthrough` | unclaimed | `statement.go{call}`; `statement.defer{call}`; `statement.select{cases}` with `clause.case.select{communication, statements}`; `statement.goto{label}`; `statement.fallthrough` (go/ast `GoStmt{Call}`, `DeferStmt{Call}`, `SelectStmt`, `CommClause{Comm, Body}`, `BranchStmt`) | `{$path: 'statement.defer', call: {$path: 'expression.call', …}}` | — |
+| O10 | `map[K]V`; `chan T`, `chan<- T`, `<-chan T`; `interface { M() }` as a type | unclaimed | `type.map{key, value}`; `type.channel{element}` with `.send_only` and `.receive_only` (the grammar layer's variants); `type.interface{members, extends}` (go/ast `MapType`, `ChanType{Dir, Value}`, `InterfaceType`). The mirror census renames all three | `{$path: 'type.map', key: 'K', value: 'V'}` | — |
+| O11 | `var ( a = 1; b = 2 )`; `const ( … )`; `type ( A int; B = C )` | unclaimed groups | `declaration.variable{declarators: [declaration.variable{names: [a], values: [1]}, …]}`, as typescript reads `let a = 1, b = 2` (go/ast `GenDecl.Specs`). A single `var a = 1` reads the same, as go/ast keeps the `GenDecl`. `const (…)` is `declaration.constant{declarators}` | `{$path: 'declaration.variable', declarators: [{…}]}` | the `type ( … )` group has no recommendation: it needs a new holder path, or a splice of one node into several list elements (stop 6) |
+| O12 | `a[1:2:3]` | `operand`, `end`, `capacity` | `expression.slice{object, start?, stop?, capacity?}` (go/ast `SliceExpr{X, Low, High, Max}`). `end` → `stop`; `object` and `capacity` are gated on Go | `{$path: 'expression.slice', object: 'a', start: '1', stop: '2', capacity: '3'}` | — |
+| O13 | `package main`; `package a.b;` | unclaimed | `file{package?, statements}` (go/ast `File.Name`, javac's compilation unit package) | `{$path: 'file', package: 'main', statements: […]}` | — |
+| O14 | `{ … L: }` (a label at a block's end) | `empty_labeled_statement`, unclaimed | `statement.labeled{label: L}`, with `body?` optional for Go (go/ast's implicit `EmptyStmt`) | `{$path: 'statement.labeled', label: 'L'}` | — |
+| O15 | `final synchronized void f(final int x)` | `modifiers` | flags named for javac's `Flags`: `final` on methods and classes; `synchronized`, `native`, `transient`, `volatile`, `strictfp`, `sealed`, `nonSealed`, gated on Java. Annotations go in `attributes`. `final` on a parameter, a catch parameter or a for-each variable is the refinement `.constant`, as 12-02 reads `final` locals (`declaration.parameter.constant`). A field's `final` stays `readonly` (bindings line 32) | `{…, final: true, synchronized: true, parameters: [{$path: 'declaration.parameter.constant', …}]}` | — |
+| O16 | `int[][] a`; `int a[]`; `int f()[]`; `new int[3][4]` | `dimensions` | **(a)** `type.array` nests once per `[]`, as javac's `JCArrayTypeTree` does. That's a reauthor of `array_type` (`misreads-valid-syntax`): tree-sitter reads flat what javac nests. A `[]` after a name can't join the type (bindings have no join), so it stays a gated `dimensions` count. `new int[3][4]` is `expression.collection.list{type: int, lengths: [3, 4]}` (javac `JCNewArray.dims`) | `{$path: 'type.array', element: {$path: 'type.array', element: 'int'}}` | (b) flat `type.array{element, dimensions}` |
+| O17 | `case 1 ->`; `case Circle c when c.r > 0 ->`; `case 1: case 2:` | `clause.case.match` for every arrow, and `clause.case.switch` for every colon | The labels decide the path. Constant labels are `clause.case.switch{values, statements}` (O4). Pattern labels are `clause.case.match{pattern, guard?, statements \| body}`. `default` is `clause.case.default`. The arrow form is the refinement `.rule` (javac `CaseTree.CaseKind.RULE`). `case 1: case 2:` reads `values: [1, 2]`, an equal form of `case 1, 2:` (a preference) | `{$path: 'clause.case.switch.rule', values: ['1'], body: …}` | — |
+| O18 | `try (var r = open(); s) { … } catch (E e) { … } finally { … }` | `statement.resource{body, catchClauses, finallyClause, resources}` | `statement.try{resources: [declaration.variable{…}, s], statements, …}` (javac `JCTry.resources`, one node with the try). `statement.resource` stays Python's `with` (C3) | `{$path: 'statement.try', resources: [{$path: 'declaration.variable', name: 'r', value: …}, 's'], …}` | — |
+| O19 | `void f() throws E`; `sealed class A permits B` | `throws`, `permits` | `thrown: [type]` (javac `JCMethodDecl.thrown`) on methods and constructors; `permitting: [type]` (javac `JCClassDecl.permitting`) on classes and interfaces | `{…, thrown: ['E']}` | the source keywords, `throws` and `permits` |
+| O20 | `enum E { A(1) { void f() {} } }` | `arguments`, `body`, `modifiers` | `declaration.member.enum_member{name: A, arguments: [1], members: [...]}` (javac `JCNewClass{args, def}`) | `{…, arguments: ['1'], members: […]}` | — |
+| O21 | `record P(int x, int y) {}`; `P { … }` | `declaration.type.class` with `parameters`; a constructor | `declaration.type.class.record{name, components: [declaration.parameter{type: int, name: x}, …], implements, members}` (the JLS's "record components"; javac `Flags.RECORD`). A compact constructor is `declaration.member.constructor.compact` (javac `COMPACT_RECORD_CONSTRUCTOR`) | `{$path: 'declaration.type.class.record', name: 'P', components: […]}` | — |
+| O22 | `for (i = 0, j = 0; …; i++, j--)` | `content`, `updates` | `initializers: [...]` and `increments: [...]`, always lists, gated on Java (javac `JCForLoop{init, step}` are lists; Java has no comma operator). A declaring init, `for (int i = 0, j = 0; …)`, is one `declaration.variable` in `initializers` | `{…, initializers: [...], increments: [...]}` | — |
+| O23 | `synchronized (l) { … }`; `yield v;`; `A::b`; `@A String`; `@interface A {}`; `requires transitive m;` | unclaimed | `statement.synchronized{lock, statements}`; `statement.yield{value}`; `expression.member_reference{object, name}`; `type.annotated{attributes, type}`; `declaration.type.interface.annotation`; `clause.module.requires{name, transitive?, static?}`, with `.exports`, `.opens`, `.uses` and `.provides` (javac `JCSynchronized`, `JCYield`, `JCMemberReference`, `JCAnnotatedType`, `Flags.ANNOTATION`, `JCRequires`…) | `{$path: 'statement.yield', value: 'v'}` | — |
+
+Not checked: whether a kind no path claims, once a flattened slot holds it, is a misfit `Fits` reports (`V.Unmapped` against the slot's default). If it isn't, O8–O10, O13 and O23 still stand, since today those kinds read raw.
+
+### Mirror
+
+The 2026-12-03 ruling renames every `type.` and `pattern.` path, so the census for it decides these rows' names: E3 (`type.function`), E7 (`pattern.binding`), E8 (`type.operator.underlying`), G8 and O2 (`type.union`), G15 (`type.object`), J-rows that name `type.array`, `type.generic` or `pattern.struct`, O10, O16 and O23 (`type.annotated`). The rows below use today's names. Task 3 takes the census's.
+
+## Global Constraints
+
+- **Generated outputs are never hand-edited:**
+  - `packages/*/src/*` and `packages/*/.sittir/*`;
+  - `packages/*/grammar.bindings.ts`;
+  - `rust/crates/sittir-*/src/*`;
+  - `packages/types/src/vocabulary/augment.ts` and `features/index.ts`.
+
+  Regenerate with `pnpm exec tsx packages/cli/src/cli.ts tool vocabulary-features --write && pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write && pnpm run regen:all`. A new field rename needs the inventory, then gen, then the inventory again (a8b30a2).
+- **Where an edit goes:**
+  - a member rename is a capture in `packages/<g>/bindings.scm` on the upstream field, `(<node> <field>: (_) @<member>)`;
+  - a flatten is a deeper capture, `(<node> <field>: (<container> <list field>: (_) @<member>))`, as rust line 222 does;
+  - a path is the claim's capture;
+  - a vocabulary interface or flag is authored in its owning feature folder under `packages/types/src/vocabulary/features/`, gated on the language's feature;
+  - a grammar edit is member-level in `packages/<g>/grammar.sittir.ts`; a reauthor carries its cause and witnesses (`reauthored(…)`), as `generic_type` and `instanceof_expression` do.
+- **No claim is placed** (the spec, §2.3). A kind that depends on where its node sits is an alias the grammar layer writes at that site (E1, J-label).
+- **History and commits.** No stash, amend, rebase, revert or force-push. Never `--no-verify`. Commit by pathspec. Check in one call, then commit in a separate call.
+- **Glossary, not comments.** No explanatory comments in `packages/{codegen,common,tools,types}/src`. Glossary edits go through `mcp__infigraph__doc_entry`, and a new exported declaration gets its entry in the same commit.
+- **Naming.** No spec, plan, PR or task numbers in code, comments or docs, and no new jargon. Every new name is a row here.
+- **Tooling.** Use `tsrs` for type checks. grep inside a Bash command is blocked: use Infigraph `search` (`regex=true`), or python.
+- **API.** Every row is an API change. The PR body lists them all, source → before → after. **E2 changes typescript's and Java's existing reads** (`statement.switch.value` holds the expression inside the parentheses), and the body says so first.
+- **A failed gate stops the work.** Keep the failing state, with no revert, and report to sittir-design and sittir-brainstorm.
+- **The PR.** No merge and no arming without the user's word. The body starts `Owner: <the implementer>`.
+
+## Stop rules
+
+Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) the file, the step and the output, when any of these happens:
+1. Task 2's census differs from a row's Today, or a field a row's Edit names is missing from `packages/<g>/.sittir/src/node-types.json` (fields an inventory rename changed are read under their upstream name, as `result` at Go's line 12).
+2. `Fits` reports an entry no row covers, or still reports one after its row.
+3. A capture doesn't take: the member keeps its old name, the deeper pattern doesn't win over a general one, or an anchored pattern (`.`) or a negated field (`!name`) isn't supported by the bindings.
+4. A grammar edit changes the parse of an upstream or local corpus entry beyond the row's own fields.
+5. A generated hunk outside § Expected generated diff.
+6. A validation pass count falls, or a ceiling would rise.
+7. A row needs machinery the bindings don't have: a join, a split of one node into several, a value map, or a flag pushed from a holder to a child.
+8. A reauthored or edited rule doesn't generate: a tree-sitter conflict, or a rule-cause diagnostic.
+9. The sub-grammar check (`tool vocabulary-features --check`) reports an alias or a slot no row resolves.
+10. A step's output differs from its Expected line.
+
+## The rules
+
+engine-api's census sorts the Go and Java gaps into five rules. Each row names its rule.
+- **r1, a rename:** the member reads under its field's name, and the contract has another name for it. Go `expression.unary.operand` → `argument`.
+- **r2, a container read as one member:** the contract's member is the container's list. A deeper capture flattens it. Go `body` → `statements`.
+- **r3, grouped names:** go/ast holds several names in one node (E9).
+- **r4, a member the contract lacks:** a gated member named by go/ast or javac (an API row), a flag, or a refinement. Go `tag`, Java `throws`.
+- **r5, a member the path already spells:** the member goes (the renames plan's N26). Java's constructor `name` is not r5: it's the class's name, variable text the build needs, so it stays, gated on Java.
+
+## § E: the ruled extensions (items 1–9, 2026-12-03)
+
+| # | source | today → after | edit |
+|---|---|---|---|
+| E1 | `map[int]map[int]int{0: {1: 2}}`; `{1, 2}`; `{{0}: 2}` | the inner literal reads as its keyed element, or raw → `expression.collection.elided{elements: [element.pair{key: 1, value: 2}]}` ("elided" is the Go spec's word; go/ast `CompositeLit{Type: nil}`) | grammar: `literal_element`'s `literal_value` arm becomes `alias($.literal_value, $.elided_literal_value)`. The site decides, so no claim is placed. Bindings: `(elided_literal_value) @expression.collection.elided`, `(elided_literal_value elements: (literal_value_elements item: (_) @elements))`, and `(literal_element (_) @element)` |
+| E2 | `switch {`; `switch x + 1 {`; ts `switch (x) {`; java `switch (x) {` | `value: Expression.Parenthesized`, required → `value?: Expression.Any`, in every language; typescript and Java read through the parentheses | the `Statement.Switch` interface. Ts: `(switch_statement value: (parenthesized_expression (_) @value))`. Java: `(switch_expression condition: (parenthesized_expression (_) @value))` |
+| E3 | `func h() int`; `func g() (n int, err error)`; the same on methods, interface methods, function literals and function types | `returnType` → `results: [declaration.parameter]` on `declaration.function`, `declaration.member.method` and `.signature`, `expression.function` and `type.function`, gated on Go (go/ast `FuncType.Results`). `func h() int` reads `results: [declaration.parameter{type: int}]`, a nameless parameter, as the renames plan's Y6 reads rust's `fn(u8)`. `returnType` stays for the other languages | grammar: each `result` member's bare-type arm becomes `alias(field('type', $._simple_type), $.parameter_declaration)` on `function_declaration`, `method_declaration`, `method_elem`, `func_literal` and `function_type`. Bindings: lines 12, 18, 22 and 90 become `(<node> result: (parameter_declaration) @results)` and `(<node> result: (parameter_list elements: (parameter_list_elements item: (_) @results)))` |
+| E4 | `func(xs ...int) {}` | the read throws → `expression.function{parameters: [declaration.parameter.variadic{name: xs, type: int}], …}` | the `Expression.Function` interface's `parameters` admits `Declaration.Parameter.Variadic`, as `Declaration.Function`'s does |
+| E5 | `String[].class.getName()`; `int.class` | the type reads through into the expression slot, and the member's object is lost → `literal.class{type: type.array{element: String}}` (JLS §15.8.2). `literal` belongs to no level, so `type` is `V.Type.Any<G>`, and `expression.member.object` isn't widened | `(class_literal) @literal.class`, `(class_literal unannotated_type: (_) @type)`. A `Literal.Class` interface, gated on Java |
+| E6 | `return switch (i) { case 1 -> "a"; default -> "b"; };` | `statement.switch` in an expression slot, which the contract refuses → the alias `expression.switch` → `statement.switch`, gated on Java's expressions feature, as rust's `expression.if` → `statement.if` | the alias in the owning feature, as rust's `Expression.If = gate.In<RustExpressions, V.Statement.If>`. Bindings unchanged (line 82) |
+| E7 | `x instanceof String s`; `x instanceof final String s`; `case P(int c, int d) ->` | `declaration.variable` (`.constant`) and raw components → `pattern.binding{type, name}`, with `final` as `pattern.binding.constant` (javac `JCBindingPattern`). `instanceof.right` takes `V.Expression.AnyWithPattern<G>`: `Expression.Any`, `Type.Any` and `Pattern.Any`, gated on Java's pattern feature and off for typescript (javac `JCInstanceOf.pattern`). The record components read as patterns (R6) | bindings lines 158–159: `(type_pattern) @pattern.binding`, `((type_pattern final: "final") @pattern.binding.constant)`, `(type_pattern type: (_) @type name: (_) @name)`. The `AnyWith…` type joins the spec's §4.5 table, and the mirror amendment lands it |
+| E8 | `interface { ~[]byte \| ~string }` | the tilde is lost (`type.array`) → `type.operator.underlying{type: type.array{element: byte}}` (the Go spec's `UnderlyingType`; go/ast `UnaryExpr{Op: TILDE}`) | `(negated_type) @type.operator.underlying`, `(negated_type type: (_) @type)` |
+| E9 | `func f(a, b int)`; `[K, V any]`; `struct { X, Y int }`; `var a, b = 1, 2`; `const ( a = iota; b )` | `names` read where the contract has `name` → `names: [identifier]` on `declaration.parameter`, `declaration.type_parameter`, `declaration.member.field`, `declaration.variable` and `declaration.constant`, and `values` on the last two, gated on Go and always a list, as go/ast's (`Field.Names`, `ValueSpec{Names, Values}`). `name` stays for the other languages. `const ( a = iota; b )` reads `b` with no `values`, as go/ast leaves it | the interfaces; G4–G7, G9 and G10 |
+
+## § G: Go
+
+| # | path (rule) | source | today → after | edit |
+|---|---|---|---|---|
+| G1 | `declaration.function`, `.private`, `.public`, `.signature` (r2) | `func f() { g() }` | `body` → `statements` | the Go statement list, R1, at `(function_declaration body: …)` |
+| G2 | `declaration.member.method`, `.private`, `.public` (r2, r1) | `func (r *T) M() {}` | `body` → `statements`; `receiver` reads the list → `receiver: declaration.parameter{name: r, type: *T}` | R1 at `body`; `(method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (_) @receiver)))` in place of line 17. A variadic receiver is V2 |
+| G3 | `expression.function` (r2) | `func() { g() }` | `body` → `statements` (unread today) | R1 at `(func_literal body: …)` |
+| G4 | `declaration.parameter` (r3) | `func f(a, b int)` | E9 | `(parameter_declaration name: (_) @names)` |
+| G5 | `declaration.type_parameter` (r3) | `[K, V any]` | E9 | `(type_parameter_declaration name: (_) @names)`; bounds are G8 |
+| G6 | `declaration.member.field`, `.private`, `.public` (r3, r4, R3) | `X, Y int`; `*T`; `` X int `json:"x"` `` | `names`, `fieldDeclarationArm`, `tag` → `names`, `type` (an embedded field has no names, as go/ast's `Field{Names: nil}`), `tag?` (O3) | `(field_declaration name: (_) @names)`; `(field_declaration (field_declaration_arm type: (_) @type))`; `tag` stays as read once O3 adds it |
+| G7 | `declaration.variable`, `.private`, `.public` (r3, R2) | `var a, b int = 1, 2`; `a, b := 1, 2` | `content`, `left`, `names`, `right` → `names`, `type`, `values` (E9), within O11's group | `(var_spec name: (_) @names)`; `(var_spec value: (expression_list expression: (_) @values))`; `(var_spec (var_spec_arm type: (_) @type))`; `(var_spec (var_spec_arm value: (expression_list expression: (_) @values)))`; `(short_var_declaration left: (expression_list expression: (_) @names))`; `(short_var_declaration right: (expression_list expression: (_) @values))` |
+| G8 | `clause.bounds` (the spec's §3.2 rule) | `[T any]`; `[T int \| string]` | `bounds: [clause.bounds{types}]` → `bounds: [any]`; `bounds: [type.union{types: [int, string]}]` (a constraint's terms are a union; go/ast `BinaryExpr{Op: OR}`, read n-ary as the renames plan's C10 reads typescript's) | line 58 goes. `((type_constraint "\|") @type.union)`, `(type_constraint type: (_) @types)`; `(type_parameter_declaration type: (type_constraint . (_) @bounds .))` for one term, and `(type_parameter_declaration type: ((type_constraint "\|") @bounds))` for several. The same for `type_elem` in O2 |
+| G9 | `declaration.constant`, `.private`, `.public` (r3) | `const a, b = 1, 2`; `const c int = 3` | `constSpecGroup`, `names`; `name` unread → `names`, `type`, `values` (E9) | `(const_spec name: (identifier) @names)` (the field also holds `,`); `(const_spec (const_spec_group type: (_) @type))`; `(const_spec (const_spec_group value: (expression_list expression: (_) @values)))` |
+| G10 | `declaration` (O1) | `type Celsius float64` | the root `declaration` with `name`, `type`, `typeParameters` → `declaration.type.definition{name, typeParameters?, value}` | line 35 becomes `(type_spec) @declaration.type.definition`, with `(type_spec type: (_) @value)` under it. The struct and interface claims (lines 36–41) stay deeper |
+| G11 | `declaration.type.type_alias`, `.private`, `.public` (r1) | `type A = B` | `type` → `value` | `(type_alias type: (_) @value)` |
+| G12 | `declaration.type.struct`, `.private`, `.public` (r2) | `type P struct { X int }` | `type` → `fields` | `(type_spec type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (_) @fields)))))`. Task 2 reads the group's exact children |
+| G13 | `declaration.type.interface` (r2, O2) | `type I interface { M(); io.Reader }` | `type`; `members` unread → `members`, `extends` | `(type_spec type: (interface_type (interface_type_group (interface_elems item: (method_elem) @members))))`; `… item: (type_elem) @extends`, and `type_elem` as G8 |
+| G14 | `type.function` | `func(int) (string, error)` | `result` → `results` (E3) | E3 |
+| G15 | `type.object` (r2) | `struct { X int }` | `fieldDeclarationList` → `members` | `(struct_type field_declaration_list: (field_declaration_list … (field_declarations item: (_) @members)))`, as G12 |
+| G16 | `statement.import` (r2), `clause.import` | `import "fmt"`; `import ( "fmt"; f "os"; . "x"; _ "y" )` | `content`; the spec reads `name`, `path` on `clause.import`, which declares no members → `statement.import{names: ["fmt", clause.import.alias{name: "os", rename: f}, clause.import.wildcard{path: "x"}, clause.import.alias{name: "y", rename: _}]}`, as Python's `import a, b as c` (go/ast `GenDecl.Specs`). A spec without a name is transparent | `(import_declaration (import_spec) @names)`, `(import_declaration (import_spec_list (import_spec_list_group (import_specs item: (_) @names))))`; line 52 becomes `((import_spec !name path: (_) @element))`; `(import_spec name: (blank_identifier)) @clause.import.alias`. `names` admits `Literal.String` under Go, as the wildcard's `path` does |
+| G17 | `clause.import.alias` (r1) | `import f "os"` | `path`; `rename` unread → `name: "os"`, `rename: f` | `(import_spec name: (_) @rename path: (_) @name)`. `name` admits `Literal.String` under Go. `_`'s rename is `pattern.wildcard` (line 143), which the slot admits under Go |
+| G18 | `clause.import.wildcard.path` (census (b)) | `` import . `fmt` `` | `literal.string.raw` doesn't fit → the slot admits `V.Literal.String.Raw<G>` beside `Literal.String` | the wildcard interface (f3c3a07df's) |
+| G19 | `clause.case.switch` (r2, O4) | `case 1, 2: f()`; `case int, string:` | `statementList`, `types`; `value` unread → `values`, `statements` | R1 at `(expression_case statement_list: …)` and `(type_case …)`; `(expression_case value: (expression_list expression: (_) @values))`; `(type_case type: (_) @values)` |
+| G20 | `clause.case.default` (r2) | `default: f()` | `statementList` → `statements` | R1 |
+| G21 | `statement.switch` (r1, r4, E2, O5) | `switch v := f(); v { … }`; `switch x := y.(type) { … }` | `alias`, `elements`, `initializer`; `cases` unread → `cases`, `value?`, `initializer?` (go/ast `SwitchStmt.Init`; the member `statement.loop.counted` already names, here gated on Go); the type switch is O5 | `(expression_switch_statement elements: (_) @cases)`, the same on `type_switch_statement`; line 69 becomes `(type_switch_statement) @statement.switch.type`, with `alias: (expression_list expression: (_) @name)` |
+| G22 | `statement.if` (r2, r4, the renames plan's C1) | `if v := f(); v > 0 { … } else if … else { … }` | `consequence`, `initializer` → `statements`, `initializer?` (go/ast `IfStmt.Init`, gated on Go), `alternative: [statement]` (C1; go/ast `IfStmt.Else`) | R1 at `consequence`; `(if_statement alternative: (block …R1… @alternative))`, `(if_statement alternative: (if_statement) @alternative)` in place of line 64 |
+| G23 | `statement.block` (r2) | `{ f() }` | `statementList` → `statements` | R1 at `(block statement_list: …)` itself |
+| G24 | `statement.loop` (r2) | `for { … }`; `for x < 10 { … }` | `body`, `content` → `statement.loop{statements}`; `for cond {}` is `statement.loop.while{condition, statements}` (the Go spec's "for statement with single condition"; javac and tsc name the while loop) | grammar: the `for_statement` arm holding a bare `_expression` takes `field('condition', …)`. Bindings: `(for_statement condition: (_) @condition) @statement.loop.while`; R1 at `body` |
+| G25 | `statement.loop.counted` (r1, r2) | `for i := 0; i < n; i++ { … }` | `body`, `content`; `condition`, `initializer` unread → `initializer`, `condition`, `increment`, `statements` | `(for_statement (for_clause initializer: (_) @initializer))`, `condition: (_) @condition`, `update: (_) @increment`; R1 at `body` |
+| G26 | `statement.loop.for_each` (r2, O7) | `for k, v := range m { … }` | `body`, `content` → O7, `iterable`, `statements` | `(for_statement (range_clause right: (_) @iterable))`; the left side as O7 rules |
+| G27 | `statement.labeled` (r1) | `L: for { … }` | `statement` → `body` | `(labeled_statement statement: (_) @body)` |
+| G28 | `statement.return` (r1, O6) | `return a, b` | `expressionList` → `values` | `(return_statement expression_list: (expression_list expression: (_) @values))` |
+| G29 | `expression.assignment` and `.compound.*` (O6) | `a, b = b, a`; `a += 1` | `operator`, a list in `left`/`right` → the plain form pins `=` and reads `targets`, `values`; the compound forms read `left`, `right` | line 130 becomes `(assignment_statement operator: "=") @expression.assignment`, with `left: (expression_list expression: (_) @targets)` and `right: … @values`. The compound claims add `left: (expression_list . (_) @left .)` and the same for `right` |
+| G30 | `expression.call`, `expression.call.member` (r2) | `f(x)`; `make([]int, n)` | `content` → `function`, `arguments`, `typeArguments` | `(call_expression (call_expression_arm2 function: (_) @function arguments: (argument_list elements: (argument_list_elements (_) @arguments))))`; arm 1 (`make`, `new`) the same through `special_argument_list`. The arguments slot takes `V.Expression.AnyWithType<G>` (the spec's §4.5) |
+| G31 | `expression.cast` (r1) | `x.(T)` | `operand`, `type` → `expression`, `type` (Task 2 reads which `expression.cast` refinement declares `type`; a root that lacks it is an r4 row) | `(type_assertion_expression operand: (_) @expression)` |
+| G32 | `expression.cast.conversion` (r1, the renames plan's E1) | `T(x,)` | `operand`, `trailingComma`; `expression` unread → `expression`, `type`; the comma is a preference (already `preference('blank')`) | `(type_conversion_expression operand: (_) @expression)`; `trailing_comma` captured `@dropped` with a reason, as E1 |
+| G33 | `expression.instantiation` (r1) | `f[int, string]` | `type`, `types` → `function`, `typeArguments` | `(type_instantiation_expression type: (_) @function)`, `(type_instantiation_expression (types item: (_) @typeArguments))` |
+| G34 | `expression.collection.list`, `.map` (r2, r4) | `[]int{1, 2}`; `map[string]int{"a": 1}` | `body`, `type` → `elements`, `type?` (go/ast `CompositeLit.Type`; an API row on the family, gated on Go and Java, J24) | `(composite_literal body: (literal_value elements: (literal_value_elements item: (_) @elements)))` |
+| G35 | `expression.collection.struct` (r1, r2) | `P{X: 1}` | `body`, `type`; `fields`, `name` unread → `name`, `fields` | `(composite_literal type: (_) @name)` under the struct claims; `body` → `@fields` as G34 |
+| G36 | `expression.member` (r1) | `a.b` | `field`, `operand` → `property`, `object` | `(selector_expression operand: (_) @object field: (_) @property)` |
+| G37 | `expression.subscript` (r1) | `a[i]` | `operand` → `object` | `(index_expression operand: (_) @object)` |
+| G38 | `expression.slice` (r1, O12) | `a[1:2:3]` | `operand`, `end`, `capacity` → `object`, `stop`, `capacity` | `(slice_expression operand: (_) @object end: (_) @stop)` |
+| G39 | `expression.unary`, its refinements, `expression.reference` (r1, O8) | `-x`, `&x`, `<-ch` | `operand`, `operator` → `argument`; `<-` is O8's `expression.unary.receive` | `(unary_expression operand: (_) @argument)`; line 123's root claim pins no operator once every operator has a refinement |
+| G40 | `expression.update.increment`, `.decrement` (r1) | `i++` | `expression` → `argument` | `(inc_statement expression: (_) @argument)`, `dec_statement` the same |
+| G41 | `file` (r2, R4, O13) | `package main; import "fmt"; func main() {}` | `elements`, `topLevelDeclaration` → `package?`, `statements` | R4 |
+| G42 | `identifier.qualified` (r1) | `pkg.T` | `package` → `qualifier` | `(qualified_type package: (_) @qualifier)` |
+| G43 | `literal.string.multiline` (r1) | `` `a\nb` `` | `rawStringLiteralContent` → `elements` | `(raw_string_literal (raw_string_literal_content) @elements)` |
+| G44 | `type.generic` (the renames plan's U2) | `List[int]` | `type` → `name` | `(generic_type type: (_) @name)` |
+| G45 | `iota` | `const ( a = iota )` | unclaimed → `identifier`, as the predeclared type names (114d0e569: go/ast reads predeclared names as identifiers) | `(iota) @identifier` |
+
+## § J: Java
+
+| # | path (rule) | source | today → after | edit |
+|---|---|---|---|---|
+| J1 | `attribute` (r1; the renames plan's Y7) | `@A(x = 1)` | `name`, `arguments` → `path`, `arguments` | `(annotation name: (_) @path)`, `(marker_annotation name: (_) @path)` |
+| J2 | `clause.bounds` (the spec's §3.2 rule) | `<T extends A & B>` | `bounds: [clause.bounds{types}]` → `bounds: [A, B]` (javac `TypeParameter.bounds`) | line 68 goes; line 42 becomes `(type_parameter bounds: (type_bound type: (_) @bounds))` |
+| J3 | `clause.extends` (r2) | `class A extends B` | `extends: [clause.extends{type}]` → `extends: [B]`, as a8b30a2 placed `implements` | line 62 goes; line 10 becomes `(class_declaration superclass: (superclass type: (_) @extends))` |
+| J4 | `clause.extends.type` (r2) | `interface I extends A, B` | `typeList`; `types` unread → `extends: [A, B]` on the interface | line 63 goes; `(interface_declaration extends_interfaces: (extends_interfaces type_list: (type_list type: (_) @extends)))` |
+| J5 | `clause.case.switch`, `clause.case.match`, `clause.case.default` (O17, O4, R5) | see O17 | `switchLabels`, `switchLabel`, `content`; `value`, `pattern` unread → O17 | O17's claims, pinned by the label: `(switch_block_statement_group (switch_label (switch_label_arm expression: (_) @values)))`, `(switch_rule switch_label: (switch_label (switch_label_arm (pattern) @pattern)))`, `(… (guard expression: (_) @guard))`; a rule's body: `(switch_rule (block statements: (_) @statements))`, `(switch_rule (expression_statement expression: (_) @body))`, `(switch_rule (throw_statement) @statements)` |
+| J6 | `clause.catch` (r1, r2) | `catch (final A \| B e) { … }` | `body`, `catchFormalParameter` → `name`, `type`, `statements`; a multi-catch type is `type.union{types}` (javac `JCTypeUnion`); `final` is O15 | `(catch_clause body: (block statements: (_) @statements))`; `(catch_clause catch_formal_parameter: (catch_formal_parameter name: (_) @name))`; `catch_type` as G8, `\|` pinning `type.union` |
+| J7 | `clause.finally` (the renames plan's C2) | `try { … } finally { … }` | `block` → the clause goes; `statement.try{finalizer: [statement]}` | line 61 goes; `(try_statement_finally (finally_clause block: (block statements: (_) @finalizer)))` |
+| J8 | `clause.resource`, `.item`, `statement.resource` (O18) | `try (var r = open()) { … }` | `resources`, `content`, `body`, `catchClauses`, `finallyClause` → O18 | lines 66, 67 and 91 go; `(try_with_resources_statement) @statement.try`, `(… resources: (resource_specification (resources … (_) @resources)))`; `resource_arm` (R7) is a `declaration.variable` |
+| J9 | `declaration.constant`, `.private`, `.public` (r4) | `int A = 1, B = 2;` in an interface | `declarators`, `modifiers`; `name` unread → `declaration.constant{type, declarators: [declaration.variable{name, value}]}`, as typescript reads a declaration list. javac splits it into one variable per name; bindings can't split (stop 7). `declarators` on `declaration.constant` is an API row, gated on Java | `(constant_declaration declarator: (_) @declarators)`, `(variable_declarator) @declaration.variable` |
+| J10 | `declaration.member.constructor`, its visibilities (r2, r4) | `public C(int x) throws E { super(x); }` | `body`, `modifiers`, `name`, `throws` → `statements` (the `super(x)` call first, as javac's `stats`), `name` (stays, gated on Java: the class's name, variable text the build needs), `thrown` (O19), flags (O15) | `(constructor_declaration body: (constructor_body statements: (_) @statements))`, `(constructor_body explicit_constructor_invocation: (_) @statements)`; `compact_constructor_declaration` is O21 |
+| J11 | `declaration.member.enum_member` (O20) | `A(1) { … }` | `arguments`, `body`, `modifiers` → `arguments`, `members`, `attributes` | `(enum_constant arguments: (argument_list expression: (_) @arguments))`, `(enum_constant body: (class_body class_body_declarations: (_) @members))` |
+| J12 | `declaration.member.field` and its visibilities (r4) | `private int a = 1, b;` | `declarators` → `declarators: [declaration.variable{name, value?}]`, an API row on the field, gated on Java (J9's reason) | `(field_declaration declarator: (_) @declarators)` |
+| J13 | `declaration.member.method`, its visibilities, `.signature`, `.signature.abstract` (r2, r4, O15, O16, O19) | `@A public int[] f() throws E { … }` | `annotations`, `body`, `dimensions`, `throws` → `attributes`, `statements`, O16, `thrown` | `(method_declaration body: (block statements: (_) @statements))`; `(method_declaration annotations: (_) @attributes)` |
+| J14 | `declaration.member.static_block` (r2) | `static { … }` | `block`; `statements` unread → `statements` | `(static_initializer block: (block statements: (_) @statements))` |
+| J15 | `declaration.module` (r2, O23) | `open module m { requires a; }` | `annotations`, `body` → `attributes`, `statements` holding O23's directives | `(module_declaration body: (module_body module_directives: (_) @statements))` |
+| J16 | `declaration.parameter`, `.variadic`, `.receiver` (r1, O15, O16) | `final int x`; `String... xs`; `@A C this` | `dimensions`, `modifiers`, `annotations`, `unannotatedType`, `variableDeclarator`, `identifiers` → `type`, `name`, `attributes`, `.constant` (O15), O16 | `(spread_parameter unannotated_type: (_) @type)`, `(spread_parameter variable_declarator: (variable_declarator name: (_) @name))`, `(receiver_parameter unannotated_type: (_) @type)`; the receiver's qualifier identifiers are read by Task 2 into `name` |
+| J17 | `declaration.type.class` (r2, O15, O19, O21) | `public sealed class A permits B { … }` | `body`, `modifiers`, `parameters`, `permits`; `members` unread → `members`, flags, `permitting`; the record is O21 | `(class_declaration body: (class_body class_body_declarations: (_) @members))` |
+| J18 | `declaration.type.enum` and its visibilities (r2, r4) | `enum E implements I { A, B; void f() {} }` | `body`, `interfaces`, `modifiers`; `members` unread → `members` (the constants, then the body's declarations), `implements` (an API row on the enum, gated on Java; javac `implementing`) | `(enum_declaration body: (enum_body (enum_constants item: (_) @members)))`, `(… (enum_body_declarations class_body_declarations: (_) @members))`, `(enum_declaration interfaces: (super_interfaces type_list: (type_list type: (_) @implements)))` |
+| J19 | `declaration.type.interface` (r2, J4) | `interface I extends A { void f(); }` | `body`, `extendsInterfaces`, `modifiers`, `permits`; `members` unread → `members`, `extends`, `permitting` | `(interface_declaration body: (interface_body elements: (_) @members))` |
+| J20 | `declaration.type_parameter` (r1) | `<@A T extends B>` | `annotations`, `typeIdentifier` → `attributes`, `name` | `(type_parameter (type_identifier) @name)`, `(type_parameter annotations: (_) @attributes)` |
+| J21 | `declaration.variable`, `.constant` (O15) | `@A final int x = 1;` | `modifiers` → `attributes`; `final` stays the refinement (line 40) | the modifiers recipe (O15) |
+| J22 | `expression.assignment` (r1) | `a = b` | `operator` → pinned | line 142 becomes `(assignment_expression operator: "=") @expression.assignment` |
+| J23 | `expression.call`, `.member` (r2; a reauthor) | `a.b(x)`; `a.<T>b()`; `super.b()` | `content`; `function` unread → `expression.call{function: expression.member{object: a, property: b}, arguments: [x], typeArguments?}` (javac `JCMethodInvocation{meth: JCFieldAccess}`) | grammar: `method_invocation`'s `object '.' name` members are reauthored as an aliased `field_access` (`misreads-valid-syntax`: tree-sitter flattens what javac nests), with `type_arguments` left on the call. Bindings: `(method_invocation (field_access) @function)`, `(method_invocation name: (_) @function)` for a bare call, `(method_invocation arguments: (argument_list expression: (_) @arguments))` |
+| J24 | `expression.call.construct` (r1, r4) | `new @A T<>(x) { … }`; `o.new I()` | `annotations`, `classBody`, `content`, `type`; `function` unread → `function`, `arguments`, `members` (an API row: an anonymous class's body, javac `JCNewClass.def`), `attributes`; the qualified form's object is R7 | `(unqualified_object_creation_expression type: (_) @function)`, `(… (class_body class_body_declarations: (_) @members))` |
+| J25 | `expression.call.template` (r1) | `` STR."a \{b}" `` | `templateArgument`, `templateProcessor` → `arguments`, `function`, as typescript's tagged template | `(template_expression template_processor: (_) @function template_argument: (_) @arguments)` |
+| J26 | `expression.cast` (r1, R7) | `(A & B) x`; `(T) () -> 1` | `castExpressionArm`, `types`, `value`; `expression` unread → `type` (an intersection reads `type.intersection{types}`, the renames plan's C10), `expression` | `(cast_expression value: (_) @expression)`; `((cast_expression "&") …)` pins the intersection as G8 pins a union; `(cast_expression (cast_expression_arm type: (_) @type value: (_) @expression))` |
+| J27 | `expression.collection.list` (r2, O16) | `new int[]{1, 2}`; `{1, 2}`; `new int[3][4]` | `annotations`, `content`, `type`, `variableInitializers` → `type?` (G34), `elements`, `lengths` (O16), `attributes` | `(array_initializer (variable_initializers item: (_) @elements))`; `(array_creation_expression (array_creation_expression_arm2 value: (array_initializer …) ))` through to `@elements` |
+| J28 | `expression.member` (r1) | `a.b` | `field` → `property` | `(field_access field: (_) @property)` |
+| J29 | `expression.subscript` (r1) | `a[i]` | `array` → `object` | `(array_access array: (_) @object)` |
+| J30 | `expression.unary.*`, `expression.update.*` (r1) | `-x`; `++i`; `i--` | `operand`, `expression` → `argument`; the prefix form is the flag `prefix` (the contract's), not the path `expression.update.prefix` | `(unary_expression operand: (_) @argument)`; lines 136–141 keep the increment and decrement claims, and the prefix node captures `@prefix` as typescript's update expression does (Task 2 reads typescript's line) |
+| J31 | `file` (r1, O13) | `package a; import b; class C {}` | `toplevelStatements` → `statements`, `package?` | `(program toplevel_statements: (_) @statements)` |
+| J32 | `identifier.qualified` (r1, O23) | `a.b.C`; `a.@A B` | `scope`, `annotations` → `qualifier`; an annotated part is O23's `type.annotated` | `(scoped_identifier scope: (_) @qualifier)` |
+| J33 | `literal.number.float` (R7) | `1.5e3` | `content` (a raw arm) → the literal's text | claim each `decimal_floating_point_literal_arm*` `@literal.number.float`, or read the supertype as text (Task 2 picks the one `node-model.json5` allows) |
+| J34 | `modifier` (O15) | `public static final` | `modifier{elements}` → flags, refinements and `attributes` on the holder | line 177 goes; the modifiers recipe (O15) on every holder with a `modifiers` field |
+| J35 | `pattern` | `case Circle c ->` | `pattern{content}`, which declares no members → transparent | line 156 becomes `(pattern (_) @element)` |
+| J36 | `pattern.struct`, `pattern.struct.field` (r2, R6) | `P(int c, Q(var d))` | `content`, `recordPatternBody`; `fields`, `name` unread → `pattern.struct{type: P, fields: [pattern.binding{type: int, name: c}, pattern.struct{…}]}` (javac `JCRecordPattern{deconstructor, nested}`); the component claim goes | `(record_pattern (_) @type record_pattern_body: (record_pattern_body element: (_) @fields))`; line 160 goes |
+| J37 | `statement.assert` (R7; the renames plan's N5) | `assert x > 0 : "m";` | `content` → `condition`, `message?` | `(assert_statement (assert_statement_arm condition: (_) @condition message: (_) @message))` |
+| J38 | `statement.if` (r2, the renames plan's C1) | `if (c) { a(); } else b();` | `consequence` → `statements`, `alternative: [statement]` | as typescript's lines 202–203: `(if_statement consequence: (block statements: (_) @statements))`, `(if_statement consequence: (_) @statements)`; the alternative the same way into `@alternative` |
+| J39 | `statement.labeled`, `statement.break`, `statement.continue` (r1; Java's labels) | `l: for (;;) { break l; }` | `identifier`, `statement`; `label` reads a plain `identifier`, which `Identifier.Label` refuses → `label: identifier.label`, `body` | grammar: the label `identifier` of `labeled_statement`, `break_statement` and `continue_statement` is `alias($.identifier, $.label_name)`, tree-sitter-go's word, so the site decides. Bindings: `(label_name) @identifier.label`; `(labeled_statement statement: (_) @body)` |
+| J40 | `statement.loop.counted` (r1, r2, O22) | `for (int i = 0; i < n; i++) { … }` | `body`, `content`, `updates`; `initializer` unread → `initializers`, `condition`, `increments`, `statements` | `(for_statement init: (_) @initializers)`, `(for_statement (for_statement_arm init: (_) @initializers))`, `(for_statement update: (_) @increments)`; the body as J38 |
+| J41 | `statement.loop.do_while`, `.while` (r2) | `while (c) { … }` | `body` → `statements` | as J38 |
+| J42 | `statement.loop.for_each` (r2; a reauthor; the renames plan's N23 and C4) | `for (final String s : xs) { … }` | `body`, `dimensions`, `modifiers`, `name`, `type`, `value` → `target: declaration.variable.constant{type: String, name: s}`, `iterable: xs`, `statements` (javac `JCEnhancedForLoop{var: JCVariableDecl}`) | grammar: `enhanced_for_statement`'s modifiers, type, name and dimensions members are reauthored as an aliased `enhanced_for_variable` (`misreads-valid-syntax`: javac nests a variable). Bindings: `(enhanced_for_variable) @declaration.variable`, `((enhanced_for_variable (modifiers "final")) @declaration.variable.constant)`, `(enhanced_for_statement (enhanced_for_variable) @target value: (_) @iterable)` |
+| J43 | `statement.switch` (r1, E2) | `switch (x) { … }` | `body`, `condition` → `cases`, `value` | `(switch_expression body: (switch_block (_) @cases))`; E2 |
+| J44 | `type.array` (O16) | `int[][]` | `dimensions` → O16 | O16 |
+| J45 | `type.generic` (r1; the renames plan's U2) | `List<String>` | `content` → `name`, `typeArguments` | `(generic_type (_) @name type_arguments: (type_arguments (_) @typeArguments))` |
+
+## § V: Go's variadic variance (grammar patches)
+
+Each patch removes syntax tree-sitter-go accepts and the Go compiler rejects: a `reauthored('accepts-invalid-syntax', <witnesses>, …)` of the parameter list at that site, as the census tags it (b). A local corpus entry records the compiler's refusal. Not checked: whether `copy` can derive the variant lists from `parameter_list` without a whole-rule rewrite. If it can't, stop 8.
+- **V1, a variadic result:** `func h() (...int)`. Result lists admit no `variadic_parameter_declaration`.
+- **V2, a variadic receiver:** `func (r ...T) m() {}`. The receiver list admits no variadic parameter.
+- **V3, a variadic parameter before the last:** `func f(a ...int, b int)`. A parameter list admits a variadic parameter only last.
+
+## § R: raw arms
+
+Each of these lifted or upstream arms reads raw today. Its fields are captured through to the holder.
+
+| # | arm | edit |
+|---|---|---|
+| R1 | Go's statement list: `block` → `statement_list` → `statement_list_arm` → `statements`/`statement_list_group` | the recipe for each holder field `F` that holds a block: `(<holder> F: (block statement_list: (statement_list (statement_list_arm (statements item: (_) @statements)))))`, plus `(… (statement_list_arm (statement_list_group (empty_labeled_statement) @statements)))` and `(… (statement_list (empty_labeled_statement) @statements))`. `(empty_labeled_statement) @statement.labeled` (O14). Task 2 reads the exact chain from `node-types.json` |
+| R2 | Go `var_spec_arm` | G7 |
+| R3 | Go `field_declaration_arm` | G6 |
+| R4 | Go `source_file_arm1`, `source_file_arm2` | `(source_file (source_file_arm1 (_) @statements))`, `(source_file (source_file_arm2 [(function_declaration) (method_declaration) (import_declaration)] @statements))`, `(source_file (source_file_arm2 (package_clause (package_identifier) @package)))`. `terminator` is captured `@dropped` with a reason (the layout preference `source_file_text`) |
+| R5 | Java `switch_label_arm` | J5 |
+| R6 | Java `record_pattern_component_arm` | grammar: `record_pattern_component`'s arm is aliased `type_pattern` (JLS: a component pattern is a pattern), so it reads `pattern.binding` (E7); `record_pattern_component` is transparent |
+| R7 | Java `method_invocation_arm`, `object_creation_expression_arm`, `cast_expression_arm`, `assert_statement_arm`, `for_statement_arm`, `resource_arm`, `decimal_floating_point_literal_arm*` | J23, J24, J26, J37, J40, J8 and J33. The qualified creation `o.new I()` reads `object: o` on `expression.call.construct` (javac `JCNewClass.encl`), an API row gated on Java |
+
+## § K: kinds no path claims
+
+A flattened slot (R1, J15, J38) holds kinds that read raw today: Go's `go_statement`, `defer_statement`, `select_statement`, `goto_statement`, `fallthrough_statement`, `send_statement`, `var_declaration`, `const_declaration`, `type_declaration`, `channel_type`, `map_type` and `interface_type` as a type; Java's `synchronized_statement`, `yield_statement`, `method_reference`, `annotated_type`, `annotation_type_declaration`, `package_declaration` and the five module directives. O8–O11, O13 and O23 name their paths. Each claim follows its O row's read.
+
+## Expected generated diff
+
+- `packages/go/**` and `packages/java/**`: `src/*`, `.sittir/*` and `grammar.bindings.ts`;
+- `packages/types/src/vocabulary/augment.ts` and `features/index.ts`;
+- every grammar's `src/portable/map.ts` gains `reads` (Task 1);
+- typescript's `src/portable/*`: E2's switch read.
+
+Anything else is stop 5.
+
+## Tasks
+
+### Task 1: `Fits` checks every member, tests first
+
+**Files:** `packages/types/src/vocabulary/map.ts` (`GrammarMap`, `Fits`); `packages/codegen/src/emitters/overlays/portable/grammar-map.ts` (`emitGrammarMap`); `packages/types/tests/vocabulary-consumers.test-d.ts`; `packages/codegen/src/emitters/overlays/portable/__tests__/grammar-map.test.ts`.
+
+**Today:** `Fits` walks `G['overrides']` only. `mapSlots` drops a read slot the path's contract lacks (its `slotted` filter), so the map never shows it. A path with no override is never checked, and nothing compares a required contract member with what is read.
+
+- [ ] **Step 1: Write the failing tests.** In `vocabulary-consumers.test-d.ts`, three fixture maps over one contract path:
+  - one whose `reads` names a member the contract lacks: `// @ts-expect-error` on `Assert<Fits<…>>`;
+  - one whose `reads` leaves out a member every form of the contract requires: `// @ts-expect-error`;
+  - one that matches: `Assert<Fits<…>>` holds.
+
+  In `grammar-map.test.ts`, a case asserting that `emitGrammarMap` writes `reads` for a path with no override, holding a slot its contract lacks.
+- [ ] **Step 2: Run** `pnpm run type-check:tests` and `pnpm exec vitest run packages/codegen/src/emitters/overlays/portable/__tests__/grammar-map.test.ts`. Expected: the two `@ts-expect-error` lines are unused (TS2578), and the emitter case fails.
+- [ ] **Step 3: Implement.**
+  - `GrammarMap` gains `readonly reads: { readonly [path: string]: string }`, and `Contract` sets it `{}`.
+  - `emitGrammarMap` writes `readonly reads: { readonly '<path>': '<m>' | … }` for every path the build table holds arms for. The members are every arm's `slots`, `readOnly`, `content` and `sole` route names, without `$` members: the census's own measure. They are taken before `mapSlots`' `slotted` filter.
+  - `Fits` gains two checks over `G['reads']`:
+    - a member not in `keyof Defaults<G>[P]` is `Misfit<P, M>`;
+    - a member every union member of `Defaults<G>[P]` requires (no `$` member, and not one `G['decided']` decides for `P`) that `G['reads'][P]` lacks is `Misfit<P, M>`.
+
+    A path not in `Defaults<G>` is `Misfit<P, '$path'>`.
+- [ ] **Step 4: Run** Step 2's commands. Expected: both pass.
+- [ ] **Step 5: Regenerate** (the Global Constraints command), then type-check each grammar package with `tsrs --noEmit --noErrorTruncation`. Expected:
+  - typescript and rust: no misfit;
+  - python: none (the renames plan's N9, N26 and C3 resolved its three);
+  - go and java: a misfit list, which Task 2 records.
+
+  A typescript, rust or python misfit is stop 2.
+- [ ] **Step 6: Commit** (`feat(types): Fits checks every member a path reads and every member it requires`).
+
+### Task 2: Census at the base
+
+- [ ] **Step 1:** Record Task 1's Go and Java misfit lists in the plan's Status, and map each entry to its row (§ E, § G, § J, § R, § K). An entry with no row is stop 2. A row with no entry gets its Today reread.
+- [ ] **Step 2:** For every Edit, confirm the fields it names in `node-types.json` (stop 1), and read the chains the rows leave to this step: G12's group, R1's statement list, J16's receiver qualifier, J30's typescript prefix line and J33's float arms.
+- [ ] **Step 3:** Commit the Status (`docs(plan): go/java conformance — census at the base`).
+
+### Task 3: The vocabulary
+
+- [ ] **Step 1:** Take the mirror census's names for every `type.` and `pattern.` path (§ Mirror), and § Open's ruled names.
+- [ ] **Step 2:** Author each new path, member and flag in its owning feature folder, gated on the Go or Java feature the row names: § E, the r4 rows, and § Open as ruled. E2 changes `Statement.Switch` for every language; E4 widens `Expression.Function.parameters`; E6 adds the alias; E7's `V.Expression.AnyWithPattern<G>` follows the spec's §4.5 entry.
+- [ ] **Step 3:** `pnpm exec tsx packages/cli/src/cli.ts tool vocabulary-features --write`, then `--check`. Expected: no finding (stop 9).
+- [ ] **Step 4:** Commit (`feat(types): the Go and Java vocabulary extensions`).
+
+### Task 4: Go
+
+- [ ] **Step 1:** The grammar edits, member-level, in `packages/go/grammar.sittir.ts`: E1's alias, E3's result alias, G24's condition field, and § V's three reauthors with their witnesses and local corpus entries.
+- [ ] **Step 2:** The bindings rows: § E's Go rows, § G, R1–R4 and § K's Go kinds.
+- [ ] **Step 3:** Run the inventory, gen, then the inventory again, then `regen:all`. Expected: gen succeeds (stop 8); Go's misfit list is empty.
+- [ ] **Step 4:** `pnpm exec vitest run packages/go/tests`. Expected: green. Add to `packages/go/tests/typed-read-portable.test.ts` one read per row group, each reading the row's After in both storages.
+- [ ] **Step 5:** Commit by pathspec (`feat(go): Go reads what its contracts declare`).
+
+### Task 5: Java
+
+- [ ] **Step 1:** The grammar edits in `packages/java/grammar.sittir.ts`: J23's and J42's reauthors, J39's label alias, R6's alias and O16's `array_type` reauthor if (a) is ruled.
+- [ ] **Step 2:** The bindings rows: § E's Java rows, § J, R5–R7, the O15 modifiers recipe and § K's Java kinds.
+- [ ] **Step 3:** As Task 4 Step 3, for Java.
+- [ ] **Step 4:** `pnpm exec vitest run packages/java/tests`, with one read per row group added to `packages/java/tests/portable-read.test.ts`. Expected: green.
+- [ ] **Step 5:** Commit by pathspec (`feat(java): Java reads what its contracts declare`).
+
+### Task 6: The other languages, the gates and the PR
+
+- [ ] **Step 1:** E2 in `packages/typescript/bindings.scm`; regen. Expected: typescript's portable round trip unchanged in pass count, and its switch reads hold the inner expression.
+- [ ] **Step 2:** The three-way verification: targeted reads (Tasks 4 and 5); `sittir validate history` across every stable grammar, numbers compared (typescript, rust and python +0 −0; Go's and Java's counts recorded beside the rule-library plan's); the full unit suite, with any new failure isolated before it's accepted.
+- [ ] **Step 3:** The workspace type check (`pnpm run type-check`). Expected: 0, Go's and Java's `Misfit` errors gone.
+- [ ] **Step 4:** Open the PR. The body starts `Owner: <the implementer>`, then lists E2's change to existing reads, then every row's API change, source → before → after.
