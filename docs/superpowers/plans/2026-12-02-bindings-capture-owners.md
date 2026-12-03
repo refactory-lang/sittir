@@ -1,4 +1,4 @@
-# Bindings Tooling: One Owner Lookup, and a Write That Stops Before a Stale Model
+# Bindings Tooling: One Owner Lookup, and a Node Model Stamped With Its Inputs
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -8,7 +8,10 @@
    - `formsOf` doesn't.
 
    A capture whose owner is a name the grammar bindings show by alias (rust and typescript `qualified_identifier`, python `rest_pattern`, `map_rest_pattern`, `bare_tuple_pattern`, `block_statement`) passes the refusal but reaches no kind, with no error.
-2. **`bindings-inventory --write` stops when it changed a layer.** The node model it reads next was generated from the layer it just replaced, so it says to run gen first, and derives nothing.
+2. **`bindings-inventory` refuses a stale node model.**
+   - gen stamps `node-model.json5` with a hash of the inputs it was derived from, as `join-seams.json` carries its `inputs`.
+   - Before it derives anything from the committed model, `bindings-inventory` compares that stamp with the current inputs, and when they differ it says to run gen first.
+   - This covers every run, including a second `--write` before gen, which today reads the stale model again.
 
 **Spec:** the bindings-and-vocabulary spec §2.1, "Member captures are constructive and exhaustive": "The slot model … confirms that the capture resolves to a slot; it never adds a member." A capture that reaches no kind confirms nothing.
 
@@ -37,9 +40,10 @@
 Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) the file, the step and the output, when any of these happens:
 1. Step 1's census at the base differs from § What is known: a capture added or gone.
 2. A route, read entry or container differs between base and head (Task 2's gate) in any of the five grammars.
-3. `bindings-inventory --write` changes any `grammar.bindings.ts`, or `regen:all` (or `gen` for go and java) changes any generated file.
+3. `bindings-inventory --write` changes any `grammar.bindings.ts`, or `regen:all` (or `gen` for go and java) changes any generated file beyond Task 3's one `inputs` line in each `node-model.json5`.
 4. A refusal fires at the head on a grammar the base reads without error.
 5. A step's output differs from its Expected line.
+6. A reader of `node-model.json5` fails on the new top-level key `inputs`. Not checked: that every reader ignores a key it doesn't know; `tools/src/validate/common.ts::parseNodeModel` reads its keys by name.
 
 ## The decided shapes
 
@@ -72,21 +76,31 @@ export function captureReaches(model: SlotModel, slot: NamedSlotFact, kind: stri
   - Take it only if the reader has the pattern's line where it makes the slot fact.
   - Otherwise leave it out and say so in the PR body.
 
-**The `--write` stop** (`tools/src/inventory/index.ts::run`).
-- `--write` compares each grammar's new layer text with the file on disk before writing it.
-- When any layer changed, it finishes the loop (each grammar's write, summary and fixpoint gate) and then returns 1. Before anything reads the committed node model (`--check`'s steps and `deriveVocabulary`), it prints one line per changed grammar:
+**The node model's inputs stamp.**
+- **The inputs:** the grammar package's `grammar.sittir.ts`, its `base.ts` where there is one, and its `grammar.bindings.ts` with the `export const hash = …` line removed.
+  - These are the files gen evaluates the grammar from.
+  - The layer's hash line is left out because it changes with the vocabulary and `bindings.scm`, and the model is derived from the layer's rules, not from them.
+  - The codegen sources, the toolchain and the lockfile are left out, so a codegen change doesn't restamp every model. Gen and the generated-files manifest already cover those.
+- **The hash.** `nodeModelInputsHash(dir)` in `bindings/hash.ts`, beside `bindingsSourceHash`. It is sha256 over `<file>\0<text>\0` for each input in the order above, and a file that doesn't exist is skipped, as `computeSourceHash` skips one.
+  - It names the files through `GRAMMAR_ENTRY`, `BASE_ENTRY` and the layer's path (`bindingsModulePath`).
+  - It drops the hash line through `layerTextWithoutHash(text)` in `bindings/module.ts`, beside `printBindingsModule`. The writer and it share the line's prefix, `export const hash = `, as one constant. (`loadBindingsHash` reads the hash by parsing the module, which the stamp doesn't need.)
+- **The stamp.** `emitNodeModel` takes the hash in its config and writes it as the top-level key `inputs`, after `name` and `root`. gen computes it from the files it evaluated. Every grammar's `node-model.json5` gets one, a grammar without bindings included.
+- **The refusal.** `nodeModelStaleness(grammar, stamp, dir = grammarPackageDir(grammar))` in `bindings/hash.ts`, as `bindingsStaleness` is. It returns `undefined` when the stamp equals `nodeModelInputsHash(dir)`, and otherwise this line:
 
   ```text
-  <grammar>: grammar.bindings.ts changed, so its node model is stale. Run `pnpm exec tsx packages/cli/src/cli.ts gen --grammar <grammar> --all --output packages/<grammar>/src`, then bindings-inventory again.
+  <grammar>: node-model.json5 is stale against grammar.sittir.ts, base.ts and grammar.bindings.ts. Run `<regenerateGrammarCommand(grammar)>`, then bindings-inventory again.
   ```
 
-- When no layer changed, it goes on as today.
-- **No inputs stamp is added to the node model.** The stop covers the run that made the edit. A later run before gen still reads the stale model, as it does today.
+  - A missing stamp counts as stale.
+  - `assertNodeModelFresh` throws it, as `assertBindingsFresh` does.
+- **The two callers:**
+  - **`run`** (`tools/src/inventory/index.ts`) checks every grammar it was given after the `--write` loop and before `--check` and the derivation. When any is stale, it prints one line per stale grammar and returns 1, so the layers `--write` wrote stay written.
+  - **`loadInputs`** asserts freshness for each grammar, so every other reader of the committed model through the inventory refuses too: tests, and Task 2's routes dump.
+- **One mechanism.** Nothing compares the layer's text before and after `--write`. The stamp is the one test.
 - **One spelling of the gen command.** `regenerateGrammarCommand(grammar)` in `codegen/src/grammars.ts`, with the other facts of a grammar package, spells `pnpm exec tsx packages/cli/src/cli.ts gen --grammar <grammar> --all --output packages/<grammar>/src`.
-  - The new stop uses it.
+  - The refusal uses it.
   - So do the three sites that spell the same command today: `scripts/native-binary-freshness.ts::assertNativeBinaryFresh`, `emitters/render-module.ts::generatedHeader`, and `tools/src/bootstrap/templates.ts`.
-  - Their text doesn't change, so regen stays byte-identical (stop 3).
-- The `--write` option's help text gains ", and stops before the derivation when a layer changed". Regenerate `docs/cli-command-glossary.md` from the commander tree. Not checked: the generator's command; find it with Infigraph `search` for "cli-command-glossary".
+  - Their text doesn't change, so regen stays byte-identical except for the stamp (stop 3).
 
 **Examples:**
 
@@ -96,12 +110,16 @@ export function captureReaches(model: SlotModel, slot: NamedSlotFact, kind: stri
 | the 11 captures on master (e.g. rust `(scoped_identifier path: (_) @qualifier)`, owner `qualified_identifier`) | reach no kind; the member is routed by the slot's own name | reach the shown kinds and route the same slot under the same name: routes identical |
 | a capture on an owner the model has neither as a node nor as a shown name | passes silently | `bindings: <owner>'s @<name> names no kind the model has` |
 | rust `mutable_specifier` flag on `reference_expression_mut` | spelled flag route | unchanged |
-| `bindings-inventory --write` that changes typescript's layer | derives the vocabulary from the old node model | prints the stop line for typescript, exits 1 |
-| `bindings-inventory --write` that changes nothing | derives | derives (unchanged) |
+| `bindings-inventory --write` that changes typescript's layer | derives the vocabulary from the old node model | writes the layer, prints the stale line for typescript, exits 1 |
+| a second `bindings-inventory` run, before gen | derives from the old node model again | prints the same line, exits 1 |
+| after `gen --grammar typescript` | derives | derives |
+| a change to the layer's hash line only (a vocabulary edit) | derives | derives: the stamp doesn't cover that line |
 
-**API rows:** none on the engine surface or in generated outputs.
-- The tool changes: `bindings-inventory --write` exits 1 and stops when it changed a layer.
-- `resolveRoutes` gains one refusal message: "names no kind the model has".
+**API rows:**
+- **`node-model.json5` (generated, public):** every grammar's file gains the top-level key `inputs`, the hash of the files its model was derived from. Regen is otherwise byte-identical.
+- **The tool:** `bindings-inventory` refuses to derive from a stale node model, and exits 1 with the line above.
+- **`resolveRoutes`** gains one refusal message: "names no kind the model has".
+- **None** on the engine surface.
 
 ## Tasks
 
@@ -115,11 +133,15 @@ export function captureReaches(model: SlotModel, slot: NamedSlotFact, kind: stri
   - **An unknown owner.** A non-flag rename capture whose owner is neither a model node nor a shown name: `resolveRoutes` throws "names no kind the model has". Fails today: no throw.
   - **A spelled flag** on a variant form whose selector no slot holds is still routed by `spelledFlagRouteOf`. Passes before and after.
   - Run them. Expected: the first two fail, the third passes.
-- [ ] **Step 3: The `--write` stop's test,** in `packages/tools/tests/inventory/bindings-inventory.test.ts`. The write step takes the file reader and writer as parameters (the test injects them), so no repository file is written.
-  - A changed layer: `run` returns 1, prints the stop line naming the grammar, and the derivation isn't called.
-  - No change: it derives.
-
-  Run it. Expected: fails.
+- [ ] **Step 3: The stamp's tests,** in `packages/codegen/src/bindings/__tests__/hash.test.ts`, beside `bindingsStaleness`'s. They run over a fixture package directory.
+  - `nodeModelInputsHash`:
+    - is equal when only the layer's `export const hash` line changes;
+    - differs when another line of the layer, `grammar.sittir.ts` or `base.ts` changes;
+    - doesn't fail when there is no `base.ts`.
+  - `nodeModelStaleness`:
+    - `undefined` for the current hash;
+    - the stale line, naming the grammar and the gen command, for another hash or none.
+  - Run them. Expected: they fail, since the functions don't exist.
 
 ### Task 2: One owner lookup and the refusals
 
@@ -135,26 +157,32 @@ export function captureReaches(model: SlotModel, slot: NamedSlotFact, kind: stri
   - `pnpm run regen:all`, and `gen` for go and java, change no generated file (stop 3).
   - `bindings-inventory --check` passes for the five grammars.
 
-### Task 3: The `--write` stop
+### Task 3: The inputs stamp
 
 - [ ] **Step 1:** `regenerateGrammarCommand`, and its three existing callers (§ The decided shapes).
-- [ ] **Step 2:** the comparison and the stop in `run`, and the help text.
-- [ ] **Step 3: Verify.**
-  - Task 1 Step 3's test passes.
-  - `pnpm run regen:all` is byte-identical.
+- [ ] **Step 2:**
+  - `nodeModelInputsHash`, `nodeModelStaleness` and `assertNodeModelFresh`;
+  - the stamp in `emitNodeModel`, and gen passing it;
+  - the two callers, `run` and `loadInputs`.
+- [ ] **Step 3: Regen.**
+  - Run `pnpm run regen:all`, and `gen` for go, java and csharp.
+  - **Expected:** each grammar's `node-model.json5` gains its `inputs` line, and nothing else changes anywhere (stop 3). Check it with python over `git diff`: every changed line is a `node-model.json5` line that starts with `"inputs":`.
+- [ ] **Step 4: Verify.**
+  - Task 1 Step 3's tests pass.
   - Then, by hand, in the worktree:
-    1. add a line to typescript's `bindings.scm` that renames a field;
-    2. run `--write`: it prints the stop line and exits 1;
-    3. run gen for typescript, then `--write` again: it derives.
-    4. Remove the line, and run `--write` and gen again: the tree is back to the base. Check it with `git status`.
+    1. Add a line to typescript's `bindings.scm` that renames a field.
+    2. Run `bindings-inventory --write`. It writes the layer, prints the stale line for typescript and exits 1.
+    3. Run `bindings-inventory` again with no option. It prints the same line and exits 1.
+    4. Run gen for typescript, then `bindings-inventory --write`. It derives and exits 0.
+    5. Remove the line, then run `--write` and gen again. The tree is back to Step 3's head; check it with `git status`.
 
 ### Task 4: Glossary, gates, PR
 
 - [ ] **Step 1: Glossary,** through `doc_entry`:
   - `replace` `captureReaches` ("The kinds each capture reaches"): a capture reaches the kinds its owner's held forms hold, and a spelled flag passes through where no form holds its selector;
   - `edit` `resolveRoutes` for the refusal "names no kind the model has";
-  - `create` `heldForms` (now exported) and `regenerateGrammarCommand`;
-  - `edit` `run` (the inventory tool) for the stop.
+  - `create` `heldForms` (now exported), `regenerateGrammarCommand`, `nodeModelInputsHash`, `nodeModelStaleness` and `assertNodeModelFresh`;
+  - `edit` `emitNodeModel` for the `inputs` stamp, and `run` and `loadInputs` (the inventory tool) for the refusal.
 
   Then `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`. Expected: no rise.
 - [ ] **Step 2: Gates on the final head:**
@@ -166,7 +194,7 @@ export function captureReaches(model: SlotModel, slot: NamedSlotFact, kind: stri
   - Body: `Owner: <the implementer>`.
   - The example table, with the base and head routes dump as the evidence of no route change.
   - The census of Task 1 Step 1.
-  - The tool rows (§ API rows).
+  - The API rows, the `node-model.json5` stamp first.
   - Whether the line origin went in.
   - It ends with the generated-with line and the session link.
 - [ ] **Step 4: Report** to sittir-brainstorm with the PR link and the head sha. Tick this plan's steps and update its Status line on the branch.
