@@ -136,6 +136,7 @@ A type that changes after all is an API row too, and goes in the PR body.
 - **typescript 98 → 93:** −1 seated, −4 mounted.
 - **python 52 → 50:** −1 seated, −1 mounted. Each python row that stays is stop 6.
 - **go, java, csharp:** unchanged.
+- **`portable-generated-build.test.ts`'s `UNGENERATED_CEILINGS`, rust 601 → ≤ 589.** The user granted the rule library's raise from 589 to 601: 12 `clause.import.wildcard` structures from the rust corpus entry "Use declarations" are not generated on the base. The seated case generates them, and the other rows' paths may generate more. Task 1 Step 3 counts the exact target, and Task 5 sets the ceiling to it. Typescript 612 and python 333 are lowered to Task 1 Step 3's targets; neither rises.
 - `packages/tools/validation-report.json` is committed, as `validate` wrote it, in the same commit as the ceilings.
 
 ### Task 1: The census at the base
@@ -149,6 +150,10 @@ A type that changes after all is an API row too, and goes in the PR body.
   - Python's `within` matches one of the two readings (stop 7).
   - No mount has an `outer` (stop 8).
   - The emitted-call shapes in § The decided shapes hold. A shape that differs is recorded, with the reason, as a `Ruling:`.
+- [ ] **Step 3: The ungenerated targets.** At the base, run `portable-generated-build.test.ts` and list each grammar's ungenerated structures by `$path`, as its `NOT_GENERATED` match names them.
+  - A grammar's target is its count minus the structures whose path one of the 18 rows makes generated.
+  - **Expected:** rust counts 601, of which 12 are `clause.import.wildcard`, so its target is at most 589.
+  - A rust count other than 601, or a wildcard count other than 12, is stop 11.
 
 ### Task 2: The seated case, tests first
 
@@ -215,6 +220,7 @@ A type that changes after all is an API row too, and goes in the PR body.
 - [ ] **Step 3:** `pnpm exec tsx packages/cli/src/cli.ts validate counts --node-storage object`, then `--node-storage arena`, then `pnpm run validate:history`.
   - **Expected:** no pass count falls. The `portable-emit-unfit-slot` counts are § Expected ceilings.
   - Lower `diagnostic-ceilings.json`, and commit it with `validation-report.json`.
+  - Set `UNGENERATED_CEILINGS` to Task 1 Step 3's targets, and check that the test passes at them. A count above its target is stop 11.
 - [ ] **Step 4:** The full unit suite. Isolate a new failure with a WIP commit and a detached switch to the base, never a stash.
 - [ ] **Step 5: Commit** by pathspec.
 
