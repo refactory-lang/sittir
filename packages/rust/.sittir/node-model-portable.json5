@@ -22972,13 +22972,27 @@
       ],
       "slots": [
         {
-          "name": "useWildcardGroup",
-          "route": "slot",
-          "slot": "use_wildcard_group",
+          "name": "path",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "use_wildcard_group",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "use_wildcard_group",
+          "slot": "path",
+          "multiple": false,
           "path": [
             {
               "owner": "use_wildcard",
               "slot": "use_wildcard_group"
+            },
+            {
+              "owner": "use_wildcard_group",
+              "slot": "path"
             }
           ]
         }

@@ -2963,17 +2963,10 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
+              "type": "SYMBOL",
               "name": "use_wildcard_group",
-              "content": {
-                "type": "SYMBOL",
-                "name": "use_wildcard_group",
-                "metadata": {
-                  "symbolSource": "group-lift"
-                }
-              },
               "metadata": {
-                "fieldSource": "override"
+                "symbolSource": "group-lift"
               }
             },
             {

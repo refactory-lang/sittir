@@ -979,16 +979,17 @@ export const build: PortableBuildTable = {
 					builder: 'asterisk',
 					slots: [
 						{
-							name: 'name',
+							name: 'path',
 							steps: [
 								{
-									key: 'name'
+									key: 'path'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [253, 'name'],
+									at: [253, 'path'],
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
@@ -1005,7 +1006,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name']
+							required: ['path']
 						}
 					]
 				}
@@ -12958,7 +12959,7 @@ export const build: PortableBuildTable = {
 						[250, 'providers'],
 						[251, 'name'],
 						[252, 'argument'],
-						[253, 'name'],
+						[253, 'path'],
 						[254, 'name'],
 						[257, 'name'],
 						[258, 'name'],
@@ -13071,7 +13072,7 @@ export const build: PortableBuildTable = {
 						[250, 'providers'],
 						[251, 'name'],
 						[252, 'argument'],
-						[253, 'name'],
+						[253, 'path'],
 						[273, 'scope']
 					]
 				},

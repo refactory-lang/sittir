@@ -744,14 +744,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.import.wildcard.path: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.constant.constSpecGroup: routed, but its interface does not declare it"
   },
   {
@@ -2383,14 +2375,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "clause.import.alias: path has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.import.wildcard: path has no exact set"
   },
   {
     "scope": "grammar",

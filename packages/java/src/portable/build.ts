@@ -55,6 +55,36 @@ const unseated = (
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
 };
+type clause_import_wildcard$253_path$Item =
+	| Text<JavaMap, 'identifier'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| PathInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified'];
+const clause_import_wildcard$253_path = (value: clause_import_wildcard$253_path$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('clause.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 273])) return value;
+		return unseated('clause.import.wildcard.path', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case undefined:
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('clause.import.wildcard.path', value);
+		default:
+			return unbuilt('clause.import.wildcard.path', value);
+	}
+};
 type expression_assignment_compound_add$174_left$Item =
 	| Text<JavaMap, 'identifier'>
 	| BuildInput<JavaMap, 'expression.member'>
@@ -23887,7 +23917,7 @@ const statement_import$252_argument = (value: statement_import$252_argument$Item
 	switch (value.$path) {
 		case 'wildcard':
 		case 'clause.import.wildcard':
-			return unbuilt('statement.import.argument', value);
+			return clause_import_wildcard$253(value);
 		case 'identifier':
 			return identifier$1(value);
 		case 'qualified':
@@ -24833,6 +24863,15 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 			return unbuilt('statement.throw.expression', value);
 	}
 };
+const clause_import_wildcard$253 = (
+	input: PathInput<JavaMap, 'clause.import.wildcard', 'wildcard'>
+): ReturnType<typeof b.asterisk> => {
+	const unroutedSlot = unroutedIn(input, ['path']);
+	if (unroutedSlot !== undefined) return unrouted('clause.import.wildcard', unroutedSlot);
+	return b.asterisk(
+		input.path === undefined ? missing('clause.import.wildcard.path') : clause_import_wildcard$253_path(input.path)
+	);
+};
 const comment_block$118 = (input: PathInput<JavaMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
@@ -25474,6 +25513,9 @@ const statement_try$332 = (
 	if (unroutedSlot !== undefined) return unrouted('statement.try', unroutedSlot);
 	return b.tryStatementFinally({});
 };
+const clause_import_wildcard = (input: PathInput<JavaMap, 'clause.import.wildcard'>) => {
+	return clause_import_wildcard$253(input);
+};
 const comment_block = (input: PathInput<JavaMap, 'comment.block'>) => {
 	return comment_block$118(input);
 };
@@ -25666,6 +25708,7 @@ const statement_try = (input: PathInput<JavaMap, 'statement.try'>) => {
 	return statement_try$332(input);
 };
 export const portableBuild = {
+	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: Object.assign(comment_block, { doc: comment_block_doc }), line: comment_line },
 	expression: {
 		assignment: {

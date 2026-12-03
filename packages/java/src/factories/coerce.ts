@@ -4201,7 +4201,7 @@ export function coerceToImportDeclaration(
 	});
 }
 
-export function resolveAsterisk_name(value: T.Asterisk.LooseConfig['name']): Admit<T.Asterisk['_name']> {
+export function resolveAsterisk_path(value: T.Asterisk.LooseConfig['path']): Admit<T.Asterisk['_path']> {
 	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K11, _K40);
 }
 
@@ -4210,11 +4210,11 @@ export function coerceToAsterisk<const I extends T.Asterisk.Loose>(
 ): ReturnType<typeof F.buildAsterisk>;
 export function coerceToAsterisk(input: T.Asterisk.Loose): ReturnType<typeof F.buildAsterisk> {
 	if (isNodeOfKind(input, TSKindId.Asterisk)) return input as unknown as ReturnType<typeof F.buildAsterisk>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'name', TSKindId.Asterisk))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'path', TSKindId.Asterisk))
 		currentHandle()?.admit?.(TSKindId.Asterisk, [input], undefined, true);
 	return F.buildAsterisk(
 		_resolveOne<T.Identifier | T.ScopedIdentifier>(
-			configFieldOr(input, 'name', () => input, TSKindId.Asterisk),
+			configFieldOr(input, 'path', () => input, TSKindId.Asterisk),
 			_K11,
 			_K40
 		)
@@ -7841,7 +7841,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		provides_module_directive: ['provided', 'providers'],
 		package_declaration: ['annotations', 'name'],
 		import_declaration: ['static', 'argument'],
-		asterisk: ['name'],
+		asterisk: ['path'],
 		enum_declaration: ['modifiers', 'name', 'interfaces', 'body'],
 		enum_body: ['enumConstants', 'enumBodyDeclarations'],
 		enum_body_declarations: ['classBodyDeclarations'],

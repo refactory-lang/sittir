@@ -5735,15 +5735,15 @@ export function buildAsterisk<V extends Admit<T.Identifier | T.ScopedIdentifier>
 	value: V & RefuseUndeclared<V>
 ): T.Asterisk.Bound;
 export function buildAsterisk(value: Admit<T.Identifier | T.ScopedIdentifier>): T.Asterisk.Bound {
-	const _name = value;
+	const _path = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'asterisk', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'asterisk', { path: _path });
 	const node = {
 		$type: TSKindId.Asterisk as const,
-		_name,
+		_path,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: () => hydrateStoredSlot(node, '_name'),
+		path: () => hydrateStoredSlot(node, '_path'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -5754,7 +5754,7 @@ export function buildAsterisk(value: Admit<T.Identifier | T.ScopedIdentifier>): 
 		[HANDLE]: handle,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: buildAsterisk$with$name, [RECEIVER]: node };
+	node.$with = { path: buildAsterisk$with$path, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Asterisk.Bound;
 }
@@ -5762,15 +5762,15 @@ export function buildAsterisk(value: Admit<T.Identifier | T.ScopedIdentifier>): 
 function buildAsterisk$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'name':
+		case 'path':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
 				rebuilt(node, handle, () => buildAsterisk(value))
 			);
 	}
 	throw new Error(`asterisk has no $with.${setter}`);
 }
-function buildAsterisk$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildAsterisk$with(receiverOf(this, '$with.name'), 'name', args);
+function buildAsterisk$with$path(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildAsterisk$with(receiverOf(this, '$with.path'), 'path', args);
 }
 
 export function buildEnumDeclaration<

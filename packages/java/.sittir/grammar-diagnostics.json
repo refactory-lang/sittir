@@ -763,14 +763,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.import.wildcard.name: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "clause.resource.item.content: routed, but its interface does not declare it"
   },
   {
@@ -2535,14 +2527,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "clause.implements: typeList has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.import.wildcard: name has no exact set"
   },
   {
     "scope": "grammar",

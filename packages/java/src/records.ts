@@ -340,7 +340,7 @@ export const records = {
 		static_: { word: 2, bit: 0 },
 		argument: { word: 3, width: 3, forms: 1, built: 3 }
 	},
-	AsteriskNode: { words: 5, builtWords: 3, name: { word: 2, width: 3, forms: 1, built: 2 } },
+	AsteriskNode: { words: 5, builtWords: 3, path: { word: 2, width: 3, forms: 1, built: 2 } },
 	EnumDeclarationNode: {
 		words: 14,
 		builtWords: 6,

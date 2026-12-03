@@ -313,7 +313,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['static', 0, 'static', '_static', 88],
 		['argument', 1, undefined, '_argument']
 	],
-	253: [['name', 0, undefined, '_name']],
+	253: [['path', 0, undefined, '_path']],
 	254: [
 		['modifiers', 0, undefined, '_modifiers'],
 		['name', 1, undefined, '_name'],
@@ -1690,10 +1690,10 @@ export const structure: StructureTable = Object.freeze({
 	},
 	253: {
 		kind: 'asterisk',
-		required: [['_name', 'name']],
-		single: [['_name', 'Asterisk.name']],
-		nodeOnly: [['_name', 'Asterisk.name', 'buildIdentifier(…)', [1, 273]]],
-		config: ['name']
+		required: [['_path', 'path']],
+		single: [['_path', 'Asterisk.path']],
+		nodeOnly: [['_path', 'Asterisk.path', 'buildIdentifier(…)', [1, 273]]],
+		config: ['path']
 	},
 	254: {
 		kind: 'enum_declaration',

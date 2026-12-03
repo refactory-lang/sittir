@@ -19012,16 +19012,16 @@ fn prepare_import_declaration<N: ImportDeclarationPrepare + ?Sized>(node: &mut N
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ASTERISK, layout = [kind::DOT, kind::STAR], words = 5, built_words = 3, order = [name], edges = ([slot(name)], [token(kind::STAR)]), fields = AsteriskFields, prepare = AsteriskPrepare, view = AsteriskNodeRecord, prepare_fn = prepare_asterisk)]
+#[node(kind = kind::ASTERISK, layout = [kind::DOT, kind::STAR], words = 5, built_words = 3, order = [path], edges = ([slot(path)], [token(kind::STAR)]), fields = AsteriskFields, prepare = AsteriskPrepare, view = AsteriskNodeRecord, prepare_fn = prepare_asterisk)]
 pub struct AsteriskNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
-    pub name: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    #[wire(key = "_path")]
+    #[slot(field = field::PATH, word = 2, width = 3, forms = 1, built = 2)]
+    pub path: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for AsteriskNode {
@@ -19082,7 +19082,7 @@ fn prepare_asterisk<N: AsteriskPrepare + ?Sized>(node: &mut N, overlay: &mut N::
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(253), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.path, overlay, ctx)?;
     Ok(())
 }
 
@@ -33511,9 +33511,9 @@ fn render_import_declaration<N: ImportDeclarationFields + ?Sized>(node: &N, w: &
 }
 
 fn render_asterisk<N: AsteriskFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let name = node.name();
+    let path = node.path();
     w.edge(::sittir_core::types::KindId(253), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::sittir_core::types::ItemIndex(0), w, |w| path.render(w))?;
     w.site_at(options::SITE_ASTERISK_DOT_BEFORE);
     w.text(".")?;
     w.site_at(options::SITE_ASTERISK_DOT_AFTER);

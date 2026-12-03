@@ -684,7 +684,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "path"
 		},
 		{
 			"kind": "seam",

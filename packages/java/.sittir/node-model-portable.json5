@@ -668,13 +668,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "path",
           "route": "slot",
-          "slot": "name",
+          "slot": "path",
           "path": [
             {
               "owner": "asterisk",
-              "slot": "name"
+              "slot": "path"
             }
           ]
         }

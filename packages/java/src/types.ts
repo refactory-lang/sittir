@@ -4231,14 +4231,14 @@ export interface ImportDeclaration {
 
 export interface Asterisk {
 	readonly $type: TSKindId.Asterisk;
-	readonly _name: Identifier | ScopedIdentifier;
+	readonly _path: Identifier | ScopedIdentifier;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _path: 'path';
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
+		readonly path: SlotHint<T.Identifier | T.ScopedIdentifier>;
 	};
-	readonly name: () => Identifier | ScopedIdentifier;
+	readonly path: () => Identifier | ScopedIdentifier;
 }
 
 export interface EnumDeclaration {
@@ -10799,7 +10799,7 @@ export interface AsteriskNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	Asterisk.Bound,
-	'name',
+	'path',
 	TSKindId.Asterisk,
 	Asterisk.Parsed,
 	never

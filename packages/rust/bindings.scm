@@ -279,6 +279,7 @@
 (use_list) @clause.import.list
 (scoped_use_list) @clause.import.list.scoped
 (use_wildcard) @clause.import.wildcard
+(use_wildcard (use_wildcard_group path: (_) @path))
 (macro_rule) @clause.macro.rule
 (higher_ranked_trait_bound) @clause.bounds.higher_ranked
 (removed_trait_bound) @clause.bounds.removed

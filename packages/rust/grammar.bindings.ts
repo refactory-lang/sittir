@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "839bfdfe6a4d24b3f583aa7d69cd40d19254cfa67db9d9b514f5ed4022641685";
+export const hash = "ac61c8e3b769fe7ab111eaf330817c01c2d79358c506f7898d926280e56f404f";
 
 export const renames = {
 	source_file: "file",
@@ -171,7 +171,6 @@ export default grammar(
 			unary_expression: { "1": field("argument") },
 			use_as_clause: { "0": field("name"), "2": field("rename") },
 			use_list: { "1/0": field("use_clauses") },
-			use_wildcard: { "0/0": field("use_wildcard_group") },
 			where_clause: { "1/0": field("where_predicates") },
 			where_predicate: { "0/0/2": alias("qualified_identifier") },
 			parameters_elements: { ".": lead("attributed_parameter", "receiver", match("attributed_parameter", [match("self_parameter"), match("parameter", { "name": [match("self")] }, "receiver_parameter_declaration")])) },

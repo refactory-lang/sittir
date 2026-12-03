@@ -177,7 +177,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'typeList'>;
 		};
 		readonly 'clause.import.wildcard': {
-			readonly $forms: V.Form<'name'>;
+			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified'>;
+			readonly $forms: V.Form<'path'>;
 		};
 		readonly 'clause.resource': {
 			readonly $forms: V.Form<'resources'>;
@@ -8388,6 +8389,7 @@ export interface JavaMap extends V.GrammarMap {
 	};
 	readonly facts: {};
 	readonly decided: {
+		readonly 'clause.import.wildcard': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.member.constructor': {
 			readonly parameters: 'declaration.parameter.receiver';
 			readonly typeParameters: 'declaration.type_parameter';
@@ -8543,6 +8545,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 			};
 		};
+		readonly 'clause.import.wildcard': { readonly path: { readonly 'identifier.qualified': 'qualified' } };
 		readonly 'declaration.constant': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';

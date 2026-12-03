@@ -22434,7 +22434,7 @@ pub struct UseWildcardNode {
     #[height]
     height: u16,
     #[wire(key = "_use_wildcard_group")]
-    #[slot(field = field::USE_WILDCARD_GROUP, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 3, forms = 1, built = 2)]
     pub use_wildcard_group: Option<::sittir_core::SlotValue<UseWildcardGroupNode>>,
 }
 

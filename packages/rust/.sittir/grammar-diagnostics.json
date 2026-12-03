@@ -915,6 +915,14 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "clause.import.wildcard: path's step at useWildcardGroup is not a plain slot"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "comment.block.doc: arm 340's content slot places its text inside a container"
   },
   {

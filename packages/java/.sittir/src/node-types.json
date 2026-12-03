@@ -1094,7 +1094,7 @@
     "type": "asterisk",
     "named": true,
     "fields": {
-      "name": {
+      "path": {
         "multiple": false,
         "required": true,
         "types": [

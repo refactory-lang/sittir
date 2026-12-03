@@ -6112,8 +6112,8 @@ export function wrapAsterisk(data: T.Asterisk, tree: TreeHandle): T.Asterisk.Par
 	const node = {
 		...data,
 		$type: TSKindId.Asterisk as const,
-		name() {
-			return hydrateSlot<T.Identifier | T.ScopedIdentifier>(this, '_name', tree);
+		path() {
+			return hydrateSlot<T.Identifier | T.ScopedIdentifier>(this, '_path', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -6131,7 +6131,7 @@ export function wrapAsterisk(data: T.Asterisk, tree: TreeHandle): T.Asterisk.Par
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: wrapAsterisk$with$name, [RECEIVER]: node };
+	node.$with = { path: wrapAsterisk$with$path, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Asterisk.Parsed;
 }
@@ -6140,17 +6140,17 @@ function wrapAsterisk$with(node: Held, setter: string, args: readonly unknown[])
 	const data = node[INPUT] as T.Asterisk;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.Asterisk['_name']>) =>
+		case 'path':
+			return applySetter(args, (v: NonNullable<T.Asterisk['_path']>) =>
 				rebuilt(node, handle, () =>
-					wrapAsterisk({ ...$edited(data), _name: admitSlot(handle, TSKindId.Asterisk, 'name', v) }, tree)
+					wrapAsterisk({ ...$edited(data), _path: admitSlot(handle, TSKindId.Asterisk, 'path', v) }, tree)
 				)
 			);
 	}
 	throw new Error(`asterisk has no $with.${setter}`);
 }
-function wrapAsterisk$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapAsterisk$with(receiverOf(this, '$with.name'), 'name', args);
+function wrapAsterisk$with$path(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapAsterisk$with(receiverOf(this, '$with.path'), 'path', args);
 }
 
 export function wrapEnumDeclaration(data: T.EnumDeclaration, tree: TreeHandle): T.EnumDeclaration.Parsed {
@@ -16320,7 +16320,7 @@ function viewImportDeclaration(data: RecordPosition, tree: TreeHandle): T.Import
 	return node as unknown as T.ImportDeclaration.Parsed;
 }
 
-function viewAsterisk$name(this: RecordHandle) {
+function viewAsterisk$path(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 3, 1, 2);
 }
 function viewAsterisk(data: RecordPosition, tree: TreeHandle): T.Asterisk.Parsed {
@@ -16331,7 +16331,7 @@ function viewAsterisk(data: RecordPosition, tree: TreeHandle): T.Asterisk.Parsed
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewAsterisk$name,
+		path: viewAsterisk$path,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16343,7 +16343,7 @@ function viewAsterisk(data: RecordPosition, tree: TreeHandle): T.Asterisk.Parsed
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, [RECEIVER]: node };
+	node.$with = { path: $with$path, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Asterisk.Parsed;
 }
@@ -19978,6 +19978,9 @@ function $with$parameters(this: Received<RecordPosition>, ...args: unknown[]): u
 }
 function $with$parenthesizedExpression(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.parenthesizedExpression'), _wrap, 'parenthesizedExpression', args);
+}
+function $with$path(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.path'), _wrap, 'path', args);
 }
 function $with$permits(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.permits'), _wrap, 'permits', args);

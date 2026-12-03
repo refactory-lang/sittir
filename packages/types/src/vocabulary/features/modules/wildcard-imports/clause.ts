@@ -6,7 +6,7 @@ export namespace Clause {
 		export interface Wildcard<G extends GrammarMap, K extends Under<'clause.import.wildcard'> = 'clause.import.wildcard'> extends SubKindOf<V.Clause.Import<G, K>> {
 			// claimed by pr
 			readonly $path: K;
-			readonly useWildcardGroup?: Slot<G, K, 'useWildcardGroup', unknown>;
+			readonly path?: Slot<G, K, 'path', V.Identifier.Any<G> | V.Literal.String<G>>;
 			// r only
 		}
 	}

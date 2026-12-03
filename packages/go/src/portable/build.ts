@@ -64,6 +64,36 @@ const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[
 	if (first === undefined) throw new Error(owner + ' requires at least one element');
 	return [first, ...items.slice(1)];
 };
+type clause_import_wildcard$135_path$Item =
+	| PathInput<GoMap, 'literal.string'>
+	| TailInput<GoMap, 'literal.string', 'string'>
+	| GoMap['nodes']['literal.string']
+	| BuildInput<GoMap, 'literal.string.raw'>
+	| TailInput<GoMap, 'literal.string.raw', 'raw'>
+	| GoMap['nodes']['literal.string.raw'];
+const clause_import_wildcard$135_path = (value: clause_import_wildcard$135_path$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.wildcard.path', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('clause.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [226, 227])) return value;
+		return unseated('clause.import.wildcard.path', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'string':
+		case 'literal.string':
+			return literal_string$227(value);
+		case 'raw':
+		case 'literal.string.raw':
+			return literal_string_raw$226(value);
+		default:
+			return unbuilt('clause.import.wildcard.path', value);
+	}
+};
 type declaration_parameter_variadic$150_name$Item =
 	| Text<GoMap, 'identifier'>
 	| BuildInput<GoMap, 'identifier'>
@@ -1773,6 +1803,17 @@ const type_pointer$159_type = (value: type_pointer$159_type$Item) => {
 			return unbuilt('type.pointer.type', value);
 	}
 };
+const clause_import_wildcard$135 = (
+	input: PathInput<GoMap, 'clause.import.wildcard'>
+): ReturnType<typeof b.importSpec> => {
+	const unroutedSlot = unroutedIn(input, ['path']);
+	if (unroutedSlot !== undefined) return unrouted('clause.import.wildcard', unroutedSlot);
+	return b.importSpec({
+		path:
+			input.path === undefined ? missing('clause.import.wildcard.path') : clause_import_wildcard$135_path(input.path),
+		name: 136
+	});
+};
 const comment_block$110 = (input: PathInput<GoMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
@@ -2030,6 +2071,9 @@ const type_pointer$159 = (input: PathInput<GoMap, 'type.pointer', 'pointer'>): R
 	if (unroutedSlot !== undefined) return unrouted('type.pointer', unroutedSlot);
 	return b.pointerType(type_pointer$159_type(input.type));
 };
+const clause_import_wildcard = (input: PathInput<GoMap, 'clause.import.wildcard'>) => {
+	return clause_import_wildcard$135(input);
+};
 const comment_block = (input: PathInput<GoMap, 'comment.block'>) => {
 	return comment_block$110(input);
 };
@@ -2134,6 +2178,7 @@ const type_parenthesized = (input: PathInput<GoMap, 'type.parenthesized'>) => {
 	return type_parenthesized$155(input);
 };
 export const portableBuild = {
+	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: comment_block, line: comment_line },
 	declaration: { parameter: { variadic: declaration_parameter_variadic } },
 	literal: {

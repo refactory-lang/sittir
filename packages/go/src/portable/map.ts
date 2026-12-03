@@ -93,6 +93,10 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'path'>;
 		};
 		readonly 'clause.import.wildcard': {
+			readonly path:
+				| V.Read<GoMap, 'literal.string'>
+				| V.Read<GoMap, 'literal.string.raw'>
+				| T.InterpretedStringLiteral.Parsed;
 			readonly $forms: V.Form<'path'>;
 		};
 		readonly 'comment.block': {
@@ -6142,6 +6146,7 @@ export interface GoMap extends V.GrammarMap {
 	};
 	readonly facts: {};
 	readonly decided: {
+		readonly 'clause.import.wildcard': { readonly path: 'literal.string' };
 		readonly 'declaration.function': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.function.private': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.function.public': { readonly typeParameters: 'declaration.type_parameter' };
@@ -6211,6 +6216,9 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
+		};
+		readonly 'clause.import.wildcard': {
+			readonly path: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 		};
 		readonly 'declaration.function': {
 			readonly parameters: {

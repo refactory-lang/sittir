@@ -85,7 +85,7 @@ export default grammar(enrich(base), wire({
 			const [keyword, modifier, , , end] = original.members;
 			return seq(keyword, modifier, field('argument', choice($._name, $.asterisk)), end);
 		}),
-		asterisk: reauthored('semantic-gap', WILDCARD_WITNESSES, ($) => seq(field('name', $._name), '.', '*')),
+		asterisk: reauthored('semantic-gap', WILDCARD_WITNESSES, ($) => seq(field('path', $._name), '.', '*')),
 		field_access: reauthored('semantic-gap', QUALIFIED_SUPER_FIELD_WITNESSES, ($, original) => {
 			const [object, , dot, member] = original.members;
 			return seq(object, dot, field('field', choice(...member.content.members, $.super)));

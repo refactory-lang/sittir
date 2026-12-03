@@ -7910,28 +7910,28 @@ export function buildAsterisk<V extends Admit<T.Identifier | T.ScopedIdentifier>
 	value: V & RefuseUndeclared<V>
 ): T.Asterisk.Bound;
 export function buildAsterisk(value: Admit<T.Identifier | T.ScopedIdentifier>): T.Asterisk.Bound {
-	const _name = value;
+	const _path = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'asterisk', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'asterisk', { path: _path });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Asterisk as const, { _name });
+	handle?.verifyStored?.(TSKindId.Asterisk as const, { _path });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Asterisk as const);
-		storeCell(arena, record, 2, 2, _name);
+		storeCell(arena, record, 2, 2, _path);
 		const node = arena.view(record);
 		return node as unknown as T.Asterisk.Bound;
 	});
 }
 
 function buildAsterisk$patch(source: object, value: Admit<T.Identifier | T.ScopedIdentifier>): T.Asterisk.Bound {
-	const _name = value;
+	const _path = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'asterisk', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'asterisk', { path: _path });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Asterisk as const, { _name });
+	handle?.verifyStored?.(TSKindId.Asterisk as const, { _path });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Asterisk as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'path', _path));
 		const node = arena.view(record);
 		return node as unknown as T.Asterisk.Bound;
 	});
@@ -7939,7 +7939,7 @@ function buildAsterisk$patch(source: object, value: Admit<T.Identifier | T.Scope
 function withAsterisk(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'path':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
 				rebuilt(node, handle, () => buildAsterisk$patch(node, value))
 			);
@@ -19999,7 +19999,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 0],
 			[3, 3, 3, 1, 0, '_argument']
 		],
-		253: [[2, 2, 3, 1, 0, '_name']],
+		253: [[2, 2, 3, 1, 0, '_path']],
 		254: [
 			[2, 2, 3, 1, 0, '_modifiers'],
 			[5, 3, 3, 1, 0, '_name'],

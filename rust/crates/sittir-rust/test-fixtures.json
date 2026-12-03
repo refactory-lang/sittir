@@ -15376,7 +15376,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (use_declaration argument: (identifier)) statements: (use_declaration argument: (qualified_identifier qualifier: (identifier) name: (identifier))) statements: (use_declaration argument: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (use_as_clause name: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)) rename: (identifier))) statements: (use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list use_clauses: (use_clauses item: (identifier) item: (identifier))))) statements: (use_declaration argument: (use_wildcard use_wildcard_group: (use_wildcard_group path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))))) statements: (use_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) argument: (qualified_identifier qualifier: (qualified_identifier qualifier: (self_module) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list use_clauses: (use_clauses item: (self_module) item: (use_as_clause name: (identifier) rename: (identifier)) item: (use_as_clause name: (identifier) rename: (identifier)))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (identifier) item: (identifier)))))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (use_wildcard use_wildcard_group: (use_wildcard_group path: (identifier))))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (use_wildcard))))) statements: (use_declaration argument: (use_wildcard use_wildcard_group: (use_wildcard_group))))",
+    "expectedReparseTree": "(source_file statements: (use_declaration argument: (identifier)) statements: (use_declaration argument: (qualified_identifier qualifier: (identifier) name: (identifier))) statements: (use_declaration argument: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (use_as_clause name: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)) rename: (identifier))) statements: (use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list use_clauses: (use_clauses item: (identifier) item: (identifier))))) statements: (use_declaration argument: (use_wildcard (use_wildcard_group path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))))) statements: (use_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) argument: (qualified_identifier qualifier: (qualified_identifier qualifier: (self_module) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list use_clauses: (use_clauses item: (self_module) item: (use_as_clause name: (identifier) rename: (identifier)) item: (use_as_clause name: (identifier) rename: (identifier)))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (identifier) item: (identifier)))))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (use_wildcard (use_wildcard_group path: (identifier))))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (use_wildcard))))) statements: (use_declaration argument: (use_wildcard (use_wildcard_group))))",
     "expectedSourceOut": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings;\nuse phrases::english::{greetings, farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{dot::{one, four}};\nuse my::{some::*};\nuse my::{*};\nuse::*;\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -15615,7 +15615,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_declaration argument: (use_wildcard use_wildcard_group: (use_wildcard_group path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)))))",
+    "expectedReparseTree": "(use_declaration argument: (use_wildcard (use_wildcard_group path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)))))",
     "expectedSourceOut": "use sayings::japanese::farewells::*;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -15832,7 +15832,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (use_wildcard use_wildcard_group: (use_wildcard_group path: (identifier)))))))",
+    "expectedReparseTree": "(use_declaration argument: (scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (use_wildcard (use_wildcard_group path: (identifier)))))))",
     "expectedSourceOut": "use my::{some::*};",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -15899,7 +15899,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_declaration argument: (use_wildcard use_wildcard_group: (use_wildcard_group)))",
+    "expectedReparseTree": "(use_declaration argument: (use_wildcard (use_wildcard_group)))",
     "expectedSourceOut": "use::*;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -16598,7 +16598,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (use_wildcard use_wildcard_group: (use_wildcard_group path: (identifier))))))",
+    "expectedReparseTree": "(scoped_use_list path: (identifier) list: (use_list use_clauses: (use_clauses item: (use_wildcard (use_wildcard_group path: (identifier))))))",
     "expectedSourceOut": "my::{some::*}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -16843,7 +16843,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_list use_clauses: (use_clauses item: (use_wildcard use_wildcard_group: (use_wildcard_group path: (identifier)))))",
+    "expectedReparseTree": "(use_list use_clauses: (use_clauses item: (use_wildcard (use_wildcard_group path: (identifier)))))",
     "expectedSourceOut": "{some::*}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -17066,7 +17066,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_clauses item: (use_wildcard use_wildcard_group: (use_wildcard_group path: (identifier))))",
+    "expectedReparseTree": "(use_clauses item: (use_wildcard (use_wildcard_group path: (identifier))))",
     "expectedSourceOut": "some::*",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -17135,7 +17135,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_wildcard use_wildcard_group: (use_wildcard_group path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))))",
+    "expectedReparseTree": "(use_wildcard (use_wildcard_group path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))))",
     "expectedSourceOut": "sayings::japanese::farewells::*",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -17163,7 +17163,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_wildcard use_wildcard_group: (use_wildcard_group path: (identifier)))",
+    "expectedReparseTree": "(use_wildcard (use_wildcard_group path: (identifier)))",
     "expectedSourceOut": "some::*",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -17208,7 +17208,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_wildcard use_wildcard_group: (use_wildcard_group))",
+    "expectedReparseTree": "(use_wildcard (use_wildcard_group))",
     "expectedSourceOut": "::*",
     "grammar": "rust",
     "kind": "roundtrip",

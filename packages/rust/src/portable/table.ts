@@ -1619,10 +1619,15 @@ export const build: PortableBuildTable = {
 					builder: 'useWildcard',
 					slots: [
 						{
-							name: 'useWildcardGroup',
+							name: 'path',
 							steps: [
 								{
 									key: 'useWildcardGroup',
+									optional: true,
+									flatten: true
+								},
+								{
+									key: 'path',
 									optional: true
 								}
 							],
@@ -1630,8 +1635,19 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [229, 'useWildcardGroup'],
-									kinds: [359]
+									at: [359, 'path'],
+									kinds: [1, 129, 130, 131, 263, 482],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										crate: 130,
+										self: 482,
+										super: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
 								}
 							]
 						}

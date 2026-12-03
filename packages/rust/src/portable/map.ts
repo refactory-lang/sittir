@@ -1339,7 +1339,15 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'list'>;
 		};
 		readonly 'clause.import.wildcard': {
-			readonly useWildcardGroup: V.Unmapped<'rust:use_wildcard_group'>;
+			readonly path:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.metavariable'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| 'crate'
+				| 'self'
+				| 'super'
+				| T.ScopedIdentifier.Parsed;
 		};
 		readonly 'clause.let': {
 			readonly pattern:
@@ -42592,6 +42600,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly list: 'clause.import.list';
 			readonly path: 'identifier.qualified';
 		};
+		readonly 'clause.import.wildcard': { readonly path: 'identifier.qualified' };
 		readonly 'clause.where': { readonly wherePredicates: 'clause.where.predicate' };
 		readonly 'declaration.constant.public.restricted': { readonly scope: 'identifier.qualified' };
 		readonly 'declaration.extension': { readonly whereClause: 'clause.where' };
@@ -43623,6 +43632,12 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'clause.import.list.scoped': {
+			readonly path: {
+				readonly 'identifier.metavariable': 'metavariable';
+				readonly 'identifier.qualified': 'qualified';
+			};
+		};
+		readonly 'clause.import.wildcard': {
 			readonly path: {
 				readonly 'identifier.metavariable': 'metavariable';
 				readonly 'identifier.qualified': 'qualified';
@@ -68370,7 +68385,6 @@ declare module '@sittir/types/vocabulary' {
 	interface UnmappedKinds {
 		readonly 'rust:impl_item_negative_clause': T.ImplItemNegativeClause.Parsed;
 		readonly 'rust:impl_item_positive_clause': T.ImplItemPositiveClause.Parsed;
-		readonly 'rust:use_wildcard_group': T.UseWildcardGroup.Parsed;
 	}
 }
 

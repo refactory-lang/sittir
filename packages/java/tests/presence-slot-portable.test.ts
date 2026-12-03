@@ -101,3 +101,18 @@ describe.each(Object.entries(engines))('an open module reads with the reflective
 		expect(built({ ...read, $flags: read.$flags?.filter((flag) => flag !== 'reflective') })).toBe(withoutSpace('module a.b {}'));
 	});
 });
+
+describe.each(Object.entries(engines))('an import on demand reads as a wildcard clause holding its path, in %s storage', (_, engine) => {
+	it.each([
+		['import a.b.*;', { $path: 'identifier.qualified', scope: 'a', name: 'b' }],
+		['import a.*;', 'a']
+	])('%s reads its path and builds back', async (source, path) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(source);
+		expect(parsed.$errors).toHaveLength(0);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ImportDeclaration as never)][0];
+		const read = runtime.read(node as never) as Record<string, unknown>;
+		expect(read).toMatchObject({ $path: 'statement.import', argument: { $path: 'clause.import.wildcard', path } });
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(source));
+	});
+});

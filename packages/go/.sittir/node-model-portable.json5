@@ -2703,6 +2703,17 @@
           ]
         },
         {
+          "name": "path",
+          "route": "slot",
+          "slot": "path",
+          "path": [
+            {
+              "owner": "import_spec",
+              "slot": "path"
+            }
+          ]
+        },
+        {
           "name": "name",
           "route": "slot",
           "slot": "name",

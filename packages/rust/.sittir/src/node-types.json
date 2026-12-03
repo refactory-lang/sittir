@@ -7837,17 +7837,16 @@
   {
     "type": "use_wildcard",
     "named": true,
-    "fields": {
-      "use_wildcard_group": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "use_wildcard_group",
-            "named": true
-          }
-        ]
-      }
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "use_wildcard_group",
+          "named": true
+        }
+      ]
     }
   },
   {
