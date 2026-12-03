@@ -597,7 +597,7 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
   | rust | 263 ← 264, 265; 157 ← 160; 166 ← 165 |
   | typescript | 176 ← 99, 100; 244 ← 319; 289 ← 452, 453; 387 ← 454 |
   | python | 219 ← 220; 187 ← 236; 223 ← 280; 206 ← 300; 207 ← 301; 185 ← 308 |
-  | regex | 20 ← 14 |
+  | regex | 20 ← 14; 37 ← 19 |
   | scm | 5 ← 6 |
 
   - They are the slot values whose `parseKindId` differs from their storage's id and is neither an alias symbol nor the word, joined with the named entries of each parser's `ts_symbol_map` folds (`GeneratedIdTables.folds`). Typescript's 176 ← 99, 100 is the map's: codegen's `parseKindId` says 99 today, which Step 6 fixes.
@@ -679,6 +679,11 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
   - **The fix comes in two parts, in this order.**
     1. **Predict the folds** (below), so that predicted and committed tables give the same entries.
     2. **Stamp each union member's shown id once, where entries are collected.** `symbol-table.ts::collectGeneratedKindEntries` maps `entry.parseId ?? entry.id` through `tables.folds` to its public id. It sets `parseId` to that id when the fold is a union: a named entry folded onto a named public symbol other than the word. Its argument already carries the folds, and `kind-discriminant.ts::collectKindEntries` collects through it.
+       - **What makes a union (12-03).** Every union comes from tree-sitter's alias branch for a public symbol. The member's symbol is default-aliased, and the public symbol is another symbol with the alias's name and kind: an unaliased one if there is one, else the lowest aliased one.
+         - Typescript 99, 100 → 176 is the second case: all three are aliased to `string_fragment`.
+         - Regex 19 → 37 is the first: `bslash_dash` (the `\-` token) is default-aliased to `identity_escape`, a rule of its own. The Step 1 table missed it and now lists it.
+         - The two cases differ only in which symbol is public, not in what the member is: its decided kind is its own id, as the regex dash's (14) is.
+         - The test reads the fold and the two entries' metadata, never a list: a named entry, a named public symbol, and a public symbol that isn't the word. A relaxation fails the last test, and an anonymous dedup (the terminal branch) fails the first.
        - **Relaxations stay out.** A keyword folded onto the word (python 1 ← 120, typescript 1 ← 54) keeps its own id, and `decided_kind`'s relaxation arm decides it (Step 1).
        - **Anonymous dedups stay out.** Two anonymous tokens with the same text (python's `STAR2` and the like) keep their own ids.
        - The predicted folds still mirror tree-sitter's whole map. Only the stamp narrows.
@@ -693,6 +698,10 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
   - **The readers, listed before the stamp.** List every reader of an entry's `parseId`, with Infigraph `search` for `\.parseId\b` and `regex=true`. Then list, per grammar, the entries whose `parseId` the union stamp changes. Expected: typescript #99 and #100 only. This is not checked; every other slot value already agrees with the map, but entries no slot reads may not. Each reader is one of three kinds:
     - **It reads the shown id.** These are `parseId ?? id` as a parse kind or an accepted id: `deriveValuesForRule`'s `parseKindId`s, `render-module.ts`'s two, `wrap.ts`, `assemble.ts` and `link.ts::stampAliasTargetId`. They get the public id, as intended.
     - **It reads the id as a storage id.** `link.ts` stamps a symbol reference's `kindId` from `parseId ?? id` in `stampSymbolRefKindIds`, `canonicalizeRuleLiterals`, `memberRef` and the literal visit. `deriveValuesForRule` then takes `storageKindId` from `rule.kindId`. A storage id that moves is Stop rule 6, not a hunk to keep.
+      - **Answered (12-03), regex 19.** With the union stamp, `stampSymbolRefKindIds` moved a reference to `bslash_dash` from kind 19 to 37. Regex `node.rs` then dropped `BSLASH_DASH` from `CharacterClassClassAtomsNodeSlot` and `TermGroupContentNodeSlot`.
+      - A member's storage is its own id. Only its shown id is the public one. So these four readers take a stamped member's `kindId` from `entry.id`, and keep `parseId ?? id` for an alias row.
+      - A stamped member has a `parseId` and no `parseName`; an alias row has both (checked over every grammar's tables before the stamp). That is the one test, as `isDissolvedHiddenRef` now uses.
+      - **Expected:** regex `node.rs` keeps `BSLASH_DASH` in both slots, and no storage id moves in any grammar.
     - **It asks whether `parseId` is set**, meaning "an alias row gave this kind another id": `symbol-table.ts::isRenamedEntry`, `link.ts::isDissolvedHiddenRef`, and `types.ts::emitKindIdEnumAndLookups`'s three `[parseId, …]` rows. These must keep their answers for a union member. Each change below is made only if a union-fold stamp flips that reader's answer; the reader list says which do.
       - `isRenamedEntry` and `isDissolvedHiddenRef` ask `parseName` instead. `place` sets `parseName` with every alias row's `parseId`; a fold sets no `parseName`. First check, with python over each grammar's loaded tables, predicted and committed, that every entry with a `parseId` has a `parseName`. If one doesn't, that is Stop rule 6.
       - `emitKindIdEnumAndLookups` skips a `parseId` that is another entry's own id, as `kind-id-rust.ts::kindConstants` already does (`ids.has`). A union member's shown id already has its own row, from the public symbol's entry.
