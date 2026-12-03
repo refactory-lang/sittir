@@ -15335,7 +15335,7 @@ The diagnostics raised while building the table.
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::portableBuildTable`
 
-Builds the portable build table and its diagnostics from the build input. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). Only a flag builds a presence slot, so a route that seats one as a slot raises `portable-presence-unflagged`, naming the slot's holder and the slot.
+Builds the portable build table and its diagnostics from the build input. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). Only a flag builds a presence slot, so a route that seats one as a slot raises `portable-presence-unflagged`, naming the slot's holder and the slot. A preset that takes no step, which a claim testing the claimed node's own text or kind makes, raises `portable-preset-stepless`, naming the path and the kind: a read tests a preset at the slot its last step names and a build sets it there, so a preset with no step can be neither read nor built.
 
 A claim's child kind becomes an arm's preset only where its grammar slot admits that kind in the bound node model. A receiver claim written against the source parser (typescript's `(required_parameter pattern: (this))`, rust's `(parameter name: (self))`) names a slot the bound parser splits off into `receiver_parameter_declaration`, so the plain parameter builds no receiver arm: it would build a tree its own parser can't produce.
 

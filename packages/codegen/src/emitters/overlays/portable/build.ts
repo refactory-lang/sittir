@@ -80,7 +80,8 @@ export type PickDiagnosticCode =
 	| 'portable-kind-armless'
 	| 'portable-value-unshaped'
 	| 'portable-integer-partial'
-	| 'portable-presence-unflagged';
+	| 'portable-presence-unflagged'
+	| 'portable-preset-stepless';
 
 const FORM_PRODUCT_LIMIT = 8;
 
@@ -1382,7 +1383,14 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			})
 		);
 
-	const diagnostics: PickDiagnostic[] = [...formDiagnostics, ...tokenDiagnostics.values(), ...presenceDiagnostics.values(), ...armlessDiagnostics];
+	const steplessDiagnostics = new Map<string, PickDiagnostic>();
+	for (const [path, arms] of byPath)
+		for (const { kind, arm } of arms)
+			for (const preset of [...arm.presets, ...Object.values(arm.flags).flatMap((flag) => [...flag.presets, ...(flag.unset ?? [])])])
+				if (preset.steps.length === 0)
+					steplessDiagnostics.set(`${path} ${kind}`, { code: 'portable-preset-stepless', path, kinds: [kind], holder: kind, ...(preset.text === undefined ? {} : { text: preset.text }) });
+
+	const diagnostics: PickDiagnostic[] = [...formDiagnostics, ...tokenDiagnostics.values(), ...presenceDiagnostics.values(), ...armlessDiagnostics, ...steplessDiagnostics.values()];
 	const storageKinds = (refs: readonly NodeRef[], seen = new Set<string>()): string[] =>
 		refs.flatMap((ref) => {
 			const kind = ref.node === undefined ? ref.parseKind?.name : storageKindOfRef(ref.node);

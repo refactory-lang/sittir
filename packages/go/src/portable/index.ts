@@ -863,20 +863,6 @@ export interface PortableIds {
 	'type.object': TSKindId.StructType;
 	'type.parenthesized': TSKindId.ParenthesizedType;
 	'type.pointer': TSKindId.PointerTypeFieldDeclarationArm | TSKindId.PointerType;
-	'type.primitive': TSKindId.TypeIdentifier;
-	'type.primitive.boolean': TSKindId.TypeIdentifier;
-	'type.primitive.character': TSKindId.TypeIdentifier;
-	'type.primitive.floating': TSKindId.TypeIdentifier;
-	'type.primitive.floating.float32': TSKindId.TypeIdentifier;
-	'type.primitive.floating.float64': TSKindId.TypeIdentifier;
-	'type.primitive.integral': TSKindId.TypeIdentifier;
-	'type.primitive.integral.int16': TSKindId.TypeIdentifier;
-	'type.primitive.integral.int32': TSKindId.TypeIdentifier;
-	'type.primitive.integral.int64': TSKindId.TypeIdentifier;
-	'type.primitive.integral.int8': TSKindId.TypeIdentifier;
-	'type.primitive.integral.size': TSKindId.TypeIdentifier;
-	'type.primitive.string': TSKindId.TypeIdentifier;
-	'type.primitive.unchecked': TSKindId.TypeIdentifier;
 }
 
 export interface PortableTexts {
@@ -1048,20 +1034,6 @@ export interface PortableTexts {
 	'type.object': never;
 	'type.parenthesized': never;
 	'type.pointer': never;
-	'type.primitive': never;
-	'type.primitive.boolean': never;
-	'type.primitive.character': never;
-	'type.primitive.floating': never;
-	'type.primitive.floating.float32': never;
-	'type.primitive.floating.float64': never;
-	'type.primitive.integral': never;
-	'type.primitive.integral.int16': never;
-	'type.primitive.integral.int32': never;
-	'type.primitive.integral.int64': never;
-	'type.primitive.integral.int8': never;
-	'type.primitive.integral.size': never;
-	'type.primitive.string': never;
-	'type.primitive.unchecked': never;
 }
 
 export interface PortableKindsAt {
@@ -1458,7 +1430,6 @@ export interface PortableKindsAt {
 		readonly object: PortableKindsAt['type.object'];
 		readonly parenthesized: PortableKindsAt['type.parenthesized'];
 		readonly pointer: PortableKindsAt['type.pointer'];
-		readonly primitive: PortableKindsAt['type.primitive'];
 	};
 	'type.array': { readonly $path: 'type.array' };
 	'type.expression': { readonly $namespace: 'type.expression' };
@@ -1468,39 +1439,6 @@ export interface PortableKindsAt {
 	'type.object': { readonly $path: 'type.object' };
 	'type.parenthesized': { readonly $path: 'type.parenthesized' };
 	'type.pointer': { readonly $path: 'type.pointer' };
-	'type.primitive': {
-		readonly $path: 'type.primitive';
-		readonly boolean: PortableKindsAt['type.primitive.boolean'];
-		readonly character: PortableKindsAt['type.primitive.character'];
-		readonly floating: PortableKindsAt['type.primitive.floating'];
-		readonly integral: PortableKindsAt['type.primitive.integral'];
-		readonly string: PortableKindsAt['type.primitive.string'];
-		readonly unchecked: PortableKindsAt['type.primitive.unchecked'];
-	};
-	'type.primitive.boolean': { readonly $path: 'type.primitive.boolean' };
-	'type.primitive.character': { readonly $path: 'type.primitive.character' };
-	'type.primitive.floating': {
-		readonly $path: 'type.primitive.floating';
-		readonly float32: PortableKindsAt['type.primitive.floating.float32'];
-		readonly float64: PortableKindsAt['type.primitive.floating.float64'];
-	};
-	'type.primitive.floating.float32': { readonly $path: 'type.primitive.floating.float32' };
-	'type.primitive.floating.float64': { readonly $path: 'type.primitive.floating.float64' };
-	'type.primitive.integral': {
-		readonly $path: 'type.primitive.integral';
-		readonly int16: PortableKindsAt['type.primitive.integral.int16'];
-		readonly int32: PortableKindsAt['type.primitive.integral.int32'];
-		readonly int64: PortableKindsAt['type.primitive.integral.int64'];
-		readonly int8: PortableKindsAt['type.primitive.integral.int8'];
-		readonly size: PortableKindsAt['type.primitive.integral.size'];
-	};
-	'type.primitive.integral.int16': { readonly $path: 'type.primitive.integral.int16' };
-	'type.primitive.integral.int32': { readonly $path: 'type.primitive.integral.int32' };
-	'type.primitive.integral.int64': { readonly $path: 'type.primitive.integral.int64' };
-	'type.primitive.integral.int8': { readonly $path: 'type.primitive.integral.int8' };
-	'type.primitive.integral.size': { readonly $path: 'type.primitive.integral.size' };
-	'type.primitive.string': { readonly $path: 'type.primitive.string' };
-	'type.primitive.unchecked': { readonly $path: 'type.primitive.unchecked' };
 }
 
 export interface PortableIsAt {
@@ -2536,7 +2474,6 @@ export interface PortableIsAt {
 		readonly object: PortableIsAt['type.object'];
 		readonly parenthesized: PortableIsAt['type.parenthesized'];
 		readonly pointer: PortableIsAt['type.pointer'];
-		readonly primitive: PortableIsAt['type.primitive'];
 	};
 	'type.array': PortableGuard<PortableIds['type.array'], GoNode, TSKindId, PortableTexts['type.array']> & {};
 	'type.expression': PortableGuard<
@@ -2561,101 +2498,6 @@ export interface PortableIsAt {
 		PortableTexts['type.parenthesized']
 	> & {};
 	'type.pointer': PortableGuard<PortableIds['type.pointer'], GoNode, TSKindId, PortableTexts['type.pointer']> & {};
-	'type.primitive': PortableGuard<PortableIds['type.primitive'], GoNode, TSKindId, PortableTexts['type.primitive']> & {
-		readonly boolean: PortableIsAt['type.primitive.boolean'];
-		readonly character: PortableIsAt['type.primitive.character'];
-		readonly floating: PortableIsAt['type.primitive.floating'];
-		readonly integral: PortableIsAt['type.primitive.integral'];
-		readonly string: PortableIsAt['type.primitive.string'];
-		readonly unchecked: PortableIsAt['type.primitive.unchecked'];
-	};
-	'type.primitive.boolean': PortableGuard<
-		PortableIds['type.primitive.boolean'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.boolean']
-	> & {};
-	'type.primitive.character': PortableGuard<
-		PortableIds['type.primitive.character'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.character']
-	> & {};
-	'type.primitive.floating': PortableGuard<
-		PortableIds['type.primitive.floating'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.floating']
-	> & {
-		readonly float32: PortableIsAt['type.primitive.floating.float32'];
-		readonly float64: PortableIsAt['type.primitive.floating.float64'];
-	};
-	'type.primitive.floating.float32': PortableGuard<
-		PortableIds['type.primitive.floating.float32'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.floating.float32']
-	> & {};
-	'type.primitive.floating.float64': PortableGuard<
-		PortableIds['type.primitive.floating.float64'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.floating.float64']
-	> & {};
-	'type.primitive.integral': PortableGuard<
-		PortableIds['type.primitive.integral'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.integral']
-	> & {
-		readonly int16: PortableIsAt['type.primitive.integral.int16'];
-		readonly int32: PortableIsAt['type.primitive.integral.int32'];
-		readonly int64: PortableIsAt['type.primitive.integral.int64'];
-		readonly int8: PortableIsAt['type.primitive.integral.int8'];
-		readonly size: PortableIsAt['type.primitive.integral.size'];
-	};
-	'type.primitive.integral.int16': PortableGuard<
-		PortableIds['type.primitive.integral.int16'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.integral.int16']
-	> & {};
-	'type.primitive.integral.int32': PortableGuard<
-		PortableIds['type.primitive.integral.int32'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.integral.int32']
-	> & {};
-	'type.primitive.integral.int64': PortableGuard<
-		PortableIds['type.primitive.integral.int64'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.integral.int64']
-	> & {};
-	'type.primitive.integral.int8': PortableGuard<
-		PortableIds['type.primitive.integral.int8'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.integral.int8']
-	> & {};
-	'type.primitive.integral.size': PortableGuard<
-		PortableIds['type.primitive.integral.size'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.integral.size']
-	> & {};
-	'type.primitive.string': PortableGuard<
-		PortableIds['type.primitive.string'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.string']
-	> & {};
-	'type.primitive.unchecked': PortableGuard<
-		PortableIds['type.primitive.unchecked'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.primitive.unchecked']
-	> & {};
 }
 
 export interface PortableKinds {
@@ -2729,7 +2571,7 @@ const table: PortableTable = {
 				TSKindId.VarSpec,
 				TSKindId.VariadicParameterDeclaration
 			],
-			exact: false,
+			exact: true,
 			targets: ['declaration.constant', 'declaration.type.type_alias', 'identifier']
 		},
 		'declaration.constant': { ids: [TSKindId.ConstSpec], exact: true },
@@ -2774,7 +2616,7 @@ const table: PortableTable = {
 				TSKindId.TypeIdentifier,
 				TSKindId.VariadicParameterDeclaration
 			],
-			exact: false,
+			exact: true,
 			targets: ['identifier']
 		},
 		'declaration.parameter.identifier': {
@@ -2786,7 +2628,7 @@ const table: PortableTable = {
 				TSKindId.QualifiedType,
 				TSKindId.TypeIdentifier
 			],
-			exact: false,
+			exact: true,
 			targets: ['identifier']
 		},
 		'declaration.parameter.variadic': { ids: [TSKindId.VariadicParameterDeclaration], exact: true },
@@ -2944,7 +2786,7 @@ const table: PortableTable = {
 				TSKindId.QualifiedType,
 				TSKindId.TypeIdentifier
 			],
-			exact: false,
+			exact: true,
 			targets: ['identifier']
 		},
 		'expression.if': { ids: [TSKindId.IfStatement], exact: true, targets: ['statement.if'] },
@@ -3021,7 +2863,7 @@ const table: PortableTable = {
 				TSKindId.QualifiedType,
 				TSKindId.TypeIdentifier
 			],
-			exact: false
+			exact: true
 		},
 		'identifier.label': { ids: [TSKindId.LabelName], exact: true },
 		'identifier.qualified': { ids: [TSKindId.QualifiedType], exact: true },
@@ -3245,7 +3087,7 @@ const table: PortableTable = {
 				TSKindId.True,
 				TSKindId.TypeIdentifier
 			],
-			exact: false,
+			exact: true,
 			targets: ['expression.member', 'expression.subscript', 'identifier', 'literal']
 		},
 		'pattern.identifier': {
@@ -3257,7 +3099,7 @@ const table: PortableTable = {
 				TSKindId.QualifiedType,
 				TSKindId.TypeIdentifier
 			],
-			exact: false,
+			exact: true,
 			targets: ['identifier']
 		},
 		'pattern.literal': {
@@ -3436,7 +3278,7 @@ const table: PortableTable = {
 				TSKindId.VarSpec,
 				TSKindId.VariadicParameterDeclaration
 			],
-			exact: false,
+			exact: true,
 			targets: ['declaration', 'declaration.constant', 'declaration.type.type_alias', 'identifier']
 		},
 		'statement.empty': { ids: [TSKindId.EmptyStatement], exact: true },
@@ -3718,26 +3560,12 @@ const table: PortableTable = {
 				TSKindId.QualifiedType,
 				TSKindId.TypeIdentifier
 			],
-			exact: false,
+			exact: true,
 			targets: ['identifier']
 		},
 		'type.object': { ids: [TSKindId.StructType], exact: true },
 		'type.parenthesized': { ids: [TSKindId.ParenthesizedType], exact: true },
-		'type.pointer': { ids: [TSKindId.PointerTypeFieldDeclarationArm, TSKindId.PointerType], exact: true },
-		'type.primitive': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.boolean': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.character': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.floating': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.floating.float32': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.floating.float64': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.integral': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.integral.int16': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.integral.int32': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.integral.int64': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.integral.int8': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.integral.size': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.string': { ids: [TSKindId.TypeIdentifier], exact: false },
-		'type.primitive.unchecked': { ids: [TSKindId.TypeIdentifier], exact: false }
+		'type.pointer': { ids: [TSKindId.PointerTypeFieldDeclarationArm, TSKindId.PointerType], exact: true }
 	},
 	entries: {
 		[TSKindId.PointerTypeFieldDeclarationArm]: [{ path: 'type.pointer', within: [], test: [] }],
@@ -4169,64 +3997,7 @@ const table: PortableTable = {
 		[TSKindId.TypeCase]: [{ path: 'clause.case.switch', within: [], test: [] }],
 		[TSKindId.TypeConstraint]: [{ path: 'clause.bounds', within: [], test: [] }],
 		[TSKindId.TypeConversionExpression]: [{ path: 'expression.cast.conversion', within: [], test: [] }],
-		[TSKindId.TypeIdentifier]: [
-			{
-				path: 'type.primitive.integral.int8',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'int8', self: true } }]
-			},
-			{
-				path: 'type.primitive.integral.int16',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'int16', self: true } }]
-			},
-			{
-				path: 'type.primitive.integral.int32',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'int32', self: true } }]
-			},
-			{
-				path: 'type.primitive.integral.int64',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'int64', self: true } }]
-			},
-			{
-				path: 'type.primitive.integral.size',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'int', self: true } }]
-			},
-			{
-				path: 'type.primitive.floating.float32',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'float32', self: true } }]
-			},
-			{
-				path: 'type.primitive.floating.float64',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'float64', self: true } }]
-			},
-			{
-				path: 'type.primitive.boolean',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'bool', self: true } }]
-			},
-			{
-				path: 'type.primitive.string',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'string', self: true } }]
-			},
-			{
-				path: 'type.primitive.character',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'rune', self: true } }]
-			},
-			{
-				path: 'type.primitive.unchecked',
-				within: [],
-				test: [{ up: 0, via: [{ slots: { '298': 0 } }], plan: { op: 'eq', text: 'any', self: true } }]
-			},
-			{ path: 'identifier', within: [], test: [] }
-		],
+		[TSKindId.TypeIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.TypeInstantiationExpression]: [{ path: 'expression.instantiation', within: [], test: [] }],
 		[TSKindId.TypeParameterDeclaration]: [{ path: 'declaration.type_parameter', within: [], test: [] }],
 		[TSKindId.TypeSpec]: [

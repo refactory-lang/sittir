@@ -151,17 +151,6 @@
 (generic_type) @type.generic
 (struct_type) @type.object
 (parenthesized_type) @type.parenthesized
-((type_identifier) @type.primitive.integral.int8 (#eq? @type.primitive.integral.int8 "int8"))
-((type_identifier) @type.primitive.integral.int16 (#eq? @type.primitive.integral.int16 "int16"))
-((type_identifier) @type.primitive.integral.int32 (#eq? @type.primitive.integral.int32 "int32"))
-((type_identifier) @type.primitive.integral.int64 (#eq? @type.primitive.integral.int64 "int64"))
-((type_identifier) @type.primitive.integral.size (#eq? @type.primitive.integral.size "int"))
-((type_identifier) @type.primitive.floating.float32 (#eq? @type.primitive.floating.float32 "float32"))
-((type_identifier) @type.primitive.floating.float64 (#eq? @type.primitive.floating.float64 "float64"))
-((type_identifier) @type.primitive.boolean (#eq? @type.primitive.boolean "bool"))
-((type_identifier) @type.primitive.string (#eq? @type.primitive.string "string"))
-((type_identifier) @type.primitive.character (#eq? @type.primitive.character "rune"))
-((type_identifier) @type.primitive.unchecked (#eq? @type.primitive.unchecked "any"))
 
 ; ── literal ────────────────────────────────────────────────────────────────────
 (int_literal) @literal.number.integer

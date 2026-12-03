@@ -37,6 +37,9 @@ import type { SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { defaultTriviaForm, triviaKinds } from './model/trivia.ts';
 import { JOIN_SEAMS_FILE, printJoinSeams, readJoinSeams, settleJoinSeams } from './model/join-seams/file.ts';
 import { deriveJoinSeams, joinFactsOf, joinSeamInputOf, joinStampOf } from './model/join-seams/index.ts';
+import type { PickDiagnosticCode } from '../emitters/overlays/portable/build.ts';
+
+const REFUSED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-presence-unflagged', 'portable-preset-stepless']);
 
 export interface GeneratedFiles {
 	types: string;
@@ -185,8 +188,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 				scope: 'grammar',
 				grammar: cfg.grammar,
 				code,
-				severity: code === 'portable-presence-unflagged' ? 'error' : 'warning',
-				canProceed: code !== 'portable-presence-unflagged',
+				severity: REFUSED_PORTABLE_CODES.has(code) ? 'error' : 'warning',
+				canProceed: !REFUSED_PORTABLE_CODES.has(code),
 				...(holder === undefined ? {} : { ownerKind: holder }),
 				...(slot === undefined ? {} : { slotName: slot }),
 				message:
@@ -208,6 +211,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${path}: its $value is a number, but ${kinds[0]} has no number shape, so no read or build of it carries one`
 								: code === 'portable-presence-unflagged'
 									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a flag builds a presence slot, so claim it as a flag`
+								: code === 'portable-preset-stepless'
+									? `${path}: the claim on ${kinds[0]} tests its own ${text === undefined ? 'kind' : `text "${text}"`}, so its preset takes no step and no read or build can apply it; test a slot ${kinds[0]} holds, or claim the kind as one path`
 								: `${path}: nothing picks among ${kinds.join(', ')}${holder === undefined ? ', and no holder slot admits them' : ` in ${holder}'s slot ${slot}`}`
 			})
 		);

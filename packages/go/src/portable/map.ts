@@ -137,17 +137,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -168,17 +157,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -199,17 +177,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -230,17 +197,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -258,17 +214,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -284,17 +229,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -311,17 +245,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -342,17 +265,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -374,17 +286,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -406,17 +307,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -438,17 +328,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -466,17 +345,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -493,138 +361,43 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'declaration.type.interface': {
-			readonly name:
-				| V.Read<GoMap, 'identifier'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>;
+			readonly name: V.Read<GoMap, 'identifier'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.type.struct': {
-			readonly name:
-				| V.Read<GoMap, 'identifier'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>;
+			readonly name: V.Read<GoMap, 'identifier'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.type.struct.private': {
-			readonly name:
-				| V.Read<GoMap, 'identifier'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>;
+			readonly name: V.Read<GoMap, 'identifier'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.type.struct.public': {
-			readonly name:
-				| V.Read<GoMap, 'identifier'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>;
+			readonly name: V.Read<GoMap, 'identifier'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.type.type_alias': {
-			readonly name:
-				| V.Read<GoMap, 'identifier'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>;
+			readonly name: V.Read<GoMap, 'identifier'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.type.type_alias.private': {
-			readonly name:
-				| V.Read<GoMap, 'identifier'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>;
+			readonly name: V.Read<GoMap, 'identifier'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.type.type_alias.public': {
-			readonly name:
-				| V.Read<GoMap, 'identifier'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>;
+			readonly name: V.Read<GoMap, 'identifier'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
@@ -4965,17 +4738,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -4991,17 +4753,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -5019,17 +4770,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -5057,17 +4797,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -5332,19 +5061,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'identifier.qualified': {
-			readonly name:
-				| V.Read<GoMap, 'identifier'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>;
+			readonly name: V.Read<GoMap, 'identifier'>;
 			readonly $forms: V.Form<'name' | 'package'>;
 		};
 		readonly 'literal.character': {
@@ -5571,17 +5288,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -5672,17 +5378,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -5695,17 +5390,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -5724,17 +5408,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -5750,17 +5423,6 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.object'>
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
-				| V.Read<GoMap, 'type.primitive.boolean'>
-				| V.Read<GoMap, 'type.primitive.character'>
-				| V.Read<GoMap, 'type.primitive.floating.float32'>
-				| V.Read<GoMap, 'type.primitive.floating.float64'>
-				| V.Read<GoMap, 'type.primitive.integral.int16'>
-				| V.Read<GoMap, 'type.primitive.integral.int32'>
-				| V.Read<GoMap, 'type.primitive.integral.int64'>
-				| V.Read<GoMap, 'type.primitive.integral.int8'>
-				| V.Read<GoMap, 'type.primitive.integral.size'>
-				| V.Read<GoMap, 'type.primitive.string'>
-				| V.Read<GoMap, 'type.primitive.unchecked'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
@@ -5772,18 +5434,7 @@ export interface GoMap extends V.GrammarMap {
 							readonly type:
 								| V.Read<GoMap, 'identifier'>
 								| V.Read<GoMap, 'identifier.qualified'>
-								| V.Read<GoMap, 'type.generic'>
-								| V.Read<GoMap, 'type.primitive.boolean'>
-								| V.Read<GoMap, 'type.primitive.character'>
-								| V.Read<GoMap, 'type.primitive.floating.float32'>
-								| V.Read<GoMap, 'type.primitive.floating.float64'>
-								| V.Read<GoMap, 'type.primitive.integral.int16'>
-								| V.Read<GoMap, 'type.primitive.integral.int32'>
-								| V.Read<GoMap, 'type.primitive.integral.int64'>
-								| V.Read<GoMap, 'type.primitive.integral.int8'>
-								| V.Read<GoMap, 'type.primitive.integral.size'>
-								| V.Read<GoMap, 'type.primitive.string'>
-								| V.Read<GoMap, 'type.primitive.unchecked'>;
+								| V.Read<GoMap, 'type.generic'>;
 						}
 				  >
 				| V.Form<
@@ -5799,17 +5450,6 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'type.object'>
 								| V.Read<GoMap, 'type.parenthesized'>
 								| V.Read<GoMap, 'type.pointer'>
-								| V.Read<GoMap, 'type.primitive.boolean'>
-								| V.Read<GoMap, 'type.primitive.character'>
-								| V.Read<GoMap, 'type.primitive.floating.float32'>
-								| V.Read<GoMap, 'type.primitive.floating.float64'>
-								| V.Read<GoMap, 'type.primitive.integral.int16'>
-								| V.Read<GoMap, 'type.primitive.integral.int32'>
-								| V.Read<GoMap, 'type.primitive.integral.int64'>
-								| V.Read<GoMap, 'type.primitive.integral.int8'>
-								| V.Read<GoMap, 'type.primitive.integral.size'>
-								| V.Read<GoMap, 'type.primitive.string'>
-								| V.Read<GoMap, 'type.primitive.unchecked'>
 								| V.Unmapped<'go:interface_type_group'>
 								| V.Unmapped<'go:map_type'>
 								| T.ArrayType.Parsed;
@@ -5988,17 +5628,6 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'type.object': TSKindId.StructType;
 			readonly 'type.parenthesized': TSKindId.ParenthesizedType;
 			readonly 'type.pointer': TSKindId.PointerTypeFieldDeclarationArm | TSKindId.PointerType;
-			readonly 'type.primitive.boolean': TSKindId.TypeIdentifier;
-			readonly 'type.primitive.character': TSKindId.TypeIdentifier;
-			readonly 'type.primitive.floating.float32': TSKindId.TypeIdentifier;
-			readonly 'type.primitive.floating.float64': TSKindId.TypeIdentifier;
-			readonly 'type.primitive.integral.int16': TSKindId.TypeIdentifier;
-			readonly 'type.primitive.integral.int32': TSKindId.TypeIdentifier;
-			readonly 'type.primitive.integral.int64': TSKindId.TypeIdentifier;
-			readonly 'type.primitive.integral.int8': TSKindId.TypeIdentifier;
-			readonly 'type.primitive.integral.size': TSKindId.TypeIdentifier;
-			readonly 'type.primitive.string': TSKindId.TypeIdentifier;
-			readonly 'type.primitive.unchecked': TSKindId.TypeIdentifier;
 		},
 		T.BoundByKindId,
 		T.ParsedByKindId
@@ -6132,17 +5761,6 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.object': never;
 		readonly 'type.parenthesized': never;
 		readonly 'type.pointer': never;
-		readonly 'type.primitive.boolean': never;
-		readonly 'type.primitive.character': never;
-		readonly 'type.primitive.floating.float32': never;
-		readonly 'type.primitive.floating.float64': never;
-		readonly 'type.primitive.integral.int16': never;
-		readonly 'type.primitive.integral.int32': never;
-		readonly 'type.primitive.integral.int64': never;
-		readonly 'type.primitive.integral.int8': never;
-		readonly 'type.primitive.integral.size': never;
-		readonly 'type.primitive.string': never;
-		readonly 'type.primitive.unchecked': never;
 	};
 	readonly facts: {};
 	readonly decided: {
@@ -6235,17 +5853,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.function.private': {
@@ -6263,17 +5870,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.function.public': {
@@ -6291,17 +5887,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.function.signature': {
@@ -6319,17 +5904,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.member.field': {
@@ -6341,17 +5915,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.member.field.private': {
@@ -6363,17 +5926,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.member.field.public': {
@@ -6385,17 +5937,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.member.method': {
@@ -6417,17 +5958,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.member.method.private': {
@@ -6449,17 +5979,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.member.method.public': {
@@ -6481,17 +6000,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.member.method.signature': {
@@ -6509,17 +6017,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.parameter': {
@@ -6531,17 +6028,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'declaration.parameter.variadic': {
@@ -6553,122 +6039,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
-			};
-		};
-		readonly 'declaration.type.interface': {
-			readonly name: {
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
-			};
-		};
-		readonly 'declaration.type.struct': {
-			readonly name: {
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
-			};
-		};
-		readonly 'declaration.type.struct.private': {
-			readonly name: {
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
-			};
-		};
-		readonly 'declaration.type.struct.public': {
-			readonly name: {
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
-			};
-		};
-		readonly 'declaration.type.type_alias': {
-			readonly name: {
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
-			};
-		};
-		readonly 'declaration.type.type_alias.private': {
-			readonly name: {
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
-			};
-		};
-		readonly 'declaration.type.type_alias.public': {
-			readonly name: {
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'element.pair': {
@@ -9751,17 +9121,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'expression.call.member': {
@@ -9773,17 +9132,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'expression.cast.conversion': {
@@ -9795,17 +9143,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'expression.function': {
@@ -9823,17 +9160,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'expression.parenthesized': {
@@ -9995,21 +9321,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'raw';
 			};
 		};
-		readonly 'identifier.qualified': {
-			readonly name: {
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
-			};
-		};
 		readonly 'literal.string': {
 			readonly elements: { readonly 'literal.string.escape': 'escape'; readonly 'literal.string.text': 'text' };
 		};
@@ -10129,17 +9440,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 			readonly length: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -10208,17 +9508,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
@@ -10228,17 +9517,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'type.parenthesized': {
@@ -10250,17 +9528,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 		readonly 'type.pointer': {
@@ -10272,17 +9539,6 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.object': 'object';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.pointer': 'pointer';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.unchecked': 'unchecked';
 			};
 		};
 	};

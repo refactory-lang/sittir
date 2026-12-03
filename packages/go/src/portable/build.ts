@@ -119,17 +119,6 @@ const declaration_parameter_variadic$150_name = (value: declaration_parameter_va
 };
 type declaration_parameter_variadic$150_type$Item =
 	| Text<GoMap, 'identifier'>
-	| Text<GoMap, 'type.primitive.boolean'>
-	| Text<GoMap, 'type.primitive.character'>
-	| Text<GoMap, 'type.primitive.floating.float32'>
-	| Text<GoMap, 'type.primitive.floating.float64'>
-	| Text<GoMap, 'type.primitive.integral.int16'>
-	| Text<GoMap, 'type.primitive.integral.int32'>
-	| Text<GoMap, 'type.primitive.integral.int64'>
-	| Text<GoMap, 'type.primitive.integral.int8'>
-	| Text<GoMap, 'type.primitive.integral.size'>
-	| Text<GoMap, 'type.primitive.string'>
-	| Text<GoMap, 'type.primitive.unchecked'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| BuildInput<GoMap, 'identifier.qualified'>
@@ -153,17 +142,6 @@ type declaration_parameter_variadic$150_type$Item =
 	| BuildInput<GoMap, 'type.pointer'>
 	| TailInput<GoMap, 'type.pointer', 'pointer'>
 	| GoMap['nodes']['type.pointer']
-	| GoMap['nodes']['type.primitive.boolean']
-	| GoMap['nodes']['type.primitive.character']
-	| GoMap['nodes']['type.primitive.floating.float32']
-	| GoMap['nodes']['type.primitive.floating.float64']
-	| GoMap['nodes']['type.primitive.integral.int16']
-	| GoMap['nodes']['type.primitive.integral.int32']
-	| GoMap['nodes']['type.primitive.integral.int64']
-	| GoMap['nodes']['type.primitive.integral.int8']
-	| GoMap['nodes']['type.primitive.integral.size']
-	| GoMap['nodes']['type.primitive.string']
-	| GoMap['nodes']['type.primitive.unchecked']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
 const declaration_parameter_variadic$150_type = (value: declaration_parameter_variadic$150_type$Item) => {
@@ -566,17 +544,6 @@ const statement_continue$189_label = (value: statement_continue$189_label$Item) 
 };
 type type_array$162_element$Item =
 	| Text<GoMap, 'identifier'>
-	| Text<GoMap, 'type.primitive.boolean'>
-	| Text<GoMap, 'type.primitive.character'>
-	| Text<GoMap, 'type.primitive.floating.float32'>
-	| Text<GoMap, 'type.primitive.floating.float64'>
-	| Text<GoMap, 'type.primitive.integral.int16'>
-	| Text<GoMap, 'type.primitive.integral.int32'>
-	| Text<GoMap, 'type.primitive.integral.int64'>
-	| Text<GoMap, 'type.primitive.integral.int8'>
-	| Text<GoMap, 'type.primitive.integral.size'>
-	| Text<GoMap, 'type.primitive.string'>
-	| Text<GoMap, 'type.primitive.unchecked'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| BuildInput<GoMap, 'identifier.qualified'>
@@ -600,17 +567,6 @@ type type_array$162_element$Item =
 	| BuildInput<GoMap, 'type.pointer'>
 	| TailInput<GoMap, 'type.pointer', 'pointer'>
 	| GoMap['nodes']['type.pointer']
-	| GoMap['nodes']['type.primitive.boolean']
-	| GoMap['nodes']['type.primitive.character']
-	| GoMap['nodes']['type.primitive.floating.float32']
-	| GoMap['nodes']['type.primitive.floating.float64']
-	| GoMap['nodes']['type.primitive.integral.int16']
-	| GoMap['nodes']['type.primitive.integral.int32']
-	| GoMap['nodes']['type.primitive.integral.int64']
-	| GoMap['nodes']['type.primitive.integral.int8']
-	| GoMap['nodes']['type.primitive.integral.size']
-	| GoMap['nodes']['type.primitive.string']
-	| GoMap['nodes']['type.primitive.unchecked']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
 const type_array$162_element = (value: type_array$162_element$Item) => {
@@ -837,17 +793,6 @@ const type_array$162_element = (value: type_array$162_element$Item) => {
 };
 type type_generic$157_type$Item =
 	| Text<GoMap, 'identifier'>
-	| Text<GoMap, 'type.primitive.boolean'>
-	| Text<GoMap, 'type.primitive.character'>
-	| Text<GoMap, 'type.primitive.floating.float32'>
-	| Text<GoMap, 'type.primitive.floating.float64'>
-	| Text<GoMap, 'type.primitive.integral.int16'>
-	| Text<GoMap, 'type.primitive.integral.int32'>
-	| Text<GoMap, 'type.primitive.integral.int64'>
-	| Text<GoMap, 'type.primitive.integral.int8'>
-	| Text<GoMap, 'type.primitive.integral.size'>
-	| Text<GoMap, 'type.primitive.string'>
-	| Text<GoMap, 'type.primitive.unchecked'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| BuildInput<GoMap, 'identifier.qualified'>
@@ -871,17 +816,6 @@ type type_generic$157_type$Item =
 	| BuildInput<GoMap, 'type.pointer'>
 	| TailInput<GoMap, 'type.pointer', 'pointer'>
 	| GoMap['nodes']['type.pointer']
-	| GoMap['nodes']['type.primitive.boolean']
-	| GoMap['nodes']['type.primitive.character']
-	| GoMap['nodes']['type.primitive.floating.float32']
-	| GoMap['nodes']['type.primitive.floating.float64']
-	| GoMap['nodes']['type.primitive.integral.int16']
-	| GoMap['nodes']['type.primitive.integral.int32']
-	| GoMap['nodes']['type.primitive.integral.int64']
-	| GoMap['nodes']['type.primitive.integral.int8']
-	| GoMap['nodes']['type.primitive.integral.size']
-	| GoMap['nodes']['type.primitive.string']
-	| GoMap['nodes']['type.primitive.unchecked']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
 const type_generic$157_type = (value: type_generic$157_type$Item) => {
@@ -976,17 +910,6 @@ const type_generic$157_type = (value: type_generic$157_type$Item) => {
 };
 type type_generic$157_typeArguments$item$Item =
 	| Text<GoMap, 'identifier'>
-	| Text<GoMap, 'type.primitive.boolean'>
-	| Text<GoMap, 'type.primitive.character'>
-	| Text<GoMap, 'type.primitive.floating.float32'>
-	| Text<GoMap, 'type.primitive.floating.float64'>
-	| Text<GoMap, 'type.primitive.integral.int16'>
-	| Text<GoMap, 'type.primitive.integral.int32'>
-	| Text<GoMap, 'type.primitive.integral.int64'>
-	| Text<GoMap, 'type.primitive.integral.int8'>
-	| Text<GoMap, 'type.primitive.integral.size'>
-	| Text<GoMap, 'type.primitive.string'>
-	| Text<GoMap, 'type.primitive.unchecked'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| BuildInput<GoMap, 'identifier.qualified'>
@@ -1010,17 +933,6 @@ type type_generic$157_typeArguments$item$Item =
 	| BuildInput<GoMap, 'type.pointer'>
 	| TailInput<GoMap, 'type.pointer', 'pointer'>
 	| GoMap['nodes']['type.pointer']
-	| GoMap['nodes']['type.primitive.boolean']
-	| GoMap['nodes']['type.primitive.character']
-	| GoMap['nodes']['type.primitive.floating.float32']
-	| GoMap['nodes']['type.primitive.floating.float64']
-	| GoMap['nodes']['type.primitive.integral.int16']
-	| GoMap['nodes']['type.primitive.integral.int32']
-	| GoMap['nodes']['type.primitive.integral.int64']
-	| GoMap['nodes']['type.primitive.integral.int8']
-	| GoMap['nodes']['type.primitive.integral.size']
-	| GoMap['nodes']['type.primitive.string']
-	| GoMap['nodes']['type.primitive.unchecked']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
 const type_generic$157_typeArguments$item = (value: type_generic$157_typeArguments$item$Item) => {
@@ -1263,17 +1175,6 @@ const type_generic$157_typeArguments$item = (value: type_generic$157_typeArgumen
 };
 type type_parenthesized$155_type$Item =
 	| Text<GoMap, 'identifier'>
-	| Text<GoMap, 'type.primitive.boolean'>
-	| Text<GoMap, 'type.primitive.character'>
-	| Text<GoMap, 'type.primitive.floating.float32'>
-	| Text<GoMap, 'type.primitive.floating.float64'>
-	| Text<GoMap, 'type.primitive.integral.int16'>
-	| Text<GoMap, 'type.primitive.integral.int32'>
-	| Text<GoMap, 'type.primitive.integral.int64'>
-	| Text<GoMap, 'type.primitive.integral.int8'>
-	| Text<GoMap, 'type.primitive.integral.size'>
-	| Text<GoMap, 'type.primitive.string'>
-	| Text<GoMap, 'type.primitive.unchecked'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| BuildInput<GoMap, 'identifier.qualified'>
@@ -1297,17 +1198,6 @@ type type_parenthesized$155_type$Item =
 	| BuildInput<GoMap, 'type.pointer'>
 	| TailInput<GoMap, 'type.pointer', 'pointer'>
 	| GoMap['nodes']['type.pointer']
-	| GoMap['nodes']['type.primitive.boolean']
-	| GoMap['nodes']['type.primitive.character']
-	| GoMap['nodes']['type.primitive.floating.float32']
-	| GoMap['nodes']['type.primitive.floating.float64']
-	| GoMap['nodes']['type.primitive.integral.int16']
-	| GoMap['nodes']['type.primitive.integral.int32']
-	| GoMap['nodes']['type.primitive.integral.int64']
-	| GoMap['nodes']['type.primitive.integral.int8']
-	| GoMap['nodes']['type.primitive.integral.size']
-	| GoMap['nodes']['type.primitive.string']
-	| GoMap['nodes']['type.primitive.unchecked']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
 const type_parenthesized$155_type = (value: type_parenthesized$155_type$Item) => {
@@ -1534,17 +1424,6 @@ const type_parenthesized$155_type = (value: type_parenthesized$155_type$Item) =>
 };
 type type_pointer$159_type$Item =
 	| Text<GoMap, 'identifier'>
-	| Text<GoMap, 'type.primitive.boolean'>
-	| Text<GoMap, 'type.primitive.character'>
-	| Text<GoMap, 'type.primitive.floating.float32'>
-	| Text<GoMap, 'type.primitive.floating.float64'>
-	| Text<GoMap, 'type.primitive.integral.int16'>
-	| Text<GoMap, 'type.primitive.integral.int32'>
-	| Text<GoMap, 'type.primitive.integral.int64'>
-	| Text<GoMap, 'type.primitive.integral.int8'>
-	| Text<GoMap, 'type.primitive.integral.size'>
-	| Text<GoMap, 'type.primitive.string'>
-	| Text<GoMap, 'type.primitive.unchecked'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| BuildInput<GoMap, 'identifier.qualified'>
@@ -1568,17 +1447,6 @@ type type_pointer$159_type$Item =
 	| BuildInput<GoMap, 'type.pointer'>
 	| TailInput<GoMap, 'type.pointer', 'pointer'>
 	| GoMap['nodes']['type.pointer']
-	| GoMap['nodes']['type.primitive.boolean']
-	| GoMap['nodes']['type.primitive.character']
-	| GoMap['nodes']['type.primitive.floating.float32']
-	| GoMap['nodes']['type.primitive.floating.float64']
-	| GoMap['nodes']['type.primitive.integral.int16']
-	| GoMap['nodes']['type.primitive.integral.int32']
-	| GoMap['nodes']['type.primitive.integral.int64']
-	| GoMap['nodes']['type.primitive.integral.int8']
-	| GoMap['nodes']['type.primitive.integral.size']
-	| GoMap['nodes']['type.primitive.string']
-	| GoMap['nodes']['type.primitive.unchecked']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
 const type_pointer$159_type = (value: type_pointer$159_type$Item) => {

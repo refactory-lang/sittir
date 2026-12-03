@@ -88579,6 +88579,25 @@ export const build: PortableBuildTable = {
 			root: false,
 			arms: [
 				{
+					kind: 294,
+					seated: 'direct',
+					slots: [],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: ['$value'],
+							required: []
+						}
+					],
+					holders: [
+						[145, 'name'],
+						[166, 'names'],
+						[168, 'name'],
+						[212, 'field']
+					]
+				},
+				{
 					kind: 298,
 					seated: 'direct',
 					slots: [],
@@ -88629,25 +88648,6 @@ export const build: PortableBuildTable = {
 						[267, 'value'],
 						[268, 'type'],
 						[297, 'types']
-					]
-				},
-				{
-					kind: 294,
-					seated: 'direct',
-					slots: [],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: ['$value'],
-							required: []
-						}
-					],
-					holders: [
-						[145, 'name'],
-						[166, 'names'],
-						[168, 'name'],
-						[212, 'field']
 					]
 				},
 				{
@@ -115274,209 +115274,6 @@ export const build: PortableBuildTable = {
 				}
 			],
 			flags: ['writable']
-		},
-		'type.primitive.boolean': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'bool'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			]
-		},
-		'type.primitive.character': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'rune'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			]
-		},
-		'type.primitive.floating.float32': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'float32'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			]
-		},
-		'type.primitive.floating.float64': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'float64'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			]
-		},
-		'type.primitive.integral.int16': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'int16'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			],
-			flags: ['unsigned']
-		},
-		'type.primitive.integral.int32': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'int32'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			],
-			flags: ['unsigned']
-		},
-		'type.primitive.integral.int64': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'int64'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			],
-			flags: ['unsigned']
-		},
-		'type.primitive.integral.int8': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'int8'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			],
-			flags: ['unsigned']
-		},
-		'type.primitive.integral.size': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'int'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			],
-			flags: ['unsigned']
-		},
-		'type.primitive.string': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'string'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			]
-		},
-		'type.primitive.unchecked': {
-			root: true,
-			arms: [
-				{
-					kind: 298,
-					builder: 'simpleType.identifier',
-					slots: [],
-					presets: [
-						{
-							steps: [],
-							text: 'any'
-						}
-					],
-					flags: {},
-					when: []
-				}
-			]
 		}
 	},
 	tokens: {
