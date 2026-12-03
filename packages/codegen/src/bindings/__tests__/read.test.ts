@@ -411,6 +411,25 @@ describe('readBindings', () => {
 		await expect(readBindings(`(module) @file\n${pattern}`)).rejects.toThrow(/line 2: .*anchor.*@(declaration\.parameter\.receiver|identifier\.statement)/);
 	});
 
+	it.each([
+		['a field', '(instanceof_expression final: (_) (instanceof_expression_arm) @declaration.variable.constant)', 'final: \\(_\\) at instanceof_expression'],
+		['a token', '(import_declaration "static" (scoped_identifier) @clause.import.static)', '"static" at import_declaration'],
+		['a negated field', '(holder !value (item) @declaration.variable)', '!value at holder'],
+		['a kind', '(holder value: (number) (item) @declaration.variable)', 'value: \\(number\\) at holder'],
+		['a test two nodes up', '(outer flag: (_) (middle (inner) @declaration.variable))', 'flag: \\(_\\) at outer'],
+		['a test beside a predicate\'s site', '((holder flag: (_) (decorator (identifier) @_d) (item) @declaration.method.static) (#eq? @_d "staticmethod"))', 'flag: \\(_\\) at holder']
+	])('refuses a claim placed below %s the placement cannot keep, naming it', async (_what, pattern, condition) => {
+		await expect(readBindings(`(module) @file\n${pattern}`)).rejects.toThrow(new RegExp(`line 2: ${condition} constrains the placed claim @`));
+	});
+
+	it.each([
+		['nothing but the path to it', '(holder value: (_)? @value (item) @declaration.variable)'],
+		['only what a predicate\'s site keeps', '((holder (decorator (identifier) @_d) (item) @declaration.variable) (#eq? @_d "staticmethod"))']
+	])('places a claim whose enclosing nodes test %s', async (_what, pattern) => {
+		const { claims } = await readBindings(pattern);
+		expect(claims).toMatchObject([{ vocab: 'declaration.variable', kind: 'item', within: ['holder'] }]);
+	});
+
 	it('pins a child anchored on both sides to its parent\'s only named child', async () => {
 		const { slots } = await readBindings('(block . (expression_statement) @only .) @statement.block');
 		expect(slots).toEqual([

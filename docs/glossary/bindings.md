@@ -899,7 +899,7 @@ A `#match?` predicate as a template, when its regex is anchored at both ends and
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::claimFact`
 
-The `ClaimFact` for a claim capture on a visit: its kind (a grouping's first child's), field, the pattern's predicates placed for this claim (`captureSite`), whether it is at the top, the kinds enclosing it (nearest first), its field literals (the literal a field pins, outside a grouping) and its unfielded uncaptured tokens. An alternative's tokens are not pins. A claimed node with tests below it carries its `match` when `matchOf` reads one that restricts it.
+The `ClaimFact` for a claim capture on a visit: its kind (a grouping's first child's), field, the pattern's predicates placed for this claim (`captureSite`), whether it is at the top, the kinds enclosing it (nearest first) and what its node tests (`testsOf`). A claimed node with tests below it carries its `match` when `matchOf` reads one that restricts it.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::slotFact`
 
@@ -909,9 +909,9 @@ The `SlotFact` for a member capture on a visit. The capture belongs to its home:
 
 The node a member capture belongs to: walking up from the capture's parent, the first node that carries a claim, or the pattern's top when no node below it does. A capture below a placed claim (`(impl_item_body (declaration_list (function_item … @scope) @declaration.member.method))`) is a member of the claimed `function_item`, not of the `impl_item_body` the pattern starts at.
 
-### `packages/codegen/src/bindings/pinned-reader.ts::refuseAnchoredPlacement`
+### `packages/codegen/src/bindings/pinned-reader.ts::refuseConstrainedPlacement`
 
-Refuses a claim whose own node or an enclosing node is anchored, at an edge or to a sibling. A claim's placement is read upward, as the kinds enclosing it, and no fact states an enclosing node's position; an anchor constrains only a step below the claimed node.
+Refuses a claim whose own node or an enclosing node is anchored, at an edge or to a sibling, and a placed claim (one below its pattern's top) whose enclosing node tests anything besides the path to it, naming that test (`placementTest`). A claim's placement is read upward, as the kinds enclosing it, and no fact states an enclosing node's position or tests: the lowering keeps only the path, as a placement split at the enclosing kind. An anchor therefore constrains only a step below the claimed node. A test on an enclosing node would be dropped and the claim would hold wherever its path does: `(instanceof_expression final: (_) (instanceof_expression_arm) @declaration.variable.constant)` would read every arm as constant. A test on the way to a capture a pattern predicate tests (`carried`, every node from such a capture up) stays, since the predicate's site keeps it and the claim is read through that predicate.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::containerFact`
 
@@ -1508,6 +1508,26 @@ Reads a node's pattern as a `match` tree: its kind, and the one restriction its 
 ### `packages/codegen/src/bindings/pinned-reader.ts::leafText`
 
 The text of a leaf the bindings reader meets, in either form a leaf takes: the method `$text()`, or the `$text` string of a pinned build that predates the method. The reader runs on the pinned build and loads no current source, so it cannot use `nodeText` and reads the two forms itself. A leaf with no text is refused rather than read as empty.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::testsOf`
+
+What a visit tests when it is the claimed node, as `claimFact` records it. That is the literal each field pins (none in a grouping), its negated fields, its unfielded uncaptured tokens and the `childFacts` below it (none in a grouping). An alternative's tokens are not pins. `placementTest` reads the same tests of a placed claim's enclosing nodes, so one reading says what a pattern node tests, whether it is claimed or encloses a claim.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::NodeTests`
+
+The tests part of a `ClaimFact` (`fieldLiterals`, `absent`, `tokens`, `children`), as `testsOf` reads them from one visit.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::placementTest`
+
+The first test a placed claim's enclosing node makes besides the path to the claim, as pattern text, or nothing. It checks a field literal first, then a token, then a negated field, then a child fact, preferring any child fact over a sibling order. A grouping's members count as child facts. The child that leads to the claim places it, so `childFacts` already leaves it out. A child fact whose subject is `carried`, on the way from the enclosing node to a capture that a pattern predicate tests, does not count: the predicate's site keeps it.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::selectorText`
+
+A slot selector as pattern text: its field, then what it selects, which is its kind in parentheses (`_` for a wildcard) unless the caller gives the text.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::childTestText`
+
+A `ChildFact` as the pattern text of its test, written at its subject's last step: a kind, or an alternation of kinds, a field's text, a token in the node holding it, a wildcard's presence, or the order of a node's children.
 
 ### `packages/codegen/src/bindings/leads.ts::LeadDerivation`
 
