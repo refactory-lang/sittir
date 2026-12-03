@@ -26,12 +26,12 @@ const NAMINGS = [
 
 const labelled = (kind, version, grammar) => ({ grammar, nodeStorage: version.endsWith('-arena') ? 'arena' : 'object' });
 
-function measured(dir, held, sampleOf, builtOf, labelOf, queriedOf) {
+function measured(dir, held, sampleOf, builtOf, labelOf, queriedOf, { trees, baseCodeEqualsMaster }) {
 	const runs = join(dir, 'runs');
 	mkdirSync(runs, { recursive: true });
 	const json = (name, value) => writeFileSync(join(dir, name), JSON.stringify(value));
 	const receipts = [];
-	for (const version of VERSIONS) {
+	for (const version of trees.flatMap((tree) => [tree, `${tree}-arena`])) {
 		for (let round = 0; round < 5; round++) {
 			receipts.push({ version, load1: 1 });
 			for (const grammar of GRAMMARS) {
@@ -109,9 +109,10 @@ function measured(dir, held, sampleOf, builtOf, labelOf, queriedOf) {
 		base: commits.base,
 		master: commits.master,
 		feature: commits.feature,
+		baseCodeEqualsMaster,
 		candidates: { prefold: { commit: commits.prefold, ref: 'prefold' } }
 	});
-	for (const tree of TREES) {
+	for (const tree of trees) {
 		json(`before-${tree}.json`, {
 			commit: commits[tree],
 			machine: { cpu: 'cpu', cores: 4, memory: 2 ** 34 },
@@ -134,15 +135,15 @@ const outputOf = (version, grammar, at, key) =>
 			? 'changed'
 			: 'kept';
 
-function summarize(held, identity, sampleOf = () => SAMPLE, builtOf = () => BUILT_SAMPLE, labelOf = labelled, queriedOf = () => 10) {
+function summarize(held, identity, sampleOf = () => SAMPLE, builtOf = () => BUILT_SAMPLE, labelOf = labelled, queriedOf = () => 10, measuring = { trees: TREES, baseCodeEqualsMaster: false }) {
 	const dir = mkdtempSync(join(tmpdir(), 'paired-refs-summary-'));
 	try {
-		measured(dir, held, sampleOf, builtOf, labelOf, queriedOf);
+		measured(dir, held, sampleOf, builtOf, labelOf, queriedOf, measuring);
 		const { GITHUB_STEP_SUMMARY: _, ...env } = process.env;
 		const run = spawnSync('python3', [SUMMARIZE, dir, EARLIER, '--identity', identity], { encoding: 'utf8', env });
 		const written = join(dir, 'summary.json');
 		const summary = existsSync(written) ? JSON.parse(readFileSync(written, 'utf8')) : undefined;
-		return { status: run.status, stderr: run.stderr, summary };
+		return { status: run.status, stdout: run.stdout, stderr: run.stderr, summary };
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
@@ -362,3 +363,34 @@ for (const kind of ['corpus', 'built']) {
 	});
 }
 
+
+const WITHOUT_BASE = TREES.filter((tree) => tree !== 'base');
+const unmeasuredBase = (identity, baseCodeEqualsMaster = true) =>
+	summarize(outputOf, identity, () => SAMPLE, () => BUILT_SAMPLE, labelled, () => 10, { trees: WITHOUT_BASE, baseCodeEqualsMaster });
+
+test("with base's code equal to master's and base not measured, master stands for base in every comparison, and the summary says so", () => {
+	const { status, stdout, summary } = unmeasuredBase('feature');
+	assert.equal(status, 0, summary?.mismatches.join('\n'));
+	assert.deepEqual(Object.keys(summary.versions), WITHOUT_BASE.flatMap((tree) => [tree, `${tree}-arena`]));
+	assert.deepEqual(summary.differFromBase, FROM_BASE);
+	for (const row of [...summary.corpus, ...summary.construction]) {
+		assert.deepEqual(
+			Object.keys(row.pairs).sort(),
+			['feature-arena/master', 'feature-arena/master-arena', 'feature/master', 'prefold-arena/feature-arena', 'prefold-arena/master', 'prefold-arena/master-arena', 'prefold/feature', 'prefold/master']
+		);
+	}
+	assert.match(stdout, /base `b{9}` \(merge base\): not measured, its code equal to master's outside docs\/ and \.claude\/; master stands for it/);
+});
+
+test('with base not measured, identity base is master', () => {
+	const { status, summary } = unmeasuredBase('base');
+	assert.equal(status, 1);
+	assert.equal(summary.identity, 'master');
+	assert.ok(summary.mismatches.some((line) => line.startsWith('feature rounds 0, 1, 2, 3, 4: 4 apart from master')), summary.mismatches.join('\n'));
+});
+
+test("a run that left base out though its code differs from master's is refused", () => {
+	const { status, stderr } = unmeasuredBase('feature', false);
+	assert.notEqual(status, 0);
+	assert.match(stderr, /base was not measured, yet its code differs from master's/);
+});

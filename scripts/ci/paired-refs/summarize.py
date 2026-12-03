@@ -5,21 +5,24 @@
 # Each grammar's built-text rows come from its built worker (built-worker.mjs),
 # its other corpus rows from its corpus worker.
 # The versions are base, master, feature and each candidate in object storage
-# and, when they ran, <tree>-arena (that tree in arena storage). A candidate
-# is compared with base and with feature in the same storage, and the headline
-# pairs compare arena with arena; a cross-storage pair is labelled. master/base
-# and master-arena/base-arena are each storage's null pair, held to no bar. Every
-# ratio is the median of the per-round ratios of process medians, with a
-# seeded bootstrap 95% range of that median, beside the earlier summary's
-# feature/master. Pipeline ratios against base above <bar> (default 1.10) are
-# listed. Every version's render of each corpus entry, its edit of each member
-# key and each construction case's hashes must equal the identity tree's
-# (default base), or base's for an entry where the identity tree differs from
-# base. Those entries are listed by grammar, entry and key without failing,
-# with how many of them each version holds at the identity tree and at base.
-# A tree read in arena storage must equal the same tree in object storage on
-# every entry, and every round of a version must hold its round 0's hashes,
-# so round 0's counts stand for every round.
+# and, when they ran, <tree>-arena (that tree in arena storage). Base is left
+# out when refs.json finds its code equal to master's (baseCodeEqualsMaster);
+# master then stands for base in every comparison, the identity included, and
+# the summary says so. A run without base and without that fact is refused. A
+# candidate is compared with base and with feature in the same storage, and
+# the headline pairs compare arena with arena; a cross-storage pair is
+# labelled. master/base and master-arena/base-arena are each storage's null
+# pair, held to no bar. Every ratio is the median of the per-round ratios of
+# process medians, with a seeded bootstrap 95% range of that median, beside
+# the earlier summary's feature/master. Pipeline ratios against base above
+# <bar> (default 1.10) are listed. Every version's render of each corpus
+# entry, its edit of each member key and each construction case's hashes must
+# equal the identity tree's (default base), or base's for an entry where the
+# identity tree differs from base. Those entries are listed by grammar, entry
+# and key without failing, with how many of them each version holds at the
+# identity tree and at base. A tree read in arena storage must equal the same
+# tree in object storage on every entry, and every round of a version must
+# hold its round 0's hashes, so round 0's counts stand for every round.
 # Writes summary.json and summary.md into <out-dir>, appends the Markdown to
 # $GITHUB_STEP_SUMMARY when it is set, and exits 1 when any version holds
 # another value, naming its entries and keys.
@@ -47,17 +50,22 @@ def caches_line(machine):
         return ''
     return f", caches L1d {caches['l1d']}, L1i {caches['l1i']}, L2 {caches['l2']}, L3 {caches['l3']}"
 CANDIDATES = list(refs.get('candidates', {}))
-TREES = ['base', 'master', 'feature'] + CANDIDATES
-VERSIONS = [v for t in TREES for v in [t, t + '-arena'] if any(r['version'] == v for r in receipts)]
 treeOf = lambda v: v.removesuffix('-arena')
 storageOf = lambda v: 'arena' if v.endswith('-arena') else 'object'
+baseMeasured = any(treeOf(r['version']) == 'base' for r in receipts)
+assert baseMeasured or refs['baseCodeEqualsMaster'], "base was not measured, yet its code differs from master's"
+BASE = 'base' if baseMeasured else 'master'
+TREES = (['base'] if baseMeasured else []) + ['master', 'feature'] + CANDIDATES
+VERSIONS = [v for t in TREES for v in [t, t + '-arena'] if any(r['version'] == v for r in receipts)]
 NULL_PAIRS = [('master', 'base'), ('master-arena', 'base-arena')]
-LIKE_FOR_LIKE = [('feature', 'base'), ('feature-arena', 'base-arena')] + NULL_PAIRS + [('feature', 'master')] + [p for c in CANDIDATES for p in [(c, 'base'), (c + '-arena', 'base-arena'), (c, 'feature'), (c + '-arena', 'feature-arena')]]
-CROSS_STORAGE = [('feature-arena', 'base'), ('feature-arena', 'master')] + [(c + '-arena', 'base') for c in CANDIDATES]
-PAIRS = [(a, b) for a, b in LIKE_FOR_LIKE + CROSS_STORAGE if a in VERSIONS and b in VERSIONS]
-AGAINST_BASE = [(a, b) for a, b in PAIRS if b in ('base', 'base-arena') and (a, b) not in NULL_PAIRS and storageOf(a) == storageOf(b)]
+LIKE_FOR_LIKE = [('feature', BASE), ('feature-arena', BASE + '-arena')] + NULL_PAIRS + [('feature', 'master')] + [p for c in CANDIDATES for p in [(c, BASE), (c + '-arena', BASE + '-arena'), (c, 'feature'), (c + '-arena', 'feature-arena')]]
+CROSS_STORAGE = [('feature-arena', BASE), ('feature-arena', 'master')] + [(c + '-arena', BASE) for c in CANDIDATES]
+PAIRS = [(a, b) for a, b in dict.fromkeys(LIKE_FOR_LIKE + CROSS_STORAGE) if a in VERSIONS and b in VERSIONS]
+AGAINST_BASE = [(a, b) for a, b in PAIRS if b in (BASE, BASE + '-arena') and (a, b) not in NULL_PAIRS and storageOf(a) == storageOf(b)]
 GRAMMARS = ['python', 'rust', 'typescript', 'regex', 'scm']
 ROUNDS = 5
+if IDENTITY == 'base':
+    IDENTITY = BASE
 assert IDENTITY in TREES, f"identity {IDENTITY} is none of {', '.join(TREES)}"
 
 
@@ -213,7 +221,7 @@ for mode in HELD_MODES:
             heldTrees[mode][g][v] = {'entries': ds[0]['entries'], 'nodes': ds[0]['nodes'], 'medianDeltaHeapPlusExternalBytes': median(d['delta']['heapUsed'] + d['delta']['external'] for d in ds), 'medianDeltaRssBytes': median(d['delta']['rss'] for d in ds)}
 apartFromRoundZero = [(v, r, sorted(k for k in held.keys() | hashes[v][0].keys() if held.get(k) != hashes[v][0].get(k))) for v in VERSIONS for r, held in enumerate(hashes[v]) if r > 0]
 mismatches += apartLines([x for x in apartFromRoundZero if x[2]], lambda v: 'its round 0')
-identity, base = hashes[IDENTITY][0], hashes['base'][0]
+identity, base = hashes[IDENTITY][0], hashes[BASE][0]
 everyKey = identity.keys() | base.keys()
 fromBase = sorted(k for k in everyKey if identity.get(k) != base.get(k))
 inFromBase = set(fromBase)
@@ -225,11 +233,11 @@ mismatches += apartLines([x for x in apartFromObject if x[2]], treeOf)
 
 def queriedApart():
     for g, counts in queriedBy.items():
-        ident, base = counts[IDENTITY][0], counts['base'][0]
+        ident, base = counts[IDENTITY][0], counts[BASE][0]
         for v in VERSIONS:
             for r, n in enumerate(counts[v]):
                 if n not in (ident, base):
-                    yield v, r, f'{g} queried {n} descendants, {IDENTITY} {ident} and base {base}'
+                    yield v, r, f'{g} queried {n} descendants, {IDENTITY} {ident} and {BASE} {base}'
                 if storageOf(v) == 'arena' and n != counts[treeOf(v)][r]:
                     yield v, r, f'{g} queried {n} descendants, {treeOf(v)} {counts[treeOf(v)][r]}'
 
@@ -264,16 +272,16 @@ msHeads = ' | '.join(f'ms {v}' for v in VERSIONS)
 EMPTY_DIFF = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
 lines = [
     '## Paired refs: feature and master against their merge base', '',
-    f"Trees: base `{refs['base'][:9]}` (merge base), master `{refs['master'][:9]}`, feature `{refs['feature'][:9]}`"
+    f"Trees: base `{refs['base'][:9]}` (merge base)" + ('' if baseMeasured else ": not measured, its code equal to master's outside docs/ and .claude/; master stands for it") + f", master `{refs['master'][:9]}`, feature `{refs['feature'][:9]}`"
     + ''.join(f", {c} `{refs['candidates'][c]['commit'][:9]}` ({refs['candidates'][c]['ref']})" for c in CANDIDATES) + f"; build profile {', '.join(sorted(profiles))}. "
     + ("A version ending in -arena is its tree read with `nodeStorage: 'arena'`; the others use object storage." if any(v.endswith('-arena') for v in VERSIONS) else 'Every version uses object storage.'),
     (out / 'build-path.md').read_text().strip(),
     f"Runner: {runner['os']} {runner['arch']} image {runner['image']} {runner['imageVersion']}, {machine['cpu']}, {machine['cores']} cores, {machine['memory'] / 2**30:.1f} GiB{caches_line(machine)}.",
     f"{len(receipts)} fresh processes, no idle gate; load1 mean {statistics.mean(load):.2f}, max {max(load):.2f}.", '',
     'Each ratio is the median over five rounds of the ratio of process medians, with a bootstrap 95% range. Every edit result and built root is released after its timed edit; release is its own time (ms only, since a version without counted release releases nothing) and edit+release is what a caller pays under explicit release. The 10-29 column is feature/master in object storage from docs/reviews/2026-10-29-paired-backends.md (a local macOS run against master 7471447a2).', '',
-    f"Pipeline (parse + render) against base above ×{BAR:.2f}: {', '.join(over) if over else 'none'}.",
+    f"Pipeline (parse + render) against {BASE} above ×{BAR:.2f}: {', '.join(over) if over else 'none'}.",
     f"Renders and edits that differ from the identity tree, {IDENTITY}: {'; '.join(mismatches) if mismatches else 'none'}.",
-    *([f"Entries where {IDENTITY} differs from base: {len(fromBase)}" + (f" ({', '.join(f'{g} {sum(k[0] == g for k in fromBase)}' for g in GRAMMARS + ['construction', 'long list'] if any(k[0] == g for k in fromBase))})." if fromBase else '.')] if IDENTITY != 'base' else []), '',
+    *([f"Entries where {IDENTITY} differs from {BASE}: {len(fromBase)}" + (f" ({', '.join(f'{g} {sum(k[0] == g for k in fromBase)}' for g in GRAMMARS + ['construction', 'long list'] if any(k[0] == g for k in fromBase))})." if fromBase else '.')] if IDENTITY != BASE else []), '',
     '### Corpus', '',
     f'| grammar | phase | 10-29 f/m | {heads} | {msHeads} |',
     '|' + '---|' * (3 + len(PAIRS) + len(VERSIONS)),
@@ -312,7 +320,7 @@ for mode, title in HELD_MODES.items():
         row = heldTrees[mode][g]
         lines.append(f"| {g} | {row[VERSIONS[0]]['entries']} | " + ' | '.join(f"{row[v]['medianDeltaHeapPlusExternalBytes'] / 2**20:.3f} / {row[v]['medianDeltaRssBytes'] / 2**20:.3f}" for v in VERSIONS) + ' |')
 if fromBase:
-    lines += ['', f'### Entries where {IDENTITY} differs from base', '', '| version | at ' + IDENTITY + ' | at base |', '|---|---|---|']
+    lines += ['', f'### Entries where {IDENTITY} differs from {BASE}', '', '| version | at ' + IDENTITY + f' | at {BASE} |', '|---|---|---|']
     for v in VERSIONS:
         lines.append(f"| {v} | {heldOnFromBase[v]['atIdentity']} / {len(fromBase)} | {heldOnFromBase[v]['atBase']} / {len(fromBase)} |")
     lines += ['', '| grammar | entry | key |', '|---|---|---|']

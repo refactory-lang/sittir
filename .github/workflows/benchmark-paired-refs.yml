@@ -74,7 +74,7 @@ jobs:
           FLAGS: ${{ inputs.rustflags }}
         run: echo "RUSTFLAGS=$FLAGS" >> "$GITHUB_ENV"
       - name: Test the build path placement and the worker memory cap
-        run: node --test scripts/ci/paired-refs/build-path.test.mjs scripts/ci/paired-refs/rss-cap.test.mjs
+        run: node --test scripts/ci/paired-refs/build-path.test.mjs scripts/ci/paired-refs/rss-cap.test.mjs scripts/ci/paired-refs/resolve-refs.test.mjs
       - name: Resolve the commits
         shell: bash
         env:
@@ -84,23 +84,29 @@ jobs:
           ARENA: ${{ inputs.arena }}
           CANDIDATES: ${{ inputs.candidates }}
           BUILD_PATH: ${{ inputs.build-path }}
+        # The merge base is measured only when its code differs from master's;
+        # otherwise master stands for it, and the summary says so.
         run: |
           mkdir -p "$RUNNER_TEMP/trees"
           scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/paired-refs"
-      - name: Build the merge base, master, feature and the candidates side by side
+          refs="$RUNNER_TEMP/paired-refs/refs.json"
+          refTrees=$(jq -r '[if .baseCodeEqualsMaster then empty else "base" end, "master", "feature"] | join(" ")' "$refs")
+          echo "REF_TREES=$refTrees" >> "$GITHUB_ENV"
+          echo "TREES=$refTrees $(jq -r '.candidates | keys_unsorted | join(" ")' "$refs")" >> "$GITHUB_ENV"
+      - name: Build the measured trees side by side
         shell: bash
         env:
           BUILD_STORE: 'true'
           BUILD_STORE_WRITE: 'true'
           GH_TOKEN: ${{ github.token }}
-        run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json")
+        run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" $TREES
       - name: Hold every tree to one build path
         shell: bash
-        run: node scripts/ci/paired-refs/build-path.mjs check "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json")
+        run: node scripts/ci/paired-refs/build-path.mjs check "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" $TREES
       - name: Fingerprint the built trees
         shell: bash
         run: |
-          for tree in base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json"); do
+          for tree in $TREES; do
             (cd "$RUNNER_TEMP/trees/$tree" && node "$GITHUB_WORKSPACE/scripts/ci/arena-benchmark-report.mjs" capture "$RUNNER_TEMP/paired-refs/before-$tree.json")
           done
       - name: Measure every version in alternating fresh processes
@@ -109,8 +115,9 @@ jobs:
           ARENA: ${{ inputs.arena }}
           BUILT_PROFILE: ${{ inputs.built-profile }}
         run: |
-          versions=(base="$RUNNER_TEMP/trees/base" master="$RUNNER_TEMP/trees/master" feature="$RUNNER_TEMP/trees/feature")
-          if [[ $ARENA == true ]]; then versions+=(base-arena="$RUNNER_TEMP/trees/base@arena" master-arena="$RUNNER_TEMP/trees/master@arena" feature-arena="$RUNNER_TEMP/trees/feature@arena"); fi
+          versions=()
+          for tree in $REF_TREES; do versions+=("$tree=$RUNNER_TEMP/trees/$tree"); done
+          if [[ $ARENA == true ]]; then for tree in $REF_TREES; do versions+=("$tree-arena=$RUNNER_TEMP/trees/$tree@arena"); done; fi
           for tree in $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json"); do
             versions+=("$tree=$RUNNER_TEMP/trees/$tree")
             if [[ $ARENA == true ]]; then versions+=("$tree-arena=$RUNNER_TEMP/trees/$tree@arena"); fi
@@ -119,7 +126,7 @@ jobs:
       - name: Check the trees did not change during measurement
         shell: bash
         run: |
-          for tree in base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json"); do
+          for tree in $TREES; do
             (cd "$RUNNER_TEMP/trees/$tree" && node "$GITHUB_WORKSPACE/scripts/ci/arena-benchmark-report.mjs" capture "$RUNNER_TEMP/paired-refs/after-$tree.json")
             node scripts/ci/arena-benchmark-report.mjs verify "$RUNNER_TEMP/paired-refs/before-$tree.json" "$RUNNER_TEMP/paired-refs/after-$tree.json"
           done
