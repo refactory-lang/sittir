@@ -4,6 +4,7 @@ import { absorbAlignedIds, absorbDroppedIds } from '../../dsl/rule-attrs.ts';
 import { attributeBuilder } from '../../dsl/builders.ts';
 import { compileGrammar } from '../compile.ts';
 import { flatten } from '../flatten.ts';
+import { factorChoiceBranches } from '../normalize.ts';
 import { grammarPackage } from '../../grammars.ts';
 import type { AnyRule, Rule, RuleId } from '../../types/rule.ts';
 
@@ -99,6 +100,25 @@ describe('absorbing rule ids', () => {
 		) as { members: AnyRule[] };
 		expect(built.members.map((member) => member.id)).toEqual(['rule:k:open', 'rule:k:x', 'rule:k:y']);
 		expect(built.members[1]!.absorbedIds).toEqual(['rule:k:inner']);
+	});
+});
+
+describe('composing fixed tokens', () => {
+	it('choice factoring keeps the fixed tokens of every aligned literal, as two aliases of one text leave them', () => {
+		const arm = (field: string, content: string, kind: number): Rule<'link'> =>
+			({
+				type: 'SEQ',
+				members: [
+					{ type: 'FIELD', name: field, content: { type: 'SYMBOL', name: content } },
+					{ type: 'STRING', value: '+', fixedTokens: [kind] }
+				]
+			}) as Rule<'link'>;
+		const factored = factorChoiceBranches({ type: 'CHOICE', members: [arm('left', 'word', 7), arm('right', 'digits', 9)] } as Rule<'link'>) as {
+			type: string;
+			members: { type: string; fixedTokens?: readonly number[] }[];
+		};
+		expect(factored.type).toBe('SEQ');
+		expect(factored.members.find((member) => member.type === 'STRING')?.fixedTokens).toEqual([7, 9]);
 	});
 });
 

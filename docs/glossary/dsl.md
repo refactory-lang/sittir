@@ -1702,7 +1702,7 @@ literal text of a keyword-shaped rule body (STRING, TOKEN- or prec-wrapped).
  */
 ```
 
-The result also keeps the original's `fixedTokens`, joined with its own (`withFixedTokens`). Every rewrite that replaces a rule (a collapse, a simplify fold or splice, a flatten) goes through it, so the kinds of the fixed tokens a rewrite strips survive it. It is the one place `fixedTokens` compose.
+The result also keeps the original's `fixedTokens`, joined with its own, through `absorbIds`, as every rewrite that builds a rule from other rules does.
 
 #### body
 
@@ -1726,6 +1726,8 @@ The result also keeps the original's `fixedTokens`, joined with its own (`withFi
  */
 ```
 
+
+It also joins each absorbed rule's own `fixedTokens` onto the host (`withFixedTokens`). Every rewrite that builds a rule from other rules absorbs them, since their ids must survive it: a collapse or splice through `withAttrsFrom`, choice factoring through `absorbAlignedIds` and `factoredSeqOf`. So it is the one place `fixedTokens` compose, and two aliases of one text that factoring merges keep both kinds they parse as.
 ### `packages/codegen/src/dsl/rule-attrs.ts::withKindFacts`
 
 ```text
@@ -9297,7 +9299,7 @@ The grammar kinds the fixed tokens in `rule` parse as: its own `fixedTokens`, a 
 
 ### `packages/codegen/src/dsl/rule-attrs.ts::withFixedTokens`
 
-`rule` with `kinds` added to its `fixedTokens`, sorted and without repeats, or `rule` itself when that leaves none. Link puts there the kind a literal parses as when it differs from the kind it shows as (`compiler/link.ts::resolveRule`). Simplify adds the kinds of the literals it strips from a sequence to that sequence (`compiler/simplify.ts::simplifySeqRule`), and `withAttrsFrom` carries a rule's `fixedTokens` onto whatever replaces it, so an arm's fixed tokens outlive the stripping. `fixedTokensWithin` reads them.
+`rule` with `kinds` added to its `fixedTokens`, sorted and without repeats, or `rule` itself when it already holds them all. Link puts there the kind a literal parses as when it differs from the kind it shows as (`compiler/link.ts::resolveRule`). Simplify adds the kinds of the literals it strips from a sequence to that sequence (`compiler/simplify.ts::simplifySeqRule`), and `absorbIds` carries each absorbed rule's `fixedTokens` onto the rule that takes its place, so an arm's fixed tokens outlive the stripping and every merge. `fixedTokensWithin` reads them.
 
 ### `packages/codegen/src/dsl/rule-metadata.ts::aliasStorageOf`
 

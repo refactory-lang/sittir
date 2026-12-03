@@ -17,7 +17,7 @@ export function withAttrsFrom<R extends AnyRule>(original: AnyRule, result: R): 
 	}
 	if (id !== undefined && !Object.prototype.hasOwnProperty.call(result, 'id')) patch['id'] = id;
 	const withPatch = Object.keys(patch).length === 0 ? result : { ...result, ...patch };
-	return withFixedTokens(absorbIds(withPatch, { ...original, id: original.id === withPatch.id ? undefined : original.id }), original.fixedTokens ?? []);
+	return absorbIds(withPatch, { ...original, id: original.id === withPatch.id ? undefined : original.id });
 }
 
 export function ownRuleIds(rule: { readonly id?: RuleId; readonly absorbedIds?: readonly RuleId[] }): RuleId[] {
@@ -25,7 +25,7 @@ export function ownRuleIds(rule: { readonly id?: RuleId; readonly absorbedIds?: 
 }
 
 export function absorbIds<R extends AnyRule>(host: R, ...absorbed: readonly AnyRule[]): R {
-	return withAbsorbedIds(host, absorbed.flatMap(ownRuleIds));
+	return withFixedTokens(withAbsorbedIds(host, absorbed.flatMap(ownRuleIds)), absorbed.flatMap((rule) => rule.fixedTokens ?? []));
 }
 
 export function absorbDroppedIds<R extends AnyRule>(result: R, ...inputs: readonly AnyRule[]): R {
@@ -224,6 +224,7 @@ export function fixedTokensWithin(rule: AnyRule): readonly number[] {
 }
 
 export function withFixedTokens<R extends AnyRule>(rule: R, kinds: readonly number[]): R {
-	const fixedTokens = [...new Set([...(rule.fixedTokens ?? []), ...kinds])].sort((a, b) => a - b);
-	return fixedTokens.length === 0 ? rule : { ...rule, fixedTokens };
+	const own = rule.fixedTokens ?? [];
+	if (kinds.every((kind) => own.includes(kind))) return rule;
+	return { ...rule, fixedTokens: [...new Set([...own, ...kinds])].sort((a, b) => a - b) };
 }
