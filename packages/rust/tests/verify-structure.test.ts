@@ -78,4 +78,15 @@ describe.each(Object.entries(storages))("an attribute input's choice of arms, in
 		const { build, path, value, args } = slotsOf(engines.trusting);
 		expect(() => build({ path, value, arguments: args })).not.toThrow();
 	});
+
+	it("leaves a built child with its caller's handle when it refuses the build", () => {
+		const { build, path, args } = slotsOf(engines.verifying);
+		const child = (engines.verifying.build as unknown as { parenthesizedExpression(inner: unknown): Built & Disposable }).parenthesizedExpression(
+			engines.verifying.build.identifier('x')
+		);
+		expect(() => build({ path, value: child, arguments: args })).toThrow('which no arm of its choice admits');
+		engines.verifying.parse('fn g() {}');
+		expect(child.$render()).toBe('(x)');
+		expect(() => child[Symbol.dispose]()).not.toThrow();
+	});
 });
