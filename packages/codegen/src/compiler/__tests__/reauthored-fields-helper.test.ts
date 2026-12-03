@@ -52,4 +52,21 @@ describe('the reauthored-field guard', () => {
 			expect(judgeRenamed(kept, [{ path: '0', form: 'field', name: 'name' }]).dropped).toEqual(['pattern']);
 		});
 	});
+
+	describe('a field the reauthored rule declares moved', () => {
+		const upstream = { type: 'SEQ', members: [field('left', sym('expression')), field('pattern', sym('record_pattern'))] };
+		const judgeMoved = (kept: unknown) => {
+			const moves = recordedRenames(upstream, [{ path: '1', form: 'field', name: 'right' }]);
+			return judgeFields(fieldContentsOf(upstream), fieldContentsOf(kept), new Set(), moves, new Set(moves.keys()));
+		};
+
+		it('is a rename when the destination holds its content', () => {
+			const right = field('right', { type: 'CHOICE', members: [sym('_type'), sym('record_pattern')] });
+			expect(judgeMoved({ type: 'SEQ', members: [field('left', sym('expression')), right] })).toEqual({ renamed: ['pattern -> right'], dropped: [], unfielded: [] });
+		});
+
+		it('is dropped when the destination holds other content', () => {
+			expect(judgeMoved({ type: 'SEQ', members: [field('left', sym('expression')), field('right', sym('_type'))] }).dropped).toEqual(['pattern']);
+		});
+	});
 });

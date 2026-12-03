@@ -69,11 +69,26 @@ export function recordedRenames(upstream: unknown, sites: readonly FieldEditSite
 	return renames;
 }
 
+const LEAF_TYPES = new Set(['SYMBOL', 'STRING', 'PATTERN']);
+
+function leavesOf(contents: Iterable<string>): Set<string> {
+	const keys = contentKeysOf([...contents].map((content): unknown => JSON.parse(content)));
+	return new Set([...keys].filter((key) => LEAF_TYPES.has((JSON.parse(key) as { readonly type: string }).type)));
+}
+
+function holds(destination: ReadonlySet<string> | undefined, contents: ReadonlySet<string>, moved: boolean): boolean {
+	if (destination === undefined) return false;
+	if (!moved) return true;
+	const held = leavesOf(destination);
+	return [...leavesOf(contents)].every((leaf) => held.has(leaf));
+}
+
 export function judgeFields(
 	upstream: FieldContents,
 	kept: FieldContents,
 	unfielded: ReadonlySet<string> = new Set(),
-	renames: ReadonlyMap<string, string> = new Map()
+	renames: ReadonlyMap<string, string> = new Map(),
+	moved: ReadonlySet<string> = new Set()
 ): FieldVerdict {
 	const renamed: string[] = [];
 	const dropped: string[] = [];
@@ -82,7 +97,7 @@ export function judgeFields(
 		if (kept.has(name)) continue;
 		const to = renames.get(name);
 		if (to !== undefined) {
-			if (kept.has(to)) renamed.push(`${name} -> ${to}`);
+			if (holds(kept.get(to), contents, moved.has(name))) renamed.push(`${name} -> ${to}`);
 			else dropped.push(name);
 			continue;
 		}

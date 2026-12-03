@@ -38,7 +38,9 @@ describe('a reauthored rule', () => {
 				const unfielded = new Set<string>();
 				if ([...seen].some((rule) => literalPatched.has(rule))) for (const rule of seen) contentKeysOf(raw.rules[rule], unfielded);
 				const renames = recordedRenames(upstream[name], (raw.patchSites ?? []).filter((site) => site.ownerKind === name));
-				return judgeFields(fieldContentsOf(upstream[name]), kept, unfielded, renames).dropped.map((field) => `${name}.${field}`);
+				const declared = Object.entries(declaration.fields ?? {}).map(([path, to]) => ({ path, form: 'field' as const, name: to }));
+				const moved = new Set(recordedRenames(upstream[name], declared).keys());
+				return judgeFields(fieldContentsOf(upstream[name]), kept, unfielded, renames, moved).dropped.map((field) => `${name}.${field}`);
 			});
 			expect(dropped).toEqual([]);
 		}, FULL_PIPELINE_TIMEOUT);
