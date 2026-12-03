@@ -116,3 +116,36 @@ describe.each(Object.entries(engines))('an instanceof tests against a type or a 
 		expect(built({ ...read, right: { ...(read.right as Record<string, unknown>), $path: 'declaration.variable' } })).toBe(withoutSpace('x instanceof Foo f'));
 	});
 });
+
+describe.each(Object.entries(engines))('a label reads in the label slot, in %s storage', (_, engine) => {
+	it.each([
+		['break l;', 'BreakStatement', 'statement.break'],
+		['continue l;', 'ContinueStatement', 'statement.continue']
+	])('%s reads its label as a label and builds back', async (statement, kind, path) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`class C { void f() { l: for (;;) { ${statement} } } }`);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0];
+		const read = runtime.read(node as never) as Record<string, unknown>;
+		expect(read).toMatchObject({ $path: path, label: 'l' });
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(statement));
+	});
+});
+
+describe.each(Object.entries(engines))("a class's interfaces read on the class, in %s storage", (_, engine) => {
+	const readOf = async (source: string, kind: string): Promise<Record<string, unknown>> => {
+		const runtime = await portableRuntime(engine);
+		const node = [...engine.parse(source).$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0];
+		return runtime.read(node as never) as Record<string, unknown>;
+	};
+
+	it('a class reads each interface in implements and builds back', async () => {
+		const read = await readOf('class C implements A, B { }', 'ClassDeclaration');
+		expect(read).toMatchObject({ $path: 'declaration.type.class', implements: ['A', 'B'] });
+		const runtime = await portableRuntime(engine);
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe('classCimplementsA,B{}');
+	});
+
+	it('a record reads each interface in implements', async () => {
+		expect(await readOf('record R(int x) implements A { }', 'RecordDeclaration')).toMatchObject({ $path: 'declaration.type.class', implements: ['A'] });
+	});
+});

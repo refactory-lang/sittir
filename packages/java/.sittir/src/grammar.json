@@ -6103,10 +6103,13 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "interfaces",
+              "name": "implements",
               "content": {
                 "type": "SYMBOL",
                 "name": "super_interfaces"
+              },
+              "metadata": {
+                "fieldSource": "override"
               }
             },
             {

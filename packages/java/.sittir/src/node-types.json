@@ -3780,7 +3780,7 @@
           }
         ]
       },
-      "interfaces": {
+      "implements": {
         "multiple": false,
         "required": false,
         "types": [

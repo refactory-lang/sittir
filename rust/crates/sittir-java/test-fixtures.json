@@ -18756,7 +18756,7 @@
             "$type": 267,
             "_class_body_declarations": []
           },
-          "_interfaces": {
+          "_implements": {
             "$type": 264,
             "_type_list": {
               "$type": 265,
@@ -18788,7 +18788,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (record_declaration name: (identifier) parameters: (formal_parameters_list) interfaces: (super_interfaces type_list: (type_list type: (type_identifier))) body: (class_body)))",
+    "expectedReparseTree": "(program toplevel_statements: (record_declaration name: (identifier) parameters: (formal_parameters_list) implements: (super_interfaces type_list: (type_list type: (type_identifier))) body: (class_body)))",
     "expectedSourceOut": "\nrecord R ( ) implements I { }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -18806,7 +18806,7 @@
         "$type": 267,
         "_class_body_declarations": []
       },
-      "_interfaces": {
+      "_implements": {
         "$type": 264,
         "_type_list": {
           "$type": 265,
@@ -18836,7 +18836,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(record_declaration name: (identifier) parameters: (formal_parameters_list) interfaces: (super_interfaces type_list: (type_list type: (type_identifier))) body: (class_body))",
+    "expectedReparseTree": "(record_declaration name: (identifier) parameters: (formal_parameters_list) implements: (super_interfaces type_list: (type_list type: (type_identifier))) body: (class_body))",
     "expectedSourceOut": "record R ( ) implements I { }",
     "grammar": "java",
     "kind": "roundtrip",

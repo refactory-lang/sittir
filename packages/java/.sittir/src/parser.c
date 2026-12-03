@@ -3574,7 +3574,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_type_parameters, 2},
   [334] =
     {field_body, 4},
-    {field_interfaces, 3},
+    {field_implements, 3},
     {field_name, 1},
     {field_parameters, 2},
   [338] =
@@ -3751,7 +3751,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_enum_body_declarations, 2},
   [468] =
     {field_body, 5},
-    {field_interfaces, 4},
+    {field_implements, 4},
     {field_name, 1},
     {field_parameters, 3},
     {field_type_parameters, 2},
@@ -3805,7 +3805,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_type_parameters, 3},
   [513] =
     {field_body, 5},
-    {field_interfaces, 4},
+    {field_implements, 4},
     {field_modifiers, 0},
     {field_name, 2},
     {field_parameters, 3},
@@ -3915,7 +3915,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_permits, 5},
   [599] =
     {field_body, 6},
-    {field_interfaces, 5},
+    {field_implements, 5},
     {field_modifiers, 0},
     {field_name, 2},
     {field_parameters, 4},

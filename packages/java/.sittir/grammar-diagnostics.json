@@ -740,14 +740,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.implements.typeList: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "clause.resource.item.content: routed, but its interface does not declare it"
   },
   {
@@ -1269,14 +1261,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.type.class.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.class.interfaces: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -2495,14 +2479,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.implements: typeList has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "clause.resource: resources has no exact set"
   },
   {
@@ -2703,7 +2679,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type.class: implements is a list with no list container seat"
+    "message": "declaration.type.class: permits has no exact set"
   },
   {
     "scope": "grammar",

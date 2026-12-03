@@ -20843,7 +20843,7 @@ fn prepare_field_declaration<N: FieldDeclarationPrepare + ?Sized>(node: &mut N, 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::RECORD_DECLARATION, layout = [kind::RECORD_KEYWORD], words = 20, built_words = 8, order = [modifiers, name, type_parameters, parameters, interfaces, body], edges = ([slot(modifiers), token(kind::RECORD_KEYWORD)], [slot(body)]), fields = RecordDeclarationFields, prepare = RecordDeclarationPrepare, view = RecordDeclarationNodeRecord, prepare_fn = prepare_record_declaration)]
+#[node(kind = kind::RECORD_DECLARATION, layout = [kind::RECORD_KEYWORD], words = 20, built_words = 8, order = [modifiers, name, type_parameters, parameters, implements, body], edges = ([slot(modifiers), token(kind::RECORD_KEYWORD)], [slot(body)]), fields = RecordDeclarationFields, prepare = RecordDeclarationPrepare, view = RecordDeclarationNodeRecord, prepare_fn = prepare_record_declaration)]
 pub struct RecordDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20862,9 +20862,9 @@ pub struct RecordDeclarationNode {
     #[wire(key = "_parameters")]
     #[slot(field = field::PARAMETERS, word = 11, width = 3, forms = 1, built = 5)]
     pub parameters: ::sittir_core::SlotValue<FormalParametersNode>,
-    #[wire(key = "_interfaces")]
-    #[slot(field = field::INTERFACES, word = 14, width = 3, forms = 1, built = 6)]
-    pub interfaces: Option<::sittir_core::SlotValue<SuperInterfacesNode>>,
+    #[wire(key = "_implements")]
+    #[slot(field = field::IMPLEMENTS, word = 14, width = 3, forms = 1, built = 6)]
+    pub implements: Option<::sittir_core::SlotValue<SuperInterfacesNode>>,
     #[wire(key = "_body")]
     #[slot(field = field::BODY, word = 17, width = 3, forms = 1, built = 7)]
     pub body: ::sittir_core::SlotValue<ClassBodyNode>,
@@ -20932,7 +20932,7 @@ fn prepare_record_declaration<N: RecordDeclarationPrepare + ?Sized>(node: &mut N
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.interfaces, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.implements, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
     Ok(())
 }
@@ -33902,7 +33902,7 @@ fn render_field_declaration<N: FieldDeclarationFields + ?Sized>(node: &N, w: &mu
 
 fn render_record_declaration<N: RecordDeclarationFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let body = node.body();
-    let interfaces = View::new(node.interfaces(), "{}");
+    let implements = View::new(node.implements(), "{}");
     let modifiers = View::new(node.modifiers(), "{}");
     let name = node.name();
     let parameters = node.parameters();
@@ -33915,7 +33915,7 @@ fn render_record_declaration<N: RecordDeclarationFields + ?Sized>(node: &N, w: &
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::sittir_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::sittir_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interfaces", ::sittir_core::types::ItemIndex(0), w, |w| interfaces.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_implements", ::sittir_core::types::ItemIndex(0), w, |w| implements.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
     w.edge(::sittir_core::types::KindId(275), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())

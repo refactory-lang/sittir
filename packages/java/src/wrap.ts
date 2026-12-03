@@ -8104,9 +8104,9 @@ export function wrapRecordDeclaration(data: T.RecordDeclaration, tree: TreeHandl
 		parameters() {
 			return hydrateSlot<T.FormalParameters>(this, '_parameters', tree);
 		},
-		interfaces() {
+		implements() {
 			return hoistRead(
-				hydrateSlot<T.SuperInterfaces | undefined>(this, '_interfaces', tree),
+				hydrateSlot<T.SuperInterfaces | undefined>(this, '_implements', tree),
 				[
 					function (this: object) {
 						return hydrateSlot<T.TypeList>(this, '_type_list', tree);
@@ -8142,7 +8142,7 @@ export function wrapRecordDeclaration(data: T.RecordDeclaration, tree: TreeHandl
 		name: wrapRecordDeclaration$with$name,
 		typeParameters: wrapRecordDeclaration$with$typeParameters,
 		parameters: wrapRecordDeclaration$with$parameters,
-		interfaces: wrapRecordDeclaration$with$interfaces,
+		implements: wrapRecordDeclaration$with$implements,
 		body: wrapRecordDeclaration$with$body,
 		[RECEIVER]: node
 	};
@@ -8212,21 +8212,21 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 					)
 				)
 			);
-		case 'interfaces':
+		case 'implements':
 			return hoistedWith(
 				node,
-				'interfaces',
-				'_interfaces',
+				'implements',
+				'_implements',
 				'typeList',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.RecordDeclaration['_interfaces']>) =>
+					applySetter(args, (v: NonNullable<T.RecordDeclaration['_implements']>) =>
 						rebuilt(node, handle, () =>
 							wrapRecordDeclaration(
-								{ ...$edited(data), _interfaces: admitSlot(handle, TSKindId.RecordDeclaration, 'interfaces', v) },
+								{ ...$edited(data), _implements: admitSlot(handle, TSKindId.RecordDeclaration, 'implements', v) },
 								tree
 							)
 						)
@@ -8266,8 +8266,8 @@ function wrapRecordDeclaration$with$typeParameters(this: Received<Held>, ...args
 function wrapRecordDeclaration$with$parameters(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapRecordDeclaration$with(receiverOf(this, '$with.parameters'), 'parameters', args);
 }
-function wrapRecordDeclaration$with$interfaces(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapRecordDeclaration$with(receiverOf(this, '$with.interfaces'), 'interfaces', args);
+function wrapRecordDeclaration$with$implements(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapRecordDeclaration$with(receiverOf(this, '$with.implements'), 'implements', args);
 }
 function wrapRecordDeclaration$with$body(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapRecordDeclaration$with(receiverOf(this, '$with.body'), 'body', args);
@@ -8278,9 +8278,9 @@ function wrapRecordDeclaration$typeParameters$native(this: object) {
 	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
 }
 
-function wrapRecordDeclaration$interfaces$native(this: object) {
+function wrapRecordDeclaration$implements$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.SuperInterfaces | undefined>(this, '_interfaces', tree);
+	return hydrateSlot<T.SuperInterfaces | undefined>(this, '_implements', tree);
 }
 
 export function wrapAnnotationTypeDeclaration(
@@ -17184,7 +17184,7 @@ function viewRecordDeclaration$typeParameters(this: RecordHandle) {
 function viewRecordDeclaration$parameters(this: RecordHandle) {
 	return viewSlot<T.FormalParameters>(this, 11, 3, 1, 5);
 }
-function viewRecordDeclaration$interfaces(this: RecordHandle) {
+function viewRecordDeclaration$implements(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.SuperInterfaces | undefined>(this, 14, 3, 1, 6),
 		[
@@ -17204,7 +17204,7 @@ function viewRecordDeclaration$body(this: RecordHandle) {
 function viewRecordDeclaration$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameters | undefined>(this, 8, 3, 1, 4);
 }
-function viewRecordDeclaration$interfaces$native(this: RecordHandle) {
+function viewRecordDeclaration$implements$native(this: RecordHandle) {
 	return viewSlot<T.SuperInterfaces | undefined>(this, 14, 3, 1, 6);
 }
 function viewRecordDeclaration(data: RecordPosition, tree: TreeHandle): T.RecordDeclaration.Parsed {
@@ -17219,7 +17219,7 @@ function viewRecordDeclaration(data: RecordPosition, tree: TreeHandle): T.Record
 		name: viewRecordDeclaration$name,
 		typeParameters: viewRecordDeclaration$typeParameters,
 		parameters: viewRecordDeclaration$parameters,
-		interfaces: viewRecordDeclaration$interfaces,
+		implements: viewRecordDeclaration$implements,
 		body: viewRecordDeclaration$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -17237,7 +17237,7 @@ function viewRecordDeclaration(data: RecordPosition, tree: TreeHandle): T.Record
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		parameters: $with$parameters,
-		interfaces: $with$interfaces,
+		implements: $with$implements,
 		body: $with$body,
 		[RECEIVER]: node
 	};
@@ -20591,10 +20591,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				? viewRecordDeclaration$typeParameters$native.call(this as unknown as RecordHandle)
 				: wrapRecordDeclaration$typeParameters$native.call(this);
 		},
-		interfaces(this: object) {
+		implements(this: object) {
 			return isRecordPosition(this)
-				? viewRecordDeclaration$interfaces$native.call(this as unknown as RecordHandle)
-				: wrapRecordDeclaration$interfaces$native.call(this);
+				? viewRecordDeclaration$implements$native.call(this as unknown as RecordHandle)
+				: wrapRecordDeclaration$implements$native.call(this);
 		}
 	}),
 	[TSKindId.InterfaceDeclaration]: Object.freeze({

@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "487a6b72b2be863bd1fab80e436b508cd4e8cefc4c75bf7661db7de7903426a6";
+export const hash = "50ec332d6530d5d971ad585fb975d21d02cd1e66572b5881fe182f99e9561cfd";
 
 export const renames = {
 	program: "file",
@@ -14,7 +14,6 @@ export const renames = {
 	local_variable_declaration: "variable_declaration",
 	type_parameter: "type_parameter_declaration",
 	superclass: "extends_clause",
-	super_interfaces: "implements_clause",
 	extends_interfaces: "type_extends_clause",
 	switch_block_statement_group: "switch_case_clause",
 	switch_rule: "match_case_clause",
@@ -74,6 +73,7 @@ export default grammar(
 			class_declaration: { "4/0": field("extends"), "5/0": field("implements") },
 			continue_statement: { "1/0": field("label") },
 			module_declaration: { "1/0": field("reflective") },
+			record_declaration: { "5/0": field("implements") },
 			type_parameter: { "2/0": field("bounds") }
 		}
 	})

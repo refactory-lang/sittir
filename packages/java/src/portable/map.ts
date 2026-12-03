@@ -173,9 +173,6 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'clause.finally': {
 			readonly $forms: V.Form<'block'>;
 		};
-		readonly 'clause.implements': {
-			readonly $forms: V.Form<'typeList'>;
-		};
 		readonly 'clause.import.wildcard': {
 			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<'path'>;
@@ -640,12 +637,35 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.class': {
 			readonly extends: V.Read<JavaMap, 'clause.extends'>;
-			readonly implements: V.Read<JavaMap, 'clause.implements'>;
+			readonly implements:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.array'>
+				| V.Read<JavaMap, 'type.generic'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void'
+				| V.Unmapped<'java:annotated_type'>;
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'body' | 'name', 'interfaces' | 'modifiers' | 'parameters'>
-				| V.Form<'body' | 'name' | 'parameters', 'extends' | 'implements' | 'permits'>;
+				| V.Form<'body' | 'name', 'modifiers' | 'parameters'>
+				| V.Form<'body' | 'name' | 'parameters', 'extends' | 'permits'>;
 		};
 		readonly 'declaration.type.enum': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -8114,7 +8134,6 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'clause.extends': TSKindId.Superclass;
 			readonly 'clause.extends.type': TSKindId.ExtendsInterfaces;
 			readonly 'clause.finally': TSKindId.FinallyClause;
-			readonly 'clause.implements': TSKindId.SuperInterfaces;
 			readonly 'clause.import.wildcard': TSKindId.Asterisk;
 			readonly 'clause.resource': TSKindId.ResourceSpecification;
 			readonly 'clause.resource.item': TSKindId.Resource;
@@ -8273,7 +8292,6 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'clause.extends': never;
 		readonly 'clause.extends.type': never;
 		readonly 'clause.finally': never;
-		readonly 'clause.implements': never;
 		readonly 'clause.import.wildcard': never;
 		readonly 'clause.resource': never;
 		readonly 'clause.resource.item': never;
@@ -8463,7 +8481,6 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.module': { readonly name: 'identifier.qualified' };
 		readonly 'declaration.type.class': {
 			readonly extends: 'clause.extends';
-			readonly implements: 'clause.implements';
 			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'declaration.type.interface': { readonly typeParameters: 'declaration.type_parameter' };
@@ -8788,6 +8805,22 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.parameter': {
 			readonly name: { readonly 'pattern.wildcard': 'wildcard' };
 			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.generic': 'generic';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.character': 'character';
+				readonly 'type.primitive.floating.float32': 'float32';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.integral.int16': 'int16';
+				readonly 'type.primitive.integral.int32': 'int32';
+				readonly 'type.primitive.integral.int64': 'int64';
+				readonly 'type.primitive.integral.int8': 'int8';
+				readonly 'type.primitive.void': 'void';
+			};
+		};
+		readonly 'declaration.type.class': {
+			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.generic': 'generic';

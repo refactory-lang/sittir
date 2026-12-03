@@ -7692,7 +7692,7 @@ export function buildRecordDeclaration<
 	NameSlot extends T.RecordDeclaration.Config['name'],
 	TypeParametersSlot extends T.RecordDeclaration.Config['typeParameters'],
 	ParametersSlot extends T.RecordDeclaration.Config['parameters'],
-	InterfacesSlot extends T.RecordDeclaration.Config['interfaces'],
+	ImplementsSlot extends T.RecordDeclaration.Config['implements'],
 	BodySlot extends T.RecordDeclaration.Config['body']
 >(
 	config: RefusingConfig<
@@ -7702,7 +7702,7 @@ export function buildRecordDeclaration<
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			parameters: ParametersSlot;
-			interfaces: InterfacesSlot;
+			implements: ImplementsSlot;
 			body: BodySlot;
 		}
 	>
@@ -7718,8 +7718,8 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 		TSKindId.TypeParameters
 	);
 	const _parameters = config.parameters;
-	const _interfaces = wrapHoisted(
-		config.interfaces,
+	const _implements = wrapHoisted(
+		config.implements,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
@@ -7734,7 +7734,7 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 			name: _name,
 			typeParameters: _type_parameters,
 			parameters: _parameters,
-			interfaces: _interfaces,
+			implements: _implements,
 			body: _body
 		});
 	const node = {
@@ -7743,7 +7743,7 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 		_name,
 		_type_parameters,
 		_parameters,
-		_interfaces,
+		_implements,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
@@ -7756,9 +7756,9 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 				true
 			),
 		parameters: () => hydrateStoredSlot(node, '_parameters'),
-		interfaces: () =>
+		implements: () =>
 			hoistRead(
-				hydrateStoredSlot(node, '_interfaces'),
+				hydrateStoredSlot(node, '_implements'),
 				[storedHop('typeList', '_type_list', false), storedHop('types', '_type', true)],
 				true
 			),
@@ -7779,7 +7779,7 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 		name: buildRecordDeclaration$with$name,
 		typeParameters: buildRecordDeclaration$with$typeParameters,
 		parameters: buildRecordDeclaration$with$parameters,
-		interfaces: buildRecordDeclaration$with$interfaces,
+		implements: buildRecordDeclaration$with$implements,
 		body: buildRecordDeclaration$with$body,
 		[RECEIVER]: node
 	};
@@ -7826,19 +7826,19 @@ function buildRecordDeclaration$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (value: Admit<T.FormalParameters>) =>
 				rebuilt(node, handle, () => buildRecordDeclaration({ ...config, parameters: value }))
 			);
-		case 'interfaces':
+		case 'implements':
 			return hoistedWith(
 				node,
-				'interfaces',
-				'_interfaces',
+				'implements',
+				'_implements',
 				'typeList',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.RecordDeclaration.Config>['interfaces']>) =>
-						rebuilt(node, handle, () => buildRecordDeclaration({ ...config, interfaces: value }))
+					applySetter(args, (value?: Admit<NonNullable<T.RecordDeclaration.Config>['implements']>) =>
+						rebuilt(node, handle, () => buildRecordDeclaration({ ...config, implements: value }))
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -7870,8 +7870,8 @@ function buildRecordDeclaration$with$typeParameters(this: Received<Held>, ...arg
 function buildRecordDeclaration$with$parameters(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildRecordDeclaration$with(receiverOf(this, '$with.parameters'), 'parameters', args);
 }
-function buildRecordDeclaration$with$interfaces(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildRecordDeclaration$with(receiverOf(this, '$with.interfaces'), 'interfaces', args);
+function buildRecordDeclaration$with$implements(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildRecordDeclaration$with(receiverOf(this, '$with.implements'), 'implements', args);
 }
 function buildRecordDeclaration$with$body(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildRecordDeclaration$with(receiverOf(this, '$with.body'), 'body', args);

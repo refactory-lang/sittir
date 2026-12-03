@@ -384,7 +384,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['name', 1, undefined, '_name'],
 		['typeParameters', 2, undefined, '_type_parameters'],
 		['parameters', 3, undefined, '_parameters'],
-		['interfaces', 4, undefined, '_interfaces'],
+		['implements', 4, undefined, '_implements'],
 		['body', 5, undefined, '_body']
 	],
 	276: [
@@ -1979,7 +1979,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'RecordDeclaration.name'],
 			['_type_parameters', 'RecordDeclaration.typeParameters'],
 			['_parameters', 'RecordDeclaration.parameters'],
-			['_interfaces', 'RecordDeclaration.interfaces'],
+			['_implements', 'RecordDeclaration.implements'],
 			['_body', 'RecordDeclaration.body']
 		],
 		nodeOnly: [
@@ -1987,14 +1987,14 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'RecordDeclaration.name', 'buildIdentifier(…)', [1]],
 			['_type_parameters', 'RecordDeclaration.typeParameters', 'a built TypeParameters', [260]],
 			['_parameters', 'RecordDeclaration.parameters', 'a built FormalParameters', [298]],
-			['_interfaces', 'RecordDeclaration.interfaces', 'a built SuperInterfaces', [264]],
+			['_implements', 'RecordDeclaration.implements', 'a built SuperInterfaces', [264]],
 			['_body', 'RecordDeclaration.body', 'a built ClassBody', [267]]
 		],
 		hoisted: [
 			['typeParameters', 'RecordDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 371]],
-			['interfaces', 'RecordDeclaration.interfaces', 'a built SuperInterfaces', [264, 265, 288]]
+			['implements', 'RecordDeclaration.implements', 'a built SuperInterfaces', [264, 265, 288]]
 		],
-		config: ['modifiers', 'name', 'typeParameters', 'parameters', 'interfaces', 'body']
+		config: ['modifiers', 'name', 'typeParameters', 'parameters', 'implements', 'body']
 	},
 	276: {
 		kind: 'annotation_type_declaration',

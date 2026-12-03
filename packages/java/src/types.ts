@@ -5118,23 +5118,23 @@ export interface RecordDeclaration {
 	readonly _name: Identifier;
 	readonly _type_parameters?: TypeParameters;
 	readonly _parameters: FormalParameters;
-	readonly _interfaces?: SuperInterfaces;
+	readonly _implements?: SuperInterfaces;
 	readonly _body: ClassBody;
 	readonly __slotNames__?: {
 		readonly _modifiers: 'modifiers';
 		readonly _name: 'name';
 		readonly _type_parameters: 'typeParameters';
 		readonly _parameters: 'parameters';
-		readonly _interfaces: 'interfaces';
+		readonly _implements: 'implements';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
 		readonly type_parameters?: readonly TypeParameter[] | undefined;
-		readonly interfaces?: readonly Type[] | undefined;
+		readonly implements?: readonly Type[] | undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly type_parameters: TypeParameters;
-		readonly interfaces: SuperInterfaces;
+		readonly implements: SuperInterfaces;
 	};
 	readonly __looseHints__?: {
 		readonly modifiers?: NonEmptyArray<
@@ -5156,7 +5156,7 @@ export interface RecordDeclaration {
 			| 'non-sealed'
 		>;
 		readonly type_parameters?: NonEmptyArray<TypeParameter>;
-		readonly interfaces?: NonEmptyArray<Type>;
+		readonly implements?: NonEmptyArray<Type>;
 		readonly body: readonly (
 			| FieldDeclaration
 			| RecordDeclaration
@@ -5177,14 +5177,14 @@ export interface RecordDeclaration {
 		readonly name: SlotHint<T.Identifier>;
 		readonly typeParameters: SlotHint<NonNullable<T.RecordDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<T.FormalParameters>;
-		readonly interfaces: SlotHint<NonNullable<T.RecordDeclaration.Config>['interfaces'], true>;
+		readonly implements: SlotHint<NonNullable<T.RecordDeclaration.Config>['implements'], true>;
 		readonly body: SlotHint<T.ClassBody>;
 	};
 	readonly modifiers: () => Modifiers | undefined;
 	readonly name: () => Identifier;
 	readonly typeParameters: () => readonly TypeParameter[] | undefined;
 	readonly parameters: () => FormalParameters;
-	readonly interfaces: () => readonly Type[] | undefined;
+	readonly implements: () => readonly Type[] | undefined;
 	readonly body: () => ClassBody;
 }
 

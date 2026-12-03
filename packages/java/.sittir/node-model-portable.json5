@@ -4489,13 +4489,13 @@
           ]
         },
         {
-          "name": "interfaces",
+          "name": "implements",
           "route": "slot",
-          "slot": "interfaces",
+          "slot": "implements",
           "path": [
             {
               "owner": "record_declaration",
-              "slot": "interfaces"
+              "slot": "implements"
             }
           ]
         },
@@ -5025,29 +5025,6 @@
       "slots": []
     },
     "super_interfaces": {
-      "vocab": "clause.implements",
-      "read": [
-        {
-          "vocab": "clause.implements",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "typeList",
-          "route": "slot",
-          "slot": "type_list",
-          "path": [
-            {
-              "owner": "super_interfaces",
-              "slot": "type_list"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "type_list",
         "kinds": [
@@ -6071,8 +6048,8 @@
       },
       {
         "depth": 2,
-        "paths": 56,
-        "kinds": 52,
+        "paths": 55,
+        "kinds": 51,
         "refinements": 5
       },
       {

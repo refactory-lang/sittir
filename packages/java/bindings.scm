@@ -12,6 +12,7 @@
 (class_declaration type_parameters: (_) @typeParameters)
 (class_declaration (modifiers "abstract" @abstract))
 (record_declaration) @declaration.type.class
+(record_declaration interfaces: (_) @implements)
 (interface_declaration) @declaration.type.interface
 (interface_declaration type_parameters: (_) @typeParameters)
 (enum_declaration) @declaration.type.enum
@@ -59,7 +60,6 @@
 (catch_clause) @clause.catch
 (finally_clause) @clause.finally
 (superclass) @clause.extends
-(super_interfaces) @clause.implements
 (extends_interfaces) @clause.extends.type
 (switch_block_statement_group) @clause.case.switch
 (switch_rule) @clause.case.match

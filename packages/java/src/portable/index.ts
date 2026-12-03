@@ -14,7 +14,6 @@ export interface PortableIds {
 		| TSKindId.FinallyClause
 		| TSKindId.Resource
 		| TSKindId.ResourceSpecification
-		| TSKindId.SuperInterfaces
 		| TSKindId.Superclass
 		| TSKindId.SwitchBlockStatementGroup
 		| TSKindId.SwitchRule
@@ -27,7 +26,6 @@ export interface PortableIds {
 	'clause.extends': TSKindId.ExtendsInterfaces | TSKindId.Superclass;
 	'clause.extends.type': TSKindId.ExtendsInterfaces;
 	'clause.finally': TSKindId.FinallyClause;
-	'clause.implements': TSKindId.SuperInterfaces;
 	'clause.import': TSKindId.Asterisk;
 	'clause.import.wildcard': TSKindId.Asterisk;
 	'clause.resource': TSKindId.Resource | TSKindId.ResourceSpecification;
@@ -781,7 +779,6 @@ export interface PortableTexts {
 	'clause.extends': never;
 	'clause.extends.type': never;
 	'clause.finally': never;
-	'clause.implements': never;
 	'clause.import': never;
 	'clause.import.wildcard': never;
 	'clause.resource': never;
@@ -976,7 +973,6 @@ export interface PortableKindsAt {
 		readonly catch: PortableKindsAt['clause.catch'];
 		readonly extends: PortableKindsAt['clause.extends'];
 		readonly finally: PortableKindsAt['clause.finally'];
-		readonly implements: PortableKindsAt['clause.implements'];
 		readonly import: PortableKindsAt['clause.import'];
 		readonly resource: PortableKindsAt['clause.resource'];
 	};
@@ -992,7 +988,6 @@ export interface PortableKindsAt {
 	'clause.extends': { readonly $path: 'clause.extends'; readonly type: PortableKindsAt['clause.extends.type'] };
 	'clause.extends.type': { readonly $path: 'clause.extends.type' };
 	'clause.finally': { readonly $path: 'clause.finally' };
-	'clause.implements': { readonly $path: 'clause.implements' };
 	'clause.import': { readonly $path: 'clause.import'; readonly wildcard: PortableKindsAt['clause.import.wildcard'] };
 	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
 	'clause.resource': { readonly $path: 'clause.resource'; readonly item: PortableKindsAt['clause.resource.item'] };
@@ -1433,7 +1428,6 @@ export interface PortableIsAt {
 		readonly catch: PortableIsAt['clause.catch'];
 		readonly extends: PortableIsAt['clause.extends'];
 		readonly finally: PortableIsAt['clause.finally'];
-		readonly implements: PortableIsAt['clause.implements'];
 		readonly import: PortableIsAt['clause.import'];
 		readonly resource: PortableIsAt['clause.resource'];
 	};
@@ -1472,12 +1466,6 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['clause.finally']
-	> & {};
-	'clause.implements': PortableGuard<
-		PortableIds['clause.implements'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['clause.implements']
 	> & {};
 	'clause.import': PortableGuard<PortableIds['clause.import'], JavaNode, TSKindId, PortableTexts['clause.import']> & {
 		readonly wildcard: PortableIsAt['clause.import.wildcard'];
@@ -2722,7 +2710,6 @@ const table: PortableTable = {
 				TSKindId.FinallyClause,
 				TSKindId.Resource,
 				TSKindId.ResourceSpecification,
-				TSKindId.SuperInterfaces,
 				TSKindId.Superclass,
 				TSKindId.SwitchBlockStatementGroup,
 				TSKindId.SwitchRule,
@@ -2738,7 +2725,6 @@ const table: PortableTable = {
 		'clause.extends': { ids: [TSKindId.ExtendsInterfaces, TSKindId.Superclass], exact: true },
 		'clause.extends.type': { ids: [TSKindId.ExtendsInterfaces], exact: true },
 		'clause.finally': { ids: [TSKindId.FinallyClause], exact: true },
-		'clause.implements': { ids: [TSKindId.SuperInterfaces], exact: true },
 		'clause.import': { ids: [TSKindId.Asterisk], exact: true },
 		'clause.import.wildcard': { ids: [TSKindId.Asterisk], exact: true },
 		'clause.resource': { ids: [TSKindId.Resource, TSKindId.ResourceSpecification], exact: true },
@@ -4098,7 +4084,6 @@ const table: PortableTable = {
 			{ path: 'literal.string', within: [], test: [] }
 		],
 		[TSKindId.Super]: [{ path: 'identifier.super', within: [], test: [] }],
-		[TSKindId.SuperInterfaces]: [{ path: 'clause.implements', within: [], test: [] }],
 		[TSKindId.Superclass]: [{ path: 'clause.extends', within: [], test: [] }],
 		[TSKindId.SwitchBlockStatementGroup]: [{ path: 'clause.case.switch', within: [], test: [] }],
 		[TSKindId.SwitchExpression]: [{ path: 'statement.switch', within: [], test: [] }],

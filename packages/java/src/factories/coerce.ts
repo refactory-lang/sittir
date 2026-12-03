@@ -5028,15 +5028,15 @@ export function resolveRecordDeclaration_parameters(
 	return _resolveOne<T.FormalParameters>(value, _K0, _super_formal_parameters);
 }
 
-export function resolveRecordDeclaration_interfaces(
-	value: T.RecordDeclaration.LooseConfig['interfaces']
-): T.RecordDeclaration.Config['interfaces'] {
+export function resolveRecordDeclaration_implements(
+	value: T.RecordDeclaration.LooseConfig['implements']
+): T.RecordDeclaration.Config['implements'] {
 	return _resolveOneBranch<T.SuperInterfaces>(
 		value,
 		'super_interfaces',
 		undefined,
 		true
-	) as unknown as T.RecordDeclaration.Config['interfaces'];
+	) as unknown as T.RecordDeclaration.Config['implements'];
 }
 
 export function resolveRecordDeclaration_body(
@@ -5059,7 +5059,7 @@ export function coerceToRecordDeclaration(
 		name: resolveRecordDeclaration_name(input.name),
 		typeParameters: resolveRecordDeclaration_typeParameters(input.typeParameters),
 		parameters: resolveRecordDeclaration_parameters(input.parameters),
-		interfaces: resolveRecordDeclaration_interfaces(input.interfaces),
+		implements: resolveRecordDeclaration_implements(input.implements),
 		body: resolveRecordDeclaration_body(input.body) ?? F.buildClassBody()
 	});
 }
@@ -7835,7 +7835,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		explicit_constructor_invocation: ['content', 'arguments'],
 		scoped_identifier: ['scope', 'name'],
 		field_declaration: ['modifiers', 'type', 'declarators'],
-		record_declaration: ['modifiers', 'name', 'typeParameters', 'parameters', 'interfaces', 'body'],
+		record_declaration: ['modifiers', 'name', 'typeParameters', 'parameters', 'implements', 'body'],
 		annotation_type_declaration: ['modifiers', 'name', 'body'],
 		annotation_type_body: ['elements'],
 		annotation_type_element_declaration: ['modifiers', 'type', 'name', 'dimensions', 'value'],

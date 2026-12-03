@@ -4050,11 +4050,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "interfaces",
+					"test": "implements",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "interfaces"
+							"name": "implements"
 						}
 					]
 				}

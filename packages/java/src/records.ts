@@ -441,7 +441,7 @@ export const records = {
 		name: { word: 5, width: 3, forms: 1, built: 3 },
 		type_parameters: { word: 8, width: 3, forms: 1, built: 4 },
 		parameters: { word: 11, width: 3, forms: 1, built: 5 },
-		interfaces: { word: 14, width: 3, forms: 1, built: 6 },
+		implements: { word: 14, width: 3, forms: 1, built: 6 },
 		body: { word: 17, width: 3, forms: 1, built: 7 }
 	},
 	AnnotationTypeDeclarationNode: {

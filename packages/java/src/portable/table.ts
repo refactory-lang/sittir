@@ -908,70 +908,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'clause.implements': {
-			root: true,
-			arms: [
-				{
-					kind: 264,
-					builder: 'superInterfaces',
-					slots: [
-						{
-							name: 'typeList',
-							steps: [
-								{
-									key: 'typeList',
-									stored: '_type_list'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							seats: [
-								{
-									at: [264, 'typeList'],
-									kinds: []
-								},
-								{
-									at: [265, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
-									leaf: 'identifier',
-									texts: [1, 371],
-									tokens: {
-										boolean: 109,
-										byte: 102,
-										char: 106,
-										double: 108,
-										float: 107,
-										int: 104,
-										long: 105,
-										short: 103,
-										void: 110
-									},
-									pattern: {
-										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'typeList',
-											key: 'types'
-										}
-									],
-									many: true
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['typeList']
-						}
-					]
-				}
-			]
-		},
 		'clause.import.wildcard': {
 			root: true,
 			arms: [
@@ -5115,7 +5051,39 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [258, 'implements'],
-									kinds: [264]
+									kinds: []
+								},
+								{
+									at: [265, 'types'],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									leaf: 'identifier',
+									texts: [1, 371],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'superInterfaces',
+											key: 'typeList'
+										},
+										{
+											builder: 'typeList',
+											key: 'types'
+										}
+									],
+									many: true
 								}
 							]
 						},
@@ -5221,7 +5189,7 @@ export const build: PortableBuildTable = {
 					},
 					when: [
 						{
-							absent: ['interfaces', 'modifiers', 'parameters'],
+							absent: ['modifiers', 'parameters'],
 							required: ['body', 'name']
 						}
 					]
@@ -5322,19 +5290,52 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'interfaces',
+							name: 'implements',
 							steps: [
 								{
-									key: 'interfaces',
-									stored: '_interfaces',
+									key: 'implements',
+									stored: '_implements',
 									optional: true
 								}
 							],
 							multiple: false,
+							list: true,
 							seats: [
 								{
-									at: [275, 'interfaces'],
-									kinds: [264]
+									at: [275, 'implements'],
+									kinds: []
+								},
+								{
+									at: [265, 'types'],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									leaf: 'identifier',
+									texts: [1, 371],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'superInterfaces',
+											key: 'typeList'
+										},
+										{
+											builder: 'typeList',
+											key: 'types'
+										}
+									],
+									many: true
 								}
 							]
 						},
@@ -5373,7 +5374,7 @@ export const build: PortableBuildTable = {
 					flags: {},
 					when: [
 						{
-							absent: ['extends', 'implements', 'permits'],
+							absent: ['extends', 'permits'],
 							required: ['body', 'name', 'parameters']
 						}
 					],
@@ -5455,7 +5456,39 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [254, 'interfaces'],
-									kinds: [264]
+									kinds: []
+								},
+								{
+									at: [265, 'types'],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									leaf: 'identifier',
+									texts: [1, 371],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'superInterfaces',
+											key: 'typeList'
+										},
+										{
+											builder: 'typeList',
+											key: 'types'
+										}
+									],
+									many: true
 								}
 							]
 						},
@@ -5544,7 +5577,39 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [254, 'interfaces'],
-									kinds: [264]
+									kinds: []
+								},
+								{
+									at: [265, 'types'],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									leaf: 'identifier',
+									texts: [1, 371],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'superInterfaces',
+											key: 'typeList'
+										},
+										{
+											builder: 'typeList',
+											key: 'types'
+										}
+									],
+									many: true
 								}
 							]
 						},
@@ -5647,7 +5712,39 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [254, 'interfaces'],
-									kinds: [264]
+									kinds: []
+								},
+								{
+									at: [265, 'types'],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									leaf: 'identifier',
+									texts: [1, 371],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'superInterfaces',
+											key: 'typeList'
+										},
+										{
+											builder: 'typeList',
+											key: 'types'
+										}
+									],
+									many: true
 								}
 							]
 						},

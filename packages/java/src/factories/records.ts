@@ -10641,7 +10641,7 @@ export function buildRecordDeclaration<
 	NameSlot extends T.RecordDeclaration.Config['name'],
 	TypeParametersSlot extends T.RecordDeclaration.Config['typeParameters'],
 	ParametersSlot extends T.RecordDeclaration.Config['parameters'],
-	InterfacesSlot extends T.RecordDeclaration.Config['interfaces'],
+	ImplementsSlot extends T.RecordDeclaration.Config['implements'],
 	BodySlot extends T.RecordDeclaration.Config['body']
 >(
 	config: RefusingConfig<
@@ -10651,7 +10651,7 @@ export function buildRecordDeclaration<
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			parameters: ParametersSlot;
-			interfaces: InterfacesSlot;
+			implements: ImplementsSlot;
 			body: BodySlot;
 		}
 	>
@@ -10667,8 +10667,8 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 		TSKindId.TypeParameters
 	);
 	const _parameters = config.parameters;
-	const _interfaces = wrapHoisted(
-		config.interfaces,
+	const _implements = wrapHoisted(
+		config.implements,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
@@ -10683,7 +10683,7 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 			name: _name,
 			typeParameters: _type_parameters,
 			parameters: _parameters,
-			interfaces: _interfaces,
+			implements: _implements,
 			body: _body
 		});
 	const arena = engineArenaOf(handle);
@@ -10692,7 +10692,7 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 		_name,
 		_type_parameters,
 		_parameters,
-		_interfaces,
+		_implements,
 		_body
 	});
 	return arena.scope(() => {
@@ -10701,7 +10701,7 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 		storeCell(arena, record, 3, 5, _name);
 		storeCell(arena, record, 4, 8, _type_parameters);
 		storeCell(arena, record, 5, 11, _parameters);
-		storeCell(arena, record, 6, 14, _interfaces);
+		storeCell(arena, record, 6, 14, _implements);
 		storeCell(arena, record, 7, 17, _body);
 		const node = arena.view(record);
 		return node as unknown as T.RecordDeclaration.Bound;
@@ -10719,8 +10719,8 @@ function buildRecordDeclaration$patch(source: object, config: T.RecordDeclaratio
 		TSKindId.TypeParameters
 	);
 	const _parameters = config.parameters;
-	const _interfaces = wrapHoisted(
-		config.interfaces,
+	const _implements = wrapHoisted(
+		config.implements,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
@@ -10735,7 +10735,7 @@ function buildRecordDeclaration$patch(source: object, config: T.RecordDeclaratio
 			name: _name,
 			typeParameters: _type_parameters,
 			parameters: _parameters,
-			interfaces: _interfaces,
+			implements: _implements,
 			body: _body
 		});
 	const arena = engineArenaOf(handle);
@@ -10744,7 +10744,7 @@ function buildRecordDeclaration$patch(source: object, config: T.RecordDeclaratio
 		_name,
 		_type_parameters,
 		_parameters,
-		_interfaces,
+		_implements,
 		_body
 	});
 	return arena.scope(() => {
@@ -10753,7 +10753,7 @@ function buildRecordDeclaration$patch(source: object, config: T.RecordDeclaratio
 		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
 		patchCell(arena, record, 5, 11, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'interfaces', _interfaces));
+		patchCell(arena, record, 6, 14, carriedSlot(source, 'implements', _implements));
 		patchCell(arena, record, 7, 17, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.RecordDeclaration.Bound;
@@ -10766,7 +10766,7 @@ function buildRecordDeclaration$set(
 		| ['name', Partial<T.RecordDeclaration.Config>]
 		| ['typeParameters', Partial<T.RecordDeclaration.Config>]
 		| ['parameters', Partial<T.RecordDeclaration.Config>]
-		| ['interfaces', Partial<T.RecordDeclaration.Config>]
+		| ['implements', Partial<T.RecordDeclaration.Config>]
 		| ['body', Partial<T.RecordDeclaration.Config>]
 ): T.RecordDeclaration.Bound {
 	if (!patchesByCopy(source)) {
@@ -10776,7 +10776,7 @@ function buildRecordDeclaration$set(
 			case 'name':
 			case 'typeParameters':
 			case 'parameters':
-			case 'interfaces':
+			case 'implements':
 			case 'body':
 				return buildRecordDeclaration$patch(source, { ...(inputs.config as T.RecordDeclaration.Config), ...input });
 		}
@@ -10837,10 +10837,10 @@ function buildRecordDeclaration$set(
 				_parameters
 			) as unknown as T.RecordDeclaration.Bound;
 		}
-		case 'interfaces': {
+		case 'implements': {
 			const config = input;
-			const _interfaces = wrapHoisted(
-				config.interfaces,
+			const _implements = wrapHoisted(
+				config.implements,
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
@@ -10852,8 +10852,8 @@ function buildRecordDeclaration$set(
 				TSKindId.RecordDeclaration as const,
 				'record_declaration',
 				4,
-				'interfaces',
-				_interfaces
+				'implements',
+				_implements
 			) as unknown as T.RecordDeclaration.Bound;
 		}
 		case 'body': {
@@ -10908,19 +10908,19 @@ function withRecordDeclaration(node: object, setter: string, args: readonly unkn
 			return applySetter(args, (value: Admit<T.FormalParameters>) =>
 				rebuilt(node, handle, () => buildRecordDeclaration$set(node, 'parameters', { parameters: value }))
 			);
-		case 'interfaces':
+		case 'implements':
 			return hoistedWith(
 				node,
-				'interfaces',
-				'_interfaces',
+				'implements',
+				'_implements',
 				'typeList',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.RecordDeclaration.Config>['interfaces']>) =>
-						rebuilt(node, handle, () => buildRecordDeclaration$set(node, 'interfaces', { interfaces: value }))
+					applySetter(args, (value?: Admit<NonNullable<T.RecordDeclaration.Config>['implements']>) =>
+						rebuilt(node, handle, () => buildRecordDeclaration$set(node, 'implements', { implements: value }))
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -19956,7 +19956,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 3, 3, 1, 0, '_name'],
 			[8, 4, 3, 1, 0, '_type_parameters'],
 			[11, 5, 3, 1, 0, '_parameters'],
-			[14, 6, 3, 1, 0, '_interfaces'],
+			[14, 6, 3, 1, 0, '_implements'],
 			[17, 7, 3, 1, 0, '_body']
 		],
 		276: [
