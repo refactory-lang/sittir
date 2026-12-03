@@ -41,7 +41,7 @@ classDiagram
 
 **Spec:** `docs/superpowers/specs/2026-09-21-alias-identity-design.md`, the 2026-12-02 amendment and § A.6 (master `3bb701a77`). brainstorm owns the spec text. If this plan and the spec disagree, stop and ask (Stop rules).
 
-**Status:** Handed to sittir-implement 2026-12-02; Task 3c added the same day. Task 3b amended the same day: boundary arms keyed by the decided kind, the shown id from the parser's symbol map, and `AnyNode` admitting a fixed-text alias through its storage's variant. The branch `fix/alias-identity` is at `0e0f42e97`, with nothing committed.
+**Status:** Handed to sittir-implement 2026-12-02; Task 3c added the same day. Task 3b amended the same day: boundary arms keyed by the decided kind, the shown id from the parser's symbol map, `AnyNode` admitting a fixed-text alias through its storage's variant, and (12-03) the parsed-tree walk listing a unit by its holder's slot unit function. Also 12-03: Step 6's root is the entry's `parseId`, stamped through the union folds where entries are collected; regex `class_range`'s dash gate is answered by the cell's decided kind; Task 3c's rewritten choice splices into a choice it is an arm of. The branch `fix/alias-identity` is at `0e0f42e97`, with nothing committed.
 - **In the tree:** Task 0, Task 1, and part of Task 2 from the previous version of this plan. Task 2 Step 1 says which of those edits stand.
 - **The user's rulings this version follows:**
   - `modelType` drives dispatch, and type ids drive lookups;
@@ -597,13 +597,22 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
   | rust | 263 ← 264, 265; 157 ← 160; 166 ← 165 |
   | typescript | 176 ← 99, 100; 244 ← 319; 289 ← 452, 453; 387 ← 454 |
   | python | 219 ← 220; 187 ← 236; 223 ← 280; 206 ← 300; 207 ← 301; 185 ← 308 |
-  | regex | 20 ← 14 |
+  | regex | 20 ← 14; 37 ← 19 |
   | scm | 5 ← 6 |
 
   - They are the slot values whose `parseKindId` differs from their storage's id and is neither an alias symbol nor the word, joined with the named entries of each parser's `ts_symbol_map` folds (`GeneratedIdTables.folds`). Typescript's 176 ← 99, 100 is the map's: codegen's `parseKindId` says 99 today, which Step 6 fixes.
   - A fold of a keyword onto the word (typescript 1 ← 54, python 1 ← 120) is a relaxation, which `decided_kind`'s relaxation arm decides, not a union.
   - Go's 159 ← 268 and csharp's 233 ← 234, 235 and 238 ← 239 are on the rule-library branch. Their crates follow the same code once both PRs merge.
   - **The presence keyword (regex).** `node-projection.ts::presenceKeyword` keys an aliased presence keyword by its `parseKindId`. Regex `dash` (#14, shown as #20) is one, in `character_class`'s `leading` and `trailing` and `class_range`'s `start` and `end`. List every run-time test of that id (the generated `presence = …` attributes and the macro's `presence_check`), each with whether it tests the tree's `(grammar, display)` at read or a row's kind over records. A test over records is Stop rule 6.
+    - **Answered (12-03): `class_range`'s `start` and `end` gates.** `render_class_range` places the dash's sites around a slot that holds the `Dash` arm, under `start.kind_in(&*w, &[KindId(14)])`.
+      - The ids are the arm's (`#[kind(kind::DASH)]`), and a built `Dash` passes.
+      - A parsed dash is a `SlotCell::Parsed` cell, and `RecordSlot::kind_in` answers with the cell's kind. Implement reports that kind as 20, the shown id, before and after Step 3. So over records the gate is never true, and a parsed `[--/]` places different sites from a built one.
+      - This is a latent defect on master. Not checked: whether any option sits at those sites, so whether any row moves.
+      - **The fix is the cell, not the gate.** The kind a parsed cell answers a gate with is the read's decided kind, `decided_kind(14, 20)`. Regex's `decided_kind` has no arm for 20, so that kind is 14: the arm's own id, the one the builder writes.
+      - Find where the read writes a slot leaf's cell kind (`Cell::NamedLeaf`, `NamedUnit`), and write the decided kind there, the one value Step 3 writes into the row. Step 2's `row_kind.rs` then has to cover a slot's leaf. If a reader needs the shown id in that cell, that is Stop rule 6 again.
+      - The tree path asks `RenderSink::kind_of`, which must answer the same decided kind. Implement checks this and fixes it in the same way if it doesn't.
+      - **Every gate of this shape.** List every generated `kind_in(&[…])` gate in the five crates whose ids include a grammar id the parser shows as another: the unions in the table below and the alias displays. Each gets the test.
+      - **Test,** in arena and object storage and for the built node: in `[--/]` the `start` gate is true, and in `[a-z]` it is false. Not checked: that tree-sitter reads `[--/]` with a dash `start`. If it doesn't, use a regex corpus entry that does.
 
   The audit also confirms that no row id is reachable through `createEngine`: no API rows. The audit table goes in the PR body.
 - [ ] **Step 2: Write the failing test.** `rust/crates/sittir-parity-tests/tests/row_kind.rs` reads the paired corpora of all five grammars in arena storage. For every parsed leaf and every `MISSING` unit, the kind its cell holds equals the row's second id. It fails today on the union members (for example typescript `string_double`'s fragments: cell #99, row #176).
@@ -666,21 +675,55 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
   - **Expected:** `tool backer-parity`, which reads a corpus's TypeScript sources, reports on this branch what it reports on master. Its numbers go in the PR body.
 - [ ] **Step 6: The shown id comes from the parser's symbol map.**
   - **The finding.** Four typescript slots carry `parseKindId` 99: `string_double.elements`, `string_single.elements`, `template_string.elements` and `template_literal_type.elements`. But parser.c's `ts_symbol_map` maps 99, 100 and 176 all to 176 (`sym__template_chars`), and tree-sitter issues 176. Every other slot value in all eight grammars agrees with the map (checked).
-  - **The root.** `link.ts::stampAliasTargetId` stamps `aliasedToId` from the entry it finds by the alias's name: `findEntryForKindName(kindEntries, 'string_fragment')` is #99, the first of the three symbols the parser names `string_fragment`. `deriveValuesForRule` copies `aliasedToId` into `parseKindId`.
-  - **The fix.** A symbol's shown id is its `ts_symbol_map` entry.
-    - The id tables carry it as `GeneratedIdTables.folds` (public id → its raw ids, read by `foldedSymbols`). `StampKindIdsCtx` gets them from the same tables its `kindEntries` come from.
-    - `stampAliasTargetId` maps the found id to its public id through them. Nothing else changes: the four slots are all alias sites, and every other `parseKindId` already agrees.
+  - **The root.** The four values don't get an `aliasedToId`. `node-map.ts::deriveValuesForRule` (`:879` in implement's tree) gives them `parseKindId: rule.aliasedToId ?? parseEntry?.parseId ?? parseEntry?.id`, where `parseEntry` is `findEntryForKindName(kindEntries, 'string_fragment')`: `unescaped_double_string_fragment`, #99, with no `parseId`. So the value takes the entry's own id. The id tables hold the fold (`GeneratedIdTables.folds`, public id → its raw ids, read by `foldedSymbols`), but no entry carries it.
+  - **The fix comes in two parts, in this order.**
+    1. **Predict the folds** (below), so that predicted and committed tables give the same entries.
+    2. **Stamp each union member's shown id once, where entries are collected.** `symbol-table.ts::collectGeneratedKindEntries` maps `entry.parseId ?? entry.id` through `tables.folds` to its public id. It sets `parseId` to that id when the fold is a union: a named entry folded onto a named public symbol other than the word. Its argument already carries the folds, and `kind-discriminant.ts::collectKindEntries` collects through it.
+       - **What makes a union (12-03).** Every union comes from tree-sitter's alias branch for a public symbol. The member's symbol is default-aliased, and the public symbol is another symbol with the alias's name and kind: an unaliased one if there is one, else the lowest aliased one.
+         - Typescript 99, 100 → 176 is the second case: all three are aliased to `string_fragment`.
+         - Regex 19 → 37 is the first: `bslash_dash` (the `\-` token) is default-aliased to `identity_escape`, a rule of its own. The Step 1 table missed it and now lists it.
+         - The two cases differ only in which symbol is public, not in what the member is: its decided kind is its own id, as the regex dash's (14) is.
+         - The test reads the fold and the two entries' metadata, never a list: a named entry, a named public symbol, and a public symbol that isn't the word. A relaxation fails the last test, and an anonymous dedup (the terminal branch) fails the first.
+       - **Relaxations stay out.** A keyword folded onto the word (python 1 ← 120, typescript 1 ← 54) keeps its own id, and `decided_kind`'s relaxation arm decides it (Step 1).
+       - **Anonymous dedups stay out.** Two anonymous tokens with the same text (python's `STAR2` and the like) keep their own ids.
+       - The predicted folds still mirror tree-sitter's whole map. Only the stamp narrows.
+       - Implement's live regen with the stamp over every fold: `_CONSTRUCTOR_DECLARATION`'s layout moved (`IDENTIFIER | …_KEYWORD`); `KIND_NAMES` and `KIND_DISPLAY_NAMES` gained rows keyed by public ids in five grammars; regex `BSLASH_DASH` left two enums; `test-fixtures.json` was regenerated (python −11k lines). None of those is expected with the stamp narrowed to unions.
+
+       No reader takes a folds argument: a reader of `parseId ?? id` gets the public id from the entry.
   - **The predicted tables.** `predictKindCatalog` sets `folds: new Map()`, so a link over predicted tables would keep 99, a second derivation that disagrees.
-    - Predict the folds by tree-sitter's rule for a public symbol: symbols that share a name and kind are reported as one of them, an unaliased one if there is one, else the first in the parser's symbol order. Not checked against tree-sitter's source; the pin decides.
+    - Predict the folds by tree-sitter's rule for a public symbol (implement read it in tree-sitter v0.27.1's `render.rs`; the pin decides).
+      - Symbols that share a name and kind are reported as one of them: an unaliased one if there is one, else the lowest in tree-sitter's `Symbol` order. In that order, externals sort before terminals. Typescript's `_template_chars` #176 is an external, so it is the public symbol although its id is the highest: the parser's 176 ← 99, 100.
+      - A terminal with no default alias is reported as the first terminal with the same name and kind, as implement mirrors from the source. Two anonymous tokens with the same text, such as `"<"` and `token(prec(1, "<"))`, are one public symbol.
     - `predict-id-tables.test.ts` pins the predicted folds equal to parser.c's for every grammar it covers, beside the rows it pins already. A mismatch the rule doesn't explain is Stop rule 6.
+  - **The readers, listed before the stamp.** List every reader of an entry's `parseId`, with Infigraph `search` for `\.parseId\b` and `regex=true`. Then list, per grammar, the entries whose `parseId` the union stamp changes. Expected: typescript #99 and #100 only. This is not checked; every other slot value already agrees with the map, but entries no slot reads may not. Each reader is one of three kinds:
+    - **It reads the shown id.** These are `parseId ?? id` as a parse kind or an accepted id: `deriveValuesForRule`'s `parseKindId`s, `render-module.ts`'s two, `wrap.ts`, `assemble.ts` and `link.ts::stampAliasTargetId`. They get the public id, as intended.
+    - **It reads the id as a storage id.** `link.ts` stamps a symbol reference's `kindId` from `parseId ?? id` in `stampSymbolRefKindIds`, `canonicalizeRuleLiterals`, `memberRef` and the literal visit. `deriveValuesForRule` then takes `storageKindId` from `rule.kindId`. A storage id that moves is Stop rule 6, not a hunk to keep.
+      - **Answered (12-03), regex 19.** With the union stamp, `stampSymbolRefKindIds` moved a reference to `bslash_dash` from kind 19 to 37. Regex `node.rs` then dropped `BSLASH_DASH` from `CharacterClassClassAtomsNodeSlot` and `TermGroupContentNodeSlot`.
+      - A member's storage is its own id. Only its shown id is the public one. So these four readers take a stamped member's `kindId` from `entry.id`, and keep `parseId ?? id` for an alias row.
+      - A stamped member has a `parseId` and no `parseName`; an alias row has both (checked over every grammar's tables before the stamp). That is the one test: one named predicate in `symbol-table.ts`, which the four readers and `isDissolvedHiddenRef` share.
+      - **Expected:** regex `node.rs` keeps `BSLASH_DASH` in both slots, and no storage id moves in any grammar.
+      - **The shown id rides on the reference (12-03).** With the storage fix applied, the four typescript slots went back to 99. `deriveValuesForRule`'s `parseKindIdOf(rule)` (`rule.aliasedToId ?? rule.kindId`, at the symbol and literal branches) had been getting 176 through the reference's `kindId`.
+        - The fix: where `storageKindIdOf` gives a stamped member's reference `kindId: entry.id`, it also sets `aliasedToId: entry.parseId`, unless the rule already has one. It covers all four readers, symbol references and literals alike.
+        - This is the true fact: every union member is default-aliased, so the parser shows the public id at every reference to it. It is stamped once at link, and `parseKindIdOf` stays a read of the rule.
+        - `aliasedTo` stays unset. No alias name is written in the grammar, and the member is not a display.
+      - **The other readers of `aliasedToId` don't flip** (read in implement's tree):
+        - These are guarded by `aliasedTo`, directly or through `aliasEnvelopeOf`, which reads only `aliasedTo`: `rule.ts::subtypeRestampPairsOf` and `transitiveParseKinds`; `assemble.ts::resolveSupertypeSubtypes` (`refOf`) and its subtype visit; `node-map.ts::aliasEnvelopeValueOf`; the literal-lexeme branch in `deriveValuesForRule` (`:818`).
+        - These read it as the shown id and gain the public id, as intended: `parseKindIdOf`, and `deriveValuesForRule`'s `:879` and `:907`.
+        - `extractSeparatorKindId` (`node-map.ts`, `shared.ts`) reads a separator string's stamp. A separator is anonymous, and the union stamp takes named entries only.
+        - None of these asks whether a rule is an alias row, so none moves to `isAliasRow`.
+      - **Expected:** the four typescript slots' `parseKindId` is 176, and the alias pair moves (§ Expected generated diff). Nothing else changes.
+    - **It asks whether `parseId` is set**, meaning "an alias row gave this kind another id": `symbol-table.ts::isRenamedEntry`, `link.ts::isDissolvedHiddenRef`, and `types.ts::emitKindIdEnumAndLookups`'s three `[parseId, …]` rows. These must keep their answers for a union member. Each change below is made only if a union-fold stamp flips that reader's answer; the reader list says which do.
+      - `isRenamedEntry` and `isDissolvedHiddenRef` ask `parseName` instead. `place` sets `parseName` with every alias row's `parseId`; a fold sets no `parseName`. First check, with python over each grammar's loaded tables, predicted and committed, that every entry with a `parseId` has a `parseName`. If one doesn't, that is Stop rule 6.
+      - `emitKindIdEnumAndLookups` skips a `parseId` that is another entry's own id, as `kind-id-rust.ts::kindConstants` already does (`ids.has`). A union member's shown id already has its own row, from the public symbol's entry.
+      - `kindConstants` and `emitKindIdRust`'s alias rows require `parseName`, so they are unchanged.
   - **The test,** `packages/codegen/src/__tests__/parse-kind-ids.test.ts`. For every grammar with a committed parser, compile through `loadPackageIdTables` (gen's path). For every slot value with a `parseKindId` p:
     - p is public: `ts_symbol_map[p] === p`;
     - a value whose parse kind is its storage kind has p equal to its storage id's public id.
 
     Write and run it before the fix. **Expected:** it fails on the four typescript slots (p 99, the map gives 176), and passes for rust, python, regex and scm. After the fix it passes for all five.
-  - **Expected generated diff:** typescript only, at those four slots: their `parseKindId` becomes 176 in `node-model.json5`, and so does whatever reads it there. Not checked: which other generated files read those slots' `parseKindId`. One candidate is `resolveSlotAliasPairs`, which keys a pair by `parseKindId` ≠ `storageKindId`, so its pair would move from the two template slots (storage 176) to the two string slots (storages 99, 100). List each hunk in the PR body. A hunk at another slot is Stop rule 4.
+  - **Expected generated diff:** typescript only, at those four slots: their `parseKindId` becomes 176 in `node-model.json5`, and so does whatever reads it there, with the alias pair's move below. `types.ts`'s `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `KIND_LITERAL_TEXT` and every `kind_ids.rs` are unchanged. Not checked: which other generated files read those slots' `parseKindId`. One candidate is `resolveSlotAliasPairs`, which keys a pair by `parseKindId` ≠ `storageKindId`, so its pair would move from the two template slots (storage 176) to the two string slots (storages 99, 100). List each hunk in the PR body. A hunk at another slot is Stop rule 4.
   - **Expected rows:** a typescript row may move at a string or template fragment, with the cause "the shown id comes from the parser's symbol map".
-- [ ] **Step 7: `AnyNode` admits a fixed-text alias through its storage's variant.** This is the Stop rule 9 report on `stage_one_parity`. Its two tests, `queries_list_units_in_render_body_order` and `edge_levels_agree_from_render_bodies`, fail on rust `crate mod foo; …`, where records list 28 items and the tree 23.
+- [ ] **Step 7: `AnyNode` admits a fixed-text alias through its storage's variant, and the parsed-tree walk lists a unit by its slot.** This is the Stop rule 9 report on `stage_one_parity`. Its two tests, `queries_list_units_in_render_body_order` and `edge_levels_agree_from_render_bodies`, fail on rust `crate mod foo; …`, where records list 28 items and the tree 23.
   - **What happens.** This was read from the working tree's generated code, not run.
     - Tree-sitter issues `crate_visibility_modifier` (#476, an alias over `crate` #126) under `visibility_modifier` (#235).
     - The read stores it as its storage's edged unit, `VisibilityModifierContentNodeSlot::Crate(Edges)` (arm `display(kind::_CRATE_VISIBILITY_MODIFIER)`), with the kind #476. Records list it as a unit of #476, and that row is right.
@@ -696,6 +739,39 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
     - One helper gives a storage's display ids (the spec: display ids come from grouping aliases by storage type id). It serves `renderAnyNode`, `collectFixedLiterals`, `renderNodeDataStruct`'s `displayIds` and `node-projection.ts::nodeArgs`' `displays`.
     - Today those compute it three ways: two by `findKindEntry(kindEntries, display.kind)`, one by `alias.kindId`.
   - **Expected generated diff:** three lines. Rust `AnyNode`'s `Crate` and `Self_` arms and typescript's `This` arm each gain the alias's `display(...)`. Any other hunk is Stop rule 4.
+  - **Second cause: the unit's kind on the parsed-tree walk.** This is the Stop rule 9 report after the admission fix: with `AnyNode` admitting #476, both tests still fail. 5 of 28 units differ, and they are the five `crate` units: the tree lists #126 and the records #476. Read from the code, not run:
+    - The records hold the kind the read stored. The read stores a unit's kind through its holder's slot unit function, `Router::Children`'s `SlotUnit` (`ReadSlot::unit_id` by slot number). Here that is `VisibilityModifierContentNodeSlot`'s `Crate` arm, whose one id is #476.
+    - A built tree's writer stores the same arm's first id (`sittir-node-macros/src/write.rs::choice`: "a unit arm, edged or not, its first kind"). Built trees in both storages are walked through `Records`.
+    - On a `ParsedTree`, `Backing::descendants_under` asks `EngineGrammar::unit_id` instead, which is `AnyNode::unit_id`. That is position-free: it returns the `AnyNode` arm's first id, `kind::CRATE` (#126).
+    - So the one derivation of a unit's kind is the slot's unit function at the child's position. The read, the parsed arena and built records all use it; only the parsed-tree walk departs from it.
+  - **The fix, in `sittir-core/src/engine.rs::descendants_under`.**
+    - Take a kid that is not a held unit, whose holder routes `Router::Children(route, slot_unit, _)`, and whose `route(&kid)` is `Route::Slot { slot, .. }`. It is listed with `unit = slot_unit(slot, nodes, &kid)`.
+    - The walk already calls `router(&holder)` and `route(&kid)` for each such kid to decide `written_by_holder`. The unit is now taken after the route instead of before it.
+    - A holder with no `Children` router (`Envelope`, `Interior`, or none) keeps `AnyNode::unit_id`.
+    - No macro, codegen or generated change. The `unitKindIdsOf` edit stays reverted.
+    - **Cost:** none on `Records`. On a `ParsedTree` walk or query, the one `AnyNode::unit_id` call per candidate kid becomes a slot-number match plus the slot type's `unit_id`. There is no read-path change and no memory cost. The paired run's query rows measure it against the usual bar.
+    - **No API row:** no kind a query returns changes, apart from the five fixed-text alias units this fixes.
+  - **Two read-only checks before the code.** Their results go in the PR body.
+    1. **The fallback.** Census the holder kinds with no `Children` router (an `Envelope`, an `Interior`, or none) that can hold an edged or fixed unit whose `AnyNode` arm lists more than one id.
+       - If there are none, the PR body states that as the reason the fallback is safe.
+       - If there are any, they are part of this step (coding standard 7): stop and propose how they reach the slot's answer.
+    2. **The arms with more than one id.** 65 generated unit or edged arms list more than one id: rust 18, typescript 31, python 6, regex 1, scm 9. They come in three shapes:
+       - an alias display (`Crate`, `Self_`, `This`);
+       - a folded union member (`BANG` with `folded(BANG2)`);
+       - two grammar ids (`IMPORT` with `IMPORT_KEYWORD`).
+
+       For each arm, at the positions the corpora reach, record whether the id the slot lists (the arm's first id) equals the id tree-sitter shows there (`ts_node_symbol`).
+       - If they are equal everywhere, the PR body records that as the reason the folded and two-id shapes are not defects.
+       - A mismatch is a stop to brainstorm. It is not part of the PR by default.
+       - scm's two enum kinds among the 65 (`QuantifierEnum`, `PredicateTypeEnum`) are `spelled`: their unit is the member read from the text, so this check leaves them out.
+  - **Tests** (`stage_one_parity`, both storages):
+    - **Red before, green after:**
+      - rust `crate` in a visibility and in a path: `crate mod foo; use crate::a;`;
+      - `self` as a visibility scope: `pub(self) fn f() {}`;
+      - typescript `this` as a type: `class C { m(): this { return this; } }`.
+    - **Green before and after:**
+      - a folded token: rust `fn f() { !a; m!(); }`, typescript `` `a` `` and `"b"`, python `from a import *` and `a * b`;
+      - a two-id token: typescript `import.meta` and `function f(this: T) {}`.
   - **Expected:** both `stage_one_parity` tests pass, and then Task 6 Step 3's three probes. A failure is Stop rule 9 again: report it, and don't put a branch back.
   - **The four sites the census marked.** None of them causes the failure.
 
@@ -742,6 +818,11 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
     | a `CHOICE` | the choice, each arm rewritten by this table; an arm equal to an earlier arm of the choice is dropped | typescript `_property_name`, `labeled_statement`, `object`, `object_pattern`: `choice($.identifier, alias($._reserved_identifier, $.identifier))` |
     | anything else (a keyword string, a hidden rule) | `alias(<content>, $.identifier)` | typescript `object_assignment_pattern`'s `$._reserved_identifier` arm; `alias('<keyword>', $.<display>)` sites in any grammar |
 
+  - **A choice arm keeps the choice's shape (12-03).** Where the site is itself an arm of a `CHOICE`, the rewritten choice's arms splice into that choice in place. They don't stay a choice nested in an arm; tree-sitter reads the two forms as the same language. Enrich over the unaliased rules must decide what it decided over the aliased ones, except for the dropped display. A kind that exists only because a display dissolved isn't a kind the language has.
+    - **The finding.** On master, the alias's distribution left typescript `object`'s properties choice 30 flat arms with literal-only pairs, so `enrich.ts`'s arm mint (`~2076`) declined. The WIP left 5 outer arms, one of them a nested `choice($.identifier, alias(<keyword>, $.identifier))`. No literal-only sibling remained, so `mintStructuredChoiceArm` minted `object_arm` (#397) and `object_pattern_arm` (#398). Those renumbered the union ids 452–454 to 454–456.
+    - The splice is the transform's `CHOICE` row, for the same reason the distribution splices an alias over a choice. The equal-arm drop below then runs over the joined choice.
+    - **Test,** red first, in the transform's tests: a choice whose arm is `alias(choice($.identifier, $._kw), $.<display>)` comes back with `$.identifier` and `alias($._kw, $.identifier)` as arms of the outer choice. Over typescript's base, enrich mints neither `object_arm` nor `object_pattern_arm`.
+    - **Expected:** no new kinds. The rule names in each parser's `.sittir/src/grammar.json` are the base's, minus the 8 displays, and typescript's union ids stay Task 3b's table's, 452–454.
   - **Only a choice holding a rewritten site drops equal arms:** a display's content, or a choice one of whose arms was a display site. A choice with no display site comes back unchanged.
     - The constructor split's clone blanks its optional fields (`"static:": blank()` … `"optional:": blank()`), so the derived layer holds `choice(BLANK, BLANK)` in `_method_definition_plain_class_body_member_method`.
     - Dropping equal arms in every choice collapsed that to `BLANK` on enrich's second run over the layer, so the rule failed the fixpoint.

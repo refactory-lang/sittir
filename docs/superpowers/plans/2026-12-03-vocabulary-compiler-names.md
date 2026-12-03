@@ -1,0 +1,216 @@
+# Vocabulary Names and Nesting Follow the Compiler AST
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** every vocabulary path, member and flag, and every field sittir's grammar layers author, takes the name and nesting of its language's compiler AST. That is tsc for typescript, Python's `ast` for python, and syn and rustc for rust. A clause kind exists only where that AST has one. Upstream tree-sitter field names stay.
+
+**Authority:**
+- the bindings spec's Decided entry on semantic names (`docs/superpowers/specs/2026-09-13-bindings-and-vocabulary-design.md`, amended 2026-12-03), which says that one PR after builders Task 9 carries these renames and reshapes;
+- the user's rulings, relayed by sittir-brainstorm:
+  - 2026-12-03: the L rows are in ("Definitely rename sittir's own fields - low-level doesn't mean invariant");
+  - N4's flag is `suppressNewline`, and E1's comma is a preference;
+  - C3 and C6 take the recommended shapes;
+  - V1 and V2 are grammar patches, and V3 stays;
+  - where-bounds: the clause dissolves and every predicate stays a predicate, option (b) (§ W);
+  - C10: "Keep binary in low-level; list to left recursive chain is a new PR unless it is a deviation for the language's own ast". Where tree-sitter's binary shape deviates from the compiler's AST, that is a variance: this PR reauthors the rule flat, with its cause and witnesses, which passes the rule-cause gate;
+  - 2026-10-25: no whole-rule rewrite authors a vocabulary shape without a cause. Every other grammar edit here is member-level.
+
+**Base:** master after builders plan Task 9 merges. The implementer is named then.
+
+**Status:** Drafted 2026-12-03 by sittir-design. § Open before handoff must be ruled first. W4 and W9's equal forms were checked on rustc 1.100.
+
+**History of the design (2026-12-03):**
+- **The where-fold premise was wrong.** The user first ruled that a where bound folds into its type parameter, with its place an option on the bound. The table that ruling rested on hadn't checked that the read could join a predicate to the parameter it names. Bindings have no join, and the spec's "No claim is placed" rule forbids it. rustc_ast and syn keep the two apart anyway. The user then ruled (b).
+- **"A grammar patch" was wrong for the four left-recursive rules.** The census first proposed n-ary lists for typescript's `union_type` and `intersection_type` and rust's `or_pattern` and `_let_chain` "by a grammar patch". That would be a whole-rule rewrite without a cause. The user's C10 rule replaced it: a rule is reauthored flat only where the compiler's AST is a list.
+
+## Open before handoff
+
+Each of these goes to the user through sittir-brainstorm. The plan is written for the recommendation, and § The rows marks the rows that change with the answer.
+
+1. **N3:** (a) `{code, globals?, locals?}`, recommended, or (b) `{code, namespaces}`.
+2. **C4's `for…in`.** tsc splits `ForInStatement` from `ForOfStatement`, and the meaning differs: keys against values. Recommended: refinement `statement.loop.for_each.enumerate`, the ECMAScript spec's iteration kind for `for-in` ("enumerate", against "iterate"). `for…of` stays `statement.loop.for_each`.
+3. **C6's modifier value.** The ruled shape has `readonly` and `optional` each holding `'add' | 'remove'`. No capture can give a member a value other than its token's text today. `#set! value` (`packages/codegen/src/bindings/pinned-reader.ts::valueOf`) takes only `true` or `false`, and only on a claim, as the boolean literals use it.
+   - **(i), recommended:** extend `#set! value` to a slot capture with a string value: `("-" @readonly (#set! value "remove"))`. The derive types the member as the union of its declared values, and the build writes the token whose pattern declares the value. This is one capability, in this PR, with its own tests.
+   - **(ii):** C6-b's four presence flags, which need no new capability.
+4. **C8's require form:** `import x = require('y')` reads as `statement.import.alias{name, source}`. `import x = A.B` stays `{name, value}`. This adds no new path.
+5. **C16:** a `try`'s `group` flag needs the build to write each handler's `*`. Task 1 checks whether a build can set a child's token from its holder's flag. If not, C16 stays as today (a flag on each handler).
+
+## Global Constraints
+
+- **Generated outputs are never hand-edited:** `packages/*/src/*`, `packages/*/.sittir/*`, `rust/crates/sittir-*/src/*`, `packages/types/src/vocabulary/augment.ts` and `features/index.ts`. Regenerate with `pnpm exec tsx packages/cli/src/cli.ts tool vocabulary-features --write && pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write && pnpm run regen:all`.
+- **Where an edit goes:**
+  - a member rename is a capture in `packages/<g>/bindings.scm` on the field, `(<node> <field>: (_) @<member>)`;
+  - a path rename is the claim's capture;
+  - the vocabulary interface (authored, in the owning feature folder under `packages/types/src/vocabulary/features/`) takes the same name;
+  - a field sittir's grammar layer authored is renamed in `packages/<g>/grammar.sittir.ts`, member-level.
+- **History and commits.** No stash, amend, rebase, revert or force-push. Never `--no-verify`. Commit by pathspec. Check in one call, then commit in a separate call.
+- **Glossary, not comments.** No explanatory comments in `packages/{codegen,common,tools,types}/src`. Glossary edits go through `mcp__infigraph__doc_entry`.
+- **Naming.** No spec, plan, PR or task numbers in code, comments or docs, and no new jargon. Every new name is one of this plan's rows.
+- **Tooling.** Use `tsrs` for type-checks. grep inside a Bash command is blocked: use Infigraph `search` (`regex=true`), or python.
+- **API.** Every row is an API change. The PR body lists them all, source → before → after, and the maintainer runs them.
+- **A failed gate stops the work.** Keep the failing state, with no revert, and report to sittir-design and sittir-brainstorm.
+- **The PR.** No merge and no arming without the user's word. The body starts `Owner: <the implementer>`.
+
+## Stop rules
+
+Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) the file, the step and the output, when any of these happens:
+1. Task 1's census differs from a row's Today, or a field a row's Edit names is missing from `packages/<g>/.sittir/src/node-types.json`.
+2. A grammar edit changes the parse of an upstream or local corpus entry beyond the row's own fields (Task 2's check).
+3. A capture in an Edit doesn't take: the member keeps its old name, or the deeper pattern doesn't win over a general one.
+4. A generated hunk outside § Expected generated diff.
+5. A validation pass count falls, or a ceiling would rise.
+6. A row needs machinery the bindings don't have: a join, a chain flatten, a value map, or a flag pushed from a holder to a child.
+7. A step's output differs from its Expected line.
+8. A reauthored or edited rule doesn't generate: a tree-sitter conflict, or a rule-cause diagnostic.
+
+## The rows
+
+"Today" was read from the vocabulary, `bindings.scm`, `grammar.sittir.ts` and `node-types.json` at master `c982b152a`. "After" and "Edit" are expected and were not probed. Task 1 rereads every Today at the base.
+
+### N: renames
+
+| # | grammar, path | source | today → after | edit |
+|---|---|---|---|---|
+| N1 | rust `type.qualified` | `<T as Iterator>::Item` | `alias` → `trait` | C11 |
+| N2 | python `expression.interpolation` | `f"{x!r:>10}"` | `typeConversion`, `formatSpecifier` → `conversion`, `formatSpec` (ast `FormattedValue{conversion, format_spec}`) | `(interpolation type_conversion: (_) @conversion)`, `(interpolation format_specifier: (_) @formatSpec)`, and the same on `format_expression` if it has the fields |
+| N3 | python `statement.exec` | `exec code in g, l` | `inClause` → `globals?`, `locals?` (py2 ast `Exec{body, globals, locals}`; open item 1) | grammar: `exec_statement` member 2 becomes `optional(seq('in', field('globals', $.expression), optional(seq(',', field('locals', $.expression)))))`, in place of `field('in_clause')`. The py2 grammar allows at most two, so this is also a variance patch |
+| N4 | python `statement.print` | `print a, b,` | `arguments`, `trailingComma` → `values`, `suppressNewline` | bindings lines 100–101 and 104–105: `@arguments` → `@values`, `"," @trailingComma .` → `"," @suppressNewline .` |
+| N5 | python `statement.assert` | `assert x > 0, "m"` | `expressions` → `condition`, `message?` (ast `Assert{test, msg}`) | grammar: `assert_statement`'s list member becomes `seq(field('condition', $.expression), optional(seq(',', field('message', $.expression))))`. A variance patch: Python allows two |
+| N6 | python `statement.delete` | `del a, b[1]` | `expressions` → `targets` (ast `Delete{targets}`) | the capture that names `expressions` today (Task 1 finds it) names `targets` |
+| N7 | python `statement.import.from` | `from a.b import c` | `moduleName` → `source` | `(import_from_statement module_name: (_) @source)` |
+| N8 | python `pattern.complex` | `case -1+2j:` | `sign` → `negative` | grammar: the layer's `sign` field (`complex_pattern` edits) becomes `negative`, and the `'sign:/after'` preference key follows |
+| N9 | python `declaration.member.method.special` | `def __init__(self)` | `stem` goes | bindings line 32: `#match? @name "^__.*__$"`, without the named group |
+| N10 | rust `type.function` | `for<'a> fn(&'a u8)` | `forLifetimes` → `typeParameters` | `(function_type_fn_form for_lifetimes: (_) @typeParameters)`, and the trait form's if it has the field |
+| N11 | rust `clause.macro.rule` | `($x:expr) => { $x }` | `left`, `right` → `matcher`, `transcriber` | `(macro_rule left: (_) @matcher right: (_) @transcriber)` |
+| N14 | rust `clause.import.list` | `use a::{b, c}` | `useClauses` → `items` (syn `UseGroup{items}`) | `(use_list use_clauses: (_) @items)`, and `scoped_use_list`'s |
+| N15 | rust `declaration.type.union` | `union U { a: u8 }` | `body` → `fields` | `(union_item body: (field_declaration_list elements: (_) @fields))`, as `struct_item_brace` (line 86) |
+| N16 | ts `type.conditional` | `T extends string ? 1 : 2` | `left`, `right` → `checkType`, `extendsType` | `(conditional_type left: (_) @checkType right: (_) @extendsType)` |
+| N17 | ts, every `declare` flag | `class C { declare x: number }` | flag `declare` → `ambient` (tsc `ModifierFlags.Ambient`) | each `"declare" @declare` capture becomes `@ambient` |
+| N18 | ts `type.lookup` | `T["a"]` | `type.lookup{type, indexType}` → `type.indexed_access{objectType, indexType}` | claim at line 452. Grammar: the `lookup_type` edit's `field('type')` becomes `field('object_type')` |
+| N19 | ts `type.index_query` | `keyof T` | → `type.keyof` | claim at line 471 |
+| N20 | ts `clause.export` | `export { a as b }` | `exportSpecifiers` → `specifiers` | `(export_clause export_specifiers: (_) @specifiers)` |
+| N21 | ts `clause.export.namespace` | `export * as ns from 'm'` | `moduleExportName` → `name` | `(namespace_export (_) @name)` |
+| N22 | ts `pattern.assignment`, `pattern.object.assignment` | `[a = 1]`, `{a = 1}` | `left`, `right` → `name`, `default` | `(assignment_pattern left: (_) @name right: (_) @default)`, and the same for `object_assignment_pattern` |
+| N23 | the for-each loops: python `statement.loop.for_each`, `clause.comprehension.for`; rust `statement.loop.for_each` | `for x in xs` | `left`, `right` → `target`, `iterable` (ast `For{target, iter}`, syn `ExprForLoop{pat, expr}`) | python `(for_statement left: (_) @target right: (_) @iterable)` and `for_in_clause`'s; rust line 240's captures. Typescript's comes with C4 |
+| N24 | ts `clause.import.attribute` | `… assert { type: 'json' }` | `attributeKind` goes. The `assert` form is refinement `clause.import.attribute.legacy` | grammar: the layer's `field('attribute_kind')` goes. Bindings: `(import_attribute "assert") @clause.import.attribute.legacy` |
+| N25 | ts `statement.import` | `import j from 'a' with {…}` | `importAttribute` → `attributes` | `(import_statement import_attribute: (_) @attributes)` |
+
+### U: one meaning, one name
+
+| # | path | today → after | edit |
+|---|---|---|---|
+| U1 | `type.array` | ts `type` → `element` (rust's word; syn `elem`, tsc `elementType`) | `(array_type (_) @element)` |
+| U2 | `type.generic` | rust `type` → `name` | `(generic_type type: (_) @name)`; the turbofish form's too |
+| U3 | `type.tuple` | rust `types`, ts `tupleTypeMembers` → `elements` | each grammar's capture |
+| U4 | an import's local name | `alias` → `rename` on ts `clause.import.specifier`, `clause.export.specifier` and rust `statement.import.package` | each `alias:` field captured `@rename` |
+| U5 | ts class field `?`/`!` | `optionality` goes; the flags `optional`, `definite` (lines 102–103) stay | grammar: the layer's `'4/0': field('optionality')` goes. The `'optionality:/before'` preference (line 167) is keyed by the tokens instead |
+
+### C: nesting the compiler doesn't have
+
+| # | grammar, source | today → after | edit |
+|---|---|---|---|
+| C1 | all three; py `if a: … elif b: … else: …` | `clause.else`, `clause.elif` and the else-if path go. `statement.if{condition, statements, alternative?: [statement]}`, where an else-if is `[statement.if]` (ast `If{orelse}`). Rust's else block keeps its value: `alternative` holds rust's block claim or the `if` (syn `else_branch: Box<Expr>`). Not checked: the path rust's `block` claims | ts: `(if_statement alternative: (else_clause body: (statement_block statements: (_) @alternative)))`, `(… body: (if_statement) @alternative)` and `(… body: (_) @alternative)`. Rust: lines 263–266 move onto `if_expression`. Python: grammar member edits that right-nest `elif_clause` (see below); then `(elif_clause) @statement.if`, and else bodies are captured into `alternative` |
+| C2 | ts, py `try … finally` | `clause.finally` goes; `finalizer: [statement]` (tsc `finallyBlock`, ast `finalbody`) | ts `(try_statement finalizer: (finally_clause body: (statement_block statements: (_) @finalizer)))`; python line 68 and lines 124–127 the same way |
+| C3 | py `with open(f) as fh:` | `statement.resource{items: [element.resource{value, target?}], statements}` (ast `withitem{context_expr, optional_vars}`). The parenthesized form is the `with_clause` variant preference (`bare` by default, `paren`; grammar lines 507–510) | drop the `clause.resource` and `clause.resource.item` claims (lines 133–134); `(with_statement (with_clause with_items: (_) @items))`, `(with_item) @element.resource`, line 136's `@name` → `@target` |
+| C4 | ts `for (const k of m)` | `header` → `target`, `iterable`. `target` holds `declaration.variable.constant{…}` when the header declares, as the counted loop's initializer reads (lines 124–125), and the pattern otherwise. `for…in` is open item 2 | grammar: the layer's `for_in_statement: { 2: field('header') }` goes. Bindings: line 211 goes; `_for_header`'s left and right are captured `@target` and `@iterable` (Task 1 reads its field names) |
+| C5 | ts `<T = {}>` | `default: clause.default{type}` → `default: <type>` (tsc `TypeParameter{default}`) | `(type_parameter value: (default_type (_) @default))`; line 296 goes |
+| C6 | ts `{ -readonly [K in keyof T as N]-?: T[K] }` | `type.object{members: [signature.index.mapped{…clause.mapped_type…}]}` → `type.mapped{name, bounds, nameType?, type, readonly?, optional?}`, each modifier `'add' \| 'remove'` and absent = keep (open item 3). The explicit `+` is a preference. `declaration.member.signature.index.mapped`, `clause.mapped_type` and the index signature's `sign` go (tsc rejects `-readonly` on an index signature) | claim the mapped form (the `index_signature` `mapped_type_clause` variant, and the `object_type` holding it) as `type.mapped`, with captures for its fields |
+| C7 | ts `@a.b @f() @(g)` | `attribute.member`, `.call` and `.parenthesized` → `decorators: [expression.member \| expression.call \| expression.parenthesized]`, as python's | lines 414–416 claim the expression paths, with those paths' members |
+| C8 | ts `import x = require('y')`; `import 'y'` | `fromClause: clause.import.require{name, source}` → `statement.import.alias{name, source}` (open item 4). A bare import is `statement.import{source}` | grammar: the layer's `field('from_clause')` (line 439) becomes `field('module_specifier')` (tsc's word). The require arm claims `statement.import.alias`, and `source` is captured through each arm |
+| C9 | ts `with { type: 'json' }` | `object` → `elements: [element.pair{key, value}]` (tsc `ImportAttributes{elements}`) | `(import_attribute object: (object (_) @elements))` |
+| C10 | python `case 1 \| 2`; ts `A \| B \| C`, `A & B & C`; rust `1 \| 2 \| 3` | `pattern.or{left, right}` → `pattern.or{patterns}` (ast `MatchOr{patterns}`; syn `PatOr{cases}`, checked; rustc_ast's shape not checked). `type.union{left, right}` and `type.intersection{left, right}` → `{types}` (tsc `UnionType{types}`, probed). Rust's `clause.let.chain` stays binary: syn reads a let chain as `ExprLet` leaves in nested binary `&&` (checked; rustc_ast's shape not checked) | python: the layer's `union_pattern` pair edit (line 497) goes, since upstream is n-ary, and `(union_pattern (_) @patterns)`. ts `union_type`, `intersection_type` and rust `or_pattern`: each is reauthored flat, `seq(optional('\|'), x, repeat1(seq('\|', x)))` and the like, as `reauthored('misreads-valid-syntax', <witnesses>, …)`. A witness's `read` says tree-sitter nests what the compiler lists. Their layer edits (`left`/`right`, and rust's `binary`/`prefix` variants) go. Then `(union_type (_) @types)` and the like. A generate conflict is stop 8 |
+| C11 | rust `<T>::f`, `<T as Tr>::f` | `type.bracketed` goes; `type.qualified{type, trait?}` (syn `QSelf`) | `(bracketed_type) @type.qualified`, `(bracketed_type type: (qualified_type type: (_) @type))`, `(bracketed_type type: (qualified_type alias: (_) @trait))`, `(bracketed_type type: (_) @type)`. The deeper pattern must win, as `else_clause`'s lines rely on (stop 3). `(qualified_type) @type.qualified` goes |
+| C12 | ts `asserts x is string` | `predicate.asserts{value: predicate{…}}` → `type.predicate{name, type?, asserts}` (tsc `TypePredicate{assertsModifier, parameterName, type}`) | grammar: the layer's `asserts: { 1: field('value') }` goes. `(asserts) @type.predicate` with the inner predicate's captures; `"asserts" @asserts`; line 472's path goes |
+| C13 | ts `declare function f(): void` | `declaration.ambient{body}` → the declaration, flag `ambient` | `(ambient_declaration "declare" @ambient (_) @element)`, the container pattern `attributed_type_parameter` uses (rust line 212). Lines 147–148's claim goes. `ambient_declaration_module` and `_global` keep theirs |
+| C14 | py `def f(a, b: int, c=1, d: int = 2)` | `.typed`, `.defaulted`, `.typed_default` → `declaration.parameter{name, type?, default?}` (ast `arg{arg, annotation}`) | lines 35–37 claim `declaration.parameter`, with `@name`, `@type`, `@default` |
+| C16 | py `except* E:` | each handler's `group` → flag `group` on `statement.try` (ast `TryStar`), open item 5 | `(try_statement (except_clause group: _ @group))` |
+| C17 | rust `impl !Send for X {}` | `traitClause` (unfit) → `implements`, flag `negative` | grammar: the layer's `trait_clause` field becomes `trait` (syn `ItemImpl.trait_`). Bindings: line 55 follows; `(impl_item_body trait: (impl_item_negative_clause trait: (_) @implements "!" @negative)) @declaration.impl.conformance` |
+
+**C1's python grammar edits** (member-level, not checked to generate without conflicts):
+- `if_statement`'s `repeat(elif_clause)` member becomes `optional(field('alternative', choice($.elif_clause, $.else_clause)))`, and its trailing `else` member becomes blank.
+- `elif_clause`'s suite member becomes `seq(field('consequence', $._suite), optional(field('alternative', choice($.elif_clause, $.else_clause))))`.
+- Rendering `elif` against `else:` with a nested `if` is the grammar's choice between two forms, a preference.
+
+### W: where-bounds (ruled (b), 2026-12-03)
+
+The clause dissolves, as "a bounds clause is its bounds, read at its holder" already does. Every where predicate sits in the declaration's `bounds`. Inline bounds stay on the parameter.
+
+| # | source | today | after (b) | build |
+|---|---|---|---|---|
+| W1 | `fn f<T>() where T: Copy {}` | `whereClause: where{wherePredicates: [pred{left: T, bounds: [Copy]}]}` | `bounds: [element.predicate{type: T, bounds: [Copy]}]` | `{name: 'f', bounds: [{type: 'T', bounds: ['Copy']}]}` |
+| W2 | `fn f<T: Copy>() {}` | `typeParameters: [tp{name: T, bounds: [Copy]}]` | unchanged | unchanged |
+| W3 | `fn f<'a, 'b>() where 'a: 'b {}` | `pred{left: 'a, bounds: ['b]}` | `element.predicate.lifetime{lifetime: 'a, bounds: ['b]}` | `{lifetime: "'a", bounds: ["'b"]}` |
+| W4 | `where for<'a> F: Fn(&'a u8)` | `pred{left: higher_ranked{…}, bounds}` | `element.predicate{typeParameters: ['a], type: F, bounds: [Fn(&'a u8)]}` (syn `PredicateType.lifetimes`) | `{typeParameters: ["'a"], type: 'F', bounds: […]}` |
+| W5 | `where Vec<T>: Debug` | `pred{left: Vec<T>, …}` | `element.predicate{type: Vec<T>, bounds: [Debug]}` | as W1 |
+| W6, W7 | a method's predicate on its impl's `T` or `'a` | `pred` | a predicate on the method, as W1 and W3 | as W1 |
+| W8 | `type A<T> = B<T> where T: C;` / `type A<T> where T: C = B<T>;` | `trailingWhereClause` / `whereClause` | both in `bounds`; each predicate's place, before or after `=`, is an option on the predicate (rustc_ast keeps the split) | the option, else the grammar's default |
+| W9 | `trait A where Self: B {}` | `whereClause: [pred{left: Self, …}]` | `bounds: [element.predicate{type: Self, bounds: [B]}]`. `trait A: B` stays `extends: [B]` | as W1 |
+| W10 | `where T: Iterator, T::Item: Debug` | two preds | two predicates, in source order | as W1 |
+
+- **Checked (rustc 1.100):** W4's predicate-level binder, a binder per bound and the inline form each imply the others. W9's `where Self: B` acts as a supertrait. Both pairs are equal forms, and under (b) each form keeps its own shape, as rustc_ast and syn do.
+- **Edit:** rust lines 260–262 become `(<decl> where_clause: (where_clause (where_predicate) @bounds))` for each declaration with a where clause. The predicate claims `element.predicate` with `left` captured `@type` (`@lifetime` under the lifetime refinement), its `for<…>` as `@typeParameters`, and `bounds` as today. `clause.where` and `clause.where.predicate` go. `whereClause` and `trailingWhereClause` go.
+- Typescript and python have no where form (W11, W12). W13, python's constrained TypeVar, stays a separate question.
+
+### V: syntax tree-sitter accepts and tsc rejects (grammar patches)
+
+Each is a member-level grammar edit that removes the arm. A local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
+- **V1:** Flow's `{| a: string |}`. `object_type`'s `flow` arm goes (lines 906–912), and with it the `opening`/`closing` fields (L) and `type.object`'s `opening`, `closing`.
+- **V2:** Flow's `import typeof`, `import { typeof X }` and `export { typeof X }`. The `typeof` arms of `type_keyword` go; bindings lines 228, 284, 286 and 292 go, with the paths `statement.import.typeof`, `clause.import.specifier.typeof` and `clause.export.specifier.typeof`.
+
+### E: a comma with no meaning to name
+
+- **E1:** python's `trailingComma` goes from the portable API at bindings lines 80, 96, 230, 249, 260 and 263, and from `clause.comprehension.for`. Render writes the comma where the form requires it, a one-element tuple, and otherwise as a preference. Each site gets `for_in_clause`'s low-level treatment: a `trailing_comma` field with `preference('blank')` (grammar lines 217 and 431), and the bindings capture it `@dropped` with a reason. The field keeps its token name; the 12-01 ruling keeps token names at the low level.
+- `statement.print`'s comma is N4, not E1.
+
+### L: the fields sittir's grammar layers author
+
+Every one is a row above: ts `from_clause` (C8), `header` (C4), `attribute_kind` (N24), `optionality` (U5), `opening`/`closing` (V1), `value` on `asserts` (C12), `type` on `lookup_type` (N18), `left`/`right` on `union_type` and `intersection_type` (C10); rust `trait_clause` (C17), `left`/`right` on `or_pattern` (C10); python `in_clause` (N3), `sign` (N8), and `union_pattern`'s `left`/`right` (C10). Rust's `_let_chain` `left`/`right` stay: the chain stays binary.
+
+## Expected generated diff
+
+- `packages/{rust,typescript,python}/.sittir/*`, `src/*` and the three native crates, at the rows' kinds only: the renamed members and paths, and the parse-tree fields of the grammar edits.
+- `packages/types/src/vocabulary/augment.ts` and `features/index.ts`, regenerated.
+- Any other hunk is stop 4.
+
+## Tasks
+
+### Task 1: The census at the base
+
+- [ ] **Step 1:** For every row, read Today at the base: the vocabulary interface, the bindings line and, for an L row, the grammar-layer edit. Use Infigraph `search` and python over `node-types.json`.
+  - **Expected:** § The rows' Today, and every field an Edit names exists.
+- [ ] **Step 2:** For open items 3 and 5, read the bindings derive (`packages/codegen/src/bindings/derive.ts`) and the portable build. Answer two questions, each with the lines that show it:
+  - Can a capture give a member a value other than its token's text?
+  - Can a build set a child's token from its holder's flag?
+
+  A "no" for either is stop 6.
+- [ ] **Step 3:** For C1, record the path rust's `block` claims.
+
+### Task 2: The grammar layers, tests first
+
+- [ ] **Step 1: The parse check, red.** Extract the base's `.sittir` with `git archive <base> packages/{rust,typescript,python}/.sittir | tar -x -C <scratchpad dir>` (no worktree). After the edits, parse every upstream and local corpus entry with both parsers.
+  - **Expected:** each pair of S-expressions is equal once the renamed fields are mapped.
+  - Python's `if`/`elif` entries nest, which is C1. Unions, intersections and or-patterns of three or more operands are flat, which is C10.
+  - The V entries now carry tsc's refusal as an ERROR.
+  - Anything else is stop 2.
+- [ ] **Step 2:** The member-level edits: N3, N5, N8, N18, N24, U5, C1 (python), C4, C8, C10 (python), C12, C17, V1, V2 and E1's fields. Then C10's three reauthors (ts `union_type`, `intersection_type`, rust `or_pattern`), each with its witnesses: one source of two operands and one of three, with tsc's or syn's reading as `read`.
+- [ ] **Step 3:** `pnpm run regen:all`, then Step 1's check passes.
+
+### Task 3: Bindings and the vocabulary
+
+- [ ] **Step 1: Tests, red first,** in `packages/{rust,typescript,python}/tests/` beside the portable tests. Each row's source is read, rendered and parsed back with the same kinds, in object and arena storage. Each row's build input builds the source's tree. C3, C6, C8 and E1 also check the preference's forms: `with (a as x):`, `+readonly`, and `(a, b,)` against `(a, b)`.
+- [ ] **Step 2:** The bindings edits, row by row, and the feature folders' interfaces.
+- [ ] **Step 3:** Regenerate (Global Constraints). `tool vocabulary-features --check` and `tool bindings-inventory --check` pass.
+- [ ] **Step 4:** Step 1's tests pass.
+
+### Task 4: Gates
+
+- [ ] **Step 1:** `pnpm exec tsx packages/cli/src/cli.ts validate counts --node-storage object`, then `--node-storage arena`, then `pnpm run validate:history`.
+  - **Expected:** no pass count falls, and no ceiling rises. A ceiling that falls is lowered and committed with `validation-report.json`.
+- [ ] **Step 2:** The full unit suite. Isolate a new failure with a WIP commit and a detached switch to the base, never a stash.
+- [ ] **Step 3:** Commit by pathspec: the grammar edits, the bindings, the feature folders, the tests and every regenerated output.
+
+### Task 5: Glossary and PR
+
+- [ ] **Step 1:** `mcp__infigraph__stale_docs` and `missing_docs` over the touched trees. Entries that name a renamed path or member are edited (`doc_entry`); then `search` with `scope="docs"` finds each old name.
+- [ ] **Step 2:** A Codex adversarial review of the branch against its base.
+- [ ] **Step 3:** Open the PR, `Owner: <the implementer>`, with every row as an API row (source → before → after), the parse check's result, and every `Ruling:` from the ledger.
