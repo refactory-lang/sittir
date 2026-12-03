@@ -417,7 +417,8 @@ describe('readBindings', () => {
 		['a negated field', '(holder !value (item) @declaration.variable)', '!value at holder'],
 		['a kind', '(holder value: (number) (item) @declaration.variable)', 'value: \\(number\\) at holder'],
 		['a test two nodes up', '(outer flag: (_) (middle (inner) @declaration.variable))', 'flag: \\(_\\) at outer'],
-		['a test beside a predicate\'s site', '((holder flag: (_) (decorator (identifier) @_d) (item) @declaration.method.static) (#eq? @_d "staticmethod"))', 'flag: \\(_\\) at holder']
+		['a test beside a predicate\'s site', '((holder flag: (_) (decorator (identifier) @_d) (item) @declaration.method.static) (#eq? @_d "staticmethod"))', 'flag: \\(_\\) at holder'],
+		['a negated field on a predicate\'s site', '((holder (decorator !value (identifier) @_d) (item) @declaration.method.static) (#eq? @_d "staticmethod"))', '!value at decorator']
 	])('refuses a claim placed below %s the placement cannot keep, naming it', async (_what, pattern, condition) => {
 		await expect(readBindings(`(module) @file\n${pattern}`)).rejects.toThrow(new RegExp(`line 2: ${condition} constrains the placed claim @`));
 	});

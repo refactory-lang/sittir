@@ -742,13 +742,19 @@ function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin:
 
 function refuseConstrainedPlacement(claim: Visit, vocab: string, top: Visit, carried: ReadonlySet<Visit>, origin: PatternOrigin): void {
 	const placed = !atTop(claim, top);
+	const chain = new Set<Visit>();
 	for (let cursor: Visit | null = claim; cursor !== null; cursor = cursor.parent) {
+		chain.add(cursor);
 		if (cursor.anchor !== null || joined(cursor))
 			refuse(origin, `an anchor at ${kindOf(cursor) ?? 'a group'} places the claim @${vocab}; an anchor constrains only a step below the claimed node`);
-		const test = placed && cursor !== claim ? placementTest(cursor, carried, origin) : undefined;
-		if (test !== undefined)
-			refuse(origin, `${test} at ${kindOf(cursor) ?? 'a group'} constrains the placed claim @${vocab}; a placement keeps only the path to the claimed node`);
+		if (placed && cursor !== claim) refusePlacementTest(cursor, vocab, carried, origin);
 	}
+	if (placed) for (const site of carried) if (!chain.has(site)) refusePlacementTest(site, vocab, carried, origin);
+}
+
+function refusePlacementTest(v: Visit, vocab: string, carried: ReadonlySet<Visit>, origin: PatternOrigin): void {
+	const test = placementTest(v, carried, origin);
+	if (test !== undefined) refuse(origin, `${test} at ${kindOf(v) ?? 'a group'} constrains the placed claim @${vocab}; a placement keeps only the path to the claimed node`);
 }
 
 function kindPresence(first: SlotFact | undefined, v: Visit, name: string): SlotFact | null {
