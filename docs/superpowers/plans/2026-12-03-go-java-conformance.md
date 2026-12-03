@@ -17,7 +17,7 @@
 - the user's rulings, relayed by sittir-brainstorm:
   - 2026-12-03, the rule-library plan's Status: the eight vocabulary extensions, Go's variadic variance, Java's labels and the `Fits` gap go to this follow-up;
   - 2026-12-03, items 1–9 of the extensions (§ E), with item 7 reversing the 12-02 read of a Java type pattern;
-  - 2026-12-03, sub-grammar kinds mirror the host's namespace (`type.expression.unary.keyof`). The spec amendment and its census are pending. Every `type.` and `pattern.` path this plan names takes the name that census gives it (§ Mirror).
+  - 2026-12-03, sub-grammar kinds mirror the host's namespace (`type.expression.unary.keyof`), with the user's census answers (the spec §3.5; § Mirror).
 
 **Base:** master after two merges: the rule-library branch (`feat/rule-library`, rule-library plan Tasks 1 and 1b), which brings Go and Java; and the vocabulary-names PR (`plans/2026-12-03-vocabulary-compiler-names.md`). Every contract name below is the one that PR leaves, for example:
 - N23's `target` and `iterable`;
@@ -29,7 +29,7 @@
 
 The implementer is named then. The work lands as one PR.
 
-**Status:** Drafted 2026-12-03 by sittir-design. Items 1–9 are ruled (item 5 is `literal.class{type}`). The user ruled § Open the same day: O7 takes go/ast's shape, and every other row is approved as recommended, Java's constructor `name` included. Open before handoff: O11's `type ( … )` group, and the mirror census's names (§ Mirror).
+**Status:** Drafted 2026-12-03 by sittir-design. Items 1–9 are ruled (item 5 is `literal.class{type}`). The user ruled § Open the same day: O7 takes go/ast's shape, and every other row is approved as recommended, Java's constructor `name` included. The mirror census is ruled (§ Mirror). Open before handoff: O11's `type ( … )` group; Go's `*T` (§ Mirror); `pattern.struct` (held); and C#'s reopened rows CS1 and CS4–CS7, which would change O4, O17, O18, O21 and O23.
 
 **Sources:**
 - engine-api's census, read-only: the misfits at `bde7ae516` (`scratchpad/engine-api/misfits/census.md`), and the members read against the members declared at `d1fd8856c` (`fitsgap/fits-gap.md`; generated outputs at `b72ed0f01` are the same);
@@ -78,7 +78,24 @@ Not checked: whether a kind no path claims, once a flattened slot holds it, is a
 
 ### Mirror
 
-The 2026-12-03 ruling renames every `type.` and `pattern.` path, so the census for it decides these rows' names: E3 (`type.function`), E7 (`pattern.binding`), E8 (`type.operator.underlying`), G8 and O2 (`type.union`), G15 (`type.object`), J-rows that name `type.array`, `type.generic` or `pattern.struct`, O10, O16 and O23 (`type.annotated`). The rows below use today's names. Task 3 takes the census's.
+The user's mirror ruling and census answers (2026-12-03; the bindings spec §3.5, the renames plan's § H) name this plan's `type` and `pattern` paths. The rows above and below use the names they were written with, and Task 3 writes these:
+
+| row | written | the PR writes | from |
+|---|---|---|---|
+| E7, J36's components, R6 | `pattern.binding`, `.constant` | `pattern.declaration.variable`, `.constant` (javac's `JCBindingPattern` holds a `JCVariableDecl`) | B4.7 |
+| E8 | `type.operator.underlying` | `type.expression.unary.underlying` | A |
+| E3, G14 | `type.function` | `type.expression.function` | B4.1 |
+| G8, O2, J6 | `type.union{types}` | `type.expression.binary.logical.or{types}`; `type.union` is its alias | B4.2 |
+| J26 | `type.intersection{types}` | `type.expression.binary.logical.and{types}`; `type.intersection` is its alias | B4.2 |
+| G15 | `type.object` | `type.expression.collection.object` | B4.4 |
+| O10 | `type.interface` | `type.declaration.type.interface`. go/ast holds `InterfaceType` as a type expression, as it holds `StructType`, so this departs from the mirror's expression reading. Two reasons: it can't share `type.expression.collection.object` with the struct type, since `struct{}` and `interface{}` would read alike and no build could tell them apart; and no host expression makes an interface value, while the interface declaration's body holds what it holds. The alternative is B3's rule, `type.interface` beneath the root | B4.4 (not asked) |
+| O10 | `type.map`; `type.channel` | `type.expression.collection.map`; `type.channel`, beneath the root | A; B3 |
+| J44, O16 | `type.array` | `type.expression.collection.list`, nested per `[]` as O16 rules. C#'s `int[,]` will add a gated `rank?` (CS2) | A |
+| G44, J45 | `type.generic` | `type.expression.instantiation` | A |
+| O23 | `type.annotated` | `type.element.attributed` | A |
+| G16, G17 | `pattern.wildcard` | unchanged, beneath the root | B3 |
+| J36 | `pattern.struct` | held, with the renames plan's H17 (B4.3 and C#'s CS8) | — |
+| Go's `*T` (no row; `pointer_type` claims `type.pointer` today) | `type.pointer` | open: B4.5 makes a pointer `type.expression.reference.raw`, mirroring rust's `&raw const x`. Go's `&x` reads `expression.reference` (Go's bindings line 129), so a Go pointer is the type of a plain reference, which gives `type.expression.reference`. go/ast has one pointer kind, with no raw form. Recommended: `type.expression.reference` | B4.5's reason |
 
 ## Global Constraints
 
