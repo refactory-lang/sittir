@@ -47,7 +47,7 @@
 (method_definition_setter (accessibility_modifier "private")) @declaration.member.property.setter.private
 (method_definition_setter (accessibility_modifier "protected")) @declaration.member.property.setter.protected
 (method_definition_setter (accessibility_modifier "public")) @declaration.member.property.setter.public
-(class_body_member_method ((method_definition_plain !static !override !readonly !async !accessor_kind !optional !type_parameters !return_type name: (property_identifier) @name) @declaration.member.constructor (#eq? @name "constructor")))
+(class_body_member_method ((method_definition_plain !static !override !readonly !async !accessor_kind !optional !type_parameters !return_type name: (identifier) @name) @declaration.member.constructor (#eq? @name "constructor")))
 (constructor_declaration) @declaration.member.constructor
 ((constructor_declaration (accessibility_modifier "private")) @declaration.member.constructor.private)
 ((constructor_declaration (accessibility_modifier "protected")) @declaration.member.constructor.protected)
@@ -502,16 +502,11 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier
-(type_identifier) @identifier
-(property_identifier) @identifier
 (private_property_identifier) @identifier
-(shorthand_property_identifier) @identifier
-(shorthand_property_identifier_pattern) @identifier
 (nested_identifier) @identifier.nested
 (nested_identifier object: (_) @qualifier property: (_) @name)
 (nested_type_identifier) @identifier.nested
 (nested_type_identifier module: (_) @qualifier)
-(statement_identifier) @identifier.label
 (this) @identifier.this
 "default" @identifier
 (super) @identifier.super

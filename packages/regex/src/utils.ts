@@ -379,7 +379,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_unicode_property_name',
 				'UnicodePropertyValueExpressionGroup.unicodePropertyName',
-				'buildUnicodePropertyName(…)',
+				'buildUnicodePropertyValue(…)',
 				[90]
 			]
 		],

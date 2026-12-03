@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { storageNodeOf } from '../model/node-map.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import { emitWrap } from '../../__tests__/helpers/emit-wrap.ts';
@@ -33,7 +34,7 @@ function synthetic(rules: Record<string, unknown>): NodeMap {
 }
 
 function held(nodeMap: NodeMap, kind: string): Record<string, readonly { arm: number; required: boolean }[] | undefined> {
-	const node = nodeMap.nodes.get(kind);
+	const node = storageNodeOf(nodeMap.nodes.get(kind));
 	if (!node || !isSlotBearingCompound(node)) throw new Error(`expected '${kind}' to assemble as a compound`);
 	return Object.fromEntries(node.slots.map((slot) => [slot.fieldName ?? '', slot.arms?.held]));
 }
@@ -48,7 +49,7 @@ const repeat1 = (content: unknown) => ({ type: 'REPEAT1', content });
 const leaves = { digits: { type: 'PATTERN', value: '[0-9]+' }, word: { type: 'PATTERN', value: '[a-z]+' } };
 
 function slotOf(nodeMap: NodeMap, kind: string, field: string) {
-	const node = nodeMap.nodes.get(kind);
+	const node = storageNodeOf(nodeMap.nodes.get(kind));
 	if (!node || !isSlotBearingCompound(node)) throw new Error(`expected '${kind}' to assemble as a compound`);
 	return { node, slot: node.slots.find((candidate) => candidate.fieldName === field)! };
 }

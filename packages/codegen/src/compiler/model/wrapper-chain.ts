@@ -2,8 +2,9 @@ import type { NodeMap } from '../types.ts';
 import type { RenderRule } from '../../types/rule.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import {
+	storageNodeOf,
 	AbstractAssembledCompound,
-	AssembledAlias,
+	AssembledSupertypeEnvelope,
 	AssembledLeaf,
 	AssembledLexedPattern,
 	AssembledList,
@@ -80,7 +81,7 @@ function visit(rule: RenderRule, certain: boolean, walk: Walk): void {
 }
 
 function realSlots(node: AssembledNode): readonly AssembledNonterminal[] {
-	return node.slots.filter((slot) => slot.registeredOption === undefined);
+	return storageNodeOf(node).slots.filter((slot) => slot.registeredOption === undefined);
 }
 
 function holdsOnlyNodes(slot: AssembledNonterminal): boolean {
@@ -101,20 +102,22 @@ function displayKindOf(slot: AssembledNonterminal, storage: string): string {
 
 function wrapperSlotOf(nodeMap: NodeMap, kind: string): AssembledNonterminal | undefined {
 	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || !(node instanceof AbstractAssembledCompound)) return undefined;
-	if (node instanceof AssembledAlias || node instanceof AssembledLexedPattern) return undefined;
-	const slots = realSlots(node);
+	if (node === undefined) return undefined;
+	const nodeStorage = storageNodeOf(node);
+	if (!(nodeStorage instanceof AbstractAssembledCompound)) return undefined;
+	if (nodeStorage instanceof AssembledSupertypeEnvelope || nodeStorage instanceof AssembledLexedPattern) return undefined;
+	const slots = realSlots(nodeStorage);
 	const slot = slots.length === 1 ? slots[0]! : undefined;
 	if (slot === undefined || !holdsOnlyNodes(slot)) return undefined;
-	if (node instanceof AssembledList) return slot;
-	const walk: Walk = { nodeMap, slot, forms: node instanceof AssembledPolymorph, slotSeen: false, failed: false };
-	visit(node.renderRule, true, walk);
+	if (nodeStorage instanceof AssembledList) return slot;
+	const walk: Walk = { nodeMap, slot, forms: nodeStorage instanceof AssembledPolymorph, slotSeen: false, failed: false };
+	visit(nodeStorage.renderRule, true, walk);
 	return walk.slotSeen && !walk.failed ? slot : undefined;
 }
 
 function holdsOnlyLeaf(nodeMap: NodeMap, slot: AssembledNonterminal): boolean {
 	const kind = onlyNodeKind(slot);
-	return kind !== undefined && nodeMap.nodes.get(kind) instanceof AssembledLeaf;
+	return kind !== undefined && storageNodeOf(nodeMap.nodes.get(kind)) instanceof AssembledLeaf;
 }
 
 function holdsList(slot: AssembledNonterminal): boolean {
@@ -141,7 +144,7 @@ export function wrapperChainOf(nodeMap: NodeMap, holder: AbstractAssembledCompou
 		if (display.startsWith('_')) break;
 		const inner = wrapperSlotOf(nodeMap, kind);
 		if (inner === undefined || (holdsList(current) && holdsList(inner))) break;
-		if (!(nodeMap.nodes.get(kind) instanceof AssembledList) && holdsOnlyLeaf(nodeMap, inner)) break;
+		if (!(storageNodeOf(nodeMap.nodes.get(kind)) instanceof AssembledList) && holdsOnlyLeaf(nodeMap, inner)) break;
 		wrappers.push(display);
 		storage.push(kind);
 		slots.push(inner);
@@ -156,9 +159,10 @@ export function wrapperChainOf(nodeMap: NodeMap, holder: AbstractAssembledCompou
 export function wrapperChainsOf(nodeMap: NodeMap): readonly WrapperChain[] {
 	const out: WrapperChain[] = [];
 	for (const node of nodeMap.nodes.values()) {
-		if (!(node instanceof AbstractAssembledCompound)) continue;
-		for (const slot of realSlots(node)) {
-			const chain = wrapperChainOf(nodeMap, node, slot);
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
+		for (const slot of realSlots(nodeStorage)) {
+			const chain = wrapperChainOf(nodeMap, nodeStorage, slot);
 			if (chain !== undefined) out.push(chain);
 		}
 	}
@@ -178,9 +182,10 @@ function chainTablesOf(nodeMap: NodeMap): ChainTables {
 		const byHolder = new Map<string, WrapperChain>();
 		const bySlot = new Map<AssembledNonterminal, WrapperChain>();
 		for (const node of nodeMap.nodes.values()) {
-			if (!(node instanceof AbstractAssembledCompound)) continue;
-			for (const slot of realSlots(node)) {
-				const chain = wrapperChainOf(nodeMap, node, slot);
+			const nodeStorage = storageNodeOf(node);
+			if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
+			for (const slot of realSlots(nodeStorage)) {
+				const chain = wrapperChainOf(nodeMap, nodeStorage, slot);
 				if (chain === undefined) continue;
 				byHolder.set(`${chain.holder}.${chain.slot}`, chain);
 				bySlot.set(slot, chain);
@@ -201,7 +206,7 @@ export function wrapperChainOfSlot(nodeMap: NodeMap, slot: AssembledNonterminal)
 }
 
 function isListHop(nodeMap: NodeMap, chain: WrapperChain, hop: number): boolean {
-	return nodeMap.nodes.get(chain.storage[hop]!) instanceof AssembledList || isMultiple(chain.slots[hop]!);
+	return storageNodeOf(nodeMap.nodes.get(chain.storage[hop]!)) instanceof AssembledList || isMultiple(chain.slots[hop]!);
 }
 
 export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, factoryScope = '', holderOptional = false, from = 0): string {
@@ -241,7 +246,7 @@ export function chainReadsAsList(nodeMap: NodeMap, chain: WrapperChain, slot: As
 	const last = chain.slots[chain.slots.length - 1]!;
 	return (
 		isMultiple(slot) ||
-		kindsOf(last).some((name) => nodeMap.nodes.get(name) instanceof AssembledList) ||
+		kindsOf(last).some((name) => storageNodeOf(nodeMap.nodes.get(name)) instanceof AssembledList) ||
 		chain.storage.some((_, hop) => isListHop(nodeMap, chain, hop))
 	);
 }

@@ -66,7 +66,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		factory: F.buildCharacterClassEscapeText2
 	},
 	negation: { values: ['^'], factory: () => F.buildNegation },
-	unicode_property_name: { pattern: F._leafRe_buildUnicodePropertyName, factory: F.buildUnicodePropertyName }
+	unicode_property_name: { pattern: F._leafRe_buildUnicodePropertyValue, factory: F.buildUnicodePropertyValue }
 };
 const _AFFIXED_KINDS: ReadonlySet<string> = new Set(['identity_escape']);
 const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([

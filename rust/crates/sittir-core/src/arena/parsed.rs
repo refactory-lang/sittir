@@ -39,8 +39,10 @@ pub fn runs_agree<G: RecordGrammar, N: RecordCells>(parsed: &Records<'_, G>, roo
     let members = crate::trivia_table::DepthMembers::scanned((0..count).map(|index| nodes.kid(NodeIndex(index))), kinds);
     let mut agree = vec![false; count as usize];
     let mut pending = vec![(root, NodeIndex::ROOT)];
+    let decided = parsed.grammar().decided_kind();
     while let Some((run, row)) = pending.pop() {
-        let (met, kept) = (runs.kid(run), nodes.kid(row));
+        let kept = nodes.kid(row);
+        let (met, kept) = (runs.kid(run), crate::nodes::Kid { display: decided(kept.grammar, kept.display), ..kept });
         if crate::nodes::Nodes::is_unit(&mut runs, run) {
             let same = (met.named, met.field, met.extra) == (kept.named, kept.field, kept.extra);
             agree[row.0 as usize..(row.0 + kept.count) as usize].fill(same);
@@ -111,9 +113,10 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
     let mut next_placed = 0;
     let mut taken = vec![false; units.len()];
     let mut aligned = AlignedKids::default();
+    let decided = grammar.decided_kind();
     for kid in kept.iter() {
         let unit = (routed.is_none() || matches!(route(kid), Some(Route::Slot { .. }))).then(|| units.iter().zip(&taken).position(|(one, &taken)| !taken && (one.grammar == kid.grammar || one.grammar == kid.display || grammar.unit_id(tree, kid) == Some(one.grammar)))).flatten();
-        if let Some(one) = placed.get(next_placed).filter(|one| (one.grammar, one.display, one.start, one.end) == (kid.grammar, kid.display, kid.start, kid.end)) {
+        if let Some(one) = placed.get(next_placed).filter(|one| (one.grammar, one.display, one.start, one.end) == (kid.grammar, decided(kid.grammar, kid.display), kid.start, kid.end)) {
             aligned.held.push((*one, *kid));
             next_placed += 1;
         } else if let Some(at) = unit {
@@ -138,13 +141,14 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
     let own = runs.index_of(at)?;
     for cell in cells {
         let named = match cell {
-            Cell::ParsedLeaf { span, row, .. } => {
+            Cell::ParsedLeaf { kind, span, row } => {
                 let index = runs.row_index(at, row.0)?;
-                runs.kid(index).span() == span && (index == own || runs.parent(index).is_some())
+                let kid = runs.kid(index);
+                kid.span() == span && kid.display == kind && (index == own || runs.parent(index).is_some())
             }
-            Cell::Unit { row: Some(row), .. } => {
+            Cell::Unit { kind, row: Some(row) } => {
                 let index = runs.row_index(at, row.0)?;
-                index == own || runs.parent(index).is_some()
+                (!runs.missing(index) || runs.kid(index).display == kind) && (index == own || runs.parent(index).is_some())
             }
             Cell::Child { at: content, .. } if runs.index_of(content)? == own => cells_name_rows::<N>(runs, arena, content, bits)?,
             _ => true,

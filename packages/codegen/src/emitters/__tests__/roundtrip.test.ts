@@ -17,7 +17,7 @@
 import { beforeAll, describe, it, expect } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { generate } from '../../compiler/generate.ts';
-import { AbstractAssembledCompound } from '../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, storageNodeOf } from '../../compiler/model/node-map.ts';
 import { tmpdir } from 'node:os';
 
 type Generated = Awaited<ReturnType<typeof generate>>;
@@ -74,7 +74,7 @@ describe('NodeMap structure', () => {
 		let groupCount = 0;
 		const assignmentVariantKinds = new Set<string>();
 		for (const [kind, node] of python.nodeMap.nodes) {
-			if (node instanceof AbstractAssembledCompound && node.seated) {
+			if (storageNodeOf(node) instanceof AbstractAssembledCompound && node.seated) {
 				groupCount++;
 				if (kind.startsWith('assignment_')) assignmentVariantKinds.add(kind);
 			}
@@ -86,10 +86,10 @@ describe('NodeMap structure', () => {
 	it('every branch node has a rule attached', () => {
 		let branchCount = 0;
 		for (const [_kind, node] of python.nodeMap.nodes) {
-			if (node.modelType === 'branch') {
+			if (storageNodeOf(node).modelType === 'branch') {
 				branchCount++;
 				// AssembledBranch.rule should be present
-				expect((node as any).rule).toBeDefined();
+				expect((storageNodeOf(node) as any).rule).toBeDefined();
 			}
 		}
 		expect(branchCount).toBeGreaterThan(0);

@@ -24,7 +24,8 @@ import {
 	AssembledPattern,
 	AssembledList,
 	type AssembledNode,
-	type SeparatedListElementRule
+	type SeparatedListElementRule,
+	storageNodeOf
 } from '../../compiler/model/node-map.ts';
 import type { RenderRule, SimplifiedRule } from '../../types/rule.ts';
 import {kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
@@ -61,9 +62,10 @@ const ID_TABLES = kindIdTablesOf(KIND_ENTRIES);
 
 function emit(nodeMap: ReturnType<typeof makeMemberNodeMap>, resolved?: { readonly separator?: string; readonly delimiter?: string }): string {
 	const node = nodeMap.nodes.get('member_list');
-	if (node instanceof AssembledList) {
-		if (resolved?.separator !== undefined) node.resolvedSeparatorArm = resolved.separator;
-		if (resolved?.delimiter !== undefined) node.resolvedDelimiterArm = resolved.delimiter;
+	const storage = node === undefined ? undefined : storageNodeOf(node);
+	if (storage instanceof AssembledList) {
+		if (resolved?.separator !== undefined) storage.resolvedSeparatorArm = resolved.separator;
+		if (resolved?.delimiter !== undefined) storage.resolvedDelimiterArm = resolved.delimiter;
 	}
 	return emitFactories({ grammar: 'test', nodeMap, generatedIdTables: ID_TABLES });
 }

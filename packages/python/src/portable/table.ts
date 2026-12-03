@@ -3658,7 +3658,7 @@ export const build: PortableBuildTable = {
 					},
 					when: [
 						{
-							absent: ['doc', 'name'],
+							absent: ['body', 'name'],
 							required: ['parameters']
 						}
 					]
@@ -3693,7 +3693,6 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
-									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -3724,8 +3723,7 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters'
+									key: 'parameters'
 								}
 							],
 							multiple: false,
@@ -3768,7 +3766,6 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'returnType',
-									stored: '_return_type',
 									optional: true
 								}
 							],
@@ -3809,318 +3806,30 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'statements',
+							name: 'body',
 							steps: [
 								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block',
-									kinds: [185]
-								},
-								{
-									key: 'statements',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [185, 'statements'],
-									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
-									many: true
-								},
-								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [183, 'definition'],
-									kinds: [170, 179],
-									within: [
-										{
-											builder: 'decoratedDefinition',
-											key: 'definition',
-											slots: [
-												{
-													name: 'decorators',
-													steps: [
-														{
-															key: 'decorators'
-														}
-													],
-													multiple: true,
-													nonEmpty: true,
-													list: true,
-													seats: [
-														{
-															at: [183, 'decorators'],
-															kinds: [],
-															many: true
-														},
-														{
-															at: [184, 'expression'],
-															kinds: [
-																1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-															],
-															leaf: 'identifier',
-															texts: [1],
-															pattern: {
-																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-																flags: 'u'
-															},
-															within: [
-																{
-																	builder: 'decorator',
-																	key: 'expression'
-																}
-															]
-														}
-													],
-													takers: {
-														integer: 'literal.number.integer',
-														float: 'literal.number.float',
-														bigint: 'literal.number.integer.big',
-														true: 'literal.boolean.true',
-														false: 'literal.boolean.false'
-													}
-												}
-											]
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'doc',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block',
-									kinds: [185]
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatements',
-									optional: true,
-									many: true,
-									kinds: [135]
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatementsElements'
-								},
-								{
-									key: 'items',
-									builder: 'expressionStatement',
-									many: true,
-									kinds: [147]
-								},
-								{
-									key: 'content'
+									key: 'body'
 								}
 							],
 							multiple: false,
 							seats: [
 								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
+									at: [361, 'body'],
+									kinds: [308, 310]
+								},
+								{
+									at: [309, 'block'],
+									kinds: [185],
+									within: [
+										{
+											builder: 'suiteBlock',
+											key: 'block'
+										}
+									]
 								}
-							],
-							reads: [253],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
+							]
 						}
-					],
-					readOnly: [
-						{
-							name: 'statements',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteInline',
-									kinds: [308],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'statements',
-									stored: '_statements'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [308, 'statements'],
-									kinds: []
-								},
-								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					owners: [
-						[0, 1, 2, 3, 4],
-						[0, 1, 2, 3, 5]
 					],
 					presets: [
 						{
@@ -4151,8 +3860,8 @@ export const build: PortableBuildTable = {
 					},
 					when: [
 						{
-							absent: [],
-							required: ['name', 'parameters']
+							absent: ['statements'],
+							required: ['body', 'name', 'parameters']
 						}
 					]
 				}
@@ -4193,7 +3902,6 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
-									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -4224,8 +3932,7 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters'
+									key: 'parameters'
 								}
 							],
 							multiple: false,
@@ -4268,7 +3975,6 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'returnType',
-									stored: '_return_type',
 									optional: true
 								}
 							],
@@ -4309,319 +4015,30 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'statements',
+							name: 'body',
 							steps: [
 								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block',
-									kinds: [185]
-								},
-								{
-									key: 'statements',
-									optional: true
+									key: 'body'
 								}
 							],
 							multiple: false,
-							list: true,
 							seats: [
 								{
-									at: [185, 'statements'],
-									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
-									many: true
+									at: [361, 'body'],
+									kinds: [308, 310]
 								},
 								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
+									at: [309, 'block'],
+									kinds: [185],
 									within: [
 										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [183, 'definition'],
-									kinds: [170, 179],
-									within: [
-										{
-											builder: 'decoratedDefinition',
-											key: 'definition',
-											slots: [
-												{
-													name: 'decorators',
-													steps: [
-														{
-															key: 'decorators'
-														}
-													],
-													multiple: true,
-													nonEmpty: true,
-													list: true,
-													seats: [
-														{
-															at: [183, 'decorators'],
-															kinds: [],
-															many: true
-														},
-														{
-															at: [184, 'expression'],
-															kinds: [
-																1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-															],
-															leaf: 'identifier',
-															texts: [1],
-															pattern: {
-																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-																flags: 'u'
-															},
-															within: [
-																{
-																	builder: 'decorator',
-																	key: 'expression'
-																}
-															]
-														}
-													],
-													takers: {
-														integer: 'literal.number.integer',
-														float: 'literal.number.float',
-														bigint: 'literal.number.integer.big',
-														true: 'literal.boolean.true',
-														false: 'literal.boolean.false'
-													}
-												}
-											]
+											builder: 'suiteBlock',
+											key: 'block'
 										}
 									]
 								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'doc',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block',
-									kinds: [185]
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatements',
-									optional: true,
-									many: true,
-									kinds: [135]
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatementsElements'
-								},
-								{
-									key: 'items',
-									builder: 'expressionStatement',
-									many: true,
-									kinds: [147]
-								},
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							reads: [253],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
+							]
 						}
-					],
-					readOnly: [
-						{
-							name: 'statements',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteInline',
-									kinds: [308],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'statements',
-									stored: '_statements'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [308, 'statements'],
-									kinds: []
-								},
-								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					owners: [
-						[0, 1, 2, 3, 4],
-						[0, 1, 2, 3, 5]
 					],
 					presets: [],
 					flags: {
@@ -4690,7 +4107,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters']
+							required: ['body', 'name', 'parameters']
 						}
 					]
 				}
@@ -4731,7 +4148,6 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
-									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -4762,8 +4178,7 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters'
+									key: 'parameters'
 								}
 							],
 							multiple: false,
@@ -4806,7 +4221,6 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'returnType',
-									stored: '_return_type',
 									optional: true
 								}
 							],
@@ -4847,319 +4261,30 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'statements',
+							name: 'body',
 							steps: [
 								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block',
-									kinds: [185]
-								},
-								{
-									key: 'statements',
-									optional: true
+									key: 'body'
 								}
 							],
 							multiple: false,
-							list: true,
 							seats: [
 								{
-									at: [185, 'statements'],
-									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
-									many: true
+									at: [361, 'body'],
+									kinds: [308, 310]
 								},
 								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
+									at: [309, 'block'],
+									kinds: [185],
 									within: [
 										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [183, 'definition'],
-									kinds: [170, 179],
-									within: [
-										{
-											builder: 'decoratedDefinition',
-											key: 'definition',
-											slots: [
-												{
-													name: 'decorators',
-													steps: [
-														{
-															key: 'decorators'
-														}
-													],
-													multiple: true,
-													nonEmpty: true,
-													list: true,
-													seats: [
-														{
-															at: [183, 'decorators'],
-															kinds: [],
-															many: true
-														},
-														{
-															at: [184, 'expression'],
-															kinds: [
-																1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-															],
-															leaf: 'identifier',
-															texts: [1],
-															pattern: {
-																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-																flags: 'u'
-															},
-															within: [
-																{
-																	builder: 'decorator',
-																	key: 'expression'
-																}
-															]
-														}
-													],
-													takers: {
-														integer: 'literal.number.integer',
-														float: 'literal.number.float',
-														bigint: 'literal.number.integer.big',
-														true: 'literal.boolean.true',
-														false: 'literal.boolean.false'
-													}
-												}
-											]
+											builder: 'suiteBlock',
+											key: 'block'
 										}
 									]
 								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'doc',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block',
-									kinds: [185]
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatements',
-									optional: true,
-									many: true,
-									kinds: [135]
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatementsElements'
-								},
-								{
-									key: 'items',
-									builder: 'expressionStatement',
-									many: true,
-									kinds: [147]
-								},
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							reads: [253],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
+							]
 						}
-					],
-					readOnly: [
-						{
-							name: 'statements',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteInline',
-									kinds: [308],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'statements',
-									stored: '_statements'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [308, 'statements'],
-									kinds: []
-								},
-								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					owners: [
-						[0, 1, 2, 3, 4],
-						[0, 1, 2, 3, 5]
 					],
 					presets: [],
 					flags: {
@@ -5225,7 +4350,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters']
+							required: ['body', 'name', 'parameters']
 						}
 					]
 				}
@@ -5266,7 +4391,6 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
-									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -5299,7 +4423,6 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'returnType',
-									stored: '_return_type',
 									optional: true
 								}
 							],
@@ -5340,326 +4463,36 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'statements',
+							name: 'body',
 							steps: [
 								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block',
-									kinds: [185]
-								},
-								{
-									key: 'statements',
-									optional: true
+									key: 'body'
 								}
 							],
 							multiple: false,
-							list: true,
 							seats: [
 								{
-									at: [185, 'statements'],
-									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
-									many: true
+									at: [361, 'body'],
+									kinds: [308, 310]
 								},
 								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
+									at: [309, 'block'],
+									kinds: [185],
 									within: [
 										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [183, 'definition'],
-									kinds: [170, 179],
-									within: [
-										{
-											builder: 'decoratedDefinition',
-											key: 'definition',
-											slots: [
-												{
-													name: 'decorators',
-													steps: [
-														{
-															key: 'decorators'
-														}
-													],
-													multiple: true,
-													nonEmpty: true,
-													list: true,
-													seats: [
-														{
-															at: [183, 'decorators'],
-															kinds: [],
-															many: true
-														},
-														{
-															at: [184, 'expression'],
-															kinds: [
-																1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-															],
-															leaf: 'identifier',
-															texts: [1],
-															pattern: {
-																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-																flags: 'u'
-															},
-															within: [
-																{
-																	builder: 'decorator',
-																	key: 'expression'
-																}
-															]
-														}
-													],
-													takers: {
-														integer: 'literal.number.integer',
-														float: 'literal.number.float',
-														bigint: 'literal.number.integer.big',
-														true: 'literal.boolean.true',
-														false: 'literal.boolean.false'
-													}
-												}
-											]
+											builder: 'suiteBlock',
+											key: 'block'
 										}
 									]
 								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'doc',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block',
-									kinds: [185]
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatements',
-									optional: true,
-									many: true,
-									kinds: [135]
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatementsElements'
-								},
-								{
-									key: 'items',
-									builder: 'expressionStatement',
-									many: true,
-									kinds: [147]
-								},
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							reads: [253],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
+							]
 						}
-					],
-					readOnly: [
-						{
-							name: 'statements',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteInline',
-									kinds: [308],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'statements',
-									stored: '_statements'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [308, 'statements'],
-									kinds: []
-								},
-								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					owners: [
-						[0, 1, 2, 3],
-						[0, 1, 2, 4]
 					],
 					presets: [
 						{
 							steps: [
 								{
 									key: 'parameters',
-									stored: '_parameters',
 									builder: 'parameters'
 								},
 								{
@@ -5732,7 +4565,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name']
+							required: ['body', 'name']
 						}
 					]
 				}
@@ -5773,7 +4606,6 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
-									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -5805,8 +4637,7 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters'
+									key: 'parameters'
 								}
 							],
 							multiple: false,
@@ -5849,7 +4680,6 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'returnType',
-									stored: '_return_type',
 									optional: true
 								}
 							],
@@ -5890,319 +4720,30 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'statements',
+							name: 'body',
 							steps: [
 								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block',
-									kinds: [185]
-								},
-								{
-									key: 'statements',
-									optional: true
+									key: 'body'
 								}
 							],
 							multiple: false,
-							list: true,
 							seats: [
 								{
-									at: [185, 'statements'],
-									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
-									many: true
+									at: [361, 'body'],
+									kinds: [308, 310]
 								},
 								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
+									at: [309, 'block'],
+									kinds: [185],
 									within: [
 										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [183, 'definition'],
-									kinds: [170, 179],
-									within: [
-										{
-											builder: 'decoratedDefinition',
-											key: 'definition',
-											slots: [
-												{
-													name: 'decorators',
-													steps: [
-														{
-															key: 'decorators'
-														}
-													],
-													multiple: true,
-													nonEmpty: true,
-													list: true,
-													seats: [
-														{
-															at: [183, 'decorators'],
-															kinds: [],
-															many: true
-														},
-														{
-															at: [184, 'expression'],
-															kinds: [
-																1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-															],
-															leaf: 'identifier',
-															texts: [1],
-															pattern: {
-																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-																flags: 'u'
-															},
-															within: [
-																{
-																	builder: 'decorator',
-																	key: 'expression'
-																}
-															]
-														}
-													],
-													takers: {
-														integer: 'literal.number.integer',
-														float: 'literal.number.float',
-														bigint: 'literal.number.integer.big',
-														true: 'literal.boolean.true',
-														false: 'literal.boolean.false'
-													}
-												}
-											]
+											builder: 'suiteBlock',
+											key: 'block'
 										}
 									]
 								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'doc',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block',
-									kinds: [185]
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatements',
-									optional: true,
-									many: true,
-									kinds: [135]
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatementsElements'
-								},
-								{
-									key: 'items',
-									builder: 'expressionStatement',
-									many: true,
-									kinds: [147]
-								},
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							reads: [253],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
+							]
 						}
-					],
-					readOnly: [
-						{
-							name: 'statements',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteInline',
-									kinds: [308],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'statements',
-									stored: '_statements'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [308, 'statements'],
-									kinds: []
-								},
-								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 69, 70, 71, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 302, 303, 304, 305
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					owners: [
-						[0, 1, 2, 3, 4],
-						[0, 1, 2, 3, 5]
 					],
 					presets: [],
 					flags: {
@@ -6264,7 +4805,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters']
+							required: ['body', 'name', 'parameters']
 						}
 					]
 				}

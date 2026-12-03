@@ -433,8 +433,8 @@ mod packed {
 }
 
 /// What navigation reads of a parsed node besides its bytes: its kind in
-/// the grammar, the field it fills in its parent, the kind the parser shows
-/// it as when that is an alias, and whether it is named, an extra,
+/// the grammar, the field it fills in its parent, the kind the read stamps
+/// it as when that is not its grammar kind, and whether it is named, an extra,
 /// `MISSING`, or holds an error in its subtree.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct NodeFacts {
@@ -457,9 +457,9 @@ impl NodeFacts {
         Self { kind: kid.grammar, field: kid.field, alias: (kid.display != kid.grammar).then_some(kid.display), named: kid.named, extra: kid.extra, missing, holds_error, abuts_next: false }
     }
 
-    /// The kind the parser shows the node as.
+    /// The kind the read stamps the node as: the kind its row holds.
     #[must_use]
-    pub fn display(self) -> KindId {
+    pub fn stamped_kind(self) -> KindId {
         self.alias.unwrap_or(self.kind)
     }
 

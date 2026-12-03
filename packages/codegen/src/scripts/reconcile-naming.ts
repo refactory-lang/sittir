@@ -5,7 +5,7 @@ import { link } from '../compiler/link.ts';
 import { normalizeGrammar } from '../compiler/normalize.ts';
 import { assemble, AssembleCtx } from '../compiler/assemble.ts';
 import { loadGeneratedIdTables } from '../compiler/generated-metadata.ts';
-import { projectSlotNaming, type AssembledNonterminal } from '../compiler/model/node-map.ts';
+import { projectSlotNaming, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { assertGrammar, grammarPackage, stableGrammars, type GrammarName } from '../grammars.ts';
 import { evaluatePackage } from '../dsl/evaluate-package.ts';
 
@@ -82,7 +82,7 @@ async function probeGrammar(grammar: GrammarName): Promise<Divergence[]> {
 	const nodeMap = assemble(AssembleCtx.from(normalized));
 	const divergences: Divergence[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
-		for (const slot of node.slots) {
+		for (const slot of storageNodeOf(node).slots) {
 			divergences.push(...diffSlotNames(slot, kind));
 		}
 	}

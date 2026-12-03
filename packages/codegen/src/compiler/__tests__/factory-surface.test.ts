@@ -7,7 +7,7 @@ import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { REPARSE_HOSTS } from '../../../../rust/src/reparse-hosts.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import type { NodeMap } from '../types.ts';
-import { AssembledList, type AssembledNode } from '../model/node-map.ts';
+import { AssembledList, type AssembledNode, storageNodeOf } from '../model/node-map.ts';
 import {
 	factoryTakesSpreadChildren,
 	fromForwardsToChildFactory,
@@ -146,7 +146,8 @@ describe('factory field metadata', () => {
 describe('terminated separated lists', () => {
 	const needsTrailing = (kind: string, map: NodeMap = nodeMap): boolean => {
 		const node = map.nodes.get(kind);
-		return node instanceof AssembledList && node.singleElementNeedsTrailing;
+		const storage = node === undefined ? undefined : storageNodeOf(node);
+		return storage instanceof AssembledList && storage.singleElementNeedsTrailing;
 	};
 
 	it('a list whose first element carries a required separator needs it when it has one element', () => {

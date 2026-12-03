@@ -1,4 +1,4 @@
-import { AssembledSupertype } from './model/node-map.ts';
+import { AssembledSupertype, storageNodeOf } from './model/node-map.ts';
 import type { AssembledNode, NodeOrTerminal } from './model/node-map.ts';
 
 export function stampSupertypeClosures(
@@ -6,6 +6,10 @@ export function stampSupertypeClosures(
 ): ReadonlyMap<string, ReadonlySet<string>> {
 	const storageClosures = new Map<string, ReadonlySet<string>>();
 	for (const [, root] of nodes) {
+		if (root.modelType === 'alias') {
+			if (storageNodeOf(root) instanceof AssembledSupertype) throw new Error(`alias '${root.kind}' over a supertype reached the supertype closure`);
+			continue;
+		}
 		if (!(root instanceof AssembledSupertype)) continue;
 		const seenLeaves = new Set<string>();
 		const visitingSupertypes = new Set<string>();
@@ -24,13 +28,14 @@ export function stampSupertypeClosures(
 			const normalized = name.startsWith('_') ? name.slice(1) : name;
 			if (seenLeaves.has(normalized) || visitingSupertypes.has(normalized)) return;
 			const node = nodes.get(name) ?? nodes.get(normalized);
-			if (!(node instanceof AssembledSupertype)) {
+			const nodeStorage = storageNodeOf(node);
+			if (!(nodeStorage instanceof AssembledSupertype)) {
 				add(normalized, normalized);
 				return;
 			}
 			visitingSupertypes.add(normalized);
-			for (const [storageKind, parseKind] of Object.entries(node.subtypeParseNames ?? {})) add(parseKind, storageKind);
-			for (const subtype of node.subtypeNames) {
+			for (const [storageKind, parseKind] of Object.entries(nodeStorage.subtypeParseNames ?? {})) add(parseKind, storageKind);
+			for (const subtype of nodeStorage.subtypeNames) {
 				storageKinds.add(subtype);
 				visit(subtype);
 			}

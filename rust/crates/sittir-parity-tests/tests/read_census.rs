@@ -281,9 +281,9 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             RunEntry::Row { facts, span, inner } => {
                 if let Some(&cell_kind) = named.get(&entry) {
                     tally.cell_rows_named += 1;
-                    if cell_kind != facts.kind && cell_kind != facts.display() {
+                    if cell_kind != facts.kind && cell_kind != facts.stamped_kind() {
                         tally.cell_rows_kind_mismatch += 1;
-                        *tally.cell_row_kind_pairs.entry(format!("{} -> {} / {}", kind_name(grammar, cell_kind), kind_name(grammar, facts.kind), kind_name(grammar, facts.display()))).or_default() += 1;
+                        *tally.cell_row_kind_pairs.entry(format!("{} -> {} / {}", kind_name(grammar, cell_kind), kind_name(grammar, facts.kind), kind_name(grammar, facts.stamped_kind()))).or_default() += 1;
                     }
                 }
                 let role = if named.contains_key(&entry) {
@@ -320,7 +320,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                 let key = format!(
                     "{role}\t{parent}\t{place}\t{}\t{}\t{}\t{shape}\t{width}",
                     kind_name(grammar, facts.kind),
-                    kind_name(grammar, facts.display()),
+                    kind_name(grammar, facts.stamped_kind()),
                     if facts.named { "named" } else { "anonymous" }
                 );
                 tally.rows.entry(key).or_default().add(u64::from(run_entry.words()));

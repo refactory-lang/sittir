@@ -39,57 +39,7 @@ const alias = (value: string, content: Rule<'evaluate'>): Rule<'evaluate'> => ({
 const str = (value: string): Rule<'evaluate'> => ({ type: 'STRING', value }) as Rule<'evaluate'>;
 const sym = (name: string): Rule<'evaluate'> => ({ type: 'SYMBOL', name }) as Rule<'evaluate'>;
 
-function aliasValues(rule: Rule<'link'>): string[] {
-	if (rule.type === 'ALIAS') return [rule.value];
-	if ('members' in rule) return rule.members.flatMap(aliasValues);
-	return [];
-}
-
-describe('link relaxation of word-display aliases', () => {
-	it('keeps one arm per distinct display when keyword literals relax to the word', () => {
-		const linked = link(
-			makeRaw(
-				{
-					source: {
-						type: 'CHOICE',
-						members: [alias('property_name', str('for')), alias('statement_name', str('while'))]
-					} as Rule<'evaluate'>,
-					other: {
-						type: 'CHOICE',
-						members: [alias('property_name', sym('identifier')), alias('statement_name', sym('identifier'))]
-					} as Rule<'evaluate'>,
-					keywords: { type: 'CHOICE', members: [str('for'), str('while')] } as Rule<'evaluate'>,
-					identifier: { type: 'PATTERN', value: '[a-z]+' } as Rule<'evaluate'>
-				},
-				{ word: 'identifier' }
-			),
-			{ generatedIdTables: idTables }
-		);
-		expect(aliasValues(linked.rules.source!).sort()).toEqual(['property_name', 'statement_name']);
-	});
-
-	it('keeps a field whose whole content is the alias as fixed text, out of its display but read as it, and relaxes the same alias where it is one arm', () => {
-		const linked = link(
-			makeRaw(
-				{
-					fixed: { type: 'SEQ', members: [{ type: 'FIELD', name: 'name', content: alias('property_name', str('for')) }, str('(')] } as Rule<'evaluate'>,
-					armed: { type: 'CHOICE', members: [alias('property_name', str('while')), alias('property_name', sym('identifier'))] } as Rule<'evaluate'>,
-					keywords: { type: 'CHOICE', members: [str('for'), str('while'), str('(')] } as Rule<'evaluate'>,
-					identifier: { type: 'PATTERN', value: '[a-z]+' } as Rule<'evaluate'>
-				},
-				{ word: 'identifier' }
-			),
-			{ generatedIdTables: { ...idTables, kindIds: { ...idTables.kindIds, '(': anonEntry(9, '(') } } }
-		);
-		const fixed = linked.rules.fixed as Extract<Rule<'link'>, { type: 'SEQ' }>;
-		const name = fixed.members[0] as Extract<Rule<'link'>, { type: 'FIELD' }>;
-		expect(name.content).toMatchObject({ type: 'ALIAS', value: 'property_name', content: { type: 'SYMBOL', name: 'for', literal: 'for' } });
-		expect(linked.relaxedDisplayLiterals).toEqual({ property_name: ['while'] });
-		expect(linked.fixedNameLiterals).toEqual({ property_name: ['for'] });
-		expect((linked.displayUnions?.get('property_name') ?? []).filter((member) => member.literal)).toEqual([]);
-		expect(linked.terminalAliasWireIds?.get('property_name') ?? []).not.toContain(5);
-	});
-
+describe('link fixed names of the word', () => {
 	it('reads a fixed reserved word as the word without relaxing it for the word anywhere else', () => {
 		const linked = link(
 			makeRaw(

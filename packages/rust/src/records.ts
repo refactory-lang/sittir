@@ -1036,8 +1036,5 @@ export const records = {
 	},
 	ParametersElementsReceiverGroupNode: { words: 5, builtWords: 3, elements: { word: 2, width: 3, forms: 1, built: 2 } },
 	ErrorSentinelNode: { words: 2, builtWords: 2 },
-	TypeIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
-	FieldIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
-	ClosureParameterNode: { words: 6, builtWords: 3, content: { word: 2, width: 4, forms: 3, built: 2 } },
-	ShorthandFieldIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } }
+	ClosureParameterNode: { words: 6, builtWords: 3, content: { word: 2, width: 4, forms: 3, built: 2 } }
 } as const;

@@ -816,10 +816,14 @@ export default grammar(enrich(base), wire({
 			],
 			($, original) => {
 				const keywordProperties = ['break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete', 'do', 'else', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import', 'in', 'instanceof', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with', 'get', 'set', 'async', 'await', 'static', 'let'];
+				const widenWord = (rule: any): any => {
+					if (rule.type === 'SYMBOL' && rule.name === 'identifier') return choice(rule, ...keywordProperties.map((value) => alias(value, $.identifier)));
+					if (Array.isArray(rule.members)) return { ...rule, members: rule.members.map(widenWord) };
+					if (rule.content !== undefined) return { ...rule, content: widenWord(rule.content) };
+					return rule;
+				};
 				const widen = (rule: any): any => {
-					if (rule.type === 'ALIAS' && rule.value === 'property_identifier') {
-						return choice(rule, ...keywordProperties.map((value) => ({ ...rule, content: { type: 'STRING', value } })));
-					}
+					if (rule.type === 'FIELD' && rule.name === 'property') return { ...rule, content: widenWord(rule.content) };
 					if (Array.isArray(rule.members)) return { ...rule, members: rule.members.map(widen) };
 					if (rule.content !== undefined) return { ...rule, content: widen(rule.content) };
 					return rule;
@@ -843,7 +847,7 @@ export default grammar(enrich(base), wire({
 					seq(
 						field('object', choice($.identifier, $.super, $.decorator_member_expression)),
 						'.',
-						field('property', alias($.identifier, $.property_identifier))
+						field('property', $.identifier)
 					)
 				)
 		),
@@ -893,7 +897,7 @@ export default grammar(enrich(base), wire({
 				seq(
 					'module',
 					'.',
-					field('name', alias($.identifier, $.property_identifier)),
+					field('name', $.identifier),
 					':',
 					field('type', $.type),
 					optional(field('terminator', $._semicolon))

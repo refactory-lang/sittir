@@ -533,7 +533,7 @@ impl<'a> Walk<'a> {
             return index;
         }
         let index = NodeIndex(crate::types::narrow(table.met.len()));
-        let kid = Kid { index, start: span.start, end: span.end, count: if childless { 1 } else { 2 }, grammar: facts.kind, display: facts.display(), field: facts.field, named: facts.named, extra: facts.extra };
+        let kid = Kid { index, start: span.start, end: span.end, count: if childless { 1 } else { 2 }, grammar: facts.kind, display: facts.stamped_kind(), field: facts.field, named: facts.named, extra: facts.extra };
         table.met.push(Met { site, kid, facts, parent, kids: None });
         table.ids.insert(site, index);
         index
@@ -953,7 +953,7 @@ impl<'a> Walk<'a> {
                     if facts.abuts_next && span.end < end {
                         starts.push(span.end);
                     }
-                    if facts.extra || crate::nodes::shown_as_error(facts.display()) || own_text(at)? {
+                    if facts.extra || crate::nodes::shown_as_error(facts.stamped_kind()) || own_text(at)? {
                         lines(span, &mut starts);
                     } else if let Some(run) = run {
                         frames.push((run.in_place(arena)?, u32::MAX));
@@ -963,7 +963,7 @@ impl<'a> Walk<'a> {
                     if facts.abuts_next && span.end < end {
                         starts.push(span.end);
                     }
-                    if facts.extra || crate::nodes::shown_as_error(facts.display()) || inner == 0 {
+                    if facts.extra || crate::nodes::shown_as_error(facts.stamped_kind()) || inner == 0 {
                         lines(span, &mut starts);
                         if !entries.pass_words(inner) {
                             return Err(malformed("run row entries", holder_of(site)));

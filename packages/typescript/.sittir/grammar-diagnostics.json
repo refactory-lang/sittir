@@ -4772,14 +4772,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "identifier.label: arm 508 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "identifier.receiver: arm 279 builds through its holder"
   },
   {
@@ -4996,6 +4988,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.receiver: arm 509 builds through its holder"
+    "message": "type.receiver: arm 505 builds through its holder"
   }
 ]

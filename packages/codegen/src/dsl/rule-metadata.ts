@@ -15,7 +15,6 @@ export interface RuleMetadataShape {
 	symbolSource?: 'grammar' | 'link' | 'group-lift';
 	aliasSource?: 'visible-group';
 	reservedWordsets?: readonly string[];
-	aliasStorage?: string;
 	placement?: Placement;
 }
 
@@ -67,9 +66,6 @@ export function placementOf(meta: unknown): Placement | undefined {
 	return readRuleMetadata(meta)?.placement;
 }
 
-export function aliasStorageOf(meta: unknown): string | undefined {
-	return readRuleMetadata(meta)?.aliasStorage;
-}
 
 export function withReservedWordsets(meta: unknown, reservedWordsets: readonly string[]): RuleMetadata {
 	return makeRuleMetadata({ ...readRuleMetadata(meta), reservedWordsets });

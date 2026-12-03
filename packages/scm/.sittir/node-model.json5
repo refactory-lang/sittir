@@ -42,9 +42,7 @@
 	"spelledTrivia": {
 		"reason": "ir.comment is one kind, 'comment'"
 	},
-	"relaxes": {
-		"displays": []
-	},
+	"relaxes": {},
 	"nodes": [
 		{"kind":"MISSING_keyword","modelType":"keyword","typeName":"MissingKeyword","unit":true,"text":"MISSING","factoryShape":"text"},
 		{"kind":"_blankline","modelType":"punctuation","typeName":"Blankline","builderPathAlternates":[["layout","blankline"]],"unit":true,"layout":true,"text":"\n\n","factoryShape":"constant"},

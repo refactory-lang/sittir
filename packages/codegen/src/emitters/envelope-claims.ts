@@ -13,13 +13,7 @@ export interface PinnableKind {
 	readonly id: number;
 }
 
-const PROPERTY_IDENTIFIER_DISPLAY = '_property_identifier';
-
-export const ENVELOPE_PINS: Readonly<Record<string, Readonly<Record<string, EnvelopePin>>>> = {
-	typescript: {
-		'MemberExpressionPropertyNodeSlot.PropertyIdentifier': { display: PROPERTY_IDENTIFIER_DISPLAY, extras: [] }
-	}
-};
+export const ENVELOPE_PINS: Readonly<Record<string, Readonly<Record<string, EnvelopePin>>>> = {};
 
 const sorted = (names: readonly string[]): string[] => [...names].sort();
 

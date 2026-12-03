@@ -2,7 +2,7 @@ import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
 import type { PortableMountCall } from '@sittir/types';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
-import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, storageKindOfRef, type AssembledNode } from '../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isAuthoredCompound, isKindIdStored, isNodeRef, isRequired, separatorRequired, storageKindOfRef, storageNodeOf, type AssembledNode } from '../../compiler/model/node-map.ts';
 import {
 	classifyFactoryShape,
 	classifyFromEmission,
@@ -102,7 +102,7 @@ function childRefs(sub: SubFactory, wires: PolymorphWires, seated: (kind: string
 			? builderRefs(target, wires.coerceEmitted)
 			: entryRefs(paths.refAt(childKey, spelled), child.kind);
 	}
-	if (childKey !== undefined && (child instanceof AssembledSupertype || seated(child.kind))) return entryRefs(localRef(childKey), child.kind);
+	if (childKey !== undefined && (storageNodeOf(child) instanceof AssembledSupertype || seated(child.kind))) return entryRefs(localRef(childKey), child.kind);
 	return builderRefs(child, wires.coerceEmitted);
 }
 
@@ -133,7 +133,8 @@ function isConstantLeafArm(sub: SubFactory, wires: PolymorphWires): boolean {
 function isNestedNamespaceArm(sub: SubFactory, wires: PolymorphWires): boolean {
 	if (sub.arm.via !== 'node' || sub.arm.path.length === 0) return false;
 	const target = armTargetAt(sub.arm.child, sub.arm.path, wires);
-	return target instanceof AssembledSupertype && target.defaultVariantSubtype === undefined && wires.flattened.has(target.kind);
+	const targetStorage = target === undefined ? undefined : storageNodeOf(target);
+	return targetStorage instanceof AssembledSupertype && targetStorage.defaultVariantSubtype === undefined && wires.flattened.has(targetStorage.kind);
 }
 
 function variantChildAt(kind: string, path: readonly string[], wires: PolymorphWires): AssembledNode | undefined {
@@ -203,13 +204,15 @@ export function collectPolymorphWires(nodeMap: NodeMap, options: { silent?: bool
 	const visiting = new Set<string>();
 
 	function forwardedSeatsOf(node: AssembledNode): ForwardedSeats | undefined {
-		if (!isSlotBearingCompound(node) || node instanceof AssembledList) return undefined;
-		const target = listSpreadTarget(node, nodeMap, kindEntries);
+		const nodeStorage = storageNodeOf(node);
+		if (!isAuthoredCompound(nodeStorage)) return undefined;
+		const target = listSpreadTarget(nodeStorage, nodeMap, kindEntries);
 		if (target === null) return undefined;
 		const list = nodeMap.nodes.get(constructorTargetKind(target, nodeMap, kindEntries));
-		if (!(list instanceof AssembledList)) return undefined;
-		const seats = emittedElementsSeats(list, nodeMap, kindEntries);
-		return seats.length === 0 ? undefined : { list, elements: seats };
+		const listStorage = list === undefined ? undefined : storageNodeOf(list);
+		if (!(listStorage instanceof AssembledList)) return undefined;
+		const seats = emittedElementsSeats(listStorage, nodeMap, kindEntries);
+		return seats.length === 0 ? undefined : { list: listStorage, elements: seats };
 	}
 
 	function visit(node: AssembledNode): void {
@@ -349,7 +352,8 @@ function composeAcrossSlots(
 	uses: Set<string>,
 	paths: PathRefs
 ): void {
-	const slots = wireSet.node instanceof AbstractAssembledCompound ? wireSet.node.slots : [];
+	const wireSetStorage = storageNodeOf(wireSet.node);
+	const slots = wireSetStorage instanceof AbstractAssembledCompound ? wireSetStorage.slots : [];
 	const indexOf = (sub: SubFactory): number => slots.indexOf(sub.slot);
 	const bySlot = new Set(wireSet.subs.map(indexOf));
 	if (bySlot.size < 2) return;
@@ -515,13 +519,14 @@ interface GatedListSeat {
 
 function gatedListsOf(wireSet: PolymorphWireSet, wires: PolymorphWires): readonly GatedListSeat[] {
 	const node = wireSet.node;
-	const freeText = node instanceof AbstractAssembledCompound ? node.freeText : undefined;
+	const storage = storageNodeOf(node);
+	const freeText = storage instanceof AbstractAssembledCompound ? storage.freeText : undefined;
 	const gate = freeText?.gate;
 	if (freeText === undefined || gate === undefined) return [];
 	const seat = (wireSet.flattens ?? []).find((candidate) => candidate.group.kind === gate.token);
 	const facet = seat === undefined ? undefined : (flattenedKeysOf(seat).find(({ field }) => field === gate.facet)?.key ?? (seat.directKey === gate.facet ? gate.facet : undefined));
 	if (facet === undefined) return [];
-	return node.slots.flatMap((slot) => {
+	return storage.slots.flatMap((slot) => {
 		const held = freeText.opened.filter((kind) => slot.values.some((value) => isNodeRef(value) && value.node !== undefined && storageKindOfRef(value.node) === kind));
 		return held.length === 0
 			? []
@@ -945,6 +950,7 @@ function seatEmission(
 ): SeatEmission {
 	const m = methodName(parentKey, kind === 'flatten' ? `flatten$${seat.slot.propertyName}` : seat.slot.propertyName);
 	const direct = resolveDirectFactorySlot(parent, nodeMap) !== undefined;
+	const parentStorage = storageNodeOf(parent);
 	const childKey = wires.keyByKind.get(seat.group.kind);
 	const child: FlavorRefs<string> =
 		childKey !== undefined && seatBearing(wires, seat.group.kind, parent.kind)
@@ -969,7 +975,7 @@ function seatEmission(
 					seat.directKey,
 					'always' in seat && seat.always
 						? {
-								optional: seat.directKey !== undefined && !isRequired(seat.group.slots.find((slot) => slot.propertyName === seat.directKey)!),
+								optional: seat.directKey !== undefined && !isRequired(storageNodeOf(seat.group).slots.find((slot) => slot.propertyName === seat.directKey)!),
 								preferred: preferredFacetOf(parent, seat)
 							}
 						: undefined
@@ -978,9 +984,9 @@ function seatEmission(
 					seat.slot.propertyName,
 					configKeysOf(seat.group),
 					m,
-					forwardedList !== undefined || parent instanceof AssembledList || classifyFactoryShape(parent, nodeMap) === 'spread',
-					parent instanceof AssembledList
-						? { nonEmpty: parent.nonEmpty, options: listHasOptions(parent), optionsRequired: separatorRequired(parent) }
+					forwardedList !== undefined || parentStorage instanceof AssembledList || classifyFactoryShape(parent, nodeMap) === 'spread',
+					parentStorage instanceof AssembledList
+						? { nonEmpty: parentStorage.nonEmpty, options: listHasOptions(parentStorage), optionsRequired: separatorRequired(parentStorage) }
 						: undefined,
 					forwardedList === undefined ? undefined : parent.typeName
 				);

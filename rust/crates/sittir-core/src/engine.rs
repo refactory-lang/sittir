@@ -37,15 +37,10 @@ pub trait EngineGrammar: Copy {
     fn render_module_hash(self) -> &'static str;
     /// The name of a kind of this grammar, for messages that name one.
     fn kind_name(kind: KindId) -> &'static str;
-    /// The display ids this grammar claims a node by (`ReadNode::shows`
-    /// of its nodes), which a coordinate stamps in place of the grammar id.
-    fn shows(self) -> fn(KindId) -> bool;
-    /// Whether a node with a grammar id and a display id is a keyword the
-    /// grammar relaxes into its word rule (`ReadCtx::relaxes`). A grammar that
-    /// relaxes no keyword claims none.
-    fn relaxes(self) -> fn(KindId, KindId) -> bool {
-        |_, _| false
-    }
+    /// The kind a node with a grammar id and a display id stamps: the display
+    /// id where this grammar claims the node by it or relaxes the keyword
+    /// into its word rule, the grammar id everywhere else.
+    fn decided_kind(self) -> fn(KindId, KindId) -> KindId;
     /// The grammar's trivia type: what a side of a parsed node holds.
     type Trivia: crate::trivia::FromTriviaText + crate::trivia::TriviaItem;
     /// The grammar's whitespace table.
@@ -624,7 +619,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     }
 
     fn read_ctx(&self) -> crate::read::ReadCtx<'_> {
-        crate::read::ReadCtx::new(self.source(), self.handle_tree(), self.grammar().shows()).with_relaxes(self.grammar().relaxes()).with_names(self.node_names()).over_records(Self::OVER_RECORDS)
+        crate::read::ReadCtx::new(self.source(), self.handle_tree(), self.grammar().decided_kind()).with_names(self.node_names()).over_records(Self::OVER_RECORDS)
     }
 
     /// The bytes the node at `index` renders between as its source: its span
@@ -744,12 +739,8 @@ pub trait Backing<G: EngineGrammar>: Sized {
                 layout.units = units;
                 Ok(layout)
             }
-            Some(Router::Envelope { wraps_hidden, unit, inner }) => {
-                let content = if wraps_hidden {
-                    seating.navigated(|nodes| nodes.kids(at.index)).iter().find(|child| !child.entry()).copied().ok_or(ReadError::Unadmitted { kind: at.grammar, index: at.index })?
-                } else {
-                    at
-                };
+            Some(Router::Envelope { unit, inner }) => {
+                let content = seating.navigated(|nodes| nodes.kids(at.index)).iter().find(|child| !child.entry()).copied().ok_or(ReadError::Unadmitted { kind: at.grammar, index: at.index })?;
                 let taken = if seating.navigated(|nodes| unit(nodes, &content)).is_some() {
                     None
                 } else {
@@ -3166,7 +3157,7 @@ impl<G: EngineGrammar> Engine<G> {
             writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
             root
         } else {
-            let mut ctx = crate::read::ReadCtx::new(source, crate::types::TreeId(0), grammar.shows()).with_relaxes(grammar.relaxes()).with_read_options(&self.options);
+            let mut ctx = crate::read::ReadCtx::new(source, crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
             let (mut placed, mut apart) = (Vec::new(), Vec::new());
             let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(entry), grammar.surface_kinds(), &mut writer, &mut placed, &mut apart) {
                 Ok(root) => root,
@@ -3739,8 +3730,8 @@ mod tests {
             (crate::read::kind_name(&language, at.display) == Some("primitive_type")).then(|| crate::read::kind_named(&language, "u8", false))
         }
 
-        fn shows(self) -> fn(KindId) -> bool {
-            |_| false
+        fn decided_kind(self) -> fn(KindId, KindId) -> KindId {
+            |grammar, _| grammar
         }
 
         type Trivia = TestTrivia;

@@ -1,4 +1,5 @@
-import type { AssembledEnum, AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledEnum, AuthoredCompound, FullForm, StorageNode } from '../compiler/model/node-map.ts';
+import { storageNodeOf } from '../compiler/model/node-map.ts';
 import { spelledTriviaTable, type SpelledTriviaTable } from '../compiler/model/trivia.ts';
 import { seatOf, type Seat } from '../compiler/model/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
@@ -86,7 +87,6 @@ interface SerializedNodeBase {
 	layout?: true;
 	renamedFrom?: string;
 	splitFrom?: string;
-	aliasStorage?: string;
 	variantOf?: string;
 	factoryShape?: FactoryShape;
 	forwardsTo?: string;
@@ -98,7 +98,7 @@ interface SerializedNodeBase {
 }
 
 interface SerializedCompoundNode extends SerializedNodeBase {
-	modelType: 'branch' | 'lexedPattern' | 'envelope' | 'polymorph' | 'alias';
+	modelType: 'branch' | 'lexedPattern' | 'envelope' | 'polymorph' | 'supertypeEnvelope';
 	slots: SerializedSlot[];
 	fullForm?: FullForm;
 	interiorPart?: string;
@@ -143,7 +143,20 @@ interface SerializedList extends SerializedNodeBase {
 	slots: SerializedSlot[];
 }
 
+interface SerializedAlias {
+	kind: string;
+	modelType: 'alias';
+	aliasStorage: string;
+	typeName: string;
+	irKey: string;
+	seated?: true;
+	renamedFrom?: string;
+	splitFrom?: string;
+	variantOf?: string;
+}
+
 type SerializedNode =
+	| SerializedAlias
 	| SerializedCompoundNode
 	| SerializedLeaf
 	| SerializedFixedText
@@ -192,6 +205,10 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 			throw new Error(`node model: '${kind}' has factory slots but no factory shape, so its readers cannot tell it has a factory`);
 		}
 		const serialized = serializeNode(node, nodeMap, wires, factorySlots, layoutKinds);
+		if (serialized.modelType === 'alias') {
+			nodes.push(serialized);
+			continue;
+		}
 		const factoryShape = factoryData.factoryShapes[kind];
 		if (factoryShape !== undefined) serialized.factoryShape = factoryShape;
 		const forwardsTo = factoryData.forwardsTo[kind];
@@ -247,7 +264,23 @@ function enumMembersOf(node: AssembledEnum): { kind: string; text: string }[] {
 
 type FactorySlots = Readonly<Record<string, FactorySlotMeta>> | undefined;
 
+function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode): SerializedAlias {
+	return {
+		kind: node.kind,
+		modelType: 'alias',
+		aliasStorage: storage.kind,
+		typeName: node.typeName,
+		irKey: node.irKey,
+		...(node.seated ? { seated: true as const } : {}),
+		...(node.renamedFrom === undefined ? {} : { renamedFrom: node.renamedFrom }),
+		...(node.splitFrom === undefined ? {} : { splitFrom: node.splitFrom }),
+		...(node.variantOf === undefined ? {} : { variantOf: node.variantOf })
+	};
+}
+
 function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWires, factorySlots: FactorySlots, layoutKinds: ReadonlySet<string>): SerializedNode {
+	if (node.modelType === 'alias') return serializeAlias(node as AssembledAlias<StorageNode>, node.storageNode);
+	const nodeStorage = storageNodeOf(node);
 	const base: SerializedNodeBase = {
 		kind: node.kind,
 		modelType: node.modelType,
@@ -256,12 +289,11 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 		...(node.builderPath === undefined ? {} : { builderPath: node.builderPath }),
 		...(node.builderPathAlternates === undefined ? {} : { builderPathAlternates: node.builderPathAlternates }),
 		...(node.seated ? { seated: true } : {}),
-		...(node instanceof AssembledPunctuation && node.unbuildable ? { unbuildable: true } : {}),
-		...(node.unit ? { unit: true } : {}),
+		...(nodeStorage instanceof AssembledPunctuation && nodeStorage.unbuildable ? { unbuildable: true } : {}),
+		...(nodeStorage.unit ? { unit: true } : {}),
 		...(layoutKinds.has(node.kind) ? { layout: true } : {}),
 		...(node.renamedFrom !== undefined ? { renamedFrom: node.renamedFrom } : {}),
 		...(node.splitFrom !== undefined ? { splitFrom: node.splitFrom } : {}),
-		...(node.aliasStorage !== undefined ? { aliasStorage: node.aliasStorage } : {}),
 		...(node.variantOf !== undefined ? { variantOf: node.variantOf } : {})
 	};
 	switch (node.modelType) {
@@ -269,7 +301,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 		case 'lexedPattern':
 		case 'envelope':
 		case 'polymorph':
-		case 'alias':
+		case 'supertypeEnvelope':
 			return serializeCompoundNode(node, base, nodeMap, wires, factorySlots);
 		case 'supertype':
 			return {

@@ -393,16 +393,14 @@ pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_co
 /// The grammar's root kinds: a render whose root is one of them is a document.
 pub const ROOT_KINDS: &[KindId] = &[KindId(133)];
 
-/// The keyword tokens the grammar aliases to its word rule: a node of one of them, displayed as the word rule, reads as the word rule.
-pub const RELAXED_KEYWORDS: &[KindId] = &[KindId(39), KindId(66), KindId(38), KindId(67), KindId(68), KindId(22), KindId(120)];
-
-/// The display ids that stand for the word rule (an alias of it) and the keyword tokens aliased to each.
-pub const RELAXED_DISPLAYS: &[(KindId, &[KindId])] = &[];
-
-/// Whether a node with this grammar id and display id is a relaxed keyword (`ReadCtx::relaxes`).
+/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a keyword token relaxed into its word rule, the grammar id everywhere else (`ReadCtx::decided_kind`).
 #[must_use]
-pub fn relaxes(grammar: KindId, display: KindId) -> bool {
-    display == KindId(1) && RELAXED_KEYWORDS.contains(&grammar)
+pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
+    match (grammar.0, display.0) {
+        (_, 359 | 360 | 361 | 362) => display,
+        (22 | 38 | 39 | 66 | 67 | 68 | 120, 1) => display,
+        _ => grammar,
+    }
 }
 
 /// Map a `KindId` back to its grammar kind string for diagnostics.

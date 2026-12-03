@@ -266,18 +266,20 @@ pub fn read_kids<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine::
 
 /// Each node with a place in the source that `records` lists, beside the same
 /// node of `tree`, the root by being the root, at the span a record's root
-/// holds: its whole source.
+/// holds: its whole source. A record holds the kind its node stamps, so a
+/// tree node is matched by its stamped display.
 ///
 /// # Panics
 ///
 /// When the tree holds no such node.
 #[must_use]
 pub fn same_nodes<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine::Backing<G>>(tree: &sittir_core::engine::ParsedTree<G>, records: &B) -> Vec<(sittir_core::nodes::Kid, sittir_core::nodes::Kid)> {
+    let ctx = tree.read_ctx();
     let mut of_tree = read_kids::<G, _>(tree).into_iter();
     read_kids::<G, _>(records)
         .into_iter()
         .map(|kid| {
-            let same = if kid.index == sittir_core::types::NodeIndex::ROOT { of_tree.next().map(|root| sittir_core::nodes::Kid { start: kid.start, end: kid.end, ..root }) } else { of_tree.by_ref().find(|other| (other.grammar, other.display, other.start, other.end) == (kid.grammar, kid.display, kid.start, kid.end)) };
+            let same = if kid.index == sittir_core::types::NodeIndex::ROOT { of_tree.next().map(|root| sittir_core::nodes::Kid { start: kid.start, end: kid.end, ..root }) } else { of_tree.by_ref().find(|other| (other.grammar, ctx.stamped_kind(other.grammar, other.display), other.start, other.end) == (kid.grammar, kid.display, kid.start, kid.end)) };
             (same.unwrap_or_else(|| panic!("the tree holds no node for {kid:?}")), kid)
         })
         .collect()

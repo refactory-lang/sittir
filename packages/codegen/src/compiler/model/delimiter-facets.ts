@@ -3,6 +3,7 @@ import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { RenderRule } from '../../types/rule.ts';
 import { contentLeavesOf, freeTextOf } from './delimited.ts';
 import {
+	storageNodeOf,
 	AbstractAssembledCompound,
 	AssembledLeaf,
 	AssembledLexedPattern,
@@ -26,7 +27,8 @@ type Nodes = ReadonlyMap<string, AssembledNode>;
 function delimiterTokenOf(member: RenderRule | undefined, nodes: Nodes): AssembledLexedPattern | undefined {
 	if (member?.type !== SYMBOL || member.multiplicity !== undefined) return undefined;
 	const node = nodes.get(member.name);
-	return node instanceof AssembledLexedPattern && node.slots.length > 0 ? node : undefined;
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage instanceof AssembledLexedPattern && nodeStorage.slots.length > 0 ? nodeStorage : undefined;
 }
 
 function isEnumFacet(slot: AssembledNonterminal): boolean {
@@ -169,16 +171,22 @@ function factsOf(node: AbstractAssembledCompound, open: AssembledLexedPattern, c
 
 function* delimitedPairs(nodes: Nodes): Generator<readonly [AbstractAssembledCompound, AssembledLexedPattern, AssembledLexedPattern]> {
 	for (const node of nodes.values()) {
-		if (!(node instanceof AbstractAssembledCompound) || node.renderRule.type !== SEQ) continue;
-		const members = node.renderRule.members;
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.renderRule.type !== SEQ) continue;
+		const members = nodeStorage.renderRule.members;
 		const open = delimiterTokenOf(members[0], nodes);
 		const close = delimiterTokenOf(members.at(-1), nodes);
-		if (open !== undefined && close !== undefined && open !== close) yield [node, open, close];
+		if (open !== undefined && close !== undefined && open !== close) yield [nodeStorage, open, close];
 	}
 }
 
 export function delimiterOwners(nodes: Nodes): ReadonlySet<string> {
-	return new Set([...nodes.values()].flatMap((node) => (node instanceof AssembledLexedPattern && node.delimiterOf !== undefined ? [node.delimiterOf] : [])));
+	return new Set(
+		[...nodes.values()].flatMap((node) => {
+			const nodeStorage = storageNodeOf(node);
+			return nodeStorage instanceof AssembledLexedPattern && nodeStorage.delimiterOf !== undefined ? [nodeStorage.delimiterOf] : [];
+		})
+	);
 }
 
 export function stampDelimiterTokens(nodes: Nodes): void {
@@ -201,7 +209,7 @@ export function stampDelimiterFacets(nodeMap: NodeMap): void {
 		const gate = gateOf(open);
 		node.freeText = freeText === undefined || gate === undefined ? freeText : { ...freeText, gate };
 		for (const leaf of node.freeText?.leaves ?? []) {
-			const text = nodeMap.nodes.get(leaf);
+			const text = storageNodeOf(nodeMap.nodes.get(leaf));
 			if (text instanceof AssembledLeaf) text.freeText = true;
 		}
 	}

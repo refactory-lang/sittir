@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { storageNodeOf } from '../model/node-map.ts';
 import { assemblePredicted, diagnosePredicted, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
@@ -31,7 +32,7 @@ function synthetic(rules: Record<string, unknown>): NodeMap {
 }
 
 function stamps(nodeMap: NodeMap, kind: string): Record<string, { required: boolean; branched: boolean } | undefined> {
-	const node = nodeMap.nodes.get(kind);
+	const node = storageNodeOf(nodeMap.nodes.get(kind));
 	if (!node || !isSlotBearingCompound(node)) throw new Error(`expected '${kind}' to assemble as a compound`);
 	return Object.fromEntries(
 		node.slots.map((slot) => [

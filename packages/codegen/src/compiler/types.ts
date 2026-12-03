@@ -9,6 +9,7 @@ import type { AssembledNode, AssembledNonterminal } from './model/node-map.ts';
 import type { LineEndings } from './model/line-endings.ts';
 import type { SCCAnalysis } from './scc.ts';
 import type { VariantChild } from './variant-structural.ts';
+import type { AliasStorage } from './alias-envelopes.ts';
 
 import type { ExternalRole } from '../types/ir.ts';
 export type { ExternalRole };
@@ -137,7 +138,6 @@ export interface RawGrammar {
 	readonly word: string | null;
 	readonly reserved?: ReservedWordsets;
 	readonly relaxedLiterals?: readonly string[];
-	readonly relaxedDisplayLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly references: SymbolRef[];
@@ -230,7 +230,6 @@ export interface LinkedGrammar {
 	readonly word: string | null;
 	readonly reserved?: ReservedWordsets;
 	readonly relaxedLiterals?: readonly string[];
-	readonly relaxedDisplayLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
@@ -260,7 +259,6 @@ export interface NormalizedGrammar {
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
 	readonly relaxedLiterals?: readonly string[];
-	readonly relaxedDisplayLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
@@ -284,6 +282,7 @@ export interface NormalizedGrammar {
 export interface SimplifiedGrammar {
 	readonly name: string;
 	readonly root?: string;
+	readonly aliasStorages: ReadonlyMap<string, AliasStorage>;
 	readonly displayUnions?: DisplayUnions;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
 	readonly leafTextPatterns?: ReadonlyMap<string, string>;
@@ -300,7 +299,6 @@ export interface SimplifiedGrammar {
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
 	readonly relaxedLiterals?: readonly string[];
-	readonly relaxedDisplayLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
@@ -348,7 +346,6 @@ export interface NodeMap {
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
 	readonly relaxedLiterals?: readonly string[];
-	readonly relaxedDisplayLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;

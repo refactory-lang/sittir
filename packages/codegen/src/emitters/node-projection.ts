@@ -2,19 +2,20 @@ import type { NodeMap } from '../compiler/types.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { isParserHiddenKind } from '../dsl/symbol-table.ts';
-import type { AssembledNonterminal, AssembledNode } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledNonterminal, AssembledNode, ModelType } from '../compiler/model/node-map.ts';
 import {
 	AbstractAssembledCompound, AssembledLexedPattern,
-	AssembledAlias,
+	AssembledSupertypeEnvelope,
 	AssembledList,
 	AssembledSupertype,
+	aliasesByStorage,
+	displayIdsOf,
 	concreteKindsOf,
 	fixedTextOfKind,
 	isFixedTextLeaf,
 	isNodeRef,
 	kindIdText,
-	layoutDisplaysOf,
-	storageTargetOf
+	storageNodeOf,	storageTargetOf
 } from '../compiler/model/node-map.ts';
 import { findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import { DEDENT_TEXT, INDENT_TEXT } from '../dsl/primitives/spacing.ts';
@@ -78,8 +79,8 @@ function collectNodeNodes(nodeMap: NodeMap): AssembledNode[] {
 	return nodes;
 }
 
-function isConcreteNodeNode(node: AssembledNode): boolean {
-	switch (node.modelType) {
+function isConcreteNodeNode(node: AssembledNode, modelType: ModelType = node.modelType): boolean {
+	switch (modelType) {
 		case 'pattern':
 		case 'keyword':
 		case 'punctuation':
@@ -89,12 +90,14 @@ function isConcreteNodeNode(node: AssembledNode): boolean {
 		case 'lexedPattern':
 		case 'envelope':
 		case 'polymorph':
-		case 'alias':
+		case 'supertypeEnvelope':
 			return true;
 		case 'supertype':
 			return false;
+		case 'alias':
+			return isConcreteNodeNode(node, (node as AssembledAlias).storageNode.modelType);
 		default:
-			return assertNever(node);
+			return assertNever(modelType);
 	}
 }
 
@@ -120,7 +123,7 @@ function collectNodeLiterals(
 	};
 
 	for (const node of nodes) {
-		for (const field of node.slots) {
+		for (const field of storageNodeOf(node).slots) {
 			for (const { literal, fromKind } of fieldNodeLiterals(field, nodeMap)) add({ ...literal, owner: node.kind, slot: field.name, storesKindId: isKindIdStorage(field) }, fromKind);
 		}
 	}
@@ -155,7 +158,7 @@ function fieldNodeLiterals(
 function supertypeNodeTypeNames(nodeMap: NodeMap): Set<string> {
 	const names = new Set<string>();
 	for (const [, node] of nodeMap.nodes) {
-		if (node instanceof AssembledSupertype) names.add(node.typeName);
+		if (storageNodeOf(node) instanceof AssembledSupertype) names.add(node.typeName);
 	}
 	return names;
 }
@@ -164,14 +167,15 @@ function terminalNodeLiteralForKind(kind: string, nodeMap: NodeMap): NodeLiteral
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined) return undefined;
 	const target = storageTargetOf(node, nodeMap);
-	if (!isFixedTextLeaf(target)) return undefined;
-	return { kind, text: target.text, resolvedKindId: target.resolvedKindId };
+	const targetStorage = storageNodeOf(target);
+	if (!isFixedTextLeaf(targetStorage)) return undefined;
+	return { kind, text: targetStorage.text, resolvedKindId: targetStorage.resolvedKindId };
 }
 
 export function displayClaimedIds(nodeMap: NodeMap): ReadonlySet<number> {
 	return new Set(
 		[...nodeMap.nodes.values()].flatMap((node) =>
-			node instanceof AssembledAlias ? [node.aliasTypeId] : node.aliasStorageNode !== undefined && node.kindId !== undefined ? [node.kindId] : []
+			node.modelType === 'alias' ? (node.kindId === undefined ? [] : [node.kindId]) : node.modelType === 'supertypeEnvelope' ? [node.aliasTypeId] : []
 		)
 	);
 }
@@ -273,27 +277,21 @@ export function layoutTokens(node: AbstractAssembledCompound, ctx: ReadFactsCtx,
 }
 
 export function listItemSlot(node: AssembledNode): AssembledNonterminal | undefined {
-	if (!(node instanceof AssembledList)) return undefined;
-	const flagged = flankArgs(node) !== undefined || node.separatorRule !== undefined;
-	return flagged ? canonicalSeparatedListField(node) : undefined;
+	const nodeStorage = storageNodeOf(node);
+	if (!(nodeStorage instanceof AssembledList)) return undefined;
+	const flagged = flankArgs(nodeStorage) !== undefined || nodeStorage.separatorRule !== undefined;
+	return flagged ? canonicalSeparatedListField(nodeStorage) : undefined;
 }
 
-function refuseSharedRowContent(envelope: string, name: string, content: AssembledNode | undefined): void {
-	if (content instanceof AssembledSupertype || content instanceof AssembledList) return;
-	if (content?.unit === true)
-		throw emitShapeFailure({
-			code: 'envelope-holds-unit',
-			ownerKind: envelope,
-			message: `the envelope ${envelope} holds the unit ${name}, which has no text of its own for the envelope to share its row with`,
-			details: { envelope, content: name }
-		});
-	if (content === undefined || !isTextLeaf(content))
-		throw emitShapeFailure({
-			code: 'envelope-shares-row-with-nonleaf',
-			ownerKind: envelope,
-			message: `the envelope ${envelope} shares its row with ${name}, which is not a text leaf, so the reader cannot tell the two apart`,
-			details: { envelope, content: name }
-		});
+function refuseVisibleContent(envelope: string, name: string, content: AssembledNode | undefined): void {
+	const contentStorage = content === undefined ? undefined : storageNodeOf(content);
+	if (contentStorage instanceof AssembledSupertype || contentStorage instanceof AssembledList) return;
+	throw emitShapeFailure({
+		code: 'envelope-holds-visible-kind',
+		ownerKind: envelope,
+		message: `the envelope ${envelope} holds the visible kind ${name}; an envelope wraps a hidden rule, and an alias over a visible kind is that kind's display`,
+		details: { envelope, content: name }
+	});
 }
 
 export function nodeArgs(
@@ -302,13 +300,12 @@ export function nodeArgs(
 	ctx: ReadFactsCtx,
 	slots: readonly AssembledNonterminal[]
 ): string {
-	if (node instanceof AssembledAlias) {
+	if (node.modelType === 'supertypeEnvelope') {
 		const contents = envelopeContentKinds(node).map((name) => [name, ctx.nodeMap.nodes.get(name)] as const);
-		for (const [name, content] of contents) refuseSharedRowContent(node.kind, name, content);
+		for (const [name, content] of contents) refuseVisibleContent(node.kind, name, content);
 		const listed = envelopeContentIsList(node, ctx.nodeMap);
 		refuseMixedListContent(node, ctx.nodeMap);
-		const wraps = contents.some(([, content]) => content instanceof AssembledSupertype);
-		return `kind = ${ctx.names.kind(node.aliasTypeId)}, display, content = content${wraps ? ', wraps_hidden' : ''}${listed ? ', content_list' : ''}`;
+		return `kind = ${ctx.names.kind(node.aliasTypeId)}, display, content = content${listed ? ', content_list' : ''}`;
 	}
 	if (ownId === undefined)
 		throw emitShapeFailure({
@@ -318,7 +315,7 @@ export function nodeArgs(
 			proposal: `declare ${node.kind} in the grammar so the parser issues it, or stop referring to it from a slot`
 		});
 	const folded = foldedTokens(ownId, ctx);
-	const displays = layoutDisplaysOf(node).flatMap((display) => findKindEntry(ctx.kindEntries, display.kind)?.id ?? []);
+	const displays = displayIdsOf(node.kindId, { nodeMap: ctx.nodeMap });
 	const shown = envelopesOverList(node, ctx.nodeMap);
 	const kind = [
 		`kind = ${ctx.names.kind(ownId)}`,
@@ -339,7 +336,8 @@ export function nodeArgs(
 	}
 	const args = [kind];
 	if (ctx.listOwners.has(node.kind)) args.push('min_depth = 2');
-	const layout = node instanceof AbstractAssembledCompound ? layoutTokenIds(node, ctx, slots) : [];
+	const nodeStorage = storageNodeOf(node);
+	const layout = nodeStorage instanceof AbstractAssembledCompound ? layoutTokenIds(nodeStorage, ctx, slots) : [];
 	if (layout.length > 0) args.push(`layout = [${layout.map((id) => tokenGroup(id, ctx)).join(', ')}]`);
 	const item = listItemSlot(node);
 	const wrapper = ctx.wrappedLists.get(node.kind);
@@ -349,17 +347,17 @@ export function nodeArgs(
 	return args.join(', ');
 }
 
-function envelopeContentKinds(envelope: AssembledAlias): string[] {
+function envelopeContentKinds(envelope: AssembledSupertypeEnvelope): string[] {
 	return envelope.slots.flatMap((slot) => slotKindNames(slot));
 }
 
-function envelopeConcreteContents(envelope: AssembledAlias, nodeMap: NodeMap): AssembledNode[] {
+function envelopeConcreteContents(envelope: AssembledSupertypeEnvelope, nodeMap: NodeMap): AssembledNode[] {
 	return envelopeContentKinds(envelope).flatMap((name) => concreteKindsOf(name, nodeMap)).flatMap((kind) => nodeMap.nodes.get(kind) ?? []);
 }
 
-export function envelopeListOf(envelope: AssembledAlias, nodeMap: NodeMap): AssembledNode | undefined {
+export function envelopeListOf(envelope: AssembledSupertypeEnvelope, nodeMap: NodeMap): AssembledNode | undefined {
 	const contents = envelopeConcreteContents(envelope, nodeMap);
-	const lists = contents.filter((content) => content instanceof AssembledList);
+	const lists = contents.filter((content) => storageNodeOf(content) instanceof AssembledList);
 	if (new Set(lists.map((list) => list.kind)).size > 1) {
 		throw emitShapeFailure({
 			code: 'envelope-holds-several-lists',
@@ -371,30 +369,30 @@ export function envelopeListOf(envelope: AssembledAlias, nodeMap: NodeMap): Asse
 	return lists.length > 0 && lists.length === contents.length ? lists[0] : undefined;
 }
 
-function refuseMixedListContent(envelope: AssembledAlias, nodeMap: NodeMap): void {
+function refuseMixedListContent(envelope: AssembledSupertypeEnvelope, nodeMap: NodeMap): void {
 	const contents = envelopeConcreteContents(envelope, nodeMap);
-	const lists = contents.filter((content) => content instanceof AssembledList);
+	const lists = contents.filter((content) => storageNodeOf(content) instanceof AssembledList);
 	if (lists.length === 0 || lists.length === contents.length) return;
 	throw emitShapeFailure({
 		code: 'envelope-mixes-list-content',
 		ownerKind: envelope.kind,
-		message: `the envelope ${envelope.kind} holds the list ${lists[0]!.kind} beside ${contents.find((content) => !(content instanceof AssembledList))!.kind}, so a list's charge would apply to one content and not the other`,
+		message: `the envelope ${envelope.kind} holds the list ${lists[0]!.kind} beside ${contents.find((content) => !(storageNodeOf(content) instanceof AssembledList))!.kind}, so a list's charge would apply to one content and not the other`,
 		details: { envelope: envelope.kind, lists: lists.map((list) => list.kind) }
 	});
 }
 
-export function envelopeContentIsList(envelope: AssembledAlias, nodeMap: NodeMap): boolean {
+export function envelopeContentIsList(envelope: AssembledSupertypeEnvelope, nodeMap: NodeMap): boolean {
 	return envelopeListOf(envelope, nodeMap) !== undefined;
 }
 
-const envelopesOverLists = new WeakMap<NodeMap, ReadonlyMap<string, readonly AssembledAlias[]>>();
+const envelopesOverLists = new WeakMap<NodeMap, ReadonlyMap<string, readonly AssembledSupertypeEnvelope[]>>();
 
-export function envelopesOverList(list: AssembledNode, nodeMap: NodeMap): readonly AssembledAlias[] {
+export function envelopesOverList(list: AssembledNode, nodeMap: NodeMap): readonly AssembledSupertypeEnvelope[] {
 	let byList = envelopesOverLists.get(nodeMap);
 	if (byList === undefined) {
-		const built = new Map<string, AssembledAlias[]>();
+		const built = new Map<string, AssembledSupertypeEnvelope[]>();
 		for (const node of nodeMap.nodes.values()) {
-			if (!(node instanceof AssembledAlias)) continue;
+			if (node.modelType !== 'supertypeEnvelope') continue;
 			const content = envelopeListOf(node, nodeMap);
 			if (content === undefined) continue;
 			const held = built.get(content.kind) ?? [];
@@ -409,7 +407,7 @@ export function envelopesOverList(list: AssembledNode, nodeMap: NodeMap): readon
 function flatEntriesOf(list: AssembledNode, ctx: ReadFactsCtx): readonly (readonly [AssembledNode, AssembledNonterminal])[] {
 	const item = listItemSlot(list);
 	const wrapper = ctx.wrappedLists.get(list.kind);
-	return [...(item === undefined ? [] : [[list, item] as const]), ...(wrapper?.slots.map((slot) => [wrapper, slot] as const) ?? [])];
+	return [...(item === undefined ? [] : [[list, item] as const]), ...(wrapper === undefined ? [] : storageNodeOf(wrapper).slots.map((slot) => [wrapper, slot] as const))];
 }
 
 function refuseFlatListCycle(list: AssembledNode, ctx: ReadFactsCtx): void {
@@ -421,7 +419,7 @@ function refuseFlatListCycle(list: AssembledNode, ctx: ReadFactsCtx): void {
 				if (seen.has(kind)) continue;
 				seen.add(kind);
 				const held = ctx.nodeMap.nodes.get(kind);
-				if (held instanceof AssembledAlias) {
+				if (held?.modelType === 'supertypeEnvelope') {
 					if (envelopeContentIsList(held, ctx.nodeMap)) continue;
 					for (const content of envelopeContentKinds(held)) reach(content, from, [...envelopes, kind]);
 				} else if (held !== undefined && listItemSlot(held) !== undefined) {
@@ -474,8 +472,9 @@ export function presenceKeyword(
 	}
 	if (value !== undefined && shape.kind === undefined && value.parseKindId !== undefined) return { id: value.parseKindId, envelope: false };
 	const marker = shape.kind === undefined ? undefined : ctx.nodeMap.nodes.get(shape.kind.kind);
-	if (marker !== undefined && isFixedTextLeaf(marker) && marker.resolvedKindId !== undefined && isParserHiddenKind(marker.kind, ctx.kindEntries)) {
-		return { id: marker.resolvedKindId, envelope: false };
+	const markerStorage = storageNodeOf(marker);
+	if (marker !== undefined && markerStorage !== undefined && isFixedTextLeaf(markerStorage) && markerStorage.resolvedKindId !== undefined && isParserHiddenKind(marker.kind, ctx.kindEntries)) {
+		return { id: markerStorage.resolvedKindId, envelope: false };
 	}
 	const keyword = shape.kind === undefined ? undefined : findKindEntry(ctx.kindEntries, shape.kind.kind);
 	if (keyword === undefined)
@@ -524,8 +523,9 @@ export function slotArgs(slot: AssembledNonterminal, owner: AssembledNode, shape
 	const listed = shape.tag === 'presence' ? [] : listedTokens(slot, ctx);
 	if (listed.length > 0) args.push(`listed = ${oneOrList(listed.map((id) => ctx.names.kind(id)))}`);
 	const separators = slotDropKindIds(slot, owner, false);
-	if (owner instanceof AssembledList && slot === listItemSlot(owner)) {
-		for (const id of separatorCandidateIds(owner, ctx)) if (!separators.includes(id)) separators.push(id);
+	const ownerStorage = storageNodeOf(owner);
+	if (ownerStorage instanceof AssembledList && slot === listItemSlot(owner)) {
+		for (const id of separatorCandidateIds(ownerStorage, ctx)) if (!separators.includes(id)) separators.push(id);
 	}
 	if (separators.length > 0) args.push(`separator = ${oneOrList(separators.map((id) => tokenGroup(id, ctx)))}`);
 	if (shape.tag === 'text' && isScalarStorage(slot)) args.push('scalar');

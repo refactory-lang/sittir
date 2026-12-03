@@ -484,14 +484,11 @@ pub const _DECLARATION_LIST_TRAIT_ITEM_REPEAT1: KindId = KindId(473);
 pub const _DECLARATION_LIST_IMPL_ITEM_BODY_REPEAT1: KindId = KindId(474);
 pub const _CLOSURE_PARAMETER: KindId = KindId(475);
 pub const _CRATE_VISIBILITY_MODIFIER: KindId = KindId(476);
-pub const _FIELD_IDENTIFIER: KindId = KindId(477);
-pub const _METHOD_DECLARATION: KindId = KindId(479);
-pub const _SELF_MODULE: KindId = KindId(480);
-pub const _SHORTHAND_FIELD_IDENTIFIER: KindId = KindId(481);
-pub const _SIGNATURE_METHOD_DECLARATION: KindId = KindId(482);
-pub const _TYPE_IDENTIFIER: KindId = KindId(483);
+pub const _METHOD_DECLARATION: KindId = KindId(478);
+pub const _SELF_MODULE: KindId = KindId(479);
+pub const _SIGNATURE_METHOD_DECLARATION: KindId = KindId(480);
 pub const ERROR: KindId = KindId(65535);
-pub const LET_CHAIN: KindId = KindId(478);
+pub const LET_CHAIN: KindId = KindId(477);
 
 /// The bits a packed kind field takes: the least that holds every kind id below all-ones, which is `ERROR`.
 pub const KIND_BITS: u32 = 9;
@@ -501,7 +498,7 @@ const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
     lists: &[KindId(342), KindId(343), KindId(344), KindId(345), KindId(346), KindId(347), KindId(348), KindId(349), KindId(350), KindId(351), KindId(352), KindId(353), KindId(354), KindId(355), KindId(356), KindId(357), KindId(358), KindId(364), KindId(365)],
     wrappers: &[KindId(426), KindId(427), KindId(428), KindId(429), KindId(430), KindId(431), KindId(432)],
-    units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(102), KindId(103), KindId(104), KindId(105), KindId(106), KindId(107), KindId(108), KindId(109), KindId(110), KindId(111), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(121), KindId(122), KindId(124), KindId(125), KindId(126), KindId(128), KindId(129), KindId(130), KindId(131), KindId(136), KindId(137), KindId(138), KindId(139), KindId(140), KindId(156), KindId(158), KindId(163), KindId(164), KindId(168), KindId(169), KindId(170), KindId(171), KindId(172), KindId(173), KindId(174), KindId(175), KindId(178), KindId(244), KindId(254), KindId(281), KindId(321), KindId(338), KindId(339), KindId(362), KindId(366), KindId(425), KindId(476), KindId(480)],
+    units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(102), KindId(103), KindId(104), KindId(105), KindId(106), KindId(107), KindId(108), KindId(109), KindId(110), KindId(111), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(121), KindId(122), KindId(124), KindId(125), KindId(126), KindId(128), KindId(129), KindId(130), KindId(131), KindId(136), KindId(137), KindId(138), KindId(139), KindId(140), KindId(156), KindId(158), KindId(163), KindId(164), KindId(168), KindId(169), KindId(170), KindId(171), KindId(172), KindId(173), KindId(174), KindId(175), KindId(178), KindId(244), KindId(254), KindId(281), KindId(321), KindId(338), KindId(339), KindId(362), KindId(366), KindId(425), KindId(476), KindId(479)],
     layout: &[],
     indent: KindId(174),
     dedent: KindId(175),
@@ -512,16 +509,14 @@ pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_co
 /// The grammar's root kinds: a render whose root is one of them is a document.
 pub const ROOT_KINDS: &[KindId] = &[KindId(176)];
 
-/// The keyword tokens the grammar aliases to its word rule: a node of one of them, displayed as the word rule, reads as the word rule.
-pub const RELAXED_KEYWORDS: &[KindId] = &[KindId(50), KindId(32), KindId(51), KindId(52), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74)];
-
-/// The display ids that stand for the word rule (an alias of it) and the keyword tokens aliased to each.
-pub const RELAXED_DISPLAYS: &[(KindId, &[KindId])] = &[];
-
-/// Whether a node with this grammar id and display id is a relaxed keyword (`ReadCtx::relaxes`).
+/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a keyword token relaxed into its word rule, the grammar id everywhere else (`ReadCtx::decided_kind`).
 #[must_use]
-pub fn relaxes(grammar: KindId, display: KindId) -> bool {
-    display == KindId(1) && RELAXED_KEYWORDS.contains(&grammar)
+pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
+    match (grammar.0, display.0) {
+        (_, 475 | 476 | 478 | 479 | 480) => display,
+        (32 | 50 | 51 | 52 | 58 | 59 | 60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 74, 1) => display,
+        _ => grammar,
+    }
 }
 
 /// Map a `KindId` back to its grammar kind string for diagnostics.
@@ -818,7 +813,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         287 => "if_expression", // "if_expression"
         288 => "let_condition", // "let_condition"
         289 => "_let_chain", // "_let_chain"
-        478 => "let_chain", // "_let_chain"
+        477 => "let_chain", // "_let_chain"
         290 => "_condition", // "_condition"
         291 => "else_clause", // "else_clause"
         292 => "match_expression", // "match_expression"
@@ -1006,12 +1001,9 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         474 => "_declaration_list_impl_item_body_repeat1", // "_declaration_list_impl_item_body_repeat1"
         475 => "closure_parameter", // "_closure_parameter"
         476 => "crate_visibility_modifier", // "_crate_visibility_modifier"
-        477 => "field_identifier", // "_field_identifier"
-        479 => "method_declaration", // "_method_declaration"
-        480 => "self_module", // "_self_module"
-        481 => "shorthand_field_identifier", // "_shorthand_field_identifier"
-        482 => "signature_method_declaration", // "_signature_method_declaration"
-        483 => "type_identifier", // "_type_identifier"
+        478 => "method_declaration", // "_method_declaration"
+        479 => "self_module", // "_self_module"
+        480 => "signature_method_declaration", // "_signature_method_declaration"
         65535 => "ERROR", // "ERROR"
         _ => "<unknown>",
     }

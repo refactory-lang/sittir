@@ -667,7 +667,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: flag privateName spells text, a delimiter of a list in a slot or an unset preset"
+    "message": "declaration.member.method: body has no exact set"
   },
   {
     "scope": "grammar",
@@ -676,6 +676,22 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.method.special: a template-spelled slot (name)"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.getter: body has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.setter: body has no exact set"
   },
   {
     "scope": "grammar",
@@ -1036,5 +1052,13 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.nullable: a preset at typeParameter.types.items that is not one keyword or text"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:82481: TS2769 No overload matches this call."
   }
 ]

@@ -100,7 +100,6 @@ import { BaseCtx, type BaseCtxInit } from './ctx.ts';
 import { absorbAlignedIds, absorbDroppedIds, withId, rebaseRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { peelWrapper } from './canonical-rules.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import { wordDisplaysOf } from '../dsl/rule-transforms.ts';
 import { isAllTextShape } from './assemble.ts';
 import { auxTokenKinds } from './diagnostics/catalog-coverage.ts';
 import { createRuleId } from './rule-catalog.ts';
@@ -325,7 +324,6 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		wordMatcher: wordMatcherRegex,
 		reserved: raw.reserved,
 		relaxedLiterals: raw.relaxedLiterals,
-		relaxedDisplayLiterals: raw.relaxedDisplayLiterals,
 		fixedNameLiterals: raw.fixedNameLiterals,
 		fileTypes: raw.fileTypes,
 		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, variantOf: ownedVariants(variantChildren, references, linkCtx.copyBase) },
@@ -405,6 +403,19 @@ function canonicalizeCatalogLiteralRefsInMap(rules: Map<string, Rule<'link'>>, c
 	}
 }
 
+function isAliasRow(entry: { readonly parseName?: string } | undefined): boolean {
+	return entry?.parseName !== undefined;
+}
+
+function storageKindIdOf(entry: { readonly id: number; readonly parseId?: number; readonly parseName?: string }): number {
+	return isAliasRow(entry) ? (entry.parseId ?? entry.id) : entry.id;
+}
+
+function withMemberShownId<R extends object>(rule: R, entry: { readonly parseId?: number; readonly parseName?: string }): R {
+	if (isAliasRow(entry) || entry.parseId === undefined || (rule as { readonly aliasedToId?: number }).aliasedToId !== undefined) return rule;
+	return { ...rule, aliasedToId: entry.parseId };
+}
+
 function stampAliasTargetId<R extends { readonly aliasedTo?: string; readonly aliasedToId?: number }>(rule: R, ctx: StampKindIdsCtx): R {
 	if (rule.aliasedTo === undefined || rule.aliasedToId !== undefined) return rule;
 	const targetEntry = findEntryForKindName(ctx.kindEntries, rule.aliasedTo);
@@ -425,7 +436,7 @@ function stampSymbolRefKindIds(rule: SymbolRule<'link'>, ctx: StampKindIdsCtx): 
 			misses.literals.add(stamped.literal);
 			return stamped;
 		}
-		return { ...stamped, kindId: entry.parseId ?? entry.id };
+		return withMemberShownId({ ...stamped, kindId: storageKindIdOf(entry) }, entry);
 	}
 	const nameEntry = findEntryForKindName(kindEntries, stamped.name);
 	if (nameEntry === undefined) {
@@ -520,14 +531,14 @@ export function canonicalizeRuleLiterals(
 			if (allowLiteralRewrite) {
 				const entry = parsedAs ?? findEntryForLiteralText(kindEntries, rule.value);
 				if (entry && (syntactic || entry.anon === true)) {
-					return stampAliasTargetId(
+					const stamped = stampAliasTargetId(
 						withId(
 							{
 								type: SYMBOL,
 								name: entry.kind,
 								literal: rule.value,
 								inline: isParserHiddenKind(entry.kind, kindEntries),
-								kindId: parsedAs?.id ?? entry.parseId ?? entry.id,
+								kindId: parsedAs?.id ?? storageKindIdOf(entry),
 								metadata: makeRuleMetadata({ symbolSource: 'link' }),
 								...(rule.aliasedTo === undefined ? {} : { aliasedTo: rule.aliasedTo }),
 								...(rule.annotations === undefined ? {} : { annotations: rule.annotations })
@@ -536,6 +547,7 @@ export function canonicalizeRuleLiterals(
 						),
 						{ kindEntries, misses, aliasBodies }
 					);
+					return withMemberShownId(stamped, entry);
 				}
 			}
 			const aliased = stampAliasTargetId(rule, { kindEntries, misses, aliasBodies });
@@ -939,32 +951,24 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		selfReferencing: new Map()
 	};
 	const relaxedLiterals = new Set<string>();
-	const relaxedDisplayLiterals = new Map<string, Set<string>>();
 	const fixedNameLiterals = new Map<string, Set<string>>();
-	const wordDisplays = wordDisplaysOf(raw.rules, { word: raw.word ?? undefined });
 	const fixedNames = fixedNamesOf(raw.rules);
 	const relaxedWord = (rule: Rule<'evaluate'>): Rule<'evaluate'> | undefined => {
 		if (rule.type !== ALIAS || !rule.named || raw.word === undefined || rule.content.type !== STRING) return undefined;
-		const stands = rule.value === raw.word || wordDisplays.has(rule.value);
-		if (!stands) return undefined;
+		if (rule.value !== raw.word) return undefined;
 		const literal = rule.content.value;
 		if (!matchesWordShape(literal, wordMatcher) || findEntryForLiteralText(ctx.kindEntries, literal) === undefined) return undefined;
 		if (fixedNames.has(rule)) {
 			fixedNameLiterals.set(rule.value, (fixedNameLiterals.get(rule.value) ?? new Set<string>()).add(literal));
 			return undefined;
 		}
-		if (rule.value === raw.word) relaxedLiterals.add(literal);
-		else relaxedDisplayLiterals.set(rule.value, (relaxedDisplayLiterals.get(rule.value) ?? new Set<string>()).add(literal));
-		const word = { type: SYMBOL, name: raw.word, inline: false } as SymbolRule<'evaluate'>;
-		return rule.value === raw.word ? word : { ...rule, content: word };
+		relaxedLiterals.add(literal);
+		return { type: SYMBOL, name: raw.word, inline: false } as SymbolRule<'evaluate'>;
 	};
 	const dedupeWordArms = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
 		if (rule.type !== CHOICE) return rule;
 		const wordArmKey = (member: Rule<'evaluate'>): string | undefined => {
 			if (member.type === SYMBOL && member.name === raw.word && member.literal === undefined) return raw.word;
-			if (member.type === ALIAS && member.named && member.value !== raw.word && wordDisplays.has(member.value) && member.content.type === SYMBOL && member.content.name === raw.word) {
-				return `alias:${member.value}`;
-			}
 			return undefined;
 		};
 		const armsByKey = new Map<string, Rule<'evaluate'>[]>();
@@ -1007,9 +1011,8 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 			hidden: isSurfaceHiddenKind(name, ctx.kindEntries)
 		};
 	}
-	const displayLiterals = Object.fromEntries([...relaxedDisplayLiterals].map(([display, literals]) => [display, [...literals]]));
 	const fixed = fixedNameLiterals.size === 0 ? {} : { fixedNameLiterals: Object.fromEntries([...fixedNameLiterals].map(([display, literals]) => [display, [...literals]])) };
-	if ((relaxedLiterals.size === 0 && relaxedDisplayLiterals.size === 0) || raw.word === null) return { ...raw, ...fixed, rules };
+	if (relaxedLiterals.size === 0 || raw.word === null) return { ...raw, ...fixed, rules };
 	const isWordOnly = (name: string): boolean => {
 		const body = rules[name];
 		return (
@@ -1031,7 +1034,6 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		rules: kept,
 		inline: raw.inline.filter((name) => !dissolved.has(name)),
 		relaxedLiterals: [...relaxedLiterals],
-		relaxedDisplayLiterals: displayLiterals,
 		...fixed
 	};
 }
@@ -1166,7 +1168,7 @@ function collectDisplayUnions(rules: Record<string, Rule<'link'>>, ctx: StampKin
 		unions.set(entry.display, members);
 	};
 	const isDissolvedHiddenRef = (content: SymbolRule<'link'>): boolean =>
-		rules[content.name]?.hidden === true && findEntryForKindName(kindEntries, content.name)?.parseId === undefined;
+		rules[content.name]?.hidden === true && !isAliasRow(findEntryForKindName(kindEntries, content.name));
 	const armsOf = (rule: Rule<'link'>): readonly Rule<'link'>[] => (rule.type === CHOICE ? rule.members : [rule]);
 	const addStorage = (entry: { display: string; content: Rule<'link'> }): void => {
 		const { display, content } = entry;
@@ -1235,22 +1237,24 @@ function mintDisplayUnionRules(
 		if (member.literal) {
 			const literalEntry = findEntryForLiteralText(kindEntries, member.storage);
 			if (literalEntry === undefined) return undefined;
-			return {
-				type: SYMBOL,
-				name: literalEntry.kind,
-				literal: member.storage,
-				inline: isParserHiddenKind(literalEntry.kind, kindEntries),
-				kindId: literalEntry.parseId ?? literalEntry.id,
-				metadata: makeRuleMetadata({ symbolSource: 'link' })
-			} as Rule<'link'>;
+			return withMemberShownId(
+				{
+					type: SYMBOL,
+					name: literalEntry.kind,
+					literal: member.storage,
+					inline: isParserHiddenKind(literalEntry.kind, kindEntries),
+					kindId: storageKindIdOf(literalEntry),
+					metadata: makeRuleMetadata({ symbolSource: 'link' })
+				} as SymbolRule<'link'>,
+				literalEntry
+			);
 		}
 		const nameEntry = findEntryForKindName(kindEntries, member.storage);
 		if (nameEntry !== undefined) {
-			return {
-				type: SYMBOL,
-				name: modelKindOfEntry(nameEntry, kindEntries),
-				kindId: nameEntry.parseId ?? nameEntry.id
-			} as Rule<'link'>;
+			return withMemberShownId(
+				{ type: SYMBOL, name: modelKindOfEntry(nameEntry, kindEntries), kindId: storageKindIdOf(nameEntry) } as SymbolRule<'link'>,
+				nameEntry
+			);
 		}
 		return undefined;
 	};
@@ -1384,7 +1388,7 @@ function literalAliasSites(ruleBags: readonly Record<string, Rule<'link'>>[], ct
 			if (texts !== undefined) {
 				for (const text of texts) {
 					const entry = findEntryForLiteralText(kindEntries, text);
-					if (entry !== undefined) out.push({ display: rule.value, text, id: entry.parseId ?? entry.id });
+					if (entry !== undefined) out.push({ display: rule.value, text, id: storageKindIdOf(entry) });
 				}
 				return;
 			}

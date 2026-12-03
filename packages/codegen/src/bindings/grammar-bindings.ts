@@ -12,7 +12,6 @@ import {
 	type RelaxSite,
 	type Split
 } from '../dsl/bind.ts';
-import { wordDisplaysOf } from '../dsl/rule-transforms.ts';
 import { matchesWordShape } from '../util/word-matcher.ts';
 import type { Lead } from '../dsl/verbs/effects.ts';
 import { fieldRules, fieldThrough, isEnrichedField, isRecord, OPAQUE_RULES, optionalContentOf, supertypesOf, symbolNames, unwrapPrec, type GrammarRecord } from '../dsl/rule-patterns.ts';
@@ -381,7 +380,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	const wantedAliases: { kind: string; to: string; row: string }[] = [];
 	const placedSplits: PlacedSplit[] = [];
 	const wordMatcher = input.wordMatcher;
-	const wordLeaves = new Set([...(base.word === null ? [] : [base.word]), ...wordDisplaysOf(base.rules, { word: base.word ?? undefined })]);
+	const wordLeaves = new Set(base.word === null ? [] : [base.word]);
 	const literalDiagnostics: GrammarDiagnostic[] = [];
 	const refuseLiteral = (row: string, literal: LiteralText): void => {
 		const reason = wordLeaves.has(literal.leaf)
@@ -435,6 +434,18 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			}
 			placedSplits.push(split);
 			realizedKinds.push(row);
+			continue;
+		}
+		if (placed(c) && c.kind !== null && c.kind === base.word) {
+			literalDiagnostics.push({
+				scope: 'grammar',
+				code: 'placed-claim-on-word',
+				severity: 'fail',
+				grammar: base.name,
+				message: `${input.file}: the claim ${row} places a claim on the grammar's word '${c.kind}'; a word has no kind of its own to split by position`,
+				canProceed: false,
+				details: { file: input.file, claim: row, word: c.kind, within: c.within }
+			});
 			continue;
 		}
 		if (c.refinement !== null) {

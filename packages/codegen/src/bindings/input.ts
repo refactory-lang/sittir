@@ -58,7 +58,6 @@ export interface NodeModelNode {
 	readonly pattern?: string;
 	readonly variantOf?: string;
 	readonly splitFrom?: string;
-	readonly aliasStorage?: string;
 	readonly textLeavesThrough?: readonly string[];
 	readonly interiorPart?: string;
 	readonly shownAs?: readonly string[];
@@ -67,12 +66,38 @@ export interface NodeModelNode {
 	readonly separator?: string;
 }
 
+export interface NodeModelAlias {
+	readonly kind: string;
+	readonly modelType: 'alias';
+	readonly aliasStorage: string;
+	readonly typeName: string;
+	readonly irKey: string;
+	readonly seated?: true;
+	readonly renamedFrom?: string;
+	readonly splitFrom?: string;
+	readonly variantOf?: string;
+}
+
+export type NodeModelEntry<N extends { readonly kind: string }> = N | NodeModelAlias;
+
+export function resolvedModelNodes<N extends { readonly kind: string; readonly modelType?: string }>(entries: readonly NodeModelEntry<N>[]): readonly N[] {
+	const byKind = new Map(entries.flatMap((entry) => (entry.modelType === 'alias' ? [] : [[entry.kind, entry as N] as const])));
+	return entries.map((entry) => {
+		if (entry.modelType !== 'alias') return entry as N;
+		const alias = entry as NodeModelAlias;
+		const storage = byKind.get(alias.aliasStorage);
+		if (storage === undefined) throw new Error(`node model: alias '${alias.kind}' names storage '${alias.aliasStorage}', which has no entry`);
+		const { modelType: _alias, aliasStorage: _storage, ...identity } = alias;
+		return { ...storage, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
+	});
+}
+
 export interface NodeModelRecord {
-	readonly nodes: readonly NodeModelNode[] | Readonly<Record<string, NodeModelNode>>;
+	readonly nodes: readonly NodeModelEntry<NodeModelNode>[] | Readonly<Record<string, NodeModelEntry<NodeModelNode>>>;
 }
 
 const nodesOf = (record: NodeModelRecord): readonly NodeModelNode[] =>
-	Array.isArray(record.nodes) ? record.nodes : Object.values(record.nodes);
+	resolvedModelNodes(Array.isArray(record.nodes) ? record.nodes : Object.values(record.nodes));
 
 const mountsOf = (slot: NodeModelSlot): { readonly mounts?: Readonly<Record<string, ModelMount>> } => {
 	const mounts = (slot.values ?? []).flatMap(({ seat }) =>
@@ -174,7 +199,6 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			pattern: n.pattern ?? null,
 			variantOf: n.variantOf ?? null,
 			splitFrom: n.splitFrom ?? null,
-			aliasStorage: n.aliasStorage ?? null,
 			interiorPart: n.interiorPart ?? null,
 			textLeavesThrough: n.textLeavesThrough ?? [],
 			shownAs: n.shownAs ?? [],

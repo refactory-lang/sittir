@@ -563,19 +563,18 @@ export interface ModelFullForm {
 
 interface RelaxationFacts {
 	readonly word?: { readonly display: number; readonly tokens: readonly number[] };
-	readonly displays: readonly { readonly display: number; readonly tokens: readonly number[] }[];
 }
 
 /**
  * Whether a node with these grammar and display ids reads as its display id:
- * a relaxed keyword of the word rule (`relaxes` in kind_ids.rs), or any node
- * shown as an alias of the word rule, whose display the reader stamps.
+ * a relaxed keyword of the word rule (`decided_kind` in kind_ids.rs).
  */
 export function relaxesOf(table: RelaxationFacts | null | undefined): (grammar: number, display: number) => boolean {
 	return (grammar, display) =>
 		table !== undefined &&
 		table !== null &&
-		((table.word?.display === display && table.word.tokens.includes(grammar)) || table.displays.some((site) => site.display === display));
+		table.word?.display === display &&
+		table.word.tokens.includes(grammar);
 }
 
 interface ParsedNodeModel {
@@ -1204,7 +1203,6 @@ export type { FactoryEntry, Hydrate } from '../grammar-internals.ts';
 
 export interface NodeToConfigOpts {
 	readonly accessorOf: SlotAccessorOf;
-	readonly placeText?: boolean;
 	readonly shownKind?: string;
 	readonly interiorOf?: (kind: string) => TokenInterior | undefined;
 	readonly tree?: TreeHandle;
@@ -1258,10 +1256,6 @@ function resolveChild(child: unknown, opts: NodeToConfigOpts): unknown {
 	const { tree, factoryMap, fieldAliasMap, _depth = 0, _parentKind, _fieldName } = opts;
 	if (!tree || !factoryMap) return child;
 	const hydrated = hydrateForConfig(c, opts);
-	if (opts.placeText === true && _parentKind !== undefined && opts.factoryShapes?.[_parentKind] === 'placed') {
-		const text = readNodeText(hydrated, opts);
-		if (text !== '') return text;
-	}
 	if (isFactoryNode(hydrated)) return hydrated;
 	const rawTypeId = hydrated.$type ?? c.$type;
 	const rawKind = rawTypeId !== undefined ? (opts.kindNameFromId?.(rawTypeId) ?? String(rawTypeId)) : undefined;
@@ -1942,7 +1936,6 @@ export interface FactoryDispatchOpts {
 	readonly accessorOf: SlotAccessorOf;
 	readonly tree?: TreeHandle;
 	readonly hydrate?: Hydrate;
-	readonly placeText?: boolean;
 }
 
 export function buildFactoryNodeFromReference(
@@ -1969,8 +1962,7 @@ export function buildFactoryNodeFromReference(
 		kindNameFromId: opts.kindNameFromId,
 		accessorOf: opts.accessorOf,
 		tree: opts.tree,
-		hydrate: opts.hydrate,
-		placeText: opts.placeText
+		hydrate: opts.hydrate
 	} as NodeToConfigOpts;
 	return buildWithFactory(referenceData, kind, factory, configOpts);
 }

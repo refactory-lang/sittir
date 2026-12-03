@@ -14,7 +14,6 @@ import type {
 	OptionalTupleParameter,
 	OptionalType,
 	RestType,
-	PropertyIdentifier,
 	Identifier,
 	ParenthesizedExpression,
 	String,
@@ -37,7 +36,7 @@ export type AugmentedAssignmentLhs =
 
 export type DestructuringPattern = ObjectPattern | ArrayPattern;
 
-export type PropertyName = PropertyIdentifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
+export type PropertyName = Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
 
 export type TupleTypeMember = TupleParameter | OptionalTupleParameter | OptionalType | RestType | Type;
 

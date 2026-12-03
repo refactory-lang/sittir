@@ -240,14 +240,23 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
             }
         }
     });
-    let own_stamp = quote! {
-        #[allow(dead_code)]
-        fn __shows(display: ::sittir_core::types::KindId) -> bool {
-            [#(#displayed),*].contains(&display)
+    let own_stamp = if displayed.is_empty() {
+        quote! {
+            #[allow(dead_code)]
+            fn __stamp(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> ::sittir_core::types::KindId {
+                let _ = display;
+                grammar
+            }
         }
-        #[allow(dead_code)]
-        fn __stamp(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> ::sittir_core::types::KindId {
-            ::sittir_core::read::stamp(grammar, display, __shows, ::sittir_core::read::relaxes_nothing)
+    } else {
+        quote! {
+            #[allow(dead_code, unreachable_patterns)]
+            fn __stamp(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> ::sittir_core::types::KindId {
+                match display {
+                    #(#displayed)|* if display != grammar => display,
+                    _ => grammar,
+                }
+            }
         }
     };
     let stamp = attrs.stamp.as_ref().map_or_else(|| quote!(__stamp), |path| quote!(#path));
@@ -325,8 +334,8 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
                 fn takes_tagged(grammar: __Kind, display: __Kind, _named: bool) -> bool {
                     __variant(grammar, display).is_some()
                 }
-                fn shows(display: __Kind) -> bool {
-                    __shows(display)
+                fn decided_kind(grammar: __Kind, display: __Kind) -> __Kind {
+                    #stamp(grammar, display)
                 }
                 fn scalar(grammar: __Kind, display: __Kind) -> bool {
                     match __variant(grammar, display) {
@@ -912,20 +921,14 @@ fn envelope_body(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], height:
         }
     });
     let built = built(&quote!(#(#inits)*), height);
-    let (hidden, restore) = if attrs.wraps_hidden {
-        (
-            quote! {
-                let own = __rt::index_of(cursor);
-                let wrapped = __rt::survey(cursor).into_iter().find(|child| !child.entry()).ok_or(
-                    __rt::ReadError::Unadmitted { kind: ::sittir_core::read::grammar_id(&cursor.node()), index: own },
-                )?;
-                __rt::goto(cursor, wrapped.index);
-            },
-            quote!(__rt::goto(cursor, own);),
-        )
-    } else {
-        (quote!(), quote!())
+    let hidden = quote! {
+        let own = __rt::index_of(cursor);
+        let wrapped = __rt::survey(cursor).into_iter().find(|child| !child.entry()).ok_or(
+            __rt::ReadError::Unadmitted { kind: ::sittir_core::read::grammar_id(&cursor.node()), index: own },
+        )?;
+        __rt::goto(cursor, wrapped.index);
     };
+    let restore = quote!(__rt::goto(cursor, own););
     let field_ty = field.ty;
     let (read_content, take_layout) = if attrs.content_list {
         (
@@ -947,11 +950,10 @@ fn envelope_body(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], height:
             },
         )
     };
-    let wraps_hidden = attrs.wraps_hidden;
     Ok(Body {
         routes: quote! {
             fn router(grammar: __Kind, display: __Kind) -> ::core::option::Option<__rt::Router> {
-                <Self as __rt::ReadNode>::admits(grammar, display).then_some(__rt::Router::Envelope { wraps_hidden: #wraps_hidden, unit: <#inner as __rt::ReadNode>::unit_id, inner: <#inner as __rt::ReadNode>::router })
+                <Self as __rt::ReadNode>::admits(grammar, display).then_some(__rt::Router::Envelope { unit: <#inner as __rt::ReadNode>::unit_id, inner: <#inner as __rt::ReadNode>::router })
             }
         },
         items: quote!(),

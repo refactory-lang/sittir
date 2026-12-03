@@ -15,7 +15,7 @@ mod no_trivia;
 
 use no_trivia::NoTrivia;
 
-sittir_core::grammar_nodes!(NoTrivia; NoTrivia, Ident, Params, Block, Function, FunctionWithoutBody, ParamsWithoutTokenList, OneFunction, File, Inserted, Primitive, Type, Typed, Predefined, IsOrNot, TsIdent, TsNumber, Declarator, DeclarationKind, Terminator, Declaration, BlockTerminator, StatementBlock, Decimal, TypeIdent, NamedType, Named, Param, List, Owner, Name, TypeIdentOfChoice, NamedTypeOfChoice, NamedOfChoice);
+sittir_core::grammar_nodes!(NoTrivia; NoTrivia, Ident, Params, Block, Function, FunctionWithoutBody, ParamsWithoutTokenList, OneFunction, File, Inserted, Primitive, Type, Typed, Predefined, IsOrNot, TsIdent, TsNumber, Declarator, DeclarationKind, Terminator, Declaration, BlockTerminator, StatementBlock, Decimal, ClosureParam, NamedParam, Closure, Param, List, Owner, Name, ClosureParamOfChoice, NamedParamOfChoice, ClosureOfChoice);
 
 type Layout = Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>;
 
@@ -147,7 +147,7 @@ fn parse_rust(source: &str) -> tree_sitter::Tree {
 
 /// Read the tree's root into `T`, as tree 7, seating no sides.
 fn read<T: ReadNode>(tree: &tree_sitter::Tree, source: &str, depth: Depth) -> Result<T, ReadError> {
-    T::read(&mut tree.walk(), &mut ReadCtx::new(source, sittir_core::types::TreeId(7), T::shows), depth)
+    T::read(&mut tree.walk(), &mut ReadCtx::new(source, sittir_core::types::TreeId(7), T::decided_kind), depth)
 }
 
 /// A tree's trivia, every layout owner placed, as a read's side lookup, each
@@ -169,7 +169,7 @@ impl<'t> Table<'t> {
 impl SideLookup for Table<'_> {
     fn side(&self, index: sittir_core::types::NodeIndex, side: sittir_core::trivia_table::TriviaSide, edge_changed: bool) -> Box<dyn std::any::Any> {
         use sittir_core::trivia_table::Assigned;
-        let ctx = ReadCtx::new(self.source, sittir_core::types::TreeId(7), |_| false);
+        let ctx = ReadCtx::new(self.source, sittir_core::types::TreeId(7), |grammar, _| grammar);
         let source = |at: sittir_core::types::NodeIndex| {
             let node = sittir_core::engine::node_at_index(self.tree, at)?;
             let coord = ctx.coordinate(&node, at);
@@ -195,7 +195,7 @@ impl SideLookup for Table<'_> {
 fn read_seated<T: ReadNode>(source: &str, kind: KindId, nth: usize, depth: Depth) -> Result<T, ReadError> {
     let tree = parse(&sittir_rust::language(), source);
     let table = Table::of(&tree, source);
-    let read = T::read(&mut find(&tree, kind, nth), &mut ReadCtx::new(source, sittir_core::types::TreeId(7), T::shows).with_sides(&table), depth);
+    let read = T::read(&mut find(&tree, kind, nth), &mut ReadCtx::new(source, sittir_core::types::TreeId(7), T::decided_kind).with_sides(&table), depth);
     read
 }
 
@@ -223,7 +223,7 @@ fn read_nth<T: ReadNode>(
     nth: usize,
     depth: Depth,
 ) -> Result<T, ReadError> {
-    T::read(&mut find(tree, kind, nth), &mut ReadCtx::new(source, sittir_core::types::TreeId(7), T::shows), depth)
+    T::read(&mut find(tree, kind, nth), &mut ReadCtx::new(source, sittir_core::types::TreeId(7), T::decided_kind), depth)
 }
 
 /// What the read placed on a node beside its own coordinate, which every read
@@ -702,8 +702,8 @@ struct Decimal {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::_TYPE_IDENTIFIER, display, content = content, words = 5, built_words = 3)]
-struct TypeIdent {
+#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 5, built_words = 3)]
+struct ClosureParam {
     #[wire(key = "$_layout")]
     #[layout]
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
@@ -716,33 +716,22 @@ struct TypeIdent {
 
 #[derive(Debug, Clone, PartialEq, Node)]
 #[node(choice)]
-enum NamedType {
-    #[kind(kind::_TYPE_IDENTIFIER, display)]
-    TypeIdentifier(Box<TypeIdent>),
-    #[kind(kind::NEVER_TYPE)]
-    Never,
+enum NamedParam {
+    #[kind(kind::_CLOSURE_PARAMETER, display)]
+    ClosureParameter(Box<ClosureParam>),
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::FUNCTION_ITEM, layout = [kind::FN_KEYWORD, kind::DASH_GT])]
-struct Named {
+#[node(kind = kind::CLOSURE_PARAMETERS, layout = [kind::PIPE])]
+struct Closure {
     #[wire(key = "$_layout")]
     #[layout]
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME)]
-    name: SlotValue<Ident>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS)]
-    parameters: SlotValue<Params>,
-    #[wire(key = "_return_type")]
-    #[slot(field = field::RETURN_TYPE)]
-    return_type: Option<SlotValue<NamedType>>,
-    #[wire(key = "_body")]
-    #[slot(field = field::BODY)]
-    body: SlotValue<Box<Block>>,
+    #[slot(field = field::PARAMETERS, separator = kind::COMMA)]
+    parameters: Vec<SlotValue<NamedParam>>,
 }
 
 #[test]
@@ -765,13 +754,12 @@ fn coordinate_only<T>(envelope: Option<&sittir_core::layout::NodeLayout<T>>) -> 
 
 #[test]
 fn an_envelope_holds_its_content_and_the_trivia_its_content_was_given() {
-    let source = "fn f() -> T /* c */ {}";
-    let tree = parse_rust(source);
-    let _ = tree;
-    let f: Named = read_seated(source, kind::FUNCTION_ITEM, 0, Depth::All).unwrap();
-    let Some(SlotValue::Node(NamedType::TypeIdentifier(envelope))) = &f.return_type else { panic!("{:?}", f.return_type) };
-    assert_eq!(envelope.content.node().unwrap().text, "T");
-    assert_eq!(envelope.content.node().unwrap().layout, Some(coordinate_only(envelope.layout.as_deref())));
+    let source = "fn f() { |x /* c */| x; }";
+    let closure: Closure = read_seated(source, kind::CLOSURE_PARAMETERS, 0, Depth::All).unwrap();
+    let Some(SlotValue::Node(NamedParam::ClosureParameter(envelope))) = closure.parameters.first() else { panic!("{:?}", closure.parameters) };
+    let content = envelope.content.node().unwrap();
+    assert_eq!(content.text, "x");
+    assert_eq!(content.layout, Some(coordinate_only(content.layout.as_deref())));
     assert_eq!(trivia_spans(&envelope.layout, "trailing"), vec![(12, 19)]);
 }
 
@@ -832,7 +820,7 @@ fn a_row_read_equals_the_same_node_in_a_whole_read_trivia_included() {
     let source = "// lead\nfn f() { fn g() {} } // trail\n";
     let tree = parse_rust(source);
     let table = Table::of(&tree, source);
-    let mut ctx = ReadCtx::new(source, sittir_core::types::TreeId(7), <File as ReadNode>::shows).with_sides(&table);
+    let mut ctx = ReadCtx::new(source, sittir_core::types::TreeId(7), <File as ReadNode>::decided_kind).with_sides(&table);
     let whole: File = File::read(&mut tree.walk(), &mut ctx, Depth::All).unwrap();
     let shallow: File = File::read(&mut tree.walk(), &mut ctx, Depth::ONE).unwrap();
     let index = shallow.statements[0].coord().unwrap().index;
@@ -862,8 +850,8 @@ enum Name {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::_TYPE_IDENTIFIER, display, content = content, words = 5, built_words = 3)]
-struct TypeIdentOfChoice {
+#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 5, built_words = 3)]
+struct ClosureParamOfChoice {
     #[wire(key = "$_layout")]
     #[layout]
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
@@ -876,43 +864,32 @@ struct TypeIdentOfChoice {
 
 #[derive(Debug, Clone, PartialEq, Node)]
 #[node(choice)]
-enum NamedTypeOfChoice {
-    #[kind(kind::_TYPE_IDENTIFIER, display)]
-    TypeIdentifier(TypeIdentOfChoice),
+enum NamedParamOfChoice {
+    #[kind(kind::_CLOSURE_PARAMETER, display)]
+    ClosureParameter(ClosureParamOfChoice),
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::FUNCTION_ITEM, layout = [kind::FN_KEYWORD, kind::DASH_GT])]
-struct NamedOfChoice {
+#[node(kind = kind::CLOSURE_PARAMETERS, layout = [kind::PIPE])]
+struct ClosureOfChoice {
     #[wire(key = "$_layout")]
     #[layout]
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME)]
-    name: SlotValue<Ident>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS)]
-    parameters: SlotValue<Params>,
-    #[wire(key = "_return_type")]
-    #[slot(field = field::RETURN_TYPE)]
-    return_type: Option<SlotValue<NamedTypeOfChoice>>,
-    #[wire(key = "_body")]
-    #[slot(field = field::BODY)]
-    body: SlotValue<Box<Block>>,
+    #[slot(field = field::PARAMETERS, separator = kind::COMMA)]
+    parameters: Vec<SlotValue<NamedParamOfChoice>>,
 }
 
 #[test]
 fn an_envelope_over_a_choice_holds_the_trivia_its_content_variant_was_given() {
-    let source = "fn f() -> T /* c */ {}";
-    let tree = parse_rust(source);
-    let _ = tree;
-    let f: NamedOfChoice = read_seated(source, kind::FUNCTION_ITEM, 0, Depth::All).unwrap();
-    let Some(SlotValue::Node(NamedTypeOfChoice::TypeIdentifier(envelope))) = &f.return_type else { panic!("{:?}", f.return_type) };
+    let source = "fn f() { |x /* c */| x; }";
+    let closure: ClosureOfChoice = read_seated(source, kind::CLOSURE_PARAMETERS, 0, Depth::All).unwrap();
+    let Some(SlotValue::Node(NamedParamOfChoice::ClosureParameter(envelope))) = closure.parameters.first() else { panic!("{:?}", closure.parameters) };
     let Some(Name::Ident(ident)) = envelope.content.node() else { panic!("{:?}", envelope.content) };
-    assert_eq!(ident.text, "T");
-    assert_eq!(ident.layout, Some(coordinate_only(envelope.layout.as_deref())));
+    assert_eq!(ident.text, "x");
+    assert_eq!(ident.layout, Some(coordinate_only(ident.layout.as_deref())));
     assert_eq!(trivia_spans(&envelope.layout, "trailing"), vec![(12, 19)]);
 }
 
@@ -923,7 +900,7 @@ fn a_coordinate_reads_one_level_into_its_generated_node() {
     let source = "fn f() { g(); }\n";
     let tree = parse_rust(source);
     let mut cursor = find(&tree, kind::FUNCTION_ITEM, 0);
-    let mut ctx = ReadCtx::new(source, sittir_core::types::TreeId(7), <FunctionItemNode as ReadNode>::shows);
+    let mut ctx = ReadCtx::new(source, sittir_core::types::TreeId(7), <FunctionItemNode as ReadNode>::decided_kind);
     let read = FunctionItemNode::read_coordinate(&mut cursor, &mut ctx).expect("a generated node reads a coordinate").unwrap();
     let direct = read_nth::<FunctionItemNode>(&tree, source, kind::FUNCTION_ITEM, 0, Depth::ONE).unwrap();
     assert_eq!(read, direct);
