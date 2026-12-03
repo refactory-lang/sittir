@@ -1219,14 +1219,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.module.open: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.parameter.dimensions: routed, but its interface does not declare it"
   },
   {

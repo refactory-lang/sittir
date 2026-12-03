@@ -8268,7 +8268,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.signature': 'static';
 		readonly 'declaration.member.method.signature.abstract': 'static';
 		readonly 'declaration.member.static_block': never;
-		readonly 'declaration.module': never;
+		readonly 'declaration.module': 'reflective';
 		readonly 'declaration.parameter': never;
 		readonly 'declaration.parameter.receiver': never;
 		readonly 'declaration.parameter.variadic': never;

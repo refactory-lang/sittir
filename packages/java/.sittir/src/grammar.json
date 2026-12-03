@@ -4574,13 +4574,13 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "open",
+              "name": "reflective",
               "content": {
                 "type": "SYMBOL",
                 "name": "_kw_open"
               },
               "metadata": {
-                "fieldSource": "enriched"
+                "fieldSource": "override"
               }
             },
             {

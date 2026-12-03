@@ -115642,6 +115642,7 @@ export const build: PortableBuildTable = {
 		'NullableTypes',
 		'ObjectOriented',
 		'ObjectPatterns',
+		'OpenModules',
 		'OpenTypeExtension',
 		'OperatorOverloading',
 		'OptionalChaining',

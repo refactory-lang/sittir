@@ -5142,7 +5142,7 @@ export function buildModuleDeclaration<
 export function buildModuleDeclaration(config: T.ModuleDeclaration.Config): T.ModuleDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ModuleDeclaration, [config]);
 	const _annotations = listStorage<NonNullable<T.ModuleDeclaration['_annotations']>>(config.annotations ?? []);
-	const _open = strictBooleanStorage(config.open);
+	const _reflective = strictBooleanStorage(config.reflective);
 	const _name = config.name;
 	const _body = orDefault(
 		wrapHoisted(
@@ -5157,17 +5157,22 @@ export function buildModuleDeclaration(config: T.ModuleDeclaration.Config): T.Mo
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'module_declaration', { annotations: _annotations, open: _open, name: _name, body: _body });
+		admitChildren(handle, 'module_declaration', {
+			annotations: _annotations,
+			reflective: _reflective,
+			name: _name,
+			body: _body
+		});
 	const node = {
 		$type: TSKindId.ModuleDeclaration as const,
 		_annotations,
-		_open,
+		_reflective,
 		_name,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		annotations: () => hydrateStoredSlots(node, '_annotations'),
-		open: () => _open,
+		reflective: () => _reflective,
 		name: () => hydrateStoredSlot(node, '_name'),
 		body: () =>
 			hoistRead(hydrateStoredSlot(node, '_body'), [storedHop('moduleDirectives', '_module_directives', true)], true),
@@ -5184,7 +5189,7 @@ export function buildModuleDeclaration(config: T.ModuleDeclaration.Config): T.Mo
 	};
 	node.$with = {
 		annotations: buildModuleDeclaration$with$annotations,
-		open: buildModuleDeclaration$with$open,
+		reflective: buildModuleDeclaration$with$reflective,
 		name: buildModuleDeclaration$with$name,
 		body: buildModuleDeclaration$with$body,
 		[RECEIVER]: node
@@ -5203,9 +5208,9 @@ function buildModuleDeclaration$with(node: Held, setter: string, args: readonly 
 					buildModuleDeclaration({ ...config, annotations: restItems('annotations', values) })
 				)
 			);
-		case 'open':
-			return applySetter(args, (value?: Admit<NonNullable<T.ModuleDeclaration.Config>['open']>) =>
-				rebuilt(node, handle, () => buildModuleDeclaration({ ...config, open: value }))
+		case 'reflective':
+			return applySetter(args, (value?: Admit<NonNullable<T.ModuleDeclaration.Config>['reflective']>) =>
+				rebuilt(node, handle, () => buildModuleDeclaration({ ...config, reflective: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
@@ -5240,8 +5245,8 @@ function buildModuleDeclaration$with(node: Held, setter: string, args: readonly 
 function buildModuleDeclaration$with$annotations(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildModuleDeclaration$with(receiverOf(this, '$with.annotations'), 'annotations', args);
 }
-function buildModuleDeclaration$with$open(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildModuleDeclaration$with(receiverOf(this, '$with.open'), 'open', args);
+function buildModuleDeclaration$with$reflective(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildModuleDeclaration$with(receiverOf(this, '$with.reflective'), 'reflective', args);
 }
 function buildModuleDeclaration$with$name(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildModuleDeclaration$with(receiverOf(this, '$with.name'), 'name', args);

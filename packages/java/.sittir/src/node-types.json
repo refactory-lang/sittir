@@ -3417,7 +3417,7 @@
           }
         ]
       },
-      "open": {
+      "reflective": {
         "multiple": false,
         "required": false,
         "types": [

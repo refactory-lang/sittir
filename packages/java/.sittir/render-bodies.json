@@ -3600,19 +3600,19 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "open",
+					"test": "reflective",
 					"body": [
 						{
 							"kind": "seam",
-							"field": "open_before"
+							"field": "reflective_before"
 						},
 						{
 							"kind": "slot",
-							"name": "open"
+							"name": "reflective"
 						},
 						{
 							"kind": "seam",
-							"field": "open_after"
+							"field": "reflective_after"
 						}
 					]
 				}

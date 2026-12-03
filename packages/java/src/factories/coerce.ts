@@ -3945,9 +3945,9 @@ export function resolveModuleDeclaration_annotations(
 	return _resolveMany<T.MarkerAnnotation | T.Annotation>(value, _K0, _super_annotation);
 }
 
-export function resolveModuleDeclaration_open(
-	value: T.ModuleDeclaration.LooseConfig['open']
-): Admit<T.ModuleDeclaration['_open']> {
+export function resolveModuleDeclaration_reflective(
+	value: T.ModuleDeclaration.LooseConfig['reflective']
+): Admit<T.ModuleDeclaration['_reflective']> {
 	return _resolveBooleanKeyword(value);
 }
 
@@ -3974,7 +3974,7 @@ export function coerceToModuleDeclaration(
 	currentHandle()?.admit?.(TSKindId.ModuleDeclaration, [input]);
 	return F.buildModuleDeclaration({
 		annotations: resolveModuleDeclaration_annotations(input.annotations),
-		open: resolveModuleDeclaration_open(input.open),
+		reflective: resolveModuleDeclaration_reflective(input.reflective),
 		name: resolveModuleDeclaration_name(input.name),
 		body: resolveModuleDeclaration_body(input.body)
 	});
@@ -7832,7 +7832,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		annotation_argument_list: ['contents'],
 		element_value_pair: ['key', 'value'],
 		element_value_array_initializer: ['elementValues'],
-		module_declaration: ['annotations', 'open', 'name', 'body'],
+		module_declaration: ['annotations', 'reflective', 'name', 'body'],
 		module_body: ['moduleDirectives'],
 		requires_module_directive: ['modifiers', 'module'],
 		exports_module_directive: ['package', 'modules'],

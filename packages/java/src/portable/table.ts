@@ -4632,26 +4632,6 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'open',
-							steps: [
-								{
-									key: 'open',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [242, 'open'],
-									kinds: [113],
-									tokens: {
-										open: 113
-									},
-									presence: true
-								}
-							]
-						},
-						{
 							name: 'name',
 							steps: [
 								{
@@ -4703,7 +4683,22 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					flags: {
+						reflective: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'reflective',
+											optional: true
+										}
+									],
+									kind: 113,
+									presence: true
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
@@ -4711,7 +4706,8 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			]
+			],
+			flags: ['reflective']
 		},
 		'declaration.parameter': {
 			root: true,
@@ -17070,6 +17066,7 @@ export const build: PortableBuildTable = {
 		'NullableTypes',
 		'ObjectOriented',
 		'ObjectPatterns',
+		'OpenModules',
 		'OpenTypeExtension',
 		'OperatorOverloading',
 		'OptionalChaining',

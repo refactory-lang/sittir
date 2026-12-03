@@ -4153,17 +4153,6 @@
           ]
         },
         {
-          "name": "open",
-          "route": "slot",
-          "slot": "open",
-          "path": [
-            {
-              "owner": "module_declaration",
-              "slot": "open"
-            }
-          ]
-        },
-        {
           "name": "name",
           "route": "slot",
           "slot": "name",
@@ -4184,6 +4173,19 @@
               "slot": "body"
             }
           ]
+        },
+        {
+          "name": "reflective",
+          "route": "presence",
+          "via": [],
+          "token": "open",
+          "path": [
+            {
+              "owner": "module_declaration",
+              "slot": "reflective"
+            }
+          ],
+          "flag": true
         }
       ]
     },

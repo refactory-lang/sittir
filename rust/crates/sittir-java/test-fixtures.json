@@ -1386,7 +1386,7 @@
               "$type": 1
             }
           },
-          "_open": false
+          "_reflective": false
         },
         {
           "$type": 242,
@@ -1406,7 +1406,7 @@
               "$type": 1
             }
           },
-          "_open": true
+          "_reflective": true
         }
       ]
     },
@@ -1446,7 +1446,7 @@
           "$type": 1
         }
       },
-      "_open": false
+      "_reflective": false
     },
     "kind": "render",
     "pattern": "module_declaration",
@@ -1484,7 +1484,7 @@
           "$type": 1
         }
       },
-      "_open": true
+      "_reflective": true
     },
     "kind": "render",
     "pattern": "module_declaration",
@@ -1700,7 +1700,7 @@
               "$type": 1
             }
           },
-          "_open": false
+          "_reflective": false
         }
       ]
     },
@@ -1812,7 +1812,7 @@
           "$type": 1
         }
       },
-      "_open": false
+      "_reflective": false
     },
     "kind": "render",
     "pattern": "module_declaration",
@@ -2296,7 +2296,7 @@
               "$type": 1
             }
           },
-          "_open": false
+          "_reflective": false
         },
         {
           "$type": 242,
@@ -2324,7 +2324,7 @@
               "$type": 1
             }
           },
-          "_open": true
+          "_reflective": true
         }
       ]
     },
@@ -2372,7 +2372,7 @@
           "$type": 1
         }
       },
-      "_open": false
+      "_reflective": false
     },
     "kind": "render",
     "pattern": "module_declaration",
@@ -2418,7 +2418,7 @@
           "$type": 1
         }
       },
-      "_open": true
+      "_reflective": true
     },
     "kind": "render",
     "pattern": "module_declaration",
@@ -2634,7 +2634,7 @@
               "$type": 1
             }
           },
-          "_open": false
+          "_reflective": false
         }
       ]
     },
@@ -2696,7 +2696,7 @@
           "$type": 1
         }
       },
-      "_open": false
+      "_reflective": false
     },
     "kind": "render",
     "pattern": "module_declaration",
@@ -2982,7 +2982,7 @@
               }
             }
           },
-          "_open": false
+          "_reflective": false
         }
       ]
     },
@@ -3059,7 +3059,7 @@
           }
         }
       },
-      "_open": false
+      "_reflective": false
     },
     "kind": "render",
     "pattern": "module_declaration",
@@ -3676,7 +3676,7 @@
               }
             }
           },
-          "_open": false
+          "_reflective": false
         }
       ]
     },
@@ -4019,7 +4019,7 @@
           }
         }
       },
-      "_open": false
+      "_reflective": false
     },
     "kind": "render",
     "pattern": "module_declaration",

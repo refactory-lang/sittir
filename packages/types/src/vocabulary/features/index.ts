@@ -133,6 +133,7 @@ export type { NonNullAssertions } from './type-annotations/nullable-types/non-nu
 export type { NullableTypes } from './type-annotations/nullable-types/index.ts';
 export type { ObjectOriented } from './object-oriented/index.ts';
 export type { ObjectPatterns } from './destructuring/object-patterns/index.ts';
+export type { OpenModules } from './modules/module-declarations/open-modules/index.ts';
 export type { OpenTypeExtension } from './open-type-extension/index.ts';
 export type { OperatorOverloading } from './operator-overloading/index.ts';
 export type { OptionalChaining } from './optional-chaining/index.ts';

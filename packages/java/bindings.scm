@@ -40,6 +40,7 @@
 (type_parameter) @declaration.type_parameter
 (type_parameter type_bound: (_) @bounds)
 (module_declaration) @declaration.module
+(module_declaration open: "open" @reflective)
 ((method_declaration (modifiers "public")) @declaration.member.method.public)
 ((method_declaration (modifiers "private")) @declaration.member.method.private)
 ((method_declaration (modifiers "protected")) @declaration.member.method.protected)

@@ -298,7 +298,7 @@ export const records = {
 		words: 10,
 		builtWords: 6,
 		annotations: { word: 3, width: 1, run: 3, forms: 1, built: 3 },
-		open: { word: 2, bit: 0 },
+		reflective: { word: 2, bit: 0 },
 		name: { word: 4, width: 3, forms: 1, built: 4 },
 		body: { word: 7, width: 3, forms: 1, built: 5 }
 	},

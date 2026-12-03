@@ -124,6 +124,7 @@ import type * as namedArguments from './features/named-arguments/index.ts';
 import type * as nonNullAssertions from './features/type-annotations/nullable-types/non-null-assertions/index.ts';
 import type * as nullableTypes from './features/type-annotations/nullable-types/index.ts';
 import type * as objectPatterns from './features/destructuring/object-patterns/index.ts';
+import type * as openModules from './features/modules/module-declarations/open-modules/index.ts';
 import type * as openTypeExtension from './features/open-type-extension/index.ts';
 import type * as optionalChaining from './features/optional-chaining/index.ts';
 import type * as optionalMembers from './features/type-annotations/optional-members/index.ts';
@@ -1929,7 +1930,9 @@ declare module './declaration.ts' {
 		interface Module<
 			G extends GrammarMap,
 			K extends gate.Under<'declaration.module'> = 'declaration.module'
-		> extends moduleDeclarations.Declaration.Module<G, K> {}
+		> extends moduleDeclarations.Declaration.Module<G, K> {
+			readonly reflective?: gate.In<G, features.OpenModules, openModules.Declaration.Module<G, K>['reflective']>;
+		}
 		namespace Module {
 			interface External<
 				G extends GrammarMap,
@@ -7551,7 +7554,17 @@ declare module './utils.ts' {
 		readonly 'declaration.member.signature.construct': { readonly abstract: features.AbstractClasses };
 		readonly 'declaration.member.signature.index': { readonly readonly: object };
 		readonly 'declaration.member.signature.index.mapped': { readonly readonly: object };
-		readonly 'declaration.module.foreign': { readonly unsafe: features.UnsafeCode };
+		readonly 'declaration.module': { readonly reflective: features.OpenModules };
+		readonly 'declaration.module.external': { readonly reflective: features.OpenModules };
+		readonly 'declaration.module.foreign': {
+			readonly reflective: features.OpenModules;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.module.private': { readonly reflective: features.OpenModules };
+		readonly 'declaration.module.public': { readonly reflective: features.OpenModules };
+		readonly 'declaration.module.public.internal': { readonly reflective: features.OpenModules };
+		readonly 'declaration.module.public.parent': { readonly reflective: features.OpenModules };
+		readonly 'declaration.module.public.restricted': { readonly reflective: features.OpenModules };
 		readonly 'declaration.parameter': {
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;

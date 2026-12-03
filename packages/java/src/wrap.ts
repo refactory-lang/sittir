@@ -5439,8 +5439,8 @@ export function wrapModuleDeclaration(data: T.ModuleDeclaration, tree: TreeHandl
 		annotations() {
 			return hydrateSlots<T.MarkerAnnotation | T.Annotation>(this, '_annotations', tree);
 		},
-		open() {
-			return this._open;
+		reflective() {
+			return this._reflective;
 		},
 		name() {
 			return hydrateSlot<T.Identifier | T.ScopedIdentifier>(this, '_name', tree);
@@ -5474,7 +5474,7 @@ export function wrapModuleDeclaration(data: T.ModuleDeclaration, tree: TreeHandl
 	};
 	node.$with = {
 		annotations: wrapModuleDeclaration$with$annotations,
-		open: wrapModuleDeclaration$with$open,
+		reflective: wrapModuleDeclaration$with$reflective,
 		name: wrapModuleDeclaration$with$name,
 		body: wrapModuleDeclaration$with$body,
 		[RECEIVER]: node
@@ -5499,11 +5499,11 @@ function wrapModuleDeclaration$with(node: Held, setter: string, args: readonly u
 					)
 				)
 			);
-		case 'open':
-			return applySetter(args, (v: NonNullable<T.ModuleDeclaration['_open']>) =>
+		case 'reflective':
+			return applySetter(args, (v: NonNullable<T.ModuleDeclaration['_reflective']>) =>
 				rebuilt(node, handle, () =>
 					wrapModuleDeclaration(
-						{ ...$edited(data), _open: admitSlot(handle, TSKindId.ModuleDeclaration, 'open', v) },
+						{ ...$edited(data), _reflective: admitSlot(handle, TSKindId.ModuleDeclaration, 'reflective', v) },
 						tree
 					)
 				)
@@ -5551,8 +5551,8 @@ function wrapModuleDeclaration$with(node: Held, setter: string, args: readonly u
 function wrapModuleDeclaration$with$annotations(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapModuleDeclaration$with(receiverOf(this, '$with.annotations'), 'annotations', args);
 }
-function wrapModuleDeclaration$with$open(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapModuleDeclaration$with(receiverOf(this, '$with.open'), 'open', args);
+function wrapModuleDeclaration$with$reflective(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapModuleDeclaration$with(receiverOf(this, '$with.reflective'), 'reflective', args);
 }
 function wrapModuleDeclaration$with$name(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapModuleDeclaration$with(receiverOf(this, '$with.name'), 'name', args);
@@ -16018,7 +16018,7 @@ function viewElementValueArrayInitializer(
 function viewModuleDeclaration$annotations(this: RecordHandle) {
 	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, 1, 3, 1, 3);
 }
-function viewModuleDeclaration$open(this: RecordHandle) {
+function viewModuleDeclaration$reflective(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewModuleDeclaration$name(this: RecordHandle) {
@@ -16047,7 +16047,7 @@ function viewModuleDeclaration(data: RecordPosition, tree: TreeHandle): T.Module
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		annotations: viewModuleDeclaration$annotations,
-		open: viewModuleDeclaration$open,
+		reflective: viewModuleDeclaration$reflective,
 		name: viewModuleDeclaration$name,
 		body: viewModuleDeclaration$body,
 		$with: undefined as unknown as object,
@@ -16063,7 +16063,7 @@ function viewModuleDeclaration(data: RecordPosition, tree: TreeHandle): T.Module
 	};
 	node.$with = {
 		annotations: $with$annotations,
-		open: $with$open,
+		reflective: $with$reflective,
 		name: $with$name,
 		body: $with$body,
 		[RECEIVER]: node
@@ -19964,9 +19964,6 @@ function $with$name(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$object(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.object'), _wrap, 'object', args);
 }
-function $with$open(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.open'), _wrap, 'open', args);
-}
 function $with$operand(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.operand'), _wrap, 'operand', args);
 }
@@ -20005,6 +20002,9 @@ function $with$receiverParameter(this: Received<RecordPosition>, ...args: unknow
 }
 function $with$recordPatternBody(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.recordPatternBody'), _wrap, 'recordPatternBody', args);
+}
+function $with$reflective(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.reflective'), _wrap, 'reflective', args);
 }
 function $with$resources(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.resources'), _wrap, 'resources', args);

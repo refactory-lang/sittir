@@ -4065,17 +4065,17 @@ export interface ElementValueArrayInitializer {
 export interface ModuleDeclaration {
 	readonly $type: TSKindId.ModuleDeclaration;
 	readonly _annotations: readonly (MarkerAnnotation | Annotation)[];
-	readonly _open: boolean;
+	readonly _reflective: boolean;
 	readonly _name: Identifier | ScopedIdentifier;
 	readonly _body: ModuleBody;
 	readonly __slotNames__?: {
 		readonly _annotations: 'annotations';
-		readonly _open: 'open';
+		readonly _reflective: 'reflective';
 		readonly _name: 'name';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly open?: BaseBooleanKeyword<'open'>;
+		readonly reflective?: BaseBooleanKeyword<'open'>;
 		readonly body: readonly ModuleDirective[];
 	};
 	readonly __wrapperHints__?: {
@@ -4086,12 +4086,12 @@ export interface ModuleDeclaration {
 	};
 	readonly __slotHints__?: {
 		readonly annotations: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
-		readonly open: SlotHint<NonNullable<T.ModuleDeclaration.Config>['open'], true>;
+		readonly reflective: SlotHint<NonNullable<T.ModuleDeclaration.Config>['reflective'], true>;
 		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
 		readonly body: SlotHint<NonNullable<T.ModuleDeclaration.Config>['body']>;
 	};
 	readonly annotations: () => readonly (MarkerAnnotation | Annotation)[];
-	readonly open: () => boolean;
+	readonly reflective: () => boolean;
 	readonly name: () => Identifier | ScopedIdentifier;
 	readonly body: () => readonly ModuleDirective[];
 }
@@ -8441,7 +8441,7 @@ export namespace ModuleDeclaration {
 			};
 			readonly before?: LayoutKindId;
 			readonly moduleKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly openKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly reflective?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }

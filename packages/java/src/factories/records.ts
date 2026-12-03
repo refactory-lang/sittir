@@ -7000,7 +7000,7 @@ export function buildModuleDeclaration<
 export function buildModuleDeclaration(config: T.ModuleDeclaration.Config): T.ModuleDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ModuleDeclaration, [config]);
 	const _annotations = listStorage<NonNullable<T.ModuleDeclaration['_annotations']>>(config.annotations ?? []);
-	const _open = strictBooleanStorage(config.open);
+	const _reflective = strictBooleanStorage(config.reflective);
 	const _name = config.name;
 	const _body = orDefault(
 		wrapHoisted(
@@ -7015,13 +7015,18 @@ export function buildModuleDeclaration(config: T.ModuleDeclaration.Config): T.Mo
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'module_declaration', { annotations: _annotations, open: _open, name: _name, body: _body });
+		admitChildren(handle, 'module_declaration', {
+			annotations: _annotations,
+			reflective: _reflective,
+			name: _name,
+			body: _body
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ModuleDeclaration as const, { _annotations, _open, _name, _body });
+	handle?.verifyStored?.(TSKindId.ModuleDeclaration as const, { _annotations, _reflective, _name, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ModuleDeclaration as const);
 		storeList(arena, record, 3, 3, _annotations);
-		if (_open) storeFlag(record.data, record.base + 2, 1);
+		if (_reflective) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 4, 4, _name);
 		storeCell(arena, record, 5, 7, _body);
 		const node = arena.view(record);
@@ -7032,7 +7037,7 @@ export function buildModuleDeclaration(config: T.ModuleDeclaration.Config): T.Mo
 function buildModuleDeclaration$patch(source: object, config: T.ModuleDeclaration.Config): T.ModuleDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ModuleDeclaration, [config]);
 	const _annotations = listStorage<NonNullable<T.ModuleDeclaration['_annotations']>>(config.annotations ?? []);
-	const _open = strictBooleanStorage(config.open);
+	const _reflective = strictBooleanStorage(config.reflective);
 	const _name = config.name;
 	const _body = orDefault(
 		wrapHoisted(
@@ -7047,13 +7052,18 @@ function buildModuleDeclaration$patch(source: object, config: T.ModuleDeclaratio
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'module_declaration', { annotations: _annotations, open: _open, name: _name, body: _body });
+		admitChildren(handle, 'module_declaration', {
+			annotations: _annotations,
+			reflective: _reflective,
+			name: _name,
+			body: _body
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ModuleDeclaration as const, { _annotations, _open, _name, _body });
+	handle?.verifyStored?.(TSKindId.ModuleDeclaration as const, { _annotations, _reflective, _name, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ModuleDeclaration as const);
 		patchList(arena, record, 3, 3, _annotations);
-		patchFlag(record, 2, 1, _open);
+		patchFlag(record, 2, 1, _reflective);
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 5, 7, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
@@ -7064,7 +7074,7 @@ function buildModuleDeclaration$set(
 	source: object,
 	...[slot, input]:
 		| ['annotations', Partial<T.ModuleDeclaration.Config>]
-		| ['open', Partial<T.ModuleDeclaration.Config>]
+		| ['reflective', Partial<T.ModuleDeclaration.Config>]
 		| ['name', Partial<T.ModuleDeclaration.Config>]
 		| ['body', Partial<T.ModuleDeclaration.Config>]
 ): T.ModuleDeclaration.Bound {
@@ -7072,7 +7082,7 @@ function buildModuleDeclaration$set(
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'annotations':
-			case 'open':
+			case 'reflective':
 			case 'name':
 			case 'body':
 				return buildModuleDeclaration$patch(source, { ...(inputs.config as T.ModuleDeclaration.Config), ...input });
@@ -7091,16 +7101,16 @@ function buildModuleDeclaration$set(
 				_annotations
 			) as unknown as T.ModuleDeclaration.Bound;
 		}
-		case 'open': {
+		case 'reflective': {
 			const config = input;
-			const _open = strictBooleanStorage(config.open);
+			const _reflective = strictBooleanStorage(config.reflective);
 			return setSlot(
 				source,
 				TSKindId.ModuleDeclaration as const,
 				'module_declaration',
 				1,
-				'open',
-				_open
+				'reflective',
+				_reflective
 			) as unknown as T.ModuleDeclaration.Bound;
 		}
 		case 'name': {
@@ -7148,9 +7158,9 @@ function withModuleDeclaration(node: object, setter: string, args: readonly unkn
 					buildModuleDeclaration$set(node, 'annotations', { annotations: restItems('annotations', values) })
 				)
 			);
-		case 'open':
-			return applySetter(args, (value?: Admit<NonNullable<T.ModuleDeclaration.Config>['open']>) =>
-				rebuilt(node, handle, () => buildModuleDeclaration$set(node, 'open', { open: value }))
+		case 'reflective':
+			return applySetter(args, (value?: Admit<NonNullable<T.ModuleDeclaration.Config>['reflective']>) =>
+				rebuilt(node, handle, () => buildModuleDeclaration$set(node, 'reflective', { reflective: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>

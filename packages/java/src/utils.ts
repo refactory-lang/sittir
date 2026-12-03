@@ -283,7 +283,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	240: [['elementValues', 0, undefined, '_element_values']],
 	242: [
 		['annotations', 0, undefined, '_annotations'],
-		['open', 1, 'open', '_open', 113],
+		['reflective', 1, 'open', '_reflective', 113],
 		['name', 2, undefined, '_name'],
 		['body', 3, undefined, '_body']
 	],
@@ -1609,9 +1609,9 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'ModuleDeclaration.name', 'buildIdentifier(…)', [1, 273]],
 			['_body', 'ModuleDeclaration.body', 'a built ModuleBody', [243]]
 		],
-		booleans: [['_open', 'ModuleDeclaration.open']],
+		booleans: [['_reflective', 'ModuleDeclaration.reflective']],
 		hoisted: [['body', 'ModuleDeclaration.body', 'a built ModuleBody', [243, 244]]],
-		config: ['annotations', 'open', 'name', 'body'],
+		config: ['annotations', 'reflective', 'name', 'body'],
 		lists: [['annotations', false, 'key']]
 	},
 	243: {

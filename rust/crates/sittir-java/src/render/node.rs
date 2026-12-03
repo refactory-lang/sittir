@@ -18211,7 +18211,7 @@ fn prepare_element_value_array_initializer<N: ElementValueArrayInitializerPrepar
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::MODULE_DECLARATION, layout = [kind::MODULE_KEYWORD], words = 10, built_words = 6, order = [annotations, open, name, body], edges = ([slot(annotations), slot(open), token(kind::MODULE_KEYWORD)], [slot(body)]), fields = ModuleDeclarationFields, prepare = ModuleDeclarationPrepare, view = ModuleDeclarationNodeRecord, prepare_fn = prepare_module_declaration)]
+#[node(kind = kind::MODULE_DECLARATION, layout = [kind::MODULE_KEYWORD], words = 10, built_words = 6, order = [annotations, reflective, name, body], edges = ([slot(annotations), slot(reflective), token(kind::MODULE_KEYWORD)], [slot(body)]), fields = ModuleDeclarationFields, prepare = ModuleDeclarationPrepare, view = ModuleDeclarationNodeRecord, prepare_fn = prepare_module_declaration)]
 pub struct ModuleDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18221,9 +18221,9 @@ pub struct ModuleDeclarationNode {
     #[wire(key = "_annotations")]
     #[slot(field = field::ANNOTATIONS, word = 3, width = 1, run = 3, forms = 1, built = 3, seated)]
     pub annotations: Vec<::sittir_core::SlotValue<ArrayCreationExpressionAnnotationsNodeSlot>>,
-    #[wire(key = "_open")]
-    #[slot(field = field::OPEN, presence = kind::OPEN_KEYWORD, word = 2, bit = 0)]
-    pub open: bool,
+    #[wire(key = "_reflective")]
+    #[slot(field = field::REFLECTIVE, presence = kind::OPEN_KEYWORD, word = 2, bit = 0)]
+    pub reflective: bool,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 4, width = 3, forms = 1, built = 4)]
     pub name: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
@@ -33290,13 +33290,13 @@ fn render_module_declaration<N: ModuleDeclarationFields + ?Sized>(node: &N, w: &
     };
     let body = node.body();
     let name = node.name();
-    let open = View::new(node.open(), "open");
+    let reflective = View::new(node.reflective(), "open");
     w.edge(::sittir_core::types::KindId(242), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     annotations.render(w)?;
-    if open.is_present() {
-        w.site_at(options::SITE_MODULE_DECLARATION_OPEN_BEFORE);
-        open.render(w)?;
-        w.site_at(options::SITE_MODULE_DECLARATION_OPEN_AFTER);
+    if reflective.is_present() {
+        w.site_at(options::SITE_MODULE_DECLARATION_REFLECTIVE_BEFORE);
+        reflective.render(w)?;
+        w.site_at(options::SITE_MODULE_DECLARATION_REFLECTIVE_AFTER);
     }
     w.site_at(options::SITE_MODULE_DECLARATION_MODULE_KEYWORD_BEFORE);
     w.text("module")?;

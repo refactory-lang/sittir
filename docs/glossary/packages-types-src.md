@@ -2475,3 +2475,15 @@ The static-imports statement feature.
 ### `packages/types/src/vocabulary/features/modules/static-imports/statement.ts::Statement::Import`
 
 An import statement that may import a type's static members: its `static` flag says so (Java's `import static a.B.c;`).
+
+### `packages/types/src/vocabulary/features/modules/module-declarations/open-modules/index.ts::OpenModules`
+
+The open-modules feature: a module that opens all of its packages to reflection at run time. It gates the `reflective` flag on a module declaration.
+
+### `packages/types/src/vocabulary/features/modules/module-declarations/open-modules/declaration.ts::Declaration`
+
+The open-modules declaration feature.
+
+### `packages/types/src/vocabulary/features/modules/module-declarations/open-modules/declaration.ts::Declaration::Module`
+
+A module declaration that may open all of its packages to reflection: its `reflective` flag says so (Java's `open module m {}`).

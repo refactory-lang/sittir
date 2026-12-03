@@ -729,10 +729,10 @@ pub const SITE_MODULE_DECLARATION_ANNOTATIONS_MARKER_ANNOTATION_AFTER: SiteId = 
 pub const SITE_MODULE_DECLARATION_ANNOTATIONS_END: SiteId = SiteId(720);
 pub const SITE_MODULE_DECLARATION_ANNOTATIONS_START: SiteId = SiteId(721);
 pub const SITE_MODULE_DECLARATION_ANNOTATIONS_SEPARATOR_SPACE: SiteId = SiteId(722);
-pub const SITE_MODULE_DECLARATION_MODULE_KEYWORD_BEFORE: SiteId = SiteId(723);
-pub const SITE_MODULE_DECLARATION_MODULE_KEYWORD_AFTER: SiteId = SiteId(724);
-pub const SITE_MODULE_DECLARATION_OPEN_BEFORE: SiteId = SiteId(725);
-pub const SITE_MODULE_DECLARATION_OPEN_AFTER: SiteId = SiteId(726);
+pub const SITE_MODULE_DECLARATION_REFLECTIVE_BEFORE: SiteId = SiteId(723);
+pub const SITE_MODULE_DECLARATION_REFLECTIVE_AFTER: SiteId = SiteId(724);
+pub const SITE_MODULE_DECLARATION_MODULE_KEYWORD_BEFORE: SiteId = SiteId(725);
+pub const SITE_MODULE_DECLARATION_MODULE_KEYWORD_AFTER: SiteId = SiteId(726);
 pub const SITE_MODULE_DECLARATION_MODULE_DECLARATION_BEFORE: SiteId = SiteId(727);
 pub const SITE_MODULE_DECLARATION_MODULE_DECLARATION_AFTER: SiteId = SiteId(728);
 pub const SITE_OBJECT_CREATION_EXPRESSION_ARM_ANNOTATIONS_ANNOTATION_AFTER: SiteId = SiteId(729);
@@ -1950,10 +1950,10 @@ pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[
     ("module_declaration", "module_declaration_end", "module_declaration_end", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
     ("module_declaration", "module_declaration_start", "module_declaration_start", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
     ("module_declaration", "annotations_separator_space", "empty_separator_space", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156)]),
+    ("module_declaration", "reflective_before", "reflective_before", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
+    ("module_declaration", "reflective_after", "reflective_after", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
     ("module_declaration", "module_keyword_before", "module_keyword_before", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
     ("module_declaration", "module_keyword_after", "module_keyword_after", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
-    ("module_declaration", "open_before", "open_before", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
-    ("module_declaration", "open_after", "open_after", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
     ("module_declaration", "module_declaration_before", "module_declaration_before", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
     ("module_declaration", "module_declaration_after", "module_declaration_after", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
     ("object_creation_expression_arm", "annotations_annotation_after", "annotation_after", &[KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158)]),
@@ -2501,7 +2501,7 @@ pub static EDGE_SITES: &[::sittir_core::options::EdgeSite] = &[
     ::sittir_core::options::EdgeSite { before: Some(SiteId(45)), after: Some(SiteId(46)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(398)), after: Some(SiteId(399)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(394)), after: Some(SiteId(395)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(727)), after: Some(SiteId(728)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(85), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(723))] }, ::sittir_core::options::BoundaryArm { next: KindId(113), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(725))] }, ::sittir_core::options::BoundaryArm { next: KindId(235), field: None, marks: &[::sittir_core::options::BoundaryMark::Flank(SiteId(721))] }, ::sittir_core::options::BoundaryArm { next: KindId(236), field: None, marks: &[::sittir_core::options::BoundaryMark::Flank(SiteId(721))] }], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(727)), after: Some(SiteId(728)), before_arms: &[], after_arms: &[], before_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(85), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(725))] }, ::sittir_core::options::BoundaryArm { next: KindId(113), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(723))] }, ::sittir_core::options::BoundaryArm { next: KindId(235), field: None, marks: &[::sittir_core::options::BoundaryMark::Flank(SiteId(721))] }, ::sittir_core::options::BoundaryArm { next: KindId(236), field: None, marks: &[::sittir_core::options::BoundaryMark::Flank(SiteId(721))] }], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(716)), after: Some(SiteId(717)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(866)), after: Some(SiteId(867)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(496)), after: Some(SiteId(497)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
@@ -2725,7 +2725,7 @@ pub static DEPTH_SITES: &[(&str, &[SiteId])] = &[
     ("method_reference", &[SiteId(697), SiteId(694), SiteId(695), SiteId(696), SiteId(698)]),
     ("modifiers", &[SiteId(704), SiteId(702), SiteId(701), SiteId(705), SiteId(699), SiteId(700)]),
     ("module_body", &[SiteId(716), SiteId(714), SiteId(712), SiteId(711), SiteId(715), SiteId(717), SiteId(706), SiteId(707), SiteId(708), SiteId(709), SiteId(710)]),
-    ("module_declaration", &[SiteId(727), SiteId(721), SiteId(720), SiteId(725), SiteId(726), SiteId(723), SiteId(724), SiteId(728), SiteId(718), SiteId(719)]),
+    ("module_declaration", &[SiteId(727), SiteId(721), SiteId(720), SiteId(723), SiteId(724), SiteId(725), SiteId(726), SiteId(728), SiteId(718), SiteId(719)]),
     ("object_creation_expression_arm", &[SiteId(736), SiteId(732), SiteId(733), SiteId(734), SiteId(735), SiteId(737), SiteId(729), SiteId(730)]),
     ("opens_module_directive", &[SiteId(747), SiteId(744), SiteId(745), SiteId(746), SiteId(740), SiteId(739), SiteId(743), SiteId(748), SiteId(738)]),
     ("package_declaration", &[SiteId(757), SiteId(752), SiteId(751), SiteId(755), SiteId(756), SiteId(754), SiteId(758), SiteId(749), SiteId(750)]),
@@ -7121,9 +7121,9 @@ pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[
             ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_MODULE_DECLARATION_MODULE_KEYWORD_AFTER, path: "(module_declaration)/\"module\"/after" }] },
             ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_MODULE_DECLARATION_MODULE_KEYWORD_BEFORE, path: "(module_declaration)/\"module\"/before" }] },
         ] },
-        ::sittir_core::options::AddressNode::Branch { key: "openKeyword", path: "(module_declaration)/\"open\"", children: &[
-            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_MODULE_DECLARATION_OPEN_AFTER, path: "(module_declaration)/\"open\"/after" }] },
-            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_MODULE_DECLARATION_OPEN_BEFORE, path: "(module_declaration)/\"open\"/before" }] },
+        ::sittir_core::options::AddressNode::Branch { key: "reflective", path: "(module_declaration)/reflective:", children: &[
+            ::sittir_core::options::AddressNode::Spacing { key: "after", sites: &[::sittir_core::options::SiteRef { site: SITE_MODULE_DECLARATION_REFLECTIVE_AFTER, path: "(module_declaration)/reflective:/after" }] },
+            ::sittir_core::options::AddressNode::Spacing { key: "before", sites: &[::sittir_core::options::SiteRef { site: SITE_MODULE_DECLARATION_REFLECTIVE_BEFORE, path: "(module_declaration)/reflective:/before" }] },
         ] },
     ] },
     ::sittir_core::options::AddressNode::Branch { key: "objectCreationExpressionArm", path: "(object_creation_expression_arm)", children: &[
