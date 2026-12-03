@@ -2844,6 +2844,30 @@
             }
           ],
           "flag": true
+        },
+        {
+          "name": "readonly",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "final",
+          "path": [
+            {
+              "owner": "field_declaration",
+              "slot": "modifiers"
+            },
+            {
+              "owner": "modifiers",
+              "slot": "elements"
+            }
+          ],
+          "flag": true
         }
       ]
     },

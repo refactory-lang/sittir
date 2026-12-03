@@ -8253,10 +8253,10 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.constructor.protected': never;
 		readonly 'declaration.member.constructor.public': never;
 		readonly 'declaration.member.enum_member': never;
-		readonly 'declaration.member.field': 'static';
-		readonly 'declaration.member.field.private': 'static';
-		readonly 'declaration.member.field.protected': 'static';
-		readonly 'declaration.member.field.public': 'static';
+		readonly 'declaration.member.field': 'readonly' | 'static';
+		readonly 'declaration.member.field.private': 'readonly' | 'static';
+		readonly 'declaration.member.field.protected': 'readonly' | 'static';
+		readonly 'declaration.member.field.public': 'readonly' | 'static';
 		readonly 'declaration.member.method': 'static';
 		readonly 'declaration.member.method.private': 'static';
 		readonly 'declaration.member.method.protected': 'static';

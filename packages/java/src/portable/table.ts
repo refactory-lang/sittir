@@ -2495,6 +2495,23 @@ export const build: PortableBuildTable = {
 									kind: 88
 								}
 							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
 						}
 					},
 					when: [
@@ -2605,6 +2622,23 @@ export const build: PortableBuildTable = {
 										}
 									],
 									kind: 88
+								}
+							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
 								}
 							]
 						}
@@ -2719,6 +2753,23 @@ export const build: PortableBuildTable = {
 									kind: 88
 								}
 							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
 						}
 					},
 					when: [
@@ -2829,6 +2880,23 @@ export const build: PortableBuildTable = {
 										}
 									],
 									kind: 88
+								}
+							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
 								}
 							]
 						}

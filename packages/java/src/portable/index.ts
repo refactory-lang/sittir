@@ -4299,7 +4299,8 @@ export const queryFlags: QueryFlags = Object.freeze({
 		abstract: { op: 'child', slots: { '258': 0 }, of: { op: 'eq', text: 'abstract', slots: { '259': 0 } } }
 	},
 	[TSKindId.FieldDeclaration]: {
-		static: { op: 'child', slots: { '274': 0 }, of: { op: 'eq', text: 'static', slots: { '259': 0 } } }
+		static: { op: 'child', slots: { '274': 0 }, of: { op: 'eq', text: 'static', slots: { '259': 0 } } },
+		readonly: { op: 'child', slots: { '274': 0 }, of: { op: 'eq', text: 'final', slots: { '259': 0 } } }
 	},
 	[TSKindId.MethodDeclaration]: {
 		static: { op: 'child', slots: { '304': 0 }, of: { op: 'eq', text: 'static', slots: { '259': 0 } } }
@@ -4349,8 +4350,20 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	233: { value: { prefix: { types: [334], kinds: [] } }, body: { abstract: { types: [], kinds: [258] } } },
 	237: { contents: { prefix: { types: [334], kinds: [] } } },
 	238: { value: { prefix: { types: [334], kinds: [] } } },
-	256: { classBodyDeclarations: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [274, 304] } } },
-	267: { classBodyDeclarations: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [274, 304] } } },
+	256: {
+		classBodyDeclarations: {
+			abstract: { types: [], kinds: [258] },
+			readonly: { types: [], kinds: [274] },
+			static: { types: [], kinds: [274, 304] }
+		}
+	},
+	267: {
+		classBodyDeclarations: {
+			abstract: { types: [], kinds: [258] },
+			readonly: { types: [], kinds: [274] },
+			static: { types: [], kinds: [274, 304] }
+		}
+	},
 	271: { statements: { abstract: { types: [], kinds: [258] } } },
 	277: { elements: { abstract: { types: [], kinds: [258] } } },
 	278: { value: { prefix: { types: [334], kinds: [] } } },
@@ -4373,7 +4386,7 @@ declare module '../types.js' {
 		readonly __flags__?: 'abstract';
 	}
 	interface FieldDeclaration {
-		readonly __flags__?: 'static';
+		readonly __flags__?: 'static' | 'readonly';
 	}
 	interface MethodDeclaration {
 		readonly __flags__?: 'static';
@@ -4470,10 +4483,10 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly value: 'prefix' };
 	}
 	interface EnumBodyDeclarations {
-		readonly __slotFlags__?: { readonly classBodyDeclarations: 'abstract' | 'static' };
+		readonly __slotFlags__?: { readonly classBodyDeclarations: 'abstract' | 'readonly' | 'static' };
 	}
 	interface ClassBody {
-		readonly __slotFlags__?: { readonly classBodyDeclarations: 'abstract' | 'static' };
+		readonly __slotFlags__?: { readonly classBodyDeclarations: 'abstract' | 'readonly' | 'static' };
 	}
 	interface ConstructorBody {
 		readonly __slotFlags__?: { readonly statements: 'abstract' };

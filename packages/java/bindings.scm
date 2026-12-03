@@ -28,6 +28,7 @@
 (field_declaration) @declaration.member.field
 (field_declaration type: (_) @type)
 (field_declaration (modifiers "static" @static))
+(field_declaration (modifiers "final" @readonly))
 (constant_declaration) @declaration.constant
 (formal_parameter) @declaration.parameter
 (formal_parameter type: (_) @type)

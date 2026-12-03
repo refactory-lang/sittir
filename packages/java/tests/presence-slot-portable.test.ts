@@ -53,3 +53,19 @@ describe.each(Object.entries(engines))('a qualified super reads as a member acce
 		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(expression);
 	});
 });
+
+describe.each(Object.entries(engines))('a final field reads with the readonly flag, in %s storage', (_, engine) => {
+	it.each([
+		['final int x = 1;', ['readonly'], 'int x = 1;'],
+		['static final int x = 1;', ['static', 'readonly'], 'static int x = 1;']
+	])('%s reads its flags and builds with and without readonly', async (member, flags, without) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`class C { ${member} }`);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).FieldDeclaration as never)][0];
+		const read = runtime.read(node as never) as { $path: string; $flags?: readonly string[] };
+		expect(read).toMatchObject({ $path: 'declaration.member.field', $flags: flags });
+		const built = (value: object) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
+		expect(built(read)).toBe(withoutSpace(member));
+		expect(built({ ...read, $flags: read.$flags?.filter((flag) => flag !== 'readonly') })).toBe(withoutSpace(without));
+	});
+});
