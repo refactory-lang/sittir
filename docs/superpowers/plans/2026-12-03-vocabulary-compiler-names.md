@@ -18,7 +18,7 @@
 
 **Base:** master after builders plan Task 9 merges. The implementer is named then.
 
-**Status:** Drafted 2026-12-03 by sittir-design; every open item was ruled the same day. The sub-grammar answers (2026-12-03) add § S and Task 2, and move N11 to M1. One item is open before handoff: R8, in § S. The plan goes to an implementer after that, and after builders plan Task 9. W4 and W9's equal forms were checked on rustc 1.100.
+**Status:** Drafted 2026-12-03 by sittir-design; every open item was ruled the same day. The sub-grammar answers (2026-12-03) add § S and Task 2, and move N11 to M1. Nothing is open before handoff but the names below. The plan goes to an implementer after that, and after builders plan Task 9. W4 and W9's equal forms were checked on rustc 1.100.
 
 **History of the design (2026-12-03):**
 - **The where-fold premise was wrong.** The user first ruled that a where bound folds into its type parameter, with its place an option on the bound. The table that ruling rested on hadn't checked that the read could join a predicate to the parameter it names. Bindings have no join, and the spec's "No claim is placed" rule forbids it. rustc_ast and syn keep the two apart anyway. The user then ruled (b).
@@ -27,7 +27,6 @@
 
 ## Open before handoff
 
-- **R8 (§ S).** The qualified-name qualifier, after a parse sample of typescript's two type-query forms.
 - **Names for the user's confirmation:** Y5's `declaration.parameter.variadic.keyword`, and Y7's `value` and `arguments`. M6, X5, X6, M5 and O1 were confirmed 2026-12-03.
 
 The typescript type-level pick (2026-12-03) is option A, tsc's nodes under `type`, written into N16, N18, N19, N27, N28 and C6. Where a language's own AST mixes types and expressions, its slots take gated `AnyWith…` unions, as the python class body does (the bindings spec, §4.5); the Go/Java plan carries those.
@@ -169,7 +168,7 @@ Every one is a row above: ts `from_clause` (C8), `header` (C4), `attribute_kind`
 
 ### S: sub-grammars (ruled 2026-12-03; the bindings spec §3.5)
 
-Today was read at master `79b8ef5de`. The check (Task 2) reports an alias whose target crosses a sub-grammar's boundary, and a slot whose type spells kinds of two levels, one of them a sub-grammar, outside an `AnyWith…` type. The host is `expression`, `statement` and `declaration`; other namespaces belong to no level. A python approximation of the check over master's vocabulary reports 96 slots. The M, P, X and Y rows resolve all but R8. The approximation and its list are in sittir-design's scratchpad; Task 2's first run is the list of record.
+Today was read at master `79b8ef5de`. The check (Task 2) reports an alias whose target crosses a sub-grammar's boundary, and a slot whose type spells kinds of two levels, one of them a sub-grammar, outside an `AnyWith…` type. The host is `expression`, `statement` and `declaration`; other namespaces belong to no level. A python approximation of the check over master's vocabulary reports 96 slots. The M, P, X and Y rows resolve them all. The approximation and its list are in sittir-design's scratchpad; Task 2's first run is the list of record.
 
 #### M: the macro namespace (after rustc's macro parser)
 
@@ -215,7 +214,7 @@ Already `V.Pattern.AnyWithExpression<G>`: `expression.assignment.left`, `.compou
 | X4 | python `expression.rest` | `*a` in an expression position | alias of `pattern.rest` → a kind, `expression.rest{value}` (`ast`'s `Starred`) | a kind its site decides; Task 1 Step 6 reads which python rule the alias serves and whether that kind brings `V.Pattern.Any<G>` into the 22 python expression slots that spell it beside `V.Expression.Any<G>` (`clause.resource.item.name` is also P2's). If it does, they drop it |
 | X5 | python `declaration.parameter.rest` | `def f(*args):` | alias of `pattern.rest` → the parameter kind `declaration.parameter.variadic{name}` (`ast`'s `arguments.vararg`, an `arg`; the vocabulary's word for C's and rust's variadic parameter) | a kind the parameter-list site decides |
 | X6 | python `declaration.parameter.tuple` | python 2's `def f((a, b)):` | the alias goes: python 2's `ast` holds an expression `Tuple` among `args`, so the parameter slots admit `pattern.tuple` beside `Declaration.Parameter.Any` through `V.Declaration.Parameter.AnyWithPattern<G>`, owned by `python-declarations` | the alias declaration; the parameter slots' interfaces |
-| X7 | python `type.expression` | `x: int \| None` | the alias goes; python's annotation slots, the check's 17 that spell `V.Expression.Any<G>` and `V.Pattern.Rest<G>` beside `V.Type.Any<G>` (R8's aside), take `V.Type.AnyWithExpression<G>`, owned by `python-type-forms` | the alias declaration; each slot's interface |
+| X7 | python `type.expression` | `x: int \| None` | the alias goes; python's annotation slots, the check's 17 that spell `V.Expression.Any<G>` and `V.Pattern.Rest<G>` beside `V.Type.Any<G>` (Y9's qualifier aside), take `V.Type.AnyWithExpression<G>`, owned by `python-type-forms` | the alias declaration; each slot's interface |
 
 `declaration.member.macro` places a host kind beneath the host, so it stays.
 
@@ -233,12 +232,9 @@ Already `V.Pattern.AnyWithExpression<G>`: `expression.assignment.left`, `.compou
 | Y6 | rust's bare-type parameter | `fn(u8)`, `fn f(u8);` in a 2015 trait | the parameter lists admit a type through `V.Declaration.Parameter.AnyWithType<G>`, which goes: syn's `BareFnArg{name: None, ty}` makes it a `declaration.parameter{type}` with no name. The slots are `declaration.function.parameters`, `declaration.function.signature.parameters`, `type.function.parameters` and the method lists the union types | grammar: the layer's `attributed_parameter` arm `$._type` becomes `alias(field('type', $._type), $.parameter)`; Task 1 Step 8 reads the `'_'` arm beside it |
 | Y7 | rust `attribute.input` | `#[a = "x"]`, `#[derive(Debug)]` | `input` holds a token tree or an expression → two members, `value` (`Expression.Any`; syn's `MetaNameValue.value`) and `arguments` (`macro.token_tree`, as `expression.call.macro.arguments`; syn's `MetaList`) | bindings lines 535–536: `@input` → `@value` and `@arguments` |
 | Y8 | rust, a primitive type in a token tree | `m!(i32)`, `$($t:ty),* => i32` | `_non_special_token` admits `primitive_type`, which reads `type.primitive.*` in `macro.token_tree.tokens` and `macro.repetition.*.tokens`. rustc reads `i32` in a token tree as an identifier token → `identifier` | grammar: the layer aliases `_non_special_token`'s `primitive_type` arm as `identifier` |
+| Y9 | python `identifier.qualified` from `member_type` | `x: typing.List` | `member_type` reads `identifier.qualified{qualifier}`, and its `base_type` brings python's expressions and `type` node into `identifier.qualified.qualifier`. `ast` reads `typing.List` in an annotation as an `Attribute`, so it reads `expression.attribute{object, property}`, as python's `attribute` does, and X7's annotation union admits it. The qualifier then holds identifiers and qualified names only | bindings lines 295–296: `@identifier.qualified` → `@expression.attribute`, `@qualifier` → `@object`, and the name's capture `@property`; Task 1 Step 9 reads `member_type`'s fields |
 
-**R8, open.** `identifier.qualified.qualifier` holds expressions and python's `type` node:
-- python's `member_type` (`a.b` in an annotation) reads `identifier.qualified{qualifier: <base_type>}`, which is X7's mix of types and expressions;
-- typescript's type-query qualifiers hold `expression.call.import` (`typeof import("m").a`) and `expression.subscript` (`typeof a["b"]`). tsc reads the first as an `ImportType` and the second as an indexed access of a type query, both type-level nodes, so these look like `misreads-valid-syntax`. Not checked.
-
-The qualifier probably takes `V.Type.AnyWithExpression<G>` for python, and typescript's two reads become V rows. That needs a parse sample of each typescript form before a row.
+Typescript's type queries need no row: `typeof import("m")` already reads `type.import` (bindings lines 456 and 458), and `typeof a["b"]` parses as a `lookup_type` over a `type_query`, as tsc's indexed access of a type query does (the upstream corpus, `types.txt`).
 
 ## Expected generated diff
 
@@ -260,6 +256,7 @@ The qualifier probably takes `V.Type.AnyWithExpression<G>` for python, and types
 - [ ] **Step 6:** For X4, read which python rule the `expression.rest` alias serves. The census found python's `rest_pattern` (an alias of `list_splat_pattern`) in `primary_expression`, `parameter`, `typed_parameter`, `pattern` and `splat_pattern`.
 - [ ] **Step 7:** For Y4, list the python sites where `pattern_list` is read as a value.
 - [ ] **Step 8:** For Y6, read the `'_'` arm of rust's `attributed_parameter`.
+- [ ] **Step 9:** For Y9, read the fields of python's `member_type`.
 
 ### Task 2: The sub-grammar check, tests first
 
@@ -269,7 +266,7 @@ The qualifier probably takes `V.Type.AnyWithExpression<G>` for python, and types
   - a slot typed `V.Pattern.AnyWithExpression<G>` is not, and neither is `V.Clause.Bounds.Removed<G> | V.Type.Any<G>`, since `clause` belongs to no level.
 - [ ] **Step 2:** The check, in `packages/tools/src/vocabulary/`. Step 1's tests pass.
 - [ ] **Step 3:** Run `tool vocabulary-features --check` at the base and keep its report in the ledger.
-  - **Expected:** § S's lists: M8's 17 slots, X1's 22, X4's and X7's python slots, P2's, the Y rows' and R8's. A report outside them is stop 9.
+  - **Expected:** § S's lists: M8's 17 slots, X1's 22, X4's and X7's python slots, P2's, and the Y rows'. A report outside them is stop 9.
 - [ ] **Step 4:** Commit by pathspec. The check reports until Task 4 ends, so it doesn't join the gates before then.
 
 ### Task 3: The grammar layers, tests first
