@@ -13,6 +13,7 @@ import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
 import type { RuleMetadata } from '../types/rule-metadata-brand.ts';
 import { reservedWordsetsOf, withReservedWordsets } from '../dsl/rule-metadata.ts';
 import { fixedTokensWithin, ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
+import { armsDiffer } from '@sittir/common/engine';
 import {
 	AssembledNonterminal,
 	type AssembleDiagnosticsCollector,
@@ -189,8 +190,7 @@ function stampArms(
 ): AssembledNonterminal[][] {
 	const choice = rule.id;
 	if (choice === undefined || armSlots.length < 2) return armSlots;
-	const names = new Set(armSlots.flat().map((slot) => slot.name));
-	if ([...names].every((name) => armSlots.every((arm) => arm.some((slot) => slot.name === name)))) return armSlots;
+	if (!armsDiffer(armSlots.map((arm) => [arm.map((slot) => slot.name), arm.filter(isRequired).map((slot) => slot.name)] as const))) return armSlots;
 	if (armSlots.some((arm) => arm.some((slot) => slot.arms !== undefined))) {
 		recordUnclassifiableShape(kindForName, rule, 'nested-arms', diagnostics);
 	}

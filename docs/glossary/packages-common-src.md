@@ -1789,6 +1789,10 @@ A structure row's `arms` checked against one node's stored values: every slot th
 
 Whether a stored value fills its slot, for `checkArms`: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm.
 
+### `packages/common/src/verify-structure.ts::armsDiffer`
+
+Whether a choice's arms differ: some arm holds or needs a different set of keys than the first. It reads the arms as `[holds, needs]` pairs, as `armsRequireSlot` does, so the compiler's `stampArms` asks it over each arm's slot names and required names, to decide whether to stamp the choice, and codegen's `exclusiveArmsOf` asks it over each arm's keys other than flags and its needed keys, to decide whether a config can tell the arms apart. One rule then decides both.
+
 ### `packages/common/src/verify-structure.ts::armsRequireSlot`
 
 Whether a choice's arms require a slot: every arm that holds it needs it, and every arm needs some slot, so no arm admits a node without it. It reads the arms as `[holds, needs]` pairs of any key, so codegen's `armRequiredSlot` asks it over the config keys `exclusiveArmsOf` reads, when it types a setter that takes no empty value, and a caller holding a structure row asks it over the row's `arms`. One rule then decides both.

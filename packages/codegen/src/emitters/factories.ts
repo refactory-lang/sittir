@@ -2,7 +2,7 @@ import type { StructureRow } from '@sittir/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { hostTemplateFor } from '@sittir/common';
-import { armsRequireSlot } from '@sittir/common/engine';
+import { armsDiffer, armsRequireSlot } from '@sittir/common/engine';
 import type { ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
 import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { withHoists, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerViewParts, seatedSetters, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
@@ -1190,13 +1190,13 @@ export function exclusiveArmsOf(node: FieldCarryingNode, slots: readonly Assembl
 	}
 	const { armCount } = stamped[0]!.arms!;
 	const armIndexes = [...Array(armCount).keys()];
-	const heldByAll = (slot: AssembledNonterminal): boolean => slot.arms!.held.length === armCount;
 	const shape = (index: number): { keys: string[]; needed: string[] } => ({
 		keys: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index)).map((slot) => slot.propertyName),
 		needed: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index && held.required)).map((slot) => slot.propertyName)
 	});
 	const arms = armIndexes.map(shape).filter((arm, at, all) => all.findIndex((other) => keyUnion(other.keys) === keyUnion(arm.keys) && keyUnion(other.needed) === keyUnion(arm.needed)) === at);
-	if (stamped.every((slot) => heldByAll(slot) || slot.storageInfo?.kind === 'boolean') && arms.every((arm) => keyUnion(arm.needed) === keyUnion(arms[0]!.needed))) return undefined;
+	const flags = new Set(stamped.filter((slot) => slot.storageInfo?.kind === 'boolean').map((slot) => slot.propertyName));
+	if (!armsDiffer(arms.map((arm) => [arm.keys.filter((key) => !flags.has(key)), arm.needed] as const))) return undefined;
 	return { keys: stamped.map((slot) => slot.propertyName), arms };
 }
 

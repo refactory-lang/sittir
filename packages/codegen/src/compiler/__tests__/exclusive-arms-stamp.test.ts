@@ -263,6 +263,22 @@ describe('arms stamp', () => {
 		expect(surface.buildArgs).toContain("[['value', 'value'], ['arguments', 'arguments'], [never, never]]");
 	});
 
+	it('stamps a choice whose arms hold the same slots but need different ones', () => {
+		const nodeMap = synthetic({
+			input: choice(
+				seq(str('!'), field('items', repeat1(sym('word'))), field('counts', repeat(sym('digits')))),
+				seq(str('?'), field('items', repeat(sym('word'))), field('counts', repeat1(sym('digits'))))
+			),
+			...leaves
+		});
+		const node = nodeMap.nodes.get('input');
+		if (!node || !isSlotBearingCompound(node)) throw new Error("expected 'input' to assemble as a compound");
+		expect(exclusiveArmsOf(node as never, node.slots)?.arms).toEqual([
+			{ keys: ['items', 'counts'], needed: ['items'] },
+			{ keys: ['items', 'counts'], needed: ['counts'] }
+		]);
+	});
+
 	it('leaves a choice whose arms hold the same slots unstamped', () => {
 		const nodeMap = synthetic({
 			input: choice(seq(field('value', sym('digits')), str('p')), seq(field('value', sym('word')), str('q'))),

@@ -136,7 +136,17 @@ function checkArms(node: Readonly<Record<string, unknown>>, kind: string, arms: 
 	throw new Error(`${kind}: fills ${fills}, which no arm of its choice admits; ${shapes.join('; ')}`);
 }
 
-export function armsRequireSlot<K>(arms: readonly (readonly [holds: readonly K[], needs: readonly K[]])[], slot: K): boolean {
+type ArmRow<K> = readonly [holds: readonly K[], needs: readonly K[]];
+
+const within = <K>(keys: readonly K[], of: readonly K[]): boolean => keys.every((key) => of.includes(key));
+
+export function armsDiffer<K>(arms: readonly ArmRow<K>[]): boolean {
+	const same = (a: readonly K[], b: readonly K[]): boolean => within(a, b) && within(b, a);
+	const [first] = arms;
+	return first !== undefined && arms.some(([holds, needs]) => !same(holds, first[0]) || !same(needs, first[1]));
+}
+
+export function armsRequireSlot<K>(arms: readonly ArmRow<K>[], slot: K): boolean {
 	const holding = arms.filter(([holds]) => holds.includes(slot));
 	return holding.length > 0 && holding.every(([, needs]) => needs.includes(slot)) && arms.every(([, needs]) => needs.length > 0);
 }
