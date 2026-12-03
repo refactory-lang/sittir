@@ -18,7 +18,7 @@
 
 **Base:** master after builders plan Task 9 merges. The implementer is named then.
 
-**Status:** Drafted 2026-12-03 by sittir-design; every open item was ruled the same day. The sub-grammar answers (2026-12-03) add § S and Task 2, and move N11 to M1. One item is open before handoff: the check's residual, § S's R rows. The plan goes to an implementer after that, and after builders plan Task 9. W4 and W9's equal forms were checked on rustc 1.100.
+**Status:** Drafted 2026-12-03 by sittir-design; every open item was ruled the same day. The sub-grammar answers (2026-12-03) add § S and Task 2, and move N11 to M1. One item is open before handoff: R8, in § S. The plan goes to an implementer after that, and after builders plan Task 9. W4 and W9's equal forms were checked on rustc 1.100.
 
 **History of the design (2026-12-03):**
 - **The where-fold premise was wrong.** The user first ruled that a where bound folds into its type parameter, with its place an option on the bound. The table that ruling rested on hadn't checked that the read could join a predicate to the parameter it names. Bindings have no join, and the spec's "No claim is placed" rule forbids it. rustc_ast and syn keep the two apart anyway. The user then ruled (b).
@@ -27,8 +27,8 @@
 
 ## Open before handoff
 
-- **The check's residual (§ S, R1–R8).** About twenty slots the new check reports that no row resolves yet. sittir-design censuses them next, read-only, and each class gets a row or a ruling.
-- **Names for the user's confirmation:** M6's `macro.metavariable.pattern.parameter` and `.expression.edition_2021` (rustc's `PatParam` and `Expr2021`), X5's `declaration.parameter.variadic` for python's `*args`, and O1's fragment table.
+- **R8 (§ S).** The qualified-name qualifier, after a parse sample of typescript's two type-query forms.
+- **Names for the user's confirmation:** Y5's `declaration.parameter.variadic.keyword`, and Y7's `value` and `arguments`. M6, X5, X6, M5 and O1 were confirmed 2026-12-03.
 
 The typescript type-level pick (2026-12-03) is option A, tsc's nodes under `type`, written into N16, N18, N19, N27, N28 and C6. Where a language's own AST mixes types and expressions, its slots take gated `AnyWith…` unions, as the python class body does (the bindings spec, §4.5); the Go/Java plan carries those.
 
@@ -169,7 +169,7 @@ Every one is a row above: ts `from_clause` (C8), `header` (C4), `attribute_kind`
 
 ### S: sub-grammars (ruled 2026-12-03; the bindings spec §3.5)
 
-Today was read at master `79b8ef5de`. The check (Task 2) reports an alias whose target crosses a sub-grammar's boundary, and a slot whose type spells kinds of two levels, one of them a sub-grammar, outside an `AnyWith…` type. The host is `expression`, `statement` and `declaration`; other namespaces belong to no level. A python approximation of the check over master's vocabulary reports 96 slots: the M, P and X rows below resolve about 75, and the R rows hold the rest. The approximation and its list are in sittir-design's scratchpad; Task 2's first run is the list of record.
+Today was read at master `79b8ef5de`. The check (Task 2) reports an alias whose target crosses a sub-grammar's boundary, and a slot whose type spells kinds of two levels, one of them a sub-grammar, outside an `AnyWith…` type. The host is `expression`, `statement` and `declaration`; other namespaces belong to no level. A python approximation of the check over master's vocabulary reports 96 slots. The M, P, X and Y rows resolve all but R8. The approximation and its list are in sittir-design's scratchpad; Task 2's first run is the list of record.
 
 #### M: the macro namespace (after rustc's macro parser)
 
@@ -184,7 +184,7 @@ Today was read at master `79b8ef5de`. The check (Task 2) reports an alias whose 
 | M7 | rust `identifier.metavariable` | a transcriber's `$x` | → `macro.metavariable{name}` (rustc's `MetaVar`) | claim at line 511 |
 | M8 | rust, `metavariable` in the host's rules | `fn $f() {}` outside a macro | rustc rejects `$` outside a macro's token trees, and none of the corpus's ten metavariables is outside one. A grammar patch, `accepts-invalid-syntax`: `metavariable` leaves `_type`, `_expression_except_range`, the 18 host field sites `node-types.json` lists (function, method and signature names, `call_expression.function`, the `use` and `attribute` paths, the range-pattern bounds, `pub(in …)` paths) and the layer's `attributed_type_parameter` choice. The check's 17 type-parameter slots that spell `V.Identifier.Metavariable<G>` drop it | member-level, where an edit can drop the arm; otherwise a reauthor with the cause and one witness per site. Task 1 Step 4 lists the sites in `grammar.json` |
 
-**O1, the fragment table.** The spec says a fragment names a host kind-set. Proposed: an authored type in the macro feature folder, `V.Macro.Metavariable.Fragment<G>`, keyed by the refinement's last segment: `expression` → `V.Expression.Any<G>`, `type` → `V.Type.Any<G>`, `pattern` → `V.Pattern.Any<G>`, `identifier` → `V.Identifier.Any<G>`, `block` → `V.Statement.Block<G>`, `statement` → `V.Statement.Any<G>`, `literal` → `V.Literal.Any<G>`, `token_tree` → `V.Macro.TokenTree<G>`. `item`, `path`, `lifetime`, `meta` and `visibility` were not checked against the vocabulary's kinds: Task 1 Step 5 reads which kind-set each names, and a fragment with none is a stop.
+**O1, the fragment table.** The spec says a fragment names a host kind-set. Proposed: an authored type in the macro feature folder, `V.Macro.Metavariable.Fragment<G>`, keyed by the refinement's last segment: `expression` → `V.Expression.Any<G>`, `type` → `V.Type.Any<G>`, `pattern` → `V.Pattern.Any<G>`, `identifier` → `V.Identifier.Any<G>`, `block` → `V.Statement.Block<G>`, `statement` → `V.Statement.Any<G>`, `literal` → `V.Literal.Any<G>`, `token_tree` → `V.Macro.TokenTree<G>`, `item` → `V.Statement.Declaration<G>` (the base alias rust's `_declaration_statement` names), `path` → `V.Identifier.Any<G>`, `lifetime` → `V.Identifier.Lifetime<G>`, `meta` → `V.Attribute.Any<G>`, `visibility` → `V.Modifier.Visibility.Any<G>` (generated as `V.Pattern.Tuple.Any<G>` is; nothing names it today). Read from `augment.ts` at `79b8ef5de`, not type-checked.
 
 #### P: the pattern aliases go
 
@@ -219,17 +219,26 @@ Already `V.Pattern.AnyWithExpression<G>`: `expression.assignment.left`, `.compou
 
 `declaration.member.macro` places a host kind beneath the host, so it stays.
 
-#### R: the check's residual (open; census before handoff)
+#### Y: the check's other reports (census 2026-12-03)
 
-Not resolved by the rows above, from the approximation. Causes are not checked unless a row says so.
-- **R1:** the case-pattern slots that spell `V.Expression.Any<G>`: `clause.case.match.pattern`, `pattern.or.left`, `.right`, `pattern.struct.fields`, `pattern.struct.field.pattern`, and rust's side of `pattern.tuple.elements`. X2 and X3 take part. Python's value pattern `case Color.RED:` is `ast`'s `MatchValue{value}`, a pattern node, which by the rule would be a kind of its own.
-- **R2:** `V.Type.Primitive<G>` in rust's `pattern.or.*`, `pattern.struct.field.pattern` and `pattern.tuple.elements`.
-- **R3:** `V.Type.Primitive<G>` in the macro token trees (M5's `tokens`). rustc reads `i32` in a token tree as a token.
-- **R4:** rust's `attribute.input`: rustc's `AttrArgs` is a delimited token stream or `= expr`, a slot that admits both, so an `AnyWith…` type.
-- **R5:** `V.Pattern.Tuple.Bare<G>` in python's `declaration.constant.value`, `declaration.variable.value`, `expression.assignment.compound.right` and `expression.interpolation.expression`.
-- **R6:** rust's `declaration.type_parameter.default`, a type parameter's default type and a const parameter's default block in one slot.
-- **R7:** `expression.lambda.parameters` and `declaration.member.constructor.parameters`, which spell pattern kinds beside parameters. X6 takes part.
-- **R8:** `identifier.qualified.qualifier`, which spells expression, pattern and type kinds.
+`tool bindings-inventory --slots` at `79b8ef5de` gives the kinds each slot's claims hold. The approximation's remaining reports resolve as follows.
+
+| # | grammar, path | source | today → after | edit |
+|---|---|---|---|---|
+| Y1 | the case-pattern slots: `clause.case.match.pattern`, `pattern.or.left`, `.right`, `pattern.struct.fields`, `pattern.struct.field.pattern` | `Some(m!()) \| 1` | each interface spells `V.Expression.Any<G>` and, in rust's, `V.Type.Primitive<G>`. No claim puts either there: the only host kinds are `expression.call.macro` and `statement.block.const`, which X2 and X3 take. Both arms leave the interfaces. Python's value pattern `case Color.RED:` reads `identifier.qualified`, which belongs to no level | the five interfaces |
+| Y2 | rust `pattern.tuple` | `(\|x\| x, 1)` as a pattern | `tuple_pattern` admits `closure_expression`, which reads `expression.lambda` in `pattern.tuple.elements`. rustc rejects a closure in a pattern, and no corpus tuple pattern holds one. A grammar patch, `accepts-invalid-syntax` | member-level, dropping the arm; otherwise a reauthor with the cause and a witness |
+| Y3 | rust `declaration.type_parameter.default` | `T = Vec<u8>` | the interface spells `V.Statement.Block<G>`, which no claim puts there. It leaves; X1 and M8 take the macro call and the metavariable | the interface |
+| Y4 | python `pattern.tuple.bare`, `pattern.rest` read as values | `x = *a, b`, `f"{*a, b}"` | an assignment's or augmented assignment's right side and an interpolation hold python's `pattern_list`, which reads `pattern.tuple.bare` with `pattern.rest` inside. `ast` reads both as expressions (`Tuple`, `Starred`), so they read `expression.collection.tuple.bare` and X4's `expression.rest` | a kind each value site decides: the layer names `pattern_list` at those sites. Task 1 Step 7 lists the sites |
+| Y5 | python `**kwargs` | `def f(**kw):` | `map_rest_pattern` reads `pattern.rest.map` in the parameter lists → the parameter kind `declaration.parameter.variadic.keyword{name}` (python's `VAR_KEYWORD`, `ast`'s `arguments.kwarg`) | a kind the parameter-list site decides, as X5 |
+| Y6 | rust's bare-type parameter | `fn(u8)`, `fn f(u8);` in a 2015 trait | the parameter lists admit a type through `V.Declaration.Parameter.AnyWithType<G>`, which goes: syn's `BareFnArg{name: None, ty}` makes it a `declaration.parameter{type}` with no name. The slots are `declaration.function.parameters`, `declaration.function.signature.parameters`, `type.function.parameters` and the method lists the union types | grammar: the layer's `attributed_parameter` arm `$._type` becomes `alias(field('type', $._type), $.parameter)`; Task 1 Step 8 reads the `'_'` arm beside it |
+| Y7 | rust `attribute.input` | `#[a = "x"]`, `#[derive(Debug)]` | `input` holds a token tree or an expression → two members, `value` (`Expression.Any`; syn's `MetaNameValue.value`) and `arguments` (`macro.token_tree`, as `expression.call.macro.arguments`; syn's `MetaList`) | bindings lines 535–536: `@input` → `@value` and `@arguments` |
+| Y8 | rust, a primitive type in a token tree | `m!(i32)`, `$($t:ty),* => i32` | `_non_special_token` admits `primitive_type`, which reads `type.primitive.*` in `macro.token_tree.tokens` and `macro.repetition.*.tokens`. rustc reads `i32` in a token tree as an identifier token → `identifier` | grammar: the layer aliases `_non_special_token`'s `primitive_type` arm as `identifier` |
+
+**R8, open.** `identifier.qualified.qualifier` holds expressions and python's `type` node:
+- python's `member_type` (`a.b` in an annotation) reads `identifier.qualified{qualifier: <base_type>}`, which is X7's mix of types and expressions;
+- typescript's type-query qualifiers hold `expression.call.import` (`typeof import("m").a`) and `expression.subscript` (`typeof a["b"]`). tsc reads the first as an `ImportType` and the second as an indexed access of a type query, both type-level nodes, so these look like `misreads-valid-syntax`. Not checked.
+
+The qualifier probably takes `V.Type.AnyWithExpression<G>` for python, and typescript's two reads become V rows. That needs a parse sample of each typescript form before a row.
 
 ## Expected generated diff
 
@@ -247,8 +256,10 @@ Not resolved by the rows above, from the approximation. Causes are not checked u
 - [ ] **Step 3:** For C1, record the path rust's `block` claims.
 - [ ] **Step 4:** For M8, list every rule in rust's `.sittir/src/grammar.json` that names `metavariable`, and every `grammar.sittir.ts` site that does.
   - **Expected:** `_type`, `_expression_except_range`, the 18 host field sites, `attributed_type_parameter`, and the token-tree rules.
-- [ ] **Step 5:** For the `macro` namespace, find where code lists the top-level namespaces (`packages/codegen/src/bindings/derive.ts`'s namespace loop is one). For O1, read the kind-set each of `item`, `path`, `lifetime`, `meta` and `visibility` names.
-- [ ] **Step 6:** For X4, read which python rule the `expression.rest` alias serves, and which kind brings `V.Pattern.Any<G>` into the python expression slots.
+- [ ] **Step 5:** For the `macro` namespace, find where code lists the top-level namespaces (`packages/codegen/src/bindings/derive.ts`'s namespace loop is one).
+- [ ] **Step 6:** For X4, read which python rule the `expression.rest` alias serves. The census found python's `rest_pattern` (an alias of `list_splat_pattern`) in `primary_expression`, `parameter`, `typed_parameter`, `pattern` and `splat_pattern`.
+- [ ] **Step 7:** For Y4, list the python sites where `pattern_list` is read as a value.
+- [ ] **Step 8:** For Y6, read the `'_'` arm of rust's `attributed_parameter`.
 
 ### Task 2: The sub-grammar check, tests first
 
@@ -258,7 +269,7 @@ Not resolved by the rows above, from the approximation. Causes are not checked u
   - a slot typed `V.Pattern.AnyWithExpression<G>` is not, and neither is `V.Clause.Bounds.Removed<G> | V.Type.Any<G>`, since `clause` belongs to no level.
 - [ ] **Step 2:** The check, in `packages/tools/src/vocabulary/`. Step 1's tests pass.
 - [ ] **Step 3:** Run `tool vocabulary-features --check` at the base and keep its report in the ledger.
-  - **Expected:** § S's lists: M8's 17 slots, X1's 22, X4's and X7's python slots, P2's, and the R rows. A report outside them is stop 9.
+  - **Expected:** § S's lists: M8's 17 slots, X1's 22, X4's and X7's python slots, P2's, the Y rows' and R8's. A report outside them is stop 9.
 - [ ] **Step 4:** Commit by pathspec. The check reports until Task 4 ends, so it doesn't join the gates before then.
 
 ### Task 3: The grammar layers, tests first
