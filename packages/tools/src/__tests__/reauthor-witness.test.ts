@@ -84,15 +84,15 @@ function readingOf(language: ParserLanguage, text: string, isKind: (type: string
 	return { hasError: tree.root.hasError, ...(first === undefined ? {} : { first: { is: isKind(first.type) ? 'kind' : 'read', start: first.startIndex, end: first.endIndex } }) };
 }
 
-const MISREAD_HOLDS = { hasError: false, upstream: 'read', branch: 'kind', overlap: true } as const;
+const MISREAD_HOLDS = { hasError: false, branchHasError: false, upstream: 'read', branch: 'kind', overlap: true } as const;
 
 async function misreadFacts(grammar: string, text: string, kind: string, read: string, symbols: readonly string[]) {
 	const [upstreamParser, branchParser] = [await upstreamLanguage(grammar), await loadLanguageForGrammar(grammar)];
 	const [upstreamSubtypes, branchSubtypes] = [subtypesOf(upstreamParser, kind), subtypesOf(branchParser, kind)];
 	const upstream = readingOf(upstreamParser, text, (type) => type === kind || (symbols.includes(type) && upstreamSubtypes.has(type)), read);
-	const { first: branch } = readingOf(branchParser, text, (type) => type === kind || branchSubtypes.has(type), read);
+	const { hasError: branchHasError, first: branch } = readingOf(branchParser, text, (type) => type === kind || branchSubtypes.has(type), read);
 	const overlap = upstream.first !== undefined && branch !== undefined && upstream.first.start < branch.end && branch.start < upstream.first.end;
-	return { hasError: upstream.hasError, upstream: upstream.first?.is, branch: branch?.is, overlap };
+	return { hasError: upstream.hasError, branchHasError, upstream: upstream.first?.is, branch: branch?.is, overlap };
 }
 
 async function sittirRejection(grammar: string, text: string): Promise<{ hasError: boolean; confined: boolean }> {
@@ -129,6 +129,10 @@ describe('reauthoring grammar witnesses', () => {
 
 	it('fails a misread witness whose text upstream already reads as the witness kind', async () => {
 		expect(await misreadFacts('rust', 'fn f() { return |x| x; }\n', 'closure_expression', 'binary_expression', [])).not.toEqual(MISREAD_HOLDS);
+	});
+
+	it('fails a misread witness the grammar\'s own parser reads with an error', async () => {
+		expect(await misreadFacts('python', 'x: tuple[int, *tuple[str, ...]]\ntype a.b = int\n', 'splat_type', 'subscript', [])).not.toEqual(MISREAD_HOLDS);
 	});
 
 	it('fails a misread witness whose two first nodes are unrelated', async () => {
