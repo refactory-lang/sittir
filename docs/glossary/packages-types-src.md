@@ -1568,10 +1568,6 @@ Marks a flag whose presence makes the node's source text part of its value. Pyth
 
 `true` on a seat that holds a count: how many times its slot repeats one fixed token. It is read and built as a number, never a list; the builder's count check refuses one below the slot's least.
 
-### `packages/types/src/portable-build.ts::PortableSeat::presence`
-
-`true` on a seat whose slot is a presence slot (the slot shape `PortablePreset::presence` also reads): its slot's builder takes `true` or `false`, whether the keyword is there, so the interpreter passes a bare boolean straight to it rather than through a boolean literal's taker. The read side reads the slot's boolean storage the same way.
-
 ### `packages/types/src/vocabulary/features/range-expressions/expression.ts::Legacy`
 
 The legacy form of the inclusive range expression: a sub-kind of `Expression.Range.Inclusive`, with the `$kind` `expression.range.inclusive.legacy`, claimed by the `r` pattern.

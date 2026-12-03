@@ -185,8 +185,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 				scope: 'grammar',
 				grammar: cfg.grammar,
 				code,
-				severity: 'warning',
-				canProceed: true,
+				severity: code === 'portable-presence-unflagged' ? 'error' : 'warning',
+				canProceed: code !== 'portable-presence-unflagged',
 				...(holder === undefined ? {} : { ownerKind: holder }),
 				...(slot === undefined ? {} : { slotName: slot }),
 				message:
@@ -206,9 +206,12 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${path}: ${kinds[0]}'s pattern admits integer text the portable read does not parse, so a read of it can carry the node`
 								: code === 'portable-value-unshaped'
 									? `${path}: its $value is a number, but ${kinds[0]} has no number shape, so no read or build of it carries one`
+								: code === 'portable-presence-unflagged'
+									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a flag builds a presence slot, so claim it as a flag`
 								: `${path}: nothing picks among ${kinds.join(', ')}${holder === undefined ? ', and no holder slot admits them' : ` in ${holder}'s slot ${slot}`}`
 			})
 		);
+		assertGatePasses(portableDiagnostics, undefined, cfg.allowDiagnostics);
 
 		const rootTypeName = nodeMap.nodes.get(rootKind)?.typeName;
 		if (rootTypeName === undefined) {

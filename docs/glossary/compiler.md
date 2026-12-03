@@ -1808,6 +1808,8 @@ The bindings are checked against the grammar's composed vocabulary before the
 portable emit (`vocabularyDiagnostics`), so a claim on a path the vocabulary
 does not declare stops the run before anything is built from it.
 
+The build table's pick diagnostics pass the same gate. `portable-presence-unflagged` is an error, so a route that seats a presence slot as a slot stops the run at gen, where no build would otherwise refuse it; every other pick diagnostic is a warning.
+
 #### body
 
 ```text

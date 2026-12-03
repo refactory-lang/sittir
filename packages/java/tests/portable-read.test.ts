@@ -11,34 +11,6 @@ const engines = {
 	object: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'object' }))
 };
 
-describe.each(Object.entries(engines))('a presence slot reads and builds as true or false, in %s storage', (_, engine) => {
-	it.each([
-		['open module m {}', 'ModuleDeclaration', 'open', 'module m {}'],
-		['import static a.B;', 'ImportDeclaration', 'static', 'import a.B;'],
-		['class C { void f() { b = o instanceof final A a; } }', 'InstanceofExpression', 'final', 'o instanceof A a']
-	])('%s reads its %s with %s true, and builds it with the keyword and without', async (source, kind, slot, without) => {
-		const runtime = await portableRuntime(engine);
-		const parsed = engine.parse(source);
-		expect(parsed.$errors).toHaveLength(0);
-		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0];
-		const read = runtime.read(node as never) as Record<string, unknown>;
-		expect(read[slot]).toBe(true);
-		const built = (value: Record<string, unknown>) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
-		expect(built(read)).toBe(withoutSpace(String(engine.render(node as never))));
-		expect(built({ ...read, [slot]: false })).toBe(withoutSpace(without));
-	});
-
-	it('refuses a structure at a presence slot, in place of true or false', async () => {
-		const runtime = await portableRuntime(engine);
-		const parsed = engine.parse('import a.B;');
-		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ImportDeclaration as never)][0];
-		const read = runtime.read(node as never) as Record<string, unknown>;
-		expect(() => runtime.build({ ...read, asterisk: { $path: 'clause.import.wildcard', $value: false } } as never)).toThrow(
-			'portable build: asterisk takes true or false, not clause.import.wildcard'
-		);
-	});
-});
-
 describe.each(Object.entries(engines))('a qualified super reads as a member access on its type name, as a qualified this does, in %s storage', (_, engine) => {
 	it.each([
 		['A.super.y', 'super'],
@@ -114,5 +86,33 @@ describe.each(Object.entries(engines))('an import on demand reads as a wildcard 
 		const read = runtime.read(node as never) as Record<string, unknown>;
 		expect(read).toMatchObject({ $path: 'statement.import', argument: { $path: 'clause.import.wildcard', path } });
 		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(source));
+	});
+});
+
+describe.each(Object.entries(engines))('an instanceof tests against a type or a pattern, and a type pattern reads as a variable declaration, in %s storage', (_, engine) => {
+	const instanceofIn = async (expression: string) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`class C { boolean f(Object x) { return ${expression}; } }`);
+		expect(parsed.$errors).toHaveLength(0);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).InstanceofExpression as never)][0];
+		const read = runtime.read(node as never) as { $path: string; right: Record<string, unknown> | string };
+		const built = (value: object) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
+		return { read, built };
+	};
+
+	it.each([
+		['x instanceof Foo', 'Foo'],
+		['x instanceof Foo f', { $path: 'declaration.variable', type: 'Foo', name: 'f' }],
+		['x instanceof final Foo f', { $path: 'declaration.variable.constant', type: 'Foo', name: 'f' }],
+		['x instanceof Point(int a, int b)', { $path: 'pattern.struct', content: 'Point' }]
+	])('%s reads its right operand and builds back', async (expression, right) => {
+		const { read, built } = await instanceofIn(expression);
+		expect(read).toMatchObject({ $path: 'expression.binary.membership.instanceof', left: 'x', right });
+		expect(built(read)).toBe(withoutSpace(expression));
+	});
+
+	it('builds a constant type pattern as a variable without final', async () => {
+		const { read, built } = await instanceofIn('x instanceof final Foo f');
+		expect(built({ ...read, right: { ...(read.right as Record<string, unknown>), $path: 'declaration.variable' } })).toBe(withoutSpace('x instanceof Foo f'));
 	});
 });

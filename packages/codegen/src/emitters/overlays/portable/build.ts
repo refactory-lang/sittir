@@ -79,7 +79,8 @@ export type PickDiagnosticCode =
 	| 'portable-claim-unplaced'
 	| 'portable-kind-armless'
 	| 'portable-value-unshaped'
-	| 'portable-integer-partial';
+	| 'portable-integer-partial'
+	| 'portable-presence-unflagged';
 
 const FORM_PRODUCT_LIMIT = 8;
 
@@ -503,10 +504,12 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		return tokens.length === 0 ? undefined : Object.fromEntries(tokens.map(([text, [kind]]) => [text, typeOf(kind!)!]));
 	};
 	const holes = new Map<string, readonly [holder: number, key: string]>();
+	const presenceDiagnostics = new Map<string, PickDiagnostic>();
 	const textChoices: Record<string, readonly string[]> = {};
 	const seatRecord = (seat: Seat, valued = false): PortableSeat => {
 		if (counted(seat.slot)) return { at: [seat.holder.kindId!, seat.key], kinds: [], count: true };
 		if (hasOptionalElements(seat.slot)) holes.set(`${seat.holder.kindId!} ${seat.key}`, [seat.holder.kindId!, seat.key]);
+		if (presenceSlot(seat.slot)) presenceDiagnostics.set(`${seat.holder.kind} ${seat.slot.name}`, { code: 'portable-presence-unflagged', path: seat.holder.kind, kinds: [], holder: seat.holder.kind, slot: seat.slot.name });
 		const leaf = defaultLeaf(seat.slot, seat.kinds, valued);
 		const tokens = tokensOf(seat);
 		const interior = interiorSlotGuards(seat.holder.kind, seat.holder).find(({ slot }) => slot === seat.slot.name);
@@ -520,7 +523,6 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		...(leaf === undefined ? {} : { leaf: leaf.leaf, texts: leaf.texts }),
 		...(interior === undefined ? {} : { text: true as const }),
 		...(tokens === undefined ? {} : { tokens }),
-		...(presenceSlot(seat.slot) ? { presence: true as const } : {}),
 		...(guard === undefined ? {} : { pattern: { source: guard.source, flags: guard.flags } }),
 		...(seat.within.length === 0 ? {} : { within: seat.within }),
 		...(seat.many ? { many: true as const } : {}),
@@ -1380,7 +1382,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			})
 		);
 
-	const diagnostics: PickDiagnostic[] = [...formDiagnostics, ...tokenDiagnostics.values(), ...armlessDiagnostics];
+	const diagnostics: PickDiagnostic[] = [...formDiagnostics, ...tokenDiagnostics.values(), ...presenceDiagnostics.values(), ...armlessDiagnostics];
 	const storageKinds = (refs: readonly NodeRef[], seen = new Set<string>()): string[] =>
 		refs.flatMap((ref) => {
 			const kind = ref.node === undefined ? ref.parseKind?.name : storageKindOfRef(ref.node);
