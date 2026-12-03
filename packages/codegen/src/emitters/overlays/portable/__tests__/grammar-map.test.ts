@@ -87,7 +87,6 @@ describe('emitGrammarMap, rust', () => {
 			'\tinterface UnmappedKinds {',
 			'\t\treadonly "rust:impl_item_negative_clause": T.ImplItemNegativeClause.Parsed;',
 			'\t\treadonly "rust:impl_item_positive_clause": T.ImplItemPositiveClause.Parsed;',
-			'\t\treadonly "rust:use_wildcard_group": T.UseWildcardGroup.Parsed;',
 			'\t}',
 			'}'
 		]);
