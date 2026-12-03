@@ -69,3 +69,20 @@ describe.each(Object.entries(engines))('a final field reads with the readonly fl
 		expect(built({ ...read, $flags: read.$flags?.filter((flag) => flag !== 'readonly') })).toBe(withoutSpace(without));
 	});
 });
+
+describe.each(Object.entries(engines))('a static import reads with the static flag, in %s storage', (_, engine) => {
+	it.each([
+		['import static a.B.c;', 'import a.B.c;'],
+		['import static a.B.*;', 'import a.B.*;']
+	])('%s reads its flag and builds with and without static', async (source, without) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(source);
+		expect(parsed.$errors).toHaveLength(0);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ImportDeclaration as never)][0];
+		const read = runtime.read(node as never) as { $path: string; $flags?: readonly string[] };
+		expect(read).toMatchObject({ $path: 'statement.import', $flags: ['static'] });
+		const built = (value: object) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
+		expect(built(read)).toBe(withoutSpace(source));
+		expect(built({ ...read, $flags: read.$flags?.filter((flag) => flag !== 'static') })).toBe(withoutSpace(without));
+	});
+});

@@ -90314,7 +90314,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['typeOnly']
+			flags: ['static', 'typeOnly']
 		},
 		'statement.labeled': {
 			root: true,
@@ -115676,6 +115676,7 @@ export const build: PortableBuildTable = {
 		'SpecialMethods',
 		'Specialization',
 		'Spreads',
+		'StaticImports',
 		'StaticStorage',
 		'StaticTypes',
 		'StringInterpolation',

@@ -3245,17 +3245,6 @@
       ],
       "slots": [
         {
-          "name": "static",
-          "route": "slot",
-          "slot": "static",
-          "path": [
-            {
-              "owner": "import_declaration",
-              "slot": "static"
-            }
-          ]
-        },
-        {
           "name": "argument",
           "route": "slot",
           "slot": "argument",
@@ -3265,6 +3254,19 @@
               "slot": "argument"
             }
           ]
+        },
+        {
+          "name": "static",
+          "route": "presence",
+          "via": [],
+          "token": "static",
+          "path": [
+            {
+              "owner": "import_declaration",
+              "slot": "static"
+            }
+          ],
+          "flag": true
         }
       ]
     },

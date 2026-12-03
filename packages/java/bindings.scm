@@ -68,6 +68,7 @@
 
 ; ── statement ──────────────────────────────────────────────────────────────────
 (import_declaration) @statement.import
+(import_declaration static: "static" @static)
 (asterisk) @clause.import.wildcard
 (block) @statement.block
 (static_initializer) @declaration.member.static_block

@@ -23775,7 +23775,7 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 			return unbuilt('statement.block.statements', value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('statement.block.statements', value);
+			return statement_import$252(value);
 		case 'labeled':
 		case 'statement.labeled':
 			return unbuilt('statement.block.statements', value);
@@ -23860,6 +23860,41 @@ const statement_continue$217_label = (value: statement_continue$217_label$Item) 
 			return identifier$1(value);
 		default:
 			return unbuilt('statement.continue.label', value);
+	}
+};
+type statement_import$252_argument$Item =
+	| Text<JavaMap, 'identifier'>
+	| BuildInput<JavaMap, 'clause.import.wildcard'>
+	| TailInput<JavaMap, 'clause.import.wildcard', 'wildcard'>
+	| JavaMap['nodes']['clause.import.wildcard']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified'];
+const statement_import$252_argument = (value: statement_import$252_argument$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('statement.import.argument', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 253, 273])) return value;
+		return unseated('statement.import.argument', value);
+	}
+	switch (value.$path) {
+		case 'wildcard':
+		case 'clause.import.wildcard':
+			return unbuilt('statement.import.argument', value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('statement.import.argument', value);
+		default:
+			return unbuilt('statement.import.argument', value);
 	}
 };
 type statement_return$218_expression$Item =
@@ -25399,6 +25434,19 @@ const statement_continue$217 = (
 	if (unroutedSlot !== undefined) return unrouted('statement.continue', unroutedSlot);
 	return b.continueStatement(input.label === undefined ? undefined : statement_continue$217_label(input.label));
 };
+const statement_import$252 = (
+	input: PathInput<JavaMap, 'statement.import', 'import'>
+): ReturnType<typeof b.importDeclaration> => {
+	const unroutedSlot = unroutedIn(input, ['argument']);
+	if (unroutedSlot !== undefined) return unrouted('statement.import', unroutedSlot);
+	return b.importDeclaration({
+		argument:
+			input.argument === undefined
+				? missing('statement.import.argument')
+				: statement_import$252_argument(input.argument),
+		static: (input.$flags ?? []).includes('static')
+	});
+};
 const statement_return$218 = (
 	input: PathInput<JavaMap, 'statement.return', 'return'>
 ): ReturnType<typeof b.returnStatement> => {
@@ -25605,6 +25653,9 @@ const statement_break = (input: PathInput<JavaMap, 'statement.break'>) => {
 const statement_continue = (input: PathInput<JavaMap, 'statement.continue'>) => {
 	return statement_continue$217(input);
 };
+const statement_import = (input: PathInput<JavaMap, 'statement.import'>) => {
+	return statement_import$252(input);
+};
 const statement_return = (input: PathInput<JavaMap, 'statement.return'>) => {
 	return statement_return$218(input);
 };
@@ -25676,6 +25727,7 @@ export const portableBuild = {
 		block: statement_block,
 		break: statement_break,
 		continue: statement_continue,
+		import: statement_import,
 		return: statement_return,
 		throw: statement_throw,
 		try: statement_try

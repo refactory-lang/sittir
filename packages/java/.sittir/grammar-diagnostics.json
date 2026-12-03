@@ -1787,14 +1787,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.static: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "statement.labeled.identifier: routed, but its interface does not declare it"
   },
   {
@@ -3047,14 +3039,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "statement.if: consequence has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import: static has no exact set"
   },
   {
     "scope": "grammar",

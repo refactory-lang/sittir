@@ -14719,26 +14719,6 @@ export const build: PortableBuildTable = {
 					builder: 'importDeclaration',
 					slots: [
 						{
-							name: 'static',
-							steps: [
-								{
-									key: 'static',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [252, 'static'],
-									kinds: [88],
-									tokens: {
-										static: 88
-									},
-									presence: true
-								}
-							]
-						},
-						{
 							name: 'argument',
 							steps: [
 								{
@@ -14762,7 +14742,22 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					flags: {
+						static: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'static',
+											optional: true
+										}
+									],
+									kind: 88,
+									presence: true
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
@@ -14771,7 +14766,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['typeOnly']
+			flags: ['static', 'typeOnly']
 		},
 		'statement.labeled': {
 			root: true,
@@ -17109,6 +17104,7 @@ export const build: PortableBuildTable = {
 		'SpecialMethods',
 		'Specialization',
 		'Spreads',
+		'StaticImports',
 		'StaticStorage',
 		'StaticTypes',
 		'StringInterpolation',

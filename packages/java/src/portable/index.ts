@@ -4301,6 +4301,7 @@ export const queryFlags: QueryFlags = Object.freeze({
 		static: { op: 'child', slots: { '274': 0 }, of: { op: 'eq', text: 'static', slots: { '259': 0 } } },
 		readonly: { op: 'child', slots: { '274': 0 }, of: { op: 'eq', text: 'final', slots: { '259': 0 } } }
 	},
+	[TSKindId.ImportDeclaration]: { static: { op: 'present', slots: { '252': 0 } } },
 	[TSKindId.MethodDeclaration]: {
 		static: { op: 'child', slots: { '304': 0 }, of: { op: 'eq', text: 'static', slots: { '259': 0 } } }
 	},
@@ -4310,7 +4311,7 @@ export const queryFlags: QueryFlags = Object.freeze({
 export const rows: PortableRows = Object.freeze({ table, querySlots, flags: queryFlags });
 
 export const querySlotFlags: QuerySlotFlags = Object.freeze({
-	159: { toplevelStatements: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [304] } } },
+	159: { toplevelStatements: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252, 304] } } },
 	169: { expression: { prefix: { types: [334], kinds: [] } } },
 	174: { right: { prefix: { types: [334], kinds: [] } } },
 	175: { left: { prefix: { types: [334], kinds: [] } }, right: { prefix: { types: [334], kinds: [] } } },
@@ -4326,27 +4327,30 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	185: { expression: { prefix: { types: [334], kinds: [] } } },
 	191: { index: { prefix: { types: [334], kinds: [] } } },
 	193: { expressions: { prefix: { types: [334], kinds: [] } } },
-	201: { statements: { abstract: { types: [], kinds: [258] } } },
+	201: { statements: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252] } } },
 	209: { expression: { prefix: { types: [334], kinds: [] } } },
-	211: { statements: { abstract: { types: [], kinds: [258] } } },
+	211: { statements: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252] } } },
 	212: { expression: { prefix: { types: [334], kinds: [] } } },
-	213: { statement: { abstract: { types: [], kinds: [258] } } },
+	213: { statement: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252] } } },
 	214: { content: { prefix: { types: [334], kinds: [] } } },
-	215: { body: { abstract: { types: [], kinds: [258] } } },
+	215: { body: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252] } } },
 	218: { expression: { prefix: { types: [334], kinds: [] } } },
 	219: { expression: { prefix: { types: [334], kinds: [] } } },
 	221: { expression: { prefix: { types: [334], kinds: [] } } },
 	230: {
-		consequence: { abstract: { types: [], kinds: [258] } },
-		alternative: { abstract: { types: [], kinds: [258] } }
+		consequence: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252] } },
+		alternative: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252] } }
 	},
-	231: { body: { abstract: { types: [], kinds: [258] } } },
+	231: { body: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252] } } },
 	232: {
 		condition: { prefix: { types: [334], kinds: [] } },
 		updates: { prefix: { types: [334], kinds: [] } },
-		body: { abstract: { types: [], kinds: [258] } }
+		body: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252] } }
 	},
-	233: { value: { prefix: { types: [334], kinds: [] } }, body: { abstract: { types: [], kinds: [258] } } },
+	233: {
+		value: { prefix: { types: [334], kinds: [] } },
+		body: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252] } }
+	},
 	237: { contents: { prefix: { types: [334], kinds: [] } } },
 	238: { value: { prefix: { types: [334], kinds: [] } } },
 	256: {
@@ -4363,7 +4367,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [274, 304] }
 		}
 	},
-	271: { statements: { abstract: { types: [], kinds: [258] } } },
+	271: { statements: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [252] } } },
 	277: { elements: { abstract: { types: [], kinds: [258] } } },
 	278: { value: { prefix: { types: [334], kinds: [] } } },
 	282: { elements: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [304] } } },
@@ -4386,6 +4390,9 @@ declare module '../types.js' {
 	}
 	interface FieldDeclaration {
 		readonly __flags__?: 'static' | 'readonly';
+	}
+	interface ImportDeclaration {
+		readonly __flags__?: 'static';
 	}
 	interface MethodDeclaration {
 		readonly __flags__?: 'static';
@@ -4434,25 +4441,25 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly expressions: 'prefix' };
 	}
 	interface SwitchBlockStatementGroup {
-		readonly __slotFlags__?: { readonly statements: 'abstract' };
+		readonly __slotFlags__?: { readonly statements: 'abstract' | 'static' };
 	}
 	interface Guard {
 		readonly __slotFlags__?: { readonly expression: 'prefix' };
 	}
 	interface Block {
-		readonly __slotFlags__?: { readonly statements: 'abstract' };
+		readonly __slotFlags__?: { readonly statements: 'abstract' | 'static' };
 	}
 	interface ExpressionStatement {
 		readonly __slotFlags__?: { readonly expression: 'prefix' };
 	}
 	interface LabeledStatement {
-		readonly __slotFlags__?: { readonly statement: 'abstract' };
+		readonly __slotFlags__?: { readonly statement: 'abstract' | 'static' };
 	}
 	interface AssertStatement {
 		readonly __slotFlags__?: { readonly content: 'prefix' };
 	}
 	interface DoStatement {
-		readonly __slotFlags__?: { readonly body: 'abstract' };
+		readonly __slotFlags__?: { readonly body: 'abstract' | 'static' };
 	}
 	interface ReturnStatement {
 		readonly __slotFlags__?: { readonly expression: 'prefix' };
@@ -4464,16 +4471,23 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly expression: 'prefix' };
 	}
 	interface IfStatement {
-		readonly __slotFlags__?: { readonly consequence: 'abstract'; readonly alternative: 'abstract' };
+		readonly __slotFlags__?: {
+			readonly consequence: 'abstract' | 'static';
+			readonly alternative: 'abstract' | 'static';
+		};
 	}
 	interface WhileStatement {
-		readonly __slotFlags__?: { readonly body: 'abstract' };
+		readonly __slotFlags__?: { readonly body: 'abstract' | 'static' };
 	}
 	interface ForStatement {
-		readonly __slotFlags__?: { readonly condition: 'prefix'; readonly updates: 'prefix'; readonly body: 'abstract' };
+		readonly __slotFlags__?: {
+			readonly condition: 'prefix';
+			readonly updates: 'prefix';
+			readonly body: 'abstract' | 'static';
+		};
 	}
 	interface EnhancedForStatement {
-		readonly __slotFlags__?: { readonly value: 'prefix'; readonly body: 'abstract' };
+		readonly __slotFlags__?: { readonly value: 'prefix'; readonly body: 'abstract' | 'static' };
 	}
 	interface AnnotationArgumentList {
 		readonly __slotFlags__?: { readonly contents: 'prefix' };
@@ -4488,7 +4502,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly classBodyDeclarations: 'abstract' | 'readonly' | 'static' };
 	}
 	interface ConstructorBody {
-		readonly __slotFlags__?: { readonly statements: 'abstract' };
+		readonly __slotFlags__?: { readonly statements: 'abstract' | 'static' };
 	}
 	interface AnnotationTypeBody {
 		readonly __slotFlags__?: { readonly elements: 'abstract' };

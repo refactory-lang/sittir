@@ -167,6 +167,7 @@ export type { SliceExpressions } from './slice-expressions/index.ts';
 export type { SpecialMethods } from './methods/special-methods/index.ts';
 export type { Specialization } from './methods/specialization/index.ts';
 export type { Spreads } from './spreads/index.ts';
+export type { StaticImports } from './modules/static-imports/index.ts';
 export type { StaticStorage } from './static-storage/index.ts';
 export type { StaticTypes } from './type-annotations/static-types/index.ts';
 export type { StringInterpolation } from './string-interpolation/index.ts';

@@ -8361,7 +8361,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'statement.break': never;
 		readonly 'statement.continue': never;
 		readonly 'statement.if': never;
-		readonly 'statement.import': never;
+		readonly 'statement.import': 'static';
 		readonly 'statement.labeled': never;
 		readonly 'statement.loop.counted': never;
 		readonly 'statement.loop.do_while': never;

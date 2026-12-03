@@ -154,6 +154,7 @@ import type * as sliceExpressions from './features/slice-expressions/index.ts';
 import type * as specialMethods from './features/methods/special-methods/index.ts';
 import type * as specialization from './features/methods/specialization/index.ts';
 import type * as spreads from './features/spreads/index.ts';
+import type * as staticImports from './features/modules/static-imports/index.ts';
 import type * as staticStorage from './features/static-storage/index.ts';
 import type * as staticTypes from './features/type-annotations/static-types/index.ts';
 import type * as stringInterpolation from './features/string-interpolation/index.ts';
@@ -4791,6 +4792,7 @@ declare module './statement.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'statement.import'> = 'statement.import'
 		> extends modules.Statement.Import<G, K> {
+			readonly static?: gate.In<G, features.StaticImports, staticImports.Statement.Import<G, K>['static']>;
 			readonly typeOnly?: gate.In<G, features.TypeOnlyImports, typeOnlyImports.Statement.Import<G, K>['typeOnly']>;
 		}
 		namespace Import {
@@ -7726,22 +7728,70 @@ declare module './utils.ts' {
 		readonly 'statement.export': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'statement.export.all': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'statement.export.default': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.alias': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.from': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.future': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.package': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.package.private': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.package.public': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.package.public.internal': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.package.public.parent': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.package.public.restricted': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.private': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.public': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.public.internal': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.public.parent': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.public.restricted': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.import.typeof': { readonly typeOnly: features.TypeOnlyImports };
+		readonly 'statement.import': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.alias': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.from': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.future': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.package': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.package.private': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.package.public': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.package.public.internal': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.package.public.parent': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.package.public.restricted': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.private': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.public': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.public.internal': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.public.parent': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.public.restricted': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.typeof': {
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
 		readonly 'statement.loop.for_each': { readonly async: features.AsyncIteration };
 		readonly 'statement.print': { readonly trailingComma: object };
 		readonly 'statement.resource': { readonly async: features.AsyncContexts };
