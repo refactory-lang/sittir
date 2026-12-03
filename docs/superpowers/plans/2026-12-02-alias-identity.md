@@ -41,7 +41,7 @@ classDiagram
 
 **Spec:** `docs/superpowers/specs/2026-09-21-alias-identity-design.md`, the 2026-12-02 amendment and § A.6 (master `3bb701a77`). brainstorm owns the spec text. If this plan and the spec disagree, stop and ask (Stop rules).
 
-**Status:** Handed to sittir-implement 2026-12-02; Task 3c added the same day. Task 3b amended the same day: boundary arms keyed by the decided kind, the shown id from the parser's symbol map, and `AnyNode` admitting a fixed-text alias through its storage's variant. The branch `fix/alias-identity` is at `0e0f42e97`, with nothing committed.
+**Status:** Handed to sittir-implement 2026-12-02; Task 3c added the same day. Task 3b amended the same day: boundary arms keyed by the decided kind, the shown id from the parser's symbol map, `AnyNode` admitting a fixed-text alias through its storage's variant, and (12-03) the parsed-tree walk listing a unit by its holder's slot unit function. The branch `fix/alias-identity` is at `0e0f42e97`, with nothing committed.
 - **In the tree:** Task 0, Task 1, and part of Task 2 from the previous version of this plan. Task 2 Step 1 says which of those edits stand.
 - **The user's rulings this version follows:**
   - `modelType` drives dispatch, and type ids drive lookups;
@@ -680,7 +680,7 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
     Write and run it before the fix. **Expected:** it fails on the four typescript slots (p 99, the map gives 176), and passes for rust, python, regex and scm. After the fix it passes for all five.
   - **Expected generated diff:** typescript only, at those four slots: their `parseKindId` becomes 176 in `node-model.json5`, and so does whatever reads it there. Not checked: which other generated files read those slots' `parseKindId`. One candidate is `resolveSlotAliasPairs`, which keys a pair by `parseKindId` ≠ `storageKindId`, so its pair would move from the two template slots (storage 176) to the two string slots (storages 99, 100). List each hunk in the PR body. A hunk at another slot is Stop rule 4.
   - **Expected rows:** a typescript row may move at a string or template fragment, with the cause "the shown id comes from the parser's symbol map".
-- [ ] **Step 7: `AnyNode` admits a fixed-text alias through its storage's variant.** This is the Stop rule 9 report on `stage_one_parity`. Its two tests, `queries_list_units_in_render_body_order` and `edge_levels_agree_from_render_bodies`, fail on rust `crate mod foo; …`, where records list 28 items and the tree 23.
+- [ ] **Step 7: `AnyNode` admits a fixed-text alias through its storage's variant, and the parsed-tree walk lists a unit by its slot.** This is the Stop rule 9 report on `stage_one_parity`. Its two tests, `queries_list_units_in_render_body_order` and `edge_levels_agree_from_render_bodies`, fail on rust `crate mod foo; …`, where records list 28 items and the tree 23.
   - **What happens.** This was read from the working tree's generated code, not run.
     - Tree-sitter issues `crate_visibility_modifier` (#476, an alias over `crate` #126) under `visibility_modifier` (#235).
     - The read stores it as its storage's edged unit, `VisibilityModifierContentNodeSlot::Crate(Edges)` (arm `display(kind::_CRATE_VISIBILITY_MODIFIER)`), with the kind #476. Records list it as a unit of #476, and that row is right.
@@ -696,6 +696,39 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
     - One helper gives a storage's display ids (the spec: display ids come from grouping aliases by storage type id). It serves `renderAnyNode`, `collectFixedLiterals`, `renderNodeDataStruct`'s `displayIds` and `node-projection.ts::nodeArgs`' `displays`.
     - Today those compute it three ways: two by `findKindEntry(kindEntries, display.kind)`, one by `alias.kindId`.
   - **Expected generated diff:** three lines. Rust `AnyNode`'s `Crate` and `Self_` arms and typescript's `This` arm each gain the alias's `display(...)`. Any other hunk is Stop rule 4.
+  - **Second cause: the unit's kind on the parsed-tree walk.** This is the Stop rule 9 report after the admission fix: with `AnyNode` admitting #476, both tests still fail. 5 of 28 units differ, and they are the five `crate` units: the tree lists #126 and the records #476. Read from the code, not run:
+    - The records hold the kind the read stored. The read stores a unit's kind through its holder's slot unit function, `Router::Children`'s `SlotUnit` (`ReadSlot::unit_id` by slot number). Here that is `VisibilityModifierContentNodeSlot`'s `Crate` arm, whose one id is #476.
+    - A built tree's writer stores the same arm's first id (`sittir-node-macros/src/write.rs::choice`: "a unit arm, edged or not, its first kind"). Built trees in both storages are walked through `Records`.
+    - On a `ParsedTree`, `Backing::descendants_under` asks `EngineGrammar::unit_id` instead, which is `AnyNode::unit_id`. That is position-free: it returns the `AnyNode` arm's first id, `kind::CRATE` (#126).
+    - So the one derivation of a unit's kind is the slot's unit function at the child's position. The read, the parsed arena and built records all use it; only the parsed-tree walk departs from it.
+  - **The fix, in `sittir-core/src/engine.rs::descendants_under`.**
+    - Take a kid that is not a held unit, whose holder routes `Router::Children(route, slot_unit, _)`, and whose `route(&kid)` is `Route::Slot { slot, .. }`. It is listed with `unit = slot_unit(slot, nodes, &kid)`.
+    - The walk already calls `router(&holder)` and `route(&kid)` for each such kid to decide `written_by_holder`. The unit is now taken after the route instead of before it.
+    - A holder with no `Children` router (`Envelope`, `Interior`, or none) keeps `AnyNode::unit_id`.
+    - No macro, codegen or generated change. The `unitKindIdsOf` edit stays reverted.
+    - **Cost:** none on `Records`. On a `ParsedTree` walk or query, the one `AnyNode::unit_id` call per candidate kid becomes a slot-number match plus the slot type's `unit_id`. There is no read-path change and no memory cost. The paired run's query rows measure it against the usual bar.
+    - **No API row:** no kind a query returns changes, apart from the five fixed-text alias units this fixes.
+  - **Two read-only checks before the code.** Their results go in the PR body.
+    1. **The fallback.** Census the holder kinds with no `Children` router (an `Envelope`, an `Interior`, or none) that can hold an edged or fixed unit whose `AnyNode` arm lists more than one id.
+       - If there are none, the PR body states that as the reason the fallback is safe.
+       - If there are any, they are part of this step (coding standard 7): stop and propose how they reach the slot's answer.
+    2. **The arms with more than one id.** 65 generated unit or edged arms list more than one id: rust 18, typescript 31, python 6, regex 1, scm 9. They come in three shapes:
+       - an alias display (`Crate`, `Self_`, `This`);
+       - a folded union member (`BANG` with `folded(BANG2)`);
+       - two grammar ids (`IMPORT` with `IMPORT_KEYWORD`).
+
+       For each arm, at the positions the corpora reach, record whether the id the slot lists (the arm's first id) equals the id tree-sitter shows there (`ts_node_symbol`).
+       - If they are equal everywhere, the PR body records that as the reason the folded and two-id shapes are not defects.
+       - A mismatch is a stop to brainstorm. It is not part of the PR by default.
+       - scm's two enum kinds among the 65 (`QuantifierEnum`, `PredicateTypeEnum`) are `spelled`: their unit is the member read from the text, so this check leaves them out.
+  - **Tests** (`stage_one_parity`, both storages):
+    - **Red before, green after:**
+      - rust `crate` in a visibility and in a path: `crate mod foo; use crate::a;`;
+      - `self` as a visibility scope: `pub(self) fn f() {}`;
+      - typescript `this` as a type: `class C { m(): this { return this; } }`.
+    - **Green before and after:**
+      - a folded token: rust `fn f() { !a; m!(); }`, typescript `` `a` `` and `"b"`, python `from a import *` and `a * b`;
+      - a two-id token: typescript `import.meta` and `function f(this: T) {}`.
   - **Expected:** both `stage_one_parity` tests pass, and then Task 6 Step 3's three probes. A failure is Stop rule 9 again: report it, and don't put a branch back.
   - **The four sites the census marked.** None of them causes the failure.
 
