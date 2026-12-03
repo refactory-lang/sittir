@@ -66,7 +66,7 @@ classDiagram
 
 The pre-commit manifest guard accepts codegen source only together with its regenerated outputs.
 - **The first commit lands at the first regen the guard accepts** (Task 5 Step 3). It holds the source patch, Tasks 1–4 (Tasks 3b and 3c included) and every regenerated output.
-- **After it, one commit per task:** Task 6 (tests and rows), Task 7 (the envelope layout's removal, and any fix a native gate needed), Task 8 (glossary). Push each by its literal full sha (Task 8 Step 4's rule).
+- **After it, one commit per task:** Task 6 (tests and rows), Task 7 (the envelope layout fix with its tests, and any fix a native gate needed), Task 8 (glossary). Push each by its literal full sha (Task 8 Step 4's rule).
 
 ## Stop rules (the executor makes no judgment calls)
 
@@ -364,6 +364,7 @@ Run `pnpm exec tsx packages/cli/src/cli.ts validate counts --node-storage object
 - A row that moves for one of the 3 fixed-text aliases is listed with its cause.
 - A row at one of the 8 boundaries whose member-keyed arm now fires (Task 3b Step 4) is listed with its source text and that cause.
 - A typescript row at a string or template fragment is listed with the cause "the shown id comes from the parser's symbol map" (Task 3b Step 6).
+- A rust row at a closure parameter, or a python row at an `as` target, whose content holds a comment is listed with the cause "the content keeps its trivia" (Task 7 Step 3). These rows are compared after Task 7.
 - Anything else is Stop rule 5.
 
 ---
@@ -1024,14 +1025,22 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
 
 - [ ] **Step 1:** Run `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` and `cargo test --workspace --no-default-features`. Expected: all pass, including `query::tests::an_envelope_slot_is_the_hidden_rule_it_wraps`.
 - [ ] **Step 2:** Python counts `content = content` in `rust/crates/sittir-python/src/render/node.rs` and `rust/crates/sittir-rust/src/render/node.rs` (expected ≥ 1 each), and `wraps_hidden` in `rust/crates` (expected 0).
-- [ ] **Step 3: The envelope path that takes its content's layout goes, if nothing reaches it.**
-  - **Why.** With no alias envelope left, every remaining envelope (`content = content`: rust `closure_parameter`, python `as_pattern_target`) is a supertype envelope, whose content is a child of the envelope's node. `read::envelope_layout`'s first arm takes the content's layout when the content names the envelope's own node, so no generated kind reaches it.
-  - **Prove it first.** Count that arm's hits over the five grammars' corpora in both storages, through the read and through `engine.rs::snapshot_layout`, with a counter in an uncommitted build. **Expected:** 0.
-  - **Then remove it:**
-    - the arm, and `envelope_layout`'s `taken` parameter;
+- [ ] **Step 3: An envelope takes its content's layout only when the content is its own node.**
+  - **The finding.** `read::envelope_layout`'s first arm is guarded by `Some(layout) if layout.trivia.is_some()`, so it takes the content's layout whenever the content has trivia. Its doc limits that to a content that names the envelope's own node.
+    - For an envelope whose content is a child, the arm moves the content's inner trivia onto the envelope. In rust `|(/* c */)| 1`, the comment inside the tuple pattern's parentheses lands on `closure_parameter`'s inner side. Master does the same.
+    - The ruling: the content keeps its trivia, where the tree places it.
+  - **The two envelopes left have child content.** Rust `closure_parameter` is `alias($._pattern, $.closure_parameter)`, and python `as_pattern_target` is `alias($.expression, $.as_pattern_target)`. Both alias a supertype, so the parser issues the alias's node with the concrete subtype as its child (python's `node-types.json` gives `as_pattern_target` one child, of `expression`'s subtypes).
+    - Master's own-node envelopes are rust's three word displays (`type_identifier`, `field_identifier`, `shorthand_field_identifier`: `content = content` without `wraps_hidden`). Task 3c drops them.
+  - **Test first,** in `rust/crates/sittir-parity-tests/tests/`. Each case asserts in both storages, and its render is exact before and after an edit elsewhere in the source.
+    - Rust `|(/* c */)| 1`: the envelope holds no trivia, and its content holds `[[], [(11,18)], []]`.
+    - Python, the same shape: an `as_pattern_target` whose content holds a comment inside its own delimiters, for example `with a as (b  # c\n): pass\n`. Not checked: that this source parses with the comment inside `parenthesized_expression`; if it doesn't, take a corpus source that does, and name it in the PR body.
+    - **Expected:** both red under today's arm.
+  - **The fix.** The arm fires only when the content is the envelope's own node, as its doc says. No grammar has such an envelope once Task 3c lands, so the fix is to remove the arm and whatever only feeds it:
+    - the arm, and `envelope_layout`'s `taken` parameter: every envelope takes its own node's sides (`ctx.layout(index, at, false)`), and its content keeps its own layout;
     - each piece of `sittir-node-macros/src/expand.rs::envelope_body` and `read.rs` that only feeds it. Read `envelope_body`'s `#hidden`, `#restore` and `#take_layout`, and `take_layout_keeping_at`, and list each one with whatever else reads it.
-  - **Gate:** Step 1's three cargo runs.
-  - A hit, or a gate that fails after the removal, is Stop rule 6. Report it with the case.
+  - **Prove there is no own-node envelope before removing the arm.** Count the envelopes whose content is the envelope's own node over the five grammars' corpora in both storages, through the read and through `engine.rs::snapshot_layout`, with a counter in an uncommitted build. **Expected:** 0. Today's arm has a nonzero hit count, from child content, so its hits are not the measure. A nonzero own-node count is Stop rule 6.
+  - **Gate:** the tests pass in both storages, then Step 1's three cargo runs. A gate that fails is Stop rule 6.
+  - **The PR body** lists this as a behaviour fix to trivia placement on master, in rust's `closure_parameter`, and in python's `as_pattern_target` if its test was red.
 - [ ] **Step 4: Commit** Step 3's removal, and any fix a gate needed.
 
 ### Task 8: Glossary, gates, Codex, PR
