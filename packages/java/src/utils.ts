@@ -154,8 +154,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	189: [
 		['object', 0, undefined, '_object'],
-		['super', 1, 'super', '_super', 116],
-		['field', 2, undefined, '_field']
+		['field', 1, undefined, '_field']
 	],
 	190: [
 		['templateProcessor', 0, undefined, '_template_processor'],
@@ -513,9 +512,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	320: [
 		['object', 0, undefined, '_object'],
-		['super', 1, 'super', '_super', 116],
-		['typeArguments', 2, undefined, '_type_arguments'],
-		['name', 3, undefined, '_name']
+		['typeArguments', 1, undefined, '_type_arguments'],
+		['name', 2, undefined, '_name']
 	],
 	321: [['type', 0, undefined, '_type']],
 	322: [
@@ -1007,10 +1005,9 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_object', 'FieldAccess.object', 'a built PrimaryExpression', [116, 182]],
-			['_field', 'FieldAccess.field', 'buildIdentifier(…)', [1, 115]]
+			['_field', 'FieldAccess.field', 'buildIdentifier(…)', [1, 115, 116]]
 		],
-		booleans: [['_super', 'FieldAccess.super']],
-		config: ['object', 'super', 'field']
+		config: ['object', 'field']
 	},
 	190: {
 		kind: 'template_expression',
@@ -2534,8 +2531,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_arguments', 'MethodInvocationArm.typeArguments', 'a built TypeArguments', [195]],
 			['_name', 'MethodInvocationArm.name', 'buildIdentifier(…)', [1]]
 		],
-		booleans: [['_super', 'MethodInvocationArm.super']],
-		config: ['object', 'super', 'typeArguments', 'name']
+		config: ['object', 'typeArguments', 'name']
 	},
 	321: {
 		kind: 'wildcard_bounds_arm',

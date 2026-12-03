@@ -1723,24 +1723,21 @@ export function buildFieldAccess<
 export function buildFieldAccess(config: T.FieldAccess.Config): T.FieldAccess.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldAccess, [config]);
 	const _object = kindIdStorage<NonNullable<T.FieldAccess['_object']>>(config.object);
-	const _super = strictBooleanStorage(config.super);
 	const _field = rejectKeywordText(
 		kindIdStorage<NonNullable<T.FieldAccess['_field']>>(config.field),
 		'FieldAccess.field',
 		TSKindId.Identifier,
-		['this']
+		['this', 'super']
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, super: _super, field: _field });
+	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, field: _field });
 	const node = {
 		$type: TSKindId.FieldAccess as const,
 		_object,
-		_super,
 		_field,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		object: () => hydrateStoredSlot(node, '_object'),
-		super: () => _super,
 		field: () => hydrateStoredSlot(node, '_field'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
@@ -1753,12 +1750,7 @@ export function buildFieldAccess(config: T.FieldAccess.Config): T.FieldAccess.Bo
 		[INPUT]: config,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		object: buildFieldAccess$with$object,
-		super: buildFieldAccess$with$super,
-		field: buildFieldAccess$with$field,
-		[RECEIVER]: node
-	};
+	node.$with = { object: buildFieldAccess$with$object, field: buildFieldAccess$with$field, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FieldAccess.Bound;
 }
@@ -1771,10 +1763,6 @@ function buildFieldAccess$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (value: Admit<NonNullable<T.FieldAccess.Config>['object']>) =>
 				rebuilt(node, handle, () => buildFieldAccess({ ...config, object: value }))
 			);
-		case 'super':
-			return applySetter(args, (value?: Admit<NonNullable<T.FieldAccess.Config>['super']>) =>
-				rebuilt(node, handle, () => buildFieldAccess({ ...config, super: value }))
-			);
 		case 'field':
 			return applySetter(args, (value: Admit<NonNullable<T.FieldAccess.Config>['field']>) =>
 				rebuilt(node, handle, () => buildFieldAccess({ ...config, field: value }))
@@ -1784,9 +1772,6 @@ function buildFieldAccess$with(node: Held, setter: string, args: readonly unknow
 }
 function buildFieldAccess$with$object(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildFieldAccess$with(receiverOf(this, '$with.object'), 'object', args);
-}
-function buildFieldAccess$with$super(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildFieldAccess$with(receiverOf(this, '$with.super'), 'super', args);
 }
 function buildFieldAccess$with$field(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildFieldAccess$with(receiverOf(this, '$with.field'), 'field', args);
@@ -11974,27 +11959,19 @@ export function buildMethodInvocationArm<
 export function buildMethodInvocationArm(config: T.MethodInvocationArm.Config): T.MethodInvocationArm.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodInvocationArm, [config]);
 	const _object = kindIdStorage<NonNullable<T.MethodInvocationArm['_object']>>(config.object);
-	const _super = strictBooleanStorage(config.super);
 	const _type_arguments = config.typeArguments;
 	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'method_invocation_arm', {
-			object: _object,
-			super: _super,
-			typeArguments: _type_arguments,
-			name: _name
-		});
+		admitChildren(handle, 'method_invocation_arm', { object: _object, typeArguments: _type_arguments, name: _name });
 	const node = {
 		$type: TSKindId.MethodInvocationArm as const,
 		_object,
-		_super,
 		_type_arguments,
 		_name,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		object: () => hydrateStoredSlot(node, '_object'),
-		super: () => _super,
 		typeArguments: () => hydrateStoredSlot(node, '_type_arguments'),
 		name: () => hydrateStoredSlot(node, '_name'),
 		$render: () => renderText(handle, node),
@@ -12010,7 +11987,6 @@ export function buildMethodInvocationArm(config: T.MethodInvocationArm.Config): 
 	};
 	node.$with = {
 		object: buildMethodInvocationArm$with$object,
-		super: buildMethodInvocationArm$with$super,
 		typeArguments: buildMethodInvocationArm$with$typeArguments,
 		name: buildMethodInvocationArm$with$name,
 		[RECEIVER]: node
@@ -12027,10 +12003,6 @@ function buildMethodInvocationArm$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (value: Admit<NonNullable<T.MethodInvocationArm.Config>['object']>) =>
 				rebuilt(node, handle, () => buildMethodInvocationArm({ ...config, object: value }))
 			);
-		case 'super':
-			return applySetter(args, (value?: Admit<NonNullable<T.MethodInvocationArm.Config>['super']>) =>
-				rebuilt(node, handle, () => buildMethodInvocationArm({ ...config, super: value }))
-			);
 		case 'typeArguments':
 			return applySetter(args, (value?: Admit<T.TypeArguments>) =>
 				rebuilt(node, handle, () => buildMethodInvocationArm({ ...config, typeArguments: value }))
@@ -12044,9 +12016,6 @@ function buildMethodInvocationArm$with(node: Held, setter: string, args: readonl
 }
 function buildMethodInvocationArm$with$object(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildMethodInvocationArm$with(receiverOf(this, '$with.object'), 'object', args);
-}
-function buildMethodInvocationArm$with$super(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildMethodInvocationArm$with(receiverOf(this, '$with.super'), 'super', args);
 }
 function buildMethodInvocationArm$with$typeArguments(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildMethodInvocationArm$with(receiverOf(this, '$with.typeArguments'), 'typeArguments', args);

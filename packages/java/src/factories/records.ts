@@ -2383,22 +2383,20 @@ export function buildFieldAccess<
 export function buildFieldAccess(config: T.FieldAccess.Config): T.FieldAccess.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldAccess, [config]);
 	const _object = kindIdStorage<NonNullable<T.FieldAccess['_object']>>(config.object);
-	const _super = strictBooleanStorage(config.super);
 	const _field = rejectKeywordText(
 		kindIdStorage<NonNullable<T.FieldAccess['_field']>>(config.field),
 		'FieldAccess.field',
 		TSKindId.Identifier,
-		['this']
+		['this', 'super']
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, super: _super, field: _field });
+	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, field: _field });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldAccess as const, { _object, _super, _field });
+	handle?.verifyStored?.(TSKindId.FieldAccess as const, { _object, _field });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldAccess as const);
-		storeCell(arena, record, 3, 3, _object);
-		if (_super) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 4, 7, _field);
+		storeCell(arena, record, 2, 2, _object);
+		storeCell(arena, record, 3, 6, _field);
 		const node = arena.view(record);
 		return node as unknown as T.FieldAccess.Bound;
 	});
@@ -2407,38 +2405,32 @@ export function buildFieldAccess(config: T.FieldAccess.Config): T.FieldAccess.Bo
 function buildFieldAccess$patch(source: object, config: T.FieldAccess.Config): T.FieldAccess.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldAccess, [config]);
 	const _object = kindIdStorage<NonNullable<T.FieldAccess['_object']>>(config.object);
-	const _super = strictBooleanStorage(config.super);
 	const _field = rejectKeywordText(
 		kindIdStorage<NonNullable<T.FieldAccess['_field']>>(config.field),
 		'FieldAccess.field',
 		TSKindId.Identifier,
-		['this']
+		['this', 'super']
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, super: _super, field: _field });
+	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, field: _field });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldAccess as const, { _object, _super, _field });
+	handle?.verifyStored?.(TSKindId.FieldAccess as const, { _object, _field });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FieldAccess as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'object', _object));
-		patchFlag(record, 2, 1, _super);
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'field', _field));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
+		patchCell(arena, record, 3, 6, carriedSlot(source, 'field', _field));
 		const node = arena.view(record);
 		return node as unknown as T.FieldAccess.Bound;
 	});
 }
 function buildFieldAccess$set(
 	source: object,
-	...[slot, input]:
-		| ['object', Partial<T.FieldAccess.Config>]
-		| ['super', Partial<T.FieldAccess.Config>]
-		| ['field', Partial<T.FieldAccess.Config>]
+	...[slot, input]: ['object', Partial<T.FieldAccess.Config>] | ['field', Partial<T.FieldAccess.Config>]
 ): T.FieldAccess.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'object':
-			case 'super':
 			case 'field':
 				return buildFieldAccess$patch(source, { ...(inputs.config as T.FieldAccess.Config), ...input });
 		}
@@ -2456,31 +2448,19 @@ function buildFieldAccess$set(
 				_object
 			) as unknown as T.FieldAccess.Bound;
 		}
-		case 'super': {
-			const config = input;
-			const _super = strictBooleanStorage(config.super);
-			return setSlot(
-				source,
-				TSKindId.FieldAccess as const,
-				'field_access',
-				1,
-				'super',
-				_super
-			) as unknown as T.FieldAccess.Bound;
-		}
 		case 'field': {
 			const config = input;
 			const _field = rejectKeywordText(
 				kindIdStorage<NonNullable<T.FieldAccess['_field']>>(config.field),
 				'FieldAccess.field',
 				TSKindId.Identifier,
-				['this']
+				['this', 'super']
 			);
 			return setSlot(
 				source,
 				TSKindId.FieldAccess as const,
 				'field_access',
-				2,
+				1,
 				'field',
 				_field
 			) as unknown as T.FieldAccess.Bound;
@@ -2493,10 +2473,6 @@ function withFieldAccess(node: object, setter: string, args: readonly unknown[])
 		case 'object':
 			return applySetter(args, (value: Admit<NonNullable<T.FieldAccess.Config>['object']>) =>
 				rebuilt(node, handle, () => buildFieldAccess$set(node, 'object', { object: value }))
-			);
-		case 'super':
-			return applySetter(args, (value?: Admit<NonNullable<T.FieldAccess.Config>['super']>) =>
-				rebuilt(node, handle, () => buildFieldAccess$set(node, 'super', { super: value }))
 			);
 		case 'field':
 			return applySetter(args, (value: Admit<NonNullable<T.FieldAccess.Config>['field']>) =>
@@ -17131,25 +17107,18 @@ export function buildMethodInvocationArm<
 export function buildMethodInvocationArm(config: T.MethodInvocationArm.Config): T.MethodInvocationArm.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodInvocationArm, [config]);
 	const _object = kindIdStorage<NonNullable<T.MethodInvocationArm['_object']>>(config.object);
-	const _super = strictBooleanStorage(config.super);
 	const _type_arguments = config.typeArguments;
 	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'method_invocation_arm', {
-			object: _object,
-			super: _super,
-			typeArguments: _type_arguments,
-			name: _name
-		});
+		admitChildren(handle, 'method_invocation_arm', { object: _object, typeArguments: _type_arguments, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MethodInvocationArm as const, { _object, _super, _type_arguments, _name });
+	handle?.verifyStored?.(TSKindId.MethodInvocationArm as const, { _object, _type_arguments, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MethodInvocationArm as const);
-		storeCell(arena, record, 3, 3, _object);
-		if (_super) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 4, 7, _type_arguments);
-		storeCell(arena, record, 5, 10, _name);
+		storeCell(arena, record, 2, 2, _object);
+		storeCell(arena, record, 3, 6, _type_arguments);
+		storeCell(arena, record, 4, 9, _name);
 		const node = arena.view(record);
 		return node as unknown as T.MethodInvocationArm.Bound;
 	});
@@ -17161,25 +17130,18 @@ function buildMethodInvocationArm$patch(
 ): T.MethodInvocationArm.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodInvocationArm, [config]);
 	const _object = kindIdStorage<NonNullable<T.MethodInvocationArm['_object']>>(config.object);
-	const _super = strictBooleanStorage(config.super);
 	const _type_arguments = config.typeArguments;
 	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'method_invocation_arm', {
-			object: _object,
-			super: _super,
-			typeArguments: _type_arguments,
-			name: _name
-		});
+		admitChildren(handle, 'method_invocation_arm', { object: _object, typeArguments: _type_arguments, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MethodInvocationArm as const, { _object, _super, _type_arguments, _name });
+	handle?.verifyStored?.(TSKindId.MethodInvocationArm as const, { _object, _type_arguments, _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodInvocationArm as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'object', _object));
-		patchFlag(record, 2, 1, _super);
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'typeArguments', _type_arguments));
-		patchCell(arena, record, 5, 10, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
+		patchCell(arena, record, 3, 6, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 4, 9, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.MethodInvocationArm.Bound;
 	});
@@ -17188,7 +17150,6 @@ function buildMethodInvocationArm$set(
 	source: object,
 	...[slot, input]:
 		| ['object', Partial<T.MethodInvocationArm.Config>]
-		| ['super', Partial<T.MethodInvocationArm.Config>]
 		| ['typeArguments', Partial<T.MethodInvocationArm.Config>]
 		| ['name', Partial<T.MethodInvocationArm.Config>]
 ): T.MethodInvocationArm.Bound {
@@ -17196,7 +17157,6 @@ function buildMethodInvocationArm$set(
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'object':
-			case 'super':
 			case 'typeArguments':
 			case 'name':
 				return buildMethodInvocationArm$patch(source, { ...(inputs.config as T.MethodInvocationArm.Config), ...input });
@@ -17215,18 +17175,6 @@ function buildMethodInvocationArm$set(
 				_object
 			) as unknown as T.MethodInvocationArm.Bound;
 		}
-		case 'super': {
-			const config = input;
-			const _super = strictBooleanStorage(config.super);
-			return setSlot(
-				source,
-				TSKindId.MethodInvocationArm as const,
-				'method_invocation_arm',
-				1,
-				'super',
-				_super
-			) as unknown as T.MethodInvocationArm.Bound;
-		}
 		case 'typeArguments': {
 			const config = input;
 			const _type_arguments = config.typeArguments;
@@ -17234,7 +17182,7 @@ function buildMethodInvocationArm$set(
 				source,
 				TSKindId.MethodInvocationArm as const,
 				'method_invocation_arm',
-				2,
+				1,
 				'typeArguments',
 				_type_arguments
 			) as unknown as T.MethodInvocationArm.Bound;
@@ -17246,7 +17194,7 @@ function buildMethodInvocationArm$set(
 				source,
 				TSKindId.MethodInvocationArm as const,
 				'method_invocation_arm',
-				3,
+				2,
 				'name',
 				_name
 			) as unknown as T.MethodInvocationArm.Bound;
@@ -17259,10 +17207,6 @@ function withMethodInvocationArm(node: object, setter: string, args: readonly un
 		case 'object':
 			return applySetter(args, (value: Admit<NonNullable<T.MethodInvocationArm.Config>['object']>) =>
 				rebuilt(node, handle, () => buildMethodInvocationArm$set(node, 'object', { object: value }))
-			);
-		case 'super':
-			return applySetter(args, (value?: Admit<NonNullable<T.MethodInvocationArm.Config>['super']>) =>
-				rebuilt(node, handle, () => buildMethodInvocationArm$set(node, 'super', { super: value }))
 			);
 		case 'typeArguments':
 			return applySetter(args, (value?: Admit<T.TypeArguments>) =>
@@ -19482,7 +19426,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		186: 3,
 		187: 3,
 		188: 7,
-		189: 5,
+		189: 4,
 		190: 4,
 		191: 4,
 		192: 4,
@@ -19591,7 +19535,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		317: 4,
 		318: 4,
 		319: 8,
-		320: 6,
+		320: 5,
 		321: 3,
 		322: 4,
 		323: 4,
@@ -19644,7 +19588,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		186: 2,
 		187: 2,
 		188: 2,
-		189: 3,
+		189: 2,
 		190: 2,
 		191: 2,
 		192: 2,
@@ -19753,7 +19697,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		317: 2,
 		318: 2,
 		319: 2,
-		320: 3,
+		320: 2,
 		321: 2,
 		322: 2,
 		323: 2,
@@ -19869,9 +19813,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			[13, 6, 3, 1, 0, '_class_body']
 		],
 		189: [
-			[3, 3, 4, 3, 0, '_object'],
-			[2, 0],
-			[7, 4, 4, 3, 0, '_field']
+			[2, 2, 4, 3, 0, '_object'],
+			[6, 3, 4, 3, 0, '_field']
 		],
 		190: [
 			[2, 2, 4, 3, 0, '_template_processor'],
@@ -20240,10 +20183,9 @@ export const builtViews: BuiltViews = Object.freeze({
 			[17, 7, 3, 1, 0, '_class_body']
 		],
 		320: [
-			[3, 3, 4, 3, 0, '_object'],
-			[2, 0],
-			[7, 4, 3, 1, 0, '_type_arguments'],
-			[10, 5, 3, 1, 0, '_name']
+			[2, 2, 4, 3, 0, '_object'],
+			[6, 3, 3, 1, 0, '_type_arguments'],
+			[9, 4, 3, 1, 0, '_name']
 		],
 		321: [[2, 2, 4, 3, 0, '_type']],
 		322: [

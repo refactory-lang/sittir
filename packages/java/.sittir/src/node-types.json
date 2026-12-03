@@ -2321,6 +2321,10 @@
             "named": true
           },
           {
+            "type": "super",
+            "named": true
+          },
+          {
             "type": "this",
             "named": true
           }
@@ -2334,16 +2338,6 @@
             "type": "primary_expression",
             "named": true
           },
-          {
-            "type": "super",
-            "named": true
-          }
-        ]
-      },
-      "super": {
-        "multiple": false,
-        "required": false,
-        "types": [
           {
             "type": "super",
             "named": true
@@ -3230,16 +3224,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "super",
-          "named": true
-        }
-      ]
     }
   },
   {

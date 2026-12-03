@@ -2661,17 +2661,6 @@
           ]
         },
         {
-          "name": "super",
-          "route": "slot",
-          "slot": "super",
-          "path": [
-            {
-              "owner": "field_access",
-              "slot": "super"
-            }
-          ]
-        },
-        {
           "name": "field",
           "route": "slot",
           "slot": "field",

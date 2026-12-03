@@ -2823,11 +2823,9 @@ export interface UnqualifiedObjectCreationExpression {
 export interface FieldAccess {
 	readonly $type: TSKindId.FieldAccess;
 	readonly _object: PrimaryExpression | TSKindId.Super;
-	readonly _super: boolean;
-	readonly _field: Identifier | TSKindId.This;
+	readonly _field: Identifier | TSKindId.This | TSKindId.Super;
 	readonly __slotNames__?: {
 		readonly _object: 'object';
-		readonly _super: 'super';
 		readonly _field: 'field';
 	};
 	readonly __inputHints__?: {
@@ -2837,20 +2835,14 @@ export interface FieldAccess {
 					TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This | TSKindId.Super
 			  >
 			| PrimaryExpression;
-		readonly super?: BaseBooleanKeyword<'super'>;
-		readonly field: KindEnum<'this', TSKindId.This> | Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly super?: 'super' | 'super';
+		readonly field: KindEnum<'this' | 'super', TSKindId.This | TSKindId.Super> | Identifier;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.FieldAccess.Config>['object']>;
-		readonly super: SlotHint<NonNullable<T.FieldAccess.Config>['super'], true>;
 		readonly field: SlotHint<NonNullable<T.FieldAccess.Config>['field']>;
 	};
 	readonly object: () => PrimaryExpression | TSKindId.Super;
-	readonly super: () => boolean;
-	readonly field: () => Identifier | TSKindId.This;
+	readonly field: () => Identifier | TSKindId.This | TSKindId.Super;
 }
 
 export interface TemplateExpression {
@@ -6614,12 +6606,10 @@ export interface ObjectCreationExpressionArm {
 export interface MethodInvocationArm {
 	readonly $type: TSKindId.MethodInvocationArm;
 	readonly _object: PrimaryExpression | TSKindId.Super;
-	readonly _super: boolean;
 	readonly _type_arguments?: TypeArguments;
 	readonly _name: Identifier;
 	readonly __slotNames__?: {
 		readonly _object: 'object';
-		readonly _super: 'super';
 		readonly _type_arguments: 'typeArguments';
 		readonly _name: 'name';
 	};
@@ -6630,20 +6620,16 @@ export interface MethodInvocationArm {
 					TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This | TSKindId.Super
 			  >
 			| PrimaryExpression;
-		readonly super?: BaseBooleanKeyword<'super'>;
 	};
 	readonly __looseHints__?: {
-		readonly super?: 'super' | 'super';
 		readonly type_arguments?: readonly (Type | Wildcard)[];
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.MethodInvocationArm.Config>['object']>;
-		readonly super: SlotHint<NonNullable<T.MethodInvocationArm.Config>['super'], true>;
 		readonly typeArguments: SlotHint<T.TypeArguments, true>;
 		readonly name: SlotHint<T.Identifier>;
 	};
 	readonly object: () => PrimaryExpression | TSKindId.Super;
-	readonly super: () => boolean;
 	readonly typeArguments: () => TypeArguments | undefined;
 	readonly name: () => Identifier;
 }
@@ -7720,7 +7706,6 @@ export namespace FieldAccess {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly super?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }

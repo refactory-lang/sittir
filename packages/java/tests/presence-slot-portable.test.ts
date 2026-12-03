@@ -15,7 +15,6 @@ describe.each(Object.entries(engines))('a presence slot reads and builds as true
 	it.each([
 		['open module m {}', 'ModuleDeclaration', 'open', 'module m {}'],
 		['import static a.B;', 'ImportDeclaration', 'static', 'import a.B;'],
-		['class C { void f() { x = A.super.y; } }', 'FieldAccess', 'super', 'A.y'],
 		['class C { void f() { b = o instanceof final A a; } }', 'InstanceofExpression', 'final', 'o instanceof A a']
 	])('%s reads its %s with %s true, and builds it with the keyword and without', async (source, kind, slot, without) => {
 		const runtime = await portableRuntime(engine);
@@ -37,5 +36,20 @@ describe.each(Object.entries(engines))('a presence slot reads and builds as true
 		expect(() => runtime.build({ ...read, asterisk: { $path: 'clause.import.wildcard', $value: false } } as never)).toThrow(
 			'portable build: asterisk takes true or false, not clause.import.wildcard'
 		);
+	});
+});
+
+describe.each(Object.entries(engines))('a qualified super reads as a member access on its type name, as a qualified this does, in %s storage', (_, engine) => {
+	it.each([
+		['A.super.y', 'super'],
+		['A.this.y', 'this']
+	])('%s reads and builds back', async (expression, keyword) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`class C { void f() { x = ${expression}; } }`);
+		expect(parsed.$errors).toHaveLength(0);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).FieldAccess as never)][0];
+		const read = runtime.read(node as never) as Record<string, unknown>;
+		expect(read).toMatchObject({ $path: 'expression.member', object: { $path: 'expression.member', object: 'A', field: keyword }, field: 'y' });
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(expression);
 	});
 });

@@ -116,11 +116,10 @@ export const records = {
 		class_body: { word: 13, width: 3, forms: 1, built: 6 }
 	},
 	FieldAccessNode: {
-		words: 11,
-		builtWords: 5,
-		object: { word: 3, width: 4, forms: 3, built: 3 },
-		super_: { word: 2, bit: 0 },
-		field: { word: 7, width: 4, forms: 3, built: 4 }
+		words: 10,
+		builtWords: 4,
+		object: { word: 2, width: 4, forms: 3, built: 2 },
+		field: { word: 6, width: 4, forms: 3, built: 3 }
 	},
 	TemplateExpressionNode: {
 		words: 9,
@@ -700,12 +699,11 @@ export const records = {
 		class_body: { word: 17, width: 3, forms: 1, built: 7 }
 	},
 	MethodInvocationArmNode: {
-		words: 13,
-		builtWords: 6,
-		object: { word: 3, width: 4, forms: 3, built: 3 },
-		super_: { word: 2, bit: 0 },
-		type_arguments: { word: 7, width: 3, forms: 1, built: 4 },
-		name: { word: 10, width: 3, forms: 1, built: 5 }
+		words: 12,
+		builtWords: 5,
+		object: { word: 2, width: 4, forms: 3, built: 2 },
+		type_arguments: { word: 6, width: 3, forms: 1, built: 3 },
+		name: { word: 9, width: 3, forms: 1, built: 4 }
 	},
 	WildcardBoundsArmNode: { words: 6, builtWords: 3, type_: { word: 2, width: 4, forms: 3, built: 2 } },
 	SwitchLabelArmNode: {

@@ -11650,26 +11650,6 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'super',
-							steps: [
-								{
-									key: 'super',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [189, 'super'],
-									kinds: [116],
-									tokens: {
-										super: 116
-									},
-									presence: true
-								}
-							]
-						},
-						{
 							name: 'field',
 							steps: [
 								{
@@ -11680,10 +11660,11 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [189, 'field'],
-									kinds: [1, 115],
+									kinds: [1, 115, 116],
 									leaf: 'identifier',
 									texts: [1],
 									tokens: {
+										super: 116,
 										this: 115
 									},
 									pattern: {

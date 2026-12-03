@@ -20,6 +20,18 @@ const TEXT_BLOCK_WITNESSES = [
 	}
 ] as const;
 
+const QUALIFIED_SUPER_MEANING =
+	'JLS 15.11.2 and 15.12.1: `TypeName.super` names the enclosing instance for TypeName viewed as its superclass (or TypeName\'s own superinterface), and the member is accessed through it, as `TypeName.this.x` accesses x through `TypeName.this`; upstream puts `super` in a group beside the object instead of nesting `TypeName.super` as the object.';
+
+const QUALIFIED_SUPER_FIELD_WITNESSES = [
+	{
+		text: 'class C { void f() { x = A.super.y; } }\n',
+		form: [{ symbol: 'primary_expression' }, '.', { symbol: 'super' }, '.', { symbol: 'identifier' }],
+		kind: 'field_access',
+		meaning: QUALIFIED_SUPER_MEANING
+	}
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	options: { indent: preference('    ') },
@@ -37,6 +49,7 @@ export default grammar(enrich(base), wire({
 	edits: {
 		assert_statement: { '0/1': field('condition'), '1/1': field('condition'), '1/3': field('message') },
 		formal_parameters: { '1/0': variant('receiver'), '1/1': variant('list') },
+		method_invocation_arm: { 2: blank() },
 		method_reference: { 3: field('name') },
 		scoped_type_identifier: { 0: field('qualifier'), 3: field('name') },
 		string_literal: { 0: variant('line', { default: true }), 1: variant('text_block') },
@@ -47,6 +60,10 @@ export default grammar(enrich(base), wire({
 		]
 	},
 	rules: {
+		field_access: reauthored('semantic-gap', QUALIFIED_SUPER_FIELD_WITNESSES, ($, original) => {
+			const [object, , dot, member] = original.members;
+			return seq(object, dot, field('field', choice(...member.content.members, $.super)));
+		}),
 		text_block_white_space: vocabulary(() => token.immediate(/[ \t\f]+/)),
 		_line_terminator: vocabulary(() => token.immediate(/\r?\n|\r/)),
 		_multiline_string_literal: reauthored('accepts-invalid-syntax', TEXT_BLOCK_WITNESSES, ($, original) =>

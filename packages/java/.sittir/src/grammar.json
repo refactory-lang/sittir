@@ -2566,21 +2566,6 @@
           }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_field_access_optional1",
-              "metadata": {
-                "symbolSource": "group-lift"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
           "type": "STRING",
           "value": "."
         },
@@ -2601,8 +2586,15 @@
               {
                 "type": "SYMBOL",
                 "name": "this"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "super"
               }
             ]
+          },
+          "metadata": {
+            "fieldSource": "override"
           }
         }
       ]
@@ -9112,45 +9104,6 @@
         "hoisted": true
       }
     },
-    "_field_access_optional1": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "."
-        },
-        {
-          "type": "FIELD",
-          "name": "super",
-          "content": {
-            "type": "SYMBOL",
-            "name": "super"
-          },
-          "metadata": {
-            "fieldSource": "enriched"
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "_method_invocation_optional1": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "super"
-        },
-        {
-          "type": "STRING",
-          "value": "."
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "_argument_list_optional1": {
       "type": "SEQ",
       "members": [
@@ -10075,19 +10028,7 @@
           "value": "."
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_method_invocation_optional1",
-              "metadata": {
-                "symbolSource": "group-lift"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "type": "BLANK"
         },
         {
           "type": "FIELD",
@@ -10945,8 +10886,6 @@
     "_simple_type",
     "_class_body_declaration",
     "_variable_initializer",
-    "_field_access_optional1",
-    "_method_invocation_optional1",
     "_argument_list_optional1",
     "_type_arguments_optional1",
     "_record_pattern_body_optional1",

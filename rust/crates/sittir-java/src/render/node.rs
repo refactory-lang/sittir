@@ -6285,6 +6285,8 @@ pub enum FieldAccessFieldNodeSlot {
     #[kind(kind::THIS)]
     #[node(edged)]
     This(::sittir_core::options::Edges),
+    #[kind(kind::SUPER)]
+    Super,
     #[node(verbatim)]
     Verbatim(VerbatimNode),
 }
@@ -6294,6 +6296,7 @@ impl ::sittir_core::prepare::Prepare for FieldAccessFieldNodeSlot {
         match self {
             FieldAccessFieldNodeSlot::Identifier(t) => t.prepare(ctx),
             FieldAccessFieldNodeSlot::This(_) => Ok(()),
+            FieldAccessFieldNodeSlot::Super => Ok(()),
             FieldAccessFieldNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
@@ -6301,6 +6304,7 @@ impl ::sittir_core::prepare::Prepare for FieldAccessFieldNodeSlot {
         match self {
             FieldAccessFieldNodeSlot::Identifier(t) => t.gap_edges(),
             FieldAccessFieldNodeSlot::This(edges) => Some(edges),
+            FieldAccessFieldNodeSlot::Super => None,
             FieldAccessFieldNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
@@ -6308,6 +6312,7 @@ impl ::sittir_core::prepare::Prepare for FieldAccessFieldNodeSlot {
         match self {
             FieldAccessFieldNodeSlot::Identifier(t) => t.snapshot_edge(),
             FieldAccessFieldNodeSlot::This(_) => None,
+            FieldAccessFieldNodeSlot::Super => None,
             FieldAccessFieldNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
@@ -6315,6 +6320,7 @@ impl ::sittir_core::prepare::Prepare for FieldAccessFieldNodeSlot {
         match self {
             FieldAccessFieldNodeSlot::Identifier(t) => t.source_coordinate(),
             FieldAccessFieldNodeSlot::This(_) => None,
+            FieldAccessFieldNodeSlot::Super => None,
             FieldAccessFieldNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
@@ -6331,6 +6337,7 @@ impl ::sittir_core::view::KindOf for FieldAccessFieldNodeSlot {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
+            Self::Super => [::sittir_core::types::KindId(116)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -6341,6 +6348,7 @@ impl ::sittir_core::render::Render for FieldAccessFieldNodeSlot {
         match self {
             FieldAccessFieldNodeSlot::Identifier(inner) => inner.render(w),
             FieldAccessFieldNodeSlot::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(115), edges, w, render_this),
+            FieldAccessFieldNodeSlot::Super => render_super(w),
             FieldAccessFieldNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
@@ -6352,6 +6360,7 @@ impl ::sittir_core::view::KindOf for FieldAccessFieldNodeSlotRecord<'_> {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
+            Self::Super => [::sittir_core::types::KindId(116)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -6362,6 +6371,7 @@ impl ::sittir_core::render::Render for FieldAccessFieldNodeSlotRecord<'_> {
         match self {
             FieldAccessFieldNodeSlotRecord::Identifier(inner) => inner.render(w),
             FieldAccessFieldNodeSlotRecord::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(115), edges, w, render_this),
+            FieldAccessFieldNodeSlotRecord::Super => render_super(w),
             FieldAccessFieldNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
@@ -14230,7 +14240,7 @@ fn prepare_unqualified_object_creation_expression<N: UnqualifiedObjectCreationEx
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FIELD_ACCESS, layout = [kind::DOT], words = 11, built_words = 5, order = [object, super_, field], edges = ([slot(object)], [slot(field)]), fields = FieldAccessFields, prepare = FieldAccessPrepare, view = FieldAccessNodeRecord, prepare_fn = prepare_field_access)]
+#[node(kind = kind::FIELD_ACCESS, layout = [kind::DOT], words = 10, built_words = 4, order = [object, field], edges = ([slot(object)], [slot(field)]), fields = FieldAccessFields, prepare = FieldAccessPrepare, view = FieldAccessNodeRecord, prepare_fn = prepare_field_access)]
 pub struct FieldAccessNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14238,13 +14248,10 @@ pub struct FieldAccessNode {
     #[height]
     height: u16,
     #[wire(key = "_object")]
-    #[slot(field = field::OBJECT, word = 3, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::OBJECT, word = 2, width = 4, forms = 3, built = 2)]
     pub object: ::sittir_core::SlotValue<Box<FieldAccessObjectNodeSlot>>,
-    #[wire(key = "_super")]
-    #[slot(field = field::SUPER, presence = kind::SUPER, word = 2, bit = 0)]
-    pub super_: bool,
     #[wire(key = "_field")]
-    #[slot(field = field::FIELD, word = 7, width = 4, forms = 3, built = 4)]
+    #[slot(field = field::FIELD, word = 6, width = 4, forms = 3, built = 3)]
     pub field: ::sittir_core::SlotValue<FieldAccessFieldNodeSlot>,
 }
 
@@ -24991,7 +24998,7 @@ fn prepare_object_creation_expression_arm<N: ObjectCreationExpressionArmPrepare 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::METHOD_INVOCATION_ARM, layout = [kind::DOT], words = 13, built_words = 6, order = [object, super_, type_arguments, name], edges = ([slot(object)], [slot(name)]), fields = MethodInvocationArmFields, prepare = MethodInvocationArmPrepare, view = MethodInvocationArmNodeRecord, prepare_fn = prepare_method_invocation_arm)]
+#[node(kind = kind::METHOD_INVOCATION_ARM, layout = [kind::DOT], words = 12, built_words = 5, order = [object, type_arguments, name], edges = ([slot(object)], [slot(name)]), fields = MethodInvocationArmFields, prepare = MethodInvocationArmPrepare, view = MethodInvocationArmNodeRecord, prepare_fn = prepare_method_invocation_arm)]
 pub struct MethodInvocationArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -24999,16 +25006,13 @@ pub struct MethodInvocationArmNode {
     #[height]
     height: u16,
     #[wire(key = "_object")]
-    #[slot(field = field::OBJECT, word = 3, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::OBJECT, word = 2, width = 4, forms = 3, built = 2)]
     pub object: ::sittir_core::SlotValue<Box<FieldAccessObjectNodeSlot>>,
-    #[wire(key = "_super")]
-    #[slot(presence = kind::SUPER, word = 2, bit = 0)]
-    pub super_: bool,
     #[wire(key = "_type_arguments")]
-    #[slot(field = field::TYPE_ARGUMENTS, word = 7, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::TYPE_ARGUMENTS, word = 6, width = 3, forms = 1, built = 3)]
     pub type_arguments: Option<::sittir_core::SlotValue<TypeArgumentsNode>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 10, width = 3, forms = 1, built = 5)]
+    #[slot(field = field::NAME, word = 9, width = 3, forms = 1, built = 4)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -31394,7 +31398,7 @@ impl ::sittir_core::prepare::SeatTarget for FieldAccessFieldNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::This(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(115)).map(|site| (edges, site)),
-            Self::Identifier { .. } | Self::Verbatim { .. } => None,
+            Self::Identifier { .. } | Self::Super { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -32335,21 +32339,8 @@ fn render_unqualified_object_creation_expression<N: UnqualifiedObjectCreationExp
 fn render_field_access<N: FieldAccessFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let field = node.field();
     let object = node.object();
-    let super_ = View::new(::sittir_core::view::Presence::new(node.super_(), SuperNode::Super), "{}");
     w.edge(::sittir_core::types::KindId(189), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    if object.kind_in(&*w, &[::sittir_core::types::KindId(116)]) { w.site_at(options::SITE_FIELD_ACCESS_SUPER_BEFORE); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::sittir_core::types::ItemIndex(0), w, |w| object.render(w))?;
-    if object.kind_in(&*w, &[::sittir_core::types::KindId(116)]) { w.site_at(options::SITE_FIELD_ACCESS_SUPER_AFTER); }
-    if super_.is_present() {
-        w.site_at(options::SITE_FIELD_ACCESS_DOT_BEFORE);
-        w.text(".")?;
-        w.site_at(options::SITE_FIELD_ACCESS_DOT_AFTER);
-        if super_.is_present() {
-            w.site_at(options::SITE_FIELD_ACCESS_SUPER_BEFORE);
-            super_.render(w)?;
-            w.site_at(options::SITE_FIELD_ACCESS_SUPER_AFTER);
-        }
-    }
     w.site_at(options::SITE_FIELD_ACCESS_DOT_BEFORE);
     w.text(".")?;
     w.site_at(options::SITE_FIELD_ACCESS_DOT_AFTER);
@@ -34553,19 +34544,12 @@ fn render_object_creation_expression_arm<N: ObjectCreationExpressionArmFields + 
 fn render_method_invocation_arm<N: MethodInvocationArmFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let name = node.name();
     let object = node.object();
-    let super_ = View::new(::sittir_core::view::Presence::new(node.super_(), SuperNode::Super), "{}");
     let type_arguments = View::new(node.type_arguments(), "{}");
     w.edge(::sittir_core::types::KindId(320), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::sittir_core::types::ItemIndex(0), w, |w| object.render(w))?;
     w.site_at(options::SITE_METHOD_INVOCATION_ARM_DOT_BEFORE);
     w.text(".")?;
     w.site_at(options::SITE_METHOD_INVOCATION_ARM_DOT_AFTER);
-    if super_.is_present() {
-        super_.render(w)?;
-        w.site_at(options::SITE_METHOD_INVOCATION_ARM_DOT_BEFORE);
-        w.text(".")?;
-        w.site_at(options::SITE_METHOD_INVOCATION_ARM_DOT_AFTER);
-    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.edge(::sittir_core::types::KindId(320), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);

@@ -1210,7 +1210,7 @@ const _K21: readonly string[] = [
 	'array_creation_expression',
 	'template_expression'
 ];
-const _K22: readonly string[] = ['identifier', 'this'];
+const _K22: readonly string[] = ['identifier', 'this', 'super'];
 const _K23: readonly string[] = ['method_invocation_arm'];
 const _K24: readonly string[] = [
 	'void_type',
@@ -2434,15 +2434,13 @@ export function resolveFieldAccess_object(value: T.FieldAccess.LooseConfig['obje
 	);
 }
 
-export function resolveFieldAccess_super(value: T.FieldAccess.LooseConfig['super']): Admit<T.FieldAccess['_super']> {
-	return _resolveBooleanKeyword(value);
-}
-
 export function resolveFieldAccess_field(value: T.FieldAccess.LooseConfig['field']): Admit<T.FieldAccess['_field']> {
-	return _keywordOr(value, [['this', TSKindId.This] as const], () =>
+	return _keywordOr(value, [['this', TSKindId.This] as const, ['super', TSKindId.Super] as const], () =>
 		coerceMixedEnumStorage(
-			_resolveKindEnum(value, [TSKindId.This], () => _resolveOne<T.Identifier | TSKindId.This>(value, _K22, _K0)),
-			[['this', TSKindId.This] as const]
+			_resolveKindEnum(value, [TSKindId.This, TSKindId.Super], () =>
+				_resolveOne<T.Identifier | TSKindId.This | TSKindId.Super>(value, _K22, _K0)
+			),
+			[['this', TSKindId.This] as const, ['super', TSKindId.Super] as const]
 		)
 	);
 }
@@ -2456,7 +2454,6 @@ export function coerceToFieldAccess(input: T.FieldAccess.Loose): ReturnType<type
 	currentHandle()?.admit?.(TSKindId.FieldAccess, [input]);
 	return F.buildFieldAccess({
 		object: resolveFieldAccess_object(input.object),
-		super: resolveFieldAccess_super(input.super),
 		field: resolveFieldAccess_field(input.field)
 	});
 }
@@ -6826,12 +6823,6 @@ export function resolveMethodInvocationArm_object(
 	);
 }
 
-export function resolveMethodInvocationArm_super(
-	value: T.MethodInvocationArm.LooseConfig['super']
-): Admit<T.MethodInvocationArm['_super']> {
-	return _resolveBooleanKeyword(value);
-}
-
 export function resolveMethodInvocationArm_typeArguments(
 	value: T.MethodInvocationArm.LooseConfig['typeArguments']
 ): Admit<T.MethodInvocationArm['_type_arguments']> {
@@ -6855,7 +6846,6 @@ export function coerceToMethodInvocationArm(
 	currentHandle()?.admit?.(TSKindId.MethodInvocationArm, [input]);
 	return F.buildMethodInvocationArm({
 		object: resolveMethodInvocationArm_object(input.object),
-		super: resolveMethodInvocationArm_super(input.super),
 		typeArguments: resolveMethodInvocationArm_typeArguments(input.typeArguments),
 		name: resolveMethodInvocationArm_name(input.name)
 	});
@@ -7782,7 +7772,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		class_literal: ['unannotatedType'],
 		object_creation_expression: ['content'],
 		_unqualified_object_creation_expression: ['annotations', 'typeArguments', 'type', 'arguments', 'classBody'],
-		field_access: ['object', 'super', 'field'],
+		field_access: ['object', 'field'],
 		template_expression: ['templateProcessor', 'templateArgument'],
 		array_access: ['array', 'index'],
 		method_invocation: ['content', 'arguments'],
@@ -7920,7 +7910,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 			'arguments',
 			'classBody'
 		],
-		method_invocation_arm: ['object', 'super', 'typeArguments', 'name'],
+		method_invocation_arm: ['object', 'typeArguments', 'name'],
 		wildcard_bounds_arm: ['type'],
 		switch_label_arm: ['contents', 'guard'],
 		record_pattern_component_arm: ['unannotatedType', 'identifier'],

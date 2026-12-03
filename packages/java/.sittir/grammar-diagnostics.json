@@ -1667,14 +1667,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.member.super: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.subscript.array: routed, but its interface does not declare it"
   },
   {
@@ -2926,7 +2918,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.member: super has no exact set"
+    "message": "expression.member: field has no exact set"
   },
   {
     "scope": "grammar",

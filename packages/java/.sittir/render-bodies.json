@@ -2383,50 +2383,6 @@
 			"name": "object"
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "super",
-					"body": [
-						{
-							"kind": "seam",
-							"field": "dot_before"
-						},
-						{
-							"kind": "text",
-							"text": "."
-						},
-						{
-							"kind": "seam",
-							"field": "dot_after"
-						},
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "super",
-									"body": [
-										{
-											"kind": "seam",
-											"field": "super_before"
-										},
-										{
-											"kind": "slot",
-											"name": "super"
-										},
-										{
-											"kind": "seam",
-											"field": "super_after"
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"kind": "seam",
 			"field": "dot_before"
 		},
@@ -3529,42 +3485,6 @@
 		{
 			"kind": "seam",
 			"field": "dot_after"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "super",
-					"body": [
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "super",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "super"
-										}
-									]
-								}
-							]
-						},
-						{
-							"kind": "seam",
-							"field": "dot_before"
-						},
-						{
-							"kind": "text",
-							"text": "."
-						},
-						{
-							"kind": "seam",
-							"field": "dot_after"
-						}
-					]
-				}
-			]
 		},
 		{
 			"kind": "if",

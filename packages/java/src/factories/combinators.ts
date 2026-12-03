@@ -114,7 +114,7 @@ export const methodInvocation$arm =
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'object' || key === 'super' || key === 'typeArguments' || key === 'name') inner[key] = value;
+			if (key === 'object' || key === 'typeArguments' || key === 'name') inner[key] = value;
 			else rest[key] = value;
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
@@ -440,7 +440,7 @@ export const methodReference$fieldAccess =
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'object' || key === 'super' || key === 'field') inner[key] = value;
+			if (key === 'object' || key === 'field') inner[key] = value;
 			else rest[key] = value;
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
