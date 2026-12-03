@@ -2363,15 +2363,25 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "FIELD",
-            "name": "unannotated_type",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_unannotated_type"
-            },
-            "metadata": {
-              "fieldSource": "enriched"
-            }
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_unannotated_type",
+                "annotations": {
+                  "variant": "unannotated_type",
+                  "variantOf": "class_literal"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "void_type",
+                "annotations": {
+                  "variant": "void_type",
+                  "variantOf": "class_literal"
+                }
+              }
+            ]
           },
           {
             "type": "STRING",
@@ -6743,14 +6753,6 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "void_type",
-          "annotations": {
-            "variant": "void",
-            "variantOf": "_simple_type"
-          }
-        },
-        {
-          "type": "SYMBOL",
           "name": "integral_type",
           "annotations": {
             "variant": "integral",
@@ -7058,8 +7060,17 @@
           "type": "FIELD",
           "name": "return_type",
           "content": {
-            "type": "SYMBOL",
-            "name": "_unannotated_type"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_unannotated_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "void_type"
+              }
+            ]
           },
           "metadata": {
             "fieldSource": "override"

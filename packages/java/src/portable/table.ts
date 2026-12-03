@@ -231,7 +231,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -258,7 +258,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -296,7 +296,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -332,7 +332,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -373,7 +373,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [262, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -384,8 +384,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -478,7 +477,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -504,7 +503,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -607,7 +606,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -633,7 +632,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -660,7 +659,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -686,7 +685,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -776,7 +775,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [263, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -787,8 +786,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -833,7 +831,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [265, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -844,8 +842,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -1185,7 +1182,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [283, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -1196,8 +1193,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -1269,7 +1265,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [283, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -1280,8 +1276,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -1367,7 +1362,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [283, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -1378,8 +1373,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -1613,7 +1607,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [302, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -1624,8 +1618,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -1783,7 +1776,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [302, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -1794,8 +1787,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -1967,7 +1959,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [302, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -1978,8 +1970,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -2151,7 +2142,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [302, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -2162,8 +2153,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -2306,7 +2296,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -2333,7 +2323,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -2405,7 +2395,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [274, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -2416,8 +2406,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -2520,7 +2509,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [274, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -2531,8 +2520,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -2649,7 +2637,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [274, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -2660,8 +2648,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -2778,7 +2765,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [274, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -2789,8 +2776,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -3067,7 +3053,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [302, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -3078,8 +3064,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -3333,7 +3318,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [302, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -3344,8 +3329,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -3613,7 +3597,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [302, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -3624,8 +3608,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -3893,7 +3876,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [302, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -3904,8 +3887,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -4174,7 +4156,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [302, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -4185,8 +4167,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -4425,7 +4406,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [302, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -4436,8 +4417,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -4682,7 +4662,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [299, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -4693,8 +4673,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -4805,7 +4784,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [300, 'unannotatedType'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -4816,8 +4795,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -4896,7 +4874,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [301, 'unannotatedType'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -4907,8 +4885,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -5055,7 +5032,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [265, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -5066,8 +5043,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -5104,7 +5080,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [265, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -5115,8 +5091,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -5307,7 +5282,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [265, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -5318,8 +5293,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -5460,7 +5434,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [265, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -5471,8 +5445,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -5581,7 +5554,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [265, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -5592,8 +5565,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -5716,7 +5688,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [265, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -5727,8 +5699,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -5898,7 +5869,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [265, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -5909,8 +5880,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -6067,7 +6037,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [205, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -6078,8 +6048,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -6156,7 +6125,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [303, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -6167,8 +6136,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -6241,7 +6209,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [205, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -6252,8 +6220,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -6340,7 +6307,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [303, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -6351,8 +6318,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -6505,7 +6471,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -6527,7 +6493,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -6604,7 +6570,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -6626,7 +6592,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -6712,7 +6678,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -6734,7 +6700,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -6820,7 +6786,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -6842,7 +6808,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -6928,7 +6894,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -6950,7 +6916,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7036,7 +7002,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7058,7 +7024,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7144,7 +7110,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7166,7 +7132,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7252,7 +7218,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7274,7 +7240,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7360,7 +7326,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7382,7 +7348,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7468,7 +7434,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7490,7 +7456,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7576,7 +7542,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7598,7 +7564,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7684,7 +7650,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7706,7 +7672,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7774,7 +7740,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7796,7 +7762,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7832,7 +7798,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7854,7 +7820,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7918,7 +7884,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7940,7 +7906,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -7976,7 +7942,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -7998,7 +7964,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8062,7 +8028,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8084,7 +8050,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8120,7 +8086,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8142,7 +8108,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8206,7 +8172,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8228,7 +8194,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8264,7 +8230,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8286,7 +8252,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8350,7 +8316,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8372,7 +8338,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8408,7 +8374,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8430,7 +8396,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8494,7 +8460,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8516,7 +8482,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8552,7 +8518,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8574,7 +8540,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8638,7 +8604,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8660,7 +8626,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8696,7 +8662,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8718,7 +8684,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8782,7 +8748,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8804,7 +8770,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8840,7 +8806,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8862,7 +8828,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8926,7 +8892,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -8948,7 +8914,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -8984,7 +8950,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9006,7 +8972,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9070,7 +9036,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9092,7 +9058,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9128,7 +9094,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9150,7 +9116,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9214,7 +9180,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9236,7 +9202,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9272,7 +9238,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9294,7 +9260,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9358,7 +9324,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9380,7 +9346,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9416,7 +9382,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9438,7 +9404,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9502,7 +9468,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9524,7 +9490,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9560,7 +9526,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9582,7 +9548,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9646,7 +9612,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9668,7 +9634,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9704,7 +9670,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9726,7 +9692,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9790,7 +9756,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9812,7 +9778,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9848,7 +9814,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9870,7 +9836,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9934,7 +9900,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -9956,7 +9922,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -9992,7 +9958,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10014,7 +9980,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -10078,7 +10044,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10100,7 +10066,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -10122,7 +10088,7 @@ export const build: PortableBuildTable = {
 								{
 									at: [176, 'right'],
 									kinds: [
-										102, 103, 104, 105, 106, 107, 108, 109, 110, 205, 206, 288, 289, 290, 291, 292, 293, 294, 295, 371
+										102, 103, 104, 105, 106, 107, 108, 109, 205, 206, 288, 289, 290, 291, 292, 293, 294, 295, 371
 									],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10134,8 +10100,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -10189,7 +10154,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10211,7 +10176,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -10246,7 +10211,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10268,7 +10233,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -10331,7 +10296,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10353,7 +10318,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -10388,7 +10353,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10410,7 +10375,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -10473,7 +10438,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10495,7 +10460,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -10530,7 +10495,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10552,7 +10517,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -10650,7 +10615,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10677,7 +10642,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -10817,9 +10782,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [195, 'elements'],
-									kinds: [
-										102, 103, 104, 105, 106, 107, 108, 109, 110, 196, 288, 289, 290, 291, 292, 293, 294, 295, 371
-									],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -10830,8 +10793,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -10859,7 +10821,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [188, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 291, 292, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -10870,8 +10832,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -10919,7 +10880,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -10946,7 +10907,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -11063,7 +11024,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -11090,7 +11051,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -11158,7 +11119,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -11180,7 +11141,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -11236,7 +11197,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [173, 'types'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -11247,8 +11208,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -11285,7 +11245,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -11307,7 +11267,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -11385,7 +11345,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -11411,7 +11371,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -11467,7 +11427,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [183, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 291, 292, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -11478,8 +11438,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -11596,7 +11555,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -11618,7 +11577,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -11654,7 +11613,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -11676,7 +11635,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -11712,7 +11671,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -11734,7 +11693,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -11789,7 +11748,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -11811,7 +11770,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -11916,7 +11875,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -11938,7 +11897,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -11995,7 +11954,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12017,7 +11976,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12098,7 +12057,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12120,7 +12079,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12174,7 +12133,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12196,7 +12155,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12232,7 +12191,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12254,7 +12213,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12313,7 +12272,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12335,7 +12294,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12398,7 +12357,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12420,7 +12379,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12483,7 +12442,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12505,7 +12464,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12568,7 +12527,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12590,7 +12549,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12658,7 +12617,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12680,7 +12639,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12742,7 +12701,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12764,7 +12723,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12832,7 +12791,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12854,7 +12813,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -12916,7 +12875,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -12938,7 +12897,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -13024,7 +12983,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -13050,7 +13009,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -13077,7 +13036,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -13103,7 +13062,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -13138,7 +13097,7 @@ export const build: PortableBuildTable = {
 						[173, 'types'],
 						[176, 'right'],
 						[183, 'type'],
-						[186, 'unannotatedType'],
+						[186, 'content'],
 						[188, 'type'],
 						[194, 'content'],
 						[195, 'elements'],
@@ -13436,7 +13395,7 @@ export const build: PortableBuildTable = {
 						[173, 'types'],
 						[176, 'right'],
 						[183, 'type'],
-						[186, 'unannotatedType'],
+						[186, 'content'],
 						[188, 'type'],
 						[194, 'content'],
 						[195, 'elements'],
@@ -14428,7 +14387,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -14450,7 +14409,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -14523,7 +14482,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -14549,7 +14508,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -14576,7 +14535,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -14602,7 +14561,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -14758,7 +14717,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -14784,7 +14743,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -14811,7 +14770,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -14837,7 +14796,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -14890,7 +14849,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -14916,7 +14875,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -14943,7 +14902,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -14969,7 +14928,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -15117,7 +15076,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15143,7 +15102,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -15170,7 +15129,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15196,7 +15155,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -15252,7 +15211,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15274,7 +15233,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -15311,7 +15270,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15333,7 +15292,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -15384,7 +15343,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15410,7 +15369,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -15437,7 +15396,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15463,7 +15422,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -15543,7 +15502,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15575,7 +15534,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -15612,7 +15571,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15634,7 +15593,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -15671,7 +15630,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15693,7 +15652,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -15744,7 +15703,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15770,7 +15729,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -15797,7 +15756,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15823,7 +15782,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -15893,7 +15852,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15919,7 +15878,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -15946,7 +15905,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -15972,7 +15931,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -16044,7 +16003,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [233, 'type'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -16055,8 +16014,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -16144,7 +16102,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -16166,7 +16124,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -16217,7 +16175,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -16243,7 +16201,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -16270,7 +16228,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -16296,7 +16254,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -16384,7 +16342,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -16410,7 +16368,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								},
@@ -16437,7 +16395,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -16463,7 +16421,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -16604,7 +16562,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -16626,7 +16584,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -16739,7 +16697,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [186, 'unannotatedType'],
+									at: [186, 'content'],
 									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
@@ -16761,7 +16719,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'classLiteral',
-											key: 'unannotatedType'
+											key: 'content'
 										}
 									]
 								}
@@ -16814,7 +16772,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [293, 'element'],
-									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -16825,8 +16783,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
@@ -16919,9 +16876,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [195, 'elements'],
-									kinds: [
-										102, 103, 104, 105, 106, 107, 108, 109, 110, 196, 288, 289, 290, 291, 292, 293, 294, 295, 371
-									],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 371],
 									leaf: 'identifier',
 									texts: [1, 371],
 									tokens: {
@@ -16932,8 +16887,7 @@ export const build: PortableBuildTable = {
 										float: 107,
 										int: 104,
 										long: 105,
-										short: 103,
-										void: 110
+										short: 103
 									},
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',

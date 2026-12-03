@@ -88,6 +88,10 @@ export interface Routes<Table extends AnyTable> {
 		readonly arm1: Routes<Table>['arrayCreationExpression$arm1'];
 		readonly arm2: Routes<Table>['arrayCreationExpression$arm2'];
 	};
+	readonly classLiteral$voidType: (
+		options?: OptionsArg<Table['buildClassLiteral']>
+	) => ReturnType<Table['buildClassLiteral']>;
+	readonly classLiteral: Table['buildClassLiteral'] & { readonly voidType: Routes<Table>['classLiteral$voidType'] };
 	readonly unqualifiedObjectCreationExpression: Table['unqualifiedObjectCreationExpression$seated'];
 	readonly objectCreationExpressionArm: Table['objectCreationExpressionArm$seated'];
 	readonly objectCreationExpression$unqualifiedObjectCreationExpression: Seat<
@@ -751,6 +755,20 @@ export interface Routes<Table extends AnyTable> {
 			>,
 		options?: OptionsArg<Table['buildMethodReference']>
 	) => ReturnType<Table['buildMethodReference']>;
+	readonly methodReference$class$voidType: <
+		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Routes<Table>['classLiteral$voidType']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Routes<Table>['classLiteral$voidType']>;
+				}
+			>,
+		options?: OptionsArg<Table['buildMethodReference']>
+	) => ReturnType<Table['buildMethodReference']>;
 	readonly methodReference$objectCreation$unqualifiedObjectCreationExpression: <
 		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
 			content: ArgsOf<Routes<Table>['objectCreationExpression$unqualifiedObjectCreationExpression']>;
@@ -833,7 +851,9 @@ export interface Routes<Table extends AnyTable> {
 			readonly character: Routes<Table>['methodReference$literal$character'];
 			readonly string: Routes<Table>['methodReference$literal$string'];
 		};
-		readonly class: Routes<Table>['methodReference$class'];
+		readonly class: Routes<Table>['methodReference$class'] & {
+			readonly voidType: Routes<Table>['methodReference$class$voidType'];
+		};
 		readonly this: Routes<Table>['methodReference$this'];
 		readonly identifier: Routes<Table>['methodReference$identifier'];
 		readonly parenthesized: Routes<Table>['methodReference$parenthesized'];
@@ -856,7 +876,7 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly primaryExpression: {
 		readonly literal: Routes<Table>['literal'];
-		readonly class: Table['buildClassLiteral'];
+		readonly class: Routes<Table>['classLiteral'];
 		readonly this: typeof F.buildThis;
 		readonly identifier: typeof F.buildIdentifier;
 		readonly parenthesized: Table['buildParenthesizedExpression'];
@@ -917,7 +937,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$class: Seat<
-		ArgsOf<Table['buildClassLiteral']>,
+		ArgsOf<Routes<Table>['classLiteral']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
 	readonly assertStatement$primary$identifier: Seat<
@@ -1044,7 +1064,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly arrayCreationExpression: Routes<Table>['arrayCreationExpression'];
 	readonly dimensionsExpr: Table['buildDimensionsExpr'];
 	readonly parenthesizedExpression: Table['buildParenthesizedExpression'];
-	readonly classLiteral: Table['buildClassLiteral'];
+	readonly classLiteral: Routes<Table>['classLiteral'];
 	readonly objectCreationExpression: Routes<Table>['objectCreationExpression'];
 	readonly unqualifiedObjectCreationExpression: Routes<Table>['unqualifiedObjectCreationExpression'];
 	readonly fieldAccess: Table['buildFieldAccess'];
@@ -1198,14 +1218,12 @@ export interface Ir<Table extends AnyTable> {
 	readonly textBlockWhiteSpace: typeof F.buildTextBlockWhiteSpace;
 	readonly type: { readonly annotated: Table['buildAnnotatedType'] };
 	readonly unannotatedType: {
-		readonly void: typeof F.buildVoidType;
 		readonly boolean: typeof F.buildBooleanType;
 		readonly scopedIdentifier: Table['buildScopedTypeIdentifier'];
 		readonly generic: Routes<Table>['genericType'];
 		readonly array: Table['buildArrayType'];
 	};
 	readonly simpleType: {
-		readonly void: typeof F.buildVoidType;
 		readonly boolean: typeof F.buildBooleanType;
 		readonly scopedIdentifier: Table['buildScopedTypeIdentifier'];
 		readonly generic: Routes<Table>['genericType'];
@@ -1283,6 +1301,13 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			arm1: arrayCreationExpression$arm1,
 			arm2: arrayCreationExpression$arm2
 		} as const)
+	);
+	const classLiteral$voidType: Routes<Table>['classLiteral$voidType'] = K.classLiteral$voidType(
+		$at('buildClassLiteral'),
+		TSKindId.VoidType
+	);
+	const classLiteral: Routes<Table>['classLiteral'] = Object.freeze(
+		Object.assign(delegate($at('buildClassLiteral')), { voidType: classLiteral$voidType } as const)
 	);
 	const unqualifiedObjectCreationExpression: Routes<Table>['unqualifiedObjectCreationExpression'] = $at(
 		'unqualifiedObjectCreationExpression$seated'
@@ -1666,6 +1691,8 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		K.methodReference$literal$character($at('buildMethodReference'), F.buildCharacterLiteral);
 	const methodReference$literal$string: Routes<Table>['methodReference$literal$string'] =
 		K.methodReference$literal$string($at('buildMethodReference'), literal.string);
+	const methodReference$class$voidType: Routes<Table>['methodReference$class$voidType'] =
+		K.methodReference$class$voidType($at('buildMethodReference'), classLiteral.voidType);
 	const methodReference$objectCreation$unqualifiedObjectCreationExpression: Routes<Table>['methodReference$objectCreation$unqualifiedObjectCreationExpression'] =
 		K.methodReference$objectCreation$unqualifiedObjectCreationExpression(
 			$at('buildMethodReference'),
@@ -1692,7 +1719,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 				character: methodReference$literal$character,
 				string: methodReference$literal$string
 			} as const),
-			class: methodReference$class,
+			class: Object.freeze(Object.assign(methodReference$class, { voidType: methodReference$class$voidType } as const)),
 			this: methodReference$this,
 			identifier: methodReference$identifier,
 			parenthesized: methodReference$parenthesized,
@@ -1720,7 +1747,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	);
 	const primaryExpression: Routes<Table>['primaryExpression'] = Object.freeze({
 		literal: literal,
-		class: $at('buildClassLiteral'),
+		class: classLiteral,
 		this: F.buildThis,
 		identifier: F.buildIdentifier,
 		parenthesized: $at('buildParenthesizedExpression'),
@@ -1890,7 +1917,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		arrayCreationExpression: arrayCreationExpression,
 		dimensionsExpr: $at('buildDimensionsExpr'),
 		parenthesizedExpression: $at('buildParenthesizedExpression'),
-		classLiteral: $at('buildClassLiteral'),
+		classLiteral: classLiteral,
 		objectCreationExpression: objectCreationExpression,
 		unqualifiedObjectCreationExpression: unqualifiedObjectCreationExpression,
 		fieldAccess: $at('buildFieldAccess'),
@@ -2044,14 +2071,12 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		textBlockWhiteSpace: F.buildTextBlockWhiteSpace,
 		type: Object.freeze({ annotated: $at('buildAnnotatedType') } as const),
 		unannotatedType: Object.freeze({
-			void: F.buildVoidType,
 			boolean: F.buildBooleanType,
 			scopedIdentifier: $at('buildScopedTypeIdentifier'),
 			generic: genericType,
 			array: $at('buildArrayType')
 		} as const),
 		simpleType: Object.freeze({
-			void: F.buildVoidType,
 			boolean: F.buildBooleanType,
 			scopedIdentifier: $at('buildScopedTypeIdentifier'),
 			generic: genericType

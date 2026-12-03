@@ -206,7 +206,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -214,8 +213,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'float'
 				| 'int'
 				| 'long'
-				| 'short'
-				| 'void';
+				| 'short';
 			readonly $forms: V.Form<'declarators' | 'type'>;
 		};
 		readonly 'declaration.constant.private': {
@@ -232,7 +230,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -240,8 +237,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'float'
 				| 'int'
 				| 'long'
-				| 'short'
-				| 'void';
+				| 'short';
 			readonly $forms: V.Form<'declarators' | 'modifiers' | 'type'>;
 		};
 		readonly 'declaration.constant.public': {
@@ -258,7 +254,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -266,8 +261,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'float'
 				| 'int'
 				| 'long'
-				| 'short'
-				| 'void';
+				| 'short';
 			readonly $forms: V.Form<'declarators' | 'modifiers' | 'type'>;
 		};
 		readonly 'declaration.member.constructor': {
@@ -316,7 +310,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -324,8 +317,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'float'
 				| 'int'
 				| 'long'
-				| 'short'
-				| 'void';
+				| 'short';
 			readonly $forms: V.Form<'declarators' | 'type'>;
 		};
 		readonly 'declaration.member.field.private': {
@@ -342,7 +334,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -350,8 +341,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'float'
 				| 'int'
 				| 'long'
-				| 'short'
-				| 'void';
+				| 'short';
 			readonly $forms: V.Form<'declarators' | 'type'>;
 		};
 		readonly 'declaration.member.field.protected': {
@@ -368,7 +358,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -376,8 +365,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'float'
 				| 'int'
 				| 'long'
-				| 'short'
-				| 'void';
+				| 'short';
 			readonly $forms: V.Form<'declarators' | 'type'>;
 		};
 		readonly 'declaration.member.field.public': {
@@ -394,7 +382,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -402,8 +389,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'float'
 				| 'int'
 				| 'long'
-				| 'short'
-				| 'void';
+				| 'short';
 			readonly $forms: V.Form<'declarators' | 'type'>;
 		};
 		readonly 'declaration.member.method': {
@@ -614,7 +600,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -622,8 +607,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'float'
 				| 'int'
 				| 'long'
-				| 'short'
-				| 'void';
+				| 'short';
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.parameter.receiver': {
@@ -650,7 +634,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -659,7 +642,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short'
-				| 'void'
 				| V.Unmapped<'java:annotated_type'>;
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
@@ -704,7 +686,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -713,7 +694,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short'
-				| 'void'
 				| V.Unmapped<'java:annotated_type'>;
 			readonly $forms: V.Form<'name' | 'type', 'declarators' | 'modifiers'> | V.Form<'type', 'name', {}, 'declarators'>;
 		};
@@ -733,7 +713,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -742,7 +721,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short'
-				| 'void'
 				| V.Unmapped<'java:annotated_type'>;
 			readonly $forms: V.Form<'modifiers' | 'type', 'name', {}, 'declarators'>;
 		};
@@ -5997,7 +5975,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6006,7 +5983,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short'
-				| 'void'
 				| V.Unmapped<'java:annotated_type'>;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
@@ -6141,7 +6117,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6150,7 +6125,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short'
-				| 'void'
 				| V.Unmapped<'java:annotated_type'>
 				| V.Unmapped<'java:wildcard'>;
 			readonly $forms: V.Form<'arguments' | 'content'>;
@@ -6277,7 +6251,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6286,7 +6259,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short'
-				| 'void'
 				| V.Unmapped<'java:annotated_type'>
 				| V.Unmapped<'java:wildcard'>;
 			readonly $forms:
@@ -6415,7 +6387,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6424,7 +6395,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short'
-				| 'void'
 				| V.Unmapped<'java:annotated_type'>
 				| V.Unmapped<'java:wildcard'>;
 			readonly $forms: V.Form<'arguments' | 'content'>;
@@ -8042,7 +8012,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8050,8 +8019,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'float'
 				| 'int'
 				| 'long'
-				| 'short'
-				| 'void';
+				| 'short';
 			readonly $forms: V.Form<'dimensions' | 'element'>;
 		};
 		readonly 'type.generic': {
@@ -8068,7 +8036,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8077,7 +8044,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short'
-				| 'void'
 				| V.Unmapped<'java:annotated_type'>
 				| V.Unmapped<'java:wildcard'>;
 			readonly $forms: V.Form<'content' | 'typeArguments'>;
@@ -8606,7 +8572,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'declaration.constant.private': {
@@ -8622,7 +8587,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'declaration.constant.public': {
@@ -8638,7 +8602,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'declaration.member.field': {
@@ -8654,7 +8617,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'declaration.member.field.private': {
@@ -8670,7 +8632,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'declaration.member.field.protected': {
@@ -8686,7 +8647,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'declaration.member.field.public': {
@@ -8702,7 +8662,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'declaration.member.method': {
@@ -8816,7 +8775,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'declaration.type.class': {
@@ -8832,7 +8790,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'declaration.variable': {
@@ -8848,7 +8805,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'declaration.variable.constant': {
@@ -8864,7 +8820,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment': {
@@ -12431,7 +12386,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.call': {
@@ -12521,7 +12475,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.call.construct': {
@@ -12611,7 +12564,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.call.member': {
@@ -12701,7 +12653,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.conditional': {
@@ -13731,7 +13682,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'type.generic': {
@@ -13747,7 +13697,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 	};

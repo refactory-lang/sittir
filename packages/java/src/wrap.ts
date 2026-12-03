@@ -1499,8 +1499,8 @@ export function wrapClassLiteral(data: T.ClassLiteral, tree: TreeHandle): T.Clas
 	const node = {
 		...data,
 		$type: TSKindId.ClassLiteral as const,
-		unannotatedType() {
-			return hydrateSlot<T.UnannotatedType>(this, '_unannotated_type', tree);
+		content() {
+			return hydrateSlot<T.UnannotatedType | TSKindId.VoidType>(this, '_content', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -1518,7 +1518,7 @@ export function wrapClassLiteral(data: T.ClassLiteral, tree: TreeHandle): T.Clas
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { unannotatedType: wrapClassLiteral$with$unannotatedType, [RECEIVER]: node };
+	node.$with = { content: wrapClassLiteral$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ClassLiteral.Parsed;
 }
@@ -1527,20 +1527,17 @@ function wrapClassLiteral$with(node: Held, setter: string, args: readonly unknow
 	const data = node[INPUT] as T.ClassLiteral;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'unannotatedType':
-			return applySetter(args, (v: NonNullable<T.ClassLiteral['_unannotated_type']>) =>
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.ClassLiteral['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapClassLiteral(
-						{ ...$edited(data), _unannotated_type: admitSlot(handle, TSKindId.ClassLiteral, 'unannotatedType', v) },
-						tree
-					)
+					wrapClassLiteral({ ...$edited(data), _content: admitSlot(handle, TSKindId.ClassLiteral, 'content', v) }, tree)
 				)
 			);
 	}
 	throw new Error(`class_literal has no $with.${setter}`);
 }
-function wrapClassLiteral$with$unannotatedType(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapClassLiteral$with(receiverOf(this, '$with.unannotatedType'), 'unannotatedType', args);
+function wrapClassLiteral$with$content(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapClassLiteral$with(receiverOf(this, '$with.content'), 'content', args);
 }
 
 export function wrapObjectCreationExpression(
@@ -10021,7 +10018,7 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 			return hydrateSlots<T.MarkerAnnotation | T.Annotation>(this, '_annotations', tree);
 		},
 		returnType() {
-			return hydrateSlot<T.UnannotatedType>(this, '_return_type', tree);
+			return hydrateSlot<T.UnannotatedType | TSKindId.VoidType>(this, '_return_type', tree);
 		},
 		name() {
 			return hydrateSlot<T.Identifier>(this, '_name', tree);
@@ -14012,8 +14009,8 @@ function viewParenthesizedExpression(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.ParenthesizedExpression.Parsed;
 }
 
-function viewClassLiteral$unannotatedType(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 2, 4, 3, 2);
+function viewClassLiteral$content(this: RecordHandle) {
+	return viewSlot<T.UnannotatedType | TSKindId.VoidType>(this, 2, 4, 3, 2);
 }
 function viewClassLiteral(data: RecordPosition, tree: TreeHandle): T.ClassLiteral.Parsed {
 	const node = {
@@ -14023,7 +14020,7 @@ function viewClassLiteral(data: RecordPosition, tree: TreeHandle): T.ClassLitera
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		unannotatedType: viewClassLiteral$unannotatedType,
+		content: viewClassLiteral$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -14035,7 +14032,7 @@ function viewClassLiteral(data: RecordPosition, tree: TreeHandle): T.ClassLitera
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { unannotatedType: $with$unannotatedType, [RECEIVER]: node };
+	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ClassLiteral.Parsed;
 }
@@ -18052,7 +18049,7 @@ function viewMethodDeclaration$annotations(this: RecordHandle) {
 	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 8, 1, 3, 1, 4);
 }
 function viewMethodDeclaration$returnType(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 9, 4, 3, 5);
+	return viewSlot<T.UnannotatedType | TSKindId.VoidType>(this, 9, 4, 3, 5);
 }
 function viewMethodDeclaration$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 13, 3, 1, 6);

@@ -1242,7 +1242,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "unannotated_type"
+			"name": "content"
 		},
 		{
 			"kind": "seam",

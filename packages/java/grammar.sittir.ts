@@ -1,6 +1,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
+import type { GrammarRule, SymbolRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
 import { alias, enrich, field, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const TEXT_BLOCK_PRODUCTION = 'JLS TextBlock: `"""` {TextBlockWhiteSpace} LineTerminator {TextBlockCharacter} `"""`';
@@ -31,6 +32,18 @@ const QUALIFIED_SUPER_FIELD_WITNESSES = [
 		meaning: QUALIFIED_SUPER_MEANING
 	}
 ] as const;
+
+const VOID_PRODUCTION =
+	'JLS 4.1, 8.4.5 and 15.8.2: `void` is no type. It stands only as a method\'s Result (UnannType | `void`) and in the class literal `void` `.` `class`';
+
+const VOID_TYPE_WITNESSES = [
+	'class C { void x; }\n',
+	'class C { void f() { void x; } }\n',
+	'class C { void[] a; }\n',
+	'class C { int f(Object o) { return switch (o) { case void s -> 1; default -> 0; }; } }\n'
+].map((text) => ({ text, form: [{ symbol: 'void_type' }], kind: '_unannotated_type', production: VOID_PRODUCTION }) as const);
+
+const orVoid = ($: Readonly<Record<string, SymbolRule<string>>>, type: GrammarRule) => choice(type, $.void_type);
 
 const WILDCARD_IMPORT_MEANING =
 	'JLS 7.5.2 and 7.5.4: an import-on-demand declaration imports every accessible member of the package or type it names, so `a.b.*` is one clause, the name with its wildcard, as Rust reads `use a::b::*`; upstream splits the name from the `*`.';
@@ -121,7 +134,9 @@ export default grammar(enrich(base), wire({
 		}
 	},
 	edits: {
+		_method_header: { '1/0': orVoid },
 		assert_statement: { '0/1': field('condition'), '1/1': field('condition'), '1/3': field('message') },
+		class_literal: { 0: ($) => orVoid($, $._unannotated_type) },
 		formal_parameters: { '1/0': variant('receiver'), '1/1': variant('list') },
 		method_invocation_arm: { 2: blank() },
 		method_reference: { 3: field('name') },
@@ -157,6 +172,10 @@ export default grammar(enrich(base), wire({
 		field_access: reauthored('semantic-gap', QUALIFIED_SUPER_FIELD_WITNESSES, ($, original) => {
 			const [object, , dot, member] = original.members;
 			return seq(object, dot, field('field', choice(...member.content.members, $.super)));
+		}),
+		_simple_type: reauthored('accepts-invalid-syntax', VOID_TYPE_WITNESSES, ($, original) => {
+			const [, ...types] = original.members;
+			return choice(...types);
 		}),
 		text_block_white_space: vocabulary(() => token.immediate(/[ \t\f]+/)),
 		_line_terminator: vocabulary(() => token.immediate(/\r?\n|\r/)),

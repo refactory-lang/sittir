@@ -142,7 +142,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['expression', 1, undefined, '_expression']
 	],
 	185: [['expression', 0, undefined, '_expression']],
-	186: [['unannotatedType', 0, undefined, '_unannotated_type']],
+	186: [['content', 0, undefined, '_content']],
 	187: [['content', 0, undefined, '_content']],
 	188: [
 		['annotations', 0, undefined, '_annotations'],
@@ -895,7 +895,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type',
 				'ArrayCreationExpression.type',
 				'a built SimpleType',
-				[102, 103, 104, 105, 106, 107, 108, 109, 110, 291, 292, 371]
+				[102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 371]
 			],
 			[
 				'_content',
@@ -927,10 +927,10 @@ export const structure: StructureTable = Object.freeze({
 	},
 	186: {
 		kind: 'class_literal',
-		required: [['_unannotated_type', 'unannotatedType']],
-		single: [['_unannotated_type', 'ClassLiteral.unannotatedType']],
-		nodeOnly: [['_unannotated_type', 'ClassLiteral.unannotatedType', 'a built UnannotatedType', [289]]],
-		config: ['unannotatedType']
+		required: [['_content', 'content']],
+		single: [['_content', 'ClassLiteral.content']],
+		nodeOnly: [['_content', 'ClassLiteral.content', 'a built UnannotatedType', [110, 289]]],
+		config: ['content']
 	},
 	187: {
 		kind: 'object_creation_expression',
@@ -970,7 +970,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type',
 				'UnqualifiedObjectCreationExpression.type',
 				'a built SimpleType',
-				[102, 103, 104, 105, 106, 107, 108, 109, 110, 291, 292, 371]
+				[102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 371]
 			],
 			['_arguments', 'UnqualifiedObjectCreationExpression.arguments', 'a built ArgumentList', [193]],
 			['_class_body', 'UnqualifiedObjectCreationExpression.classBody', 'a built ClassBody', [267]]
@@ -2310,7 +2310,7 @@ export const structure: StructureTable = Object.freeze({
 			['_modifiers', 'MethodDeclaration.modifiers', 'a built Modifiers', [259]],
 			['_type_parameters', 'MethodDeclaration.typeParameters', 'a built TypeParameters', [260]],
 			['_annotations', 'MethodDeclaration.annotations', 'a built MarkerAnnotation / Annotation', [235, 236]],
-			['_return_type', 'MethodDeclaration.returnType', 'a built UnannotatedType', [289]],
+			['_return_type', 'MethodDeclaration.returnType', 'a built UnannotatedType', [110, 289]],
 			['_name', 'MethodDeclaration.name', 'buildIdentifier(…)', [1]],
 			['_parameters', 'MethodDeclaration.parameters', 'a built FormalParameters', [298]],
 			['_dimensions', 'MethodDeclaration.dimensions', 'a built Dimensions', [198]],
@@ -2472,7 +2472,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type',
 				'ObjectCreationExpressionArm.type',
 				'a built SimpleType',
-				[102, 103, 104, 105, 106, 107, 108, 109, 110, 291, 292, 371]
+				[102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 371]
 			],
 			['_arguments', 'ObjectCreationExpressionArm.arguments', 'a built ArgumentList', [193]],
 			['_class_body', 'ObjectCreationExpressionArm.classBody', 'a built ClassBody', [267]]

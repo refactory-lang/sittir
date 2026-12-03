@@ -117,7 +117,6 @@ type declaration_variable$205_type$Item =
 	| 'int'
 	| 'long'
 	| 'short'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'type.primitive.boolean'>
 	| Text<JavaMap, 'type.primitive.character'>
@@ -127,7 +126,6 @@ type declaration_variable$205_type$Item =
 	| Text<JavaMap, 'type.primitive.integral.int32'>
 	| Text<JavaMap, 'type.primitive.integral.int64'>
 	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
 	| BuildInput<JavaMap, 'identifier.qualified'>
@@ -159,8 +157,6 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 				return 105;
 			case 'short':
 				return 103;
-			case 'void':
-				return 110;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -170,7 +166,7 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 		return unnumbered('declaration.variable.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371]))
 			return value;
 		return unseated('declaration.variable.type', value);
 	}
@@ -222,7 +218,6 @@ type declaration_variable_constant$205_type$Item =
 	| 'int'
 	| 'long'
 	| 'short'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'type.primitive.boolean'>
 	| Text<JavaMap, 'type.primitive.character'>
@@ -232,7 +227,6 @@ type declaration_variable_constant$205_type$Item =
 	| Text<JavaMap, 'type.primitive.integral.int32'>
 	| Text<JavaMap, 'type.primitive.integral.int64'>
 	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
 	| BuildInput<JavaMap, 'identifier.qualified'>
@@ -264,8 +258,6 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 				return 105;
 			case 'short':
 				return 103;
-			case 'void':
-				return 110;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -275,7 +267,7 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 		return unnumbered('declaration.variable.constant.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 371]))
 			return value;
 		return unseated('declaration.variable.constant.type', value);
 	}
@@ -21359,7 +21351,6 @@ type expression_binary_membership_instanceof$176_right$Item =
 	| 'int'
 	| 'long'
 	| 'short'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'type.primitive.boolean'>
 	| Text<JavaMap, 'type.primitive.character'>
@@ -21369,7 +21360,6 @@ type expression_binary_membership_instanceof$176_right$Item =
 	| Text<JavaMap, 'type.primitive.integral.int32'>
 	| Text<JavaMap, 'type.primitive.integral.int64'>
 	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| BuildInput<JavaMap, 'declaration.variable'>
 	| TailInput<JavaMap, 'declaration.variable', 'variable'>
 	| JavaMap['nodes']['declaration.variable']
@@ -21412,8 +21402,6 @@ const expression_binary_membership_instanceof$176_right = (
 				return 105;
 			case 'short':
 				return 103;
-			case 'void':
-				return 110;
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -21426,12 +21414,7 @@ const expression_binary_membership_instanceof$176_right = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[102, 103, 104, 105, 106, 107, 108, 109, 110, 205, 206, 288, 289, 290, 291, 292, 293, 294, 295, 371]
-			)
-		)
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 205, 206, 288, 289, 290, 291, 292, 293, 294, 295, 371]))
 			return value;
 		return unseated('expression.binary.membership.instanceof.right', value);
 	}

@@ -2075,7 +2075,6 @@ export enum TypeKind {
 
 export enum UnannotatedTypeKind {
 	SimpleType = '_simple_type',
-	VoidType = 'void_type',
 	IntegralType = 'integral_type',
 	FloatingPointType = 'floating_point_type',
 	BooleanType = 'boolean_type',
@@ -2086,7 +2085,6 @@ export enum UnannotatedTypeKind {
 }
 
 export enum SimpleTypeKind {
-	VoidType = 'void_type',
 	IntegralType = 'integral_type',
 	FloatingPointType = 'floating_point_type',
 	BooleanType = 'boolean_type',
@@ -2283,8 +2281,7 @@ export interface CastExpression {
 	readonly __inputHints__?: {
 		readonly type?: readonly (
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -2519,8 +2516,7 @@ export interface InstanceofExpression {
 			| Expression;
 		readonly right:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -2657,8 +2653,7 @@ export interface ArrayCreationExpression {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -2726,15 +2721,14 @@ export interface ParenthesizedExpression {
 
 export interface ClassLiteral {
 	readonly $type: TSKindId.ClassLiteral;
-	readonly _unannotated_type: UnannotatedType;
+	readonly _content: UnannotatedType | TSKindId.VoidType;
 	readonly __slotNames__?: {
-		readonly _unannotated_type: 'unannotatedType';
+		readonly _content: 'content';
 	};
 	readonly __inputHints__?: {
-		readonly unannotated_type:
+		readonly content:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean' | 'void',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -2743,13 +2737,14 @@ export interface ClassLiteral {
 					| TSKindId.FloatKeyword
 					| TSKindId.DoubleKeyword
 					| TSKindId.BooleanType
+					| TSKindId.VoidType
 			  >
 			| UnannotatedType;
 	};
 	readonly __slotHints__?: {
-		readonly unannotatedType: SlotHint<NonNullable<T.UnannotatedType | T.TypeIdentifier.Types>>;
+		readonly content: SlotHint<NonNullable<(T.UnannotatedType | TSKindId.VoidType) | T.TypeIdentifier.Types>>;
 	};
-	readonly unannotatedType: () => UnannotatedType;
+	readonly content: () => UnannotatedType | TSKindId.VoidType;
 }
 
 export interface ObjectCreationExpression {
@@ -2781,8 +2776,7 @@ export interface UnqualifiedObjectCreationExpression {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -2964,7 +2958,6 @@ export interface MethodReference {
 	readonly __inputHints__?: {
 		readonly content:
 			| KindEnum<
-					| 'void'
 					| 'byte'
 					| 'short'
 					| 'int'
@@ -2978,7 +2971,6 @@ export interface MethodReference {
 					| 'null'
 					| 'this'
 					| 'super',
-					| TSKindId.VoidType
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -3019,8 +3011,7 @@ export interface TypeArguments {
 	readonly __inputHints__?: {
 		readonly element?: readonly (
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -3074,8 +3065,7 @@ export interface WildcardBounds {
 	readonly __inputHints__?: {
 		readonly content:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -3229,8 +3219,7 @@ export interface TypePattern {
 		readonly final?: BaseBooleanKeyword<'final'>;
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -3624,8 +3613,7 @@ export interface CatchType {
 	readonly __inputHints__?: {
 		readonly unannotated_type: NonEmptyArray<
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -3856,8 +3844,7 @@ export interface EnhancedForStatement {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -4719,8 +4706,7 @@ export interface TypeBound {
 	readonly __inputHints__?: {
 		readonly type: NonEmptyArray<
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -4748,8 +4734,7 @@ export interface Superclass {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -4797,8 +4782,7 @@ export interface TypeList {
 	readonly __inputHints__?: {
 		readonly type: NonEmptyArray<
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5069,8 +5053,7 @@ export interface FieldDeclaration {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5305,8 +5288,7 @@ export interface AnnotationTypeElementDeclaration {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5526,8 +5508,7 @@ export interface ConstantDeclaration {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5644,8 +5625,7 @@ export interface AnnotatedType {
 	readonly __inputHints__?: {
 		readonly unannotated_type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5724,8 +5704,7 @@ export interface ArrayType {
 	readonly __inputHints__?: {
 		readonly element:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5763,8 +5742,7 @@ export interface FormalParameter {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5823,8 +5801,7 @@ export interface ReceiverParameter {
 	readonly __inputHints__?: {
 		readonly unannotated_type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5861,8 +5838,7 @@ export interface SpreadParameter {
 	readonly __inputHints__?: {
 		readonly unannotated_type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5915,8 +5891,7 @@ export interface Throws {
 	readonly __inputHints__?: {
 		readonly type: NonEmptyArray<
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5948,8 +5923,7 @@ export interface LocalVariableDeclaration {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -5996,7 +5970,7 @@ export interface MethodDeclaration {
 	readonly _modifiers?: Modifiers;
 	readonly _type_parameters?: TypeParameters;
 	readonly _annotations: readonly (MarkerAnnotation | Annotation)[];
-	readonly _return_type: UnannotatedType;
+	readonly _return_type: UnannotatedType | TSKindId.VoidType;
 	readonly _name: Identifier;
 	readonly _parameters: FormalParameters;
 	readonly _dimensions?: Dimensions;
@@ -6017,8 +5991,7 @@ export interface MethodDeclaration {
 		readonly type_parameters?: readonly TypeParameter[] | undefined;
 		readonly return_type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean' | 'void',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -6027,6 +6000,7 @@ export interface MethodDeclaration {
 					| TSKindId.FloatKeyword
 					| TSKindId.DoubleKeyword
 					| TSKindId.BooleanType
+					| TSKindId.VoidType
 			  >
 			| UnannotatedType;
 		readonly throws?: readonly Type[] | undefined;
@@ -6073,7 +6047,7 @@ export interface MethodDeclaration {
 	readonly modifiers: () => Modifiers | undefined;
 	readonly typeParameters: () => readonly TypeParameter[] | undefined;
 	readonly annotations: () => readonly (MarkerAnnotation | Annotation)[];
-	readonly returnType: () => UnannotatedType;
+	readonly returnType: () => UnannotatedType | TSKindId.VoidType;
 	readonly name: () => Identifier;
 	readonly parameters: () => FormalParameters;
 	readonly dimensions: () => Dimensions | undefined;
@@ -6486,8 +6460,7 @@ export interface CastExpressionArm {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -6538,8 +6511,7 @@ export interface ObjectCreationExpressionArm {
 			| PrimaryExpression;
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -6629,8 +6601,7 @@ export interface WildcardBoundsArm {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -6696,8 +6667,7 @@ export interface RecordPatternComponentArm {
 	readonly __inputHints__?: {
 		readonly unannotated_type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -6764,8 +6734,7 @@ export interface ResourceArm {
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
+					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.ByteKeyword
 					| TSKindId.ShortKeyword
 					| TSKindId.IntKeyword
@@ -7155,7 +7124,6 @@ export type Type = UnannotatedType | AnnotatedType;
 
 export type UnannotatedType =
 	| SimpleType
-	| VoidType
 	| IntegralType
 	| FloatingPointType
 	| BooleanType
@@ -7165,7 +7133,6 @@ export type UnannotatedType =
 	| ArrayType;
 
 export type SimpleType =
-	| VoidType
 	| IntegralType
 	| FloatingPointType
 	| BooleanType
@@ -7527,7 +7494,6 @@ export namespace CastExpression {
 					readonly amp?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
 				readonly start?: LayoutKindId;
-				readonly voidType?: { readonly after?: LayoutKindId };
 			};
 		};
 	}
@@ -7791,7 +7757,6 @@ export namespace TypeArguments {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
 				readonly start?: LayoutKindId;
-				readonly voidType?: { readonly after?: LayoutKindId };
 				readonly wildcard?: { readonly after?: LayoutKindId };
 			};
 			readonly gt?: { readonly before?: LayoutKindId };
@@ -8200,7 +8165,6 @@ export namespace CatchType {
 					readonly pipe?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
 				readonly start?: LayoutKindId;
-				readonly voidType?: { readonly after?: LayoutKindId };
 			};
 		};
 	}
@@ -8708,7 +8672,6 @@ export namespace TypeBound {
 					readonly amp?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
 				readonly start?: LayoutKindId;
-				readonly voidType?: { readonly after?: LayoutKindId };
 			};
 		};
 	}
@@ -8750,7 +8713,6 @@ export namespace TypeList {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
 				readonly start?: LayoutKindId;
-				readonly voidType?: { readonly after?: LayoutKindId };
 			};
 		};
 	}
@@ -9157,7 +9119,6 @@ export namespace Throws {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
 				readonly start?: LayoutKindId;
-				readonly voidType?: { readonly after?: LayoutKindId };
 			};
 		};
 	}
@@ -9935,7 +9896,7 @@ export interface ClassLiteralNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	ClassLiteral.Bound,
-	'unannotated_type',
+	'content',
 	TSKindId.ClassLiteral,
 	ClassLiteral.Parsed,
 	never
@@ -13394,7 +13355,7 @@ export namespace ClassLiteral {
 	}
 	export type Loose = LooseFor<TSKindId.ClassLiteral>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ClassLiteral>;
-	export type BuildArgs = [value: Admit<T.UnannotatedType | T.TypeIdentifier.Types>];
+	export type BuildArgs = [value: Admit<(T.UnannotatedType | TSKindId.VoidType) | T.TypeIdentifier.Types>];
 	export type LooseArgs = [value: T.ClassLiteral.Loose];
 	export type Kind = TSKindId.ClassLiteral;
 }

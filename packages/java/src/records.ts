@@ -103,7 +103,7 @@ export const records = {
 		expression: { word: 3, width: 4, forms: 3, built: 3 }
 	},
 	ParenthesizedExpressionNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
-	ClassLiteralNode: { words: 6, builtWords: 3, unannotated_type: { word: 2, width: 4, forms: 3, built: 2 } },
+	ClassLiteralNode: { words: 6, builtWords: 3, content: { word: 2, width: 4, forms: 3, built: 2 } },
 	ObjectCreationExpressionNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
 	UnqualifiedObjectCreationExpressionNode: {
 		words: 16,

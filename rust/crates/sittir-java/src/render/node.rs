@@ -388,8 +388,7 @@ pub enum AnyNode {
     #[node(edged)]
     BooleanType(::sittir_core::options::Edges),
     #[kind(kind::VOID_TYPE)]
-    #[node(edged)]
-    VoidType(::sittir_core::options::Edges),
+    VoidType,
     #[kind(kind::THIS)]
     #[node(edged)]
     This(::sittir_core::options::Edges),
@@ -824,7 +823,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::NullLiteral(_) => Ok(()),
             AnyNode::UnderscorePattern => Ok(()),
             AnyNode::BooleanType(_) => Ok(()),
-            AnyNode::VoidType(_) => Ok(()),
+            AnyNode::VoidType => Ok(()),
             AnyNode::This(_) => Ok(()),
             AnyNode::Super => Ok(()),
             AnyNode::Tight => Ok(()),
@@ -1132,7 +1131,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::NullLiteral(edges) => Some(edges),
             AnyNode::UnderscorePattern => None,
             AnyNode::BooleanType(edges) => Some(edges),
-            AnyNode::VoidType(edges) => Some(edges),
+            AnyNode::VoidType => None,
             AnyNode::This(edges) => Some(edges),
             AnyNode::Super => None,
             AnyNode::Tight => None,
@@ -1440,7 +1439,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::NullLiteral(_) => None,
             AnyNode::UnderscorePattern => None,
             AnyNode::BooleanType(_) => None,
-            AnyNode::VoidType(_) => None,
+            AnyNode::VoidType => None,
             AnyNode::This(_) => None,
             AnyNode::Super => None,
             AnyNode::Tight => None,
@@ -1748,7 +1747,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::NullLiteral(_) => None,
             AnyNode::UnderscorePattern => None,
             AnyNode::BooleanType(_) => None,
-            AnyNode::VoidType(_) => None,
+            AnyNode::VoidType => None,
             AnyNode::This(_) => None,
             AnyNode::Super => None,
             AnyNode::Tight => None,
@@ -3276,7 +3275,7 @@ impl ::sittir_core::render::Render for ModuleDirectiveNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = stamp, view = TypeNodeRecord)]
 pub enum TypeNode {
-    #[kind(kind::VOID_TYPE, kind::INTEGRAL_TYPE, kind::FLOATING_POINT_TYPE, kind::BOOLEAN_TYPE, kind::SCOPED_TYPE_IDENTIFIER, kind::GENERIC_TYPE, kind::ARRAY_TYPE, kind::_UNANNOTATED_TYPE, kind::BYTE_KEYWORD, kind::SHORT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::CHAR_KEYWORD, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD, display(kind::_TYPE_IDENTIFIER))]
+    #[kind(kind::INTEGRAL_TYPE, kind::FLOATING_POINT_TYPE, kind::BOOLEAN_TYPE, kind::SCOPED_TYPE_IDENTIFIER, kind::GENERIC_TYPE, kind::ARRAY_TYPE, kind::_UNANNOTATED_TYPE, kind::BYTE_KEYWORD, kind::SHORT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::CHAR_KEYWORD, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD, display(kind::_TYPE_IDENTIFIER))]
     UnannotatedType(UnannotatedTypeNode),
     #[kind(kind::ANNOTATED_TYPE)]
     AnnotatedType(AnnotatedTypeNode),
@@ -3353,9 +3352,6 @@ impl ::sittir_core::render::Render for TypeNodeRecord<'_> {
 pub enum UnannotatedTypeNode {
     #[kind(kind::SCOPED_TYPE_IDENTIFIER, kind::GENERIC_TYPE, display(kind::_TYPE_IDENTIFIER))]
     SimpleType(SimpleTypeNode),
-    #[kind(kind::VOID_TYPE)]
-    #[node(edged)]
-    VoidType(::sittir_core::options::Edges),
     #[kind(kind::INTEGRAL_TYPE, kind::BYTE_KEYWORD, kind::SHORT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::CHAR_KEYWORD)]
     IntegralType(IntegralTypeEnum),
     #[kind(kind::FLOATING_POINT_TYPE, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD)]
@@ -3375,7 +3371,6 @@ impl ::sittir_core::prepare::Prepare for UnannotatedTypeNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
             UnannotatedTypeNode::SimpleType(t) => t.prepare(ctx),
-            UnannotatedTypeNode::VoidType(_) => Ok(()),
             UnannotatedTypeNode::IntegralType(t) => t.prepare(ctx),
             UnannotatedTypeNode::FloatingPointType(t) => t.prepare(ctx),
             UnannotatedTypeNode::BooleanType(_) => Ok(()),
@@ -3388,7 +3383,6 @@ impl ::sittir_core::prepare::Prepare for UnannotatedTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             UnannotatedTypeNode::SimpleType(t) => t.gap_edges(),
-            UnannotatedTypeNode::VoidType(edges) => Some(edges),
             UnannotatedTypeNode::IntegralType(t) => t.gap_edges(),
             UnannotatedTypeNode::FloatingPointType(t) => t.gap_edges(),
             UnannotatedTypeNode::BooleanType(edges) => Some(edges),
@@ -3401,7 +3395,6 @@ impl ::sittir_core::prepare::Prepare for UnannotatedTypeNode {
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
             UnannotatedTypeNode::SimpleType(t) => t.snapshot_edge(),
-            UnannotatedTypeNode::VoidType(_) => None,
             UnannotatedTypeNode::IntegralType(t) => t.snapshot_edge(),
             UnannotatedTypeNode::FloatingPointType(t) => t.snapshot_edge(),
             UnannotatedTypeNode::BooleanType(_) => None,
@@ -3414,7 +3407,6 @@ impl ::sittir_core::prepare::Prepare for UnannotatedTypeNode {
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             UnannotatedTypeNode::SimpleType(t) => t.source_coordinate(),
-            UnannotatedTypeNode::VoidType(_) => None,
             UnannotatedTypeNode::IntegralType(t) => t.source_coordinate(),
             UnannotatedTypeNode::FloatingPointType(t) => t.source_coordinate(),
             UnannotatedTypeNode::BooleanType(_) => None,
@@ -3436,7 +3428,6 @@ impl ::sittir_core::view::KindOf for UnannotatedTypeNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::SimpleType(inner) => inner.kind_in(kinds),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::IntegralType(inner) => inner.kind_in(kinds),
             Self::FloatingPointType(inner) => inner.kind_in(kinds),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
@@ -3451,7 +3442,6 @@ impl ::sittir_core::view::KindOf for UnannotatedTypeNode {
 fn unannotated_type_node_to_any(t: UnannotatedTypeNode) -> AnyNode {
     match t {
         UnannotatedTypeNode::SimpleType(inner) => simple_type_node_to_any(inner),
-        UnannotatedTypeNode::VoidType(edges) => AnyNode::VoidType(edges),
         UnannotatedTypeNode::IntegralType(inner) => AnyNode::IntegralType(inner),
         UnannotatedTypeNode::FloatingPointType(inner) => AnyNode::FloatingPointType(inner),
         UnannotatedTypeNode::BooleanType(edges) => AnyNode::BooleanType(edges),
@@ -3473,7 +3463,6 @@ impl ::sittir_core::view::KindOf for UnannotatedTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::SimpleType(inner) => inner.kind_in(kinds),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::IntegralType(inner) => inner.kind_in(kinds),
             Self::FloatingPointType(inner) => inner.kind_in(kinds),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
@@ -3496,9 +3485,6 @@ impl ::sittir_core::render::Render for UnannotatedTypeNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = stamp, view = SimpleTypeNodeRecord)]
 pub enum SimpleTypeNode {
-    #[kind(kind::VOID_TYPE)]
-    #[node(edged)]
-    VoidType(::sittir_core::options::Edges),
     #[kind(kind::INTEGRAL_TYPE, kind::BYTE_KEYWORD, kind::SHORT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::CHAR_KEYWORD)]
     IntegralType(IntegralTypeEnum),
     #[kind(kind::FLOATING_POINT_TYPE, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD)]
@@ -3517,7 +3503,6 @@ pub enum SimpleTypeNode {
 impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            SimpleTypeNode::VoidType(_) => Ok(()),
             SimpleTypeNode::IntegralType(t) => t.prepare(ctx),
             SimpleTypeNode::FloatingPointType(t) => t.prepare(ctx),
             SimpleTypeNode::BooleanType(_) => Ok(()),
@@ -3528,7 +3513,6 @@ impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            SimpleTypeNode::VoidType(edges) => Some(edges),
             SimpleTypeNode::IntegralType(t) => t.gap_edges(),
             SimpleTypeNode::FloatingPointType(t) => t.gap_edges(),
             SimpleTypeNode::BooleanType(edges) => Some(edges),
@@ -3539,7 +3523,6 @@ impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            SimpleTypeNode::VoidType(_) => None,
             SimpleTypeNode::IntegralType(t) => t.snapshot_edge(),
             SimpleTypeNode::FloatingPointType(t) => t.snapshot_edge(),
             SimpleTypeNode::BooleanType(_) => None,
@@ -3550,7 +3533,6 @@ impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            SimpleTypeNode::VoidType(_) => None,
             SimpleTypeNode::IntegralType(t) => t.source_coordinate(),
             SimpleTypeNode::FloatingPointType(t) => t.source_coordinate(),
             SimpleTypeNode::BooleanType(_) => None,
@@ -3570,7 +3552,6 @@ impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
 impl ::sittir_core::view::KindOf for SimpleTypeNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::IntegralType(inner) => inner.kind_in(kinds),
             Self::FloatingPointType(inner) => inner.kind_in(kinds),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
@@ -3583,7 +3564,6 @@ impl ::sittir_core::view::KindOf for SimpleTypeNode {
 
 fn simple_type_node_to_any(t: SimpleTypeNode) -> AnyNode {
     match t {
-        SimpleTypeNode::VoidType(edges) => AnyNode::VoidType(edges),
         SimpleTypeNode::IntegralType(inner) => AnyNode::IntegralType(inner),
         SimpleTypeNode::FloatingPointType(inner) => AnyNode::FloatingPointType(inner),
         SimpleTypeNode::BooleanType(edges) => AnyNode::BooleanType(edges),
@@ -3603,7 +3583,6 @@ impl ::sittir_core::render::Render for SimpleTypeNode {
 impl ::sittir_core::view::KindOf for SimpleTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::IntegralType(inner) => inner.kind_in(kinds),
             Self::FloatingPointType(inner) => inner.kind_in(kinds),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
@@ -5062,9 +5041,6 @@ pub enum InstanceofExpressionRightNodeSlot {
     TypePattern(TypePatternNode),
     #[kind(kind::RECORD_PATTERN)]
     RecordPattern(RecordPatternNode),
-    #[kind(kind::VOID_TYPE)]
-    #[node(edged)]
-    VoidType(::sittir_core::options::Edges),
     #[kind(kind::BOOLEAN_TYPE)]
     #[node(edged)]
     BooleanType(::sittir_core::options::Edges),
@@ -5082,7 +5058,6 @@ impl ::sittir_core::prepare::Prepare for InstanceofExpressionRightNodeSlot {
             InstanceofExpressionRightNodeSlot::AnnotatedType(t) => t.prepare(ctx),
             InstanceofExpressionRightNodeSlot::TypePattern(t) => t.prepare(ctx),
             InstanceofExpressionRightNodeSlot::RecordPattern(t) => t.prepare(ctx),
-            InstanceofExpressionRightNodeSlot::VoidType(_) => Ok(()),
             InstanceofExpressionRightNodeSlot::BooleanType(_) => Ok(()),
         }
     }
@@ -5097,7 +5072,6 @@ impl ::sittir_core::prepare::Prepare for InstanceofExpressionRightNodeSlot {
             InstanceofExpressionRightNodeSlot::AnnotatedType(t) => t.gap_edges(),
             InstanceofExpressionRightNodeSlot::TypePattern(t) => t.gap_edges(),
             InstanceofExpressionRightNodeSlot::RecordPattern(t) => t.gap_edges(),
-            InstanceofExpressionRightNodeSlot::VoidType(edges) => Some(edges),
             InstanceofExpressionRightNodeSlot::BooleanType(edges) => Some(edges),
         }
     }
@@ -5112,7 +5086,6 @@ impl ::sittir_core::prepare::Prepare for InstanceofExpressionRightNodeSlot {
             InstanceofExpressionRightNodeSlot::AnnotatedType(t) => t.snapshot_edge(),
             InstanceofExpressionRightNodeSlot::TypePattern(t) => t.snapshot_edge(),
             InstanceofExpressionRightNodeSlot::RecordPattern(t) => t.snapshot_edge(),
-            InstanceofExpressionRightNodeSlot::VoidType(_) => None,
             InstanceofExpressionRightNodeSlot::BooleanType(_) => None,
         }
     }
@@ -5127,7 +5100,6 @@ impl ::sittir_core::prepare::Prepare for InstanceofExpressionRightNodeSlot {
             InstanceofExpressionRightNodeSlot::AnnotatedType(t) => t.source_coordinate(),
             InstanceofExpressionRightNodeSlot::TypePattern(t) => t.source_coordinate(),
             InstanceofExpressionRightNodeSlot::RecordPattern(t) => t.source_coordinate(),
-            InstanceofExpressionRightNodeSlot::VoidType(_) => None,
             InstanceofExpressionRightNodeSlot::BooleanType(_) => None,
         }
     }
@@ -5151,7 +5123,6 @@ impl ::sittir_core::view::KindOf for InstanceofExpressionRightNodeSlot {
             Self::AnnotatedType(inner) => inner.kind_in(kinds),
             Self::TypePattern(inner) => inner.kind_in(kinds),
             Self::RecordPattern(inner) => inner.kind_in(kinds),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -5169,7 +5140,6 @@ impl ::sittir_core::render::Render for InstanceofExpressionRightNodeSlot {
             InstanceofExpressionRightNodeSlot::AnnotatedType(inner) => inner.render(w),
             InstanceofExpressionRightNodeSlot::TypePattern(inner) => inner.render(w),
             InstanceofExpressionRightNodeSlot::RecordPattern(inner) => inner.render(w),
-            InstanceofExpressionRightNodeSlot::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
             InstanceofExpressionRightNodeSlot::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
         }
     }
@@ -5188,7 +5158,6 @@ impl ::sittir_core::view::KindOf for InstanceofExpressionRightNodeSlotRecord<'_>
             Self::AnnotatedType(inner) => inner.kind_in(kinds),
             Self::TypePattern(inner) => inner.kind_in(kinds),
             Self::RecordPattern(inner) => inner.kind_in(kinds),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -5206,7 +5175,6 @@ impl ::sittir_core::render::Render for InstanceofExpressionRightNodeSlotRecord<'
             InstanceofExpressionRightNodeSlotRecord::AnnotatedType(inner) => inner.render(w),
             InstanceofExpressionRightNodeSlotRecord::TypePattern(inner) => inner.render(w),
             InstanceofExpressionRightNodeSlotRecord::RecordPattern(inner) => inner.render(w),
-            InstanceofExpressionRightNodeSlotRecord::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
             InstanceofExpressionRightNodeSlotRecord::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
         }
     }
@@ -5960,6 +5928,147 @@ impl ::sittir_core::render::Render for ArrayCreationExpressionContentNodeSlotRec
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = stamp, view = ClassLiteralContentNodeSlotRecord)]
+pub enum ClassLiteralContentNodeSlot {
+    #[kind(kind::INTEGRAL_TYPE, kind::BYTE_KEYWORD, kind::SHORT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::CHAR_KEYWORD)]
+    IntegralType(IntegralTypeEnum),
+    #[kind(kind::FLOATING_POINT_TYPE, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD)]
+    FloatingPointType(FloatingPointTypeEnum),
+    #[kind(kind::_TYPE_IDENTIFIER, display)]
+    TypeIdentifier(TypeIdentifierNode),
+    #[kind(kind::SCOPED_TYPE_IDENTIFIER)]
+    ScopedTypeIdentifier(ScopedTypeIdentifierNode),
+    #[kind(kind::GENERIC_TYPE)]
+    GenericType(GenericTypeNode),
+    #[kind(kind::ARRAY_TYPE)]
+    ArrayType(ArrayTypeNode),
+    #[kind(kind::BOOLEAN_TYPE)]
+    #[node(edged)]
+    BooleanType(::sittir_core::options::Edges),
+    #[kind(kind::VOID_TYPE)]
+    VoidType,
+}
+
+impl ::sittir_core::prepare::Prepare for ClassLiteralContentNodeSlot {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            ClassLiteralContentNodeSlot::IntegralType(t) => t.prepare(ctx),
+            ClassLiteralContentNodeSlot::FloatingPointType(t) => t.prepare(ctx),
+            ClassLiteralContentNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
+            ClassLiteralContentNodeSlot::ScopedTypeIdentifier(t) => t.prepare(ctx),
+            ClassLiteralContentNodeSlot::GenericType(t) => t.prepare(ctx),
+            ClassLiteralContentNodeSlot::ArrayType(t) => t.prepare(ctx),
+            ClassLiteralContentNodeSlot::BooleanType(_) => Ok(()),
+            ClassLiteralContentNodeSlot::VoidType => Ok(()),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            ClassLiteralContentNodeSlot::IntegralType(t) => t.gap_edges(),
+            ClassLiteralContentNodeSlot::FloatingPointType(t) => t.gap_edges(),
+            ClassLiteralContentNodeSlot::TypeIdentifier(t) => t.gap_edges(),
+            ClassLiteralContentNodeSlot::ScopedTypeIdentifier(t) => t.gap_edges(),
+            ClassLiteralContentNodeSlot::GenericType(t) => t.gap_edges(),
+            ClassLiteralContentNodeSlot::ArrayType(t) => t.gap_edges(),
+            ClassLiteralContentNodeSlot::BooleanType(edges) => Some(edges),
+            ClassLiteralContentNodeSlot::VoidType => None,
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            ClassLiteralContentNodeSlot::IntegralType(t) => t.snapshot_edge(),
+            ClassLiteralContentNodeSlot::FloatingPointType(t) => t.snapshot_edge(),
+            ClassLiteralContentNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
+            ClassLiteralContentNodeSlot::ScopedTypeIdentifier(t) => t.snapshot_edge(),
+            ClassLiteralContentNodeSlot::GenericType(t) => t.snapshot_edge(),
+            ClassLiteralContentNodeSlot::ArrayType(t) => t.snapshot_edge(),
+            ClassLiteralContentNodeSlot::BooleanType(_) => None,
+            ClassLiteralContentNodeSlot::VoidType => None,
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            ClassLiteralContentNodeSlot::IntegralType(t) => t.source_coordinate(),
+            ClassLiteralContentNodeSlot::FloatingPointType(t) => t.source_coordinate(),
+            ClassLiteralContentNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
+            ClassLiteralContentNodeSlot::ScopedTypeIdentifier(t) => t.source_coordinate(),
+            ClassLiteralContentNodeSlot::GenericType(t) => t.source_coordinate(),
+            ClassLiteralContentNodeSlot::ArrayType(t) => t.source_coordinate(),
+            ClassLiteralContentNodeSlot::BooleanType(_) => None,
+            ClassLiteralContentNodeSlot::VoidType => None,
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for ClassLiteralContentNodeSlot {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::IntegralType(inner) => inner.kind_in(kinds),
+            Self::FloatingPointType(inner) => inner.kind_in(kinds),
+            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::ArrayType(inner) => inner.kind_in(kinds),
+            Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
+            Self::VoidType => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for ClassLiteralContentNodeSlot {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            ClassLiteralContentNodeSlot::IntegralType(inner) => inner.render(w),
+            ClassLiteralContentNodeSlot::FloatingPointType(inner) => inner.render(w),
+            ClassLiteralContentNodeSlot::TypeIdentifier(inner) => inner.render(w),
+            ClassLiteralContentNodeSlot::ScopedTypeIdentifier(inner) => inner.render(w),
+            ClassLiteralContentNodeSlot::GenericType(inner) => inner.render(w),
+            ClassLiteralContentNodeSlot::ArrayType(inner) => inner.render(w),
+            ClassLiteralContentNodeSlot::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
+            ClassLiteralContentNodeSlot::VoidType => render_void_type(w),
+        }
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for ClassLiteralContentNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::IntegralType(inner) => inner.kind_in(kinds),
+            Self::FloatingPointType(inner) => inner.kind_in(kinds),
+            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::ScopedTypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::ArrayType(inner) => inner.kind_in(kinds),
+            Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
+            Self::VoidType => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for ClassLiteralContentNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            ClassLiteralContentNodeSlotRecord::IntegralType(inner) => inner.render(w),
+            ClassLiteralContentNodeSlotRecord::FloatingPointType(inner) => inner.render(w),
+            ClassLiteralContentNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
+            ClassLiteralContentNodeSlotRecord::ScopedTypeIdentifier(inner) => inner.render(w),
+            ClassLiteralContentNodeSlotRecord::GenericType(inner) => inner.render(w),
+            ClassLiteralContentNodeSlotRecord::ArrayType(inner) => inner.render(w),
+            ClassLiteralContentNodeSlotRecord::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
+            ClassLiteralContentNodeSlotRecord::VoidType => render_void_type(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = stamp, view = ObjectCreationExpressionContentNodeSlotRecord)]
 pub enum ObjectCreationExpressionContentNodeSlot {
     #[kind(kind::_UNQUALIFIED_OBJECT_CREATION_EXPRESSION, kind::UNQUALIFIED_OBJECT_CREATION_EXPRESSION)]
@@ -6701,9 +6810,6 @@ pub enum MethodReferenceContentNodeSlot {
     ArrayCreationExpression(Box<ArrayCreationExpressionNode>),
     #[kind(kind::TEMPLATE_EXPRESSION)]
     TemplateExpression(TemplateExpressionNode),
-    #[kind(kind::VOID_TYPE)]
-    #[node(edged)]
-    VoidType(::sittir_core::options::Edges),
     #[kind(kind::BOOLEAN_TYPE)]
     #[node(edged)]
     BooleanType(::sittir_core::options::Edges),
@@ -6755,7 +6861,6 @@ impl ::sittir_core::prepare::Prepare for MethodReferenceContentNodeSlot {
             MethodReferenceContentNodeSlot::MethodReference(t) => t.prepare(ctx),
             MethodReferenceContentNodeSlot::ArrayCreationExpression(t) => t.prepare(ctx),
             MethodReferenceContentNodeSlot::TemplateExpression(t) => t.prepare(ctx),
-            MethodReferenceContentNodeSlot::VoidType(_) => Ok(()),
             MethodReferenceContentNodeSlot::BooleanType(_) => Ok(()),
             MethodReferenceContentNodeSlot::True(_) => Ok(()),
             MethodReferenceContentNodeSlot::False(_) => Ok(()),
@@ -6794,7 +6899,6 @@ impl ::sittir_core::prepare::Prepare for MethodReferenceContentNodeSlot {
             MethodReferenceContentNodeSlot::MethodReference(t) => t.gap_edges(),
             MethodReferenceContentNodeSlot::ArrayCreationExpression(t) => t.gap_edges(),
             MethodReferenceContentNodeSlot::TemplateExpression(t) => t.gap_edges(),
-            MethodReferenceContentNodeSlot::VoidType(edges) => Some(edges),
             MethodReferenceContentNodeSlot::BooleanType(edges) => Some(edges),
             MethodReferenceContentNodeSlot::True(edges) => Some(edges),
             MethodReferenceContentNodeSlot::False(edges) => Some(edges),
@@ -6833,7 +6937,6 @@ impl ::sittir_core::prepare::Prepare for MethodReferenceContentNodeSlot {
             MethodReferenceContentNodeSlot::MethodReference(t) => t.snapshot_edge(),
             MethodReferenceContentNodeSlot::ArrayCreationExpression(t) => t.snapshot_edge(),
             MethodReferenceContentNodeSlot::TemplateExpression(t) => t.snapshot_edge(),
-            MethodReferenceContentNodeSlot::VoidType(_) => None,
             MethodReferenceContentNodeSlot::BooleanType(_) => None,
             MethodReferenceContentNodeSlot::True(_) => None,
             MethodReferenceContentNodeSlot::False(_) => None,
@@ -6872,7 +6975,6 @@ impl ::sittir_core::prepare::Prepare for MethodReferenceContentNodeSlot {
             MethodReferenceContentNodeSlot::MethodReference(t) => t.source_coordinate(),
             MethodReferenceContentNodeSlot::ArrayCreationExpression(t) => t.source_coordinate(),
             MethodReferenceContentNodeSlot::TemplateExpression(t) => t.source_coordinate(),
-            MethodReferenceContentNodeSlot::VoidType(_) => None,
             MethodReferenceContentNodeSlot::BooleanType(_) => None,
             MethodReferenceContentNodeSlot::True(_) => None,
             MethodReferenceContentNodeSlot::False(_) => None,
@@ -6920,7 +7022,6 @@ impl ::sittir_core::view::KindOf for MethodReferenceContentNodeSlot {
             Self::MethodReference(inner) => inner.kind_in(kinds),
             Self::ArrayCreationExpression(inner) => inner.kind_in(kinds),
             Self::TemplateExpression(inner) => inner.kind_in(kinds),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
             Self::True(_) => [::sittir_core::types::KindId(5)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
@@ -6962,7 +7063,6 @@ impl ::sittir_core::render::Render for MethodReferenceContentNodeSlot {
             MethodReferenceContentNodeSlot::MethodReference(inner) => inner.render(w),
             MethodReferenceContentNodeSlot::ArrayCreationExpression(inner) => inner.as_ref().render(w),
             MethodReferenceContentNodeSlot::TemplateExpression(inner) => inner.render(w),
-            MethodReferenceContentNodeSlot::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
             MethodReferenceContentNodeSlot::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
             MethodReferenceContentNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(5), edges, w, render_true),
             MethodReferenceContentNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(6), edges, w, render_false),
@@ -7005,7 +7105,6 @@ impl ::sittir_core::view::KindOf for MethodReferenceContentNodeSlotRecord<'_> {
             Self::MethodReference(inner) => inner.kind_in(kinds),
             Self::ArrayCreationExpression(inner) => inner.kind_in(kinds),
             Self::TemplateExpression(inner) => inner.kind_in(kinds),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
             Self::True(_) => [::sittir_core::types::KindId(5)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
@@ -7047,7 +7146,6 @@ impl ::sittir_core::render::Render for MethodReferenceContentNodeSlotRecord<'_> 
             MethodReferenceContentNodeSlotRecord::MethodReference(inner) => inner.render(w),
             MethodReferenceContentNodeSlotRecord::ArrayCreationExpression(inner) => inner.render(w),
             MethodReferenceContentNodeSlotRecord::TemplateExpression(inner) => inner.render(w),
-            MethodReferenceContentNodeSlotRecord::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
             MethodReferenceContentNodeSlotRecord::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
             MethodReferenceContentNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(5), edges, w, render_true),
             MethodReferenceContentNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(6), edges, w, render_false),
@@ -7079,9 +7177,6 @@ pub enum TypeArgumentsElementNodeSlot {
     AnnotatedType(AnnotatedTypeNode),
     #[kind(kind::WILDCARD)]
     Wildcard(WildcardNode),
-    #[kind(kind::VOID_TYPE)]
-    #[node(edged)]
-    VoidType(::sittir_core::options::Edges),
     #[kind(kind::BOOLEAN_TYPE)]
     #[node(edged)]
     BooleanType(::sittir_core::options::Edges),
@@ -7098,7 +7193,6 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentsElementNodeSlot {
             TypeArgumentsElementNodeSlot::ArrayType(t) => t.prepare(ctx),
             TypeArgumentsElementNodeSlot::AnnotatedType(t) => t.prepare(ctx),
             TypeArgumentsElementNodeSlot::Wildcard(t) => t.prepare(ctx),
-            TypeArgumentsElementNodeSlot::VoidType(_) => Ok(()),
             TypeArgumentsElementNodeSlot::BooleanType(_) => Ok(()),
         }
     }
@@ -7112,7 +7206,6 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentsElementNodeSlot {
             TypeArgumentsElementNodeSlot::ArrayType(t) => t.gap_edges(),
             TypeArgumentsElementNodeSlot::AnnotatedType(t) => t.gap_edges(),
             TypeArgumentsElementNodeSlot::Wildcard(t) => t.gap_edges(),
-            TypeArgumentsElementNodeSlot::VoidType(edges) => Some(edges),
             TypeArgumentsElementNodeSlot::BooleanType(edges) => Some(edges),
         }
     }
@@ -7126,7 +7219,6 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentsElementNodeSlot {
             TypeArgumentsElementNodeSlot::ArrayType(t) => t.snapshot_edge(),
             TypeArgumentsElementNodeSlot::AnnotatedType(t) => t.snapshot_edge(),
             TypeArgumentsElementNodeSlot::Wildcard(t) => t.snapshot_edge(),
-            TypeArgumentsElementNodeSlot::VoidType(_) => None,
             TypeArgumentsElementNodeSlot::BooleanType(_) => None,
         }
     }
@@ -7140,7 +7232,6 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentsElementNodeSlot {
             TypeArgumentsElementNodeSlot::ArrayType(t) => t.source_coordinate(),
             TypeArgumentsElementNodeSlot::AnnotatedType(t) => t.source_coordinate(),
             TypeArgumentsElementNodeSlot::Wildcard(t) => t.source_coordinate(),
-            TypeArgumentsElementNodeSlot::VoidType(_) => None,
             TypeArgumentsElementNodeSlot::BooleanType(_) => None,
         }
     }
@@ -7163,7 +7254,6 @@ impl ::sittir_core::view::KindOf for TypeArgumentsElementNodeSlot {
             Self::ArrayType(inner) => inner.kind_in(kinds),
             Self::AnnotatedType(inner) => inner.kind_in(kinds),
             Self::Wildcard(inner) => inner.kind_in(kinds),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -7180,7 +7270,6 @@ impl ::sittir_core::render::Render for TypeArgumentsElementNodeSlot {
             TypeArgumentsElementNodeSlot::ArrayType(inner) => inner.render(w),
             TypeArgumentsElementNodeSlot::AnnotatedType(inner) => inner.render(w),
             TypeArgumentsElementNodeSlot::Wildcard(inner) => inner.render(w),
-            TypeArgumentsElementNodeSlot::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
             TypeArgumentsElementNodeSlot::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
         }
     }
@@ -7198,7 +7287,6 @@ impl ::sittir_core::view::KindOf for TypeArgumentsElementNodeSlotRecord<'_> {
             Self::ArrayType(inner) => inner.kind_in(kinds),
             Self::AnnotatedType(inner) => inner.kind_in(kinds),
             Self::Wildcard(inner) => inner.kind_in(kinds),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -7215,7 +7303,6 @@ impl ::sittir_core::render::Render for TypeArgumentsElementNodeSlotRecord<'_> {
             TypeArgumentsElementNodeSlotRecord::ArrayType(inner) => inner.render(w),
             TypeArgumentsElementNodeSlotRecord::AnnotatedType(inner) => inner.render(w),
             TypeArgumentsElementNodeSlotRecord::Wildcard(inner) => inner.render(w),
-            TypeArgumentsElementNodeSlotRecord::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
             TypeArgumentsElementNodeSlotRecord::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
         }
     }
@@ -7241,9 +7328,6 @@ pub enum WildcardBoundsContentNodeSlot {
     AnnotatedType(AnnotatedTypeNode),
     #[kind(kind::WILDCARD_BOUNDS_ARM)]
     WildcardBoundsArm(WildcardBoundsArmNode),
-    #[kind(kind::VOID_TYPE)]
-    #[node(edged)]
-    VoidType(::sittir_core::options::Edges),
     #[kind(kind::BOOLEAN_TYPE)]
     #[node(edged)]
     BooleanType(::sittir_core::options::Edges),
@@ -7260,7 +7344,6 @@ impl ::sittir_core::prepare::Prepare for WildcardBoundsContentNodeSlot {
             WildcardBoundsContentNodeSlot::ArrayType(t) => t.prepare(ctx),
             WildcardBoundsContentNodeSlot::AnnotatedType(t) => t.prepare(ctx),
             WildcardBoundsContentNodeSlot::WildcardBoundsArm(t) => t.prepare(ctx),
-            WildcardBoundsContentNodeSlot::VoidType(_) => Ok(()),
             WildcardBoundsContentNodeSlot::BooleanType(_) => Ok(()),
         }
     }
@@ -7274,7 +7357,6 @@ impl ::sittir_core::prepare::Prepare for WildcardBoundsContentNodeSlot {
             WildcardBoundsContentNodeSlot::ArrayType(t) => t.gap_edges(),
             WildcardBoundsContentNodeSlot::AnnotatedType(t) => t.gap_edges(),
             WildcardBoundsContentNodeSlot::WildcardBoundsArm(t) => t.gap_edges(),
-            WildcardBoundsContentNodeSlot::VoidType(edges) => Some(edges),
             WildcardBoundsContentNodeSlot::BooleanType(edges) => Some(edges),
         }
     }
@@ -7288,7 +7370,6 @@ impl ::sittir_core::prepare::Prepare for WildcardBoundsContentNodeSlot {
             WildcardBoundsContentNodeSlot::ArrayType(t) => t.snapshot_edge(),
             WildcardBoundsContentNodeSlot::AnnotatedType(t) => t.snapshot_edge(),
             WildcardBoundsContentNodeSlot::WildcardBoundsArm(t) => t.snapshot_edge(),
-            WildcardBoundsContentNodeSlot::VoidType(_) => None,
             WildcardBoundsContentNodeSlot::BooleanType(_) => None,
         }
     }
@@ -7302,7 +7383,6 @@ impl ::sittir_core::prepare::Prepare for WildcardBoundsContentNodeSlot {
             WildcardBoundsContentNodeSlot::ArrayType(t) => t.source_coordinate(),
             WildcardBoundsContentNodeSlot::AnnotatedType(t) => t.source_coordinate(),
             WildcardBoundsContentNodeSlot::WildcardBoundsArm(t) => t.source_coordinate(),
-            WildcardBoundsContentNodeSlot::VoidType(_) => None,
             WildcardBoundsContentNodeSlot::BooleanType(_) => None,
         }
     }
@@ -7325,7 +7405,6 @@ impl ::sittir_core::view::KindOf for WildcardBoundsContentNodeSlot {
             Self::ArrayType(inner) => inner.kind_in(kinds),
             Self::AnnotatedType(inner) => inner.kind_in(kinds),
             Self::WildcardBoundsArm(inner) => inner.kind_in(kinds),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -7342,7 +7421,6 @@ impl ::sittir_core::render::Render for WildcardBoundsContentNodeSlot {
             WildcardBoundsContentNodeSlot::ArrayType(inner) => inner.render(w),
             WildcardBoundsContentNodeSlot::AnnotatedType(inner) => inner.render(w),
             WildcardBoundsContentNodeSlot::WildcardBoundsArm(inner) => inner.render(w),
-            WildcardBoundsContentNodeSlot::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
             WildcardBoundsContentNodeSlot::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
         }
     }
@@ -7360,7 +7438,6 @@ impl ::sittir_core::view::KindOf for WildcardBoundsContentNodeSlotRecord<'_> {
             Self::ArrayType(inner) => inner.kind_in(kinds),
             Self::AnnotatedType(inner) => inner.kind_in(kinds),
             Self::WildcardBoundsArm(inner) => inner.kind_in(kinds),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -7377,7 +7454,6 @@ impl ::sittir_core::render::Render for WildcardBoundsContentNodeSlotRecord<'_> {
             WildcardBoundsContentNodeSlotRecord::ArrayType(inner) => inner.render(w),
             WildcardBoundsContentNodeSlotRecord::AnnotatedType(inner) => inner.render(w),
             WildcardBoundsContentNodeSlotRecord::WildcardBoundsArm(inner) => inner.render(w),
-            WildcardBoundsContentNodeSlotRecord::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
             WildcardBoundsContentNodeSlotRecord::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
         }
     }
@@ -14177,16 +14253,16 @@ fn prepare_parenthesized_expression<N: ParenthesizedExpressionPrepare + ?Sized>(
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CLASS_LITERAL, layout = [kind::DOT, kind::CLASS_KEYWORD], words = 6, built_words = 3, order = [unannotated_type], edges = ([slot(unannotated_type)], [token(kind::CLASS_KEYWORD)]), fields = ClassLiteralFields, prepare = ClassLiteralPrepare, view = ClassLiteralNodeRecord, prepare_fn = prepare_class_literal)]
+#[node(kind = kind::CLASS_LITERAL, layout = [kind::DOT, kind::CLASS_KEYWORD], words = 6, built_words = 3, order = [content], edges = ([slot(content)], [token(kind::CLASS_KEYWORD)]), fields = ClassLiteralFields, prepare = ClassLiteralPrepare, view = ClassLiteralNodeRecord, prepare_fn = prepare_class_literal, seat_through = content)]
 pub struct ClassLiteralNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_unannotated_type")]
-    #[slot(field = field::UNANNOTATED_TYPE, word = 2, width = 4, forms = 3, built = 2)]
-    pub unannotated_type: ::sittir_core::SlotValue<UnannotatedTypeNode>,
+    #[wire(key = "_content")]
+    #[slot(word = 2, width = 4, forms = 3, built = 2)]
+    pub content: ::sittir_core::SlotValue<ClassLiteralContentNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for ClassLiteralNode {
@@ -14247,7 +14323,7 @@ fn prepare_class_literal<N: ClassLiteralPrepare + ?Sized>(node: &mut N, overlay:
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(186), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.unannotated_type, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
     Ok(())
 }
 
@@ -15077,7 +15153,7 @@ fn prepare_wildcard<N: WildcardPrepare + ?Sized>(node: &mut N, overlay: &mut N::
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_WILDCARD_BOUNDS, layout = [kind::EXTENDS_KEYWORD], words = 6, built_words = 3, order = [content], edges = ([guarded(content, kind::EXTENDS_KEYWORD, &[::sittir_core::types::KindId(109), ::sittir_core::types::KindId(110), ::sittir_core::types::KindId(288), ::sittir_core::types::KindId(290), ::sittir_core::types::KindId(291), ::sittir_core::types::KindId(292), ::sittir_core::types::KindId(293), ::sittir_core::types::KindId(294), ::sittir_core::types::KindId(295), ::sittir_core::types::KindId(371)]), slot(content)], [slot(content)]), fields = WildcardBoundsFields, prepare = WildcardBoundsPrepare, view = WildcardBoundsNodeRecord, prepare_fn = prepare_wildcard_bounds, seat_through = content)]
+#[node(kind = kind::_WILDCARD_BOUNDS, layout = [kind::EXTENDS_KEYWORD], words = 6, built_words = 3, order = [content], edges = ([guarded(content, kind::EXTENDS_KEYWORD, &[::sittir_core::types::KindId(109), ::sittir_core::types::KindId(288), ::sittir_core::types::KindId(290), ::sittir_core::types::KindId(291), ::sittir_core::types::KindId(292), ::sittir_core::types::KindId(293), ::sittir_core::types::KindId(294), ::sittir_core::types::KindId(295), ::sittir_core::types::KindId(371)]), slot(content)], [slot(content)]), fields = WildcardBoundsFields, prepare = WildcardBoundsPrepare, view = WildcardBoundsNodeRecord, prepare_fn = prepare_wildcard_bounds, seat_through = content)]
 pub struct WildcardBoundsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -22171,8 +22247,7 @@ impl ::sittir_core::render::Render for BooleanTypeNode {
 #[node(choice, stamp = stamp)]
 pub enum VoidTypeNode {
     #[kind(kind::VOID_TYPE)]
-    #[node(edged)]
-    VoidType(::sittir_core::options::Edges),
+    VoidType,
 }
 
 impl ::sittir_core::view::KindOf for VoidTypeNode {
@@ -22183,24 +22258,7 @@ impl ::sittir_core::view::KindOf for VoidTypeNode {
 
 impl ::sittir_core::prepare::Prepare for VoidTypeNode {
     fn prepare(&mut self, _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        match self {
-            VoidTypeNode::VoidType(_) => Ok(()),
-        }
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        match self {
-            VoidTypeNode::VoidType(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            VoidTypeNode::VoidType(_) => None,
-        }
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        match self {
-            VoidTypeNode::VoidType(_) => None,
-        }
+        Ok(())
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
         Some(::sittir_core::read::read_coordinate(cursor, ctx))
@@ -22212,9 +22270,7 @@ impl ::sittir_core::prepare::Prepare for VoidTypeNode {
 
 impl ::sittir_core::render::Render for VoidTypeNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            Self::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
-        }
+        render_void_type(w)
     }
 }
 
@@ -22693,7 +22749,7 @@ pub struct MethodDeclarationNode {
     pub annotations: Vec<::sittir_core::SlotValue<ArrayCreationExpressionAnnotationsNodeSlot>>,
     #[wire(key = "_return_type")]
     #[slot(field = field::RETURN_TYPE, word = 9, width = 4, forms = 3, built = 5)]
-    pub return_type: ::sittir_core::SlotValue<UnannotatedTypeNode>,
+    pub return_type: ::sittir_core::SlotValue<ClassLiteralContentNodeSlot>,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 13, width = 3, forms = 1, built = 6)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
@@ -30411,9 +30467,18 @@ impl ::sittir_core::prepare::SeatTarget for ParenthesizedExpressionNode {
 }
 
 impl ::sittir_core::prepare::SeatTarget for ClassLiteralNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(186)) {
             return Some((self.layout.edges_mut(), site));
+        }
+        match Some(&mut self.content) {
+            Some(::sittir_core::SlotValue::Node(inner)) => return inner.seat_target(table, ctx),
+            Some(::sittir_core::SlotValue::Coord(coord)) => {
+                if let Some(site) = ::sittir_core::prepare::coord_seat((&*coord).into(), table, ctx) {
+                    return Some((self.layout.edges_mut(), site));
+                }
+            }
+            None => {}
         }
         None
     }
@@ -31072,14 +31137,6 @@ impl ::sittir_core::prepare::SeatTarget for BooleanTypeNode {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for VoidTypeNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        match self {
-            Self::VoidType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(110)).map(|site| (edges, site)),
-        }
-    }
-}
-
 impl ::sittir_core::prepare::SeatTarget for FormalParameterNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(299)) {
@@ -31366,7 +31423,6 @@ impl ::sittir_core::prepare::SeatTarget for UnannotatedTypeNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::SimpleType(t) => t.seat_target(table, ctx),
-            Self::VoidType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(110)).map(|site| (edges, site)),
             Self::BooleanType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(109)).map(|site| (edges, site)),
             Self::ScopedTypeIdentifier(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
@@ -31379,7 +31435,6 @@ impl ::sittir_core::prepare::SeatTarget for UnannotatedTypeNode {
 impl ::sittir_core::prepare::SeatTarget for SimpleTypeNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::VoidType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(110)).map(|site| (edges, site)),
             Self::BooleanType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(109)).map(|site| (edges, site)),
             Self::ScopedTypeIdentifier(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
@@ -31462,7 +31517,6 @@ impl ::sittir_core::prepare::SeatTarget for AssignmentExpressionLeftNodeSlot {
 impl ::sittir_core::prepare::SeatTarget for InstanceofExpressionRightNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::VoidType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(110)).map(|site| (edges, site)),
             Self::BooleanType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(109)).map(|site| (edges, site)),
             Self::ScopedTypeIdentifier(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
@@ -31517,6 +31571,18 @@ impl ::sittir_core::prepare::SeatTarget for ArrayCreationExpressionAnnotationsNo
     }
 }
 
+impl ::sittir_core::prepare::SeatTarget for ClassLiteralContentNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        match self {
+            Self::BooleanType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(109)).map(|site| (edges, site)),
+            Self::ScopedTypeIdentifier(t) => t.seat_target(table, ctx),
+            Self::GenericType(t) => t.seat_target(table, ctx),
+            Self::ArrayType(t) => t.seat_target(table, ctx),
+            Self::IntegralType { .. } | Self::FloatingPointType { .. } | Self::TypeIdentifier { .. } | Self::VoidType { .. } => None,
+        }
+    }
+}
+
 impl ::sittir_core::prepare::SeatTarget for ObjectCreationExpressionContentNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
@@ -31561,7 +31627,6 @@ impl ::sittir_core::prepare::SeatTarget for FieldAccessFieldNodeSlot {
 impl ::sittir_core::prepare::SeatTarget for MethodReferenceContentNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::VoidType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(110)).map(|site| (edges, site)),
             Self::BooleanType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(109)).map(|site| (edges, site)),
             Self::ScopedTypeIdentifier(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
@@ -31590,7 +31655,6 @@ impl ::sittir_core::prepare::SeatTarget for MethodReferenceContentNodeSlot {
 impl ::sittir_core::prepare::SeatTarget for TypeArgumentsElementNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::VoidType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(110)).map(|site| (edges, site)),
             Self::BooleanType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(109)).map(|site| (edges, site)),
             Self::ScopedTypeIdentifier(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
@@ -31605,7 +31669,6 @@ impl ::sittir_core::prepare::SeatTarget for TypeArgumentsElementNodeSlot {
 impl ::sittir_core::prepare::SeatTarget for WildcardBoundsContentNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::VoidType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(110)).map(|site| (edges, site)),
             Self::BooleanType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(109)).map(|site| (edges, site)),
             Self::ScopedTypeIdentifier(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
@@ -32094,7 +32157,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::GenericType(t) => t.seat_target(table, ctx),
             Self::ArrayType(t) => t.seat_target(table, ctx),
             Self::BooleanType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(109)).map(|site| (edges, site)),
-            Self::VoidType(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(110)).map(|site| (edges, site)),
             Self::FormalParameter(t) => t.seat_target(table, ctx),
             Self::SpreadParameter(t) => t.seat_target(table, ctx),
             Self::LocalVariableDeclaration(t) => t.seat_target(table, ctx),
@@ -32112,7 +32174,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::TryStatementFinally(t) => t.seat_target(table, ctx),
             Self::UpdateExpressionPostfix(t) => t.seat_target(table, ctx),
             Self::UpdateExpressionPrefix(t) => t.seat_target(table, ctx),
-            Self::Program { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::StringFragment { .. } | Self::MultilineStringFragment { .. } | Self::StringInterpolation { .. } | Self::MultilineStringLiteralArm1 { .. } | Self::EscapeSequenceText { .. } | Self::CastExpression { .. } | Self::InferredParameters { .. } | Self::ArgumentList { .. } | Self::TypeArguments { .. } | Self::SwitchBlock { .. } | Self::RecordPatternBody { .. } | Self::Guard { .. } | Self::CatchFormalParameter { .. } | Self::CatchType { .. } | Self::FinallyClause { .. } | Self::ResourceSpecification { .. } | Self::AnnotationArgumentList { .. } | Self::ModuleBody { .. } | Self::RequiresModifier { .. } | Self::Asterisk { .. } | Self::EnumBody { .. } | Self::EnumBodyDeclarations { .. } | Self::Modifiers { .. } | Self::TypeParameters { .. } | Self::TypeBound { .. } | Self::Superclass { .. } | Self::SuperInterfaces { .. } | Self::TypeList { .. } | Self::Permits { .. } | Self::ClassBody { .. } | Self::ConstructorBody { .. } | Self::ExplicitConstructorInvocation { .. } | Self::AnnotationTypeBody { .. } | Self::ExtendsInterfaces { .. } | Self::InterfaceBody { .. } | Self::IntegralType { .. } | Self::FloatingPointType { .. } | Self::ReceiverParameter { .. } | Self::Throws { .. } | Self::Identifier { .. } | Self::LineComment { .. } | Self::BlockComment { .. } | Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::EscapeSequenceArm1 { .. } | Self::EscapeSequenceArm2 { .. } | Self::EscapeSequenceArm3 { .. } | Self::EscapeSequenceArm4 { .. } | Self::EscapeSequenceArm5 { .. } | Self::ArrayCreationExpressionArm1 { .. } | Self::ArrayCreationExpressionArm2 { .. } | Self::Resources { .. } | Self::ElementValues { .. } | Self::EnumConstants { .. } | Self::ExplicitConstructorInvocationArm1 { .. } | Self::ExplicitConstructorInvocationArm2 { .. } | Self::VariableInitializers { .. } | Self::CastExpressionArm { .. } | Self::MethodInvocationArm { .. } | Self::WildcardBoundsArm { .. } | Self::ForStatementArm { .. } | Self::TextBlockWhiteSpace { .. } | Self::FormalParametersReceiver { .. } | Self::FormalParametersList { .. } | Self::TypeIdentifier { .. } | Self::UnderscorePattern { .. } | Self::Super { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::BslashLbrace { .. } | Self::Rbrace { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::Eq { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::AmpEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::PercentEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::GtGtGtEq { .. } | Self::Gt { .. } | Self::Lt { .. } | Self::GtEq { .. } | Self::LtEq { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Plus { .. } | Self::Dash { .. } | Self::Star { .. } | Self::Slash { .. } | Self::Amp { .. } | Self::Pipe { .. } | Self::Caret { .. } | Self::Percent { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::GtGtGt { .. } | Self::InstanceofKeyword { .. } | Self::DashGt { .. } | Self::Qmark { .. } | Self::Colon { .. } | Self::Bang { .. } | Self::Tilde { .. } | Self::NewKeyword { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Dot { .. } | Self::ClassKeyword { .. } | Self::ColonColon { .. } | Self::ExtendsKeyword { .. } | Self::SwitchKeyword { .. } | Self::Lbrace { .. } | Self::DefaultKeyword { .. } | Self::FinalKeyword { .. } | Self::WhenKeyword { .. } | Self::Semi { .. } | Self::AssertKeyword { .. } | Self::DoKeyword { .. } | Self::WhileKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::ReturnKeyword { .. } | Self::YieldKeyword { .. } | Self::SynchronizedKeyword { .. } | Self::ThrowKeyword { .. } | Self::CatchKeyword { .. } | Self::FinallyKeyword { .. } | Self::TryKeyword { .. } | Self::IfKeyword { .. } | Self::ElseKeyword { .. } | Self::ForKeyword { .. } | Self::At { .. } | Self::OpenKeyword { .. } | Self::ModuleKeyword { .. } | Self::RequiresKeyword { .. } | Self::TransitiveKeyword { .. } | Self::StaticKeyword { .. } | Self::ExportsKeyword { .. } | Self::ToKeyword { .. } | Self::OpensKeyword { .. } | Self::UsesKeyword { .. } | Self::ProvidesKeyword { .. } | Self::WithKeyword { .. } | Self::PackageKeyword { .. } | Self::ImportKeyword { .. } | Self::EnumKeyword { .. } | Self::PublicKeyword { .. } | Self::ProtectedKeyword { .. } | Self::PrivateKeyword { .. } | Self::AbstractKeyword { .. } | Self::StrictfpKeyword { .. } | Self::NativeKeyword { .. } | Self::TransientKeyword { .. } | Self::VolatileKeyword { .. } | Self::SealedKeyword { .. } | Self::NonDashsealed { .. } | Self::ImplementsKeyword { .. } | Self::PermitsKeyword { .. } | Self::RecordKeyword { .. } | Self::Atinterface { .. } | Self::InterfaceKeyword { .. } | Self::ByteKeyword { .. } | Self::ShortKeyword { .. } | Self::IntKeyword { .. } | Self::LongKeyword { .. } | Self::CharKeyword { .. } | Self::FloatKeyword { .. } | Self::DoubleKeyword { .. } | Self::DotDotDot { .. } | Self::ThrowsKeyword { .. } | Self::CaseKeyword { .. } | Self::Comma { .. } | Self::Dquote { .. } | Self::DquoteDquoteDquote { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::Verbatim { .. } => None,
+            Self::Program { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteral { .. } | Self::HexFloatingPointLiteral { .. } | Self::CharacterLiteral { .. } | Self::StringFragment { .. } | Self::MultilineStringFragment { .. } | Self::StringInterpolation { .. } | Self::MultilineStringLiteralArm1 { .. } | Self::EscapeSequenceText { .. } | Self::CastExpression { .. } | Self::InferredParameters { .. } | Self::ArgumentList { .. } | Self::TypeArguments { .. } | Self::SwitchBlock { .. } | Self::RecordPatternBody { .. } | Self::Guard { .. } | Self::CatchFormalParameter { .. } | Self::CatchType { .. } | Self::FinallyClause { .. } | Self::ResourceSpecification { .. } | Self::AnnotationArgumentList { .. } | Self::ModuleBody { .. } | Self::RequiresModifier { .. } | Self::Asterisk { .. } | Self::EnumBody { .. } | Self::EnumBodyDeclarations { .. } | Self::Modifiers { .. } | Self::TypeParameters { .. } | Self::TypeBound { .. } | Self::Superclass { .. } | Self::SuperInterfaces { .. } | Self::TypeList { .. } | Self::Permits { .. } | Self::ClassBody { .. } | Self::ConstructorBody { .. } | Self::ExplicitConstructorInvocation { .. } | Self::AnnotationTypeBody { .. } | Self::ExtendsInterfaces { .. } | Self::InterfaceBody { .. } | Self::IntegralType { .. } | Self::FloatingPointType { .. } | Self::ReceiverParameter { .. } | Self::Throws { .. } | Self::Identifier { .. } | Self::LineComment { .. } | Self::BlockComment { .. } | Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::EscapeSequenceArm1 { .. } | Self::EscapeSequenceArm2 { .. } | Self::EscapeSequenceArm3 { .. } | Self::EscapeSequenceArm4 { .. } | Self::EscapeSequenceArm5 { .. } | Self::ArrayCreationExpressionArm1 { .. } | Self::ArrayCreationExpressionArm2 { .. } | Self::Resources { .. } | Self::ElementValues { .. } | Self::EnumConstants { .. } | Self::ExplicitConstructorInvocationArm1 { .. } | Self::ExplicitConstructorInvocationArm2 { .. } | Self::VariableInitializers { .. } | Self::CastExpressionArm { .. } | Self::MethodInvocationArm { .. } | Self::WildcardBoundsArm { .. } | Self::ForStatementArm { .. } | Self::TextBlockWhiteSpace { .. } | Self::FormalParametersReceiver { .. } | Self::FormalParametersList { .. } | Self::TypeIdentifier { .. } | Self::UnderscorePattern { .. } | Self::VoidType { .. } | Self::Super { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::BslashLbrace { .. } | Self::Rbrace { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::Eq { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::AmpEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::PercentEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::GtGtGtEq { .. } | Self::Gt { .. } | Self::Lt { .. } | Self::GtEq { .. } | Self::LtEq { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Plus { .. } | Self::Dash { .. } | Self::Star { .. } | Self::Slash { .. } | Self::Amp { .. } | Self::Pipe { .. } | Self::Caret { .. } | Self::Percent { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::GtGtGt { .. } | Self::InstanceofKeyword { .. } | Self::DashGt { .. } | Self::Qmark { .. } | Self::Colon { .. } | Self::Bang { .. } | Self::Tilde { .. } | Self::NewKeyword { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Dot { .. } | Self::ClassKeyword { .. } | Self::ColonColon { .. } | Self::ExtendsKeyword { .. } | Self::SwitchKeyword { .. } | Self::Lbrace { .. } | Self::DefaultKeyword { .. } | Self::FinalKeyword { .. } | Self::WhenKeyword { .. } | Self::Semi { .. } | Self::AssertKeyword { .. } | Self::DoKeyword { .. } | Self::WhileKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::ReturnKeyword { .. } | Self::YieldKeyword { .. } | Self::SynchronizedKeyword { .. } | Self::ThrowKeyword { .. } | Self::CatchKeyword { .. } | Self::FinallyKeyword { .. } | Self::TryKeyword { .. } | Self::IfKeyword { .. } | Self::ElseKeyword { .. } | Self::ForKeyword { .. } | Self::At { .. } | Self::OpenKeyword { .. } | Self::ModuleKeyword { .. } | Self::RequiresKeyword { .. } | Self::TransitiveKeyword { .. } | Self::StaticKeyword { .. } | Self::ExportsKeyword { .. } | Self::ToKeyword { .. } | Self::OpensKeyword { .. } | Self::UsesKeyword { .. } | Self::ProvidesKeyword { .. } | Self::WithKeyword { .. } | Self::PackageKeyword { .. } | Self::ImportKeyword { .. } | Self::EnumKeyword { .. } | Self::PublicKeyword { .. } | Self::ProtectedKeyword { .. } | Self::PrivateKeyword { .. } | Self::AbstractKeyword { .. } | Self::StrictfpKeyword { .. } | Self::NativeKeyword { .. } | Self::TransientKeyword { .. } | Self::VolatileKeyword { .. } | Self::SealedKeyword { .. } | Self::NonDashsealed { .. } | Self::ImplementsKeyword { .. } | Self::PermitsKeyword { .. } | Self::RecordKeyword { .. } | Self::Atinterface { .. } | Self::InterfaceKeyword { .. } | Self::ByteKeyword { .. } | Self::ShortKeyword { .. } | Self::IntKeyword { .. } | Self::LongKeyword { .. } | Self::CharKeyword { .. } | Self::FloatKeyword { .. } | Self::DoubleKeyword { .. } | Self::DotDotDot { .. } | Self::ThrowsKeyword { .. } | Self::CaseKeyword { .. } | Self::Comma { .. } | Self::Dquote { .. } | Self::DquoteDquoteDquote { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -32446,9 +32508,9 @@ fn render_parenthesized_expression<N: ParenthesizedExpressionFields + ?Sized>(no
 }
 
 fn render_class_literal<N: ClassLiteralFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let unannotated_type = node.unannotated_type();
+    let content = node.content();
     w.edge(::sittir_core::types::KindId(186), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_unannotated_type", ::sittir_core::types::ItemIndex(0), w, |w| unannotated_type.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.site_at(options::SITE_CLASS_LITERAL_DOT_BEFORE);
     w.text(".")?;
     w.site_at(options::SITE_CLASS_LITERAL_DOT_AFTER);
@@ -32640,7 +32702,7 @@ fn render_wildcard<N: WildcardFields + ?Sized>(node: &N, w: &mut dyn ::sittir_co
 
 fn render_wildcard_bounds<N: WildcardBoundsFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let content = node.content();
-    if content.kind_in(&*w, &[::sittir_core::types::KindId(109), ::sittir_core::types::KindId(110), ::sittir_core::types::KindId(288), ::sittir_core::types::KindId(290), ::sittir_core::types::KindId(291), ::sittir_core::types::KindId(292), ::sittir_core::types::KindId(293), ::sittir_core::types::KindId(294), ::sittir_core::types::KindId(295), ::sittir_core::types::KindId(371)]) {
+    if content.kind_in(&*w, &[::sittir_core::types::KindId(109), ::sittir_core::types::KindId(288), ::sittir_core::types::KindId(290), ::sittir_core::types::KindId(291), ::sittir_core::types::KindId(292), ::sittir_core::types::KindId(293), ::sittir_core::types::KindId(294), ::sittir_core::types::KindId(295), ::sittir_core::types::KindId(371)]) {
         w.text("extends")?;
         w.site_at(options::SITE_WILDCARD_BOUNDS_EXTENDS_KEYWORD_AFTER);
     }
@@ -35804,7 +35866,6 @@ fn render_type_record(t: &TypeNodeRecord<'_>, w: &mut dyn ::sittir_core::render:
 fn render_unannotated_type(t: &UnannotatedTypeNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
         UnannotatedTypeNode::SimpleType(inner) => inner.render(w),
-        UnannotatedTypeNode::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
         UnannotatedTypeNode::IntegralType(inner) => inner.render(w),
         UnannotatedTypeNode::FloatingPointType(inner) => inner.render(w),
         UnannotatedTypeNode::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
@@ -35819,7 +35880,6 @@ fn render_unannotated_type(t: &UnannotatedTypeNode, w: &mut dyn ::sittir_core::r
 fn render_unannotated_type_record(t: &UnannotatedTypeNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
         UnannotatedTypeNodeRecord::SimpleType(inner) => inner.render(w),
-        UnannotatedTypeNodeRecord::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
         UnannotatedTypeNodeRecord::IntegralType(inner) => inner.render(w),
         UnannotatedTypeNodeRecord::FloatingPointType(inner) => inner.render(w),
         UnannotatedTypeNodeRecord::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
@@ -35834,7 +35894,6 @@ fn render_unannotated_type_record(t: &UnannotatedTypeNodeRecord<'_>, w: &mut dyn
 
 fn render_simple_type(t: &SimpleTypeNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        SimpleTypeNode::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
         SimpleTypeNode::IntegralType(inner) => inner.render(w),
         SimpleTypeNode::FloatingPointType(inner) => inner.render(w),
         SimpleTypeNode::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
@@ -35847,7 +35906,6 @@ fn render_simple_type(t: &SimpleTypeNode, w: &mut dyn ::sittir_core::render::Ren
 ::sittir_core::records_codec! {
 fn render_simple_type_record(t: &SimpleTypeNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        SimpleTypeNodeRecord::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
         SimpleTypeNodeRecord::IntegralType(inner) => inner.render(w),
         SimpleTypeNodeRecord::FloatingPointType(inner) => inner.render(w),
         SimpleTypeNodeRecord::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
@@ -36152,7 +36210,7 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::UnderscorePattern => [::sittir_core::types::KindId(67)].iter().any(|k| kinds.contains(k)),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
+            Self::VoidType => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
             Self::Super => [::sittir_core::types::KindId(116)].iter().any(|k| kinds.contains(k)),
             Self::Tight => [::sittir_core::types::KindId(151)].iter().any(|k| kinds.contains(k)),
@@ -36463,7 +36521,7 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::NullLiteral(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(16), edges, w, render_null_literal),
             AnyNode::UnderscorePattern => render_underscore_pattern(w),
             AnyNode::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
-            AnyNode::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
+            AnyNode::VoidType => render_void_type(w),
             AnyNode::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(115), edges, w, render_this),
             AnyNode::Super => render_super(w),
             AnyNode::Tight => render_tight(w),
@@ -36775,7 +36833,7 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
             Self::UnderscorePattern => [::sittir_core::types::KindId(67)].iter().any(|k| kinds.contains(k)),
             Self::BooleanType(_) => [::sittir_core::types::KindId(109)].iter().any(|k| kinds.contains(k)),
-            Self::VoidType(_) => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
+            Self::VoidType => [::sittir_core::types::KindId(110)].iter().any(|k| kinds.contains(k)),
             Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
             Self::Super => [::sittir_core::types::KindId(116)].iter().any(|k| kinds.contains(k)),
             Self::Tight => [::sittir_core::types::KindId(151)].iter().any(|k| kinds.contains(k)),
@@ -37086,7 +37144,7 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::NullLiteral(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(16), edges, w, render_null_literal),
             AnyNodeRecord::UnderscorePattern => render_underscore_pattern(w),
             AnyNodeRecord::BooleanType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(109), edges, w, render_boolean_type),
-            AnyNodeRecord::VoidType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(110), edges, w, render_void_type),
+            AnyNodeRecord::VoidType => render_void_type(w),
             AnyNodeRecord::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(115), edges, w, render_this),
             AnyNodeRecord::Super => render_super(w),
             AnyNodeRecord::Tight => render_tight(w),
@@ -37420,7 +37478,7 @@ const _: () = assert!(::core::mem::size_of::<WildcardBoundsNode>() <= 256, "Wild
 const _: () = assert!(::core::mem::size_of::<WildcardNode>() <= 256, "WildcardNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldStatementNode>() <= 256, "YieldStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, ProgramToplevelStatementsNodeSlot, DecimalFloatingPointLiteralContentNodeSlot, HexFloatingPointLiteralContentNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, FieldAccessFieldNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceNameNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationNameNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, CastExpressionArmNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TypeIdentifierNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, ProgramToplevelStatementsNodeSlot, DecimalFloatingPointLiteralContentNodeSlot, HexFloatingPointLiteralContentNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, FieldAccessFieldNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceNameNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationNameNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, CastExpressionArmNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TypeIdentifierNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -37432,7 +37490,7 @@ const _: () = assert!(::core::mem::size_of::<AmpNode>() == 0, "AmpNode is not th
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AnnotatedTypeNode>() == 184, "AnnotatedTypeNode is not the 184 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AnnotationArgumentListContentNodeSlot>() == 224, "AnnotationArgumentListContentNodeSlot is not the 224 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AnnotationArgumentListContentNodeSlot>() == 216, "AnnotationArgumentListContentNodeSlot is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AnnotationArgumentListNode>() == 48, "AnnotationArgumentListNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -37444,7 +37502,7 @@ const _: () = assert!(::core::mem::size_of::<AnnotationTypeBodyNode>() == 40, "A
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AnnotationTypeDeclarationNode>() == 152, "AnnotationTypeDeclarationNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AnnotationTypeElementDeclarationNode>() == 464, "AnnotationTypeElementDeclarationNode is not the 464 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AnnotationTypeElementDeclarationNode>() == 456, "AnnotationTypeElementDeclarationNode is not the 456 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AnyNode>() == 264, "AnyNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -37548,7 +37606,9 @@ const _: () = assert!(::core::mem::size_of::<ClassDeclarationNode>() == 528, "Cl
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ClassKeywordNode>() == 0, "ClassKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ClassLiteralNode>() == 160, "ClassLiteralNode is not the 160 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ClassLiteralContentNodeSlot>() == 136, "ClassLiteralContentNodeSlot is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ClassLiteralNode>() == 152, "ClassLiteralNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ColonColonNode>() == 0, "ColonColonNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -37626,9 +37686,9 @@ const _: () = assert!(::core::mem::size_of::<DquoteNode>() == 0, "DquoteNode is 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ElementValueArrayInitializerNode>() == 64, "ElementValueArrayInitializerNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ElementValuePairNode>() == 224, "ElementValuePairNode is not the 224 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ElementValuePairNode>() == 216, "ElementValuePairNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ElementValuePairValueNodeSlot>() == 168, "ElementValuePairValueNodeSlot is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ElementValuePairValueNodeSlot>() == 160, "ElementValuePairValueNodeSlot is not the 160 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ElementValuesNode>() == 48, "ElementValuesNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -37822,7 +37882,7 @@ const _: () = assert!(::core::mem::size_of::<MarkerAnnotationNameNodeSlot>() == 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MarkerAnnotationNode>() == 112, "MarkerAnnotationNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() == 696, "MethodDeclarationNode is not the 696 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() == 688, "MethodDeclarationNode is not the 688 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodInvocationArmNode>() == 144, "MethodInvocationArmNode is not the 144 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -38140,7 +38200,7 @@ const _: () = assert!(::core::mem::size_of::<VariableDeclaratorValueNodeSlot>() 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VariableInitializersNode>() == 48, "VariableInitializersNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VoidTypeNode>() == 8, "VoidTypeNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VoidTypeNode>() == 0, "VoidTypeNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VolatileKeywordNode>() == 0, "VolatileKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

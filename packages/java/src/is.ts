@@ -141,7 +141,6 @@ export interface KindMembers {
 		| TSKindId.ProvidesModuleDirective;
 	[TSKindId.Type]:
 		| TSKindId.TypeIdentifier
-		| TSKindId.VoidType
 		| TSKindId.ByteKeyword
 		| TSKindId.ShortKeyword
 		| TSKindId.IntKeyword
@@ -156,7 +155,6 @@ export interface KindMembers {
 		| TSKindId.AnnotatedType;
 	[TSKindId.UnannotatedType]:
 		| TSKindId.TypeIdentifier
-		| TSKindId.VoidType
 		| TSKindId.ByteKeyword
 		| TSKindId.ShortKeyword
 		| TSKindId.IntKeyword
@@ -266,9 +264,12 @@ export interface IsGuards {
 	parenthesizedExpression<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ParenthesizedExpression };
-	classLiteral<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ClassLiteral };
+	readonly classLiteral: {
+		<T extends { readonly $type: number } | number>(
+			v: T
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ClassLiteral };
+		voidType<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.ClassLiteral };
+	};
 	readonly objectCreationExpression: {
 		<T extends { readonly $type: number } | number>(
 			v: T
@@ -894,9 +895,12 @@ export interface IsGuards {
 	readonly primaryExpression: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.PrimaryExpression]>;
 		literal: IsGuards['literal'];
-		class<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ClassLiteral };
+		readonly class: {
+			<T extends { readonly $type: number } | number>(
+				v: T
+			): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ClassLiteral };
+			voidType<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.ClassLiteral };
+		};
 		this<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, TSKindId.This>;
 		identifier<T extends { readonly $type: number } | number>(
 			v: T
@@ -1071,7 +1075,6 @@ export interface IsGuards {
 	): v is NarrowTo<
 		T,
 		| TSKindId.TypeIdentifier
-		| TSKindId.VoidType
 		| TSKindId.ByteKeyword
 		| TSKindId.ShortKeyword
 		| TSKindId.IntKeyword
@@ -1183,11 +1186,9 @@ const _supertype_statement_ids = new Set<number>([
 const _supertype_tryStatement_ids = new Set<number>([330, 331]);
 const _supertype_declaration_ids = new Set<number>([242, 251, 252, 258, 275, 280, 276, 254]);
 const _supertype_moduleDirective_ids = new Set<number>([245, 247, 248, 249, 250]);
-const _supertype_type_ids = new Set<number>([371, 110, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293, 290]);
-const _supertype_unannotatedType_ids = new Set<number>([
-	371, 110, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293
-]);
-const _supertype_simpleType_ids = new Set<number>([371, 110, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292]);
+const _supertype_type_ids = new Set<number>([371, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293, 290]);
+const _supertype_unannotatedType_ids = new Set<number>([371, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293]);
+const _supertype_simpleType_ids = new Set<number>([371, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292]);
 const _supertype_formalParameters_ids = new Set<number>([326, 327]);
 const _supertype_decimalFloatingPointLiteralArm3_ids = new Set<number>([124, 125]);
 const _supertype_decimalFloatingPointLiteralArm4_ids = new Set<number>([126, 127]);
@@ -1300,6 +1301,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_SwitchExpression_guard = _g(TSKindId.SwitchExpression);
 	const _kind_UpdateExpressionPostfix_guard = _g(TSKindId.UpdateExpressionPostfix);
 	const _kind_UpdateExpressionPrefix_guard = _g(TSKindId.UpdateExpressionPrefix);
+	const _kind_VoidType_guard = _mg(TSKindId.VoidType);
 	const _kind_ClassLiteral_guard = _g(TSKindId.ClassLiteral);
 	const _kind_This_guard = _mg(TSKindId.This);
 	const _kind_Identifier_guard = _g(TSKindId.Identifier);
@@ -1447,7 +1449,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_IntegralType_guard = _mg(TSKindId.IntegralType);
 	const _kind_FloatingPointType_guard = _mg(TSKindId.FloatingPointType);
 	const _kind_BooleanType_guard = _mg(TSKindId.BooleanType);
-	const _kind_VoidType_guard = _mg(TSKindId.VoidType);
 	const _kind_TextBlockWhiteSpace_guard = _g(TSKindId.TextBlockWhiteSpace);
 	const _form_DecimalFloatingPointLiteral_guard = _vg(_g(TSKindId.DecimalFloatingPointLiteral), {
 		arm1: _kind_DecimalFloatingPointLiteralArm1_guard,
@@ -1459,6 +1460,9 @@ export function guardsWith(test: KindTest): IsGuards {
 	});
 	const _form_CastExpression_guard = _vg(_g(TSKindId.CastExpression), {
 		arm: _at(_kind_CastExpression_guard, 'castExpressionArm', _kind_CastExpressionArm_guard)
+	});
+	const _form_ClassLiteral_guard = _vg(_g(TSKindId.ClassLiteral), {
+		voidType: _at(_kind_ClassLiteral_guard, 'content', _kind_VoidType_guard)
 	});
 	const _form_ObjectCreationExpression_guard = _vg(_g(TSKindId.ObjectCreationExpression), {
 		unqualifiedObjectCreationExpression: _at(
@@ -1621,7 +1625,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	});
 	const _supertype_primaryExpression_guard = _vg(_mg(182), {
 		literal: _supertype_literal_guard,
-		class: _kind_ClassLiteral_guard,
+		class: _form_ClassLiteral_guard,
 		this: _kind_This_guard,
 		identifier: _kind_Identifier_guard,
 		parenthesized: _kind_ParenthesizedExpression_guard,
@@ -1689,7 +1693,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		arrayCreationExpression: _form_ArrayCreationExpression_guard,
 		dimensionsExpr: _kind_DimensionsExpr_guard,
 		parenthesizedExpression: _kind_ParenthesizedExpression_guard,
-		classLiteral: _kind_ClassLiteral_guard,
+		classLiteral: _form_ClassLiteral_guard,
 		objectCreationExpression: _form_ObjectCreationExpression_guard,
 		unqualifiedObjectCreationExpression: _kind_UnqualifiedObjectCreationExpression_guard,
 		fieldAccess: _kind_FieldAccess_guard,

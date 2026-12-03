@@ -77219,7 +77219,7 @@
           "$type": 212,
           "_expression": {
             "$type": 186,
-            "_unannotated_type": {
+            "_content": {
               "$type": 371,
               "_content": {
                 "$text": "String",
@@ -77236,7 +77236,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (expression_statement expression: (class_literal unannotated_type: (type_identifier))))",
+    "expectedReparseTree": "(program toplevel_statements: (expression_statement expression: (class_literal (type_identifier))))",
     "expectedSourceOut": "\nString . class ;\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -77252,7 +77252,7 @@
       "$type": 212,
       "_expression": {
         "$type": 186,
-        "_unannotated_type": {
+        "_content": {
           "$type": 371,
           "_content": {
             "$text": "String",
@@ -77267,7 +77267,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (class_literal unannotated_type: (type_identifier)))",
+    "expectedReparseTree": "(expression_statement expression: (class_literal (type_identifier)))",
     "expectedSourceOut": "String . class ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -77281,7 +77281,7 @@
     "grammar": "java",
     "input": {
       "$type": 186,
-      "_unannotated_type": {
+      "_content": {
         "$type": 371,
         "_content": {
           "$text": "String",
@@ -77295,7 +77295,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_literal unannotated_type: (type_identifier))",
+    "expectedReparseTree": "(class_literal (type_identifier))",
     "expectedSourceOut": "String . class",
     "grammar": "java",
     "kind": "roundtrip",

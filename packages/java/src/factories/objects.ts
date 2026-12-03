@@ -1492,22 +1492,24 @@ function buildParenthesizedExpression$with$expression(this: Received<Held>, ...a
 	return buildParenthesizedExpression$with(receiverOf(this, '$with.expression'), 'expression', args);
 }
 
-export function buildClassLiteral<V extends Admit<T.UnannotatedType | T.TypeIdentifier.Types>>(
+export function buildClassLiteral<V extends Admit<(T.UnannotatedType | TSKindId.VoidType) | T.TypeIdentifier.Types>>(
 	value: V & RefuseUndeclared<V>
 ): T.ClassLiteral.Bound;
-export function buildClassLiteral(value: Admit<T.UnannotatedType | T.TypeIdentifier.Types>): T.ClassLiteral.Bound {
-	const _unannotated_type = admitAliasContent<NonNullable<T.ClassLiteral['_unannotated_type']>>(
-		kindIdStorage<NonNullable<T.ClassLiteral['_unannotated_type']>>(value),
+export function buildClassLiteral(
+	value: Admit<(T.UnannotatedType | TSKindId.VoidType) | T.TypeIdentifier.Types>
+): T.ClassLiteral.Bound {
+	const _content = admitAliasContent<NonNullable<T.ClassLiteral['_content']>>(
+		kindIdStorage<NonNullable<T.ClassLiteral['_content']>>(value),
 		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'class_literal', { unannotatedType: _unannotated_type });
+	if (handle !== undefined) admitChildren(handle, 'class_literal', { content: _content });
 	const node = {
 		$type: TSKindId.ClassLiteral as const,
-		_unannotated_type,
+		_content,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		unannotatedType: () => hydrateStoredSlot(node, '_unannotated_type'),
+		content: () => hydrateStoredSlot(node, '_content'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -1518,7 +1520,7 @@ export function buildClassLiteral(value: Admit<T.UnannotatedType | T.TypeIdentif
 		[HANDLE]: handle,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { unannotatedType: buildClassLiteral$with$unannotatedType, [RECEIVER]: node };
+	node.$with = { content: buildClassLiteral$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ClassLiteral.Bound;
 }
@@ -1526,15 +1528,17 @@ export function buildClassLiteral(value: Admit<T.UnannotatedType | T.TypeIdentif
 function buildClassLiteral$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'unannotatedType':
-			return applySetter(args, (value: Admit<NonNullable<T.UnannotatedType | T.TypeIdentifier.Types>>) =>
-				rebuilt(node, handle, () => buildClassLiteral(value))
+		case 'content':
+			return applySetter(
+				args,
+				(value: Admit<NonNullable<(T.UnannotatedType | TSKindId.VoidType) | T.TypeIdentifier.Types>>) =>
+					rebuilt(node, handle, () => buildClassLiteral(value))
 			);
 	}
 	throw new Error(`class_literal has no $with.${setter}`);
 }
-function buildClassLiteral$with$unannotatedType(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildClassLiteral$with(receiverOf(this, '$with.unannotatedType'), 'unannotatedType', args);
+function buildClassLiteral$with$content(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildClassLiteral$with(receiverOf(this, '$with.content'), 'content', args);
 }
 
 export function buildObjectCreationExpression<

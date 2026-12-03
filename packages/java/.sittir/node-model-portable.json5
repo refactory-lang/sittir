@@ -1660,9 +1660,10 @@
     },
     "class_literal": {
       "container": {
-        "slot": "unannotated_type",
+        "slot": "content",
         "kinds": [
-          "_unannotated_type"
+          "_unannotated_type",
+          "void_type"
         ],
         "terminals": [],
         "list": false

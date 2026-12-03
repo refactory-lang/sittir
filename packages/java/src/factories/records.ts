@@ -2031,21 +2031,23 @@ function withParenthesizedExpression(node: object, setter: string, args: readonl
 	throw new Error(`parenthesized_expression has no $with.${setter}`);
 }
 
-export function buildClassLiteral<V extends Admit<T.UnannotatedType | T.TypeIdentifier.Types>>(
+export function buildClassLiteral<V extends Admit<(T.UnannotatedType | TSKindId.VoidType) | T.TypeIdentifier.Types>>(
 	value: V & RefuseUndeclared<V>
 ): T.ClassLiteral.Bound;
-export function buildClassLiteral(value: Admit<T.UnannotatedType | T.TypeIdentifier.Types>): T.ClassLiteral.Bound {
-	const _unannotated_type = admitAliasContent<NonNullable<T.ClassLiteral['_unannotated_type']>>(
-		kindIdStorage<NonNullable<T.ClassLiteral['_unannotated_type']>>(value),
+export function buildClassLiteral(
+	value: Admit<(T.UnannotatedType | TSKindId.VoidType) | T.TypeIdentifier.Types>
+): T.ClassLiteral.Bound {
+	const _content = admitAliasContent<NonNullable<T.ClassLiteral['_content']>>(
+		kindIdStorage<NonNullable<T.ClassLiteral['_content']>>(value),
 		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'class_literal', { unannotatedType: _unannotated_type });
+	if (handle !== undefined) admitChildren(handle, 'class_literal', { content: _content });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ClassLiteral as const, { _unannotated_type });
+	handle?.verifyStored?.(TSKindId.ClassLiteral as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClassLiteral as const);
-		storeCell(arena, record, 2, 2, _unannotated_type);
+		storeCell(arena, record, 2, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.ClassLiteral.Bound;
 	});
@@ -2053,19 +2055,19 @@ export function buildClassLiteral(value: Admit<T.UnannotatedType | T.TypeIdentif
 
 function buildClassLiteral$patch(
 	source: object,
-	value: Admit<T.UnannotatedType | T.TypeIdentifier.Types>
+	value: Admit<(T.UnannotatedType | TSKindId.VoidType) | T.TypeIdentifier.Types>
 ): T.ClassLiteral.Bound {
-	const _unannotated_type = admitAliasContent<NonNullable<T.ClassLiteral['_unannotated_type']>>(
-		kindIdStorage<NonNullable<T.ClassLiteral['_unannotated_type']>>(value),
+	const _content = admitAliasContent<NonNullable<T.ClassLiteral['_content']>>(
+		kindIdStorage<NonNullable<T.ClassLiteral['_content']>>(value),
 		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'class_literal', { unannotatedType: _unannotated_type });
+	if (handle !== undefined) admitChildren(handle, 'class_literal', { content: _content });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ClassLiteral as const, { _unannotated_type });
+	handle?.verifyStored?.(TSKindId.ClassLiteral as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassLiteral as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'unannotatedType', _unannotated_type));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.ClassLiteral.Bound;
 	});
@@ -2073,9 +2075,11 @@ function buildClassLiteral$patch(
 function withClassLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'unannotatedType':
-			return applySetter(args, (value: Admit<NonNullable<T.UnannotatedType | T.TypeIdentifier.Types>>) =>
-				rebuilt(node, handle, () => buildClassLiteral$patch(node, value))
+		case 'content':
+			return applySetter(
+				args,
+				(value: Admit<NonNullable<(T.UnannotatedType | TSKindId.VoidType) | T.TypeIdentifier.Types>>) =>
+					rebuilt(node, handle, () => buildClassLiteral$patch(node, value))
 			);
 	}
 	throw new Error(`class_literal has no $with.${setter}`);
@@ -19714,7 +19718,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 4, 3, 0, '_expression']
 		],
 		185: [[2, 2, 4, 3, 0, '_expression']],
-		186: [[2, 2, 4, 3, 0, '_unannotated_type']],
+		186: [[2, 2, 4, 3, 0, '_content']],
 		187: [[2, 2, 3, 1, 0, '_content']],
 		188: [
 			[2, 2, 1, 1, 3, '_annotations'],
