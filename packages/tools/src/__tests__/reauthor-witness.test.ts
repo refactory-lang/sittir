@@ -75,23 +75,24 @@ async function upstreamParse(grammar: string, text: string, symbols: readonly st
 	return { kinds, hasError: tree.root.hasError, holds };
 }
 
-function readingOf(language: ParserLanguage, text: string, isKind: (type: string) => boolean, read: string): { hasError: boolean; first?: 'kind' | 'read' } {
+type Reading = { readonly hasError: boolean; readonly first?: { readonly is: 'kind' | 'read'; readonly start: number; readonly end: number } };
+
+function readingOf(language: ParserLanguage, text: string, isKind: (type: string) => boolean, read: string): Reading {
 	using parser = treeParser(language);
 	using tree = parser.parse(text);
 	const first = nodesOf(tree.root).find(({ type }) => isKind(type) || type === read);
-	return { hasError: tree.root.hasError, ...(first === undefined ? {} : { first: isKind(first.type) ? 'kind' : 'read' }) };
+	return { hasError: tree.root.hasError, ...(first === undefined ? {} : { first: { is: isKind(first.type) ? 'kind' : 'read', start: first.startIndex, end: first.endIndex } }) };
 }
 
-const MISREAD_HOLDS = { upstream: { hasError: false, first: 'read' }, branch: 'kind' } as const;
+const MISREAD_HOLDS = { hasError: false, upstream: 'read', branch: 'kind', overlap: true } as const;
 
 async function misreadFacts(grammar: string, text: string, kind: string, read: string, symbols: readonly string[]) {
-	const upstream = await upstreamLanguage(grammar);
-	const branch = await loadLanguageForGrammar(grammar);
-	const [upstreamSubtypes, branchSubtypes] = [subtypesOf(upstream, kind), subtypesOf(branch, kind)];
-	return {
-		upstream: readingOf(upstream, text, (type) => type === kind || (symbols.includes(type) && upstreamSubtypes.has(type)), read),
-		branch: readingOf(branch, text, (type) => type === kind || branchSubtypes.has(type), read).first
-	};
+	const [upstreamParser, branchParser] = [await upstreamLanguage(grammar), await loadLanguageForGrammar(grammar)];
+	const [upstreamSubtypes, branchSubtypes] = [subtypesOf(upstreamParser, kind), subtypesOf(branchParser, kind)];
+	const upstream = readingOf(upstreamParser, text, (type) => type === kind || (symbols.includes(type) && upstreamSubtypes.has(type)), read);
+	const { first: branch } = readingOf(branchParser, text, (type) => type === kind || branchSubtypes.has(type), read);
+	const overlap = upstream.first !== undefined && branch !== undefined && upstream.first.start < branch.end && branch.start < upstream.first.end;
+	return { hasError: upstream.hasError, upstream: upstream.first?.is, branch: branch?.is, overlap };
 }
 
 async function sittirRejection(grammar: string, text: string): Promise<{ hasError: boolean; confined: boolean }> {
@@ -128,6 +129,10 @@ describe('reauthoring grammar witnesses', () => {
 
 	it('fails a misread witness whose text upstream already reads as the witness kind', async () => {
 		expect(await misreadFacts('rust', 'fn f() { return |x| x; }\n', 'closure_expression', 'binary_expression', [])).not.toEqual(MISREAD_HOLDS);
+	});
+
+	it('fails a misread witness whose two first nodes are unrelated', async () => {
+		expect(await misreadFacts('rust', 'fn f() { loop { break |x| x; } let y = -1; }\n', 'unary_expression', 'binary_expression', [])).not.toEqual(MISREAD_HOLDS);
 	});
 
 	it.each(cases)('$grammar $rule: upstream accepts or rejects $text as its cause says ($kind)', async ({ grammar, rule, text, kind, symbols, cause, read }) => {

@@ -247,7 +247,8 @@ upstream does not derive. A misread may also nest the same two kinds the other
 way round: Go's `~pkg.List[int]` reads upstream as an instantiation of
 `~pkg.List`, where the language applies `~` to `pkg.List[int]`, so the witness
 names `negated_type` as `kind` and `generic_type` as `read`, and the witness
-test asks which of the two each parser reads outermost.
+test asks which of the two each parser reads outermost, and that the two
+outermost nodes overlap in the text.
 
 `reauthored('accepts-invalid-syntax', witnesses, body)` is the fifth cause, the
 mirror of the fourth: the upstream parser accepts a form the language's grammar

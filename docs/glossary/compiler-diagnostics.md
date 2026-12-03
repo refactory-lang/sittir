@@ -678,8 +678,8 @@ upstream derives, as it is when precedence alone picks the other tree, so the
 gate does not judge it. The witness test checks the text against both parsers:
 upstream parses it without error, and in a pre-order walk of each tree the
 first node that is `kind` or `read` is `read` in upstream's tree and `kind` in
-the grammar's own parser's. Both trees may hold both kinds, nested the other way
-round.
+the grammar's own parser's, and the two overlap in the text, so they are one
+occurrence. Both trees may hold both kinds, nested the other way round.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::NARROWING_JUSTIFICATIONS`
 
