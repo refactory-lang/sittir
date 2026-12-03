@@ -15559,7 +15559,7 @@ The slots a setter clears when it sets `slot` on a kind that is a required choic
 
 ### `packages/codegen/src/emitters/factories.ts::armRequiredSlot`
 
-Whether a slot's setter takes no `undefined`: every arm that holds the slot requires it, and no arm of the choice requires nothing (`armsRequireSlot`, over `exclusiveArmsOf`'s arms). Clearing such a slot would leave a node no arm describes, so it is a type error; a choice with an empty arm keeps the clearing form. The setter's input is made non-nullable (the config's optional property would otherwise let `undefined` through) and it loses its zero-argument form.
+Whether a slot's setter takes no `undefined`: clearing the slot from any node an arm admits leaves a node no arm admits (`armsRequireSlot`, over `exclusiveArmsOf`'s arms), so it is a type error. When some node's clearing is admitted, by an arm that needs nothing or one that needs only what remains, the setter keeps the clearing form, and the run-time arm check refuses a clearing that leaves no arm. The setter's input is made non-nullable (the config's optional property would otherwise let `undefined` through) and it loses its zero-argument form.
 
 ### `packages/codegen/src/emitters/factories.ts::armClearsOfNode`
 

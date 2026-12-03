@@ -6598,7 +6598,7 @@ export interface ObjectCreationExpressionArm {
 	readonly __slotHints__?: {
 		readonly primaryExpression: SlotHint<NonNullable<T.ObjectCreationExpressionArm.Config>['primaryExpression']>;
 		readonly annotations: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
-		readonly typeArguments: SlotHint<NonNullable<T.TypeArguments>>;
+		readonly typeArguments: SlotHint<T.TypeArguments, true>;
 		readonly type: SlotHint<NonNullable<T.ObjectCreationExpressionArm.Config>['type']>;
 		readonly arguments: SlotHint<NonNullable<T.ObjectCreationExpressionArm.Config>['arguments']>;
 		readonly classBody: SlotHint<T.ClassBody, true>;

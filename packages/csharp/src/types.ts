@@ -11137,10 +11137,10 @@ export interface RecursivePattern {
 		readonly property_pattern_clause?: NonEmptyArray<Subpattern>;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<NonNullable<NonNullable<T.RecursivePattern.Config>['type']>>;
-		readonly positionalPatternClause: SlotHint<NonNullable<T.PositionalPatternClause>>;
+		readonly type: SlotHint<NonNullable<T.RecursivePattern.Config>['type'], true>;
+		readonly positionalPatternClause: SlotHint<T.PositionalPatternClause, true>;
 		readonly propertyPatternClause: SlotHint<T.PropertyPatternClause, true>;
-		readonly variableDesignation: SlotHint<NonNullable<NonNullable<T.RecursivePattern.Config>['variableDesignation']>>;
+		readonly variableDesignation: SlotHint<NonNullable<T.RecursivePattern.Config>['variableDesignation'], true>;
 		readonly $listSlots: {
 			readonly propertyPatternClause: ListSlotHint<
 				T.Subpattern | T.Pattern,

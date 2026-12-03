@@ -140,6 +140,23 @@ describe('arm-crossing setters', () => {
 		expect(slot.arms).toBeDefined();
 		expect(armRequiredSlot(node as never, node.slots, slot)).toBe(false);
 	});
+
+	it('types a setter with undefined for a slot whose clearing leaves a node another arm admits', () => {
+		const nodeMap = synthetic({
+			input: choice(seq(str('!'), field('tag', sym('word')), field('items', repeat1(sym('digits')))), seq(str('?'), field('tag', sym('word')))),
+			...leaves
+		});
+		const { node, slot } = slotOf(nodeMap, 'input', 'items');
+		expect(slot.arms).toBeDefined();
+		expect(armRequiredSlot(node as never, node.slots, slot)).toBe(false);
+	});
+
+	it('types a setter without undefined when clearing the slot leaves what no arm admits, though an arm needs nothing', () => {
+		const nodeMap = synthetic({ input: choice(seq(field('value', sym('digits')), field('arguments', sym('word'))), str(';')), ...leaves });
+		const { node, slot } = slotOf(nodeMap, 'input', 'value');
+		expect(slot.arms).toBeDefined();
+		expect(armRequiredSlot(node as never, node.slots, slot)).toBe(true);
+	});
 });
 
 describe('arms stamp', () => {

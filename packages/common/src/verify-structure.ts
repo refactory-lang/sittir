@@ -148,7 +148,11 @@ export function armsDiffer<K>(arms: readonly ArmRow<K>[]): boolean {
 
 export function armsRequireSlot<K>(arms: readonly ArmRow<K>[], slot: K): boolean {
 	const holding = arms.filter(([holds]) => holds.includes(slot));
-	return holding.length > 0 && holding.every(([, needs]) => needs.includes(slot)) && arms.every(([, needs]) => needs.length > 0);
+	const without = (keys: readonly K[]): K[] => keys.filter((key) => key !== slot);
+	return (
+		holding.length > 0 &&
+		!holding.some(([holds, needs]) => arms.some(([others, wanted]) => within(without(needs), others) && within(wanted, without(holds))))
+	);
 }
 
 function fillsSlot(value: unknown): boolean {

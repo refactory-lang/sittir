@@ -1795,7 +1795,7 @@ Whether a choice's arms differ: some arm holds or needs a different set of keys 
 
 ### `packages/common/src/verify-structure.ts::armsRequireSlot`
 
-Whether a choice's arms require a slot: every arm that holds it needs it, and every arm needs some slot, so no arm admits a node without it. It reads the arms as `[holds, needs]` pairs of any key, so codegen's `armRequiredSlot` asks it over the config keys `exclusiveArmsOf` reads, when it types a setter that takes no empty value, and a caller holding a structure row asks it over the row's `arms`. One rule then decides both.
+Whether a choice's arms require a slot: no node an arm admits with the slot filled is admitted by any arm once the slot is cleared. That holds unless some arm A holding the slot and some arm B, the same arm or another, have A's needs other than the slot within B's holds and B's needs within A's holds other than the slot; then A's node filled with both needs, cleared of the slot, is B's. A slot no arm holds is not required. It reads the arms as `[holds, needs]` pairs of any key, so codegen's `armRequiredSlot` asks it over the config keys `exclusiveArmsOf` reads, when it types a setter that takes no empty value, and a caller holding a structure row asks it over the row's `arms`. One rule then decides both.
 
 ### `packages/common/src/equals.ts::nodeEquals`
 

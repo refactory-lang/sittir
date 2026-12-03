@@ -14202,11 +14202,11 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.RecursivePattern.Config>['type']>) =>
+			return applySetter(args, (value?: Admit<NonNullable<T.RecursivePattern.Config>['type']>) =>
 				rebuilt(node, handle, () => buildRecursivePattern$set(node, 'type', { type: value }))
 			);
 		case 'positionalPatternClause':
-			return applySetter(args, (value: Admit<T.PositionalPatternClause>) =>
+			return applySetter(args, (value?: Admit<T.PositionalPatternClause>) =>
 				rebuilt(node, handle, () =>
 					buildRecursivePattern$set(node, 'positionalPatternClause', { positionalPatternClause: value })
 				)
@@ -14228,7 +14228,7 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 				)
 			);
 		case 'variableDesignation':
-			return applySetter(args, (value: Admit<NonNullable<T.RecursivePattern.Config>['variableDesignation']>) =>
+			return applySetter(args, (value?: Admit<NonNullable<T.RecursivePattern.Config>['variableDesignation']>) =>
 				rebuilt(node, handle, () =>
 					buildRecursivePattern$set(node, 'variableDesignation', { variableDesignation: value })
 				)

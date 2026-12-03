@@ -9638,11 +9638,11 @@ function buildRecursivePattern$with(node: Held, setter: string, args: readonly u
 	const config = node[INPUT] as T.RecursivePattern.Config;
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.RecursivePattern.Config>['type']>) =>
+			return applySetter(args, (value?: Admit<NonNullable<T.RecursivePattern.Config>['type']>) =>
 				rebuilt(node, handle, () => buildRecursivePattern({ ...config, type: value }))
 			);
 		case 'positionalPatternClause':
-			return applySetter(args, (value: Admit<T.PositionalPatternClause>) =>
+			return applySetter(args, (value?: Admit<T.PositionalPatternClause>) =>
 				rebuilt(node, handle, () => buildRecursivePattern({ ...config, positionalPatternClause: value }))
 			);
 		case 'propertyPatternClause':
@@ -9662,7 +9662,7 @@ function buildRecursivePattern$with(node: Held, setter: string, args: readonly u
 				)
 			);
 		case 'variableDesignation':
-			return applySetter(args, (value: Admit<NonNullable<T.RecursivePattern.Config>['variableDesignation']>) =>
+			return applySetter(args, (value?: Admit<NonNullable<T.RecursivePattern.Config>['variableDesignation']>) =>
 				rebuilt(node, handle, () => buildRecursivePattern({ ...config, variableDesignation: value }))
 			);
 	}

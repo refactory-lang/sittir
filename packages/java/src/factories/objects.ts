@@ -11905,7 +11905,7 @@ function buildObjectCreationExpressionArm$with(node: Held, setter: string, args:
 				)
 			);
 		case 'typeArguments':
-			return applySetter(args, (value: Admit<T.TypeArguments>) =>
+			return applySetter(args, (value?: Admit<T.TypeArguments>) =>
 				rebuilt(node, handle, () => buildObjectCreationExpressionArm({ ...config, typeArguments: value }))
 			);
 		case 'type':

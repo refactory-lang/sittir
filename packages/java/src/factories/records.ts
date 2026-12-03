@@ -17078,7 +17078,7 @@ function withObjectCreationExpressionArm(node: object, setter: string, args: rea
 				)
 			);
 		case 'typeArguments':
-			return applySetter(args, (value: Admit<T.TypeArguments>) =>
+			return applySetter(args, (value?: Admit<T.TypeArguments>) =>
 				rebuilt(node, handle, () =>
 					buildObjectCreationExpressionArm$set(node, 'typeArguments', { typeArguments: value })
 				)
