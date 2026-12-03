@@ -147,7 +147,8 @@ export default grammar(enrich(base), wire({
 			($, original) => {
 				const [left, keyword] = original.content.members;
 				return prec(original.value, seq(left, keyword, field('right', choice($._type, $.type_pattern, $.record_pattern))));
-			}
+			},
+			{ fields: { '3/1': 'right' } }
 		),
 		type_pattern: reauthored('rejects-valid-syntax', TYPE_PATTERN_WITNESSES, ($, original) => {
 			const [, name] = original.members;

@@ -264,6 +264,15 @@ one-cause forms record the same declaration with one cause (`DeclaredCause`).
 TypeScript's `public_field_definition` declares `'rejects-valid-syntax'` for the
 auto-accessor forms it adds and `'ruled-narrowing'` for the ones it drops.
 
+Every form takes options after the body (`ReauthoredOptions`). `fields` declares
+each upstream field the body keeps under another field: the upstream path of
+the field, as an `edits:` entry addresses it, maps to the field that now holds
+its content. Wire records each one as a `field` patch site of the rule, the
+record a `field()` edit at that path makes, so whatever reads a rename from the
+patch sites reads this one too. Java's `instanceof_expression` declares
+`{ '3/1': 'right' }`: upstream's `pattern` (a record pattern) is one of the
+contents of `right`.
+
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::OtherKindWitness`
 
 The evidence for `'accepts-other-kind'`: `text`, source the upstream parser
@@ -812,7 +821,7 @@ One cause of a `reauthored` declaration as recorded: the cause, and its witnesse
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::RuleCauseDeclaration`
 
-What `reauthored` or `vocabulary` tags a rule function with (`ruleCauseOf`): a re-authoring with its causes (`DeclaredCause`), or a vocabulary rule with the rule it serves, if it names one (`serves`). The cause list is typed as it can arrive: a grammar file's types do not gate it, so the list may be empty, and the rule-cause gate refuses an empty one (`rule-cause-missing`). `reauthored` records the list dense: a hole in the declared list declares nothing and is skipped, so a list of holes records as empty.
+What `reauthored` or `vocabulary` tags a rule function with (`ruleCauseOf`): a re-authoring with its causes (`DeclaredCause`) and, when it declares them, the fields its upstream paths moved to (`fields`), or a vocabulary rule with the rule it serves, if it names one (`serves`). The cause list is typed as it can arrive: a grammar file's types do not gate it, so the list may be empty, and the rule-cause gate refuses an empty one (`rule-cause-missing`). `reauthored` records the list dense: a hole in the declared list declares nothing and is skipped, so a list of holes records as empty.
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::declaredCause`
 
@@ -821,6 +830,10 @@ The recorded form of a cause pair (`CausePair`).
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::VocabularyOptions`
 
 The options of `vocabulary(options, body)`: `serves` names the reauthored rule the helper exists for. The helper is then explained by that rule's witnesses, when the rule is witness-verified and the helper's body reaches it (`compiler/diagnostics/rule-causes.ts::servingVerdicts`), and stays verified whatever else reaches it.
+
+### `packages/codegen/src/dsl/primitives/rule-cause.ts::ReauthoredOptions`
+
+The options of `reauthored(..., body, options)`: `fields` maps the upstream path of each field the body keeps under another name to that name. Wire records each entry as the rule's `field` patch site at that path (`wire.ts::declaredRuleCauses`).
 
 ### `packages/codegen/src/dsl/primitives/narrow.ts::NarrowPlaceholder`
 

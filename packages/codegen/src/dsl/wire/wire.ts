@@ -1211,7 +1211,6 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		applyingEntries: false,
 		authoredRuleNames: new Set(Object.keys(cfg.rules ?? {})),
 		...declaredRuleCauses(cfg.rules ?? {}),
-		patchSites: new Map(),
 		bindingEffects: [],
 		extraRuleNames: new Set(),
 		flattenedParents: new Set(),
@@ -1325,15 +1324,21 @@ export function protectedWireRuleNames(context: WireContext): string[] {
 	return [...context.deposits.keys(), ...Object.keys(context.renderAs ?? {})];
 }
 
-function declaredRuleCauses(rules: Record<string, RuleFn>): Pick<WireContext, 'ruleCauses' | 'undeclaredRules'> {
+function declaredRuleCauses(rules: Record<string, RuleFn>): Pick<WireContext, 'ruleCauses' | 'undeclaredRules' | 'patchSites'> {
 	const ruleCauses = new Map<string, RuleCauseDeclaration>();
 	const undeclaredRules = new Set<string>();
+	const patchSites = new Map<string, PatchSite>();
 	for (const [name, fn] of Object.entries(rules)) {
 		const declaration = ruleCauseOf(fn);
 		if (declaration === undefined) undeclaredRules.add(name);
 		else ruleCauses.set(name, declaration);
+		const fields = declaration?.kind === 'reauthored' ? declaration.fields : undefined;
+		for (const [path, field] of Object.entries(fields ?? {})) {
+			const site: PatchSite = { ownerKind: name, path, form: 'field', name: field };
+			patchSites.set(patchSiteKey(site), site);
+		}
 	}
-	return { ruleCauses, undeclaredRules };
+	return { ruleCauses, undeclaredRules, patchSites };
 }
 
 function baseWordOf(base: BaseArg | undefined): string | undefined {

@@ -1681,8 +1681,9 @@ concern: `compileGrammar` gated them before returning.
 
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::patchSites`
 
-Every `edits:` entry the grammar applied, by owner kind, path and
-placeholder form. Read by the patch-site labelling and the override census.
+Every `edits:` entry the grammar applied, and every field its `reauthored`
+rules declare moved, by owner kind, path and placeholder form. Read by the
+patch-site labelling and the override census.
 
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::stages`
 

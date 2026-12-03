@@ -858,7 +858,9 @@ The `rules:` entries whose function carries no declaration (bare bodies).
 ### `packages/codegen/src/dsl/wire/wire.ts::declaredRuleCauses`
 
 Partitions the config's `rules:` functions into `ruleCauses` and
-`undeclaredRules` for the wire context.
+`undeclaredRules` for the wire context, and seeds its `patchSites` with a
+`field` site for each field a `reauthored` rule declares an upstream path moved
+to (`ReauthoredOptions`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::PatchSite`
 
@@ -875,7 +877,8 @@ A patch site's identity, `owner|path|form`: the key of `WireContext.patchSites` 
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::patchSites`
 
-Every `edits:` entry applied under this wire context, keyed by
+Every `edits:` entry applied under this wire context, and every field a
+`reauthored` rule declares moved (`declaredRuleCauses`), keyed by
 owner|path|form so an entry recorded by a rule function that runs more than
 once counts once.
 

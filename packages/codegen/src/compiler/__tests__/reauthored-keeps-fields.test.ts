@@ -16,7 +16,7 @@ const symbolsOf = (rule: unknown, out = new Set<string>()): Set<string> => {
 
 describe('a reauthored rule', () => {
 	for (const grammar of allGrammars()) {
-		it(`${grammar}: keeps every field its upstream rule declares, in itself or the rules it mints`, async () => {
+		it(`${grammar}: keeps every field its upstream rule declares, in itself, the rules it mints or the upstream rules the layer reauthors`, async () => {
 			const raw = await evaluatePackage(grammarPackage(grammar));
 			const upstream = raw.stages?.raw.grammar.rules ?? {};
 			const dropped = Object.entries(raw.ruleCauses ?? {}).flatMap(([name, declaration]) => {
@@ -27,7 +27,7 @@ describe('a reauthored rule', () => {
 				for (let rule = pending.pop(); rule !== undefined; rule = pending.pop()) {
 					fieldContentsOf(raw.rules[rule], kept);
 					for (const ref of symbolsOf(raw.rules[rule])) {
-						if (seen.has(ref) || ref in upstream || !(ref in raw.rules)) continue;
+						if (seen.has(ref) || !(ref in raw.rules) || (ref in upstream && raw.ruleCauses?.[ref]?.kind !== 'reauthored')) continue;
 						seen.add(ref);
 						pending.push(ref);
 					}
