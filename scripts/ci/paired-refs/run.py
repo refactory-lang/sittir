@@ -14,8 +14,12 @@
 # for each of them then runs once more under the CPU profiler, after every
 # timed round, so no timed row runs profiled; its profile and result go to
 # profiles/ beside the output directory, which the summary does not read.
-import datetime, json, os, subprocess, sys
+# Every worker runs under a cap of half the machine's memory (rss_cap.py): one
+# whose resident set passes it is killed, and the run stops naming the worker
+# and the size it reached. Each receipt records the worker's peak resident set.
+import datetime, json, os, sys
 from pathlib import Path
+from rss_cap import half_of_memory, run_capped
 
 here = Path(__file__).resolve().parent
 out = Path(sys.argv[1]).resolve()
@@ -32,6 +36,7 @@ GRAMMARS = ['python', 'rust', 'typescript', 'regex', 'scm']
 out.mkdir(parents=True, exist_ok=True)
 receipts = []
 start = datetime.datetime.now(datetime.timezone.utc).isoformat()
+CAP = half_of_memory()
 
 
 def now():
@@ -47,6 +52,11 @@ def orderOf(index):
 HELD_MODES = ['read', 'unread', 'dropped']
 
 
+def overCap(label, run):
+    if run.killed_at is not None:
+        raise SystemExit(f'{label}: resident set reached {run.killed_at / 2**20:.0f} MiB, past the cap of {CAP / 2**20:.0f} MiB (half the machine\'s memory); killed')
+
+
 def worker(name, phase, index, grammar=None, mode=None):
     label = f'{phase}-{grammar or "rust"}-{name}-{index}' if mode is None else f'{phase}-{mode}-{grammar}-{name}-{index}'
     tree, storage = versions[name]
@@ -55,10 +65,11 @@ def worker(name, phase, index, grammar=None, mode=None):
     load1 = os.getloadavg()[0]
     began = now()
     with (out / (label + '.stdout.txt')).open('w') as so, (out / (label + '.stderr.txt')).open('w') as se:
-        run = subprocess.run(cmd, cwd=tree, env=dict(os.environ, NODE_ENV='production'), stdout=so, stderr=se)
-    receipts.append({'version': name, 'nodeStorage': storage, 'phase': phase, 'mode': mode, 'round': index, 'grammar': grammar, 'load1': load1, 'start': began, 'end': now(), 'command': cmd, 'exitCode': run.returncode, 'result': label + '.json'})
+        run = run_capped(cmd, CAP, cwd=tree, env=dict(os.environ, NODE_ENV='production'), stdout=so, stderr=se)
+    receipts.append({'version': name, 'nodeStorage': storage, 'phase': phase, 'mode': mode, 'round': index, 'grammar': grammar, 'load1': load1, 'start': began, 'end': now(), 'command': cmd, 'exitCode': run.returncode, 'peakRssBytes': run.peak, 'result': label + '.json'})
     (out / 'receipts.json').write_text(json.dumps(receipts, indent=2) + '\n')
     print(label, run.returncode, f'load1={load1:.2f}', flush=True)
+    overCap(label, run)
     if run.returncode:
         sys.stderr.write((out / (label + '.stderr.txt')).read_text())
         raise SystemExit(run.returncode)
@@ -93,8 +104,9 @@ def profiled(name, grammar):
     into.mkdir(parents=True, exist_ok=True)
     cmd = ['node', '--expose-gc', '--cpu-prof', '--cpu-prof-interval', '50', '--cpu-prof-dir', str(into), str(here / 'built-worker.mjs'), str(tree), grammar, str(into / 'result.json'), storage]
     with (into / 'stdout.txt').open('w') as so, (into / 'stderr.txt').open('w') as se:
-        code = subprocess.run(cmd, cwd=tree, env=dict(os.environ, NODE_ENV='production'), stdout=so, stderr=se).returncode
-    print(f'built-{grammar}-{name} profiled', code, flush=True)
+        run = run_capped(cmd, CAP, cwd=tree, env=dict(os.environ, NODE_ENV='production'), stdout=so, stderr=se)
+    print(f'built-{grammar}-{name} profiled', run.returncode, flush=True)
+    overCap(f'built-{grammar}-{name} profiled', run)
 
 
 for grammar in os.environ.get('BUILT_PROFILE', '').split():

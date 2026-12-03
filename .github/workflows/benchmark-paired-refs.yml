@@ -73,8 +73,8 @@ jobs:
         env:
           FLAGS: ${{ inputs.rustflags }}
         run: echo "RUSTFLAGS=$FLAGS" >> "$GITHUB_ENV"
-      - name: Test the build path placement
-        run: node --test scripts/ci/paired-refs/build-path.test.mjs
+      - name: Test the build path placement and the worker memory cap
+        run: node --test scripts/ci/paired-refs/build-path.test.mjs scripts/ci/paired-refs/rss-cap.test.mjs
       - name: Resolve the commits
         shell: bash
         env:
