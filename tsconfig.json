@@ -9,6 +9,7 @@
 			"@sittir/common": ["./packages/common/src/index.ts"],
 			"@sittir/common/engine": ["./packages/common/src/engine-boundary.ts"],
 			"@sittir/common/testing": ["./packages/common/src/testing.ts"],
+			"@sittir/common/arms": ["./packages/common/src/arms.ts"],
 			"@sittir/common/blank-arm": ["./packages/common/src/blank-arm.ts"],
 			"@sittir/common/delimiter": ["./packages/common/src/delimiter.ts"],
 			"@sittir/common/error-kind": ["./packages/common/src/error-kind.ts"],

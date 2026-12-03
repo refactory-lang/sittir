@@ -1,6 +1,6 @@
 export { createNativeEngine, createRenderHandle, nativeEngineOf, nativeLanguageEngine } from './engine.ts';
 export { scopeBuilders } from './create-engine.ts';
-export { armsDiffer, armsRequireSlot } from './verify-structure.ts';
+export { armsDiffer, armsRequireSlot } from './arms.ts';
 export { nodeStorageOf } from './engine-scope.ts';
 export {
 	LOADED_ENGINE,

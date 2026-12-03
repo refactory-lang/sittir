@@ -13,7 +13,7 @@ import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
 import type { RuleMetadata } from '../types/rule-metadata-brand.ts';
 import { reservedWordsetsOf, withReservedWordsets } from '../dsl/rule-metadata.ts';
 import { fixedTokensWithin, ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
-import { armsDiffer } from '@sittir/common/engine';
+import { armsDiffer } from '@sittir/common/arms';
 import {
 	AssembledNonterminal,
 	type AssembleDiagnosticsCollector,
