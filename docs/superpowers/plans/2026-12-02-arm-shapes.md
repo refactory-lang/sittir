@@ -14,7 +14,7 @@
 
 brainstorm owns the spec text. If this plan and the spec disagree, stop and ask.
 
-**Base:** master after the grammar rule library PR (#1346) merges. It adds go, java and csharp, which hold most of the affected kinds. The implementer is named by brainstorm after that merge.
+**Base:** master after the grammar rule library merges. It adds go, java and csharp, which hold most of the affected kinds. The implementer is named by brainstorm after that merge. If the alias identity change is also on the base, read an alias kind's shape through its storage, as that spec says; a census difference it causes is Stop rule 1.
 
 **Status:** Written 2026-12-02 by sittir-design. Not started.
 
@@ -77,7 +77,7 @@ export interface SlotArms {
 }
 ```
 
-Keep whatever other fields #1346 adds to `SlotArms` (such as `armCount`). In `compiler/collect-slots.ts`:
+Keep whatever other fields the rule library adds to `SlotArms` (such as `armCount`). In `compiler/collect-slots.ts`:
 - `stampArms` writes `values: slot.values` beside `required`;
 - `mergeArmsHeld` keeps each arm's entry with its own `values`. The merged slot's `values` stay the union, as today.
 
@@ -173,7 +173,7 @@ type ArmHas<Surface, N, As extends ArmsHint, ByChild> = {
 
 From `exclusiveArmsOfNode` plus the set rule:
 - master `c02a75297` for rust, typescript, python, regex and scm;
-- `wt-rule-library` at `dd499e3a7` (#1346's branch) for go, java and csharp.
+- `wt-rule-library` at `dd499e3a7` (the rule library's branch) for go, java and csharp.
 
 The admission rule isn't in it, since the model lacks per-arm values until Task 1. Task 1's tool reruns all of it at the merged head (Stop rule 1).
 
@@ -242,7 +242,7 @@ The user sees these with the PR.
   - new exported types: `ArmHint`, `ArmsHint`, `ArmsOf`, `ArmShapesOf`;
   - `ArmRows`' parameters change to `<Row, As extends ArmsHint>`;
   - the `$clears` slot hint is replaced by `$arms`.
-- **go, java and csharp (#1346's grammars):** the 19 kinds' types become per-arm; the 13 setters above are absent from those arms; and the admission drops are listed once Task 1's census has them.
+- **go, java and csharp (the rule library's grammars):** the 19 kinds' types become per-arm; the 13 setters above are absent from those arms; and the admission drops are listed once Task 1's census has them.
 - **No other kind** in any grammar changes type.
 
 ## Expected generated diff
