@@ -346,7 +346,8 @@ Every line on master that branches on whether a node is an alias, or reaches its
 - **`shownAs` is byte-identical.**
 - **Task 3b, in all five native crates:** `render/kind_ids.rs` gains `decided_kind` and loses `RELAXED_KEYWORDS`, `RELAXED_DISPLAYS` and `relaxes`; `render/node.rs`'s `stamp` becomes `kind::decided_kind`; and `lib.rs`'s `EngineGrammar` impl gives `decided_kind` in place of `shows` and `relaxes`.
 - **Every other kind is byte-identical** in every grammar, scm included.
-- **`grammar-diagnostics.json`:** the typescript `identifier.label` unfit row keeps its count, with a new cause: the vocabulary's `SubKindOf<V.Identifier,'$value'>`.
+- **`grammar-diagnostics.json`:** typescript's `portable-emit-unfit-slot` row "identifier.label: arm 508 builds through its holder" goes (−1), since typescript no longer claims `identifier.label`.
+- **Typescript's portable files** change only by Task 3c's label rows (its API rows).
 
 ```bash
 git diff --stat 0e0f42e97 -- packages/{rust,typescript,python,regex,scm}/src rust/crates packages/*/.sittir
@@ -650,6 +651,9 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
     | a `CHOICE` | the choice, each arm rewritten by this table; an arm equal to an earlier arm of the choice is dropped | typescript `_property_name`, `labeled_statement`, `object`, `object_pattern`: `choice($.identifier, alias($._reserved_identifier, $.identifier))` |
     | anything else (a keyword string, a hidden rule) | `alias(<content>, $.identifier)` | typescript `object_assignment_pattern`'s `$._reserved_identifier` arm; `alias('<keyword>', $.<display>)` sites in any grammar |
 
+  - **Only a choice holding a rewritten site drops equal arms:** a display's content, or a choice one of whose arms was a display site. A choice with no display site comes back unchanged.
+    - The constructor split's clone blanks its optional fields (`"static:": blank()` … `"optional:": blank()`), so the derived layer holds `choice(BLANK, BLANK)` in `_method_definition_plain_class_body_member_method`.
+    - Dropping equal arms in every choice collapsed that to `BLANK` on enrich's second run over the layer, so the rule failed the fixpoint.
   - **The later passes** turn `alias($._reserved_identifier, $.identifier)` into the keyword arms `alias('<keyword>', $.identifier)` (`liftAliasedHiddenRuleBodies`, then the distribution), as python's relaxation already works.
   - **Wrappers stay.** Only `ALIAS` nodes change, so a `reserved(...)` or `PREC` wrapper around the site stays where it is.
   - **`_jsx_attribute_name`** is `alias($._jsx_identifier, $.property_identifier)`, the one site whose content is neither the word nor keywords. It is unreachable from `program` in the typescript dialect (implement, on the committed `.sittir/src/grammar.json`), so its rewrite is harmless and Recognition isn't broken.
@@ -693,6 +697,15 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
   - `node-model.ts`: the grammar-level `relaxes` table goes. A slot whose value is the word gains its reference's `relaxedKeywords` and `reservedWordsets`. `tools/src/validate/common.ts::relaxesOf` reads those.
   - `bindings/grammar-bindings.ts`: `relaxedTexts` and `relaxedFamilyOf` stop re-deriving relaxation from the rules (and `deriveGrammarBindings` stops calling `wordDisplaysOf`); they read the node model's slot lists.
   - `NodeMap.relaxedLiterals` and `relaxedDisplayLiterals` go, with every phase that carries them.
+- **The derive refuses a placed claim on the grammar's word.** In `deriveGrammarBindings`, a claim with a placement (`within` not empty) whose kind is the grammar's `word` fails with the grammar diagnostic `placed-claim-on-word` (`severity: 'fail'`, `canProceed: false`), and the derive makes no split for it.
+  - **Why.** The bindings spec §2.1: a bare identifier in a role slot stays an identifier, and the slot names its role.
+    - Without the refusal the derive realizes such a claim as a split, an alias over the word, which is a new word display.
+    - The unalias dissolves it on enrich's second run, so the only error was `layer-not-enrich-fixpoint` on the owners, naming no claim.
+  - The check comes before the literal branch, so a placed fixed-text claim on the word is refused too.
+  - The diagnostic names the claim (`details: { file, claim, within }`). Its proposal is to drop the claim, since the member that holds the slot names the role.
+  - It joins `UNEXPECTABLE_CODES` in `compiler/diagnostics/grammar-diagnostics.ts`, beside `literal-split-not-keyword`.
+  - **Cost:** one comparison per placed claim, at derive time only.
+  - **Today it refuses nothing.** No grammar with bindings has a placed claim on its word once the consumers table's edits are made: rust, typescript and python on master, go and java on the rule library.
 - **What stays.** `wordDisplaysOf` has one caller, `unaliasWordDisplays`, the first thing enrich runs (Step 3). `AssembledAlias` covers the 10 flat displays only; the 8 never reach `aliasEnvelopeStorages`. The sweep's work stands.
 
 **Parser ids.** Tree-sitter numbers alias symbols last, in name order, so dropping the 8 renumbers only the aliases after them. Every other id is unchanged.
@@ -712,7 +725,12 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
 - Slot types that named a word display name `Identifier`: typescript `member_expression.property` becomes `Identifier | PrivatePropertyIdentifier`, rust `field_expression.field` becomes `Identifier | IntegerLiteral`.
 - A relaxed keyword built at a slot is `identifier('type')`, accepted where that slot's word reference relaxes `type`.
 - The ids of `this_type`, `self_module`, `let_chain`, `method_declaration` and `signature_method_declaration` change (table above). Kind ids are public through `TSKindId`, so this is a row.
-- The portable surface is unchanged: the vocabulary already maps every word display to `identifier`. A diff under `packages/*/src/portable/` is Stop rule 4.
+- **The typescript label (portable).** A label is an `identifier` in its parent's `label` member (bindings spec §2.1), so typescript no longer claims `identifier.label`. Rust still does: its `label` is a compound kind, `'` and a `name`.
+  - The `label` member of `statement.labeled`, `statement.break`, `statement.continue`, `statement.block`, `statement.loop.counted` and `statement.loop.for_each` reads `V.Read<TypeScriptMap, 'identifier'>`, where it read `'identifier.label'`.
+  - The per-path member table's `{ readonly label: 'identifier.label' }` entries become `'identifier'`.
+  - `'identifier.label': TSKindId.StatementIdentifier` leaves the map.
+  - `portable-emit-unfit-slot` "identifier.label: arm 508 builds through its holder" goes (−1).
+- Otherwise the portable surface is unchanged: the vocabulary already maps every other word display to `identifier`. Any other diff under `packages/*/src/portable/` is Stop rule 4.
 - node-model.json5: the 8 entries and the `relaxes` table go; a word slot gains the two lists.
 
 **Example table** (builder slot names are master's; the exact call follows the regenerated surface):
@@ -721,7 +739,7 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
 |---|---|---|---|
 | ts `a.type` | `member_expression { object: identifier "a", property: property_identifier "type" }` (keyword token, shown #505) | `property: identifier "type"` (keyword token, shown #1) | `f.memberExpression({ object: 'a', property: 'type' })`: the `property` slot's word reference relaxes `type` |
 | ts `let x: T` | `type_annotation { type: type_identifier "T" }` | `type: identifier "T"` | `f.typeAnnotation('T')` |
-| ts `label: for(;;){}` | `labeled_statement { label: statement_identifier "label", body: for_statement }` | `label: identifier "label"` | `f.labeledStatement({ label: 'label', body: … })`; `bindings.scm` captures `@identifier.label` by position |
+| ts `label: for(;;){}` | `labeled_statement { label: statement_identifier "label", body: for_statement }`; portable `statement.labeled { label: identifier.label "label" }` | `label: identifier "label"`; portable `statement.labeled { label: identifier "label" }` | `f.labeledStatement({ label: 'label', body: … })`; `bindings.scm` claims nothing for the label: its `label` member names the role |
 | rust `s.field` | `field_expression { value: identifier "s", field: field_identifier "field" }` | `field: identifier "field"` | `f.fieldExpression({ value: 's', field: 'field' })` |
 | rust `S { field }` | `struct_expression { name: type_identifier "S", body: field_initializer_list { shorthand_field_initializer: shorthand_field_identifier "field" } }` | `name: identifier "S"`; the shorthand's content `identifier "field"` | `f.structExpression({ name: 'S', body: f.fieldInitializerList(f.shorthandFieldInitializer('field')) })` |
 
@@ -730,7 +748,8 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
 | file | after |
 |---|---|
 | `packages/typescript/grammar.sittir.ts:817–828, 846, 896` | the enriched form above |
-| `packages/typescript/bindings.scm:50, 505–514` | the four `@identifier` lines go, since `(identifier) @identifier` covers them. The label capture becomes positional: `(labeled_statement label: (identifier) @identifier.label)`, and the same for `break_statement` and `continue_statement`. Line 50's `name: (property_identifier)` becomes `name: (identifier)`. |
+| `packages/typescript/bindings.scm:50, 505–514` | lines 505, 506, 508, 509 and 514 go. `(identifier) @identifier` covers the four `@identifier` lines. 514, `(statement_identifier) @identifier.label`, gets no replacement: a label is an `identifier` in its parent's `label` member, and the member names the role (bindings spec §2.1). A positional claim on the word is refused (`placed-claim-on-word`). Line 50's `name: (property_identifier)` becomes `name: (identifier)`. |
+| `packages/types/src/vocabulary/features/labeled-control-flow/identifier.ts` | `identifier.label`'s `// claimed by rt` becomes `// claimed by r` |
 | `packages/rust/bindings.scm:508–510` | the three lines go |
 | `packages/codegen/src/bindings/pinned-vocabulary.ts:181, 193, 219, 315` | `K.Identifier`, told apart by the slot it sits in |
 | `packages/codegen/src/emitters/envelope-claims.ts:20` | the `MemberExpressionPropertyNodeSlot.PropertyIdentifier` claim is deleted |
@@ -743,9 +762,13 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
 **Stops** (none is known to fail; Step 1 checks each):
 1. **A site the Recognition doesn't cover.** A site aliased to one of the 8, in a rule reachable from the root, whose content holds anything but the word, keyword strings, and hidden rules of keyword strings. Report the rule and the site. `_jsx_attribute_name` is unreachable and doesn't count.
 2. **Render spacing.** `options.rs` `EdgeSite` boundary arms name `type_identifier` as a neighbour: rust #483 five times, typescript #510 six times. After this task they name `identifier`. A site with arms for both `identifier` and a dropped display carrying different marks is a stop: report the site and the two marks.
-3. **The bindings.** A claim that told kinds apart only by a word display and can't be said by position.
+3. **The bindings.** A claim that told kinds apart only by a word display, other than those the consumers table settles. A role is its slot's (bindings spec §2.1), and a placed claim on the word is never the fix.
 4. **The parse.** Any corpus tree that differs in anything but the 8 names (Step 1).
 5. **`layer-not-enrich-fixpoint`** naming a rule other than `member_expression`, `decorator_member_expression` and `ambient_declaration_module`.
+6. **The derived typescript layer doesn't evaluate.** After Step 4's `--write`, an edit callback in `packages/typescript/grammar.bindings.ts` throws.
+   - It was seen once, in a tree mid-run: `object`'s relax path `1/properties:/0/0/0` threw "member.members is not iterable".
+   - Recheck in a clean state after this amendment. If it persists, report the rule, the path and the error.
+7. **The typescript label slots' types.** After regen, typescript's generated portable map types the `label` slots (§ API rows) `identifier` without a hand-written override. If it gives another type, or needs an override, report the path and the type.
 
 Not a stop: the builders plan's typescript fold narrowing (`name: PropertyIdentifier` against `name: TypeIdentifier`) collapses, since both positions now take `identifier`. sittir-design drops that type pin.
 
@@ -761,18 +784,29 @@ Not a stop: the builders plan's typescript fold narrowing (`name: PropertyIdenti
     - a choice holding `$.identifier` beside a display arm.
 
     The results are `$.identifier`, `reserved('properties', alias('type', $.identifier))`, `choice($.identifier, alias($._reserved_identifier, $.identifier))`, and one word arm.
+  - Two more rows in the same file:
+    - a grammar holding `choice(BLANK, BLANK)` and no display: every rule comes back unchanged;
+    - a choice holding `$.identifier` beside a display arm: one word arm, as above.
+  - **The derive's refusal, red first:** `packages/codegen/src/bindings/__tests__/grammar-bindings.test.ts`. Over a minimal grammar with `word: 'identifier'`, the claim `(labeled_statement label: (identifier) @identifier.label)` fails with `placed-claim-on-word`, whose details name the claim, and the bindings hold no split. It fails before Step 4's refusal.
   - **The rust regression shape:** an inline hidden rule `_type_identifier: alias($.identifier, $.type_identifier)` referenced from two rules, run through `enrich` twice, gives equal rules, rule by rule. It fails with the transform placed after `EnrichCtx.create`.
   - A link unit test: a choice of `$.identifier` and two `alias('<keyword>', $.identifier)` arms under `reserved('properties', …)` yields one word reference with `relaxedKeywords` the two texts and `reservedWordsets` `['properties']`.
   - The example table, read and built in both storages, in `packages/{rust,typescript}/tests/alias-identity.test.ts` (with Task 6's rows).
 - [ ] **Step 3: Enrich.**
   - Add `unaliasWordDisplays` and call it first in `enrich` (on `baseRules`, before `mintInlineTextTokens`).
   - Remove the experiment's `SITTIR_EXPERIMENT_EARLY` flag, so the one placement is unconditional.
+  - Drop equal arms only in a choice holding a rewritten site (design).
   - Write the typescript layer's three sites in the enriched form.
   - `literalAliasStoragePlan` no longer calls `wordDisplaysOf`, since no display reaches it once the transform has run. Its skip of a literal aliased to the word itself stays. So `wordDisplaysOf` has one caller, `unaliasWordDisplays`.
 - [ ] **Step 4: Link and the readers,** as the design says.
+  - **The derive's refusal** (`placed-claim-on-word`, design). Step 2's refusal test passes. Its glossary edit is in Task 8.
   - **Then regenerate the derived bindings layers,** before any regen that judges the fixpoint: `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`.
   - **Why the order matters.** The `packages/typescript/grammar.bindings.ts` written before this task carries display aliases in its edit callbacks (`alias("constructor", $.property_identifier)`, `$.statement_identifier`, `$.shorthand_property_identifier`). Enrich now dissolves them, so the stale file fails `layer-not-enrich-fixpoint` on typescript's remaining 11 rules.
-  - **Expected** after `--write`: the three `packages/*/grammar.bindings.ts` name none of the 8. A name that survives means the derivation still names a display: Stop rule 4.
+  - **Expected** after `--write`:
+    - the three `packages/*/grammar.bindings.ts` name none of the 8, and typescript's holds no `label_identifier`;
+    - no `placed-claim-on-word`;
+    - typescript's layer evaluates (stop 6).
+
+    A display name that survives means the derivation still names a display: Stop rule 4.
 - [ ] **Step 5: The consumers table.**
 - [ ] **Step 6: Verify.**
   - The Step 2 tests pass.
@@ -916,8 +950,9 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
     - `resolvedModelNodes`, `NodeModelAlias` and `NodeModelEntry`;
     - `wordLeafKinds`;
     - `refuseVisibleContent`;
-    - `unaliasWordDisplays`: rewrites each alias to a word display (`wordDisplaysOf`) to the word, a keyword arm to `alias('<keyword>', <word>)`, so the parser issues the word at those sites.
-  - `replace` `wordDisplaysOf`: its callers are `literalAliasStoragePlan` and `unaliasWordDisplays`, both in enrich; link no longer asks it. `edit` `stampParserVisibility`, `dedupeWordArms` and `stampReservedWordsets` for the word reference's `relaxedKeywords` and `reservedWordsets`.
+    - `unaliasWordDisplays`: rewrites each alias to a word display (`wordDisplaysOf`) to the word, a keyword arm to `alias('<keyword>', <word>)`, so the parser issues the word at those sites. Only a choice holding a site it rewrote drops an equal arm.
+  - `replace` `wordDisplaysOf`: its one caller is `unaliasWordDisplays`, the first pass of enrich; link no longer asks it.
+  - `edit` `deriveGrammarBindings`: a placed claim on the grammar's word is refused with `placed-claim-on-word`, naming the claim, since a word in a role slot stays the word and the slot names its role. `edit` `stampParserVisibility`, `dedupeWordArms` and `stampReservedWordsets` for the word reference's `relaxedKeywords` and `reservedWordsets`.
   - `edit` `assemble`'s entry: it builds each alias in its main loop, fills `nodeByKindId` right after `collectAnonymousNodes`, and reads every alias's storage node once.
   - `delete` each of these that has an entry: `layoutNodeOf`, `layoutDisplaysOf`, `copyAliasEnvelopeBodies`, `linkAliasStorages`, `aliasStorageOf`, `aliasPatternLeaf`, `placedAlias`, `UnreservedWordFactory`, `unreservedWordFactory`, `slotUnreservedAliases`, `refuseSharedRowContent`, `emitPlacedAliasFactory`, `emitUnreservedWordFactory`.
   - Search `scope="docs"` for each deleted name and edit the prose.
@@ -943,10 +978,12 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
       - model type `'alias'` now means an alias over a visible kind, and `'supertypeEnvelope'` names the supertype envelopes;
     - § Dispatch removed, the sweep's batch sizes with the R5 count, and § What the alias declares;
     - the 3 fixed-text aliases' native move, with their probes;
-    - the moved `identifier.label` unfit row;
+    - the `identifier.label` unfit row, gone (−1);
     - each moved validation row with its cause, and the `validate history` diff;
     - the go, java and csharp inventory, as a note for engine-api's rebase:
       - go: `field_identifier`, `label_name`, `package_identifier`, `type_identifier` ← `identifier`; `type_constraint` ← hidden `_type`, also flat ← `type_elem`;
       - java: `type_identifier`;
+      - go's `(label_name) @identifier.label` goes as typescript's label line does;
+      - go's 11 primitive-type claims on `type_identifier`, e.g. `((type_identifier) @type.primitive.integral.int8 (#eq? … "int8"))`, need a ruling at the rebase. Without the display, `(identifier)` with the same text test also matches a value named `int`.
       - csharp: `element_binding_expression`, an envelope over the list `arguments`, also flat ← `bracketed_argument_list`; `implicit_parameter`, a flat polymorph over `identifier`.
 - [ ] **Step 5: Report** to sittir-brainstorm with the PR link, the head sha and the API rows. Tick this plan's steps and update its Status line on the branch.
