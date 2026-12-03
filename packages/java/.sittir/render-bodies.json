@@ -677,6 +677,40 @@
 			"field": "assignment_expression_after"
 		}
 	],
+	"asterisk": [
+		{
+			"kind": "seam",
+			"field": "asterisk_before"
+		},
+		{
+			"kind": "slot",
+			"name": "name"
+		},
+		{
+			"kind": "seam",
+			"field": "dot_before"
+		},
+		{
+			"kind": "text",
+			"text": "."
+		},
+		{
+			"kind": "seam",
+			"field": "dot_after"
+		},
+		{
+			"kind": "seam",
+			"field": "star_before"
+		},
+		{
+			"kind": "text",
+			"text": "*"
+		},
+		{
+			"kind": "seam",
+			"field": "asterisk_after"
+		}
+	],
 	"binary_expression": [
 		{
 			"kind": "seam",
@@ -2913,51 +2947,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "asterisk",
-					"body": [
-						{
-							"kind": "seam",
-							"field": "dot_before"
-						},
-						{
-							"kind": "text",
-							"text": "."
-						},
-						{
-							"kind": "seam",
-							"field": "dot_after"
-						},
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "asterisk",
-									"body": [
-										{
-											"kind": "seam",
-											"field": "star_before"
-										},
-										{
-											"kind": "slot",
-											"name": "asterisk"
-										},
-										{
-											"kind": "seam",
-											"field": "star_after"
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
+			"name": "argument"
 		},
 		{
 			"kind": "seam",

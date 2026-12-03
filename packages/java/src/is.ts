@@ -530,6 +530,9 @@ export interface IsGuards {
 	importDeclaration<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ImportDeclaration };
+	asterisk<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Asterisk };
 	enumDeclaration<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.EnumDeclaration };
@@ -1149,7 +1152,6 @@ export interface IsGuards {
 	requiresModifier<T extends { readonly $type: number } | number>(
 		v: T
 	): v is NarrowTo<T, KindMembers[TSKindId.RequiresModifier]>;
-	asterisk<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, TSKindId.Asterisk>;
 	integralType<T extends { readonly $type: number } | number>(
 		v: T
 	): v is NarrowTo<T, KindMembers[TSKindId.IntegralType]>;
@@ -1407,6 +1409,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ElementValuePair_guard = _g(TSKindId.ElementValuePair);
 	const _kind_ElementValueArrayInitializer_guard = _g(TSKindId.ElementValueArrayInitializer);
 	const _kind_ModuleBody_guard = _g(TSKindId.ModuleBody);
+	const _kind_Asterisk_guard = _g(TSKindId.Asterisk);
 	const _kind_EnumBody_guard = _g(TSKindId.EnumBody);
 	const _kind_EnumBodyDeclarations_guard = _g(TSKindId.EnumBodyDeclarations);
 	const _kind_EnumConstant_guard = _g(TSKindId.EnumConstant);
@@ -1451,7 +1454,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_StringFragment_guard = _g(TSKindId.StringFragment);
 	const _kind_MultilineStringFragment_guard = _g(TSKindId.MultilineStringFragment);
 	const _kind_RequiresModifier_guard = _mg(TSKindId.RequiresModifier);
-	const _kind_Asterisk_guard = _mg(TSKindId.Asterisk);
 	const _kind_IntegralType_guard = _mg(TSKindId.IntegralType);
 	const _kind_FloatingPointType_guard = _mg(TSKindId.FloatingPointType);
 	const _kind_BooleanType_guard = _mg(TSKindId.BooleanType);
@@ -1760,6 +1762,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		providesModuleDirective: _kind_ProvidesModuleDirective_guard,
 		packageDeclaration: _kind_PackageDeclaration_guard,
 		importDeclaration: _kind_ImportDeclaration_guard,
+		asterisk: _kind_Asterisk_guard,
 		enumDeclaration: _kind_EnumDeclaration_guard,
 		enumBody: _kind_EnumBody_guard,
 		enumBodyDeclarations: _kind_EnumBodyDeclarations_guard,
@@ -1865,7 +1868,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		nullLiteral: _kind_NullLiteral_guard,
 		underscorePattern: _kind_UnderscorePattern_guard,
 		requiresModifier: _kind_RequiresModifier_guard,
-		asterisk: _kind_Asterisk_guard,
 		integralType: _kind_IntegralType_guard,
 		floatingPointType: _kind_FloatingPointType_guard,
 		booleanType: _kind_BooleanType_guard,

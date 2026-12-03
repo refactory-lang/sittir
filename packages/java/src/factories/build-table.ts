@@ -414,33 +414,6 @@ export interface Routes<Table extends AnyTable> {
 		readonly identifier: Routes<Table>['packageDeclaration$identifier'];
 		readonly scopedIdentifier: Routes<Table>['packageDeclaration$scopedIdentifier'];
 	};
-	readonly importDeclaration$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildImportDeclaration']>[0], 'name'> & {
-			name: ArgsOf<Table['buildIdentifier']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildImportDeclaration']>[0], 'name'> & { name: ArgsOf<Table['buildIdentifier']> }
-			>,
-		options?: OptionsArg<Table['buildImportDeclaration']>
-	) => ReturnType<Table['buildImportDeclaration']>;
-	readonly importDeclaration$scopedIdentifier: <
-		const V extends OmitEach<ArgsOf<Table['buildImportDeclaration']>[0], 'name'> &
-			ArgsOf<Table['buildScopedIdentifier']>[0]
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildImportDeclaration']>[0], 'name'> & ArgsOf<Table['buildScopedIdentifier']>[0]
-			>,
-		options?: OptionsArg<Table['buildImportDeclaration']>
-	) => ReturnType<Table['buildImportDeclaration']>;
-	readonly importDeclaration: Table['buildImportDeclaration'] & {
-		readonly identifier: Routes<Table>['importDeclaration$identifier'];
-		readonly scopedIdentifier: Routes<Table>['importDeclaration$scopedIdentifier'];
-	};
 	readonly enumBody: Table['enumBody$seated'];
 	readonly explicitConstructorInvocation$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildExplicitConstructorInvocation']>[0], 'content'> &
@@ -504,7 +477,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly declaration: {
 		readonly module: Table['buildModuleDeclaration'];
 		readonly package: Routes<Table>['packageDeclaration'];
-		readonly import: Routes<Table>['importDeclaration'];
+		readonly import: Table['buildImportDeclaration'];
 		readonly class: Table['buildClassDeclaration'];
 		readonly record: Table['buildRecordDeclaration'];
 		readonly interface: Table['buildInterfaceDeclaration'];
@@ -1153,7 +1126,8 @@ export interface Ir<Table extends AnyTable> {
 	readonly usesModuleDirective: Table['buildUsesModuleDirective'];
 	readonly providesModuleDirective: Table['buildProvidesModuleDirective'];
 	readonly packageDeclaration: Routes<Table>['packageDeclaration'];
-	readonly importDeclaration: Routes<Table>['importDeclaration'];
+	readonly importDeclaration: Table['buildImportDeclaration'];
+	readonly asterisk: Table['buildAsterisk'];
 	readonly enumDeclaration: Table['buildEnumDeclaration'];
 	readonly enumBody: Routes<Table>['enumBody'];
 	readonly enumBodyDeclarations: Table['buildEnumBodyDeclarations'];
@@ -1227,7 +1201,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly false: typeof F.buildFalse;
 	readonly nullLiteral: typeof F.buildNullLiteral;
 	readonly underscorePattern: typeof F.buildUnderscorePattern;
-	readonly asterisk: typeof F.buildAsterisk;
 	readonly booleanType: typeof F.buildBooleanType;
 	readonly voidType: typeof F.buildVoidType;
 	readonly this: typeof F.buildThis;
@@ -1559,18 +1532,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			scopedIdentifier: packageDeclaration$scopedIdentifier
 		} as const)
 	);
-	const importDeclaration$identifier: Routes<Table>['importDeclaration$identifier'] = K.importDeclaration$identifier(
-		$at('buildImportDeclaration'),
-		$at('buildIdentifier')
-	);
-	const importDeclaration$scopedIdentifier: Routes<Table>['importDeclaration$scopedIdentifier'] =
-		K.importDeclaration$scopedIdentifier($at('buildImportDeclaration'), $at('buildScopedIdentifier'));
-	const importDeclaration: Routes<Table>['importDeclaration'] = Object.freeze(
-		Object.assign(delegate($at('buildImportDeclaration')), {
-			identifier: importDeclaration$identifier,
-			scopedIdentifier: importDeclaration$scopedIdentifier
-		} as const)
-	);
 	const enumBody: Routes<Table>['enumBody'] = $at('enumBody$seated');
 	const explicitConstructorInvocation$arm1: Routes<Table>['explicitConstructorInvocation$arm1'] =
 		K.explicitConstructorInvocation$arm1(
@@ -1630,7 +1591,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	const declaration: Routes<Table>['declaration'] = Object.freeze({
 		module: $at('buildModuleDeclaration'),
 		package: packageDeclaration,
-		import: importDeclaration,
+		import: $at('buildImportDeclaration'),
 		class: $at('buildClassDeclaration'),
 		record: $at('buildRecordDeclaration'),
 		interface: $at('buildInterfaceDeclaration'),
@@ -2022,7 +1983,8 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		usesModuleDirective: $at('buildUsesModuleDirective'),
 		providesModuleDirective: $at('buildProvidesModuleDirective'),
 		packageDeclaration: packageDeclaration,
-		importDeclaration: importDeclaration,
+		importDeclaration: $at('buildImportDeclaration'),
+		asterisk: $at('buildAsterisk'),
 		enumDeclaration: $at('buildEnumDeclaration'),
 		enumBody: enumBody,
 		enumBodyDeclarations: $at('buildEnumBodyDeclarations'),
@@ -2096,7 +2058,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		false: F.buildFalse,
 		nullLiteral: F.buildNullLiteral,
 		underscorePattern: F.buildUnderscorePattern,
-		asterisk: F.buildAsterisk,
 		booleanType: F.buildBooleanType,
 		voidType: F.buildVoidType,
 		this: F.buildThis,

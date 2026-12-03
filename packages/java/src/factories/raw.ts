@@ -96,7 +96,7 @@ export const buildUsesModuleDirective = dispatched(() => backend().buildUsesModu
 export const buildProvidesModuleDirective = dispatched(() => backend().buildProvidesModuleDirective);
 export const buildPackageDeclaration = dispatched(() => backend().buildPackageDeclaration);
 export const buildImportDeclaration = dispatched(() => backend().buildImportDeclaration);
-export const buildAsterisk = O.buildAsterisk;
+export const buildAsterisk = dispatched(() => backend().buildAsterisk);
 export const buildEnumDeclaration = dispatched(() => backend().buildEnumDeclaration);
 export const buildEnumBody = dispatched(() => backend().buildEnumBody);
 export const buildEnumBodyDeclarations = dispatched(() => backend().buildEnumBodyDeclarations);

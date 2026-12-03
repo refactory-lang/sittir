@@ -4940,23 +4940,24 @@
           ]
         },
         {
-          "type": "SYMBOL",
-          "name": "_name"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_import_declaration_optional1",
-              "metadata": {
-                "symbolSource": "group-lift"
+          "type": "FIELD",
+          "name": "argument",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_name"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "asterisk"
               }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+            ]
+          },
+          "metadata": {
+            "fieldSource": "override"
+          }
         },
         {
           "type": "STRING",
@@ -4965,8 +4966,28 @@
       ]
     },
     "asterisk": {
-      "type": "STRING",
-      "value": "*"
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_name"
+          },
+          "metadata": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "."
+        },
+        {
+          "type": "STRING",
+          "value": "*"
+        }
+      ]
     },
     "enum_declaration": {
       "type": "SEQ",
@@ -9548,29 +9569,6 @@
         "hoisted": true
       }
     },
-    "_import_declaration_optional1": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "."
-        },
-        {
-          "type": "FIELD",
-          "name": "asterisk",
-          "content": {
-            "type": "SYMBOL",
-            "name": "asterisk"
-          },
-          "metadata": {
-            "fieldSource": "enriched"
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "enum_constants": {
       "type": "SEQ",
       "members": [
@@ -10894,7 +10892,6 @@
     "_for_statement_optional2",
     "_annotation_argument_list_optional1",
     "_exports_module_directive_optional1",
-    "_import_declaration_optional1",
     "_variable_declarator_optional1",
     "__method_header_optional1",
     "_formal_parameters_optional1",

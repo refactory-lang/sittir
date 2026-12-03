@@ -7806,24 +7806,21 @@ function withPackageDeclaration(node: object, setter: string, args: readonly unk
 	throw new Error(`package_declaration has no $with.${setter}`);
 }
 
-export function buildImportDeclaration<NameSlot extends T.ImportDeclaration.Config['name']>(
-	config: RefusingConfig<T.ImportDeclaration.Config, { name: NameSlot }>
+export function buildImportDeclaration<ArgumentSlot extends T.ImportDeclaration.Config['argument']>(
+	config: RefusingConfig<T.ImportDeclaration.Config, { argument: ArgumentSlot }>
 ): T.ImportDeclaration.Bound;
 export function buildImportDeclaration(config: T.ImportDeclaration.Config): T.ImportDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportDeclaration, [config]);
 	const _static = strictBooleanStorage(config.static);
-	const _name = config.name;
-	const _asterisk = strictBooleanStorage(config.asterisk);
+	const _argument = config.argument;
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_declaration', { static: _static, name: _name, asterisk: _asterisk });
+	if (handle !== undefined) admitChildren(handle, 'import_declaration', { static: _static, argument: _argument });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportDeclaration as const, { _static, _name, _asterisk });
+	handle?.verifyStored?.(TSKindId.ImportDeclaration as const, { _static, _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportDeclaration as const);
 		if (_static) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _name);
-		if (_asterisk) storeFlag(record.data, record.base + 2, 2);
+		storeCell(arena, record, 3, 3, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.ImportDeclaration.Bound;
 	});
@@ -7832,35 +7829,28 @@ export function buildImportDeclaration(config: T.ImportDeclaration.Config): T.Im
 function buildImportDeclaration$patch(source: object, config: T.ImportDeclaration.Config): T.ImportDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportDeclaration, [config]);
 	const _static = strictBooleanStorage(config.static);
-	const _name = config.name;
-	const _asterisk = strictBooleanStorage(config.asterisk);
+	const _argument = config.argument;
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_declaration', { static: _static, name: _name, asterisk: _asterisk });
+	if (handle !== undefined) admitChildren(handle, 'import_declaration', { static: _static, argument: _argument });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportDeclaration as const, { _static, _name, _asterisk });
+	handle?.verifyStored?.(TSKindId.ImportDeclaration as const, { _static, _argument });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportDeclaration as const);
 		patchFlag(record, 2, 1, _static);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchFlag(record, 2, 2, _asterisk);
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'argument', _argument));
 		const node = arena.view(record);
 		return node as unknown as T.ImportDeclaration.Bound;
 	});
 }
 function buildImportDeclaration$set(
 	source: object,
-	...[slot, input]:
-		| ['static', Partial<T.ImportDeclaration.Config>]
-		| ['name', Partial<T.ImportDeclaration.Config>]
-		| ['asterisk', Partial<T.ImportDeclaration.Config>]
+	...[slot, input]: ['static', Partial<T.ImportDeclaration.Config>] | ['argument', Partial<T.ImportDeclaration.Config>]
 ): T.ImportDeclaration.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'static':
-			case 'name':
-			case 'asterisk':
+			case 'argument':
 				return buildImportDeclaration$patch(source, { ...(inputs.config as T.ImportDeclaration.Config), ...input });
 		}
 	}
@@ -7877,28 +7867,16 @@ function buildImportDeclaration$set(
 				_static
 			) as unknown as T.ImportDeclaration.Bound;
 		}
-		case 'name': {
+		case 'argument': {
 			const config = input;
-			const _name = config.name;
+			const _argument = config.argument;
 			return setSlot(
 				source,
 				TSKindId.ImportDeclaration as const,
 				'import_declaration',
 				1,
-				'name',
-				_name
-			) as unknown as T.ImportDeclaration.Bound;
-		}
-		case 'asterisk': {
-			const config = input;
-			const _asterisk = strictBooleanStorage(config.asterisk);
-			return setSlot(
-				source,
-				TSKindId.ImportDeclaration as const,
-				'import_declaration',
-				2,
-				'asterisk',
-				_asterisk
+				'argument',
+				_argument
 			) as unknown as T.ImportDeclaration.Bound;
 		}
 	}
@@ -7910,19 +7888,54 @@ function withImportDeclaration(node: object, setter: string, args: readonly unkn
 			return applySetter(args, (value?: Admit<NonNullable<T.ImportDeclaration.Config>['static']>) =>
 				rebuilt(node, handle, () => buildImportDeclaration$set(node, 'static', { static: value }))
 			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
-				rebuilt(node, handle, () => buildImportDeclaration$set(node, 'name', { name: value }))
-			);
-		case 'asterisk':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImportDeclaration.Config>['asterisk']>) =>
-				rebuilt(node, handle, () => buildImportDeclaration$set(node, 'asterisk', { asterisk: value }))
+		case 'argument':
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier | T.Asterisk>) =>
+				rebuilt(node, handle, () => buildImportDeclaration$set(node, 'argument', { argument: value }))
 			);
 	}
 	throw new Error(`import_declaration has no $with.${setter}`);
 }
 
-export const buildAsterisk: TSKindId.Asterisk = TSKindId.Asterisk;
+export function buildAsterisk<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
+	value: V & RefuseUndeclared<V>
+): T.Asterisk.Bound;
+export function buildAsterisk(value: Admit<T.Identifier | T.ScopedIdentifier>): T.Asterisk.Bound {
+	const _name = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'asterisk', { name: _name });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.Asterisk as const, { _name });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.Asterisk as const);
+		storeCell(arena, record, 2, 2, _name);
+		const node = arena.view(record);
+		return node as unknown as T.Asterisk.Bound;
+	});
+}
+
+function buildAsterisk$patch(source: object, value: Admit<T.Identifier | T.ScopedIdentifier>): T.Asterisk.Bound {
+	const _name = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'asterisk', { name: _name });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.Asterisk as const, { _name });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.Asterisk as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		const node = arena.view(record);
+		return node as unknown as T.Asterisk.Bound;
+	});
+}
+function withAsterisk(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
+				rebuilt(node, handle, () => buildAsterisk$patch(node, value))
+			);
+	}
+	throw new Error(`asterisk has no $with.${setter}`);
+}
 
 export function buildEnumDeclaration<
 	ModifiersSlot extends T.EnumDeclaration.Config['modifiers'],
@@ -18934,7 +18947,7 @@ export type FluentKindMap = {
 	provides_module_directive: T.ProvidesModuleDirective.Bound;
 	package_declaration: T.PackageDeclaration.Bound;
 	import_declaration: T.ImportDeclaration.Bound;
-	asterisk: T.Asterisk;
+	asterisk: T.Asterisk.Bound;
 	enum_declaration: T.EnumDeclaration.Bound;
 	enum_body: T.EnumBody.Bound;
 	enum_body_declarations: T.EnumBodyDeclarations.Bound;
@@ -19321,6 +19334,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		250: withProvidesModuleDirective,
 		251: withPackageDeclaration,
 		252: withImportDeclaration,
+		253: withAsterisk,
 		254: withEnumDeclaration,
 		255: withEnumBody,
 		256: withEnumBodyDeclarations,
@@ -19483,6 +19497,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		250: 4,
 		251: 4,
 		252: 4,
+		253: 3,
 		254: 6,
 		255: 4,
 		256: 3,
@@ -19645,6 +19660,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		250: 2,
 		251: 2,
 		252: 3,
+		253: 2,
 		254: 2,
 		255: 2,
 		256: 2,
@@ -19971,9 +19987,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		252: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_name'],
-			[2, 1]
+			[3, 3, 3, 1, 0, '_argument']
 		],
+		253: [[2, 2, 3, 1, 0, '_name']],
 		254: [
 			[2, 2, 3, 1, 0, '_modifiers'],
 			[5, 3, 3, 1, 0, '_name'],

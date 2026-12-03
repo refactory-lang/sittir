@@ -68,7 +68,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	escape_sequence_text: { factory: (content: string) => _resolveByKind('escape_sequence_text', content) },
 	null_literal: { values: ['null'], factory: () => F.buildNullLiteral },
 	underscore_pattern: { values: ['_'], factory: () => F.buildUnderscorePattern },
-	asterisk: { values: ['*'], factory: () => F.buildAsterisk },
 	boolean_type: { values: ['boolean'], factory: () => F.buildBooleanType },
 	void_type: { values: ['void'], factory: () => F.buildVoidType },
 	this: { values: ['this'], factory: () => F.buildThis },
@@ -174,7 +173,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'multiline_string_fragment',
 	'null_literal',
 	'underscore_pattern',
-	'asterisk',
 	'boolean_type',
 	'void_type',
 	'this',
@@ -202,7 +200,6 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'false',
 	'null_literal',
 	'underscore_pattern',
-	'asterisk',
 	'boolean_type',
 	'void_type',
 	'this',
@@ -390,7 +387,7 @@ const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
 	69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97,
 	98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 119, 135, 136, 137, 138,
-	139, 140, 141, 142, 143, 144, 145, 146, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 246, 253, 294, 295
+	139, 140, 141, 142, 143, 144, 145, 146, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 246, 294, 295
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	decimal_floating_point_literal: new Set([122, 123, 124, 125, 126, 127]),
@@ -454,6 +451,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		236, 240, 273, 291, 292, 293, 294, 295, 312, 319, 329, 330, 333, 334, 372
 	]),
 	uses_module_directive: new Set([1, 273]),
+	asterisk: new Set([1, 273]),
 	superclass: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 290, 291, 292, 293, 294, 295, 372]),
 	super_interfaces: new Set([265]),
 	permits: new Set([265]),
@@ -680,6 +678,7 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	element_value_array_initializer: TSKindId.ElementValueArrayInitializer,
 	module_body: TSKindId.ModuleBody,
 	uses_module_directive: TSKindId.UsesModuleDirective,
+	asterisk: TSKindId.Asterisk,
 	enum_body_declarations: TSKindId.EnumBodyDeclarations,
 	modifiers: TSKindId.Modifiers,
 	type_parameters: TSKindId.TypeParameters,
@@ -772,6 +771,7 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'marker_annotation',
 	'element_value_array_initializer',
 	'uses_module_directive',
+	'asterisk',
 	'superclass',
 	'super_interfaces',
 	'permits',
@@ -869,6 +869,8 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return (coerceToModuleBody as (...args: unknown[]) => unknown)(...children);
 		case 'uses_module_directive':
 			return F.buildUsesModuleDirective(children[0] as Parameters<typeof F.buildUsesModuleDirective>[0]);
+		case 'asterisk':
+			return F.buildAsterisk(children[0] as Parameters<typeof F.buildAsterisk>[0]);
 		case 'enum_body_declarations':
 			return (coerceToEnumBodyDeclarations as (...args: unknown[]) => unknown)(...children);
 		case 'modifiers':
@@ -1399,7 +1401,8 @@ const _K42: readonly string[] = [
 	'marker_annotation',
 	'annotation'
 ];
-const _K43: readonly string[] = [
+const _K43: readonly string[] = ['scoped_identifier', 'asterisk'];
+const _K44: readonly string[] = [
 	'field_declaration',
 	'record_declaration',
 	'method_declaration',
@@ -1412,8 +1415,8 @@ const _K43: readonly string[] = [
 	'static_initializer',
 	'constructor_declaration'
 ];
-const _K44: readonly string[] = ['explicit_constructor_invocation_arm1', 'explicit_constructor_invocation_arm2'];
-const _K45: readonly string[] = [
+const _K45: readonly string[] = ['explicit_constructor_invocation_arm1', 'explicit_constructor_invocation_arm2'];
+const _K46: readonly string[] = [
 	'annotation_type_element_declaration',
 	'constant_declaration',
 	'class_declaration',
@@ -1421,7 +1424,7 @@ const _K45: readonly string[] = [
 	'enum_declaration',
 	'annotation_type_declaration'
 ];
-const _K46: readonly string[] = [
+const _K47: readonly string[] = [
 	'constant_declaration',
 	'enum_declaration',
 	'method_declaration',
@@ -1430,7 +1433,7 @@ const _K46: readonly string[] = [
 	'record_declaration',
 	'annotation_type_declaration'
 ];
-const _K47: readonly string[] = [
+const _K48: readonly string[] = [
 	'assignment_expression',
 	'binary_expression',
 	'instanceof_expression',
@@ -1459,10 +1462,10 @@ const _K47: readonly string[] = [
 	'switch_expression',
 	'array_initializer'
 ];
-const _K48: readonly string[] = ['type_identifier', 'scoped_type_identifier'];
-const _K49: readonly string[] = ['dimensions_expr', 'dimensions'];
-const _K50: readonly string[] = ['this', 'super'];
-const _K51: readonly string[] = [
+const _K49: readonly string[] = ['type_identifier', 'scoped_type_identifier'];
+const _K50: readonly string[] = ['dimensions_expr', 'dimensions'];
+const _K51: readonly string[] = ['this', 'super'];
+const _K52: readonly string[] = [
 	'pattern',
 	'assignment_expression',
 	'binary_expression',
@@ -1491,9 +1494,9 @@ const _K51: readonly string[] = [
 	'cast_expression',
 	'switch_expression'
 ];
-const _K52: readonly string[] = ['formal_parameter', 'spread_parameter'];
-const _K53: readonly string[] = ['string_fragment'];
-const _K54: readonly string[] = [
+const _K53: readonly string[] = ['formal_parameter', 'spread_parameter'];
+const _K54: readonly string[] = ['string_fragment'];
+const _K55: readonly string[] = [
 	'escape_sequence_arm1',
 	'escape_sequence_arm2',
 	'escape_sequence_arm3',
@@ -1501,8 +1504,8 @@ const _K54: readonly string[] = [
 	'escape_sequence_arm5',
 	'string_interpolation'
 ];
-const _K55: readonly string[] = ['multiline_string_fragment'];
-const _K56: readonly string[] = ['multiline_string_literal_arm1', 'string_interpolation'];
+const _K56: readonly string[] = ['multiline_string_fragment'];
+const _K57: readonly string[] = ['multiline_string_literal_arm1', 'string_interpolation'];
 
 export function coerceToProgram(): T.EmptyProgram;
 export function coerceToProgram<const A extends T.Program.LooseArgs>(
@@ -4177,16 +4180,10 @@ export function resolveImportDeclaration_static(
 	return _resolveBooleanKeyword(value);
 }
 
-export function resolveImportDeclaration_name(
-	value: T.ImportDeclaration.LooseConfig['name']
-): Admit<T.ImportDeclaration['_name']> {
-	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K11, _K40);
-}
-
-export function resolveImportDeclaration_asterisk(
-	value: T.ImportDeclaration.LooseConfig['asterisk']
-): Admit<T.ImportDeclaration['_asterisk']> {
-	return _resolveBooleanKeyword(value);
+export function resolveImportDeclaration_argument(
+	value: T.ImportDeclaration.LooseConfig['argument']
+): Admit<T.ImportDeclaration['_argument']> {
+	return _resolveOne<T.Identifier | T.ScopedIdentifier | T.Asterisk>(value, _K11, _K43);
 }
 
 export function coerceToImportDeclaration<const I extends T.ImportDeclaration.Loose>(
@@ -4200,13 +4197,28 @@ export function coerceToImportDeclaration(
 	currentHandle()?.admit?.(TSKindId.ImportDeclaration, [input]);
 	return F.buildImportDeclaration({
 		static: resolveImportDeclaration_static(input.static),
-		name: resolveImportDeclaration_name(input.name),
-		asterisk: resolveImportDeclaration_asterisk(input.asterisk)
+		argument: resolveImportDeclaration_argument(input.argument)
 	});
 }
 
-export function coerceToAsterisk(_input?: T.Asterisk.Loose): typeof F.buildAsterisk {
-	return F.buildAsterisk;
+export function resolveAsterisk_name(value: T.Asterisk.LooseConfig['name']): Admit<T.Asterisk['_name']> {
+	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K11, _K40);
+}
+
+export function coerceToAsterisk<const I extends T.Asterisk.Loose>(
+	input: RefusingInput<I, T.Asterisk.Loose>
+): ReturnType<typeof F.buildAsterisk>;
+export function coerceToAsterisk(input: T.Asterisk.Loose): ReturnType<typeof F.buildAsterisk> {
+	if (isNodeOfKind(input, TSKindId.Asterisk)) return input as unknown as ReturnType<typeof F.buildAsterisk>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'name', TSKindId.Asterisk))
+		currentHandle()?.admit?.(TSKindId.Asterisk, [input], undefined, true);
+	return F.buildAsterisk(
+		_resolveOne<T.Identifier | T.ScopedIdentifier>(
+			configFieldOr(input, 'name', () => input, TSKindId.Asterisk),
+			_K11,
+			_K40
+		)
+	);
 }
 
 export function resolveEnumDeclaration_modifiers(
@@ -4321,7 +4333,7 @@ export function coerceToEnumBodyDeclarations(
 					| T.StaticInitializer
 					| T.ConstructorDeclaration
 					| TSKindId.Semi
-				>(_v, _K0, _K43)
+				>(_v, _K0, _K44)
 			),
 			(item) => coerceMixedEnumStorage(item, [[';', TSKindId.Semi] as const])
 		) as unknown as Parameters<typeof F.buildEnumBodyDeclarations>)
@@ -4758,7 +4770,7 @@ export function coerceToClassBody(...input: T.ClassBody.LooseArgs): ReturnType<t
 					| T.StaticInitializer
 					| T.ConstructorDeclaration
 					| TSKindId.Semi
-				>(_v, _K0, _K43)
+				>(_v, _K0, _K44)
 			),
 			(item) => coerceMixedEnumStorage(item, [[';', TSKindId.Semi] as const])
 		) as unknown as Parameters<typeof F.buildClassBody>)
@@ -4893,7 +4905,7 @@ export function coerceToConstructorBody(input?: T.ConstructorBody.Loose): Return
 export function resolveExplicitConstructorInvocation_content(
 	value: T.ExplicitConstructorInvocation.LooseConfig['content']
 ): Admit<T.ExplicitConstructorInvocation['_content']> {
-	return _resolveOne<T.ExplicitConstructorInvocationArm1 | T.ExplicitConstructorInvocationArm2>(value, _K0, _K44);
+	return _resolveOne<T.ExplicitConstructorInvocationArm1 | T.ExplicitConstructorInvocationArm2>(value, _K0, _K45);
 }
 
 export function resolveExplicitConstructorInvocation_arguments(
@@ -5110,7 +5122,7 @@ export function coerceToAnnotationTypeBody(
 					| T.EnumDeclaration
 					| T.AnnotationTypeDeclaration
 					| TSKindId.Semi
-				>(_v, _K0, _K45)
+				>(_v, _K0, _K46)
 			),
 			(item) => coerceMixedEnumStorage(item, [[';', TSKindId.Semi] as const])
 		) as unknown as Parameters<typeof F.buildAnnotationTypeBody>)
@@ -5299,7 +5311,7 @@ export function coerceToInterfaceBody(...input: T.InterfaceBody.LooseArgs): Retu
 					| T.RecordDeclaration
 					| T.AnnotationTypeDeclaration
 					| TSKindId.Semi
-				>(_v, _K0, _K46)
+				>(_v, _K0, _K47)
 			),
 			(item) => coerceMixedEnumStorage(item, [[';', TSKindId.Semi] as const])
 		) as unknown as Parameters<typeof F.buildInterfaceBody>)
@@ -5368,7 +5380,7 @@ export function resolveVariableDeclarator_value(
 	value: T.VariableDeclarator.LooseConfig['value']
 ): Admit<T.VariableDeclarator['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Expression | T.ArrayInitializer>(value, _K5, _K47)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Expression | T.ArrayInitializer>(value, _K5, _K48)),
 		[]
 	);
 }
@@ -5495,7 +5507,7 @@ export function coerceToScopedTypeIdentifier(
 export function resolveGenericType_content(
 	value: T.GenericType.LooseConfig['content']
 ): Admit<T.GenericType['_content']> {
-	return _resolveOne<T.TypeIdentifier | T.ScopedTypeIdentifier>(value, _K0, _K48);
+	return _resolveOne<T.TypeIdentifier | T.ScopedTypeIdentifier>(value, _K0, _K49);
 }
 
 export function resolveGenericType_typeArguments(
@@ -6386,7 +6398,7 @@ export function coerceToArrayCreationExpressionArm1(
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildArrayCreationExpressionArm1(
-		...(_resolveMany<T.DimensionsExpr | T.Dimensions>(_elems, _K0, _K49) as unknown as Parameters<
+		...(_resolveMany<T.DimensionsExpr | T.Dimensions>(_elems, _K0, _K50) as unknown as Parameters<
 			typeof F.buildArrayCreationExpressionArm1
 		>)
 	);
@@ -6565,7 +6577,7 @@ export function resolveExplicitConstructorInvocationArm1_constructor_(
 	value: T.ExplicitConstructorInvocationArm1.LooseConfig['constructor_']
 ): Admit<T.ExplicitConstructorInvocationArm1['_constructor']> {
 	return coerceKindEnumStorage<TSKindId.This | TSKindId.Super>(
-		_resolveKindEnumScalar(value, () => _resolveOne<TSKindId.This | TSKindId.Super>(value, _K50, _K0)),
+		_resolveKindEnumScalar(value, () => _resolveOne<TSKindId.This | TSKindId.Super>(value, _K51, _K0)),
 		[['this', TSKindId.This] as const, ['super', TSKindId.Super] as const]
 	);
 }
@@ -6639,7 +6651,7 @@ export function coerceToVariableInitializers(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.ArrayInitializer>(_v, _K5, _K47)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.ArrayInitializer>(_v, _K5, _K48)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -6891,7 +6903,7 @@ export function resolveSwitchLabelArm_contents(
 	value: T.SwitchLabelArm.LooseConfig['contents']
 ): Admit<T.SwitchLabelArm['_content']> {
 	return listStorage(
-		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.Pattern | T.Expression>(_v, _K5, _K51)),
+		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.Pattern | T.Expression>(_v, _K5, _K52)),
 		(item) => coerceMixedEnumStorage(item, [])
 	) as Admit<T.SwitchLabelArm['_content']>;
 }
@@ -7102,7 +7114,7 @@ export function resolveFormalParametersList_receiverParameter(
 export function resolveFormalParametersList_elements(
 	value: T.FormalParametersList.LooseConfig['elements']
 ): Admit<T.FormalParametersList['_element']> {
-	return _resolveMany<T.FormalParameter | T.SpreadParameter>(value, _K0, _K52);
+	return _resolveMany<T.FormalParameter | T.SpreadParameter>(value, _K0, _K53);
 }
 
 export function coerceToFormalParametersList(): T.EmptyFormalParametersList;
@@ -7142,8 +7154,8 @@ export function coerceToStringLiteralLine(
 	return F.buildStringLiteralLine(
 		...(_resolveMany<T.StringFragment | T.EscapeSequence | T.StringInterpolation>(
 			_elems,
-			_K53,
-			_K54
+			_K54,
+			_K55
 		) as unknown as Parameters<typeof F.buildStringLiteralLine>)
 	);
 }
@@ -7159,8 +7171,8 @@ export function resolveStringLiteralTextBlock_elements(
 ): Admit<T.StringLiteralTextBlock['_elements']> {
 	return _resolveMany<T.MultilineStringFragment | T.MultilineStringLiteralArm1 | T.StringInterpolation>(
 		value,
-		_K55,
-		_K56
+		_K56,
+		_K57
 	);
 }
 
@@ -7828,7 +7840,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		uses_module_directive: ['type'],
 		provides_module_directive: ['provided', 'providers'],
 		package_declaration: ['annotations', 'name'],
-		import_declaration: ['static', 'name', 'asterisk'],
+		import_declaration: ['static', 'argument'],
+		asterisk: ['name'],
 		enum_declaration: ['modifiers', 'name', 'interfaces', 'body'],
 		enum_body: ['enumConstants', 'enumBodyDeclarations'],
 		enum_body_declarations: ['classBodyDeclarations'],

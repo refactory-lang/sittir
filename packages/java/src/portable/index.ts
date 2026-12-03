@@ -769,7 +769,7 @@ export interface PortableIds {
 
 export interface PortableTexts {
 	attribute: never;
-	clause: '*';
+	clause: never;
 	'clause.bounds': never;
 	'clause.case': never;
 	'clause.case.match': never;
@@ -779,8 +779,8 @@ export interface PortableTexts {
 	'clause.extends.type': never;
 	'clause.finally': never;
 	'clause.implements': never;
-	'clause.import': '*';
-	'clause.import.wildcard': '*';
+	'clause.import': never;
+	'clause.import.wildcard': never;
 	'clause.resource': never;
 	'clause.resource.item': never;
 	comment: never;
@@ -4166,7 +4166,6 @@ const table: PortableTable = {
 		[TSKindId.False]: 'false',
 		[TSKindId.NullLiteral]: 'null',
 		[TSKindId.UnderscorePattern]: '_',
-		[TSKindId.Asterisk]: '*',
 		[TSKindId.BooleanType]: 'boolean',
 		[TSKindId.VoidType]: 'void',
 		[TSKindId.This]: 'this',

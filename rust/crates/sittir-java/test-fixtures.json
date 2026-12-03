@@ -5666,8 +5666,7 @@
       "_toplevel_statements": [
         {
           "$type": 252,
-          "_asterisk": false,
-          "_name": {
+          "_argument": {
             "$type": 273,
             "_name": {
               "$text": "Vector",
@@ -5695,7 +5694,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (import_declaration (scoped_identifier scope: (scoped_identifier scope: (identifier) name: (identifier)) name: (identifier))))",
+    "expectedReparseTree": "(program toplevel_statements: (import_declaration argument: (scoped_identifier scope: (scoped_identifier scope: (identifier) name: (identifier)) name: (identifier))))",
     "expectedSourceOut": "\nimport java . util . Vector ;\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -5709,8 +5708,7 @@
     "grammar": "java",
     "input": {
       "$type": 252,
-      "_asterisk": false,
-      "_name": {
+      "_argument": {
         "$type": 273,
         "_name": {
           "$text": "Vector",
@@ -5736,7 +5734,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_declaration (scoped_identifier scope: (scoped_identifier scope: (identifier) name: (identifier)) name: (identifier)))",
+    "expectedReparseTree": "(import_declaration argument: (scoped_identifier scope: (scoped_identifier scope: (identifier) name: (identifier)) name: (identifier)))",
     "expectedSourceOut": "import java . util . Vector ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -5819,16 +5817,18 @@
       "_toplevel_statements": [
         {
           "$type": 252,
-          "_asterisk": true,
-          "_name": {
-            "$type": 273,
+          "_argument": {
+            "$type": 253,
             "_name": {
-              "$text": "util",
-              "$type": 1
-            },
-            "_scope": {
-              "$text": "java",
-              "$type": 1
+              "$type": 273,
+              "_name": {
+                "$text": "util",
+                "$type": 1
+              },
+              "_scope": {
+                "$text": "java",
+                "$type": 1
+              }
             }
           },
           "_static": false
@@ -5841,7 +5841,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (import_declaration (scoped_identifier scope: (identifier) name: (identifier)) asterisk: (asterisk)))",
+    "expectedReparseTree": "(program toplevel_statements: (import_declaration argument: (asterisk name: (scoped_identifier scope: (identifier) name: (identifier)))))",
     "expectedSourceOut": "\nimport java . util . * ;\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -5855,16 +5855,18 @@
     "grammar": "java",
     "input": {
       "$type": 252,
-      "_asterisk": true,
-      "_name": {
-        "$type": 273,
+      "_argument": {
+        "$type": 253,
         "_name": {
-          "$text": "util",
-          "$type": 1
-        },
-        "_scope": {
-          "$text": "java",
-          "$type": 1
+          "$type": 273,
+          "_name": {
+            "$text": "util",
+            "$type": 1
+          },
+          "_scope": {
+            "$text": "java",
+            "$type": 1
+          }
         }
       },
       "_static": false
@@ -5875,7 +5877,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_declaration (scoped_identifier scope: (identifier) name: (identifier)) asterisk: (asterisk))",
+    "expectedReparseTree": "(import_declaration argument: (asterisk name: (scoped_identifier scope: (identifier) name: (identifier))))",
     "expectedSourceOut": "import java . util . * ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -5883,6 +5885,38 @@
     "sourceIn": "import java.util.*;",
     "wrappedOffset": 0,
     "wrappedText": "import java . util . * ;\n"
+  },
+  {
+    "expectedOutput": "java . util . *",
+    "grammar": "java",
+    "input": {
+      "$type": 253,
+      "_name": {
+        "$type": 273,
+        "_name": {
+          "$text": "util",
+          "$type": 1
+        },
+        "_scope": {
+          "$text": "java",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "asterisk",
+    "source": "\nimport java.util.*;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(asterisk name: (scoped_identifier scope: (identifier) name: (identifier)))",
+    "expectedSourceOut": "java . util . *",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "asterisk",
+    "sourceIn": "java.util.*",
+    "wrappedOffset": 7,
+    "wrappedText": "import java . util . *;\n"
   },
   {
     "expectedOutput": "java . util",
@@ -5922,8 +5956,7 @@
       "_toplevel_statements": [
         {
           "$type": 252,
-          "_asterisk": false,
-          "_name": {
+          "_argument": {
             "$type": 273,
             "_name": {
               "$text": "Vector",
@@ -5951,7 +5984,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (import_declaration (scoped_identifier scope: (scoped_identifier scope: (identifier) name: (identifier)) name: (identifier))))",
+    "expectedReparseTree": "(program toplevel_statements: (import_declaration argument: (scoped_identifier scope: (scoped_identifier scope: (identifier) name: (identifier)) name: (identifier))))",
     "expectedSourceOut": "\nimport static java . util . Vector ;\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -5965,8 +5998,7 @@
     "grammar": "java",
     "input": {
       "$type": 252,
-      "_asterisk": false,
-      "_name": {
+      "_argument": {
         "$type": 273,
         "_name": {
           "$text": "Vector",
@@ -5992,7 +6024,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_declaration (scoped_identifier scope: (scoped_identifier scope: (identifier) name: (identifier)) name: (identifier)))",
+    "expectedReparseTree": "(import_declaration argument: (scoped_identifier scope: (scoped_identifier scope: (identifier) name: (identifier)) name: (identifier)))",
     "expectedSourceOut": "import static java . util . Vector ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -6075,16 +6107,18 @@
       "_toplevel_statements": [
         {
           "$type": 252,
-          "_asterisk": true,
-          "_name": {
-            "$type": 273,
+          "_argument": {
+            "$type": 253,
             "_name": {
-              "$text": "util",
-              "$type": 1
-            },
-            "_scope": {
-              "$text": "java",
-              "$type": 1
+              "$type": 273,
+              "_name": {
+                "$text": "util",
+                "$type": 1
+              },
+              "_scope": {
+                "$text": "java",
+                "$type": 1
+              }
             }
           },
           "_static": true
@@ -6097,7 +6131,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (import_declaration (scoped_identifier scope: (identifier) name: (identifier)) asterisk: (asterisk)))",
+    "expectedReparseTree": "(program toplevel_statements: (import_declaration argument: (asterisk name: (scoped_identifier scope: (identifier) name: (identifier)))))",
     "expectedSourceOut": "\nimport static java . util . * ;\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -6111,16 +6145,18 @@
     "grammar": "java",
     "input": {
       "$type": 252,
-      "_asterisk": true,
-      "_name": {
-        "$type": 273,
+      "_argument": {
+        "$type": 253,
         "_name": {
-          "$text": "util",
-          "$type": 1
-        },
-        "_scope": {
-          "$text": "java",
-          "$type": 1
+          "$type": 273,
+          "_name": {
+            "$text": "util",
+            "$type": 1
+          },
+          "_scope": {
+            "$text": "java",
+            "$type": 1
+          }
         }
       },
       "_static": true
@@ -6131,7 +6167,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_declaration (scoped_identifier scope: (identifier) name: (identifier)) asterisk: (asterisk))",
+    "expectedReparseTree": "(import_declaration argument: (asterisk name: (scoped_identifier scope: (identifier) name: (identifier))))",
     "expectedSourceOut": "import static java . util . * ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -6139,6 +6175,38 @@
     "sourceIn": "import static java.util.*;",
     "wrappedOffset": 0,
     "wrappedText": "import static java . util . * ;\n"
+  },
+  {
+    "expectedOutput": "java . util . *",
+    "grammar": "java",
+    "input": {
+      "$type": 253,
+      "_name": {
+        "$type": 273,
+        "_name": {
+          "$text": "util",
+          "$type": 1
+        },
+        "_scope": {
+          "$text": "java",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "asterisk",
+    "source": "\nimport static java.util.*;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(asterisk name: (scoped_identifier scope: (identifier) name: (identifier)))",
+    "expectedSourceOut": "java . util . *",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "asterisk",
+    "sourceIn": "java.util.*",
+    "wrappedOffset": 7,
+    "wrappedText": "import java . util . *;\n"
   },
   {
     "expectedOutput": "java . util",

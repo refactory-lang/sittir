@@ -4,9 +4,9 @@ use ::sittir_core::types::FieldId;
 
 pub const ALTERNATIVE: FieldId = FieldId(1);
 pub const ANNOTATIONS: FieldId = FieldId(2);
-pub const ARGUMENTS: FieldId = FieldId(3);
-pub const ARRAY: FieldId = FieldId(4);
-pub const ASTERISK: FieldId = FieldId(5);
+pub const ARGUMENT: FieldId = FieldId(3);
+pub const ARGUMENTS: FieldId = FieldId(4);
+pub const ARRAY: FieldId = FieldId(5);
 pub const BLOCK: FieldId = FieldId(6);
 pub const BODY: FieldId = FieldId(7);
 pub const BOUNDS: FieldId = FieldId(8);

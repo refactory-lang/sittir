@@ -13,6 +13,7 @@ export const build: PortableBuildTable = {
 		arrayType: 'config',
 		assertStatement: 'direct',
 		assignmentExpression: 'config',
+		asterisk: 'direct',
 		binaryExpression: 'config',
 		binaryIntegerLiteral: 'config',
 		block: 'spread',
@@ -975,10 +976,38 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 253,
-					slots: [],
+					builder: 'asterisk',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [253, 'name'],
+									kinds: [1, 273],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
 				}
 			]
 		},
@@ -12932,7 +12961,8 @@ export const build: PortableBuildTable = {
 						[250, 'provided'],
 						[250, 'providers'],
 						[251, 'name'],
-						[252, 'name'],
+						[252, 'argument'],
+						[253, 'name'],
 						[254, 'name'],
 						[257, 'name'],
 						[258, 'name'],
@@ -13044,7 +13074,8 @@ export const build: PortableBuildTable = {
 						[250, 'provided'],
 						[250, 'providers'],
 						[251, 'name'],
-						[252, 'name'],
+						[252, 'argument'],
+						[253, 'name'],
 						[273, 'scope']
 					]
 				},
@@ -14708,43 +14739,24 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'name',
+							name: 'argument',
 							steps: [
 								{
-									key: 'name'
+									key: 'argument'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [252, 'name'],
-									kinds: [1, 273],
+									at: [252, 'argument'],
+									kinds: [1, 253, 273],
 									leaf: 'identifier',
 									texts: [1],
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
 									}
-								}
-							]
-						},
-						{
-							name: 'asterisk',
-							steps: [
-								{
-									key: 'asterisk',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [252, 'asterisk'],
-									kinds: [253],
-									tokens: {
-										'*': 253
-									},
-									presence: true
 								}
 							]
 						}
@@ -14754,7 +14766,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name']
+							required: ['argument']
 						}
 					]
 				}

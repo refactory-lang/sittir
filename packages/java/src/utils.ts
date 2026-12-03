@@ -47,7 +47,7 @@ export const triviaFacts = Object.freeze({
 		[287, ['_variable_initializers']],
 		[328, ['_receiver_parameter', '_element']]
 	]),
-	namedUnits: new Set<number>([5, 6, 16, 67, 109, 110, 115, 116, 253]),
+	namedUnits: new Set<number>([5, 6, 16, 67, 109, 110, 115, 116]),
 	whitespace: Object.freeze({
 		run: /^(?:(?:(?:[\x09-\x0D\x20]))+)$/u,
 		kindIdByText: Object.freeze({ '': 151, ' ': 152, '\t': 153, '\n': 154, '\n\n': 155, '\n\n\n': 156 })
@@ -311,9 +311,9 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	252: [
 		['static', 0, 'static', '_static', 88],
-		['name', 1, undefined, '_name'],
-		['asterisk', 2, '*', '_asterisk', 253]
+		['argument', 1, undefined, '_argument']
 	],
+	253: [['name', 0, undefined, '_name']],
 	254: [
 		['modifiers', 0, undefined, '_modifiers'],
 		['name', 1, undefined, '_name'],
@@ -1682,14 +1682,18 @@ export const structure: StructureTable = Object.freeze({
 	},
 	252: {
 		kind: 'import_declaration',
+		required: [['_argument', 'argument']],
+		single: [['_argument', 'ImportDeclaration.argument']],
+		nodeOnly: [['_argument', 'ImportDeclaration.argument', 'buildIdentifier(…)', [1, 253, 273]]],
+		booleans: [['_static', 'ImportDeclaration.static']],
+		config: ['static', 'argument']
+	},
+	253: {
+		kind: 'asterisk',
 		required: [['_name', 'name']],
-		single: [['_name', 'ImportDeclaration.name']],
-		nodeOnly: [['_name', 'ImportDeclaration.name', 'buildIdentifier(…)', [1, 273]]],
-		booleans: [
-			['_static', 'ImportDeclaration.static'],
-			['_asterisk', 'ImportDeclaration.asterisk']
-		],
-		config: ['static', 'name', 'asterisk']
+		single: [['_name', 'Asterisk.name']],
+		nodeOnly: [['_name', 'Asterisk.name', 'buildIdentifier(…)', [1, 273]]],
+		config: ['name']
 	},
 	254: {
 		kind: 'enum_declaration',

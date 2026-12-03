@@ -32,6 +32,27 @@ const QUALIFIED_SUPER_FIELD_WITNESSES = [
 	}
 ] as const;
 
+const WILDCARD_IMPORT_MEANING =
+	'JLS 7.5.2 and 7.5.4: an import-on-demand declaration imports every accessible member of the package or type it names, so `a.b.*` is one clause, the name with its wildcard, as Rust reads `use a::b::*`; upstream splits the name from the `*`.';
+
+const WILDCARD_IMPORT_WITNESSES = [
+	{
+		text: 'import a.b.*;\n',
+		form: ['import', { symbol: '_name' }, '.', { symbol: 'asterisk' }, ';'],
+		kind: 'import_declaration',
+		meaning: WILDCARD_IMPORT_MEANING
+	}
+] as const;
+
+const WILDCARD_WITNESSES = [
+	{
+		text: 'import a.b.*;\n',
+		form: ['*'],
+		kind: 'asterisk',
+		meaning: WILDCARD_IMPORT_MEANING
+	}
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	options: { indent: preference('    ') },
@@ -60,6 +81,11 @@ export default grammar(enrich(base), wire({
 		]
 	},
 	rules: {
+		import_declaration: reauthored('semantic-gap', WILDCARD_IMPORT_WITNESSES, ($, original) => {
+			const [keyword, modifier, , , end] = original.members;
+			return seq(keyword, modifier, field('argument', choice($._name, $.asterisk)), end);
+		}),
+		asterisk: reauthored('semantic-gap', WILDCARD_WITNESSES, ($) => seq(field('name', $._name), '.', '*')),
 		field_access: reauthored('semantic-gap', QUALIFIED_SUPER_FIELD_WITNESSES, ($, original) => {
 			const [object, , dot, member] = original.members;
 			return seq(object, dot, field('field', choice(...member.content.members, $.super)));

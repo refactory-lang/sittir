@@ -2141,38 +2141,28 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('import_declaration', () => {
 		it('factory produces correct type', () => {
-			const node = ir.importDeclaration({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.importDeclaration({ argument: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.ImportDeclaration);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.importDeclaration({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.importDeclaration({ argument: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
-	describe('import_declaration sub-factories', () => {
-		it('identifier builds the parent', () => {
-			const node = ir.importDeclaration.identifier({ name: ['test'] });
-			expect(node.$type).toBe(TSKindId.ImportDeclaration);
-			expect((node as any).name()?.$type).toBe(TSKindId.Identifier);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('scopedIdentifier builds the parent', () => {
-			const node = ir.importDeclaration.scopedIdentifier({
-				scope: { $type: TSKindId.Identifier, text: 'test' } as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ImportDeclaration);
-			expect((node as any).name()?.$type).toBe(TSKindId.ScopedIdentifier);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('asterisk', () => {
-		it('is the kind id', () => {
-			expect(ir.asterisk).toBe(TSKindId.Asterisk);
+		it('factory produces correct type', () => {
+			const node = ir.asterisk({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.Asterisk);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.asterisk({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
 		});
 	});
 

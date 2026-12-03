@@ -60,7 +60,6 @@ export type LeafStringMap = {
 	[TSKindId.False]: 'false';
 	[TSKindId.NullLiteral]: 'null';
 	[TSKindId.UnderscorePattern]: '_';
-	[TSKindId.Asterisk]: '*';
 	[TSKindId.BooleanType]: 'boolean';
 	[TSKindId.VoidType]: 'void';
 	[TSKindId.This]: 'this';
@@ -4214,25 +4213,32 @@ export interface PackageDeclaration {
 export interface ImportDeclaration {
 	readonly $type: TSKindId.ImportDeclaration;
 	readonly _static: boolean;
-	readonly _name: Identifier | ScopedIdentifier;
-	readonly _asterisk: boolean;
+	readonly _argument: Identifier | ScopedIdentifier | Asterisk;
 	readonly __slotNames__?: {
 		readonly _static: 'static';
-		readonly _name: 'name';
-		readonly _asterisk: 'asterisk';
+		readonly _argument: 'argument';
 	};
 	readonly __inputHints__?: {
 		readonly static?: BaseBooleanKeyword<'static'>;
-		readonly asterisk?: BaseBooleanKeyword<'*'>;
 	};
 	readonly __slotHints__?: {
 		readonly static: SlotHint<NonNullable<T.ImportDeclaration.Config>['static'], true>;
-		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
-		readonly asterisk: SlotHint<NonNullable<T.ImportDeclaration.Config>['asterisk'], true>;
+		readonly argument: SlotHint<T.Identifier | T.ScopedIdentifier | T.Asterisk>;
 	};
 	readonly static: () => boolean;
+	readonly argument: () => Identifier | ScopedIdentifier | Asterisk;
+}
+
+export interface Asterisk {
+	readonly $type: TSKindId.Asterisk;
+	readonly _name: Identifier | ScopedIdentifier;
+	readonly __slotNames__?: {
+		readonly _name: 'name';
+	};
+	readonly __slotHints__?: {
+		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
+	};
 	readonly name: () => Identifier | ScopedIdentifier;
-	readonly asterisk: () => boolean;
 }
 
 export interface EnumDeclaration {
@@ -7043,7 +7049,6 @@ export type MultilineStringFragment = Terminal<TSKindId.MultilineStringFragment,
 export type NullLiteral = TSKindId.NullLiteral;
 export type UnderscorePattern = TSKindId.UnderscorePattern;
 export type RequiresModifier = TSKindId.TransitiveKeyword | TSKindId.StaticKeyword;
-export type Asterisk = TSKindId.Asterisk;
 export type IntegralType =
 	| TSKindId.ByteKeyword
 	| TSKindId.ShortKeyword
@@ -7378,6 +7383,7 @@ export interface OptionsHintMap {
 	providesModuleDirective: ProvidesModuleDirective.Hints;
 	packageDeclaration: PackageDeclaration.Hints;
 	importDeclaration: ImportDeclaration.Hints;
+	asterisk: Asterisk.Hints;
 	enumDeclaration: EnumDeclaration.Hints;
 	enumBody: EnumBody.Hints;
 	enumBodyDeclarations: EnumBodyDeclarations.Hints;
@@ -8571,11 +8577,20 @@ export namespace ImportDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly importKeyword?: { readonly after?: LayoutKindId };
 			readonly semi?: { readonly before?: LayoutKindId };
-			readonly star?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly staticKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		};
+	}
+}
+
+export namespace Asterisk {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly star?: { readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -10778,6 +10793,20 @@ export interface ImportDeclarationNs extends NodeNs<
 	readonly BuildArgs: ImportDeclaration.BuildArgs;
 	readonly LooseArgs: ImportDeclaration.LooseArgs;
 }
+export interface AsteriskNs extends NodeNs<
+	Asterisk,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	Asterisk.Bound,
+	'name',
+	TSKindId.Asterisk,
+	Asterisk.Parsed,
+	never
+> {
+	readonly BuildArgs: Asterisk.BuildArgs;
+	readonly LooseArgs: Asterisk.LooseArgs;
+}
 export interface EnumDeclarationNs extends NodeNs<
 	EnumDeclaration,
 	LeafScalarMap,
@@ -11902,7 +11931,6 @@ export interface TrueNs extends KeywordNs<TSKindId.True, 'true', TSKindId.True> 
 export interface FalseNs extends KeywordNs<TSKindId.False, 'false', TSKindId.False> {}
 export interface NullLiteralNs extends KeywordNs<TSKindId.NullLiteral, 'null', TSKindId.NullLiteral> {}
 export interface UnderscorePatternNs extends KeywordNs<TSKindId.UnderscorePattern, '_', TSKindId.UnderscorePattern> {}
-export interface AsteriskNs extends KeywordNs<TSKindId.Asterisk, '*', TSKindId.Asterisk> {}
 export interface BooleanTypeNs extends KeywordNs<TSKindId.BooleanType, 'boolean', TSKindId.BooleanType> {}
 export interface VoidTypeNs extends KeywordNs<TSKindId.VoidType, 'void', TSKindId.VoidType> {}
 export interface ThisNs extends KeywordNs<TSKindId.This, 'this', TSKindId.This> {}
@@ -12052,6 +12080,7 @@ export interface NamespaceMap {
 	[TSKindId.ProvidesModuleDirective]: ProvidesModuleDirectiveNs;
 	[TSKindId.PackageDeclaration]: PackageDeclarationNs;
 	[TSKindId.ImportDeclaration]: ImportDeclarationNs;
+	[TSKindId.Asterisk]: AsteriskNs;
 	[TSKindId.EnumDeclaration]: EnumDeclarationNs;
 	[TSKindId.EnumBody]: EnumBodyNs;
 	[TSKindId.EnumBodyDeclarations]: EnumBodyDeclarationsNs;
@@ -12136,7 +12165,6 @@ export interface NamespaceMap {
 	[TSKindId.False]: FalseNs;
 	[TSKindId.NullLiteral]: NullLiteralNs;
 	[TSKindId.UnderscorePattern]: UnderscorePatternNs;
-	[TSKindId.Asterisk]: AsteriskNs;
 	[TSKindId.BooleanType]: BooleanTypeNs;
 	[TSKindId.VoidType]: VoidTypeNs;
 	[TSKindId.This]: ThisNs;
@@ -12242,6 +12270,7 @@ export interface BoundByKindId {
 	[TSKindId.ProvidesModuleDirective]: ProvidesModuleDirective.Bound;
 	[TSKindId.PackageDeclaration]: PackageDeclaration.Bound;
 	[TSKindId.ImportDeclaration]: ImportDeclaration.Bound;
+	[TSKindId.Asterisk]: Asterisk.Bound;
 	[TSKindId.EnumDeclaration]: EnumDeclaration.Bound;
 	[TSKindId.EnumBody]: EnumBody.Bound;
 	[TSKindId.EnumBodyDeclarations]: EnumBodyDeclarations.Bound;
@@ -12415,6 +12444,7 @@ export interface ParsedByKindId {
 	[TSKindId.ProvidesModuleDirective]: ProvidesModuleDirective.Parsed;
 	[TSKindId.PackageDeclaration]: PackageDeclaration.Parsed;
 	[TSKindId.ImportDeclaration]: ImportDeclaration.Parsed;
+	[TSKindId.Asterisk]: Asterisk.Parsed;
 	[TSKindId.EnumDeclaration]: EnumDeclaration.Parsed;
 	[TSKindId.EnumBody]: EnumBody.Parsed;
 	[TSKindId.EnumBodyDeclarations]: EnumBodyDeclarations.Parsed;
@@ -12514,7 +12544,6 @@ export type FixedTextKindId =
 	| TSKindId.False
 	| TSKindId.NullLiteral
 	| TSKindId.UnderscorePattern
-	| TSKindId.Asterisk
 	| TSKindId.BooleanType
 	| TSKindId.VoidType
 	| TSKindId.This
@@ -12720,6 +12749,7 @@ export interface TypeKeyOf {
 	[TSKindId.ProvidesModuleDirective]: 'providesModuleDirective';
 	[TSKindId.PackageDeclaration]: 'packageDeclaration';
 	[TSKindId.ImportDeclaration]: 'importDeclaration';
+	[TSKindId.Asterisk]: 'asterisk';
 	[TSKindId.EnumDeclaration]: 'enumDeclaration';
 	[TSKindId.EnumBody]: 'enumBody';
 	[TSKindId.EnumBodyDeclarations]: 'enumBodyDeclarations';
@@ -12804,7 +12834,6 @@ export interface TypeKeyOf {
 	[TSKindId.False]: 'false';
 	[TSKindId.NullLiteral]: 'nullLiteral';
 	[TSKindId.UnderscorePattern]: 'underscorePattern';
-	[TSKindId.Asterisk]: 'asterisk';
 	[TSKindId.BooleanType]: 'booleanType';
 	[TSKindId.VoidType]: 'voidType';
 	[TSKindId.This]: 'this';
@@ -14966,6 +14995,30 @@ export namespace ImportDeclaration {
 	export type BuildArgs = [config: ConfigOf<T.ImportDeclaration>];
 	export type LooseArgs = [config: T.ImportDeclaration.Loose];
 	export type Kind = TSKindId.ImportDeclaration;
+}
+export namespace Asterisk {
+	export type Config = ConfigFor<TSKindId.Asterisk>;
+	export interface Bound extends BoundOf<T.Asterisk, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.Asterisk['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.Asterisk, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.Asterisk['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.Asterisk['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.Asterisk>;
+	export type LooseConfig = LooseConfigFor<TSKindId.Asterisk>;
+	export type BuildArgs = [value: Admit<T.Identifier | T.ScopedIdentifier>];
+	export type LooseArgs = [value: T.Asterisk.Loose];
+	export type Kind = TSKindId.Asterisk;
 }
 export namespace EnumDeclaration {
 	export type Config = ConfigFor<TSKindId.EnumDeclaration>;
@@ -17593,16 +17646,6 @@ export namespace UnderscorePattern {
 	export type BuildArgs = UnderscorePatternNs['BuildArgs'];
 	export type LooseArgs = UnderscorePatternNs['LooseArgs'];
 	export type Kind = TSKindId.UnderscorePattern;
-}
-export namespace Asterisk {
-	export type Config = AsteriskNs['Config'];
-	export type Bound = AsteriskNs['Bound'];
-	export type Parsed = AsteriskNs['Bound'];
-	export type Loose = AsteriskNs['Loose'];
-	export type LooseConfig = AsteriskNs['LooseConfig'];
-	export type BuildArgs = AsteriskNs['BuildArgs'];
-	export type LooseArgs = AsteriskNs['LooseArgs'];
-	export type Kind = TSKindId.Asterisk;
 }
 export namespace BooleanType {
 	export type Config = BooleanTypeNs['Config'];

@@ -177,7 +177,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'typeList'>;
 		};
 		readonly 'clause.import.wildcard': {
-			readonly $text: PortableTexts['clause.import.wildcard'];
+			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'clause.resource': {
 			readonly $forms: V.Form<'resources'>;
@@ -7619,7 +7619,11 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'condition' | 'consequence'>;
 		};
 		readonly 'statement.import': {
-			readonly $forms: V.Form<'name'>;
+			readonly argument:
+				| V.Read<JavaMap, 'clause.import.wildcard'>
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>;
+			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'statement.labeled': {
 			readonly $forms: V.Form<'identifier' | 'statement'>;
@@ -13395,6 +13399,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
 				readonly 'type.primitive.void': 'void';
+			};
+		};
+		readonly 'statement.import': {
+			readonly argument: {
+				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'identifier.qualified': 'qualified';
 			};
 		};
 		readonly 'statement.loop.counted': {

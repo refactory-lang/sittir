@@ -666,7 +666,19 @@
           "test": []
         }
       ],
-      "slots": []
+      "slots": [
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "asterisk",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
     },
     "binary_expression": {
       "vocab": "expression.binary",
@@ -3244,24 +3256,13 @@
           ]
         },
         {
-          "name": "name",
+          "name": "argument",
           "route": "slot",
-          "slot": "name",
+          "slot": "argument",
           "path": [
             {
               "owner": "import_declaration",
-              "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "asterisk",
-          "route": "slot",
-          "slot": "asterisk",
-          "path": [
-            {
-              "owner": "import_declaration",
-              "slot": "asterisk"
+              "slot": "argument"
             }
           ]
         }

@@ -5667,27 +5667,23 @@ function buildPackageDeclaration$with$name(this: Received<Held>, ...args: unknow
 	return buildPackageDeclaration$with(receiverOf(this, '$with.name'), 'name', args);
 }
 
-export function buildImportDeclaration<NameSlot extends T.ImportDeclaration.Config['name']>(
-	config: RefusingConfig<T.ImportDeclaration.Config, { name: NameSlot }>
+export function buildImportDeclaration<ArgumentSlot extends T.ImportDeclaration.Config['argument']>(
+	config: RefusingConfig<T.ImportDeclaration.Config, { argument: ArgumentSlot }>
 ): T.ImportDeclaration.Bound;
 export function buildImportDeclaration(config: T.ImportDeclaration.Config): T.ImportDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportDeclaration, [config]);
 	const _static = strictBooleanStorage(config.static);
-	const _name = config.name;
-	const _asterisk = strictBooleanStorage(config.asterisk);
+	const _argument = config.argument;
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_declaration', { static: _static, name: _name, asterisk: _asterisk });
+	if (handle !== undefined) admitChildren(handle, 'import_declaration', { static: _static, argument: _argument });
 	const node = {
 		$type: TSKindId.ImportDeclaration as const,
 		_static,
-		_name,
-		_asterisk,
+		_argument,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		static: () => _static,
-		name: () => hydrateStoredSlot(node, '_name'),
-		asterisk: () => _asterisk,
+		argument: () => hydrateStoredSlot(node, '_argument'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -5701,8 +5697,7 @@ export function buildImportDeclaration(config: T.ImportDeclaration.Config): T.Im
 	};
 	node.$with = {
 		static: buildImportDeclaration$with$static,
-		name: buildImportDeclaration$with$name,
-		asterisk: buildImportDeclaration$with$asterisk,
+		argument: buildImportDeclaration$with$argument,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5717,13 +5712,9 @@ function buildImportDeclaration$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (value?: Admit<NonNullable<T.ImportDeclaration.Config>['static']>) =>
 				rebuilt(node, handle, () => buildImportDeclaration({ ...config, static: value }))
 			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
-				rebuilt(node, handle, () => buildImportDeclaration({ ...config, name: value }))
-			);
-		case 'asterisk':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImportDeclaration.Config>['asterisk']>) =>
-				rebuilt(node, handle, () => buildImportDeclaration({ ...config, asterisk: value }))
+		case 'argument':
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier | T.Asterisk>) =>
+				rebuilt(node, handle, () => buildImportDeclaration({ ...config, argument: value }))
 			);
 	}
 	throw new Error(`import_declaration has no $with.${setter}`);
@@ -5731,14 +5722,51 @@ function buildImportDeclaration$with(node: Held, setter: string, args: readonly 
 function buildImportDeclaration$with$static(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildImportDeclaration$with(receiverOf(this, '$with.static'), 'static', args);
 }
-function buildImportDeclaration$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildImportDeclaration$with(receiverOf(this, '$with.name'), 'name', args);
-}
-function buildImportDeclaration$with$asterisk(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildImportDeclaration$with(receiverOf(this, '$with.asterisk'), 'asterisk', args);
+function buildImportDeclaration$with$argument(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildImportDeclaration$with(receiverOf(this, '$with.argument'), 'argument', args);
 }
 
-export const buildAsterisk: TSKindId.Asterisk = TSKindId.Asterisk;
+export function buildAsterisk<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
+	value: V & RefuseUndeclared<V>
+): T.Asterisk.Bound;
+export function buildAsterisk(value: Admit<T.Identifier | T.ScopedIdentifier>): T.Asterisk.Bound {
+	const _name = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'asterisk', { name: _name });
+	const node = {
+		$type: TSKindId.Asterisk as const,
+		_name,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		name: () => hydrateStoredSlot(node, '_name'),
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && (() => handle.current),
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { name: buildAsterisk$with$name, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.Asterisk.Bound;
+}
+
+function buildAsterisk$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
+				rebuilt(node, handle, () => buildAsterisk(value))
+			);
+	}
+	throw new Error(`asterisk has no $with.${setter}`);
+}
+function buildAsterisk$with$name(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildAsterisk$with(receiverOf(this, '$with.name'), 'name', args);
+}
 
 export function buildEnumDeclaration<
 	ModifiersSlot extends T.EnumDeclaration.Config['modifiers'],
@@ -13243,7 +13271,7 @@ export type FluentKindMap = {
 	provides_module_directive: T.ProvidesModuleDirective.Bound;
 	package_declaration: T.PackageDeclaration.Bound;
 	import_declaration: T.ImportDeclaration.Bound;
-	asterisk: T.Asterisk;
+	asterisk: T.Asterisk.Bound;
 	enum_declaration: T.EnumDeclaration.Bound;
 	enum_body: T.EnumBody.Bound;
 	enum_body_declarations: T.EnumBodyDeclarations.Bound;
