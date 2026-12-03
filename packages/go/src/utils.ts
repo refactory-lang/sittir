@@ -908,7 +908,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_arguments', 'GenericType.typeArguments']
 		],
 		nodeOnly: [
-			['_type', 'GenericType.type', 'a built TypeIdentifier / QualifiedType / NegatedType', [164, 225, 298]],
+			['_type', 'GenericType.type', 'a built TypeIdentifier / QualifiedType', [225, 298]],
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [158]]
 		],
 		hoisted: [['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [158, 169, 242]]],

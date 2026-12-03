@@ -1625,10 +1625,6 @@
         "required": true,
         "types": [
           {
-            "type": "negated_type",
-            "named": true
-          },
-          {
             "type": "qualified_type",
             "named": true
           },

@@ -1205,12 +1205,11 @@
                 {
                   "type": "SYMBOL",
                   "name": "qualified_type"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "negated_type"
                 }
               ]
+            },
+            "metadata": {
+              "fieldSource": "override"
             }
           },
           {

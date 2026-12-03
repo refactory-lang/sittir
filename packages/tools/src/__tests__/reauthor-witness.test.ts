@@ -40,7 +40,7 @@ function nodesOf(root: TSNode): TSNode[] {
 	const pending = [root];
 	for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
 		nodes.push(node);
-		for (const child of node.children) if (child !== null) pending.push(child);
+		pending.push(...node.children.filter((child): child is TSNode => child !== null).reverse());
 	}
 	return nodes;
 }
@@ -60,10 +60,14 @@ function subtypesOf({ language }: ParserLanguage, supertype: string): ReadonlySe
 	return found;
 }
 
-async function upstreamParse(grammar: string, text: string, symbols: readonly string[]): Promise<{ kinds: Set<string>; hasError: boolean; holds: (kind: string) => boolean }> {
+async function upstreamLanguage(grammar: string): Promise<ParserLanguage> {
 	const wasm = upstreamWasmPath(grammar);
 	if (wasm === undefined) throw new Error(`no upstream parser for ${grammar}`);
-	const upstream = await languageAt(wasm);
+	return languageAt(wasm);
+}
+
+async function upstreamParse(grammar: string, text: string, symbols: readonly string[]): Promise<{ kinds: Set<string>; hasError: boolean; holds: (kind: string) => boolean }> {
+	const upstream = await upstreamLanguage(grammar);
 	using parser = treeParser(upstream);
 	using tree = parser.parse(text);
 	const kinds = new Set(nodesOf(tree.root).map((node) => node.type));
@@ -71,19 +75,23 @@ async function upstreamParse(grammar: string, text: string, symbols: readonly st
 	return { kinds, hasError: tree.root.hasError, holds };
 }
 
-async function branchHolds(grammar: string, text: string, kind: string): Promise<boolean> {
-	const language = await loadLanguageForGrammar(grammar);
+function readingOf(language: ParserLanguage, text: string, isKind: (type: string) => boolean, read: string): { hasError: boolean; first?: 'kind' | 'read' } {
 	using parser = treeParser(language);
 	using tree = parser.parse(text);
-	const kinds = new Set(nodesOf(tree.root).map((node) => node.type));
-	return kinds.has(kind) || [...subtypesOf(language, kind)].some((sub) => kinds.has(sub));
+	const first = nodesOf(tree.root).find(({ type }) => isKind(type) || type === read);
+	return { hasError: tree.root.hasError, ...(first === undefined ? {} : { first: isKind(first.type) ? 'kind' : 'read' }) };
 }
 
-const MISREAD_HOLDS = { hasError: false, read: true, kind: false, branch: true } as const;
+const MISREAD_HOLDS = { upstream: { hasError: false, first: 'read' }, branch: 'kind' } as const;
 
 async function misreadFacts(grammar: string, text: string, kind: string, read: string, symbols: readonly string[]) {
-	const { kinds, hasError, holds } = await upstreamParse(grammar, text, symbols);
-	return { hasError, read: kinds.has(read), kind: holds(kind), branch: await branchHolds(grammar, text, kind) };
+	const upstream = await upstreamLanguage(grammar);
+	const branch = await loadLanguageForGrammar(grammar);
+	const [upstreamSubtypes, branchSubtypes] = [subtypesOf(upstream, kind), subtypesOf(branch, kind)];
+	return {
+		upstream: readingOf(upstream, text, (type) => type === kind || (symbols.includes(type) && upstreamSubtypes.has(type)), read),
+		branch: readingOf(branch, text, (type) => type === kind || branchSubtypes.has(type), read).first
+	};
 }
 
 async function sittirRejection(grammar: string, text: string): Promise<{ hasError: boolean; confined: boolean }> {

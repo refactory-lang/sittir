@@ -2,7 +2,11 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { FieldRule, GrammarRule, SeqRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
-import { copy, enrich, field, preference, replace, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { copy, enrich, field, preference, reauthored, replace, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+
+const GENERIC_TYPE_MISREAD = [
+	{ text: 'type C interface { ~pkg.List[int] }\n', form: ['~', { symbol: 'generic_type' }], kind: 'negated_type', read: 'generic_type' }
+] as const;
 
 export default grammar(enrich(base), wire({
 	resolutions,
@@ -22,6 +26,11 @@ export default grammar(enrich(base), wire({
 		'token-interior-unstructurable': ['int_literal_arm1', 'int_literal_arm4', 'int_literal_arm5'],
 		'unclassifiable-shape': ['field_declaration', 'slice_expression'],
 		'union-slot-mixed-row': ['field_declaration']
+	},
+	rules: {
+		generic_type: reauthored('misreads-valid-syntax', GENERIC_TYPE_MISREAD, ($, original) =>
+			replace(original, '0', field('type', choice($._type_identifier, $.qualified_type)))
+		)
 	},
 	edits: {
 		channel_type: { 0: variant('bidirectional'), 1: variant('send_only'), 2: variant('receive_only') },

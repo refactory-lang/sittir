@@ -1200,7 +1200,7 @@ const _K14: readonly string[] = [
 	'rune_literal_arm2_arm5',
 	'parenthesized_expression'
 ];
-const _K15: readonly string[] = ['type_identifier', 'qualified_type', 'negated_type'];
+const _K15: readonly string[] = ['type_identifier', 'qualified_type'];
 const _K16: readonly string[] = ['statement_list_arm', 'empty_labeled_statement'];
 const _K17: readonly string[] = ['fallthrough_statement', 'empty_statement'];
 const _K18: readonly string[] = [
@@ -2059,7 +2059,7 @@ export function coerceToParenthesizedType(
 }
 
 export function resolveGenericType_type(value: T.GenericType.LooseConfig['type']): Admit<T.GenericType['_type']> {
-	return _resolveOne<T.TypeIdentifier | T.QualifiedType | T.NegatedType>(value, _K0, _K15);
+	return _resolveOne<T.TypeIdentifier | T.QualifiedType>(value, _K0, _K15);
 }
 
 export function resolveGenericType_typeArguments(

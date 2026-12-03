@@ -795,75 +795,12 @@ type type_generic$157_type$Item =
 	| Text<GoMap, 'identifier'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
-	| BuildInput<GoMap, 'identifier.qualified'>
+	| PathInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.array'>
-	| TailInput<GoMap, 'type.array', 'array'>
-	| GoMap['nodes']['type.array']
-	| BuildInput<GoMap, 'type.function'>
-	| TailInput<GoMap, 'type.function', 'function'>
-	| GoMap['nodes']['type.function']
-	| BuildInput<GoMap, 'type.generic'>
-	| TailInput<GoMap, 'type.generic', 'generic'>
-	| GoMap['nodes']['type.generic']
-	| BuildInput<GoMap, 'type.object'>
-	| TailInput<GoMap, 'type.object', 'object'>
-	| GoMap['nodes']['type.object']
-	| BuildInput<GoMap, 'type.parenthesized'>
-	| TailInput<GoMap, 'type.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.parenthesized']
-	| BuildInput<GoMap, 'type.pointer'>
-	| TailInput<GoMap, 'type.pointer', 'pointer'>
-	| GoMap['nodes']['type.pointer']
-	| Unmapped<'go:interface_type_group'>
-	| Unmapped<'go:map_type'>;
+	| GoMap['nodes']['identifier.qualified'];
 const type_generic$157_type = (value: type_generic$157_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.negatedType(b.identifier(value));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(
-				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(
-				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
-			);
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.negatedType(
-				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
-			);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
@@ -871,39 +808,15 @@ const type_generic$157_type = (value: type_generic$157_type$Item) => {
 	}
 	if (isNode(value)) {
 		if (seated(value, [225, 298])) return value;
-		if (seated(value, [155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172])) return b.negatedType(value);
-		if (seated(value, [260])) return b.negatedType(b.interfaceType(value));
-		if (seated(value, [265])) return b.negatedType(b.channelTypeBidirectional(value));
-		if (seated(value, [266])) return b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(value)));
-		if (seated(value, [267]))
-			return b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value))));
 		return unseated('type.generic.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return unbuilt('type.generic.type', value);
+		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.generic.type', value);
-		case 'array':
-		case 'type.array':
-			if (value.element !== undefined && value.length === undefined) return b.negatedType(type_array$162(value));
-			return unbuilt('type.generic.type', value);
-		case 'function':
-		case 'type.function':
-			return unbuilt('type.generic.type', value);
-		case 'generic':
-		case 'type.generic':
-			return b.negatedType(type_generic$157(value));
-		case 'object':
-		case 'type.object':
-			return unbuilt('type.generic.type', value);
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return b.negatedType(type_parenthesized$155(value));
-		case 'pointer':
-		case 'type.pointer':
-			return b.negatedType(type_pointer$159(value));
 		default:
 			return unbuilt('type.generic.type', value);
 	}

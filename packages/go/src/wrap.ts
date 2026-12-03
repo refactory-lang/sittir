@@ -2140,7 +2140,7 @@ export function wrapGenericType(data: T.GenericType, tree: TreeHandle): T.Generi
 		...data,
 		$type: TSKindId.GenericType as const,
 		type() {
-			return hydrateSlot<T.TypeIdentifier | T.QualifiedType | T.NegatedType>(this, '_type', tree);
+			return hydrateSlot<T.TypeIdentifier | T.QualifiedType>(this, '_type', tree);
 		},
 		typeArguments() {
 			return hoistRead(
@@ -13176,7 +13176,7 @@ function viewParenthesizedType(data: RecordPosition, tree: TreeHandle): T.Parent
 }
 
 function viewGenericType$type(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.QualifiedType | T.NegatedType>(this, 2, 3, 1, 2);
+	return viewSlot<T.TypeIdentifier | T.QualifiedType>(this, 2, 3, 1, 2);
 }
 function viewGenericType$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments>(this, 5, 3, 1, 3), [listElementsHop('typeElems', 'items')], true);

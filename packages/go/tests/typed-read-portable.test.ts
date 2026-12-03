@@ -33,3 +33,25 @@ describe.each(Object.entries(engines))('a Go node that holds a type, in %s stora
 		expect((runtime.read(parameter) as { readonly type?: unknown }).type).toBe('int');
 	});
 });
+
+describe.each(Object.entries(engines))('a tilde term, in %s storage', (_, engine) => {
+	const textsOf = (source: string, kind: string): string[] => {
+		const id = (engine.kinds as unknown as Record<string, number>)[kind] as never;
+		return [...engine.parse(`package p\n${source}\n`).$query().$descendants.ofType(id)].map(String);
+	};
+
+	it.each([['~pkg.List[int]'], ['~List[int]']])('%s applies the tilde to the instantiated type', (term) => {
+		const source = `type C interface { ${term} }`;
+		expect(textsOf(source, 'NegatedType')).toEqual([term]);
+		expect(textsOf(source, 'GenericType')).toEqual([term.slice(1)]);
+	});
+
+	it.each([
+		['type C interface { ~int | ~[]byte }'],
+		['type Number interface { ~int | ~float64 }'],
+		['var x List[int]'],
+		['var x pkg.List[int]']
+	])('%s still parses', (source) => {
+		expect(engine.parse(`package p\n${source}\n`).$errors).toHaveLength(0);
+	});
+});

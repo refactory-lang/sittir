@@ -243,7 +243,11 @@ the text must read as, and `read` the other rule upstream reads it as. The form
 may be one upstream derives, when precedence alone picks the other tree: rust's
 `break -1` reads upstream as `(break) - 1`, where the language reads
 `break (-1)`. Python's `*tuple[int]` in a subscript is the case of a form
-upstream does not derive.
+upstream does not derive. A misread may also nest the same two kinds the other
+way round: Go's `~pkg.List[int]` reads upstream as an instantiation of
+`~pkg.List`, where the language applies `~` to `pkg.List[int]`, so the witness
+names `negated_type` as `kind` and `generic_type` as `read`, and the witness
+test asks which of the two each parser reads outermost.
 
 `reauthored('accepts-invalid-syntax', witnesses, body)` is the fifth cause, the
 mirror of the fourth: the upstream parser accepts a form the language's grammar

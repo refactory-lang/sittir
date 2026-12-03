@@ -2789,10 +2789,8 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(
-				args,
-				(value: Admit<T.TypeIdentifier | T.QualifiedType | T.NegatedType | T.TypeIdentifier.Types>) =>
-					rebuilt(node, handle, () => buildGenericType$set(node, 'type', { type: value }))
+			return applySetter(args, (value: Admit<T.TypeIdentifier | T.QualifiedType | T.TypeIdentifier.Types>) =>
+				rebuilt(node, handle, () => buildGenericType$set(node, 'type', { type: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(

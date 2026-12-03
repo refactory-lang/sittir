@@ -2204,7 +2204,7 @@ export interface ParenthesizedType {
 
 export interface GenericType {
 	readonly $type: TSKindId.GenericType;
-	readonly _type: TypeIdentifier | QualifiedType | NegatedType;
+	readonly _type: TypeIdentifier | QualifiedType;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
@@ -2220,13 +2220,13 @@ export interface GenericType {
 		readonly type_arguments: NonEmptyArray<TypeElem> | TypeElems;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.TypeIdentifier | T.QualifiedType | T.NegatedType | T.TypeIdentifier.Types>;
+		readonly type: SlotHint<T.TypeIdentifier | T.QualifiedType | T.TypeIdentifier.Types>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericType.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.TypeElem, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly type: () => TypeIdentifier | QualifiedType | NegatedType;
+	readonly type: () => TypeIdentifier | QualifiedType;
 	readonly typeArguments: () => NonEmptyArray<TypeElem>;
 }
 

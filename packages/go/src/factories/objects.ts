@@ -2221,10 +2221,8 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	const config = node[INPUT] as T.GenericType.Config;
 	switch (setter) {
 		case 'type':
-			return applySetter(
-				args,
-				(value: Admit<T.TypeIdentifier | T.QualifiedType | T.NegatedType | T.TypeIdentifier.Types>) =>
-					rebuilt(node, handle, () => buildGenericType({ ...config, type: value }))
+			return applySetter(args, (value: Admit<T.TypeIdentifier | T.QualifiedType | T.TypeIdentifier.Types>) =>
+				rebuilt(node, handle, () => buildGenericType({ ...config, type: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(

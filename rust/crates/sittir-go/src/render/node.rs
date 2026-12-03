@@ -40,11 +40,11 @@ pub enum AnyNode {
     #[kind(kind::IMPORT_SPEC_LIST)]
     ImportSpecList(ImportSpecListNode),
     #[kind(kind::CONST_DECLARATION)]
-    ConstDeclaration(Box<ConstDeclarationNode>),
+    ConstDeclaration(ConstDeclarationNode),
     #[kind(kind::CONST_SPEC)]
-    ConstSpec(ConstSpecNode),
+    ConstSpec(Box<ConstSpecNode>),
     #[kind(kind::VAR_DECLARATION)]
-    VarDeclaration(Box<VarDeclarationNode>),
+    VarDeclaration(VarDeclarationNode),
     #[kind(kind::VAR_SPEC)]
     VarSpec(VarSpecNode),
     #[kind(kind::VAR_SPEC_LIST)]
@@ -62,7 +62,7 @@ pub enum AnyNode {
     #[kind(kind::PARAMETER_DECLARATION)]
     ParameterDeclaration(ParameterDeclarationNode),
     #[kind(kind::VARIADIC_PARAMETER_DECLARATION)]
-    VariadicParameterDeclaration(VariadicParameterDeclarationNode),
+    VariadicParameterDeclaration(Box<VariadicParameterDeclarationNode>),
     #[kind(kind::TYPE_ALIAS)]
     TypeAlias(Box<TypeAliasNode>),
     #[kind(kind::TYPE_DECLARATION)]
@@ -312,9 +312,9 @@ pub enum AnyNode {
     #[kind(kind::CONST_DECLARATION_ARM)]
     ConstDeclarationArm(ConstDeclarationArmNode),
     #[kind(kind::CONST_SPEC_GROUP)]
-    ConstSpecGroup(ConstSpecGroupNode),
+    ConstSpecGroup(Box<ConstSpecGroupNode>),
     #[kind(kind::VAR_SPEC_ARM)]
-    VarSpecArm(VarSpecArmNode),
+    VarSpecArm(Box<VarSpecArmNode>),
     #[kind(kind::TYPE_DECLARATION_GROUP)]
     TypeDeclarationGroup(TypeDeclarationGroupNode),
     #[kind(kind::TYPE_DECLARATION_ARM)]
@@ -2107,11 +2107,11 @@ impl ::sittir_core::render::Render for ChannelTypeNodeRecord<'_> {
 #[node(choice, stamp = stamp, view = StatementNodeRecord)]
 pub enum StatementNode {
     #[kind(kind::CONST_DECLARATION)]
-    ConstDeclaration(Box<ConstDeclarationNode>),
+    ConstDeclaration(ConstDeclarationNode),
     #[kind(kind::TYPE_DECLARATION)]
     TypeDeclaration(TypeDeclarationNode),
     #[kind(kind::VAR_DECLARATION)]
-    VarDeclaration(Box<VarDeclarationNode>),
+    VarDeclaration(VarDeclarationNode),
     #[kind(kind::EXPRESSION_STATEMENT, kind::SEND_STATEMENT, kind::INC_STATEMENT, kind::DEC_STATEMENT, kind::ASSIGNMENT_STATEMENT, kind::SHORT_VAR_DECLARATION, kind::_SIMPLE_STATEMENT)]
     SimpleStatement(SimpleStatementNode),
     #[kind(kind::RETURN_STATEMENT)]
@@ -3870,7 +3870,7 @@ impl ::sittir_core::render::Render for ImportSpecPathNodeSlotRecord<'_> {
 #[node(choice, stamp = stamp, view = ConstDeclarationContentNodeSlotRecord)]
 pub enum ConstDeclarationContentNodeSlot {
     #[kind(kind::CONST_SPEC)]
-    ConstSpec(ConstSpecNode),
+    ConstSpec(Box<ConstSpecNode>),
     #[kind(kind::CONST_DECLARATION_ARM)]
     ConstDeclarationArm(ConstDeclarationArmNode),
 }
@@ -3920,7 +3920,7 @@ impl ::sittir_core::view::KindOf for ConstDeclarationContentNodeSlot {
 impl ::sittir_core::render::Render for ConstDeclarationContentNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ConstDeclarationContentNodeSlot::ConstSpec(inner) => inner.render(w),
+            ConstDeclarationContentNodeSlot::ConstSpec(inner) => inner.as_ref().render(w),
             ConstDeclarationContentNodeSlot::ConstDeclarationArm(inner) => inner.render(w),
         }
     }
@@ -4030,7 +4030,7 @@ impl ::sittir_core::render::Render for VarDeclarationContentNodeSlotRecord<'_> {
 #[node(choice, stamp = stamp, view = VarSpecContentNodeSlotRecord)]
 pub enum VarSpecContentNodeSlot {
     #[kind(kind::VAR_SPEC_ARM)]
-    VarSpecArm(VarSpecArmNode),
+    VarSpecArm(Box<VarSpecArmNode>),
     #[kind(kind::EXPRESSION_LIST)]
     ExpressionList(ExpressionListNode),
 }
@@ -4080,7 +4080,7 @@ impl ::sittir_core::view::KindOf for VarSpecContentNodeSlot {
 impl ::sittir_core::render::Render for VarSpecContentNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            VarSpecContentNodeSlot::VarSpecArm(inner) => inner.render(w),
+            VarSpecContentNodeSlot::VarSpecArm(inner) => inner.as_ref().render(w),
             VarSpecContentNodeSlot::ExpressionList(inner) => inner.render(w),
         }
     }
@@ -4413,8 +4413,6 @@ pub enum GenericTypeTypeNodeSlot {
     TypeIdentifier(TypeIdentifierNode),
     #[kind(kind::QUALIFIED_TYPE)]
     QualifiedType(QualifiedTypeNode),
-    #[kind(kind::NEGATED_TYPE)]
-    NegatedType(NegatedTypeNode),
 }
 
 impl ::sittir_core::prepare::Prepare for GenericTypeTypeNodeSlot {
@@ -4422,28 +4420,24 @@ impl ::sittir_core::prepare::Prepare for GenericTypeTypeNodeSlot {
         match self {
             GenericTypeTypeNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
             GenericTypeTypeNodeSlot::QualifiedType(t) => t.prepare(ctx),
-            GenericTypeTypeNodeSlot::NegatedType(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             GenericTypeTypeNodeSlot::TypeIdentifier(t) => t.gap_edges(),
             GenericTypeTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
-            GenericTypeTypeNodeSlot::NegatedType(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
             GenericTypeTypeNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
             GenericTypeTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
-            GenericTypeTypeNodeSlot::NegatedType(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             GenericTypeTypeNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
             GenericTypeTypeNodeSlot::QualifiedType(t) => t.source_coordinate(),
-            GenericTypeTypeNodeSlot::NegatedType(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -4459,7 +4453,6 @@ impl ::sittir_core::view::KindOf for GenericTypeTypeNodeSlot {
         match self {
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
-            Self::NegatedType(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -4469,7 +4462,6 @@ impl ::sittir_core::render::Render for GenericTypeTypeNodeSlot {
         match self {
             GenericTypeTypeNodeSlot::TypeIdentifier(inner) => inner.render(w),
             GenericTypeTypeNodeSlot::QualifiedType(inner) => inner.render(w),
-            GenericTypeTypeNodeSlot::NegatedType(inner) => inner.render(w),
         }
     }
 }
@@ -4480,7 +4472,6 @@ impl ::sittir_core::view::KindOf for GenericTypeTypeNodeSlotRecord<'_> {
         match self {
             Self::TypeIdentifier(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
-            Self::NegatedType(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -4490,7 +4481,6 @@ impl ::sittir_core::render::Render for GenericTypeTypeNodeSlotRecord<'_> {
         match self {
             GenericTypeTypeNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
             GenericTypeTypeNodeSlotRecord::QualifiedType(inner) => inner.render(w),
-            GenericTypeTypeNodeSlotRecord::NegatedType(inner) => inner.render(w),
         }
     }
 }
@@ -6880,7 +6870,7 @@ pub enum ParameterListElementsItemNodeSlot {
     #[kind(kind::PARAMETER_DECLARATION)]
     ParameterDeclaration(ParameterDeclarationNode),
     #[kind(kind::VARIADIC_PARAMETER_DECLARATION)]
-    VariadicParameterDeclaration(VariadicParameterDeclarationNode),
+    VariadicParameterDeclaration(Box<VariadicParameterDeclarationNode>),
 }
 
 impl ::sittir_core::prepare::Prepare for ParameterListElementsItemNodeSlot {
@@ -6929,7 +6919,7 @@ impl ::sittir_core::render::Render for ParameterListElementsItemNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             ParameterListElementsItemNodeSlot::ParameterDeclaration(inner) => inner.render(w),
-            ParameterListElementsItemNodeSlot::VariadicParameterDeclaration(inner) => inner.render(w),
+            ParameterListElementsItemNodeSlot::VariadicParameterDeclaration(inner) => inner.as_ref().render(w),
         }
     }
 }
@@ -9926,7 +9916,7 @@ pub struct GenericTypeNode {
     height: u16,
     #[wire(key = "_type")]
     #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
-    pub type_: ::sittir_core::SlotValue<Box<GenericTypeTypeNodeSlot>>,
+    pub type_: ::sittir_core::SlotValue<GenericTypeTypeNodeSlot>,
     #[wire(key = "_type_arguments")]
     #[slot(field = field::TYPE_ARGUMENTS, word = 5, width = 3, forms = 1, built = 3)]
     pub type_arguments: ::sittir_core::SlotValue<TypeArgumentsNode>,
@@ -24630,7 +24620,6 @@ impl ::sittir_core::prepare::SeatTarget for GenericTypeTypeNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::QualifiedType(t) => t.seat_target(table, ctx),
-            Self::NegatedType(t) => t.seat_target(table, ctx),
             Self::TypeIdentifier { .. } => None,
         }
     }
@@ -27502,9 +27491,9 @@ fn render_channel_type_record(t: &ChannelTypeNodeRecord<'_>, w: &mut dyn ::sitti
 
 fn render_statement(t: &StatementNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        StatementNode::ConstDeclaration(inner) => inner.as_ref().render(w),
+        StatementNode::ConstDeclaration(inner) => inner.render(w),
         StatementNode::TypeDeclaration(inner) => inner.render(w),
-        StatementNode::VarDeclaration(inner) => inner.as_ref().render(w),
+        StatementNode::VarDeclaration(inner) => inner.render(w),
         StatementNode::SimpleStatement(inner) => inner.render(w),
         StatementNode::ReturnStatement(inner) => inner.render(w),
         StatementNode::GoStatement(inner) => inner.render(w),
@@ -28983,9 +28972,9 @@ const _: () = assert!(::core::mem::size_of::<CommentArm2Node>() <= 256, "Comment
 const _: () = assert!(::core::mem::size_of::<CommunicationCaseNode>() > 256, "CommunicationCaseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<CompositeLiteralNode>() <= 256, "CompositeLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ConstDeclarationArmNode>() <= 256, "ConstDeclarationArmNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ConstDeclarationNode>() > 256, "ConstDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<ConstSpecGroupNode>() <= 256, "ConstSpecGroupNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ConstSpecNode>() <= 256, "ConstSpecNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ConstDeclarationNode>() <= 256, "ConstDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ConstSpecGroupNode>() > 256, "ConstSpecGroupNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<ConstSpecNode>() > 256, "ConstSpecNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ContinueStatementNode>() <= 256, "ContinueStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DecStatementNode>() <= 256, "DecStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DefaultCaseNode>() <= 256, "DefaultCaseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -29129,12 +29118,12 @@ const _: () = assert!(::core::mem::size_of::<TypeSpecNode>() > 256, "TypeSpecNod
 const _: () = assert!(::core::mem::size_of::<TypeSwitchStatementNode>() > 256, "TypeSwitchStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<TypesNode>() <= 256, "TypesNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UnaryExpressionNode>() <= 256, "UnaryExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<VarDeclarationNode>() > 256, "VarDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<VarSpecArmNode>() <= 256, "VarSpecArmNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<VarDeclarationNode>() <= 256, "VarDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<VarSpecArmNode>() > 256, "VarSpecArmNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<VarSpecListNode>() <= 256, "VarSpecListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VarSpecNode>() <= 256, "VarSpecNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VariadicArgumentNode>() <= 256, "VariadicArgumentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() <= 256, "VariadicParameterDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() > 256, "VariadicParameterDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 
 ::sittir_core::grammar_nodes!(TriviaNode; AnyNode, TypeNode, SimpleTypeNode, ChannelTypeNode, StatementNode, SimpleStatementNode, ExpressionNode, IntLiteralNode, FloatLiteralNode, ImaginaryLiteralNode, RuneLiteralNode, FloatLiteralArm4Node, ImaginaryLiteralArm9Node, RuneLiteralArm2Node, SourceFileElementsNodeSlot, SourceFileTopLevelDeclarationNodeSlot, ImportDeclarationContentNodeSlot, ImportSpecNameNodeSlot, ImportSpecPathNodeSlot, ConstDeclarationContentNodeSlot, VarDeclarationContentNodeSlot, VarSpecContentNodeSlot, FunctionDeclarationReturnTypeNodeSlot, TypeDeclarationContentNodeSlot, GenericTypeTypeNodeSlot, StatementListContentNodeSlot, AssignmentStatementOperatorNodeSlot, IfStatementAlternativeNodeSlot, ForStatementContentNodeSlot, ExpressionSwitchStatementElementsNodeSlot, TypeSwitchStatementElementsNodeSlot, SelectStatementElementsNodeSlot, CommunicationCaseCommunicationNodeSlot, CallExpressionContentNodeSlot, TypeConversionExpressionTrailingCommaNodeSlot, CompositeLiteralTypeNodeSlot, LiteralElementContentNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InterpretedStringLiteralElementsNodeSlot, SourceFileArm1TerminatorNodeSlot, ParameterListElementsItemNodeSlot, TypeDeclarationElementsItemNodeSlot, InterfaceElemsItemNodeSlot, ArgumentListElementsItemNodeSlot, LiteralValueElementsItemNodeSlot, FieldDeclarationArmTypeNodeSlot, ReceiveStatementGroupOperatorNodeSlot, PointerTypeFieldDeclarationArmTypeNodeSlot, SourceFileNode, SourceFileTextNode, PackageClauseNode, ImportDeclarationNode, ImportSpecNode, DotNode, BlankIdentifierNode, ImportSpecListNode, ConstDeclarationNode, ConstSpecNode, VarDeclarationNode, VarSpecNode, VarSpecListNode, FunctionDeclarationNode, MethodDeclarationNode, TypeParameterListNode, TypeParameterDeclarationNode, ParameterListNode, ParameterDeclarationNode, VariadicParameterDeclarationNode, TypeAliasNode, TypeDeclarationNode, TypeSpecNode, ExpressionListNode, ParenthesizedTypeNode, GenericTypeNode, TypeArgumentsNode, PointerTypeNode, ArrayTypeNode, ImplicitLengthArrayTypeNode, SliceTypeNode, StructTypeNode, NegatedTypeNode, FieldDeclarationListNode, FieldDeclarationNode, InterfaceTypeNode, MethodElemNode, TypeElemNode, MapTypeNode, FunctionTypeNode, BlockNode, StatementListNode, EmptyStatementNode, ExpressionStatementNode, SendStatementNode, ReceiveStatementNode, IncStatementNode, DecStatementNode, AssignmentStatementNode, ShortVarDeclarationNode, LabeledStatementNode, EmptyLabeledStatementNode, FallthroughStatementNode, BreakStatementNode, ContinueStatementNode, GotoStatementNode, ReturnStatementNode, GoStatementNode, DeferStatementNode, IfStatementNode, ForStatementNode, ForClauseNode, RangeClauseNode, ExpressionSwitchStatementNode, ExpressionCaseNode, DefaultCaseNode, TypeSwitchStatementNode, TypeCaseNode, SelectStatementNode, CommunicationCaseNode, ParenthesizedExpressionNode, CallExpressionNode, VariadicArgumentNode, SpecialArgumentListNode, ArgumentListNode, SelectorExpressionNode, IndexExpressionNode, SliceExpressionNode, TypeAssertionExpressionNode, TypeConversionExpressionNode, TypeInstantiationExpressionNode, CompositeLiteralNode, LiteralValueNode, LiteralElementNode, KeyedElementNode, FuncLiteralNode, UnaryExpressionNode, BinaryExpressionNode, QualifiedTypeNode, IdentifierNode, RawStringLiteralNode, InterpretedStringLiteralNode, NilNode, TrueNode, FalseNode, IotaNode, RawStringLiteralContentNode, InterpretedStringLiteralContentNode, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, IntLiteralArm1Node, IntLiteralArm2Node, IntLiteralArm3Node, IntLiteralArm4Node, IntLiteralArm5Node, FloatLiteralArm1Node, FloatLiteralArm2Node, FloatLiteralArm3Node, FloatLiteralArm4Arm1Node, FloatLiteralArm4Arm2Node, FloatLiteralArm4Arm3Node, ImaginaryLiteralArm1Node, ImaginaryLiteralArm2Node, ImaginaryLiteralArm3Node, ImaginaryLiteralArm4Node, ImaginaryLiteralArm5Node, ImaginaryLiteralArm6Node, ImaginaryLiteralArm7Node, ImaginaryLiteralArm8Node, ImaginaryLiteralArm9Arm1Node, ImaginaryLiteralArm9Arm2Node, ImaginaryLiteralArm9Arm3Node, RuneLiteralArm1Node, RuneLiteralArm2Arm1Node, RuneLiteralArm2Arm2Node, RuneLiteralArm2Arm3Node, RuneLiteralArm2Arm4Node, RuneLiteralArm2Arm5Node, CommentArm1Node, CommentArm2Node, SourceFileArm1Node, SourceFileArm2Node, ImportSpecsNode, TypeParameterDeclarationsNode, ParameterListElementsNode, TypeDeclarationElementsNode, TypeElemsNode, FieldDeclarationsNode, InterfaceElemsNode, StatementsNode, CallExpressionArm1Node, CallExpressionArm2Node, ArgumentListElementsNode, TypesNode, LiteralValueElementsNode, ImportSpecListArmNode, ImportSpecListGroupNode, ConstDeclarationArmNode, ConstSpecGroupNode, VarSpecArmNode, TypeDeclarationGroupNode, TypeDeclarationArmNode, FieldDeclarationListGroupNode, FieldDeclarationArmNode, InterfaceTypeGroupNode, StatementListGroupNode, StatementListArmNode, ReceiveStatementGroupNode, SpecialArgumentListGroupNode, ChannelTypeBidirectionalNode, ChannelTypeSendOnlyNode, ChannelTypeReceiveOnlyNode, PointerTypeFieldDeclarationArmNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, PackageIdentifierNode, FieldIdentifierNode, TypeIdentifierNode, LabelNameNode, PackageKeywordNode, ImportKeywordNode, DotPunctuationNode, LparenNode, RparenNode, ConstKeywordNode, VarKeywordNode, EqNode, FuncKeywordNode, LbrackNode, RbrackNode, DotDotDotNode, TypeKeywordNode, StarNode, StructKeywordNode, TildeNode, LbraceNode, RbraceNode, InterfaceKeywordNode, MapKeywordNode, SemiNode, LtDashNode, PlusPlusNode, DashDashNode, StarEqNode, SlashEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, AmpEqNode, AmpCaretEqNode, PlusEqNode, DashEqNode, PipeEqNode, CaretEqNode, ColonEqNode, ColonNode, FallthroughKeywordNode, BreakKeywordNode, ContinueKeywordNode, GotoKeywordNode, ReturnKeywordNode, GoKeywordNode, DeferKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, RangeKeywordNode, SwitchKeywordNode, CaseKeywordNode, DefaultKeywordNode, SelectKeywordNode, CommaNode, PlusNode, DashNode, BangNode, CaretNode, AmpNode, SlashNode, PercentNode, LtLtNode, GtGtNode, AmpCaretNode, PipeNode, EqEqNode, BangEqNode, LtNode, LtEqNode, GtNode, GtEqNode, AmpAmpNode, PipePipeNode, BquoteNode, DquoteNode, NullNode, ChanKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
@@ -29222,19 +29211,19 @@ const _: () = assert!(::core::mem::size_of::<CommunicationCaseNode>() == 272, "C
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<CompositeLiteralNode>() == 120, "CompositeLiteralNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<CompositeLiteralTypeNodeSlot>() == 136, "CompositeLiteralTypeNodeSlot is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<CompositeLiteralTypeNodeSlot>() == 208, "CompositeLiteralTypeNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstDeclarationArmNode>() == 48, "ConstDeclarationArmNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ConstDeclarationContentNodeSlot>() == 248, "ConstDeclarationContentNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ConstDeclarationContentNodeSlot>() == 48, "ConstDeclarationContentNodeSlot is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ConstDeclarationNode>() == 264, "ConstDeclarationNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ConstDeclarationNode>() == 64, "ConstDeclarationNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstKeywordNode>() == 0, "ConstKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ConstSpecGroupNode>() == 200, "ConstSpecGroupNode is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ConstSpecGroupNode>() == 272, "ConstSpecGroupNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ConstSpecNode>() == 248, "ConstSpecNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ConstSpecNode>() == 320, "ConstSpecNode is not the 320 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ContinueKeywordNode>() == 0, "ContinueKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29306,15 +29295,15 @@ const _: () = assert!(::core::mem::size_of::<FallthroughStatementNode>() == 8, "
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FalseNode>() == 8, "FalseNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmNode>() == 168, "FieldDeclarationArmNode is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmNode>() == 240, "FieldDeclarationArmNode is not the 240 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmTypeNodeSlot>() == 152, "FieldDeclarationArmTypeNodeSlot is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmTypeNodeSlot>() == 224, "FieldDeclarationArmTypeNodeSlot is not the 224 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationListGroupNode>() == 104, "FieldDeclarationListGroupNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationListNode>() == 120, "FieldDeclarationListNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldDeclarationNode>() == 408, "FieldDeclarationNode is not the 408 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldDeclarationNode>() == 552, "FieldDeclarationNode is not the 552 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationsNode>() == 48, "FieldDeclarationsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29348,13 +29337,13 @@ const _: () = assert!(::core::mem::size_of::<FuncKeywordNode>() == 0, "FuncKeywo
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FuncLiteralNode>() == 352, "FuncLiteralNode is not the 352 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FunctionDeclarationNode>() == 552, "FunctionDeclarationNode is not the 552 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FunctionDeclarationNode>() == 624, "FunctionDeclarationNode is not the 624 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FunctionDeclarationReturnTypeNodeSlot>() == 136, "FunctionDeclarationReturnTypeNodeSlot is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FunctionDeclarationReturnTypeNodeSlot>() == 208, "FunctionDeclarationReturnTypeNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FunctionTypeNode>() == 120, "FunctionTypeNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<GenericTypeNode>() == 120, "GenericTypeNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<GenericTypeNode>() == 208, "GenericTypeNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GenericTypeTypeNodeSlot>() == 128, "GenericTypeTypeNodeSlot is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29502,9 +29491,9 @@ const _: () = assert!(::core::mem::size_of::<MapKeywordNode>() == 0, "MapKeyword
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MapTypeNode>() == 96, "MapTypeNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() == 568, "MethodDeclarationNode is not the 568 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() == 640, "MethodDeclarationNode is not the 640 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodElemNode>() == 272, "MethodElemNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodElemNode>() == 344, "MethodElemNode is not the 344 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NegatedTypeNode>() == 56, "NegatedTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29520,9 +29509,9 @@ const _: () = assert!(::core::mem::size_of::<PackageIdentifierNode>() == 56, "Pa
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PackageKeywordNode>() == 0, "PackageKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ParameterDeclarationNode>() == 184, "ParameterDeclarationNode is not the 184 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ParameterDeclarationNode>() == 256, "ParameterDeclarationNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ParameterListElementsItemNodeSlot>() == 192, "ParameterListElementsItemNodeSlot is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ParameterListElementsItemNodeSlot>() == 256, "ParameterListElementsItemNodeSlot is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ParameterListElementsNode>() == 48, "ParameterListElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29548,9 +29537,9 @@ const _: () = assert!(::core::mem::size_of::<PlusNode>() == 0, "PlusNode is not 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PlusPlusNode>() == 0, "PlusPlusNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmNode>() == 152, "PointerTypeFieldDeclarationArmNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmNode>() == 224, "PointerTypeFieldDeclarationArmNode is not the 224 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmTypeNodeSlot>() == 136, "PointerTypeFieldDeclarationArmTypeNodeSlot is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmTypeNodeSlot>() == 208, "PointerTypeFieldDeclarationArmTypeNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PointerTypeNode>() == 56, "PointerTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29612,7 +29601,7 @@ const _: () = assert!(::core::mem::size_of::<ShortVarDeclarationNode>() == 112, 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SimpleStatementNode>() == 200, "SimpleStatementNode is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SimpleTypeNode>() == 136, "SimpleTypeNode is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SimpleTypeNode>() == 208, "SimpleTypeNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SlashEqNode>() == 0, "SlashEqNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29674,7 +29663,7 @@ const _: () = assert!(::core::mem::size_of::<TriviaNode>() == 96, "TriviaNode is
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TrueNode>() == 8, "TrueNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeAliasNode>() == 272, "TypeAliasNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeAliasNode>() == 344, "TypeAliasNode is not the 344 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeArgumentsNode>() == 64, "TypeArgumentsNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29708,7 +29697,7 @@ const _: () = assert!(::core::mem::size_of::<TypeInstantiationExpressionNode>() 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeKeywordNode>() == 0, "TypeKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeNode>() == 136, "TypeNode is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeNode>() == 208, "TypeNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeParameterDeclarationNode>() == 96, "TypeParameterDeclarationNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29716,7 +29705,7 @@ const _: () = assert!(::core::mem::size_of::<TypeParameterDeclarationsNode>() ==
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeParameterListNode>() == 64, "TypeParameterListNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeSpecNode>() == 272, "TypeSpecNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeSpecNode>() == 344, "TypeSpecNode is not the 344 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeSwitchStatementElementsNodeSlot>() == 232, "TypeSwitchStatementElementsNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29728,20 +29717,20 @@ const _: () = assert!(::core::mem::size_of::<UnaryExpressionNode>() == 96, "Unar
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<UnaryExpressionOperatorNodeSlot>() == 1, "UnaryExpressionOperatorNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VarDeclarationContentNodeSlot>() == 248, "VarDeclarationContentNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VarDeclarationContentNodeSlot>() == 96, "VarDeclarationContentNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VarDeclarationNode>() == 264, "VarDeclarationNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VarDeclarationNode>() == 112, "VarDeclarationNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VarKeywordNode>() == 0, "VarKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VarSpecArmNode>() == 200, "VarSpecArmNode is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VarSpecArmNode>() == 272, "VarSpecArmNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VarSpecContentNodeSlot>() == 200, "VarSpecContentNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VarSpecContentNodeSlot>() == 48, "VarSpecContentNodeSlot is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VarSpecListNode>() == 48, "VarSpecListNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VarSpecNode>() == 248, "VarSpecNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VarSpecNode>() == 96, "VarSpecNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VariadicArgumentNode>() == 192, "VariadicArgumentNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() == 192, "VariadicParameterDeclarationNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() == 264, "VariadicParameterDeclarationNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");

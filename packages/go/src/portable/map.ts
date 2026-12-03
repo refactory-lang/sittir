@@ -5369,18 +5369,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'parameters'>;
 		};
 		readonly 'type.generic': {
-			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
-				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+			readonly type: V.Read<GoMap, 'identifier'> | V.Read<GoMap, 'identifier.qualified'>;
 			readonly typeArguments:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
@@ -5780,6 +5769,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'statement.break': { readonly label: 'identifier.label' };
 		readonly 'statement.continue': { readonly label: 'identifier.label' };
 		readonly 'statement.labeled': { readonly label: 'identifier.label' };
+		readonly 'type.generic': { readonly type: 'identifier.qualified' };
 	};
 	readonly tails: {
 		readonly 'clause.case.switch': {
@@ -9500,15 +9490,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.generic': {
-			readonly type: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
-			};
+			readonly type: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
