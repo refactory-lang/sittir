@@ -68,6 +68,7 @@ import {
 	patchListOptions,
 	handleOf,
 	leafText,
+	RELEASE_EPOCH,
 	leafLeading,
 	leafTrailing,
 	handleRender,
@@ -8706,7 +8707,8 @@ function leafUnescapedDoubleStringFragment(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.UnescapedDoubleStringFragment as const,
@@ -8714,6 +8716,7 @@ function leafUnescapedDoubleStringFragment(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -8745,7 +8748,8 @@ function leafUnescapedSingleStringFragment(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.UnescapedSingleStringFragment as const,
@@ -8753,6 +8757,7 @@ function leafUnescapedSingleStringFragment(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -9026,7 +9031,8 @@ function leafRegexPattern(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.RegexPattern as const,
@@ -9034,6 +9040,7 @@ function leafRegexPattern(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -9060,7 +9067,8 @@ function leafRegexFlags(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.RegexFlags as const,
@@ -9068,6 +9076,7 @@ function leafRegexFlags(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -9094,7 +9103,8 @@ function leafIdentifier(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.Identifier as const,
@@ -9102,6 +9112,7 @@ function leafIdentifier(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -23146,7 +23157,8 @@ function leafNumberDecimal(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.NumberDecimal as const,
@@ -23154,6 +23166,7 @@ function leafNumberDecimal(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -33771,7 +33784,8 @@ function leafHtmlComment(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.HtmlComment as const,
@@ -33779,6 +33793,7 @@ function leafHtmlComment(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -33803,7 +33818,8 @@ function leafJsxText(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.JsxText as const,
@@ -33811,6 +33827,7 @@ function leafJsxText(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -33837,7 +33854,8 @@ function leafTemplateChars(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.TemplateChars as const,
@@ -33845,6 +33863,7 @@ function leafTemplateChars(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -34635,7 +34654,8 @@ function leafTernaryQmark(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.TernaryQmark as const,
@@ -34643,6 +34663,7 @@ function leafTernaryQmark(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -34667,7 +34688,8 @@ function leafErrorRecovery(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.ErrorRecovery as const,
@@ -34675,6 +34697,7 @@ function leafErrorRecovery(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,

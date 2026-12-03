@@ -313,6 +313,7 @@ export class Arena {
 	readonly #release: ArenaRecords['release'];
 	readonly #cross: ArenaRecords['cross'];
 	#releasing = false;
+	#releaseEpoch = 0;
 	readonly #wordMask: number;
 	readonly #releasedBit: number;
 	readonly #read: ArenaRecords['read'];
@@ -348,6 +349,7 @@ export class Arena {
 		this.kinds = kinds;
 		this.#bump = bump;
 		this.#release = (at, held) => {
+			this.#releaseEpoch++;
 			this.#releasing = true;
 			release(at, held);
 		};
@@ -811,6 +813,14 @@ export class Arena {
 	liveAt(node: object, at: number): number {
 		this.refuseReleasedView(at, (node as RecordHandle).$words);
 		return at;
+	}
+
+	get releaseEpoch(): number {
+		return this.#releaseEpoch;
+	}
+
+	engineDisposed(): void {
+		this.#releaseEpoch++;
 	}
 
 	refuseReleasedRead(at: number, words: ChunkWords): void {
@@ -1539,7 +1549,7 @@ export class Arena {
 	leafAt(kind: number, at: number, holder: number, word: number, item: number, words: ChunkWords): object {
 		const maker = this.#views.leaves[kind];
 		if (maker === undefined) throw new Error(`no builder writes leaves of kind ${kind}, so the arena has no leaf handle for one`);
-		return keepExemplar(this.#exemplars, maker(this.tree, this.entryAt(at).entry, packSite(holder, word, item), words));
+		return keepExemplar(this.#exemplars, maker(this.tree, this.entryAt(at).entry, packSite(holder, word, item), words, this.#releaseEpoch));
 	}
 
 	textNode(entry: { readonly $type: number; readonly $text: string }): object {
@@ -1665,7 +1675,7 @@ export class Arena {
 
 	/** The node a read left that `name` names past a call: the handle of its record, or, for a node a cell of the record names, its read data. */
 	named(name: { readonly $node: number; readonly $site?: CellSite; readonly $span: { readonly start: number; readonly end: number }; readonly $type: number }): unknown {
-		return name.$site === undefined ? this.node(name.$node) : parsedLeaf(this, name.$node, name.$type, name.$span, name.$site, this.liveWords(name.$node));
+		return name.$site === undefined ? this.node(name.$node) : parsedLeaf(this, name.$node, name.$type, name.$span, name.$site, this.liveWords(name.$node), undefined);
 	}
 
 	#readView(at: number, errors: readonly unknown[] | undefined): object {
@@ -1796,7 +1806,7 @@ export class Arena {
 
 	/** The parsed node a linked leaf's cell names, as its tree's own view of it. */
 	linkedLeaf({ kind, holder, site, span }: { readonly kind: number; readonly holder: number; readonly site: CellSite | undefined; readonly span: { readonly start: number; readonly end: number } }): object {
-		const leaf = parsedLeaf(this, holder, kind, span, site, this.liveWords(holder));
+		const leaf = parsedLeaf(this, holder, kind, span, site, this.liveWords(holder), undefined);
 		return site === undefined ? (this.#wrap(leaf, this.tree) as object) : leaf;
 	}
 }

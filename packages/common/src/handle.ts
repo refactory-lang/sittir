@@ -24,9 +24,12 @@ export interface LeafHandle {
 	readonly $entry: BuiltText;
 	readonly $site: LeafSite | undefined;
 	readonly $words: ChunkWords | undefined;
+	[RELEASE_EPOCH]: number;
 }
 
-export type LeafMaker = (tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined) => object;
+export const RELEASE_EPOCH: unique symbol = Symbol('sittir.releaseEpoch');
+
+export type LeafMaker = (tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, epoch: number) => object;
 
 export const RECEIVER: unique symbol = Symbol('receiver');
 

@@ -428,6 +428,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 				open = false;
 				engineClosed();
 			}
+			handle.arena?.engineDisposed();
 			native.dispose();
 		},
 		[Symbol.dispose]() {

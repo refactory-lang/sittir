@@ -22,6 +22,7 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'patchListOptions',
 	'handleOf',
 	'leafText',
+	'RELEASE_EPOCH',
 	'leafLeading',
 	'leafTrailing',
 	'leafInner',
@@ -165,13 +166,14 @@ const LEAF_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'leafLeadin
 
 function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions | undefined): string[] {
 	return [
-		`function ${name}(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined): object {`,
+		`function ${name}(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, epoch: number): object {`,
 		'  const node = {',
 		`    $type: ${typeExpr},`,
 		'    $tree: tree,',
 		'    $entry: entry,',
 		'    $site: site,',
 		'    $words: words,',
+		'    [RELEASE_EPOCH]: epoch,',
 		'    $_layout: undefined,',
 		'    $text: leafText,',
 		'    $render: handleRender,',

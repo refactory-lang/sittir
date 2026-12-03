@@ -134,7 +134,7 @@ export function rowData(stub: RecordPosition): unknown {
 	const at = coordinateOf(stub);
 	if (at === undefined) throw new Error('a record view names no row');
 	if (stub.$tree.arena === undefined) throw new Error('a record view needs the handle a built arena reads through');
-	return parsedLeaf(stub.$tree.arena, stub.$at, stub.$type, at.$span, undefined, positionWords(stub));
+	return parsedLeaf(stub.$tree.arena, stub.$at, stub.$type, at.$span, undefined, positionWords(stub), undefined);
 }
 
 type Members = Readonly<Record<string, (...args: unknown[]) => unknown>>;
@@ -154,11 +154,15 @@ export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeH
 }
 
 /** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which the arena answers each time it is asked, and its coordinate, which names it by its holder and site. */
-export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords): ReadOutput {
+export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords, checked: number | undefined): ReadOutput {
 	const at = site === undefined ? { $node: holder, $span: span, $type: parsedRow(arena.tree, holder).stamped } : { $node: holder, $site: site, $span: span, $type: kind };
 	let source: SourceText | undefined;
 	const text = (): string => {
-		arena.refuseReleasedRead(holder, words);
+		const epoch = arena.releaseEpoch;
+		if (checked !== epoch) {
+			arena.refuseReleasedRead(holder, words);
+			checked = epoch;
+		}
 		source ??= arena.sourceText(arena.sourceOf(holder, words), holder);
 		return arena.spanText(source, words, holder, span);
 	};
@@ -174,7 +178,7 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 		case 'absent':
 			return undefined;
 		case 'parsedLeaf':
-			return parsedLeaf(arena, holder.$at, cell.kind, cell.span, cell.row === 1 ? undefined : [word, item], positionWords(holder));
+			return parsedLeaf(arena, holder.$at, cell.kind, cell.span, cell.row === 1 ? undefined : [word, item], positionWords(holder), arena.releaseEpoch);
 		case 'parsedText':
 			return arena.readText(holder.$at, cell.span);
 		case 'child':

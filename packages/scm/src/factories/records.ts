@@ -35,6 +35,7 @@ import {
 	patchList,
 	handleOf,
 	leafText,
+	RELEASE_EPOCH,
 	leafLeading,
 	leafTrailing,
 	handleRender,
@@ -165,7 +166,8 @@ function leafIdentifier(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.Identifier as const,
@@ -173,6 +175,7 @@ function leafIdentifier(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -201,7 +204,8 @@ function leafImmediateIdentifier(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.ImmediateIdentifier as const,
@@ -209,6 +213,7 @@ function leafImmediateIdentifier(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1610,7 +1615,8 @@ function leafStringContentText(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	epoch: number
 ): object {
 	const node = {
 		$type: TSKindId.StringContentText as const,
@@ -1618,6 +1624,7 @@ function leafStringContentText(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_EPOCH]: epoch,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
