@@ -1792,50 +1792,28 @@
             "value": "instanceof"
           },
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "FIELD",
-                "name": "final",
-                "content": {
+            "type": "FIELD",
+            "name": "right",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
                   "type": "SYMBOL",
-                  "name": "_kw_final"
+                  "name": "_type"
                 },
-                "metadata": {
-                  "fieldSource": "enriched"
-                }
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "instanceof_expression_arm",
-                "metadata": {
-                  "symbolSource": "group-lift"
+                {
+                  "type": "SYMBOL",
+                  "name": "type_pattern"
                 },
-                "annotations": {
-                  "variant": "arm",
-                  "variantOf": "instanceof_expression"
-                }
-              },
-              {
-                "type": "FIELD",
-                "name": "pattern",
-                "content": {
+                {
                   "type": "SYMBOL",
                   "name": "record_pattern"
-                },
-                "annotations": {
-                  "variantOf": "instanceof_expression"
                 }
-              }
-            ]
+              ]
+            },
+            "metadata": {
+              "fieldSource": "override"
+            }
           }
         ]
       }
@@ -3143,36 +3121,62 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "FIELD",
-          "name": "unannotated_type",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_unannotated_type"
-          },
-          "metadata": {
-            "fieldSource": "enriched"
-          }
-        },
-        {
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "identifier",
-              "annotations": {
-                "variant": "identifier",
-                "variantOf": "type_pattern"
+              "type": "FIELD",
+              "name": "final",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_final"
+              },
+              "metadata": {
+                "fieldSource": "override"
               }
             },
             {
-              "type": "SYMBOL",
-              "name": "_reserved_identifier",
-              "annotations": {
-                "variant": "reserved_identifier",
-                "variantOf": "type_pattern"
-              }
+              "type": "BLANK"
             }
           ]
+        },
+        {
+          "type": "FIELD",
+          "name": "type",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_type"
+          },
+          "metadata": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier",
+                "annotations": {
+                  "variant": "identifier",
+                  "variantOf": "type_pattern"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_reserved_identifier",
+                "annotations": {
+                  "variant": "reserved_identifier",
+                  "variantOf": "type_pattern"
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "fieldSource": "override"
+          }
         }
       ]
     },
@@ -9922,51 +9926,6 @@
               "type": "SYMBOL",
               "name": "expression"
             }
-          }
-        ]
-      },
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "instanceof_expression_arm": {
-      "type": "PREC",
-      "value": 10,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "right",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_type"
-            }
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "FIELD",
-                "name": "name",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "identifier"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "_reserved_identifier"
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
           }
         ]
       },

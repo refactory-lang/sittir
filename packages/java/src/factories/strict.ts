@@ -166,7 +166,6 @@ export {
 	buildExplicitConstructorInvocationArm2,
 	buildVariableInitializers,
 	buildCastExpressionArm,
-	buildInstanceofExpressionArm,
 	buildObjectCreationExpressionArm,
 	buildMethodInvocationArm,
 	buildWildcardBoundsArm,

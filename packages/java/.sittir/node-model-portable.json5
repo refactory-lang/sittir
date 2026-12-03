@@ -3304,24 +3304,13 @@
           ]
         },
         {
-          "name": "final",
+          "name": "right",
           "route": "slot",
-          "slot": "final",
+          "slot": "right",
           "path": [
             {
               "owner": "instanceof_expression",
-              "slot": "final"
-            }
-          ]
-        },
-        {
-          "name": "content",
-          "route": "slot",
-          "slot": "content",
-          "path": [
-            {
-              "owner": "instanceof_expression",
-              "slot": "content"
+              "slot": "right"
             }
           ]
         }
@@ -4000,7 +3989,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  320
+                  319
                 ],
                 "slots": {
                   "192": 0
@@ -5600,6 +5589,66 @@
         "list": true
       }
     },
+    "type_pattern": {
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.variable.constant",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "final",
+              "slot": "final",
+              "text": "final"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "205": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "type",
+          "route": "slot",
+          "slot": "type",
+          "path": [
+            {
+              "owner": "type_pattern",
+              "slot": "type"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "type_pattern",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
+    },
     "unary_expression": {
       "vocab": "expression.unary",
       "read": [
@@ -5772,7 +5821,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "333": 1
+                  "332": 1
                 }
               }
             }
@@ -5797,7 +5846,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "333": 1
+                  "332": 1
                 }
               }
             }
@@ -5857,7 +5906,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "334": 0
+                  "333": 0
                 }
               }
             }
@@ -5882,7 +5931,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "334": 0
+                  "333": 0
                 }
               }
             }
@@ -6023,13 +6072,13 @@
       {
         "depth": 2,
         "paths": 56,
-        "kinds": 51,
+        "kinds": 52,
         "refinements": 5
       },
       {
         "depth": 3,
         "paths": 53,
-        "kinds": 57,
+        "kinds": 58,
         "refinements": 28
       },
       {

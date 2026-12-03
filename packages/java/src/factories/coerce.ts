@@ -395,64 +395,64 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	string_interpolation: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 319, 329, 330, 333, 334, 372
+		292, 293, 294, 295, 318, 328, 329, 332, 333, 371
 	]),
 	multiline_string_literal_arm1: new Set([15, 130, 131, 132, 133, 134]),
 	parenthesized_expression: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 319, 329, 330, 333, 334, 372
+		292, 293, 294, 295, 318, 328, 329, 332, 333, 371
 	]),
-	class_literal: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 291, 292, 293, 294, 295, 372]),
-	object_creation_expression: new Set([188, 319]),
-	wildcard_bounds: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 290, 291, 292, 293, 294, 295, 321, 372]),
-	switch_label: new Set([322]),
+	class_literal: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 291, 292, 293, 294, 295, 371]),
+	object_creation_expression: new Set([188, 318]),
+	wildcard_bounds: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 290, 291, 292, 293, 294, 295, 320, 371]),
+	switch_label: new Set([321]),
 	pattern: new Set([205, 206]),
-	record_pattern_component: new Set([67, 323]),
+	record_pattern_component: new Set([67, 322]),
 	guard: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 319, 329, 330, 333, 334, 372
+		292, 293, 294, 295, 318, 328, 329, 332, 333, 371
 	]),
 	expression_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 319, 329, 330, 333, 334, 372
+		292, 293, 294, 295, 318, 328, 329, 332, 333, 371
 	]),
 	assert_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 319, 324, 329, 330, 333, 334, 372
+		292, 293, 294, 295, 318, 323, 328, 329, 332, 333, 371
 	]),
 	break_statement: new Set([1]),
 	continue_statement: new Set([1]),
 	return_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 319, 329, 330, 333, 334, 372
+		292, 293, 294, 295, 318, 328, 329, 332, 333, 371
 	]),
 	yield_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 319, 329, 330, 333, 334, 372
+		292, 293, 294, 295, 318, 328, 329, 332, 333, 371
 	]),
 	throw_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 319, 329, 330, 333, 334, 372
+		292, 293, 294, 295, 318, 328, 329, 332, 333, 371
 	]),
 	finally_clause: new Set([211]),
-	resource_specification: new Set([1, 189, 229, 311, 325]),
-	resource: new Set([1, 189, 325]),
+	resource_specification: new Set([1, 189, 229, 311, 324]),
+	resource: new Set([1, 189, 324]),
 	marker_annotation: new Set([1, 273]),
 	element_value_array_initializer: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 235,
-		236, 240, 273, 291, 292, 293, 294, 295, 312, 319, 329, 330, 333, 334, 372
+		236, 240, 273, 291, 292, 293, 294, 295, 312, 318, 328, 329, 332, 333, 371
 	]),
 	uses_module_directive: new Set([1, 273]),
 	asterisk: new Set([1, 273]),
-	superclass: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 290, 291, 292, 293, 294, 295, 372]),
+	superclass: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 290, 291, 292, 293, 294, 295, 371]),
 	super_interfaces: new Set([265]),
 	permits: new Set([265]),
 	static_initializer: new Set([211]),
@@ -460,21 +460,21 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	array_initializer: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 287,
-		291, 292, 293, 294, 295, 316, 319, 329, 330, 333, 334, 372
+		291, 292, 293, 294, 295, 316, 318, 328, 329, 332, 333, 371
 	]),
-	resources: new Set([1, 189, 229, 325]),
+	resources: new Set([1, 189, 229, 324]),
 	element_values: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 235,
-		236, 240, 273, 291, 292, 293, 294, 295, 312, 319, 329, 330, 333, 334, 372
+		236, 240, 273, 291, 292, 293, 294, 295, 312, 318, 328, 329, 332, 333, 371
 	]),
 	enum_constants: new Set([1, 257]),
 	variable_initializers: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 287,
-		291, 292, 293, 294, 295, 316, 319, 329, 330, 333, 334, 372
+		291, 292, 293, 294, 295, 316, 318, 328, 329, 332, 333, 371
 	]),
-	wildcard_bounds_arm: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 290, 291, 292, 293, 294, 295, 372]),
+	wildcard_bounds_arm: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 290, 291, 292, 293, 294, 295, 371]),
 	formal_parameters_receiver: new Set([300]),
 	type_identifier: new Set([1])
 };
@@ -1148,7 +1148,15 @@ const _K10: readonly string[] = [
 ];
 const _K11: readonly string[] = ['identifier'];
 const _K12: readonly string[] = ['field_access', 'array_access'];
-const _K13: readonly string[] = ['instanceof_expression_arm', 'record_pattern'];
+const _K13: readonly string[] = [
+	'type_identifier',
+	'scoped_type_identifier',
+	'generic_type',
+	'array_type',
+	'annotated_type',
+	'type_pattern',
+	'record_pattern'
+];
 const _K14: readonly string[] = ['formal_parameters_receiver', 'formal_parameters_list', 'inferred_parameters'];
 const _K15: readonly string[] = [
 	'assignment_expression',
@@ -2059,16 +2067,13 @@ export function resolveInstanceofExpression_left(
 	);
 }
 
-export function resolveInstanceofExpression_final(
-	value: T.InstanceofExpression.LooseConfig['final']
-): Admit<T.InstanceofExpression['_final']> {
-	return _resolveBooleanKeyword(value);
-}
-
-export function resolveInstanceofExpression_content(
-	value: T.InstanceofExpression.LooseConfig['content']
-): Admit<T.InstanceofExpression['_content']> {
-	return _resolveOne<T.InstanceofExpressionArm | T.RecordPattern>(value, _K0, _K13);
+export function resolveInstanceofExpression_right(
+	value: T.InstanceofExpression.LooseConfig['right']
+): Admit<T.InstanceofExpression['_right']> {
+	return coerceMixedEnumStorage(
+		_resolveKindEnum(value, [], () => _resolveOne<T.Type | T.TypePattern | T.RecordPattern>(value, _K8, _K13)),
+		[]
+	);
 }
 
 export function coerceToInstanceofExpression<const I extends T.InstanceofExpression.Loose>(
@@ -2082,8 +2087,7 @@ export function coerceToInstanceofExpression(
 	currentHandle()?.admit?.(TSKindId.InstanceofExpression, [input]);
 	return F.buildInstanceofExpression({
 		left: resolveInstanceofExpression_left(input.left),
-		final: resolveInstanceofExpression_final(input.final),
-		content: resolveInstanceofExpression_content(input.content)
+		right: resolveInstanceofExpression_right(input.right)
 	});
 }
 
@@ -2891,18 +2895,18 @@ export function coerceToPattern(input: T.Pattern.Loose): ReturnType<typeof F.bui
 	);
 }
 
-export function resolveTypePattern_unannotatedType(
-	value: T.TypePattern.LooseConfig['unannotatedType']
-): Admit<T.TypePattern['_unannotated_type']> {
+export function resolveTypePattern_final(value: T.TypePattern.LooseConfig['final']): Admit<T.TypePattern['_final']> {
+	return _resolveBooleanKeyword(value);
+}
+
+export function resolveTypePattern_type(value: T.TypePattern.LooseConfig['type']): Admit<T.TypePattern['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.UnannotatedType>(value, _K8, _K18)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Type>(value, _K8, _K9)),
 		[]
 	);
 }
 
-export function resolveTypePattern_identifier(
-	value: T.TypePattern.LooseConfig['identifier']
-): Admit<T.TypePattern['_identifier']> {
+export function resolveTypePattern_name(value: T.TypePattern.LooseConfig['name']): Admit<T.TypePattern['_name']> {
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
@@ -2914,8 +2918,9 @@ export function coerceToTypePattern(input: T.TypePattern.Loose): ReturnType<type
 		return input as unknown as ReturnType<typeof F.buildTypePattern>;
 	currentHandle()?.admit?.(TSKindId.TypePattern, [input]);
 	return F.buildTypePattern({
-		unannotatedType: resolveTypePattern_unannotatedType(input.unannotatedType),
-		identifier: resolveTypePattern_identifier(input.identifier)
+		final: resolveTypePattern_final(input.final),
+		type: resolveTypePattern_type(input.type),
+		name: resolveTypePattern_name(input.name)
 	});
 }
 
@@ -6728,36 +6733,6 @@ export function coerceToCastExpressionArm(
 	});
 }
 
-export function resolveInstanceofExpressionArm_right(
-	value: T.InstanceofExpressionArm.LooseConfig['right']
-): Admit<T.InstanceofExpressionArm['_right']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Type>(value, _K8, _K9)),
-		[]
-	);
-}
-
-export function resolveInstanceofExpressionArm_name(
-	value: T.InstanceofExpressionArm.LooseConfig['name']
-): Admit<T.InstanceofExpressionArm['_name']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
-}
-
-export function coerceToInstanceofExpressionArm<const I extends T.InstanceofExpressionArm.Loose>(
-	input: RefusingInput<I, T.InstanceofExpressionArm.Loose>
-): ReturnType<typeof F.buildInstanceofExpressionArm>;
-export function coerceToInstanceofExpressionArm(
-	input: T.InstanceofExpressionArm.Loose
-): ReturnType<typeof F.buildInstanceofExpressionArm> {
-	if (!_isLooseConfig<T.InstanceofExpressionArm.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildInstanceofExpressionArm>;
-	currentHandle()?.admit?.(TSKindId.InstanceofExpressionArm, [input]);
-	return F.buildInstanceofExpressionArm({
-		right: resolveInstanceofExpressionArm_right(input.right),
-		name: resolveInstanceofExpressionArm_name(input.name)
-	});
-}
-
 export function resolveObjectCreationExpressionArm_primaryExpression(
 	value: T.ObjectCreationExpressionArm.LooseConfig['primaryExpression']
 ): Admit<T.ObjectCreationExpressionArm['_primary_expression']> {
@@ -7537,7 +7512,6 @@ export interface _FromMap {
 	readonly explicit_constructor_invocation_arm2: typeof coerceToExplicitConstructorInvocationArm2;
 	readonly variable_initializers: typeof coerceToVariableInitializers;
 	readonly cast_expression_arm: typeof coerceToCastExpressionArm;
-	readonly instanceof_expression_arm: typeof coerceToInstanceofExpressionArm;
 	readonly object_creation_expression_arm: typeof coerceToObjectCreationExpressionArm;
 	readonly method_invocation_arm: typeof coerceToMethodInvocationArm;
 	readonly wildcard_bounds_arm: typeof coerceToWildcardBoundsArm;
@@ -7726,7 +7700,6 @@ export const _fromMap: _FromMap = {
 	explicit_constructor_invocation_arm2: coerceToExplicitConstructorInvocationArm2,
 	variable_initializers: coerceToVariableInitializers,
 	cast_expression_arm: coerceToCastExpressionArm,
-	instanceof_expression_arm: coerceToInstanceofExpressionArm,
 	object_creation_expression_arm: coerceToObjectCreationExpressionArm,
 	method_invocation_arm: coerceToMethodInvocationArm,
 	wildcard_bounds_arm: coerceToWildcardBoundsArm,
@@ -7773,7 +7746,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		cast_expression: ['types', 'value', 'castExpressionArm'],
 		assignment_expression: ['left', 'operator', 'right'],
 		binary_expression: ['left', 'operator', 'right'],
-		instanceof_expression: ['left', 'final', 'content'],
+		instanceof_expression: ['left', 'right'],
 		lambda_expression: ['parameters', 'body'],
 		inferred_parameters: ['elements'],
 		ternary_expression: ['condition', 'consequence', 'alternative'],
@@ -7800,7 +7773,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		switch_rule: ['switchLabel', 'content'],
 		switch_label: ['switchLabelArm'],
 		pattern: ['content'],
-		type_pattern: ['unannotatedType', 'identifier'],
+		type_pattern: ['final', 'type', 'name'],
 		record_pattern: ['content', 'recordPatternBody'],
 		record_pattern_body: ['elements'],
 		record_pattern_component: ['content'],
@@ -7914,7 +7887,6 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		explicit_constructor_invocation_arm2: ['object', 'typeArguments'],
 		variable_initializers: ['items'],
 		cast_expression_arm: ['type', 'value'],
-		instanceof_expression_arm: ['right', 'name'],
 		object_creation_expression_arm: [
 			'primaryExpression',
 			'annotations',

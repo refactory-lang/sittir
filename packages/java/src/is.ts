@@ -238,12 +238,9 @@ export interface IsGuards {
 	binaryExpression<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.BinaryExpression };
-	readonly instanceofExpression: {
-		<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.InstanceofExpression };
-		arm<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.InstanceofExpression };
-	};
+	instanceofExpression<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.InstanceofExpression };
 	lambdaExpression<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.LambdaExpression };
@@ -725,9 +722,6 @@ export interface IsGuards {
 	castExpressionArm<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.CastExpressionArm };
-	instanceofExpressionArm<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.InstanceofExpressionArm };
 	objectCreationExpressionArm<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ObjectCreationExpressionArm };
@@ -864,12 +858,9 @@ export interface IsGuards {
 		binary<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.BinaryExpression };
-		readonly instanceof: {
-			<T extends { readonly $type: number } | number>(
-				v: T
-			): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.InstanceofExpression };
-			arm<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.InstanceofExpression };
-		};
+		instanceof<T extends { readonly $type: number } | number>(
+			v: T
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.InstanceofExpression };
 		lambda<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.LambdaExpression };
@@ -1173,31 +1164,31 @@ export interface IsGuards {
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TextBlockWhiteSpace };
 }
 
-const _supertype_literal_ids = new Set<number>([163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 329, 330, 16]);
+const _supertype_literal_ids = new Set<number>([163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 328, 329, 16]);
 const _supertype_decimalIntegerLiteral_ids = new Set<number>([120, 121]);
-const _supertype_stringLiteral_ids = new Set<number>([329, 330]);
+const _supertype_stringLiteral_ids = new Set<number>([328, 329]);
 const _supertype_escapeSequence_ids = new Set<number>([130, 131, 132, 133, 134]);
 const _supertype_expression_ids = new Set<number>([
-	174, 175, 176, 177, 179, 333, 334, 163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 329, 330, 16, 186, 115, 1, 185, 187, 189,
+	174, 175, 176, 177, 179, 332, 333, 163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 328, 329, 16, 186, 115, 1, 185, 187, 189,
 	191, 192, 194, 183, 190, 180, 173, 199
 ]);
-const _supertype_updateExpression_ids = new Set<number>([333, 334]);
+const _supertype_updateExpression_ids = new Set<number>([332, 333]);
 const _supertype_primaryExpression_ids = new Set<number>([
-	163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 329, 330, 16, 186, 115, 1, 185, 187, 189, 191, 192, 194, 183, 190
+	163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 328, 329, 16, 186, 115, 1, 185, 187, 189, 191, 192, 194, 183, 190
 ]);
 const _supertype_statement_ids = new Set<number>([
 	242, 251, 252, 258, 275, 280, 276, 254, 212, 213, 230, 231, 232, 233, 211, 69, 214, 215, 216, 217, 218, 219, 199, 220,
-	303, 221, 331, 332, 227
+	303, 221, 330, 331, 227
 ]);
-const _supertype_tryStatement_ids = new Set<number>([331, 332]);
+const _supertype_tryStatement_ids = new Set<number>([330, 331]);
 const _supertype_declaration_ids = new Set<number>([242, 251, 252, 258, 275, 280, 276, 254]);
 const _supertype_moduleDirective_ids = new Set<number>([245, 247, 248, 249, 250]);
-const _supertype_type_ids = new Set<number>([372, 110, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293, 290]);
+const _supertype_type_ids = new Set<number>([371, 110, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293, 290]);
 const _supertype_unannotatedType_ids = new Set<number>([
-	372, 110, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293
+	371, 110, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293
 ]);
-const _supertype_simpleType_ids = new Set<number>([372, 110, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292]);
-const _supertype_formalParameters_ids = new Set<number>([327, 328]);
+const _supertype_simpleType_ids = new Set<number>([371, 110, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292]);
+const _supertype_formalParameters_ids = new Set<number>([326, 327]);
 const _supertype_decimalFloatingPointLiteralArm3_ids = new Set<number>([124, 125]);
 const _supertype_decimalFloatingPointLiteralArm4_ids = new Set<number>([126, 127]);
 const _supertype_layout_ids = new Set<number>([151, 152, 153, 154, 155, 156, 157, 158]);
@@ -1300,7 +1291,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_EscapeSequenceArm5_guard = _g(TSKindId.EscapeSequenceArm5);
 	const _kind_AssignmentExpression_guard = _g(TSKindId.AssignmentExpression);
 	const _kind_BinaryExpression_guard = _g(TSKindId.BinaryExpression);
-	const _kind_InstanceofExpressionArm_guard = _g(TSKindId.InstanceofExpressionArm);
 	const _kind_InstanceofExpression_guard = _g(TSKindId.InstanceofExpression);
 	const _kind_LambdaExpression_guard = _g(TSKindId.LambdaExpression);
 	const _kind_TernaryExpression_guard = _g(TSKindId.TernaryExpression);
@@ -1467,9 +1457,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm1: _at(_kind_HexFloatingPointLiteral_guard, 'content', _kind_HexFloatingPointLiteralArm1_guard),
 		arm2: _at(_kind_HexFloatingPointLiteral_guard, 'content', _kind_HexFloatingPointLiteralArm2_guard)
 	});
-	const _form_InstanceofExpression_guard = _vg(_g(TSKindId.InstanceofExpression), {
-		arm: _at(_kind_InstanceofExpression_guard, 'content', _kind_InstanceofExpressionArm_guard)
-	});
 	const _form_CastExpression_guard = _vg(_g(TSKindId.CastExpression), {
 		arm: _at(_kind_CastExpression_guard, 'castExpressionArm', _kind_CastExpressionArm_guard)
 	});
@@ -1512,7 +1499,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		typePattern: _at(
 			_kind_Pattern_guard,
 			'content',
-			_vg(_g(TSKindId.TypePattern), { identifier: _at(_kind_TypePattern_guard, 'identifier', _kind_Identifier_guard) })
+			_vg(_g(TSKindId.TypePattern), { identifier: _at(_kind_TypePattern_guard, 'name', _kind_Identifier_guard) })
 		),
 		recordPattern: _at(
 			_kind_Pattern_guard,
@@ -1531,7 +1518,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		)
 	});
 	const _form_TypePattern_guard = _vg(_g(TSKindId.TypePattern), {
-		identifier: _at(_kind_TypePattern_guard, 'identifier', _kind_Identifier_guard)
+		identifier: _at(_kind_TypePattern_guard, 'name', _kind_Identifier_guard)
 	});
 	const _form_RecordPattern_guard = _vg(_g(TSKindId.RecordPattern), {
 		identifier: _at(_kind_RecordPattern_guard, 'content', _kind_Identifier_guard),
@@ -1672,7 +1659,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _supertype_expression_guard = _vg(_mg(172), {
 		assignment: _kind_AssignmentExpression_guard,
 		binary: _kind_BinaryExpression_guard,
-		instanceof: _form_InstanceofExpression_guard,
+		instanceof: _kind_InstanceofExpression_guard,
 		lambda: _kind_LambdaExpression_guard,
 		ternary: _kind_TernaryExpression_guard,
 		update: _supertype_updateExpression_guard,
@@ -1694,7 +1681,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		castExpression: _form_CastExpression_guard,
 		assignmentExpression: _kind_AssignmentExpression_guard,
 		binaryExpression: _kind_BinaryExpression_guard,
-		instanceofExpression: _form_InstanceofExpression_guard,
+		instanceofExpression: _kind_InstanceofExpression_guard,
 		lambdaExpression: _kind_LambdaExpression_guard,
 		inferredParameters: _kind_InferredParameters_guard,
 		ternaryExpression: _kind_TernaryExpression_guard,
@@ -1823,7 +1810,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		explicitConstructorInvocationArm2: _kind_ExplicitConstructorInvocationArm2_guard,
 		variableInitializers: _kind_VariableInitializers_guard,
 		castExpressionArm: _kind_CastExpressionArm_guard,
-		instanceofExpressionArm: _kind_InstanceofExpressionArm_guard,
 		objectCreationExpressionArm: _kind_ObjectCreationExpressionArm_guard,
 		methodInvocationArm: _kind_MethodInvocationArm_guard,
 		wildcardBoundsArm: _kind_WildcardBoundsArm_guard,

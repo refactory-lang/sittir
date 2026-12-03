@@ -2756,16 +2756,6 @@
     "type": "instanceof_expression",
     "named": true,
     "fields": {
-      "final": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "final",
-            "named": false
-          }
-        ]
-      },
       "left": {
         "multiple": false,
         "required": true,
@@ -2776,48 +2766,20 @@
           }
         ]
       },
-      "pattern": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "record_pattern",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "instanceof_expression_arm",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "instanceof_expression_arm",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
       "right": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "_type",
+            "named": true
+          },
+          {
+            "type": "record_pattern",
+            "named": true
+          },
+          {
+            "type": "type_pattern",
             "named": true
           }
         ]
@@ -4864,26 +4826,36 @@
     "type": "type_pattern",
     "named": true,
     "fields": {
-      "unannotated_type": {
+      "final": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "final",
+            "named": false
+          }
+        ]
+      },
+      "name": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "_unannotated_type",
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_type",
             "named": true
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "identifier",
-          "named": true
-        }
-      ]
     }
   },
   {

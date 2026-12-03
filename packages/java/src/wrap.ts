@@ -944,11 +944,8 @@ export function wrapInstanceofExpression(
 		left() {
 			return hydrateSlot<T.Expression>(this, '_left', tree);
 		},
-		final() {
-			return this._final;
-		},
-		content() {
-			return hydrateSlot<T.InstanceofExpressionArm | T.RecordPattern>(this, '_content', tree);
+		right() {
+			return hydrateSlot<T.Type | T.TypePattern | T.RecordPattern>(this, '_right', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -968,8 +965,7 @@ export function wrapInstanceofExpression(
 	};
 	node.$with = {
 		left: wrapInstanceofExpression$with$left,
-		final: wrapInstanceofExpression$with$final,
-		content: wrapInstanceofExpression$with$content,
+		right: wrapInstanceofExpression$with$right,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -989,20 +985,11 @@ function wrapInstanceofExpression$with(node: Held, setter: string, args: readonl
 					)
 				)
 			);
-		case 'final':
-			return applySetter(args, (v: NonNullable<T.InstanceofExpression['_final']>) =>
+		case 'right':
+			return applySetter(args, (v: NonNullable<T.InstanceofExpression['_right']>) =>
 				rebuilt(node, handle, () =>
 					wrapInstanceofExpression(
-						{ ...$edited(data), _final: admitSlot(handle, TSKindId.InstanceofExpression, 'final', v) },
-						tree
-					)
-				)
-			);
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.InstanceofExpression['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapInstanceofExpression(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.InstanceofExpression, 'content', v) },
+						{ ...$edited(data), _right: admitSlot(handle, TSKindId.InstanceofExpression, 'right', v) },
 						tree
 					)
 				)
@@ -1013,11 +1000,8 @@ function wrapInstanceofExpression$with(node: Held, setter: string, args: readonl
 function wrapInstanceofExpression$with$left(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapInstanceofExpression$with(receiverOf(this, '$with.left'), 'left', args);
 }
-function wrapInstanceofExpression$with$final(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapInstanceofExpression$with(receiverOf(this, '$with.final'), 'final', args);
-}
-function wrapInstanceofExpression$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapInstanceofExpression$with(receiverOf(this, '$with.content'), 'content', args);
+function wrapInstanceofExpression$with$right(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapInstanceofExpression$with(receiverOf(this, '$with.right'), 'right', args);
 }
 
 export function wrapLambdaExpression(data: T.LambdaExpression, tree: TreeHandle): T.LambdaExpression.Parsed {
@@ -2854,11 +2838,14 @@ export function wrapTypePattern(data: T.TypePattern, tree: TreeHandle): T.TypePa
 	const node = {
 		...data,
 		$type: TSKindId.TypePattern as const,
-		unannotatedType() {
-			return hydrateSlot<T.UnannotatedType>(this, '_unannotated_type', tree);
+		final() {
+			return this._final;
 		},
-		identifier() {
-			return hydrateSlot<T.Identifier>(this, '_identifier', tree);
+		type() {
+			return hydrateSlot<T.Type>(this, '_type', tree);
+		},
+		name() {
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -2877,8 +2864,9 @@ export function wrapTypePattern(data: T.TypePattern, tree: TreeHandle): T.TypePa
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		unannotatedType: wrapTypePattern$with$unannotatedType,
-		identifier: wrapTypePattern$with$identifier,
+		final: wrapTypePattern$with$final,
+		type: wrapTypePattern$with$type,
+		name: wrapTypePattern$with$name,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2889,32 +2877,35 @@ function wrapTypePattern$with(node: Held, setter: string, args: readonly unknown
 	const data = node[INPUT] as T.TypePattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'unannotatedType':
-			return applySetter(args, (v: NonNullable<T.TypePattern['_unannotated_type']>) =>
+		case 'final':
+			return applySetter(args, (v: NonNullable<T.TypePattern['_final']>) =>
 				rebuilt(node, handle, () =>
-					wrapTypePattern(
-						{ ...$edited(data), _unannotated_type: admitSlot(handle, TSKindId.TypePattern, 'unannotatedType', v) },
-						tree
-					)
+					wrapTypePattern({ ...$edited(data), _final: admitSlot(handle, TSKindId.TypePattern, 'final', v) }, tree)
 				)
 			);
-		case 'identifier':
-			return applySetter(args, (v: NonNullable<T.TypePattern['_identifier']>) =>
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.TypePattern['_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapTypePattern(
-						{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.TypePattern, 'identifier', v) },
-						tree
-					)
+					wrapTypePattern({ ...$edited(data), _type: admitSlot(handle, TSKindId.TypePattern, 'type', v) }, tree)
+				)
+			);
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.TypePattern['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapTypePattern({ ...$edited(data), _name: admitSlot(handle, TSKindId.TypePattern, 'name', v) }, tree)
 				)
 			);
 	}
 	throw new Error(`type_pattern has no $with.${setter}`);
 }
-function wrapTypePattern$with$unannotatedType(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapTypePattern$with(receiverOf(this, '$with.unannotatedType'), 'unannotatedType', args);
+function wrapTypePattern$with$final(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapTypePattern$with(receiverOf(this, '$with.final'), 'final', args);
 }
-function wrapTypePattern$with$identifier(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapTypePattern$with(receiverOf(this, '$with.identifier'), 'identifier', args);
+function wrapTypePattern$with$type(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapTypePattern$with(receiverOf(this, '$with.type'), 'type', args);
+}
+function wrapTypePattern$with$name(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapTypePattern$with(receiverOf(this, '$with.name'), 'name', args);
 }
 
 export function wrapRecordPattern(data: T.RecordPattern, tree: TreeHandle): T.RecordPattern.Parsed {
@@ -11925,77 +11916,6 @@ function wrapCastExpressionArm$with$value(this: Received<Held>, ...args: unknown
 	return wrapCastExpressionArm$with(receiverOf(this, '$with.value'), 'value', args);
 }
 
-export function wrapInstanceofExpressionArm(
-	data: T.InstanceofExpressionArm,
-	tree: TreeHandle
-): T.InstanceofExpressionArm.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.InstanceofExpressionArm as const,
-		right() {
-			return hydrateSlot<T.Type>(this, '_right', tree);
-		},
-		name() {
-			return hydrateSlot<T.Identifier | undefined>(this, '_name', tree);
-		},
-		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[READ_TREE]: tree,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		right: wrapInstanceofExpressionArm$with$right,
-		name: wrapInstanceofExpressionArm$with$name,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.InstanceofExpressionArm.Parsed;
-}
-function wrapInstanceofExpressionArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.InstanceofExpressionArm;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.InstanceofExpressionArm['_right']>) =>
-				rebuilt(node, handle, () =>
-					wrapInstanceofExpressionArm(
-						{ ...$edited(data), _right: admitSlot(handle, TSKindId.InstanceofExpressionArm, 'right', v) },
-						tree
-					)
-				)
-			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.InstanceofExpressionArm['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapInstanceofExpressionArm(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.InstanceofExpressionArm, 'name', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`instanceof_expression_arm has no $with.${setter}`);
-}
-function wrapInstanceofExpressionArm$with$right(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapInstanceofExpressionArm$with(receiverOf(this, '$with.right'), 'right', args);
-}
-function wrapInstanceofExpressionArm$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapInstanceofExpressionArm$with(receiverOf(this, '$with.name'), 'name', args);
-}
-
 export function wrapObjectCreationExpressionArm(
 	data: T.ObjectCreationExpressionArm,
 	tree: TreeHandle
@@ -13832,13 +13752,10 @@ function viewBinaryExpression(data: RecordPosition, tree: TreeHandle): T.BinaryE
 }
 
 function viewInstanceofExpression$left(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3, 4, 3, 3);
+	return viewSlot<T.Expression>(this, 2, 4, 3, 2);
 }
-function viewInstanceofExpression$final(this: RecordHandle) {
-	return recordFlag(this, 2, 0);
-}
-function viewInstanceofExpression$content(this: RecordHandle) {
-	return viewSlot<T.InstanceofExpressionArm | T.RecordPattern>(this, 7, 3, 1, 4);
+function viewInstanceofExpression$right(this: RecordHandle) {
+	return viewSlot<T.Type | T.TypePattern | T.RecordPattern>(this, 6, 4, 3, 3);
 }
 function viewInstanceofExpression(data: RecordPosition, tree: TreeHandle): T.InstanceofExpression.Parsed {
 	const node = {
@@ -13849,8 +13766,7 @@ function viewInstanceofExpression(data: RecordPosition, tree: TreeHandle): T.Ins
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		left: viewInstanceofExpression$left,
-		final: viewInstanceofExpression$final,
-		content: viewInstanceofExpression$content,
+		right: viewInstanceofExpression$right,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13862,7 +13778,7 @@ function viewInstanceofExpression(data: RecordPosition, tree: TreeHandle): T.Ins
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: $with$left, final: $with$final, content: $with$content, [RECEIVER]: node };
+	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.InstanceofExpression.Parsed;
 }
@@ -14742,11 +14658,14 @@ function viewPattern(data: RecordPosition, tree: TreeHandle): T.Pattern.Parsed {
 	return node as unknown as T.Pattern.Parsed;
 }
 
-function viewTypePattern$unannotatedType(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 2, 4, 3, 2);
+function viewTypePattern$final(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
 }
-function viewTypePattern$identifier(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 6, 3, 1, 3);
+function viewTypePattern$type(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 3, 4, 3, 3);
+}
+function viewTypePattern$name(this: RecordHandle) {
+	return viewSlot<T.Identifier>(this, 7, 3, 1, 4);
 }
 function viewTypePattern(data: RecordPosition, tree: TreeHandle): T.TypePattern.Parsed {
 	const node = {
@@ -14756,8 +14675,9 @@ function viewTypePattern(data: RecordPosition, tree: TreeHandle): T.TypePattern.
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		unannotatedType: viewTypePattern$unannotatedType,
-		identifier: viewTypePattern$identifier,
+		final: viewTypePattern$final,
+		type: viewTypePattern$type,
+		name: viewTypePattern$name,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -14769,7 +14689,7 @@ function viewTypePattern(data: RecordPosition, tree: TreeHandle): T.TypePattern.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { unannotatedType: $with$unannotatedType, identifier: $with$identifier, [RECEIVER]: node };
+	node.$with = { final: $with$final, type: $with$type, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypePattern.Parsed;
 }
@@ -19113,38 +19033,6 @@ function viewCastExpressionArm(data: RecordPosition, tree: TreeHandle): T.CastEx
 	return node as unknown as T.CastExpressionArm.Parsed;
 }
 
-function viewInstanceofExpressionArm$right(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2, 4, 3, 2);
-}
-function viewInstanceofExpressionArm$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | undefined>(this, 6, 3, 1, 3);
-}
-function viewInstanceofExpressionArm(data: RecordPosition, tree: TreeHandle): T.InstanceofExpressionArm.Parsed {
-	const node = {
-		$type: TSKindId.InstanceofExpressionArm as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		right: viewInstanceofExpressionArm$right,
-		name: viewInstanceofExpressionArm$name,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { right: $with$right, name: $with$name, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.InstanceofExpressionArm.Parsed;
-}
-
 function viewObjectCreationExpressionArm$primaryExpression(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression>(this, 2, 4, 3, 2);
 }
@@ -20289,8 +20177,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapExplicitConstructorInvocationArm2(d as unknown as T.ExplicitConstructorInvocationArm2, t),
 	[TSKindId.VariableInitializers]: (d, t) => wrapVariableInitializers(d as unknown as T.VariableInitializers, t),
 	[TSKindId.CastExpressionArm]: (d, t) => wrapCastExpressionArm(d as unknown as T.CastExpressionArm, t),
-	[TSKindId.InstanceofExpressionArm]: (d, t) =>
-		wrapInstanceofExpressionArm(d as unknown as T.InstanceofExpressionArm, t),
 	[TSKindId.ObjectCreationExpressionArm]: (d, t) =>
 		wrapObjectCreationExpressionArm(d as unknown as T.ObjectCreationExpressionArm, t),
 	[TSKindId.MethodInvocationArm]: (d, t) => wrapMethodInvocationArm(d as unknown as T.MethodInvocationArm, t),
@@ -20469,7 +20355,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ExplicitConstructorInvocationArm2]: viewExplicitConstructorInvocationArm2,
 	[TSKindId.VariableInitializers]: viewVariableInitializers,
 	[TSKindId.CastExpressionArm]: viewCastExpressionArm,
-	[TSKindId.InstanceofExpressionArm]: viewInstanceofExpressionArm,
 	[TSKindId.ObjectCreationExpressionArm]: viewObjectCreationExpressionArm,
 	[TSKindId.MethodInvocationArm]: viewMethodInvocationArm,
 	[TSKindId.WildcardBoundsArm]: viewWildcardBoundsArm,

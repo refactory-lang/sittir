@@ -3014,62 +3014,12 @@
 			"field": "instanceof_keyword_after"
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "final",
-					"body": [
-						{
-							"kind": "seam",
-							"field": "final_before"
-						},
-						{
-							"kind": "slot",
-							"name": "final"
-						},
-						{
-							"kind": "seam",
-							"field": "final_after"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "slot",
-			"name": "content"
-		},
-		{
-			"kind": "seam",
-			"field": "instanceof_expression_after"
-		}
-	],
-	"instanceof_expression_arm": [
-		{
-			"kind": "seam",
-			"field": "instanceof_expression_arm_before"
-		},
-		{
 			"kind": "slot",
 			"name": "right"
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "name",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "name"
-						}
-					]
-				}
-			]
-		},
-		{
 			"kind": "seam",
-			"field": "instanceof_expression_arm_after"
+			"field": "instanceof_expression_after"
 		}
 	],
 	"interface_body": [
@@ -5218,12 +5168,30 @@
 			"field": "type_pattern_before"
 		},
 		{
-			"kind": "slot",
-			"name": "unannotated_type"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "final",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "final"
+						},
+						{
+							"kind": "seam",
+							"field": "final_after"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "slot",
-			"name": "identifier"
+			"name": "type"
+		},
+		{
+			"kind": "slot",
+			"name": "name"
 		},
 		{
 			"kind": "seam",

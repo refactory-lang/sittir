@@ -993,28 +993,27 @@ function buildBinaryExpression$with$right(this: Received<Held>, ...args: unknown
 
 export function buildInstanceofExpression<
 	LeftSlot extends T.InstanceofExpression.Config['left'],
-	ContentSlot extends T.InstanceofExpression.Config['content']
+	RightSlot extends T.InstanceofExpression.Config['right']
 >(
-	config: RefusingConfig<T.InstanceofExpression.Config, { left: LeftSlot; content: ContentSlot }>
+	config: RefusingConfig<T.InstanceofExpression.Config, { left: LeftSlot; right: RightSlot }>
 ): T.InstanceofExpression.Bound;
 export function buildInstanceofExpression(config: T.InstanceofExpression.Config): T.InstanceofExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.InstanceofExpression, [config]);
 	const _left = kindIdStorage<NonNullable<T.InstanceofExpression['_left']>>(config.left);
-	const _final = strictBooleanStorage(config.final);
-	const _content = config.content;
+	const _right = admitAliasContent<NonNullable<T.InstanceofExpression['_right']>>(
+		kindIdStorage<NonNullable<T.InstanceofExpression['_right']>>(config.right),
+		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'instanceof_expression', { left: _left, final: _final, content: _content });
+	if (handle !== undefined) admitChildren(handle, 'instanceof_expression', { left: _left, right: _right });
 	const node = {
 		$type: TSKindId.InstanceofExpression as const,
 		_left,
-		_final,
-		_content,
+		_right,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		left: () => hydrateStoredSlot(node, '_left'),
-		final: () => _final,
-		content: () => hydrateStoredSlot(node, '_content'),
+		right: () => hydrateStoredSlot(node, '_right'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -1028,8 +1027,7 @@ export function buildInstanceofExpression(config: T.InstanceofExpression.Config)
 	};
 	node.$with = {
 		left: buildInstanceofExpression$with$left,
-		final: buildInstanceofExpression$with$final,
-		content: buildInstanceofExpression$with$content,
+		right: buildInstanceofExpression$with$right,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1044,13 +1042,9 @@ function buildInstanceofExpression$with(node: Held, setter: string, args: readon
 			return applySetter(args, (value: Admit<NonNullable<T.InstanceofExpression.Config>['left']>) =>
 				rebuilt(node, handle, () => buildInstanceofExpression({ ...config, left: value }))
 			);
-		case 'final':
-			return applySetter(args, (value?: Admit<NonNullable<T.InstanceofExpression.Config>['final']>) =>
-				rebuilt(node, handle, () => buildInstanceofExpression({ ...config, final: value }))
-			);
-		case 'content':
-			return applySetter(args, (value: Admit<T.InstanceofExpressionArm | T.RecordPattern>) =>
-				rebuilt(node, handle, () => buildInstanceofExpression({ ...config, content: value }))
+		case 'right':
+			return applySetter(args, (value: Admit<NonNullable<T.InstanceofExpression.Config>['right']>) =>
+				rebuilt(node, handle, () => buildInstanceofExpression({ ...config, right: value }))
 			);
 	}
 	throw new Error(`instanceof_expression has no $with.${setter}`);
@@ -1058,11 +1052,8 @@ function buildInstanceofExpression$with(node: Held, setter: string, args: readon
 function buildInstanceofExpression$with$left(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildInstanceofExpression$with(receiverOf(this, '$with.left'), 'left', args);
 }
-function buildInstanceofExpression$with$final(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildInstanceofExpression$with(receiverOf(this, '$with.final'), 'final', args);
-}
-function buildInstanceofExpression$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildInstanceofExpression$with(receiverOf(this, '$with.content'), 'content', args);
+function buildInstanceofExpression$with$right(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildInstanceofExpression$with(receiverOf(this, '$with.right'), 'right', args);
 }
 
 export function buildLambdaExpression<
@@ -2736,29 +2727,29 @@ function buildPattern$with$content(this: Received<Held>, ...args: unknown[]): un
 }
 
 export function buildTypePattern<
-	UnannotatedTypeSlot extends T.TypePattern.Config['unannotatedType'],
-	IdentifierSlot extends T.TypePattern.Config['identifier']
->(
-	config: RefusingConfig<T.TypePattern.Config, { unannotatedType: UnannotatedTypeSlot; identifier: IdentifierSlot }>
-): T.TypePattern.Bound;
+	TypeSlot extends T.TypePattern.Config['type'],
+	NameSlot extends T.TypePattern.Config['name']
+>(config: RefusingConfig<T.TypePattern.Config, { type: TypeSlot; name: NameSlot }>): T.TypePattern.Bound;
 export function buildTypePattern(config: T.TypePattern.Config): T.TypePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.TypePattern, [config]);
-	const _unannotated_type = admitAliasContent<NonNullable<T.TypePattern['_unannotated_type']>>(
-		kindIdStorage<NonNullable<T.TypePattern['_unannotated_type']>>(config.unannotatedType),
+	const _final = strictBooleanStorage(config.final);
+	const _type = admitAliasContent<NonNullable<T.TypePattern['_type']>>(
+		kindIdStorage<NonNullable<T.TypePattern['_type']>>(config.type),
 		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
 	);
-	const _identifier = config.identifier;
+	const _name = config.name;
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'type_pattern', { unannotatedType: _unannotated_type, identifier: _identifier });
+	if (handle !== undefined) admitChildren(handle, 'type_pattern', { final: _final, type: _type, name: _name });
 	const node = {
 		$type: TSKindId.TypePattern as const,
-		_unannotated_type,
-		_identifier,
+		_final,
+		_type,
+		_name,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		unannotatedType: () => hydrateStoredSlot(node, '_unannotated_type'),
-		identifier: () => hydrateStoredSlot(node, '_identifier'),
+		final: () => _final,
+		type: () => hydrateStoredSlot(node, '_type'),
+		name: () => hydrateStoredSlot(node, '_name'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -2771,8 +2762,9 @@ export function buildTypePattern(config: T.TypePattern.Config): T.TypePattern.Bo
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		unannotatedType: buildTypePattern$with$unannotatedType,
-		identifier: buildTypePattern$with$identifier,
+		final: buildTypePattern$with$final,
+		type: buildTypePattern$with$type,
+		name: buildTypePattern$with$name,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2783,22 +2775,29 @@ function buildTypePattern$with(node: Held, setter: string, args: readonly unknow
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.TypePattern.Config;
 	switch (setter) {
-		case 'unannotatedType':
-			return applySetter(args, (value: Admit<NonNullable<T.TypePattern.Config>['unannotatedType']>) =>
-				rebuilt(node, handle, () => buildTypePattern({ ...config, unannotatedType: value }))
+		case 'final':
+			return applySetter(args, (value?: Admit<NonNullable<T.TypePattern.Config>['final']>) =>
+				rebuilt(node, handle, () => buildTypePattern({ ...config, final: value }))
 			);
-		case 'identifier':
+		case 'type':
+			return applySetter(args, (value: Admit<NonNullable<T.TypePattern.Config>['type']>) =>
+				rebuilt(node, handle, () => buildTypePattern({ ...config, type: value }))
+			);
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildTypePattern({ ...config, identifier: value }))
+				rebuilt(node, handle, () => buildTypePattern({ ...config, name: value }))
 			);
 	}
 	throw new Error(`type_pattern has no $with.${setter}`);
 }
-function buildTypePattern$with$unannotatedType(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildTypePattern$with(receiverOf(this, '$with.unannotatedType'), 'unannotatedType', args);
+function buildTypePattern$with$final(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildTypePattern$with(receiverOf(this, '$with.final'), 'final', args);
 }
-function buildTypePattern$with$identifier(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildTypePattern$with(receiverOf(this, '$with.identifier'), 'identifier', args);
+function buildTypePattern$with$type(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildTypePattern$with(receiverOf(this, '$with.type'), 'type', args);
+}
+function buildTypePattern$with$name(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildTypePattern$with(receiverOf(this, '$with.name'), 'name', args);
 }
 
 export function buildRecordPattern<
@@ -11743,73 +11742,6 @@ function buildCastExpressionArm$with$value(this: Received<Held>, ...args: unknow
 	return buildCastExpressionArm$with(receiverOf(this, '$with.value'), 'value', args);
 }
 
-export function buildInstanceofExpressionArm<
-	RightSlot extends T.InstanceofExpressionArm.Config['right'],
-	NameSlot extends T.InstanceofExpressionArm.Config['name']
->(
-	config: RefusingConfig<T.InstanceofExpressionArm.Config, { right: RightSlot; name: NameSlot }>
-): T.InstanceofExpressionArm.Bound;
-export function buildInstanceofExpressionArm(
-	config: T.InstanceofExpressionArm.Config
-): T.InstanceofExpressionArm.Bound {
-	currentHandle()?.admit?.(TSKindId.InstanceofExpressionArm, [config]);
-	const _right = admitAliasContent<NonNullable<T.InstanceofExpressionArm['_right']>>(
-		kindIdStorage<NonNullable<T.InstanceofExpressionArm['_right']>>(config.right),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
-	const _name = config.name;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'instanceof_expression_arm', { right: _right, name: _name });
-	const node = {
-		$type: TSKindId.InstanceofExpressionArm as const,
-		_right,
-		_name,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		right: () => hydrateStoredSlot(node, '_right'),
-		name: () => hydrateStoredSlot(node, '_name'),
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		right: buildInstanceofExpressionArm$with$right,
-		name: buildInstanceofExpressionArm$with$name,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.InstanceofExpressionArm.Bound;
-}
-
-function buildInstanceofExpressionArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.InstanceofExpressionArm.Config;
-	switch (setter) {
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.InstanceofExpressionArm.Config>['right']>) =>
-				rebuilt(node, handle, () => buildInstanceofExpressionArm({ ...config, right: value }))
-			);
-		case 'name':
-			return applySetter(args, (value?: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildInstanceofExpressionArm({ ...config, name: value }))
-			);
-	}
-	throw new Error(`instanceof_expression_arm has no $with.${setter}`);
-}
-function buildInstanceofExpressionArm$with$right(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildInstanceofExpressionArm$with(receiverOf(this, '$with.right'), 'right', args);
-}
-function buildInstanceofExpressionArm$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildInstanceofExpressionArm$with(receiverOf(this, '$with.name'), 'name', args);
-}
-
 export function buildObjectCreationExpressionArm<
 	PrimaryExpressionSlot extends T.ObjectCreationExpressionArm.Config['primaryExpression'],
 	AnnotationsSlot extends T.ObjectCreationExpressionArm.Config['annotations'],
@@ -13349,7 +13281,6 @@ export type FluentKindMap = {
 	explicit_constructor_invocation_arm2: T.ExplicitConstructorInvocationArm2.Bound;
 	variable_initializers: T.VariableInitializers.Bound;
 	cast_expression_arm: T.CastExpressionArm.Bound;
-	instanceof_expression_arm: T.InstanceofExpressionArm.Bound;
 	object_creation_expression_arm: T.ObjectCreationExpressionArm.Bound;
 	method_invocation_arm: T.MethodInvocationArm.Bound;
 	wildcard_bounds_arm: T.WildcardBoundsArm.Bound;
@@ -13539,7 +13470,6 @@ export const _factoryMap = {
 	explicit_constructor_invocation_arm2: buildExplicitConstructorInvocationArm2,
 	variable_initializers: buildVariableInitializers,
 	cast_expression_arm: buildCastExpressionArm,
-	instanceof_expression_arm: buildInstanceofExpressionArm,
 	object_creation_expression_arm: buildObjectCreationExpressionArm,
 	method_invocation_arm: buildMethodInvocationArm,
 	wildcard_bounds_arm: buildWildcardBoundsArm,

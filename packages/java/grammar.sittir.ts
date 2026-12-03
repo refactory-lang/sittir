@@ -53,6 +53,59 @@ const WILDCARD_WITNESSES = [
 	}
 ] as const;
 
+const INSTANCEOF_MEANING =
+	'JLS 15.20.2: `instanceof` tests its operand against a type, or against a pattern. A type pattern declares a local variable, which `final` makes constant, and a record pattern destructures. Upstream inlines its own copy of the type pattern beside the type, and puts `final` on the test instead of on the variable.';
+
+const INSTANCEOF_WITNESSES = [
+	{
+		text: 'class C { boolean f(Object x) { return x instanceof Foo; } }\n',
+		form: [{ symbol: 'expression' }, 'instanceof', { symbol: '_type' }],
+		kind: 'instanceof_expression',
+		meaning: INSTANCEOF_MEANING
+	},
+	{
+		text: 'class C { boolean f(Object x) { return x instanceof Foo f; } }\n',
+		form: [{ symbol: 'expression' }, 'instanceof', { symbol: '_type' }, { symbol: 'identifier' }],
+		kind: 'instanceof_expression',
+		meaning: INSTANCEOF_MEANING
+	},
+	{
+		text: 'class C { boolean f(Object x) { return x instanceof final Foo f; } }\n',
+		form: [{ symbol: 'expression' }, 'instanceof', 'final', { symbol: '_type' }, { symbol: 'identifier' }],
+		kind: 'instanceof_expression',
+		meaning: INSTANCEOF_MEANING
+	},
+	{
+		text: 'class C { boolean f(Object x) { return x instanceof Point(int a, int b); } }\n',
+		form: [{ symbol: 'expression' }, 'instanceof', { symbol: 'record_pattern' }],
+		kind: 'instanceof_expression',
+		meaning: INSTANCEOF_MEANING
+	}
+] as const;
+
+const FINAL_RECORD_PATTERN_WITNESSES = [
+	{
+		text: 'class C { boolean f(Object x) { return x instanceof final Point(int a, int b); } }\n',
+		form: [{ symbol: 'expression' }, 'instanceof', 'final', { symbol: 'record_pattern' }],
+		kind: 'instanceof_expression',
+		production:
+			'JLS 14.30.1 and 15.20.2: InstanceofExpression: RelationalExpression `instanceof` (ReferenceType | Pattern); Pattern: TypePattern | RecordPattern; RecordPattern: ReferenceType `(` [ComponentPatternList] `)`. `final` is a VariableModifier, which only a TypePattern\'s LocalVariableDeclaration takes'
+	}
+] as const;
+
+const TYPE_PATTERN_WITNESSES = [
+	{
+		text: 'class C { int f(Object o) { return switch (o) { case final Foo f -> 1; default -> 0; }; } }\n',
+		form: ['final', { symbol: '_unannotated_type' }, { symbol: 'identifier' }],
+		kind: 'type_pattern'
+	},
+	{
+		text: 'class C { int f(Object o) { return switch (o) { case @A Foo f -> 1; default -> 0; }; } }\n',
+		form: [{ symbol: 'annotated_type' }, { symbol: 'identifier' }],
+		kind: 'type_pattern'
+	}
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	options: { indent: preference('    ') },
@@ -86,6 +139,20 @@ export default grammar(enrich(base), wire({
 			return seq(keyword, modifier, field('argument', choice($._name, $.asterisk)), end);
 		}),
 		asterisk: reauthored('semantic-gap', WILDCARD_WITNESSES, ($) => seq(field('path', $._name), '.', '*')),
+		instanceof_expression: reauthored(
+			[
+				['semantic-gap', INSTANCEOF_WITNESSES],
+				['accepts-invalid-syntax', FINAL_RECORD_PATTERN_WITNESSES]
+			],
+			($, original) => {
+				const [left, keyword] = original.content.members;
+				return prec(original.value, seq(left, keyword, field('right', choice($._type, $.type_pattern, $.record_pattern))));
+			}
+		),
+		type_pattern: reauthored('rejects-valid-syntax', TYPE_PATTERN_WITNESSES, ($, original) => {
+			const [, name] = original.members;
+			return seq(optional(field('final', 'final')), field('type', $._type), field('name', name));
+		}),
 		field_access: reauthored('semantic-gap', QUALIFIED_SUPER_FIELD_WITNESSES, ($, original) => {
 			const [object, , dot, member] = original.members;
 			return seq(object, dot, field('field', choice(...member.content.members, $.super)));

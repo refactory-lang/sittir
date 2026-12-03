@@ -155,6 +155,8 @@
 ; ── pattern ────────────────────────────────────────────────────────────────────
 (pattern) @pattern
 (record_pattern) @pattern.struct
+(type_pattern) @declaration.variable
+((type_pattern final: "final") @declaration.variable.constant)
 (record_pattern_component) @pattern.struct.field
 (underscore_pattern) @pattern.wildcard
 

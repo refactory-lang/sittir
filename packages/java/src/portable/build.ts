@@ -85,6 +85,216 @@ const clause_import_wildcard$253_path = (value: clause_import_wildcard$253_path$
 			return unbuilt('clause.import.wildcard.path', value);
 	}
 };
+type declaration_variable$205_name$Item =
+	| Text<JavaMap, 'identifier'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier'];
+const declaration_variable$205_name = (value: declaration_variable$205_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.variable.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.variable.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.variable.name', value);
+	}
+};
+type declaration_variable$205_type$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:annotated_type'>;
+const declaration_variable$205_type = (value: declaration_variable$205_type$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			case 'void':
+				return 110;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.variable.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371]))
+			return value;
+		return unseated('declaration.variable.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return unbuilt('declaration.variable.type', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('declaration.variable.type', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('declaration.variable.type', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('declaration.variable.type', value);
+		default:
+			return unbuilt('declaration.variable.type', value);
+	}
+};
+type declaration_variable_constant$205_name$Item =
+	| Text<JavaMap, 'identifier'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier'];
+const declaration_variable_constant$205_name = (value: declaration_variable_constant$205_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.variable.constant.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.variable.constant.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.variable.constant.name', value);
+	}
+};
+type declaration_variable_constant$205_type$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:annotated_type'>;
+const declaration_variable_constant$205_type = (value: declaration_variable_constant$205_type$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			case 'void':
+				return 110;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.variable.constant.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 288, 289, 290, 291, 292, 293, 294, 295, 371]))
+			return value;
+		return unseated('declaration.variable.constant.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return unbuilt('declaration.variable.constant.type', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('declaration.variable.constant.type', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('declaration.variable.constant.type', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('declaration.variable.constant.type', value);
+		default:
+			return unbuilt('declaration.variable.constant.type', value);
+	}
+};
 type expression_assignment_compound_add$174_left$Item =
 	| Text<JavaMap, 'identifier'>
 	| BuildInput<JavaMap, 'expression.member'>
@@ -380,12 +590,12 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.add.right', value);
 	}
@@ -476,7 +686,7 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.add.right', value);
@@ -570,11 +780,11 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.add.right', value);
@@ -890,12 +1100,12 @@ const expression_assignment_compound_bitwise_and$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.bitwise_and.right', value);
 	}
@@ -986,7 +1196,7 @@ const expression_assignment_compound_bitwise_and$174_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
@@ -1080,11 +1290,11 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
@@ -1400,12 +1610,12 @@ const expression_assignment_compound_bitwise_or$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.bitwise_or.right', value);
 	}
@@ -1496,7 +1706,7 @@ const expression_assignment_compound_bitwise_or$174_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
@@ -1590,11 +1800,11 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
@@ -1910,12 +2120,12 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.bitwise_xor.right', value);
 	}
@@ -2006,7 +2216,7 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
@@ -2100,11 +2310,11 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
@@ -2415,12 +2625,12 @@ const expression_assignment_compound_divide$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.divide.right', value);
 	}
@@ -2511,7 +2721,7 @@ const expression_assignment_compound_divide$174_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.divide.right', value);
@@ -2605,11 +2815,11 @@ const expression_assignment_compound_divide$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.divide.right', value);
@@ -2920,12 +3130,12 @@ const expression_assignment_compound_modulo$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.modulo.right', value);
 	}
@@ -3016,7 +3226,7 @@ const expression_assignment_compound_modulo$174_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
@@ -3110,11 +3320,11 @@ const expression_assignment_compound_modulo$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
@@ -3430,12 +3640,12 @@ const expression_assignment_compound_multiply$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.multiply.right', value);
 	}
@@ -3526,7 +3736,7 @@ const expression_assignment_compound_multiply$174_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
@@ -3620,11 +3830,11 @@ const expression_assignment_compound_multiply$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
@@ -3940,12 +4150,12 @@ const expression_assignment_compound_shift_left$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.shift_left.right', value);
 	}
@@ -4036,7 +4246,7 @@ const expression_assignment_compound_shift_left$174_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
@@ -4130,11 +4340,11 @@ const expression_assignment_compound_shift_left$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
@@ -4450,12 +4660,12 @@ const expression_assignment_compound_shift_right$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.shift_right.right', value);
 	}
@@ -4546,7 +4756,7 @@ const expression_assignment_compound_shift_right$174_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
@@ -4640,11 +4850,11 @@ const expression_assignment_compound_shift_right$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
@@ -4960,12 +5170,12 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.shift_right_unsigned.right', value);
 	}
@@ -5056,7 +5266,7 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
@@ -5150,11 +5360,11 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
@@ -5470,12 +5680,12 @@ const expression_assignment_compound_subtract$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.subtract.right', value);
 	}
@@ -5566,7 +5776,7 @@ const expression_assignment_compound_subtract$174_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
@@ -5660,11 +5870,11 @@ const expression_assignment_compound_subtract$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
@@ -5938,12 +6148,12 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.add.left', value);
 	}
@@ -6034,7 +6244,7 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
@@ -6128,11 +6338,11 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
@@ -6406,12 +6616,12 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.add.right', value);
 	}
@@ -6502,7 +6712,7 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
@@ -6596,11 +6806,11 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
@@ -6874,12 +7084,12 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.divide.left', value);
 	}
@@ -6970,7 +7180,7 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
@@ -7064,11 +7274,11 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
@@ -7342,12 +7552,12 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.divide.right', value);
 	}
@@ -7438,7 +7648,7 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
@@ -7532,11 +7742,11 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
@@ -7810,12 +8020,12 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.modulo.left', value);
 	}
@@ -7906,7 +8116,7 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
@@ -8000,11 +8210,11 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
@@ -8278,12 +8488,12 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.modulo.right', value);
 	}
@@ -8374,7 +8584,7 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
@@ -8468,11 +8678,11 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
@@ -8746,12 +8956,12 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.multiply.left', value);
 	}
@@ -8842,7 +9052,7 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
@@ -8936,11 +9146,11 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
@@ -9216,12 +9426,12 @@ const expression_binary_arithmetic_multiply$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.multiply.right', value);
 	}
@@ -9312,7 +9522,7 @@ const expression_binary_arithmetic_multiply$175_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
@@ -9406,11 +9616,11 @@ const expression_binary_arithmetic_multiply$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
@@ -9684,12 +9894,12 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.subtract.left', value);
 	}
@@ -9780,7 +9990,7 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
@@ -9874,11 +10084,11 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
@@ -10154,12 +10364,12 @@ const expression_binary_arithmetic_subtract$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.subtract.right', value);
 	}
@@ -10250,7 +10460,7 @@ const expression_binary_arithmetic_subtract$175_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
@@ -10344,11 +10554,11 @@ const expression_binary_arithmetic_subtract$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
@@ -10622,12 +10832,12 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.and.left', value);
 	}
@@ -10718,7 +10928,7 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.bitwise.and.left', value);
@@ -10812,11 +11022,11 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.and.left', value);
@@ -11090,12 +11300,12 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.and.right', value);
 	}
@@ -11186,7 +11396,7 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.bitwise.and.right', value);
@@ -11280,11 +11490,11 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.and.right', value);
@@ -11558,12 +11768,12 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.or.left', value);
 	}
@@ -11654,7 +11864,7 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.bitwise.or.left', value);
@@ -11748,11 +11958,11 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.or.left', value);
@@ -12026,12 +12236,12 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.or.right', value);
 	}
@@ -12122,7 +12332,7 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.bitwise.or.right', value);
@@ -12216,11 +12426,11 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.or.right', value);
@@ -12494,12 +12704,12 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.xor.left', value);
 	}
@@ -12590,7 +12800,7 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
@@ -12684,11 +12894,11 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
@@ -12962,12 +13172,12 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.xor.right', value);
 	}
@@ -13058,7 +13268,7 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
@@ -13152,11 +13362,11 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
@@ -13430,12 +13640,12 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.equal.left', value);
 	}
@@ -13526,7 +13736,7 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.equal.left', value);
@@ -13620,11 +13830,11 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.equal.left', value);
@@ -13898,12 +14108,12 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.equal.right', value);
 	}
@@ -13994,7 +14204,7 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.equal.right', value);
@@ -14088,11 +14298,11 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.equal.right', value);
@@ -14366,12 +14576,12 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.greater.left', value);
 	}
@@ -14462,7 +14672,7 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.greater.left', value);
@@ -14556,11 +14766,11 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.greater.left', value);
@@ -14834,12 +15044,12 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.greater.right', value);
 	}
@@ -14930,7 +15140,7 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.greater.right', value);
@@ -15024,11 +15234,11 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.greater.right', value);
@@ -15304,12 +15514,12 @@ const expression_binary_comparison_greater_equal$175_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.greater_equal.left', value);
 	}
@@ -15400,7 +15610,7 @@ const expression_binary_comparison_greater_equal$175_left = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
@@ -15494,11 +15704,11 @@ const expression_binary_comparison_greater_equal$175_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
@@ -15774,12 +15984,12 @@ const expression_binary_comparison_greater_equal$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.greater_equal.right', value);
 	}
@@ -15870,7 +16080,7 @@ const expression_binary_comparison_greater_equal$175_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
@@ -15964,11 +16174,11 @@ const expression_binary_comparison_greater_equal$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
@@ -16242,12 +16452,12 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.less.left', value);
 	}
@@ -16338,7 +16548,7 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.less.left', value);
@@ -16432,11 +16642,11 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.less.left', value);
@@ -16710,12 +16920,12 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.less.right', value);
 	}
@@ -16806,7 +17016,7 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.less.right', value);
@@ -16900,11 +17110,11 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.less.right', value);
@@ -17180,12 +17390,12 @@ const expression_binary_comparison_less_equal$175_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.less_equal.left', value);
 	}
@@ -17276,7 +17486,7 @@ const expression_binary_comparison_less_equal$175_left = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
@@ -17370,11 +17580,11 @@ const expression_binary_comparison_less_equal$175_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
@@ -17650,12 +17860,12 @@ const expression_binary_comparison_less_equal$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.less_equal.right', value);
 	}
@@ -17746,7 +17956,7 @@ const expression_binary_comparison_less_equal$175_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
@@ -17840,11 +18050,11 @@ const expression_binary_comparison_less_equal$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
@@ -18120,12 +18330,12 @@ const expression_binary_comparison_not_equal$175_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.not_equal.left', value);
 	}
@@ -18216,7 +18426,7 @@ const expression_binary_comparison_not_equal$175_left = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
@@ -18310,11 +18520,11 @@ const expression_binary_comparison_not_equal$175_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
@@ -18590,12 +18800,12 @@ const expression_binary_comparison_not_equal$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.not_equal.right', value);
 	}
@@ -18686,7 +18896,7 @@ const expression_binary_comparison_not_equal$175_right = (
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
@@ -18780,11 +18990,11 @@ const expression_binary_comparison_not_equal$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
@@ -19058,12 +19268,12 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.logical.and.left', value);
 	}
@@ -19154,7 +19364,7 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.logical.and.left', value);
@@ -19248,11 +19458,11 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.logical.and.left', value);
@@ -19526,12 +19736,12 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.logical.and.right', value);
 	}
@@ -19622,7 +19832,7 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.logical.and.right', value);
@@ -19716,11 +19926,11 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.logical.and.right', value);
@@ -19994,12 +20204,12 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.logical.or.left', value);
 	}
@@ -20090,7 +20300,7 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.logical.or.left', value);
@@ -20184,11 +20394,11 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.logical.or.left', value);
@@ -20462,12 +20672,12 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.binary.logical.or.right', value);
 	}
@@ -20558,7 +20768,7 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.binary.logical.or.right', value);
@@ -20652,11 +20862,11 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.binary.logical.or.right', value);
@@ -20668,6 +20878,586 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.or.right', value);
 		default:
 			return unbuilt('expression.binary.logical.or.right', value);
+	}
+};
+type expression_binary_membership_instanceof$176_left$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'this'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.integer'>
+	| Text<JavaMap, 'literal.number.integer.hex'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| number
+	| BuildInput<JavaMap, 'expression.assignment'>
+	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
+	| JavaMap['nodes']['expression.assignment']
+	| BuildInput<JavaMap, 'expression.assignment.compound.add'>
+	| TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>
+	| JavaMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<JavaMap, 'expression.assignment.compound.divide'>
+	| TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<JavaMap, 'expression.assignment.compound.modulo'>
+	| TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<JavaMap, 'expression.assignment.compound.multiply'>
+	| TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| BuildInput<JavaMap, 'expression.assignment.compound.subtract'>
+	| TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.add'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.and'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.or'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.xor'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>
+	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<JavaMap, 'expression.binary.comparison.equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>
+	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.greater'>
+	| TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>
+	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.less'>
+	| TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>
+	| JavaMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<JavaMap, 'expression.binary.logical.and'>
+	| TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>
+	| JavaMap['nodes']['expression.binary.logical.and']
+	| BuildInput<JavaMap, 'expression.binary.logical.or'>
+	| TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>
+	| JavaMap['nodes']['expression.binary.logical.or']
+	| BuildInput<JavaMap, 'expression.binary.membership.instanceof'>
+	| TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>
+	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| BuildInput<JavaMap, 'expression.binary.shift.left'>
+	| TailInput<JavaMap, 'expression.binary.shift.left', 'left'>
+	| JavaMap['nodes']['expression.binary.shift.left']
+	| BuildInput<JavaMap, 'expression.binary.shift.right'>
+	| TailInput<JavaMap, 'expression.binary.shift.right', 'right'>
+	| JavaMap['nodes']['expression.binary.shift.right']
+	| BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>
+	| TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>
+	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| BuildInput<JavaMap, 'expression.call'>
+	| TailInput<JavaMap, 'expression.call', 'call'>
+	| JavaMap['nodes']['expression.call']
+	| BuildInput<JavaMap, 'expression.call.construct'>
+	| TailInput<JavaMap, 'expression.call.construct', 'construct'>
+	| JavaMap['nodes']['expression.call.construct']
+	| BuildInput<JavaMap, 'expression.call.member'>
+	| TailInput<JavaMap, 'expression.call.member', 'call.member'>
+	| JavaMap['nodes']['expression.call.member']
+	| BuildInput<JavaMap, 'expression.call.template'>
+	| TailInput<JavaMap, 'expression.call.template', 'template'>
+	| JavaMap['nodes']['expression.call.template']
+	| BuildInput<JavaMap, 'expression.cast'>
+	| TailInput<JavaMap, 'expression.cast', 'cast'>
+	| JavaMap['nodes']['expression.cast']
+	| BuildInput<JavaMap, 'expression.collection.list'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| JavaMap['nodes']['expression.collection.list']
+	| BuildInput<JavaMap, 'expression.conditional'>
+	| TailInput<JavaMap, 'expression.conditional', 'conditional'>
+	| JavaMap['nodes']['expression.conditional']
+	| BuildInput<JavaMap, 'expression.lambda'>
+	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| JavaMap['nodes']['expression.lambda']
+	| BuildInput<JavaMap, 'expression.member'>
+	| JavaMap['nodes']['expression.member']
+	| BuildInput<JavaMap, 'expression.parenthesized'>
+	| TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>
+	| JavaMap['nodes']['expression.parenthesized']
+	| BuildInput<JavaMap, 'expression.subscript'>
+	| TailInput<JavaMap, 'expression.subscript', 'subscript'>
+	| JavaMap['nodes']['expression.subscript']
+	| BuildInput<JavaMap, 'expression.unary.bitwise_not'>
+	| TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>
+	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| BuildInput<JavaMap, 'expression.unary.negation'>
+	| TailInput<JavaMap, 'expression.unary.negation', 'negation'>
+	| JavaMap['nodes']['expression.unary.negation']
+	| BuildInput<JavaMap, 'expression.unary.not'>
+	| TailInput<JavaMap, 'expression.unary.not', 'not'>
+	| JavaMap['nodes']['expression.unary.not']
+	| BuildInput<JavaMap, 'expression.unary.plus'>
+	| TailInput<JavaMap, 'expression.unary.plus', 'plus'>
+	| JavaMap['nodes']['expression.unary.plus']
+	| BuildInput<JavaMap, 'expression.update.decrement'>
+	| TailInput<JavaMap, 'expression.update.decrement', 'decrement'>
+	| JavaMap['nodes']['expression.update.decrement']
+	| BuildInput<JavaMap, 'expression.update.increment'>
+	| TailInput<JavaMap, 'expression.update.increment', 'increment'>
+	| JavaMap['nodes']['expression.update.increment']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'literal.boolean.false'>
+	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
+	| JavaMap['nodes']['literal.boolean.false']
+	| BuildInput<JavaMap, 'literal.boolean.true'>
+	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
+	| JavaMap['nodes']['literal.boolean.true']
+	| BuildInput<JavaMap, 'literal.character'>
+	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.null'>
+	| TailInput<JavaMap, 'literal.null', 'null'>
+	| JavaMap['nodes']['literal.null']
+	| BuildInput<JavaMap, 'literal.number.float'>
+	| TailInput<JavaMap, 'literal.number.float', 'float'>
+	| JavaMap['nodes']['literal.number.float']
+	| BuildInput<JavaMap, 'literal.number.integer'>
+	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
+	| JavaMap['nodes']['literal.number.integer']
+	| BuildInput<JavaMap, 'literal.number.integer.binary'>
+	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
+	| JavaMap['nodes']['literal.number.integer.binary']
+	| BuildInput<JavaMap, 'literal.number.integer.hex'>
+	| TailInput<JavaMap, 'literal.number.integer.hex', 'hex'>
+	| JavaMap['nodes']['literal.number.integer.hex']
+	| BuildInput<JavaMap, 'literal.number.integer.octal'>
+	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
+	| JavaMap['nodes']['literal.number.integer.octal']
+	| BuildInput<JavaMap, 'literal.string'>
+	| TailInput<JavaMap, 'literal.string', 'string'>
+	| JavaMap['nodes']['literal.string']
+	| BuildInput<JavaMap, 'literal.string.multiline'>
+	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
+	| JavaMap['nodes']['literal.string.multiline']
+	| BuildInput<JavaMap, 'statement.switch'>
+	| TailInput<JavaMap, 'statement.switch', 'switch'>
+	| JavaMap['nodes']['statement.switch']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:method_reference'>;
+const expression_binary_membership_instanceof$176_left = (
+	value: expression_binary_membership_instanceof$176_left$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'this':
+				return 115;
+			case 'boolean':
+				return b.classLiteral(109);
+			case 'byte':
+				return b.classLiteral(102);
+			case 'char':
+				return b.classLiteral(106);
+			case 'double':
+				return b.classLiteral(108);
+			case 'float':
+				return b.classLiteral(107);
+			case 'int':
+				return b.classLiteral(104);
+			case 'long':
+				return b.classLiteral(105);
+			case 'short':
+				return b.classLiteral(103);
+			case 'void':
+				return b.classLiteral(110);
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.classLiteral(b.identifier(value));
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.binary.membership.instanceof.left', 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
+				]
+			)
+		)
+			return value;
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
+			return b.classLiteral(value);
+		return unseated('expression.binary.membership.instanceof.left', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$174(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$174(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$174(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$174(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$174(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$174(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$174(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$174(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$174(value);
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return expression_assignment_compound_shift_right_unsigned$174(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$174(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$175(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$175(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$175(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$175(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$175(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$175(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$175(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$175(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$175(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$175(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$175(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$175(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$175(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$175(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$175(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$175(value);
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return expression_binary_membership_instanceof$176(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'call':
+		case 'expression.call':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'construct':
+		case 'expression.call.construct':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'template':
+		case 'expression.call.template':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'cast':
+		case 'expression.cast':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'list':
+		case 'expression.collection.list':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$179(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'expression.member':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$185(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'not':
+		case 'expression.unary.not':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'increment':
+		case 'expression.update.increment':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'identifier':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$6(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$5(value);
+		case 'literal.character':
+			return literal_character$7(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$16(value);
+		case 'float':
+		case 'literal.number.float':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$121(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$4(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$2(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$3(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+				return literal_string$328(value);
+			return literal_string$329(value);
+		case 'multiline':
+		case 'literal.string.multiline':
+			return literal_string_multiline$329(value);
+		case 'switch':
+		case 'statement.switch':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+		default:
+			return unbuilt('expression.binary.membership.instanceof.left', value);
+	}
+};
+type expression_binary_membership_instanceof$176_right$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| BuildInput<JavaMap, 'declaration.variable'>
+	| TailInput<JavaMap, 'declaration.variable', 'variable'>
+	| JavaMap['nodes']['declaration.variable']
+	| BuildInput<JavaMap, 'declaration.variable.constant'>
+	| TailInput<JavaMap, 'declaration.variable.constant', 'constant'>
+	| JavaMap['nodes']['declaration.variable.constant']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'pattern.struct'>
+	| TailInput<JavaMap, 'pattern.struct', 'struct'>
+	| JavaMap['nodes']['pattern.struct']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:annotated_type'>;
+const expression_binary_membership_instanceof$176_right = (
+	value: expression_binary_membership_instanceof$176_right$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			case 'void':
+				return 110;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'expression.binary.membership.instanceof.right',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[102, 103, 104, 105, 106, 107, 108, 109, 110, 205, 206, 288, 289, 290, 291, 292, 293, 294, 295, 371]
+			)
+		)
+			return value;
+		return unseated('expression.binary.membership.instanceof.right', value);
+	}
+	switch (value.$path) {
+		case 'variable':
+		case 'declaration.variable':
+			return declaration_variable$205(value);
+		case 'constant':
+		case 'declaration.variable.constant':
+			return declaration_variable_constant$205(value);
+		case 'identifier':
+			return unbuilt('expression.binary.membership.instanceof.right', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('expression.binary.membership.instanceof.right', value);
+		case 'struct':
+		case 'pattern.struct':
+			return unbuilt('expression.binary.membership.instanceof.right', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('expression.binary.membership.instanceof.right', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('expression.binary.membership.instanceof.right', value);
+		default:
+			return unbuilt('expression.binary.membership.instanceof.right', value);
 	}
 };
 type expression_conditional$179_alternative$Item =
@@ -20930,12 +21720,12 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.conditional.alternative', value);
 	}
@@ -21026,7 +21816,7 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.conditional.alternative', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.conditional.alternative', value);
@@ -21120,11 +21910,11 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.conditional.alternative', value);
@@ -21398,12 +22188,12 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.conditional.condition', value);
 	}
@@ -21494,7 +22284,7 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.conditional.condition', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.conditional.condition', value);
@@ -21588,11 +22378,11 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.conditional.condition', value);
@@ -21866,12 +22656,12 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.conditional.consequence', value);
 	}
@@ -21962,7 +22752,7 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.conditional.consequence', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.conditional.consequence', value);
@@ -22056,11 +22846,11 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.conditional.consequence', value);
@@ -22334,12 +23124,12 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.interpolation.expression', value);
 	}
@@ -22430,7 +23220,7 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.interpolation.expression', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.interpolation.expression', value);
@@ -22524,11 +23314,11 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.interpolation.expression', value);
@@ -22802,12 +23592,12 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('expression.parenthesized.expression', value);
 	}
@@ -22898,7 +23688,7 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.parenthesized.expression', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('expression.parenthesized.expression', value);
@@ -22992,11 +23782,11 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('expression.parenthesized.expression', value);
@@ -23049,7 +23839,7 @@ const literal_number_integer_octal$3_suffix = (value: literal_number_integer_oct
 	}
 	throw new Error('literal.number.integer.octal.suffix takes no structure');
 };
-type literal_string$329_elements$Item =
+type literal_string$328_elements$Item =
 	| string
 	| Text<JavaMap, 'literal.string.text'>
 	| PathInput<JavaMap, 'expression.interpolation'>
@@ -23061,7 +23851,7 @@ type literal_string$329_elements$Item =
 	| BuildInput<JavaMap, 'literal.string.text'>
 	| TailInput<JavaMap, 'literal.string.text', 'text'>
 	| JavaMap['nodes']['literal.string.text'];
-const literal_string$329_elements = (value: literal_string$329_elements$Item) => {
+const literal_string$328_elements = (value: literal_string$328_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\]+))$/u.test(value)) return b.stringFragment(value);
 		return b.stringFragment(value);
@@ -23105,7 +23895,7 @@ const literal_string$329_elements = (value: literal_string$329_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string$330_elements$Item =
+type literal_string$329_elements$Item =
 	| string
 	| Text<JavaMap, 'literal.string.text'>
 	| PathInput<JavaMap, 'expression.interpolation'>
@@ -23117,7 +23907,7 @@ type literal_string$330_elements$Item =
 	| BuildInput<JavaMap, 'literal.string.text'>
 	| TailInput<JavaMap, 'literal.string.text', 'text'>
 	| JavaMap['nodes']['literal.string.text'];
-const literal_string$330_elements = (value: literal_string$330_elements$Item) => {
+const literal_string$329_elements = (value: literal_string$329_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^"\\]+)|(?:"([^"\\]|\\")*)))$/u.test(value)) return b.multilineStringFragment(value);
 		return b.multilineStringFragment(value);
@@ -23162,7 +23952,7 @@ const literal_string$330_elements = (value: literal_string$330_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_multiline$330_elements$Item =
+type literal_string_multiline$329_elements$Item =
 	| string
 	| Text<JavaMap, 'literal.string.text'>
 	| PathInput<JavaMap, 'expression.interpolation'>
@@ -23174,7 +23964,7 @@ type literal_string_multiline$330_elements$Item =
 	| BuildInput<JavaMap, 'literal.string.text'>
 	| TailInput<JavaMap, 'literal.string.text', 'text'>
 	| JavaMap['nodes']['literal.string.text'];
-const literal_string_multiline$330_elements = (value: literal_string_multiline$330_elements$Item) => {
+const literal_string_multiline$329_elements = (value: literal_string_multiline$329_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^"\\]+)|(?:"([^"\\]|\\")*)))$/u.test(value)) return b.multilineStringFragment(value);
 		return b.multilineStringFragment(value);
@@ -23559,7 +24349,7 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 				value,
 				[
 					69, 199, 210, 211, 213, 214, 215, 216, 217, 218, 220, 221, 222, 227, 230, 231, 232, 233, 241, 242, 251, 252,
-					254, 258, 275, 276, 280, 303, 331, 332
+					254, 258, 275, 276, 280, 303, 330, 331
 				]
 			)
 		)
@@ -23569,12 +24359,12 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 328, 329, 332, 333
 				]
 			)
 		)
 			return b.expressionStatement(value);
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.expressionStatement(b.classLiteral(value));
 		return unseated('statement.block.statements', value);
 	}
@@ -23689,7 +24479,7 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 			return b.expressionStatement(expression_binary_logical_or$175(value));
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement(expression_binary_membership_instanceof$176(value));
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('statement.block.statements', value);
@@ -23783,11 +24573,11 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return b.expressionStatement(literal_string$329(value));
-			return b.expressionStatement(literal_string$330(value));
+				return b.expressionStatement(literal_string$328(value));
+			return b.expressionStatement(literal_string$329(value));
 		case 'multiline':
 		case 'literal.string.multiline':
-			return b.expressionStatement(literal_string_multiline$330(value));
+			return b.expressionStatement(literal_string_multiline$329(value));
 		case 'assert':
 		case 'statement.assert':
 			return unbuilt('statement.block.statements', value);
@@ -23835,7 +24625,7 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 			return statement_throw$221(value);
 		case 'try':
 		case 'statement.try':
-			return statement_try$332(value);
+			return statement_try$331(value);
 		case 'array':
 		case 'type.array':
 			return unbuilt('statement.block.statements', value);
@@ -24187,12 +24977,12 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('statement.return.expression', value);
 	}
@@ -24283,7 +25073,7 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('statement.return.expression', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('statement.return.expression', value);
@@ -24377,11 +25167,11 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('statement.return.expression', value);
@@ -24655,12 +25445,12 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
 			return b.classLiteral(value);
 		return unseated('statement.throw.expression', value);
 	}
@@ -24751,7 +25541,7 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 			return expression_binary_logical_or$175(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('statement.throw.expression', value);
+			return expression_binary_membership_instanceof$176(value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return unbuilt('statement.throw.expression', value);
@@ -24845,11 +25635,11 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$328(value);
+			return literal_string$329(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$329(value);
 		case 'switch':
 		case 'statement.switch':
 			return unbuilt('statement.throw.expression', value);
@@ -24891,6 +25681,33 @@ const comment_line$117 = (input: PathInput<JavaMap, 'comment.line'>): ReturnType
 	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
 	const text = input.$value;
 	return b.lineComment(text);
+};
+const declaration_variable$205 = (
+	input: PathInput<JavaMap, 'declaration.variable', 'variable'>
+): ReturnType<typeof b.typePattern> => {
+	const unroutedSlot = unroutedIn(input, ['name', 'type']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
+	return b.typePattern({
+		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$205_type(input.type),
+		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$205_name(input.name)
+	});
+};
+const declaration_variable_constant$205 = (
+	input: PathInput<JavaMap, 'declaration.variable.constant', 'constant'>
+): ReturnType<typeof b.typePattern> => {
+	const unroutedSlot = unroutedIn(input, ['name', 'type']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.variable.constant', unroutedSlot);
+	return b.typePattern({
+		type:
+			input.type === undefined
+				? missing('declaration.variable.constant.type')
+				: declaration_variable_constant$205_type(input.type),
+		name:
+			input.name === undefined
+				? missing('declaration.variable.constant.name')
+				: declaration_variable_constant$205_name(input.name),
+		final: true
+	});
 };
 const expression_assignment_compound_add$174 = (
 	input: PathInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>
@@ -25285,6 +26102,22 @@ const expression_binary_logical_or$175 = (
 		operator: 39
 	});
 };
+const expression_binary_membership_instanceof$176 = (
+	input: PathInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>
+): ReturnType<typeof b.instanceofExpression> => {
+	const unroutedSlot = unroutedIn(input, ['left', 'right']);
+	if (unroutedSlot !== undefined) return unrouted('expression.binary.membership.instanceof', unroutedSlot);
+	return b.instanceofExpression({
+		left:
+			input.left === undefined
+				? missing('expression.binary.membership.instanceof.left')
+				: expression_binary_membership_instanceof$176_left(input.left),
+		right:
+			input.right === undefined
+				? missing('expression.binary.membership.instanceof.right')
+				: expression_binary_membership_instanceof$176_right(input.right)
+	});
+};
 const expression_conditional$179 = (
 	input: PathInput<JavaMap, 'expression.conditional', 'conditional'>
 ): ReturnType<typeof b.ternaryExpression> => {
@@ -25379,19 +26212,19 @@ const literal_number_integer_octal$3 = (
 		content: input.$value
 	});
 };
-const literal_string$329 = (
+const literal_string$328 = (
 	input: PathInput<JavaMap, 'literal.string', 'string'>
 ): ReturnType<typeof b.stringLiteralLine> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
-	return b.stringLiteralLine(...(input.elements ?? []).map(literal_string$329_elements));
+	return b.stringLiteralLine(...(input.elements ?? []).map(literal_string$328_elements));
 };
-const literal_string$330 = (
+const literal_string$329 = (
 	input: PathInput<JavaMap, 'literal.string', 'string'>
 ): ReturnType<typeof b.stringLiteralTextBlock> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
-	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string$330_elements) });
+	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string$329_elements) });
 };
 const literal_string_escape$130 = (
 	input: PathInput<JavaMap, 'literal.string.escape', 'escape'>
@@ -25433,12 +26266,12 @@ const literal_string_escape$134 = (
 	const text = input.$value;
 	return b.escapeSequenceArm5(text);
 };
-const literal_string_multiline$330 = (
+const literal_string_multiline$329 = (
 	input: PathInput<JavaMap, 'literal.string.multiline', 'multiline'>
 ): ReturnType<typeof b.stringLiteralTextBlock> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.multiline', unroutedSlot);
-	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string_multiline$330_elements) });
+	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string_multiline$329_elements) });
 };
 const literal_string_text$10 = (
 	input: PathInput<JavaMap, 'literal.string.text', 'text'>
@@ -25506,7 +26339,7 @@ const statement_throw$221 = (
 			: statement_throw$221_expression(input.expression)
 	);
 };
-const statement_try$332 = (
+const statement_try$331 = (
 	input: PathInput<JavaMap, 'statement.try', 'try'>
 ): ReturnType<typeof b.tryStatementFinally> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -25628,6 +26461,11 @@ const expression_binary_logical_and = (input: PathInput<JavaMap, 'expression.bin
 const expression_binary_logical_or = (input: PathInput<JavaMap, 'expression.binary.logical.or'>) => {
 	return expression_binary_logical_or$175(input);
 };
+const expression_binary_membership_instanceof = (
+	input: PathInput<JavaMap, 'expression.binary.membership.instanceof'>
+) => {
+	return expression_binary_membership_instanceof$176(input);
+};
 const expression_conditional = (input: PathInput<JavaMap, 'expression.conditional'>) => {
 	return expression_conditional$179(input);
 };
@@ -25663,8 +26501,8 @@ const literal_number_integer_octal = (input: PathInput<JavaMap, 'literal.number.
 };
 const literal_string = (input: PathInput<JavaMap, 'literal.string'>) => {
 	if ((input.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-		return literal_string$329(input);
-	return literal_string$330(input);
+		return literal_string$328(input);
+	return literal_string$329(input);
 };
 const literal_string_escape = (input: PathInput<JavaMap, 'literal.string.escape'>) => {
 	if ((typeof input.$value !== 'string' || /^(?:(?:[^xu0-7]))$/u.test(input.$value)) && input.$value !== undefined)
@@ -25684,7 +26522,7 @@ const literal_string_escape = (input: PathInput<JavaMap, 'literal.string.escape'
 	return literal_string_escape$134(input);
 };
 const literal_string_multiline = (input: PathInput<JavaMap, 'literal.string.multiline'>) => {
-	return literal_string_multiline$330(input);
+	return literal_string_multiline$329(input);
 };
 const statement_block = (input: PathInput<JavaMap, 'statement.block'>) => {
 	return statement_block$211(input);
@@ -25705,7 +26543,7 @@ const statement_throw = (input: PathInput<JavaMap, 'statement.throw'>) => {
 	return statement_throw$221(input);
 };
 const statement_try = (input: PathInput<JavaMap, 'statement.try'>) => {
-	return statement_try$332(input);
+	return statement_try$331(input);
 };
 export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
@@ -25747,7 +26585,8 @@ export const portableBuild = {
 				less_equal: expression_binary_comparison_less_equal,
 				not_equal: expression_binary_comparison_not_equal
 			},
-			logical: { and: expression_binary_logical_and, or: expression_binary_logical_or }
+			logical: { and: expression_binary_logical_and, or: expression_binary_logical_or },
+			membership: { instanceof: expression_binary_membership_instanceof }
 		},
 		conditional: expression_conditional,
 		interpolation: expression_interpolation,

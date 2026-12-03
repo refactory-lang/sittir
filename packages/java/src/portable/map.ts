@@ -670,6 +670,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'declaration.variable': {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
+			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -692,11 +693,13 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short'
-				| 'void';
-			readonly $forms: V.Form<'type', never, {}, 'declarators'>;
+				| 'void'
+				| V.Unmapped<'java:annotated_type'>;
+			readonly $forms: V.Form<'name' | 'type', 'declarators' | 'modifiers'> | V.Form<'type', 'name', {}, 'declarators'>;
 		};
 		readonly 'declaration.variable.constant': {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
+			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -719,8 +722,9 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short'
-				| 'void';
-			readonly $forms: V.Form<'modifiers' | 'type', never, {}, 'declarators'>;
+				| 'void'
+				| V.Unmapped<'java:annotated_type'>;
+			readonly $forms: V.Form<'modifiers' | 'type', 'name', {}, 'declarators'>;
 		};
 		readonly 'expression.assignment': {
 			readonly left:
@@ -5957,8 +5961,34 @@ export interface JavaMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed;
-			readonly right: never;
-			readonly $forms: V.Form<'content' | 'left'>;
+			readonly right:
+				| V.Read<JavaMap, 'declaration.variable'>
+				| V.Read<JavaMap, 'declaration.variable.constant'>
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'pattern.struct'>
+				| V.Read<JavaMap, 'type.array'>
+				| V.Read<JavaMap, 'type.generic'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void'
+				| V.Unmapped<'java:annotated_type'>;
+			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.shift.left': {
 			readonly $forms: V.Form<'left' | 'right'>;
@@ -8121,8 +8151,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'declaration.type.enum.public': TSKindId.EnumDeclaration;
 			readonly 'declaration.type.interface': TSKindId.InterfaceDeclaration;
 			readonly 'declaration.type_parameter': TSKindId.TypeParameter;
-			readonly 'declaration.variable': TSKindId.LocalVariableDeclaration;
-			readonly 'declaration.variable.constant': TSKindId.LocalVariableDeclaration;
+			readonly 'declaration.variable': TSKindId.LocalVariableDeclaration | TSKindId.TypePattern;
+			readonly 'declaration.variable.constant': TSKindId.LocalVariableDeclaration | TSKindId.TypePattern;
 			readonly 'expression.assignment': TSKindId.AssignmentExpression;
 			readonly 'expression.assignment.compound.add': TSKindId.AssignmentExpression;
 			readonly 'expression.assignment.compound.bitwise_and': TSKindId.AssignmentExpression;
@@ -12345,6 +12375,23 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.generic': 'generic';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'primitive.character';
+				readonly 'type.primitive.floating.float32': 'float32';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.integral.int16': 'int16';
+				readonly 'type.primitive.integral.int32': 'int32';
+				readonly 'type.primitive.integral.int64': 'int64';
+				readonly 'type.primitive.integral.int8': 'int8';
+				readonly 'type.primitive.void': 'void';
+			};
+			readonly right: {
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'pattern.struct': 'struct';
+				readonly 'type.array': 'array';
+				readonly 'type.generic': 'generic';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.integral.int16': 'int16';

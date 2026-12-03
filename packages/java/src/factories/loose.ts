@@ -166,7 +166,6 @@ export {
 	coerceToExplicitConstructorInvocationArm2 as buildExplicitConstructorInvocationArm2,
 	coerceToVariableInitializers as buildVariableInitializers,
 	coerceToCastExpressionArm as buildCastExpressionArm,
-	coerceToInstanceofExpressionArm as buildInstanceofExpressionArm,
 	coerceToObjectCreationExpressionArm as buildObjectCreationExpressionArm,
 	coerceToMethodInvocationArm as buildMethodInvocationArm,
 	coerceToWildcardBoundsArm as buildWildcardBoundsArm,

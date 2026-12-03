@@ -100,7 +100,6 @@ export type LeafStringMap = {
 	[TSKindId.GtGt]: '>>';
 	[TSKindId.GtGtGt]: '>>>';
 	[TSKindId.InstanceofKeyword]: 'instanceof';
-	[TSKindId.FinalKeyword]: 'final';
 	[TSKindId.DashGt]: '->';
 	[TSKindId.Qmark]: '?';
 	[TSKindId.Colon]: ':';
@@ -116,6 +115,7 @@ export type LeafStringMap = {
 	[TSKindId.SwitchKeyword]: 'switch';
 	[TSKindId.Lbrace]: '{';
 	[TSKindId.DefaultKeyword]: 'default';
+	[TSKindId.FinalKeyword]: 'final';
 	[TSKindId.WhenKeyword]: 'when';
 	[TSKindId.Semi]: ';';
 	[TSKindId.AssertKeyword]: 'assert';
@@ -372,7 +372,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[186, 'class_literal'],
 	[187, 'object_creation_expression'],
 	[188, '_unqualified_object_creation_expression'],
-	[373, '_unqualified_object_creation_expression'],
+	[372, '_unqualified_object_creation_expression'],
 	[189, 'field_access'],
 	[190, 'template_expression'],
 	[191, 'array_access'],
@@ -502,61 +502,60 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[315, 'explicit_constructor_invocation_arm2'],
 	[316, 'variable_initializers'],
 	[317, 'cast_expression_arm'],
-	[318, 'instanceof_expression_arm'],
-	[319, 'object_creation_expression_arm'],
-	[320, 'method_invocation_arm'],
-	[321, 'wildcard_bounds_arm'],
-	[322, 'switch_label_arm'],
-	[323, 'record_pattern_component_arm'],
-	[324, 'assert_statement_arm'],
-	[325, 'resource_arm'],
-	[326, 'for_statement_arm'],
-	[327, 'formal_parameters_receiver'],
-	[328, 'formal_parameters_list'],
-	[329, 'string_literal_line'],
-	[330, 'string_literal_text_block'],
-	[331, 'try_statement_catches'],
-	[332, 'try_statement_finally'],
-	[333, 'update_expression_postfix'],
-	[334, 'update_expression_prefix'],
-	[335, 'program_repeat1'],
-	[336, '_string_literal_repeat1'],
-	[337, '_multiline_string_literal_repeat1'],
-	[338, 'cast_expression_repeat1'],
-	[339, 'inferred_parameters_repeat1'],
-	[340, 'array_creation_expression_repeat1'],
-	[341, 'dimensions_repeat1'],
-	[342, 'switch_block_repeat1'],
-	[343, 'switch_block_repeat2'],
-	[344, 'switch_block_statement_group_repeat1'],
-	[345, 'switch_block_statement_group_repeat2'],
-	[346, 'catch_type_repeat1'],
-	[347, 'try_with_resources_statement_repeat1'],
-	[348, 'module_body_repeat1'],
-	[349, 'requires_module_directive_repeat1'],
-	[350, 'provides_module_directive_repeat1'],
-	[351, 'enum_body_declarations_repeat1'],
-	[352, 'modifiers_repeat1'],
-	[353, 'type_parameters_repeat1'],
-	[354, 'type_list_repeat1'],
-	[355, 'annotation_type_body_repeat1'],
-	[356, 'interface_body_repeat1'],
-	[357, '_variable_declarator_list_repeat1'],
-	[358, 'receiver_parameter_repeat1'],
-	[359, 'array_creation_expression_arm1_repeat1'],
-	[360, '_argument_list_optional1_repeat1'],
-	[361, '_type_arguments_optional1_repeat1'],
-	[362, '_record_pattern_body_optional1_repeat1'],
-	[363, 'resources_repeat1'],
-	[364, '_for_statement_optional1_repeat1'],
-	[365, '_for_statement_optional2_repeat1'],
-	[366, '_annotation_argument_list_optional1_repeat1'],
-	[367, 'element_values_repeat1'],
-	[368, '_exports_module_directive_optional1_repeat1'],
-	[369, 'enum_constants_repeat1'],
-	[370, 'variable_initializers_repeat1'],
-	[371, '_formal_parameters_optional2_repeat1'],
-	[372, 'type_identifier'],
+	[318, 'object_creation_expression_arm'],
+	[319, 'method_invocation_arm'],
+	[320, 'wildcard_bounds_arm'],
+	[321, 'switch_label_arm'],
+	[322, 'record_pattern_component_arm'],
+	[323, 'assert_statement_arm'],
+	[324, 'resource_arm'],
+	[325, 'for_statement_arm'],
+	[326, 'formal_parameters_receiver'],
+	[327, 'formal_parameters_list'],
+	[328, 'string_literal_line'],
+	[329, 'string_literal_text_block'],
+	[330, 'try_statement_catches'],
+	[331, 'try_statement_finally'],
+	[332, 'update_expression_postfix'],
+	[333, 'update_expression_prefix'],
+	[334, 'program_repeat1'],
+	[335, '_string_literal_repeat1'],
+	[336, '_multiline_string_literal_repeat1'],
+	[337, 'cast_expression_repeat1'],
+	[338, 'inferred_parameters_repeat1'],
+	[339, 'array_creation_expression_repeat1'],
+	[340, 'dimensions_repeat1'],
+	[341, 'switch_block_repeat1'],
+	[342, 'switch_block_repeat2'],
+	[343, 'switch_block_statement_group_repeat1'],
+	[344, 'switch_block_statement_group_repeat2'],
+	[345, 'catch_type_repeat1'],
+	[346, 'try_with_resources_statement_repeat1'],
+	[347, 'module_body_repeat1'],
+	[348, 'requires_module_directive_repeat1'],
+	[349, 'provides_module_directive_repeat1'],
+	[350, 'enum_body_declarations_repeat1'],
+	[351, 'modifiers_repeat1'],
+	[352, 'type_parameters_repeat1'],
+	[353, 'type_list_repeat1'],
+	[354, 'annotation_type_body_repeat1'],
+	[355, 'interface_body_repeat1'],
+	[356, '_variable_declarator_list_repeat1'],
+	[357, 'receiver_parameter_repeat1'],
+	[358, 'array_creation_expression_arm1_repeat1'],
+	[359, '_argument_list_optional1_repeat1'],
+	[360, '_type_arguments_optional1_repeat1'],
+	[361, '_record_pattern_body_optional1_repeat1'],
+	[362, 'resources_repeat1'],
+	[363, '_for_statement_optional1_repeat1'],
+	[364, '_for_statement_optional2_repeat1'],
+	[365, '_annotation_argument_list_optional1_repeat1'],
+	[366, 'element_values_repeat1'],
+	[367, '_exports_module_directive_optional1_repeat1'],
+	[368, 'enum_constants_repeat1'],
+	[369, 'variable_initializers_repeat1'],
+	[370, '_formal_parameters_optional2_repeat1'],
+	[371, 'type_identifier'],
 	[65535, 'ERROR']
 ]);
 
@@ -750,7 +749,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[186, 'class_literal'],
 	[187, 'object_creation_expression'],
 	[188, '_unqualified_object_creation_expression'],
-	[373, 'unqualified_object_creation_expression'],
+	[372, 'unqualified_object_creation_expression'],
 	[189, 'field_access'],
 	[190, 'template_expression'],
 	[191, 'array_access'],
@@ -880,61 +879,60 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[315, 'explicit_constructor_invocation_arm2'],
 	[316, 'variable_initializers'],
 	[317, 'cast_expression_arm'],
-	[318, 'instanceof_expression_arm'],
-	[319, 'object_creation_expression_arm'],
-	[320, 'method_invocation_arm'],
-	[321, 'wildcard_bounds_arm'],
-	[322, 'switch_label_arm'],
-	[323, 'record_pattern_component_arm'],
-	[324, 'assert_statement_arm'],
-	[325, 'resource_arm'],
-	[326, 'for_statement_arm'],
-	[327, 'formal_parameters_receiver'],
-	[328, 'formal_parameters_list'],
-	[329, 'string_literal_line'],
-	[330, 'string_literal_text_block'],
-	[331, 'try_statement_catches'],
-	[332, 'try_statement_finally'],
-	[333, 'update_expression_postfix'],
-	[334, 'update_expression_prefix'],
-	[335, 'program_repeat1'],
-	[336, '_string_literal_repeat1'],
-	[337, '_multiline_string_literal_repeat1'],
-	[338, 'cast_expression_repeat1'],
-	[339, 'inferred_parameters_repeat1'],
-	[340, 'array_creation_expression_repeat1'],
-	[341, 'dimensions_repeat1'],
-	[342, 'switch_block_repeat1'],
-	[343, 'switch_block_repeat2'],
-	[344, 'switch_block_statement_group_repeat1'],
-	[345, 'switch_block_statement_group_repeat2'],
-	[346, 'catch_type_repeat1'],
-	[347, 'try_with_resources_statement_repeat1'],
-	[348, 'module_body_repeat1'],
-	[349, 'requires_module_directive_repeat1'],
-	[350, 'provides_module_directive_repeat1'],
-	[351, 'enum_body_declarations_repeat1'],
-	[352, 'modifiers_repeat1'],
-	[353, 'type_parameters_repeat1'],
-	[354, 'type_list_repeat1'],
-	[355, 'annotation_type_body_repeat1'],
-	[356, 'interface_body_repeat1'],
-	[357, '_variable_declarator_list_repeat1'],
-	[358, 'receiver_parameter_repeat1'],
-	[359, 'array_creation_expression_arm1_repeat1'],
-	[360, '_argument_list_optional1_repeat1'],
-	[361, '_type_arguments_optional1_repeat1'],
-	[362, '_record_pattern_body_optional1_repeat1'],
-	[363, 'resources_repeat1'],
-	[364, '_for_statement_optional1_repeat1'],
-	[365, '_for_statement_optional2_repeat1'],
-	[366, '_annotation_argument_list_optional1_repeat1'],
-	[367, 'element_values_repeat1'],
-	[368, '_exports_module_directive_optional1_repeat1'],
-	[369, 'enum_constants_repeat1'],
-	[370, 'variable_initializers_repeat1'],
-	[371, '_formal_parameters_optional2_repeat1'],
-	[372, 'type_identifier'],
+	[318, 'object_creation_expression_arm'],
+	[319, 'method_invocation_arm'],
+	[320, 'wildcard_bounds_arm'],
+	[321, 'switch_label_arm'],
+	[322, 'record_pattern_component_arm'],
+	[323, 'assert_statement_arm'],
+	[324, 'resource_arm'],
+	[325, 'for_statement_arm'],
+	[326, 'formal_parameters_receiver'],
+	[327, 'formal_parameters_list'],
+	[328, 'string_literal_line'],
+	[329, 'string_literal_text_block'],
+	[330, 'try_statement_catches'],
+	[331, 'try_statement_finally'],
+	[332, 'update_expression_postfix'],
+	[333, 'update_expression_prefix'],
+	[334, 'program_repeat1'],
+	[335, '_string_literal_repeat1'],
+	[336, '_multiline_string_literal_repeat1'],
+	[337, 'cast_expression_repeat1'],
+	[338, 'inferred_parameters_repeat1'],
+	[339, 'array_creation_expression_repeat1'],
+	[340, 'dimensions_repeat1'],
+	[341, 'switch_block_repeat1'],
+	[342, 'switch_block_repeat2'],
+	[343, 'switch_block_statement_group_repeat1'],
+	[344, 'switch_block_statement_group_repeat2'],
+	[345, 'catch_type_repeat1'],
+	[346, 'try_with_resources_statement_repeat1'],
+	[347, 'module_body_repeat1'],
+	[348, 'requires_module_directive_repeat1'],
+	[349, 'provides_module_directive_repeat1'],
+	[350, 'enum_body_declarations_repeat1'],
+	[351, 'modifiers_repeat1'],
+	[352, 'type_parameters_repeat1'],
+	[353, 'type_list_repeat1'],
+	[354, 'annotation_type_body_repeat1'],
+	[355, 'interface_body_repeat1'],
+	[356, '_variable_declarator_list_repeat1'],
+	[357, 'receiver_parameter_repeat1'],
+	[358, 'array_creation_expression_arm1_repeat1'],
+	[359, '_argument_list_optional1_repeat1'],
+	[360, '_type_arguments_optional1_repeat1'],
+	[361, '_record_pattern_body_optional1_repeat1'],
+	[362, 'resources_repeat1'],
+	[363, '_for_statement_optional1_repeat1'],
+	[364, '_for_statement_optional2_repeat1'],
+	[365, '_annotation_argument_list_optional1_repeat1'],
+	[366, 'element_values_repeat1'],
+	[367, '_exports_module_directive_optional1_repeat1'],
+	[368, 'enum_constants_repeat1'],
+	[369, 'variable_initializers_repeat1'],
+	[370, '_formal_parameters_optional2_repeat1'],
+	[371, 'type_identifier'],
 	[65535, 'ERROR']
 ]);
 
@@ -1577,8 +1575,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.VariableInitializers;
 		case 'cast_expression_arm':
 			return TSKindId.CastExpressionArm;
-		case 'instanceof_expression_arm':
-			return TSKindId.InstanceofExpressionArm;
 		case 'object_creation_expression_arm':
 			return TSKindId.ObjectCreationExpressionArm;
 		case 'method_invocation_arm':
@@ -2509,12 +2505,10 @@ export interface BinaryExpression {
 export interface InstanceofExpression {
 	readonly $type: TSKindId.InstanceofExpression;
 	readonly _left: Expression;
-	readonly _final: boolean;
-	readonly _content: InstanceofExpressionArm | RecordPattern;
+	readonly _right: Type | TypePattern | RecordPattern;
 	readonly __slotNames__?: {
 		readonly _left: 'left';
-		readonly _final: 'final';
-		readonly _content: 'content';
+		readonly _right: 'right';
 	};
 	readonly __inputHints__?: {
 		readonly left:
@@ -2523,16 +2517,29 @@ export interface InstanceofExpression {
 					TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This
 			  >
 			| Expression;
-		readonly final?: BaseBooleanKeyword<'final'>;
+		readonly right:
+			| KindEnum<
+					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
+					| TSKindId.VoidType
+					| TSKindId.ByteKeyword
+					| TSKindId.ShortKeyword
+					| TSKindId.IntKeyword
+					| TSKindId.LongKeyword
+					| TSKindId.CharKeyword
+					| TSKindId.FloatKeyword
+					| TSKindId.DoubleKeyword
+					| TSKindId.BooleanType
+			  >
+			| Type
+			| TypePattern
+			| RecordPattern;
 	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<NonNullable<T.InstanceofExpression.Config>['left']>;
-		readonly final: SlotHint<NonNullable<T.InstanceofExpression.Config>['final'], true>;
-		readonly content: SlotHint<T.InstanceofExpressionArm | T.RecordPattern>;
+		readonly right: SlotHint<NonNullable<T.InstanceofExpression.Config>['right']>;
 	};
 	readonly left: () => Expression;
-	readonly final: () => boolean;
-	readonly content: () => InstanceofExpressionArm | RecordPattern;
+	readonly right: () => Type | TypePattern | RecordPattern;
 }
 
 export interface LambdaExpression {
@@ -3210,14 +3217,17 @@ export interface Pattern {
 
 export interface TypePattern {
 	readonly $type: TSKindId.TypePattern;
-	readonly _unannotated_type: UnannotatedType;
-	readonly _identifier: Identifier;
+	readonly _final: boolean;
+	readonly _type: Type;
+	readonly _name: Identifier;
 	readonly __slotNames__?: {
-		readonly _unannotated_type: 'unannotatedType';
-		readonly _identifier: 'identifier';
+		readonly _final: 'final';
+		readonly _type: 'type';
+		readonly _name: 'name';
 	};
 	readonly __inputHints__?: {
-		readonly unannotated_type:
+		readonly final?: BaseBooleanKeyword<'final'>;
+		readonly type:
 			| KindEnum<
 					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
 					| TSKindId.VoidType
@@ -3230,14 +3240,16 @@ export interface TypePattern {
 					| TSKindId.DoubleKeyword
 					| TSKindId.BooleanType
 			  >
-			| UnannotatedType;
+			| Type;
 	};
 	readonly __slotHints__?: {
-		readonly unannotatedType: SlotHint<NonNullable<T.TypePattern.Config>['unannotatedType']>;
-		readonly identifier: SlotHint<T.Identifier>;
+		readonly final: SlotHint<NonNullable<T.TypePattern.Config>['final'], true>;
+		readonly type: SlotHint<NonNullable<T.TypePattern.Config>['type']>;
+		readonly name: SlotHint<T.Identifier>;
 	};
-	readonly unannotatedType: () => UnannotatedType;
-	readonly identifier: () => Identifier;
+	readonly final: () => boolean;
+	readonly type: () => Type;
+	readonly name: () => Identifier;
 }
 
 export interface RecordPattern {
@@ -6501,38 +6513,6 @@ export interface CastExpressionArm {
 	readonly value: () => Expression;
 }
 
-export interface InstanceofExpressionArm {
-	readonly $type: TSKindId.InstanceofExpressionArm;
-	readonly _right: Type;
-	readonly _name?: Identifier;
-	readonly __slotNames__?: {
-		readonly _right: 'right';
-		readonly _name: 'name';
-	};
-	readonly __inputHints__?: {
-		readonly right:
-			| KindEnum<
-					'void' | 'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
-					| TSKindId.VoidType
-					| TSKindId.ByteKeyword
-					| TSKindId.ShortKeyword
-					| TSKindId.IntKeyword
-					| TSKindId.LongKeyword
-					| TSKindId.CharKeyword
-					| TSKindId.FloatKeyword
-					| TSKindId.DoubleKeyword
-					| TSKindId.BooleanType
-			  >
-			| Type;
-	};
-	readonly __slotHints__?: {
-		readonly right: SlotHint<NonNullable<T.InstanceofExpressionArm.Config>['right']>;
-		readonly name: SlotHint<T.Identifier, true>;
-	};
-	readonly right: () => Type;
-	readonly name: () => Identifier | undefined;
-}
-
 export interface ObjectCreationExpressionArm {
 	readonly $type: TSKindId.ObjectCreationExpressionArm;
 	readonly _primary_expression: PrimaryExpression;
@@ -7434,7 +7414,6 @@ export interface OptionsHintMap {
 	explicitConstructorInvocationArm2: ExplicitConstructorInvocationArm2.Hints;
 	variableInitializers: VariableInitializers.Hints;
 	castExpressionArm: CastExpressionArm.Hints;
-	instanceofExpressionArm: InstanceofExpressionArm.Hints;
 	objectCreationExpressionArm: ObjectCreationExpressionArm.Hints;
 	methodInvocationArm: MethodInvocationArm.Hints;
 	wildcardBoundsArm: WildcardBoundsArm.Hints;
@@ -7579,7 +7558,6 @@ export namespace InstanceofExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly finalKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly instanceofKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
@@ -7971,7 +7949,11 @@ export namespace SwitchRule {
 
 export namespace TypePattern {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly finalKeyword?: { readonly after?: LayoutKindId };
+		};
 	}
 }
 
@@ -9394,12 +9376,6 @@ export namespace CastExpressionArm {
 			readonly lparen?: { readonly after?: LayoutKindId };
 			readonly rparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
-	}
-}
-
-export namespace InstanceofExpressionArm {
-	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 	}
 }
 
@@ -11675,20 +11651,6 @@ export interface CastExpressionArmNs extends NodeNs<
 	readonly BuildArgs: CastExpressionArm.BuildArgs;
 	readonly LooseArgs: CastExpressionArm.LooseArgs;
 }
-export interface InstanceofExpressionArmNs extends NodeNs<
-	InstanceofExpressionArm,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	InstanceofExpressionArm.Bound,
-	never,
-	TSKindId.InstanceofExpressionArm,
-	InstanceofExpressionArm.Parsed,
-	never
-> {
-	readonly BuildArgs: InstanceofExpressionArm.BuildArgs;
-	readonly LooseArgs: InstanceofExpressionArm.LooseArgs;
-}
 export interface ObjectCreationExpressionArmNs extends NodeNs<
 	ObjectCreationExpressionArm,
 	LeafScalarMap,
@@ -12143,7 +12105,6 @@ export interface NamespaceMap {
 	[TSKindId.ExplicitConstructorInvocationArm2]: ExplicitConstructorInvocationArm2Ns;
 	[TSKindId.VariableInitializers]: VariableInitializersNs;
 	[TSKindId.CastExpressionArm]: CastExpressionArmNs;
-	[TSKindId.InstanceofExpressionArm]: InstanceofExpressionArmNs;
 	[TSKindId.ObjectCreationExpressionArm]: ObjectCreationExpressionArmNs;
 	[TSKindId.MethodInvocationArm]: MethodInvocationArmNs;
 	[TSKindId.WildcardBoundsArm]: WildcardBoundsArmNs;
@@ -12333,7 +12294,6 @@ export interface BoundByKindId {
 	[TSKindId.ExplicitConstructorInvocationArm2]: ExplicitConstructorInvocationArm2.Bound;
 	[TSKindId.VariableInitializers]: VariableInitializers.Bound;
 	[TSKindId.CastExpressionArm]: CastExpressionArm.Bound;
-	[TSKindId.InstanceofExpressionArm]: InstanceofExpressionArm.Bound;
 	[TSKindId.ObjectCreationExpressionArm]: ObjectCreationExpressionArm.Bound;
 	[TSKindId.MethodInvocationArm]: MethodInvocationArm.Bound;
 	[TSKindId.WildcardBoundsArm]: WildcardBoundsArm.Bound;
@@ -12507,7 +12467,6 @@ export interface ParsedByKindId {
 	[TSKindId.ExplicitConstructorInvocationArm2]: ExplicitConstructorInvocationArm2.Parsed;
 	[TSKindId.VariableInitializers]: VariableInitializers.Parsed;
 	[TSKindId.CastExpressionArm]: CastExpressionArm.Parsed;
-	[TSKindId.InstanceofExpressionArm]: InstanceofExpressionArm.Parsed;
 	[TSKindId.ObjectCreationExpressionArm]: ObjectCreationExpressionArm.Parsed;
 	[TSKindId.MethodInvocationArm]: MethodInvocationArm.Parsed;
 	[TSKindId.WildcardBoundsArm]: WildcardBoundsArm.Parsed;
@@ -12589,7 +12548,6 @@ export type FixedTextKindId =
 	| TSKindId.GtGt
 	| TSKindId.GtGtGt
 	| TSKindId.InstanceofKeyword
-	| TSKindId.FinalKeyword
 	| TSKindId.DashGt
 	| TSKindId.Qmark
 	| TSKindId.Colon
@@ -12605,6 +12563,7 @@ export type FixedTextKindId =
 	| TSKindId.SwitchKeyword
 	| TSKindId.Lbrace
 	| TSKindId.DefaultKeyword
+	| TSKindId.FinalKeyword
 	| TSKindId.WhenKeyword
 	| TSKindId.Semi
 	| TSKindId.AssertKeyword
@@ -12812,7 +12771,6 @@ export interface TypeKeyOf {
 	[TSKindId.ExplicitConstructorInvocationArm2]: 'explicitConstructorInvocationArm2';
 	[TSKindId.VariableInitializers]: 'variableInitializers';
 	[TSKindId.CastExpressionArm]: 'castExpressionArm';
-	[TSKindId.InstanceofExpressionArm]: 'instanceofExpressionArm';
 	[TSKindId.ObjectCreationExpressionArm]: 'objectCreationExpressionArm';
 	[TSKindId.MethodInvocationArm]: 'methodInvocationArm';
 	[TSKindId.WildcardBoundsArm]: 'wildcardBoundsArm';
@@ -17105,31 +17063,6 @@ export namespace CastExpressionArm {
 	export type BuildArgs = [config: ConfigOf<T.CastExpressionArm>];
 	export type LooseArgs = [config: T.CastExpressionArm.Loose];
 	export type Kind = TSKindId.CastExpressionArm;
-}
-export namespace InstanceofExpressionArm {
-	export type Config = ConfigFor<TSKindId.InstanceofExpressionArm>;
-	export interface Bound extends BoundOf<T.InstanceofExpressionArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.InstanceofExpressionArm['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.InstanceofExpressionArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.InstanceofExpressionArm['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.InstanceofExpressionArm['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.InstanceofExpressionArm>;
-	export type LooseConfig = LooseConfigFor<TSKindId.InstanceofExpressionArm>;
-	export type BuildArgs = [config: ConfigOf<T.InstanceofExpressionArm>];
-	export type LooseArgs = [config: T.InstanceofExpressionArm.Loose];
-	export type Kind = TSKindId.InstanceofExpressionArm;
 }
 export namespace ObjectCreationExpressionArm {
 	export type Config = ConfigFor<TSKindId.ObjectCreationExpressionArm>;

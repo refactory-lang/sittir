@@ -532,21 +532,6 @@
   },
   {
     "scope": "grammar",
-    "code": "union-slot-routed",
-    "severity": "warning",
-    "grammar": "java",
-    "ownerKind": "instanceof_expression",
-    "message": "[collect-slots] kind 'instanceof_expression': choice rule:instanceof_expression:members.3 routes 1 unnamed-nonterminal arm(s) [instanceof_expression_arm] into one union slot alongside 1 label-routed arm(s) [field(pattern):record_pattern]",
-    "canProceed": true,
-    "details": {
-      "unionSlot": "content",
-      "degenerateFields": [
-        "pattern"
-      ]
-    }
-  },
-  {
-    "scope": "grammar",
     "code": "unclassifiable-shape",
     "severity": "error",
     "grammar": "java",
@@ -1460,22 +1445,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "expression.assignment.operator: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.membership.instanceof.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.membership.instanceof.final: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -2782,31 +2751,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.constant: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.assignment: operator has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.membership.instanceof: final has no exact set"
   },
   {
     "scope": "grammar",

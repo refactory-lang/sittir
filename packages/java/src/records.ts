@@ -65,10 +65,9 @@ export const records = {
 	},
 	InstanceofExpressionNode: {
 		words: 10,
-		builtWords: 5,
-		left: { word: 3, width: 4, forms: 3, built: 3 },
-		final_: { word: 2, bit: 0 },
-		content: { word: 7, width: 3, forms: 1, built: 4 }
+		builtWords: 4,
+		left: { word: 2, width: 4, forms: 3, built: 2 },
+		right: { word: 6, width: 4, forms: 3, built: 3 }
 	},
 	LambdaExpressionNode: {
 		words: 9,
@@ -178,10 +177,11 @@ export const records = {
 	SwitchLabelNode: { words: 6, builtWords: 3, switch_label_arm: { word: 2, width: 4, forms: 3, built: 2 } },
 	PatternNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
 	TypePatternNode: {
-		words: 9,
-		builtWords: 4,
-		unannotated_type: { word: 2, width: 4, forms: 3, built: 2 },
-		identifier: { word: 6, width: 3, forms: 1, built: 3 }
+		words: 10,
+		builtWords: 5,
+		final_: { word: 2, bit: 0 },
+		type_: { word: 3, width: 4, forms: 3, built: 3 },
+		name: { word: 7, width: 3, forms: 1, built: 4 }
 	},
 	RecordPatternNode: {
 		words: 8,
@@ -681,12 +681,6 @@ export const records = {
 		builtWords: 4,
 		type_: { word: 2, width: 4, forms: 3, built: 2 },
 		value: { word: 6, width: 4, forms: 3, built: 3 }
-	},
-	InstanceofExpressionArmNode: {
-		words: 9,
-		builtWords: 4,
-		right: { word: 2, width: 4, forms: 3, built: 2 },
-		name: { word: 6, width: 3, forms: 1, built: 3 }
 	},
 	ObjectCreationExpressionArmNode: {
 		words: 20,

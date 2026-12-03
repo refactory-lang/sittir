@@ -181,7 +181,6 @@ export const buildExplicitConstructorInvocationArm2 = dispatched(
 );
 export const buildVariableInitializers = dispatched(() => backend().buildVariableInitializers);
 export const buildCastExpressionArm = dispatched(() => backend().buildCastExpressionArm);
-export const buildInstanceofExpressionArm = dispatched(() => backend().buildInstanceofExpressionArm);
 export const buildObjectCreationExpressionArm = dispatched(() => backend().buildObjectCreationExpressionArm);
 export const buildMethodInvocationArm = dispatched(() => backend().buildMethodInvocationArm);
 export const buildWildcardBoundsArm = dispatched(() => backend().buildWildcardBoundsArm);
@@ -370,7 +369,6 @@ export const _factoryMap = {
 	explicit_constructor_invocation_arm2: buildExplicitConstructorInvocationArm2,
 	variable_initializers: buildVariableInitializers,
 	cast_expression_arm: buildCastExpressionArm,
-	instanceof_expression_arm: buildInstanceofExpressionArm,
 	object_creation_expression_arm: buildObjectCreationExpressionArm,
 	method_invocation_arm: buildMethodInvocationArm,
 	wildcard_bounds_arm: buildWildcardBoundsArm,

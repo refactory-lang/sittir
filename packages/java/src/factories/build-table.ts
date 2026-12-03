@@ -58,21 +58,6 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<Table['castExpression$seated']>
 	>;
 	readonly castExpression: Table['castExpression$seated'] & { readonly arm: Routes<Table>['castExpression$arm'] };
-	readonly instanceofExpression$arm: <
-		const V extends OmitEach<ArgsOf<Table['buildInstanceofExpression']>[0], 'content'> &
-			ArgsOf<Table['buildInstanceofExpressionArm']>[0]
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildInstanceofExpression']>[0], 'content'> &
-					ArgsOf<Table['buildInstanceofExpressionArm']>[0]
-			>,
-		options?: OptionsArg<Table['buildInstanceofExpression']>
-	) => ReturnType<Table['buildInstanceofExpression']>;
-	readonly instanceofExpression: Table['buildInstanceofExpression'] & {
-		readonly arm: Routes<Table>['instanceofExpression$arm'];
-	};
 	readonly arrayCreationExpression$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildArrayCreationExpression']>[0], 'content'> & {
 			content: ArgsOf<Table['buildArrayCreationExpressionArm1']>;
@@ -191,14 +176,12 @@ export interface Routes<Table extends AnyTable> {
 		readonly block: Routes<Table>['switchRule$block'];
 	};
 	readonly typePattern$identifier: <
-		const V extends OmitEach<ArgsOf<Table['buildTypePattern']>[0], 'identifier'> & {
-			identifier: ArgsOf<Table['buildIdentifier']>;
-		}
+		const V extends OmitEach<ArgsOf<Table['buildTypePattern']>[0], 'name'> & { name: ArgsOf<Table['buildIdentifier']> }
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTypePattern']>[0], 'identifier'> & { identifier: ArgsOf<Table['buildIdentifier']> }
+				OmitEach<ArgsOf<Table['buildTypePattern']>[0], 'name'> & { name: ArgsOf<Table['buildIdentifier']> }
 			>,
 		options?: OptionsArg<Table['buildTypePattern']>
 	) => ReturnType<Table['buildTypePattern']>;
@@ -925,10 +908,6 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<Table['buildSwitchExpression']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
-	readonly assertStatement$instanceof$arm: Seat<
-		ArgsOf<Routes<Table>['instanceofExpression$arm']>,
-		ReturnType<typeof F.buildAssertStatement>
-	>;
 	readonly assertStatement$update$postfix: Seat<
 		ArgsOf<Table['buildUpdateExpressionPostfix']>,
 		ReturnType<typeof F.buildAssertStatement>
@@ -985,9 +964,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly arm: Routes<Table>['assertStatement$arm'];
 		readonly assignment: Routes<Table>['assertStatement$assignment'];
 		readonly binary: Routes<Table>['assertStatement$binary'];
-		readonly instanceof: Routes<Table>['assertStatement$instanceof'] & {
-			readonly arm: Routes<Table>['assertStatement$instanceof$arm'];
-		};
+		readonly instanceof: Routes<Table>['assertStatement$instanceof'];
 		readonly lambda: Routes<Table>['assertStatement$lambda'];
 		readonly ternary: Routes<Table>['assertStatement$ternary'];
 		readonly update: Routes<Table>['assertStatement$update'] & {
@@ -1037,7 +1014,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly expression: {
 		readonly assignment: Table['buildAssignmentExpression'];
 		readonly binary: Table['buildBinaryExpression'];
-		readonly instanceof: Routes<Table>['instanceofExpression'];
+		readonly instanceof: Table['buildInstanceofExpression'];
 		readonly lambda: Table['buildLambdaExpression'];
 		readonly ternary: Table['buildTernaryExpression'];
 		readonly update: Routes<Table>['updateExpression'];
@@ -1059,7 +1036,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly castExpression: Routes<Table>['castExpression'];
 	readonly assignmentExpression: Table['buildAssignmentExpression'];
 	readonly binaryExpression: Table['buildBinaryExpression'];
-	readonly instanceofExpression: Routes<Table>['instanceofExpression'];
+	readonly instanceofExpression: Table['buildInstanceofExpression'];
 	readonly lambdaExpression: Table['buildLambdaExpression'];
 	readonly inferredParameters: Table['buildInferredParameters'];
 	readonly ternaryExpression: Table['buildTernaryExpression'];
@@ -1292,13 +1269,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	);
 	const castExpression: Routes<Table>['castExpression'] = Object.freeze(
 		Object.assign(delegate($at('castExpression$seated')), { arm: castExpression$arm } as const)
-	);
-	const instanceofExpression$arm: Routes<Table>['instanceofExpression$arm'] = K.instanceofExpression$arm(
-		$at('buildInstanceofExpression'),
-		$at('buildInstanceofExpressionArm')
-	);
-	const instanceofExpression: Routes<Table>['instanceofExpression'] = Object.freeze(
-		Object.assign(delegate($at('buildInstanceofExpression')), { arm: instanceofExpression$arm } as const)
 	);
 	const arrayCreationExpression$arm1: Routes<Table>['arrayCreationExpression$arm1'] = K.arrayCreationExpression$arm1(
 		$at('buildArrayCreationExpression'),
@@ -1802,8 +1772,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		F.buildAssertStatement,
 		$at('buildSwitchExpression')
 	);
-	const assertStatement$instanceof$arm: Routes<Table>['assertStatement$instanceof$arm'] =
-		K.assertStatement$instanceof$arm(F.buildAssertStatement, instanceofExpression.arm);
 	const assertStatement$update$postfix: Routes<Table>['assertStatement$update$postfix'] =
 		K.assertStatement$update$postfix(F.buildAssertStatement, updateExpression.postfix);
 	const assertStatement$update$prefix: Routes<Table>['assertStatement$update$prefix'] = K.assertStatement$update$prefix(
@@ -1841,9 +1809,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			arm: assertStatement$arm,
 			assignment: assertStatement$assignment,
 			binary: assertStatement$binary,
-			instanceof: Object.freeze(
-				Object.assign(assertStatement$instanceof, { arm: assertStatement$instanceof$arm } as const)
-			),
+			instanceof: assertStatement$instanceof,
 			lambda: assertStatement$lambda,
 			ternary: assertStatement$ternary,
 			update: Object.freeze(
@@ -1896,7 +1862,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	const expression: Routes<Table>['expression'] = Object.freeze({
 		assignment: $at('buildAssignmentExpression'),
 		binary: $at('buildBinaryExpression'),
-		instanceof: instanceofExpression,
+		instanceof: $at('buildInstanceofExpression'),
 		lambda: $at('buildLambdaExpression'),
 		ternary: $at('buildTernaryExpression'),
 		update: updateExpression,
@@ -1916,7 +1882,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		castExpression: castExpression,
 		assignmentExpression: $at('buildAssignmentExpression'),
 		binaryExpression: $at('buildBinaryExpression'),
-		instanceofExpression: instanceofExpression,
+		instanceofExpression: $at('buildInstanceofExpression'),
 		lambdaExpression: $at('buildLambdaExpression'),
 		inferredParameters: $at('buildInferredParameters'),
 		ternaryExpression: $at('buildTernaryExpression'),

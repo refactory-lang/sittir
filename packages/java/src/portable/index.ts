@@ -61,7 +61,8 @@ export interface PortableIds {
 		| TSKindId.Super
 		| TSKindId.This
 		| TSKindId.TypeIdentifier
-		| TSKindId.TypeParameter;
+		| TSKindId.TypeParameter
+		| TSKindId.TypePattern;
 	'declaration.constant': TSKindId.ConstantDeclaration;
 	'declaration.constant.private': TSKindId.ConstantDeclaration;
 	'declaration.constant.public': TSKindId.ConstantDeclaration;
@@ -124,8 +125,8 @@ export interface PortableIds {
 	'declaration.type.enum.public': TSKindId.EnumDeclaration;
 	'declaration.type.interface': TSKindId.InterfaceDeclaration;
 	'declaration.type_parameter': TSKindId.TypeParameter;
-	'declaration.variable': TSKindId.LocalVariableDeclaration;
-	'declaration.variable.constant': TSKindId.LocalVariableDeclaration;
+	'declaration.variable': TSKindId.LocalVariableDeclaration | TSKindId.TypePattern;
+	'declaration.variable.constant': TSKindId.LocalVariableDeclaration | TSKindId.TypePattern;
 	expression:
 		| TSKindId.UnqualifiedObjectCreationExpression
 		| TSKindId.ArrayAccess
@@ -502,6 +503,7 @@ export interface PortableIds {
 		| TSKindId.TryWithResourcesStatement
 		| TSKindId.TypeIdentifier
 		| TSKindId.TypeParameter
+		| TSKindId.TypePattern
 		| TSKindId.UnaryExpression
 		| TSKindId.UpdateExpressionPostfix
 		| TSKindId.UpdateExpressionPrefix
@@ -536,7 +538,8 @@ export interface PortableIds {
 		| TSKindId.Super
 		| TSKindId.This
 		| TSKindId.TypeIdentifier
-		| TSKindId.TypeParameter;
+		| TSKindId.TypeParameter
+		| TSKindId.TypePattern;
 	'statement.expression':
 		| TSKindId.UnqualifiedObjectCreationExpression
 		| TSKindId.ArrayAccess
@@ -2770,7 +2773,8 @@ const table: PortableTable = {
 				TSKindId.Super,
 				TSKindId.This,
 				TSKindId.TypeIdentifier,
-				TSKindId.TypeParameter
+				TSKindId.TypeParameter,
+				TSKindId.TypePattern
 			],
 			exact: true,
 			targets: ['attribute', 'declaration.constant', 'identifier']
@@ -2867,8 +2871,8 @@ const table: PortableTable = {
 		'declaration.type.enum.public': { ids: [TSKindId.EnumDeclaration], exact: false },
 		'declaration.type.interface': { ids: [TSKindId.InterfaceDeclaration], exact: true },
 		'declaration.type_parameter': { ids: [TSKindId.TypeParameter], exact: true },
-		'declaration.variable': { ids: [TSKindId.LocalVariableDeclaration], exact: true },
-		'declaration.variable.constant': { ids: [TSKindId.LocalVariableDeclaration], exact: false },
+		'declaration.variable': { ids: [TSKindId.LocalVariableDeclaration, TSKindId.TypePattern], exact: true },
+		'declaration.variable.constant': { ids: [TSKindId.LocalVariableDeclaration, TSKindId.TypePattern], exact: false },
 		expression: {
 			ids: [
 				TSKindId.UnqualifiedObjectCreationExpression,
@@ -3325,6 +3329,7 @@ const table: PortableTable = {
 				TSKindId.TryWithResourcesStatement,
 				TSKindId.TypeIdentifier,
 				TSKindId.TypeParameter,
+				TSKindId.TypePattern,
 				TSKindId.UnaryExpression,
 				TSKindId.UpdateExpressionPostfix,
 				TSKindId.UpdateExpressionPrefix,
@@ -3381,7 +3386,8 @@ const table: PortableTable = {
 				TSKindId.Super,
 				TSKindId.This,
 				TSKindId.TypeIdentifier,
-				TSKindId.TypeParameter
+				TSKindId.TypeParameter,
+				TSKindId.TypePattern
 			],
 			exact: true,
 			targets: ['attribute', 'declaration', 'declaration.constant', 'identifier']
@@ -4056,7 +4062,7 @@ const table: PortableTable = {
 			{
 				path: 'expression.call.member',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [320], slots: { '192': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [319], slots: { '192': 0 } } }]
 			},
 			{ path: 'expression.call', within: [], test: [] }
 		],
@@ -4108,6 +4114,14 @@ const table: PortableTable = {
 		[TSKindId.TypeBound]: [{ path: 'clause.bounds', within: [], test: [] }],
 		[TSKindId.TypeIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.TypeParameter]: [{ path: 'declaration.type_parameter', within: [], test: [] }],
+		[TSKindId.TypePattern]: [
+			{
+				path: 'declaration.variable.constant',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'present', slots: { '205': 0 } } }]
+			},
+			{ path: 'declaration.variable', within: [], test: [] }
+		],
 		[TSKindId.UnaryExpression]: [
 			{ path: 'expression.unary', within: [], test: [] },
 			{
@@ -4136,12 +4150,12 @@ const table: PortableTable = {
 			{
 				path: 'expression.update.increment',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '333': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '332': 1 } } }]
 			},
 			{
 				path: 'expression.update.decrement',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '333': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '332': 1 } } }]
 			},
 			{ path: 'expression.update', within: [], test: [] }
 		],
@@ -4149,12 +4163,12 @@ const table: PortableTable = {
 			{
 				path: 'expression.update.increment',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '334': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '333': 0 } } }]
 			},
 			{
 				path: 'expression.update.decrement',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '334': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '333': 0 } } }]
 			},
 			{ path: 'expression.update', within: [], test: [] }
 		],
@@ -4211,7 +4225,6 @@ const table: PortableTable = {
 		[TSKindId.GtGt]: '>>',
 		[TSKindId.GtGtGt]: '>>>',
 		[TSKindId.InstanceofKeyword]: 'instanceof',
-		[TSKindId.FinalKeyword]: 'final',
 		[TSKindId.DashGt]: '->',
 		[TSKindId.Qmark]: '?',
 		[TSKindId.Colon]: ':',
@@ -4227,6 +4240,7 @@ const table: PortableTable = {
 		[TSKindId.SwitchKeyword]: 'switch',
 		[TSKindId.Lbrace]: '{',
 		[TSKindId.DefaultKeyword]: 'default',
+		[TSKindId.FinalKeyword]: 'final',
 		[TSKindId.WhenKeyword]: 'when',
 		[TSKindId.Semi]: ';',
 		[TSKindId.AssertKeyword]: 'assert',
@@ -4319,21 +4333,21 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [252, 304] }
 		}
 	},
-	169: { expression: { prefix: { types: [334], kinds: [] } } },
-	174: { right: { prefix: { types: [334], kinds: [] } } },
-	175: { left: { prefix: { types: [334], kinds: [] } }, right: { prefix: { types: [334], kinds: [] } } },
-	176: { left: { prefix: { types: [334], kinds: [] } } },
-	177: { body: { prefix: { types: [334], kinds: [] } } },
+	169: { expression: { prefix: { types: [333], kinds: [] } } },
+	174: { right: { prefix: { types: [333], kinds: [] } } },
+	175: { left: { prefix: { types: [333], kinds: [] } }, right: { prefix: { types: [333], kinds: [] } } },
+	176: { left: { prefix: { types: [333], kinds: [] } } },
+	177: { body: { prefix: { types: [333], kinds: [] } } },
 	179: {
-		condition: { prefix: { types: [334], kinds: [] } },
-		consequence: { prefix: { types: [334], kinds: [] } },
-		alternative: { prefix: { types: [334], kinds: [] } }
+		condition: { prefix: { types: [333], kinds: [] } },
+		consequence: { prefix: { types: [333], kinds: [] } },
+		alternative: { prefix: { types: [333], kinds: [] } }
 	},
-	180: { operand: { prefix: { types: [334], kinds: [] } } },
-	184: { expression: { prefix: { types: [334], kinds: [] } } },
-	185: { expression: { prefix: { types: [334], kinds: [] } } },
-	191: { index: { prefix: { types: [334], kinds: [] } } },
-	193: { expressions: { prefix: { types: [334], kinds: [] } } },
+	180: { operand: { prefix: { types: [333], kinds: [] } } },
+	184: { expression: { prefix: { types: [333], kinds: [] } } },
+	185: { expression: { prefix: { types: [333], kinds: [] } } },
+	191: { index: { prefix: { types: [333], kinds: [] } } },
+	193: { expressions: { prefix: { types: [333], kinds: [] } } },
 	201: {
 		statements: {
 			abstract: { types: [], kinds: [258] },
@@ -4341,7 +4355,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	209: { expression: { prefix: { types: [334], kinds: [] } } },
+	209: { expression: { prefix: { types: [333], kinds: [] } } },
 	211: {
 		statements: {
 			abstract: { types: [], kinds: [258] },
@@ -4349,7 +4363,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	212: { expression: { prefix: { types: [334], kinds: [] } } },
+	212: { expression: { prefix: { types: [333], kinds: [] } } },
 	213: {
 		statement: {
 			abstract: { types: [], kinds: [258] },
@@ -4357,7 +4371,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	214: { content: { prefix: { types: [334], kinds: [] } } },
+	214: { content: { prefix: { types: [333], kinds: [] } } },
 	215: {
 		body: {
 			abstract: { types: [], kinds: [258] },
@@ -4365,9 +4379,9 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	218: { expression: { prefix: { types: [334], kinds: [] } } },
-	219: { expression: { prefix: { types: [334], kinds: [] } } },
-	221: { expression: { prefix: { types: [334], kinds: [] } } },
+	218: { expression: { prefix: { types: [333], kinds: [] } } },
+	219: { expression: { prefix: { types: [333], kinds: [] } } },
+	221: { expression: { prefix: { types: [333], kinds: [] } } },
 	230: {
 		consequence: {
 			abstract: { types: [], kinds: [258] },
@@ -4388,8 +4402,8 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	232: {
-		condition: { prefix: { types: [334], kinds: [] } },
-		updates: { prefix: { types: [334], kinds: [] } },
+		condition: { prefix: { types: [333], kinds: [] } },
+		updates: { prefix: { types: [333], kinds: [] } },
 		body: {
 			abstract: { types: [], kinds: [258] },
 			reflective: { types: [], kinds: [242] },
@@ -4397,15 +4411,15 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	233: {
-		value: { prefix: { types: [334], kinds: [] } },
+		value: { prefix: { types: [333], kinds: [] } },
 		body: {
 			abstract: { types: [], kinds: [258] },
 			reflective: { types: [], kinds: [242] },
 			static: { types: [], kinds: [252] }
 		}
 	},
-	237: { contents: { prefix: { types: [334], kinds: [] } } },
-	238: { value: { prefix: { types: [334], kinds: [] } } },
+	237: { contents: { prefix: { types: [333], kinds: [] } } },
+	238: { value: { prefix: { types: [333], kinds: [] } } },
 	256: {
 		classBodyDeclarations: {
 			abstract: { types: [], kinds: [258] },
@@ -4428,18 +4442,18 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	277: { elements: { abstract: { types: [], kinds: [258] } } },
-	278: { value: { prefix: { types: [334], kinds: [] } } },
+	278: { value: { prefix: { types: [333], kinds: [] } } },
 	282: { elements: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [304] } } },
-	285: { value: { prefix: { types: [334], kinds: [] } } },
-	312: { items: { prefix: { types: [334], kinds: [] } } },
-	316: { items: { prefix: { types: [334], kinds: [] } } },
-	317: { value: { prefix: { types: [334], kinds: [] } } },
-	322: { contents: { prefix: { types: [334], kinds: [] } } },
-	324: { condition: { prefix: { types: [334], kinds: [] } }, message: { prefix: { types: [334], kinds: [] } } },
-	325: { value: { prefix: { types: [334], kinds: [] } } },
-	326: { inits: { prefix: { types: [334], kinds: [] } } },
-	333: { expression: { prefix: { types: [334], kinds: [] } } },
-	334: { expression: { prefix: { types: [334], kinds: [] } } }
+	285: { value: { prefix: { types: [333], kinds: [] } } },
+	312: { items: { prefix: { types: [333], kinds: [] } } },
+	316: { items: { prefix: { types: [333], kinds: [] } } },
+	317: { value: { prefix: { types: [333], kinds: [] } } },
+	321: { contents: { prefix: { types: [333], kinds: [] } } },
+	323: { condition: { prefix: { types: [333], kinds: [] } }, message: { prefix: { types: [333], kinds: [] } } },
+	324: { value: { prefix: { types: [333], kinds: [] } } },
+	325: { inits: { prefix: { types: [333], kinds: [] } } },
+	332: { expression: { prefix: { types: [333], kinds: [] } } },
+	333: { expression: { prefix: { types: [333], kinds: [] } } }
 } satisfies QuerySlotFlags);
 
 declare module '../types.js' {
