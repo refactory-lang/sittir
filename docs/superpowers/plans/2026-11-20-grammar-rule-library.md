@@ -10,7 +10,7 @@
 
 **Spec:** [docs/superpowers/specs/2026-11-20-grammar-rule-library-design.md](../specs/2026-11-20-grammar-rule-library-design.md). Read it before this plan; it is the authority.
 
-**Status:** Task 1 done (04ae9ea4f); Task 1b done, Steps 1 to 8, the refusal of a build no arm admits included (117e8f4, 7641804). Measured at 7641804d3. Branch `feat/rule-library` (4e7dede2e: `author/csharp-fields` merged onto the body branch at e77b09679), worktree `scratchpad/wt-rule-library`. Master merged in at 5f0aec078 (master 8458775cb); the merge moves no row against the branch. Before any PR from the branch to master:
+**Status:** Task 1 done (04ae9ea4f); Task 1b done, Steps 1 to 8, the refusal of a build no arm admits included (117e8f4, 7641804). Measured at 3fd21631e; the 8 vocabulary extensions, Go's variadic variance, Java's labels and the Fits gap go to the Go/Java follow-up (the user's rulings, 2026-12-03). Branch `feat/rule-library` (4e7dede2e: `author/csharp-fields` merged onto the body branch at e77b09679), worktree `scratchpad/wt-rule-library`. Master merged in at 5f0aec078 (master 8458775cb); the merge moves no row against the branch. Before any PR from the branch to master:
 - **Ceilings.** Done at 646d3c1c9: the next-join commit lowers python's `read-render-parse-folded-mismatch`, `built-render-parse-ast-mismatch`, `built-render-parse-error`, `read-render-parse-ast-mismatch` and `read-render-parse-error` to 0, so `diagnostic-ceilings.json` equals master's. 42ebe60be's f-string corpus entry had raised them, under the raise-and-lower rule. The same commit raises rust's default-diff ratchet 743 → 745 by the maintainer's grant (2026-11-30): two idiomatic-corpus empty closures now render `| |`, as the spacing-writer spec rules.
 - **The branch's 17 failing tests are green.** Done at 150f0a0c7: the full suite has no failure. They failed at 41c8f401c with the same error:
   - C# `implicit_array_creation_expression`'s commas (4): green with the keyword count (00b2ba53b, acceb5619, 27436921d).
@@ -121,6 +121,32 @@ The seed report needs every grammar's node model and binding facts, so the gener
       - `recursive_pattern` is authored as Roslyn models it: an optional type, then a positional clause with an optional property clause or a property clause alone, then an optional designation, keeping upstream's dynamic precedence. Done (046ffe0b8): the parser keeps upstream's arms, written out flat and fielded alike, and parses C#'s corpus as before. A build with neither clause still renders empty.
       - A build whose filled slots no arm admits is refused, as a build missing a required slot is (the exclusions spec, "A build no arm admits"). Census of the eight grammars' stamped choices: C# 4 of 14, Rust 1 of 1 (`attribute_input`, so Rust's output moves), Go 2 of 2 and Java 1 of 4 would refuse a build; TypeScript's one does not. It reads the arms' stamps, which first need two repairs: folding same-named slots of exclusive arms keeps only the first slot's arms (C#'s `recursive_pattern.variable_designation`, Java's `object_creation_expression_arm.class_body`), and a stamp names no arm that holds no slot (ten choices, such as a method whose body is `;`). Both repairs are done: a fold joins both slots' arms (3e110c210), and each stamp carries its choice's `armCount`, so an arm that holds no slot is a row with no keys (29975fb5b). In the eight grammars neither admits or refuses a build differently; C# and Java change only in their config types and row seats. Master is merged (2adaff8d0). Done (117e8f4), the user approving it (2026-12-02, "Approve the refusal"): each kind's structure row carries its arms, from the stamps that type `ArmRows`, and a `'runtime'` engine refuses a build whose filled slots no one arm admits, naming the slots, as it refuses a missing required slot. Only the structure tables move. The `$with` parity fixture emptied `attribute_input`'s `arguments` on the other arm's node, an edit the setter's type already refuses; it now asks the setter types' own rule (`armsRequireSlot`) and skips it (328d49d). The refusal also refused 8 of C#'s valid interpolated-string rebuilds: the regular and verbatim arms write the quotes as `"`, which a parse reads into the quote slots. An arm that writes a slot's token as fixed text now holds that slot, not required (7641804). A literal's `resolvedKindId` stays the kind it shows as, which the edge readers take it for, and the kind it parses as goes in its `fixedTokens` (brainstorm's call, 2026-12-02).
 - [x] **Step 8:** Register `@sittir/java` and `@sittir/csharp` wherever `languages.ts`'s successor lists grammars, build `dist`, and verify: every grammar on this branch generates, workspace type-check 0, the full suite and the cargo workspace green, `validate history` for typescript, rust and python +0 −0, and the counts of C#, Go and Java recorded. Commit; send brainstorm the numbers.
+  - Measured at 3fd21631e (master 33e627b05 merged; master d95a6291e, a plan only, merged after at 9f6634c2d). Every grammar generates.
+    - The round since 7641804d3, each with its commit:
+      - Codex's arm-refusal findings fixed (1e96210c7, 437701315, 69a75e4d3).
+      - Java's reads per the user's 12-02 rulings (60d6c419a, a9f363132, 240ab0ced, d744c158d, 4d5fea47d, 355216aca).
+      - The placed-claim refusal (328753081). The wildcard clause's path (f3c3a07df, 0da928f).
+      - Only a flag builds a presence slot (cb42114b8); this replaces e5041b5's presence seat.
+      - The arm rules in `@sittir/common/arms` (6d3ecd0f6, e19ed74e9). Reauthored fields as patch sites (aa6b0e3d0).
+      - Go's type read (114d0e569). Java implements (a8b30a2). Go's `~pkg.List[int]` misread (d1fd885).
+    - Deferred to the Go/Java follow-up by the user (2026-12-03): the 8 vocabulary extensions, Go's variadic variance, Java's labels, and the Fits gap.
+    - Type errors: as at 7641804d3. C# 5, Go 1, Java 1; tools and cli 1 each, C#'s build table. Every other package and check: 0.
+    - Suite: 19859 passed, 6 expected to fail, 19 skipped and 10 todo of 19895, with one failure. propose-14's `--json` ratchet case read a file under `packages/.type-probe-*` that `portable-build-type.test.ts` removed mid-walk (ENOENT); both tests are on master. It passes alone (19/19).
+    - Cargo: the seven CI configurations pass. Rows: typescript, rust, python, regex and scm +0 −0 (709). Every diagnostic ceiling holds.
+    - Counts (pass/total): C# and Go as at 7641804d3; Java:
+
+      | validator | Java at 7641804d3 | Java at 3fd21631e |
+      |---|---|---|
+      | from | 146/147 | 145/146 |
+      | cov | 143/143 | 143/143 |
+      | read-render-parse | 108/108 | 108/108 |
+      | read-render-parse shallow | 108/108 | 108/108 |
+      | factory-storage | 953/963 | 955/965 |
+      | ir-storage | 885/895 | 888/898 |
+      | built-render-parse | 1838/1858 | 1843/1863 |
+      | portable round trip | 103/108 | 103/108 |
+
+      The failures are unchanged (1, 10, 10, 20). 240ab0ced records factory-storage +2, ir-storage +2, built-render-parse +4 and cov 143 → 144. The rest (from −1, cov −1, ir-storage +1, built-render-parse +1) fits 355216aca, which removed `InstanceofExpressionArm` and made `case final Foo f` parse. That attribution is by reading, not measured per commit.
   - Measured at 7641804d3, the head of Task 1b. Every grammar generates.
     - Type errors: as at 150f0a0c7. C# 5 (its build table's TS2859 and 4 in its generated node tests), Go 1 and Java 1 (each a `Misfit` waiting on vocabulary rulings); tools, cli and the tests project 1 each, C#'s build table. Every other package and check: 0.
     - Suite: 0 failed of 19698 (19663 passed, 6 expected to fail, 19 skipped, 10 todo).
