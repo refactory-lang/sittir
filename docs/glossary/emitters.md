@@ -2195,6 +2195,10 @@ A row's member is named from its model kind (`modelKindOfEntry`, so a renamed ro
 	   `_is_not` ← `"is not"`) is reachable only when steps 1-3 all miss. */
 ```
 
+### `packages/codegen/src/emitters/kind-discriminant.ts::errorKindEntry`
+
+The catalog's row for the parser's error kind, found by its id (`ERROR_KIND_ID`), never by name. A generated table that must dispatch a parse's error regions (the wrap table's `ERROR` row, through `wrapLeaf`) takes its member from it. It throws, naming the caller (`where`), when the catalog has no such row.
+
 ### `packages/codegen/src/emitters/kind-discriminant.ts::findKindEntryForLiteral`
 
 ```text
