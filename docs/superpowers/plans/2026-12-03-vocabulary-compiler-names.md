@@ -14,11 +14,12 @@
   - where-bounds: the clause dissolves and every predicate stays a predicate, option (b) (§ W);
   - C10: "Keep binary in low-level; list to left recursive chain is a new PR unless it is a deviation for the language's own ast". Where tree-sitter's binary shape deviates from the compiler's AST, that is a variance: this PR reauthors the rule flat, with its cause and witnesses, which passes the rule-cause gate;
   - 2026-10-25: no whole-rule rewrite authors a vocabulary shape without a cause. Every other grammar edit here is member-level;
-  - 2026-12-03, sub-grammars (the bindings spec §3.5): `type`, `pattern` and `macro` are sub-grammars, with no alias across a boundary and the levels meeting only at `AnyWith…` embedding slots; a `macro` namespace after rustc's macro parser, which rides this PR; `pattern.member` and `pattern.subscript` go, and assignment targets take `V.Pattern.AnyWithExpression<G>` (§ S).
+  - 2026-12-03, sub-grammars (the bindings spec §3.5): `type`, `pattern` and `macro` are sub-grammars, with no alias across a boundary and the levels meeting only at `AnyWith…` embedding slots; a `macro` namespace after rustc's macro parser, which rides this PR; `pattern.member` and `pattern.subscript` go, and assignment targets take `V.Pattern.AnyWithExpression<G>` (§ S);
+  - 2026-12-03, sub-grammar names mirror the host's, `<root>.<host namespace>.<host path>`, and the user's answers on the census (the bindings spec §3.5 and §2.1; § H).
 
 **Base:** master after builders plan Task 9 merges. The implementer is named then.
 
-**Status:** Drafted 2026-12-03 by sittir-design; every open item was ruled the same day. The sub-grammar answers (2026-12-03) add § S and Task 2, and move N11 to M1. Nothing is open before handoff. The plan goes to an implementer after builders plan Task 9. W4 and W9's equal forms were checked on rustc 1.100.
+**Status:** Drafted 2026-12-03 by sittir-design; every open item was ruled the same day. The sub-grammar answers (2026-12-03) add § S and Task 2, and move N11 to M1. The mirror ruling and its census answers (2026-12-03) add § H. Open before handoff: two held rows, below. The plan goes to an implementer after builders plan Task 9. W4 and W9's equal forms were checked on rustc 1.100.
 
 **History of the design (2026-12-03):**
 - **The where-fold premise was wrong.** The user first ruled that a where bound folds into its type parameter, with its place an option on the bound. The table that ruling rested on hadn't checked that the read could join a predicate to the parameter it names. Bindings have no join, and the spec's "No claim is placed" rule forbids it. rustc_ast and syn keep the two apart anyway. The user then ruled (b).
@@ -27,7 +28,10 @@
 
 ## Open before handoff
 
-None. The user confirmed every name § S adds on 2026-12-03: M5, M6, X5, X6, O1, Y5 and Y7. The Y rows' API changes (Y1, Y3–Y9) go in the PR body's API changes list, and the user approves them at the merge.
+- **`pattern.struct` and `.tuple`** (§ H, H17): the census's split was approved, then C#'s pass reopened it (Roslyn's one `RecursivePatternSyntax`). Held until the user rules.
+- **C3's `items`** against the Go/Java plan's `resources` (C#'s pass, CS4): one meaning, one name. Held until the user rules.
+
+Before § H: The user confirmed every name § S adds on 2026-12-03: M5, M6, X5, X6, O1, Y5 and Y7. The Y rows' API changes (Y1, Y3–Y9) go in the PR body's API changes list, and the user approves them at the merge.
 
 The typescript type-level pick (2026-12-03) is option A, tsc's nodes under `type`, written into N16, N18, N19, N27, N28 and C6. Where a language's own AST mixes types and expressions, its slots take gated `AnyWith…` unions, as the python class body does (the bindings spec, §4.5); the Go/Java plan carries those.
 
@@ -156,6 +160,8 @@ The clause dissolves, as "a bounds clause is its bounds, read at its holder" alr
 Each is a member-level grammar edit that removes the arm. A local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
 - **V1:** Flow's `{| a: string |}`. `object_type`'s `flow` arm goes (lines 906–912), and with it the `opening`/`closing` fields (L) and `type.object`'s `opening`, `closing`.
 - **V2:** Flow's `import typeof`, `import { typeof X }` and `export { typeof X }`. The `typeof` arms of `type_keyword` go; bindings lines 228, 284, 286 and 292 go, with the paths `statement.import.typeof`, `clause.import.specifier.typeof` and `clause.export.specifier.typeof`.
+- **V3:** Flow's existential type `*`. `existential_type` leaves the type rules, and `type.existential` goes.
+- **V4:** Flow's maybe type `?T`. `flow_maybe_type` leaves the type rules, and `type.maybe` goes.
 
 ### E: a comma with no meaning to name
 
@@ -236,6 +242,34 @@ Already `V.Pattern.AnyWithExpression<G>`: `expression.assignment.left`, `.compou
 
 Typescript's type queries need no row: `typeof import("m")` already reads `type.import` (bindings lines 456 and 458), and `typeof a["b"]` parses as a `lookup_type` over a `type_query`, as tsc's indexed access of a type query does (the upstream corpus, `types.txt`).
 
+### H: sub-grammar names mirror the host's (ruled 2026-12-03; the bindings spec §3.5 and §2.1)
+
+§ H applies after every other row. A row above names a `type`, `pattern` or `macro` path as it stands before the mirror, and § H gives the path the PR leaves. A synonym (§4.2) follows its path. Task 1 Step 10 lists each claim, synonym and token-class line these rows touch.
+
+| # | before | after | why |
+|---|---|---|---|
+| H1 | `type.operator.keyof`, `.readonly`, `.unique` (N19, N27, N28); `type.query` | `type.expression.unary.keyof`, `.readonly`, `.unique`; `type.expression.unary.typeof` | tsc `TypeOperator`, `TypeQuery`; the host's `expression.unary.typeof` |
+| H2 | `type.indexed_access` (N18), `type.conditional` (N16), `type.parenthesized`, `type.import`, `type.macro` (X1) | `type.expression.subscript`, `.conditional`, `.parenthesized`, `.call.import`, `.call.macro` | the census's A list |
+| H3 | `type.array` (U1), `type.tuple` (U3), `type.unit`, `type.object` (V1) | `type.expression.collection.list` (rust's `[T; N]`: `.repeat`), `.collection.tuple`, `type.expression.unit`, `type.expression.collection.object` | A; `type.object` by B4.4 |
+| H4 | `type.generic`, `.turbofish` (U2); `type.nullable` | `type.expression.instantiation`, `.turbofish`; `type.expression.instantiation.nullable` | A |
+| H5 | `type.reference`; `type.pointer` | `type.expression.reference`; `type.expression.reference.raw{type}`, with `writable` for `*mut T`, as §3.3 names a raw pointer's mutability | B4.5 |
+| H6 | `type.function`, `.constructor` | `type.expression.function`, `.constructor` | B4.1 |
+| H7 | `type.union{types}`, `type.intersection{types}`, `pattern.or{patterns}` (C10) | the kinds `type.expression.binary.logical.or{types}`, `.and{types}` and `pattern.expression.binary.logical.or{patterns}`. `type.union`, `type.intersection` and `pattern.or` become aliases of them, declared by the kinds' owners | B4.2: "Kind at binary.logical, alias" |
+| H8 | `type.mapped.*` (C6) | `type.expression.comprehension.map.*`, with C6's axes and members | A |
+| H9 | `type.qualified` (C11) | `type.expression.member` | B4.6 |
+| H10 | `type.infer` | `type.declaration.type_parameter` | A |
+| H11 | `type.rest`, `type.splat`; `element.tuple.member`, `.optional` and `type.optional` | `type.element.spread`; `type.element.tuple.member`, `.optional` (an unnamed optional element is the optional member with no `name`) | A. The tuple rows follow from 12-03's level rule: tsc's `NamedTupleMember` and `OptionalType` are type nodes |
+| H12 | `type.literal`, a kind typescript's `literal_type` claims | the base's alias of `literal`, as `pattern.literal`. `literal_type` is a container, `(literal_type (_) @element)` | B1 |
+| H13 | rust's `type.primitive.*` claims on `primitive_type` | `(primitive_type) @identifier`: syn reads a path there, and the name can be shadowed. Y8's grammar alias isn't needed. Typescript's and java's keyword types keep `type.primitive.*`. A path only rust claimed stays declared | B2 (a) |
+| H14 | `type.dynamic`, `type.abstract`, `type.bounded`, `type.predicate` (C12), `type.receiver`, `type.template`, `type.constrained` (W13), `pattern.wildcard`, `macro.token_tree.*` (M2–M4), `macro.repetition.*` (M5) | unchanged, beneath their roots | B3 |
+| H15 | `pattern.tuple`, `.bare`; `pattern.list`; `pattern.map`; `pattern.object`; `pattern.object.pair`; `pattern.assignment` and `pattern.object.assignment` (N22); `pattern.range.*`; `pattern.complex.add`, `.subtract` (N8); `pattern.rest`, `.map`; `pattern.struct.field`; `pattern.struct.rest`; `pattern.generic`; `pattern.reference.value`; `pattern.macro` (X2); `pattern.const` (X3) | `pattern.expression.collection.tuple`, `.bare`; `….collection.list`; `….collection.map`; `….collection.object`; `pattern.element.pair`; one path, `pattern.expression.assignment` (tsc's `BindingElement` for both); `pattern.expression.range.*`; `pattern.expression.binary.arithmetic.add`, `.subtract`; `pattern.element.spread`, `.map`; `pattern.element.struct.field`; `pattern.element.struct.base`; `pattern.expression.instantiation`; `pattern.expression.reference`; `pattern.expression.call.macro`; `pattern.statement.block.const` | A |
+| H16 | rust's `pattern.mutable` (`mut x`), `pattern.reference` (`ref x`), `pattern.as` (`x @ p`); python's `pattern.as` (`case p as x`) | `pattern.declaration.variable{name, pattern?}`, with `mutable` and `byReference` (§3.3's binding flags). syn's one `PatIdent{by_ref, mutability, ident, subpat}`, `ast`'s `MatchAs{pattern, name}` | B4.7 |
+| H17 | `pattern.struct`, `.tuple` | held (§ Open) | B4.3 and C#'s CS8 |
+| H18 | `macro.rule` (M1); `macro.metavariable` and its fragments (M6, M7); O1's `V.Macro.Metavariable.Fragment<G>` | `macro.clause.case.match{matcher, transcriber}`; `macro.identifier.metavariable` and `.expression`, `.type` … (M6's fifteen); `V.Macro.Identifier.Metavariable.Fragment<G>` | B4.8, B4.9 |
+| H19 | a token-class capture in a type, pattern or macro position (`["keyof" "readonly" "unique"] @keyword.operator` on typescript's type nodes) | the root before the class, pinned on the sub-grammar node: `(index_type_query "keyof" @type.keyword.operator)`, and likewise `@pattern.*` and `@macro.*` | §2.1 |
+
+Flow's `*` (`type.existential`) and `?T` (`type.maybe`) are syntax tsc rejects, so they're grammar patches V3 and V4 (§ V), not mirrored paths.
+
 ## Expected generated diff
 
 - `packages/{rust,typescript,python}/.sittir/*`, `src/*` and the three native crates, at the rows' kinds only: the renamed members and paths, and the parse-tree fields of the grammar edits.
@@ -257,6 +291,7 @@ Typescript's type queries need no row: `typeof import("m")` already reads `type.
 - [ ] **Step 7:** For Y4, list the python sites where `pattern_list` is read as a value.
 - [ ] **Step 8:** For Y6, read the `'_'` arm of rust's `attributed_parameter`.
 - [ ] **Step 9:** For Y9, read the fields of python's `member_type`.
+- [ ] **Step 10:** For § H, list every claim, synonym and token-class line naming a path H1–H19 renames, and rust's `primitive_type` claims (H13).
 
 ### Task 2: The sub-grammar check, tests first
 
@@ -276,13 +311,13 @@ Typescript's type queries need no row: `typeof import("m")` already reads `type.
   - Python's `if`/`elif` entries nest, which is C1. Unions, intersections and or-patterns of three or more operands are flat, which is C10.
   - The V entries now carry tsc's refusal as an ERROR.
   - Anything else is stop 2.
-- [ ] **Step 2:** The member-level edits: N3, N5, N8, N18, N24, U5, C1 (python), C4, C8, C10 (python), C12, C17, V1, V2 and E1's fields. Then C10's three reauthors (ts `union_type`, `intersection_type`, rust `or_pattern`), each with its witnesses: one source of two operands and one of three, with tsc's or syn's reading as `read`. Then M5's `kleene`, M8's patch with its witnesses, and X1–X3's site names.
+- [ ] **Step 2:** The member-level edits: N3, N5, N8, N18, N24, U5, C1 (python), C4, C8, C10 (python), C12, C17, V1, V2 and E1's fields. Then C10's three reauthors (ts `union_type`, `intersection_type`, rust `or_pattern`), each with its witnesses: one source of two operands and one of three, with tsc's or syn's reading as `read`. Then M5's `kleene`, M8's patch with its witnesses, X1–X3's site names, and V3 and V4.
 - [ ] **Step 3:** `pnpm run regen:all`, then Step 1's check passes.
 
 ### Task 4: Bindings and the vocabulary
 
 - [ ] **Step 1: Tests, red first,** in `packages/{rust,typescript,python}/tests/` beside the portable tests. Each row's source is read, rendered and parsed back with the same kinds, in object and arena storage. Each row's build input builds the source's tree. C3, C6, C8 and E1 also check the preference's forms: `with (a as x):`, `+readonly`, and `(a, b,)` against `(a, b)`.
-- [ ] **Step 2:** The bindings edits, row by row, and the feature folders' interfaces. The `macro` namespace: its root file beside `pattern.ts` with its `Any` and guard, the M rows' interfaces in `features/syntactic-metaprogramming/`, O1's table, and Task 1 Step 5's namespace lists.
+- [ ] **Step 2:** The bindings edits, row by row, and the feature folders' interfaces, then § H's renames last. The `macro` namespace: its root file beside `pattern.ts` with its `Any` and guard, the M rows' interfaces in `features/syntactic-metaprogramming/`, O1's table, and Task 1 Step 5's namespace lists.
 - [ ] **Step 3:** Regenerate (Global Constraints). `tool vocabulary-features --check` reports nothing (stop 9), and `tool bindings-inventory --check` passes.
 - [ ] **Step 4:** Step 1's tests pass.
 
