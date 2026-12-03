@@ -38,6 +38,7 @@ import { lineTerminated, triviaKinds } from '../model/trivia.ts';
 import { indentChars, indentProblemOf } from '../model/layout-kinds.ts';
 import { unresolvedEnumTextsOf } from '../../emitters/shared.ts';
 import { displayedKinds } from '../model/display-name.ts';
+import type { PickDiagnosticCode } from '../../emitters/overlays/portable/build.ts';
 import { readOptionsBlock } from '../../dsl/wire/options-block.ts';
 import type { NodeMap } from '../types.ts';
 import { ENRICH_SHAPES } from '../../dsl/enrich-shapes.ts';
@@ -494,6 +495,8 @@ function externalsReadAsOf(raw: RawGrammar): (kind: string) => readonly string[]
 
 export const SURFACED_COMPILER_CODES: ReadonlySet<string> = new Set(['groups-config-invalid', 'refine-config-invalid', 'token-interior-unstructurable']);
 
+export const REFUSED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-presence-unflagged', 'portable-preset-stepless']);
+
 const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'shared-slot-choice',
 	'slot-choice-text-lost',
@@ -526,6 +529,7 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'compile-phase-failed',
 	'expect-diagnostics-stale',
 	'storagename-collision',
+	...REFUSED_PORTABLE_CODES,
 	...Object.keys(ENRICH_SHAPES)
 ]);
 

@@ -8049,7 +8049,3 @@ The diagnostics emit raised for the grammar: an accessor name that holds more th
 ### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::portableTyped`
 
 The typed portable module for the grammar, or undefined when the grammar has no routes input.
-
-### `packages/codegen/src/compiler/generate.ts::REFUSED_PORTABLE_CODES`
-
-The pick diagnostic codes that stop generation: `portable-presence-unflagged` and `portable-preset-stepless`. Each names a table entry that no read or build can apply, so `generate` raises it as an error with `canProceed: false`; every other pick diagnostic is a warning.

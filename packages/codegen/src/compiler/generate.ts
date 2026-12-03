@@ -26,7 +26,7 @@ import type { RenderModuleBundle } from '../emitters/render-module.ts';
 import { loadPackageIdTables } from './generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './inline-sets.ts';
 import { DiagnosticSink, type CompilerDiagnostic, type GrammarDiagnostic } from '../types/diagnostics.ts';
-import { assertGatePasses, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError } from './diagnostics/grammar-diagnostics.ts';
+import { assertGatePasses, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES } from './diagnostics/grammar-diagnostics.ts';
 import { addUnnamedChoiceListener } from './collect-slots.ts';
 
 import type { NodeMap, RawGrammar } from './types.ts';
@@ -37,9 +37,6 @@ import type { SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { defaultTriviaForm, triviaKinds } from './model/trivia.ts';
 import { JOIN_SEAMS_FILE, printJoinSeams, readJoinSeams, settleJoinSeams } from './model/join-seams/file.ts';
 import { deriveJoinSeams, joinFactsOf, joinSeamInputOf, joinStampOf } from './model/join-seams/index.ts';
-import type { PickDiagnosticCode } from '../emitters/overlays/portable/build.ts';
-
-const REFUSED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-presence-unflagged', 'portable-preset-stepless']);
 
 export interface GeneratedFiles {
 	types: string;

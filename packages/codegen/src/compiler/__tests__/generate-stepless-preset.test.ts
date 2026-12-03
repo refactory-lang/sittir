@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { bindingsPath } from '../../bindings/facts.ts';
 import { generate } from '../generate.ts';
-import { GrammarDiagnosticError } from '../diagnostics/grammar-diagnostics.ts';
+import { GrammarDiagnosticError, unexpectableExpectEntries } from '../diagnostics/grammar-diagnostics.ts';
 
 const SELF_TEXT_CLAIM = '((type_identifier) @type.primitive.boolean (#eq? @type.primitive.boolean "bool"))';
 
@@ -42,4 +42,9 @@ describe('generate on a claim that tests the claimed node\'s own text', () => {
 		const codes = failure instanceof GrammarDiagnosticError ? failure.codes : [];
 		expect(codes).not.toContain('portable-preset-stepless');
 	}, FULL_PIPELINE_TIMEOUT);
+
+	it('cannot be expected by a grammar, as no refused portable code can', () => {
+		const expected = { 'portable-preset-stepless': ['type_identifier'], 'portable-presence-unflagged': ['type_identifier'] };
+		expect(unexpectableExpectEntries('go', expected).map((record) => record.details?.code)).toEqual(Object.keys(expected));
+	});
 });
