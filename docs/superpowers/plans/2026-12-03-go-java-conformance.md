@@ -43,7 +43,7 @@ go/ast, javac and the JLS are from memory and were not checked. "After" and "Edi
 **In place, on the rule-library branch (engine-api):**
 - § E: E1–E10 (E5 is already under way there);
 - § G: G1–G46;
-- § J: J1–J45, except J39's label alias. J39's `label` and `body` captures stay in place;
+- § J: J1–J46, except J39's label alias. J39's `label` and `body` captures stay in place;
 - § Open: O1–O23, through their G and J rows (O23's `expression.member_reference` is already there);
 - § R, § K and § V;
 - the renames-plan rows Go's and Java's reads need, with their typescript, python and rust reads (the renames plan's § On the rule-library branch says why each is needed):
@@ -51,7 +51,7 @@ go/ast, javac and the JLS are from memory and were not checked. "After" and "Edi
   - C2 (typescript, python), C3 (python), C4 (typescript), C10 (typescript, python, rust), C18 (typescript);
   - N5 (python), N23 (python, rust), V1 (typescript), Y7 (rust);
   - H17, whole (python, rust);
-  - X7 (python), in Task 3's commit: E8's and O10's `type.expression.*` paths make `type.expression` a namespace, which python's alias blocks. Python's 17 annotation slots take `V.Type.AnyWithExpression<G>`; no python read changes kind, and Task 6 Step 2's python +0 −0 holds it;
+  - X7 (python), in Task 3's commit: E8's and O10's `type.expression.*` paths make `type.expression` a namespace, which python's alias blocks. Python's 17 annotation slots take `V.Type.AnyWithExpression<G>`, and so do `AnyWithBounds` and `AnyWithTypeArgument` in place of `Type.Any`, since python's bounds and type arguments are annotations the alias hid (python's misfits otherwise rise 0 → 2). The expression arm is gated on python-type-forms, so typescript and rust keep `Type.Any`. No python read changes kind, and Task 6 Step 2's python +0 −0 holds it;
 - Tasks 2–6, as amended below.
 
 **Follow-up, a separate PR (tooling):**
@@ -204,6 +204,7 @@ The cut's rule, as the 106-feature tree applied it: content that one language al
   - `MultiwayBranch`: `labels`, and `clause.case.label` with `.value` and `.default` (typescript, Go and Java hold them; C18, O17).
   - `ResourceStatements`: `resources` (python and Java; C3, O18).
   - The member changes stay with their owners: E2's `value?`, E4's `Variadic`, E9's `name?`, O14's `body?`.
+  - `Classes`, the constructor's owner: `name?` on `declaration.member.constructor` (J10), since python's reads hold it as Java's do (the guard at Task 3). If the guard gives typescript a `composed-not-claimed` row for it, it splits as E10 says.
 - **Shared, by standard term:**
   - `PackageClauses` (the Go spec's `PackageClause`, the JLS's package declaration): `file.package` (O13; Go and Java).
   - `CompositeLiterals` (the Go spec's term: a literal's type, then its elements in braces, as Java's `new int[]{1, 2}`): `type?` on `expression.collection.list` (G34; Go and Java).
@@ -212,10 +213,10 @@ The cut's rule, as the 106-feature tree applied it: content that one language al
 - **Go's:**
   - `GoDeclarations`: `results` (E3); `declaration.type.definition` (O1); `tag` (O3); `declaration.type.list` (O11, G46).
   - `GoStatements`: `statement.switch.type` (O5); `values` on `statement.return` (O6); `key`, `value` and the flag `define` on `statement.loop.for_each` (O7); `statement.goto` and `statement.fallthrough` (O9); `initializer` on `statement.switch` and `statement.if` (G21, G22).
-  - `GoExpressions`: `expression.collection.elided` (E1); `targets` and `values` on `expression.assignment` (O6); `expression.binary.bitwise.and_not` and `expression.assignment.compound.bitwise_and_not` (O8); `object` and `capacity` on `expression.slice` (O12); `type?` on `expression.collection.map` (G34).
+  - `GoExpressions`: `expression.collection.elided` (E1); `targets` and `values` on `expression.assignment` (O6); `expression.binary.bitwise.and_not` and `expression.assignment.compound.bitwise_and_not` (O8); `object` and `capacity` on `expression.slice` (O12); `type?` on `expression.collection.map` (G34); `V.Expression.AnyWithType<G>` (the spec's §4.5: `make`, `new`, conversions and type-switch values).
   - `GoTypes`: `type.expression.unary.underlying` (E8); `type.expression.collection.map` and `type.declaration.interface` (O10).
 - **Java's:**
-  - `JavaDeclarations`: `qualifier` on `declaration.parameter.receiver` (J16q); the flags `final`, `synchronized`, `native`, `transient`, `volatile`, `strictfp`, `sealed` and `nonSealed`, and `declaration.parameter.constant` (O15); `dimensions` (O16); `thrown` and `permitting` (O19); `arguments` and `members` on `declaration.member.enum_member` (O20); `declaration.type.class.record` and `declaration.member.constructor.compact` (O21); `declaration.type.interface.annotation` (O23); the constructor's `name` (J10); `implements` on `declaration.type.enum` (J18).
+  - `JavaDeclarations`: `qualifier` on `declaration.parameter.receiver` (J16q); the flags `final`, `synchronized`, `native`, `transient`, `volatile`, `strictfp`, `sealed` and `nonSealed`, and `declaration.parameter.constant` (O15); `dimensions` (O16); `thrown` and `permitting` (O19); `arguments` and `members` on `declaration.member.enum_member` (O20); `declaration.type.class.record` and `declaration.member.constructor.compact` (O21); `declaration.type.interface.annotation` (O23); `implements` on `declaration.type.enum` (J18).
   - `JavaStatements`: `clause.case.switch.rule` (O17); `handlers` and `finalizer` on `statement.resource` (O18); `initializers` and `increments` on `statement.loop.counted` (O22); `statement.lock` (O23).
   - `JavaExpressions` (E6's "Java's expressions feature"): the alias `expression.switch` (E6); `lengths` on `expression.collection.list` (O16); `members` and `attributes` on `expression.call.construct` (J24).
   - `JavaPatterns`: `pattern.declaration.variable` and `.constant`, with `instanceof`'s `V.Expression.AnyWithPattern<G>` (E7); `clause.case.label.pattern{pattern, guard?}` (O17).
@@ -288,7 +289,7 @@ Every name above is a proposal the merge box lists, and the user may rename. Not
 | J7 | `clause.finally` (the renames plan's C2) | `try { … } finally { … }` | `block` → the clause goes; `statement.try{finalizer: [statement]}` | line 61 goes; `(try_statement_finally (finally_clause block: (block statements: (_) @finalizer)))` |
 | J8 | `clause.resource`, `.item`, `statement.resource` (O18) | `try (var r = open()) { … } catch (E e) { … }` | `resources`, `content`, `body`, `catchClauses`, `finallyClause` → O18 | lines 66 and 67 go; line 91 stays; `(try_with_resources_statement resources: (resource_specification (resources … (_) @resources)))`, `(try_with_resources_statement body: (block statements: (_) @statements))`, `(try_with_resources_statement (catch_clause) @handlers)`, `(try_with_resources_statement finally_clause: (finally_clause block: (block statements: (_) @finalizer)))`; `resource_arm` (R7) is a `declaration.variable` |
 | J9 | `declaration.constant`, `.private`, `.public` (r4) | `int A = 1, B = 2;` in an interface | `declarators`, `modifiers`; `name` unread → `declaration.constant{type, declarators: [declaration.variable{name, value}]}`, as typescript reads a declaration list. javac splits it into one variable per name; bindings can't split (stop 7). `declarators` on `declaration.constant` is an API row, a member of `FieldDeclaratorLists` (E10), which Java composes. `name` becomes optional there (E9), so a Java constant leaves no required member unread; the follow-up makes it absent in Java's map, since `FieldDeclaratorLists` replaces it | `(constant_declaration declarator: (_) @declarators)`, `(variable_declarator) @declaration.variable` |
-| J10 | `declaration.member.constructor`, its visibilities (r2, r4) | `public C(int x) throws E { super(x); }` | `body`, `modifiers`, `name`, `throws` → `statements` (the `super(x)` call first, as javac's `stats`), `name` (stays, gated on Java: the class's name, variable text the build needs), `thrown` (O19), flags (O15) | `(constructor_declaration body: (constructor_body statements: (_) @statements))`, `(constructor_body explicit_constructor_invocation: (_) @statements)`; `compact_constructor_declaration` is O21 |
+| J10 | `declaration.member.constructor`, its visibilities (r2, r4) | `public C(int x) throws E { super(x); }` | `body`, `modifiers`, `name`, `throws` → `statements` (the `super(x)` call first, as javac's `stats`), `name` (stays: the class's name, variable text the build needs; on the constructor's owner, since python's reads hold a constructor's `name` too), `thrown` (O19), flags (O15) | `(constructor_declaration body: (constructor_body statements: (_) @statements))`, `(constructor_body explicit_constructor_invocation: (_) @statements)`; `compact_constructor_declaration` is O21 |
 | J11 | `declaration.member.enum_member` (O20) | `A(1) { … }` | `arguments`, `body`, `modifiers` → `arguments`, `members`, `attributes` | `(enum_constant arguments: (argument_list expression: (_) @arguments))`, `(enum_constant body: (class_body class_body_declarations: (_) @members))` |
 | J12 | `declaration.member.field` and its visibilities (r4) | `private int a = 1, b;` | `declarators` → `declarators: [declaration.variable{name, value?}]`, an API row on the field, a member of `FieldDeclaratorLists` (E10; J9's reason). The follow-up makes the field's `name` absent in Java's map | `(field_declaration declarator: (_) @declarators)` |
 | J13 | `declaration.member.method`, its visibilities, `.signature`, `.signature.abstract` (r2, r4, O15, O16, O19) | `@A public int[] f() throws E { … }` | `annotations`, `body`, `dimensions`, `throws` → `attributes`, `statements`, O16, `thrown` | `(method_declaration body: (block statements: (_) @statements))`; `(method_declaration annotations: (_) @attributes)` |
@@ -324,6 +325,7 @@ Every name above is a proposal the merge box lists, and the user may rename. Not
 | J43 | `statement.switch` (r1, E2) | `switch (x) { … }` | `body`, `condition` → `cases`, `value` | `(switch_expression body: (switch_block (_) @cases))`; E2 |
 | J44 | `type.array` (O16) | `int[][]` | `dimensions` → O16 | O16 |
 | J45 | `type.generic` (r1; the renames plan's U2) | `List<String>` | `content` → `name`, `typeArguments` | `(generic_type (_) @name type_arguments: (type_arguments (_) @typeArguments))` |
+| J46 | `expression.lambda` (r1) | `x -> x + 1`; `x -> { return x; }` | the body is unread, and a block body is a misfit (`body` admits expressions; the census filed it under E6, whose alias doesn't clear it) → `statements` for a block body and `body` for an expression body, as typescript reads an arrow function (javac `JCLambda.body` holds either). Both members are the base's | `(lambda_expression body: (block statements: (_) @statements))` (Task 5 reads the block's exact children), `(lambda_expression body: (_) @body)`, as typescript's lines 384–385; line 114 stays |
 
 ## § V: Go's variadic variance (grammar patches)
 
