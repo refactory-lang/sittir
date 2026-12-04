@@ -56,7 +56,7 @@
  */
 
 import { assertGrammar, stableGrammars, type GrammarName } from '@sittir/codegen/grammars';
-import { load, buildSimplifiedGrammar } from '../codegen-surface.ts';
+import { load, buildSimplifiedGrammar, storageNodeOf } from '../codegen-surface.ts';
 import { loadNodeModel } from '../validate/common.ts';
 
 
@@ -161,7 +161,7 @@ async function runForGrammar(grammar: string): Promise<GrammarResult> {
 	// not diffed.
 	const isBranchParent = (parent: string): boolean => {
 		const n = nodeMap.nodes.get(parent);
-		return n !== undefined && !n.seated && n.modelType !== 'list';
+		return n !== undefined && !n.seated && storageNodeOf(n).modelType !== 'list';
 	};
 
 	const parents = new Set<string>([...structuralMap.keys(), ...committedMap.keys()].filter(isBranchParent));
