@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "a336328dc20bd4f4899eee6c99d5c47d6c4f3abcbdaac0ee82520e771ce31726";
+export const hash = "5e49079d35ace2be7e168e3c23d659e7bc0544d8e803dc5d8da76fef9df97af6";
 
 export const renames = {
 	program: "file",
@@ -72,6 +72,8 @@ export default grammar(
 			break_statement: { "1/0": field("label") },
 			class_declaration: { "4/0": field("extends"), "5/0": field("implements") },
 			continue_statement: { "1/0": field("label") },
+			field_access: { "2": field("property") },
+			method_invocation_arm: { "4": field("property") },
 			module_declaration: { "1/0": field("reflective") },
 			record_declaration: { "5/0": field("implements") },
 			type_parameter: { "2/0": field("bounds") }

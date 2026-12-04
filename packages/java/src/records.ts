@@ -118,7 +118,7 @@ export const records = {
 		words: 10,
 		builtWords: 4,
 		object: { word: 2, width: 4, forms: 3, built: 2 },
-		field: { word: 6, width: 4, forms: 3, built: 3 }
+		property: { word: 6, width: 4, forms: 3, built: 3 }
 	},
 	TemplateExpressionNode: {
 		words: 9,
@@ -697,7 +697,7 @@ export const records = {
 		builtWords: 5,
 		object: { word: 2, width: 4, forms: 3, built: 2 },
 		type_arguments: { word: 6, width: 3, forms: 1, built: 3 },
-		name: { word: 9, width: 3, forms: 1, built: 4 }
+		property: { word: 9, width: 3, forms: 1, built: 4 }
 	},
 	WildcardBoundsArmNode: { words: 6, builtWords: 3, type_: { word: 2, width: 4, forms: 3, built: 2 } },
 	SwitchLabelArmNode: {

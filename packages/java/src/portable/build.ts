@@ -334,7 +334,7 @@ const expression_assignment_compound_add$174_left = (value: expression_assignmen
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.add.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.add.left', value);
@@ -735,7 +735,7 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -842,7 +842,7 @@ const expression_assignment_compound_bitwise_and$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
@@ -1245,7 +1245,7 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -1352,7 +1352,7 @@ const expression_assignment_compound_bitwise_or$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
@@ -1755,7 +1755,7 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -1862,7 +1862,7 @@ const expression_assignment_compound_bitwise_xor$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
@@ -2265,7 +2265,7 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -2367,7 +2367,7 @@ const expression_assignment_compound_divide$174_left = (value: expression_assign
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.divide.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.divide.left', value);
@@ -2770,7 +2770,7 @@ const expression_assignment_compound_divide$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -2872,7 +2872,7 @@ const expression_assignment_compound_modulo$174_left = (value: expression_assign
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.modulo.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.modulo.left', value);
@@ -3275,7 +3275,7 @@ const expression_assignment_compound_modulo$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -3382,7 +3382,7 @@ const expression_assignment_compound_multiply$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.multiply.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.multiply.left', value);
@@ -3785,7 +3785,7 @@ const expression_assignment_compound_multiply$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -3892,7 +3892,7 @@ const expression_assignment_compound_shift_left$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_left.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.shift_left.left', value);
@@ -4295,7 +4295,7 @@ const expression_assignment_compound_shift_left$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -4402,7 +4402,7 @@ const expression_assignment_compound_shift_right$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_right.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.shift_right.left', value);
@@ -4805,7 +4805,7 @@ const expression_assignment_compound_shift_right$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -4912,7 +4912,7 @@ const expression_assignment_compound_shift_right_unsigned$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
@@ -5315,7 +5315,7 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -5422,7 +5422,7 @@ const expression_assignment_compound_subtract$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.subtract.left', value);
+			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.assignment.compound.subtract.left', value);
@@ -5825,7 +5825,7 @@ const expression_assignment_compound_subtract$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -6293,7 +6293,7 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -6761,7 +6761,7 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -7229,7 +7229,7 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -7697,7 +7697,7 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -8165,7 +8165,7 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -8633,7 +8633,7 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -9101,7 +9101,7 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -9571,7 +9571,7 @@ const expression_binary_arithmetic_multiply$175_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -10039,7 +10039,7 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -10509,7 +10509,7 @@ const expression_binary_arithmetic_subtract$175_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -10977,7 +10977,7 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -11445,7 +11445,7 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -11913,7 +11913,7 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -12381,7 +12381,7 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -12849,7 +12849,7 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -13317,7 +13317,7 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -13785,7 +13785,7 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.equal.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -14253,7 +14253,7 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.equal.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -14721,7 +14721,7 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.greater.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -15189,7 +15189,7 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.greater.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -15659,7 +15659,7 @@ const expression_binary_comparison_greater_equal$175_left = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -16129,7 +16129,7 @@ const expression_binary_comparison_greater_equal$175_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -16597,7 +16597,7 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.less.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -17065,7 +17065,7 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.less.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -17535,7 +17535,7 @@ const expression_binary_comparison_less_equal$175_left = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -18005,7 +18005,7 @@ const expression_binary_comparison_less_equal$175_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -18475,7 +18475,7 @@ const expression_binary_comparison_not_equal$175_left = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -18945,7 +18945,7 @@ const expression_binary_comparison_not_equal$175_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -19413,7 +19413,7 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 		case 'expression.lambda':
 			return unbuilt('expression.binary.logical.and.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -19881,7 +19881,7 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		case 'expression.lambda':
 			return unbuilt('expression.binary.logical.and.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -20349,7 +20349,7 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		case 'expression.lambda':
 			return unbuilt('expression.binary.logical.or.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -20817,7 +20817,7 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 		case 'expression.lambda':
 			return unbuilt('expression.binary.logical.or.right', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -21287,7 +21287,7 @@ const expression_binary_membership_instanceof$176_left = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 		case 'expression.member':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -21857,7 +21857,7 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 		case 'expression.lambda':
 			return unbuilt('expression.call.arguments', value);
 		case 'expression.member':
-			return unbuilt('expression.call.arguments', value);
+			return b.argumentList(expression_member$189(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return b.argumentList(expression_parenthesized$185(value));
@@ -22325,7 +22325,7 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 		case 'expression.lambda':
 			return unbuilt('expression.call.arguments', value);
 		case 'expression.member':
-			return unbuilt('expression.call.arguments', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -22824,7 +22824,7 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 		case 'expression.lambda':
 			return unbuilt('expression.call.member.arguments', value);
 		case 'expression.member':
-			return unbuilt('expression.call.member.arguments', value);
+			return b.argumentList(expression_member$189(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return b.argumentList(expression_parenthesized$185(value));
@@ -23292,7 +23292,7 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 		case 'expression.lambda':
 			return unbuilt('expression.call.member.arguments', value);
 		case 'expression.member':
-			return unbuilt('expression.call.member.arguments', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -23776,7 +23776,7 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 		case 'expression.lambda':
 			return unbuilt('expression.conditional.alternative', value);
 		case 'expression.member':
-			return unbuilt('expression.conditional.alternative', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -24244,7 +24244,7 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 		case 'expression.lambda':
 			return unbuilt('expression.conditional.condition', value);
 		case 'expression.member':
-			return unbuilt('expression.conditional.condition', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -24712,7 +24712,7 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 		case 'expression.lambda':
 			return unbuilt('expression.conditional.consequence', value);
 		case 'expression.member':
-			return unbuilt('expression.conditional.consequence', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -25180,7 +25180,7 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		case 'expression.lambda':
 			return unbuilt('expression.interpolation.expression', value);
 		case 'expression.member':
-			return unbuilt('expression.interpolation.expression', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -25255,6 +25255,260 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 		default:
 			return unbuilt('expression.interpolation.expression', value);
+	}
+};
+type expression_member$189_object$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'super'
+	| 'this'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.integer'>
+	| Text<JavaMap, 'literal.number.integer.hex'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| number
+	| BuildInput<JavaMap, 'expression.call'>
+	| TailInput<JavaMap, 'expression.call', 'call'>
+	| JavaMap['nodes']['expression.call']
+	| BuildInput<JavaMap, 'expression.call.construct'>
+	| TailInput<JavaMap, 'expression.call.construct', 'construct'>
+	| JavaMap['nodes']['expression.call.construct']
+	| BuildInput<JavaMap, 'expression.call.member'>
+	| TailInput<JavaMap, 'expression.call.member', 'call.member'>
+	| JavaMap['nodes']['expression.call.member']
+	| BuildInput<JavaMap, 'expression.call.template'>
+	| TailInput<JavaMap, 'expression.call.template', 'template'>
+	| JavaMap['nodes']['expression.call.template']
+	| BuildInput<JavaMap, 'expression.collection.list'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| JavaMap['nodes']['expression.collection.list']
+	| BuildInput<JavaMap, 'expression.member'>
+	| JavaMap['nodes']['expression.member']
+	| BuildInput<JavaMap, 'expression.parenthesized'>
+	| TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>
+	| JavaMap['nodes']['expression.parenthesized']
+	| BuildInput<JavaMap, 'expression.subscript'>
+	| TailInput<JavaMap, 'expression.subscript', 'subscript'>
+	| JavaMap['nodes']['expression.subscript']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'literal.boolean.false'>
+	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
+	| JavaMap['nodes']['literal.boolean.false']
+	| BuildInput<JavaMap, 'literal.boolean.true'>
+	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
+	| JavaMap['nodes']['literal.boolean.true']
+	| BuildInput<JavaMap, 'literal.character'>
+	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.null'>
+	| TailInput<JavaMap, 'literal.null', 'null'>
+	| JavaMap['nodes']['literal.null']
+	| BuildInput<JavaMap, 'literal.number.float'>
+	| TailInput<JavaMap, 'literal.number.float', 'float'>
+	| JavaMap['nodes']['literal.number.float']
+	| BuildInput<JavaMap, 'literal.number.integer'>
+	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
+	| JavaMap['nodes']['literal.number.integer']
+	| BuildInput<JavaMap, 'literal.number.integer.binary'>
+	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
+	| JavaMap['nodes']['literal.number.integer.binary']
+	| BuildInput<JavaMap, 'literal.number.integer.hex'>
+	| TailInput<JavaMap, 'literal.number.integer.hex', 'hex'>
+	| JavaMap['nodes']['literal.number.integer.hex']
+	| BuildInput<JavaMap, 'literal.number.integer.octal'>
+	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
+	| JavaMap['nodes']['literal.number.integer.octal']
+	| BuildInput<JavaMap, 'literal.string'>
+	| TailInput<JavaMap, 'literal.string', 'string'>
+	| JavaMap['nodes']['literal.string']
+	| BuildInput<JavaMap, 'literal.string.multiline'>
+	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
+	| JavaMap['nodes']['literal.string.multiline']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:method_reference'>;
+const expression_member$189_object = (value: expression_member$189_object$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'super':
+				return 116;
+			case 'this':
+				return 115;
+			case 'boolean':
+				return b.classLiteral(109);
+			case 'byte':
+				return b.classLiteral(102);
+			case 'char':
+				return b.classLiteral(106);
+			case 'double':
+				return b.classLiteral(108);
+			case 'float':
+				return b.classLiteral(107);
+			case 'int':
+				return b.classLiteral(104);
+			case 'long':
+				return b.classLiteral(105);
+			case 'short':
+				return b.classLiteral(103);
+			case 'void':
+				return b.classLiteral(110);
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.classLiteral(b.identifier(value));
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.member.object', 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 187, 189, 190, 191, 192,
+					194, 328, 329
+				]
+			)
+		)
+			return value;
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
+			return b.classLiteral(value);
+		return unseated('expression.member.object', value);
+	}
+	switch (value.$path) {
+		case 'call':
+		case 'expression.call':
+			return expression_call$192(value);
+		case 'construct':
+		case 'expression.call.construct':
+			return unbuilt('expression.member.object', value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$192(value);
+		case 'template':
+		case 'expression.call.template':
+			return unbuilt('expression.member.object', value);
+		case 'list':
+		case 'expression.collection.list':
+			return unbuilt('expression.member.object', value);
+		case 'expression.member':
+			return expression_member$189(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$185(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return unbuilt('expression.member.object', value);
+		case 'identifier':
+			return unbuilt('expression.member.object', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('expression.member.object', value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$6(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$5(value);
+		case 'literal.character':
+			return literal_character$7(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$16(value);
+		case 'float':
+		case 'literal.number.float':
+			return unbuilt('expression.member.object', value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$121(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$4(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$2(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$3(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+				return literal_string$328(value);
+			return literal_string$329(value);
+		case 'multiline':
+		case 'literal.string.multiline':
+			return literal_string_multiline$329(value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('expression.member.object', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('expression.member.object', value);
+		default:
+			return unbuilt('expression.member.object', value);
+	}
+};
+type expression_member$189_property$Item =
+	| 'super'
+	| 'this'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'identifier.super'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier'];
+const expression_member$189_property = (value: expression_member$189_property$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'super':
+				return 116;
+			case 'this':
+				return 115;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 115, 116])) return value;
+		return unseated('expression.member.property', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('expression.member.property', value);
 	}
 };
 type expression_parenthesized$185_expression$Item =
@@ -25648,7 +25902,7 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 		case 'expression.lambda':
 			return unbuilt('expression.parenthesized.expression', value);
 		case 'expression.member':
-			return unbuilt('expression.parenthesized.expression', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -26439,7 +26693,7 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 		case 'expression.lambda':
 			return unbuilt('statement.block.statements', value);
 		case 'expression.member':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement(expression_member$189(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return b.expressionStatement(expression_parenthesized$185(value));
@@ -27033,7 +27287,7 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 		case 'expression.lambda':
 			return unbuilt('statement.return.expression', value);
 		case 'expression.member':
-			return unbuilt('statement.return.expression', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -27501,7 +27755,7 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 		case 'expression.lambda':
 			return unbuilt('statement.throw.expression', value);
 		case 'expression.member':
-			return unbuilt('statement.throw.expression', value);
+			return expression_member$189(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$185(value);
@@ -28106,6 +28360,16 @@ const expression_interpolation$169 = (
 			: expression_interpolation$169_expression(input.expression)
 	);
 };
+const expression_member$189 = (
+	input: PathInput<JavaMap, 'expression.member', 'member'>
+): ReturnType<typeof b.fieldAccess> => {
+	const unroutedSlot = unroutedIn(input, ['object', 'property']);
+	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
+	return b.fieldAccess({
+		object: expression_member$189_object(input.object),
+		property: expression_member$189_property(input.property)
+	});
+};
 const expression_parenthesized$185 = (
 	input: PathInput<JavaMap, 'expression.parenthesized', 'parenthesized'>
 ): ReturnType<typeof b.parenthesizedExpression> => {
@@ -28444,6 +28708,9 @@ const expression_conditional = (input: PathInput<JavaMap, 'expression.conditiona
 const expression_interpolation = (input: PathInput<JavaMap, 'expression.interpolation'>) => {
 	return expression_interpolation$169(input);
 };
+const expression_member = (input: PathInput<JavaMap, 'expression.member'>) => {
+	return expression_member$189(input);
+};
 const expression_parenthesized = (input: PathInput<JavaMap, 'expression.parenthesized'>) => {
 	return expression_parenthesized$185(input);
 };
@@ -28563,6 +28830,7 @@ export const portableBuild = {
 		call: Object.assign(expression_call, { member: expression_call_member }),
 		conditional: expression_conditional,
 		interpolation: expression_interpolation,
+		member: expression_member,
 		parenthesized: expression_parenthesized
 	},
 	literal: {

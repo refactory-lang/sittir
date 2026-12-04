@@ -21,13 +21,13 @@ describe.each(Object.entries(engines))('a qualified super reads as a member acce
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).FieldAccess as never)][0];
 		const read = runtime.read(node as never) as Record<string, unknown>;
-		expect(read).toMatchObject({ $path: 'expression.member', object: { $path: 'expression.member', object: 'A', field: keyword }, field: 'y' });
+		expect(read).toEqual({ $path: 'expression.member', object: { $path: 'expression.member', object: 'A', property: keyword }, property: 'y' });
 		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(expression);
 	});
 });
 
 describe.each(Object.entries(engines))("a call reads its callee as its function, a member call's as a member access, in %s storage", (_, engine) => {
-	const member = (object: unknown, field: string) => ({ $path: 'expression.member', object, field });
+	const member = (object: unknown, property: string) => ({ $path: 'expression.member', object, property });
 	it.each([
 		['m()', { $path: 'expression.call', function: 'm', arguments: [] }],
 		['m(1)', { $path: 'expression.call', function: 'm', arguments: [{ $path: 'literal.number.integer', $value: 1 }] }],

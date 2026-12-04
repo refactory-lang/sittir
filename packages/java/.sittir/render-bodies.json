@@ -2430,7 +2430,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "field"
+			"name": "property"
 		},
 		{
 			"kind": "seam",
@@ -3442,7 +3442,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "property"
 		},
 		{
 			"kind": "seam",

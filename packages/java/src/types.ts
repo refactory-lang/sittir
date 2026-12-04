@@ -2823,10 +2823,10 @@ export interface UnqualifiedObjectCreationExpression {
 export interface FieldAccess {
 	readonly $type: TSKindId.FieldAccess;
 	readonly _object: PrimaryExpression | TSKindId.Super;
-	readonly _field: Identifier | TSKindId.This | TSKindId.Super;
+	readonly _property: Identifier | TSKindId.This | TSKindId.Super;
 	readonly __slotNames__?: {
 		readonly _object: 'object';
-		readonly _field: 'field';
+		readonly _property: 'property';
 	};
 	readonly __inputHints__?: {
 		readonly object:
@@ -2835,14 +2835,14 @@ export interface FieldAccess {
 					TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This | TSKindId.Super
 			  >
 			| PrimaryExpression;
-		readonly field: KindEnum<'this' | 'super', TSKindId.This | TSKindId.Super> | Identifier;
+		readonly property: KindEnum<'this' | 'super', TSKindId.This | TSKindId.Super> | Identifier;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.FieldAccess.Config>['object']>;
-		readonly field: SlotHint<NonNullable<T.FieldAccess.Config>['field']>;
+		readonly property: SlotHint<NonNullable<T.FieldAccess.Config>['property']>;
 	};
 	readonly object: () => PrimaryExpression | TSKindId.Super;
-	readonly field: () => Identifier | TSKindId.This | TSKindId.Super;
+	readonly property: () => Identifier | TSKindId.This | TSKindId.Super;
 }
 
 export interface TemplateExpression {
@@ -6565,11 +6565,11 @@ export interface MethodInvocationArm {
 	readonly $type: TSKindId.MethodInvocationArm;
 	readonly _object: PrimaryExpression | TSKindId.Super;
 	readonly _type_arguments?: TypeArguments;
-	readonly _name: Identifier;
+	readonly _property: Identifier;
 	readonly __slotNames__?: {
 		readonly _object: 'object';
 		readonly _type_arguments: 'typeArguments';
-		readonly _name: 'name';
+		readonly _property: 'property';
 	};
 	readonly __inputHints__?: {
 		readonly object:
@@ -6585,11 +6585,11 @@ export interface MethodInvocationArm {
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.MethodInvocationArm.Config>['object']>;
 		readonly typeArguments: SlotHint<T.TypeArguments, true>;
-		readonly name: SlotHint<T.Identifier>;
+		readonly property: SlotHint<T.Identifier>;
 	};
 	readonly object: () => PrimaryExpression | TSKindId.Super;
 	readonly typeArguments: () => TypeArguments | undefined;
-	readonly name: () => Identifier;
+	readonly property: () => Identifier;
 }
 
 export interface WildcardBoundsArm {

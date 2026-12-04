@@ -1588,14 +1588,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.member.field: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.member.typeArguments: routed, but its interface does not declare it"
   },
   {
@@ -2776,14 +2768,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "expression.lambda: parameters seats a text outside its list container"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.member: field has no exact set"
   },
   {
     "scope": "grammar",

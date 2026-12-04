@@ -2322,7 +2322,21 @@
     "type": "field_access",
     "named": true,
     "fields": {
-      "field": {
+      "object": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "super",
+            "named": true
+          }
+        ]
+      },
+      "property": {
         "multiple": false,
         "required": true,
         "types": [
@@ -2336,20 +2350,6 @@
           },
           {
             "type": "this",
-            "named": true
-          }
-        ]
-      },
-      "object": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "primary_expression",
-            "named": true
-          },
-          {
-            "type": "super",
             "named": true
           }
         ]
@@ -3160,16 +3160,6 @@
     "type": "method_invocation_arm",
     "named": true,
     "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
       "object": {
         "multiple": false,
         "required": true,
@@ -3180,6 +3170,16 @@
           },
           {
             "type": "super",
+            "named": true
+          }
+        ]
+      },
+      "property": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
             "named": true
           }
         ]

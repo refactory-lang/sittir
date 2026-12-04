@@ -6983,7 +6983,13 @@ export interface JavaMap extends V.GrammarMap {
 				| T.StringLiteralLine.Parsed
 				| T.StringLiteralTextBlock.Parsed
 				| T.TemplateExpression.Parsed;
-			readonly $forms: V.Form<'field' | 'object', 'typeArguments'> | V.Form<'field' | 'object'>;
+			readonly property:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Text<JavaMap, 'identifier.super'>
+				| 'super'
+				| 'this';
+			readonly $forms: V.Form<'object' | 'property', 'typeArguments'> | V.Form<'object' | 'property'>;
 		};
 		readonly 'expression.parenthesized': {
 			readonly expression:
@@ -13004,6 +13010,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int8': 'int8';
 				readonly 'type.primitive.void': 'void';
 			};
+			readonly property: { readonly 'identifier.receiver': 'receiver'; readonly 'identifier.super': 'super' };
 		};
 		readonly 'expression.parenthesized': {
 			readonly expression: {

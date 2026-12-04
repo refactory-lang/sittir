@@ -550,7 +550,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.fieldAccess({
 				object: TSKindId.Super as never,
-				field: { $type: TSKindId.Identifier, text: 'test' } as never
+				property: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.FieldAccess);
 			expectBuiltNode(node);
@@ -558,7 +558,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.fieldAccess({
 				object: TSKindId.Super as never,
-				field: { $type: TSKindId.Identifier, text: 'test' } as never
+				property: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -621,7 +621,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.methodInvocation.arm({
 				arguments: [TSKindId.This as never],
 				object: TSKindId.Super as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
+				property: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.MethodInvocation);
 			expect((node as any).content()?.$type).toBe(TSKindId.MethodInvocationArm);
@@ -725,7 +725,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.methodReference.fieldAccess({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				object: TSKindId.Super as never,
-				field: { $type: TSKindId.Identifier, text: 'test' } as never
+				property: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.MethodReference);
 			expect((node as any).content()).toBeDefined();
@@ -832,7 +832,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					{
 						arguments: [TSKindId.This as never],
 						object: TSKindId.Super as never,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never
+						property: { $type: TSKindId.Identifier, text: 'test' } as never
 					}
 				]
 			});
@@ -1826,7 +1826,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('fieldAccess builds the parent', () => {
 			const node = ir.resource.fieldAccess({
 				object: TSKindId.Super as never,
-				field: { $type: TSKindId.Identifier, text: 'test' } as never
+				property: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.Resource);
 			expect((node as any).content()?.$type).toBe(TSKindId.FieldAccess);

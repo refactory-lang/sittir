@@ -1736,8 +1736,8 @@ export function wrapFieldAccess(data: T.FieldAccess, tree: TreeHandle): T.FieldA
 		object() {
 			return hydrateSlot<T.PrimaryExpression | TSKindId.Super>(this, '_object', tree);
 		},
-		field() {
-			return hydrateSlot<T.Identifier | TSKindId.This | TSKindId.Super>(this, '_field', tree);
+		property() {
+			return hydrateSlot<T.Identifier | TSKindId.This | TSKindId.Super>(this, '_property', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -1755,7 +1755,7 @@ export function wrapFieldAccess(data: T.FieldAccess, tree: TreeHandle): T.FieldA
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { object: wrapFieldAccess$with$object, field: wrapFieldAccess$with$field, [RECEIVER]: node };
+	node.$with = { object: wrapFieldAccess$with$object, property: wrapFieldAccess$with$property, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.FieldAccess.Parsed;
 }
@@ -1770,10 +1770,10 @@ function wrapFieldAccess$with(node: Held, setter: string, args: readonly unknown
 					wrapFieldAccess({ ...$edited(data), _object: admitSlot(handle, TSKindId.FieldAccess, 'object', v) }, tree)
 				)
 			);
-		case 'field':
-			return applySetter(args, (v: NonNullable<T.FieldAccess['_field']>) =>
+		case 'property':
+			return applySetter(args, (v: NonNullable<T.FieldAccess['_property']>) =>
 				rebuilt(node, handle, () =>
-					wrapFieldAccess({ ...$edited(data), _field: admitSlot(handle, TSKindId.FieldAccess, 'field', v) }, tree)
+					wrapFieldAccess({ ...$edited(data), _property: admitSlot(handle, TSKindId.FieldAccess, 'property', v) }, tree)
 				)
 			);
 	}
@@ -1782,8 +1782,8 @@ function wrapFieldAccess$with(node: Held, setter: string, args: readonly unknown
 function wrapFieldAccess$with$object(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapFieldAccess$with(receiverOf(this, '$with.object'), 'object', args);
 }
-function wrapFieldAccess$with$field(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapFieldAccess$with(receiverOf(this, '$with.field'), 'field', args);
+function wrapFieldAccess$with$property(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapFieldAccess$with(receiverOf(this, '$with.property'), 'property', args);
 }
 
 export function wrapTemplateExpression(data: T.TemplateExpression, tree: TreeHandle): T.TemplateExpression.Parsed {
@@ -12108,8 +12108,8 @@ export function wrapMethodInvocationArm(data: T.MethodInvocationArm, tree: TreeH
 		typeArguments() {
 			return hydrateSlot<T.TypeArguments | undefined>(this, '_type_arguments', tree);
 		},
-		name() {
-			return hydrateSlot<T.Identifier>(this, '_name', tree);
+		property() {
+			return hydrateSlot<T.Identifier>(this, '_property', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -12130,7 +12130,7 @@ export function wrapMethodInvocationArm(data: T.MethodInvocationArm, tree: TreeH
 	node.$with = {
 		object: wrapMethodInvocationArm$with$object,
 		typeArguments: wrapMethodInvocationArm$with$typeArguments,
-		name: wrapMethodInvocationArm$with$name,
+		property: wrapMethodInvocationArm$with$property,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -12159,11 +12159,11 @@ function wrapMethodInvocationArm$with(node: Held, setter: string, args: readonly
 					)
 				)
 			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.MethodInvocationArm['_name']>) =>
+		case 'property':
+			return applySetter(args, (v: NonNullable<T.MethodInvocationArm['_property']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodInvocationArm(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.MethodInvocationArm, 'name', v) },
+						{ ...$edited(data), _property: admitSlot(handle, TSKindId.MethodInvocationArm, 'property', v) },
 						tree
 					)
 				)
@@ -12177,8 +12177,8 @@ function wrapMethodInvocationArm$with$object(this: Received<Held>, ...args: unkn
 function wrapMethodInvocationArm$with$typeArguments(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapMethodInvocationArm$with(receiverOf(this, '$with.typeArguments'), 'typeArguments', args);
 }
-function wrapMethodInvocationArm$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapMethodInvocationArm$with(receiverOf(this, '$with.name'), 'name', args);
+function wrapMethodInvocationArm$with$property(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapMethodInvocationArm$with(receiverOf(this, '$with.property'), 'property', args);
 }
 
 export function wrapWildcardBoundsArm(data: T.WildcardBoundsArm, tree: TreeHandle): T.WildcardBoundsArm.Parsed {
@@ -14122,7 +14122,7 @@ function viewUnqualifiedObjectCreationExpression(
 function viewFieldAccess$object(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression | TSKindId.Super>(this, 2, 4, 3, 2);
 }
-function viewFieldAccess$field(this: RecordHandle) {
+function viewFieldAccess$property(this: RecordHandle) {
 	return viewSlot<T.Identifier | TSKindId.This | TSKindId.Super>(this, 6, 4, 3, 3);
 }
 function viewFieldAccess(data: RecordPosition, tree: TreeHandle): T.FieldAccess.Parsed {
@@ -14134,7 +14134,7 @@ function viewFieldAccess(data: RecordPosition, tree: TreeHandle): T.FieldAccess.
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		object: viewFieldAccess$object,
-		field: viewFieldAccess$field,
+		property: viewFieldAccess$property,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -14146,7 +14146,7 @@ function viewFieldAccess(data: RecordPosition, tree: TreeHandle): T.FieldAccess.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { object: $with$object, field: $with$field, [RECEIVER]: node };
+	node.$with = { object: $with$object, property: $with$property, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FieldAccess.Parsed;
 }
@@ -19103,7 +19103,7 @@ function viewMethodInvocationArm$object(this: RecordHandle) {
 function viewMethodInvocationArm$typeArguments(this: RecordHandle) {
 	return viewSlot<T.TypeArguments | undefined>(this, 6, 3, 1, 3);
 }
-function viewMethodInvocationArm$name(this: RecordHandle) {
+function viewMethodInvocationArm$property(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 9, 3, 1, 4);
 }
 function viewMethodInvocationArm(data: RecordPosition, tree: TreeHandle): T.MethodInvocationArm.Parsed {
@@ -19116,7 +19116,7 @@ function viewMethodInvocationArm(data: RecordPosition, tree: TreeHandle): T.Meth
 		$_layout: data.$_layout,
 		object: viewMethodInvocationArm$object,
 		typeArguments: viewMethodInvocationArm$typeArguments,
-		name: viewMethodInvocationArm$name,
+		property: viewMethodInvocationArm$property,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -19128,7 +19128,7 @@ function viewMethodInvocationArm(data: RecordPosition, tree: TreeHandle): T.Meth
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { object: $with$object, typeArguments: $with$typeArguments, name: $with$name, [RECEIVER]: node };
+	node.$with = { object: $with$object, typeArguments: $with$typeArguments, property: $with$property, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MethodInvocationArm.Parsed;
 }
@@ -19786,9 +19786,6 @@ function $with$extends(this: Received<RecordPosition>, ...args: unknown[]): unkn
 function $with$extendsInterfaces(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.extendsInterfaces'), _wrap, 'extendsInterfaces', args);
 }
-function $with$field(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.field'), _wrap, 'field', args);
-}
 function $with$final(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.final'), _wrap, 'final', args);
 }
@@ -19875,6 +19872,9 @@ function $with$prefix(this: Received<RecordPosition>, ...args: unknown[]): unkno
 }
 function $with$primaryExpression(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.primaryExpression'), _wrap, 'primaryExpression', args);
+}
+function $with$property(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.property'), _wrap, 'property', args);
 }
 function $with$provided(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.provided'), _wrap, 'provided', args);

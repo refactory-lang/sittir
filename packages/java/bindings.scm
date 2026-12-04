@@ -98,8 +98,9 @@
 (method_invocation (method_invocation_arm object: (_))) @expression.call.member
 (method_invocation (method_invocation_arm) @function)
 (field_access) @expression.member
+(field_access field: (_) @property)
 (method_invocation_arm) @expression.member
-(method_invocation_arm name: (_) @field)
+(method_invocation_arm name: (_) @property)
 (array_access) @expression.subscript
 (parenthesized_expression) @expression.parenthesized
 (lambda_expression) @expression.lambda

@@ -2559,7 +2559,7 @@
         },
         {
           "type": "FIELD",
-          "name": "field",
+          "name": "property",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -10019,7 +10019,7 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "property",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -10032,6 +10032,9 @@
                 "name": "_reserved_identifier"
               }
             ]
+          },
+          "metadata": {
+            "fieldSource": "override"
           }
         }
       ],

@@ -153,7 +153,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	189: [
 		['object', 0, undefined, '_object'],
-		['field', 1, undefined, '_field']
+		['property', 1, undefined, '_property']
 	],
 	190: [
 		['templateProcessor', 0, undefined, '_template_processor'],
@@ -509,7 +509,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	319: [
 		['object', 0, undefined, '_object'],
 		['typeArguments', 1, undefined, '_type_arguments'],
-		['name', 2, undefined, '_name']
+		['property', 2, undefined, '_property']
 	],
 	320: [['type', 0, undefined, '_type']],
 	321: [
@@ -992,17 +992,17 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'field_access',
 		required: [
 			['_object', 'object'],
-			['_field', 'field']
+			['_property', 'property']
 		],
 		single: [
 			['_object', 'FieldAccess.object'],
-			['_field', 'FieldAccess.field']
+			['_property', 'FieldAccess.property']
 		],
 		nodeOnly: [
 			['_object', 'FieldAccess.object', 'a built PrimaryExpression', [116, 182]],
-			['_field', 'FieldAccess.field', 'buildIdentifier(…)', [1, 115, 116]]
+			['_property', 'FieldAccess.property', 'buildIdentifier(…)', [1, 115, 116]]
 		],
-		config: ['object', 'field']
+		config: ['object', 'property']
 	},
 	190: {
 		kind: 'template_expression',
@@ -2506,19 +2506,19 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'method_invocation_arm',
 		required: [
 			['_object', 'object'],
-			['_name', 'name']
+			['_property', 'property']
 		],
 		single: [
 			['_object', 'MethodInvocationArm.object'],
 			['_type_arguments', 'MethodInvocationArm.typeArguments'],
-			['_name', 'MethodInvocationArm.name']
+			['_property', 'MethodInvocationArm.property']
 		],
 		nodeOnly: [
 			['_object', 'MethodInvocationArm.object', 'a built PrimaryExpression', [116, 182]],
 			['_type_arguments', 'MethodInvocationArm.typeArguments', 'a built TypeArguments', [195]],
-			['_name', 'MethodInvocationArm.name', 'buildIdentifier(…)', [1]]
+			['_property', 'MethodInvocationArm.property', 'buildIdentifier(…)', [1]]
 		],
-		config: ['object', 'typeArguments', 'name']
+		config: ['object', 'typeArguments', 'property']
 	},
 	320: {
 		kind: 'wildcard_bounds_arm',

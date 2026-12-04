@@ -2674,13 +2674,13 @@
           ]
         },
         {
-          "name": "field",
+          "name": "property",
           "route": "slot",
-          "slot": "field",
+          "slot": "property",
           "path": [
             {
               "owner": "field_access",
-              "slot": "field"
+              "slot": "property"
             }
           ]
         }
@@ -4067,13 +4067,13 @@
           ]
         },
         {
-          "name": "field",
+          "name": "property",
           "route": "slot",
-          "slot": "name",
+          "slot": "property",
           "path": [
             {
               "owner": "method_invocation_arm",
-              "slot": "name"
+              "slot": "property"
             }
           ]
         }

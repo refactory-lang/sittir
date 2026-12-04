@@ -2451,7 +2451,9 @@ export function resolveFieldAccess_object(value: T.FieldAccess.LooseConfig['obje
 	);
 }
 
-export function resolveFieldAccess_field(value: T.FieldAccess.LooseConfig['field']): Admit<T.FieldAccess['_field']> {
+export function resolveFieldAccess_property(
+	value: T.FieldAccess.LooseConfig['property']
+): Admit<T.FieldAccess['_property']> {
 	return _keywordOr(value, [['this', TSKindId.This] as const, ['super', TSKindId.Super] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.This, TSKindId.Super], () =>
@@ -2471,7 +2473,7 @@ export function coerceToFieldAccess(input: T.FieldAccess.Loose): ReturnType<type
 	currentHandle()?.admit?.(TSKindId.FieldAccess, [input]);
 	return F.buildFieldAccess({
 		object: resolveFieldAccess_object(input.object),
-		field: resolveFieldAccess_field(input.field)
+		property: resolveFieldAccess_property(input.property)
 	});
 }
 
@@ -6830,9 +6832,9 @@ export function resolveMethodInvocationArm_typeArguments(
 	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
 }
 
-export function resolveMethodInvocationArm_name(
-	value: T.MethodInvocationArm.LooseConfig['name']
-): Admit<T.MethodInvocationArm['_name']> {
+export function resolveMethodInvocationArm_property(
+	value: T.MethodInvocationArm.LooseConfig['property']
+): Admit<T.MethodInvocationArm['_property']> {
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
@@ -6848,7 +6850,7 @@ export function coerceToMethodInvocationArm(
 	return F.buildMethodInvocationArm({
 		object: resolveMethodInvocationArm_object(input.object),
 		typeArguments: resolveMethodInvocationArm_typeArguments(input.typeArguments),
-		name: resolveMethodInvocationArm_name(input.name)
+		property: resolveMethodInvocationArm_property(input.property)
 	});
 }
 
@@ -7771,7 +7773,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		class_literal: ['content'],
 		object_creation_expression: ['content'],
 		_unqualified_object_creation_expression: ['annotations', 'typeArguments', 'type', 'arguments', 'classBody'],
-		field_access: ['object', 'field'],
+		field_access: ['object', 'property'],
 		template_expression: ['templateProcessor', 'templateArgument'],
 		array_access: ['array', 'index'],
 		method_invocation: ['content', 'arguments'],
@@ -7909,7 +7911,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 			'arguments',
 			'classBody'
 		],
-		method_invocation_arm: ['object', 'typeArguments', 'name'],
+		method_invocation_arm: ['object', 'typeArguments', 'property'],
 		wildcard_bounds_arm: ['type'],
 		switch_label_arm: ['contents', 'guard'],
 		record_pattern_component_arm: ['unannotatedType', 'identifier'],

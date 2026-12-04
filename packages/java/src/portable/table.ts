@@ -11973,16 +11973,17 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'field',
+							name: 'property',
 							steps: [
 								{
-									key: 'field'
+									key: 'property'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [189, 'field'],
+									at: [189, 'property'],
 									kinds: [1, 115, 116],
 									leaf: 'identifier',
 									texts: [1],
@@ -12003,7 +12004,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: ['typeArguments'],
-							required: ['field', 'object']
+							required: ['object', 'property']
 						}
 					]
 				},
@@ -12121,16 +12122,17 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'field',
+							name: 'property',
 							steps: [
 								{
-									key: 'name'
+									key: 'property'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [319, 'name'],
+									at: [319, 'property'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -12147,7 +12149,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['field', 'object']
+							required: ['object', 'property']
 						}
 					],
 					holders: [[192, 'content']]
@@ -13292,7 +13294,7 @@ export const build: PortableBuildTable = {
 						[184, 'expression'],
 						[185, 'expression'],
 						[189, 'object'],
-						[189, 'field'],
+						[189, 'property'],
 						[190, 'templateProcessor'],
 						[191, 'array'],
 						[191, 'index'],
@@ -13357,7 +13359,7 @@ export const build: PortableBuildTable = {
 						[317, 'value'],
 						[318, 'primaryExpression'],
 						[319, 'object'],
-						[319, 'name'],
+						[319, 'property'],
 						[321, 'contents'],
 						[322, 'identifier'],
 						[323, 'condition'],
