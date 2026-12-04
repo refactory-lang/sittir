@@ -577,3 +577,16 @@ fn a_boundary_arm_keyed_by_a_spelled_enum_member_places_its_site_in_both_storage
     let (tree, records) = written_between_commas::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, after, "let a: unique symbol;", kind_ids::TYPE_ANNOTATION, ": unique symbol");
     assert_eq!((tree.as_str(), records.as_str()), (",: unique symbol\n,", ",: unique symbol\n,"));
 }
+
+#[test]
+fn a_comment_in_a_union_members_empty_parentheses_is_placed_inside_it() {
+    type N = sittir_typescript::render::AnyNode;
+    use sittir_typescript::render::kind_ids;
+    let (grammar, options) = (sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults as fn() -> ResolvedOptions);
+    for source in ["interface I { set x(/* c */) }", "class C { set x(/* c */) {} }"] {
+        assert_eq!(rendered::<_, N>(grammar, options, source), source);
+        let (sides, _) = placed_sides::<_, N>(grammar, options, source);
+        let held: Vec<(KindId, TriviaSide)> = sides.iter().map(|side| (side.0, side.2)).collect();
+        assert_eq!(held, [(kind_ids::_FORMAL_PARAMETERS_SET_ACCESSOR_SIGNATURE, TriviaSide::Inner)], "{source}");
+    }
+}

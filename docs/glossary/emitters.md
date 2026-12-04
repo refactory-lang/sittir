@@ -2360,6 +2360,8 @@ The kind a node with `grammar` and `display` ids stamps.
 
 `SURFACE_KINDS` also carries the depth pair's kind ids (`indent`, `dedent`, 0 for none, from `depthMembersOf`) so the trivia table reads every surface fact from the one constant.
 
+`SURFACE_KINDS.inner` lists the kinds a row holds that have an inner side: those whose template renders one (`innerRegions`), and each kind shown as one of them whose row keeps its own id (`decidedKindOf`). A parsed row names its decided kind, so a reader that tests that id and the row's stamp finds nothing for a union member unless the member is listed itself.
+
 Also emits `RELAXED_KEYWORDS`, the token ids of the keywords the grammar relaxes into its word rule (`relaxedKeywordIds`, from the node map's `relaxedLiterals`), and `relaxes(grammar, display)`, true for a node displayed as the word rule whose grammar id is one of them. The generated engine grammar returns it from `EngineGrammar::relaxes`, and `ReadCtx::stamped_kind` stamps such a node as the word rule.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::relaxedKeywordIds`

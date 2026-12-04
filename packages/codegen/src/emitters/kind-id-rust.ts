@@ -85,8 +85,11 @@ export interface DecidedKinds {
 	of(grammar: number, display: number): number;
 }
 
+function ascending(ids: Iterable<number>): number[] {
+	return [...new Set(ids)].sort((x, y) => x - y);
+}
+
 export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKinds {
-	const ascending = (ids: Iterable<number>): number[] => [...new Set(ids)].sort((x, y) => x - y);
 	const claimed = ascending(displayClaimedIds(nodeMap));
 	const claims = new Set(claimed);
 	const { word } = relaxationTable(nodeMap, ctx.entries);
@@ -122,7 +125,7 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const errorEntry = errorKindEntry(entries, `kind_ids.rs for ${grammar}`);
 	lines.push(`const _: () = assert!(${kindConstName(errorEntry)}.get() == KindId::ERROR.get());`);
 	lines.push('');
-	lines.push(`/// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds whose template renders an inner side, and whether the grammar has trivia that isn't whitespace.`);
+	lines.push(`/// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.`);
 	lines.push(`pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {`);
 	const kindIds = (ids: readonly number[]): string => ids.map((id) => `KindId(${id})`).join(', ');
 	lines.push(`    lists: &[${kindIds(listKindIds(nodeMap))}],`);
@@ -132,14 +135,17 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const members = depthMembersOf(nodeMap);
 	const [indent, dedent] = [members.indent, members.dedent].map((kind) => (kind === undefined ? 0 : (findEntryForKindName(entries, kind)?.id ?? 0)));
 	lines.push(`    indent: KindId(${indent}),`, `    dedent: KindId(${dedent}),`);
-	lines.push(`    inner: &[${kindIds([...innerRegions(nodeMap).keys()])}],`);
+	const decided = decidedKindOf(nodeMap, { entries });
+	const regions = innerRegions(nodeMap);
+	const shownInside = entries.flatMap(({ id, parseId }) => (parseId !== undefined && regions.has(parseId) ? [decided.of(id, parseId)] : []));
+	lines.push(`    inner: &[${kindIds(ascending([...regions.keys(), ...shownInside]))}],`);
 	lines.push(`    named_extras: ${namedExtras(nodeMap)},`);
 	lines.push(`};`);
 	lines.push('');
 	lines.push(`/// The grammar's root kinds: a render whose root is one of them is a document.`);
 	lines.push(`pub const ROOT_KINDS: &[KindId] = &[${kindIds(rootKindIds(nodeMap))}];`);
 
-	const { claimed, relaxed } = decidedKindOf(nodeMap, { entries });
+	const { claimed, relaxed } = decided;
 	const alternatives = (ids: readonly number[]): string => ids.map((id) => String(id)).join(' | ');
 	lines.push('');
 	lines.push(`/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a keyword token relaxed into its word rule, the grammar id everywhere else (\`ReadCtx::decided_kind\`).`);
