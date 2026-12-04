@@ -334,6 +334,8 @@ Each patch removes syntax tree-sitter-go accepts and the Go compiler rejects: a 
 - **V2, a variadic receiver:** `func (r ...T) m() {}`. The receiver list admits no variadic parameter.
 - **V3, a variadic parameter before the last:** `func f(a ...int, b int)`. A parameter list admits a variadic parameter only last.
 
+If a patch can't be written without working around the parse engine (tree-sitter conflicts, or a native library that grows out of proportion), the user's 2026-12-04 exception applies, as for typescript's reserved-word shorthand: the parse acceptance stays a recorded variance with its witnesses, and the build refuses the invalid form. V1's refusal is `results` admitting no `declaration.parameter.variadic`, and V2's is the receiver's type. V3's needs a parameter list type that admits `.variadic` only last (not checked: whether the contract can say it). Report such a patch at stop 8 with its conflicts before recording it.
+
 ## § R: raw arms
 
 Each of these lifted or upstream arms reads raw today. Its fields are captured through to the holder.
