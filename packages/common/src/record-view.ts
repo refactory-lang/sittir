@@ -57,9 +57,8 @@ export function liveWords(holder: RecordPosition, length = 1): ChunkWords {
 	const records = recordsOf(holder.$tree);
 	const words = (holder as Partial<RecordHandle>).$words ?? records.words(holder.$at, length);
 	const cache = (holder as Partial<RecordHandle>).$cache;
-	if (cache !== undefined && cache[RELEASE_COUNT] === records.releaseCount) return words;
+	if (cache !== undefined) return words;
 	records.refuseReleasedRead(holder.$at, words);
-	if (cache !== undefined) cache[RELEASE_COUNT] = records.releaseCount;
 	return words;
 }
 
