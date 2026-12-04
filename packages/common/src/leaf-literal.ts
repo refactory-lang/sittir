@@ -42,9 +42,9 @@ export function heldLeafLiteral(value: unknown, holder: object): LeafLiteral | u
 }
 
 export function leafText(this: LeafHandle): string {
-	const literal = (this as { readonly [LEAF_TEXT]?: string })[LEAF_TEXT];
-	if (literal !== undefined) return literal;
-	const arena = this.$tree.arena;
+	const tree = (this as Partial<LeafHandle>).$tree;
+	if (tree === undefined) return (this as unknown as LeafLiteral)[LEAF_TEXT];
+	const arena = tree.arena;
 	if (arena === undefined) throw new Error('a leaf handle names no built arena');
 	refuseReleasedLeaf(this, arena);
 	return arena.entryText(this.$entry);
