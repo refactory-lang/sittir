@@ -29,7 +29,9 @@
 // query facet ($query), which resolves the leaf by its coordinate, as a
 // query's where step does for every item it visits. Each kind's loops are
 // compiled on their own (`kindLoops`), so a loop's call sites see that kind's
-// leaves alone.
+// leaves alone; each kind's source ends in its name, as V8 compiles an
+// identical `new Function` source once and its functions share one feedback
+// vector.
 import { performance } from 'node:perf_hooks';
 import { REREADS, timedReads } from './corpus-batch.mjs';
 
@@ -49,7 +51,7 @@ const LOOPS = `return {
   again(leaves, passes) { let length = 0; for (let pass = 0; pass < passes; pass++) for (let i = 0; i < leaves.length; i++) length += leaves[i].$text().length; return length; },
   query(leaves) { let facets = 0; for (let i = 0; i < leaves.length; i++) if (leaves[i].$query() !== undefined) facets++; return facets; }
 };`;
-const kindLoops = () => new Function(LOOPS)();
+export const kindLoops = (kind) => new Function(`${LOOPS}\n// ${kind}`)();
 
 const builderName = (kind) => kind.replace(/^_/, '').replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
 
@@ -231,7 +233,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     return { parsed: parsedSlots.size, built: builtSlots.size };
   }
 
-  const loops = { literal: kindLoops(), placed: kindLoops(), parsed: kindLoops(), linked: kindLoops() };
+  const loops = Object.fromEntries(['literal', 'placed', 'parsed', 'linked'].map((kind) => [kind, kindLoops(kind)]));
   /** One kind's steps: `acquire` gets the values of the slots (an absent optional slot's is nothing), then the leaves' first text and REREADS more, and with `coordinates` a query facet of each, each timed; the values, and the row with the leaf count and the text length read. */
   function steps(loop, acquire, coordinates = false) {
     let start = performance.now();
